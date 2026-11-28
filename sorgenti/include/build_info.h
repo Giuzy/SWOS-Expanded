@@ -299,7 +299,31 @@
 /* v00.13.356: four calendar-year 2026 nominal club countries (KGZ/TJK/UZB/FIJ).
  * Same read-only START/WORLD contract and squad path, no sporting activation.
  * Windows build/gameplay NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.356"
+/* v00.13.357: UEFA EURO 2028 in the CE from the Nations League interim snapshot to
+ * the final: interim snapshot (UL04), INTERIM_RANK source, constrained pot draw
+ * (expanded_ce_draw.c) with KO-tie placeholders, per-size round templates,
+ * qualification allocation (direct, reserved hosts, play-off pool, two-leg ties
+ * or paths), final draw with pot-1 policy and fixed positions, per-match dates,
+ * best thirds + 15-row third mapping, 10 phases, INTERIM_RANK table criterion. */
+/* v00.13.358: EURO early final draw (4/12/2027 GAME_TEMPLATE) with play-off
+ * placeholders, conditional reserved groups or one supplementary draw (UL05);
+ * Art 20.02 ranking shoot-out (MATCH_PENALTIES, OG penalty routine via host);
+ * UCL art 18 opponents' criteria + FIFA_RANK; all three play-off formulas played. */
+/* v00.13.359: per-competition player discipline (Art 64 type, PD01 in the CAR):
+ * thresholds/resets from the definition, suspended players unavailable in that
+ * competition only through the OG card bits (restored after the match), cards
+ * from QUICK (OG status pass) and 50 Hz (PlayerInfo); EURO 2028 pot 4 keeps
+ * the known qualified teams definitive, the supplementary draw only for the
+ * designated groups; versioned rule profiles (family, rules_source). */
+/* v00.13.360: EURO 2032+ (European Qualifiers League 1 3x12 / League 2 3x6,
+ * hosts automatic, 20 qualified + 16 play-off teams in 4 paths, final from the
+ * 2028 template), generic: pot_max_per_group, pot1_automatic, allocation
+ * automatic/direct_total, start_year_offset, window play_in (FIFA windows),
+ * interim cross OPP_* / FIFA_RANK; EUROPE region bottom-left button = EURO.
+ * World Cup 2026 historical exception (pairing HISTORICAL, results revealed on
+ * their dates, pre-START ones without FIFA update, ct_gate) and FIFA World Cup
+ * UEFA qualifiers 2030+ (16 places kept in the final ranking). */
+#define SWOS_EXPANDED_VERSION "00.13.360"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

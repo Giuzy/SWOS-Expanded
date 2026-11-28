@@ -62,6 +62,15 @@ typedef enum ExpCeTieBreak {
                                   the data of every compared club is known */
     EXP_CE_TB_ACCESS_LIST,     /* better (lower) access-list rank of the edition:
                                   a total order, no random component */
+    EXP_CE_TB_OPP_POINTS,      /* v00.13.358 (UCL art 18 comparator, generic):  */
+    EXP_CE_TB_OPP_GOAL_DIFF,   /* sums over the opponents met in the stage       */
+    EXP_CE_TB_OPP_GOALS_FOR,
+    EXP_CE_TB_FIFA_RANK,       /* better FIFA ranking position (total order) */
+    EXP_CE_TB_MATCH_PENALTIES, /* v00.13.358 winner of a ranking shoot-out between
+                                  the two level teams (score flag POSITION_PSO) */
+    EXP_CE_TB_INTERIM_RANK,    /* v00.13.357 better rank in the edition's interim
+                                  snapshot (e.g. EURO qualifying overall ranking
+                                  in the final tournament): total order */
     EXP_CE_TB_COUNT
 } ExpCeTieBreak;
 

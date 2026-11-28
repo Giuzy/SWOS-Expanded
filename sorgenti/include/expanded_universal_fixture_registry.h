@@ -58,6 +58,16 @@ typedef struct ExpandedUniversalMatchWitness {
      * statistics), disc_known 0 for OG QUICK results (no cards) */
     uint16_t disc_home, disc_away;
     uint8_t disc_known;
+    /* v00.13.359 per-player cards of the match (player index in the team file) */
+    uint8_t npcards;
+#define EXP_WITNESS_MAX_PCARDS 24u
+    uint8_t pc_side[EXP_WITNESS_MAX_PCARDS], pc_yellow[EXP_WITNESS_MAX_PCARDS], pc_red[EXP_WITNESS_MAX_PCARDS];
+    uint32_t pc_player[EXP_WITNESS_MAX_PCARDS];   /* v00.13.360 0x80000000|person id, else team-file index */
+    /* v00.13.360 shared identity: appearances and goals of the tracked persons */
+    uint8_t nps;
+#define EXP_WITNESS_MAX_PSTATS 40u
+    uint32_t ps_pid[EXP_WITNESS_MAX_PSTATS];
+    uint8_t ps_side[EXP_WITNESS_MAX_PSTATS], ps_app[EXP_WITNESS_MAX_PSTATS], ps_goals[EXP_WITNESS_MAX_PSTATS];
 } ExpandedUniversalMatchWitness;
 
 typedef struct ExpandedUniversalCompletion {

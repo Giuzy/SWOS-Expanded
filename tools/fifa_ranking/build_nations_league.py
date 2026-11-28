@@ -90,6 +90,7 @@ def main():
     ms = u['block4MatchSheet']['phaseOrdinary']
     comp = {
         "id": NL_ID, "name": "UEFA NATIONS LEAGUE", "country": 201, "type": 2, "cycle_years": 2,
+        "rules_source": "OFFICIAL_2026_27",
         "viewer_button": True, "viewer_region": 80,
         "source": "NATIONAL_TEAM_QUALIFIER_GROUP.json row 536 unlDependencyRevision (groups, calendar, block4MatchSheet, block5RoundProfile); revision 2026-09-15 approved by the user (block10RuleDecision)",
         "missing": "",
@@ -232,6 +233,7 @@ def build_2028(c26, ms):
     }
     comp = {
         "id": NL28_ID, "name": "UEFA NATIONS LEAGUE", "country": 201, "type": 2, "cycle_years": 2,
+        "family": NL_ID, "rules_source": "OFFICIAL_CONCEPT+GAME_TEMPLATE_2026_27",
         "viewer_button": True, "viewer_region": 80,
         "source": "NATIONAL_TEAM_QUALIFIER_GROUP.json row 536 block12SuccessorConstraints/block15ConditionalReuseDecision + user decision 28/11/2026",
         "missing": "", "participants": "NATIONAL",

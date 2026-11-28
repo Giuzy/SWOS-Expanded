@@ -19,6 +19,11 @@
 /* v00.13.355 cards assigned by the last CalculateViewResult (yellow 1,
  * suspension 3); 0 when a team's status pass did not run (unknown). */
 int MatchSim_QuickDiscipline(uint16_t *home, uint16_t *away);
+/* v00.13.359 per-player cards of the last QUICK status pass; returns the count */
+int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap);
+/* v00.13.360 scorers of the last QUICK result (team record, player index) */
+struct TeamFileEx;
+int MatchSim_QuickScorers(struct TeamFileEx **team,uint8_t *idx,unsigned cap);
 void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
                           uint16_t team1GoalsIn, uint16_t team2GoalsIn,
                           uint16_t statColumnIndex,

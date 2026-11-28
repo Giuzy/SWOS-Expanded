@@ -92,5 +92,13 @@ int main(void)
         assert(o[0]=='D' || o[0]=='B' || o[0]=='A');
     }
     puts("CE_TABLE_CRITERIA_ART15=PASS");
+    {   /* v00.13.358 UCL art 18 comparator (generic): opponents' points/goal difference/goals.
+         * A and B level on points, goal difference and goals; A met C (3 points), B met D (0) */
+        ExpCeDisc_Reset();NF=0;
+        game('A','C',1,0);game('B','D',1,0);game('C','D',3,0);
+        order("{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"OPP_POINTS\",\"OPP_GOAL_DIFF\",\"OPP_GOALS_FOR\",\"DISCIPLINE\",\"ACCESS_LIST\"],\"provenance\":\"VERIFIED\"}",o);
+        assert(!strcmp(o,"CABD"));
+        puts("CE_TABLE_CRITERIA_UCL_OPPONENTS=PASS");
+    }
     return 0;
 }

@@ -74,7 +74,7 @@ static uint32_t h_div(void *u,uint8_t country,uint8_t division,ExpandedClubKey *
     for(k=0;k<4u;++k)out[k]=(ExpandedClubKey){WORLD_2627,(19u<<16)|(k+1u),EXP_PARTICIPANT_CLUB};
     return 4u;
 }
-static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div};
+static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div,NULL};
 
 static int32_t D(int y,int m,int d)
 {
@@ -157,9 +157,9 @@ static void run_until(int32_t until)
 }
 
 /* ---- data ---- */
-static const ExpCeWindow LW={8,1,5,31,1, 1u<<6,1u<<2,3,0,{{0}},0,{0}};
+static const ExpCeWindow LW={8,1,5,31,1, 1u<<6,1u<<2,3,0,{{0}},0,{0},0};
 /* calendar-year league window (Jan 10 - Jun 20): 2026 season before START */
-static const ExpCeWindow CW={1,10,6,20,0, 1u<<6,1u<<2,3,0,{{0}},0,{0}};
+static const ExpCeWindow CW={1,10,6,20,0, 1u<<6,1u<<2,3,0,{{0}},0,{0},0};
 static void add_league_window(uint8_t country,const ExpCeWindow *w)
 {
     ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
@@ -485,7 +485,7 @@ static void scene_run(unsigned finMin,unsigned poMin,SceneOut *o,const SceneOut 
         "{\"kind\":\"KNOCKOUT\",\"pairing\":\"RESEED_TABLE\",\"higher_home\":2,"
          "\"match\":{\"legs\":2,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":2,\"away_goals\":0},\"after_phase_end\":{\"phase\":0,\"days\":[16,21]}}]}}]}";
     const uint8_t country=28u;
-    const ExpCeWindow w={8,1,6,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+    const ExpCeWindow w={8,1,6,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
     static const uint8_t clubs[5]={8u,14u,8u,8u,8u};
     uint32_t div,k,q;
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
@@ -637,9 +637,9 @@ static void xch_defs(int scen)
 {
     static char jx[2048],jc[2048];
     /* top league Nov..Jun, regions Aug..Oct: a club promoted for the next top-league season has finished its region season */
-    const ExpCeWindow wTop={11,1,6,30,1,1u<<6,1u<<2,3,0,{{0}},0,{0}};
-    const ExpCeWindow wR1={8,1,10,31,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
-    const ExpCeWindow wR2={8,1,10,25,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+    const ExpCeWindow wTop={11,1,6,30,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+    const ExpCeWindow wR1={8,1,10,31,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+    const ExpCeWindow wR2={8,1,10,25,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
     const int to_div=(scen==1)?2:1, other_div=(scen==1)?1:2;
     const uint32_t pk1[2]={xch_key(101),xch_key(102)},pk2[2]={xch_key(103),xch_key(104)};
     uint32_t div,k;
@@ -1023,7 +1023,7 @@ int main(void)
     {
         /* Jan 10 - Feb 28, Sundays + Wednesdays, rest 3: 6 rounds fit only
          * when the plan starts near Jan 10 */
-        static const ExpCeWindow TW={1,10,2,28,0, 1u<<0,1u<<3,3,0,{{0}},0,{0}};
+        static const ExpCeWindow TW={1,10,2,28,0, 1u<<0,1u<<3,3,0,{{0}},0,{0},0};
         ExpCeDef *dd=(ExpCeDef *)calloc(1u,sizeof *dd);
         const uint32_t T0=ExpCe_LeagueCompetitionId(21,1,0),T1=ExpCe_LeagueCompetitionId(21,1,1);
         int32_t days[8];
@@ -1376,8 +1376,8 @@ int main(void)
     {
         const uint8_t country=23u;
         const ExpCeWindow windows[2]={
-            {8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0}},
-            {11,1,2,28,1,1u<<6,1u<<2,3,0,{{0}},0,{0}}
+            {8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0},
+            {11,1,2,28,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0}
         };
         uint32_t div,k;
         ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
@@ -1454,7 +1454,7 @@ int main(void)
      * persists across lifecycle encode/decode. No duplicate competition. */
     {
         static const char j[]="{\"schema\":1,\"leagues\":[{\"team_number\":23,\"comp_id\":1,\"division\":0,\"finals\":{\"qualify\":4,\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"RESEED_TABLE\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1},\"window\":{\"first\":\"10-08\",\"last\":\"10-31\",\"weekdays\":\"SAT\",\"rest\":3}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"RESEED_TABLE\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1},\"window\":{\"first\":\"11-01\",\"last\":\"11-30\",\"weekdays\":\"SAT\",\"rest\":3}}]}}]}";
-        const ExpCeWindow w={8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow w={8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t id=ExpCe_LeagueCompetitionId(23u,1u,0u);
         ExpCeDef *d=calloc(1u,sizeof *d);
         uint32_t rank[4],title[4],k;
@@ -1500,7 +1500,7 @@ int main(void)
              "\"match\":{\"legs\":2,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0},"
              "\"after_phase_end\":{\"phase\":0,\"days\":[16,21]}}]}}]}";
         const uint8_t country=26u;
-        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t top=ExpCe_LeagueCompetitionId(country,1u,0u),low=ExpCe_LeagueCompetitionId(country,1u,1u);
         uint32_t div,k,q;
         const ExpCeEdition *lo26,*top27,*lo27;
@@ -1606,7 +1606,7 @@ int main(void)
             "\"higher_home\":2,\"match\":{\"legs\":2,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0},"
             "\"after_phase_end\":{\"phase\":0,\"days\":[7,14]}}}]}";
         const uint8_t country=27u;
-        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t top=ExpCe_LeagueCompetitionId(country,1u,0u),low=ExpCe_LeagueCompetitionId(country,1u,1u);
         uint32_t div,k,q,nf=0u;
         int32_t last_reg=INT32_MIN;
@@ -1791,7 +1791,7 @@ int main(void)
             "\"first_edition\":{\"year\":2026,\"from_sources\":true},"
             "\"next_entrants\":[{\"source\":\"LEAGUE_RANK\",\"league\":{\"country\":23,\"comp_id\":1,\"division\":0},"
             "\"from\":1,\"to\":2,\"reallocate\":true,\"exclude\":[\"23:1\"]}]}]}";
-        const ExpCeWindow wq={8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow wq={8,1,10,1,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t QC=1048578u,LG=ExpCe_LeagueCompetitionId(23u,1u,0u);
         const ExpCeEdition *qe,*le;
         uint32_t k;
@@ -1837,7 +1837,7 @@ int main(void)
              "\"ties\":[{\"home\":{\"winner\":[1,1]},\"away\":{\"winner\":[2,1]}}],"
              "\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1},\"after_phase_end\":{\"phase\":0,\"days\":[21]}}]}}]}";
         const uint8_t country=33u;
-        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t id=ExpCe_LeagueCompetitionId(country,1u,0u);
         ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
         ExpandedUniversalFixture fx[56];
@@ -1904,8 +1904,8 @@ int main(void)
             "\"higher_home\":2,\"match\":{\"legs\":2,\"extra_time\":1,\"penalties\":1,\"away_goals\":0},"
             "\"after_phase_end\":{\"phase\":0,\"days\":[7,14]}}}]}";
         const uint8_t country=34u;
-        const ExpCeWindow wA={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0}};
-        const ExpCeWindow wB={11,1,3,31,1,1u<<6,1u<<2,3,0,{{0}},0,{0}};
+        const ExpCeWindow wA={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+        const ExpCeWindow wB={11,1,3,31,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const uint32_t pk[3]={(34u<<16)|101u,(34u<<16)|102u,(34u<<16)|103u};
         const uint32_t low=ExpCe_LeagueCompetitionId(country,1u,1u);
         uint32_t div,k,q,season;

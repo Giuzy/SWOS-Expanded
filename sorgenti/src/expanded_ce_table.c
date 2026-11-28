@@ -45,6 +45,10 @@ static ExpCeDisciplineOf s_disc;
 static void *s_hook_user;
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user)
 {s_access=access;s_disc=discipline;s_hook_user=user;}
+static ExpCeAccessRank s_interim;
+void ExpCeTable_SetInterimHook(ExpCeAccessRank interim){s_interim=interim;}
+static ExpCeAccessRank s_fifa;
+void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa){s_fifa=fifa;}
 typedef struct TbCtx {
     const ExpandedUniversalRegistry *r;
     ExpandedEditionKey edition;
@@ -194,10 +198,31 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
             uint32_t k;
             for(k=0;k<n;++k)values[k]=0;
         }
-    } else if(tb==EXP_CE_TB_ACCESS_LIST) {
+    } else if(tb==EXP_CE_TB_MATCH_PENALTIES) {
+        /* v00.13.358: ranking shoot-outs won against the other level clubs */
+        uint32_t k,q,i2;
+        for(k=0;k<n;++k)values[k]=0;
+        for(i2=0;i2<c->r->fixture_count;++i2) {
+            const ExpandedUniversalFixture *f=&c->r->fixtures[i2];
+            const ExpandedFixtureLedgerEntry *l=&c->r->ledger.entries[i2];
+            int hi=-1,ai=-1;
+            if(!(l->score.flags&EXP_CE_SCORE_POSITION_PSO) || l->state!=EXP_FIXTURE_PLAYED ||
+               !ExpandedEditionKey_Equal(f->key.edition,c->edition) || f->key.stage!=c->stage)continue;
+            for(q=0;q<n;++q){
+                if(ExpandedClubKey_Equal(rows[from+q].club,f->home))hi=(int)q;
+                if(ExpandedClubKey_Equal(rows[from+q].club,f->away))ai=(int)q;}
+            if(hi<0 || ai<0 || l->score.penalties_home==l->score.penalties_away)continue;
+            ++values[l->score.penalties_home>l->score.penalties_away?hi:ai];
+        }
+    } else if(tb==EXP_CE_TB_OPP_POINTS || tb==EXP_CE_TB_OPP_GOAL_DIFF || tb==EXP_CE_TB_OPP_GOALS_FOR) {
         uint32_t k;
+        for(k=0;k<n;++k)values[k]=tb==EXP_CE_TB_OPP_POINTS?rows[from+k].opp_points:
+            tb==EXP_CE_TB_OPP_GOAL_DIFF?rows[from+k].opp_goal_diff:rows[from+k].opp_goals_for;
+    } else if(tb==EXP_CE_TB_ACCESS_LIST || tb==EXP_CE_TB_INTERIM_RANK || tb==EXP_CE_TB_FIFA_RANK) {
+        uint32_t k;
+        const ExpCeAccessRank fn=tb==EXP_CE_TB_ACCESS_LIST?s_access:tb==EXP_CE_TB_FIFA_RANK?s_fifa:s_interim;
         for(k=0;k<n;++k) {
-            const uint32_t a=s_access?s_access(s_hook_user,c->edition,rows[from+k].club):0u;
+            const uint32_t a=fn?fn(s_hook_user,c->edition,rows[from+k].club):0u;
             values[k]=a?-(int64_t)a:INT64_MIN/2;   /* rank 1 first; unknown last */
         }
     } else if(tb==EXP_CE_TB_NAME || tb==EXP_CE_TB_LOT) {
@@ -299,6 +324,19 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             if(k==n||rows[k].points<h->deductions[j].points)return 0;
             rows[k].points-=h->deductions[j].points;
         }
+    }
+    for(i=0;i<r->fixture_count;++i) {   /* v00.13.358 opponents' totals (complete stats) */
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        int hi,ai;
+        if(!fixture_in(&c,f) || r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)continue;
+        hi=row_find(rows,n,f->home);ai=row_find(rows,n,f->away);
+        if(hi<0 || ai<0)continue;
+        rows[hi].opp_points+=rows[ai].points;
+        rows[hi].opp_goal_diff+=(int64_t)rows[ai].goals_for-(int64_t)rows[ai].goals_against;
+        rows[hi].opp_goals_for+=rows[ai].goals_for;
+        rows[ai].opp_points+=rows[hi].points;
+        rows[ai].opp_goal_diff+=(int64_t)rows[hi].goals_for-(int64_t)rows[hi].goals_against;
+        rows[ai].opp_goals_for+=rows[hi].goals_for;
     }
     if(!rank_segment(&c,rows,0u,n,0u))return 0;
     for(i=0;i<n;++i)rows[i].rank=i+1u;

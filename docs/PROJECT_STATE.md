@@ -2885,3 +2885,18 @@ Campi generali CE: `interim` (tiers, cross, exclude_last_unequal; `ExpCe_Interim
 
 ### v00.13.355 — Nations League 2028/29+ (formato da dati)
 Nuovi campi CE: pairing gironi `BANDED_POTS` + `bands`, `round_template` (calendario fisso per slot), definizione `last_year`, sorgente `alt_competition`. NL 2028+ = definizione 13177090 (3×3 gironi da 6, modello 6 turni, QF interim 1-8, spareggi A/B 10-15 v 22-27 e B/C 28-33 v 40-45, 198 gare); regole OFFICIAL vs SWOS_PROVISIONAL marcate nel JSON. Scheda RG-CE-NATIONS-LEAGUE-2829.
+
+### v00.13.357 — UEFA EURO 2028 (CE)
+Nuove funzioni generali: snapshot classifica intermedia (UL04), sorgente INTERIM_RANK, pairing CONSTRAINED_POTS (expanded_ce_draw.c) con placeholder KO e modelli per dimensione girone, `allocation` (dirette/riservati/spareggi, fasi `variants`), politica fasce/posizioni fisse/date per partita, best_thirds + third_mapping, criterio INTERIM_RANK, selettore `rest`, 10 fasi. Definizione 13180930 da tools/fifa_ranking/build_euro_2028.py. Scheda RG-CE-EURO-2028 (limiti: sorteggio condizionale/supplementare non implementato).
+
+### v00.13.358 — EURO: sorteggio anticipato/supplementare, Art 20.02, comparatore UCL
+Nuovi elementi generali: gspec `early_draw` + `placeholder_pot` (stato `edraw_*`, UL05), criterio `MATCH_PENALTIES` con host `pso` (routine OG rigori), criteri `OPP_POINTS`/`OPP_GOAL_DIFF`/`OPP_GOALS_FOR`/`FIFA_RANK`, test `run_test_expanded_ce_euro.sh` (tre formule spareggi + supplementare). Scheda RG-CE-EURO-2028 v358.
+
+### v00.13.359 — disciplina giocatore per competizione (Art 64) e profili versionati
+Modulo expanded_ce_player_discipline (PD01 nel CAR), definizione `player_discipline`, bit di squalifica OG applicati solo per la gara della competizione e ripristinati, cartellini per giocatore da QUICK/50 Hz nel witness; `family`/`rules_source` per i profili regolamentari; fascia 4 EURO 2028 con qualificate definitive. Scheda RG-CE-PLAYER-DISCIPLINE.
+
+### v00.13.360 — EURO 2032+ (League 1/2), pulsante EURO, ciclo europeo di 11 edizioni
+Definizione 13181186 da `tools/fifa_ranking/build_euro_2032.py` (qualificazioni L1 3x12 / L2 3x6 nelle finestre FIFA dell'anno prima, ospitanti automatici, 20 qualificate + 16 agli spareggi in 4 percorsi, fase finale dal template 2028). Campi generali nuovi: draw `pot_max_per_group`, gspec `pot1_automatic`, allocation `automatic`/`direct_total`, definizione `start_year_offset`, finestra `play_in`, criteri cross OPP_*/FIFA_RANK, `viewer_region_slot` (pulsante regione in basso a sinistra, voce 87). Test ce_euro_cycle 2026-2040 con SAVE/CONTINUE. Scheda RG-CE-EURO-2032.
+
+### v00.13.360 (bis) — Mondiale 2026 storico e qualificazioni UEFA 2030+
+Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla data, pre-START già giocati senza FIFA), `ct_gate` (nessun incarico da CT prima della fine), selettore classifica `qualified`, fase `host_draw`; definizioni 13116930 (Mondiale 2026) e 13185026 (qualificazioni UEFA 2030+); fase finale 2030 non generata senza le altre confederazioni. Scheda RG-CE-WORLD-CUP.

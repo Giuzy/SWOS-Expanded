@@ -423,3 +423,9 @@ Campi generali CE: `interim` (tiers, cross, exclude_last_unequal; `ExpCe_Interim
 
 ### v00.13.355 — Nations League 2028/29+ (formato da dati)
 Nuovi campi CE: pairing gironi `BANDED_POTS` + `bands`, `round_template` (calendario fisso per slot), definizione `last_year`, sorgente `alt_competition`. NL 2028+ = definizione 13177090 (3×3 gironi da 6, modello 6 turni, QF interim 1-8, spareggi A/B 10-15 v 22-27 e B/C 28-33 v 40-45, 198 gare); regole OFFICIAL vs SWOS_PROVISIONAL marcate nel JSON. Scheda RG-CE-NATIONS-LEAGUE-2829.
+
+### v00.13.357 — UEFA EURO 2028 (CE)
+Nuove funzioni generali: snapshot classifica intermedia (UL04), sorgente INTERIM_RANK, pairing CONSTRAINED_POTS (expanded_ce_draw.c) con placeholder KO e modelli per dimensione girone, `allocation` (dirette/riservati/spareggi, fasi `variants`), politica fasce/posizioni fisse/date per partita, best_thirds + third_mapping, criterio INTERIM_RANK, selettore `rest`, 10 fasi. Definizione 13180930 da tools/fifa_ranking/build_euro_2028.py. Scheda RG-CE-EURO-2028 (limiti: sorteggio condizionale/supplementare non implementato).
+
+### v00.13.358 — EURO: sorteggio anticipato/supplementare, Art 20.02, comparatore UCL
+Nuovi elementi generali: gspec `early_draw` + `placeholder_pot` (stato `edraw_*`, UL05), criterio `MATCH_PENALTIES` con host `pso` (routine OG rigori), criteri `OPP_POINTS`/`OPP_GOAL_DIFF`/`OPP_GOALS_FOR`/`FIFA_RANK`, test `run_test_expanded_ce_euro.sh` (tre formule spareggi + supplementare). Scheda RG-CE-EURO-2028 v358.

@@ -122,7 +122,9 @@ static int cv_begin(const char *title)
 }
 static const char *cv_club(ExpandedClubKey k,char *b,size_t n)
 {
-    const TeamFileEx *t=ExpandedUniversalCatalog_Roster(k);
+    const TeamFileEx *t;
+    if(ExpCe_PlaceholderLabel(k,b,n))return b;   /* v00.13.357 e.g. "WINNER QF 2" */
+    t=ExpandedUniversalCatalog_Roster(k);
     if(t)snprintf(b,n,"%.17s",(const char *)t->team.teamName);
     else snprintf(b,n,"CLUB %u:%u",(unsigned)(k.stable_club>>16),
                   (unsigned)(k.stable_club&0xffffu));
@@ -483,7 +485,10 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
         const ExpCeEdition *arch[64];
         for(i=0u;i<ExpCe_EditionCount() && ny<64u;++i) {
             const ExpCeEdition *e=ExpCe_EditionAt(i);
-            if(e && e->def_id==d->id && e->state==EXP_CE_ED_ARCHIVED &&
+            const ExpCeDef *ed2=e?ExpCe_Definition(e->def_id):NULL;
+            const uint32_t fam=d->family?d->family:d->id;
+            if(e && ed2 && (ed2->id==d->id || (ed2->family?ed2->family:ed2->id)==fam) &&   /* v00.13.358 profiles */
+               e->state==EXP_CE_ED_ARCHIVED &&
                e->nfinal>=1u){arch[ny]=e;++ny;}
         }
         if(ny){
@@ -1042,7 +1047,7 @@ uint32_t ExpCeViewer_WorldButtons(uint8_t country,uint32_t *ids,
 }
 /* v00.13.355 the CE competition with a button in a region screen (80..85)
  * of the OG selector (EUROPE: UEFA Nations League); 0 = none. */
-uint32_t ExpCeViewer_RegionButton(uint8_t region,char *name,size_t n)
+uint32_t ExpCeViewer_RegionButton(uint8_t region,uint8_t slot,char *name,size_t n)
 {
     uint32_t i,best=0u,best_score=0u;
     const ExpCeDef *bd=NULL;
@@ -1052,7 +1057,8 @@ uint32_t ExpCeViewer_RegionButton(uint8_t region,char *name,size_t n)
     for(i=0u;i<ExpCe_DefinitionCount();++i) {
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
         uint32_t k,score=1u;
-        if(!d || d->viewer_region!=region || d->world!=(uint16_t)World_Current())continue;
+        if(!d || d->viewer_region!=region || d->viewer_region_slot!=slot ||
+           d->world!=(uint16_t)World_Current())continue;
         for(k=0u;k<ExpCe_EditionCount();++k) {
             const ExpCeEdition *e=ExpCe_EditionAt(k);
             uint32_t s2;

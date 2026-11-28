@@ -5031,6 +5031,276 @@
           "notRoundSolver": true,
           "noRuntime": true
         }
+      },
+      "block11HandoffCandidate": {
+        "status": "SWOS_CANDIDATE_REQUIRES_EXPLICIT_APPROVAL",
+        "asOf": "2026-11-28",
+        "sources": {
+          "uefa": "https://www.uefa.com/news-media/news/02a5-20aba2a6e7e9-38897428c81f-1000/",
+          "agenda": "https://www.uefa.com/news-media/news/02a9-218c995702ec-8f3e63bbb8dd-1000--uefa-executive-committee-agenda-for-thessaloniki-meeting/",
+          "fifa": "https://inside.fifa.com/tournament-organisation/world-cup-2030",
+          "secondaryAvailability": "https://www.wcmatchesandgoals.com/en/blog/how-to-qualify-for-the-2030-world-cup-format-slots-and-calendar.html"
+        },
+        "newEvidence": "FIFA FAQ illustrative centenary calendar; UEFA May concept and September transition agenda reconfirmed, no final 2030 qualifying split or detailed final draw rules found. Do not treat search failure as proof unpublished.",
+        "hosts": {
+          "main": [
+            "MAR",
+            "POR",
+            "ESP"
+          ],
+          "centenary": [
+            "URU",
+            "ARG",
+            "PAR"
+          ],
+          "automaticWithinConfederationQuota": true,
+          "decision": "2024-12-11",
+          "source": "https://inside.fifa.com/tournament-organisation/world-cup-2030"
+        },
+        "ordinaryProfile": {
+          "entrants": 54,
+          "league1": 36,
+          "league2": 18,
+          "matches": 162,
+          "league1Source": "UNL A/B after B/C movement",
+          "league2Source": "UNL C after B/C movement",
+          "abMovement": "next UNL only",
+          "bcMovement": "EQ and next UNL"
+        },
+        "proposal": {
+          "quota": "16 inclusive of ESP/POR if FIFA 2026 allocation retained; not certified 2030",
+          "direct": "top 3 nonhost in each L1 group plus best next nonhost (10)",
+          "playoff": "12 remaining L1 ordered by cross-group position and approved comparator; 4 L2 = best nonhost per group plus best next nonhost; four single-leg paths of four, P1-P4/P2-P3, seeded semi home and final host draw; L1 ordered by FIFA rank before PO draw in pots1–3, L2 pot4; 4 winners",
+          "comparator": "L1 candidate UCL2026/27 GD/GF/awayGF/W/awayW/opponent points/GD/GF then FIFA conduct and pre-draw national ranking; L2 candidate points/GD/GF/awayGF/W/awayW/conduct/access rank; avoid unequal H2H; exact source and tie policy require approval",
+          "odd": "See docs/CE_CALENDAR_GENERATOR.md focus3/4, 5-team RR+cycle returns; 7-team RR single, two-window candidate, require approval",
+          "draw": "reuse previous compatible national travel/winter/prohibited pairs with feasibility gate; L1 pot12 split two halves, L2 pot6; odd pot candidates focus3 not approved",
+          "futureUNL": "hosts remain in real EQ standings, skipped solely at slot assignment; exact EQ->UNL rank conversion unknown, proposed preserve existing UNL sporting movement and use EQ ranking for seeding within resulting leagues, requires approval",
+          "windows": "standard autumn 2029 4+2 and March 2030 PO, generated v354; dates not certified",
+          "tests": {
+            "abstractHostPairCases": 1431,
+            "scope": "Cardinality and uniqueness only, no comparator, draw solver, actual standings or dates tested"
+          }
+        },
+        "remaining": "Explicit approval for new rules and any necessary edge cases; no runtime, no certification of detailed 2030 rules."
+      },
+      "block12UserApprovedPreviousWorldCup": {
+        "status": "USER_APPROVED_2026_PRECEDENT_POLICY_NOT_OFFICIAL_2030",
+        "date": "2026-11-28",
+        "source": "user: usare quelli mondiale precedente (six selected missing parameters)",
+        "supersedes": "block11HandoffCandidate status for reuse policy only; exact new-format edge cases remain open",
+        "template": "GAME_TEMPLATE_2026",
+        "conditionalAllocation": {
+          "uefaSeats": 16,
+          "automaticHosts": 2,
+          "direct": 10,
+          "playoffEntrants": 16,
+          "league1Playoff": 12,
+          "league2Playoff": 4,
+          "playoffWinners": 4,
+          "condition": "assuming existing FIFA allocation retained; inferred adaptation, not official 2030"
+        },
+        "playoff": {
+          "paths": 4,
+          "semifinalsPerPath": 2,
+          "legs": 1,
+          "semifinalPairing": "pot1-pot4; pot2-pot3; seeded home",
+          "finalHome": "draw before semifinals",
+          "extraTimeAndPenalties": true
+        },
+        "tiebreak": "2026 FIFA preliminary rules where mathematically applicable; H2H among teams that never met or unequal opponents needs separate agreed comparator",
+        "draw": "2026 constraints where compatible with official 2030 tier/pot structure; no unsupported edge-case fallback",
+        "calendar": "2026 international window precedent; generate 2030 dates within actual applicable windows, no exact future dates asserted",
+        "pending": [
+          "cross-group berth ranking and nonhost selection mechanics",
+          "unequal H2H and strength-of-schedule comparator",
+          "53/55 entrants odd groups",
+          "EQ to UNL rank conversion",
+          "exact 2030 windows/official final allocation and regulations"
+        ],
+        "sources": [
+          "https://www.uefa.com/european-qualifiers/news/029f-1f3f7e79688e-94b56302816c-1000--world-cup-2026-european-play-off-draw/",
+          "https://www.uefa.com/european-qualifiers/news/0294-1c8f696e7f73-d6d9e51ea55e-1000--2026-world-cup-european-qualifiers-draw/"
+        ],
+        "tests": "existing cardinality ST only; no new solver/runtime/build"
+      },
+      "block13ApprovedAsymmetricComparator": {
+        "status": "USER_APPROVED_GAME_TEMPLATE_NOT_OFFICIAL_2030",
+        "date": "2026-11-28",
+        "source": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-18-Equality-of-points-league-phase-Online",
+        "criteria": [
+          "POINTS",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "WINS",
+          "AWAY_WINS",
+          "OPPONENT_POINTS_SUM",
+          "OPPONENT_GD_SUM",
+          "OPPONENT_GF_SUM",
+          "DISCIPLINARY_POINTS_ASC",
+          "FIFA_NATIONAL_RANK_ASC"
+        ],
+        "discipline": "UCL comparator 1/3/3; match suspension rules independent",
+        "limit": "ranking snapshot and repeated opponents/cross-group policy not yet specified; do not retrofit EURO2028 or official WC2026; no runtime"
+      },
+      "block14ImplementationHandoff": {
+        "status": "PARTIAL_OFFICIAL_DATA_PLUS_APPROVED_GAME_TEMPLATE_READY_FOR_SCOPED_IMPLEMENTATION",
+        "asOf": "2026-11-28",
+        "scope": "UEFA only, 2627, first post-2028 cycle; do not activate incomplete global final",
+        "official": {
+          "source": "https://www.uefa.com/uefanationsleague/news/02a5-20abaa999b8a-b0a852eae001-1000--new-concept-for-men-s-national-team-competitions-as-of-202/",
+          "conceptRef": "block9FormatConcept",
+          "standardEntrants": 54,
+          "league1": 36,
+          "league2": 18,
+          "standardGroupGames": 162,
+          "hostRef": "block8HostQualification"
+        },
+        "approvedGameTemplate": {
+          "allocationRef": "block12UserApprovedPreviousWorldCup",
+          "comparatorRef": "block13ApprovedAsymmetricComparator",
+          "direct": 10,
+          "automaticUEFAHosts": 2,
+          "playoffWinners": 4,
+          "playoffTeams": 16,
+          "playoffMatches": 12,
+          "condition": "16 UEFA berths unchanged; exact 2030 regulations override template",
+          "calendar": "use compatible previous edition windows and CE calendar solver; individual dates generated, not official",
+          "noFutureActualEntrants": true
+        },
+        "pending": [
+          {
+            "field": "qualification",
+            "detail": "cross-group selection/tie ordering and nonhost selection precise mechanism; do not declare candidate top3+best4th as separately approved"
+          },
+          {
+            "field": "regulation",
+            "detail": "ranking snapshot, repeated-opponent weighting and exact cross-group comparator application"
+          },
+          {
+            "field": "format",
+            "detail": "53/55 odd League2 groups; exception handling not approved"
+          },
+          {
+            "field": "evolution",
+            "detail": "EQ to subsequent UNL seeding conversion"
+          },
+          {
+            "field": "calendar",
+            "detail": "actual 2030 international windows and individual dates not certified"
+          },
+          {
+            "field": "qualification",
+            "detail": "non-UEFA qualifiers and actual global entrants outside this scope"
+          }
+        ],
+        "implementation": "reuse universal CE draw/fixture/standings/qualification/FR01/CAR; parameterize; implement standard cases supported by approved rules, gate unresolved cases with explicit diagnostics, no fabricated fallback; no standalone national simulator",
+        "evidence": "existing 1431 abstract host placements cardinality only; not solver/runtime/Windows/CAR certification",
+        "fieldPolicy": "retain official V/P/I/NA evidence fields; game template approval is orthogonal, not V for official future rules"
+      },
+      "block15FutureEditionPolicy": {
+        "status": "USER_APPROVED_FUTURE_EDITION_PRECEDENT_POLICY",
+        "date": "2026-11-28",
+        "scope": "future recurring national-team competitions in world 2627; preserve historical data and 9697",
+        "precedence": [
+          "official edition-specific rules and verified changes",
+          "latest compatible previous-edition rules for gaps",
+          "approved generic CE algorithms and calendar templates"
+        ],
+        "rules": "Generate subsequent editions continuously using current career teams, results, rankings and qualifications; reuse prior rules not participants/results. Mark each inherited field GAME_TEMPLATE with source edition; version rule profiles per edition; future database update applies to unstarted editions only, preserve active/saved fixtures and history unless a separately approved safe migration exists. Never revive discontinued tournaments, contradict official changes or invent results. If no compatible precedent or constraints are inconsistent, report precise problem; do not fabricate a sporting fallback.",
+        "qa": "validate cardinality, unique qualification, dates, lifecycle, save and anti-replay; no new runtime tests in research block"
+      },
+      "block16ConfederationEvidence": {
+        "asOf": "2026-11-28",
+        "sources": {
+          "uefa": "https://www.uefa.com/uefanationsleague/news/02a5-20abaa999b8a-b0a852eae001-1000--new-concept-for-men-s-national-team-competitions-as-of-202/",
+          "transition": "https://www.uefa.com/uefanationsleague/news/02a9-219880a004d4-2948b70a545e-1000--new-promotion-relegation-system-for-uefa-nations-league-2/",
+          "fifaCalendar": "https://inside.fifa.com/organisation/fifa-council/media-releases/fifa-council-approves-international-match-calendars",
+          "fifaHosts": "https://www.fifa.com/en/articles/world-cup-2030-hosts-qualified-bidding-spain-argentina-morocco-uruguay-portugal-paraguay"
+        },
+        "concacaf": {
+          "status": "OFFICIAL_ANNOUNCED_FORMAT_AND_WINDOWS_NOT_COMPLETE_REGULATIONS",
+          "date": "2026-02-06",
+          "source": "https://www.concacaf.com/news/concacaf-anuncia-calendario-de-competiciones-de-selecciones-nacionales-masculinas-del-2026-2030",
+          "entrants": 35,
+          "round1": {
+            "teams": 22,
+            "fifaRanks": [
+              14,
+              35
+            ],
+            "ties": 11,
+            "legs": 2,
+            "seed": "highest vs lowest",
+            "games": 22,
+            "window": "first half Sep-Oct 2027"
+          },
+          "round2": {
+            "teams": 24,
+            "entry": "11 winners + top13 FIFA ranked",
+            "groups": 6,
+            "size": 4,
+            "cycles": 2,
+            "games": 72,
+            "advance": "top2 each",
+            "windows": [
+              "second half Sep-Oct 2027",
+              "Nov 2027",
+              "Mar 2028"
+            ]
+          },
+          "round3": {
+            "teams": 12,
+            "groups": 3,
+            "size": 4,
+            "cycles": 2,
+            "games": 36,
+            "advance": "top2 each direct; best2 third to play-in",
+            "windows": [
+              "Jun 2028",
+              "Sep-Oct 2029"
+            ]
+          },
+          "playIn": {
+            "teams": 2,
+            "legs": 2,
+            "games": 2,
+            "window": "Nov 2029",
+            "winner": "FIFA intercontinental playoff"
+          },
+          "direct": 6,
+          "intercontinentalPlayoff": 1,
+          "announcedFinalSize": 48,
+          "totalGamesDerived": 132,
+          "pending": [
+            "exact draw/seeding snapshot, third-place comparator, individual dates, detailed regulations"
+          ],
+          "scope": "evidence for global qualifier expansion; not runtime integration"
+        },
+        "afc": {
+          "status": "PARTIAL_INDEXED_CALENDAR_ONLY",
+          "source": "https://www.the-afc.com/en/more/football_calendar.html",
+          "indexed": "25 Mar 2027 Round1 MD1 combined WC2030/Asian Cup2031; opened page stale/no matching line, date candidate not certified",
+          "precedent": "https://www.the-afc.com/en/more/afc_competitions/news/asia%E2%80%99s_pathway_to_the_fifa_world_cup_2026_and_afc_asian_cup%E2%84%A2_2027_confirmed.html"
+        },
+        "caf": {
+          "status": "2030_FORMAT_NOT_LOCATED",
+          "precedent": "https://www.cafonline.com/news/caf-reveals-new-format-for-2026-fifa-world-cup-qualifiers/"
+        },
+        "conmebol": {
+          "status": "2030_FORMAT_NOT_LOCATED; three automatic centenary hosts confirmed within allocation"
+        },
+        "ofc": {
+          "status": "2030_FORMAT_NOT_LOCATED"
+        },
+        "calendar": {
+          "march": 2,
+          "june": 2,
+          "sepOct": 4,
+          "nov": 2,
+          "scope": "FIFA windows 2025-2030 official; fixture days not official"
+        },
+        "limits": "UEFA circular58 indexed but direct link unavailable/stale; no detailed UEFA WC2030/EURO2032 regulation located. No official fields promoted except new scoped evidence; no runtime or build."
       }
     }
   },
@@ -10181,6 +10451,67 @@
         "status": "USER_APPROVED_PROVISIONAL_SUPPLEMENTARY_DRAW",
         "reference": "row529.roundTemplateAudit.block12SupplementaryDraw",
         "supersedes": "block11ApprovedPrecedents.hostPathLimit.noFallback only as regards approved supplementary draw; earlier evidence retained"
+      },
+      "block13ImplementationHandoff": {
+        "status": "EURO2028_OFFICIAL_PROFILE_WITH_APPROVED_TEMPLATE_EXTENSIONS",
+        "sources": [
+          "https://www.uefa.com/euro2028/news/0299-1dcf3fef69a9-41405d004b47-1000--qualification-system-for-uefa-euro-2028-approved/",
+          "https://www.uefa.com/euro2028/news/02ab-222391e639b1-eada623fd7a9-1000--uefa-euro-2028-qualifying-group-stage-draw-all-you-need-to/",
+          "https://documents.uefa.com/r/Regulations-of-the-UEFA-European-Football-Championship-2026-28/Article-24-Match-dates-and-fixtures-Online"
+        ],
+        "ordinary": {
+          "participants": 54,
+          "groupsOf4": 6,
+          "groupsOf5": 6,
+          "groupGames": 192,
+          "direct": 20,
+          "hostReserved": [
+            0,
+            1,
+            2
+          ],
+          "playoffMatchesByReserved": {
+            "0": 8,
+            "1": 9,
+            "2": 6
+          },
+          "finalEntrants": 24
+        },
+        "localReport": {
+          "version": "00.13.357",
+          "status": "USER_RELAYED_CLAUDE_REPORT_NOT_INDEPENDENTLY_VERIFIED",
+          "reportedTests": "192+9+51, 12 host scenarios allocation only, UNL unchanged",
+          "missing": [
+            "play full alternate playoff paths",
+            "discipline",
+            "CT/CAR",
+            "early final draw"
+          ]
+        },
+        "future2032": {
+          "status": "OFFICIAL_GENERAL_CONCEPT_ONLY_PLUS_UNAPPROVED_PROPOSAL",
+          "hosts": [
+            "ITA",
+            "TUR"
+          ],
+          "conceptRef": "row535.uefa2030Research.block9FormatConcept",
+          "proposedQuota": "2 host +18 direct+4 playoff winners; 12 L1+4 L2 playoff entrants",
+          "proposedFinal": "24 teams 51 matches",
+          "proposedComparatorRef": "row535.uefa2030Research.block13ApprovedAsymmetricComparator",
+          "requiresApproval": [
+            "EURO2032 host automatic-berth policy",
+            "quota split and final size",
+            "reuse WC2030 comparator in EURO2032",
+            "odd groups and EQ->UNL mapping"
+          ],
+          "noCopy2028HostReservePolicy": true
+        },
+        "fieldPolicy": "official evidence fields unchanged; no promotion from reported implementation"
+      },
+      "block14FutureEditionPolicy": {
+        "reference": "row535.uefa2030Research.block15FutureEditionPolicy",
+        "scope": "EURO2032+; 2028 rules only where compatible with known new tier system; use latest verified format when subsequent editions lack new regulations",
+        "remaining": "specific allocation, host eligibility, exact windows and 53/55 case need coherent parameterization; no explicit approval of arbitrary numerical rules"
       }
     }
   }

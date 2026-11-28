@@ -7212,6 +7212,947 @@
           }
         }
       }
+    },
+    "blockHistoricalException2026": {
+      "status": "RESEARCH_PREPARED_NOT_RUNTIME",
+      "scope": "Explicit user exception only WC2026; historical results reveal on civil venue-local date; CT appointment after final; no OG replay, no other tournament exception",
+      "source": {
+        "schedule": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+        "knockout": "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+        "note": "FIFA indexed text full KO segments; direct page open no lines; secondary Sporting News differs M74/M98/M100 and dates; prefer FIFA."
+      },
+      "participants": [
+        {
+          "code": "ALG",
+          "stableClub": 20737,
+          "ogTeamNumber": 20736,
+          "uuid": "79402dc5-a0c3-5057-8932-50467b044329"
+        },
+        {
+          "code": "ARG",
+          "stableClub": 20993,
+          "ogTeamNumber": 20992,
+          "uuid": "7c91a1af-f177-534b-bfbf-6a6c72abee8d"
+        },
+        {
+          "code": "AUS",
+          "stableClub": 21761,
+          "ogTeamNumber": 21760,
+          "uuid": "d9f05a33-2eb2-530b-bed7-e20c404e9cc1"
+        },
+        {
+          "code": "AUT",
+          "stableClub": 20483,
+          "ogTeamNumber": 20482,
+          "uuid": "32feffa9-c6c9-5a16-ac8e-2199172dfa8a"
+        },
+        {
+          "code": "BEL",
+          "stableClub": 20486,
+          "ogTeamNumber": 20485,
+          "uuid": "d0f7a81d-5cb7-52de-b4a5-b0014af2f225"
+        },
+        {
+          "code": "BIH",
+          "stableClub": 20531,
+          "ogTeamNumber": 20530,
+          "uuid": "9c25a2f3-0b60-5180-ae12-23ff1484a6c1"
+        },
+        {
+          "code": "BRA",
+          "stableClub": 20995,
+          "ogTeamNumber": 20994,
+          "uuid": "30e26617-4001-56c3-a068-8d88849c8398"
+        },
+        {
+          "code": "CAN",
+          "stableClub": 21250,
+          "ogTeamNumber": 21249,
+          "uuid": "43c35e09-d086-5f6c-a6a3-57ef41238fe3"
+        },
+        {
+          "code": "CIV",
+          "stableClub": 20750,
+          "ogTeamNumber": 20749,
+          "uuid": "4ef57642-16fc-5e70-bbf3-f77d7dcac7fe"
+        },
+        {
+          "code": "COD",
+          "stableClub": 20772,
+          "ogTeamNumber": 20771,
+          "uuid": "1e691a56-7c70-5145-95f5-b4f14a2172e2"
+        },
+        {
+          "code": "COL",
+          "stableClub": 20997,
+          "ogTeamNumber": 20996,
+          "uuid": "1bdc737f-0b1d-54bc-87d0-f46b4782e097"
+        },
+        {
+          "code": "CPV",
+          "stableClub": 20774,
+          "ogTeamNumber": 20773,
+          "uuid": "b97565e4-feca-5100-a298-0095c0b29089"
+        },
+        {
+          "code": "CRO",
+          "stableClub": 20488,
+          "ogTeamNumber": 20487,
+          "uuid": "7eece36b-9ebd-54ec-8d31-168fc113a555"
+        },
+        {
+          "code": "CUW",
+          "stableClub": 21271,
+          "ogTeamNumber": 21270,
+          "uuid": "0891e0a3-0d1e-5ee5-928c-618db4d7af15"
+        },
+        {
+          "code": "CZE",
+          "stableClub": 20490,
+          "ogTeamNumber": 20489,
+          "uuid": "25fd142c-d617-5148-90f9-2e5d09919a82"
+        },
+        {
+          "code": "ECU",
+          "stableClub": 20998,
+          "ogTeamNumber": 20997,
+          "uuid": "236c9c69-c7f7-5d8d-bb57-5825d0dc890a"
+        },
+        {
+          "code": "EGY",
+          "stableClub": 20745,
+          "ogTeamNumber": 20744,
+          "uuid": "cb0522ed-d58e-5c69-863a-cd7437d46b10"
+        },
+        {
+          "code": "ENG",
+          "stableClub": 20492,
+          "ogTeamNumber": 20491,
+          "uuid": "fad1a2cf-b275-5972-a3fa-35bda74afa6f"
+        },
+        {
+          "code": "ESP",
+          "stableClub": 20523,
+          "ogTeamNumber": 20522,
+          "uuid": "b52ac2ca-0a47-59c7-9c09-c2790be10bf8"
+        },
+        {
+          "code": "FRA",
+          "stableClub": 20496,
+          "ogTeamNumber": 20495,
+          "uuid": "203075df-1393-56ba-aa82-a6dc212e7219"
+        },
+        {
+          "code": "GER",
+          "stableClub": 20498,
+          "ogTeamNumber": 20497,
+          "uuid": "2bb28358-8981-5501-bee3-0916d4b736cc"
+        },
+        {
+          "code": "GHA",
+          "stableClub": 20748,
+          "ogTeamNumber": 20747,
+          "uuid": "cdefb5d2-d68e-50b4-bd0c-223d8bad4ee5"
+        },
+        {
+          "code": "HAI",
+          "stableClub": 21275,
+          "ogTeamNumber": 21274,
+          "uuid": "3d22ad6f-3c54-5592-845a-dd8ba0983d38"
+        },
+        {
+          "code": "IRN",
+          "stableClub": 21512,
+          "ogTeamNumber": 21511,
+          "uuid": "2900a72b-68ea-5c0c-960f-71544e17e40a"
+        },
+        {
+          "code": "IRQ",
+          "stableClub": 21513,
+          "ogTeamNumber": 21512,
+          "uuid": "a234f4dd-a04a-5661-883c-8e197f09c05a"
+        },
+        {
+          "code": "JOR",
+          "stableClub": 21515,
+          "ogTeamNumber": 21514,
+          "uuid": "ad17027a-bc52-5b59-9416-b226955e30d9"
+        },
+        {
+          "code": "JPN",
+          "stableClub": 21514,
+          "ogTeamNumber": 21513,
+          "uuid": "90354260-0987-5ed3-baff-2a731304b9e5"
+        },
+        {
+          "code": "KOR",
+          "stableClub": 21529,
+          "ogTeamNumber": 21528,
+          "uuid": "cc2f7e57-f8c7-53e5-abae-e0abd20761f2"
+        },
+        {
+          "code": "KSA",
+          "stableClub": 21527,
+          "ogTeamNumber": 21526,
+          "uuid": "e125c4ab-fe60-5fa2-889f-e86f37e180cd"
+        },
+        {
+          "code": "MAR",
+          "stableClub": 20756,
+          "ogTeamNumber": 20755,
+          "uuid": "b7b4a776-545d-5b0b-b06a-c148254e88bb"
+        },
+        {
+          "code": "MEX",
+          "stableClub": 21257,
+          "ogTeamNumber": 21256,
+          "uuid": "f5b5fba3-6d5b-593a-b557-942e299bb572"
+        },
+        {
+          "code": "NED",
+          "stableClub": 20500,
+          "ogTeamNumber": 20499,
+          "uuid": "1038aa79-ea25-56de-b729-559f21fbca47"
+        },
+        {
+          "code": "NOR",
+          "stableClub": 20513,
+          "ogTeamNumber": 20512,
+          "uuid": "620a07cb-0c2a-5f87-980a-1074cfc45786"
+        },
+        {
+          "code": "NZL",
+          "stableClub": 21763,
+          "ogTeamNumber": 21762,
+          "uuid": "d2b0ce09-90e8-58d3-b0e6-ca5050257e42"
+        },
+        {
+          "code": "PAN",
+          "stableClub": 21259,
+          "ogTeamNumber": 21258,
+          "uuid": "41691b6e-d4a1-5da6-8144-920da903fb42"
+        },
+        {
+          "code": "PAR",
+          "stableClub": 20999,
+          "ogTeamNumber": 20998,
+          "uuid": "6f3afb9b-93f0-5a0a-92fb-ee30aa2e8f82"
+        },
+        {
+          "code": "POR",
+          "stableClub": 20515,
+          "ogTeamNumber": 20514,
+          "uuid": "d64d78ab-e24c-547f-b952-a0e221d9b56a"
+        },
+        {
+          "code": "QAT",
+          "stableClub": 21526,
+          "ogTeamNumber": 21525,
+          "uuid": "894db4e3-198d-5084-bfb2-c0ad6f96eab3"
+        },
+        {
+          "code": "RSA",
+          "stableClub": 20762,
+          "ogTeamNumber": 20761,
+          "uuid": "9cebafd9-4435-5eb5-8de7-7d5603daa915"
+        },
+        {
+          "code": "SCO",
+          "stableClub": 20520,
+          "ogTeamNumber": 20519,
+          "uuid": "ffcdd024-64c5-5134-a1dc-57df93f0f419"
+        },
+        {
+          "code": "SEN",
+          "stableClub": 20760,
+          "ogTeamNumber": 20759,
+          "uuid": "83b11881-c315-535d-8aa9-c05b50612982"
+        },
+        {
+          "code": "SUI",
+          "stableClub": 20525,
+          "ogTeamNumber": 20524,
+          "uuid": "0bf7563a-fa56-5ffa-a685-906ab5cacff3"
+        },
+        {
+          "code": "SWE",
+          "stableClub": 20524,
+          "ogTeamNumber": 20523,
+          "uuid": "0e061d0f-f6a1-5da4-b64b-e2ae4cb2f373"
+        },
+        {
+          "code": "TUN",
+          "stableClub": 20767,
+          "ogTeamNumber": 20766,
+          "uuid": "9598d1fd-b895-5f89-9d02-fd19b6ec97bf"
+        },
+        {
+          "code": "TUR",
+          "stableClub": 20526,
+          "ogTeamNumber": 20525,
+          "uuid": "5f210819-63a9-5dd5-ab19-ab32e383533c"
+        },
+        {
+          "code": "URU",
+          "stableClub": 21001,
+          "ogTeamNumber": 21000,
+          "uuid": "75593d4b-1978-5c8a-b690-87a6fe2e70f0"
+        },
+        {
+          "code": "USA",
+          "stableClub": 21262,
+          "ogTeamNumber": 21261,
+          "uuid": "ff09d11e-769a-57db-bc65-6d1eb1a9cc11"
+        },
+        {
+          "code": "UZB",
+          "stableClub": 21551,
+          "ogTeamNumber": 21550,
+          "uuid": "d7a66042-1247-5151-b5c7-07805e30a9f1"
+        }
+      ],
+      "groupSource": "block64Research.matches plus independentCrosscheck; exact score/date comparison 72/72, orientation display differences 3; conflict list retained",
+      "knockoutMatches": [
+        {
+          "match": 73,
+          "date": "2026-06-28",
+          "phase": "R32",
+          "home": "RSA",
+          "away": "CAN",
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "CAN",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 74,
+          "date": "2026-06-29",
+          "phase": "R32",
+          "home": "GER",
+          "away": "PAR",
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "extraTime": true,
+          "penalties": [
+            3,
+            4
+          ],
+          "winner": "PAR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 75,
+          "date": "2026-06-29",
+          "phase": "R32",
+          "home": "NED",
+          "away": "MAR",
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "extraTime": true,
+          "penalties": [
+            2,
+            3
+          ],
+          "winner": "MAR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 76,
+          "date": "2026-06-29",
+          "phase": "R32",
+          "home": "BRA",
+          "away": "JPN",
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "BRA",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 77,
+          "date": "2026-06-30",
+          "phase": "R32",
+          "home": "FRA",
+          "away": "SWE",
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "FRA",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 78,
+          "date": "2026-06-30",
+          "phase": "R32",
+          "home": "CIV",
+          "away": "NOR",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "extraTime": false,
+          "winner": "NOR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 79,
+          "date": "2026-06-30",
+          "phase": "R32",
+          "home": "MEX",
+          "away": "ECU",
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "MEX",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": true
+        },
+        {
+          "match": 80,
+          "date": "2026-07-01",
+          "phase": "R32",
+          "home": "ENG",
+          "away": "COD",
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "ENG",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 81,
+          "date": "2026-07-01",
+          "phase": "R32",
+          "home": "USA",
+          "away": "BIH",
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "USA",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 82,
+          "date": "2026-07-01",
+          "phase": "R32",
+          "home": "BEL",
+          "away": "SEN",
+          "homeGoals": 3,
+          "awayGoals": 2,
+          "extraTime": true,
+          "winner": "BEL",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 83,
+          "date": "2026-07-02",
+          "phase": "R32",
+          "home": "POR",
+          "away": "CRO",
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "POR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 84,
+          "date": "2026-07-02",
+          "phase": "R32",
+          "home": "ESP",
+          "away": "AUT",
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "ESP",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 85,
+          "date": "2026-07-02",
+          "phase": "R32",
+          "home": "SUI",
+          "away": "ALG",
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "SUI",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 86,
+          "date": "2026-07-03",
+          "phase": "R32",
+          "home": "ARG",
+          "away": "CPV",
+          "homeGoals": 3,
+          "awayGoals": 2,
+          "extraTime": true,
+          "winner": "ARG",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 87,
+          "date": "2026-07-03",
+          "phase": "R32",
+          "home": "COL",
+          "away": "GHA",
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "COL",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 88,
+          "date": "2026-07-03",
+          "phase": "R32",
+          "home": "AUS",
+          "away": "EGY",
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "extraTime": true,
+          "penalties": [
+            2,
+            4
+          ],
+          "winner": "EGY",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 89,
+          "date": "2026-07-04",
+          "phase": "R16",
+          "home": "PAR",
+          "away": "FRA",
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "FRA",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 90,
+          "date": "2026-07-04",
+          "phase": "R16",
+          "home": "CAN",
+          "away": "MAR",
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "extraTime": false,
+          "winner": "MAR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 91,
+          "date": "2026-07-05",
+          "phase": "R16",
+          "home": "BRA",
+          "away": "NOR",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "extraTime": false,
+          "winner": "NOR",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 92,
+          "date": "2026-07-05",
+          "phase": "R16",
+          "home": "MEX",
+          "away": "ENG",
+          "homeGoals": 2,
+          "awayGoals": 3,
+          "extraTime": false,
+          "winner": "ENG",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 93,
+          "date": "2026-07-06",
+          "phase": "R16",
+          "home": "POR",
+          "away": "ESP",
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "ESP",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 94,
+          "date": "2026-07-06",
+          "phase": "R16",
+          "home": "USA",
+          "away": "BEL",
+          "homeGoals": 1,
+          "awayGoals": 4,
+          "extraTime": false,
+          "winner": "BEL",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 95,
+          "date": "2026-07-07",
+          "phase": "R16",
+          "home": "ARG",
+          "away": "EGY",
+          "homeGoals": 3,
+          "awayGoals": 2,
+          "extraTime": false,
+          "winner": "ARG",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 96,
+          "date": "2026-07-07",
+          "phase": "R16",
+          "home": "SUI",
+          "away": "COL",
+          "homeGoals": 0,
+          "awayGoals": 0,
+          "extraTime": true,
+          "penalties": [
+            4,
+            3
+          ],
+          "winner": "SUI",
+          "fifaI": 50,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 97,
+          "date": "2026-07-09",
+          "phase": "QF",
+          "home": "FRA",
+          "away": "MAR",
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "extraTime": false,
+          "winner": "FRA",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 98,
+          "date": "2026-07-10",
+          "phase": "QF",
+          "home": "ESP",
+          "away": "BEL",
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "extraTime": false,
+          "winner": "ESP",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 99,
+          "date": "2026-07-11",
+          "phase": "QF",
+          "home": "NOR",
+          "away": "ENG",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "extraTime": true,
+          "winner": "ENG",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 100,
+          "date": "2026-07-11",
+          "phase": "QF",
+          "home": "ARG",
+          "away": "SUI",
+          "homeGoals": 3,
+          "awayGoals": 1,
+          "extraTime": true,
+          "winner": "ARG",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 101,
+          "date": "2026-07-14",
+          "phase": "SF",
+          "home": "FRA",
+          "away": "ESP",
+          "homeGoals": 0,
+          "awayGoals": 2,
+          "extraTime": false,
+          "winner": "ESP",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 102,
+          "date": "2026-07-15",
+          "phase": "SF",
+          "home": "ENG",
+          "away": "ARG",
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "extraTime": false,
+          "winner": "ARG",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 103,
+          "date": "2026-07-18",
+          "phase": "THIRD",
+          "home": "FRA",
+          "away": "ENG",
+          "homeGoals": 4,
+          "awayGoals": 6,
+          "extraTime": false,
+          "winner": "ENG",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        },
+        {
+          "match": 104,
+          "date": "2026-07-19",
+          "phase": "FINAL",
+          "home": "ESP",
+          "away": "ARG",
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "extraTime": true,
+          "winner": "ESP",
+          "fifaI": 60,
+          "alreadyInApprovedSeed": false
+        }
+      ],
+      "bracketSources": {
+        "89": [
+          74,
+          77
+        ],
+        "90": [
+          73,
+          75
+        ],
+        "91": [
+          76,
+          78
+        ],
+        "92": [
+          79,
+          80
+        ],
+        "93": [
+          83,
+          84
+        ],
+        "94": [
+          81,
+          82
+        ],
+        "95": [
+          86,
+          88
+        ],
+        "96": [
+          85,
+          87
+        ],
+        "97": [
+          89,
+          90
+        ],
+        "98": [
+          93,
+          94
+        ],
+        "99": [
+          91,
+          92
+        ],
+        "100": [
+          95,
+          96
+        ],
+        "101": [
+          97,
+          98
+        ],
+        "102": [
+          99,
+          100
+        ],
+        "103": [
+          101,
+          102
+        ],
+        "104": [
+          101,
+          102
+        ]
+      },
+      "placements": {
+        "champion": "ESP",
+        "runnerUp": "ARG",
+        "third": "ENG",
+        "fourth": "FRA"
+      },
+      "counts": {
+        "total": 104,
+        "preCutoff": 79,
+        "afterCutoff": 25
+      },
+      "fifaSeed": "79 already included in approved approximate seed; only 25 dated historical updates with FR01 idempotency; PSO and KO negative-point floor as existing rules",
+      "validation": {
+        "sourceIdentity48": true,
+        "groupPairs72": true,
+        "groupArithmetic48": true,
+        "knockout32": true,
+        "cutoffKO7": true,
+        "uniqueR32Entrants32": true,
+        "bracketDependencies16": true,
+        "collisionFree104": true
+      },
+      "remaining": "Discipline/official group match numbers where necessary, runtime fixture binding and FR01/CAR. No score/date mismatch remains in independent comparison.",
+      "independentCrosscheck": {
+        "source": "https://www.11v11.com/competitions/fifa-world-cup/2026/finals/",
+        "scope": "Full group and KO scores, venue-local date; table 11v11 uses different H/A display in some group matches; official FIFA orientation takes precedence; group comparison by unordered pair with oriented score conversion.",
+        "groupMatches": 72,
+        "reversedOrientation": 3,
+        "conflicts": [],
+        "knockoutMatches": 32,
+        "knockoutConflictCount": 0,
+        "notes": "All knockout dates, teams, scores and penalties in 11v11 match FIFA; AET flags from FIFA. Group standings numeric/rank order cross-check from tables. No individual discipline card records or official match numbers for group extracted."
+      }
+    },
+    "worldCup2030Reference": {
+      "status": "FIFA_BASELINE_REFERENCE_NOT_FINAL_REGULATION",
+      "hosts": {
+        "main": [
+          "MAR",
+          "POR",
+          "ESP"
+        ],
+        "centenary": [
+          "URU",
+          "ARG",
+          "PAR"
+        ],
+        "automaticWithinConfederationQuota": true,
+        "decision": "2024-12-11",
+        "source": "https://inside.fifa.com/tournament-organisation/world-cup-2030"
+      },
+      "schedule": {
+        "status": "FIFA_ILLUSTRATIVE_REFERENCE_NOT_FINAL_FIXTURES",
+        "source": "https://inside.fifa.com/tournament-organisation/world-cup-2030",
+        "centenary": "2030-06-08..09",
+        "mainOpening": "2030-06-13..14",
+        "otherFirstMatchesCentenaryGroups": "2030-06-15..16",
+        "secondMatchesCentenaryGroups": "2030-06-21..22",
+        "final": "2030-07-21",
+        "travelRestCentenaryParticipantsDays": [
+          11,
+          12
+        ],
+        "otherParticipantsDays": [
+          5,
+          6
+        ],
+        "gamesMainHosts": 101,
+        "gamesCentenary": 3,
+        "scope": "Existing 48-team/104-game baseline; 64 teams discussed July 18 2026, not adopted by evidence retrieved.",
+        "expansionDiscussion": "https://inside.fifa.com/organisation/president/news/gianni-infantino-world-cup-usd-15-billion-revenue-members"
+      },
+      "finalFormat": "Retain applicable 2026 48/12x4/104 rules as candidate pending validation of compatibility under approved lifecycle policy; no imported future entrants, no 64-team invention; global entry unresolved until all confederation qualifying outputs exist.",
+      "qualificationScope": "UEFA only initially; other five confederations not implemented by this handoff"
+    },
+    "implementationHandoff20261128": {
+      "status": "WC2026_HISTORICAL_PROFILE_READY_FOR_INTEGRATION_NOT_RUNTIME_VERIFIED",
+      "world": "2627",
+      "editions": {
+        "2026": {
+          "policy": "USER_APPROVED_HISTORICAL_EXCEPTION_ONLY",
+          "counts": {
+            "total": 104,
+            "group": 72,
+            "knockout": 32,
+            "preStart": 79,
+            "postStart": 25
+          },
+          "resultDateCrosscheck": "104/104 independent archive; 0 conflicts",
+          "seed": "211 approximate FIFA points already include 79 results; apply FR01 only to 25 future-dated historical results exactly once",
+          "start": "2026-07-01",
+          "end": "2026-07-19",
+          "ctGate": "no CT appointment until end",
+          "execution": "historical results published by CE at actual venue-local date, no OG for this edition only",
+          "pending": [
+            "official group match-number mapping where needed",
+            "individual discipline ledger where needed",
+            "identity binding and persisted historical event/FR01 anti-replay",
+            "runtime and CAR QA"
+          ]
+        },
+        "2030": {
+          "status": "PARTIAL_GLOBAL_NOT_ACTIVATABLE",
+          "hosts": {
+            "main": [
+              "MAR",
+              "POR",
+              "ESP"
+            ],
+            "centenary": [
+              "URU",
+              "ARG",
+              "PAR"
+            ],
+            "automaticWithinConfederationQuota": true,
+            "decision": "2024-12-11",
+            "source": "https://inside.fifa.com/tournament-organisation/world-cup-2030"
+          },
+          "calendarRef": "worldCup2030Reference.schedule",
+          "format": "48/104 2026 baseline candidate; 64 not adopted in located evidence",
+          "qualificationRef": "row535.uefa2030Research.block12UserApprovedPreviousWorldCup and block13ApprovedAsymmetricComparator",
+          "pending": [
+            "AFC CAF CONCACAF CONMEBOL OFC qualifying outputs and any intercontinental playoff",
+            "final quota/format regulations",
+            "full draw/slot/venue and date policy"
+          ],
+          "activation": "no invented entrants, no replay or real future results; actual qualifying outputs required"
+        }
+      },
+      "sources": [
+        "https://inside.fifa.com/tournament-organisation/world-cup-2030",
+        "https://www.11v11.com/competitions/fifa-world-cup/2026/finals/"
+      ],
+      "tests": "existing data structural/crosscheck only; no new runtime or build"
+    },
+    "futureEditionPolicy": {
+      "status": "USER_APPROVED",
+      "ref": "row535.uefa2030Research.block15FutureEditionPolicy",
+      "baseline": "48/104 latest compatible final format pending official changes; preserve six announced 2030 hosts and centenary calendar reference; all qualifying outputs required; no static entrants or future results",
+      "updates": "unstarted editions only; keep active CAR edition rule version",
+      "limits": "remaining confederation profiles require data/compatible template and validation before global activation; no invented hosts or qualification"
     }
   },
   {
@@ -8485,6 +9426,48 @@
         ],
         "limits": "supplementary draw is not a mathematical guarantee of feasibility if actual constraints contradict each other; no arbitrary relaxation of mandatory rules, no claim of production solver PASS. NI separation if possible remains soft only where explicitly prescribed. No change to UI/OG/runtime approved here.",
         "scope": "EURO2028 and compatible early-draw competitions, CE general mechanism; future official rules supersede"
+      },
+      "block13ImplementationHandoff": {
+        "status": "EURO2028_DATA_HANDOFF_NOT_RUNTIME_CERTIFICATION",
+        "draw": {
+          "expectedMonth": "2027-12",
+          "source": "https://www.uefa.com/euro2028/news/02a0-1f55506ebc73-bd595aa88468-1000--uefa-euro-2028-puts-fans-first-with-fair-and-transparent-/",
+          "sourceWording": "expected to take place in December 2027",
+          "exactDate": null,
+          "proposedTemplate": "2027-12-04",
+          "templateStatus": "PROPOSED_NOT_OFFICIAL_OR_EXPLICITLY_APPROVED",
+          "conditionalDrawRef": "block11ApprovedPrecedents.policy.placeholderPolicy",
+          "supplementaryDrawRef": "block12SupplementaryDraw"
+        },
+        "reportedLocal": {
+          "version": "00.13.357",
+          "status": "CLAUDE_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+          "finalGames": 51,
+          "missing": [
+            "early draw and supplementary resolution",
+            "group end PSO",
+            "discipline",
+            "CT flow",
+            "CAR integration tests"
+          ]
+        },
+        "future2032": {
+          "hosts": [
+            "ITA",
+            "TUR"
+          ],
+          "format": "24/51 previous-edition candidate",
+          "quotaProposal": "2 hosts +18 direct +4 playoff winners",
+          "status": "PROPOSED_NOT_APPROVED; specific 2032 final and qualifying rules not certified",
+          "noAutomatic2028HostRule": true
+        },
+        "scope": "no change to 9697 or runtime"
+      },
+      "block14FutureEditionPolicy": {
+        "status": "USER_APPROVED",
+        "ref": "row535.uefa2030Research.block15FutureEditionPolicy",
+        "baseline": "EURO2032 and successors use latest compatible previous finals format (24/51) absent verified changes, and official new tiered qualifiers; exact incompatible allocation adjustments require explicit documentation",
+        "updates": "unstarted editions only, active CAR stable"
       }
     }
   },

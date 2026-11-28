@@ -23,8 +23,10 @@
 #include "expanded_ce_table.h"
 #include "expanded_universal_fixture_registry.h"
 
-#define EXP_CE_MAX_PHASES 8u
+#define EXP_CE_MAX_PHASES 10u   /* v00.13.357: 10 (EURO qualifying..final) */
 #define EXP_CE_MAX_GROUPS 16u
+#define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
+#define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 128u
 #define EXP_CE_MAX_SOURCES 16u
 #define EXP_CE_MAX_POOL 40u
@@ -77,6 +79,17 @@ typedef enum ExpCePairing {
     EXP_CE_PAIR_POT_PAIRS = 11,   /* v00.13.355: entrants = pot HI then pot LO (equal size);
                                      LO drawn first into slots 1..n, HI drawn second;
                                      hi = HI pot (e.g. Nations League play-offs) */
+    EXP_CE_PAIR_CONSTRAINED_POTS = 13, /* v00.13.357 groups: constrained pot draw
+                                     (expanded_ce_draw.c), placeholders of
+                                     another competition's KO ties, group
+                                     sizes and per-size round templates */
+    EXP_CE_PAIR_HISTORICAL = 15,  /* v00.13.360 fixtures AND results from verified
+                                     historical data of one edition (approved
+                                     exception, e.g. World Cup 2026): no draw,
+                                     no OG match, result revealed on its date */
+    EXP_CE_PAIR_ALLOCATION = 14,  /* v00.13.357 KO: entrants and ties from the
+                                     edition allocation (direct, reserved,
+                                     play-off pool, two-leg ties or paths) */
     EXP_CE_PAIR_BANDED_POTS = 12, /* v00.13.355 groups: entrants by seed in bands
                                      (leagues), each band split into pots of
                                      band_groups x per_group, drawn per_group
@@ -101,6 +114,8 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_BYE = 11,
     EXP_CE_SRC_REALLOCATED = 12,  /* next rank after a duplicate */
     EXP_CE_SRC_JOIN = 13,         /* enters directly at a later phase */
+    EXP_CE_SRC_INTERIM_RANK = 15, /* v00.13.357 rank in another competition's
+                                     interim snapshot (e.g. UNL interim -> EURO) */
     EXP_CE_SRC_KEPT_NO_MOVEMENT = 14 /* previous edition was partial (began
                                         before START): same clubs, no
                                         promotion/relegation applied */
@@ -123,6 +138,7 @@ typedef struct ExpCeWindow {
     uint8_t breaks[EXP_CE_MAX_BREAKS][4]; /* from_m, from_d, to_m, to_d */
     uint8_t intl;                 /* v00.13.354 international window types paused for (last: positional initialisers) */
     uint16_t break_season[EXP_CE_MAX_BREAKS]; /* v00.13.354 break edition year, 0 = every season */
+    uint8_t play_in;              /* v00.13.360 national rounds INSIDE these window types (e.g. FIFA) */
 } ExpCeWindow;
 
 #include "expanded_universal_pairings.h"
@@ -139,6 +155,7 @@ typedef struct ExpCePhaseDef {
                                      Serie B play-off: ranks 3..8 */
     uint8_t pairing;              /* ExpCePairing (KO or group formation) */
     uint8_t byes;                 /* KO: best seeds skip this phase */
+    uint8_t host_draw;            /* v00.13.360 KO single match: the host is drawn (CE deterministic) */
     uint8_t higher_home;          /* KO: 1 higher seed hosts leg 1 (or the
                                      single match), 2 higher seed hosts the
                                      deciding leg / lower hosts a single one */
@@ -196,6 +213,23 @@ typedef struct ExpCePhaseDef {
     uint8_t band_size, band_groups, band_per_group;
     uint8_t ntpl_rounds, ntpl_matches;
     uint8_t tpl[16][8][2];
+    /* v00.13.357 CONSTRAINED_POTS data (pool entry, 1-based, 0 none);
+     * draw_day: the first edition's draw is not made before this day */
+    uint8_t gspec;
+    int32_t draw_day;
+    /* v00.13.357 phase active only for these allocation variants (bit =
+     * number of reserved places used), 0 = always; entrants_qualified:
+     * entrants = the allocation's qualified teams (direct+reserved+play-off) */
+    uint8_t variant_mask, entrants_qualified;
+    /* v00.13.357 SOURCES from a group phase: tie side {"group":[g,r]} (kind 4)
+     * or {"third":k} (kind 5: column k of the best-thirds mapping row) */
+    uint8_t src_tphase;                /* source TABLE phase, 1-based */
+    uint8_t thirds_count, nthirds_cross, thirds_cross[12];
+    uint8_t nthird_rows;
+    uint16_t third_key[15];            /* qualifying third groups (bit mask) */
+    uint8_t third_val[15][4];          /* group (0-based) per column */
+    uint8_t ntie_days;                 /* first edition: one day per tie */
+    int32_t tie_days[16];
     char missing[80];             /* non-empty: data missing for this phase */
 } ExpCePhaseDef;
 
@@ -274,6 +308,8 @@ typedef struct ExpCeDef {
     uint8_t viewer_button;        /* CE button in WORLD/VIEW COMPETITIONS */
     uint8_t viewer_region;        /* v00.13.355 80..85: button in that region
                                      screen of the OG selector, 0 = none */
+    uint8_t viewer_region_slot;   /* v00.13.360 0 bottom-right (entry 89), 1 bottom-left (entry 87) */
+    uint8_t ct_gate;              /* v00.13.360 no national-team coach appointment while an edition is live */
     uint16_t viewer_native_id_plus_one; /* optional original menu alias, not a sporting ID */
     char name[40];
     /* league family link (origin LEAGUE) */
@@ -293,11 +329,13 @@ typedef struct ExpCeDef {
     uint8_t interim_tiers[8], interim_cross[12];
     /* v00.13.355 final ranking by buckets (in order); each bucket = up to 4
      * selectors, ordered FIXED (selector order) or by interim rank. */
+    uint8_t alloc;                /* v00.13.357 allocation spec (pool, 1-based) */
     uint8_t nbuckets;
     struct { uint8_t nsel, by_interim; struct { uint8_t kind, a, b; } sel[4]; } buckets[16];
     char next_missing[96];        /* v00.13.355 non-empty: editions after the first
                                      need data not defined yet (e.g. new format);
                                      their entrants are resolved, phase 0 blocks */
+    uint8_t start_year_offset;    /* v00.13.360 first phase starts this many years before the edition year */
     uint8_t cycle_years;          /* v00.13.355 years between editions (0/1 annual,
                                      2 biennial e.g. UEFA Nations League) */
     /* first edition (JSON) */
@@ -310,6 +348,18 @@ typedef struct ExpCeDef {
     uint64_t rules_hash;
     char missing[96];             /* non-empty: definition cannot run */
     char source_file[48];
+    /* v00.13.358 versioned rule profiles: a competition whose format changes
+     * continues as a new definition (first_year..last_year each); `family` =
+     * id of the first profile (0 = itself), `rules_source` e.g. "OFFICIAL",
+     * "GAME_TEMPLATE_2028" (edition the inherited rules come from). A started
+     * edition keeps its profile; new data apply to editions not started. */
+    uint32_t family;
+    char rules_source[32];
+    /* v00.13.359 player discipline (Art 64 type): rules per phase range and
+     * resets when entering a phase (0-based); npd_rules 0 = not managed */
+    uint8_t npd_rules, npd_bounds, pd_red_matches;
+    uint8_t pd_from[4], pd_to[4], pd_nthr[4], pd_thr[4][6], pd_each_after[4];
+    uint8_t pdb_phase[6], pdb_clear_y[6], pdb_clear_sy[6];
 } ExpCeDef;
 
 typedef struct ExpCeEdition {
@@ -331,6 +381,19 @@ typedef struct ExpCeEdition {
     uint32_t final_order[EXP_CE_MAX_ENTRANTS]; /* championship order */
     uint32_t nregular; /* opening single table of a league with finals */
     uint32_t regular_order[EXP_CE_MAX_ENTRANTS];
+    /* v00.13.357 immutable snapshot of the interim ranking across groups
+     * (ExpCeDef.interim), taken once when its phase completes; readers
+     * (later phases, other competitions' draws/sources) use it, so it
+     * survives the archive and the pruning of the fixtures (UL04) */
+    uint32_t ninterim;
+    uint32_t interim_order[EXP_CE_MAX_ENTRANTS];
+    /* v00.13.358 early group draw (before the qualifiers of the last slots are
+     * known): edraw_mode 0 none, 1 complete, 2 conditional (placeholder slots
+     * reserved, designated winners to their group), 3 deferred (supplementary
+     * draw of those slots after the qualifiers are known). Slots: club id,
+     * EXP_CE_EDRAW_RESERVED or EXP_CE_EDRAW_DEFERRED (UL05). */
+    uint8_t edraw_mode, edraw_phase, edraw_groups, edraw_slots;
+    uint32_t edraw_slot[EXP_CE_MAX_GROUPS][6];
     char why[96];                 /* block reason (diagnostic) */
 } ExpCeEdition;
 
@@ -360,6 +423,9 @@ typedef struct ExpCeHost {
      * Optional (NULL = such leagues stay blocked). */
     uint32_t (*division_clubs)(void *user,uint8_t country,uint8_t division,
                                ExpandedClubKey *out,uint32_t cap);
+    /* v00.13.358 ranking shoot-out of a played (drawn) group match, by the
+     * ORIGINAL OG penalty routine (Art 20.02). 1 ok (ph != pa). Optional. */
+    int (*pso)(void *user,const ExpandedUniversalFixture *f,uint16_t *ph,uint16_t *pa);
 } ExpCeHost;
 
 /* ---- engine state (one per process; world-tagged) ---- */
@@ -446,6 +512,29 @@ int ExpCe_FixtureFifa(const ExpandedUniversalFixture *f,int *importance,
 int ExpCe_InterimRanking(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
                          ExpandedEditionKey edition,
                          ExpandedClubKey *out,uint32_t cap,uint32_t *n);
+/* v00.13.359 player discipline rules of a competition phase (0-based); 1 = managed */
+struct ExpPdRules;
+/* v00.13.360 historical results (EXP_CE_PAIR_HISTORICAL phases): the verified
+ * score of a fixture of such a phase, revealed only when the fixture is
+ * played (no OG). Flags: extra time / penalties as played, plus
+ * EXP_CE_SCORE_HISTORICAL, plus EXP_CE_SCORE_HISTORICAL_PRE for a game before
+ * the career START (already in the FIFA seed; not the league START_HISTORY
+ * rule, which carries deductions). 1 = historical. */
+#define EXP_CE_SCORE_HISTORICAL 0x10u
+#define EXP_CE_SCORE_HISTORICAL_PRE 0x20u
+int ExpCe_HistoricalResult(const ExpandedUniversalFixture *f,ExpandedFixtureScore *score);
+/* v00.13.360 1 while an edition of a competition with "ct_gate" is not completed
+ * (World Cup 2026: no national-team coach appointment before its final) */
+int ExpCe_NationalCoachGate(void);
+int ExpCe_PlayerDisciplineRules(uint32_t competition,uint32_t phase,struct ExpPdRules *out);
+/* v00.13.358 isolated tests only: hook called when an interim snapshot is taken */
+void ExpCe_TestSetInterimHook(void (*fn)(uint32_t def_id,uint32_t *order,uint32_t n));
+/* v00.13.357 label of an unresolved draw placeholder ("WINNER QF 2"); 0 = not one */
+int ExpCe_PlaceholderLabel(ExpandedClubKey k,char *out,size_t n);
+/* v00.13.357 allocation (direct / reserved / play-off pool) of a hypothetical
+ * interim order for the latest edition of def_id; 1 = complete pool */
+int ExpCe_AllocationPreview(uint32_t def_id,const uint32_t *order,uint32_t n,
+                            uint32_t *ndirect,uint32_t *nres,uint32_t *npool,uint32_t *pool);
 /* Competition name (from the CE definition) of a fixture, for readers. */
 int ExpCe_FixtureCompetitionName(const ExpandedUniversalFixture *f,
                                  char *out,size_t n);

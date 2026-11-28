@@ -527,9 +527,10 @@ int ExpandedUniversal_OGCupBoardPresent(void)
     s_ceCupBoard.cur=f->event_id;
     ce_cup_board_names(f->event_id);
     phase=EXP_CE_STAGE_PHASE(f->key.stage);
-    legs=phase==EXP_CE_PLAYOUT_PHASE?d->playout.match.legs:
+    /* v00.13.357: phase 7 is the play-out only for a league with one */
+    legs=(phase==EXP_CE_PLAYOUT_PHASE && ExpCe_PlayoutActive(d))?d->playout.match.legs:
          (phase<d->nphases?d->phases[phase].match.legs:1u);
-    if(phase==EXP_CE_PLAYOUT_PHASE)snprintf(round,sizeof round,"PLAY-OUT");
+    if(phase==EXP_CE_PLAYOUT_PHASE && ExpCe_PlayoutActive(d))snprintf(round,sizeof round,"PLAY-OUT");
     else if(ties==1u)snprintf(round,sizeof round,"FINAL");
     else if(ties==2u)snprintf(round,sizeof round,"SEMI-FINALS");
     else if(ties==4u)snprintf(round,sizeof round,"QUARTER-FINALS");

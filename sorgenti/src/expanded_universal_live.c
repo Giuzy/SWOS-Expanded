@@ -13,6 +13,7 @@
 #include "expanded_ce_engine.h" /* Fase 2: rules, lifecycle, editions */
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_discipline.h"
+#include "expanded_ce_player_discipline.h"
 #include "swos_io.h"
 #include "car_writer.h"
 #include "expanded_world_live.h"
@@ -204,9 +205,23 @@ static int ce_host_club_ok(void *u,ExpandedClubKey k)
 static uint32_t ce_host_division_clubs(void *u,uint8_t country,uint8_t division,
                                        ExpandedClubKey *out,uint32_t cap)
 {(void)u;return ExpandedUniversalCatalog_DivisionClubs(country,division,out,cap);}
+/* v00.13.358 ranking shoot-out (EURO Art 20.02) by the ORIGINAL OG QUICK
+ * penalty routine; a level draw of the routine is drawn again (bounded) */
+static int ce_host_pso(void *u,const ExpandedUniversalFixture *f,uint16_t *ph,uint16_t *pa)
+{
+    extern void PenaltyShootoutScorerPair(int16_t *outD5,uint16_t *outD6);
+    unsigned k;
+    (void)u;(void)f;
+    for(k=0;k<16u;++k) {
+        int16_t p1=0;uint16_t p2=0u;
+        PenaltyShootoutScorerPair(&p1,&p2);
+        if(p1>=0 && (uint16_t)p1!=p2){*ph=(uint16_t)p1;*pa=p2;return 1;}
+    }
+    return 0;
+}
 static const ExpCeHost s_ce_host={ce_host_insert,ce_host_prune,ce_host_hold,
     ce_host_resched,ce_host_archive,ce_host_club_ok,
-    ExpandedUniversalLive_ClubNameCompare,NULL,ce_host_division_clubs};
+    ExpandedUniversalLive_ClubNameCompare,NULL,ce_host_division_clubs,ce_host_pso};
 const ExpCeHost *ExpandedUniversalLive_EngineHost(void){return &s_ce_host;}
 
 /* Definitions: shared builder (expanded_ce_definitions.c), same at START
@@ -292,6 +307,12 @@ int ExpandedUniversalLive_EngineRestore(void)
         ExpCe_ValidateAfterRestore(r,&s_ce_host));
     {
         char *fifa=ExpandedUniversal_CarTakeFifa();
+        {   /* v00.13.359 player discipline per competition (validated in the preflight) */
+            char *pt=ExpandedUniversal_CarTakePlayerDiscipline();
+            ExpPd_Reset();
+            if(pt && !ExpPd_Decode(pt))fprintf(stderr,"[ce-player-discipline] RESTORE refused\n");
+            free(pt);
+        }
         {   /* v00.13.355 discipline of real matches (validated in the preflight) */
             char *dt=ExpandedUniversal_CarTakeDiscipline();
             ExpCeDisc_Reset();

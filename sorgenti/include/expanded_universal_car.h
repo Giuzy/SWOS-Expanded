@@ -68,6 +68,10 @@ char *ExpandedUniversal_CarTakeLifecycle(void);
 char *ExpandedUniversal_CarTakeFifa(void);
 /* v00.13.355 discipline section ("DS01;") and its recorder */
 char *ExpandedUniversal_CarTakeDiscipline(void);
+/* v00.13.359 player discipline section ("PD01;") and its recorder */
+char *ExpandedUniversal_CarTakePlayerDiscipline(void);
+int ExpandedUniversal_PlayerDisciplineRecord(const ExpandedUniversalFixture *f,
+                                             const ExpandedUniversalMatchWitness *w);
 int ExpandedUniversal_DisciplineRecord(const ExpandedUniversalFixture *f,
                                        const ExpandedUniversalMatchWitness *w);
 struct ExpFifaUndo;

@@ -13,6 +13,7 @@
 #include "platform_sdl.h" /* real monotonic OG 50 Hz match duration */
 #include "play_match_menu.h" /* GAME_TYPE_CAREER from existing OG header */
 #include "world.h"
+#include "bench_subs.h" /* v00.13.359 PlayerInfo records of a played match */
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
@@ -167,13 +168,27 @@ void ExpandedUniversal_NativeSetResultPrompt(int on)
     s_result_prompt=on!=0;
 }
 extern uint16_t g_pmRealBench;   /* v332: the squad screen has OG rows for 5 seats; the real bench only drives its colours */
+static int exp_native_prepare_inner(ExpandedUniversalNativeMatch *context,
+                                    const ExpandedUniversalFixture *fixture);
+static void pd_restore(void);
+static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away);
+/* v00.13.359: a cancelled preparation never leaves a temporary suspension mark */
 int ExpandedUniversal_NativePrepare(
+    ExpandedUniversalNativeMatch *context,
+    const ExpandedUniversalFixture *fixture)
+{
+    const int r=exp_native_prepare_inner(context,fixture);
+    if(!r)pd_restore();
+    return r;
+}
+static int exp_native_prepare_inner(
     ExpandedUniversalNativeMatch *context,
     const ExpandedUniversalFixture *fixture)
 {
     if(!context)return 0;
     context->lineup_ready=0u;context->abandoned=0u;
     if(!exp_universal_native_match_valid(context,fixture))return 0;
+    pd_mark(fixture,context->home,context->away);   /* v00.13.359 */
     g_pmRealBench=(uint16_t)context->maximum_substitutes;
     if(!context->interactive && s_result_prompt &&
        (context->home==&_careerTeam || context->away==&_careerTeam)) {
@@ -270,6 +285,201 @@ static void exp_native_debug_result(const ExpandedUniversalNativeMatch *c,Expand
 }
 static uint8_t s_quick_flags;
 static uint16_t s_quick_pen_home,s_quick_pen_away;
+/* ---- v00.13.359 player discipline per competition (Art 64 type) ----
+ * Before a CE match: players suspended in THIS edition are made unavailable
+ * through the ORIGINAL OG card bits (cardsInjuries bits 0-1, the OG
+ * suspension the selection and CPU line-up already respect); restored after
+ * the match, so other competitions and the OG career are untouched. After
+ * the match the per-player cards go into the witness. */
+#include "expanded_ce_player_discipline.h"
+#include "expanded_ce_engine.h"
+#include "expanded_player_identity.h"
+#include "expanded_universal_world_catalog.h"
+#include "team_db.h"
+/* ---- v00.13.360 shared identity club/national (OG-first) ----
+ * OG ties the manager's national squad to club players through
+ * careerUnavailablePlayerLookupTable {team, player} (Career_CopyUnavailable-
+ * PlayerToCareerTeamSlot) and hands injuries back through
+ * careerUnavailablePlayerList. The same tie is extended to every national
+ * team of the CE world with the identity registry (expanded_player_identity):
+ * before a CE match the physical state of a linked national player (OG
+ * cardsInjuries bits 2-7: injury and match-status bits, never the bits 0-1
+ * suspension) is copied FROM his club record, after the match it is copied
+ * BACK (assignment: idempotent, never a double update). Suspensions stay per
+ * competition (PD module, keyed by person id when known). */
+extern uint8_t _careerUnavailablePlayerLookupTable[];
+#define PID_PHYS_BITS 0xFCu
+static uint16_t pid_team_no(const TeamFileEx *t)
+{return (uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);}
+static int pid_is_national(const TeamFileEx *t){return t && t->team.countryNumber>=80u && t->team.countryNumber<=85u;}
+static int pid_same(const PlayerFile *pf,const ExpPidPerson *p)
+{return pf->nationality==p->nationality && strncmp((const char *)pf->playerName,p->name,EXP_PID_NAME-1u)==0;}
+void ExpandedPlayerIdentity_EnsureBuilt(void)
+{
+    uint32_t i;
+    int32_t c,t;
+    if(ExpPid_Ready() || World_Current()!=WORLD_2627 || !ExpandedUniversalCatalog_RosterCount())return;
+    ExpPid_BuildBegin();
+    for(c=80;c<=85;++c)                       /* national team files */
+        for(t=0;;++t) {
+            const TeamDbEntry *e=TeamDb_Entry(c,t);
+            unsigned k;
+            if(!e)break;
+            for(k=0;k<TEAM_PLAYERS;++k)
+                (void)ExpPid_AddNational(pid_team_no(&e->team),(uint8_t)k,(const char *)e->team.players[k].playerName,
+                                         e->team.players[k].nationality);
+        }
+    for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {   /* every club of the world */
+        const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
+        unsigned k;
+        if(!r || pid_is_national(r))continue;
+        for(k=0;k<16u;++k)
+            ExpPid_AddClub(pid_team_no(r),(uint8_t)k,(const char *)r->players[k].playerName,r->players[k].nationality);
+    }
+    ExpPid_BuildEnd();
+}
+/* the club record of a linked person (cached location, re-found after a transfer) */
+static PlayerFile *pid_club_record(uint32_t pid)
+{
+    const ExpPidPerson *p=ExpPid_Get(pid);
+    uint32_t i;
+    if(!p || p->status!=EXP_PID_LINKED)return NULL;
+    if(p->club_team!=0xFFFFu && p->club_idx<16u) {
+        TeamFileEx *r=ExpandedUniversalCatalog_RosterByRaw(p->club_team);
+        if(r && pid_same(&r->players[p->club_idx],p))return &r->players[p->club_idx];
+    }
+    for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
+        const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
+        unsigned k;
+        if(!r || pid_is_national(r))continue;
+        for(k=0;k<16u;++k)
+            if(pid_same(&r->players[k],p)) {
+                TeamFileEx *w=ExpandedUniversalCatalog_RosterByRaw(pid_team_no(r));
+                if(!w)return NULL;
+                ExpPid_SetClubLocation(pid,pid_team_no(r),(uint8_t)k);
+                return &w->players[k];
+            }
+    }
+    return NULL;   /* no club now (released / retired): national record only */
+}
+/* person id of a slot of a team record taking part in a CE match (0 = untracked) */
+static uint32_t pid_of_slot(TeamFileEx *t,unsigned idx)
+{
+    const PlayerFile *pf;
+    if(!t || !ExpPid_Ready())return 0u;
+    if(t==&_careerTeam && pid_is_national(t)) {   /* manager's national squad: OG lookup table */
+        const uint16_t *lk=(const uint16_t *)_careerUnavailablePlayerLookupTable;
+        if(idx>=20u)return 0u;
+        pf=&t->players[idx];
+        if(lk[idx*2u]!=0xFFFFu)return ExpPid_ForClub(lk[idx*2u],(uint8_t)lk[idx*2u+1u],(const char *)pf->playerName,pf->nationality);
+        {   uint32_t i;   /* OG 'no club' entry: the person of the national database */
+            for(i=0;i<ExpPid_Count();++i){const ExpPidPerson *p=ExpPid_At(i);
+                if(p->status==EXP_PID_NATIONAL_ONLY && pid_same(pf,p))return p->pid;}
+        }
+        return 0u;
+    }
+    if(idx>=16u)return 0u;
+    pf=&t->players[idx];
+    if(pid_is_national(t))return ExpPid_ForNational(pid_team_no(t),(uint8_t)idx);
+    return ExpPid_ForClub(pid_team_no(t),(uint8_t)idx,(const char *)pf->playerName,pf->nationality);
+}
+/* national sides: physical state club -> national record (before) / back (after) */
+static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
+{
+    unsigned side,k,n=0u;
+    ExpandedPlayerIdentity_EnsureBuilt();
+    if(!ExpPid_Ready())return;
+    for(side=0;side<2u;++side) {
+        TeamFileEx *t=side?away:home;
+        const unsigned cap=t==&_careerTeam?20u:16u;
+        if(!pid_is_national(t))continue;
+        for(k=0;k<cap;++k) {
+            PlayerFile *nat=&t->players[k],*club;
+            const uint32_t pid=pid_of_slot(t,k);
+            if(!pid || (uint8_t)nat->playerName[0]==0xFFu || !(club=pid_club_record(pid)) || club==nat)continue;
+            if(after)club->cardsInjuries=(uint8_t)((club->cardsInjuries&~PID_PHYS_BITS)|(nat->cardsInjuries&PID_PHYS_BITS));
+            else nat->cardsInjuries=(uint8_t)((nat->cardsInjuries&~PID_PHYS_BITS)|(club->cardsInjuries&PID_PHYS_BITS));
+            ++n;
+        }
+    }
+    if(n)fprintf(stderr,"[player-identity] %s linked=%u\n",after?"PHYSICAL_BACK_TO_CLUB":"PHYSICAL_FROM_CLUB",n);
+}
+static TeamFileEx *s_pid_home,*s_pid_away;
+static struct { TeamFileEx *team; uint16_t idx; uint8_t saved; } s_pd_mark[32];
+static unsigned s_pd_nmark;
+static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx)
+{
+    if(!t)return NULL;
+    if(t==&_careerTeam)return idx<32u?&t->players[idx]:NULL;
+    return idx<16u?&t->players[idx]:NULL;
+}
+static void pd_restore(void)
+{
+    unsigned i;
+    for(i=0;i<s_pd_nmark;++i) {
+        PlayerFile *pf=pd_player(s_pd_mark[i].team,s_pd_mark[i].idx);
+        if(pf)pf->cardsInjuries=(uint8_t)((pf->cardsInjuries&~0x03u)|(s_pd_mark[i].saved&0x03u));
+    }
+    s_pd_nmark=0u;
+}
+static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away)
+{
+    struct ExpPdRules rules;
+    unsigned side;
+    pd_restore();
+    s_pid_home=home;s_pid_away=away;
+    pid_sync(home,away,0);                    /* v00.13.360 */
+    if(!f || !ExpCe_PlayerDisciplineRules(f->key.edition.competition.stable_competition,
+                                          EXP_CE_STAGE_PHASE(f->key.stage),&rules))return;
+    for(side=0;side<2u;++side) {
+        uint32_t pl[16];
+        TeamFileEx *t=side?away:home;
+        const uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,f->key.edition.start_day,
+                                        f->key.edition.sequence,side?f->away.stable_club:f->home.stable_club,pl,16u);
+        uint32_t i;
+        for(i=0;i<n && s_pd_nmark<32u;++i) {
+            PlayerFile *pf;
+            if(pl[i]&0x80000000u) {           /* person id: his slot in this team record */
+                unsigned k;
+                for(k=0;k<32u;++k)if(pid_of_slot(t,k)==(pl[i]&0x7FFFFFFFu)){pl[i]=k;break;}
+                if(k==32u)continue;
+            }
+            pf=pd_player(t,(uint16_t)pl[i]);
+            if(!pf)continue;
+            s_pd_mark[s_pd_nmark].team=t;s_pd_mark[s_pd_nmark].idx=(uint16_t)pl[i];s_pd_mark[s_pd_nmark].saved=pf->cardsInjuries;
+            ++s_pd_nmark;
+            if(!(pf->cardsInjuries&0x03u))pf->cardsInjuries=(uint8_t)(pf->cardsInjuries|0x01u);
+        }
+        if(n)fprintf(stderr,"[ce-player-discipline] SUSPENDED event=%llu side=%u players=%u\n",
+                     (unsigned long long)f->event_id,side,(unsigned)n);
+    }
+}
+static uint8_t s_pd_path;   /* 0 no OG match, 1 QUICK, 2 50 Hz (cards source) */
+static void pd_witness_quick(ExpandedUniversalMatchWitness *w)
+{
+    uint16_t pl[EXP_WITNESS_MAX_PCARDS];
+    unsigned i;
+    w->npcards=(uint8_t)MatchSim_QuickPlayerCards(w->pc_side,pl,w->pc_yellow,w->pc_red,EXP_WITNESS_MAX_PCARDS);
+    for(i=0;i<w->npcards;++i)w->pc_player[i]=pl[i];
+}
+static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
+{
+    extern TeamGame _topTeamInGame,_bottomTeamInGame;
+    unsigned side,i;
+    w->npcards=0u;
+    for(side=0;side<2u;++side) {
+        TeamGame *tg=side?&_bottomTeamInGame:&_topTeamInGame;
+        const unsigned n=ExpBench_RecordCount(tg);
+        for(i=0;i<n && w->npcards<EXP_WITNESS_MAX_PCARDS;++i) {
+            const PlayerInfo *pi=ExpBench_RecordAt(tg,i);
+            /* OG card states: 1/2 booked, 3/4 sent off; previousCards = state at kick-off */
+            const int red=pi->numYellowCards>=3,yel=!red && pi->numYellowCards>pi->previousCards;
+            if(!red && !yel)continue;
+            w->pc_side[w->npcards]=(uint8_t)side;w->pc_player[w->npcards]=(uint16_t)(uint8_t)pi->playerIndex;
+            w->pc_yellow[w->npcards]=(uint8_t)yel;w->pc_red[w->npcards]=(uint8_t)red;++w->npcards;
+        }
+    }
+}
 static int exp_universal_native_quick_result(
     const ExpandedUniversalNativeMatch *c,
     const ExpandedUniversalFixture *fixture,
@@ -392,6 +602,7 @@ static int exp_universal_native_quick_result(
         }
     }
     exp_native_debug_result(c,&witness->score);
+    s_pd_path=1u;
     witness->valid=1u;
     fprintf(stderr,"[universal-native] OG_QUICK_RESULT "
         "event=%llu score=%u:%u elapsed_ms=%llu "
@@ -401,7 +612,67 @@ static int exp_universal_native_quick_result(
         (unsigned long long)(Platform_NowMs()-started));
     return 1;
 }
+static int exp_native_run_inner(
+    void *user,const ExpandedUniversalFixture *fixture,
+    ExpandedUniversalMatchWitness *witness);
+/* v00.13.359: same OG run; then the per-player cards of the match go into the
+ * witness and the temporary suspension marks are restored */
 int ExpandedUniversal_NativeRunOriginal(
+    void *user,const ExpandedUniversalFixture *fixture,
+    ExpandedUniversalMatchWitness *witness)
+{
+    int r;
+    s_pd_path=0u;
+    r=exp_native_run_inner(user,fixture,witness);
+    if(r && witness && witness->valid) {
+        if(s_pd_path==1u)pd_witness_quick(witness);
+        else if(s_pd_path==2u)pd_witness_50hz(witness);
+        if(s_pd_path && s_pid_home && s_pid_away) {   /* v00.13.360 shared identity */
+            unsigned i,side;
+            for(i=0;i<witness->npcards;++i) {    /* cards keyed by person when known */
+                const uint32_t pid=pid_of_slot(witness->pc_side[i]?s_pid_away:s_pid_home,witness->pc_player[i]);
+                if(pid)witness->pc_player[i]=0x80000000u|pid;
+            }
+            witness->nps=0u;
+            if(s_pd_path==2u) {
+                extern TeamGame _topTeamInGame,_bottomTeamInGame;
+                for(side=0;side<2u;++side) {
+                    TeamGame *tg=side?&_bottomTeamInGame:&_topTeamInGame;
+                    const unsigned n=ExpBench_RecordCount(tg);
+                    for(i=0;i<n && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {
+                        const PlayerInfo *pi=ExpBench_RecordAt(tg,i);
+                        const uint32_t pid=pid_of_slot(side?s_pid_away:s_pid_home,(uint8_t)pi->playerIndex);
+                        if(!pid)continue;
+                        witness->ps_pid[witness->nps]=pid;witness->ps_side[witness->nps]=(uint8_t)side;
+                        witness->ps_app[witness->nps]=1u;witness->ps_goals[witness->nps]=(uint8_t)(pi->goalsScored>0?pi->goalsScored:0);
+                        ++witness->nps;
+                    }
+                }
+            } else {
+                TeamFileEx *st[32];uint8_t si[32];
+                const int ns=MatchSim_QuickScorers(st,si,32u);
+                for(side=0;side<2u;++side) {
+                    TeamFileEx *t=side?s_pid_away:s_pid_home;
+                    const uint8_t *nums=t==&_careerTeam?_currentMatchPlayers:t->team.playerNumbers;
+                    for(i=0;i<11u && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {   /* OG QUICK line-up: first 11 */
+                        const uint32_t pid=pid_of_slot(t,nums[i]);
+                        int g,goals=0;
+                        if(!pid)continue;
+                        for(g=0;g<ns;++g)if(st[g]==t && si[g]==nums[i])++goals;
+                        witness->ps_pid[witness->nps]=pid;witness->ps_side[witness->nps]=(uint8_t)side;
+                        witness->ps_app[witness->nps]=1u;witness->ps_goals[witness->nps]=(uint8_t)goals;
+                        ++witness->nps;
+                    }
+                }
+            }
+        }
+        if(s_pid_home && s_pid_away)pid_sync(s_pid_home,s_pid_away,1);
+    }
+    pd_restore();
+    s_pid_home=s_pid_away=NULL;
+    return r;
+}
+static int exp_native_run_inner(
     void *user,const ExpandedUniversalFixture *fixture,
     ExpandedUniversalMatchWitness *witness)
 {
@@ -425,6 +696,18 @@ int ExpandedUniversal_NativeRunOriginal(
          * witness, ledger and CAR. OG is not asked and scores nothing. */
         ExpandedFixtureScore admin;
         const char *why=NULL;
+        /* v00.13.360 approved historical edition (World Cup 2026): the
+         * verified result is revealed on its date, OG is not asked */
+        if(ExpCe_HistoricalResult(fixture,&admin)) {
+            witness->key=fixture->key;witness->home=fixture->home;
+            witness->away=fixture->away;witness->day_index=fixture->day_index;
+            witness->score=admin;witness->valid=1u;
+            fprintf(stderr,"[universal-native] HISTORICAL_RESULT event=%llu score=%u:%u "
+                "pen=%u:%u pre_start=%u og-played=NO\n",(unsigned long long)fixture->event_id,
+                (unsigned)admin.home,(unsigned)admin.away,(unsigned)admin.penalties_home,
+                (unsigned)admin.penalties_away,(unsigned)((admin.flags&EXP_CE_SCORE_HISTORICAL_PRE)!=0u));
+            return 1;
+        }
         if(ExpCeAdmin_Decide(fixture,&admin,&why)) {
             witness->key=fixture->key;witness->home=fixture->home;
             witness->away=fixture->away;witness->day_index=fixture->day_index;
@@ -567,6 +850,7 @@ int ExpandedUniversal_NativeRunOriginal(
         if(h>=0 && a>=0){witness->disc_home=(uint16_t)h;witness->disc_away=(uint16_t)a;witness->disc_known=1u;}
     }
     exp_native_debug_result(c,&witness->score);
+    s_pd_path=2u;
     witness->valid=1u;
     return 1;
 }

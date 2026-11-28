@@ -434,6 +434,7 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
         PlayerFile *playerRec = quickRec(team,(uint8_t)d6);
         uint16_t statCol = viewResultStatColumnIndex;
         playerRec->goalStats[statCol]++;
+        if (s_qgN < 32u) { s_qgTeam[s_qgN] = team; s_qgIdx[s_qgN] = (uint8_t)d6; ++s_qgN; }
     }
 }
 
@@ -444,6 +445,25 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
  * skipped team (training, user-controlled, testers' rule) stays UNKNOWN and
  * never gets an artificial clean record. */
 static uint16_t s_quickDisc[2];
+/* v00.13.359 per-player cards of the QUICK status pass (side, file index) */
+static uint8_t s_qpcN,s_qpcSide[24],s_qpcYellow[24],s_qpcRed[24];
+/* v00.13.360 scorers of the QUICK result (team record, player index), read-only witness */
+static uint8_t s_qgN;
+static TeamFileEx *s_qgTeam[32];
+static uint8_t s_qgIdx[32];
+int MatchSim_QuickScorers(TeamFileEx **team,uint8_t *idx,unsigned cap)
+{
+    unsigned i;
+    for(i=0;i<s_qgN && i<cap;++i){team[i]=s_qgTeam[i];idx[i]=s_qgIdx[i];}
+    return (int)i;
+}
+static uint16_t s_qpcPlayer[24];
+int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap)
+{
+    unsigned i;
+    for(i=0;i<s_qpcN && i<cap;++i){side[i]=s_qpcSide[i];player[i]=s_qpcPlayer[i];yellow[i]=s_qpcYellow[i];red[i]=s_qpcRed[i];}
+    return (int)i;
+}
 /* v00.13.355 (user 28/11/2026): set ONLY by the universal 2627 QUICK path.
  * The OG status passes (injuries / cards / their decay, injured-player
  * price) skip TEAM_COMPUTER sides; with this flag the CPU club gets the
@@ -612,9 +632,13 @@ static void ApplyRandomPlayerStatusAfterSim(TeamFileEx *team, uint8_t *remapTabl
             uint8_t val = playerRec->cardsInjuries;
             {   /* v00.13.355 discipline witness (read-only) */
                 const unsigned oldY = (unsigned)(val & 0x1C) >> 2, newY = (unsigned)(d1 & 0x1C) >> 2;
-                if (newY > oldY) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + (newY - oldY));
-                if ((val & 0x03) != 2 && (cardBits & 0x03) == 2)
-                    s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + 3u);
+                const int y = newY > oldY, rd = (val & 0x03) != 2 && (cardBits & 0x03) == 2;
+                if (y) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + (newY - oldY));
+                if (rd) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + 3u);
+                if ((y || rd) && s_qpcN < 24u) {
+                    s_qpcSide[s_qpcN] = (uint8_t)discSide; s_qpcPlayer[s_qpcN] = d2;
+                    s_qpcYellow[s_qpcN] = (uint8_t)(y && !rd ? 1u : 0u); s_qpcRed[s_qpcN] = (uint8_t)rd; ++s_qpcN;
+                }
             }
             val = (val & ~0x1C) | (uint8_t)(d1 & 0x1C);
             playerRec->cardsInjuries = val;
@@ -984,6 +1008,8 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     viewResultTeam1Ptr = team1;
     viewResultTeam2Ptr = team2;
     s_quickDisc[0] = s_quickDisc[1] = 0;
+    s_qpcN = 0;
+    s_qgN = 0;
     s_quickDiscSeen[0] = s_quickDiscSeen[1] = 0;
 
     /* Clear goal counters (32 bytes each) — longword stores to avoid

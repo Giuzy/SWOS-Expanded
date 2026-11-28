@@ -17,7 +17,7 @@ static const char *const k_tb_names[EXP_CE_TB_COUNT]={
     "END","POINTS","GOAL_DIFF","GOALS_FOR","WINS","AWAY_GOALS_FOR",
     "H2H_POINTS","H2H_GOAL_DIFF","H2H_GOALS_FOR","H2H_AWAY_GOALS",
     "NAME","LOT",
-    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST"
+    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST","OPP_POINTS","OPP_GOAL_DIFF","OPP_GOALS_FOR","FIFA_RANK","MATCH_PENALTIES","INTERIM_RANK"
 };
 const char *ExpCeRules_TieBreakName(uint8_t tb)
 {
@@ -105,8 +105,9 @@ int ExpCeRules_ValidateTable(const ExpCeTableRules *t,ExpCeRuleError *err)
             return rule_fail(err,"table.tiebreak","unknown criterion");
         if(seen[tb])return rule_fail(err,"table.tiebreak","duplicate criterion");
         seen[tb]=1u;
-        if((tb==EXP_CE_TB_NAME || tb==EXP_CE_TB_LOT || tb==EXP_CE_TB_ACCESS_LIST) && i+1u!=t->ntb)
-            return rule_fail(err,"table.tiebreak","NAME/LOT/ACCESS_LIST must be last");
+        if((tb==EXP_CE_TB_NAME || tb==EXP_CE_TB_LOT || tb==EXP_CE_TB_ACCESS_LIST ||
+            tb==EXP_CE_TB_INTERIM_RANK || tb==EXP_CE_TB_FIFA_RANK) && i+1u!=t->ntb)
+            return rule_fail(err,"table.tiebreak","NAME/LOT/ACCESS_LIST/INTERIM_RANK/FIFA_RANK must be last");
         if(tb==EXP_CE_TB_H2H_REAPPLY &&
            (!i || t->tiebreak[i-1u]<EXP_CE_TB_H2H_POINTS || t->tiebreak[i-1u]>EXP_CE_TB_H2H_AWAY_GOALS))
             return rule_fail(err,"table.tiebreak","H2H_REAPPLY must follow H2H criteria");
@@ -115,7 +116,9 @@ int ExpCeRules_ValidateTable(const ExpCeTableRules *t,ExpCeRuleError *err)
      * table position (title, relegation, qualification) is undefined. */
     if(t->tiebreak[t->ntb-1u]!=EXP_CE_TB_NAME &&
        t->tiebreak[t->ntb-1u]!=EXP_CE_TB_LOT &&
-       t->tiebreak[t->ntb-1u]!=EXP_CE_TB_ACCESS_LIST)
+       t->tiebreak[t->ntb-1u]!=EXP_CE_TB_ACCESS_LIST &&
+       t->tiebreak[t->ntb-1u]!=EXP_CE_TB_INTERIM_RANK &&
+       t->tiebreak[t->ntb-1u]!=EXP_CE_TB_FIFA_RANK)
         return rule_fail(err,"table.tiebreak",
                          "last criterion must be NAME, LOT or ACCESS_LIST (total order)");
     return 1;

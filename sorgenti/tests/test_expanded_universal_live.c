@@ -345,6 +345,8 @@ static void snapshot_scores(ExpandedFixtureScore *out,uint8_t *st)
 }
 static ExpandedWorldDate END(void){return D(s_round_day[ROUNDS-1u]+3);}
 
+/* v00.13.358 OG QUICK penalty routine (ranking shoot-out hook); not called here */
+void PenaltyShootoutScorerPair(int16_t *a,uint16_t *b){*a=5;*b=4;}
 int main(void)
 {
     ExpandedWorldDate due;

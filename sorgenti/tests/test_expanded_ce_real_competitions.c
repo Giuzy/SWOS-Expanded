@@ -72,7 +72,7 @@ static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static uint32_t h_div(void *u,uint8_t c,uint8_t d,ExpandedClubKey *o,uint32_t cap)
 {(void)u;(void)c;(void)d;(void)o;(void)cap;return 0u;}
-static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div};
+static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div,NULL};
 static int32_t D(int y,int m,int d)
 {
     int32_t out=-1;
@@ -167,9 +167,9 @@ static int rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t h,u
 }
 static void add_league_first_season(uint8_t country,uint8_t comp_id,uint32_t clubs)
 {
-    static const ExpCeWindow LW={8,1,5,31,1, 1u<<6,1u<<2,3,0,{{0}},0,{0}};
+    static const ExpCeWindow LW={8,1,5,31,1, 1u<<6,1u<<2,3,0,{{0}},0,{0},0};
     static const ExpCeWindow AL={10,16,5,9,1, 1u<<5,(1u<<1)|(1u<<2),3,2,
-        {{11,13,11,15},{3,26,3,28}},0,{0}};
+        {{11,13,11,15},{3,26,3,28}},0,{0},0};
     const ExpCeWindow *window=country==44u?&AL:&LW;
     static ExpandedUniversalFixture fx[512];
     ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
@@ -198,6 +198,7 @@ int main(void)
     assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
     assert(ExpCe_LoadJsonDefinitions(json,len,WORLD_2627,"ce_competitions.json")>=3);
     free(json);
+    assert(ExpCe_Definition(13180930u) && !ExpCe_Definition(13180930u)->missing[0]);   /* v00.13.357 EURO 2028 */
     {   int tl=0;
         char *tj=slurp("../data_json/worlds/2627/competitions/test_clubs.json",&tl);
         assert(ExpCeAdmin_LoadJson(tj,tl,WORLD_2627)==24 && ExpCeAdmin_IsRealWithTestPlayers((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}) && !ExpCeAdmin_IsTest((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}));
@@ -437,6 +438,119 @@ int main(void)
     }
     puts("AUSTRALIA_CUP_REAL_JSON_32_ENTRANTS_31_GAMES_TEST_ADMIN_RESULTS=PASS");
     puts("SUPERCOPPA_ITALIANA_REAL_JSON_FIRST_EDITION_ARCHIVE_NO_INVENTED_RENEWAL=PASS");
+    {   /* v00.13.357 EURO 2028 qualifying: 54 nations from the UNL 2026/27 interim snapshot,
+         * constrained pot draw on 2026-12-06 with QF WIN/LOSE placeholders, 6 groups of 4
+         * (MD5-10) + 6 of 5 (MD1-10), 192 games, March-committed teams have no March game,
+         * placeholders replaced after the QF, no same-day clash, >=2 free days */
+        const uint32_t EU=13180930u,NLX=13176834u;
+        const ExpandedUniversalRegistry *rr=R();
+        const ExpCeEdition *eq=NULL,*nl=NULL;
+        uint32_t q,k,n=0u,gsz[13]={0},nations[64],nn=0u;
+        for(q=0;q<ExpCe_EditionCount();++q){
+            if(ExpCe_EditionAt(q)->def_id==EU)eq=ExpCe_EditionAt(q);
+            if(ExpCe_EditionAt(q)->def_id==NLX && ExpCe_EditionAt(q)->year==2026u)nl=ExpCe_EditionAt(q);
+        }
+        assert(eq && nl && nl->ninterim==54u);
+        printf("EURO_Q state=%s block=%s why=%s entrants=%u\n",ExpCe_StateName(eq->state),ExpCe_BlockName(eq->block),eq->why,(unsigned)eq->nentrants);
+        assert(eq->nentrants==54u && !eq->block);
+        for(k=0;k<54u;++k)assert(eq->entrants[k].seed==k+1u && eq->entrants[k].club.stable_club==nl->interim_order[k]);
+        for(q=0;q<rr->fixture_count;++q) {
+            const ExpandedUniversalFixture *f=&rr->fixtures[q];
+            uint32_t g,s2,hn,an,z;
+            if(!ExpandedEditionKey_Equal(f->key.edition,eq->key) || EXP_CE_STAGE_PHASE(f->key.stage)!=0u)continue;
+            ++n;g=f->key.stage-EXP_CE_STAGE(0u,0u);assert(g>=1u && g<=12u);
+            assert(f->home.stable_club<0xF000u && f->away.stable_club<0xF000u);   /* placeholders resolved */
+            for(s2=0;s2<2u;++s2){
+                const uint32_t c=s2?f->away.stable_club:f->home.stable_club;
+                for(hn=0,z=0;z<nn;++z)if(nations[z]==c)hn=1;
+                if(!hn)nations[nn++]=c;
+            }
+            (void)an;
+        }
+        printf("EURO_Q games=%u nations=%u\n",(unsigned)n,(unsigned)nn);
+        assert(n==192u && nn==54u);
+        for(k=0;k<54u;++k) {   /* group size and per-team games */
+            const uint32_t c=eq->entrants[k].club.stable_club;
+            uint32_t games=0,g=0,home=0,march=0;
+            int32_t days[16];uint32_t nd=0,a2,b2;
+            for(q=0;q<rr->fixture_count;++q) {
+                const ExpandedUniversalFixture *f=&rr->fixtures[q];
+                ExpandedWorldDate dt;
+                if(f->home.stable_club!=c && f->away.stable_club!=c)continue;
+                if(f->home.kind!=EXP_PARTICIPANT_NATIONAL)continue;
+                if(nd<16u)days[nd++]=f->day_index;
+                if(!ExpandedEditionKey_Equal(f->key.edition,eq->key) || EXP_CE_STAGE_PHASE(f->key.stage)!=0u)continue;
+                ++games;g=f->key.stage-EXP_CE_STAGE(0u,0u);if(f->home.stable_club==c)++home;
+                assert(ExpandedWorld_IndexToDate(f->day_index,&dt));
+                if(dt.year==2027u && dt.month==3u)++march;
+            }
+            if(!(games==(g<=6u?6u:8u) && home*2u==games))
+                fprintf(stderr,"EURO_TEAM %u group %u games %u home %u\n",(unsigned)c,(unsigned)g,(unsigned)games,(unsigned)home);
+            assert(games==(g<=6u?6u:8u) && home*2u==games);
+            ++gsz[g];
+            for(a2=0;a2<nd;++a2)for(b2=a2+1u;b2<nd;++b2)   /* international matches of the team: >=2 free days */
+                assert(days[a2]-days[b2]>=3 || days[b2]-days[a2]>=3);
+            {   /* a team of the UNL QF / A-B / B-C (March 2027) has no EURO game in March */
+                int busy=0;
+                for(q=0;q<rr->fixture_count;++q) {
+                    const ExpandedUniversalFixture *f=&rr->fixtures[q];
+                    const uint32_t ph=EXP_CE_STAGE_PHASE(f->key.stage);
+                    if(ExpandedEditionKey_Equal(f->key.edition,nl->key) && ph>=1u && ph<=3u &&
+                       (f->home.stable_club==c || f->away.stable_club==c))busy=1;
+                }
+                if(busy)assert(march==0u);
+            }
+        }
+        for(k=1;k<=12u;++k)assert(gsz[k]==(k<=6u?4u:5u));
+        {   /* draw constraints (block4) on the drawn groups */
+            uint32_t grp[0x5600]={0};
+            static const uint32_t hosts[5]={20492,20516,20520,20528,20512};
+            static const uint32_t proh[5][2]={{20482,20484},{20485,20527},{20532,20523},{20534,20531},{20534,20529}};
+            static const uint32_t winter[7]={20493,20494,20495,20502,20505,20507,20513};
+            static const uint32_t travel[16][2]={{20530,20533},{20492,20533},{20496,20533},{20532,20533},{20502,20533},
+                {20510,20533},{20512,20533},{20515,20533},{20516,20533},{20520,20533},{20523,20533},{20528,20533},
+                {20502,20484},{20515,20484},{20482,20502},{20489,20502}};
+            uint32_t g2,a2,b2,cnt;
+            for(q=0;q<rr->fixture_count;++q) {
+                const ExpandedUniversalFixture *f=&rr->fixtures[q];
+                if(!ExpandedEditionKey_Equal(f->key.edition,eq->key) || EXP_CE_STAGE_PHASE(f->key.stage)!=0u)continue;
+                grp[f->home.stable_club]=grp[f->away.stable_club]=f->key.stage-EXP_CE_STAGE(0u,0u);
+            }
+            for(a2=0;a2<5u;++a2)for(b2=a2+1u;b2<5u;++b2)assert(grp[hosts[a2]]!=grp[hosts[b2]]);
+            for(a2=0;a2<5u;++a2)assert(grp[proh[a2][0]]!=grp[proh[a2][1]]);
+            for(g2=1;g2<=12u;++g2) {
+                for(cnt=0,a2=0;a2<7u;++a2)if(grp[winter[a2]]==g2)++cnt;
+                assert(cnt<=2u);
+                for(cnt=0,a2=0;a2<16u;++a2)if(grp[travel[a2][0]]==g2 && grp[travel[a2][1]]==g2)++cnt;
+                assert(cnt<=1u);
+            }
+            for(g2=7;g2<=12u;++g2) {   /* at most one UNL March team (QF / A-B / B-C) per group of five */
+                for(cnt=0,q=0;q<rr->fixture_count;++q) {
+                    const ExpandedUniversalFixture *f=&rr->fixtures[q];
+                    const uint32_t ph=EXP_CE_STAGE_PHASE(f->key.stage);
+                    if(ExpandedEditionKey_Equal(f->key.edition,nl->key) && ph>=1u && ph<=3u && f->key.leg==0u){
+                        if(grp[f->home.stable_club]==g2)++cnt;
+                        if(grp[f->away.stable_club]==g2)++cnt;
+                    }
+                }
+                assert(cnt<=1u);
+            }
+            {   /* QF winners: distinct groups A-F */
+                uint32_t wg[4],nw=0;
+                for(q=0;q<rr->fixture_count && nw<4u;++q) {
+                    const ExpandedUniversalFixture *f=&rr->fixtures[q];
+                    ExpandedClubKey w,l;
+                    if(!ExpandedEditionKey_Equal(f->key.edition,nl->key) || EXP_CE_STAGE_PHASE(f->key.stage)!=1u ||
+                       f->key.leg!=0u)continue;
+                    assert(ExpCeTie_Resolve(rr,nl->key,f->key.stage,f->key.tie,&ExpCe_Definition(NLX)->phases[1].match,&w,&l)==EXP_CE_TIE_DECIDED);
+                    wg[nw++]=grp[w.stable_club];
+                }
+                assert(nw==4u);
+                for(a2=0;a2<4u;++a2){assert(wg[a2]>=1u && wg[a2]<=6u);for(b2=a2+1u;b2<4u;++b2)assert(wg[a2]!=wg[b2]);}
+            }
+        }
+        puts("EURO2028_QUALIFYING_DRAW_54_12_GROUPS_192_GAMES_PLACEHOLDERS_MARCH_BYES=PASS");
+    }
     {   /* v00.13.355 UEFA Nations League 2026/27 (real JSON): 54 nations in 14
          * groups, 156 league-phase games on the verified group days, QF drawn
          * winner v runner-up of another group (runner-up hosts leg 1), SF,
@@ -536,6 +650,97 @@ int main(void)
             assert(g==14u && qf==1u && ab==1u && bc==1u && sf==1u && tp==1u && fi==1u && fr==1u && r54==1u);
         }
         puts("UEFA_NATIONS_LEAGUE_2627_REAL_JSON_184_GAMES_PLAYOFFS_INTERIM_FINAL_RANKING_BIENNIAL=PASS");
+        {   /* v00.13.357 EURO 2028 from the qualifying ranking to the final: 20 direct,
+             * reserved host places, play-off formula of the scenario, 24 unique finalists,
+             * 36 + 15 games on the slot calendar, host positions, best thirds, no third place,
+             * final on 9 July, across 1 July without reset; allocation of all 12 scenarios */
+            const uint32_t EU=13180930u;
+            static const uint32_t HOST[4]={20492,20516,20520,20528};   /* ENG IRL SCO WAL */
+            const ExpandedUniversalRegistry *r8;
+            const ExpCeEdition *x=NULL;
+            uint32_t q,k,cnt[9]={0},fin[32],nfin=0u,nd=0,nr=0,np=0,pool[16],eq[54];
+            run_until(D(2028,7,12));
+            r8=R();
+            for(q=0;q<ExpCe_EditionCount();++q)if(ExpCe_EditionAt(q)->def_id==EU)x=ExpCe_EditionAt(q);
+            assert(x && x->state==EXP_CE_ED_COMPLETED && x->ninterim==54u && x->nfinal==54u);
+            memcpy(eq,x->interim_order,sizeof eq);
+            for(q=0;q<r8->fixture_count;++q) {
+                const ExpandedUniversalFixture *f=&r8->fixtures[q];
+                const uint32_t ph=EXP_CE_STAGE_PHASE(f->key.stage);
+                if(!ExpandedEditionKey_Equal(f->key.edition,x->key))continue;
+                ++cnt[ph];
+                if(ph==4u) {
+                    uint32_t s2,z,h;
+                    for(s2=0;s2<2u;++s2){const uint32_t c=s2?f->away.stable_club:f->home.stable_club;
+                        for(h=0,z=0;z<nfin;++z)if(fin[z]==c)h=1;
+                        if(!h){assert(nfin<32u);fin[nfin++]=c;}}
+                }
+            }
+            assert(ExpCe_AllocationPreview(EU,eq,54u,&nd,&nr,&np,pool) && nd==20u);
+            printf("EURO_FINAL reserved=%u pool=%u games q=%u po=%u/%u/%u groups=%u r16=%u qf=%u sf=%u f=%u finalists=%u\n",
+                   nr,np,cnt[0],cnt[1],cnt[2],cnt[3],cnt[4],cnt[5],cnt[6],cnt[7],cnt[8],nfin);
+            assert(cnt[0]==192u && cnt[4]==36u && cnt[5]==8u && cnt[6]==4u && cnt[7]==2u && cnt[8]==1u && nfin==24u);
+            assert(nr==0u?(cnt[1]==8u && !cnt[2] && !cnt[3]):nr==1u?(!cnt[1] && cnt[2]==6u && cnt[3]==3u):
+                   (!cnt[1] && cnt[2]==4u && cnt[3]==2u));
+            for(k=0;k<20u;++k){uint32_t z,h=0;for(z=0;z<nfin;++z)if(fin[z]==eq[k])h=1;assert(h);}   /* 20 direct */
+            for(q=0;q<r8->fixture_count;++q) {    /* host positions on the slot calendar, final 9 July */
+                const ExpandedUniversalFixture *f=&r8->fixtures[q];
+                ExpandedWorldDate dt;
+                if(!ExpandedEditionKey_Equal(f->key.edition,x->key))continue;
+                assert(ExpandedWorld_IndexToDate(f->day_index,&dt));
+                if(EXP_CE_STAGE_PHASE(f->key.stage)==8u)assert(dt.year==2028u && dt.month==7u && dt.day==9u);
+                if(EXP_CE_STAGE_PHASE(f->key.stage)==4u && dt.day==9u)   /* opening A1-A2 */
+                    assert(f->key.stage==EXP_CE_STAGE(4u,1u));
+                if(EXP_CE_STAGE_PHASE(f->key.stage)==4u && (f->home.stable_club==20528u || f->away.stable_club==20528u))
+                    assert(f->key.stage==EXP_CE_STAGE(4u,1u));        /* WAL in group A */
+                if(EXP_CE_STAGE_PHASE(f->key.stage)==4u && (f->home.stable_club==20492u || f->away.stable_club==20492u))
+                    assert(f->key.stage==EXP_CE_STAGE(4u,2u));        /* ENG in group B */
+            }
+            {   /* last group matchday: the two games of each group on the same day */
+                uint32_t g;
+                for(g=1;g<=6u;++g){int32_t dl[8];uint32_t nl=0,z;
+                    for(q=0;q<r8->fixture_count;++q){const ExpandedUniversalFixture *f=&r8->fixtures[q];
+                        if(ExpandedEditionKey_Equal(f->key.edition,x->key) && f->key.stage==EXP_CE_STAGE(4u,g))dl[nl++]=f->day_index;}
+                    assert(nl==6u);
+                    {   int32_t mx=dl[0];
+                        for(z=1;z<nl;++z)if(dl[z]>mx)mx=dl[z];
+                        for(nl=0,z=0;z<6u;++z)if(dl[z]==mx)++nl;
+                        assert(nl==2u);
+                    }
+                }
+            }
+            {   /* all 12 documented scenarios: hosts not direct 0..4 x reserved among the lowest
+                 * runners-up 0..2 -> reserved min(h,2), pool 8/12/8, 20+reserved+berths = 24 */
+                uint32_t hnd,low;
+                for(hnd=0;hnd<=4u;++hnd)for(low=0;low<=2u;++low) {
+                    uint32_t ord[54],z,w=0,p2,dup,nres2=0,npo=0,nd2=0;
+                    const uint32_t reservedUsed=hnd<2u?hnd:2u;
+                    if(low>reservedUsed || (hnd==0u && low))continue;
+                    /* hosts: (4-hnd) direct (top 20), `low` at ranks 21.., the rest below 24 */
+                    for(z=0;z<54u;++z){int ish=0;uint32_t hh;for(hh=0;hh<4u;++hh)if(eq[z]==HOST[hh])ish=1;if(!ish)ord[w++]=eq[z];}
+                    assert(w==50u);
+                    {   uint32_t full[54],fw=0,oi=0,hi=0;
+                        for(z=0;z<54u;++z) {
+                            int put=0;
+                            if(z<20u && hi<4u-hnd){full[fw++]=HOST[hi++];put=1;}
+                            else if(z>=20u && z<24u && hi<4u-hnd+low){full[fw++]=HOST[hi++];put=1;}
+                            else if(z>=30u && hi<4u){full[fw++]=HOST[hi++];put=1;}
+                            if(!put)full[fw++]=ord[oi++];
+                        }
+                        assert(fw==54u && hi==4u);
+                        assert(ExpCe_AllocationPreview(EU,full,54u,&nd2,&nres2,&npo,pool));
+                        assert(nd2==20u && nres2==reservedUsed && npo==(nres2==1u?12u:8u));
+                        for(p2=0;p2<npo;++p2) {
+                            for(dup=0,z=0;z<20u;++z)if(full[z]==pool[p2])dup=1;
+                            assert(!dup);
+                            for(z=p2+1u;z<npo;++z)assert(pool[z]!=pool[p2]);
+                        }
+                        assert(20u+nres2+(nres2==0u?4u:nres2==1u?3u:2u)==24u);
+                    }
+                }
+            }
+            puts("EURO2028_FINAL_TOURNAMENT_24_FINALISTS_51_GAMES_HOSTS_THIRDS_PLAYOFF_SCENARIOS=PASS");
+        }
         {   /* 2028/29 format (user decision 28/11/2026, definition NL28): access list = 2026/27
              * final ranking; 3 leagues x 3 groups of 6 by bands of 18 and pots of 2; each team
              * 6 games, 5 opponents, 3 home / 3 away, same-pot pair twice; QF = League A

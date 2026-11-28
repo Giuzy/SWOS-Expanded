@@ -14,8 +14,11 @@
 #include "expanded_car_compact.h"
 #include "expanded_edition_archive.h"
 #include "expanded_ce_engine.h"
+#include "expanded_player_identity.h"
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_discipline.h"
+#include "expanded_ce_player_discipline.h"
+#include "expanded_ce_engine.h"
 #include <limits.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -37,6 +40,7 @@ typedef struct ExpandedCarWorld {
      * NULL = absent (pre-ranking CAR: rebuilt from persisted results). */
     char *fifa;
     char *disc;   /* v00.13.355 "DS01;" discipline text, NULL = absent */
+    char *pdisc;  /* v00.13.359 "PD01;" player discipline text, NULL = absent */
     uint8_t active;
 } ExpandedCarWorld;
 static ExpandedCarWorld s_worlds[WORLD_COUNT];
@@ -46,7 +50,7 @@ static void exp_car_clear(ExpandedCarWorld *w)
     if(!w)return;
     free(w->fixtures);free(w->ledger);free(w->events);
     ExpArchive_Free(&w->archive);
-    free(w->lifecycle);free(w->fifa);free(w->disc);
+    free(w->lifecycle);free(w->fifa);free(w->disc);free(w->pdisc);
     memset(w,0,sizeof *w);
 }
 static int exp_car_alloc(ExpandedCarWorld *w,uint16_t world,
@@ -84,6 +88,8 @@ void ExpandedUniversal_CarResetCurrent(void)
     if(World_Current()<WORLD_COUNT)exp_car_clear(&s_worlds[World_Current()]);
     ExpFifa_Reset(); /* ranking state belongs to the career of this world */
     ExpCeDisc_Reset();
+    ExpPd_Reset();
+    ExpPid_Reset();
     if(World_Current()==WORLD_2627)ExpandedUniversalLive_ResetCpuBatch();
 }
 int ExpandedUniversal_CarBegin(ExpandedWorldDate date,uint32_t capacity)
@@ -188,6 +194,7 @@ static int exp_car_emit_registry(ExpandedUniversalRegistry *r,
                                  const char *lifecycle_hex,
                                  const char *fifa_text,
                                  const char *disc_text,
+                                 const char *pdisc_text,
                                  mjson_print_fn_t output,void *user)
 {
     ExpandedCarEventIndex *events=NULL;
@@ -264,6 +271,8 @@ static int exp_car_emit_registry(ExpandedUniversalRegistry *r,
         result=mjson_printf(output,user,",\n  %Q:%Q","fifa_ranking",fifa_text);
     if(result>0 && disc_text)
         result=mjson_printf(output,user,",\n  %Q:%Q","ce_discipline",disc_text);
+    if(result>0 && pdisc_text)
+        result=mjson_printf(output,user,",\n  %Q:%Q","ce_player_discipline",pdisc_text);
     fprintf(stderr,"[universal-perf] CAR_EMIT_TIMING format=UE02 "
         "fixtures=%lu binary_bytes=%lu json_bytes=%lu validate_ms=%llu "
         "encode_ms=%llu status=%s\n",
@@ -287,12 +296,14 @@ int ExpandedUniversal_CarEmit(mjson_print_fn_t output,void *user)
         int ok;
         char *fifa=ExpFifa_Active()?ExpFifa_Encode():NULL;
         char *disc=ExpCeDisc_Encode();
-        if(ExpCe_EditionCount() && !hex){free(fifa);free(disc);return 0;} /* never drop the lifecycle */
-        if(ExpFifa_Active() && !fifa){free(hex);free(disc);return 0;} /* never drop the ranking */
-        if(ExpCeDisc_Count() && !disc){free(hex);free(fifa);return 0;}
+        char *pdisc=(ExpPd_Count()||ExpPid_Count())?ExpPd_Encode():NULL;
+        if(ExpCe_EditionCount() && !hex){free(fifa);free(disc);free(pdisc);return 0;} /* never drop the lifecycle */
+        if(ExpFifa_Active() && !fifa){free(hex);free(disc);free(pdisc);return 0;} /* never drop the ranking */
+        if(ExpCeDisc_Count() && !disc){free(hex);free(fifa);free(pdisc);return 0;}
+        if((ExpPd_Count()||ExpPid_Count()) && !pdisc){free(hex);free(fifa);free(disc);return 0;}
         ok=exp_car_emit_registry(r,(uint16_t)World_Current(),
-            &s_worlds[World_Current()].archive,hex,fifa,disc,output,user);
-        free(hex);free(fifa);free(disc);
+            &s_worlds[World_Current()].archive,hex,fifa,disc,pdisc,output,user);
+        free(hex);free(fifa);free(disc);free(pdisc);
         return ok;
     }
 }
@@ -310,6 +321,7 @@ struct ExpandedUniversalCarSnapshot {
     ExpCeSnapshot *lifecycle;         /* Fase 2: owned copy, NULL = none */
     char *fifa;                       /* FIFA ranking text, NULL = none */
     char *disc;                       /* discipline text, NULL = none */
+    char *pdisc;                      /* v00.13.359 player discipline text, NULL = none */
 };
 int ExpandedUniversal_CarSnapshotCapture(ExpandedUniversalCarSnapshot **out)
 {
@@ -339,13 +351,19 @@ int ExpandedUniversal_CarSnapshotCapture(ExpandedUniversalCarSnapshot **out)
         ExpArchive_Free(&s->archive);free(s);
         return 0;
     }
+    if((ExpPd_Count()||ExpPid_Count()) && !(s->pdisc=ExpPd_Encode())) {
+        free(s->fixtures);free(s->ledger);free(s->events);
+        ExpArchive_Free(&s->archive);ExpCe_SnapshotRelease(s->lifecycle);free(s);
+        return 0;
+    }
     if(ExpCeDisc_Count() && !(s->disc=ExpCeDisc_Encode())) {
+        free(s->pdisc);
         free(s->fixtures);free(s->ledger);free(s->events);
         ExpArchive_Free(&s->archive);ExpCe_SnapshotRelease(s->lifecycle);free(s);
         return 0;
     }
     if(ExpFifa_Active() && !(s->fifa=ExpFifa_Encode())) {
-        free(s->disc);
+        free(s->disc);free(s->pdisc);
         free(s->fixtures);free(s->ledger);free(s->events);
         ExpArchive_Free(&s->archive);ExpCe_SnapshotRelease(s->lifecycle);free(s);
         return 0;
@@ -376,7 +394,7 @@ int ExpandedUniversal_CarEmitSnapshot(ExpandedUniversalCarSnapshot *s,
         char *hex=s->lifecycle?ExpCe_SnapshotEncodeHex(s->lifecycle,s->world,&ll):NULL;
         int ok;
         if(s->lifecycle && !hex)return 0;
-        ok=exp_car_emit_registry(&s->reg,s->world,&s->archive,hex,s->fifa,s->disc,output,user);
+        ok=exp_car_emit_registry(&s->reg,s->world,&s->archive,hex,s->fifa,s->disc,s->pdisc,output,user);
         free(hex);
         return ok;
     }
@@ -390,7 +408,7 @@ void ExpandedUniversal_CarSnapshotRelease(ExpandedUniversalCarSnapshot *s)
     if(!s)return;
     free(s->fixtures);free(s->ledger);free(s->events);
     ExpArchive_Free(&s->archive);ExpCe_SnapshotRelease(s->lifecycle);
-    free(s->fifa);free(s->disc);free(s);
+    free(s->fifa);free(s->disc);free(s->pdisc);free(s);
 }
 /* Parse a complete candidate in TEMPORARY heap memory. No current world
  * state changes on failed CRC, world, civil clock, event or ledger proof.
@@ -652,6 +670,23 @@ static int exp_car_parse_disc(const char *json,int size,ExpandedCarWorld *candid
     candidate->disc=text;
     return 1;
 }
+/* v00.13.359 "PD01;" player discipline section (validated in scratch) */
+static int exp_car_parse_pdisc(const char *json,int size,ExpandedCarWorld *candidate,int present)
+{
+    const char *tok=NULL;
+    int tlen=0;
+    const int kind=mjson_find(json,size,"$.ce_player_discipline",&tok,&tlen);
+    char *text;
+    if(kind==MJSON_TOK_INVALID || kind==MJSON_TOK_NULL)return 1;
+    if(!present || kind!=MJSON_TOK_STRING || tlen<6 || tlen>INT_MAX-1)return 0;
+    text=(char *)malloc((size_t)tlen+1u);
+    if(!text)return 0;
+    if(mjson_get_string(json,size,"$.ce_player_discipline",text,tlen+1)<=0 || !ExpPd_Validate(text)) {
+        free(text);return 0;
+    }
+    candidate->pdisc=text;
+    return 1;
+}
 static int exp_car_parse(const char *json,int size,
                          ExpandedCarWorld *candidate,int *present,
                          uint16_t expected_world)
@@ -662,7 +697,8 @@ static int exp_car_parse(const char *json,int size,
         return 0;
     if(!exp_car_parse_lifecycle(json,size,candidate,*present,expected_world) ||
        !exp_car_parse_fifa(json,size,candidate,*present,expected_world) ||
-       !exp_car_parse_disc(json,size,candidate,*present))
+       !exp_car_parse_disc(json,size,candidate,*present) ||
+       !exp_car_parse_pdisc(json,size,candidate,*present))
         goto fail;
     kind=mjson_find(json,size,"$.universal_archive",&tok,&tlen);
     if(kind==MJSON_TOK_INVALID || kind==MJSON_TOK_NULL) {
@@ -1005,9 +1041,11 @@ int ExpandedUniversal_CarSaveCompletion(void *user,
         static ExpFifaUndo fifa_undo;
         const int fifa=ok?ExpandedUniversal_FifaRecord(f,&proposal->played.score,&fifa_undo):0;
         const int disc=ok?ExpandedUniversal_DisciplineRecord(f,&proposal->witness):0;
+        const int pdisc=ok?ExpandedUniversal_PlayerDisciplineRecord(f,&proposal->witness):0;
         if(ok)ok=Expanded_AutoCareer_SaveChecked("universal-fixture-complete");
         if(!ok && fifa==1)ExpFifa_Undo(&fifa_undo);
         if(!ok && disc==1)ExpCeDisc_Undo(f->event_id);
+        if(!ok && pdisc==1){ExpPd_UndoEvent(f->event_id);ExpPid_UndoEvent(f->event_id);}
     }
     saved_ms=Platform_NowMs();
     *entry=saved;*event=old_event;
@@ -1064,6 +1102,51 @@ char *ExpandedUniversal_CarTakeLifecycle(void)
     s_worlds[World_Current()].lifecycle=NULL;
     return t;
 }
+char *ExpandedUniversal_CarTakePlayerDiscipline(void)
+{
+    char *t;
+    if(World_Current()>=WORLD_COUNT)return NULL;
+    t=s_worlds[World_Current()].pdisc;
+    s_worlds[World_Current()].pdisc=NULL;
+    return t;
+}
+/* v00.13.360 shared identity: appearances/goals of the tracked persons of a
+ * completed fixture (once per event; kind from the side's participant kind) */
+int ExpandedUniversal_PlayerIdentityRecord(const ExpandedUniversalFixture *f,
+                                           const ExpandedUniversalMatchWitness *w)
+{
+    uint8_t kind[EXP_WITNESS_MAX_PSTATS];
+    uint32_t i;
+    if(!f || !w || !w->nps)return 0;
+    for(i=0;i<w->nps && i<EXP_WITNESS_MAX_PSTATS;++i)
+        kind[i]=(uint8_t)((w->ps_side[i]?f->away.kind:f->home.kind)==EXP_PARTICIPANT_NATIONAL?
+                          EXP_PID_KIND_NATIONAL:EXP_PID_KIND_CLUB);
+    return ExpPid_RecordMatch(f->event_id,f->key.edition.competition.stable_competition,w->nps,
+                              w->ps_pid,kind,w->ps_app,w->ps_goals);
+}
+/* v00.13.359: player discipline of a completed fixture (competition rules of
+ * its phase): suspended players served this match, then the new cards count */
+int ExpandedUniversal_PlayerDisciplineRecord(const ExpandedUniversalFixture *f,
+                                             const ExpandedUniversalMatchWitness *w)
+{
+    ExpPdRules rules;
+    ExpPdCard cards[EXP_WITNESS_MAX_PCARDS];
+    const ExpandedEditionKey *k;
+    uint32_t i,n=0;
+    if(!f || !w)return 0;
+    k=&f->key.edition;
+    if(!ExpCe_PlayerDisciplineRules(k->competition.stable_competition,EXP_CE_STAGE_PHASE(f->key.stage),&rules))return 0;
+    (void)ExpPd_Serve(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,f->home.stable_club);
+    (void)ExpPd_Serve(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,f->away.stable_club);
+    for(i=0;i<w->npcards && i<EXP_WITNESS_MAX_PCARDS;++i)
+        cards[n++]=(ExpPdCard){w->pc_side[i],w->pc_player[i],w->pc_yellow[i],w->pc_red[i]};
+    (void)ExpPd_RecordCards(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
+                            f->home.stable_club,cards,n,0u,&rules);
+    (void)ExpPd_RecordCards(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
+                            f->away.stable_club,cards,n,1u,&rules);
+    ExpandedUniversal_PlayerIdentityRecord(f,w);
+    return 1;
+}
 char *ExpandedUniversal_CarTakeDiscipline(void)
 {
     char *t;
@@ -1098,6 +1181,11 @@ int ExpandedUniversal_FifaRecord(const ExpandedUniversalFixture *f,
     if(undo)memset(undo,0,sizeof *undo);
     if(!f || !sc || !ExpFifa_Active() ||
        !ExpCe_FixtureFifa(f,&importance,&protect))return 0;
+    if(sc->flags&EXP_CE_SCORE_HISTORICAL_PRE) {   /* v00.13.360 already in the FIFA seed */
+        fprintf(stderr,"[fifa-ranking] SKIPPED_PRE_START event=%llu (included in the seed)\n",
+                (unsigned long long)f->event_id);
+        return 0;
+    }
     r=ExpFifa_Apply(f->event_id,f->day_index,f->home.stable_club,f->away.stable_club,
                     importance,protect,
                     ExpFifa_ResultFromScore(sc->home,sc->away,
@@ -1206,19 +1294,27 @@ int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
     if(world>=WORLD_COUNT || !s_worlds[world].active || !f || !n)return 0;
     w=&s_worlds[world];r=&w->reg;
     if(r->recovery_required || r->fixture_count>UINT32_MAX-n)return 0;
-    for(i=0;i<n;++i)
+    for(i=0;i<n;++i) {
+        ExpandedFixtureScore hs;
         if(!ExpandedUniversal_FixtureValid(&f[i]) ||
-           f[i].key.edition.competition.world!=r->world ||
-           f[i].day_index<r->scheduler.clock.day_index)return 0;
+           f[i].key.edition.competition.world!=r->world)return 0;
+        /* v00.13.360 a past date only for a verified result played before the
+         * career START (approved historical edition): inserted as PLAYED */
+        if(f[i].day_index<r->scheduler.clock.day_index &&
+           !(ExpCe_HistoricalResult(&f[i],&hs) && (hs.flags&EXP_CE_SCORE_HISTORICAL_PRE)))return 0;
+    }
     if(!exp_car_reserve(w,r->fixture_count+n) || !exp_car_backup(w,&b))return 0;
     base=r->fixture_count;
     for(i=0;i<n;++i) {
+        ExpandedFixtureScore hs;
+        const int past=f[i].day_index<r->scheduler.clock.day_index && ExpCe_HistoricalResult(&f[i],&hs);
         r->fixtures[base+i]=f[i];
         memset(&r->ledger.entries[base+i],0,sizeof r->ledger.entries[0]);
         r->ledger.entries[base+i].key=f[i].key;
-        r->ledger.entries[base+i].state=EXP_FIXTURE_SCHEDULED;
+        r->ledger.entries[base+i].state=past?EXP_FIXTURE_PLAYED:EXP_FIXTURE_SCHEDULED;
+        if(past)r->ledger.entries[base+i].score=hs;
         r->scheduler.events[base+i]=(ExpandedScheduledEvent){
-            f[i].event_id,0u,f[i].day_index,10u,EXP_EVENT_FIXTURE,EXP_EVENT_PENDING};
+            f[i].event_id,0u,f[i].day_index,10u,EXP_EVENT_FIXTURE,past?EXP_EVENT_COMPLETE:EXP_EVENT_PENDING};
     }
     r->fixture_count=r->ledger.count=r->scheduler.count=base+n;
     /* full proof: unique ids/keys, ledger pairing, no club twice a day */

@@ -36,6 +36,7 @@
 #include "expanded_squad_layout.h"
 #include "expanded_career_job_offer_flash.h" /* native OG new-offer blink */
 #include "expanded_business_rules.h"
+#include "expanded_national_2627.h" /* v00.13.359 national coach calendar: nation -> domestic league */
 
 extern int32_t _newBalance, _gateReceipts, _competitionBonuses;
 extern uint16_t _selTeamNumber, _currentSeasonShowing;
@@ -2472,7 +2473,7 @@ static void ui_paint_compact_fixture(const UICompactFixture *r,unsigned index)
          * No opponent, score, stage, action color or invented fixture. */
         ui_native_text(29,y,34,2,date,-1);
         /* v342: a cursor-only line (today, no calendar line) carries no text */
-        if(r->first[0])ui_native_text(102,y,199,2,"SEASON BREAK",-1);
+        if(r->first[0])ui_native_text(102,y,199,2,r->first,-1);   /* SEASON BREAK / SEASON IN COURSE */
         return;
     }
     if(r->expandedBolivia) {
@@ -2751,13 +2752,15 @@ static void ui_ce_round_text(const ExpandedUniversalRegistry *reg,const Expanded
         if(ExpandedEditionKey_Equal(x->key.edition,f->key.edition) && x->key.stage==f->key.stage &&
            x->key.leg==f->key.leg)++ties;
     }
-    if(phase==EXP_CE_PLAYOUT_PHASE)snprintf(out,n,"PLAY-OUT");
+    const ExpCeDef *dp=ExpCe_Definition(f->key.edition.competition.stable_competition);
+    const int playout=phase==EXP_CE_PLAYOUT_PHASE && dp && ExpCe_PlayoutActive(dp);   /* v00.13.357 */
+    if(playout)snprintf(out,n,"PLAY-OUT");
     else if(ties==1u)snprintf(out,n,"FINAL");
     else if(ties==2u)snprintf(out,n,"SEMI-FINAL");
     else if(ties==4u)snprintf(out,n,"QUARTER-FINAL");
     else snprintf(out,n,"ROUND OF %u",(unsigned)(ties*2u));
     {   const ExpCeDef *d=ExpCe_Definition(f->key.edition.competition.stable_competition);
-        const unsigned legs=!d?1u:phase==EXP_CE_PLAYOUT_PHASE?d->playout.match.legs:
+        const unsigned legs=!d?1u:playout?d->playout.match.legs:
                             (phase<d->nphases?d->phases[phase].match.legs:1u);
         if(legs==2u)snprintf(out+strlen(out),n-strlen(out)," L%u",(unsigned)f->key.leg+1u);
     }
@@ -2777,12 +2780,29 @@ static void ui_render_ce_calendar(void)
        !ExpandedUniversalLive_Today(&civil.today) ||
        !ExpandedWorld_DateToIndex(civil.today,&today))return;
     const uint8_t file=(uint8_t)(_selTeamNumber>>8);
-    const uint8_t country=World_FileCountry(file);
-    const uint16_t slot=World_Slot(file,(uint8_t)_selTeamNumber);
-    if(slot>=WORLD_SLOTS || World_SlotTeam(country,slot)!=_selTeamNumber)
-        return;
-    manager=(ExpandedClubKey){(uint16_t)WORLD_2627,
-        ((uint32_t)country<<16)|((uint32_t)slot+1u),EXP_PARTICIPANT_CLUB};
+    /* v00.13.359 (user 28/11/2026): a national-team coach (OG files 80..85) has
+     * the calendar of his NATIONAL team; weeks without its matches read
+     * SEASON IN COURSE while the domestic league of that nation is being
+     * played, SEASON BREAK otherwise. */
+    int national=0;
+    uint8_t league_country=0xFFu;
+    if(file>=80u && file<=85u) {
+        unsigned q;
+        national=1;
+        manager=ExpandedNationalKey((uint16_t)WORLD_2627,_selTeamNumber);
+        for(q=0;q<EXP_NATIONAL_COUNT;++q)
+            if(kExpandedNational2627[q].og.countryNumber==file &&
+               kExpandedNational2627[q].og.teamOrdinal==(uint8_t)_selTeamNumber &&
+               kExpandedNational2627[q].og.teamFileId!=255u)
+                league_country=World_FileCountry(kExpandedNational2627[q].og.teamFileId);
+    } else {
+        const uint8_t country=World_FileCountry(file);
+        const uint16_t slot=World_Slot(file,(uint8_t)_selTeamNumber);
+        if(slot>=WORLD_SLOTS || World_SlotTeam(country,slot)!=_selTeamNumber)
+            return;
+        manager=(ExpandedClubKey){(uint16_t)WORLD_2627,
+            ((uint32_t)country<<16)|((uint32_t)slot+1u),EXP_PARTICIPANT_CLUB};
+    }
     for(uint32_t i=0u;i<reg->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&reg->fixtures[i];
         if(ExpandedClubKey_Equal(f->home,manager) ||
@@ -2791,7 +2811,10 @@ static void ui_render_ce_calendar(void)
             if(f->day_index>finalDay)finalDay=f->day_index;
         }
     }
-    if(!selected || selected>UINT32_MAX-4000u)return;
+    if((!selected && !national) || selected>UINT32_MAX-4000u)return;
+    if(national) {   /* no national match left: the weeks run until today + 1 year */
+        if(finalDay<today+365)finalDay=today+365;
+    }
     /* v342: one weekly stop per week of the WHOLE career span (was 54 weeks from the
      * first 1 July only: no SEASON BREAK at all from the second year on) + today. */
     {   ExpandedWorldDate fy={World_FirstYear(),7u,1u};
@@ -2900,9 +2923,22 @@ static void ui_render_ce_calendar(void)
         }
         if(!exists) {
             UICompactFixture *r=&rows[count++];
+            int in_course=0;
+            if(national && league_country!=0xFFu) {
+                /* the nation's domestic league (any division, CE type 0) has a
+                 * match within the season span around this week */
+                int32_t lo=INT32_MAX,hi=INT32_MIN;
+                for(uint32_t j=0u;j<reg->fixture_count;++j) {
+                    const ExpandedUniversalFixture *x=&reg->fixtures[j];
+                    if(x->competition_type!=0u || x->country!=league_country)continue;
+                    if(x->day_index<=idx && x->day_index>idx-120 && x->day_index>hi)hi=x->day_index;
+                    if(x->day_index>idx-7 && x->day_index<idx+120 && x->day_index<lo)lo=x->day_index;
+                }
+                in_course=hi!=INT32_MIN && lo!=INT32_MAX;   /* matches before and after: season running */
+            }
             r->dayKey=key;r->day=stop.day;r->month=stop.month;
             r->seasonBreak=1u;r->expandedBolivia=1u;
-            snprintf(r->first,sizeof r->first,"SEASON BREAK");
+            snprintf(r->first,sizeof r->first,"%s",in_course?"SEASON IN COURSE":"SEASON BREAK");
         }
         cursor=stop;lastStop=idx;
     }

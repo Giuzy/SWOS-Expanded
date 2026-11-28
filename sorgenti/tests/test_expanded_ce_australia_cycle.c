@@ -73,7 +73,7 @@ static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static uint32_t h_div(void *u,uint8_t c,uint8_t d,ExpandedClubKey *o,uint32_t cap)
 {(void)u;(void)c;(void)d;(void)o;(void)cap;return 0u;}
-static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div};
+static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div,NULL};
 static int32_t D(int y,int m,int d)
 {
     int32_t out=-1;

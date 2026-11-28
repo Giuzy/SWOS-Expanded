@@ -1075,6 +1075,14 @@ void Career_MaybeGenerateJobOffer(void)
     }
 
 checkNational:
+#ifdef SWOS_SDL_BUILD
+    {   /* v00.13.360 (user 28/11/2026): no national-team coach appointment while
+         * a CE edition marked "ct_gate" (World Cup 2026, until its final) is live */
+        extern int ExpCe_NationalCoachGate(void);
+        if (ExpCe_NationalCoachGate())
+            goto noNational;
+    }
+#endif
     /* Try national team offer */
     if (_sameNationalCallFlag == 0) {
         uint16_t natCall = _lastNationalityCall;

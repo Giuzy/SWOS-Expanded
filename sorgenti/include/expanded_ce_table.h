@@ -21,6 +21,9 @@
 /* score.flags bits written by the OG adapters (witness). */
 #define EXP_CE_SCORE_EXTRA_TIME 0x01u  /* extra time was played */
 #define EXP_CE_SCORE_PENALTIES  0x02u  /* shoot-out was played */
+#define EXP_CE_SCORE_POSITION_PSO 0x04u /* v00.13.358 group shoot-out for the RANKING only
+                                         (EURO Art 20.02): result, points and goals
+                                         unchanged; penalties_home/away hold it */
 #define EXP_CE_SCORE_START_HISTORY 0x08u /* verified pre-START, never an OG witness */
 typedef struct ExpCeInitialDeduction { uint32_t club, points; } ExpCeInitialDeduction;
 /* Immutable rules of a seeded edition; loaded from the same START JSON
@@ -34,6 +37,9 @@ typedef struct ExpCeTableRow {
     uint32_t played,wins,draws,losses,goals_for,goals_against,away_goals_for;
     uint32_t away_wins;            /* v00.13.355 */
     uint32_t points;
+    /* v00.13.358 sums over the opponents met in the stage (UCL 2026/27 art 18
+     * comparator): their points, goal difference and goals for */
+    int64_t opp_points, opp_goal_diff, opp_goals_for;
     uint32_t rank; /* 1-based after sorting */
 } ExpCeTableRow;
 
@@ -54,6 +60,10 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
 typedef uint32_t (*ExpCeAccessRank)(void *user,ExpandedEditionKey edition,ExpandedClubKey club);
 typedef int (*ExpCeDisciplineOf)(void *user,uint64_t event_id,uint32_t *home,uint32_t *away);
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user);
+/* v00.13.357 rank of a club in the edition's interim snapshot (INTERIM_RANK) */
+void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
+/* v00.13.358 FIFA ranking position of a national team (FIFA_RANK criterion) */
+void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa);
 /* 1 = every fixture of (edition, stage) is PLAYED (no SCHEDULED/CLAIMED). */
 int ExpCeTable_StageComplete(const ExpandedUniversalRegistry *r,
                              ExpandedEditionKey edition,uint32_t stage,

@@ -7419,9 +7419,10 @@ static void Expanded_NationRankingSelect(MenuEntry *e)
 /* v00.13.355 (user 28/11/2026, authorized): region screen with a CE
  * competition button (EUROPE: NATIONS LEAGUE) in the bottom-right slot;
  * its EXIT button is removed and BACK is B / ESC. Read-only viewer. */
-static uint32_t s_expRegionDef;
+static uint32_t s_expRegionDef,s_expRegionDefL;
 static uint8_t s_expRegionNoExit;
-static char s_expRegionLabel[40];
+static char s_expRegionLabel[40],s_expRegionLabelL[40];
+static int8_t s_expNav87Right=88,s_expNav89Left=88;   /* OG navigation 87 -> 88 <- 89 */
 int Expanded_RegionNoExitActive(void)
 {
     extern uint8_t _selectTeamsMenu[];
@@ -7432,6 +7433,14 @@ static void Expanded_RegionCompetitionSelect(MenuEntry *e)
     extern int ExpCeViewer_OpenDefinition(uint32_t);
     (void)e;
     if(s_expRegionDef)(void)ExpCeViewer_OpenDefinition(s_expRegionDef);
+}
+/* v00.13.360 (user 28/11/2026, option A): second region competition button in
+ * the bottom-left slot (entry 87), e.g. EUROPE: EURO */
+static void Expanded_RegionCompetitionSelectL(MenuEntry *e)
+{
+    extern int ExpCeViewer_OpenDefinition(uint32_t);
+    (void)e;
+    if(s_expRegionDefL)(void)ExpCeViewer_OpenDefinition(s_expRegionDefL);
 }
 #endif
 __attribute__((used, externally_visible))
@@ -7451,10 +7460,29 @@ void CheckNumberOfTeams(void)
         _menuEntries[87].isInvisible = 1;
 #ifdef SWOS_SDL_BUILD
         {   /* v00.13.355 region competition button (data: viewer_region) */
-            extern uint32_t ExpCeViewer_RegionButton(uint8_t,char *,size_t);
-            const uint32_t def=g_expSelectTeamsCountry>=80u && g_expSelectTeamsCountry<=85u ?
-                ExpCeViewer_RegionButton((uint8_t)g_expSelectTeamsCountry,
+            extern uint32_t ExpCeViewer_RegionButton(uint8_t,uint8_t,char *,size_t);
+            const int reg=g_expSelectTeamsCountry>=80u && g_expSelectTeamsCountry<=85u;
+            const uint32_t def=reg ?
+                ExpCeViewer_RegionButton((uint8_t)g_expSelectTeamsCountry,0u,
                                          s_expRegionLabel,sizeof s_expRegionLabel):0u;
+            const uint32_t defl=reg ?
+                ExpCeViewer_RegionButton((uint8_t)g_expSelectTeamsCountry,1u,
+                                         s_expRegionLabelL,sizeof s_expRegionLabelL):0u;
+            /* OG navigation restored, then rewired 87 <-> 89 when both buttons show */
+            _menuEntries[87].rightEntry=s_expNav87Right;
+            _menuEntries[89].leftEntry=s_expNav89Left;
+            if(defl) {
+                MenuEntry *e=&_menuEntries[87];
+                s_expRegionDefL=defl;
+                e->isInvisible=0;
+                e->isDisabled=0;
+                e->content=ENTRY_STRING;
+                e->fg=(uintptr_t)s_expRegionLabelL;
+                e->bgColor=(uint16_t)((e->bgColor&0xFFF0u)+YELLOW_GREEN_BLACK_14);
+                e->onSelect=Expanded_RegionCompetitionSelectL;
+                e->controlMask=0x21u; /* FIRE only */
+                if(def){e->rightEntry=89;_menuEntries[89].leftEntry=87;}
+            }
             if(def) {
                 MenuEntry *e=&_menuEntries[89];
                 s_expRegionDef=def;

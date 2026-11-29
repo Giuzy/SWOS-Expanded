@@ -331,7 +331,8 @@
 /* v366: 30 CT call-ups, legacy CAR metadata extension (source prepared). */
 /* v367: CE QUICK cache invalidation and dated parallel KO finals (prepared). */
 /* v367 candidate also retains the derived edition row index on unchanged CAR layout. */
-#define SWOS_EXPANDED_VERSION "00.13.368"
+/* v369: default strength ON, debug commands, CT base-player suggestion add, unemployed club WORLD. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.369"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

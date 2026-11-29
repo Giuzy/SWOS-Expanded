@@ -2926,3 +2926,9 @@ v363 Windows compile EXIT0, map approved; five isolated CE link failures missing
 
 ### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
 Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.
+
+
+### v00.13.369 — 29/11/2026 (user-approved)
+Strength preview default ON until F12+S toggle, retained for the process; F12+H command legend. Unemployed WORLD uses club projection, CT NATIONS separate. CT SUGGEST PLAYERS: up/down select, left/right role, A adds eligible base club player via shared OG empty-slot writer up to 30, B back; no automatic replacements; at 30 or with no compatible free slot, open OG pending replacement to select a compatible existing player, preserving count and abort. EXTRA remains visible/read-only pending identity and physical-state support. See RG v369 and engine discoveries; Windows/GP/CONTINUE not proven, no new save format.
+
+User clarification before commit: A adds when below30 and compatible empty slot available; otherwise uses the original OG pending-add screen to explicitly choose an existing compatible player or ABORT. At 30 label REPLACE; count unchanged on substitution. No automatic removal. EXTRA remains not addable pending safe shared identity/physical-state readers (CT gate, PID base16 and packed memory fallback); user requested if possible. ST source anchors only, no Windows/gameplay/CAR proof. RG-T add 29→30, replace at 30, abort without mutation, incompatible target, duplicate, normal manual add unchanged.

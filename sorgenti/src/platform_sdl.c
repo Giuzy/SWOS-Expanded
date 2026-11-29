@@ -385,7 +385,7 @@ static volatile Uint32 s_last_main_render_ms;
 static volatile int s_screenshot_request;
 /* One F12 read-only OG dashboard; no obsolete F12+C / F10 subpages. */
 static volatile int s_world_debug_visible;
-static SDL_atomic_t s_debug_strength_visible,s_debug_strength_board;
+static SDL_atomic_t s_debug_strength_visible={1},s_debug_strength_board;
 static SDL_atomic_t s_debug_strength_xy[2],s_debug_strength_value[2];
 void Platform_DebugStrengthPublish(unsigned board,int x1,int y1,int v1,int x2,int y2,int v2)
 {
@@ -2116,6 +2116,10 @@ static void pump_events_any_thread(void)
             }
             if (ev.key.repeat == 0 && s_world_debug_visible) {
                 SDL_Keycode code = ev.key.keysym.sym;
+                if (code == SDLK_h) {
+                    s_world_perf_page=2;
+                    continue;
+                }
                 if (code == SDLK_9 || code == SDLK_KP_9) {
                     s_world_perf_page=1;
                     continue;
@@ -3003,11 +3007,39 @@ static void draw_world_debug_overlay(void)
     SDL_RenderFillRect(s_renderer,&panel);
     SDL_SetRenderDrawColor(s_renderer,70,149,181,255);
     SDL_RenderDrawRect(s_renderer,&panel);
-    SDL_RenderDrawLine(s_renderer,s_world_perf_page?476:378,103,
-                       s_world_perf_page?476:378,515);
+    if(s_world_perf_page!=2)
+        SDL_RenderDrawLine(s_renderer,s_world_perf_page?476:378,103,
+                           s_world_perf_page?476:378,515);
 
     char line[160];
-    if(s_world_perf_page) {
+    if(s_world_perf_page==2) {
+        static const char *const legend[]={
+            "F12     APRI / CHIUDI DEBUG",
+            "F9      SCREENSHOT CON DEBUG",
+            "F12+0   STATO OG / CE",
+            "F12+9   PRESTAZIONI",
+            "F12+H   LEGENDA COMANDI",
+            "F12+S   FORZA SQUADRE ON / OFF",
+            "F12+1   VITTORIA SEMPRE",
+            "F12+2   SCONFITTA SEMPRE",
+            "F12+4   PAREGGIO SEMPRE",
+            "F12+3   ESONERO PROSSIMA PARTITA",
+            "F12+O   OFFERTA DOPO 7 GIORNI",
+            "F12+5   VELOCITA 4X (PARTITA CARRIERA)",
+            "F12+6   FINE PARTITA (1 / 2 / 4 ATTIVO)",
+            "F12+7   SALTO 5 ANNI (DISOCCUPATO)",
+            "F12+8   STRESS 70 ANNI OG (DISOCCUPATO)",
+            "F12+N   NUOVA CARRIERA (TITLE)"
+        };
+        diag_f12_line(26,25,"F12 / LEGENDA COMANDI",88,207,255);
+        diag_f12_line(26,44,"APRI F12, POI PREMI IL TASTO INDICATO.",226,236,245);
+        for(unsigned i=0;i<sizeof legend/sizeof legend[0];++i)
+            diag_f12_line(26,72+(int)i*25,legend[i],226,236,245);
+        diag_f12_line(26,509,"7/8: SOLO CARRIERE DI TEST. NON TUTTI I COMANDI VALIDI IN OGNI MODALITA.",255,194,97);
+        diag_f12_end("F12_COMMANDS");
+        goto finish;
+    }
+    if(s_world_perf_page==1) {
         static const char *const names[EXP_PERF_COUNT]={
             "OG WORLD TICK", "OG LEGHE", "OG COPPE", "OG INTERNAZ.",
             "OG ALTRO", "FORWARD DISOCC.", "FINISH SEASON",
@@ -3019,7 +3051,7 @@ static void draw_world_debug_overlay(void)
         snprintf(line,sizeof line,"F12+9 / PRESTAZIONI %s (SOLO QUESTO MONDO)",
                  World_Tag());
         diag_f12_line(26,25,line,88,207,255);
-        diag_f12_line(26,43,"F12+0 SALUTE OG  |  F12 CHIUDE  |  TEMPI IN MS",
+        diag_f12_line(26,43,"F12+0 SALUTE  |  F12+H COMANDI  |  F12 CHIUDE",
                       226,236,245);
         diag_f12_line(26,66,"ULTIMO / MEDIA / PEGGIORE / TOTALE - SOLO OSSERVAZIONI",
                       162,180,193);
@@ -3048,8 +3080,9 @@ static void draw_world_debug_overlay(void)
         goto finish;
     }
     diag_f12_line(26,25,"F12 / MONDO OG - COPERTURA E SALUTE",88,207,255);
-    snprintf(line,sizeof line,"F12+S STRENGTH [%s]",SDL_AtomicGet(&s_debug_strength_visible)?"ON":"OFF");
+    snprintf(line,sizeof line,"F12+S FORZA [%s]",SDL_AtomicGet(&s_debug_strength_visible)?"ON":"OFF");
     diag_f12_line(420,25,line,SDL_AtomicGet(&s_debug_strength_visible)?100:162,232,193);
+    diag_f12_line(420,44,"F12+H COMANDI",88,207,255);
     /* F12+1/2/3 already work; reserve ONLY the far-right header
      * x=680..935 (960px logical). Never overlap the left title, world,
      * civil date, phase or the right-column audit beginning at y=109.

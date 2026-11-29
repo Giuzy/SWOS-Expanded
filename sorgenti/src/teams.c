@@ -3706,7 +3706,8 @@ loc_E2D0:
     s_expNationalPickerMode=0;
     if(d7>=80u && d7<=85u && (modernClubPicker ||
        (ExpandedNational_Active() && _gameType==GAME_TYPE_CAREER &&
-        _chooseCompetitionOnly && _isNationalSelector && !Expanded_OfferPickerActive()))) {
+        _chooseCompetitionOnly && _isNationalSelector && !Expanded_CtClubWorldPickerActive() &&
+        !Expanded_OfferPickerActive()))) {
         /* Same 211-country projection in START and WORLD club lists.
          * CT WORLD remains the original national-squad path. */
         s_expNationalPickerMode=modernClubPicker?1u:2u;

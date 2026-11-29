@@ -4507,13 +4507,15 @@ void TransfersMenu(void)
 static void ChooseCompetitionMenuForCountry(uint16_t country);
 #ifdef SWOS_SDL_BUILD
 /* Scope only the read-only chooser, never change the manager's real job. */
-static int s_ctClubWorldPicker;
-int Expanded_CtClubWorldPickerActive(void){return s_ctClubWorldPicker;}
+static int s_ctClubWorldPicker; /* +1 clubs, -1 CT NATIONS, 0 normal readonly WORLD */
+static int s_unemployedWorldPickerActive;
+int Expanded_CtClubWorldPickerActive(void)
+{return s_ctClubWorldPicker>0 || (s_ctClubWorldPicker==0 && s_unemployedWorldPickerActive);}
 static void ct_world_browse(int clubs)
 {
     extern void Expanded_UnemployedDebugWorld(MenuEntry *);
     const int saved=s_ctClubWorldPicker;
-    s_ctClubWorldPicker=clubs;
+    s_ctClubWorldPicker=clubs?1:-1;
     Expanded_UnemployedDebugWorld(NULL);
     s_ctClubWorldPicker=saved;
     ContestMenuOnReturn();
@@ -4548,7 +4550,6 @@ void ViewWorldMenu(void)
 #ifdef SWOS_SDL_BUILD
 /* The native picker is also used by CLASSIC and employed CAREER.
  * This flag scopes the debug-only BACK behavior to unemployed DEBUG WORLD. */
-static int s_unemployedWorldPickerActive;
 static int s_offerWorldPickerActive;
 int Expanded_OfferPickerActive(void) { return s_offerWorldPickerActive; }
 /* Direct country, native OG picker. The caller supplies its country only.
@@ -7976,6 +7977,82 @@ void Career_ShowAddInternationalPlayerDialog(uint16_t homeOrAbroadFlag)
 /* Career_AddInternationalPlayerCommon
  * selectedTeam: pointer to team selection data (first word = team number)
  * title: menu title string ("ADD INTERNATIONAL PLAYER (HOME/ABROAD)") */
+/* Shared original empty-slot insertion for both manual and suggestion picker. */
+static int ct_add_to_empty(uint8_t *srcBlock,uint8_t *srcName,
+                           uint16_t srcTeam,uint16_t srcIdx,uint16_t srcPos)
+{
+    /* Maximum call-ups, not the minimum to enter the hub. */
+    if (_careerNumPlayers >= EXP_CT_CAPACITY) {
+        return 0;
+    }
+
+    /* Search for an empty, position-compatible slot in the career team */
+    uint16_t dstSlot, dstFileIdx;
+    for (uint16_t d7 = 0; d7 < EXP_CT_CAPACITY; d7++) {
+        uint8_t *careerPlayer = GetPlayerInfoBreakPosition(
+            &_careerTeam, (uint16_t)d7, &dstSlot, &dstFileIdx);
+        PlayerFile *pf = (PlayerFile *)(careerPlayer + sizeof(TeamFile));
+
+        /* Check if slot is empty (name starts with 0xFF) */
+        if ((uint8_t)pf->playerName[0] != 0xFF)
+            continue;
+
+        /* Position compatibility:
+         * goalkeeper (0) → only goalkeeper slots
+         * outfield (>0) → only outfield slots */
+        uint16_t dstPos = (pf->positionAndFace & PF_POSITION_MASK) >> 5;
+        if (!ExpCtRoster_Compatible(dstFileIdx,srcPos==0,dstPos==0))
+            continue;
+
+        /* Found a compatible slot. If it is out in the overflow region, rotate
+         * the new player DOWN into the squad list so he is actually visible.
+         *
+         * The asm rotates to a hardcoded slot 16 (`move.b d2,$10(a1)`,
+         * SWOS2.s:105383), which is right only when slots 0..15 are full — the
+         * case it was written for, a full squad. Remove a few players and it is
+         * wrong: the reserved second-keeper FILE (index 11) gets rotated out to
+         * the overflow region by the remove path, so adding a keeper lands him
+         * at slot 16 — the unnumbered 17th row — while slots 11..15 sit empty.
+         * The tester's words: "now the 2nd GK spot is not on No. 12".
+         *
+         * Rotate to the LOWEST FREE display slot instead. The rotate permutes
+         * currentMatchPlayers, so each file's position type travels with it: the
+         * keeper file lands on slot 11 and row 12 becomes the keeper spot again,
+         * exactly where the original puts it on a freshly built squad. Folds to
+         * the asm whenever 0..15 are occupied, because then the lowest free slot
+         * IS 16. Use volatile to prevent GCC turning this into a memmove (no
+         * libc). */
+        if (dstSlot >= 16) {
+            volatile uint8_t *cmp = _currentMatchPlayers;
+            uint16_t home = dstSlot;
+            for (uint16_t k = 0; k < dstSlot; k++) {
+                uint8_t *occ = GetPlayerAtIndex(_selTeamNumber, k);
+                PlayerFile *opf = (PlayerFile *)(occ + sizeof(TeamFile));
+                if ((uint8_t)opf->playerName[0] == 0xFF) { home = k; break; }
+            }
+            if (home < dstSlot) {
+                uint8_t saved = cmp[dstSlot];
+                uint16_t idx = dstSlot;
+                while (idx != home) {
+                    cmp[idx] = cmp[idx - 1];
+                    idx--;
+                }
+                cmp[home] = saved;
+            }
+        }
+
+        /* Copy the international player into the career team slot */
+        Career_CopyUnavailablePlayerToCareerTeamSlot(
+            srcBlock, careerPlayer,
+            srcName, srcTeam, srcIdx,
+            dstFileIdx);
+
+        _careerNumPlayers++;
+        return 1;
+    }
+    return 0;
+}
+
 __attribute__((used, externally_visible))
 void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
 {
@@ -8052,88 +8129,9 @@ void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
     /* Get position type of selected source player */
     uint16_t srcPos = (teamEx->players[selected].positionAndFace & PF_POSITION_MASK) >> 5;
 
-    /* Maximum call-ups, not the minimum to enter the hub. */
-    if (_careerNumPlayers >= EXP_CT_CAPACITY) {
-        _careerAddIntlPlayerResult = 1;
-        return;
-    }
-
-    /* Search for an empty, position-compatible slot in the career team */
-    uint16_t dstSlot, dstFileIdx;
-    for (uint16_t d7 = 0; d7 < EXP_CT_CAPACITY; d7++) {
-        uint8_t *careerPlayer = GetPlayerInfoBreakPosition(
-            &_careerTeam, (uint16_t)d7, &dstSlot, &dstFileIdx);
-        PlayerFile *pf = (PlayerFile *)(careerPlayer + sizeof(TeamFile));
-
-        /* Check if slot is empty (name starts with 0xFF) */
-        if ((uint8_t)pf->playerName[0] != 0xFF)
-            continue;
-
-        /* Position compatibility:
-         * goalkeeper (0) → only goalkeeper slots
-         * outfield (>0) → only outfield slots */
-        uint16_t dstPos = (pf->positionAndFace & PF_POSITION_MASK) >> 5;
-        if (!ExpCtRoster_Compatible(dstFileIdx,srcPos==0,dstPos==0))
-            continue;
-
-        /* Found a compatible slot. If it is out in the overflow region, rotate
-         * the new player DOWN into the squad list so he is actually visible.
-         *
-         * The asm rotates to a hardcoded slot 16 (`move.b d2,$10(a1)`,
-         * SWOS2.s:105383), which is right only when slots 0..15 are full — the
-         * case it was written for, a full squad. Remove a few players and it is
-         * wrong: the reserved second-keeper FILE (index 11) gets rotated out to
-         * the overflow region by the remove path, so adding a keeper lands him
-         * at slot 16 — the unnumbered 17th row — while slots 11..15 sit empty.
-         * The tester's words: "now the 2nd GK spot is not on No. 12".
-         *
-         * Rotate to the LOWEST FREE display slot instead. The rotate permutes
-         * currentMatchPlayers, so each file's position type travels with it: the
-         * keeper file lands on slot 11 and row 12 becomes the keeper spot again,
-         * exactly where the original puts it on a freshly built squad. Folds to
-         * the asm whenever 0..15 are occupied, because then the lowest free slot
-         * IS 16. Use volatile to prevent GCC turning this into a memmove (no
-         * libc). */
-        if (dstSlot >= 16) {
-            volatile uint8_t *cmp = _currentMatchPlayers;
-            uint16_t home = dstSlot;
-            for (uint16_t k = 0; k < dstSlot; k++) {
-                uint8_t *occ = GetPlayerAtIndex(_selTeamNumber, k);
-                PlayerFile *opf = (PlayerFile *)(occ + sizeof(TeamFile));
-                if ((uint8_t)opf->playerName[0] == 0xFF) { home = k; break; }
-            }
-            if (home < dstSlot) {
-                uint8_t saved = cmp[dstSlot];
-                uint16_t idx = dstSlot;
-                while (idx != home) {
-                    cmp[idx] = cmp[idx - 1];
-                    idx--;
-                }
-                cmp[home] = saved;
-            }
-        }
-
-        /* Copy the international player into the career team slot */
-        Career_CopyUnavailablePlayerToCareerTeamSlot(
-            srcBlock, careerPlayer,
-            (uint8_t *)teamEx + 5,  /* srcName = team name pointer */
-            _careerAddIntlPlayerSelectedTeamNumber,
-            _careerAddIntlPlayerSelectedPlayerOrdinal,
-            dstFileIdx);
-
-        _careerNumPlayers++;
-        _careerAddIntlPlayerResult = 0;
-        /* He is IN the squad, so there is nothing to come back to the squad
-         * screen for: keep the club list open and let the manager walk to the
-         * next club. Only on this path -- a pending add (result 1 below) has to
-         * return, because the player is not placed until a squad slot is picked
-         * to replace. */
-        chooseTeamsKeepListOpen = 1;
-        return;
-    }
-
-    /* No compatible empty slot found */
-    _careerAddIntlPlayerResult = 1;
+    _careerAddIntlPlayerResult=ct_add_to_empty(srcBlock,(uint8_t *)teamEx+5,
+        _careerAddIntlPlayerSelectedTeamNumber,_careerAddIntlPlayerSelectedPlayerOrdinal,srcPos)?0:1;
+    if(_careerAddIntlPlayerResult==0)chooseTeamsKeepListOpen=1;
 }
 
 /* AddInternationalPlayerHome — callback for home nationality team selection.
@@ -8333,12 +8331,76 @@ static uint16_t ct_selector_row(uint16_t row)
     return row;
 }
 #ifdef SWOS_SDL_BUILD
+/* Only explicit suggestion selection reaches this shared OG writer.
+ * EXTRA awaits shared physical-state identity readers beyond base 16. */
+int Expanded_CtSuggestionAdd(uint16_t team,uint16_t idx,const PlayerFile *p,
+                             const uint8_t *clubName)
+{
+    if(_gameType!=GAME_TYPE_CAREER || !_isNationalSelector || _youreSacked ||
+       _careerNationalTeamHasPendingAddPlayer || !p || !clubName ||
+       idx>=16u || ((team>>8)>=80u && (team>>8)<=85u) ||
+       team==0xffffu || team==_selTeamNumber ||
+       p->nationality!=(int8_t)_nationalTeamNationality ||
+       !p->playerName[0] || (uint8_t)p->playerName[0]==0xffu)return 0;
+    for(unsigned i=0;i<EXP_CT_CAPACITY;++i){
+        if(_careerUnavailablePlayerLookupTable[2u*i]==team &&
+           _careerUnavailablePlayerLookupTable[2u*i+1u]==idx)return -2;
+        if(_careerUnavailablePlayerLookupTable[2u*i]==0xffffu){
+            const PlayerFile *existing=(const PlayerFile *)((const uint8_t *)&_careerTeam+
+                sizeof(TeamFile)+i*sizeof(PlayerFile));
+            if(existing->playerName[0] && (uint8_t)existing->playerName[0]!=0xffu &&
+               existing->nationality==p->nationality &&
+               !strncmp((const char *)existing->playerName,(const char *)p->playerName,
+                         sizeof p->playerName))return -2;
+        }
+    }
+    TeamFileEx scratch;
+    scratch.players[0]=*p;
+    for(unsigned i=0;i<4u;++i)
+        if(_careerUnavailablePlayerList[2u*i]==team &&
+           _careerUnavailablePlayerList[2u*i+1u]==idx)
+            scratch.players[0].cardsInjuries=(scratch.players[0].cardsInjuries&0xFCu)|0x08u;
+    const uint16_t srcPos=(uint16_t)((p->positionAndFace&PF_POSITION_MASK)>>5);
+    if(ct_add_to_empty((uint8_t *)&scratch,(uint8_t *)clubName,team,idx,srcPos)){
+        _careerIntlPlayersRemoveMask=0;
+        return 1;
+    }
+    /* Same pending replacement as the native ADD INTERNATIONAL PLAYER:
+     * only eligible occupied targets; no removal until user picks one. */
+    int compatible=0;
+    for(unsigned i=0;i<EXP_CT_CAPACITY;++i){
+        const PlayerFile *existing=(const PlayerFile *)((const uint8_t *)&_careerTeam+
+            sizeof(TeamFile)+i*sizeof(PlayerFile));
+        if(existing->playerName[0] && (uint8_t)existing->playerName[0]!=0xffu &&
+           ((existing->positionAndFace&PF_POSITION_MASK)==0)==(srcPos==0)){
+            compatible=1;break;
+        }
+    }
+    if(!compatible)return -3;
+    memcpy(_careerIntlPlayerSelectedPlayerDataCopy,&scratch.players[0],sizeof(PlayerFile));
+    unsigned nameLen=0;
+    while(nameLen<16u && clubName[nameLen]){
+        _careerIntlPlayerSelectedTeamName[nameLen]=clubName[nameLen];++nameLen;
+    }
+    while(nameLen<17u)_careerIntlPlayerSelectedTeamName[nameLen++]=0;
+    _careerAddIntlPlayerSelectedTeamNumber=team;
+    _careerAddIntlPlayerSelectedPlayerOrdinal=idx;
+    _careerIntlPlayersRemoveMask=0;
+    _careerNationalTeamHasPendingAddPlayer=1;
+    return 2;
+}
+static void ct_selector_refresh(void);
 static void ct_suggest_players(MenuEntry *entry)
 {
     extern void Expanded_CtSuggestionsOpen(void);
     (void)entry;
     if(ct_selector_active() && !_careerNationalTeamHasPendingAddPlayer){
         Expanded_CtSuggestionsOpen();
+        ct_selector_refresh();
+        Career_RebuildInternationalPlayerSelectionMasks();
+        Career_UpdateRemovePlayersMenuEntry();
+        if(_careerNationalTeamHasPendingAddPlayer)SetCurrentEntry(5);
+        DrawMenu();
         _fireResetFlag=1;
     }
 }

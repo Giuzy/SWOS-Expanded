@@ -212,3 +212,9 @@ V move_camera.c targetY449 e metà altezza aim, platform_sdl.c draw_world_and_hu
 
 ## 29/11/2026 — v368 approved CT NATIONS and OG strength diagnostic (source only)
 Reuse vacated CT CLUB BUSINESS entry6, NATIONS label, existing OG nav; WORLD uses club projection. F12+S STRENGTH OFF by default; 5x7 existing SDL debug glyphs placed above actual aligned names of current fixture on native league/cup screens, both CPU and manager. No native table layout or font asset change. Result headers/readonly WORLD excluded; rendering and focus Windows NP.
+
+
+### v00.13.369 — CT suggestions / debug (user approved)
+Same native 15-row list and font; selected name/club/score yellow, bottom ADD PLAYER, up/down cursor with wrap, left/right roles, B back, /30 count and feedback in previous instruction strip. FIFA ranking unaffected. F12+H separate existing SDL diagnostic font command page, no native board geometry changed. Strength default ON, S toggle session. Windows visual/focus NP. See RG v369.
+
+User clarification before commit: A adds when below30 and compatible empty slot available; otherwise uses the original OG pending-add screen to explicitly choose an existing compatible player or ABORT. At 30 label REPLACE; count unchanged on substitution. No automatic removal. EXTRA remains not addable pending safe shared identity/physical-state readers (CT gate, PID base16 and packed memory fallback); user requested if possible. ST source anchors only, no Windows/gameplay/CAR proof. RG-T add 29→30, replace at 30, abort without mutation, incompatible target, duplicate, normal manual add unchanged.

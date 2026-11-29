@@ -1,3 +1,6 @@
+## 29/11/2026 — v00.13.366 (source, Windows not tested)
+Approved: CT 30 call-ups with continuous OG list; min20 remains readiness threshold, 30 not mandatory. SDL metadata extension preserves original CAR fields; legacy tail initialized, runtime/CONTINUE untested. VIEW COMPETITIONS manager TABLE uses native readonly OG board + original STATS; other unsupported views retain truthful fallback. Calendar retains centered blue cursor except at first rows without preceding fixtures; end padding preserved. Isolated roster/viewport tests PASS. EXTRA candidate access, suggestions and post-match extra press remain pending. See RG-CT-OG-SHARED / RG-CT-CALENDAR v366 for evidence and tests.
+
 ## 25/11/2026 — v00.13.308 PREPARED: UL03 league regular ranking
 
 The outer `universal_lifecycle` prefix UL01: is unchanged. The inner magic UL03 is emitted only if a league edition contains a distinct regular ranking; each edition gets a 16-bit count and stable club IDs after its championship order. UL01/UL02 decode unchanged, UL03 validates complete regular membership/no duplicates; older readers reject UL03 rather than overwrite it. Inline and snapshot share encode_hex. Existing active A-League rules hash differs, RULES_CHANGED blocks rather than silently changing its schedule. No migration of existing saves or Windows CONTINUE proven.

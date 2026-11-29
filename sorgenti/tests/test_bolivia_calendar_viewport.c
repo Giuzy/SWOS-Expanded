@@ -19,13 +19,17 @@ int main(void)
     assert(v.page==10);
     /* New actionable fixture recentres even when already in first14. */
     ExpandedBoliviaCalendar_Update(&v,38u,3,0x9876u);
-    assert(v.page==-4 && v.focusRow==3); /* v342: always centred, blank rows above */
+    assert(v.page==0 && v.focusRow==3); /* start: no preceding rows to fill */
     assert(v.offset==0);
     ExpandedBoliviaCalendar_Update(&v,38u,0,0xabceu);
-    assert(v.page==-7 && v.focusRow==0); /* first line in the middle row */
+    assert(v.page==0 && v.focusRow==0); /* first real line at top */
     assert(!ExpandedBoliviaCalendar_Scroll(&v,-1)); /* first bound */
     assert(ExpandedBoliviaCalendar_Scroll(&v,1));
-    assert(v.page==-6);
+    assert(v.page==1);
+    ExpandedBoliviaCalendar_Update(&v,38u,0,0xabceu);
+    assert(v.page==1); /* manual scroll survives redraw */
+    ExpandedBoliviaCalendar_Update(&v,38u,7,0xabcfu);
+    assert(v.page==0 && v.focusRow-v.page==7); /* centering resumes */
     ExpandedBoliviaCalendar_Update(&v,38u,37,0xabcdu);
     assert(v.page==30 && 37-v.page==7); /* last line in the middle row */
     assert(!ExpandedBoliviaCalendar_Scroll(&v,1)); /* last bound */
@@ -60,7 +64,7 @@ int main(void)
     assert(ExpandedBoliviaCalendar_Scroll(&v,-1));
     assert(v.page==6);
     assert(!ExpandedBoliviaCalendar_Scroll(&v,0));
-    puts("RG-014 CALENDAR_VIEWPORT_ISO PASS: focused line always centred (v342), arrows");
+    puts("RG-014 CALENDAR_VIEWPORT_ISO PASS: centered except start, end padding preserved, arrows");
     puts("WINDOWS_MOUSE_FOCUS_OG_CAR: NOT_TESTED");
     return 0;
 }

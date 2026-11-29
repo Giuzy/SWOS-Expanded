@@ -22,6 +22,7 @@
 #include "save_pointer_guard.h"
 #include "mjson.h"
 #include "game_types.h"
+#include "expanded_ct_roster.h"
 #include "team_source.h"
 #include "career_contests_cap.h" /* shared capacity without OG typed extern conflicts */
 #include "endian_helpers.h"
@@ -1711,6 +1712,10 @@ static const FieldDesc s_career_scalars[] = {
                                        _careerUnavailablePlayerLookupTable, 80,  FLD_BYTES),
     FA("career_unavailable_player_names",
                                        _careerUnavailablePlayerNames,     340, FLD_BYTES),
+#ifdef SWOS_SDL_BUILD
+    FA("ct_lookup_extension", _careerUnavailablePlayerLookupTable[80], 40, FLD_BYTES),
+    FA("ct_names_extension", _careerUnavailablePlayerNames[340], 170, FLD_BYTES),
+#endif
 
     { NULL, NULL, 0, FLD_END },
 };
@@ -8183,6 +8188,49 @@ static void load_team_pool(const char *tp, int tplen, TeamPoolState *st)
  * dependency order. Used by both the main load path (after
  * opaque_data has been laid down) and the verify path (against a
  * zeroed buffer so we can diff). */
+#ifdef SWOS_SDL_BUILD
+/* Old saves contain neither extension. Reject partial/malformed new data
+ * before any live state is replaced. */
+static int ct_save_bytes(const char *src,int size,const char *path,unsigned count,uint8_t *out)
+{
+    const char *arr=NULL;int len=0;
+    int type=mjson_find(src,size,path,&arr,&len);
+    if(type==MJSON_TOK_INVALID)return 0;
+    if(type!=MJSON_TOK_ARRAY)return -1;
+    int pos=0,vo=0,vl=0,vt=0;
+    unsigned n=0;
+    while((pos=fast_array_next(arr,len,pos,&vo,&vl,&vt))!=0){
+        if(n>=count || vt!=MJSON_TOK_NUMBER || vl<1 || vl>3)return -1;
+        unsigned value=0;
+        for(int j=0;j<vl;j++){
+            unsigned char ch=(unsigned char)arr[vo+j];
+            if(ch<'0'||ch>'9')return -1;
+            value=value*10u+(unsigned)(ch-'0');
+        }
+        if(value>255u)return -1;
+        if(out)out[n]=(uint8_t)value;
+        ++n;
+    }
+    return n==count?1:-1;
+}
+static int ct_save_preflight(const char *src,int size)
+{
+    long national=0,count=0;
+    if(mjson_get_long(src,size,"$.career_scalars.is_national_selector",&national)<=0 || !national)return 1;
+    if(mjson_get_long(src,size,"$.career_scalars.career_num_players",&count)<=0 ||
+       count<0 || count>(long)EXP_CT_CAPACITY)return 0;
+    uint8_t order[32]={0},names[170];
+    int lk=ct_save_bytes(src,size,"$.career_scalars.ct_lookup_extension",40,NULL);
+    int nm=ct_save_bytes(src,size,"$.career_scalars.ct_names_extension",170,names);
+    if(lk<0 || nm<0 || lk!=nm)return 0;
+    unsigned cap=lk?EXP_CT_CAPACITY:EXP_CT_LEGACY_CAPACITY;
+    if(count>(long)cap || ct_save_bytes(src,size,"$.career_scalars.current_match_players",32,order)!=1 ||
+       !ExpCtRoster_Permutation(order,cap))return 0;
+    if(nm)for(unsigned i=0;i<10u;i++)if(!memchr(names+i*17u,0,17u))return 0;
+    return 1;
+}
+#endif
+
 static void apply_semantic_load(const char *src, int src_size)
 {
     /* Reset the string pool up front so any { str: "..." } pointer
@@ -8242,6 +8290,10 @@ static void apply_semantic_load(const char *src, int src_size)
      * Clear any stale tail before importing the old variable-length array. */
 #ifdef SWOS_SDL_BUILD
     memset(_teamSelectionKeyCache,0,EXP_OG_CACHE_CAPACITY);
+#endif
+#ifdef SWOS_SDL_BUILD
+    memset(_careerUnavailablePlayerLookupTable+80,0xff,40);
+    memset(_careerUnavailablePlayerNames+340,0,170);
 #endif
     load_scalar_table(src, src_size, "career_scalars", s_career_scalars);
     if (_expandedStadiumLevel < 1 || _expandedStadiumLevel > 5) _expandedStadiumLevel = 1;
@@ -8942,6 +8994,17 @@ static void apply_semantic_load(const char *src, int src_size)
     PROF_END(reserves, "career-load");
 
 #ifdef SWOS_SDL_BUILD
+    if(_isNationalSelector &&
+       ct_save_bytes(src,src_size,"$.career_scalars.ct_lookup_extension",40,NULL)==0) {
+        for(unsigned i=EXP_CT_LEGACY_CAPACITY;i<EXP_CT_CAPACITY;i++){
+            PlayerFile *pf=(PlayerFile *)((uint8_t *)&_careerTeam+sizeof(TeamFile)+i*sizeof(PlayerFile));
+            memset(pf,0,sizeof *pf);
+            pf->playerName[0]=(int8_t)0xff;
+            pf->positionAndFace=0x60;
+            _currentMatchPlayers[i]=(uint8_t)i;
+        }
+    }
+
     /* A missing field belongs to a pre-extras save: no departed entries.
      * A loaded field replaces the previous world's list (no stale pointers). */
     SquadExtras_Reset();
@@ -9070,7 +9133,8 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
 #ifdef SWOS_SDL_BUILD
     /* Side-effect-free checks must happen BEFORE any living-world state is
      * restored/ended, and BEFORE the career's legacy fields are cleared. */
-    if((!savejson_universal_owner((const char *)src,(int)src_size) &&
+    if(!ct_save_preflight((const char *)src,(int)src_size) ||
+       (!savejson_universal_owner((const char *)src,(int)src_size) &&
         !savejson_preflight_career_keycache((const char *)src,(int)src_size)) ||
        !savejson_career_civil_clock_ok((const char *)src,(int)src_size,1) ||
        !sqx_match_records_read((const char *)src,(int)src_size,0) ||

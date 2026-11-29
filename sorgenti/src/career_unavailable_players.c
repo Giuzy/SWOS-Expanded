@@ -35,6 +35,7 @@
  * standalone label, not a member of CareerUnavailablePlayers.
  */
 #include "swos_types.h"
+#include "expanded_ct_roster.h"
 #include "swos_platform.h"
 
 typedef struct {
@@ -54,8 +55,8 @@ _Static_assert(offsetof(CareerUnavailablePlayers, names)       == 96, "up layout
  * symbols — see docs/WASM.md §4b). Independent globals matching the old
  * member labels' names/types/sizes; the typed base + overlay pads were unused
  * scaffolding and are dropped. Each member is &symbol-addressed in the save,
- * so the format is unchanged. */
+ * legacy overlay prefix remains unchanged; SDL CT tail is independent. */
 uint16_t _careerUnavailablePlayerList[8];          /* 16 B; accessed via (uint16_t *) */
-uint16_t _careerUnavailablePlayerLookupTable[40];  /* 80 B; accessed via (uint16_t *) */
-uint8_t  _careerUnavailablePlayerNames[340];       /* 20 x 17 club-name strings */
+uint16_t _careerUnavailablePlayerLookupTable[2u*EXP_CT_CAPACITY]; /* 20 legacy / 30 SDL */
+uint8_t  _careerUnavailablePlayerNames[EXP_CT_NAME_BYTES]; /* club-name strings */
 uint8_t  _currentMatchPlayers[32];                 /* separate neighbour, byte-indexed */

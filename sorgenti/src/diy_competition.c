@@ -11452,6 +11452,55 @@ restore:
     return result;
 }
 
+/* The same read-only native table projection used by WORLD leagues and
+ * the manager's fixture screen. In VIEW COMPETITIONS select the manager's
+ * exact materialised TABLE stage, never a group guessed from the country.
+ * Prefer the nearest scheduled match, otherwise the latest played one.
+ * WORLD's all-group/multi-phase reader remains available separately. */
+int ExpCeViewer_OpenNativeManagerTable(ExpandedEditionKey key)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    ExpandedClubKey manager={0};
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    const ExpCeDef *def=ExpCe_Definition(key.competition.stable_competition);
+    const ExpandedUniversalFixture *future=NULL,*past=NULL,*best;
+    int32_t today=0;
+    if(!ExpCeViewer_Active() || !r || r->recovery_required ||
+       !ed || !def || ed->state>=EXP_CE_ED_ARCHIVED ||
+       !ExpandedUniversalLive_ManagerBound() ||
+       !ExpandedUniversal_NativeTeamKey(&_careerTeam,&manager) ||
+       !ExpandedUniversalLive_TodayIndex(&today) ||
+       !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
+    for(uint32_t i=0;i<r->fixture_count;++i){
+        const ExpandedUniversalFixture *x=&r->fixtures[i];
+        const ExpandedFixtureLedgerEntry *e;
+        if(!ExpandedEditionKey_Equal(x->key.edition,key) ||
+           (!ExpandedClubKey_Equal(x->home,manager) &&
+            !ExpandedClubKey_Equal(x->away,manager)))continue;
+        e=ExpandedUniversal_EntryFor(r,x);
+        if(!e)continue;
+        if(e->state==EXP_FIXTURE_SCHEDULED && x->day_index>=today){
+            if(!future || x->day_index<future->day_index ||
+               (x->day_index==future->day_index && x->event_id<future->event_id))future=x;
+        }else if(e->state==EXP_FIXTURE_PLAYED && x->day_index<=today){
+            if(!past || x->day_index>past->day_index ||
+               (x->day_index==past->day_index && x->event_id>past->event_id))past=x;
+        }
+    }
+    best=future?future:past;
+    uint8_t kind=0;
+    if(!best || !ExpCe_FixturePhase(best,&kind,NULL) || kind!=EXP_CE_PHASE_TABLE)return 0;
+    char name[48],label[48];
+    ExpCeViewer_DefName(def->id,name,sizeof name);
+    const unsigned group=(unsigned)(best->key.stage&0xffu);
+    if(best->competition_type!=0u && group>=1u && group<=26u)
+        snprintf(label,sizeof label,"%.20s GROUP %c",name,(char)('A'+group-1u));
+    else snprintf(label,sizeof label,"%.30s",name);
+    fprintf(stderr,"[ce-viewer] MANAGER_NATIVE_TABLE def=%u stage=%u event=%llu readonly=1\n",
+        (unsigned)def->id,(unsigned)best->key.stage,(unsigned long long)best->event_id);
+    return ce_board_project(best,(ExpandedClubKey){0},1,label);
+}
+
 int ExpandedUniversal_OGBoardPresent(void)
 {
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();

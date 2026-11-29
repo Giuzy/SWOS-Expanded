@@ -12,6 +12,7 @@
 #define EXPANDED_CE_VIEWER_H
 #ifdef SWOS_SDL_BUILD
 #include <stdint.h>
+#include <stddef.h>
 #include "expanded_competition_identity.h"
 /* 1 = the CE owns the competition viewers (WORLD2627 career, CE active). */
 int ExpCeViewer_Active(void);
@@ -31,6 +32,9 @@ int ExpCeViewer_OpenRecord(const void *rec);
 int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec);
 /* Opens the viewer of a competition definition (edition chosen by the CE). */
 int ExpCeViewer_OpenDefinition(uint32_t def_id);
+int ExpCeViewer_OpenManagerDefinition(uint32_t def_id);
+int ExpCeViewer_OpenNativeManagerTable(ExpandedEditionKey key);
+void ExpCeViewer_DefName(uint32_t def_id,char *out,size_t n);
 /* Extended rules for an exact CE edition; call from a native modal only. */
 int ExpCeViewer_OpenRules(ExpandedEditionKey key);
 /* Same readonly OG rules page for CE leagues, cups and mixed competitions. */

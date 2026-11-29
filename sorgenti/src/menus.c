@@ -10,6 +10,7 @@
 #include "world_playoff.h"
 #include "player_face3.h"
 #include "menus.h"
+#include "expanded_ct_roster.h"
 #ifdef SWOS_SDL_BUILD
 /* PlatformInitOptions + Settings_Save, for the OPTIONS -> GAMEPLAY row. Guarded
  * because this header reaches platform_sdl.h and therefore SDL.h, which the
@@ -3753,7 +3754,7 @@ void SetNationalSelectorButtons(void)
 
     if (IsTournamentAllowingSquadChangesIfNotCareer() == 0) {
         transfersEntry->fg = (uintptr_t)_aChangeSquad;
-        if (_careerNumPlayers != 20)
+        if (!ExpCtRoster_Ready(_careerNumPlayers))
             transfersEntry->fg = (uintptr_t)_aSelectSquad;
     }
 
@@ -3774,7 +3775,7 @@ void SetNationalSelectorButtons(void)
     /* Hide entry 6 (CLUB BUSINESS) for national selector */
     _menuEntries[6].isInvisible = 1;
 
-    if (_careerNumPlayers == 20)
+    if (ExpCtRoster_Ready(_careerNumPlayers))
         return;
 
     /* Not enough players — disable most entries */
@@ -3888,7 +3889,7 @@ void ContestMenuInit(void)
         return;
     if (_isNationalSelector == 0)
         return;
-    if (_careerNumPlayers == 0x14)
+    if (ExpCtRoster_Ready(_careerNumPlayers))
         return;
     SetCurrentEntry(4);
 }
@@ -6008,9 +6009,9 @@ static char s_ceBtnNames[5][40];
 static MenuEntryFn s_ceBtnRestore[5];
 static void Expanded_ViewCeButton(MenuEntry *entry)
 {
-    extern int ExpCeViewer_OpenDefinition(uint32_t);
+    extern int ExpCeViewer_OpenManagerDefinition(uint32_t);
     const unsigned k=entry?(unsigned)(entry-_menuEntries):0u;
-    if(k>=1u && k<=4u && s_ceBtnDefs[k])(void)ExpCeViewer_OpenDefinition(s_ceBtnDefs[k]);
+    if(k>=1u && k<=4u && s_ceBtnDefs[k])(void)ExpCeViewer_OpenManagerDefinition(s_ceBtnDefs[k]);
 }
 /* v342 (user 27/11/2026): EVERY CE competition of the club gets its row (was ONE only:
  * the Australian Championship disappeared behind the Australia Cup). A competition
@@ -7984,11 +7985,13 @@ void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
      * index bit in both masks. */
     uint32_t unavailMask = 0;
     uint16_t *lookup = _careerUnavailablePlayerLookupTable;
-    for (int16_t i = 19; i >= 0; i--) {
+    for (int16_t i = (int16_t)EXP_CT_CAPACITY-1; i >= 0; i--) {
         if (lookup[0] == _careerAddIntlPlayerSelectedTeamNumber) {
             uint16_t pidx = lookup[1];
-            natMask |= (1UL << pidx);
-            unavailMask |= (1UL << pidx);
+            if(pidx<32u){
+                natMask |= (UINT32_C(1) << pidx);
+                unavailMask |= (UINT32_C(1) << pidx);
+            }
         }
         lookup += 2;  /* next 4-byte entry */
     }
@@ -7999,7 +8002,7 @@ void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
     _viewSquadFlags = unavailMask;
     int16_t selected = ShowSquad((TeamFile *)teamEx, title, natMask, 0, 0, 0xFFFF);
 
-    if (selected < 0)
+    if (selected < 0 || selected>=16 || (natMask & (UINT32_C(1)<<(unsigned)selected)))
         return;
 
     _careerSquadScreenDidSelectPlayerFlag = 1;
@@ -8015,15 +8018,15 @@ void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
     /* Get position type of selected source player */
     uint16_t srcPos = (teamEx->players[selected].positionAndFace & PF_POSITION_MASK) >> 5;
 
-    /* Check if career team is full (max 20 players) */
-    if (_careerNumPlayers >= 20) {
+    /* Maximum call-ups, not the minimum to enter the hub. */
+    if (_careerNumPlayers >= EXP_CT_CAPACITY) {
         _careerAddIntlPlayerResult = 1;
         return;
     }
 
     /* Search for an empty, position-compatible slot in the career team */
     uint16_t dstSlot, dstFileIdx;
-    for (int16_t d7 = 0; d7 < 20; d7++) {
+    for (uint16_t d7 = 0; d7 < EXP_CT_CAPACITY; d7++) {
         uint8_t *careerPlayer = GetPlayerInfoBreakPosition(
             &_careerTeam, (uint16_t)d7, &dstSlot, &dstFileIdx);
         PlayerFile *pf = (PlayerFile *)(careerPlayer + sizeof(TeamFile));
@@ -8036,13 +8039,8 @@ void Career_AddInternationalPlayerCommon(uint8_t *selectedTeam, uint8_t *title)
          * goalkeeper (0) → only goalkeeper slots
          * outfield (>0) → only outfield slots */
         uint16_t dstPos = (pf->positionAndFace & PF_POSITION_MASK) >> 5;
-        if (srcPos == 0) {
-            if (dstPos != 0)
-                continue;
-        } else {
-            if (dstPos == 0)
-                continue;
-        }
+        if (!ExpCtRoster_Compatible(dstFileIdx,srcPos==0,dstPos==0))
+            continue;
 
         /* Found a compatible slot. If it is out in the overflow region, rotate
          * the new player DOWN into the squad list so he is actually visible.
@@ -8133,12 +8131,12 @@ void AddInternationalPlayerAbroad(uint8_t *selectedTeam)
 #include "team_db.h"
 static int natpre_slot_for(uint16_t srcPos, uint16_t *dstSlot, uint16_t *dstFileIdx, uint8_t **careerPlayer)
 {
-    for (int16_t d7 = 0; d7 < 20; d7++) {
+    for (uint16_t d7 = 0; d7 < EXP_CT_CAPACITY; d7++) {
         uint8_t *cp = GetPlayerInfoBreakPosition(&_careerTeam, (uint16_t)d7, dstSlot, dstFileIdx);
         PlayerFile *pf = (PlayerFile *)(cp + sizeof(TeamFile));
         if ((uint8_t)pf->playerName[0] != 0xFF) continue;
         uint16_t dstPos = (pf->positionAndFace & PF_POSITION_MASK) >> 5;
-        if ((srcPos == 0) != (dstPos == 0)) continue;
+        if (!ExpCtRoster_Compatible(*dstFileIdx,srcPos==0,dstPos==0)) continue;
         *careerPlayer = cp;
         return 1;
     }
@@ -8149,13 +8147,13 @@ void Expanded_NationalPreselectSquad(void)
     const TeamDbEntry *nat = TeamDb_Team((int32_t)(_selTeamNumber >> 8), (int32_t)(_selTeamNumber & 0xFF));
     const uint8_t natId = _nationalTeamNationality;
     unsigned called = 0, missing = 0, from_national = 0;
-    uint16_t usedTeam[20], usedIdx[20];
+    uint16_t usedTeam[EXP_CT_CAPACITY], usedIdx[EXP_CT_CAPACITY];
     unsigned nused = 0;
     if (!nat) {
         fprintf(stderr, "[national-preselect] SKIPPED team=%04x reason=NO_NATIONAL_RECORD\n", (unsigned)_selTeamNumber);
         return;
     }
-    for (unsigned p = 0; p < TEAM_PLAYERS && _careerNumPlayers < 20; ++p) {
+    for (unsigned p = 0; p < TEAM_PLAYERS && _careerNumPlayers < EXP_CT_CAPACITY; ++p) {
         const PlayerFile *np = &nat->team.players[p];
         int found = 0;
         if ((uint8_t)np->playerName[0] == 0xFF || !np->playerName[0]) continue;
@@ -8197,7 +8195,7 @@ void Expanded_NationalPreselectSquad(void)
                         (uint8_t *)&club->team + (uint16_t)(k * sizeof(PlayerFile)), careerPlayer,
                         (uint8_t *)club->team.team.teamName, teamId, k, dstFileIdx);
                     _careerNumPlayers++;
-                    if (nused < 20) { usedTeam[nused] = teamId; usedIdx[nused] = k; ++nused; }
+                    if (nused < EXP_CT_CAPACITY) { usedTeam[nused] = teamId; usedIdx[nused] = k; ++nused; }
                     ++called;
                     found = 1;
                 }
@@ -8254,9 +8252,8 @@ extern void Career_UpdateRemovePlayersMenuEntry(void);
 extern void Career_RemoveInternationalPlayersByMask(uint32_t removeMask);
 
 #ifdef SWOS_SDL_BUILD
-/* The existing OG call-up metadata still has 20 slots. Do NOT increase
- * this bound until lookup/name arrays and legacy CAR readers are migrated. */
-#define CT_SELECTOR_OG_LIMIT 20u
+/* Same capacity for viewport, metadata and OG callbacks. */
+#define CT_SELECTOR_OG_LIMIT EXP_CT_CAPACITY
 static unsigned s_ctSelectorOffset;
 static int ct_selector_active(void)
 {
@@ -8340,7 +8337,7 @@ void SelectNationalTeamInit(void)
 #endif
     _careerIntlPlayersRemoveMask = 0;
     _careerNationalTeamHasPendingAddPlayer = 0;
-    if (_careerNumPlayers != 20) {
+    if (!ExpCtRoster_Ready(_careerNumPlayers)) {
         SetCurrentEntry(3);
     }
     SelectNationalTeamFinish();
@@ -8380,7 +8377,7 @@ void Career_RebuildInternationalPlayerSelectionMasks(void)
     uint32_t wrongMask = 0;
     uint32_t selectMask = 0xFFFFFFFF;  /* all bits set = all selectable */
 
-    for (int16_t d1 = 19; d1 >= 0; d1--) {
+    for (int16_t d1 = (int16_t)EXP_CT_CAPACITY-1; d1 >= 0; d1--) {
         uint8_t *player = GetPlayer(_selTeamNumber, (uint16_t)d1);
         PlayerFile *pf = (PlayerFile *)(player + sizeof(TeamFile));
 
@@ -8461,7 +8458,7 @@ void NationalTeamRemovePlayers(void)
     Career_RebuildInternationalPlayerSelectionMasks();
     Career_UpdateRemovePlayersMenuEntry();
     SetCurrentEntry(4);
-    if (_careerNumPlayers != 20) {
+    if (!ExpCtRoster_Ready(_careerNumPlayers)) {
         SetCurrentEntry(3);
     }
     DrawMenu();

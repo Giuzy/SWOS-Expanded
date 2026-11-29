@@ -29,6 +29,7 @@
  */
 
 #include "career_status.h"
+#include "expanded_ct_roster.h"
 #include "teams.h"
 #include "league_phase.h"
 #include "uefa_coef.h"
@@ -563,7 +564,9 @@ void BuildCareerTeamUnavailablePlayerList(void) {
             continue;
 
         /* Copy 4-byte entry from lookup table */
-        uint16_t tableOff = (uint16_t)i * 4;
+        /* Lookup uses the storage file index, not the visual row. */
+        if(idx<0 || (unsigned)idx>=EXP_CT_CAPACITY)continue;
+        uint16_t tableOff = (uint16_t)idx * 4;
         uint8_t *src = _careerUnavailablePlayerLookupTable + tableOff;
         outPtr[0] = src[0];
         outPtr[1] = src[1];

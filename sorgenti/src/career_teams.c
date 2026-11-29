@@ -11,6 +11,7 @@
  */
 
 #include "career_teams.h"
+#include "expanded_ct_roster.h"
 #include "uefa_coef.h"
 #include "conti_season.h"
 #include "states.h"
@@ -2636,9 +2637,9 @@ void Career_UpdateNationalTeamMenuEntries(void)
     {
         extern uint8_t _currentMatchPlayers[];
         uint16_t s, k;
-        for (s = 16; s < 20; s++) {
+        for (s = 16; s < EXP_CT_CAPACITY; s++) {
             if (!nationalSquadSlotOccupied(s)) continue;
-            for (k = 0; k < 16; k++) {
+            for (k = 0; k < (EXP_CT_CAPACITY>20u?s:16u); k++) {
                 if (nationalSquadSlotOccupied(k)) continue;
                 {   /* rotate slot s down to k, preserving the order between */
                     volatile uint8_t *cmp = _currentMatchPlayers;
@@ -2704,10 +2705,10 @@ void Career_UpdateNationalTeamMenuEntries(void)
 
     /* Entry 1: "SELECT X MORE INTERNATIONAL SQUAD PLAYERS" */
     _menuEntries[1].isInvisible = 1;
-    if (_careerNationalTeamHasPendingAddPlayer == 0 && _careerNumPlayers != 0x14) {
+    if (_careerNationalTeamHasPendingAddPlayer == 0 && _careerNumPlayers < EXP_CT_MINIMUM) {
         _menuEntries[1].isInvisible = 0;
         uint8_t *dst = (uint8_t *)_menuEntries[1].fg;
-        uint16_t remaining = 0x14 - _careerNumPlayers;
+        uint16_t remaining = (uint16_t)(EXP_CT_MINIMUM - _careerNumPlayers);
         if (remaining == 1) {
             StringCopy(_aSelect1MoreInt, dst);
         } else {
@@ -2797,9 +2798,13 @@ __attribute__((used, externally_visible))
 void Career_CopyUnavailablePlayerToCareerTeamSlot(uint8_t *srcPlayer, uint8_t *dstTeam,
     uint8_t *srcName, uint16_t srcTeamNumber, uint16_t srcPlayerIndex, uint16_t dstSlotIndex)
 {
+    if(dstSlotIndex>=EXP_CT_CAPACITY)return;
     /* Copy player name to careerUnavailablePlayerNames (17-byte entries) */
     uint8_t *namesDst = _careerUnavailablePlayerNames + (uint16_t)(dstSlotIndex * 17);
-    StringCopy(srcName, namesDst);
+    /* Fixed 17-byte club-name field: always terminate inside its slot. */
+    unsigned nameLen=0;
+    while(nameLen<16u && srcName[nameLen]){namesDst[nameLen]=srcName[nameLen];++nameLen;}
+    while(nameLen<17u)namesDst[nameLen++]=0;
 
     /* Store team number and player index in lookup table. Each slot is
      * 4 bytes: { uint16 teamNumber, uint16 playerIndex }. */
@@ -2848,7 +2853,7 @@ extern uint8_t _currentMatchPlayers[];
 __attribute__((used, externally_visible))
 uint16_t GetPlayerPositionFromCurrent(uint16_t playerIndex)
 {
-    for (uint16_t i = 0; i < 20; i++) {
+    for (uint16_t i = 0; i < EXP_CT_CAPACITY; i++) {
         if (_currentMatchPlayers[i] == (uint8_t)playerIndex)
             return i;
     }
@@ -2877,10 +2882,15 @@ void Career_RemoveInternationalPlayersByMask(uint32_t removeMask)
     uint8_t *slot = (uint8_t *)&_careerTeam;
 
     uint16_t *uplBase = (uint16_t *)_careerUnavailablePlayerLookupTable;
-    for (uint16_t i = 0; i < 20; i++) {
-        if (removeMask & (1 << i)) {
+    for (uint16_t i = 0; i < EXP_CT_CAPACITY; i++) {
+        if (removeMask & (UINT32_C(1) << i)) {
             /* Clear lookup table entry's teamNumber slot. */
-            uplBase[i * 2] = 0xFFFF;
+            if((uint8_t)((PlayerFile *)(slot+76))->playerName[0]==0xffu) {
+                slot += PLAYERFILE_SIZE;
+                continue;
+            }
+            uplBase[i * 2] = uplBase[i * 2 + 1] = 0xFFFF;
+            _careerUnavailablePlayerNames[i*17u]=0;
 
             /* Find position of this player slot in currentMatchPlayers */
             uint16_t pos = GetPlayerPositionFromCurrent(i);
@@ -2890,7 +2900,7 @@ void Career_RemoveInternationalPlayersByMask(uint32_t removeMask)
                  * rotating the removed entry to the end (position 19).
                  * Use volatile to prevent GCC from optimizing to memmove. */
                 volatile uint8_t *mp = &_currentMatchPlayers[pos];
-                int16_t count = 18 - (int16_t)pos;
+                int16_t count = (int16_t)EXP_CT_CAPACITY - 2 - (int16_t)pos;
                 if (count >= 0) {
                     uint8_t saved = *mp;
                     do {
@@ -2943,9 +2953,10 @@ void Career_InitInternationalSquadAndLookupTablesForNewSeason(TeamFileEx *teamPt
     uint16_t *uplBase    = (uint16_t *)_careerUnavailablePlayerLookupTable;
     uint16_t  squadSlotIdx = 0;
 
-    for (uint16_t i = 0; i < 20; i++) {
+    for (uint16_t i = 0; i < EXP_CT_CAPACITY; i++) {
         /* Clear lookup table entry's teamNumber slot. */
-        uplBase[i * 2] = 0xFFFF;
+        uplBase[i * 2] = uplBase[i * 2 + 1] = 0xFFFF;
+        for(unsigned j=0;j<17u;j++)_careerUnavailablePlayerNames[i*17u+j]=0;
 
         /* Set currentMatchPlayers[i] = i */
         _currentMatchPlayers[i] = (uint8_t)i;

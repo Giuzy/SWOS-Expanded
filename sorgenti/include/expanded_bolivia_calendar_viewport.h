@@ -25,16 +25,14 @@ static inline void ExpandedBoliviaCalendar_Update(
     v->total=total;
     v->focusRow=focusRow>=0 && (unsigned)focusRow<total?focusRow:-1;
     v->anchor=v->focusRow>=0?
-        v->focusRow-BOLIVIA_CALENDAR_CENTER_ROW:0;
+        ExpandedBoliviaCalendar_Clamp(v->focusRow-BOLIVIA_CALENDAR_CENTER_ROW,0,v->focusRow):0;
     if(!total) {v->page=0;v->offset=0;return;}
-    /* v342 (user 27/11/2026): with a focused line (today) on a list longer than
-     * the panel, the blue line stays ALWAYS in the middle row and the rest of the
-     * calendar scrolls around it (empty rows above the first / below the last
-     * line). Without a focus, or on a short list, the old real-rows bounds. */
+    /* v366: retain v342 centering and end padding, except at the start
+     * of the real list where preceding rows do not exist. Never draw
+     * negative indices. Manual scroll retains the same bounds. */
     int minPage=0,maxPage=total>BOLIVIA_CALENDAR_VIEW_ROWS?
         (int)total-BOLIVIA_CALENDAR_VIEW_ROWS:0;
     if(v->focusRow>=0 && total>BOLIVIA_CALENDAR_VIEW_ROWS) {
-        minPage=-BOLIVIA_CALENDAR_CENTER_ROW;
         maxPage=(int)total-1-BOLIVIA_CALENDAR_CENTER_ROW;
     }
     v->page=ExpandedBoliviaCalendar_Clamp(
@@ -50,7 +48,6 @@ static inline int ExpandedBoliviaCalendar_Scroll(
     int minPage=0,maxPage=v->total>BOLIVIA_CALENDAR_VIEW_ROWS?
         (int)v->total-BOLIVIA_CALENDAR_VIEW_ROWS:0;
     if(v->focusRow>=0 && v->total>BOLIVIA_CALENDAR_VIEW_ROWS) {
-        minPage=-BOLIVIA_CALENDAR_CENTER_ROW;
         maxPage=(int)v->total-1-BOLIVIA_CALENDAR_CENTER_ROW;
     }
     const int next=ExpandedBoliviaCalendar_Clamp(

@@ -295,6 +295,7 @@ static uint16_t s_quick_pen_home,s_quick_pen_away;
 #include "expanded_ce_player_discipline.h"
 #include "expanded_ce_engine.h"
 #include "expanded_player_identity.h"
+#include "expanded_ct_roster.h"
 #include "expanded_universal_world_catalog.h"
 #include "team_db.h"
 /* ---- v00.13.360 shared identity club/national (OG-first) ----
@@ -370,8 +371,9 @@ static uint32_t pid_of_slot(TeamFileEx *t,unsigned idx)
     if(!t || !ExpPid_Ready())return 0u;
     if(t==&_careerTeam && pid_is_national(t)) {   /* manager's national squad: OG lookup table */
         const uint16_t *lk=(const uint16_t *)_careerUnavailablePlayerLookupTable;
-        if(idx>=20u)return 0u;
-        pf=&t->players[idx];
+        if(idx>=EXP_CT_CAPACITY)return 0u;
+        pf=(const PlayerFile *)((const uint8_t *)t+sizeof(TeamFile)+idx*sizeof(PlayerFile));
+        if((uint8_t)pf->playerName[0]==0xffu || !pf->playerName[0])return 0u;
         if(lk[idx*2u]!=0xFFFFu)return ExpPid_ForClub(lk[idx*2u],(uint8_t)lk[idx*2u+1u],(const char *)pf->playerName,pf->nationality);
         {   uint32_t i;   /* OG 'no club' entry: the person of the national database */
             for(i=0;i<ExpPid_Count();++i){const ExpPidPerson *p=ExpPid_At(i);
@@ -392,10 +394,10 @@ static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
     if(!ExpPid_Ready())return;
     for(side=0;side<2u;++side) {
         TeamFileEx *t=side?away:home;
-        const unsigned cap=t==&_careerTeam?20u:16u;
+        const unsigned cap=t==&_careerTeam?EXP_CT_CAPACITY:16u;
         if(!pid_is_national(t))continue;
         for(k=0;k<cap;++k) {
-            PlayerFile *nat=&t->players[k],*club;
+            PlayerFile *nat=(PlayerFile *)((uint8_t *)t+sizeof(TeamFile)+k*sizeof(PlayerFile)),*club;
             const uint32_t pid=pid_of_slot(t,k);
             if(!pid || (uint8_t)nat->playerName[0]==0xFFu || !(club=pid_club_record(pid)) || club==nat)continue;
             if(after)club->cardsInjuries=(uint8_t)((club->cardsInjuries&~PID_PHYS_BITS)|(nat->cardsInjuries&PID_PHYS_BITS));

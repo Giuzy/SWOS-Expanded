@@ -968,6 +968,14 @@ int ExpCeViewer_OpenRules(ExpandedEditionKey key)
     return cv_show();
 }
 
+int ExpCeViewer_OpenManagerDefinition(uint32_t def_id)
+{
+    const ExpCeEdition *e;
+    if(!ExpCeViewer_Active())return 0;
+    e=cv_pick_edition(def_id);
+    if(e && ExpCeViewer_OpenNativeManagerTable(e->key))return 1;
+    return ExpCeViewer_OpenDefinition(def_id);
+}
 int ExpCeViewer_OpenDefinition(uint32_t def_id)
 {
     const ExpCeDef *d=ExpCe_Definition(def_id);

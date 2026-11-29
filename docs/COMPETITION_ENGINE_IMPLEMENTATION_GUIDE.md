@@ -1634,3 +1634,6 @@ Eight inspected current domestic shards (SGP CAM PHI BRU BAN BLZ BHU AFG) contai
 
 ### 29/11/2026 — richer FM candidate notes (prepared)
 FM adapter word-boundary fix: normalization must retain words when matching competition name in prose; identity norm is unchanged. Explicit single-competition notes now retain numeric and structured format/date mentions with note hash and adaptation flag, no copied prose. Ambiguous multi-competition notes not assigned; years/months are mentions, not real official dates. No FMF decoding or promotion. See RG-RESEARCH-ROSTER-THROUGHPUT / RG-CE-DATA-SOURCE-FM-CANDIDATE. Tests added, full execution pending.
+
+### 29/11/2026 — v364 CT and shared rules UI
+No new simulator/bench authority. ExpCe_RulesForFixture -> existing run_match context -> OG QUICK and 50Hz unchanged; pre-match shared g_pmRealBench now scoped to actual prompt, common reserve display for club/CT, only real names. CT call-up cap20 remains. WORLD read-only map and native/CE RULES guards as RG v364; no sporting data or save schema change. ISO helper PASS; Windows/GP pending.

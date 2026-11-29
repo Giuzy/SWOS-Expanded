@@ -3752,15 +3752,19 @@ void SetNationalSelectorButtons(void)
             transfersEntry->fg = (uintptr_t)_aSelectSquad;
     }
 
-    /* Entry 12 (national selector actions) */
+    /* WORLD is read-only and independent of CT call-up eligibility. */
     MenuEntry *entry12 = &_menuEntries[12];
     entry12->bgColor = (entry12->bgColor & 0xFFF0) | COLOR_ORANGE_TO_BROWN_4;
     entry12->isDisabled = 0;
 
+#ifdef SWOS_SDL_BUILD
+    entry12->isInvisible = 0;
+#else
     if (IsTournamentAllowingSquadChangesIfNotCareer() != 0) {
         entry12->bgColor = (entry12->bgColor & 0xFFF0) | COLOR_PINK_TO_BROWN_9;
         entry12->isDisabled = 1;
     }
+#endif
 
     /* Hide entry 6 (CLUB BUSINESS) for national selector */
     _menuEntries[6].isInvisible = 1;
@@ -3785,8 +3789,10 @@ void SetNationalSelectorButtons(void)
     entry11->bgColor = (entry11->bgColor & 0xFFF0) | COLOR_PINK_TO_BROWN_9;
     entry11->isDisabled = 1;
 
+#ifndef SWOS_SDL_BUILD
     entry12->bgColor = (entry12->bgColor & 0xFFF0) | COLOR_PINK_TO_BROWN_9;
     entry12->isDisabled = 1;
+#endif
 }
 
 /* ContestSetButtons — set play/finish/next match button states (SWOS2.s line 60270) */
@@ -4481,6 +4487,16 @@ static void ChooseCompetitionMenuForCountry(uint16_t country);
 __attribute__((used, externally_visible))
 void ViewWorldMenu(void)
 {
+#ifdef SWOS_SDL_BUILD
+    if (_gameType==GAME_TYPE_CAREER && _isNationalSelector && ExpandedUniversalLive_Active()) {
+        /* Same read-only CE world picker as the unemployed career; no club-slot editor. */
+        extern void Expanded_UnemployedDebugWorld(MenuEntry *);
+        Expanded_UnemployedDebugWorld(NULL);
+        ContestMenuOnReturn();
+        _fireResetFlag=1;
+        return;
+    }
+#endif
     ChooseCompetitionMenu();
     if (_chooseTeamsResult == 0)
         return;
@@ -4537,6 +4553,7 @@ void Expanded_UnemployedDebugWorld(MenuEntry *unused)
             ChooseCompetitionMenu();
         s_unemployedWorldPickerActive=0;
         InputSDL_ClearDebugWorldPickerBack();
+        { extern uint16_t _quitToDos; if(_quitToDos)break; }
         if(_chooseTeamsResult==0) {
             if(returnCountry!=255u) {
                 returnCountry=255u;

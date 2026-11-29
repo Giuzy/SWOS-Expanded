@@ -168,9 +168,12 @@ static int Expanded_CareerExtraVisible(void)
      * separately by _squadChangesAllowed in OnSwapPlayer and menu focus. */
     if (_gameType!=GAME_TYPE_CAREER || _trainingGame ||
         _showingCpuTeams || _viewingOpponentTeam || !_playMatchTeam1Ptr ||
-        _selTeamNumber==0xFFFF || _careerNumPlayers<=16 || _careerNumPlayers>32)
+        _selTeamNumber==0xFFFF || _careerNumPlayers<16 || _careerNumPlayers>32)
         return 0;
-    return Expanded_ManagedCareerTeam(_playMatchTeam1Ptr);
+    /* One shared club/CT path: a long real competition bench also owns
+     * the reserve area. Only actually called-up players get selectable rows. */
+    return Expanded_ManagedCareerTeam(_playMatchTeam1Ptr) &&
+        (_careerNumPlayers>16 || g_pmRealBench>5);
 }
 static void Expanded_CareerExtraUpdate(void)
 {
@@ -192,7 +195,7 @@ static void Expanded_CareerExtraUpdate(void)
         for(unsigned i=0;i<17u;++i) {
             /* RIGHT from any original player enters the reserve column.
              * LEFT from the reserve row is already linked in JSON. */
-            _menuEntries[13u+i].rightEntry=(visible && canEdit)?
+            _menuEntries[13u+i].rightEntry=(visible && canEdit && extras)?
                 (int8_t)(kCareerExtraFirst+
                          (i<extras?i:extras-1u)):
                 s_extraNativeRight[i];
@@ -205,7 +208,7 @@ static void Expanded_CareerExtraUpdate(void)
     }
 #ifndef NDEBUG
     if(s_extraLastVisible!=visible && _gameType==GAME_TYPE_CAREER &&
-       _careerNumPlayers>16u) {
+       (_careerNumPlayers>16u || g_pmRealBench>5u)) {
         const char *capture=getenv("SWOS_DIAGNOSTIC_CAPTURE");
         if(capture && capture[0]=='1')
             fprintf(stderr,
@@ -1060,6 +1063,11 @@ void PlayMatchMenuReinit(void) {
     ShowOrHidePlayMatchButton();
 
     int16_t extra = 4 - (int16_t)_maxSubstitutesEntries;
+#ifdef SWOS_SDL_BUILD
+    /* All sixteen real left-column players remain visible; the existing
+     * bench colours distinguish excluded players even after lineup repair. */
+    if(Expanded_CareerExtraVisible())extra=-1;
+#endif
     if (extra >= 0) {
         MenuEntry *sub = &_menuEntries[28];
         int16_t j;
@@ -1456,7 +1464,7 @@ int16_t HandleSquadSwapSelectionToggle(int16_t d6) {
 #endif
     if ((uint16_t)d6 >= _pmMenuNumPlayers) {
 #ifdef SWOS_SDL_BUILD
-        if(!(s_extraReserveSlot>=0 && Expanded_CareerExtraVisible() &&
+        if(!(Expanded_CareerExtraVisible() &&
              (uint16_t)d6<_careerNumPlayers))return 0;
 #else
         return 0;

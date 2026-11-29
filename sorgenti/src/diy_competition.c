@@ -5277,6 +5277,29 @@ extern uint16_t _diyCupLookOnly;
 extern uint16_t _diyCupSelectTeams;
 extern uint8_t _designDiyCupMenu[];
 extern uint16_t _diyTournamentLookOnly;
+
+#ifdef SWOS_SDL_BUILD
+/* Native rules templates use TEXT_NO_PTR placeholders. Read-only career
+ * viewers can write their labels in onInit AND onReturn (fresh unpack).
+ * Same owned buffers for league/cup/tournament; never dereference -1. */
+static void native_rules_bind_text(void)
+{
+    extern uint8_t _currentMenu[];
+    static uint8_t labels[93][256];
+    const Menu *menu=(const Menu *)_currentMenu;
+    unsigned fixed=0u;
+    for(unsigned i=0;i<menu->numEntries && i<93u;++i) {
+        MenuEntry *e=&_menuEntries[i];
+        if(e->content==ENTRY_STRING &&
+           (e->fg==(uintptr_t)0xffffffffu || e->fg==(uintptr_t)-1)) {
+            e->fg=(uintptr_t)labels[i];
+            labels[i][0]=0u;
+            ++fixed;
+        }
+    }
+    if(fixed)fprintf(stderr,"[og-rules] readonly sentinel labels rebound=%u\n",fixed);
+}
+#endif
 extern uint16_t _diyTournamentSelectTeams;
 extern uint8_t _designDiyTournamentMenu[];
 extern uint8_t _aSelect0Teams[];   /* "SELECT %0 TEAMS" */
@@ -5660,6 +5683,9 @@ void DesignDIYCup_SetupTeamsSelectionUI(void)
 __attribute__((used, externally_visible))
 void DesignDIYCupReinit(void)
 {
+#ifdef SWOS_SDL_BUILD
+    if(_diyCupLookOnly && _gameType==4u)native_rules_bind_text();
+#endif
     if (_pitchType != 0xFFFE) {  /* SEASONAL = 65534 = 0xFFFE */
         /* Non-seasonal: clear pitchTypeOrSeason, copy global pitchType */
         *(uint16_t *)&_diyCompetitionStart.base.pitchTypeOrSeason = 0;
@@ -5971,6 +5997,9 @@ void DesignDIYTournament_UpdatePitchTypeSeasonalUI(void)
 __attribute__((used, externally_visible))
 void DesignDIYTournamentReinit(void)
 {
+#ifdef SWOS_SDL_BUILD
+    if(_diyTournamentLookOnly && _gameType==4u)native_rules_bind_text();
+#endif
     DIYCompetition *buf = &_diyFileBufferCopy.header;
     if (_pitchType != 0xFFFE) {  /* SEASONAL */
         buf->pitchTypeOrSeason = 0;
@@ -6028,36 +6057,6 @@ void DesignDIYTournamentReinit(void)
 __attribute__((used, externally_visible))
 void DesignDIYTournamentInit(void)
 {
-#ifdef SWOS_SDL_BUILD
-    /* The numeric labels of this menu are also TEXT_NO_PTR placeholders.
-     * Reinit() calls Int2Ascii through their fg pointer BEFORE OnDraw().
-     * Supply stable writable strings for the 2026 Bolivian native type-2
-     * rules, otherwise Windows dereferences the -1 sentinel on entry. */
-    if(_diyTournamentLookOnly && _gameType==4 &&
-       World_Current()==WORLD_2627 &&
-       (uint8_t)_diyFileBufferCopy.header.field_2E==164u &&
-       _diyFileBufferCopy.header.competitionType==2) {
-        /* Every TEXT_NO_PTR slot is a -1 sentinel, not a valid mutable
-         * string. Reinit and stage callbacks write to multiple entries,
-         * not just 11/13. Bind each placeholder to a stable owned buffer
-         * BEFORE any native callback, without changing the OG menu. */
-        static uint8_t s_rulesText[93][256];
-        unsigned fixed=0u;
-        for(unsigned i=0u;i<93u;++i) {
-            MenuEntry *const e=&_menuEntries[i];
-            if(e->content==ENTRY_STRING &&
-               (e->fg==(uintptr_t)0xffffffffu ||
-                e->fg==(uintptr_t)-1)) {
-                e->fg=(uintptr_t)s_rulesText[i];
-                s_rulesText[i][0]=0u;
-                ++fixed;
-            }
-        }
-        fprintf(stderr,"[og-bolivia-rules] type2=1 read-only=1 "
-                       "sentinels-rebound=%u buffer=OWNED "
-                       "Windows-render=NOT_PROVEN\\n",fixed);
-    }
-#endif
     if (_diyTournamentLookOnly == 0)
         DesignDIYTournament_UpdateSelectTeamsPrompt();
     DesignDIYTournamentReinit();
@@ -8578,6 +8577,7 @@ void DesignDIYLeagueFinish(void)
 {
 #ifdef SWOS_SDL_BUILD
     if(s_ceBasicRulesActive){ce_basic_rules_render();return;}
+    if(_diyLeagueLookOnly && _gameType==4u)native_rules_bind_text();
 #endif
     if (_pitchType != 0xFFFE) { /* not SEASONAL */
         *(uint16_t *)&_diyCompetitionStart.base.pitchTypeOrSeason = 0; /* pitchTypeOrSeason = 0 */
@@ -10921,6 +10921,11 @@ static void ce_basic_rules_render(void)
     more->leftEntry=-1;more->rightEntry=22;more->upEntry=more->downEntry=-1;
     more->skipLeftEntry=more->skipRightEntry=-1;
     SetCurrentEntry(22u);
+}
+int ExpCeViewer_BasicRulesMenuActive(void)
+{
+    extern uintptr_t _currentMenuPtr;
+    return s_ceBasicRulesActive && _currentMenuPtr==(uintptr_t)_designDiyLeagueMenu;
 }
 int ExpCeViewer_OpenBasicRules(ExpandedEditionKey key)
 {

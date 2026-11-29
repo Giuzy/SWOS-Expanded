@@ -1219,6 +1219,15 @@ void InputSDL_HandleEvent(const SDL_Event *e)
             Expanded_BusinessBack();
             break;
         }
+        /* CE viewer/RULES owns BACK before the still-active parent picker. */
+        if(e->cbutton.button==SDL_CONTROLLER_BUTTON_B && !_playGame) {
+            extern int ExpCeViewer_MenuActive(void);
+            if(ExpCeViewer_MenuActive()) {
+                s_debugWorldPickerBackPending=1;
+                s_modalBackUntilRelease=1;
+                break;
+            }
+        }
         /* NATION RANKING (child of the WORLD selector): B closes only it;
          * the queued edge is consumed by its own MenuProc handler first. */
         if(e->cbutton.button==SDL_CONTROLLER_BUTTON_B && !_playGame) {

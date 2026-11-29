@@ -326,7 +326,8 @@
 /* v361: WORLD map root, dynamic artwork masks and readonly counts. Windows QA pending. */
 /* v362: shared catalog roster lookup prototype fixes v361 Windows compile gate. */
 /* v363: declare existing QUICK scorer witness state before first use. */
-#define SWOS_EXPANDED_VERSION "00.13.363"
+/* v364: CT WORLD, shared bench presentation and rules safety. */
+#define SWOS_EXPANDED_VERSION "00.13.364"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

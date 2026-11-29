@@ -2911,3 +2911,6 @@ User v361 diagnostic EXIT1: implicit declaration of existing ExpandedUniversalCa
 
 ## 29/11/2026 — v00.13.363 compile gate
 Windows v362 diagnostic EXIT1, match_sim.c:437 three QUICK scorer witness statics declared after use. Exact declaration move, no behavior change. ISO copied witness test PASS; full Windows compilation and gameplay/CAR NP. RG-QUICK-SCORER-WITNESS.
+
+## 29/11/2026 — v00.13.364 CT corrections
+v363 Windows compile EXIT0, map approved; five isolated CE link failures missing ExpPid symbols, crash trace absent. CT WORLD enabled/read-only, shared club pre-match reserve column and real bench rules, safe native RULES text and CE child BACK. ISO copied helpers PASS; Windows/GP/CAR v364 pending. CT limit20 intact. RG-CT-OG-SHARED / RG-MATCH-BENCH-EXT / RG-CE-EXTENDED-RULES-VIEW.

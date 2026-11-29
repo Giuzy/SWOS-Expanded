@@ -1924,6 +1924,17 @@ void MenuProc(void)
             s_expandedModalReturnLatch = 0;
         }
     }
+    { extern int ExpCeViewer_MenuActive(void);
+      extern int InputSDL_ConsumeDebugWorldPickerBack(void);
+      if(ExpCeViewer_MenuActive() &&
+         (InputSDL_ConsumeDebugWorldPickerBack() ||
+          _currentKey==27 || _currentKey==127 || _currentKey==8)) {
+          SetExitMenuFlag();
+          _fire=_shortFire=_pl1Fire=0;
+          _currentKey=0;
+          return;
+      }
+    }
     if(Expanded_WorldMap_Proc())return;
     /* The nominal squad can be nested inside WORLD. Give it the BACK
      * edge before the parent country picker, exactly one level. */

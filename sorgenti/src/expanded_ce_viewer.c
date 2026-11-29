@@ -61,6 +61,14 @@ static char s_title[48];
 static uint32_t s_pages;
 static char s_pageText[24];
 static int s_listMode;
+static uint8_t *s_cvMenu;
+int ExpCeViewer_MenuActive(void)
+{
+    extern uintptr_t _currentMenuPtr;
+    extern int ExpCeViewer_BasicRulesMenuActive(void);
+    return (s_cvMenu && _currentMenuPtr==(uintptr_t)s_cvMenu) ||
+           ExpCeViewer_BasicRulesMenuActive();
+}
 #endif
 static int32_t s_pick;
 static const ExpandedUniversalRegistry *s_reg;
@@ -590,19 +598,26 @@ static void ceViewer_row_AfterDraw(MenuEntry *e)
         right=cx;
     }
     if(l->right[0]) {
-        DrawMenuTextRightAligned((uint16_t)right,(uint16_t)(e->y+2),l->color,
-                                 (uint8_t *)l->right,ct);
-        right-=(int)GetTextWidth((uint8_t *)l->right,ct)+8;
+        char fit[sizeof l->right];
+        snprintf(fit,sizeof fit,"%s",l->right);
+        size_t n=strlen(fit);
+        while(n && (int)GetTextWidth((uint8_t *)fit,ct)>right-x)
+            fit[--n]=0;
+        if(n) {
+            DrawMenuTextRightAligned((uint16_t)right,(uint16_t)(e->y+2),l->color,
+                                     (uint8_t *)fit,ct);
+            right-=(int)GetTextWidth((uint8_t *)fit,ct)+8;
+        }
     }
     if(l->left[0]) {
         char fit[60];
         size_t n;
         snprintf(fit,sizeof fit,"%s",l->left);
         n=strlen(fit);
-        while(n>1u && x+(int)GetTextWidth((uint8_t *)fit,ct)>right) {
+        while(n && x+(int)GetTextWidth((uint8_t *)fit,ct)>right) {
             fit[--n]=0;
         }
-        DrawMenuText((uint16_t)x,(uint16_t)(e->y+2),l->color,(uint8_t *)fit,ct);
+        if(n)DrawMenuText((uint16_t)x,(uint16_t)(e->y+2),l->color,(uint8_t *)fit,ct);
     }
 }
 static void ceViewer_row_OnSelect(void)
@@ -649,7 +664,10 @@ static int cv_show(void)
         ShowErrorMenu(msg);
         return 0;
     }
+    uint8_t *saved=s_cvMenu;
+    s_cvMenu=menu;
     ShowMenu(menu);
+    s_cvMenu=saved;
     return 1;
 }
 

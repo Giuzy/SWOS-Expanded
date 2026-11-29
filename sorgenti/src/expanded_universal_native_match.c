@@ -189,7 +189,6 @@ static int exp_native_prepare_inner(
     context->lineup_ready=0u;context->abandoned=0u;
     if(!exp_universal_native_match_valid(context,fixture))return 0;
     pd_mark(fixture,context->home,context->away);   /* v00.13.359 */
-    g_pmRealBench=(uint16_t)context->maximum_substitutes;
     if(!context->interactive && s_result_prompt &&
        (context->home==&_careerTeam || context->away==&_careerTeam)) {
         /* OG career RESULT on the manager's fixture: the original team
@@ -204,6 +203,7 @@ static int exp_native_prepare_inner(
             context->away->team.teamControls=TEAM_COMPUTER;
         _exitGameFlag=0;
         Expanded_CareerNativeOGResultPromptSet(1);
+        g_pmRealBench=(uint16_t)context->maximum_substitutes;
         SetupPlayers(context->home,context->away,
                      (int16_t)(context->maximum_substitutes>5?5:context->maximum_substitutes),
                      context->match_parameters,
@@ -244,6 +244,7 @@ static int exp_native_prepare_inner(
         if(context->away!=&_careerTeam)
             context->away->team.teamControls=TEAM_COMPUTER;
         _exitGameFlag=0;
+        g_pmRealBench=(uint16_t)context->maximum_substitutes;
         SetupPlayers(context->home,context->away,
                      (int16_t)(context->maximum_substitutes>5?5:context->maximum_substitutes),
                      context->match_parameters,

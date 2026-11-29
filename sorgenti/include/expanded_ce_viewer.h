@@ -15,6 +15,8 @@
 #include "expanded_competition_identity.h"
 /* 1 = the CE owns the competition viewers (WORLD2627 career, CE active). */
 int ExpCeViewer_Active(void);
+/* Actual CE viewer or basic RULES child owns BACK, not its parent picker. */
+int ExpCeViewer_MenuActive(void);
 /* Competitions with the JSON flag "viewer_button" (no OG slot): a country's
  * (WORLD competition list) and the manager's club's (VIEW COMPETITIONS).
  * Fill ids/names, return the count. */

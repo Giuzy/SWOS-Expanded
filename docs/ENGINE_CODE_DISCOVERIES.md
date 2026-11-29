@@ -2501,3 +2501,6 @@ Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla da
 
 ## 29/11/2026 — QUICK scorer witness declaration dependency
 match_sim.c AssignSimulatedGoalsToScorers writes s_qgN/s_qgTeam/s_qgIdx; declarations must precede this writer. Existing MatchSim_QuickScorers reader and CalculateViewResult count reset unchanged; CE adapter consumes the witness, not a second scorer. v363 exact move only; ISO witness test PASS, Windows integration NP. See RG-QUICK-SCORER-WITNESS.
+
+## 29/11/2026 — v364 shared CT/club UI dependencies
+SetNationalSelectorButtons entry12 was incorrectly governed by OG call-up count/phase. Modern CT WORLD routes existing readonly picker, not career slot editor. NativePrepare g_pmRealBench scoped to actual prompts; run_match already supplies actual CE phase bench/subs to same QUICK/50Hz functions. Shared extra-column predicate and colors; no new nomination logic. Native read-only rules callback needs writable sentinel labels also after UnpackMenu onReturn; same shared bind in league/cup/tournament. CE current-menu pointer owns B before picker. See RG v364; exact crash ? and Windows GP NP.

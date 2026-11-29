@@ -401,7 +401,7 @@ uint32_t CalcTeamViewOffset(TeamFileEx *team) {
     if (_gameType == 4) {
         if(d1 < -12)d1=-12; else if(d1>12)d1=12;
         if(d2 < -12)d2=-12; else if(d2>12)d2=12;
-        d1=(int16_t)(d1*3/4); d2=(int16_t)(d2*3/4);
+        /* v375: full original OG amplitude; keep equal treatment of controls. */
     }
     else if (team->team.teamControls == 1) {
         /* Compute bias index: d3 += (viewRandomPhase << 2) >> 6; d3 &= 0x3F */
@@ -1305,7 +1305,7 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     /* Opt-in diagnostics: do not flood the normal world advance log. */
 #ifdef SWOS_SDL_BUILD
     if(_gameType==4 && getenv("SWOS_DIAGNOSTIC_CAPTURE")) {
-        fprintf(stderr,"[og-strength] %.16s / %.16s base=%u:%u economic=%+d:%+d mood_pct=%u:%u adjusted=%d:%d random=%d:%d home=%d delta=%d goals=%u:%u bench_max=%u\\n",(const char *)team1->team.teamName,(const char *)team2->team.teamName,(unsigned)initial1,(unsigned)initial2,economic1,economic2,mood1,mood2,(int)team1ViewBaseIndex,(int)team2ViewBaseIndex,(int)team1ViewOffsetX,(int)team2ViewOffsetX,viewResultModeFlag==0?2:0,(int)viewIndexDelta,(unsigned)team1SimulatedGoalsOut,(unsigned)team2SimulatedGoalsOut,(unsigned)team2GoalsIn);
+        fprintf(stderr,"[og-strength] %.16s / %.16s base=%u:%u economic=%+d:%+d mood_pct=%u:%u adjusted=%d:%d random=%d:%d home=%d delta=%d goals=%u:%u bench_max=%u manager=%u:%u controls=%u:%u phase=%u global=%u:%u\n",(const char *)team1->team.teamName,(const char *)team2->team.teamName,(unsigned)initial1,(unsigned)initial2,economic1,economic2,mood1,mood2,(int)team1ViewBaseIndex,(int)team2ViewBaseIndex,(int)team1ViewOffsetX,(int)team2ViewOffsetX,viewResultModeFlag==0?2:0,(int)viewIndexDelta,(unsigned)team1SimulatedGoalsOut,(unsigned)team2SimulatedGoalsOut,(unsigned)team2GoalsIn,(unsigned)(team1==&_careerTeam),(unsigned)(team2==&_careerTeam),(unsigned)team1->team.teamControls,(unsigned)team2->team.teamControls,(unsigned)_viewRandomPhase,(unsigned)team1->team.globalTeamNumber,(unsigned)team2->team.globalTeamNumber);
     }
 #else
     (void)mood1;(void)mood2;(void)economic1;(void)economic2;

@@ -38,6 +38,24 @@
 uint16_t _quitToDos,_gameType,_selTeamNumber=0xffffu,_youreSacked;
 TeamFileEx _careerTeam;
 
+/* Test-only OG mocks: the CE live isolation harness does not link OG.
+ * v374 introduced these two symbols; their production code is unchanged. */
+uint16_t GetAveragePlayerPrice(TeamFileEx *team)
+{
+    uint16_t sum=0u;
+    for(unsigned i=0u;i<16u;++i)sum+=(uint8_t)team->players[i].price;
+    return (uint16_t)(sum/16u);
+}
+int16_t MatchSim_PriceRankOffset(int16_t diff,int16_t totalTeams)
+{
+    int32_t divisor=(int32_t)totalTeams-1;
+    if(!divisor)return 0;
+    int32_t pct=(int32_t)diff*100/divisor;
+    if(pct>50)pct=50;
+    if(pct< -50)pct=-50;
+    return (int16_t)(pct>>1);
+}
+
 /* ---- platform / world / io stubs ---------------------------------------- */
 static WorldId s_world=WORLD_2627;
 WorldId World_Current(void){return s_world;}

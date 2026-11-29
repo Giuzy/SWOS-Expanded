@@ -67,11 +67,19 @@ extern TeamFileEx _careerTeam;
  * file indices 16..29. These two helpers are the ONLY readers of that extension; every legacy path
  * (slot < 16, index < 16) is byte-identical to before. */
 static int s_debug_preview_active;
+extern uint16_t _careerNumPlayers;
+extern uint16_t _gameType;
+extern uint8_t _currentMatchPlayers[32];
+extern uint16_t Career_IsSelectionUnavailable(const PlayerFile *,int16_t);
 static int quickSlotFile(TeamFileEx *team,const uint8_t *playerNums,unsigned slot)
 {
     uint16_t idx=0;
-    if(slot<16u)return (int)playerNums[slot];
-    if(team==&_careerTeam || slot>=26u)return -1;     /* the manager's own club: his 32 records are in playerNums */
+    if(team==&_careerTeam) {
+        if(slot>=_careerNumPlayers || slot>=32u || playerNums[slot]>=32u)return -1;
+        return playerNums[slot];
+    }
+    if(slot<16u)return playerNums[slot]<16u?(int)playerNums[slot]:-1;
+    if(slot>=26u)return -1;
     const uint16_t raw=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
     PlayerFile *p=s_debug_preview_active?
         SquadExtras_PeekBenchPlayer(raw,(int32_t)(slot-16u),&idx):
@@ -90,6 +98,26 @@ static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
     if(r)return r;
     memset(&s_blank,0,sizeof s_blank);
     return &s_blank;
+}
+/* Shared identity/availability for the nominated bench. The competition limit
+ * is a maximum, not a request to invent empty or unavailable records. */
+PlayerFile *MatchSim_RosterSlot(TeamFileEx *team,unsigned slot,uint16_t *id)
+{
+    if(!team || !id)return NULL;
+    const uint8_t *nums=team==&_careerTeam?_currentMatchPlayers:team->team.playerNumbers;
+    const int idx=quickSlotFile(team,nums,slot);
+    if(idx<0 || idx>=32)return NULL;
+    PlayerFile *pf=quickRec(team,(unsigned)idx);
+    if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)return NULL;
+    for(unsigned i=0;i<slot;++i)
+        if(quickSlotFile(team,nums,i)==idx)return NULL;
+    *id=(uint16_t)idx;
+    return pf;
+}
+PlayerFile *MatchSim_BenchSlot(TeamFileEx *team,unsigned slot,int16_t mode,uint16_t *id)
+{
+    PlayerFile *pf=slot>=11u?MatchSim_RosterSlot(team,slot,id):NULL;
+    return pf && !Career_IsSelectionUnavailable(pf,mode)?pf:NULL;
 }
 extern uint8_t    _currentMatchPlayers[32];
 extern uint16_t   _careerNumPlayers;
@@ -315,8 +343,13 @@ uint32_t CalcTeamViewOffset(TeamFileEx *team) {
     d1 = d1 + d1;
     d2 = d2 + d2;
 
-    /* Check if team is user-controlled (teamControls == 1) */
-    if (team->team.teamControls == 1) {
+    /* Expanded career: identical random distribution for both controls. */
+    if (_gameType == 4) {
+        if(d1 < -12)d1=-12; else if(d1>12)d1=12;
+        if(d2 < -12)d2=-12; else if(d2>12)d2=12;
+        d1=(int16_t)(d1*3/4); d2=(int16_t)(d2*3/4);
+    }
+    else if (team->team.teamControls == 1) {
         /* Compute bias index: d3 += (viewRandomPhase << 2) >> 6; d3 &= 0x3F */
         uint16_t biasIdx = d3;
         uint8_t vrp = _viewRandomPhase;
@@ -330,7 +363,7 @@ uint32_t CalcTeamViewOffset(TeamFileEx *team) {
     }
 
     /* If not user-controlled, subtract 1 from both */
-    if (team->team.teamControls != 1) {
+    if (_gameType != 4 && team->team.teamControls != 1) {
         d1 -= 1;
         d2 -= 1;
     }
@@ -836,8 +869,15 @@ static void BuildAvailablePlayersRemapAndMask(TeamFileEx *team, uint8_t *remapTa
 
         /* Check player record */
         PlayerFile *playerRec = quickRec(team,(uint16_t)d2);
+        if(_gameType==4) {
+            uint16_t id;
+            if(!MatchSim_BenchSlot(team,candidateIdx,(int16_t)_inEditTactics,&id))continue;
+            d2=(int16_t)id;
+            playerRec=quickRec(team,id);
+        }
 
-        /* Check status bucket (bits 5-7 of cardsInjuries) - must be 0 */
+        /* Legacy candidate filters; career already used the shared OG predicate. */
+        if (_gameType!=4) {
         if (playerRec->cardsInjuries & 0xE0) continue;
 
         /* Check injury/card status based on inEditTactics */
@@ -849,6 +889,7 @@ static void BuildAvailablePlayersRemapAndMask(TeamFileEx *team, uint8_t *remapTa
             if ((ci & 0x03) >= 1) continue;
         }
 
+        }
         /* Check position/role for goalkeeper */
         uint8_t posAndFace = playerRec->positionAndFace;
         uint16_t role = (posAndFace & PF_POSITION_MASK) >> 5;
@@ -918,8 +959,9 @@ uint16_t ComputeOldPlayerSkillForViewResult(TeamFileEx *team, uint16_t goalsCoun
         uint16_t d7 = 11;  /* start from player index 11 */
 
         for (; d3 >= 0; d3--) {
-            if (d7 >= 16 && team != &_careerTeam &&
-                quickSlotFile(team, team->team.playerNumbers, d7) < 0) {
+            uint16_t id;
+            if ((_gameType==4 && !MatchSim_BenchSlot(team,d7,(int16_t)_inEditTactics,&id)) ||
+                (d7 >= 16 && team != &_careerTeam && quickSlotFile(team,team->team.playerNumbers,d7)<0)) {
                 d7++;           /* extended-bench seat with no real player: not counted */
                 continue;
             }
@@ -944,7 +986,7 @@ uint16_t ComputeOldPlayerSkillForViewResult(TeamFileEx *team, uint16_t goalsCoun
         /* Average: (d2/2 + d5) / d2 */
         uint16_t half = d2 >> 1;
         uint32_t sum = (uint32_t)(half + d5);
-        d5 = (uint16_t)(sum / d2);
+        d5 = d2 ? (uint16_t)(sum / d2) : 0u;
     }
 
     /* Second pass: iterate all 11 outfield players (indices 0..10) */
@@ -1036,6 +1078,15 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     BuildAvailablePlayersRemapAndMask(team2, team2PlayerRemapTable,
                                       &team2AvailableCount, &team2AvailableMask);
 
+    /* Capture kick-off strength BEFORE OG post-match injuries/forms are written. */
+    uint16_t initial1=0u,initial2=0u;
+    if(_gameType==4) {
+        team1->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+        team2->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+        initial1=ComputeOldPlayerSkillForViewResult(team1,team2GoalsIn);
+        initial2=ComputeOldPlayerSkillForViewResult(team2,team2GoalsIn);
+    }
+
     /* Init player remap tables */
     InitPlayerRemapTableForTeam(team1, team1PlayerRemapTable);
     InitPlayerRemapTableForTeam(team2, team2PlayerRemapTable);
@@ -1050,17 +1101,35 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
 
     /* Compute old player skill (view base index) */
     /* Note: for team1, the goals-in parameter is team2's goals (opponent's goals) */
-    team1ViewBaseIndex = (int16_t)ComputeOldPlayerSkillForViewResult(team1, team2GoalsIn);
-    team2ViewBaseIndex = (int16_t)ComputeOldPlayerSkillForViewResult(team2, team2GoalsIn);
+    team1ViewBaseIndex = _gameType==4?(int16_t)initial1:(int16_t)ComputeOldPlayerSkillForViewResult(team1, team2GoalsIn);
+    team2ViewBaseIndex = _gameType==4?(int16_t)initial2:(int16_t)ComputeOldPlayerSkillForViewResult(team2, team2GoalsIn);
 
     /* Scale by price rank unless both teams are user-controlled */
-    if (!(team1->team.teamControls == 1 && team2->team.teamControls == 1)) {
+    if (_gameType==4 || !(team1->team.teamControls == 1 && team2->team.teamControls == 1)) {
         team1ViewBaseIndex = (int16_t)ScaleViewIndexByTeamPriceRank(
             (uint16_t)team1ViewBaseIndex, team1);
         team2ViewBaseIndex = (int16_t)ScaleViewIndexByTeamPriceRank(
             (uint16_t)team2ViewBaseIndex, team2);
     }
 
+    unsigned mood1=100u,mood2=100u;
+    int economic1=team1ViewBaseIndex-initial1,economic2=team2ViewBaseIndex-initial2;
+#ifdef SWOS_SDL_BUILD
+    if(_gameType==4) {
+        extern uint16_t _isCareer,_selTeamNumber,_expandedEconomyClubId;
+        extern volatile uint16_t _youreSacked;
+        extern uint8_t _expandedCurrentForm,_expandedTeamMorale;
+        if(_isCareer && !_youreSacked && _expandedEconomyClubId==_selTeamNumber) {
+            const unsigned pct=Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
+            if(team1==&_careerTeam)mood1=pct;
+            if(team2==&_careerTeam)mood2=pct;
+        }
+        team1ViewBaseIndex=(int16_t)((team1ViewBaseIndex*mood1+50u)/100u);
+        team2ViewBaseIndex=(int16_t)((team2ViewBaseIndex*mood2+50u)/100u);
+        if(team1ViewBaseIndex>31)team1ViewBaseIndex=31;
+        if(team2ViewBaseIndex>31)team2ViewBaseIndex=31;
+    }
+#endif
     /* Calculate view offsets */
     {
         uint32_t packed = CalcTeamViewOffset(team1);
@@ -1170,6 +1239,14 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     AssignSimulatedGoalsToScorers(team2, team2PlayerRemapTable,
                                   _team2GoalCounterByPlayer, (uint16_t)d2);
 
+    /* Opt-in diagnostics: do not flood the normal world advance log. */
+#ifdef SWOS_SDL_BUILD
+    if(_gameType==4 && getenv("SWOS_DIAGNOSTIC_CAPTURE")) {
+        fprintf(stderr,"[og-strength] %.16s / %.16s base=%u:%u economic=%+d:%+d mood_pct=%u:%u adjusted=%d:%d random=%d:%d home=%d delta=%d goals=%u:%u bench_max=%u\\n",(const char *)team1->team.teamName,(const char *)team2->team.teamName,(unsigned)initial1,(unsigned)initial2,economic1,economic2,mood1,mood2,(int)team1ViewBaseIndex,(int)team2ViewBaseIndex,(int)team1ViewOffsetX,(int)team2ViewOffsetX,viewResultModeFlag==0?2:0,(int)viewIndexDelta,(unsigned)team1SimulatedGoalsOut,(unsigned)team2SimulatedGoalsOut,(unsigned)team2GoalsIn);
+    }
+#else
+    (void)mood1;(void)mood2;(void)economic1;(void)economic2;
+#endif
     /* Return the simulated goals from first phase */
     *outTeam1Goals = team1SimulatedGoalsOut;
     *outTeam2Goals = team2SimulatedGoalsOut;
@@ -1499,7 +1576,7 @@ int16_t GetPlayerPricePercentageChange(int16_t factor, TeamFile *teamFile,
 
     /* Skip team offset adjustments for friendly games and computer-controlled teams */
     if (_isGameFriendly == 0) {
-        if (teamFile->teamControls != TEAM_PLAYER_COACH) {
+        if (_gameType==4 || teamFile->teamControls != TEAM_PLAYER_COACH) {
             /* Add caller's d0 value (per-player random from ApplyTeamTactics)
              * Original asm: d0 was saved/restored around CalcTeamViewOffset,
              * then added to d4. This d0 value is GetPlayerRandomNum ^ gameRandValue. */
@@ -1571,13 +1648,13 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
     d4 = (int16_t)(((uint32_t)(uint16_t)d4 * 100) / (uint16_t)filePrice);
 
     /* Computer-controlled teams always use 100% */
-    if (tf->teamControls == TEAM_COMPUTER)
+    if (_gameType!=4 && tf->teamControls == TEAM_COMPUTER)
         d4 = 100;
 
     /* Bottom team penalty when not randomize-pitch mode */
     if (_plgD0Param == 0 && teamGame == (TeamGame *)&_bottomTeamInGame) {
         int16_t applyPenalty = 0;
-        if (tf->teamControls != TEAM_COMPUTER) {
+        if (_gameType==4 || tf->teamControls != TEAM_COMPUTER) {
             /* Own team is human-controlled → apply penalty */
             applyPenalty = 1;
         } else if (oppTf->teamControls != TEAM_PLAYER_COACH) {
@@ -1671,7 +1748,9 @@ void AdjustPlayerSkills(uint16_t playerIdx, TeamFile *teamFile,
 
         /* Skill boost/clamp based on team controls */
         int16_t needClamp = 0;
-        if (oppTf->teamControls == TEAM_PLAYER_COACH) {
+        if (_gameType==4) {
+            needClamp=1;
+        } else if (oppTf->teamControls == TEAM_PLAYER_COACH) {
             gkSkill += TEAM_COMPUTER;  /* +1 */
             needClamp = 1;
         } else if (tf->teamControls == TEAM_PLAYER_COACH &&
@@ -2152,7 +2231,7 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
         ballQ = _quadrantCoordinatesToBallQuadrant[ballQ];
 
         /* Count players at same quadrant (human teams only) */
-        if (tf->teamControls != TEAM_COMPUTER) {
+        if (_gameType==4 || tf->teamControls != TEAM_COMPUTER) {
             _numPlayersAtQuadrant = 1;
             if (d3 >= 5 && d3 < 30 && d3 != 7) {
                 uint8_t *tacticsBase = (uint8_t *)_plPositions;
@@ -2196,7 +2275,7 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
         temp2 >>= 3;
 
         /* Divide by number of players at quadrant (human only, >1) */
-        if (tf->teamControls != TEAM_COMPUTER) {
+        if (_gameType==4 || tf->teamControls != TEAM_COMPUTER) {
             uint16_t n = _numPlayersAtQuadrant - 1;
             if (n != 0)
                 temp2 = temp2 / n;  /* divu.w: 32/16 */
@@ -2205,7 +2284,7 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
         uint16_t d7val = (uint16_t)temp2;
 
         /* Apply nearness factor (human teams only) */
-        if (tf->teamControls != TEAM_COMPUTER) {
+        if (_gameType==4 || tf->teamControls != TEAM_COMPUTER) {
             d7val = CountNearnessFactor(d3, ballQ, d7val,
                                          distFactor, playerTactics,
                                          _quadrantCoordinatesToBallQuadrant);
@@ -2371,7 +2450,7 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
     PlayerFile *records[32]={0};
     int8_t savedCache[32];
     uint8_t savedPositions[32];
-    unsigned i,used=0u;
+    unsigned i;
     uint16_t result;
     if(!team || !out || bench>15u || team->team.tactics>=19u ||
        !_teamTacticsTable[team->team.tactics])return 0;
@@ -2381,9 +2460,10 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
     for(i=0u;i<11u+bench;++i) {
         int idx;
         PlayerFile *pf;
-        if(team==&_careerTeam)idx=(int)_currentMatchPlayers[i];
-        else idx=quickSlotFile(team,team->team.playerNumbers,i);
-        if(team!=&_careerTeam && i>=16u && idx<0)continue;
+        uint16_t id;
+        pf=MatchSim_RosterSlot(team,i,&id);
+        if(!pf) { if(i>=11u)continue; goto invalid; }
+        idx=(int)id;
         if(idx<0 || idx>=32 ||
            (team!=&_careerTeam && i<16u && idx>=16) || records[idx])goto invalid;
         if(team!=&_careerTeam && idx>=16)
@@ -2393,9 +2473,7 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
             pf=(PlayerFile *)((uint8_t *)team+sizeof(TeamFile)+(size_t)idx*sizeof(PlayerFile));
         if(!pf || (i<11u && (!pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)))goto invalid;
         records[idx]=pf;savedCache[idx]=pf->cachedMatchValue;
-        if(i>=11u)++used;
     }
-    if(bench && !used)goto invalid; /* OG bench average must have a divisor */
     memcpy(savedPositions,_playerPositionsArray,sizeof savedPositions);
     {
         const uint8_t dirty=team->team.playerValuesDirty,quick=g_expQuickStatusComputer;

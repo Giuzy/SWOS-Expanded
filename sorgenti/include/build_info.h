@@ -334,7 +334,8 @@
 /* v369: default strength ON, debug commands, CT base-player suggestion add, unemployed club WORLD. Windows NP. */
 /* v370: CT suggestion session cache/remove, CE forward input guard, CAR load diagnostics. Windows NP. */
 /* v371: exact modern national ID mapping in CAR roster preflight; Windows restore NP. */
-#define SWOS_EXPANDED_VERSION "00.13.371"
+/* v372: partial matchday/OG simulation audit, neutral career offsets at 75%, mood and diagnostic. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.372"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

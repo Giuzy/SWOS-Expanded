@@ -59,6 +59,8 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
 #ifdef SWOS_SDL_BUILD
 int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,uint16_t discipline,int computer,uint16_t *out);
 #endif
+PlayerFile *MatchSim_RosterSlot(TeamFileEx *team,unsigned slot,uint16_t *id);
+PlayerFile *MatchSim_BenchSlot(TeamFileEx *team,unsigned slot,int16_t mode,uint16_t *id);
 uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx);
 
 /* --- BuildMatchResultString (Chunk 106) --- */

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #endif
 #include "game_init.h"
+#include "match_sim.h"
 #include <string.h>
 #include "bench_subs.h"
 #include "squad_extras.h"
@@ -600,12 +601,12 @@ static void ExpBench_NominateExtras(TeamFileEx *tf, int side)
     if (_trainingGame != 0 || want > EXP_BENCH_EXTRA)
         want = want > EXP_BENCH_EXTRA ? EXP_BENCH_EXTRA : 0u;
     memset(ex, 0, sizeof ex);
-    while (n < want) {
+    for(unsigned slot=16u;slot<16u+want;++slot) {
         uint16_t idx = 0;
-        PlayerFile *pf = SquadExtras_BenchPlayer(teamNum, (int32_t)n, &idx);
+        PlayerFile *pf = _gameType==4?MatchSim_BenchSlot(tf,slot,(int16_t)_plgD3Param,&idx):SquadExtras_BenchPlayer(teamNum,(int32_t)(slot-16u),&idx);
         uint8_t *base;
-        if (!pf || idx < 16 || idx >= 32)
-            break;
+        if (!pf || idx >= 32 || (_gameType!=4 && idx<16))
+            continue;
         base = (uint8_t *)pf - sizeof(TeamFile);
         InitInGamePlayer(idx, (uint16_t)(16u + n), base, &ex[n]);
         SetPlayerNameAndFace(base, &ex[n]);
@@ -1123,7 +1124,8 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
     _gameTeam2 = team2;
     LeaguePhase_GameStarting(team1, team2);     /* (a world's league phase: its cards, league_phase.c) */
 
-    /* Compute old player skill for view result (for both teams) */
+    /* Compute old player skill with this fixture's availability rule. */
+    if(_gameType==4) { extern uint16_t _inEditTactics; _inEditTactics=(uint16_t)paramD3; }
     ComputeOldPlayerSkillForViewResult((TeamFileEx *)team1, (uint16_t)maxSubs);
     ComputeOldPlayerSkillForViewResult((TeamFileEx *)team2, (uint16_t)maxSubs);
 

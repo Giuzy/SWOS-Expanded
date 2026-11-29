@@ -17,6 +17,7 @@
  */
 
 #include "play_match_menu.h"
+#include "match_sim.h"
 #include "endian_helpers.h"
 #include "menu_system.h"
 #include "game_types.h"
@@ -456,7 +457,11 @@ void SavePositionsAndUpdateLittleCheckmark(void) {
     int16_t i; for (i = 0; i < 32; i++) _oldPlayerPositionsArray[i] = _playerPositionsArray[i];
     TeamFileEx *team = _playMatchTeam1Ptr;
     team->team.playerValuesDirty = TEAM_VALUES_DIRTY;
-    ComputeOldPlayerSkillForViewResult((TeamFileEx *)_playMatchTeam1Ptr, _maxSubstitutesEntries);
+    uint16_t bench=_maxSubstitutesEntries;
+#ifdef SWOS_SDL_BUILD
+    if(g_pmRealBench)bench=g_pmRealBench;
+#endif
+    ComputeOldPlayerSkillForViewResult((TeamFileEx *)_playMatchTeam1Ptr, bench);
     UpdateCheckMarkSprite();
 }
 
@@ -668,6 +673,16 @@ hidePlayBtn:
 /* ================================================================ */
 __attribute__((used, externally_visible))
 void UpdateTeamCheckmark(void) {
+#ifdef SWOS_SDL_BUILD
+    if(_gameType==4 && !_trainingGame) {
+        extern void Platform_DebugStrengthPublish(unsigned,int,int,int,int,int,int);
+        TeamFileEx *shown=_viewingOpponentTeam?_playMatchTeam2Ptr:_playMatchTeam1Ptr;
+        uint16_t val;
+        unsigned bench=g_pmRealBench?g_pmRealBench:_maxSubstitutesEntries;
+        int ok=MatchSim_DebugPreviewStrength(shown,(uint16_t)bench,(uint16_t)_playMatchExcludeFlags,shown!=&_careerTeam,&val);
+        Platform_DebugStrengthPublish(3u,300,3,ok?(int)val:-1,0,0,-1);
+    }
+#endif
     _menuEntries[37].isInvisible = 1;
 #ifdef SWOS_SDL_BUILD
     if (!Expanded_CareerLineupEditsAllowed()) return;

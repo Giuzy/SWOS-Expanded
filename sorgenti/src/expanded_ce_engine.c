@@ -126,8 +126,10 @@ static ExpCeHist *s_hist;
 static uint32_t s_nhist,s_caphist;
 static void hist_reset(void){free(s_hist);s_hist=NULL;s_nhist=s_caphist=0u;}
 static void pd_enter(const ExpCeDef *d,const ExpCeEdition *e,uint32_t p);
+static void tick_rows_clear(void);
 void ExpCe_Reset(void)
 {
+    tick_rows_clear();
     s_ngspec=0u;memset(s_gspec,0,sizeof s_gspec);
     ExpCe_AllocReset();
     hist_reset();
@@ -478,18 +480,38 @@ static int busy_blocked(void *ctx,int32_t day)
     (void)ctx;
     return s_busy_n && bsearch(&day,s_busy,s_busy_n,sizeof s_busy[0],busy_cmp)!=NULL;
 }
+static int busy_key_cmp(const void *aa,const void *bb)
+{
+    const uint32_t a=*(const uint32_t *)aa,b=*(const uint32_t *)bb;
+    return a<b?-1:a>b?1:0;
+}
 static void busy_build(const ExpandedUniversalRegistry *r,const ExpCeEntrant *ent,uint32_t n)
 {
     uint32_t i,j,w=0u;
+    uint32_t keys[EXP_CE_MAX_ENTRANTS];
     s_busy_n=0u;
-    if(!r)return;
-    for(i=0u;i<r->fixture_count && w<EXP_CE_BUSY_MAX;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
-        for(j=0u;j<n;++j)
-            if(ent[j].club.stable_club==f->home.stable_club ||
-               ent[j].club.stable_club==f->away.stable_club) {
-                s_busy[w++]=f->day_index;break;
-            }
+    if(!r || !n)return;
+    /* Preserve legacy stable_club-only matching and fixture traversal/cap.
+     * Full participant-kind collision semantics need a separate rules audit. */
+    if(n<=EXP_CE_MAX_ENTRANTS) {
+        for(j=0u;j<n;++j)keys[j]=ent[j].club.stable_club;
+        qsort(keys,n,sizeof keys[0],busy_key_cmp);
+        for(i=0u;i<r->fixture_count && w<EXP_CE_BUSY_MAX;++i) {
+            const ExpandedUniversalFixture *f=&r->fixtures[i];
+            if(bsearch(&f->home.stable_club,keys,n,sizeof keys[0],busy_key_cmp) ||
+               bsearch(&f->away.stable_club,keys,n,sizeof keys[0],busy_key_cmp))
+                s_busy[w++]=f->day_index;
+        }
+    } else {
+        /* Retain exact former behavior for nonstandard callers. */
+        for(i=0u;i<r->fixture_count && w<EXP_CE_BUSY_MAX;++i) {
+            const ExpandedUniversalFixture *f=&r->fixtures[i];
+            for(j=0u;j<n;++j)
+                if(ent[j].club.stable_club==f->home.stable_club ||
+                   ent[j].club.stable_club==f->away.stable_club) {
+                    s_busy[w++]=f->day_index;break;
+                }
+        }
     }
     qsort(s_busy,w,sizeof s_busy[0],busy_cmp);
     s_busy_n=w;
@@ -662,28 +684,80 @@ static int club_free_on(const ExpandedUniversalRegistry *r,const GenBuf *g,uint6
     }
     return 1;
 }
+/* Temporary date/position index for collision discovery only. It is never
+ * retained across reschedules; original registry order within each date
+ * is preserved so the make-up decision order cannot change. */
+typedef struct CeCollisionDateIndex {
+    int32_t day;
+    uint32_t pos;
+} CeCollisionDateIndex;
+static int collision_date_cmp(const void *aa,const void *bb)
+{
+    const CeCollisionDateIndex *a=(const CeCollisionDateIndex *)aa;
+    const CeCollisionDateIndex *b=(const CeCollisionDateIndex *)bb;
+    if(a->day!=b->day)return a->day<b->day?-1:1;
+    return a->pos<b->pos?-1:a->pos>b->pos?1:0;
+}
+static CeCollisionDateIndex *collision_date_index(const ExpandedUniversalRegistry *r)
+{
+    CeCollisionDateIndex *v;
+    uint32_t i;
+    if(!r->fixture_count)return NULL;
+#if SIZE_MAX < UINT64_MAX
+    if((size_t)r->fixture_count>SIZE_MAX/sizeof *v)return NULL;
+#endif
+    v=(CeCollisionDateIndex *)malloc((size_t)r->fixture_count*sizeof *v);
+    if(!v)return NULL;
+    for(i=0u;i<r->fixture_count;++i) {
+        v[i].day=r->fixtures[i].day_index;
+        v[i].pos=i;
+    }
+    qsort(v,r->fixture_count,sizeof *v,collision_date_cmp);
+    return v;
+}
+static uint32_t collision_first_day(const CeCollisionDateIndex *v,uint32_t n,int32_t day)
+{
+    uint32_t lo=0u,hi=n;
+    while(lo<hi) {
+        const uint32_t mid=lo+(hi-lo)/2u;
+        if(v[mid].day<day)lo=mid+1u;else hi=mid;
+    }
+    return lo;
+}
 /* 1 = no collision remains (after moving make-ups), 0 = cannot be resolved */
 static int resolve_collisions(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                               const GenBuf *g,int32_t today)
 {
     uint64_t ids[EXP_CE_MAKEUP_MAX];
     uint32_t n=0u,i,j,k;
+    CeCollisionDateIndex *dates=NULL;
     if(!r)return 1;
-    for(i=0u;i<g->n;++i)
-        for(j=0u;j<r->fixture_count;++j) {
-            const ExpandedUniversalFixture *x=&r->fixtures[j],*y=&g->f[i];
+    /* Avoid building an index for a small phase; allocation failure uses
+     * the original complete scan (same checks, no skipped fixtures). */
+    if(g->n>=16u)dates=collision_date_index(r);
+    for(i=0u;i<g->n;++i) {
+        const ExpandedUniversalFixture *y=&g->f[i];
+        const uint32_t start=dates?collision_first_day(dates,r->fixture_count,y->day_index):0u;
+        for(j=start;j<r->fixture_count;++j) {
+            const ExpandedUniversalFixture *x;
+            const ExpandedFixtureLedgerEntry *entry;
             int dup=0;
+            if(dates && dates[j].day!=y->day_index)break;
+            x=&r->fixtures[dates?dates[j].pos:j];
             if(x->day_index!=y->day_index)continue;
             if(x->home.stable_club!=y->home.stable_club && x->home.stable_club!=y->away.stable_club &&
                x->away.stable_club!=y->home.stable_club && x->away.stable_club!=y->away.stable_club)continue;
-            if(x->event_id==y->event_id)return 0;
-            if(x->day_index<=today ||
-               ExpandedUniversal_EntryFor(r,x)->state!=EXP_FIXTURE_SCHEDULED)return 0;
+            if(x->event_id==y->event_id)goto rejected;
+            entry=ExpandedUniversal_EntryFor(r,x);
+            if(x->day_index<=today || !entry ||
+               entry->state!=EXP_FIXTURE_SCHEDULED)goto rejected;
             for(k=0u;k<n;++k)if(ids[k]==x->event_id)dup=1;
             if(dup)continue;
-            if(n>=EXP_CE_MAKEUP_MAX || !host || !host->reschedule)return 0;
+            if(n>=EXP_CE_MAKEUP_MAX || !host || !host->reschedule)goto rejected;
             ids[n++]=x->event_id;
         }
+    }
+    free(dates); /* subsequent rescheduling may mutate/reallocate registry */
     for(k=0u;k<n;++k) {
         const ExpandedUniversalFixture *x=ExpandedUniversal_Find(r,ids[k]);
         int32_t day,to=0,from;
@@ -696,6 +770,9 @@ static int resolve_collisions(ExpandedUniversalRegistry *r,const ExpCeHost *host
                 (unsigned long long)ids[k],(int)(to-from));
     }
     return 1;
+rejected:
+    free(dates);
+    return 0;
 }
 static void fixture_base(const ExpCeDef *d,const ExpCeEdition *e,
                          ExpandedUniversalFixture *f)
@@ -826,13 +903,103 @@ static uint32_t validate_table_phase(const GenBuf *g,const ExpCeDef *d,const Exp
 /* ------------------------------------------------------------------ */
 /* phase entrants, pairings, generation                                 */
 /* ------------------------------------------------------------------ */
+/* Derived position index; active only inside a lifecycle pass. For a tracked
+ * CAR registry the storage may be retained across ticks with unchanged row
+ * revision. Generic registries (revision zero) retain the old per-pass lifetime.
+ * No cached ledger state, no result authority. */
+typedef struct CeEditionRow {
+    ExpandedEditionKey edition;
+    uint32_t pos;
+} CeEditionRow;
+static CeEditionRow *s_tick_rows;
+static const ExpandedUniversalRegistry *s_tick_registry;
+static uint32_t s_tick_count;
+static uint64_t s_tick_revision;
+static int s_tick_active;
+static int ce_edition_cmp(ExpandedEditionKey a,ExpandedEditionKey b)
+{
+    if(a.competition.world!=b.competition.world)
+        return a.competition.world<b.competition.world?-1:1;
+    if(a.competition.stable_competition!=b.competition.stable_competition)
+        return a.competition.stable_competition<b.competition.stable_competition?-1:1;
+    if(a.start_day!=b.start_day)return a.start_day<b.start_day?-1:1;
+    return a.sequence<b.sequence?-1:a.sequence>b.sequence?1:0;
+}
+static int ce_edition_row_cmp(const void *aa,const void *bb)
+{
+    const CeEditionRow *a=(const CeEditionRow *)aa,*b=(const CeEditionRow *)bb;
+    const int c=ce_edition_cmp(a->edition,b->edition);
+    if(c)return c;
+    return a->pos<b->pos?-1:a->pos>b->pos?1:0;
+}
+static void tick_rows_clear(void)
+{
+    free(s_tick_rows);
+    s_tick_rows=NULL;s_tick_registry=NULL;s_tick_count=0u;
+    s_tick_revision=0u;s_tick_active=0;
+}
+/* Outside a pass, no caller may consult retained positions. */
+static void tick_rows_suspend(void)
+{
+    s_tick_active=0;
+    if(!s_tick_revision)tick_rows_clear();
+}
+static void tick_rows_build(const ExpandedUniversalRegistry *r)
+{
+    uint32_t i;
+    if(r && r->position_revision && s_tick_rows && s_tick_registry==r &&
+       s_tick_revision==r->position_revision && s_tick_count==r->fixture_count) {
+        s_tick_active=1;return;
+    }
+    tick_rows_clear();
+    if(!r || !r->fixtures || r->fixture_count<256u || s_ce.neds<8u)return;
+#if SIZE_MAX < UINT64_MAX
+    if((size_t)r->fixture_count>SIZE_MAX/sizeof *s_tick_rows)return;
+#endif
+    s_tick_rows=(CeEditionRow *)malloc((size_t)r->fixture_count*sizeof *s_tick_rows);
+    if(!s_tick_rows)return;
+    for(i=0u;i<r->fixture_count;++i) {
+        s_tick_rows[i].edition=r->fixtures[i].key.edition;
+        s_tick_rows[i].pos=i;
+    }
+    qsort(s_tick_rows,r->fixture_count,sizeof *s_tick_rows,ce_edition_row_cmp);
+    s_tick_registry=r;s_tick_count=r->fixture_count;
+    s_tick_revision=r->position_revision;s_tick_active=1;
+}
+typedef struct CeEditionRange {
+    uint32_t first,end;
+    const CeEditionRow *rows;
+} CeEditionRange;
+static CeEditionRange edition_range(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed)
+{
+    CeEditionRange out={0u,r->fixture_count,NULL};
+    uint32_t lo=0u,hi=r->fixture_count;
+    if(!s_tick_active || !s_tick_rows || s_tick_registry!=r ||
+       s_tick_count!=r->fixture_count || s_tick_revision!=r->position_revision)return out;
+    while(lo<hi) {
+        const uint32_t mid=lo+(hi-lo)/2u;
+        if(ce_edition_cmp(s_tick_rows[mid].edition,ed)<0)lo=mid+1u;else hi=mid;
+    }
+    out.first=lo;hi=s_tick_count;
+    while(lo<hi) {
+        const uint32_t mid=lo+(hi-lo)/2u;
+        if(ce_edition_cmp(s_tick_rows[mid].edition,ed)<=0)lo=mid+1u;else hi=mid;
+    }
+    out.end=lo;out.rows=s_tick_rows;
+    return out;
+}
+static uint32_t edition_row(CeEditionRange range,uint32_t i)
+{
+    return range.rows?range.rows[i].pos:i;
+}
 static int32_t stage_last_day(const ExpandedUniversalRegistry *r,
                               ExpandedEditionKey ed,uint32_t phase)
 {
     uint32_t i;
+    const CeEditionRange range=edition_range(r,ed);
     int32_t last=INT32_MIN;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    for(i=range.first;i<range.end;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[edition_row(range,i)];
         if(ExpandedEditionKey_Equal(f->key.edition,ed) &&
            EXP_CE_STAGE_PHASE(f->key.stage)==phase && f->day_index>last)
             last=f->day_index;
@@ -843,9 +1010,10 @@ static uint32_t ko_ties(const ExpandedUniversalRegistry *r,
                         ExpandedEditionKey ed,uint32_t phase)
 {
     uint32_t i,ties=0u;
+    const CeEditionRange range=edition_range(r,ed);
     const uint32_t stage=EXP_CE_STAGE(phase,EXP_CE_KO_GROUP);
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    for(i=range.first;i<range.end;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[edition_row(range,i)];
         if(ExpandedEditionKey_Equal(f->key.edition,ed) &&
            f->key.stage==stage && f->key.tie>ties)ties=f->key.tie;
     }
@@ -868,6 +1036,27 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
 {
     const ExpCePhaseDef *ph=&d->phases[phase];
     uint32_t g,t,n=0u;
+    /* Same StageComplete predicate for all legal TABLE groups in one pass.
+     * No derived cache: observes every current ledger state immediately,
+     * including newly inserted, held/released, restored and pruned fixtures. */
+    if(ph->kind==EXP_CE_PHASE_TABLE && ph->groups>0u && ph->groups<EXP_CE_KO_GROUP) {
+        uint8_t present[EXP_CE_KO_GROUP]={0};
+        uint32_t i,seen=0u;
+        CeEditionRange range;
+        if(!r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
+        range=edition_range(r,e->key);
+        for(i=range.first;i<range.end;++i) {
+            const uint32_t pos=edition_row(range,i);
+            const ExpandedUniversalFixture *f=&r->fixtures[pos];
+            if(!ExpandedEditionKey_Equal(f->key.edition,e->key) ||
+               EXP_CE_STAGE_PHASE(f->key.stage)!=phase)continue;
+            g=EXP_CE_STAGE_GROUP(f->key.stage);
+            if(!g || g>ph->groups)continue;
+            if(r->ledger.entries[pos].state!=EXP_FIXTURE_PLAYED)return 0;
+            if(!present[g]){present[g]=1u;++seen;}
+        }
+        return seen==ph->groups;
+    }
     if(!phase_generated(r,e->key,phase))return 0;
     if(ph->kind==EXP_CE_PHASE_TABLE) {
         for(g=1u;g<=ph->groups;++g)
@@ -2535,6 +2724,25 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             *block=EXP_CE_BLOCK_DATE_PLAN;
             return 0;
         }
+        /* First-edition KO date lanes: extend the existing one-leg array
+         * to tie-major [leg1,leg2] for two-leg ties. Date slots only. */
+        if(ph->ntie_days && ph->match.legs==2u && e->year==d->first_year) {
+            int32_t first=0,last=0;
+            if(!ph->has_window || ph->ntie_days!=np*2u ||
+               !md_on_or_after(ph->window.first_m,ph->window.first_d,e->key.start_day,&first) ||
+               !md_on_or_after(ph->window.last_m,ph->window.last_d,first,&last)) {
+                snprintf(why,whylen,"phase %u: invalid two-leg date lanes",(unsigned)phase);
+                *block=EXP_CE_BLOCK_DATE_PLAN;goto done;
+            }
+            for(t=0;t<np;++t) {
+                const int32_t a=ph->tie_days[2u*t],b=ph->tie_days[2u*t+1u];
+                if(a<earliest || a<first || b>last ||
+                   b-a<(int32_t)ph->window.rest+1) {
+                    snprintf(why,whylen,"phase %u: two-leg date lane does not fit",(unsigned)phase);
+                    *block=EXP_CE_BLOCK_DATE_PLAN;goto done;
+                }
+            }
+        }
         for(t=0;t<np;++t) {
             uint32_t leg;
             /* higher_home: 1 higher seed hosts leg 1/single match;
@@ -2553,8 +2761,12 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 f.home=leg?second->club:first->club;
                 f.away=leg?first->club:second->club;
                 f.day_index=days[leg];
-                if(ph->ntie_days>t && ph->match.legs==1u && e->year==d->first_year)
-                    f.day_index=ph->tie_days[t];        /* v00.13.357 one day per tie */
+                if(ph->ntie_days && e->year==d->first_year) {
+                    if(ph->match.legs==1u && ph->ntie_days>t)
+                        f.day_index=ph->tie_days[t];    /* existing one day per tie */
+                    else if(ph->match.legs==2u)
+                        f.day_index=ph->tie_days[2u*t+leg]; /* validated tie-major lanes */
+                }
                 f.key.stage=EXP_CE_STAGE(phase,EXP_CE_KO_GROUP);
                 f.key.tie=t+1u;f.key.leg=(uint16_t)leg;
                 f.event_id=fixture_event_id(&f.key);
@@ -3885,9 +4097,11 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
     int changes=0,pass;
     uint32_t i;
     if(!r)return -1;
-    if(s_ngspec)changes+=resolve_placeholders(r,today);
+    tick_rows_suspend();
+    if(s_ngspec)changes+=resolve_placeholders(r,today); /* participants only, not edition keys/positions */
     for(pass=0;pass<8;++pass) {
         int moved=0;
+        tick_rows_build(r);
         for(i=0;i<s_ce.neds;++i) {
             ExpCeEdition *e=&s_ce.eds[i];
             const ExpCeDef *d=def_find(e->def_id);
@@ -3898,13 +4112,14 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
             case EXP_CE_ED_CREATED: {
                 int res;
                 if(d->missing[0]) {
+                    tick_rows_clear();
                     ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,d->missing);
                     ++moved;break;
                 }
                 if(d->origin==EXP_CE_ORIGIN_LEAGUE)break; /* family rollover */
                 if(e->nentrants)res=1; /* first edition: listed entrants */
                 else res=resolve_sources(d,e,why,sizeof why);
-                if(res<0){ed_block(r,host,e,res==-2?EXP_CE_BLOCK_DEPENDENCY:
+                if(res<0){tick_rows_clear();ed_block(r,host,e,res==-2?EXP_CE_BLOCK_DEPENDENCY:
                                    EXP_CE_BLOCK_ENTRANTS,why);++moved;}
                 else if(res>0){
                     /* v00.13.355: the edition kind follows its entrants as soon as
@@ -3921,6 +4136,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
             case EXP_CE_ED_PARTICIPANTS:
                 if(d->phases[0].draw_day && e->year==d->first_year && today<d->phases[0].draw_day)
                     break;                       /* v00.13.357 draw not before its day */
+                tick_rows_clear();
                 if(!generate_phase(r,host,d,e,0u,today,&block,why,sizeof why)) {
                     e=&s_ce.eds[i];
                     /* v298: a league edition confirmed only AFTER its window
@@ -3952,7 +4168,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                         const ExpCeGroupSpec *gsx=pp->gspec && pp->gspec<=s_ngspec?&s_gspec[pp->gspec-1u]:NULL;
                         if(!gsx || !gsx->early_day || e->year!=d->first_year || today<gsx->early_day || !d->alloc)continue;
                         {   const int er=early_draw(r,d,e,p2,why,sizeof why);
-                            if(er<0){ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,why);++moved;}
+                            if(er<0){tick_rows_clear();ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,why);++moved;}
                             else if(er>0){ed_log(e->edraw_mode==2u?"EARLY_DRAW_CONDITIONAL":"EARLY_DRAW_DEFERRED",e,NULL);++moved;}
                         }
                     }
@@ -3966,12 +4182,15 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 if(e->state==EXP_CE_ED_SCHEDULED) {
                     /* any played fixture -> ACTIVE */
                     uint32_t k;
-                    for(k=0;k<r->fixture_count;++k)
-                        if(ExpandedEditionKey_Equal(r->fixtures[k].key.edition,e->key) &&
-                           r->ledger.entries[k].state==EXP_FIXTURE_PLAYED) {
+                    const CeEditionRange range=edition_range(r,e->key);
+                    for(k=range.first;k<range.end;++k) {
+                        const uint32_t pos=edition_row(range,k);
+                        if(ExpandedEditionKey_Equal(r->fixtures[pos].key.edition,e->key) &&
+                           r->ledger.entries[pos].state==EXP_FIXTURE_PLAYED) {
                             e->state=EXP_CE_ED_ACTIVE;++moved;
                             ed_log("EDITION_ACTIVE",e,NULL);break;
                         }
+                    }
                 }
                 /* v310: league play-out, generated beside the linear phases once the
                  * regular season is complete; the edition cannot close before it */
@@ -3979,18 +4198,24 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                    !e->partial && !phase_generated(r,e->key,EXP_CE_PLAYOUT_PHASE) &&
                    phase_complete(r,d,e,0u)==1 && !ExpCe_PlayoutSkipped(r,d,e)) {
                     uint8_t pblock=0u;
-                    const int gi=generate_playout(r,host,d,e,today,&pblock,why,sizeof why);
+                    int gi;
+                    tick_rows_clear();
+                    gi=generate_playout(r,host,d,e,today,&pblock,why,sizeof why);
                     if(gi<0){ed_block(r,host,&s_ce.eds[ed_index(e)],pblock,why);++moved;break;}
                     if(gi>0)++moved;
                     e=&s_ce.eds[ed_index(e)];
                 }
                 if(pc<0) {
+                    tick_rows_clear();
                     snprintf(why,sizeof why,"phase %u: tie level although a "
                              "winner is required",(unsigned)e->phase);
                     ed_block(r,host,e,EXP_CE_BLOCK_TIE_UNRESOLVED,why);++moved;
                     break;
                 }
                 if(!pc)break;
+                /* Completed phase may call OG PSO, generate, hold or archive.
+                 * Drop the position index before any such callback. */
+                tick_rows_clear();
                 if(d->phases[e->phase].kind==EXP_CE_PHASE_TABLE)(void)group_end_pso(r,host,d,e,e->phase);
                 if(d->ninterim_tiers && e->phase==d->interim_phase && !e->ninterim) {
                     ExpandedClubKey ir[EXP_CE_MAX_ENTRANTS];
@@ -4054,6 +4279,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 if(d->origin==EXP_CE_ORIGIN_LEAGUE && d->nphases>1u &&
                    today<e->expiry_day)break;
                 if(!e->successor) {
+                    tick_rows_clear();
                     if(d->origin==EXP_CE_ORIGIN_LEAGUE) {
                         const ExpCeDef *d0=def_find(ExpCe_LeagueCompetitionId(
                             d->country,d->comp_id,0u));
@@ -4079,6 +4305,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 if(today>=e->expiry_day) {
                     int ar;
                     if(!host || !host->archive)break;
+                    tick_rows_clear();
                     /* v309: a league whose finals only decide a promotion keeps the
                      * regular-season leader as champion */
                     ar=d->promotion_playoff && e->nregular>=2u?
@@ -4099,6 +4326,9 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 break;
             }
         }
+        /* Retained storage is inactive during pruning; CAR revisions change
+         * before any structural writer, including pruning/rollback. */
+        tick_rows_suspend();
         /* prune the fixtures of archived editions whose successor runs */
         for(i=0;i<s_ce.neds;++i) {
             ExpCeEdition *e=&s_ce.eds[i];

@@ -31,6 +31,7 @@ typedef struct ExpandedUniversalRegistry {
     uint8_t recovery_required;          /* no retry after uncertain OG/CAR effect */
     uint8_t fixtures_sorted_by_event;  /* transient lookup acceleration, not CAR */
     uint32_t pending_hint;            /* derived from event states, never authority */
+    uint64_t position_revision;       /* RAM only: nonzero only for tracked CAR-owned row layout */
 } ExpandedUniversalRegistry;
 
 typedef enum ExpandedUniversalResult {
@@ -173,6 +174,7 @@ static inline ExpandedUniversalResult ExpandedUniversal_Init(
     r->recovery_required=0;
     r->fixtures_sorted_by_event=0u;
     r->pending_hint=0u;
+    r->position_revision=0u; /* untracked generic registry: never reuse across ticks */
     return EXP_UNIVERSAL_OK;
 }
 /* New fixtures are scheduled from verified data, NEVER from OG phase/TSKC.
@@ -235,6 +237,7 @@ static inline ExpandedUniversalResult ExpandedUniversal_Add(
         return EXP_UNIVERSAL_CONFLICT;
     }
     r->fixtures[r->fixture_count++]=f;
+    r->position_revision=0u; /* generic mutation disables retained position cache */
     r->fixtures_sorted_by_event=0u; /* Add() may receive arbitrary event order */
     r->pending_hint=0u; /* insert can precede an earlier cached pending */
     return EXP_UNIVERSAL_OK;
@@ -382,7 +385,7 @@ static inline int ExpandedUniversal_ValidateRestore(ExpandedUniversalRegistry *r
     ExpandedUniversalIdIndex *fixturesById=NULL,*eventsById=NULL;
     ExpandedUniversalKeyIndex *fixturesByKey=NULL,*claimsByKey=NULL;
     ExpandedUniversalDayIndex *days=NULL;
-    int ok=0;
+    int ok=0,paired=1,ordered=1;
     if(!r || r->world >= (uint16_t)WORLD_COUNT || !r->fixtures ||
        r->fixture_count > r->fixture_capacity ||
        !r->ledger.entries || r->ledger.count!=r->fixture_count ||
@@ -398,49 +401,61 @@ static inline int ExpandedUniversal_ValidateRestore(ExpandedUniversalRegistry *r
        (size_t)n>SIZE_MAX/sizeof *claimsByKey ||
        (size_t)(n*2u)>SIZE_MAX/sizeof *days)return 0;
 #endif
-    fixturesById=(ExpandedUniversalIdIndex *)malloc((size_t)n*sizeof *fixturesById);
+    /* Prove actual ordering and row pairing, not merely the cached flag.
+     * A bijective aligned ledger needs only the fixture key uniqueness
+     * sort; old/unpaired callers keep the complete general proof. */
+    for(i=0u;i<n;++i) {
+        if(!ExpandedFixtureKey_Equal(r->fixtures[i].key,r->ledger.entries[i].key))
+            paired=0;
+        if(i && r->fixtures[i-1u].event_id>=r->fixtures[i].event_id)
+            ordered=0;
+    }
+    if(!ordered)
+        fixturesById=(ExpandedUniversalIdIndex *)malloc((size_t)n*sizeof *fixturesById);
     eventsById=(ExpandedUniversalIdIndex *)malloc((size_t)n*sizeof *eventsById);
     fixturesByKey=(ExpandedUniversalKeyIndex *)malloc((size_t)n*sizeof *fixturesByKey);
-    claimsByKey=(ExpandedUniversalKeyIndex *)malloc((size_t)n*sizeof *claimsByKey);
+    if(!paired)
+        claimsByKey=(ExpandedUniversalKeyIndex *)malloc((size_t)n*sizeof *claimsByKey);
     days=(ExpandedUniversalDayIndex *)malloc((size_t)(2u*n)*sizeof *days);
-    if(!fixturesById || !eventsById || !fixturesByKey ||
-       !claimsByKey || !days)goto done;
+    if((!ordered && !fixturesById) || !eventsById || !fixturesByKey ||
+       (!paired && !claimsByKey) || !days)goto done;
     for(i=0;i<n;++i) {
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         if(!ExpandedUniversal_FixtureValid(f) ||
            f->key.edition.competition.world!=r->world)goto done;
-        fixturesById[i]=(ExpandedUniversalIdIndex){f->event_id,i};
+        if(!ordered)fixturesById[i]=(ExpandedUniversalIdIndex){f->event_id,i};
         eventsById[i]=(ExpandedUniversalIdIndex){r->scheduler.events[i].id,i};
         fixturesByKey[i]=(ExpandedUniversalKeyIndex){f->key,i};
-        claimsByKey[i]=(ExpandedUniversalKeyIndex){r->ledger.entries[i].key,i};
+        if(!paired)claimsByKey[i]=(ExpandedUniversalKeyIndex){r->ledger.entries[i].key,i};
         days[2u*i]=(ExpandedUniversalDayIndex){
             f->day_index,f->home.world,f->home.stable_club};
         days[2u*i+1u]=(ExpandedUniversalDayIndex){
             f->day_index,f->away.world,f->away.stable_club};
     }
-    qsort(fixturesById,n,sizeof *fixturesById,ExpandedUniversal_IdCompare);
+    if(!ordered)qsort(fixturesById,n,sizeof *fixturesById,ExpandedUniversal_IdCompare);
     qsort(eventsById,n,sizeof *eventsById,ExpandedUniversal_IdCompare);
     qsort(fixturesByKey,n,sizeof *fixturesByKey,ExpandedUniversal_KeyCompare);
-    qsort(claimsByKey,n,sizeof *claimsByKey,ExpandedUniversal_KeyCompare);
+    if(!paired)qsort(claimsByKey,n,sizeof *claimsByKey,ExpandedUniversal_KeyCompare);
     qsort(days,2u*n,sizeof *days,ExpandedUniversal_DayCompare);
     for(i=0;i<n;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[fixturesById[i].pos];
+        const uint32_t pos=ordered?i:fixturesById[i].pos;
+        const ExpandedUniversalFixture *f=&r->fixtures[pos];
         const ExpandedScheduledEvent *e=
             &r->scheduler.events[eventsById[i].pos];
-        const ExpandedFixtureLedgerEntry *claim=
-            &r->ledger.entries[claimsByKey[i].pos];
+        const ExpandedFixtureLedgerEntry *claim=NULL;
         if(!f->event_id || f->event_id!=e->id ||
-           ExpandedUniversal_KeyCompareValue(
-               fixturesByKey[i].key,claimsByKey[i].key)!=0 ||
-           (i && (fixturesById[i-1u].id==fixturesById[i].id ||
+           (!paired && ExpandedUniversal_KeyCompareValue(
+               fixturesByKey[i].key,claimsByKey[i].key)!=0) ||
+           (i && ((!ordered && fixturesById[i-1u].id==fixturesById[i].id) ||
                   eventsById[i-1u].id==eventsById[i].id ||
                   ExpandedUniversal_KeyCompareValue(
                       fixturesByKey[i-1u].key,fixturesByKey[i].key)==0 ||
-                  ExpandedUniversal_KeyCompareValue(
-                      claimsByKey[i-1u].key,claimsByKey[i].key)==0)))goto done;
-        /* Retrieve ledger by the actual fixture key, not the unrelated
-         * position of the i-th event when sorted by ID. */
-        {
+                  (!paired && ExpandedUniversal_KeyCompareValue(
+                      claimsByKey[i-1u].key,claimsByKey[i].key)==0))))goto done;
+        /* Alignment was proved for every row above. For legacy unpaired
+         * buffers retrieve ledger by the exact canonical fixture key. */
+        if(paired)claim=&r->ledger.entries[pos];
+        else {
             uint32_t lo=0u,hi=n;
             while(lo<hi) {
                 const uint32_t mid=lo+(hi-lo)/2u;

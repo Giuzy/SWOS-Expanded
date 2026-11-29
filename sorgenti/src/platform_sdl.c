@@ -3776,6 +3776,16 @@ static void key_script_tick(void)
  * 50 Hz CPU GameLoop runs without rendering. Never present a second frame,
  * consume UI input, advance the clock or change the OG simulation here.
  * Called on the main thread by the universal civil dispatcher only. */
+/* OS service at CE transaction boundaries, main thread only. Do not run
+ * the normal input dispatcher: it may arm debug actions or change menus.
+ * The existing quit/window-only drain is also used by the timer thread. */
+void Platform_UniversalCpuPump(void)
+{
+    if(!s_window)return;
+    SDL_PumpEvents();
+    pump_quit_only();
+}
+
 void Platform_UniversalCpuProgress(uint32_t count)
 {
     static char *saved_title;
@@ -3879,6 +3889,11 @@ static void present_interval_stats(void)
 
 int Platform_Present(void)
 {
+    {
+        extern volatile uint16_t _playGame, _playHighlightFlag;
+        Platform_ResourceSample((_playGame || _playHighlightFlag)?
+            PLATFORM_RESOURCE_FRAME_MATCH:PLATFORM_RESOURCE_FRAME_NONMATCH);
+    }
     if (s_debug_match_fast) {
         extern volatile uint16_t _playGame;
         if (!_playGame) {

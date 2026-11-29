@@ -644,9 +644,9 @@ endif
 
 LDLIBS  := $(SDL2_LIBS) -lm
 # timeBeginPeriod (src/platform_timer.c). winmm.dll is part of Windows, so the
-# shipped DLL list does not change.
+# shipped DLL list does not change. PSAPI provides diagnostic process counters.
 ifeq ($(BUILD_OS),windows)
-LDLIBS  += -lwinmm
+LDLIBS  += -lwinmm -lpsapi
 endif
 
 # ---- Netplay: GGPO-X rollback networking (docs/NETPLAY.md) ----
@@ -747,7 +747,7 @@ CFLAGS    += -I$(ENET_DIR)/include
 # -w: third-party code, compiled as upstream ships it.
 ENET_CFLAGS := $(ARCHFLAGS) -O2 -g -MMD -MP -w -I$(ENET_DIR)/include $(ENET_PLATFORM_DEFS)
 ifneq (,$(findstring mingw,$(GCC_MACHINE)))
-LDLIBS    += -lws2_32 -lwinmm
+LDLIBS    += -lws2_32 -lwinmm -lpsapi
 endif
 
 LINK      := $(CXX)

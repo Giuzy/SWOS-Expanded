@@ -24,6 +24,12 @@ typedef struct CatalogClub {
     ExpandedClubKey key;
     uint8_t country, division;
 } CatalogClub;
+/* Derived, read-only index after Seal. The catalog array remains in its
+ * original order for RosterAt, CAR and OG import. */
+typedef struct CatalogRosterIndex {
+    ExpandedClubKey key;
+    uint32_t slot;
+} CatalogRosterIndex;
 typedef struct CatalogLeague {
     uint8_t country, comp_id, division, begin, end, legs;
     uint16_t expected_clubs;
@@ -37,6 +43,7 @@ typedef struct CatalogDayClub {
 
 static struct {
     CatalogClub *clubs;
+    CatalogRosterIndex *roster_index;
     CatalogLeague *leagues;
     ExpandedUniversalCatalogFixture *fixtures;
     uint32_t nclubs,cclubs,nleagues,cleagues,nfixtures,cfixtures;
@@ -70,6 +77,7 @@ void ExpandedUniversalCatalog_Reset(void)
 {
     uint32_t i;
     for(i=0;i<s_catalog.nclubs;++i)free(s_catalog.clubs[i].roster);
+    free(s_catalog.roster_index);
     free(s_catalog.clubs);
     free(s_catalog.leagues);
     free(s_catalog.fixtures);
@@ -173,10 +181,51 @@ const TeamFileEx *ExpandedUniversalCatalog_RosterAt(uint32_t i)
     return s_catalog.active && i<s_catalog.nclubs?
         s_catalog.clubs[i].roster:NULL;
 }
+static int cat_roster_index_cmp(const void *aa,const void *bb)
+{
+    const CatalogRosterIndex *a=(const CatalogRosterIndex *)aa;
+    const CatalogRosterIndex *b=(const CatalogRosterIndex *)bb;
+    if(a->key.world!=b->key.world)return a->key.world<b->key.world?-1:1;
+    if(a->key.kind!=b->key.kind)return a->key.kind<b->key.kind?-1:1;
+    if(a->key.stable_club!=b->key.stable_club)
+        return a->key.stable_club<b->key.stable_club?-1:1;
+    return 0;
+}
+static void cat_build_roster_index(void)
+{
+    uint32_t i;
+    CatalogRosterIndex *index;
+    if(!s_catalog.nclubs)return;
+#if SIZE_MAX < UINT64_MAX
+    if((size_t)s_catalog.nclubs>SIZE_MAX/sizeof *index)return;
+#endif
+    index=(CatalogRosterIndex *)malloc((size_t)s_catalog.nclubs*sizeof *index);
+    if(!index) {
+        fprintf(stderr,"[universal-catalog] ROSTER_INDEX allocation_failed=1 original_lookup=1\n");
+        return;
+    }
+    for(i=0u;i<s_catalog.nclubs;++i) {
+        index[i].key=s_catalog.clubs[i].key;
+        index[i].slot=i;
+    }
+    qsort(index,s_catalog.nclubs,sizeof *index,cat_roster_index_cmp);
+    s_catalog.roster_index=index;
+    fprintf(stderr,"[universal-catalog] ROSTER_INDEX entries=%lu bytes=%llu\n",
+        (unsigned long)s_catalog.nclubs,
+        (unsigned long long)((size_t)s_catalog.nclubs*sizeof *index));
+}
 TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
 {
     uint32_t i;
     if(!s_catalog.active || !ExpandedClubKey_Valid(key))return NULL;
+    if(s_catalog.audit.sealed && s_catalog.roster_index) {
+        CatalogRosterIndex query={0};
+        const CatalogRosterIndex *found;
+        query.key=key;
+        found=(const CatalogRosterIndex *)bsearch(&query,s_catalog.roster_index,
+            s_catalog.nclubs,sizeof *s_catalog.roster_index,cat_roster_index_cmp);
+        return found?s_catalog.clubs[found->slot].roster:NULL;
+    }
     for(i=0;i<s_catalog.nclubs;++i)
         if(ExpandedClubKey_Equal(s_catalog.clubs[i].key,key))
             return s_catalog.clubs[i].roster;
@@ -738,6 +787,7 @@ int ExpandedUniversalCatalog_Seal(void)
             s_catalog.fixtures[days[i-1u].fixture_index].date_collision=1u;
         }
     free(days);
+    cat_build_roster_index();
     s_catalog.audit.sealed=1u;
     s_catalog.audit.source_complete=(uint8_t)(
         s_catalog.audit.unsupported_leagues==0u &&

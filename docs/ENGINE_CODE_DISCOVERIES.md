@@ -1,3 +1,40 @@
+## 29/11/2026 — opt-in registry scale test (candidate v367)
+See RG-CE-FORWARD-PERF. Real registry C validation at up to 1.2M synthetic fixture rows, separate from OG simulation and Windows gameplay. Source prepared; NOT RUN.
+
+## 29/11/2026 — full registry proof fast path (candidate v367)
+See RG-CE-SAVE-SCALE. Explicit ordering/row pairing proof allows two redundant indices and claim binary lookup to be omitted without weakening full validation. Legacy path remains. C/runtime test NP.
+
+## 29/11/2026 — diagnostic Windows process resources (candidate v367)
+See RG-CE-FORWARD-PERF. Diagnostic-only CPU interval, working set/peak/private commit samples in existing log, frame context and FORWARD boundaries. Windows actual measurements NP.
+
+## 29/11/2026 — CAR insertion merge (candidate v367)
+See RG-CE-SAVE-SCALE / RG-CE-FORWARD-PERF. Sort only appended batch, merge using existing backup, retain all validation and rollback. INSERT_TIMING isolates preparation, merge and validation. C/Windows proof NP.
+
+## 29/11/2026 — lifecycle edition index (candidate v367)
+See RG-CE-FORWARD-PERF. Per-pass full edition key index restricts read scans; invalidated before any mutating path, no persistent cache. C/runtime proof NP.
+
+## 29/11/2026 — CE collision discovery date index (candidate v367)
+See RG-CE-FORWARD-PERF. Temporary date index preserves encounter order; released before reschedule. Existing collision identity and limits audited separately. C/runtime proof NP.
+
+## 29/11/2026 — normal CPU success log reduction (candidate v367)
+See latest RG-CE-FORWARD-PERF. Normal forward aggregate remains; exact diagnostic per-fixture trace retained under existing session flag. No scoring or persistence changes. Windows verification NP.
+
+## 29/11/2026 — CAR registry resort fast path (candidate v367)
+See RG-CE-SAVE-SCALE. Already ordered pairs/events no redundant copies/sort; full proof retained. Partial realloc alias safety repaired. C and failure injection not yet run.
+
+## 29/11/2026 — CE lifecycle scan reduction (candidate v367)
+See RG-CE-FORWARD-PERF. TABLE phase completion single registry pass, busy entrant membership sorted. Existing busy cap and numeric-only key are separate risks. No C/runtime proof.
+
+## 29/11/2026 — CE immutable catalog key index (candidate v367)
+See latest RG-CE-FORWARD-PERF. Full stable-key binary lookup after Seal; original roster ordering and raw lookups retained. No runtime test yet.
+
+## 29/11/2026 — CE FORWARD profiling and OS message service (prepared v367)
+See RG-CE-FORWARD-PERF latest entry for exact source SHAs and limits. Main-thread service only at safe CE boundaries; no input dispatch. Batch title updates throttled; per-call tick/peek/CPU/initial save aggregate timings and slow lifecycle lines. No changes to scoring, save cadence, UI layout or clock. Windows and runtime measurement NP.
+
+## 29/11/2026 — RG-CE-SAVE-SCALE / RG-CE-FORWARD-PERF: v366 measured response-time audit, no runtime change
+
+See REGRESSION_HISTORY_AND_DEPENDENCIES.md RG-CE-FORWARD-PERF for v366 measured timing, source hot paths, uncertainties and proposed performance work. No runtime change; v367 candidate must be measured with corrected skill cache and phase tick.
+
 ## 29/11/2026 — v00.13.366: RG-CT-OG-SHARED / RG-CT-CALENDAR / RG-CE-NATIVE-PHASE-LINKS
 Base db74db8a6dcc81f7d82472f799fed59ed72926b6 v365. User screenshot confirms existing 20-player roster enters TO REPLACE on 21st call-up (V OG menus.c Career_AddInternationalPlayerCommon max20); approved max30, same scroll list, and commit. User further requires VIEW COMPETITIONS -> Nations League original OG table -> STATS native menu; calendar centered cursor remains, only real-list beginning with insufficient preceding rows must align to top.
 - SDL CT capacity 30, original non-SDL 20; min20 readiness retained (not exact20); reuse OG add/remove/replace, selection masks, currentMatchPlayers, viewport and init/repack, 20 legacy slot roles, flexible role on added empty slots. No new simulator or roster writer. Lookup 120 and name 510 bytes, original CAR fields 80/340 preserved; optional suffix fields 40/170, side-effect-free preflight on CT count, permutation and suffix shape, initialize missing tail on legacy load; original 32-record reserve storage. Bounded club-name copy, invalid shifts guarded. CE native match PID link/sync cap30 and injury lookup file index rather than display ordinal. Source club candidates still base16; EXTRA access and suggestion button unresolved. Exact injury/suspension block not reproduced; readiness of match lineup still depends on real OG/CE availability. No arbitrary extra bench or changes to competition rules.
@@ -2527,3 +2564,11 @@ SetNationalSelectorButtons entry12 was incorrectly governed by OG call-up count/
 
 ### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
 Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.
+
+
+## 29/11/2026 — Retained edition row index (prepared)
+CAR-owned position_revision is transient and uniquely renewed before structural writers; generic registries opt out by zero. CE Tick caches edition/row positions only while tracked layout is unchanged; all phase states and scores are live ledger reads. Inactive outside lifecycle pass; no CAR format change. See RG-CE-FORWARD-PERF retained index; incremental phase counters, full writer audit and measured C/Windows QA pending.
+
+
+## 29/11/2026 — v367 consolidation
+Retained CAR row-position revision and diagnostics plus incoming shared-person START/CONTINUE hooks; no second authority. See RG-CE-FORWARD-PERF / RG-PLAYER-SHARED-IDENTITY consolidation for audit and remaining QA.

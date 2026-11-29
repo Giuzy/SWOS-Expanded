@@ -63,10 +63,31 @@ int Expanded_AutoCareer_SaveChecked(const char *reason)
     assert(ExpandedUniversal_CarValidate(buf,dst.len));
     return 1;
 }
-static int h_ins(void *u,const ExpandedUniversalFixture *f,uint32_t n){(void)u;return ExpandedUniversal_CarInsertFixtures(f,n);}
-static int h_prune(void *u,ExpandedEditionKey e){(void)u;return ExpandedUniversal_CarPruneEdition(e);}
+static int h_ins(void *u,const ExpandedUniversalFixture *f,uint32_t n)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const uint64_t before=r->position_revision;
+    int ok;(void)u;ok=ExpandedUniversal_CarInsertFixtures(f,n);
+    if(ok)assert(r->position_revision && r->position_revision!=before);
+    return ok;
+}
+static int h_prune(void *u,ExpandedEditionKey e)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const uint64_t before=r->position_revision;
+    int ok;(void)u;ok=ExpandedUniversal_CarPruneEdition(e);
+    if(ok)assert(r->position_revision && r->position_revision!=before);
+    return ok;
+}
 static int h_hold(void *u,ExpandedEditionKey e,int h){(void)u;return ExpandedUniversal_CarHoldEdition(e,h);}
-static int h_res(void *u,uint64_t id,int32_t d){(void)u;return ExpandedUniversal_CarRescheduleEvent(id,d);}
+static int h_res(void *u,uint64_t id,int32_t d)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const uint64_t before=r->position_revision;
+    int ok;(void)u;ok=ExpandedUniversal_CarRescheduleEvent(id,d);
+    if(ok)assert(r->position_revision && r->position_revision!=before);
+    return ok;
+}
 static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 {(void)u;return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);}
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
@@ -118,7 +139,9 @@ static void run_until(int32_t until)
         r=R();
         res=ExpandedUniversal_Peek(r,today,&f);
         if(res==EXP_UNIVERSAL_DUE) {
+            const uint64_t revision=r->position_revision;
             assert(ExpandedUniversal_RunDue(r,today,&OPS)==EXP_UNIVERSAL_OK);
+            assert(r->position_revision==revision); /* result state is not a row-layout mutation */
             continue;
         }
         assert(res==EXP_UNIVERSAL_EMPTY);
@@ -588,6 +611,29 @@ int main(void)
         }
         assert(n0==156u && nn==54u && nqf==8u && npo==16u && nsf==2u && n3==1u && nf==1u);
         assert(n0+nqf+npo+nsf+n3+nf==184u);   /* revised 2026/27 format, no C/D play-off */
+        assert(nd->phases[6].parallel && nd->phases[4].match.legs==1u);
+        {   uint32_t sf9=0u,sf10=0u,finals=0u,march[3][4]={{0}};
+            for(k=0;k<rr->fixture_count;++k) {
+                const ExpandedUniversalFixture *f=&rr->fixtures[k];
+                uint32_t p=EXP_CE_STAGE_PHASE(f->key.stage);
+                if(f->key.edition.competition.stable_competition!=NL)continue;
+                if(p>=1u && p<=3u) {
+                    uint32_t lane;
+                    const int32_t days[4]={D(2027,3,25),D(2027,3,27),D(2027,3,28),D(2027,3,30)};
+                    for(lane=0;lane<4u && f->day_index!=days[lane];++lane){}
+                    assert(lane<4u);++march[p-1u][lane];
+                } else if(p==4u) {
+                    assert(f->key.leg==0u);
+                    if(f->day_index==D(2027,6,9))++sf9;
+                    else if(f->day_index==D(2027,6,10))++sf10;
+                    else assert(0);
+                } else if(p==5u || p==6u) {
+                    assert(f->day_index==D(2027,6,13) && f->key.leg==0u);++finals;
+                }
+            }
+            assert(sf9==1u && sf10==1u && finals==2u);
+            for(k=0;k<3u;++k)for(uint32_t i=0;i<4u;++i)assert(march[k][i]==2u);
+        }
         {   /* QF: each tie = winner and runner-up of different groups, runner-up hosts leg 1 */
             uint32_t t;
             for(t=1;t<=4u;++t) {

@@ -44,6 +44,14 @@ typedef struct ExpandedCarWorld {
     uint8_t active;
 } ExpandedCarWorld;
 static ExpandedCarWorld s_worlds[WORLD_COUNT];
+/* Process-local, never encoded in CAR. Fresh identity even when a restored
+ * registry reuses the same address and row count. Overflow disables reuse. */
+static uint64_t s_position_revision;
+static void exp_car_touch_positions(ExpandedUniversalRegistry *r)
+{
+    if(s_position_revision==UINT64_MAX){r->position_revision=0u;return;}
+    r->position_revision=++s_position_revision;
+}
 
 static void exp_car_clear(ExpandedCarWorld *w)
 {
@@ -98,6 +106,8 @@ int ExpandedUniversal_CarBegin(ExpandedWorldDate date,uint32_t capacity)
     if(world>=WORLD_COUNT || !capacity || s_worlds[world].active)return 0;
     if(!exp_car_alloc(&s_worlds[world],(uint16_t)world,capacity,date))
         return 0;
+    /* START fills this newly allocated, empty registry before its first Tick. */
+    exp_car_touch_positions(&s_worlds[world].reg);
     if(world==WORLD_2627)ExpandedUniversalLive_RegisterClock();
     return 1;
 }
@@ -802,6 +812,7 @@ int ExpandedUniversal_CarRestore(const char *json,int size)
     if(present) {
         uint32_t i,scheduled=0u,claimed=0u,completed=0u,released=0u;
         s_worlds[world]=candidate;
+        exp_car_touch_positions(&s_worlds[world].reg);
         if(world==WORLD_2627)ExpandedUniversalLive_RegisterClock();
         /* Fase 1, user decision 23/11/2026 ("come ESC"): only an
          * interactive 50 Hz match is ever durably CLAIMED (CPU and VIEW
@@ -1207,13 +1218,15 @@ static int exp_car_reserve(ExpandedCarWorld *w,uint32_t need)
     while(cap<need){if(cap>0x7fffffffu)return 0;cap=cap?cap*2u:64u;}
     f=(ExpandedUniversalFixture *)realloc(w->fixtures,(size_t)cap*sizeof *f);
     if(!f)return 0;
-    w->fixtures=f;
+    /* Publish each successful relocation immediately. If the next allocation
+     * fails, counts and logical capacities stay old but all aliases are valid. */
+    w->fixtures=f;w->reg.fixtures=f;
     l=(ExpandedFixtureLedgerEntry *)realloc(w->ledger,(size_t)cap*sizeof *l);
     if(!l)return 0;
-    w->ledger=l;
+    w->ledger=l;w->reg.ledger.entries=l;
     e=(ExpandedScheduledEvent *)realloc(w->events,(size_t)cap*sizeof *e);
     if(!e)return 0;
-    w->events=e;
+    w->events=e;w->reg.scheduler.events=e;
     w->reg.fixtures=w->fixtures;w->reg.fixture_capacity=cap;
     w->reg.ledger.entries=w->ledger;w->reg.ledger.capacity=cap;
     w->reg.scheduler.events=w->events;w->reg.scheduler.capacity=cap;
@@ -1231,17 +1244,27 @@ static int exp_car_resort(ExpandedCarWorld *w)
 {
     ExpandedUniversalRegistry *r=&w->reg;
     const uint32_t n=r->fixture_count;
-    ExpCarPair *p;
     uint32_t i;
     if(!n)return 1;
-    p=(ExpCarPair *)malloc((size_t)n*sizeof *p);
-    if(!p)return 0;
-    for(i=0;i<n;++i){p[i].f=r->fixtures[i];p[i].l=r->ledger.entries[i];}
-    qsort(p,(size_t)n,sizeof *p,exp_car_pair_cmp);
-    for(i=0;i<n;++i){r->fixtures[i]=p[i].f;r->ledger.entries[i]=p[i].l;}
-    free(p);
-    qsort(r->scheduler.events,(size_t)r->scheduler.count,
-          sizeof *r->scheduler.events,exp_car_chrono_cmp);
+    /* Prune keeps the original event-id order; reschedule changes dates only.
+     * Prove sortedness instead of relying on a potentially stale flag.
+     * If ordered already, avoid a full pair allocation/copy/sort/copy. */
+    for(i=1u;i<n;++i)
+        if(r->fixtures[i-1u].event_id>=r->fixtures[i].event_id)break;
+    if(i<n) {
+        ExpCarPair *p=(ExpCarPair *)malloc((size_t)n*sizeof *p);
+        if(!p)return 0;
+        for(i=0;i<n;++i){p[i].f=r->fixtures[i];p[i].l=r->ledger.entries[i];}
+        qsort(p,(size_t)n,sizeof *p,exp_car_pair_cmp);
+        for(i=0;i<n;++i){r->fixtures[i]=p[i].f;r->ledger.entries[i]=p[i].l;}
+        free(p);
+    }
+    for(i=1u;i<r->scheduler.count;++i)
+        if(exp_car_chrono_cmp(&r->scheduler.events[i-1u],
+                              &r->scheduler.events[i])>0)break;
+    if(i<r->scheduler.count)
+        qsort(r->scheduler.events,(size_t)r->scheduler.count,
+              sizeof *r->scheduler.events,exp_car_chrono_cmp);
     r->fixtures_sorted_by_event=1u;
     for(i=1u;i<n;++i)
         if(r->fixtures[i-1u].event_id>=r->fixtures[i].event_id)
@@ -1283,6 +1306,66 @@ static void exp_car_free_backup(ExpCarBackup *b)
 {
     free(b->f);free(b->l);free(b->e);memset(b,0,sizeof *b);
 }
+/* The pre-insert backup already contains the old registry. Sort only
+ * the appended batch and merge from the disjoint backup + batch buffers.
+ * All failure paths before merging leave the original resort available.
+ * Caller still performs the full canonical proof and rollback. */
+static int exp_car_merge_insert(ExpandedCarWorld *w,const ExpCarBackup *b,
+                               uint32_t added,int *merged)
+{
+    ExpandedUniversalRegistry *r=&w->reg;
+    ExpCarPair *p;
+    ExpandedScheduledEvent *events;
+    uint32_t i,j,k;
+    const uint32_t base=b->n;
+    *merged=0;
+    if(!base || !added || base>=r->fixture_count ||
+       r->fixture_count-base!=added || r->scheduler.count!=r->fixture_count ||
+       r->ledger.count!=r->fixture_count)return exp_car_resort(w);
+    for(i=1u;i<base;++i)
+        if(b->f[i-1u].event_id>=b->f[i].event_id ||
+           exp_car_chrono_cmp(&b->e[i-1u],&b->e[i])>0)
+            return exp_car_resort(w);
+#if SIZE_MAX < UINT64_MAX
+    if((size_t)added>SIZE_MAX/sizeof *p ||
+       (size_t)added>SIZE_MAX/sizeof *events)return exp_car_resort(w);
+#endif
+    p=(ExpCarPair *)malloc((size_t)added*sizeof *p);
+    events=(ExpandedScheduledEvent *)malloc((size_t)added*sizeof *events);
+    if(!p || !events) {
+        free(p);free(events);
+        return exp_car_resort(w);
+    }
+    for(i=0u;i<added;++i) {
+        p[i].f=r->fixtures[base+i];
+        p[i].l=r->ledger.entries[base+i];
+        events[i]=r->scheduler.events[base+i];
+    }
+    qsort(p,added,sizeof *p,exp_car_pair_cmp);
+    qsort(events,added,sizeof *events,exp_car_chrono_cmp);
+    i=j=0u;
+    for(k=0u;k<r->fixture_count;++k) {
+        if(i<base && (j==added || b->f[i].event_id<=p[j].f.event_id)) {
+            r->fixtures[k]=b->f[i];r->ledger.entries[k]=b->l[i];++i;
+        } else {
+            r->fixtures[k]=p[j].f;r->ledger.entries[k]=p[j].l;++j;
+        }
+    }
+    i=j=0u;
+    for(k=0u;k<r->scheduler.count;++k) {
+        if(i<base && (j==added || exp_car_chrono_cmp(&b->e[i],&events[j])<=0))
+            r->scheduler.events[k]=b->e[i++];
+        else r->scheduler.events[k]=events[j++];
+    }
+    free(p);free(events);
+    r->fixtures_sorted_by_event=1u;
+    for(i=1u;i<r->fixture_count;++i)
+        if(r->fixtures[i-1u].event_id>=r->fixtures[i].event_id)
+            r->fixtures_sorted_by_event=0u;
+    r->pending_hint=0u;r->scheduler.pending_hint=0u;
+    *merged=1;
+    return 1;
+}
 int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
                                         uint32_t n)
 {
@@ -1291,6 +1374,8 @@ int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
     ExpandedUniversalRegistry *r;
     ExpCarBackup b;
     uint32_t i,base;
+    Uint64 started,prepared,sorted,validated;
+    int merged=0,sort_ok,valid;
     if(world>=WORLD_COUNT || !s_worlds[world].active || !f || !n)return 0;
     w=&s_worlds[world];r=&w->reg;
     if(r->recovery_required || r->fixture_count>UINT32_MAX-n)return 0;
@@ -1303,6 +1388,9 @@ int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
         if(f[i].day_index<r->scheduler.clock.day_index &&
            !(ExpCe_HistoricalResult(&f[i],&hs) && (hs.flags&EXP_CE_SCORE_HISTORICAL_PRE)))return 0;
     }
+    started=Platform_NowMs();
+    /* Invalidate before reserve, merge or rollback, including failed attempts. */
+    exp_car_touch_positions(r);
     if(!exp_car_reserve(w,r->fixture_count+n) || !exp_car_backup(w,&b))return 0;
     base=r->fixture_count;
     for(i=0;i<n;++i) {
@@ -1317,15 +1405,27 @@ int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
             f[i].event_id,0u,f[i].day_index,10u,EXP_EVENT_FIXTURE,past?EXP_EVENT_COMPLETE:EXP_EVENT_PENDING};
     }
     r->fixture_count=r->ledger.count=r->scheduler.count=base+n;
-    /* full proof: unique ids/keys, ledger pairing, no club twice a day */
-    if(!exp_car_resort(w) || !r->fixtures_sorted_by_event ||
-       !ExpandedUniversal_ValidateRestore(r)) {
+    /* Full proof remains mandatory, including both merge and fallback. */
+    prepared=Platform_NowMs();
+    sort_ok=exp_car_merge_insert(w,&b,n,&merged);
+    sorted=Platform_NowMs();
+    valid=sort_ok && r->fixtures_sorted_by_event &&
+          ExpandedUniversal_ValidateRestore(r);
+    validated=Platform_NowMs();
+    if(!valid) {
         exp_car_restore_backup(w,&b);exp_car_free_backup(&b);
         fprintf(stderr,"[universal-car] INSERT_REJECTED fixtures=%lu "
             "reason=collision-or-duplicate registry-unchanged=1\n",(unsigned long)n);
         return 0;
     }
     exp_car_free_backup(&b);
+    if(validated-started>=100u || getenv("SWOS_DIAGNOSTIC_SESSION"))
+        fprintf(stderr,"[universal-perf] INSERT_TIMING old=%lu added=%lu "
+                "merge=%d prepare_ms=%llu sort_ms=%llu validate_ms=%llu\n",
+                (unsigned long)base,(unsigned long)n,merged,
+                (unsigned long long)(prepared-started),
+                (unsigned long long)(sorted-prepared),
+                (unsigned long long)(validated-sorted));
     return 1;
 }
 int ExpandedUniversal_CarPruneEdition(ExpandedEditionKey edition)
@@ -1339,6 +1439,7 @@ int ExpandedUniversal_CarPruneEdition(ExpandedEditionKey edition)
     for(i=0;i<r->fixture_count;++i)
         if(ExpandedEditionKey_Equal(r->fixtures[i].key.edition,edition) &&
            r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)return 0;
+    exp_car_touch_positions(r);
     for(i=0;i<r->fixture_count;++i) {
         if(ExpandedEditionKey_Equal(r->fixtures[i].key.edition,edition)){++removed;continue;}
         r->fixtures[k]=r->fixtures[i];r->ledger.entries[k]=r->ledger.entries[i];++k;
@@ -1416,6 +1517,7 @@ int ExpandedUniversal_CarRescheduleEvent(uint64_t event_id,int32_t new_day)
     if(ExpandedUniversal_EntryFor(r,f)->state!=EXP_FIXTURE_SCHEDULED) {
         exp_car_free_backup(&b);return 0;
     }
+    exp_car_touch_positions(r); /* resort may move paired rows even at identical count */
     f->day_index=new_day;
     for(j=0;j<r->scheduler.count;++j)
         if(r->scheduler.events[j].id==event_id)r->scheduler.events[j].day_index=new_day;

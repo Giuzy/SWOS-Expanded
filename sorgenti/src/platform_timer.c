@@ -25,7 +25,64 @@
 #if defined(_WIN32) || defined(__CYGWIN__)
 
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 #include <windows.h>
+/* Use the OS PSAPI import explicitly on Windows/Cygwin. No shipped DLL. */
+#ifndef PSAPI_VERSION
+#define PSAPI_VERSION 1
+#endif
+#include <psapi.h>
+
+/* Diagnostic only; main-thread caller. A non-match frame is not proof of
+ * an idle menu: leave the menu untouched for a controlled measurement. */
+static uint64_t resource_filetime(FILETIME t)
+{
+    return ((uint64_t)t.dwHighDateTime<<32)|(uint64_t)t.dwLowDateTime;
+}
+void Platform_ResourceSample(unsigned mode)
+{
+    static int enabled=-1,have_cpu=0,have_sample=0;
+    static unsigned previous=0u;
+    static uint64_t previous_ms,previous_cpu;
+    static const char *const names[]={
+        "FRAME_NONMATCH","FRAME_MATCH","FORWARD_BEGIN","FORWARD_END"
+    };
+    FILETIME creation,exit_time,kernel,user;
+    PROCESS_MEMORY_COUNTERS_EX mem;
+    uint64_t now,cpu=0u,elapsed=0u;
+    int cpu_ok,mem_ok,interval_ok=0,cores;
+    double core_pct=-1.0,machine_pct=-1.0;
+    if(enabled<0)enabled=getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL;
+    if(!enabled || mode>3u)return;
+    now=SDL_GetTicks64();
+    if(mode<2u && have_sample && now-previous_ms<5000u &&
+       previous<2u && previous==mode)return;
+    cpu_ok=GetProcessTimes(GetCurrentProcess(),&creation,&exit_time,&kernel,&user)!=0;
+    if(cpu_ok)cpu=resource_filetime(kernel)+resource_filetime(user);
+    memset(&mem,0,sizeof mem);
+    mem.cb=(DWORD)sizeof mem;
+    mem_ok=GetProcessMemoryInfo(GetCurrentProcess(),(PROCESS_MEMORY_COUNTERS *)&mem,
+                               (DWORD)sizeof mem)!=0;
+    cores=SDL_GetCPUCount();
+    if(cpu_ok && have_cpu && now>previous_ms && cpu>=previous_cpu) {
+        elapsed=now-previous_ms;
+        core_pct=(double)(cpu-previous_cpu)/((double)elapsed*100.0);
+        if(cores>0)machine_pct=core_pct/(double)cores;
+        interval_ok=1;
+    }
+    fprintf(stderr,"[resource-perf] sample=%s previous=%s elapsed_ms=%llu "
+            "cpu_interval_valid=%d cpu_core_pct=%.3f cpu_machine_pct=%.3f "
+            "logical_cpus=%d memory_valid=%d working_set_bytes=%llu "
+            "peak_working_set_bytes=%llu private_commit_bytes=%llu\n",
+            names[mode],have_cpu?names[previous]:"NONE",(unsigned long long)elapsed,
+            interval_ok,core_pct,machine_pct,cores,mem_ok,
+            (unsigned long long)(mem_ok?mem.WorkingSetSize:0u),
+            (unsigned long long)(mem_ok?mem.PeakWorkingSetSize:0u),
+            (unsigned long long)(mem_ok?mem.PrivateUsage:0u));
+    previous=mode;previous_ms=now;previous_cpu=cpu;have_cpu=cpu_ok;have_sample=1;
+}
+
 
 static void restoreTimerResolution(void)
 {
@@ -43,6 +100,11 @@ int32_t Platform_RaiseTimerResolution(void)
 }
 
 #else
+
+void Platform_ResourceSample(unsigned mode)
+{
+    (void)mode; /* Windows process counters not available here. */
+}
 
 int32_t Platform_RaiseTimerResolution(void)
 {

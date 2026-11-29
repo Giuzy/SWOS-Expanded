@@ -58,11 +58,15 @@ static void exp_backlog_note(const ExpandedUniversalRegistry *r,
  * checkpoints every 1000 quick results so the short scripted runs reach the
  * automatic snapshot activation AND real mode=ASYNC writes. Same code path,
  * same results; only the checkpoint cadence differs. */
-static uint32_t exp_cpu_threshold(void)
+static int exp_live_diagnostic(void)
 {
     static int cached=-1;
     if(cached<0)cached=getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL;
-    return cached?1000u:EXP_CPU_BATCH_SAVE_THRESHOLD;
+    return cached;
+}
+static uint32_t exp_cpu_threshold(void)
+{
+    return exp_live_diagnostic()?1000u:EXP_CPU_BATCH_SAVE_THRESHOLD;
 }
 static int s_async_failed; /* last async CAR write failed: next flush is SYNC */
 
@@ -562,10 +566,14 @@ static ExpandedUniversalResult run_match(
         ExpandedUniversal_CareerExecuteNextCpuBatch(f->day_index,&ctx):
         ExpandedUniversal_CareerExecuteNext(f->day_index,&ctx);
     _gameType=game_before;
-    fprintf(stderr,"[universal-live] OG_MATCH event=%llu "
-        "role=%s result=%d CAR_ONE_WITNESS=1\n",
-        (unsigned long long)f->event_id,
-        interactive?"MANAGER":"CPU",(int)result);
+    /* Detailed successful unattended fixtures belong to the diagnostic log.
+     * Retain every failure, manual/manager fixture, and all CAR witnesses. */
+    if(exp_live_diagnostic() || !cpu_batch || interactive ||
+       ctx.home==&_careerTeam || ctx.away==&_careerTeam || result!=EXP_UNIVERSAL_OK)
+        fprintf(stderr,"[universal-live] OG_MATCH event=%llu "
+            "role=%s result=%d CAR_ONE_WITNESS=1\n",
+            (unsigned long long)f->event_id,
+            interactive?"MANAGER":"CPU",(int)result);
     return result;
 }
 /* One full-world atomic CAR for a set of already-completed OG quick games.
@@ -666,8 +674,59 @@ static int exp_live_drain_today(ExpandedUniversalRegistry *r,int32_t today,
         if(g->event_id==stop_event)return 2;
     }
 }
+/* One ephemeral profile per call; no clock, RNG or durable state. */
+typedef struct {
+    Uint64 lifecycle_ms, lifecycle_max_ms, cpu_ms, peek_ms, flush_ms;
+    Uint64 last_pump_ms, max_pump_gap_ms, last_title_ms;
+    unsigned lifecycle_calls, cpu_calls, peek_calls, pump_calls, title_updates;
+} ExpForwardPerf;
+
+static void exp_forward_service(ExpForwardPerf *p)
+{
+    const Uint64 now=Platform_NowMs();
+    const Uint64 gap=now-p->last_pump_ms;
+    if(p->pump_calls && gap<50u)return;
+    if(gap>p->max_pump_gap_ms)p->max_pump_gap_ms=gap;
+    Platform_UniversalCpuPump();
+    p->last_pump_ms=now;
+    ++p->pump_calls;
+}
+
+static int exp_forward_tick(ExpandedUniversalRegistry *r,int32_t day,
+                            ExpForwardPerf *p)
+{
+    Uint64 started,elapsed;
+    int result;
+    exp_forward_service(p);
+    started=Platform_NowMs();
+    result=ExpCe_Tick(r,&s_ce_host,day);
+    elapsed=Platform_NowMs()-started;
+    ++p->lifecycle_calls;
+    p->lifecycle_ms+=elapsed;
+    if(elapsed>p->lifecycle_max_ms)p->lifecycle_max_ms=elapsed;
+    if(elapsed>=100u)
+        fprintf(stderr,"[universal-perf] LIFECYCLE_SLOW day=%ld elapsed_ms=%llu changes=%d\n",
+                (long)day,(unsigned long long)elapsed,result);
+    exp_forward_service(p);
+    return result;
+}
+
+static void exp_forward_report(const ExpForwardPerf *p)
+{
+    fprintf(stderr,"[universal-perf] FORWARD_BREAKDOWN "
+        "tick_calls=%u tick_ms=%llu tick_max_ms=%llu "
+        "peek_calls=%u peek_ms=%llu cpu_calls=%u cpu_ms=%llu "
+        "initial_flush_ms=%llu os_pumps=%u max_pump_gap_ms=%llu title_updates=%u\n",
+        p->lifecycle_calls,(unsigned long long)p->lifecycle_ms,
+        (unsigned long long)p->lifecycle_max_ms,p->peek_calls,
+        (unsigned long long)p->peek_ms,p->cpu_calls,
+        (unsigned long long)p->cpu_ms,(unsigned long long)p->flush_ms,
+        p->pump_calls,(unsigned long long)p->max_pump_gap_ms,p->title_updates);
+}
+
 static int exp_universal_live_advance_impl(ExpandedWorldDate target,
-                                           int debug_autosim_manager)
+                                           int debug_autosim_manager,
+                                           ExpForwardPerf *perf)
 {
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     int32_t to=0,from=0;
@@ -686,37 +745,78 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
      * recomputes it from the previous complete CAR, never replaying a
      * durable result. */
     exp_live_check_async_failure();
-    if(s_cpu_batch_pending>=exp_cpu_threshold() &&
-       !exp_live_flush_cpu(r))return 0;
+    if(s_cpu_batch_pending>=exp_cpu_threshold()) {
+        const Uint64 started=Platform_NowMs();
+        const int flushed=exp_live_flush_cpu(r);
+        perf->flush_ms+=Platform_NowMs()-started;
+        if(!flushed)return 0;
+    }
     /* The manager fixture is never executed by ordinary FORWARD, so its
      * round anchor cannot change inside this call. DEBUG keeps old path. */
+    ExpandedUniversalFixture round_anchor_copy;
     const ExpandedUniversalFixture *round_anchor=NULL;
+    int day_has_results=0;
     int32_t ticked_day=r->scheduler.clock.day_index;
     /* Fase 2 lifecycle (phases, closures, new editions) at each civil day
      * the FORWARD reaches; never plays a match. */
-    (void)ExpCe_Tick(r,&s_ce_host,ticked_day);
+    (void)exp_forward_tick(r,ticked_day,perf);
     {
         ExpandedClubKey round_manager={0};
+        const ExpandedUniversalFixture *mf=NULL;
         if(!debug_autosim_manager && manager_key(&round_manager))
-            round_anchor=exp_live_manager_fixture(r,round_manager);
+            mf=exp_live_manager_fixture(r,round_manager);
+        if(mf){round_anchor_copy=*mf;round_anchor=&round_anchor_copy;}
     }
     for(;;) {
         const ExpandedUniversalFixture *f=NULL;
+        const Uint64 peek_started=Platform_NowMs();
         ExpandedUniversalResult res=ExpandedUniversal_Peek(r,to,&f);
+        perf->peek_ms+=Platform_NowMs()-peek_started;
+        ++perf->peek_calls;
         ExpandedWorldDate day={0};
         ExpandedClubKey manager={0};
+        /* Close completed phases on the day of their last result, before
+         * jumping over a narrow date window. Tick can reallocate fixtures. */
+        if(day_has_results && (res==EXP_UNIVERSAL_EMPTY ||
+           (res==EXP_UNIVERSAL_DUE && f && f->day_index>ticked_day))) {
+            ExpandedClubKey rm={0};
+            const ExpandedUniversalFixture *mf=NULL;
+            day_has_results=0;
+            (void)exp_forward_tick(r,ticked_day,perf);
+            round_anchor=NULL;
+            if(!debug_autosim_manager && manager_key(&rm))
+                mf=exp_live_manager_fixture(r,rm);
+            if(mf){round_anchor_copy=*mf;round_anchor=&round_anchor_copy;}
+            continue;
+        }
         if(res==EXP_UNIVERSAL_DUE && f && f->day_index!=ticked_day) {
             /* new civil day: lifecycle first (may add fixtures), then peek
              * again so newly generated earlier events keep CE order */
             ticked_day=f->day_index;
             r->scheduler.clock.day_index=f->day_index;
-            if(ExpCe_Tick(r,&s_ce_host,ticked_day)>0)continue;
+            if(exp_forward_tick(r,ticked_day,perf)>0) {
+                ExpandedClubKey rm={0};
+                const ExpandedUniversalFixture *mf=NULL;
+                round_anchor=NULL;
+                if(!debug_autosim_manager && manager_key(&rm))
+                    mf=exp_live_manager_fixture(r,rm);
+                if(mf){round_anchor_copy=*mf;round_anchor=&round_anchor_copy;}
+                continue;
+            }
         }
         if(res==EXP_UNIVERSAL_EMPTY) {
             r->scheduler.clock.day_index=to; /* CE clock only */
             if(ticked_day!=to) {
                 ticked_day=to;
-                if(ExpCe_Tick(r,&s_ce_host,to)>0)continue;
+                if(exp_forward_tick(r,to,perf)>0) {
+                    ExpandedClubKey rm={0};
+                    const ExpandedUniversalFixture *mf=NULL;
+                    round_anchor=NULL;
+                    if(!debug_autosim_manager && manager_key(&rm))
+                        mf=exp_live_manager_fixture(r,rm);
+                    if(mf){round_anchor_copy=*mf;round_anchor=&round_anchor_copy;}
+                    continue;
+                }
             }
             /* A FORWARD stop is not an autosave. Quick CPU scores below the
              * batch limit stay in RAM until a later durable checkpoint. */
@@ -749,6 +849,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
         }
         /* A Windows close during a long CPU batch must not start/CLAIM
          * the NEXT fixture after the quit request was already observed. */
+        exp_forward_service(perf);
         if(_quitToDos) {
             if(!exp_live_flush_cpu(r))return 0;
             fprintf(stderr,"[universal-live] CPU_BATCH_EXIT_REQUESTED "
@@ -756,21 +857,32 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
             return 0;
         }
         {
-            const Uint64 started_ms=Platform_NowMs();
+            Uint64 started_ms, elapsed_ms;
             ExpandedUniversalResult match_result;
-            /* No partial civil advancement or new scorer: progress while
-             * the original OG quick VIEW RESULT calculates this fixture. */
-            Platform_UniversalCpuProgress(++cpu_batch_count);
+            /* Keep one title across the batch, refresh at most every 100ms.
+             * Both public wrappers restore it even on an early return. */
+            ++cpu_batch_count;
+            started_ms=Platform_NowMs();
+            if(!perf->title_updates || started_ms-perf->last_title_ms>=100u) {
+                Platform_UniversalCpuProgress(cpu_batch_count);
+                perf->last_title_ms=started_ms;
+                ++perf->title_updates;
+            }
+            started_ms=Platform_NowMs();
             match_result=run_match(f,0,1); /* original OG quick, RAM batch */
-            Platform_UniversalCpuProgress(0);
-            fprintf(stderr,"[universal-live] CPU_MATCH_TIMING "
-                "ordinal=%lu event=%llu role=%s elapsed_ms=%llu "
-                "outcome=%d og-quick=1 srp-background=NOT_NEEDED\n",
-                (unsigned long)cpu_batch_count,
-                (unsigned long long)f->event_id,
-                manager_due?"DEBUG_MANAGER":"CPU",
-                (unsigned long long)(Platform_NowMs()-started_ms),
-                (int)match_result);
+            elapsed_ms=Platform_NowMs()-started_ms;
+            perf->cpu_ms+=elapsed_ms;
+            ++perf->cpu_calls;
+            if(exp_live_diagnostic() || debug_autosim_manager || manager_due ||
+               elapsed_ms>=100u || match_result!=EXP_UNIVERSAL_OK)
+                fprintf(stderr,"[universal-live] CPU_MATCH_TIMING "
+                    "ordinal=%lu event=%llu role=%s elapsed_ms=%llu "
+                    "outcome=%d og-quick=1 srp-background=NOT_NEEDED\n",
+                    (unsigned long)cpu_batch_count,
+                    (unsigned long long)f->event_id,
+                    manager_due?"DEBUG_MANAGER":"CPU",
+                    (unsigned long long)elapsed_ms,
+                    (int)match_result);
             if(match_result!=EXP_UNIVERSAL_OK &&
                exp_live_local_fault(r,f,match_result))continue;
             if(match_result!=EXP_UNIVERSAL_OK) {
@@ -785,6 +897,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
                 return 0;
             }
             { if(s_cpu_batch_pending<UINT32_MAX)++s_cpu_batch_pending; exp_backlog_note(r,f); }
+            day_has_results=1;
         }
     }
 }
@@ -794,7 +907,15 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
 int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
 {
     const Uint64 started_ms=Platform_NowMs();
-    const int ok=exp_universal_live_advance_impl(target,0);
+    ExpForwardPerf perf={0};
+    int ok;
+    Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
+    perf.last_pump_ms=started_ms;
+    ok=exp_universal_live_advance_impl(target,0,&perf);
+    exp_forward_service(&perf);
+    if(perf.title_updates)Platform_UniversalCpuProgress(0);
+    exp_forward_report(&perf);
+    Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_END);
     fprintf(stderr,"[universal-perf] FORWARD_TOTAL "
         "target=%04u-%02u-%02u elapsed_ms=%llu status=%s "
         "owner=JSON_ENGINE no-old-OG-tick=1\n",
@@ -913,7 +1034,15 @@ static int exp_universal_live_manager_action(int interactive)
 int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
 {
     const Uint64 started_ms=Platform_NowMs();
-    const int ok=exp_universal_live_advance_impl(target,1);
+    ExpForwardPerf perf={0};
+    int ok;
+    Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
+    perf.last_pump_ms=started_ms;
+    ok=exp_universal_live_advance_impl(target,1,&perf);
+    exp_forward_service(&perf);
+    if(perf.title_updates)Platform_UniversalCpuProgress(0);
+    exp_forward_report(&perf);
+    Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_END);
     fprintf(stderr,"[universal-perf] DEBUG_ADVANCE_TOTAL "
         "target=%04u-%02u-%02u elapsed_ms=%llu status=%s "
         "manager=OG_QUICK no-legacy-writer=1\n",

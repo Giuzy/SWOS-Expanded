@@ -200,6 +200,8 @@ int  Platform_VBlank(void);
 /* Main-thread-only title progress for unseen universal CPU OG fixtures.
  * count=0 restores the exact previous title; no game clock/result writes. */
 void Platform_UniversalCpuProgress(uint32_t count);
+/* Main thread, safe CE boundary only: pump OS messages, drain quit/window. */
+void Platform_UniversalCpuPump(void);
 /* Platform_VBlank without running the VBlank interrupt: present the finished frame and
  * pace. For a caller that runs the interrupt itself, once per simulated frame. */
 int  Platform_Present(void);
@@ -248,6 +250,15 @@ void Platform_RequestQuit(void);
 /* ---- Misc helpers -------------------------------------------------- */
 /* Returns the host's high-resolution monotonic millisecond counter. */
 Uint64 Platform_NowMs(void);
+/* Diagnostic Windows process counters: nonmatch frame, match frame,
+ * explicit FORWARD boundaries. No game-state writes. */
+enum {
+    PLATFORM_RESOURCE_FRAME_NONMATCH=0,
+    PLATFORM_RESOURCE_FRAME_MATCH=1,
+    PLATFORM_RESOURCE_FORWARD_BEGIN=2,
+    PLATFORM_RESOURCE_FORWARD_END=3
+};
+void Platform_ResourceSample(unsigned mode);
 
 /* Ask the OS for a 1 ms sleep granularity (src/platform_timer.c). Only Windows
  * needs it; call it before anything sleeps. Returns 0 if the request failed. */

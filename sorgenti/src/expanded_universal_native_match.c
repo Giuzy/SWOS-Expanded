@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <SDL.h> /* timer/main thread scope published atomically */
 
 extern uint16_t _gameType, _exitGameFlag, _gameCanceled, _isCareer;
@@ -540,6 +541,12 @@ static int exp_universal_native_quick_result(
         g_expQuickStatusComputer=1u;
         InitInGameTeams_PlayerControlled(c->home,c->away,(uint16_t)c->match_parameters);
     }
+    /* CE resident rosters can arrive CLEAN with an empty derived cache.
+     * Fixture-specific availability may also have changed since last match.
+     * Recompute both sides through the original OG scorer; skills and RNG
+     * are not modified by this invalidation (RG-QUICK-STATUS-SYMMETRY). */
+    c->home->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+    c->away->team.playerValuesDirty=TEAM_VALUES_DIRTY;
     CalculateViewResult(&scoring.base,(uint16_t)c->og_mode_flag,
         (uint16_t)(c->minimum_substitutes>5?5:c->minimum_substitutes),
         (uint16_t)c->maximum_substitutes,0u,
@@ -607,12 +614,18 @@ static int exp_universal_native_quick_result(
     exp_native_debug_result(c,&witness->score);
     s_pd_path=1u;
     witness->valid=1u;
-    fprintf(stderr,"[universal-native] OG_QUICK_RESULT "
-        "event=%llu score=%u:%u elapsed_ms=%llu "
-        "original=CalculateViewResult game-loop=NO CAR_ONE_WITNESS=1\n",
-        (unsigned long long)fixture->event_id,(unsigned)home,
-        (unsigned)away,
-        (unsigned long long)(Platform_NowMs()-started));
+    {
+        static int diagnostic=-1;
+        const Uint64 elapsed=Platform_NowMs()-started;
+        if(diagnostic<0)diagnostic=getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL;
+        if(diagnostic || c->home==&_careerTeam || c->away==&_careerTeam ||
+           elapsed>=100u)
+            fprintf(stderr,"[universal-native] OG_QUICK_RESULT "
+                "event=%llu score=%u:%u elapsed_ms=%llu "
+                "original=CalculateViewResult game-loop=NO CAR_ONE_WITNESS=1\n",
+                (unsigned long long)fixture->event_id,(unsigned)home,
+                (unsigned)away,(unsigned long long)elapsed);
+    }
     return 1;
 }
 static int exp_native_run_inner(

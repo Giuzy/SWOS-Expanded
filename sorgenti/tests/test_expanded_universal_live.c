@@ -47,6 +47,9 @@ void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 Uint64 Platform_NowMs(void){return 0;}
 void Platform_UniversalCpuProgress(uint32_t count){(void)count;}
+/* Diagnostic instrumentation is a no-op in this isolated OG/SDL mock. */
+void Platform_UniversalCpuPump(void){}
+void Platform_ResourceSample(unsigned mode){(void)mode;}
 int CarWriter_TakeFailure(void){return 0;}
 static ExpandedWorldClockProvider s_provider;
 void ExpandedWorldLive_SetClockProvider(ExpandedWorldClockProvider p){s_provider=p;}

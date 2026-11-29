@@ -1846,3 +1846,6 @@ Definizione 13181186 da `tools/fifa_ranking/build_euro_2032.py` (qualificazioni 
 
 ### v00.13.360 (bis) — Mondiale 2026 storico e qualificazioni UEFA 2030+
 Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla data, pre-START già giocati senza FIFA), `ct_gate` (nessun incarico da CT prima della fine), selettore classifica `qualified`, fase `host_draw`; definizioni 13116930 (Mondiale 2026) e 13185026 (qualificazioni UEFA 2030+); fase finale 2030 non generata senza le altre confederazioni. Scheda RG-CE-WORLD-CUP.
+
+## 29/11/2026 — QA WORLD v00.13.361
+Precheck/risultati in RG-WORLD-MAP-PICKER v361. Maschera C isolata: compilazione C11 con -Wall -Wextra -Werror, 11 assert positivi/negativi SI; sei selezioni visive da allegato RGBA SI (byte hash diverso dal PNG originale tracciato). Makefile wildcard e 15 ancore wiring ST SI; non build Windows né EXE. Eseguire solo BAT ufficiali con doppio clic dopo pull a script/Claude chiusi: COMPILA_SWOS.bat, AVVIA_DIAGNOSTICA.bat. Provare START club/CT, VIEW WORLD in tutti gli stati, 9697/2627, A/B/ritorno, assenza ranking e accesso globali, nessuna sovrapposizione testo/legenda, assenza in CLASSIC/DIY/SEASON/OFFER; verificare contatori vs catalogo e CAR invariato da consultazione. Non dichiarare PASS gameplay prima della prova. Aggiornare guide e RG dopo build.

@@ -50,6 +50,9 @@ for art in assets/title/buttons/title_primary_blank.png assets/title/buttons/tit
     exit 1
   fi
 done
+[[ -s "$game/assets/Pixel-Art World Football Map.png" ]] || {
+  echo "ERRORE: manca lo sfondo WORLD approvato." >&2; exit 1
+}
 [[ -s "$src/tools/patch_title_ui_01065.sh" && -s "$src/include/expanded_title_ui_01065.h" ]] || {
   echo 'ERRORE: manca la patch di integrazione Title 0.10.65.' >&2
   exit 1

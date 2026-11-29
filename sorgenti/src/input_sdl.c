@@ -24,6 +24,7 @@
  */
 
 #include "platform_sdl.h"
+#include "expanded_world_map.h"
 #include <SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -197,7 +198,7 @@ extern int Expanded_OGWorld_ViewActive(void);
 static int expanded_native_world_picker_active(void)
 {
     return Expanded_UnemployedWorldPickerActive() ||
-           Expanded_OfferPickerActive();
+           Expanded_OfferPickerActive() || Expanded_WorldMap_PickerScope();
 }
 int InputSDL_ConsumeWorldViewBack(void)
 {

@@ -12,6 +12,7 @@
 #include "expanded_world_time.h"
 #endif
 #include "expanded_new_career.h"
+#include "expanded_world_map.h"
 #include "menu_system.h"
 #include "display.h"
 #include "game_utils.h"
@@ -1923,6 +1924,7 @@ void MenuProc(void)
             s_expandedModalReturnLatch = 0;
         }
     }
+    if(Expanded_WorldMap_Proc())return;
     /* The nominal squad can be nested inside WORLD. Give it the BACK
      * edge before the parent country picker, exactly one level. */
     {
@@ -1968,7 +1970,8 @@ void MenuProc(void)
         extern int Expanded_OGWorld_ViewActive(void);
         extern int Expanded_OfferSquadReadOnly(void);
         /* Child modal owns BACK before its parent picker. */
-        if((Expanded_UnemployedWorldPickerActive() || Expanded_OfferPickerActive()) &&
+        if((Expanded_UnemployedWorldPickerActive() || Expanded_OfferPickerActive() ||
+            Expanded_WorldMap_PickerScope()) &&
            !Expanded_OGWorld_ViewActive() && !Expanded_OfferSquadReadOnly()) {
             /* All native picker depths belong to this modal. Checking
              * only _selectTeamsMenu loses BACK during nested navigation. */

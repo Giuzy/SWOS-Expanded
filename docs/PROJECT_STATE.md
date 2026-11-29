@@ -2900,3 +2900,6 @@ Definizione 13181186 da `tools/fifa_ranking/build_euro_2032.py` (qualificazioni 
 
 ### v00.13.360 (bis) — Mondiale 2026 storico e qualificazioni UEFA 2030+
 Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla data, pre-START già giocati senza FIFA), `ct_gate` (nessun incarico da CT prima della fine), selettore classifica `qualified`, fase `host_draw`; definizioni 13116930 (Mondiale 2026) e 13185026 (qualificazioni UEFA 2030+); fase finale 2030 non generata senza le altre confederazioni. Scheda RG-CE-WORLD-CUP.
+
+## 29/11/2026 — v00.13.361 WORLD grafico (source, ISO mask SI; Windows/GP/CAR NON PROVATI)
+Nuova radice CAREER WORLD/START, asset originale già nel repo, 6 maschere runtime, quattro righe sotto gli stemmi, A/B, globali preservati; NATION RANKING escluso dalla nuova radice, codice legacy intatto. Nessuna modifica dati sportivi, motore o save. Dettagli e limiti: RG-WORLD-MAP-PICKER v00.13.361 e GAME_DESIGN. Prossimo collaudo Windows con i BAT ufficiali, entrambi i mondi.

@@ -29,6 +29,7 @@
 #include "expanded_world_live.h"
 #include "expanded_midseason_join.h"
 #include "expanded_new_career.h"
+#include "expanded_world_map.h"
 #include "expanded_title_overlay.h" /* independent PNG title and button sprites */
 #include "expanded_title_layout.h"
 
@@ -1557,6 +1558,7 @@ void Platform_Shutdown(void)
     if (s_isr_mtx)    { SDL_DestroyMutex(s_isr_mtx);    s_isr_mtx    = NULL; }
     InputSDL_Shutdown();
     AudioSDL_Shutdown();
+    Expanded_WorldMap_Destroy();
     Expanded_NewCareer_Destroy();
     Expanded_TitleOverlay_Destroy();
 
@@ -2389,6 +2391,7 @@ static void draw_world_and_hud(SDL_Texture *tex, int n, float qx, float qy)
     /* The new Title is RGB/RGBA directly on SDL2 and NEVER composites the
      * old menu or backdrop. This branch precedes native menu presentation
      * and applies even when widescreen stretch was not selected. */
+    if(Expanded_WorldMap_DrawRoot(s_renderer,w,h))return;
     if (Expanded_NewCareer_Active()) {
         Expanded_NewCareer_Draw(s_renderer,w,h);return;
     }

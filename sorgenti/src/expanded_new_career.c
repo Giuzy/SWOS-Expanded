@@ -2,6 +2,7 @@
  * 0.10.70: +1.5 logical px for NEW CAREER C only; audio stays disabled. */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_new_career.h"
+#include "expanded_world_map.h"
 #include "expanded_png.h"
 #include "expanded_club_font.h" /* fallback only: runtime uses existing bitmap atlas */
 #include "mjson.h"
@@ -361,6 +362,40 @@ static void pixel_text_tint(SDL_Renderer*r,const char*s,int type,float x,float y
 }
 static void pixel_text(SDL_Renderer*r,const char*s,int type,float x,float y,int centered,float sx,float sy){
  pixel_text_tint_fit(r,s,type,x,y,centered,sx,sy,-1,0.f);
+}
+/* WORLD only: share the approved CAREER atlases, not its form layout. */
+void Expanded_NewCareer_WorldMapText(SDL_Renderer*r,const char*s,float x,float y,float maxw,float sx,float sy,int kind){
+ if(!s||!r||maxw<=0.f||sx<=0.f||sy<=0.f)return;
+ load(r);
+ CareerFont*f=&s_fonts[kind==2?2:0];
+ if(!f->texture||!f->glyph['A'].advance)return;
+ float total=0.f,top=0.f,bottom=0.f;
+ for(const unsigned char*p=(const unsigned char*)s;*p;++p){
+  unsigned ch=*p;if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
+  CareerGlyph*g=&f->glyph[ch];total+=g->advance;
+  if(g->bearingY<top)top=(float)g->bearingY;
+  if(g->bearingY+g->rect.h>bottom)bottom=(float)(g->bearingY+g->rect.h);
+ }
+ if(total<=0.f||bottom<=top)return;
+ float scale=(kind==2?22.f:(kind==1||kind==3)?16.f:14.f)/(bottom-top);
+ if(total*scale>maxw-4.f)scale=(maxw-4.f)/total;
+ if(scale<=0.f)return;
+ const int dx[5]={-1,1,0,0,0},dy[5]={0,0,-1,1,0};
+ for(int pass=0;pass<5;++pass){
+  SDL_SetTextureColorMod(f->texture,pass<4?0:255,pass<4?0:kind==1?226:255,pass<4?0:kind==1?72:255);
+  float at=x-total*scale*.5f;
+  for(const unsigned char*p=(const unsigned char*)s;*p;++p){
+   unsigned ch=*p;if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
+   CareerGlyph*g=&f->glyph[ch];
+   if(g->rect.w>0&&g->rect.h>0){
+    SDL_FRect d={(at+g->bearingX*scale+dx[pass])*sx,
+      (y+(g->bearingY-top)*scale+dy[pass])*sy,g->rect.w*scale*sx,g->rect.h*scale*sy};
+    SDL_RenderCopyF(r,f->texture,&g->rect,&d);
+   }
+   at+=g->advance*scale;
+  }
+ }
+ SDL_SetTextureColorMod(f->texture,255,255,255);
 }
 /* Thin focus; the two buttons use their already approved alpha contour sprites. */
 static void focus(SDL_Renderer*r,float x,float y,float w,float h,float sx,float sy){

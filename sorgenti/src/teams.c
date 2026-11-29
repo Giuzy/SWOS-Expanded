@@ -29,6 +29,7 @@
 #include <stdlib.h>            /* getenv — SWOS_DATA_JSON team-load wire-in */
 #include <stdio.h>             /* OG DEBUG WORLD back-navigation trace */
 #include "expanded_national_2627.h"
+#include "expanded_world_map.h"
 #include "expanded_nominal_world_2627.h"
 #include "team_db.h"
 #endif
@@ -3284,6 +3285,11 @@ void SelectTeamsFinalMenu(uint16_t mode)
     const int modernClubPicker=ExpandedNational_ClubPickerEnabled(
         Expanded_StartClubPickerActive(),_gameType==GAME_TYPE_CAREER,
         _chooseCompetitionOnly,_isNationalSelector,Expanded_OfferPickerActive());
+    extern uint8_t _aSelectTeamToMa[];
+    const int mapScope=(uint8_t)mode==255u && _gameType==GAME_TYPE_CAREER &&
+        !Expanded_OfferPickerActive() && ((_chooseCompetitionOnly && !_loadTeam) ||
+        (_loadTeam && _chooseTeamsHeader1stPart==(uintptr_t)_aSelectTeamToMa));
+    Expanded_WorldMap_SetScope(mapScope);
 #endif
 
     _leagueNumber = 0;
@@ -3735,7 +3741,14 @@ show_team_picker:
 
     /* loc_13E35E: show menu */
     GetSelectedTeamsStackTop();
+#ifdef SWOS_SDL_BUILD
+    if(mapScope && d7==254u && _teamDepthLevel==0u)
+        (void)Expanded_WorldMap_BeginRoot((const uint8_t *)a5,cnCount,_numLeaguesInCountry);
+#endif
     ShowMenu(_selectTeamsMenu);
+#ifdef SWOS_SDL_BUILD
+    Expanded_WorldMap_EndRoot();
+#endif
 
     if (_chooseTeamsResult != 0)
         goto exit_return;
@@ -3772,7 +3785,7 @@ show_team_picker:
     {
         extern int Expanded_UnemployedWorldPickerActive(void);
         if((Expanded_UnemployedWorldPickerActive() ||
-            Expanded_OfferPickerActive()) && _exitSelectTeams) {
+            Expanded_OfferPickerActive() || mapScope) && _exitSelectTeams) {
             if(_teamDepthLevel<=(uint16_t)_topOfStackMark)
                 goto exit_return;
             const uint16_t before=_teamDepthLevel;
@@ -4066,6 +4079,7 @@ exit_clear:
     _chooseTeamsResult = 0;
 exit_return:
 #ifdef SWOS_SDL_BUILD
+    Expanded_WorldMap_SetScope(0);
     s_expNationalPickerMode=0;
 #endif
     /* locret_13E7AC: */

@@ -668,10 +668,20 @@ void InitInGameTeamStructure(TeamFileEx *teamFileBase, TeamGame *tg,
             d1 = 0;
         }
 
+        PlayerInfo *pi = &tg->players[d2];
+        if(MatchSim_MatchdayOrder(teamFileBase)) {
+            uint16_t idx;
+            PlayerFile *pf=MatchSim_RosterSlot(teamFileBase,d2,&idx);
+            memset(pi,0,sizeof *pi);
+            if(!pf){pi->playerIndex=-1;pi->position=-1;pi->skip=1;continue;}
+            uint8_t *base=(uint8_t *)pf-sizeof(TeamFile);
+            InitInGamePlayer(idx,d2,base,pi);
+            SetPlayerNameAndFace(base,pi);
+            if(idx==(tg==&_topTeamInGame?_team1SelectedPlayerIndex:_team2SelectedPlayerIndex))tg->markedPlayer=(int16_t)d2;
+            continue;
+        }
         uint8_t *playerBase = GetPlayerAtIndex(teamNum, d1);
         d1 = _cGetPlayerAtIndexFileIdx;  /* GetPlayerAtIndex remaps ordinal → file index in d1 */
-        PlayerInfo *pi = &tg->players[d2];
-
         InitInGamePlayer(d1, d2, playerBase, pi);
 
         /* GetPlayerInfoBreakPosition: maps slot via tactics, returns mapped slot and file index */
@@ -1125,7 +1135,10 @@ void InitializeInGameTeamsAndStartGame(int16_t randomizePitch, int16_t minSubs,
     LeaguePhase_GameStarting(team1, team2);     /* (a world's league phase: its cards, league_phase.c) */
 
     /* Compute old player skill with this fixture's availability rule. */
-    if(_gameType==4) { extern uint16_t _inEditTactics; _inEditTactics=(uint16_t)paramD3; }
+    if(_gameType==4) { extern uint16_t _inEditTactics; _inEditTactics=(uint16_t)paramD3;
+        ((TeamFileEx *)team1)->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+        ((TeamFileEx *)team2)->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+    }
     ComputeOldPlayerSkillForViewResult((TeamFileEx *)team1, (uint16_t)maxSubs);
     ComputeOldPlayerSkillForViewResult((TeamFileEx *)team2, (uint16_t)maxSubs);
 

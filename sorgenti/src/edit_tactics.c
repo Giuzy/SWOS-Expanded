@@ -533,6 +533,17 @@ void EditTactics_CommitPlayerPositionsAndRecalcSkill(void)
     uint8_t savedTactics = teamPtr->team.tactics;
     teamPtr->team.tactics = 0x12;
     ComputeOldPlayerSkillForViewResult(teamPtr, 5);
+#ifdef SWOS_SDL_BUILD
+    { extern uint16_t _gameType,g_pmRealBench,_inEditTactics;
+      extern int MatchSim_DebugPreviewStrength(TeamFileEx *,uint16_t,uint16_t,int,uint16_t *);
+      extern void Platform_DebugStrengthPublish(unsigned,int,int,int,int,int,int);
+      if(_gameType==4) {
+          uint16_t val=0,bench=g_pmRealBench?g_pmRealBench:5u;
+          int ok=MatchSim_DebugPreviewStrength(teamPtr,bench,_inEditTactics,0,&val);
+          Platform_DebugStrengthPublish(4u,300,3,ok?(int)val:-1,0,0,-1);
+      }
+    }
+#endif
     teamPtr->team.tactics = savedTactics;
 
     /* Fallthrough to SetBigCheckSprite */

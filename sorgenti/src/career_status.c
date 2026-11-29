@@ -2655,8 +2655,10 @@ void Career_ApplyPostMatchPlayerStatModsIfCareerTeam(TeamFileEx *team, uint8_t *
 
     uint8_t *teamRaw = (uint8_t *)team;
     int16_t d7;
+    extern const uint8_t *MatchSim_MatchdayOrder(const TeamFileEx *);
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
     for (d7 = 0x0A; d7 >= 0; d7--) {
-        int8_t d6 = (int8_t)_currentMatchPlayers[d7];
+        int8_t d6 = (int8_t)(md?md[d7]:_currentMatchPlayers[d7]);
         uint8_t modByte = mods[(uint8_t)d6];
 
         if (!((int8_t)modByte < 0)) {

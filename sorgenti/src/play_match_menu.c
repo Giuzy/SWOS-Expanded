@@ -334,7 +334,7 @@ static int Expanded_CareerPrematchLegalSelection(const TeamFileEx *team)
         seen|=1u<<id;
         const PlayerFile *pf=(const PlayerFile *)
             (GetPlayer(_selTeamNumber,(uint16_t)id)+76);
-        if(Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))return 0;
+        if(i<11u && Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))return 0;
         const unsigned pos=((unsigned)pf->positionAndFace&PF_POSITION_MASK)
                             >>PF_POSITION_SHIFT;
         if((i==0u && pos!=0u) || (i>0u && i<11u && pos==0u))
@@ -378,7 +378,7 @@ static int Expanded_CareerPrematchHasUnavailable(const TeamFileEx *team)
         seen|=1u<<id;
         const PlayerFile *pf=(const PlayerFile *)
             (GetPlayer(_selTeamNumber,(uint16_t)id)+76);
-        if(Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))
+        if(i<11u && Career_IsSelectionUnavailable(pf,_playMatchExcludeFlags))
             unavailable=1;
     }
     return unavailable;
@@ -1117,7 +1117,7 @@ static void Expanded_RepairCareerMatchdaySquad(void)
     if(_selTeamNumber==0xFFFF || teamNum!=_selTeamNumber)return;
 
     const unsigned n=_careerNumPlayers;
-    const unsigned originalBench=_maxSubstitutesEntries;
+    const unsigned originalBench=g_pmRealBench?g_pmRealBench:_maxSubstitutesEntries;
     unsigned eligible=0,healthyGk=0,healthyOutfield=0,moves=0;
     uint32_t seen=0u;
 #ifndef NDEBUG
@@ -1126,7 +1126,7 @@ static void Expanded_RepairCareerMatchdaySquad(void)
 #else
     const int trace=0;
 #endif
-    if(n<11u || n>32u || originalBench>8u) {
+    if(n<11u || n>32u || originalBench>15u) {
         if(trace)fprintf(stderr,"[career-lineup] UNSUPPORTED roster=%u bench=%u\n",
                          n,originalBench);
         return;
@@ -1220,7 +1220,7 @@ static void Expanded_RepairCareerMatchdaySquad(void)
         PlayMatchMenuSwapPlayers(team,(int16_t)i,(int16_t)chosen);
         ++moves;
     }
-    _maxSubstitutesEntries=(uint16_t)bench;
+    _maxSubstitutesEntries=(uint16_t)(g_pmRealBench && bench>5u?5u:bench);
     if(moves) {
         team->team.playerValuesDirty=TEAM_VALUES_DIRTY;
         SetBenchPlayersNumbers(team);

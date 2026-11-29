@@ -30,6 +30,7 @@
 #include "expanded_team_mood.h"
 #include <string.h> /* memcpy: aligned snapshot of packed competition fields */
 #include "squad_extras.h"
+#include "expanded_matchday.h"
 
 
 /* Team control type constants (matching play_match_menu.h) */
@@ -79,7 +80,7 @@ static int quickSlotFile(TeamFileEx *team,const uint8_t *playerNums,unsigned slo
         return playerNums[slot];
     }
     if(slot<16u)return playerNums[slot]<16u?(int)playerNums[slot]:-1;
-    if(slot>=26u)return -1;
+    if(slot>=32u)return -1;
     const uint16_t raw=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
     PlayerFile *p=s_debug_preview_active?
         SquadExtras_PeekBenchPlayer(raw,(int32_t)(slot-16u),&idx):
@@ -91,7 +92,7 @@ static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
 {
     static PlayerFile s_blank;
     PlayerFile *r;
-    if(idx<16u || team==&_careerTeam)return &team->players[idx];
+    if(idx<16u || team==&_careerTeam)return (PlayerFile *)((uint8_t *)team+sizeof(TeamFile)+(size_t)idx*sizeof(PlayerFile));
     const uint16_t raw=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
     r=s_debug_preview_active?SquadExtras_PeekBenchRecord(raw,(uint16_t)idx):
         SquadExtras_BenchRecord(raw,(uint16_t)idx);
@@ -99,17 +100,60 @@ static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
     memset(&s_blank,0,sizeof s_blank);
     return &s_blank;
 }
+/* A match-only immutable order: never mutate persistent roster order or CAR.
+ * The same mapping survives QUICK scoring, 50Hz and witness collection. */
+static struct { TeamFileEx *team; ExpMdOrder order; } s_md[2];
+const uint8_t *MatchSim_MatchdayOrder(const TeamFileEx *team)
+{
+    for(unsigned i=0;i<2;++i)if(team && s_md[i].team==team)return s_md[i].order.order;
+    return NULL;
+}
+void MatchSim_EndMatchday(void){s_md[0].team=s_md[1].team=NULL;}
+static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out)
+{
+    ExpMdCandidate r[EXP_MD_CAP];
+    const uint8_t *nums=team==&_careerTeam?_currentMatchPlayers:team->team.playerNumbers;
+    const unsigned limit=team==&_careerTeam?(_careerNumPlayers<32u?_careerNumPlayers:32u):32u;
+    memset(r,0,sizeof r);
+    for(unsigned i=0;i<limit;++i) {
+        int idx=quickSlotFile(team,nums,i);
+        r[i].id=EXP_MD_EMPTY;
+        if(idx<0 || idx>=32)continue;
+        PlayerFile *pf=quickRec(team,(unsigned)idx);
+        if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)continue;
+        r[i].id=(uint8_t)idx;
+        r[i].role=(uint8_t)((pf->positionAndFace&PF_POSITION_MASK)>>5);
+        r[i].available=(uint8_t)!Career_IsSelectionUnavailable(pf,mode);
+#ifdef SWOS_SDL_BUILD
+        { extern int ExpandedUniversal_MatchdaySuspended(const TeamFileEx *,unsigned);
+          if(ExpandedUniversal_MatchdaySuspended(team,(unsigned)idx))r[i].available=0u; }
+#endif
+    }
+    return ExpMd_Build(r,limit,bench,out);
+}
+int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode)
+{
+    const int old=s_debug_preview_active;
+    MatchSim_EndMatchday();
+    if(!a || !b || a==b)return 0;
+    s_debug_preview_active=1; /* inspect without promoting EXTRA during preflight */
+    int ok=md_build(a,bench,mode,&s_md[0].order) && md_build(b,bench,mode,&s_md[1].order);
+    s_debug_preview_active=old;
+    if(ok){s_md[0].team=a;s_md[1].team=b;}
+    return ok;
+}
 /* Shared identity/availability for the nominated bench. The competition limit
  * is a maximum, not a request to invent empty or unavailable records. */
 PlayerFile *MatchSim_RosterSlot(TeamFileEx *team,unsigned slot,uint16_t *id)
 {
     if(!team || !id)return NULL;
     const uint8_t *nums=team==&_careerTeam?_currentMatchPlayers:team->team.playerNumbers;
-    const int idx=quickSlotFile(team,nums,slot);
+    const uint8_t *order=MatchSim_MatchdayOrder(team);
+    const int idx=order?(slot<32u?(int)order[slot]:-1):quickSlotFile(team,nums,slot);
     if(idx<0 || idx>=32)return NULL;
     PlayerFile *pf=quickRec(team,(unsigned)idx);
     if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)return NULL;
-    for(unsigned i=0;i<slot;++i)
+    if(!order)for(unsigned i=0;i<slot;++i)
         if(quickSlotFile(team,nums,i)==idx)return NULL;
     *id=(uint16_t)idx;
     return pf;
@@ -117,7 +161,7 @@ PlayerFile *MatchSim_RosterSlot(TeamFileEx *team,unsigned slot,uint16_t *id)
 PlayerFile *MatchSim_BenchSlot(TeamFileEx *team,unsigned slot,int16_t mode,uint16_t *id)
 {
     PlayerFile *pf=slot>=11u?MatchSim_RosterSlot(team,slot,id):NULL;
-    return pf && !Career_IsSelectionUnavailable(pf,mode)?pf:NULL;
+    return pf && (MatchSim_MatchdayOrder(team) || !Career_IsSelectionUnavailable(pf,mode))?pf:NULL;
 }
 extern uint8_t    _currentMatchPlayers[32];
 extern uint16_t   _careerNumPlayers;
@@ -413,6 +457,8 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
     if (team == &_careerTeam) {
         playerNums = _currentMatchPlayers;
     }
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
+    if(md)playerNums=(uint8_t *)md;
 
     /* Get tactic index -> ball-out-of-play tactics -> position list */
     int16_t tacticIdx = (int8_t)team->team.tactics;
@@ -551,6 +597,8 @@ static void ApplyRandomPlayerStatusAfterSim(TeamFileEx *team, uint8_t *remapTabl
     if (team == &_careerTeam) {
         playerNums = _currentMatchPlayers;
     }
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
+    if(md)playerNums=(uint8_t *)md;
 
     int16_t d7;
     for (d7 = 10; d7 >= 0; d7--) {
@@ -738,6 +786,7 @@ void InitPlayerRemapTableForTeam(TeamFileEx *team, uint8_t *remapTable) {
         }
     }
     d7 = 10;
+    { const uint8_t *md=MatchSim_MatchdayOrder(team); if(md)playerNums=(uint8_t *)md; }
 
 loop_start:
     for (; d7 >= 0; d7--) {
@@ -836,7 +885,10 @@ static void BuildAvailablePlayersRemapAndMask(TeamFileEx *team, uint8_t *remapTa
     if (team == &_careerTeam) {
         playerNums = _currentMatchPlayers;
     }
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
+    if(md)playerNums=(uint8_t *)md;
 
+    if(!viewResultTeam2GoalsIn){*outCount=0;*outMask=0;return;}
     /* Get pick count based on goals conceded */
     uint8_t *pickCounts = _availablePickCountByGoalsInTable + (viewResultTeam1GoalsIn << 3);
     uint16_t d0 = Rand2();
@@ -860,20 +912,19 @@ static void BuildAvailablePlayersRemapAndMask(TeamFileEx *team, uint8_t *remapTa
         uint8_t candidateIdx = *candidates++;
         if (candidateIdx == 0) break;
 
-        int16_t d2 = (int8_t)candidateIdx;
-        {   /* slots >=16 (extended bench) come from the club's extra players */
-            int f2 = quickSlotFile(team,playerNums,(unsigned)d2);
-            if (f2 < 0) continue;
-            d2 = (int16_t)f2;
-        }
-
-        /* Check player record */
-        PlayerFile *playerRec = quickRec(team,(uint16_t)d2);
+        int16_t d2;
+        PlayerFile *playerRec;
         if(_gameType==4) {
             uint16_t id;
-            if(!MatchSim_BenchSlot(team,candidateIdx,(int16_t)_inEditTactics,&id))continue;
+            if(candidateIdx>=11u+viewResultTeam2GoalsIn)continue;
+            playerRec=MatchSim_BenchSlot(team,candidateIdx,(int16_t)_inEditTactics,&id);
+            if(!playerRec || (mask&(UINT32_C(1)<<id)))continue;
             d2=(int16_t)id;
-            playerRec=quickRec(team,id);
+        } else {
+            int idx=quickSlotFile(team,playerNums,candidateIdx);
+            if(idx<0)continue;
+            d2=(int16_t)idx;
+            playerRec=quickRec(team,(unsigned)idx);
         }
 
         /* Legacy candidate filters; career already used the shared OG predicate. */
@@ -961,7 +1012,7 @@ uint16_t ComputeOldPlayerSkillForViewResult(TeamFileEx *team, uint16_t goalsCoun
         for (; d3 >= 0; d3--) {
             uint16_t id;
             if ((_gameType==4 && !MatchSim_BenchSlot(team,d7,(int16_t)_inEditTactics,&id)) ||
-                (d7 >= 16 && team != &_careerTeam && quickSlotFile(team,team->team.playerNumbers,d7)<0)) {
+                (_gameType!=4 && d7 >= 16 && team != &_careerTeam && quickSlotFile(team,team->team.playerNumbers,d7)<0)) {
                 d7++;           /* extended-bench seat with no real player: not counted */
                 continue;
             }
@@ -1017,8 +1068,10 @@ uint16_t ComputeOldPlayerSkillForViewResult(TeamFileEx *team, uint16_t goalsCoun
     } else {
         goalkeepPlayerNums = team->team.playerNumbers;
     }
-    int16_t gkIdx = (int8_t)goalkeepPlayerNums[0];
-    PlayerFile *gkRec = &team->players[(uint16_t)gkIdx];
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
+    int16_t gkIdx = (int8_t)(md?md[0]:goalkeepPlayerNums[0]);
+    if(gkIdx<0 || gkIdx>=32)return 0;
+    PlayerFile *gkRec = quickRec(team,(unsigned)gkIdx);
     uint8_t gkPosAndFace = gkRec->positionAndFace;
     uint16_t gkRole = (gkPosAndFace & PF_POSITION_MASK) >> 5;
 
@@ -2066,6 +2119,9 @@ uint8_t *BuildMatchResultString(uint16_t control, uint16_t leg2, uint16_t leg1,
 __attribute__((used, externally_visible))
 int16_t CalcTeamPriceRankPercentOffset(const void *compRaw, TeamFile *team)
 {
+    /* CE currently has no genuine OG standings/price context. Never let
+     * unrelated resident DIY data bias a CE side; restore only with real rank adapter. */
+    if(MatchSim_MatchdayOrder((const TeamFileEx *)team))return 0;
     /* May be an embedded packed base: read scalar values from the live
      * contest bytes into aligned temporaries, never through an unaligned
      * DIYCompetition* or DIYTeamStats* dereference. */
@@ -2078,7 +2134,9 @@ int16_t CalcTeamPriceRankPercentOffset(const void *compRaw, TeamFile *team)
     memcpy(&numEntries,
            (const uint8_t *)compRaw + DIY_STANDINGS_OFFSET +
            offsetof(DIYTeamStats, gamesPlayed), sizeof numEntries);
-    if (team->teamControls == TEAM_COMPUTER) {
+    if (_gameType==4) {
+        if(numEntries<10u)return 0;
+    } else if (team->teamControls == TEAM_COMPUTER) {
         /* Cup: need at least 3 entries */
         if (numEntries < 3)
             return 0;
@@ -2152,12 +2210,8 @@ extern uint16_t CountNearnessFactor(uint16_t curBallQuadrant, uint16_t dstBallQu
  *
  * Returns: price value (d7 in asm) as int16_t
  */
-__attribute__((used, externally_visible))
-int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t playerNumber)
+static int16_t get_player_price_record(TeamFile *tf, PlayerFile *plFile, uint16_t playerNumber)
 {
-    /* Player data is at playerFile[2] (2 * 38 = 76 bytes = sizeof(TeamFile)) */
-    PlayerFile *plFile = &playerFile[2];
-    TeamFile *tf = teamFile;
 
     /* Position type (0-7) from top 3 bits of positionAndFace */
     uint16_t position = (plFile->positionAndFace & PF_POSITION_MASK) >> 5;
@@ -2326,6 +2380,15 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
     return (int16_t)(uint8_t)(increase + filePriceByte);
 }
 
+/* Preserve OG ABI for all original callers. Shared matchday readers may
+ * use a standalone EXTRA record, so no fabricated TeamFile prefix is needed
+ * for price evaluation in the read-only preview. */
+__attribute__((used, externally_visible))
+int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t playerNumber)
+{
+    return get_player_price_record(teamFile,&playerFile[2],playerNumber);
+}
+
 /* UpdatePlayerPositionAndReturnRole (SWOS2.s line 26116)
  *
  * Determines a player's effective position value and role.
@@ -2348,7 +2411,12 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
 {
     /* Get player slot index based on whether this is the career team */
     int16_t slotIdx;
-    if (team == &_careerTeam) {
+    const uint8_t *md=MatchSim_MatchdayOrder(team);
+    if(md) {
+        if(playerIdx>=32u || md[playerIdx]>=32u)return 0;
+        slotIdx=md[playerIdx];
+    } else if (team == &_careerTeam) {
+        if(playerIdx>=_careerNumPlayers || playerIdx>=32u)return 0;
         slotIdx = (int8_t)_currentMatchPlayers[playerIdx];
     } else if (playerIdx < 16) {
         slotIdx = (int8_t)team->team.playerNumbers[playerIdx];
@@ -2357,16 +2425,11 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
         slotIdx = f2 < 0 ? 0 : (int16_t)f2;     /* none: his value is never used (caller skips) */
     }
 
+    if(slotIdx<0 || slotIdx>=32 || (team!=&_careerTeam && !md && playerIdx<16 && slotIdx>=16))return 0;
     int16_t d6 = slotIdx;  /* save slot for playerPositionsArray indexing */
 
     /* Compute player base: team + slot * PLAYERFILE_SIZE (38) */
-    uint8_t *playerBase = (uint8_t *)team + (uint16_t)((uint16_t)slotIdx * PLAYERFILE_SIZE);
-    /* Player file data starts after TeamFile header */
-    PlayerFile *pf = (PlayerFile *)(playerBase + sizeof(TeamFile));
-    if (team != &_careerTeam && slotIdx >= 16) {   /* extended bench: the club's extra record */
-        pf = quickRec(team, (unsigned)slotIdx);
-        playerBase = (uint8_t *)pf - sizeof(TeamFile);
-    }
+    PlayerFile *pf=quickRec(team,(unsigned)slotIdx);
 
     /* Check playerValuesDirty in TeamFile header */
     if (team->team.playerValuesDirty == TEAM_VALUES_CLEAN) {
@@ -2399,7 +2462,7 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
             goto storeResult;
         } else {
             /* Outfield player in outfield slot: calculate full price */
-            d7val = GetPlayerPrice(&team->team, (PlayerFile *)playerBase, playerIdx);
+            d7val = get_player_price_record(&team->team,pf,playerIdx);
         }
     } else {
         /* Substitute (index >= 11) */
@@ -2412,7 +2475,7 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
         d7val = 1;
 
     /* Computer-controlled teams skip injury/sold checks */
-    if (team->team.teamControls != TEAM_COMPUTER || g_expQuickStatusComputer) {
+    if (_gameType==4 || team->team.teamControls != TEAM_COMPUTER || g_expQuickStatusComputer) {
         /* Check if player is "sold" (bit 1 of positionAndFace) */
         if (pf->positionAndFace & PF_LOAN) {
             d7val = 1;  /* sold player = minimum price */
@@ -2420,7 +2483,7 @@ uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx)
 
         /* Check if player is injured.
          * Asm does exg a0,a1 so IsPlayerInjured gets a0=playerBase (team+slot*38) */
-        if (IsPlayerInjured((PlayerFile *)playerBase, (int16_t)_inEditTactics)) {
+        if (!md && Career_IsSelectionUnavailable(pf,(int16_t)_inEditTactics)) {
             d7val = 0;  /* injured = price 0 */
         }
     }
@@ -2456,6 +2519,11 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
        !_teamTacticsTable[team->team.tactics])return 0;
     if(s_debug_preview_active)return 0;
     s_debug_preview_active=1;
+    int ownOrder=0;
+    if(_gameType==4 && !MatchSim_MatchdayOrder(team)) {
+        if(s_md[0].team || s_md[1].team || !md_build(team,bench,(int16_t)discipline,&s_md[0].order))goto invalid;
+        s_md[0].team=team;ownOrder=1;
+    }
     /* Validate the exact slots the OG function will visit before any write. */
     for(i=0u;i<11u+bench;++i) {
         int idx;
@@ -2465,7 +2533,7 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
         if(!pf) { if(i>=11u)continue; goto invalid; }
         idx=(int)id;
         if(idx<0 || idx>=32 ||
-           (team!=&_careerTeam && i<16u && idx>=16) || records[idx])goto invalid;
+           records[idx])goto invalid;
         if(team!=&_careerTeam && idx>=16)
             pf=SquadExtras_PeekBenchRecord((uint16_t)(((uint16_t)team->team.countryNumber<<8)|
                                          team->team.teamOrdinal),(uint16_t)idx);
@@ -2493,9 +2561,11 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
         _totalSkillsFactorSum=factor;_numPlayersAtQuadrant=at;_plPositions=pos;
     }
     *out=result;
+    if(ownOrder)s_md[0].team=NULL;
     s_debug_preview_active=0;
     return 1;
 invalid:
+    if(ownOrder)s_md[0].team=NULL;
     s_debug_preview_active=0;
     return 0;
 }

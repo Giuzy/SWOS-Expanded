@@ -32,6 +32,7 @@ static inline int ExpBench_Init(ExpMatchBench *b,const TeamGame *native,
         for(unsigned i=0;i<EXP_BENCH_NATIVE+n;++i) {
             const PlayerInfo *p=i<EXP_BENCH_NATIVE ? &native->players[i] : &extra[i-EXP_BENCH_NATIVE];
             unsigned id=(uint8_t)p->playerIndex;
+            if(i>=EXP_BENCH_XI && i<EXP_BENCH_NATIVE && id==255u && p->skip && p->position<0)continue;
             if(id>=EXP_BENCH_ROSTER_MAX || (seen & (UINT32_C(1)<<id)))return 0;
             seen|=UINT32_C(1)<<id;
         }

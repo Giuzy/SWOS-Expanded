@@ -142,7 +142,7 @@ static int exp_universal_native_match_valid(
        _gameType!=GAME_TYPE_CAREER ||
        c->minimum_substitutes<0 ||
        c->maximum_substitutes<c->minimum_substitutes ||
-       c->maximum_substitutes>16 ||
+       c->maximum_substitutes>15 ||
        c->interactive>1u)return 0;
     /* The contract follows the PHASE of the fixture, not a competition
      * type. A TYPE 0 league's repeated meetings are independent matches
@@ -223,7 +223,7 @@ static int exp_native_prepare_inner(
          * CAR CLAIMED, never an unreplayable poisoned claim. Runtime scorer
          * checks the same values again after the durable claim. */
         unsigned i;
-        if(context->maximum_substitutes<1 ||
+        if(context->maximum_substitutes<0 ||
            context->maximum_substitutes>15 ||
            context->minimum_substitutes<0 ||
            context->minimum_substitutes>context->maximum_substitutes)
@@ -256,6 +256,18 @@ static int exp_native_prepare_inner(
         if(context->away!=&_careerTeam)
             context->away->team.teamControls=savedAway;
         if(_exitGameFlag)return 0;
+    }
+    /* Reject a truly unavailable XI before any durable claim. Historical
+     * and administrative fixtures do not require a playable lineup. */
+    {
+        ExpandedFixtureScore admin;
+        const char *why=NULL;
+        if(!ExpCe_HistoricalResult(fixture,&admin) && !ExpCeAdmin_Decide(fixture,&admin,&why)) {
+            int ok=MatchSim_BeginMatchday(context->home,context->away,
+                (unsigned)context->maximum_substitutes,(int16_t)context->match_parameters);
+            MatchSim_EndMatchday();
+            if(!ok){fprintf(stderr,"[matchday] INVALID_XI before claim event=%llu\n",(unsigned long long)fixture->event_id);return 0;}
+        }
     }
     context->lineup_ready=1u;
     return 1;
@@ -299,6 +311,7 @@ static uint16_t s_quick_pen_home,s_quick_pen_away;
 #include "expanded_ct_roster.h"
 #include "expanded_universal_world_catalog.h"
 #include "team_db.h"
+#include "squad_extras.h"
 /* ---- v00.13.360 shared identity club/national (OG-first) ----
  * OG ties the manager's national squad to club players through
  * careerUnavailablePlayerLookupTable {team, player} (Career_CopyUnavailable-
@@ -338,18 +351,27 @@ void ExpandedPlayerIdentity_EnsureBuilt(void)
         if(!r || pid_is_national(r))continue;
         for(k=0;k<16u;++k)
             ExpPid_AddClub(pid_team_no(r),(uint8_t)k,(const char *)r->players[k].playerName,r->players[k].nationality);
+        for(k=0;k<16u;++k) {
+            uint16_t id;
+            const PlayerFile *pf=SquadExtras_PeekBenchPlayer(pid_team_no(r),(int32_t)k,&id);
+            if(!pf)break;
+            if(id<32u)ExpPid_AddClub(pid_team_no(r),(uint8_t)id,(const char *)pf->playerName,pf->nationality);
+        }
     }
     ExpPid_BuildEnd();
 }
+static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx);
 /* the club record of a linked person (cached location, re-found after a transfer) */
 static PlayerFile *pid_club_record(uint32_t pid)
 {
     const ExpPidPerson *p=ExpPid_Get(pid);
     uint32_t i;
     if(!p || p->status!=EXP_PID_LINKED)return NULL;
-    if(p->club_team!=0xFFFFu && p->club_idx<16u) {
+    if(p->club_team!=0xFFFFu && p->club_idx<32u) {
         TeamFileEx *r=ExpandedUniversalCatalog_RosterByRaw(p->club_team);
-        if(r && pid_same(&r->players[p->club_idx],p))return &r->players[p->club_idx];
+        if(pid_team_no(&_careerTeam)==p->club_team && !pid_is_national(&_careerTeam))r=&_careerTeam;
+        PlayerFile *pf=pd_player(r,p->club_idx);
+        if(pf && pid_same(pf,p))return pf;
     }
     for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
         const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
@@ -362,6 +384,34 @@ static PlayerFile *pid_club_record(uint32_t pid)
                 ExpPid_SetClubLocation(pid,pid_team_no(r),(uint8_t)k);
                 return &w->players[k];
             }
+    }
+    /* A transferred linked player can now occupy a managed/EXTRA slot.
+     * Search the current roster first, then other live club extras only
+     * when the cached location and native search both failed. */
+    if(!pid_is_national(&_careerTeam)) {
+        extern uint16_t _careerNumPlayers;
+        for(unsigned k=0;k<_careerNumPlayers && k<32u;++k) {
+            PlayerFile *pf=pd_player(&_careerTeam,(uint16_t)k);
+            if(pf && pid_same(pf,p)) {
+                ExpPid_SetClubLocation(pid,pid_team_no(&_careerTeam),(uint8_t)k);return pf;
+            }
+        }
+    }
+    for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
+        const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
+        if(!r || pid_is_national(r))continue;
+        for(unsigned k=0;k<16u;++k) {
+            uint16_t id;
+            const PlayerFile *pf=SquadExtras_PeekBenchPlayer(pid_team_no(r),(int32_t)k,&id);
+            if(!pf)break;
+            if(id<32u && pid_same(pf,p)) {
+                TeamFileEx *w=ExpandedUniversalCatalog_RosterByRaw(pid_team_no(r));
+                PlayerFile *live=pd_player(w,id);
+                if(live && pid_same(live,p)) {
+                    ExpPid_SetClubLocation(pid,pid_team_no(r),(uint8_t)id);return live;
+                }
+            }
+        }
     }
     return NULL;   /* no club now (released / retired): national record only */
 }
@@ -382,8 +432,9 @@ static uint32_t pid_of_slot(TeamFileEx *t,unsigned idx)
         }
         return 0u;
     }
-    if(idx>=16u)return 0u;
-    pf=&t->players[idx];
+    if(idx>=32u || (pid_is_national(t) && idx>=16u))return 0u;
+    pf=pd_player(t,(uint16_t)idx);
+    if(!pf || !pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)return 0u;
     if(pid_is_national(t))return ExpPid_ForNational(pid_team_no(t),(uint8_t)idx);
     return ExpPid_ForClub(pid_team_no(t),(uint8_t)idx,(const char *)pf->playerName,pf->nationality);
 }
@@ -409,13 +460,20 @@ static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
     if(n)fprintf(stderr,"[player-identity] %s linked=%u\n",after?"PHYSICAL_BACK_TO_CLUB":"PHYSICAL_FROM_CLUB",n);
 }
 static TeamFileEx *s_pid_home,*s_pid_away;
-static struct { TeamFileEx *team; uint16_t idx; uint8_t saved; } s_pd_mark[32];
+static struct { TeamFileEx *team; uint16_t idx; uint8_t saved; } s_pd_mark[64];
 static unsigned s_pd_nmark;
+int ExpandedUniversal_MatchdaySuspended(const TeamFileEx *team,unsigned idx)
+{
+    for(unsigned i=0;i<s_pd_nmark;++i)
+        if(s_pd_mark[i].team==team && s_pd_mark[i].idx==idx)return 1;
+    return 0;
+}
 static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx)
 {
-    if(!t)return NULL;
-    if(t==&_careerTeam)return idx<32u?&t->players[idx]:NULL;
-    return idx<16u?&t->players[idx]:NULL;
+    if(!t || idx>=32u)return NULL;
+    if(t==&_careerTeam || idx<16u)return (PlayerFile *)((uint8_t *)t+sizeof(TeamFile)+(size_t)idx*sizeof(PlayerFile));
+    if(pid_is_national(t))return NULL;
+    return SquadExtras_BenchRecord(pid_team_no(t),idx);
 }
 static void pd_restore(void)
 {
@@ -436,12 +494,12 @@ static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileE
     if(!f || !ExpCe_PlayerDisciplineRules(f->key.edition.competition.stable_competition,
                                           EXP_CE_STAGE_PHASE(f->key.stage),&rules))return;
     for(side=0;side<2u;++side) {
-        uint32_t pl[16];
+        uint32_t pl[32];
         TeamFileEx *t=side?away:home;
         const uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,f->key.edition.start_day,
-                                        f->key.edition.sequence,side?f->away.stable_club:f->home.stable_club,pl,16u);
+                                        f->key.edition.sequence,side?f->away.stable_club:f->home.stable_club,pl,32u);
         uint32_t i;
-        for(i=0;i<n && s_pd_nmark<32u;++i) {
+        for(i=0;i<n && s_pd_nmark<64u;++i) {
             PlayerFile *pf;
             if(pl[i]&0x80000000u) {           /* person id: his slot in this team record */
                 unsigned k;
@@ -477,6 +535,7 @@ static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
         for(i=0;i<n && w->npcards<EXP_WITNESS_MAX_PCARDS;++i) {
             const PlayerInfo *pi=ExpBench_RecordAt(tg,i);
             /* OG card states: 1/2 booked, 3/4 sent off; previousCards = state at kick-off */
+            if((uint8_t)pi->playerIndex>=32u)continue;
             const int red=pi->numYellowCards>=3,yel=!red && pi->numYellowCards>pi->previousCards;
             if(!red && !yel)continue;
             w->pc_side[w->npcards]=(uint8_t)side;w->pc_player[w->npcards]=(uint16_t)(uint8_t)pi->playerIndex;
@@ -507,7 +566,7 @@ static int exp_universal_native_quick_result(
      * (maximum_substitutes-1). A zero here underflows before the table.
      * Universal league config currently uses exactly 0/5. */
     if(!ExpandedWorld_IndexToDate(fixture->day_index,&day) ||
-       _quitToDos || c->maximum_substitutes<1 ||
+       _quitToDos || c->maximum_substitutes<0 ||
        c->maximum_substitutes>15 ||
        c->minimum_substitutes<0 ||
        c->minimum_substitutes>c->maximum_substitutes)
@@ -657,6 +716,7 @@ int ExpandedUniversal_NativeRunOriginal(
                     const unsigned n=ExpBench_RecordCount(tg);
                     for(i=0;i<n && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {
                         const PlayerInfo *pi=ExpBench_RecordAt(tg,i);
+                        if((uint8_t)pi->playerIndex>=32u || (i>=11u && !pi->halfPlayed && !pi->goalsScored))continue;
                         const uint32_t pid=pid_of_slot(side?s_pid_away:s_pid_home,(uint8_t)pi->playerIndex);
                         if(!pid)continue;
                         witness->ps_pid[witness->nps]=pid;witness->ps_side[witness->nps]=(uint8_t)side;
@@ -669,7 +729,8 @@ int ExpandedUniversal_NativeRunOriginal(
                 const int ns=MatchSim_QuickScorers(st,si,32u);
                 for(side=0;side<2u;++side) {
                     TeamFileEx *t=side?s_pid_away:s_pid_home;
-                    const uint8_t *nums=t==&_careerTeam?_currentMatchPlayers:t->team.playerNumbers;
+                    const uint8_t *nums=MatchSim_MatchdayOrder(t);
+                    if(!nums)nums=t==&_careerTeam?_currentMatchPlayers:t->team.playerNumbers;
                     for(i=0;i<11u && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {   /* OG QUICK line-up: first 11 */
                         const uint32_t pid=pid_of_slot(t,nums[i]);
                         int g,goals=0;
@@ -679,11 +740,24 @@ int ExpandedUniversal_NativeRunOriginal(
                         witness->ps_app[witness->nps]=1u;witness->ps_goals[witness->nps]=(uint8_t)goals;
                         ++witness->nps;
                     }
+                    /* A scoring substitute has a proven appearance. No invented
+                     * appearance for other speculative OG remap candidates. */
+                    for(int g=0;g<ns && witness->nps<EXP_WITNESS_MAX_PSTATS;++g) {
+                        if(st[g]!=t || si[g]>=32u)continue;
+                        const uint32_t pid=pid_of_slot(t,si[g]);
+                        if(!pid)continue;
+                        unsigned k;for(k=0;k<witness->nps;++k)if(witness->ps_side[k]==side && witness->ps_pid[k]==pid)break;
+                        if(k<witness->nps)continue;
+                        unsigned goals=0;for(int j=0;j<ns;++j)if(st[j]==t && si[j]==si[g])++goals;
+                        witness->ps_pid[k]=pid;witness->ps_side[k]=(uint8_t)side;
+                        witness->ps_app[k]=1u;witness->ps_goals[k]=(uint8_t)goals;++witness->nps;
+                    }
                 }
             }
         }
         if(s_pid_home && s_pid_away)pid_sync(s_pid_home,s_pid_away,1);
     }
+    MatchSim_EndMatchday();
     pd_restore();
     s_pid_home=s_pid_away=NULL;
     return r;
@@ -735,6 +809,7 @@ static int exp_native_run_inner(
             return 1;
         }
     }
+    if(!MatchSim_BeginMatchday(c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
     if(!c->interactive) {
         int quick_ok;
         /* CPU and manager VIEW RESULT use the ORIGINAL OG quick scorer.

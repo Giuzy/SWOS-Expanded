@@ -2907,3 +2907,7 @@ Nuova radice CAREER WORLD/START, asset originale già nel repo, 6 maschere runti
 
 ## 29/11/2026 — v00.13.362 compile gate (source fix, Windows rebuild pending)
 User v361 diagnostic EXIT1: implicit declaration of existing ExpandedUniversalCatalog_RosterByRaw in pid_club_record. Shared header prototype added; no change to function or identity/roster behavior. ISO minimal declaration PASS, Windows build/link and all gameplay/CAR tests NP. Research scripts FM structured leads and roster throughput included, no sporting data promotions. See RG-CE-SHARED-PLAYER-IDENTITY / RG-RESEARCH-ROSTER-THROUGHPUT.
+
+
+## 29/11/2026 — v00.13.363 compile gate
+Windows v362 diagnostic EXIT1, match_sim.c:437 three QUICK scorer witness statics declared after use. Exact declaration move, no behavior change. ISO copied witness test PASS; full Windows compilation and gameplay/CAR NP. RG-QUICK-SCORER-WITNESS.

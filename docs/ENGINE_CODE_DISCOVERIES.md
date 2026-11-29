@@ -2497,3 +2497,7 @@ Definizione 13181186 da `tools/fifa_ranking/build_euro_2032.py` (qualificazioni 
 
 ### v00.13.360 (bis) — Mondiale 2026 storico e qualificazioni UEFA 2030+
 Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla data, pre-START già giocati senza FIFA), `ct_gate` (nessun incarico da CT prima della fine), selettore classifica `qualified`, fase `host_draw`; definizioni 13116930 (Mondiale 2026) e 13185026 (qualificazioni UEFA 2030+); fase finale 2030 non generata senza le altre confederazioni. Scheda RG-CE-WORLD-CUP.
+
+
+## 29/11/2026 — QUICK scorer witness declaration dependency
+match_sim.c AssignSimulatedGoalsToScorers writes s_qgN/s_qgTeam/s_qgIdx; declarations must precede this writer. Existing MatchSim_QuickScorers reader and CalculateViewResult count reset unchanged; CE adapter consumes the witness, not a second scorer. v363 exact move only; ISO witness test PASS, Windows integration NP. See RG-QUICK-SCORER-WITNESS.

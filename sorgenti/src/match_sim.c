@@ -356,6 +356,11 @@ static uint16_t ScaleViewIndexByTeamPriceRank(uint16_t value, TeamFileEx *team) 
     return (uint16_t)result;
 }
 
+/* v00.13.360 scorers of the QUICK result (team record, player index), read-only witness */
+static uint8_t s_qgN;
+static TeamFileEx *s_qgTeam[32];
+static uint8_t s_qgIdx[32];
+
 /* ================================================================
  * AssignSimulatedGoalsToScorers
  * in:  team (a0), remapTable (a2), goalCounters (a3), numGoals (d5)
@@ -447,10 +452,6 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
 static uint16_t s_quickDisc[2];
 /* v00.13.359 per-player cards of the QUICK status pass (side, file index) */
 static uint8_t s_qpcN,s_qpcSide[24],s_qpcYellow[24],s_qpcRed[24];
-/* v00.13.360 scorers of the QUICK result (team record, player index), read-only witness */
-static uint8_t s_qgN;
-static TeamFileEx *s_qgTeam[32];
-static uint8_t s_qgIdx[32];
 int MatchSim_QuickScorers(TeamFileEx **team,uint8_t *idx,unsigned cap)
 {
     unsigned i;

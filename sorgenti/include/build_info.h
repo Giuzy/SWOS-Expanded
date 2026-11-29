@@ -336,7 +336,8 @@
 /* v371: exact modern national ID mapping in CAR roster preflight; Windows restore NP. */
 /* v372: partial matchday/OG simulation audit, neutral career offsets at 75%, mood and diagnostic. Windows NP. */
 /* v373: common matchday order for CE match, strength preview and reserve nomination; Windows NP. */
-#define SWOS_EXPANDED_VERSION "00.13.373"
+/* v374: fixture-scoped board availability and pre-claim CE/OG economic rank. Full build and CPU throughput NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.374"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -20,6 +20,7 @@
 #include "expanded_world_live.h"
 #include "platform_sdl.h" /* CPU batch progress + monotonic diagnostics only */
 #include "play_match_menu.h"
+#include "match_sim.h" /* exact OG economic rank arithmetic */
 #include "world.h"
 extern uint16_t _quitToDos; /* SDL close: do not durably claim another match */
 #include <stdio.h>
@@ -495,6 +496,36 @@ static int exp_live_equal_regular_points(const ExpandedUniversalFixture *f)
     }
     return h>=0 && a>=0 && rows[h].points==rows[a].points;
 }
+/* Before claim: obtain both positions from the SAME canonical CE table.
+ * Original OG threshold: leading row has played >=10; original 16-player
+ * average price and strict greater-than comparison. No table, no offset. */
+static void exp_live_economic(const ExpandedUniversalFixture *f,
+    ExpandedUniversalNativeMatch *ctx,int human,ExpandedClubKey manager)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    ExpCeTableRules tr;
+    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+    uint16_t prices[EXP_CE_MAX_ENTRANTS],hp=0u,ap=0u;
+    uint32_t n=0u;
+    int h=-1,a=-1,he=0,ae=0;
+    extern uint16_t GetAveragePlayerPrice(TeamFileEx *);
+    if(!r || !ExpCe_TableRules(f->key.edition,f->key.stage,&tr) ||
+       !ExpCeTable_Compute(r,f->key.edition,f->key.stage,&tr,
+           ExpandedUniversalLive_ClubNameCompare,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) ||
+       n<2u || rows[0].played<10u)return;
+    for(uint32_t i=0;i<n;++i) {
+        TeamFileEx *team=human && ExpandedClubKey_Equal(manager,rows[i].club)?
+            &_careerTeam:ExpandedUniversalCatalog_Roster(rows[i].club);
+        if(!team)return; /* no partial price population */
+        prices[i]=GetAveragePlayerPrice(team);
+        if(ExpandedClubKey_Equal(rows[i].club,f->home)){h=(int)i;hp=prices[i];}
+        if(ExpandedClubKey_Equal(rows[i].club,f->away)){a=(int)i;ap=prices[i];}
+    }
+    if(h<0 || a<0)return;
+    for(uint32_t i=0;i<n;++i) {he+=prices[i]>hp;ae+=prices[i]>ap;}
+    ctx->economic_home=MatchSim_PriceRankOffset((int16_t)(he-h),(int16_t)n);
+    ctx->economic_away=MatchSim_PriceRankOffset((int16_t)(ae-a),(int16_t)n);
+}
 static ExpandedUniversalResult run_match(
     const ExpandedUniversalFixture *f,int interactive,int cpu_batch)
 {
@@ -561,6 +592,9 @@ static ExpandedUniversalResult run_match(
     ctx.competition_name=f->competition_type==0u?"LEAGUE":"CUP";
     ctx.match_postprocess=0;
     ctx.interactive=(uint8_t)(interactive!=0);
+    /* Only genuine table phases have a rank; KO remains neutral. */
+    if(EXP_CE_STAGE_GROUP(f->key.stage)!=EXP_CE_KO_GROUP)
+        exp_live_economic(f,&ctx,human,manager);
     _gameType=GAME_TYPE_CAREER; /* unemployed CPU still uses OG match */
     /* The original quick scorer runs identically in both modes. Only
      * unattended CPU/debug matches may defer CAR until block commit. */

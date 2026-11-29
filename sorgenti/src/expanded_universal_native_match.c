@@ -462,8 +462,13 @@ static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
 static TeamFileEx *s_pid_home,*s_pid_away;
 static struct { TeamFileEx *team; uint16_t idx; uint8_t saved; } s_pd_mark[64];
 static unsigned s_pd_nmark;
+/* Board-only scope: no real suspension marks or EXTRA promotions. */
+static TeamFileEx *s_preview_team;
+static uint32_t s_preview_suspended;
 int ExpandedUniversal_MatchdaySuspended(const TeamFileEx *team,unsigned idx)
 {
+    if(team && team==s_preview_team && idx<32u &&
+       (s_preview_suspended & (UINT32_C(1)<<idx)))return 1;
     for(unsigned i=0;i<s_pd_nmark;++i)
         if(s_pd_mark[i].team==team && s_pd_mark[i].idx==idx)return 1;
     return 0;
@@ -473,7 +478,8 @@ static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx)
     if(!t || idx>=32u)return NULL;
     if(t==&_careerTeam || idx<16u)return (PlayerFile *)((uint8_t *)t+sizeof(TeamFile)+(size_t)idx*sizeof(PlayerFile));
     if(pid_is_national(t))return NULL;
-    return SquadExtras_BenchRecord(pid_team_no(t),idx);
+    return s_preview_team?SquadExtras_PeekBenchRecord(pid_team_no(t),idx):
+        SquadExtras_BenchRecord(pid_team_no(t),idx);
 }
 static void pd_restore(void)
 {
@@ -484,36 +490,72 @@ static void pd_restore(void)
     }
     s_pd_nmark=0u;
 }
-static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away)
+/* Resolve CE person/slot identifiers once, identically for preview and match. */
+static uint32_t pd_suspended_mask(const ExpandedUniversalFixture *f,TeamFileEx *t,ExpandedClubKey key)
 {
     struct ExpPdRules rules;
-    unsigned side;
+    uint32_t pl[32],mask=0u;
+    if(!f || !t || !ExpCe_PlayerDisciplineRules(f->key.edition.competition.stable_competition,
+                    EXP_CE_STAGE_PHASE(f->key.stage),&rules))return 0u;
+    const uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,
+        f->key.edition.start_day,f->key.edition.sequence,key.stable_club,pl,32u);
+    for(uint32_t i=0;i<n && i<32u;++i) {
+        uint32_t k=pl[i];
+        if(k&UINT32_C(0x80000000)) {
+            for(k=0;k<32u;++k)
+                if(pid_of_slot(t,k)==(pl[i]&UINT32_C(0x7fffffff)))break;
+        }
+        if(k<32u)mask|=UINT32_C(1)<<k;
+    }
+    return mask;
+}
+/* OG base preview for a specific CE fixture before SetupPlayers.
+ * Only temporary national physical bits are touched and restored.
+ * The planner reads competition suspension through the same mask resolver. */
+int ExpandedUniversal_NativePreviewStrength(const ExpandedUniversalFixture *f,
+    TeamFileEx *team,unsigned side,uint16_t bench,uint16_t discipline,int computer,uint16_t *out)
+{
+    ExpandedClubKey key={0};
+    uint8_t saved[32];
+    unsigned cap=0u;
+    int ok;
+    if(!f || !team || !out || side>1u || s_preview_team ||
+       !ExpandedUniversal_NativeTeamKey(team,&key) ||
+       !ExpandedClubKey_Equal(key,side?f->away:f->home))return 0;
+    s_preview_team=team;
+    if(pid_is_national(team)) {
+        cap=team==&_careerTeam?EXP_CT_CAPACITY:16u;
+        if(cap>32u)cap=32u;
+        for(unsigned k=0;k<cap;++k)saved[k]=pd_player(team,(uint16_t)k)->cardsInjuries;
+        pid_sync(team,NULL,0);
+    } else ExpandedPlayerIdentity_EnsureBuilt();
+    s_preview_suspended=pd_suspended_mask(f,team,key);
+    ok=MatchSim_DebugPreviewStrength(team,bench,discipline,computer,out);
+    for(unsigned k=0;k<cap;++k)pd_player(team,(uint16_t)k)->cardsInjuries=saved[k];
+    s_preview_suspended=0u;s_preview_team=NULL;
+    return ok;
+}
+static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away)
+{
     pd_restore();
     s_pid_home=home;s_pid_away=away;
-    pid_sync(home,away,0);                    /* v00.13.360 */
-    if(!f || !ExpCe_PlayerDisciplineRules(f->key.edition.competition.stable_competition,
-                                          EXP_CE_STAGE_PHASE(f->key.stage),&rules))return;
-    for(side=0;side<2u;++side) {
-        uint32_t pl[32];
+    pid_sync(home,away,0);
+    if(!f)return;
+    for(unsigned side=0;side<2u;++side) {
         TeamFileEx *t=side?away:home;
-        const uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,f->key.edition.start_day,
-                                        f->key.edition.sequence,side?f->away.stable_club:f->home.stable_club,pl,32u);
-        uint32_t i;
-        for(i=0;i<n && s_pd_nmark<64u;++i) {
+        const uint32_t mask=pd_suspended_mask(f,t,side?f->away:f->home);
+        unsigned n=0u;
+        for(unsigned i=0;i<32u && s_pd_nmark<64u;++i) {
             PlayerFile *pf;
-            if(pl[i]&0x80000000u) {           /* person id: his slot in this team record */
-                unsigned k;
-                for(k=0;k<32u;++k)if(pid_of_slot(t,k)==(pl[i]&0x7FFFFFFFu)){pl[i]=k;break;}
-                if(k==32u)continue;
-            }
-            pf=pd_player(t,(uint16_t)pl[i]);
+            if(!(mask&(UINT32_C(1)<<i)))continue;
+            pf=pd_player(t,(uint16_t)i);
             if(!pf)continue;
-            s_pd_mark[s_pd_nmark].team=t;s_pd_mark[s_pd_nmark].idx=(uint16_t)pl[i];s_pd_mark[s_pd_nmark].saved=pf->cardsInjuries;
-            ++s_pd_nmark;
+            s_pd_mark[s_pd_nmark].team=t;s_pd_mark[s_pd_nmark].idx=(uint16_t)i;s_pd_mark[s_pd_nmark].saved=pf->cardsInjuries;
+            ++s_pd_nmark;++n;
             if(!(pf->cardsInjuries&0x03u))pf->cardsInjuries=(uint8_t)(pf->cardsInjuries|0x01u);
         }
         if(n)fprintf(stderr,"[ce-player-discipline] SUSPENDED event=%llu side=%u players=%u\n",
-                     (unsigned long long)f->event_id,side,(unsigned)n);
+                     (unsigned long long)f->event_id,side,n);
     }
 }
 static uint8_t s_pd_path;   /* 0 no OG match, 1 QUICK, 2 50 Hz (cards source) */
@@ -810,6 +852,7 @@ static int exp_native_run_inner(
         }
     }
     if(!MatchSim_BeginMatchday(c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
+    MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
     if(!c->interactive) {
         int quick_ok;
         /* CPU and manager VIEW RESULT use the ORIGINAL OG quick scorer.

@@ -61,6 +61,8 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,uint16_t disci
 #endif
 int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode);
 void MatchSim_EndMatchday(void);
+void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away);
+int16_t MatchSim_PriceRankOffset(int16_t diff,int16_t totalTeams);
 const uint8_t *MatchSim_MatchdayOrder(const TeamFileEx *team);
 PlayerFile *MatchSim_RosterSlot(TeamFileEx *team,unsigned slot,uint16_t *id);
 PlayerFile *MatchSim_BenchSlot(TeamFileEx *team,unsigned slot,int16_t mode,uint16_t *id);

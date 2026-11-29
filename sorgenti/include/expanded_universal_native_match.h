@@ -33,6 +33,7 @@ typedef struct ExpandedUniversalNativeMatch {
     /* substitution windows (CE adapter, 0 = OG behaviour, no limit) */
     uint8_t sub_windows, halftime_free, et_extra_subs, et_extra_windows;
     uint8_t og_mode_flag;   /* OG quick modeFlag: 0xFF single-meeting table */
+    int16_t economic_home,economic_away; /* pre-claim CE table rank, original OG formula */
 } ExpandedUniversalNativeMatch;
 /* Fase 2 substitution-window adapter, active ONLY inside a CE 50 Hz match
  * whose rules set a window limit (bench_subs.c / game_state.c hooks). */
@@ -56,6 +57,9 @@ void ExpandedUniversal_NativeMarkMatchCompleted(void);
 void ExpandedPlayerIdentity_EnsureBuilt(void);
 int ExpandedUniversal_NativeTeamKey(const TeamFileEx *team,
                                     ExpandedClubKey *club);
+/* Fixture-scoped board preview, before actual formation preparation. */
+int ExpandedUniversal_NativePreviewStrength(const ExpandedUniversalFixture *f,
+    TeamFileEx *team,unsigned side,uint16_t bench,uint16_t discipline,int computer,uint16_t *out);
 /* 1 = ready, 0 = cancel/invalid. Does not run the game or mutate CAR.
  * A caller must cancel immediately if preparation returns zero. */
 int ExpandedUniversal_NativePrepare(

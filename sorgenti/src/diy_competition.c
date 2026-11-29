@@ -10994,7 +10994,7 @@ static void ce_strength_publish(unsigned board,uint64_t event)
             else x[i]=(int)e->x+(int)e->dwWidth/2;
             y[i]=(int)e->y-8;
         }
-        if(MatchSim_DebugPreviewStrength(team,mr.bench,mr.discipline,!own,&strength))
+        if(ExpandedUniversal_NativePreviewStrength(f,team,i,mr.bench,mr.discipline,!own,&strength))
             valid[i]=(int)strength;
     }
     Platform_DebugStrengthPublish(board,x[0],y[0],valid[0],x[1],y[1],valid[1]);

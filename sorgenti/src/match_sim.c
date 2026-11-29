@@ -102,13 +102,23 @@ static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
 }
 /* A match-only immutable order: never mutate persistent roster order or CAR.
  * The same mapping survives QUICK scoring, 50Hz and witness collection. */
-static struct { TeamFileEx *team; ExpMdOrder order; } s_md[2];
+static struct { TeamFileEx *team; ExpMdOrder order; int16_t economic; } s_md[2];
 const uint8_t *MatchSim_MatchdayOrder(const TeamFileEx *team)
 {
     for(unsigned i=0;i<2;++i)if(team && s_md[i].team==team)return s_md[i].order.order;
     return NULL;
 }
-void MatchSim_EndMatchday(void){s_md[0].team=s_md[1].team=NULL;}
+void MatchSim_EndMatchday(void)
+{
+    s_md[0].team=s_md[1].team=NULL;
+    s_md[0].economic=s_md[1].economic=0;
+}
+void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away)
+{
+    if(s_md[0].team && s_md[1].team) {
+        s_md[0].economic=home;s_md[1].economic=away;
+    }
+}
 static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out)
 {
     ExpMdCandidate r[EXP_MD_CAP];
@@ -2116,12 +2126,24 @@ uint8_t *BuildMatchResultString(uint16_t control, uint16_t leg2, uint16_t leg1,
  * Used by view-result scaling to bias scores based on team expensiveness.
  * a0 = competition context, a1 = team file pointer.
  * Returns half of the clamped [-50, +50] percentage offset. */
+/* Exact OG arithmetic shared by the native DIY path and CE adapter. */
+int16_t MatchSim_PriceRankOffset(int16_t diff,int16_t totalTeams)
+{
+    int32_t scaled=(int32_t)diff*100;
+    int16_t divisor=totalTeams-1;
+    if(!divisor)return 0;
+    int16_t pct=(int16_t)(scaled/(int32_t)divisor);
+    if(pct>50)pct=50;
+    if(pct< -50)pct=-50;
+    return pct>>1;
+}
 __attribute__((used, externally_visible))
 int16_t CalcTeamPriceRankPercentOffset(const void *compRaw, TeamFile *team)
 {
-    /* CE currently has no genuine OG standings/price context. Never let
-     * unrelated resident DIY data bias a CE side; restore only with real rank adapter. */
-    if(MatchSim_MatchdayOrder((const TeamFileEx *)team))return 0;
+    /* Scoped CE match offsets, captured from the real table before claim.
+     * No unrelated DIY standings may leak into CE, including KO (zero). */
+    for(unsigned i=0;i<2u;++i)
+        if(s_md[i].team && &s_md[i].team->team==team)return s_md[i].economic;
     /* May be an embedded packed base: read scalar values from the live
      * contest bytes into aligned temporaries, never through an unaligned
      * DIYCompetition* or DIYTeamStats* dereference. */
@@ -2151,20 +2173,7 @@ int16_t CalcTeamPriceRankPercentOffset(const void *compRaw, TeamFile *team)
     uint16_t teamIndex = FindTeamInDIY(teamNum, (DIYCompetition *)compRaw);
     uint16_t expensiveCount = GetMoreExpensiveTeamsCount(teamNum, compRaw);
 
-    int16_t diff = (int16_t)(expensiveCount - teamIndex);
-    int32_t scaled = (int32_t)diff * 100;
-
-    int16_t totalTeams = header.numTeams;
-    int16_t divisor = totalTeams - 1;
-    if (divisor == 0)
-        return 0;
-
-    int16_t pct = (int16_t)(scaled / (int32_t)divisor);
-
-    if (pct > 50) pct = 50;
-    if (pct < -50) pct = -50;
-
-    return pct >> 1;
+    return MatchSim_PriceRankOffset((int16_t)(expensiveCount-teamIndex),header.numTeams);
 }
 
 /* ================================================================

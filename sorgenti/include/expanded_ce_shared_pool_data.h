@@ -2,6 +2,7 @@
 #define EXPANDED_CE_SHARED_POOL_DATA_H
 /* Shared immutable catalogue; no sporting decisions, no CAR writes. */
 #include "expanded_ce_shared_pool_identity.h"
+#include "expanded_national_2627.h"
 #include "expanded_test_zero.h"
 #include "sqx_match_store.h" /* existing exact PlayerFile hex decoder */
 /* Pool globals stored in earlier CARs descend from the old 2560 ceiling. */
@@ -168,6 +169,18 @@ static inline int ExpCeSharedPool_SavedRosterOK(const ExpCeSharedPoolData *p,
     uint16_t raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
     const ExpCeSharedPoolRow *x=ExpCeSharedPool_Find(p,raw);
     uint32_t g=(uint16_t)t->team.globalTeamNumber;
+    /* The 69 added national teams occupy a separate, immutable range
+     * above the original 2560-entry table. The pool reservation predicate
+     * predates that extension and must not classify them as pool clubs.
+     * Validate both raw national identity AND its exact registered global;
+     * do not admit arbitrary records above the old table ceiling. */
+    if(ExpandedNational_IsModernFile(t->team.countryNumber)){
+        const ExpandedNationalRow *national=ExpandedNational_ByRaw(raw);
+        if(!national || x)return 0;
+        if(national->added_global!=UINT16_MAX)
+            return g==national->added_global;
+        /* Original national records keep their previous native-range check. */
+    }
     if(x)return g==x->global;
     return !ExpCePool_IsReservedGlobal(_teamsCountryNumbers[255],g);
 }

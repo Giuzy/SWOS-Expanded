@@ -4,7 +4,9 @@
 #include <string.h>
 #include "expanded_national_2627.h"
 #include "expanded_nominal_world_2627.h"
-#include "expanded_ce_shared_pool_identity.h"
+#include "expanded_ce_shared_pool_data.h"
+/* Native table end from the baked WORLD2627 data (same as the pool test). */
+uint16_t _teamsCountryNumbers[256]={[255]=2313u};
 static WorldId active=WORLD_2627;
 WorldId World_Current(void){return active;}
 int main(void)
@@ -226,6 +228,47 @@ int main(void)
     }
     assert(ExpandedNational_ByHome(255u)==NULL);
     assert(ExpCePool_GlobalSlot(2560u,2313u,14u,&slot)&&slot==2546u);
+    /* v371: CAR preflight must accept exact added national IDs without
+     * admitting a wrong global number or a club in the national namespace. */
+    {
+        ExpCeSharedPoolRow poolRow={0};
+        ExpCeSharedPoolData pool={&poolRow,1u};
+        TeamFileEx t={0};
+        poolRow.raw=0x2c4fu;poolRow.global=2559u;
+        for(unsigned i=0;i<EXP_NATIONAL_COUNT;++i){
+            const ExpandedNationalRow *r=&kExpandedNational2627[i];
+            t.team.countryNumber=r->og.countryNumber;
+            t.team.teamOrdinal=r->og.teamOrdinal;
+            t.team.globalTeamNumber=(int16_t)(r->added_global==UINT16_MAX?2010u:r->added_global);
+            assert(ExpCeSharedPool_SavedRosterOK(&pool,&t));
+            if(r->added_global!=UINT16_MAX){
+                t.team.globalTeamNumber=(int16_t)(r->added_global==2628u?2560u:r->added_global+1u);
+                assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+                t.team.globalTeamNumber=0;
+                assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+                t.team.globalTeamNumber=2559;
+                assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+            }else{
+                t.team.globalTeamNumber=2560;
+                assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+            }
+        }
+        t.team.countryNumber=80;t.team.teamOrdinal=255;t.team.globalTeamNumber=2560;
+        assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        t.team.countryNumber=44;t.team.teamOrdinal=0;t.team.globalTeamNumber=2560;
+        assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        t.team.globalTeamNumber=200;
+        assert(ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        t.team.teamOrdinal=79;t.team.globalTeamNumber=2559;
+        assert(ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        t.team.globalTeamNumber=2558;
+        assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        t.team.countryNumber=80;t.team.teamOrdinal=49;t.team.globalTeamNumber=2560;
+        active=WORLD_9697;
+        assert(!ExpCeSharedPool_SavedRosterOK(&pool,&t));
+        active=WORLD_2627;
+        assert(ExpCeSharedPool_SavedRosterOK(&pool,&t));
+    }
     for(unsigned file=80;file<=85;file++){
         memset(storage.data,0,sizeof storage.data);
         TeamFileEx *t=(TeamFileEx *)(storage.data+2);

@@ -2936,3 +2936,6 @@ User clarification before commit: A adds when below30 and compatible empty slot 
 
 ## 29/11/2026 — v00.13.370
 CT SUGGEST PLAYERS cached during current squad-selector session; A adds/removes exact called-up player or enters original compatible replacement at capacity. CE FORWARD and DEBUG advance single busy operation, no queued input, fresh confirmation after release; legacy 9697 advance unchanged. SDL career loader separates version, format/world, semantic and restore errors; preserves all integrity checks and schema 6, no CAR recovery claim. User's rejected CAR/log not available, actual cause unresolved. Source prepared and statically reviewed; Windows compilation/gameplay/CONTINUE NP. See RG v370.
+
+## 29/11/2026 — v00.13.371
+CAR CONTINUE regression CE_ROSTERS: 69 added national global IDs incorrectly rejected by the old club pool range check. Reader now verifies exact national raw/global identity against the existing registry; club and pool validation remains intact. Real diagnostic 2256 rosters per copy, 69 false rejections before/zero after in isolated C predicate; no missing typed fixture participant. No save rewrite. v370 Windows compile EXIT0 and 58/58 OG_CURRENT_TESTS, actual CONTINUE failed. v371 full Windows build/CONTINUE pending. See RG and SAVE.

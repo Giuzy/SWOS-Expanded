@@ -52,6 +52,8 @@ void ExpandedUniversal_NativeMarkMatchCompleted(void);
  * A fixture's stable_club is (original-country << 16) | (slot + 1).
  * This is independent of manager employment and old TSKC/phase.
  */
+/* v00.13.360 shared identity registry of the CE world (built once, 2627) */
+void ExpandedPlayerIdentity_EnsureBuilt(void);
 int ExpandedUniversal_NativeTeamKey(const TeamFileEx *team,
                                     ExpandedClubKey *club);
 /* 1 = ready, 0 = cancel/invalid. Does not run the game or mutate CAR.

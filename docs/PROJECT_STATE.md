@@ -2920,3 +2920,6 @@ Windows v362 diagnostic EXIT1, match_sim.c:437 three QUICK scorer witness static
 
 ## 29/11/2026 — v00.13.364 CT corrections
 v363 Windows compile EXIT0, map approved; five isolated CE link failures missing ExpPid symbols, crash trace absent. CT WORLD enabled/read-only, shared club pre-match reserve column and real bench rules, safe native RULES text and CE child BACK. ISO copied helpers PASS; Windows/GP/CAR v364 pending. CT limit20 intact. RG-CT-OG-SHARED / RG-MATCH-BENCH-EXT / RG-CE-EXTENDED-RULES-VIEW.
+
+### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
+Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.

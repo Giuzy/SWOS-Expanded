@@ -2524,3 +2524,6 @@ match_sim.c AssignSimulatedGoalsToScorers writes s_qgN/s_qgTeam/s_qgIdx; declara
 
 ## 29/11/2026 — v364 shared CT/club UI dependencies
 SetNationalSelectorButtons entry12 was incorrectly governed by OG call-up count/phase. Modern CT WORLD routes existing readonly picker, not career slot editor. NativePrepare g_pmRealBench scoped to actual prompts; run_match already supplies actual CE phase bench/subs to same QUICK/50Hz functions. Shared extra-column predicate and colors; no new nomination logic. Native read-only rules callback needs writable sentinel labels also after UnpackMenu onReturn; same shared bind in league/cup/tournament. CE current-menu pointer owns B before picker. See RG v364; exact crash ? and Windows GP NP.
+
+### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
+Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.

@@ -1637,3 +1637,6 @@ FM adapter word-boundary fix: normalization must retain words when matching comp
 
 ### 29/11/2026 — v364 CT and shared rules UI
 No new simulator/bench authority. ExpCe_RulesForFixture -> existing run_match context -> OG QUICK and 50Hz unchanged; pre-match shared g_pmRealBench now scoped to actual prompt, common reserve display for club/CT, only real names. CT call-up cap20 remains. WORLD read-only map and native/CE RULES guards as RG v364; no sporting data or save schema change. ISO helper PASS; Windows/GP pending.
+
+### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
+Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.

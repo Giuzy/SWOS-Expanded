@@ -1,0 +1,68 @@
+/* v00.13.360 shared player identity club/national (pure module) + its
+ * persistence inside the player-discipline CAR section. Isolated C test:
+ * no OG, no Windows, no gameplay. */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "expanded_player_identity.h"
+#include "expanded_ce_player_discipline.h"
+int main(void)
+{
+    uint32_t a,g,pa,pb,pc,pd,pid[4];
+    uint8_t kind[4]={EXP_PID_KIND_NATIONAL,EXP_PID_KIND_NATIONAL,EXP_PID_KIND_CLUB,EXP_PID_KIND_CLUB},
+            app[4]={1,1,1,1},goals[4]={2,0,1,0};
+    char *t,*t2;
+    ExpPid_BuildBegin();
+    assert(ExpPid_AddNational(0x5017,0,"ROSSI PAOLO",23));      /* one club record */
+    assert(ExpPid_AddNational(0x5017,1,"BIANCHI LUCA",23));     /* no club in the game */
+    assert(ExpPid_AddNational(0x5017,2,"VERDI MARCO",23));      /* homonyms in two clubs */
+    assert(ExpPid_AddNational(0x5017,3,"NERI ANDREA",23));
+    assert(ExpPid_AddNational(0x5021,3,"NERI ANDREA",23));      /* same fingerprint twice: doubtful */
+    ExpPid_AddClub(0x1203,5,"ROSSI PAOLO",23);
+    ExpPid_AddClub(0x1203,6,"ROSSI PAOLO",12);                  /* other nationality: another person */
+    ExpPid_AddClub(0x1204,1,"VERDI MARCO",23);
+    ExpPid_AddClub(0x1305,9,"VERDI MARCO",23);
+    ExpPid_AddClub(0x1305,2,"NERI ANDREA",23);
+    ExpPid_BuildEnd();
+    pa=ExpPid_ForNational(0x5017,0);pb=ExpPid_ForNational(0x5017,1);
+    pc=ExpPid_ForNational(0x5017,2);pd=ExpPid_ForNational(0x5017,3);
+    assert(ExpPid_Get(pa)->status==EXP_PID_LINKED && ExpPid_Get(pa)->club_team==0x1203 && ExpPid_Get(pa)->club_idx==5);
+    assert(ExpPid_Get(pb)->status==EXP_PID_NATIONAL_ONLY);
+    assert(ExpPid_Get(pc)->status==EXP_PID_TO_VERIFY && ExpPid_Get(pd)->status==EXP_PID_TO_VERIFY);
+    assert(ExpPid_CountStatus(EXP_PID_LINKED)==1u && ExpPid_CountStatus(EXP_PID_TO_VERIFY)==3u);
+    /* the club record found again after a transfer / loan: same person */
+    assert(ExpPid_ForClub(0x2201,11,"ROSSI PAOLO",23)==pa && ExpPid_Get(pa)->club_team==0x2201);
+    assert(!ExpPid_ForClub(0x1204,1,"VERDI MARCO",23));          /* doubtful: never linked */
+    assert(!ExpPid_ForClub(0x1203,6,"ROSSI PAOLO",12));
+    /* statistics: one person, national and club, per competition; once per event */
+    pid[0]=pa;pid[1]=pb;pid[2]=pa;pid[3]=0;
+    assert(ExpPid_RecordMatch(1001,13185026u,2,pid,kind,app,goals));
+    assert(!ExpPid_RecordMatch(1001,13185026u,2,pid,kind,app,goals));   /* no double update */
+    assert(ExpPid_RecordMatch(1002,0x01010101u,1,pid+2,kind+2,app+2,goals+2));
+    ExpPid_Stats(pa,0,EXP_PID_KIND_ANY,&a,&g);assert(a==2 && g==3);
+    ExpPid_Stats(pa,0,EXP_PID_KIND_NATIONAL,&a,&g);assert(a==1 && g==2);
+    ExpPid_Stats(pa,0x01010101u,EXP_PID_KIND_ANY,&a,&g);assert(a==1 && g==1);
+    assert(ExpPid_RecordMatch(1003,0x01010101u,1,pid+2,kind+2,app+2,goals+2));
+    ExpPid_UndoEvent(1003);                                       /* durable save failed */
+    ExpPid_Stats(pa,0,EXP_PID_KIND_CLUB,&a,&g);assert(a==1 && g==1);
+    /* persistence: PD01 + PI01 in one text, keys by person id */
+    {   const ExpPdRules q={2,{3,5},5,1};
+        ExpPdCard y={0,0x80000000u|pa,1,0};
+        uint8_t ya,sy,sr;
+        ExpPd_Reset();
+        assert(ExpPd_RecordCards(13185026u,48000,0,2001,20503u,&y,1,0,&q));
+        t=ExpPd_Encode();assert(t && strstr(t,"PD01;") && strstr(t,"PI01;") && ExpPd_Validate(t));
+        ExpPd_Reset();ExpPid_Reset();
+        assert(ExpPd_Decode(t) && ExpPid_Count()==5u && ExpPid_Ready());
+        assert(ExpPd_Get(13185026u,48000,0,20503u,0x80000000u|pa,&ya,&sy,&sr) && ya==1);
+        ExpPid_Stats(pa,0,EXP_PID_KIND_ANY,&a,&g);assert(a==2 && g==3);
+        assert(ExpPid_Get(pa)->club_team==0x2201 && ExpPid_Get(pc)->status==EXP_PID_TO_VERIFY);
+        t2=ExpPd_Encode();assert(t2 && !strcmp(t,t2));
+        free(t);free(t2);
+        assert(!ExpPd_Validate("PD01;0;PI01;1;0;broken"));
+    }
+    puts("PLAYER_IDENTITY_LINK_HOMONYMS_TRANSFER_STATS_ONCE_UNDO_PD01_PI01_ROUNDTRIP=PASS");
+    puts("OG_INJURY_SYNC_WINDOWS_GAMEPLAY=NOT_TESTED");
+    return 0;
+}

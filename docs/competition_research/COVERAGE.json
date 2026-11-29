@@ -2983,7 +2983,7 @@
       "seasonChange": 355
     },
     "newObservations": 0,
-    "newSourceLeads": 4526,
+    "newSourceLeads": 89,
     "rowsWithoutRouteOrLead": 76,
     "july1ApplicabilityUnknown": 97,
     "errors": [],
@@ -3007,6 +3007,20 @@
         "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE"
       },
       "sourceErrors": {},
+      "coverage": {
+        "Falsobohemio": {
+          "countries": 191,
+          "competitionMentions": 0,
+          "numericNoteMentions": 0,
+          "structuredNoteMentions": 0
+        },
+        "MasterIgor": {
+          "countries": 159,
+          "competitionMentions": 599,
+          "numericNoteMentions": 15,
+          "structuredNoteMentions": 31
+        }
+      },
       "scope": "PUBLIC_FM_DOCUMENTATION_ONLY_NOT_FIELD_EVIDENCE"
     },
     "officialDiscovery": {
@@ -3017,7 +3031,6 @@
         "FIFA association COD https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
         "FIFA association CUB https://inside.fifa.com/en/about-fifa/associations/": "FIFA website absent or ambiguous",
         "FIFA association CUB https://inside.fifa.com/about-fifa/associations/": "FIFA website absent or ambiguous",
-        "FIFA association CUW https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation DJI": "HTTP Error 403: Forbidden",
         "Federation ERI": "Cross-domain redirect not accepted: https://www.aubergedupontsaintpierre.com/zh/menus/",
         "Federation GNB": "HTTP Error 403: Forbidden",
@@ -3027,12 +3040,9 @@
         "FIFA association LBY https://inside.fifa.com/about-fifa/associations/": "FIFA website absent or ambiguous",
         "Federation MSR": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation NEP": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.the-anfa.com'. (_ssl.c:1010)>",
-        "FIFA association RWA https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation RWA": "HTTP deadline: www.ferwafa.rw",
+        "Federation RWA": "<urlopen error _ssl.c:993: The handshake operation timed out>",
         "Federation TCA": "HTTP Error 404: Not Found",
         "Federation TGA": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "FIFA association TJK https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation TJK": "HTTP deadline: www.fft.tj",
         "Federation TLS": "<urlopen error [Errno 11002] getaddrinfo failed>",
         "Federation UZB": "HTTP Error 500: Internal Server Error",
         "Federation VAN": "<urlopen error [Errno 11001] getaddrinfo failed>",
@@ -3056,10 +3066,7 @@
         "Federation SDN": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation SRI": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation SYR": "<urlopen error [Errno 11002] getaddrinfo failed>",
-        "FIFA association TAN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation TAN": "HTTP Error 403: Forbidden",
-        "FIFA association TOG https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation TOG": "HTTP host cooldown: www.ftftogo.com",
         "Federation YEM": "HTTP Error 521: <none>",
         "Federation ZAM": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation ALB": "HTTP Error 403: Forbidden",
@@ -3069,10 +3076,8 @@
         "Federation CRC": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation CZE": "HTTP Error 403: Forbidden",
         "Federation EGY": "HTTP Error 403: Forbidden",
-        "Federation ENG": "The read operation timed out",
         "FIFA association FRO https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association FRO https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
-        "Federation GUA": "<urlopen error _ssl.c:993: The handshake operation timed out>",
         "Federation HUN": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
         "Federation IND": "HTTP Error 500: Internal Server Error",
         "FIFA association IRL https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
@@ -3082,8 +3087,6 @@
         "FIFA association NED https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association NED https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
         "Federation PER": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "Federation POL": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>",
-        "FIFA association RUS https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation SUI": "HTTP Error 403: Forbidden",
         "Federation SVN": "HTTP Error 403: Forbidden",
         "Federation SWE": "HTTP Error 403: Forbidden",

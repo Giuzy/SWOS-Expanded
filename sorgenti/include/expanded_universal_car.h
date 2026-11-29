@@ -72,6 +72,9 @@ char *ExpandedUniversal_CarTakeDiscipline(void);
 char *ExpandedUniversal_CarTakePlayerDiscipline(void);
 int ExpandedUniversal_PlayerDisciplineRecord(const ExpandedUniversalFixture *f,
                                              const ExpandedUniversalMatchWitness *w);
+/* v00.13.360 shared identity statistics of a completed fixture (called by the recorder above) */
+int ExpandedUniversal_PlayerIdentityRecord(const ExpandedUniversalFixture *f,
+                                           const ExpandedUniversalMatchWitness *w);
 int ExpandedUniversal_DisciplineRecord(const ExpandedUniversalFixture *f,
                                        const ExpandedUniversalMatchWitness *w);
 struct ExpFifaUndo;

@@ -1857,3 +1857,6 @@ Same GIOCATORI BAT, SQLite FULL/WAL commits per changed checkpoint remain, JSON 
 
 ## 29/11/2026 — v362 Windows compilation fix
 Diagnostic ZIP v361 HEAD 94006d70f9acd6ff3982c31601bb848b631372dc EXIT1; all gameplay/test suites skipped. Shared roster prototype added to expanded_universal_world_catalog.h and redundant local extern removed; no runtime algorithm change. ISO minimal prototype test PASS only. Rebuild via COMPILA_SWOS.bat / AVVIA_DIAGNOSTICA.bat after pull with all writers stopped. RG-CE-SHARED-PLAYER-IDENTITY. Research scripts included; Python full selftests and real throughput still pending.
+
+### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
+Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.

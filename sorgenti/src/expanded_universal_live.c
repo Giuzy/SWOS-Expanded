@@ -14,6 +14,7 @@
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_discipline.h"
 #include "expanded_ce_player_discipline.h"
+#include "expanded_player_identity.h"
 #include "swos_io.h"
 #include "car_writer.h"
 #include "expanded_world_live.h"
@@ -284,6 +285,7 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
             "play their first edition; lifecycle disabled)\n",World_Tag());
         return 0;
     }
+    ExpandedPlayerIdentity_EnsureBuilt();   /* v00.13.360 shared identity club/national */
     (void)ExpCe_Tick(r,&s_ce_host,r->scheduler.clock.day_index);
     return 1;
 }
@@ -310,8 +312,10 @@ int ExpandedUniversalLive_EngineRestore(void)
         {   /* v00.13.359 player discipline per competition (validated in the preflight) */
             char *pt=ExpandedUniversal_CarTakePlayerDiscipline();
             ExpPd_Reset();
+            ExpPid_Reset();
             if(pt && !ExpPd_Decode(pt))fprintf(stderr,"[ce-player-discipline] RESTORE refused\n");
             free(pt);
+            ExpandedPlayerIdentity_EnsureBuilt();   /* v00.13.360 old CAR: rebuilt from the rosters */
         }
         {   /* v00.13.355 discipline of real matches (validated in the preflight) */
             char *dt=ExpandedUniversal_CarTakeDiscipline();

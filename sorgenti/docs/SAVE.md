@@ -455,3 +455,6 @@ The 69 additional national global slots are 2560..2628; the pre-existing pool ce
 
 ## 27/11/2026 — `fifa_ranking` (v00.13.349, WORLD 2627)
 Stringa `"FR01;<settimana>;211;CODE,stable_club,punti,punti_rif,pos_rif;...;E,<n>,<eventid hex>...;S,<n>;<comp>,<start>,<seq>,<fase>,<giorno>,<k>,<club>:<punti>...;#<fnv32>"`, double in %.17g. Scritta nello stesso CAR atomico della registry CE (anche nello snapshot del CarWriter), validata nel preflight: corrotta = intero CAR rifiutato; assente = CAR precedente, accettato (ricostruzione dai risultati persistiti, riferimenti settimanali dalla settimana corrente). Nessun file separato.
+
+### 29/11/2026 — v370 career load diagnostic
+SDL LoadCareerFile now calls typed reader once instead of duplicate JSON probe/decompression. Schema 6, compatible schemas 3–6 conditional on existing semantic preflight; validate format/kind/world first, then CT metadata/ledger/EXTRA/rosters/native resident and restore. [career-load] REJECTED reason=... file-preserved=1; actual version mismatch only for unsupported schema. No CAR format changes, integrity bypass, automatic repair, archive policy changes or save overwrite. User's failing CAR/log unavailable, cause and recovery not established. Windows SAVE/EXIT/CONTINUE not tested; RG-T14–17/23 and v370 RG entry.

@@ -44,6 +44,8 @@ void SaveJson_SetNextWriteAsync(int async);
  * this world. 0=not attempted, 1=returned success, -1=failed. This does
  * not certify round-trip gameplay or automatically open a CAR. */
 void SaveJson_DebugCareerOperations(int *write_result,int *load_result);
+/* Reason for the last rejected real career load, not a compatibility bypass. */
+const char *SaveJson_CareerLoadError(void);
 /* Read-only disk data for F12, from the saved (not in-RAM) career.
  * bytes: real compressed/uncompressed file and fixture journal entries. */
 /* Actual disk compressed bytes; detailed and archived counts from that

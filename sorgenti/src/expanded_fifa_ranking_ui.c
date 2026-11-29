@@ -42,11 +42,38 @@ typedef struct CtSuggestion {char name[24],club[18];uint8_t raw_name[sizeof(((Pl
 static CtSuggestion *s_ct_rows;
 static size_t s_ct_count,s_ct_cap,s_ct_start[9];
 extern uint8_t _nationalTeamNationality;
-extern uint16_t _careerUnavailablePlayerLookupTable[];
+extern uint16_t _selTeamNumber;
 extern uint16_t _isNationalSelector;
 extern uint16_t _careerNumPlayers;
 extern TeamFileEx *GetTeamPointer(uint16_t teamId);
 extern int Expanded_CtSuggestionAdd(uint16_t,uint16_t,const PlayerFile *,const uint8_t *);
+extern int Expanded_CtSuggestionSlot(uint16_t,uint16_t,const uint8_t *);
+extern int Expanded_CtSuggestionRemove(uint16_t,uint16_t,const uint8_t *);
+static int s_ct_cached;
+static WorldId s_ct_world;
+static uint16_t s_ct_nation_team;
+static uint8_t s_ct_nation;
+
+void Expanded_CtSuggestionsReset(void)
+{
+    free(s_ct_rows);s_ct_rows=NULL;
+    s_ct_count=s_ct_cap=0;s_ct_cached=0;
+    memset(s_ct_start,0,sizeof s_ct_start);
+}
+static void ct_suggest_refresh_called(void)
+{
+    for(size_t i=0;i<s_ct_count;++i){
+        CtSuggestion *v=&s_ct_rows[i];
+        v->called=Expanded_CtSuggestionSlot(v->team,v->slot,v->raw_name)>=0;
+    }
+}
+static void ct_suggest_action_label(void)
+{
+    const size_t at=s_ct_start[s_ct_role]+(size_t)s_ct_cursor;
+    const int called=at<s_ct_start[s_ct_role+1] && s_ct_rows[at].called;
+    _menuEntries[17].fg=(uintptr_t)(called?"REMOVE PLAYER":
+        (_careerNumPlayers>=EXP_CT_CAPACITY?"REPLACE":"ADD PLAYER"));
+}
 static int ct_suggest_append(const TeamFileEx *t,const PlayerFile *p,unsigned slot)
 {
     if(!p || !p->playerName[0] || (uint8_t)p->playerName[0]==0xffu ||
@@ -72,9 +99,6 @@ static int ct_suggest_append(const TeamFileEx *t,const PlayerFile *p,unsigned sl
             ((uint32_t)(uint8_t)p->tacklingControl<<8)|(uint8_t)p->speedFinishing)&0x07777777u;
         for(unsigned k=0;k<7u;++k){v->score+=(uint8_t)(skills&7u);skills>>=4;}
     }
-    for(unsigned k=0;k<EXP_CT_CAPACITY;++k)
-        if(_careerUnavailablePlayerLookupTable[2u*k]==v->team &&
-           _careerUnavailablePlayerLookupTable[2u*k+1u]==slot){v->called=1;break;}
     return 1;
 }
 static int ct_suggest_team(const TeamFileEx *t,int extras)
@@ -248,7 +272,7 @@ void Expanded_NationRankingInit(void)
      * and closed it immediately (Windows 27/11). */
     back->controlMask=(1u<<5)|(1u<<3)|(1u<<4);
     if(s_ct_suggest){back->controlMask|=(1u<<1)|(1u<<2);
-        back->fg=(uintptr_t)(_careerNumPlayers>=EXP_CT_CAPACITY?"REPLACE":"ADD PLAYER");ct_suggest_title();}
+        ct_suggest_action_label();ct_suggest_title();}
 }
 void Expanded_NationRankingControl(void)
 {
@@ -258,7 +282,11 @@ void Expanded_NationRankingControl(void)
         if(!s_ct_suggest){SetExitMenuFlag();return;}
         if(n<=0 || s_ct_cursor<0 || s_ct_cursor>=n)return;
         CtSuggestion *v=&s_ct_rows[s_ct_start[s_ct_role]+(size_t)s_ct_cursor];
-        if(v->called)s_ct_message="ALREADY IN SQUAD";
+        if(v->called){
+            if(Expanded_CtSuggestionRemove(v->team,v->slot,v->raw_name)){
+                s_ct_message="PLAYER REMOVED";ct_suggest_refresh_called();ct_suggest_title();
+            }else s_ct_message="PLAYER UNAVAILABLE";
+        }
         else if(v->slot>=16u)s_ct_message="EXTRA CALL-UP NOT AVAILABLE";
         else {
             const TeamFileEx *t=NULL;
@@ -271,22 +299,21 @@ void Expanded_NationRankingControl(void)
                 s_ct_message="PLAYER DATA CHANGED";
             else {
                 const int added=Expanded_CtSuggestionAdd(v->team,v->slot,pf,(const uint8_t *)t->team.teamName);
-                if(added==1){v->called=1;s_ct_message="PLAYER ADDED";ct_suggest_title();
-                    if(_careerNumPlayers>=EXP_CT_CAPACITY)_menuEntries[17].fg=(uintptr_t)"REPLACE";}
+                if(added==1){s_ct_message="PLAYER ADDED";ct_suggest_refresh_called();ct_suggest_title();}
                 else if(added==2){SetExitMenuFlag();return;}
                 else if(added==-2)s_ct_message="ALREADY CALLED / IDENTITY";
                 else if(added==-3)s_ct_message="NO COMPATIBLE SLOT";
                 else s_ct_message="PLAYER UNAVAILABLE";
             }
         }
-        DrawMenu();return;
+        ct_suggest_action_label();DrawMenu();return;
     }
     if(s_ct_suggest && (_controlMask&((1u<<1)|(1u<<2)))){
         static uint32_t last;
         uint32_t now=SDL_GetTicks();
         if(now-last<250u)return;
         last=now;s_ct_role=(s_ct_role+((_controlMask&(1u<<1))?7:1))%8;
-        s_nr_top=0;s_ct_cursor=0;s_ct_message=NULL;ct_suggest_title();DrawMenu();return;
+        s_nr_top=0;s_ct_cursor=0;s_ct_message=NULL;ct_suggest_title();ct_suggest_action_label();DrawMenu();return;
     }
     if(_controlMask&((1u<<3)|(1u<<4))) {
         /* UP/DOWN are HELD states (every frame): one row on press, then
@@ -303,7 +330,7 @@ void Expanded_NationRankingControl(void)
             else s_ct_cursor=s_ct_cursor+1<n?s_ct_cursor+1:0;
             if(s_ct_cursor<s_nr_top)s_nr_top=s_ct_cursor;
             if(s_ct_cursor>=s_nr_top+NR_ROWS)s_nr_top=s_ct_cursor-NR_ROWS+1;
-            s_ct_message=NULL;DrawMenu();return;
+            s_ct_message=NULL;ct_suggest_action_label();DrawMenu();return;
         }
         if((_controlMask&(1u<<3)) && s_nr_top>0){--s_nr_top;DrawMenu();}
         else if((_controlMask&(1u<<4)) && s_nr_top<max_top){++s_nr_top;DrawMenu();}
@@ -329,13 +356,14 @@ int Expanded_NationRankingButtonWanted(uint16_t country,uint16_t depth)
 void Expanded_CtSuggestionsOpen(void)
 {
     if(_gameType!=4 || !_isNationalSelector || s_nr_open)return;
-    s_ct_count=s_ct_cap=0;s_ct_rows=NULL;
+    if(s_ct_cached && (s_ct_world!=World_Current() || s_ct_nation!=_nationalTeamNationality ||
+                       s_ct_nation_team!=_selTeamNumber))Expanded_CtSuggestionsReset();
     int ok=1;
-    if(World_Current()==WORLD_2627){
+    if(!s_ct_cached && World_Current()==WORLD_2627){
         const uint32_t n=ExpandedUniversalCatalog_RosterCount();
         if(!n)ok=0;
         for(uint32_t i=0;ok && i<n;++i)ok=ct_suggest_team(ExpandedUniversalCatalog_RosterAt(i),1);
-    }else{
+    }else if(!s_ct_cached){
         for(int country=0;ok && country<256;++country){
             if(country>=80 && country<=85)continue;
             for(int k=0;ok;++k){
@@ -345,7 +373,7 @@ void Expanded_CtSuggestionsOpen(void)
             }
         }
     }
-    if(ok){
+    if(ok && !s_ct_cached){
         if(s_ct_count>1u)qsort(s_ct_rows,s_ct_count,sizeof *s_ct_rows,ct_suggest_cmp);
         size_t at=0;
         for(unsigned role=0;role<8u;++role){
@@ -353,13 +381,18 @@ void Expanded_CtSuggestionsOpen(void)
             while(at<s_ct_count && s_ct_rows[at].role==role)++at;
         }
         s_ct_start[8]=at;
+        s_ct_world=World_Current();s_ct_nation=_nationalTeamNationality;
+        s_ct_nation_team=_selTeamNumber;s_ct_cached=1;
+    }
+    if(ok){
+        ct_suggest_refresh_called();
         s_ct_role=0;s_nr_top=0;s_ct_cursor=0;s_ct_message=NULL;s_ct_suggest=1;s_nr_open=1;
         ShowMenu(_expandedNationRankingMenu);
         s_nr_open=0;s_ct_suggest=0;
     }else{
         extern void ShowErrorMenu(uint8_t *);
         static uint8_t error[]="PLAYER DATA UNAVAILABLE";
+        Expanded_CtSuggestionsReset();
         ShowErrorMenu(error);
     }
-    free(s_ct_rows);s_ct_rows=NULL;s_ct_count=s_ct_cap=0;
 }

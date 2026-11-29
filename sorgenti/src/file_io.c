@@ -386,9 +386,17 @@ int16_t LoadCareerFile(uint8_t *filename)
      * unsupported (graceful error). The JSON load path runs its own pointer
      * fixups (RebuildPointersAfterLoad inside SaveJson_LoadCareer). See docs/
      * SAVE_DATA.md "Format migration / read-support policy". */
+#ifdef SWOS_SDL_BUILD
+    /* The typed loader already reads/decompresses and validates the header.
+     * Avoid a second read and do not describe every rejection as a version error. */
+    if (SaveJson_LoadCareer(filename, NULL, 0) != 0) {
+        extern const char *SaveJson_CareerLoadError(void);
+        ShowErrorMenu((uint8_t *)SaveJson_CareerLoadError());
+#else
     if (SaveJson_FileIsJson(filename) != 1 ||
         SaveJson_LoadCareer(filename, NULL, 0) != 0) {
         ShowErrorMenu(_aFileSavedByDif);
+#endif
         RestoreOptions();
         InitUserTactics();
         return 1;

@@ -2052,6 +2052,8 @@ static void maybe_dump_frame(const uint32_t *argb)
  * call from multiple threads: the queue is internally locked, events
  * are consumed by whichever pump grabs them first, and Platform_RequestQuit
  * is safe from any thread. */
+/* Keys already down during a busy CE advance must not replay through OS repeats. */
+static uint8_t s_forward_suppressed_repeat[SDL_NUM_SCANCODES];
 static void pump_events_any_thread(void)
 {
     SDL_Event ev;
@@ -2094,6 +2096,11 @@ static void pump_events_any_thread(void)
             }
             break;
         case SDL_KEYDOWN:
+            if((unsigned)ev.key.keysym.scancode<SDL_NUM_SCANCODES){
+                const unsigned sc=(unsigned)ev.key.keysym.scancode;
+                if(ev.key.repeat && s_forward_suppressed_repeat[sc])continue;
+                if(!ev.key.repeat)s_forward_suppressed_repeat[sc]=0;
+            }
             /* ESC at the top-level main menu quits the game; everywhere
              * else it stays passed through to the menu/game-loop layer
              * (in-game pause/end-match menu, sub-menus' EXIT, etc.). */
@@ -3861,6 +3868,22 @@ void Platform_UniversalCpuPump(void)
     if(!s_window)return;
     SDL_PumpEvents();
     pump_quit_only();
+    /* Forward is synchronous; drain input instead of replaying a burst after
+     * it returns. Preserve device/window/quit events and never pump menus. */
+    SDL_FlushEvents(SDL_KEYDOWN,SDL_KEYUP);
+    SDL_FlushEvent(SDL_TEXTINPUT);
+    SDL_FlushEvents(SDL_JOYBUTTONDOWN,SDL_JOYBUTTONUP);
+    SDL_FlushEvents(SDL_CONTROLLERBUTTONDOWN,SDL_CONTROLLERBUTTONUP);
+    SDL_FlushEvents(SDL_MOUSEBUTTONDOWN,SDL_MOUSEBUTTONUP);
+    int nkeys=0;
+    const Uint8 *keys=SDL_GetKeyboardState(&nkeys);
+    if(keys){
+        const int n=nkeys<SDL_NUM_SCANCODES?nkeys:SDL_NUM_SCANCODES;
+        for(int i=0;i<n;++i)s_forward_suppressed_repeat[i]=keys[i]!=0;
+    }
+    InputSDL_ClearKeyState();
+    /* Original OG held-fire gate (also covers a held controller button). */
+    { extern uint16_t _fireResetFlag; _fireResetFlag=1; }
 }
 
 void Platform_UniversalCpuProgress(uint32_t count)

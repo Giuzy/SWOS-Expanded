@@ -3126,6 +3126,11 @@ __attribute__((used, externally_visible))
 uint16_t ShowSelectRepresentationMenu(void)
 {
     ShowMenu(_selectNationalTeamMenu);
+#ifdef SWOS_SDL_BUILD
+    /* The selector cannot retain a club snapshot across FORWARD/job/load. */
+    extern void Expanded_CtSuggestionsReset(void);
+    Expanded_CtSuggestionsReset();
+#endif
     return _selectNationalTeamMenuResult;
 }
 
@@ -8331,6 +8336,37 @@ static uint16_t ct_selector_row(uint16_t row)
     return row;
 }
 #ifdef SWOS_SDL_BUILD
+/* Resolve the exact called-up storage slot, never the visual row. A
+ * duplicate source key or a reused club slot is not a removable identity. */
+int Expanded_CtSuggestionSlot(uint16_t team,uint16_t idx,const uint8_t *name)
+{
+    int found=-1;
+    if(!name || team==0xffffu || idx>=30u)return -1;
+    for(unsigned i=0;i<EXP_CT_CAPACITY;++i){
+        if(_careerUnavailablePlayerLookupTable[2u*i]!=team ||
+           _careerUnavailablePlayerLookupTable[2u*i+1u]!=idx)continue;
+        const PlayerFile *p=(const PlayerFile *)((const uint8_t *)&_careerTeam+
+            sizeof(TeamFile)+i*sizeof(PlayerFile));
+        if(found>=0 || !p->playerName[0] || (uint8_t)p->playerName[0]==0xffu ||
+           p->nationality!=(int8_t)_nationalTeamNationality ||
+           strncmp((const char *)p->playerName,(const char *)name,sizeof p->playerName))
+            return -1;
+        found=(int)i;
+    }
+    return found;
+}
+int Expanded_CtSuggestionRemove(uint16_t team,uint16_t idx,const uint8_t *name)
+{
+    if(_gameType!=GAME_TYPE_CAREER || !_isNationalSelector || _youreSacked ||
+       _careerNationalTeamHasPendingAddPlayer || !_careerNumPlayers ||
+       _careerNumPlayers>EXP_CT_CAPACITY ||
+       !ExpCtRoster_Permutation(_currentMatchPlayers,EXP_CT_CAPACITY))return 0;
+    const int slot=Expanded_CtSuggestionSlot(team,idx,name);
+    if(slot<0)return 0;
+    Career_RemoveInternationalPlayersByMask(UINT32_C(1)<<(unsigned)slot);
+    _careerIntlPlayersRemoveMask=0;
+    return 1;
+}
 /* Only explicit suggestion selection reaches this shared OG writer.
  * EXTRA awaits shared physical-state identity readers beyond base 16. */
 int Expanded_CtSuggestionAdd(uint16_t team,uint16_t idx,const PlayerFile *p,
@@ -8457,6 +8493,8 @@ __attribute__((used, externally_visible))
 void SelectNationalTeamInit(void)
 {
 #ifdef SWOS_SDL_BUILD
+    extern void Expanded_CtSuggestionsReset(void);
+    Expanded_CtSuggestionsReset();
     s_ctSelectorOffset=0;
 #endif
     _careerIntlPlayersRemoveMask = 0;

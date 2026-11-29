@@ -32,6 +32,8 @@ extern uint16_t _youreSacked; /* sacked = unemployed for every OG reader */
 /* RAM-only completed quick matches since last explicit batch checkpoint.
  * Accumulates across FORWARD calls; not a persisted journal field. */
 static uint32_t s_cpu_batch_pending;
+/* Main-thread, shared by ordinary and debug CE advancement; no queue. */
+static int s_forward_busy;
 /* v292: FNV-1a/64 chain over (event id, score) of the RAM-only quick results
  * since the last durable checkpoint. Logged at each FORWARD end so a controlled
  * crash + CONTINUE + same FORWARD can be compared line by line: identical
@@ -909,6 +911,8 @@ int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
     const Uint64 started_ms=Platform_NowMs();
     ExpForwardPerf perf={0};
     int ok;
+    if(s_forward_busy)return 0;
+    s_forward_busy=1;
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
     perf.last_pump_ms=started_ms;
     ok=exp_universal_live_advance_impl(target,0,&perf);
@@ -926,6 +930,9 @@ int ExpandedUniversalLive_Advance(ExpandedWorldDate target)
         fprintf(stderr,"[universal-live] BACKLOG_DIGEST pending=%lu "
             "digest=%016llx\n",(unsigned long)s_cpu_batch_pending,
             (unsigned long long)s_backlog_digest);
+    /* Unconditional final drain, even if the last periodic pump was <50ms ago. */
+    Platform_UniversalCpuPump();
+    s_forward_busy=0;
     return ok;
 }
 /* Next manager fixture is a readonly projection of the same CE ledger.
@@ -1036,6 +1043,8 @@ int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
     const Uint64 started_ms=Platform_NowMs();
     ExpForwardPerf perf={0};
     int ok;
+    if(s_forward_busy)return 0;
+    s_forward_busy=1;
     Platform_ResourceSample(PLATFORM_RESOURCE_FORWARD_BEGIN);
     perf.last_pump_ms=started_ms;
     ok=exp_universal_live_advance_impl(target,1,&perf);
@@ -1049,6 +1058,8 @@ int ExpandedUniversalLive_DebugAdvance(ExpandedWorldDate target)
         (unsigned)target.year,(unsigned)target.month,(unsigned)target.day,
         (unsigned long long)(Platform_NowMs()-started_ms),
         ok?"COMPLETED":"BLOCKED");
+    Platform_UniversalCpuPump();
+    s_forward_busy=0;
     return ok;
 }
 /* 1 when the manager's fixture due today is NOT a league round (cup, super

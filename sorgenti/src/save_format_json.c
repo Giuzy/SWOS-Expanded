@@ -9095,6 +9095,16 @@ fail:
 #endif
 
 #ifdef SWOS_SDL_BUILD
+/* Distinguish actual schema incompatibility from integrity/restore failures.
+ * This is a diagnostic only, never a substitute for the preflight gates. */
+static const char *s_career_load_error="SAVE LOAD FAILED";
+const char *SaveJson_CareerLoadError(void){return s_career_load_error;}
+static void career_load_rejected(const char *reason,const char *message)
+{
+    s_career_load_error=message;
+    fprintf(stderr,"[career-load] REJECTED reason=%s world=%s file-preserved=1\n",
+            reason,World_Tag());
+}
 static int16_t SaveJson_LoadCareer_Impl(uint8_t *filename, const uint8_t *src_unused,
                             uint32_t src_size_unused)
 #else
@@ -9105,6 +9115,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
 #ifdef SWOS_SDL_BUILD
     s_f12CareerLoadWorld=(unsigned)World_Current();
     s_f12CareerLoadResult=-1;
+    s_career_load_error="SAVE LOAD FAILED";
 #endif
     /* JSON saves can be several hundred KB after base64 expansion —
      * larger than careerFileBuffer can hold as a destination — so
@@ -9121,65 +9132,70 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
     /* A CAR write still in flight must be on disk before we read it. */
     (void)CarWriter_Wait();
 #endif
-    if (read_save_file_heap(filename, &src, &src_size) != 0)
+    if (read_save_file_heap(filename, &src, &src_size) != 0) {
+#ifdef SWOS_SDL_BUILD
+        career_load_rejected("READ_OR_CONTAINER","SAVE READ FAILED");
+#endif
         return 1;
+    }
     PROF_END(read_file, "career-load");
 #ifdef SWOS_SAVE_FORMAT_JSON_PROFILE
     SWOS_DBG("[json-prof-career-load] file_size: %u bytes\n",
              (unsigned)src_size);
     SWOS_DBG_FLUSH();
 #endif
-
-#ifdef SWOS_SDL_BUILD
-    /* Side-effect-free checks must happen BEFORE any living-world state is
-     * restored/ended, and BEFORE the career's legacy fields are cleared. */
-    if(!ct_save_preflight((const char *)src,(int)src_size) ||
-       (!savejson_universal_owner((const char *)src,(int)src_size) &&
-        !savejson_preflight_career_keycache((const char *)src,(int)src_size)) ||
-       !savejson_career_civil_clock_ok((const char *)src,(int)src_size,1) ||
-       !sqx_match_records_read((const char *)src,(int)src_size,0) ||
-       (savejson_universal_owner((const char *)src,(int)src_size) &&
-        !universal_rosters_validate((const char *)src,(int)src_size))) {
-        swos_io_free(src);
-        return 1;
-    }
-    /* A CAR without exact OG contexts must never replay an old season. */
-    {
-        extern int Expanded_OGWorld_ReadSaveJson(const char *,int,int);
-        if(!savejson_universal_owner((const char *)src,(int)src_size) &&
-           !Expanded_OGWorld_ReadSaveJson((const char *)src,(int)src_size,0)) {
-            fprintf(stderr,"[og-world-save] LOAD_REJECTED world=%s reason=INVALID_OR_LEGACY_OG_STATE file-preserved=1\n",World_Tag());
-            swos_io_free(src);return 1;
-        }
-    }
-#endif
-    /* Verify schema_version. */
+    /* Header and world first, before interpreting any typed career data. */
     long version = 0;
-    if (mjson_get_long((const char *)src, (int)src_size,
+    if (src_size>INT32_MAX || mjson_get_long((const char *)src, (int)src_size,
                          "$.schema_version", &version) <= 0) {
-        swos_io_free(src);
-        return 1;
+#ifdef SWOS_SDL_BUILD
+        career_load_rejected("MISSING_SCHEMA","INVALID SAVE FORMAT");
+#endif
+        swos_io_free(src);return 1;
     }
-    if (((int)version != SAVE_JSON_SCHEMA_VERSION && (int)version != SAVE_JSON_COMPAT_PREVIOUS_VERSION && (int)version != SAVE_JSON_COMPAT_SCHEMA_VERSION && (int)version != SAVE_JSON_COMPAT_OLDEST_VERSION)) {
-        swos_io_free(src);
-        return 1;
+    if (version != SAVE_JSON_SCHEMA_VERSION && version != SAVE_JSON_COMPAT_PREVIOUS_VERSION &&
+        version != SAVE_JSON_COMPAT_SCHEMA_VERSION && version != SAVE_JSON_COMPAT_OLDEST_VERSION) {
+#ifdef SWOS_SDL_BUILD
+        fprintf(stderr,"[career-load] schema=%ld supported=3..6\n",version);
+        career_load_rejected("SCHEMA_VERSION","DIFFERENT SAVE VERSION");
+#endif
+        swos_io_free(src);return 1;
     }
-
-    /* Verify file_kind. */
     char kind[32] = {0};
     if (mjson_get_string((const char *)src, (int)src_size,
-                         "$.file_kind", kind, sizeof(kind)) <= 0) {
-        swos_io_free(src);
-        return 1;
-    }
-    if (strcmp(kind, KIND_CAREER) != 0) {
-        swos_io_free(src);
-        return 1;
+                         "$.file_kind", kind, sizeof(kind)) <= 0 ||
+        strcmp(kind,KIND_CAREER)!=0) {
+#ifdef SWOS_SDL_BUILD
+        career_load_rejected("FILE_KIND","INVALID CAREER FILE");
+#endif
+        swos_io_free(src);return 1;
     }
     if (!save_world_ok(src, src_size)) {
-        swos_io_free(src);
-        return 1;
+#ifdef SWOS_SDL_BUILD
+        career_load_rejected("WORLD","SAVE FROM ANOTHER WORLD");
+#endif
+        swos_io_free(src);return 1;
     }
+#ifdef SWOS_SDL_BUILD
+    /* Same fail-closed preflight as before; report the exact failing stage. */
+    const char *json=(const char *)src;
+    const int len=(int)src_size;
+    const int universal=savejson_universal_owner(json,len);
+    const char *reject=NULL;
+    if(!ct_save_preflight(json,len))reject="CT_SQUAD_METADATA";
+    else if(!universal && !savejson_preflight_career_keycache(json,len))reject="OG_KEYCACHE";
+    else if(!savejson_career_civil_clock_ok(json,len,1))reject="CIVIL_OR_LEDGER";
+    else if(!sqx_match_records_read(json,len,0))reject="EXTRA_RECORDS";
+    else if(universal && !universal_rosters_validate(json,len))reject="CE_ROSTERS";
+    else if(!universal){
+        extern int Expanded_OGWorld_ReadSaveJson(const char *,int,int);
+        if(!Expanded_OGWorld_ReadSaveJson(json,len,0))reject="OG_RESIDENT";
+    }
+    if(reject){
+        career_load_rejected(reject,"INVALID CAREER STATE");
+        swos_io_free(src);return 1;
+    }
+#endif
 
     /* Validate/restore world BEFORE touching the native career state.
      * Legacy schema-3 .CAR files had no world field and safely clear it. */
@@ -9190,6 +9206,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
         int world_type=mjson_find((const char *)src,(int)src_size,
                                   "$.living_world",&world_obj,&world_len);
         if (world_type!=MJSON_TOK_OBJECT && world_type!=MJSON_TOK_NULL) {
+            career_load_rejected("LIVING_WORLD_FORMAT","INVALID CAREER STATE");
             swos_io_free(src);
             return 1;
         }
@@ -9206,6 +9223,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
     ExpandedWorldLive_ClockProviderHold(1);
     if (!ExpandedWorldLive_ReadJson((const char *)src,(int)src_size)) {
         /* ReadJson builds its state aside: nothing was replaced. */
+        career_load_rejected("LIVING_WORLD_RESTORE","SAVE RESTORE FAILED");
         ExpandedWorldLive_ClockProviderHold(0);
         swos_io_free(src);
         return 1;
@@ -9224,6 +9242,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
             fprintf(stderr,"[og-world-save] LOAD_REJECTED reason=OG_CIVIL_DATE_MISMATCH "
                            "file-preserved=1\n");
             ExpandedWorldLive_ClockProviderHold(0);
+            career_load_rejected("OG_CIVIL_DATE_MISMATCH","SAVE RESTORE FAILED");
             ExpandedUniversal_CarMarkRecovery(); /* LWE already replaced */
             swos_io_free(src);
             return 1;
@@ -9277,6 +9296,7 @@ int16_t SaveJson_LoadCareer(uint8_t *filename, const uint8_t *src_unused,
                            "reason=RESIDENT_OR_CIVIL_COORDINATOR\n",
                     World_Tag());
             ExpandedWorldLive_ClockProviderHold(0);
+            career_load_rejected("RESIDENT_OR_CIVIL_COORDINATOR","SAVE RESTORE FAILED");
             ExpandedUniversal_CarMarkRecovery(); /* never play half-restored */
             swos_io_free(src);return 1;
         }

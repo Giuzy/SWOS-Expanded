@@ -34,6 +34,7 @@
 #ifdef SWOS_SDL_BUILD
 #include "expanded_national_2627.h"
 #include "expanded_nominal_world_2627.h"
+#include "expanded_ct_scroll.h"
 #endif
 #include "frontend.h"
 #include "test_rules.h"
@@ -2501,6 +2502,10 @@ void ViewSquadOnSelect21(void)
 __attribute__((used, externally_visible))
 void SelectNationalTeamOnSelect25(void)
 {
+#ifdef SWOS_SDL_BUILD
+    /* CT roster scrolling must never rotate the real lineup. */
+    if (_gameType == GAME_TYPE_CAREER && _isNationalSelector) return;
+#endif
     RotatePlayersLeft(&_careerTeam, 5);
     CallDrawMenuItem(&_menuEntries[24]);
 }
@@ -8248,6 +8253,70 @@ extern void Career_UpdateNationalTeamMenuEntries(void);
 extern void Career_UpdateRemovePlayersMenuEntry(void);
 extern void Career_RemoveInternationalPlayersByMask(uint32_t removeMask);
 
+#ifdef SWOS_SDL_BUILD
+/* The existing OG call-up metadata still has 20 slots. Do NOT increase
+ * this bound until lookup/name arrays and legacy CAR readers are migrated. */
+#define CT_SELECTOR_OG_LIMIT 20u
+static unsigned s_ctSelectorOffset;
+static int ct_selector_active(void)
+{
+    return _gameType==GAME_TYPE_CAREER && _isNationalSelector &&
+           _currentMenuPtr==(uintptr_t)_selectNationalTeamMenu;
+}
+static unsigned ct_selector_scan(uint32_t *selectable)
+{
+    unsigned span=0;
+    uint32_t mask=0;
+    for(unsigned i=0;i<CT_SELECTOR_OG_LIMIT;i++){
+        uint16_t slot,fileIdx;
+        uint8_t *block=GetPlayerInfoBreakPosition(&_careerTeam,(uint16_t)i,&slot,&fileIdx);
+        if(fileIdx>=CT_SELECTOR_OG_LIMIT)continue;
+        const PlayerFile *pf=(const PlayerFile *)(block+sizeof(TeamFile));
+        if((uint8_t)pf->playerName[0]==0xffu)continue;
+        span=i+1;
+        if(!(_careerIntlPlayersSelectableMask & (UINT32_C(1)<<fileIdx)))
+            mask|=UINT32_C(1)<<i;
+    }
+    if(selectable)*selectable=mask;
+    return span;
+}
+int Expanded_CtSelectorScroll(unsigned ordinal,unsigned dir)
+{
+    if(!ct_selector_active() || ordinal<8u || ordinal>=24u ||
+       (dir!=0u && dir!=4u))return 0;
+    uint32_t mask;
+    const unsigned span=ct_selector_scan(&mask);
+    unsigned offset,row;
+    if(!ExpCtScroll_Move(span,mask,s_ctSelectorOffset,ordinal-8u,
+                         dir==0u?-1:1,&offset,&row))return 0;
+    s_ctSelectorOffset=offset;
+    SetCurrentEntry((uint16_t)(8u+row));
+    return 1;
+}
+#endif
+static uint16_t ct_selector_row(uint16_t row)
+{
+#ifdef SWOS_SDL_BUILD
+    if(ct_selector_active() && row<16u)return (uint16_t)(s_ctSelectorOffset+row);
+#endif
+    return row;
+}
+static void ct_selector_refresh(void)
+{
+    Career_UpdateNationalTeamMenuEntries();
+#ifdef SWOS_SDL_BUILD
+    if(ct_selector_active()){
+        s_ctSelectorOffset=ExpCtScroll_Clamp(ct_selector_scan(NULL),s_ctSelectorOffset);
+        /* Sixteen numbered rows form a continuous viewport. The native
+         * overflow row and its lineup-rotation button are not actionable. */
+        _menuEntries[24].isInvisible=1;
+        _menuEntries[24].isDisabled=1;
+        _menuEntries[25].isInvisible=1;
+        _menuEntries[25].isDisabled=1;
+    }
+#endif
+}
+
 /* SelectNationalTeamInit — onInit for the national team selection menu.
  * Clears remove mask and pending add flag. If squad not full, enables
  * "add player" button (entry 3).
@@ -8266,6 +8335,9 @@ extern void Career_RemoveInternationalPlayersByMask(uint32_t removeMask);
 __attribute__((used, externally_visible))
 void SelectNationalTeamInit(void)
 {
+#ifdef SWOS_SDL_BUILD
+    s_ctSelectorOffset=0;
+#endif
     _careerIntlPlayersRemoveMask = 0;
     _careerNationalTeamHasPendingAddPlayer = 0;
     if (_careerNumPlayers != 20) {
@@ -8285,7 +8357,7 @@ void SelectNationalTeamFinish(void)
     uint16_t sf = _menuEntries[1].stringFlags;
     sf |= (1 << 13);
     _menuEntries[1].stringFlags = sf;
-    Career_UpdateNationalTeamMenuEntries();
+    ct_selector_refresh();
     Career_RebuildInternationalPlayerSelectionMasks();
     Career_UpdateRemovePlayersMenuEntry();
 }
@@ -8373,7 +8445,7 @@ void NationalTeamAddPlayer(void)
         }
     }
 
-    Career_UpdateNationalTeamMenuEntries();
+    ct_selector_refresh();
     Career_RebuildInternationalPlayerSelectionMasks();
     DrawMenu();
 }
@@ -8385,7 +8457,7 @@ void NationalTeamRemovePlayers(void)
 {
     Career_RemoveInternationalPlayersByMask(_careerIntlPlayersRemoveMask);
     _careerIntlPlayersRemoveMask = 0;
-    Career_UpdateNationalTeamMenuEntries();
+    ct_selector_refresh();
     Career_RebuildInternationalPlayerSelectionMasks();
     Career_UpdateRemovePlayersMenuEntry();
     SetCurrentEntry(4);
@@ -8400,7 +8472,7 @@ __attribute__((used, externally_visible))
 void SelectNationalTeamAbort(void)
 {
     _careerNationalTeamHasPendingAddPlayer = 0;
-    Career_UpdateNationalTeamMenuEntries();
+    ct_selector_refresh();
     Career_RebuildInternationalPlayerSelectionMasks();
     Career_UpdateRemovePlayersMenuEntry();
     SetCurrentEntry(3);
@@ -8418,10 +8490,18 @@ void SelectNationalTeamCommon(void *entryPtr)
     MenuEntry *a5 = (MenuEntry *)entryPtr;
     /* Get player index from current entry's ordinal relative to entry 8 */
     uint16_t d1 = a5->ordinal - _menuEntries[8].ordinal;
+#ifdef SWOS_SDL_BUILD
+    if(ct_selector_active() && d1>=16u)return;
+#endif
+    d1=ct_selector_row(d1);
 
     uint16_t slot, fileIdx;
     uint8_t *careerPlayer = GetPlayerInfoBreakPosition(
         &_careerTeam, d1, &slot, &fileIdx);
+#ifdef SWOS_SDL_BUILD
+    if(ct_selector_active() && (fileIdx>=CT_SELECTOR_OG_LIMIT ||
+       (_careerIntlPlayersSelectableMask & (UINT32_C(1)<<fileIdx))))return;
+#endif
 
     if (_careerNationalTeamHasPendingAddPlayer) {
         /* Place pending player into selected slot.
@@ -8438,7 +8518,7 @@ void SelectNationalTeamCommon(void *entryPtr)
 
         _careerNationalTeamHasPendingAddPlayer = 0;
         SetCurrentEntry(3);
-        Career_UpdateNationalTeamMenuEntries();
+        ct_selector_refresh();
         Career_UpdateRemovePlayersMenuEntry();
         Career_RebuildInternationalPlayerSelectionMasks();
         DrawMenu();
@@ -8504,11 +8584,14 @@ void SelectNationalTeamAfterDrawCommon(void *entryPtr)
     } else {
         /* Normal player slot */
         uint16_t relIdx = a5->ordinal - _menuEntries[8].ordinal;
-        d6 = (int16_t)(relIdx + 1);
-        uint16_t d1 = relIdx;
+#ifdef SWOS_SDL_BUILD
+        if(ct_selector_active() && relIdx>=16u)return;
+#endif
+        uint16_t d1 = ct_selector_row(relIdx);
+        d6 = (int16_t)(d1 + 1);
 
-        /* Entry for last slot (ordinal delta == 16) gets d6 = -1 */
-        if (d1 == 16)
+        /* Legacy non-scrolling overflow row has no number. */
+        if (relIdx == 16)
             d6 = -1;
 
         uint16_t slot, fileIdx;

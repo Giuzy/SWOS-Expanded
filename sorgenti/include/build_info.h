@@ -327,7 +327,8 @@
 /* v362: shared catalog roster lookup prototype fixes v361 Windows compile gate. */
 /* v363: declare existing QUICK scorer witness state before first use. */
 /* v364: CT WORLD, shared bench presentation and rules safety. */
-#define SWOS_EXPANDED_VERSION "00.13.364"
+/* v365: CT continuous roster viewport; OG 20-slot metadata unchanged. */
+#define SWOS_EXPANDED_VERSION "00.13.365"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

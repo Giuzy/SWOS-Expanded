@@ -2360,6 +2360,10 @@ no_event_or_done:
     {
         uint16_t dirIdx = (uint16_t)dir & 6;
 #ifdef SWOS_SDL_BUILD
+        { extern int Expanded_CtSelectorScroll(unsigned,unsigned);
+          if(selectedEntry && Expanded_CtSelectorScroll(selectedEntry->ordinal,dirIdx)){
+              DrawMenu();return;
+          } }
         { extern int Expanded_NominalSquadScroll(unsigned,unsigned);
           if(selectedEntry && Expanded_NominalSquadScroll(selectedEntry->ordinal,dirIdx)){
               DrawMenu();return;

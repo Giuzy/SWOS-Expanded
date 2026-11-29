@@ -1,3 +1,6 @@
+## 29/11/2026 — CT call-ups (v00.13.365)
+Approved: maximum 30 call-ups, same OG screen with a single continuously scrolling list (not pagination or cycling an EXTRA row). Prepared runtime: scroll viewport only, existing 20-slot OG metadata unchanged; target30, EXTRA candidates, suggestions and exact suspension-block fix remain pending. No Windows build/gameplay/continue proof. See RG-CT-OG-SHARED and ENGINE_CODE_DISCOVERIES.
+
 ## 28/11/2026 — v00.13.356: four more nominal countries (source, Windows NP)
 KGZ, TJK, UZB, FIJ: 54 clubs/1499 calendar-year 2026 nominal observations, 29 nominal +91 native =120 selectable, 91 inert. Existing OG welcome ACCEPT CONTRACT, SQUAD and VIEW WORLD only (+EXIT); 32 visible max, no native employment, results, CE, CAR, skill or new UI. See RG-NOMINAL-4-CALENDAR-COUNTRIES-2627. C and Windows gameplay/build not yet tested.
 

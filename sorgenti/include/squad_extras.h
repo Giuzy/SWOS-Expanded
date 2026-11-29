@@ -84,6 +84,10 @@ int32_t     SquadExtras_Nth(uint16_t team, int32_t n);
  * and saved in the same CAR. Non-career inspection retains its original cache. NULL: none. */
 PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index);
 PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index);
+/* Same roster selection, no promotion into the persistent match-extra store. */
+PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index);
+PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index);
+const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index);
 /* The checksum of a club's players 17.. as its team file has them, in order (the team check's
  * TEAMCHECK_PROTOCOL_EXTRAS); 0: the club has none. */
 int32_t     SquadExtras_Checksum(uint16_t team, uint8_t out[8]);

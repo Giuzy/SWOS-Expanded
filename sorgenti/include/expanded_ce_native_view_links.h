@@ -370,6 +370,7 @@ static void ce_cup_board_draw(void)
     _menuEntries[12].fg=(uintptr_t)s_ceCupBoard.t1;
     _menuEntries[13].fg=(uintptr_t)s_ceCupBoard.t2;
     if(s_ceCupBoard.after) {                    /* OG result header + NEXT MATCH */
+        Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);
         _menuEntries[11].fg=(uintptr_t)_aMinus;
         _menuEntries[14].fgWord=s_ceCupBoard.s1;_menuEntries[15].fgWord=s_ceCupBoard.s2;
         _menuEntries[14].isInvisible=_menuEntries[15].isInvisible=0;
@@ -380,6 +381,7 @@ static void ce_cup_board_draw(void)
     }
     _menuEntries[11].fg=(uintptr_t)_aV;
     _menuEntries[14].isInvisible=_menuEntries[15].isInvisible=1;
+    ce_strength_publish(2u,s_ceCupBoard.cur);
     if(s_ceCupBoard.cur==s_ceCupBoard.manager) {/* OG human tie: MATCH + RESULT */
         _menuEntries[3].isInvisible=0;
         _menuEntries[5].isInvisible=0;
@@ -552,6 +554,7 @@ int ExpandedUniversal_OGCupBoardPresent(void)
         static DIYCompetitionEx saved;
         memcpy(&saved,&_diyCompetitionStart,sizeof saved);
         ShowMenu(_diyCupMenu);
+    Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);
         memcpy(&_diyCompetitionStart,&saved,sizeof saved);
     }
     result=s_ceCupBoard.committed?2:1;

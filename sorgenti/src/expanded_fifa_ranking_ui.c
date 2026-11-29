@@ -3,6 +3,11 @@
  * the CE civil day. Native packed menu (_expandedNationRankingMenu) with the
  * original SWOS font and menu palette; rows painted after the entries. */
 #include "expanded_fifa_ranking.h"
+#include "expanded_universal_world_catalog.h"
+#include "team_db.h"
+#include "squad_extras.h"
+#include "expanded_ct_roster.h"
+#include <stdlib.h>
 #include "expanded_universal_car.h"
 #include "menu_system.h"
 #include "text_render.h"
@@ -29,6 +34,69 @@ extern MenuEntry _menuEntries[];
 #define NR_STEP 10
 static int s_nr_top;           /* first visible rank (0-based), view state only */
 static int s_nr_open;
+static int s_ct_suggest, s_ct_role;
+static char s_ct_title[48];
+static const char *const s_ct_roles[8]={"GOALKEEPERS","RIGHT BACKS","LEFT BACKS","CENTRE BACKS","RIGHT WINGERS","LEFT WINGERS","MIDFIELDERS","STRIKERS"};
+typedef struct CtSuggestion {char name[24],club[18];uint16_t team;uint8_t slot,role,score,called;} CtSuggestion;
+static CtSuggestion *s_ct_rows;
+static size_t s_ct_count,s_ct_cap,s_ct_start[9];
+extern uint8_t _nationalTeamNationality;
+extern uint16_t _careerUnavailablePlayerLookupTable[];
+extern uint16_t _isNationalSelector;
+static int ct_suggest_append(const TeamFileEx *t,const PlayerFile *p,unsigned slot)
+{
+    if(!p || !p->playerName[0] || (uint8_t)p->playerName[0]==0xffu ||
+       (uint8_t)p->nationality!=_nationalTeamNationality)return 1;
+    if(s_ct_count==s_ct_cap){
+        size_t cap=s_ct_cap?s_ct_cap*2u:128u;
+        if(cap<s_ct_cap || cap>SIZE_MAX/sizeof *s_ct_rows)return 0;
+        CtSuggestion *rows=realloc(s_ct_rows,cap*sizeof *rows);
+        if(!rows)return 0;
+        s_ct_rows=rows;s_ct_cap=cap;
+    }
+    CtSuggestion *v=&s_ct_rows[s_ct_count++];
+    memset(v,0,sizeof *v);
+    snprintf(v->name,sizeof v->name,"%.23s",(const char *)p->playerName);
+    snprintf(v->club,sizeof v->club,"%.17s",(const char *)t->team.teamName);
+    v->team=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+    v->slot=(uint8_t)slot;v->role=(uint8_t)(p->positionAndFace>>5);
+    /* Seven native 3-bit skills; OG goalkeepers use the stored price value. */
+    if(!v->role)v->score=(uint8_t)p->price;
+    else{
+        uint32_t skills=(((uint32_t)(uint8_t)p->passing<<24)|((uint32_t)(uint8_t)p->velocityHeading<<16)|
+            ((uint32_t)(uint8_t)p->tacklingControl<<8)|(uint8_t)p->speedFinishing)&0x07777777u;
+        for(unsigned k=0;k<7u;++k){v->score+=(uint8_t)(skills&7u);skills>>=4;}
+    }
+    for(unsigned k=0;k<EXP_CT_CAPACITY;++k)
+        if(_careerUnavailablePlayerLookupTable[2u*k]==v->team &&
+           _careerUnavailablePlayerLookupTable[2u*k+1u]==slot){v->called=1;break;}
+    return 1;
+}
+static int ct_suggest_team(const TeamFileEx *t,int extras)
+{
+    if(!t || (t->team.countryNumber>=80u && t->team.countryNumber<=85u))return 1;
+    for(unsigned i=0;i<16u;++i)if(!ct_suggest_append(t,&t->players[i],i))return 0;
+    if(extras){const uint16_t raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+        for(unsigned i=16u;i<30u;++i)
+            if(!ct_suggest_append(t,SquadExtras_PeekCallupRecord(raw,(uint16_t)i),i))return 0;
+    }
+    return 1;
+}
+static int ct_suggest_cmp(const void *a,const void *b)
+{
+    const CtSuggestion *x=a,*y=b;
+    if(x->role!=y->role)return (int)x->role-(int)y->role;
+    if(x->score!=y->score)return (int)y->score-(int)x->score;
+    int c=strcmp(x->name,y->name);if(c)return c;
+    if(x->team!=y->team)return x->team<y->team?-1:1;
+    return (int)x->slot-(int)y->slot;
+}
+static void ct_suggest_title(void)
+{
+    snprintf(s_ct_title,sizeof s_ct_title,"%s (%u)",s_ct_roles[s_ct_role],
+        (unsigned)(s_ct_start[s_ct_role+1]-s_ct_start[s_ct_role]));
+    _menuEntries[0].fg=(uintptr_t)s_ct_title;
+}
 
 int Expanded_NationRanking_Active(void)
 {
@@ -103,6 +171,30 @@ void Expanded_NationRankingDraw(void)
     int i;
     if(!Expanded_NationRanking_Active())return;
     if(green<0){green=nr_nearest(40,200,60);red=nr_nearest(230,40,40);grey=nr_nearest(170,170,170);}
+    if(s_ct_suggest){
+        nr_text(NR_X0+4,NR_Y0-10,white,"PLAYER");
+        nr_text(NR_X0+143,NR_Y0-10,white,"CLUB");
+        nr_right(NR_X0+298,NR_Y0-10,white,s_ct_role?"TOTAL":"GK VALUE");
+        for(i=0;i<NR_ROWS;++i){
+            size_t at=s_ct_start[s_ct_role]+(size_t)s_nr_top+(size_t)i;
+            if(at>=s_ct_start[s_ct_role+1])break;
+            const CtSuggestion *v=&s_ct_rows[at];
+            const int y=NR_Y0+i*NR_STEP+1;
+            char name[24],club[18],score[12];
+            snprintf(name,sizeof name,"%.20s",v->name);
+            snprintf(club,sizeof club,"%.17s",v->club);
+            while(name[0] && GetTextWidth((uint8_t *)name,_charTables[0])>126u)name[strlen(name)-1]=0;
+            while(club[0] && GetTextWidth((uint8_t *)club,_charTables[0])>108u)club[strlen(club)-1]=0;
+            nr_text(NR_X0+4,y,white,name);
+            nr_text(NR_X0+143,y,white,club);
+            if(v->called)nr_text(NR_X0+255,y,green,"CT");
+            else if(v->slot>=16u)nr_text(NR_X0+255,y,white,"X");
+            snprintf(score,sizeof score,"%u",(unsigned)v->score);
+            nr_right(NR_X0+298,y,white,score);
+        }
+        nr_text(12,217,white,"LEFT/RIGHT ROLE  UP/DOWN SCROLL");
+        return;
+    }
     /* column header (on the native header strip) */
     nr_text(NR_X0+4,NR_Y0-10,white,"MOV");
     nr_right(NR_X0+56,NR_Y0-10,white,"POS");
@@ -148,12 +240,20 @@ void Expanded_NationRankingInit(void)
      * the press that opened this screen is still down on its first frame
      * and closed it immediately (Windows 27/11). */
     back->controlMask=(1u<<5)|(1u<<3)|(1u<<4);
+    if(s_ct_suggest){back->controlMask|=(1u<<1)|(1u<<2);ct_suggest_title();}
 }
 void Expanded_NationRankingControl(void)
 {
-    const int n=(int)ExpFifa_Count();
+    const int n=s_ct_suggest?(int)(s_ct_start[s_ct_role+1]-s_ct_start[s_ct_role]):(int)ExpFifa_Count();
     const int max_top=n>NR_ROWS?n-NR_ROWS:0;
     if(_controlMask&(1u<<5)) {SetExitMenuFlag();return;}
+    if(s_ct_suggest && (_controlMask&((1u<<1)|(1u<<2)))){
+        static uint32_t last;
+        uint32_t now=SDL_GetTicks();
+        if(now-last<250u)return;
+        last=now;s_ct_role=(s_ct_role+((_controlMask&(1u<<1))?7:1))%8;
+        s_nr_top=0;ct_suggest_title();DrawMenu();return;
+    }
     if(_controlMask&((1u<<3)|(1u<<4))) {
         /* UP/DOWN are HELD states (every frame): one row on press, then
          * auto-repeat after 300 ms every 60 ms, like a held cursor key */
@@ -181,4 +281,43 @@ int Expanded_NationRankingButtonWanted(uint16_t country,uint16_t depth)
 {
     return World_Current()==WORLD_2627 && _gameType==4 && ExpFifa_Active() &&
            country==254u && depth==0u;
+}
+
+/* Reuse the native readonly ranking list, never a call-up or roster writer. */
+void Expanded_CtSuggestionsOpen(void)
+{
+    if(_gameType!=4 || !_isNationalSelector || s_nr_open)return;
+    s_ct_count=s_ct_cap=0;s_ct_rows=NULL;
+    int ok=1;
+    if(World_Current()==WORLD_2627){
+        const uint32_t n=ExpandedUniversalCatalog_RosterCount();
+        if(!n)ok=0;
+        for(uint32_t i=0;ok && i<n;++i)ok=ct_suggest_team(ExpandedUniversalCatalog_RosterAt(i),1);
+    }else{
+        for(int country=0;ok && country<256;++country){
+            if(country>=80 && country<=85)continue;
+            for(int k=0;ok;++k){
+                const TeamDbEntry *e=TeamDb_Entry(country,k);
+                if(!e)break;
+                ok=ct_suggest_team(&e->team,0);
+            }
+        }
+    }
+    if(ok){
+        if(s_ct_count>1u)qsort(s_ct_rows,s_ct_count,sizeof *s_ct_rows,ct_suggest_cmp);
+        size_t at=0;
+        for(unsigned role=0;role<8u;++role){
+            s_ct_start[role]=at;
+            while(at<s_ct_count && s_ct_rows[at].role==role)++at;
+        }
+        s_ct_start[8]=at;
+        s_ct_role=0;s_nr_top=0;s_ct_suggest=1;s_nr_open=1;
+        ShowMenu(_expandedNationRankingMenu);
+        s_nr_open=0;s_ct_suggest=0;
+    }else{
+        extern void ShowErrorMenu(uint8_t *);
+        static uint8_t error[]="PLAYER DATA UNAVAILABLE";
+        ShowErrorMenu(error);
+    }
+    free(s_ct_rows);s_ct_rows=NULL;s_ct_count=s_ct_cap=0;
 }

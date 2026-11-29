@@ -3282,9 +3282,11 @@ void SelectTeamsFinalMenu(uint16_t mode)
 #ifdef SWOS_SDL_BUILD
     union { void *alignment; uint8_t ids[65]; } worldClubCountries;
     const ExpNominalCountry *nominalCountry=NULL;
+    extern int Expanded_CtClubWorldPickerActive(void);
     const int modernClubPicker=ExpandedNational_ClubPickerEnabled(
         Expanded_StartClubPickerActive(),_gameType==GAME_TYPE_CAREER,
-        _chooseCompetitionOnly,_isNationalSelector,Expanded_OfferPickerActive());
+        _chooseCompetitionOnly,_isNationalSelector && !Expanded_CtClubWorldPickerActive(),
+        Expanded_OfferPickerActive());
     extern uint8_t _aSelectTeamToMa[];
     const int mapScope=(uint8_t)mode==255u && _gameType==GAME_TYPE_CAREER &&
         !Expanded_OfferPickerActive() && ((_chooseCompetitionOnly && !_loadTeam) ||

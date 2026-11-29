@@ -23,6 +23,7 @@
 #include "expanded_ce_engine.h" /* Fase 2: competition rules for every CE table */
 #include "expanded_ce_viewer.h"
 #include "play_match_menu.h" /* canonical OG TEAM_COMPUTER, no inline magic number */
+#include "platform_sdl.h" /* diagnostic overlay, no native menu writes */
 #endif
 #include "diy_competition.h"
 #include "comp_identity.h"
@@ -121,6 +122,7 @@ static int ce_native_cup_scroll(int direction);
 /* v342 OG cup board for the manager knockout fixture (CE projection). */
 static int ce_cup_board_is_active(void);
 static void ce_cup_board_draw(void);
+static void ce_strength_publish(unsigned board,uint64_t event);
 static void ce_cup_board_action(unsigned mode);
 static void ce_cup_board_next(void);
 #endif
@@ -9511,6 +9513,9 @@ void DIYLeagueTournament_UpdateViewOptionsAvailability(void)
 __attribute__((used, externally_visible))
 void DIYSetTeamNamesAndResults(void)
 {
+#ifdef SWOS_SDL_BUILD
+    Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1); /* result header is not a preview */
+#endif
     TeamFileEx *a1 = _diyLeftTeamPtr;
     TeamFileEx *a2 = _diyRightTeamPtr;
     uint16_t d1 = _diyLeftTeamResult;
@@ -9668,6 +9673,10 @@ void DIYLeagueTournament_SetupCurrentFixtureTeamNames(void)
 
     e++;  /* entry 15 — invisible */
     e->isInvisible = 1;
+#ifdef SWOS_SDL_BUILD
+    if(s_ceBoardActive && !s_ceBoardViewOnly)ce_strength_publish(1u,s_ceBoardEventId);
+    else Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);
+#endif
 }
 
 /* ================================================================
@@ -10948,6 +10957,48 @@ static int ce_rules_open_board(void)
     if(f)(void)ExpCeViewer_OpenBasicRules(f->key.edition);
     return 1;
 }
+/* Actual CE fixture identity, same resident roster mapping as run_match.
+ * Preview values are derived by the OG skill routine, not a CE rating.
+ * Name coordinates are taken from the already unpacked OG header entries. */
+static void ce_strength_publish(unsigned board,uint64_t event)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const ExpandedUniversalFixture *f=r?ExpandedUniversal_Find(r,event):NULL;
+    ExpCeMatchRules mr;
+    ExpCeTableRules tr;
+    ExpandedClubKey manager={0};
+    extern uint16_t _youreSacked;
+    extern void *_charTables[];
+    int valid[2]={-1,-1},x[2]={0,0},y[2]={0,0};
+    const uint16_t raw=(uint16_t)(((uint16_t)_careerTeam.team.countryNumber<<8)|_careerTeam.team.teamOrdinal);
+    const int hasManager=!_youreSacked && _selTeamNumber==raw &&
+        ExpandedUniversal_NativeTeamKey(&_careerTeam,&manager);
+    if(!f || !ExpCe_RulesForFixture(f,&mr,&tr)){
+        Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);return;
+    }
+    for(unsigned i=0;i<2u;++i) {
+        const ExpandedClubKey key=i?f->away:f->home;
+        const int own=hasManager && ExpandedClubKey_Equal(manager,key);
+        TeamFileEx *team=own?&_careerTeam:ExpandedUniversalCatalog_Roster(key);
+        const MenuEntry *e=&_menuEntries[12u+i];
+        uint16_t strength;
+        uint8_t *chars=(uint8_t *)_charTables[(e->stringFlags&STR_FLAGS_MASK)>>4];
+        if(e->isInvisible || !e->fg || !chars || e->y<8u)continue;
+        {
+            uint8_t name[18];
+            unsigned w;
+            snprintf((char *)name,sizeof name,"%.17s",(const char *)e->fg);
+            w=GetTextWidth(name,chars);
+            if(e->stringFlags&0x8000u)x[i]=(int)e->x+(int)w/2;
+            else if(e->stringFlags&0x4000u)x[i]=(int)e->x+(int)e->dwWidth-1-(int)w/2;
+            else x[i]=(int)e->x+(int)e->dwWidth/2;
+            y[i]=(int)e->y-8;
+        }
+        if(MatchSim_DebugPreviewStrength(team,mr.bench,mr.discipline,!own,&strength))
+            valid[i]=(int)strength;
+    }
+    Platform_DebugStrengthPublish(board,x[0],y[0],valid[0],x[1],y[1],valid[1]);
+}
 #include "expanded_ce_native_view_links.h"
 static int ce_native_cup_is_active(void){return s_ceNativeCup.active;}
 static int ce_native_cup_scroll(int direction)
@@ -11443,6 +11494,7 @@ static int ce_board_project(const ExpandedUniversalFixture *f,
 restore:
     memset(&s_ceExtra,0,sizeof s_ceExtra);
     s_ceBoardActive=0;s_ceBoardViewOnly=0;s_ceBoardRoundDone=0;
+    Platform_DebugStrengthPublish(0u,0,0,-1,0,0,-1);
     s_ceBoardRoundCount=0u;
     ce_board_restore_original();
     free(s_ceBoardWorkingTeams);s_ceBoardWorkingTeams=NULL;

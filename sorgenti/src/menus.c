@@ -3739,6 +3739,9 @@ void PrintNameAndSeason(void)
     PrintFormatted(fmt, entry2Str, year, d1, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
+#ifdef SWOS_SDL_BUILD
+static void ct_nations_world(MenuEntry *entry);
+#endif
 /* SetNationalSelectorButtons — configure national team selector buttons (SWOS2.s line 60517) */
 __attribute__((used, externally_visible))
 void SetNationalSelectorButtons(void)
@@ -3772,8 +3775,19 @@ void SetNationalSelectorButtons(void)
     }
 #endif
 
-    /* Hide entry 6 (CLUB BUSINESS) for national selector */
+    /* National job: reuse the vacated CLUB BUSINESS button, not a new row. */
     _menuEntries[6].isInvisible = 1;
+#ifdef SWOS_SDL_BUILD
+    if(ExpandedUniversalLive_Active()) {
+        MenuEntry *nations=&_menuEntries[6];
+        nations->fg=(uintptr_t)"NATIONS";
+        nations->isInvisible=0;nations->isDisabled=0;
+        nations->bgColor=(nations->bgColor&0xFFF0)|COLOR_ORANGE_TO_BROWN_4;
+        nations->onSelect=ct_nations_world;
+        nations->rightEntry=9;nations->upEntry=5;
+        _menuEntries[9].leftEntry=6;
+    }
+#endif
 
     if (ExpCtRoster_Ready(_careerNumPlayers))
         return;
@@ -4067,8 +4081,10 @@ static int exp_universal_contest_action(MenuEntry *entry)
         if(result==2) {
             fprintf(stderr,"[universal-manager-menu] MATCH_COMMITTED "
                 "owner=CE postmatch=NO_OLD_TSKC_WITNESS=1\n");
-            /* Repaint only: the old UpdateCareerAfterMatch and other OG
-             * score writers do not own this JSON fixture. */
+            /* Board has fully unwound; its event pointers are no longer live.
+             * Publish newly qualified phases on this civil day, before the
+             * manager sees the calendar again. No legacy score writer. */
+            ExpandedUniversalLive_RefreshLifecycleAfterBoard();
             /* v342: F12+3 SACK NEXT and the ordinary dismissal check after a CE match */
             { extern int Expanded_HandleSackingAfterMatch(void);
               if (Expanded_HandleSackingAfterMatch()) return 1; }
@@ -4489,17 +4505,35 @@ void TransfersMenu(void)
 }
 
 static void ChooseCompetitionMenuForCountry(uint16_t country);
+#ifdef SWOS_SDL_BUILD
+/* Scope only the read-only chooser, never change the manager's real job. */
+static int s_ctClubWorldPicker;
+int Expanded_CtClubWorldPickerActive(void){return s_ctClubWorldPicker;}
+static void ct_world_browse(int clubs)
+{
+    extern void Expanded_UnemployedDebugWorld(MenuEntry *);
+    const int saved=s_ctClubWorldPicker;
+    s_ctClubWorldPicker=clubs;
+    Expanded_UnemployedDebugWorld(NULL);
+    s_ctClubWorldPicker=saved;
+    ContestMenuOnReturn();
+    _fireResetFlag=1;
+}
+static void ct_nations_world(MenuEntry *entry)
+{
+    (void)entry;
+    if(_gameType==GAME_TYPE_CAREER && _isNationalSelector && ExpandedUniversalLive_Active())
+        ct_world_browse(0);
+}
+#endif
 /* ViewWorldMenu — view world competitions (SWOS2.s line 59996) */
 __attribute__((used, externally_visible))
 void ViewWorldMenu(void)
 {
 #ifdef SWOS_SDL_BUILD
     if (_gameType==GAME_TYPE_CAREER && _isNationalSelector && ExpandedUniversalLive_Active()) {
-        /* Same read-only CE world picker as the unemployed career; no club-slot editor. */
-        extern void Expanded_UnemployedDebugWorld(MenuEntry *);
-        Expanded_UnemployedDebugWorld(NULL);
-        ContestMenuOnReturn();
-        _fireResetFlag=1;
+        /* Same club country projection as the employed club WORLD, read-only. */
+        ct_world_browse(1);
         return;
     }
 #endif
@@ -8298,6 +8332,17 @@ static uint16_t ct_selector_row(uint16_t row)
 #endif
     return row;
 }
+#ifdef SWOS_SDL_BUILD
+static void ct_suggest_players(MenuEntry *entry)
+{
+    extern void Expanded_CtSuggestionsOpen(void);
+    (void)entry;
+    if(ct_selector_active() && !_careerNationalTeamHasPendingAddPlayer){
+        Expanded_CtSuggestionsOpen();
+        _fireResetFlag=1;
+    }
+}
+#endif
 static void ct_selector_refresh(void)
 {
     Career_UpdateNationalTeamMenuEntries();
@@ -8308,8 +8353,25 @@ static void ct_selector_refresh(void)
          * overflow row and its lineup-rotation button are not actionable. */
         _menuEntries[24].isInvisible=1;
         _menuEntries[24].isDisabled=1;
+        /* The obsolete rotate button is replaced by the approved suggestion
+         * action, in the gap above the existing bottom actions. */
         _menuEntries[25].isInvisible=1;
         _menuEntries[25].isDisabled=1;
+        if(!_careerNationalTeamHasPendingAddPlayer){
+            MenuEntry *e=&_menuEntries[25];
+            *e=_menuEntries[3];
+            e->ordinal=25;e->alreadyDrawn=0;
+            e->x=_menuEntries[8].x;
+            e->y=_menuEntries[3].y-15u;e->dwWidth=130u;e->dwHeight=12u;
+            e->fg=(uintptr_t)"SUGGEST PLAYERS";
+            e->onSelect=ct_suggest_players;e->beforeDraw=NULL;e->afterDrawCb=NULL;
+            e->isInvisible=e->isDisabled=0;
+            e->leftEntry=e->rightEntry=-1;e->upEntry=23;e->downEntry=3;
+            e->skipLeftEntry=e->skipRightEntry=e->skipUpEntry=e->skipDownEntry=-1;
+            _menuEntries[3].upEntry=25;_menuEntries[23].downEntry=25;
+        }else{
+            _menuEntries[3].upEntry=24;_menuEntries[23].downEntry=24;
+        }
     }
 #endif
 }

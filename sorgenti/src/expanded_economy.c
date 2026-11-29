@@ -2755,6 +2755,9 @@ static void ui_ce_round_text(const ExpandedUniversalRegistry *reg,const Expanded
     const ExpCeDef *dp=ExpCe_Definition(f->key.edition.competition.stable_competition);
     const int playout=phase==EXP_CE_PLAYOUT_PHASE && dp && ExpCe_PlayoutActive(dp);   /* v00.13.357 */
     if(playout)snprintf(out,n,"PLAY-OUT");
+    else if(club.kind==EXP_PARTICIPANT_NATIONAL && dp && phase<dp->nphases &&
+            dp->phases[phase].name[0])
+        snprintf(out,n,"%s",dp->phases[phase].name);
     else if(ties==1u)snprintf(out,n,"FINAL");
     else if(ties==2u)snprintf(out,n,"SEMI-FINAL");
     else if(ties==4u)snprintf(out,n,"QUARTER-FINAL");

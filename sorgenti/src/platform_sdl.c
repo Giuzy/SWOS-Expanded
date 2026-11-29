@@ -385,6 +385,20 @@ static volatile Uint32 s_last_main_render_ms;
 static volatile int s_screenshot_request;
 /* One F12 read-only OG dashboard; no obsolete F12+C / F10 subpages. */
 static volatile int s_world_debug_visible;
+static SDL_atomic_t s_debug_strength_visible,s_debug_strength_board;
+static SDL_atomic_t s_debug_strength_xy[2],s_debug_strength_value[2];
+void Platform_DebugStrengthPublish(unsigned board,int x1,int y1,int v1,int x2,int y2,int v2)
+{
+    SDL_AtomicSet(&s_debug_strength_board,0);
+    if(board<1u || board>2u)return;
+    const int x[2]={x1,x2},y[2]={y1,y2},v[2]={v1,v2};
+    for(unsigned i=0;i<2u;++i){
+        const int ok=x[i]>0 && x[i]<512 && y[i]>0 && y[i]<512;
+        SDL_AtomicSet(&s_debug_strength_xy[i],ok?(x[i]|(y[i]<<9)):0);
+        SDL_AtomicSet(&s_debug_strength_value[i],v[i]);
+    }
+    SDL_AtomicSet(&s_debug_strength_board,(int)board);
+}
 /* F12+9 timing page, F12+0 original OG health page. */
 static volatile int s_world_perf_page;
 /* Do not mix timing samples from the two careers when switching worlds
@@ -2110,6 +2124,10 @@ static void pump_events_any_thread(void)
                     s_world_perf_page=0;
                     continue;
                 }
+                if (code == SDLK_s) {
+                    SDL_AtomicSet(&s_debug_strength_visible,!SDL_AtomicGet(&s_debug_strength_visible));
+                    continue;
+                }
                 if (code == SDLK_o) {
                     /* One-shot +7 civil days: event pump only ARMS,
                      * never generates a club, OG match or offer here. */
@@ -2716,6 +2734,29 @@ static void splash_text_tinted(int x,int y,const char *txt,
             }
     }
 }
+/* Renderer only reads the atomic, game-thread-published diagnostic. No OG calls. */
+static void draw_og_strength_overlay(void)
+{
+    extern volatile uintptr_t _currentMenuPtr;
+    extern uint8_t _diyLeagueTournamentMenu[],_diyCupMenu[];
+    const int board=SDL_AtomicGet(&s_debug_strength_board);
+    if(!SDL_AtomicGet(&s_debug_strength_visible) || s_world_debug_visible ||
+       !s_renderer || (board!=1 && board!=2) ||
+       _currentMenuPtr!=(uintptr_t)(board==1?_diyLeagueTournamentMenu:_diyCupMenu))return;
+    for(unsigned i=0;i<2u;++i){
+        const int xy=SDL_AtomicGet(&s_debug_strength_xy[i]);
+        const int v=SDL_AtomicGet(&s_debug_strength_value[i]);
+        char s[8];int x=xy&511,y=(xy>>9)&511;
+        if(!xy)continue;
+        if(s_stretch && s_menu_art_fullscreen && _screen_width==336 && _screen_height==272){
+            x=x*336/320;y=y*272/256;
+        }
+        if(v<0)snprintf(s,sizeof s,"--");else snprintf(s,sizeof s,"%u",(unsigned)v);
+        x-=(int)(strlen(s)*7u-2u)/2;
+        if(x>=0 && x+7*(int)strlen(s)<_screen_width && y>=0 && y+7<_screen_height)
+            splash_text_tinted(x,y,s,255,230,90);
+    }
+}
 /* During the historical catch-up, hide native standings as they are
  * recalculated. We are still running the original competition handlers
  * underneath; render a stable, opaque progress view at PRESENT time only.
@@ -3007,6 +3048,8 @@ static void draw_world_debug_overlay(void)
         goto finish;
     }
     diag_f12_line(26,25,"F12 / MONDO OG - COPERTURA E SALUTE",88,207,255);
+    snprintf(line,sizeof line,"F12+S STRENGTH [%s]",SDL_AtomicGet(&s_debug_strength_visible)?"ON":"OFF");
+    diag_f12_line(420,25,line,SDL_AtomicGet(&s_debug_strength_visible)?100:162,232,193);
     /* F12+1/2/3 already work; reserve ONLY the far-right header
      * x=680..935 (960px logical). Never overlap the left title, world,
      * civil date, phase or the right-column audit beginning at y=109.
@@ -3668,6 +3711,7 @@ shots_done:
     draw_approved_match_stats();
     draw_exit_confirmation();
     draw_midseason_catchup_overlay();
+    draw_og_strength_overlay();
     draw_world_debug_overlay();
     if (pump_full && s_debug_capture_request) {
         capture_debug_presented_png();

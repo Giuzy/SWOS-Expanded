@@ -34,6 +34,7 @@ int ExpandedUniversalLive_ClubNameCompare(void *user,ExpandedClubKey a,
                                           ExpandedClubKey b);
 /* 0 not owned, 1 handled/blocked, 2 actual OG + CAR completed. */
 int ExpandedUniversalLive_ManagerDueIsNonLeague(void);
+void ExpandedUniversalLive_RefreshLifecycleAfterBoard(void); /* after committed native modal exits; same civil day */
 int ExpandedUniversalLive_PlayManager(void); /* only manual real OG 50 Hz */
 int ExpandedUniversalLive_ViewManagerResult(void); /* OG fast, same CAR */
 /* OG board VIEW RESULT of a CPU fixture in the manager's league round:

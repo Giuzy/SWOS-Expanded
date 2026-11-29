@@ -1067,6 +1067,20 @@ int ExpandedUniversalLive_ManagerDueIsNonLeague(void)
     f=exp_live_manager_fixture(r,manager);
     return f && f->day_index==today && !exp_live_is_league_round(f);
 }
+/* Called ONLY after the entire native league/cup/lineup modal unwinds.
+ * Tick may insert/prune/reallocate fixtures, so never call from a board
+ * action or from a readonly calendar renderer. No advancement or CPU run.
+ * The previous per-match CAR is durable; lifecycle uses existing next
+ * checkpoint policy exactly like an ordinary FORWARD tick. */
+void ExpandedUniversalLive_RefreshLifecycleAfterBoard(void)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    if(!ExpandedUniversalLive_Active() || !r || r->recovery_required || _quitToDos)return;
+    const int32_t day=r->scheduler.clock.day_index;
+    const int changes=ExpCe_Tick(r,&s_ce_host,day);
+    fprintf(stderr,"[universal-live] POST_BOARD_LIFECYCLE day=%ld changes=%d same-clock=1\n",
+            (long)day,changes);
+}
 int ExpandedUniversalLive_PlayManager(void)
 {
     return exp_universal_live_manager_action(1);

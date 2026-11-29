@@ -1,3 +1,6 @@
+## 29/11/2026 — approved CT navigation and suggestions
+WORLD club competitions, NATIONS national view (2627); suggestions in call-up screen, 8 OG role lists, descending total native skills (GK OG keeper value), manual choices only. F12+S default OFF, small OG base-strength diagnostic above both current fixture names, CPU included. No sporting rule change. National knockout calendar shows real qualified fixtures only; no fictitious future matches. See RG for source/QA status.
+
 ## 29/11/2026 — v00.13.366 (source, Windows not tested)
 Approved: CT 30 call-ups with continuous OG list; min20 remains readiness threshold, 30 not mandatory. SDL metadata extension preserves original CAR fields; legacy tail initialized, runtime/CONTINUE untested. VIEW COMPETITIONS manager TABLE uses native readonly OG board + original STATS; other unsupported views retain truthful fallback. Calendar retains centered blue cursor except at first rows without preceding fixtures; end padding preserved. Isolated roster/viewport tests PASS. EXTRA candidate access, suggestions and post-match extra press remain pending. See RG-CT-OG-SHARED / RG-CT-CALENDAR v366 for evidence and tests.
 

@@ -56,6 +56,9 @@ int16_t CalcTeamPriceRankPercentOffset(const void *compRaw, TeamFile *team);
 
 /* --- GetPlayerPrice + UpdatePlayerPositionAndReturnRole (Chunk 187) --- */
 int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t playerNumber);
+#ifdef SWOS_SDL_BUILD
+int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,uint16_t discipline,int computer,uint16_t *out);
+#endif
 uint32_t UpdatePlayerPositionAndReturnRole(TeamFileEx *team, uint16_t playerIdx);
 
 /* --- BuildMatchResultString (Chunk 106) --- */

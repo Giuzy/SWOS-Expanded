@@ -281,7 +281,7 @@ uint8_t *SquadExtras_GetPlayer(uint16_t team, uint16_t index)
     return s_blank;
 }
 
-PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index)
+static PlayerFile *bench_player(uint16_t team,int32_t n,uint16_t *index,int promote)
 {
     if (World_Current() == WORLD_9697 || n < 0)
         return NULL;
@@ -292,12 +292,17 @@ PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index)
             continue;
         if (n-- == 0) {
             *index = (uint16_t)(16 + i);
-            if(career && team!=_selTeamNumber)return effective_player(b,*index,1);
+            if(career && team!=_selTeamNumber)return effective_player(b,*index,promote);
             return &b->p[i];
         }
     }
     return NULL;
 }
+
+PlayerFile *SquadExtras_BenchPlayer(uint16_t team,int32_t n,uint16_t *index)
+{return bench_player(team,n,index,1);}
+PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index)
+{return bench_player(team,n,index,0);}
 
 /* Netplay checksum not used by Expanded; no new netplay subsystem. */
 int32_t SquadExtras_Checksum(uint16_t team, uint8_t out[8])
@@ -306,15 +311,27 @@ int32_t SquadExtras_Checksum(uint16_t team, uint8_t out[8])
     return 0;
 }
 
-PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index)
+static PlayerFile *bench_record(uint16_t team,uint16_t index,int promote)
 {
     if (World_Current() == WORLD_9697 || index < 16 || index >= 16 + SQX_MAX)
         return NULL;
     if(SquadExtras_On() && team!=_selTeamNumber)
-        return effective_player(block(team),index,1);
+        return effective_player(block(team),index,promote);
     Block *b = block(team);
     const int32_t i = index - 16;
     return i < b->n && b->p[i].playerName[0] ? &b->p[i] : NULL;
+}
+
+PlayerFile *SquadExtras_BenchRecord(uint16_t team,uint16_t index)
+{return bench_record(team,index,1);}
+PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index)
+{return bench_record(team,index,0);}
+
+/* CT scouting is a read-only club query, independent of the club manager gate. */
+const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index)
+{
+    if(World_Current()==WORLD_9697 || index<16u || index>=16u+SQX_MAX)return NULL;
+    return effective_player(block(team),index,0);
 }
 
 int32_t SquadExtras_Nth(uint16_t team, int32_t n)
@@ -498,6 +515,9 @@ PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index)
     return 0;
 }
 PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index) { (void)team; (void)index; return 0; }
+PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index){(void)team;(void)n;(void)index;return 0;}
+PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
+const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
 int32_t SquadExtras_Checksum(uint16_t team, uint8_t out[8]) { (void)team; (void)out; return 0; }
 uint16_t SquadExtras_MarketPick(uint16_t team, uint16_t pick) { (void)team; return pick; }
 void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name)

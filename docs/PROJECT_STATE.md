@@ -1,3 +1,6 @@
+## 29/11/2026 — v00.13.368 (source candidate, Windows not tested)
+CT WORLD opens club projection, NATIONS reuses former CT WORLD in CE2627. SUGGEST PLAYERS readonly per OG role: native club records, 2627 EXTRA marked, no auto callup; EXTRA manual add still unavailable. F12+S toggles both fixture teams' OG QUICK base-skill preview, not final randomized index. Same-day post-board CE lifecycle refresh, canonical national KO phase names. Exact Nations League missing-round report not reproduced without later CAR/log. See RG-CT-CALENDAR / RG-CT-OG-SHARED / RG-QUICK-STATUS-SYMMETRY. C/Windows/gameplay/CONTINUE NP.
+
 ## 29/11/2026 — v00.13.366 (source, Windows not tested)
 Approved: CT 30 call-ups with continuous OG list; min20 remains readiness threshold, 30 not mandatory. SDL metadata extension preserves original CAR fields; legacy tail initialized, runtime/CONTINUE untested. VIEW COMPETITIONS manager TABLE uses native readonly OG board + original STATS; other unsupported views retain truthful fallback. Calendar retains centered blue cursor except at first rows without preceding fixtures; end padding preserved. Isolated roster/viewport tests PASS. EXTRA candidate access, suggestions and post-match extra press remain pending. See RG-CT-OG-SHARED / RG-CT-CALENDAR v366 for evidence and tests.
 

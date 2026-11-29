@@ -66,13 +66,17 @@ extern TeamFileEx _careerTeam;
  * are the club's players 17.. (SquadExtras_BenchPlayer, the same order the 50 Hz nomination uses),
  * file indices 16..29. These two helpers are the ONLY readers of that extension; every legacy path
  * (slot < 16, index < 16) is byte-identical to before. */
+static int s_debug_preview_active;
 static int quickSlotFile(TeamFileEx *team,const uint8_t *playerNums,unsigned slot)
 {
     uint16_t idx=0;
     if(slot<16u)return (int)playerNums[slot];
     if(team==&_careerTeam || slot>=26u)return -1;     /* the manager's own club: his 32 records are in playerNums */
-    if(!SquadExtras_BenchPlayer((uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal),
-                                (int32_t)(slot-16u),&idx) || idx<16u || idx>=32u)return -1;
+    const uint16_t raw=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
+    PlayerFile *p=s_debug_preview_active?
+        SquadExtras_PeekBenchPlayer(raw,(int32_t)(slot-16u),&idx):
+        SquadExtras_BenchPlayer(raw,(int32_t)(slot-16u),&idx);
+    if(!p || idx<16u || idx>=32u)return -1;
     return (int)idx;
 }
 static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
@@ -80,7 +84,9 @@ static PlayerFile *quickRec(TeamFileEx *team,unsigned idx)
     static PlayerFile s_blank;
     PlayerFile *r;
     if(idx<16u || team==&_careerTeam)return &team->players[idx];
-    r=SquadExtras_BenchRecord((uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal),(uint16_t)idx);
+    const uint16_t raw=(uint16_t)(((uint16_t)team->team.countryNumber<<8)|team->team.teamOrdinal);
+    r=s_debug_preview_active?SquadExtras_PeekBenchRecord(raw,(uint16_t)idx):
+        SquadExtras_BenchRecord(raw,(uint16_t)idx);
     if(r)return r;
     memset(&s_blank,0,sizeof s_blank);
     return &s_blank;
@@ -2353,3 +2359,66 @@ storeResult:
         return ((uint32_t)role << 16) | (posVal & 0xFFFF);
     }
 }
+
+#ifdef SWOS_SDL_BUILD
+/* Debug preview only: exact OG base skill computation on current lineup/status,
+ * before the real QUICK path applies its random/status and price-rank offsets.
+ * No call to CalculateViewResult, no RNG, no lasting roster/scratch writes.
+ * Only the game/UI owner thread invokes this (never the SDL render worker). */
+int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,
+                                  uint16_t discipline,int computer,uint16_t *out)
+{
+    PlayerFile *records[32]={0};
+    int8_t savedCache[32];
+    uint8_t savedPositions[32];
+    unsigned i,used=0u;
+    uint16_t result;
+    if(!team || !out || bench>15u || team->team.tactics>=19u ||
+       !_teamTacticsTable[team->team.tactics])return 0;
+    if(s_debug_preview_active)return 0;
+    s_debug_preview_active=1;
+    /* Validate the exact slots the OG function will visit before any write. */
+    for(i=0u;i<11u+bench;++i) {
+        int idx;
+        PlayerFile *pf;
+        if(team==&_careerTeam)idx=(int)_currentMatchPlayers[i];
+        else idx=quickSlotFile(team,team->team.playerNumbers,i);
+        if(team!=&_careerTeam && i>=16u && idx<0)continue;
+        if(idx<0 || idx>=32 ||
+           (team!=&_careerTeam && i<16u && idx>=16) || records[idx])goto invalid;
+        if(team!=&_careerTeam && idx>=16)
+            pf=SquadExtras_PeekBenchRecord((uint16_t)(((uint16_t)team->team.countryNumber<<8)|
+                                         team->team.teamOrdinal),(uint16_t)idx);
+        else
+            pf=(PlayerFile *)((uint8_t *)team+sizeof(TeamFile)+(size_t)idx*sizeof(PlayerFile));
+        if(!pf || (i<11u && (!pf->playerName[0] || (uint8_t)pf->playerName[0]==0xffu)))goto invalid;
+        records[idx]=pf;savedCache[idx]=pf->cachedMatchValue;
+        if(i>=11u)++used;
+    }
+    if(bench && !used)goto invalid; /* OG bench average must have a divisor */
+    memcpy(savedPositions,_playerPositionsArray,sizeof savedPositions);
+    {
+        const uint8_t dirty=team->team.playerValuesDirty,quick=g_expQuickStatusComputer;
+        const uint16_t controls=team->team.teamControls,mode=_inEditTactics;
+        const uint16_t skill=_teamSkillCurrent,divisor=oldPlayerSkillDivisor;
+        const uint16_t factor=_totalSkillsFactorSum,at=_numPlayersAtQuadrant;
+        const uintptr_t pos=_plPositions;
+        if(computer)team->team.teamControls=TEAM_COMPUTER;
+        team->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+        g_expQuickStatusComputer=1u;_inEditTactics=discipline;
+        result=ComputeOldPlayerSkillForViewResult(team,bench);
+        for(i=0u;i<32u;++i)if(records[i])records[i]->cachedMatchValue=savedCache[i];
+        memcpy(_playerPositionsArray,savedPositions,sizeof savedPositions);
+        team->team.playerValuesDirty=dirty;team->team.teamControls=controls;
+        g_expQuickStatusComputer=quick;_inEditTactics=mode;
+        _teamSkillCurrent=skill;oldPlayerSkillDivisor=divisor;
+        _totalSkillsFactorSum=factor;_numPlayersAtQuadrant=at;_plPositions=pos;
+    }
+    *out=result;
+    s_debug_preview_active=0;
+    return 1;
+invalid:
+    s_debug_preview_active=0;
+    return 0;
+}
+#endif

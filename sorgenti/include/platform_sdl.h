@@ -259,6 +259,8 @@ enum {
     PLATFORM_RESOURCE_FORWARD_END=3
 };
 void Platform_ResourceSample(unsigned mode);
+/* Debug only: owner-thread preview published for the two native fixture labels. */
+void Platform_DebugStrengthPublish(unsigned board,int x1,int y1,int v1,int x2,int y2,int v2);
 
 /* Ask the OS for a 1 ms sleep granularity (src/platform_timer.c). Only Windows
  * needs it; call it before anything sleeps. Returns 0 if the request failed. */

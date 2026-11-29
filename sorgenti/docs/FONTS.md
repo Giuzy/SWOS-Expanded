@@ -208,3 +208,7 @@ Approved bench panel without players, arrow or grass: data/expanded/bench_long.p
 
 ### 26/11/2026 — Dipendenza zoom e layering, audit v315
 V move_camera.c targetY449 e metà altezza aim, platform_sdl.c draw_world_and_hud presenta il solo worldSrc già renderizzato; semplice riduzione texture non mostra altro pitch. game_loop.c DrawSprites precede DrawBenchAndSubsMenu: pannello trasparente dietro gli occupanti, non overlay finale sopra i giocatori. 15 posti e ancoraggio approvati: Y304..575 per centri estremi, prima di margini; 272px nominali non bastano necessariamente, 200px DOS no. Zoom temporaneo reale o layout entro viewport da realizzare preservando camera simulata/controlli. Nessuna modifica asset, rendering o visual QA in questo audit. RG-MATCH-BENCH-EXT.
+
+
+## 29/11/2026 — v368 approved CT NATIONS and OG strength diagnostic (source only)
+Reuse vacated CT CLUB BUSINESS entry6, NATIONS label, existing OG nav; WORLD uses club projection. F12+S STRENGTH OFF by default; 5x7 existing SDL debug glyphs placed above actual aligned names of current fixture on native league/cup screens, both CPU and manager. No native table layout or font asset change. Result headers/readonly WORLD excluded; rendering and focus Windows NP.

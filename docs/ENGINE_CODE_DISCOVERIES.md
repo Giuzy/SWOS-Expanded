@@ -1,3 +1,6 @@
+## 29/11/2026 — v368 CT suggestions / strength / lifecycle
+OG ComputeOldPlayerSkillForViewResult is a mutating base-index routine; preview restores known cache/scratch, uses nonpromoting EXTRA access and publishes renderer-only values. Not a prediction of actual 50 Hz strength or final QUICK index. CT suggestion reuses OG nationality and position fields, seven 3-bit skills / GK price; no roster writer. Post-board lifecycle Tick runs only after modal unwind, same civil day, preserves CE authority and old CAR rules gate. See RG for exact source dependencies, limits and pending QA.
+
 ## 29/11/2026 — opt-in registry scale test (candidate v367)
 See RG-CE-FORWARD-PERF. Real registry C validation at up to 1.2M synthetic fixture rows, separate from OG simulation and Windows gameplay. Source prepared; NOT RUN.
 

@@ -57,6 +57,8 @@ TeamFileEx *ExpandedUniversalCatalog_SharedPoolRoster(uint16_t raw);
 int ExpandedUniversalCatalog_Audit(ExpandedUniversalCatalogAudit *out);
 const ExpandedUniversalCatalogFixture *ExpandedUniversalCatalog_Fixture(uint32_t i);
 TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key);
+/* Mutable resident 2627 roster by packed OG country/ordinal; NULL if absent. */
+TeamFileEx *ExpandedUniversalCatalog_RosterByRaw(uint16_t raw);
 uint32_t ExpandedUniversalCatalog_RosterCount(void);
 uint32_t ExpandedUniversalCatalog_DivisionClubs(uint8_t country,uint8_t division,
                                                 ExpandedClubKey *out,uint32_t cap);

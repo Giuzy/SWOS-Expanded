@@ -1626,3 +1626,11 @@ Definizione 13181186 da `tools/fifa_ranking/build_euro_2032.py` (qualificazioni 
 
 ### v00.13.360 (bis) — Mondiale 2026 storico e qualificazioni UEFA 2030+
 Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla data, pre-START già giocati senza FIFA), `ct_gate` (nessun incarico da CT prima della fine), selettore classifica `qualified`, fase `host_draw`; definizioni 13116930 (Mondiale 2026) e 13185026 (qualificazioni UEFA 2030+); fase finale 2030 non generata senza le altre confederazioni. Scheda RG-CE-WORLD-CUP.
+
+
+### 29/11/2026 — FM documentation: preserve changed lead packets (prepared, research only)
+Eight inspected current domestic shards (SGP CAM PHI BRU BAN BLZ BHU AFG) contain FM leads. Matrix manifest FM sourceErrors={} and Daveincid global reference. The older logs are not the latest execution; user manually stopped player research. FM is usable as a discovery source, not a verified competition or roster dataset. Same-URL FM updates were discarded by strict_online; prepared exact-packet dedup retaining old packets, explicit unique-name numeric mentions and provider coverage counters (countries, competition mentions, numeric notes). These remain MOD leads, not field evidence; 2025/26 edition and adaptation risks remain. No FMF decoding, participant/roster import, canonical V/P promotion or runtime changes. Details, SHAs and test limitations in RG-CE-DATA-SOURCE-FM-CANDIDATE. Full live run/Windows pending.
+
+
+### 29/11/2026 — richer FM candidate notes (prepared)
+FM adapter word-boundary fix: normalization must retain words when matching competition name in prose; identity norm is unchanged. Explicit single-competition notes now retain numeric and structured format/date mentions with note hash and adaptation flag, no copied prose. Ambiguous multi-competition notes not assigned; years/months are mentions, not real official dates. No FMF decoding or promotion. See RG-RESEARCH-ROSTER-THROUGHPUT / RG-CE-DATA-SOURCE-FM-CANDIDATE. Tests added, full execution pending.

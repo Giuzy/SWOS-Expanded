@@ -1849,3 +1849,11 @@ Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla da
 
 ## 29/11/2026 — QA WORLD v00.13.361
 Precheck/risultati in RG-WORLD-MAP-PICKER v361. Maschera C isolata: compilazione C11 con -Wall -Wextra -Werror, 11 assert positivi/negativi SI; sei selezioni visive da allegato RGBA SI (byte hash diverso dal PNG originale tracciato). Makefile wildcard e 15 ancore wiring ST SI; non build Windows né EXE. Eseguire solo BAT ufficiali con doppio clic dopo pull a script/Claude chiusi: COMPILA_SWOS.bat, AVVIA_DIAGNOSTICA.bat. Provare START club/CT, VIEW WORLD in tutti gli stati, 9697/2627, A/B/ritorno, assenza ranking e accesso globali, nessuna sovrapposizione testo/legenda, assenza in CLASSIC/DIY/SEASON/OFFER; verificare contatori vs catalogo e CAR invariato da consultazione. Non dichiarare PASS gameplay prima della prova. Aggiornare guide e RG dopo build.
+
+
+## 29/11/2026 — Roster research throughput (prepared)
+Same GIOCATORI BAT, SQLite FULL/WAL commits per changed checkpoint remain, JSON export batched (20 changed checkpoints or 30s at next save, force at phase/query status flush and exit); JSON may lag, preserve DB/WAL and use existing startup/export recovery after stopping the BAT. Transfermarkt exact validated squad results reused in run; previously observed squad raw cache seven days, others one day, explicit refresh bypass once per route. No request pacing reduction or validation bypass. Selftests added; live throughput/Windows not measured. See RG-RESEARCH-ROSTER-THROUGHPUT. No runtime/build/version change.
+
+
+## 29/11/2026 — v362 Windows compilation fix
+Diagnostic ZIP v361 HEAD 94006d70f9acd6ff3982c31601bb848b631372dc EXIT1; all gameplay/test suites skipped. Shared roster prototype added to expanded_universal_world_catalog.h and redundant local extern removed; no runtime algorithm change. ISO minimal prototype test PASS only. Rebuild via COMPILA_SWOS.bat / AVVIA_DIAGNOSTICA.bat after pull with all writers stopped. RG-CE-SHARED-PLAYER-IDENTITY. Research scripts included; Python full selftests and real throughput still pending.

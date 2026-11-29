@@ -1,5 +1,5 @@
 """Public FM documentation. Research leads only; no verified rules or club lists."""
-import hashlib,re
+import hashlib,re,unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from alternative_sources import norm,BAD
@@ -22,6 +22,42 @@ TOPICS={"format":r"\b(groups?|round robin|play[- ]?offs?|apertura|clausura|derby
  "finance":r"\b(prize money|tv money|sponsor\w*|ticket prices?|salaries)\b",
  "clubMetadata":r"\b(club data fixes|nicknames|stadiums|foundation dates|club colours|rivalries)\b"}
 def topics(s):return sorted(k for k,p in TOPICS.items() if re.search(p,s,re.I))
+
+def words(s):
+    # Unlike norm(), keep word boundaries for competition mentions in prose.
+    s="".join(c for c in unicodedata.normalize("NFKD",str(s)).casefold() if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[^\W_]+",s))
+
+STRUCTURE_TERMS={
+    "singleLeg":r"\b(?:single[- ]leg|one[- ]legged)\b",
+    "twoLegs":r"\b(?:two[- ]legged|two legs|home and away)\b",
+    "roundRobin":r"\bround[- ]robin\b",
+    "split":r"\b(?:league split|split into|championship group|relegation group)\b",
+    "knockout":r"\b(?:knock[- ]?out|single elimination)\b",
+    "playoffs":r"\bplay[- ]?offs?\b",
+    "apertura":r"\bapertura\b",
+    "clausura":r"\bclausura\b",
+    "extraTime":r"\bextra time\b",
+    "penalties":r"\bpenalt(?:y|ies)\b",
+    "awayGoals":r"\baway goals?\b",
+    "foreignPlayerLimit":r"\bforeign players?\b",
+    "registration":r"\bregistration\b"
+}
+MONTHS="January February March April May June July August September October November December".split()
+def structured_mentions(s):
+    # Mentions only, not assertions: negated or adapted rules remain review leads.
+    out={}
+    terms=sorted(k for k,p in STRUCTURE_TERMS.items() if re.search(p,s,re.I))
+    if terms:out["structureTerms"]=terms
+    monthpat="|".join(MONTHS)
+    windows=[]
+    for m in re.finditer(r"\b("+monthpat+r")\s*(?:to|through|–|—|-)\s*("+monthpat+r")\b",s,re.I):
+        value=[MONTHS.index(m[1].title())+1,MONTHS.index(m[2].title())+1]
+        if value not in windows:windows.append(value)
+    if windows:out["monthRangesMentioned"]=windows
+    years=sorted({int(x) for x in re.findall(r"\b20\d{2}\b",s)})
+    if years:out["yearsMentioned"]=years
+    return out
 
 class Lines(HTMLParser):
     BLOCK={"br","p","div","li","ul","ol","h1","h2","h3","h4","h5","h6","tr","td","th","section","article","hr"}
@@ -100,17 +136,26 @@ def master(raw,region,names):
             section["adaptationMentioned"] |= bool(RISK.search(s))
             # Numerical mentions, not certified rules. Require exact competition
             # name in the note, never assign general country notes to a cup.
-            for item in section["competitions"]:
-                if len(norm(item["name"]))<5 or norm(item["name"]) not in norm(s):continue
+            normalized_note=words(s)
+            named=[item for item in section["competitions"]
+                   if len(norm(item["name"]))>=5 and re.search(r"(?<!\w)"+re.escape(words(item["name"]))+r"(?!\w)",normalized_note)]
+            # Avoid attributing a shared or multi-competition statement to one row.
+            for item in named if len(named)==1 else []:
                 facts={}
                 for key,pattern in (("groupsMentioned",r"\b(\d{1,2})\s+groups\b"),
                     ("qualifierTeamsMentioned",r"\bqualifier tournament with (\d{1,2})\s+teams\b"),
-                    ("additionalDerbiesMentioned",r"\b(\d{1,2})\s+additional derby matches\b")):
+                    ("additionalDerbiesMentioned",r"\b(\d{1,2})\s+additional derby matches\b"),
+                    ("teamsMentioned",r"\b(\d{1,3})\s+teams\b"),
+                    ("roundsMentioned",r"\b(\d{1,3})\s+rounds\b"),
+                    ("promotionPlacesMentioned",r"\b(\d{1,2})\s+promotion (?:places|spots)\b"),
+                    ("relegationPlacesMentioned",r"\b(\d{1,2})\s+relegation (?:places|spots)\b")):
                     matches={int(x) for x in re.findall(pattern,s,re.I)}
                     if len(matches)==1:facts[key]=next(iter(matches))
-                if facts:
+                details=structured_mentions(s)
+                if facts or details:
                     values=item.setdefault("modStatementLeads",[])
-                    v={"mentions":facts,"adaptationMentioned":bool(RISK.search(s))}
+                    v={"mentions":facts,"adaptationMentioned":bool(RISK.search(s)),
+                       "noteSha256":hashlib.sha256(s.encode("utf-8")).hexdigest(),**details}
                     if v not in values:values.append(v)
     if not result:raise ValueError("MasterIgor country markup unsupported")
     return {c:[p] for c,p in result.items() if p["competitions"] or p["reviewTopics"]}
@@ -163,6 +208,18 @@ class Sources:
                 report(label,"FOUND","global club/mod reference only" if label=="Daveincid" else f"{len(value)} country leads; not certified")
             except Exception as exc:
                 self.errors[label]=str(exc);report(label,"ERROR",str(exc))
+    def coverage(self):
+        providers={}
+        for country,leads in self.catalogues.items():
+            for lead in leads:
+                p=providers.setdefault(lead["source"],{"countries":set(),"competitionMentions":0,"numericNoteMentions":0,"structuredNoteMentions":0})
+                p["countries"].add(country)
+                items=lead.get("competitions",[])
+                p["competitionMentions"]+=len(items)
+                notes=[note for x in items for note in x.get("modStatementLeads",[])]
+                p["numericNoteMentions"]+=sum(bool(note.get("mentions")) for note in notes)
+                p["structuredNoteMentions"]+=len(notes)
+        return {name:dict(p,countries=len(p["countries"])) for name,p in sorted(providers.items())}
     def country(self,country,year):
         if year!=2026:return []
         self.load()
@@ -193,6 +250,15 @@ def selftest():
     p=master(m,"CONMEBOL",names)["BOL"][0]
     assert len(p["competitions"])==3 and p["adaptationMentioned"] and "format" in p["reviewTopics"]
     assert p["competitions"][1]["modStatementLeads"][0]["mentions"]=={"groupsMentioned":4,"additionalDerbiesMentioned":2}
+    assert len(p["competitions"][1]["modStatementLeads"][0]["noteSha256"])==64
+    m2=m.replace(b"</ul>",b"<li>Division Profesional has 16 teams, 30 rounds, 2 relegation places</li><li>Division Profesional and Copa Bolivia have 8 teams</li></ul>")
+    p2=master(m2,"CONMEBOL",names)["BOL"][0]
+    assert p2["competitions"][0]["modStatementLeads"][0]["mentions"]=={"teamsMentioned":16,"roundsMentioned":30,"relegationPlacesMentioned":2}
+    assert len(p2["competitions"][1]["modStatementLeads"])==1
+    m3=m.replace(b"</ul>",b"<li>Copa Bolivia: two-legged knockout from October to November 2025</li><li>Super Copa BoliviaX single-leg</li></ul>")
+    notes=master(m3,"CONMEBOL",names)["BOL"][0]["competitions"][1]["modStatementLeads"]
+    assert len(notes)==2 and notes[-1]["structureTerms"]==["knockout","twoLegs"]
+    assert notes[-1]["monthRangesMentioned"]==[[10,11]] and notes[-1]["yearsMentioned"]==[2025]
     try:master(m,"CAF",names)
     except ValueError:pass
     else:raise AssertionError("wrong region")
@@ -214,5 +280,6 @@ def selftest():
     assert not s.country("BOL",1996) and not fake.calls
     assert len(s.country("BOL",2026))==2 and len(fake.calls)==8 and "clubMetadata" in s.global_lead["reviewTopics"]
     assert len(s.country("BOL",2026))==2 and len(fake.calls)==8 and len(s.errors)==5
+    assert s.coverage()["MasterIgor"]=={"countries":1,"competitionMentions":3,"numericNoteMentions":1,"structuredNoteMentions":1}
     row={"world":"2627","name":"Copa Bolivia","technicalIdentity":{"country":"BOL","category":"NATIONAL_CUP"}}
     assert len(s.row(row))==1 and not s.row(dict(row,name="Other cup")) and not s.row(dict(row,world="9697"))

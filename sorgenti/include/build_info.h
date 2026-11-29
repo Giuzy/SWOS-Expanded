@@ -324,7 +324,8 @@
  * their dates, pre-START ones without FIFA update, ct_gate) and FIFA World Cup
  * UEFA qualifiers 2030+ (16 places kept in the final ranking). */
 /* v361: WORLD map root, dynamic artwork masks and readonly counts. Windows QA pending. */
-#define SWOS_EXPANDED_VERSION "00.13.361"
+/* v362: shared catalog roster lookup prototype fixes v361 Windows compile gate. */
+#define SWOS_EXPANDED_VERSION "00.13.362"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

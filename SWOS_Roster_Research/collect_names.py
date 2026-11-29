@@ -71,23 +71,34 @@ class Checkpoint:
         return True
 
 class SQLiteCheckpoint(Checkpoint):
-    def __init__(self, path, data, store):
+    def __init__(self, path, data, store, publish_every=1, publish_seconds=30, clock=time.monotonic):
         super().__init__(path, data, None)
         self.store=store
         self.failed=False
+        self.publish_every=max(1,publish_every)
+        self.publish_seconds=publish_seconds
+        self.clock=clock
+        self.last_publish=clock()
+        self.unpublished=0
 
-    def save(self):
+    def save(self, force=False):
         if self.failed:raise StorageFailure("Roster checkpoint failed; close and reopen before continuing")
-        if not self.dirty:return False
+        changed=False
         try:
-            changed=self.store.save(self.data)
-            self.dirty=False
-            if changed:self.store.publish()
+            if self.dirty:
+                # Every changed checkpoint remains durable in SQLite/WAL.
+                changed=self.store.save(self.data)
+                self.dirty=False
+                self.unpublished+=int(changed)
+            if self.unpublished and (force or self.unpublished>=self.publish_every or self.clock()-self.last_publish>=self.publish_seconds):
+                self.store.publish()
+                report("Roster country JSON","SAVED",f"{self.unpublished} durable SQLite checkpoints published")
+                self.unpublished=0
+                self.last_publish=self.clock()
         except BaseException as exc:
             self.failed=True
             if isinstance(exc, StorageFailure) or not isinstance(exc, Exception):raise
             raise StorageFailure("Roster checkpoint failed: "+str(exc)) from exc
-        if changed:report("Roster country JSON","SAVED","SQLite checkpoint published")
         return changed
 
 
@@ -306,7 +317,7 @@ def main(baseline=None):
     ap.add_argument("--export-only",action="store_true")
     ap.add_argument("--recover-snapshot",action="store_true",help="Export existing SQLite data read-only to a new local recovery directory")
     ap.add_argument("--restart-from-json",action="store_true",help="Use separate resumable work DB seeded from published shards; preserve original SQLite and WAL")
-    ap.add_argument("--refresh-wiki",action="store_true",help="Refresh cached Wikidata queries and Wikipedia pages")
+    ap.add_argument("--refresh-wiki",action="store_true",help="Refresh cached Wikidata, Wikipedia and Transfermarkt responses")
     ap.add_argument("--skip-wikipedia",action="store_true")
     ap.add_argument("--prepare-import",action="store_true",help="Read published JSON only, generate country candidate lists; no downloads")
     ap.add_argument("--country",help="Limit import preview to one FIFA code (requires --prepare-import)")
@@ -357,6 +368,33 @@ def main(baseline=None):
             else:
                 raise AssertionError("Concurrent modification not detected")
         storage_selftest()
+        # Actual SQLite durability/reopen with JSON publication deferred.
+        from roster_storage import atomic, load_snapshot
+        with TemporaryDirectory() as folder:
+            p=Path(folder)/"candidates.json";db=p.parent/"batch.sqlite3"
+            original={"targets":[{"fifa":"CAM"}],"existing_club_gaps":{},"errors":[]}
+            atomic(p,original)
+            store=Store(p,db)
+            try:
+                data=store.load();tick=[0.]
+                cp=SQLiteCheckpoint(p,data,store,publish_every=3,publish_seconds=30,clock=lambda:tick[0])
+                cp.update(data["targets"][0],value=1);assert cp.save()
+                assert load_snapshot(p)==original and store.load()==data
+                cp.update(data["targets"][0],value=2);assert cp.save()
+                assert load_snapshot(p)==original
+                cp.update(data["targets"][0],value=3);assert cp.save()
+                assert load_snapshot(p)==data and cp.unpublished==0
+                cp.update(data["targets"][0],value=4);assert cp.save()
+                tick[0]=31;assert not cp.save()
+                assert load_snapshot(p)==data
+                cp.update(data["targets"][0],value=5);assert cp.save()
+                assert load_snapshot(p)["targets"][0]["value"]==4
+            finally:store.close()
+            reopened=Store(p,db)
+            try:
+                assert reopened.load()["targets"][0]["value"]==5
+                reopened.publish();assert load_snapshot(p)==reopened.load()
+            finally:reopened.close()
         from transfermarkt_source import Transfermarkt
         from roster_storage import atomic, load_snapshot
         with TemporaryDirectory() as folder:
@@ -455,7 +493,7 @@ def main(baseline=None):
     try:store.publish()
     except BaseException:
         store.close();raise
-    cp=SQLiteCheckpoint(path,results,store)
+    cp=SQLiteCheckpoint(path,results,store,publish_every=20,publish_seconds=30)
     if results.get("researchYear",2026)!=YEAR:
         store.close();raise RuntimeError("Research year mismatch")
     cp.update(results,status="CANONICAL_NOMINAL_RESEARCH_NOT_RUNTIME",map_sha256=hashlib.sha256(raw).hexdigest(),researchYear=YEAR)
@@ -473,7 +511,7 @@ def main(baseline=None):
         for error in query_errors:
             if error not in results["errors"]:cp.append(results["errors"],error)
         query_errors.clear()
-        save()
+        save(force=True)
     def tracked_query(q,phase="Wiki club bridge"):
         key=hashlib.sha256((PREFIX+q).encode()).hexdigest()
         try:rows=query(q)
@@ -549,7 +587,7 @@ def main(baseline=None):
     from domestic_catalog import Catalogue, eligible_league, observation_key as domestic_key
     catalogue=Catalogue(CACHE/'domestic_catalog',national,refresh=args.refresh_wiki,wikipedia=not args.skip_wikipedia and not args.alternative_only,rsssf=not args.skip_alternative)
     wiki=Wiki(CACHE,cp,results,tracked_query,refresh=args.refresh_wiki)
-    tm=Transfermarkt(CACHE,cp,results,national,known,year=YEAR)
+    tm=Transfermarkt(CACHE,cp,results,national,known,year=YEAR,refresh=args.refresh_wiki)
     def alternative(phase):
         if not args.skip_alternative:
             try:

@@ -223,7 +223,6 @@ TeamFileEx *GetTeamPointer(uint16_t teamId)
         for (k = 0; k < tfCount; ++k, ++ptr)
             if (PACK_BE_U16(ptr->team.countryNumber, ptr->team.teamOrdinal) == teamId) break;
         if (k == tfCount) {
-            extern TeamFileEx *ExpandedUniversalCatalog_RosterByRaw(uint16_t raw);
             TeamFileEx *cat = ExpandedUniversalCatalog_RosterByRaw(teamId);
             if (cat) return cat;
             fprintf(stderr, "[team-ptr] TEAM_NOT_FOUND id=%04x file-count=%u\n", (unsigned)teamId, (unsigned)tfCount);

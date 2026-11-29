@@ -288,11 +288,21 @@ def prioritize_squads(owner):
     return sorted(owner.get("transfermarkt_clubs",[]),key=score)
 
 class Transfermarkt:
-    def __init__(self,cache,cp,results,national,known,year=2026):
+    def __init__(self,cache,cp,results,national,known,year=2026,refresh=False):
         self.year=year
         self.cache=cache/"transfermarkt";self.cp=cp;self.results=results;self.known=known
         self.names={r["fifa"]:r["source"]["name"] for r in national}
         self.blocked=False;self.options=None;self.directory=None;self.discovered={};self.error_count=0;self.role_squad_attempts=set()
+        self.refresh=refresh;self.fresh_paths=set();self.squad_results={};self.validated_squad_paths=set()
+        for owner in list(results.get("targets",[]))+list(results.get("existing_club_gaps",{}).values()):
+            for row in owner.get("transfermarkt_players",[]):
+                source=row.get("source","");cid=str(row.get("transfermarktClubId",""))
+                if row.get("scope")==SCOPE and row.get("transfermarktPlayerId") and re.fullmatch(r"[1-9][0-9]*",cid):
+                    for y in (year,year-1):
+                        path="/-/kader/verein/"+cid+"/saison_id/"+str(y)
+                        if source==BASE+path:self.validated_squad_paths.add(path)
+    def cache_lifetime(self,path):
+        return (7 if path in self.validated_squad_paths else 1)*86400
     def error(self,phase,exc):
         if isinstance(exc,StorageFailure):raise exc
         self.error_count+=1
@@ -305,7 +315,7 @@ class Transfermarkt:
         if self.blocked:raise PermissionError("Transfermarkt paused for this run")
         self.cache.mkdir(parents=True,exist_ok=True)
         p=self.cache/(hashlib.sha256(path.encode()).hexdigest()+".html")
-        if p.exists() and time.time()-p.stat().st_mtime<86400:
+        if p.exists() and (not self.refresh or path in self.fresh_paths) and time.time()-p.stat().st_mtime<self.cache_lifetime(path):
             try:return parse(p.read_text(encoding="utf-8"))
             except ValueError:pass # stale/incomplete HTML: one ordinary refresh, never bypass a challenge
         req=urllib.request.Request(BASE+path,headers={"User-Agent":"SWOS-Expanded-Roster-Research/1.0 (https://github.com/Giuzy/SWOS-Expanded/issues/2)","Accept":"text/html","Accept-Language":"en"})
@@ -313,6 +323,7 @@ class Transfermarkt:
         print(f"DIAG TM response | route={path} chars={len(html)}",flush=True)
         page=parse(html)
         tmp=p.with_suffix(".part");tmp.write_text(html,encoding="utf-8");tmp.replace(p)
+        self.fresh_paths.add(path)
         return page
     def country_id(self,c):
         if c in SEED:return SEED[c]
@@ -370,8 +381,14 @@ class Transfermarkt:
         label="Transfermarkt players "+entry["country"]+"/"+entry["club"]
         report(label,"SEARCHING")
         before=len(owner.get("transfermarkt_players",[]));reviews=len(owner.get("name_matches",[]));found=0
-        page,_,path=edition_page(self,path,"players",entry["club"],entry["transfermarktClubId"],self.year,entry["season"])
-        for pid,(name,positions) in table_links(page,r"/profil/spieler/([1-9][0-9]*)(?:/|$)",with_positions=True).items():
+        key=(entry["transfermarktClubId"],entry["club"],entry["season"],self.year)
+        if key not in self.squad_results:
+            page,_,path=edition_page(self,path,"players",entry["club"],entry["transfermarktClubId"],self.year,entry["season"])
+            players=table_links(page,r"/profil/spieler/([1-9][0-9]*)(?:/|$)",with_positions=True)
+            self.squad_results[key]=(path,players)
+            if players:self.validated_squad_paths.add(path)
+        else:path,players=self.squad_results[key]
+        for pid,(name,positions) in players.items():
             if norm(name) in known:continue
             found+=1
             row=dict(entry,transfermarktPlayerId=pid,playerLabel=name,source=BASE+path)
@@ -464,6 +481,11 @@ def selftest():
     a={"country":"SEN","competition":"SEN1","season":"2026/27","level":1,"transfermarktClubId":"1"}
     b=dict(a,transfermarktClubId="2")
     assert prioritize_squads({"transfermarkt_clubs":[a,b],"transfermarkt_players":[dict(a,transfermarktPlayerId=str(i)) for i in range(1,17)]})==[b,a]
+    path="/-/kader/verein/1/saison_id/2026"
+    history={"targets":[{"transfermarkt_players":[dict(a,transfermarktPlayerId="5",scope=SCOPE,source=BASE+path)]}]}
+    from pathlib import Path
+    tm=Transfermarkt(Path("."),None,history,[],{})
+    assert tm.cache_lifetime(path)==7*86400 and tm.cache_lifetime(path.replace("/1/","/2/"))==86400
     country=parse('<select><option value="22" selected>Bhutan</option><option value="90">Kyrgyzstan</option></select><table><tr><td>First Tier</td></tr><tr><td><a href="/bhutan/startseite/wettbewerb/BH1L">Bhutan Premier League</a></td></tr><tr><td>Domestic Cup</td></tr><tr><td><a href="/cup/startseite/wettbewerb/BHPO">Cup</a></td></tr></table>')
     assert leagues(country,"22",1)=={"BH1L":("Bhutan Premier League",1)}
     assert NON_LEAGUE.search("Premier League Playoffs") and NON_LEAGUE.search("National Cup") and not NON_LEAGUE.search("Premier League")

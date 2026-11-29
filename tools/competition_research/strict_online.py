@@ -28,6 +28,16 @@ BAD=re.compile(r"\b(women|woman|female|ladies|feminine|femenin[oa]|femminile|fra
 def read(p):return json.loads(p.read_text(encoding="utf-8-sig"))
 def encode(x):return (json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode()
 def matrix_digest(obj):return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+def merge_source_leads(old, leads):
+    # FM documentation is versioned by content, not merely by its stable URL.
+    # Retain older evidence; deduplicate identical packets on repeated runs.
+    merged=list(old); urls={x['url'] for x in old}; added=0
+    for lead in leads:
+        if lead.get('scope')=='FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE':
+            if lead in merged: continue
+        elif lead['url'] in urls: continue
+        merged.append(lead); urls.add(lead['url']); added+=1
+    return merged,added
 def states(row):
     s=dict(row.get("fields",{}));s.update(row.get("operationalFields",{}));return s
 def missing(row,k):return states(row).get(k,"I")=="I"
@@ -112,7 +122,7 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             raise RuntimeError("Concurrent matrix change; preserve current files and restart")
         matrix["strictAcquisitionSummary"]={"routes":len(ROUTES),"footballDataRoutes":fd_routes,"rowsScanned":scanned,"inventorySelected":len(selected),"gapCounts":gaps,"newObservations":inserted,"newSourceLeads":lead_count,"rowsWithoutRouteOrLead":no_source,"july1ApplicabilityUnknown":sum(states(r).get("july1","?")=="?" for r in selected),"errors":errors,"archiveIndexErrors":discovery.errors,"runComplete":complete,"rowsProcessed":len(processed),"scope":"OpenFootball exact routes, Football-Data observed league CSV, RSSSF two scoped 2026 participant routes plus archive leads, BetExplorer inspected 2026 first-tier routes; NO DATA is not absence; UNKNOWN is unreviewed; SOURCE_ERROR and NOT_SEARCHED distinguish missing adapter from a successful search. RSSSF links are not field evidence. No automatic status promotion."}
         if fm_sources is not None:
-            matrix["strictAcquisitionSummary"]["fmDocumentation"]={"globalReference":fm_sources.global_lead,"sourceErrors":fm_sources.errors,"scope":"PUBLIC_FM_DOCUMENTATION_ONLY_NOT_FIELD_EVIDENCE"}
+            matrix["strictAcquisitionSummary"]["fmDocumentation"]={"globalReference":fm_sources.global_lead,"sourceErrors":fm_sources.errors,"coverage":fm_sources.coverage(),"scope":"PUBLIC_FM_DOCUMENTATION_ONLY_NOT_FIELD_EVIDENCE"}
             official=getattr(fm_sources,"official",None)
             if official is not None:matrix["strictAcquisitionSummary"]["officialDiscovery"]={"sourceErrors":official.errors,"scope":"FEDERATION_DOCUMENT_LEADS_ONLY_NOT_FIELD_EVIDENCE"}
         coverage["strictAcquisitionSummary"]=matrix["strictAcquisitionSummary"]
@@ -190,11 +200,9 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             if official is not None:leads+=official.row(row,fields)
         if leads:
             old=row.get("strictSourceLeads",[])
-            merged={x["url"]:x for x in old}
-            for lead in leads:
-                if lead["url"] not in merged:
-                    merged[lead["url"]]=lead;lead_count+=1
-            row["strictSourceLeads"]=list(merged.values())
+            merged,added=merge_source_leads(old,leads)
+            lead_count+=added
+            row["strictSourceLeads"]=merged
         if lead_count>old_lead_count:report(label,"LEAD",f"+{lead_count-old_lead_count} source references; not field evidence")
         rr=rsssf_route(row)
         if rr and "participants" in fields:
@@ -300,6 +308,13 @@ def selftest():
     assert matrix_digest({'a':1,'b':2})==matrix_digest({'b':2,'a':1})
     sources_selftest()
     delta_selftest()
+    prior={"url":"fm","scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","pageSha256":"old"}
+    archive={"url":"archive","scope":"archive"}
+    new=dict(prior,pageSha256="new",competitions=[{"name":"League"}])
+    old=[prior,archive]
+    merged,added=merge_source_leads(old,[new,new,dict(archive,label="other")])
+    assert added==1 and merged==old+[new]
+    assert merge_source_leads(merged,[new])==(merged,0) and prior["pageSha256"]=="old"
     r=(1,"ENG","div1","2026-27/x.json","Men League 2026/27",2)
     a={"name":r[4],"matches":[{"round":"Matchday 1","date":"2026-08-01","team1":"A","team2":"B","score":{"ft":[9,0]}},{"round":"Matchday 2","date":"2026-08-08","team1":"B","team2":"A"}]}
     assert validate(encode(a),r)["july1"]==[]

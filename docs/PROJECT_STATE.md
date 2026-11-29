@@ -2903,3 +2903,7 @@ Pairing `HISTORICAL` + campo `historical` (risultati verificati rivelati alla da
 
 ## 29/11/2026 — v00.13.361 WORLD grafico (source, ISO mask SI; Windows/GP/CAR NON PROVATI)
 Nuova radice CAREER WORLD/START, asset originale già nel repo, 6 maschere runtime, quattro righe sotto gli stemmi, A/B, globali preservati; NATION RANKING escluso dalla nuova radice, codice legacy intatto. Nessuna modifica dati sportivi, motore o save. Dettagli e limiti: RG-WORLD-MAP-PICKER v00.13.361 e GAME_DESIGN. Prossimo collaudo Windows con i BAT ufficiali, entrambi i mondi.
+
+
+## 29/11/2026 — v00.13.362 compile gate (source fix, Windows rebuild pending)
+User v361 diagnostic EXIT1: implicit declaration of existing ExpandedUniversalCatalog_RosterByRaw in pid_club_record. Shared header prototype added; no change to function or identity/roster behavior. ISO minimal declaration PASS, Windows build/link and all gameplay/CAR tests NP. Research scripts FM structured leads and roster throughput included, no sporting data promotions. See RG-CE-SHARED-PLAYER-IDENTITY / RG-RESEARCH-ROSTER-THROUGHPUT.

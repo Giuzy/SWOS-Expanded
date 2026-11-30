@@ -941,6 +941,8 @@ int Expanded_OfferSquadReadOnly(void) { return s_expandedOfferSquadReadOnly!=0; 
 /* Only NEW CAREER's original club/national picker may confirm a preview.
  * 1 = native roster snapshot, 2 = nominal source-only roster. */
 static int s_startTeamPicker,s_startSquadPreview,s_startSquadAccepted;
+static int s_startNationalPicker;
+int Expanded_StartNationalPickerActive(void){return s_startNationalPicker;}
 /* Only the chosen roster, not an expanded TEAM ABI or a second DB. */
 static struct { TeamFile header; PlayerFile players[16u+SQX_MAX]; } s_startRoster;
 static unsigned s_startRosterCount,s_startRosterOffset;
@@ -5871,6 +5873,21 @@ static uint16_t SelectTeamsFlatIndex(uint16_t ord)
     return idx;
 }
 
+#ifdef SWOS_SDL_BUILD
+unsigned Expanded_RegionCountryNumber(unsigned ordinal)
+{
+    extern uint8_t _selectTeamsMenu[];
+    extern unsigned Expanded_RegionalPickerNumber(unsigned);
+    if(_currentMenuPtr!=(uintptr_t)_selectTeamsMenu || ordinal<21u || ordinal>=87u)return 0;
+    return Expanded_RegionalPickerNumber(SelectTeamsFlatIndex((uint16_t)ordinal));
+}
+const char *Expanded_RegionCountryShortName(unsigned ordinal)
+{
+    extern const char *Expanded_RegionalPickerShortName(unsigned);
+    return Expanded_RegionCountryNumber(ordinal)?
+        Expanded_RegionalPickerShortName(SelectTeamsFlatIndex((uint16_t)ordinal)):NULL;
+}
+#endif
 /* ================================================================
  * SelectTeamsCommon  (SWOS2.s line 62942)
  *
@@ -7564,7 +7581,8 @@ void CheckNumberOfTeams(void)
 #ifdef SWOS_SDL_BUILD
         {   /* v00.13.355 region competition button (data: viewer_region) */
             extern uint32_t ExpCeViewer_RegionButton(uint8_t,uint8_t,char *,size_t);
-            const int reg=g_expSelectTeamsCountry>=80u && g_expSelectTeamsCountry<=85u;
+            const int reg=!Expanded_StartNationalPickerActive() &&
+                g_expSelectTeamsCountry>=80u && g_expSelectTeamsCountry<=85u;
             const uint32_t def=reg ?
                 ExpCeViewer_RegionButton((uint8_t)g_expSelectTeamsCountry,0u,
                                          s_expRegionLabel,sizeof s_expRegionLabel):0u;
@@ -7787,7 +7805,7 @@ void Expanded_NominalPreviewReset(void)
     s_nominalPendingCountry=s_nominalCareerCountry=s_nominalSquadCountry=NULL;
     s_nominalPendingClub=s_nominalCareerClub=s_nominalSquadClub=NULL;
     s_nominalOffset=0;s_expStartClubPicker=0;s_nominalContractAccepted=0;
-    s_startTeamPicker=s_startSquadPreview=s_startSquadAccepted=0;
+    s_startTeamPicker=s_startSquadPreview=s_startSquadAccepted=s_startNationalPicker=0;
 }
 void Expanded_NominalStartSelect(const ExpNominalCountry *country,const ExpNominalClub *club)
 {
@@ -8002,10 +8020,10 @@ void Expanded_SelectStartClubToManage(void)
 }
 void Expanded_SelectStartNationalToManage(void)
 {
-    const int previous=s_startTeamPicker;
-    s_startTeamPicker=1;
+    const int previous=s_startTeamPicker,previousNational=s_startNationalPicker;
+    s_startTeamPicker=1;s_startNationalPicker=1;
     ChooseTeamsDialog(0,1,0,_aSelectTeamToMa,(void *)0);
-    s_startTeamPicker=previous;
+    s_startNationalPicker=previousNational;s_startTeamPicker=previous;
 }
 #endif
 

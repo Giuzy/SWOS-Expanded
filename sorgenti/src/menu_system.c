@@ -905,7 +905,43 @@ fg_text_common:
     }
 
     textColor = flags & STR_COLOR_MASK;
-
+#ifdef SWOS_SDL_BUILD
+    /* Regional ordinal is display-only, separate from the native SELECT
+     * pointer. No changed font, button geometry or callbacks. */
+    if(content==ENTRY_STRING){
+        extern unsigned Expanded_RegionCountryNumber(unsigned);
+        extern const char *Expanded_RegionCountryShortName(unsigned);
+        const unsigned n=Expanded_RegionCountryNumber(entry->ordinal);
+        if(n && n<=64u && entry->dwWidth>4u){
+            uint8_t digits[3]={(uint8_t)('0'+n/10u),(uint8_t)('0'+n%10u),0};
+            uint8_t *num=digits+(n<10u),*name=textPtr;
+            const unsigned nw=GetTextWidth(num,charTable),space=entry->dwWidth-4u;
+            unsigned tw=GetTextWidth(name,charTable);
+            if(nw+1u+tw>space){
+                const char *alias=Expanded_RegionCountryShortName(entry->ordinal);
+                if(alias && GetTextWidth((uint8_t *)alias,charTable)<tw){
+                    name=(uint8_t *)alias;tw=GetTextWidth(name,charTable);
+                }
+            }
+            if(nw+1u+tw<=space){
+                const unsigned left=entry->x+2u+nw+1u;
+                unsigned nx=entry->x+(entry->dwWidth-tw)/2u;
+                if(nx<left)nx=left;
+                const uint16_t color=textColor?textColor:2u;
+                DrawMenuText(entry->x+2u,textY,color,num,charTable);
+                DrawMenuText((uint16_t)nx,textY,color,name,charTable);
+                goto post_draw_callback;
+            }
+            /* Preserve the label rather than overlap it. This case needs
+             * actual visual QA before the requested numbering is complete. */
+            static uint8_t warned[65];
+            if(!warned[n]){
+                warned[n]=1;
+                fprintf(stderr,"[region-picker] NUMBER_NO_FIT row=%u name=%s\n",n,(const char *)textPtr);
+            }
+        }
+    }
+#endif
     /* Check alignment bits — asm: btst #15 → left, btst #14 → right */
     if (flags & (1 << 15)) {
         /* Bit 15 set: left-aligned */

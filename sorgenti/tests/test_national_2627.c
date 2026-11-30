@@ -18,6 +18,29 @@ int main(void)
     const unsigned expected_regions[6]={55,54,10,35,46,11}; /* FIFA confederations, independent of storage */
     unsigned regions[6]={0};
     assert(sizeof(TeamFileEx)==684u);
+    {
+        const ExpandedNationalRow *rows[64];
+        unsigned seen[EXP_NATIONAL_COUNT]={0};
+        for(unsigned region=80u;region<=85u;++region){
+            int n=ExpandedNational_RegionRows((uint8_t)region,rows,64u);
+            assert(n==(int)expected_regions[region-80u]);
+            for(int i=0;i<n;++i){
+                const ExpandedNationalRow *r=rows[i];
+                assert(r->confederationRegion==region);
+                assert(ExpandedNational_ByRaw(ExpandedNational_Raw(r))==r);
+                assert(!seen[r-kExpandedNational2627]++);
+                if(i)assert(strcmp(rows[i-1]->name,r->name)<0);
+            }
+            assert(ExpandedNational_RegionRows((uint8_t)region,rows,(unsigned)n-1u)<0);
+        }
+        for(unsigned i=0;i<EXP_NATIONAL_COUNT;++i)assert(seen[i]==1u);
+        assert(ExpandedNational_RegionRows(79u,rows,64u)<0);
+        assert(ExpandedNational_RegionRows(86u,rows,64u)<0);
+        assert(ExpandedNational_RegionRows(80u,NULL,64u)<0);
+        active=WORLD_9697;
+        assert(ExpandedNational_RegionRows(80u,rows,64u)<0);
+        active=WORLD_2627;
+    }
     for(unsigned i=0;i<EXP_NATIONAL_COUNT;i++){
         const ExpandedNationalRow *r=&kExpandedNational2627[i];
         assert(r->confederationRegion>=80u && r->confederationRegion<=85u);

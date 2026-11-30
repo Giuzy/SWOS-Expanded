@@ -345,7 +345,7 @@
  * EXTRA roster, CT suggestion call-ups and club physical state, WORLD regional
  * coverage ratios. Nominal clubs stay non-playing; no CAR format change.
  * Windows build/gameplay/CONTINUE NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.377"
+#define SWOS_EXPANDED_VERSION "00.13.378"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

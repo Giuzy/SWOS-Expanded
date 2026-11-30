@@ -295,6 +295,31 @@ static inline int ExpandedNational_WorldClubCountries(
     out[count]=255u;
     return (int)count;
 }
+/* Sporting confederation rows, sorted without changing native identities. */
+static inline int ExpandedNational_RegionRows(uint8_t region,
+    const ExpandedNationalRow **out,unsigned cap)
+{
+    if(!ExpandedNational_Active() || region<80u || region>85u || !out)return -1;
+    unsigned n=0;
+    for(unsigned i=0;i<EXP_NATIONAL_COUNT;++i){
+        const ExpandedNationalRow *r=&kExpandedNational2627[i];
+        if(r->confederationRegion!=region)continue;
+        if(n>=cap)return -1;
+        unsigned j=n;
+        while(j && strcmp(out[j-1u]->name,r->name)>0){out[j]=out[j-1u];--j;}
+        out[j]=r;++n;
+    }
+    return (int)n;
+}
+/* Existing packed/source aliases, only for the button renderer. */
+static inline const char *ExpandedNational_RegionShortName(const ExpandedNationalRow *r)
+{
+    if(!r)return NULL;
+    if(!strcmp(r->fifa,"IRL"))return "REPUBLIC IRELAND";
+    if(!strcmp(r->fifa,"VIN"))return "ST. VINCENT";
+    if(!strcmp(r->fifa,"UAE"))return "UNITED ARAB EMIS";
+    return r->native_name[0]?r->native_name:NULL;
+}
 /* Historical off-region national-only rows use the existing inactive
  * WORLD club button path, just like the newly catalogued countries. */
 static inline int ExpandedNational_WorldInactiveClubRow(const ExpandedNationalRow *r,int includeExisting)

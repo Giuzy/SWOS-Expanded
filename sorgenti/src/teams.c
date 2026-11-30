@@ -3222,11 +3222,76 @@ static uint16_t groupedLeagueRows(const LeagueGroups *lg, uint8_t *compEntry,
 extern int Expanded_UnemployedWorldPickerActive(void);
 extern int Expanded_OfferPickerActive(void);
 extern int Expanded_StartClubPickerActive(void);
+extern int Expanded_StartNationalPickerActive(void);
+extern int Expanded_StartTeamPreview(TeamFileEx *);
 extern uint8_t Expanded_OfferPickerDivision(void);
 extern int Expanded_OfferPickerCupEligible(uint8_t,uint8_t);
 /* Viewer-only rows; never install a fake country or league in the OG graph. */
 static unsigned s_expNationalPickerMode,s_expNationalPickerBase,s_expNationalPickerCount;
 static const ExpandedNationalRow *s_expNationalPickerRows[64];
+static uint16_t s_expStartNationalRaw[64];
+static unsigned s_expRegionalListCount;
+unsigned Expanded_RegionalPickerNumber(unsigned idx)
+{return idx<s_expRegionalListCount?idx+1u:0u;}
+const char *Expanded_RegionalPickerShortName(unsigned idx)
+{
+    if(!Expanded_RegionalPickerNumber(idx) || !ExpandedNational_Active() ||
+       idx<s_expNationalPickerBase || idx>=s_expNationalPickerCount ||
+       (s_expNationalPickerMode!=1u && s_expNationalPickerMode!=2u &&
+        s_expNationalPickerMode!=4u))return NULL;
+    return ExpandedNational_RegionShortName(s_expNationalPickerRows[idx]);
+}
+/* The real TEAM file/ordinal owns selection; the confederation is a view. */
+static int Expanded_StartNationalRow(uint16_t raw)
+{
+    _selectedTeamPtr=NULL;_selectedTeamCountryNumber=0xffffu;
+    unsigned file=raw>>8;
+    if(file<80u || file>85u || LoadTeamFile((uint8_t)file)!=0)return 0;
+    uint16_t n=*(const uint16_t *)_teamFileBuffer;
+    if(!n || n>64u)return 0;
+    TeamFileEx *rows=(TeamFileEx *)(_teamFileBuffer+2),*chosen=NULL;
+    for(unsigned i=0;i<n;++i){
+        if(BE_READ_U16(&rows[i])!=raw || rows[i].team.league!=0u)continue;
+        if(chosen)return 0;
+        chosen=&rows[i];
+    }
+    if(!chosen || !Expanded_StartTeamPreview(chosen))return 0;
+    _selectedTeamPtr=chosen;_selectedTeamCountryNumber=raw;
+    return 1;
+}
+static int Expanded_StartNationalRegion(uint8_t region)
+{
+    s_expNationalPickerBase=0;s_expNationalPickerCount=0;
+    if(ExpandedNational_Active()){
+        int n=ExpandedNational_RegionRows(region,s_expNationalPickerRows,64u);
+        if(n<=0)return -1;
+        for(int i=0;i<n;++i){
+            const ExpandedNationalRow *r=s_expNationalPickerRows[i];
+            s_expStartNationalRaw[i]=ExpandedNational_Raw(r);
+            _countryNames[i]=(void *)r->name;
+        }
+        s_expNationalPickerCount=(unsigned)n;return n;
+    }
+    /* Historic source is still its original TEAM, not the 2627 catalog. */
+    if(LoadTeamFile(region)!=0)return -1;
+    uint16_t count=*(const uint16_t *)_teamFileBuffer;
+    if(!count || count>64u)return -1;
+    TeamFileEx *rows=(TeamFileEx *)(_teamFileBuffer+2);
+    unsigned n=0;
+    for(unsigned i=0;i<count;++i){
+        TeamFileEx *v=&rows[i];
+        if(v->team.league!=0u)continue;
+        if(v->team.countryNumber!=region || !v->team.teamName[0])return -1;
+        uint16_t raw=BE_READ_U16(v);
+        for(unsigned k=0;k<n;++k)if(s_expStartNationalRaw[k]==raw)return -1;
+        unsigned j=n;
+        while(j && strcmp((const char *)_countryNames[j-1u],(const char *)v->team.teamName)>0){
+            _countryNames[j]=_countryNames[j-1u];s_expStartNationalRaw[j]=s_expStartNationalRaw[j-1u];--j;
+        }
+        _countryNames[j]=(void *)v->team.teamName;s_expStartNationalRaw[j]=raw;++n;
+    }
+    s_expNationalPickerCount=n;return n?(int)n:-1;
+}
 int Expanded_NationalWorldButtonInactive(unsigned idx)
 {
     return s_expNationalPickerMode==1u && idx>=s_expNationalPickerBase && idx<s_expNationalPickerCount &&
@@ -3297,6 +3362,7 @@ void SelectTeamsFinalMenu(uint16_t mode)
     union { void *alignment; uint8_t ids[65]; } worldClubCountries;
     const ExpNominalCountry *nominalCountry=NULL;
     extern int Expanded_CtClubWorldPickerActive(void);
+    const int nationalStart=Expanded_StartNationalPickerActive();
     const int modernClubPicker=ExpandedNational_ClubPickerEnabled(
         Expanded_StartClubPickerActive(),_gameType==GAME_TYPE_CAREER,
         _chooseCompetitionOnly,_isNationalSelector && !Expanded_CtClubWorldPickerActive(),
@@ -3368,6 +3434,7 @@ loc_E012:
     d7 &= 0xFF;
 #ifdef SWOS_SDL_BUILD
     { extern uint16_t g_expSelectTeamsCountry; g_expSelectTeamsCountry=d7; }
+    s_expNationalPickerMode=0;s_expRegionalListCount=0;
     /* No fake OG country ID or competition record: both lists use the
      * existing SELECT TEAMS menu, with the regional native stack unchanged. */
     if(nominalCountry){
@@ -3678,7 +3745,14 @@ loc_E2D0:
     /* Build country names list */
     countryNamesPtr = _countryNames;
     cnCount = 0;
-
+#ifdef SWOS_SDL_BUILD
+    if(nationalStart && d7>=80u && d7<=85u){
+        int n=Expanded_StartNationalRegion((uint8_t)d7);
+        if(n<0){fprintf(stderr,"[national-start] REGION_ROWS_INVALID region=%u\n",(unsigned)d7);goto exit_clear;}
+        s_expNationalPickerMode=4u;cnCount=(uint16_t)n;
+        goto region_list_ready;
+    }
+#endif
     if (d7 == 254 || (d7 >= CN_EUROPE && d7 <= CN_OCEANIA)) {
         /* loc_13E2F4: enumerate countries from the QualifyingGroup's countries[]
          * list. After consolidation countries[] lives at a FIXED struct offset
@@ -3738,6 +3812,8 @@ loc_E2D0:
         }
         s_expNationalPickerCount=cnCount;
     }
+region_list_ready:
+    if(mapScope && d7>=80u && d7<=85u)s_expRegionalListCount=cnCount;
 #endif
     _chooseTeamsNumTeams = cnCount;
 #ifdef SWOS_SDL_BUILD
@@ -3859,6 +3935,20 @@ show_team_picker:
 
 loc_E3DC:
 #ifdef SWOS_SDL_BUILD
+    if(nationalStart && d6==254u && d7<cnCount){
+        uint8_t region=((const uint8_t *)a5)[d7];
+        if(region<80u || region>85u)goto exit_clear;
+        PushLastSelectedTeam();PushContinent(d6);SetSelectedTeamsStackTop();
+        d7=region;goto loc_E012;
+    }
+    if(s_expNationalPickerMode==4u && d7<s_expNationalPickerCount){
+        PushLastSelectedTeam();
+        if(Expanded_StartNationalRow(s_expStartNationalRaw[d7])){
+            _abortSelectTeams=1;_chooseTeamsResult=0;
+            goto exit_return;
+        }
+        d7=d6;goto loc_E012;
+    }
     if(s_expNationalPickerMode==2u && d7<s_expNationalPickerCount) {
         PushLastSelectedTeam();
         Expanded_NationalWorldView(s_expNationalPickerRows[d7]);
@@ -4099,7 +4189,7 @@ exit_clear:
 exit_return:
 #ifdef SWOS_SDL_BUILD
     Expanded_WorldMap_SetScope(0);
-    s_expNationalPickerMode=0;
+    s_expNationalPickerMode=0;s_expRegionalListCount=0;
 #endif
     /* locret_13E7AC: */
     return;

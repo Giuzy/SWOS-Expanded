@@ -1,3 +1,6 @@
+## 30/11/2026 — v381 candidate: CE typed collision / busy-day scratch
+One CE registry traversal per phase, complete participant key in planner/restore/incremental proof, reusable dynamic day buffer deduplicated after sorting, fail closed on allocation failure, no additional IO/CAR schema/UI. Existing makeup transaction/cap64 still open. See RG-CE-FORWARD-PERF / RG-CE-SAVE-SCALE. C/Windows/gameplay/CONTINUE/performance NP.
+
 ## 28/11/2026 — Dieci competizioni nazionali aggiuntive 2627 (approvate, non implementate)
 Consultare [GAME_DESIGN.md](GAME_DESIGN.md), «Estensione catalogo nazionali 2026/27». Dieci nuove voci da ricercare e integrare, esclusi tornei storici cessati; nessuna modifica 9697. Applicare identità/eligibilità senior, ranking FIFA per gara/fase, finestre internazionali, dipendenze e lifecycle CE; RG-CE-NATIONAL-CATALOG-2627-EXTENSION. Nessun runtime/catalogo canonico modificato.
 

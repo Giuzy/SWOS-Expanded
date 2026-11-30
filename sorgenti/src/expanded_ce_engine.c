@@ -36,6 +36,7 @@ static int ce_grow(void **arr,uint32_t *cap,uint32_t need,size_t size)
     if(need<=*cap)return 1;
     next=*cap?*cap:16u;
     while(next<need){if(next>0x7fffffffu)return 0;next*=2u;}
+    if(!size || (size_t)next>SIZE_MAX/size)return 0;
     p=realloc(*arr,(size_t)next*size);
     if(!p)return 0;
     *arr=p;*cap=next;
@@ -129,8 +130,11 @@ static uint32_t s_nhist,s_caphist;
 static void hist_reset(void){free(s_hist);s_hist=NULL;s_nhist=s_caphist=0u;}
 static void pd_enter(const ExpCeDef *d,const ExpCeEdition *e,uint32_t p);
 static void tick_rows_clear(void);
+static int32_t *s_busy;
+static uint32_t s_busy_n,s_busy_cap;
 void ExpCe_Reset(void)
 {
+    free(s_busy);s_busy=NULL;s_busy_n=s_busy_cap=0u;
     tick_rows_clear();
     s_ngspec=0u;memset(s_gspec,0,sizeof s_gspec);
     ExpCe_AllocReset();
@@ -476,9 +480,8 @@ static int edition_expiry_day(const ExpCeDef *d,uint16_t year,int32_t start,
 }
 /* v00.13.342: days on which a club of the phase being generated already has
  * a fixture of another competition (sorted). The planner never uses them. */
-#define EXP_CE_BUSY_MAX 32768u
-static int32_t s_busy[EXP_CE_BUSY_MAX];
-static uint32_t s_busy_n;
+/* Reusable temporary storage, not a calendar or a second registry.
+ * All participant keys use world + kind + stable_club. */
 static int busy_cmp(const void *a,const void *b)
 {
     const int32_t x=*(const int32_t *)a,y=*(const int32_t *)b;
@@ -491,39 +494,37 @@ static int busy_blocked(void *ctx,int32_t day)
 }
 static int busy_key_cmp(const void *aa,const void *bb)
 {
-    const uint32_t a=*(const uint32_t *)aa,b=*(const uint32_t *)bb;
-    return a<b?-1:a>b?1:0;
+    const ExpandedClubKey *a=(const ExpandedClubKey *)aa,*b=(const ExpandedClubKey *)bb;
+    if(a->world!=b->world)return a->world<b->world?-1:1;
+    if(a->kind!=b->kind)return a->kind<b->kind?-1:1;
+    return a->stable_club<b->stable_club?-1:a->stable_club>b->stable_club?1:0;
 }
-static void busy_build(const ExpandedUniversalRegistry *r,const ExpCeEntrant *ent,uint32_t n)
+static int busy_build(const ExpandedUniversalRegistry *r,const ExpCeEntrant *ent,uint32_t n)
 {
     uint32_t i,j,w=0u;
-    uint32_t keys[EXP_CE_MAX_ENTRANTS];
+    ExpandedClubKey keys[EXP_CE_MAX_ENTRANTS];
     s_busy_n=0u;
-    if(!r || !n)return;
-    /* Preserve legacy stable_club-only matching and fixture traversal/cap.
-     * Full participant-kind collision semantics need a separate rules audit. */
-    if(n<=EXP_CE_MAX_ENTRANTS) {
-        for(j=0u;j<n;++j)keys[j]=ent[j].club.stable_club;
-        qsort(keys,n,sizeof keys[0],busy_key_cmp);
-        for(i=0u;i<r->fixture_count && w<EXP_CE_BUSY_MAX;++i) {
-            const ExpandedUniversalFixture *f=&r->fixtures[i];
-            if(bsearch(&f->home.stable_club,keys,n,sizeof keys[0],busy_key_cmp) ||
-               bsearch(&f->away.stable_club,keys,n,sizeof keys[0],busy_key_cmp))
-                s_busy[w++]=f->day_index;
-        }
-    } else {
-        /* Retain exact former behavior for nonstandard callers. */
-        for(i=0u;i<r->fixture_count && w<EXP_CE_BUSY_MAX;++i) {
-            const ExpandedUniversalFixture *f=&r->fixtures[i];
-            for(j=0u;j<n;++j)
-                if(ent[j].club.stable_club==f->home.stable_club ||
-                   ent[j].club.stable_club==f->away.stable_club) {
-                    s_busy[w++]=f->day_index;break;
-                }
+    if(!r || !n)return 1;
+    if(n>EXP_CE_MAX_ENTRANTS)return 0;
+    for(j=0u;j<n;++j)keys[j]=ent[j].club;
+    qsort(keys,n,sizeof keys[0],busy_key_cmp);
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        if(bsearch(&f->home,keys,n,sizeof keys[0],busy_key_cmp) ||
+           bsearch(&f->away,keys,n,sizeof keys[0],busy_key_cmp)) {
+            if(w==UINT32_MAX || !ce_grow((void **)&s_busy,&s_busy_cap,w+1u,sizeof *s_busy))
+                return 0;
+            s_busy[w++]=f->day_index;
         }
     }
-    qsort(s_busy,w,sizeof s_busy[0],busy_cmp);
-    s_busy_n=w;
+    if(w) {
+        uint32_t unique=1u;
+        qsort(s_busy,w,sizeof s_busy[0],busy_cmp);
+        for(i=1u;i<w;++i)
+            if(s_busy[i]!=s_busy[unique-1u])s_busy[unique++]=s_busy[i];
+        s_busy_n=unique;
+    }
+    return 1;
 }
 /* breaks of the last planned window (read by the day profile) */
 static ExpandedDatePlanBreak s_plan_breaks[EXP_DATE_PLAN_MAX_BREAKS];
@@ -805,20 +806,20 @@ static int plan_with_priority(const ExpCeDef *d,const ExpCeEdition *e,
 #define EXP_CE_MAKEUP_MAX 64u
 #define EXP_CE_MAKEUP_SPAN 35
 static int club_free_on(const ExpandedUniversalRegistry *r,const GenBuf *g,uint64_t skip_id,
-                        uint32_t c1,uint32_t c2,int32_t day)
+                        ExpandedClubKey c1,ExpandedClubKey c2,int32_t day)
 {
     uint32_t i;
     for(i=0u;i<r->fixture_count;++i) {
         const ExpandedUniversalFixture *x=&r->fixtures[i];
         if(x->day_index!=day || x->event_id==skip_id)continue;
-        if(x->home.stable_club==c1 || x->away.stable_club==c1 ||
-           x->home.stable_club==c2 || x->away.stable_club==c2)return 0;
+        if(ExpandedClubKey_Equal(x->home,c1) || ExpandedClubKey_Equal(x->away,c1) ||
+           ExpandedClubKey_Equal(x->home,c2) || ExpandedClubKey_Equal(x->away,c2))return 0;
     }
     for(i=0u;i<g->n;++i) {
         const ExpandedUniversalFixture *x=&g->f[i];
         if(x->day_index!=day)continue;
-        if(x->home.stable_club==c1 || x->away.stable_club==c1 ||
-           x->home.stable_club==c2 || x->away.stable_club==c2)return 0;
+        if(ExpandedClubKey_Equal(x->home,c1) || ExpandedClubKey_Equal(x->away,c1) ||
+           ExpandedClubKey_Equal(x->home,c2) || ExpandedClubKey_Equal(x->away,c2))return 0;
     }
     return 1;
 }
@@ -883,8 +884,8 @@ static int resolve_collisions(ExpandedUniversalRegistry *r,const ExpCeHost *host
             if(dates && dates[j].day!=y->day_index)break;
             x=&r->fixtures[dates?dates[j].pos:j];
             if(x->day_index!=y->day_index)continue;
-            if(x->home.stable_club!=y->home.stable_club && x->home.stable_club!=y->away.stable_club &&
-               x->away.stable_club!=y->home.stable_club && x->away.stable_club!=y->away.stable_club)continue;
+            if(!ExpandedClubKey_Equal(x->home,y->home) && !ExpandedClubKey_Equal(x->home,y->away) &&
+               !ExpandedClubKey_Equal(x->away,y->home) && !ExpandedClubKey_Equal(x->away,y->away))continue;
             if(x->event_id==y->event_id)goto rejected;
             entry=ExpandedUniversal_EntryFor(r,x);
             if(x->day_index<=today || !entry ||
@@ -902,7 +903,7 @@ static int resolve_collisions(ExpandedUniversalRegistry *r,const ExpCeHost *host
         if(!x)return 0;
         from=x->day_index;
         for(day=x->day_index+1;day<=x->day_index+EXP_CE_MAKEUP_SPAN;++day)
-            if(club_free_on(r,g,ids[k],x->home.stable_club,x->away.stable_club,day)){to=day;break;}
+            if(club_free_on(r,g,ids[k],x->home,x->away,day)){to=day;break;}
         if(!to || !host->reschedule(host->user,ids[k],to))return 0;
         fprintf(stderr,"[ce-engine] MAKEUP event=%llu moved +%d days (priority phase)\n",
                 (unsigned long long)ids[k],(int)(to-from));
@@ -1000,7 +1001,7 @@ static int profile_free_day(void *ctx,const ExpandedUniversalFixture *x,
     for(b=0u;b<s_plan_nbreaks;++b)
         if(day>=s_plan_breaks[b].first_day && day<=s_plan_breaks[b].last_day)return 0;
     g.f=(ExpandedUniversalFixture *)all;g.n=n;g.cap=n;
-    return !p->r || club_free_on(p->r,&g,x->event_id,x->home.stable_club,x->away.stable_club,day);
+    return !p->r || club_free_on(p->r,&g,x->event_id,x->home,x->away,day);
 }
 /* Independent validation of a generated TABLE phase before publication.
  * Returns the HARD failures (0 = publish). */
@@ -2699,7 +2700,10 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             *block=EXP_CE_BLOCK_ROSTER;
             return 0;
         }
-    busy_build(r,ent,n);
+    if(!busy_build(r,ent,n)) {
+        snprintf(why,whylen,"phase %u: busy-day index allocation failed",(unsigned)phase);
+        *block=EXP_CE_BLOCK_CAPACITY;goto done;
+    }
     if(ph->pairing==EXP_CE_PAIR_HISTORICAL) {
         /* v00.13.360 the verified fixtures of this phase, on their real dates */
         uint32_t q,serial[EXP_CE_MAX_GROUPS+1u];

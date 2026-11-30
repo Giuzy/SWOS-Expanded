@@ -343,6 +343,28 @@ int main(void) {
         assert(ExpandedUniversal_Peek(&bulk,a,&found)==EXP_UNIVERSAL_RECOVERY);
         free(fs);free(ls);free(es);
     }
+    /* Same numeric ID can name a national team and a club, not the same participant. */
+    {
+        ExpandedUniversalFixture fs[4]={0};
+        ExpandedFixtureLedgerEntry ls[4]={0};
+        ExpandedScheduledEvent es[4]={0};
+        ExpandedUniversalRegistry typed={0};
+        ExpandedUniversalFixture club=match(WORLD_2627,101u,101u,102u,501u,july,a,45u,0u,0u,1u);
+        ExpandedUniversalFixture nation=match(WORLD_2627,102u,101u,102u,502u,july,a,45u,1u,1u,1u);
+        ExpandedUniversalFixture clash=match(WORLD_2627,103u,101u,104u,503u,july,a,45u,1u,1u,1u);
+        nation.home.kind=nation.away.kind=EXP_PARTICIPANT_NATIONAL;
+        clash.home.kind=clash.away.kind=EXP_PARTICIPANT_NATIONAL;
+        assert(ExpandedUniversal_Init(&typed,fs,ls,es,WORLD_2627,4u,
+            (ExpandedWorldDate){2026,7,1})==EXP_UNIVERSAL_OK);
+        assert(ExpandedUniversal_Add(&typed,club)==EXP_UNIVERSAL_OK);
+        assert(ExpandedUniversal_Add(&typed,nation)==EXP_UNIVERSAL_OK);
+        assert(ExpandedUniversal_ValidateRestore(&typed));
+        assert(ExpandedUniversal_Add(&typed,clash)==EXP_UNIVERSAL_CONFLICT);
+        fs[1].home.kind=EXP_PARTICIPANT_CLUB;
+        assert(!ExpandedUniversal_ValidateRestore(&typed));
+        fs[1].home.kind=EXP_PARTICIPANT_NATIONAL;
+        assert(ExpandedUniversal_ValidateRestore(&typed));
+    }
     puts("POINTS_1_2_3_REGISTRY_DISPATCH_ISOLATED=PASS");
     puts("OG_50HZ_GAMEPLAY_AND_ATOMIC_CAR=NOT_TESTED");
     return 0;

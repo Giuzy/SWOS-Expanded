@@ -344,7 +344,7 @@ static inline ExpandedUniversalResult ExpandedUniversal_NextForClub(
 /* Canonical, no memcmp(packed bytes), indices for snapshot validation. */
 typedef struct ExpandedUniversalIdIndex {uint64_t id;uint32_t pos;} ExpandedUniversalIdIndex;
 typedef struct ExpandedUniversalKeyIndex {ExpandedFixtureKey key;uint32_t pos;} ExpandedUniversalKeyIndex;
-typedef struct ExpandedUniversalDayIndex {int32_t day;uint16_t world;uint32_t club;} ExpandedUniversalDayIndex;
+typedef struct ExpandedUniversalDayIndex {int32_t day;uint16_t world;uint8_t kind;uint32_t club;} ExpandedUniversalDayIndex;
 static inline int ExpandedUniversal_IdCompare(const void *aa,const void *bb)
 {
     const ExpandedUniversalIdIndex *a=(const ExpandedUniversalIdIndex *)aa,
@@ -375,6 +375,7 @@ static inline int ExpandedUniversal_DayCompare(const void *aa,const void *bb)
         *b=(const ExpandedUniversalDayIndex *)bb;
     if(a->day!=b->day)return a->day<b->day?-1:1;
     if(a->world!=b->world)return a->world<b->world?-1:1;
+    if(a->kind!=b->kind)return a->kind<b->kind?-1:1;
     return a->club<b->club?-1:a->club>b->club?1:0;
 }
 /* Read-only O(n log n) full validation: identical reject conditions as
@@ -428,9 +429,9 @@ static inline int ExpandedUniversal_ValidateRestore(ExpandedUniversalRegistry *r
         fixturesByKey[i]=(ExpandedUniversalKeyIndex){f->key,i};
         if(!paired)claimsByKey[i]=(ExpandedUniversalKeyIndex){r->ledger.entries[i].key,i};
         days[2u*i]=(ExpandedUniversalDayIndex){
-            f->day_index,f->home.world,f->home.stable_club};
+            f->day_index,f->home.world,f->home.kind,f->home.stable_club};
         days[2u*i+1u]=(ExpandedUniversalDayIndex){
-            f->day_index,f->away.world,f->away.stable_club};
+            f->day_index,f->away.world,f->away.kind,f->away.stable_club};
     }
     if(!ordered)qsort(fixturesById,n,sizeof *fixturesById,ExpandedUniversal_IdCompare);
     qsort(eventsById,n,sizeof *eventsById,ExpandedUniversal_IdCompare);

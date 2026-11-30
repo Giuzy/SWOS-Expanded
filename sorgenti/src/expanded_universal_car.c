@@ -1381,7 +1381,7 @@ static int exp_car_merge_insert(ExpandedCarWorld *w,const ExpCarBackup *b,
  * Inserting n CE fixtures into a registry already proven valid needs the
  * full ValidateRestore (O(N log N) over the whole world, plus a full backup
  * copy) only when the new rows could collide with old ones. Derived sets of
- * fixture-key hashes and (day, world, club) hashes, rebuilt from the
+ * fixture-key hashes and (day, world, kind, club) hashes, rebuilt from the
  * registry whenever it changed by another path, prove the new rows in
  * O(n log N): ids absent (indexed Find), keys and club-days absent, new rows
  * unique among themselves, event fields valid. Any hash hit (true duplicate
@@ -1411,7 +1411,7 @@ static uint64_t fast_key_h(const ExpandedFixtureKey *k)
 }
 static uint64_t fast_day_h(int32_t day,ExpandedClubKey c)
 {
-    const uint32_t v[3]={(uint32_t)day,c.world,c.stable_club};   /* same fields as the full proof */
+    const uint32_t v[4]={(uint32_t)day,c.world,c.kind,c.stable_club};   /* same fields as the full proof */
     return fast_fnv(v,sizeof v);
 }
 static int hs_has(const ExpCarHashSet *s,uint64_t x)

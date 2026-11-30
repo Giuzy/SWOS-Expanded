@@ -3529,56 +3529,128 @@ static char *dj_slurp_country_teams(int countryNum, char *team_file, int team_fi
  * loader, same mismatch log). */
 typedef struct DjxTeamId { int32_t ordinal; char uuid[80], checksum[40]; } DjxTeamId;
 typedef struct DjxExtra { int32_t country; char uuid[80], checksum[40]; int off, len; } DjxExtra;
-static struct {
+typedef struct DjxTeams {
     int valid, is_pool; int32_t file; char pool_json[96]; char team_file[128];
     int n; DjxTeamId id[256];
-} s_djx_teams;
+} DjxTeams;
+/* One immutable identity index per source file, replacing the former
+ * last-file cache. No second set of player records. Modern source only. */
+static DjxTeams *s_djx_by_file[256];
+static DjxTeams s_djx_scratch;
 static struct {
     int valid; char path[256]; char *text; int len;
     int n, cap; DjxExtra *e;
 } s_djx_extra;
-static int djx_teams_load(int32_t file, int is_pool, const char *pool_json)
+static DjxTeams *djx_cached(int32_t file, int is_pool, const char *pool_json)
 {
-    char *base;
+    if (file < 0 || file > 255) return NULL;
+    DjxTeams *d = s_djx_by_file[file];
+    if (!d || !d->valid || d->is_pool != is_pool ||
+        (is_pool && strcmp(d->pool_json, pool_json))) return NULL;
+    return d;
+}
+static void djx_begin(DjxTeams *d, int32_t file, int is_pool,
+                      const char *pool_json, const char *team_file)
+{
+    memset(d, 0, sizeof *d);
+    d->file = file; d->is_pool = is_pool;
+    snprintf(d->pool_json, sizeof d->pool_json, "%s", is_pool ? pool_json : "");
+    snprintf(d->team_file, sizeof d->team_file, "%s", team_file);
+}
+static void djx_add(DjxTeams *d, const char *obj, int len)
+{
+    double o = -1;
+    if (!mjson_get_number(obj, len, "$.team.team_ordinal", &o)) return;
+    for (int k = 0; k < d->n; ++k)
+        if (d->id[k].ordinal == (int32_t)o) return; /* first source match */
+    if (d->n >= 256) return;
+    DjxTeamId *id = &d->id[d->n++];
+    memset(id, 0, sizeof *id);
+    id->ordinal = (int32_t)o;
+    mjson_get_string(obj, len, "$.uuid", id->uuid, sizeof id->uuid);
+    mjson_get_string(obj, len, "$.checksum", id->checksum, sizeof id->checksum);
+}
+static DjxTeams *djx_store(DjxTeams *d)
+{
+    d->valid = 1;
+    if (d->file < 0 || d->file > 255) return d;
+    DjxTeams *slot = s_djx_by_file[d->file];
+    if (!slot) slot = (DjxTeams *)malloc(sizeof *slot);
+    if (!slot) return d; /* lazy reader can use its scratch for this call */
+    *slot = *d;
+    s_djx_by_file[d->file] = slot;
+    return slot;
+}
+static DjxTeams *djx_teams_load(int32_t file, int is_pool, const char *pool_json)
+{
+    DjxTeams *cached = djx_cached(file, is_pool, pool_json);
+    if (cached) return cached;
+    char *base, team_file[128];
     int jlen = 0;
-    if (s_djx_teams.valid && s_djx_teams.file == file && s_djx_teams.is_pool == is_pool &&
-        (!is_pool || !strcmp(s_djx_teams.pool_json, pool_json)))
-        return 1;
-    s_djx_teams.valid = 0; s_djx_teams.n = 0;
     if (is_pool) {
         char path[256];
-        snprintf(s_djx_teams.team_file, sizeof s_djx_teams.team_file, "teams/%s", pool_json);
-        snprintf(path, sizeof path, "data_json/worlds/2627/%s", s_djx_teams.team_file);
+        snprintf(team_file, sizeof team_file, "teams/%s", pool_json);
+        snprintf(path, sizeof path, "data_json/worlds/2627/%s", team_file);
         base = dj_slurp(path, &jlen);
-    } else base = dj_slurp_country_teams(file, s_djx_teams.team_file, sizeof s_djx_teams.team_file, &jlen);
-    if (!base) return 0;
-    {
-        const char *teams = NULL;
-        int teams_len = 0;
-        if (mjson_find(base, jlen, "$.teams", &teams, &teams_len) == MJSON_TOK_ARRAY) {
-            int pos = 0, vo, vl, vt;
-            while ((pos = fast_array_next(teams, teams_len, pos, &vo, &vl, &vt)) != 0) {
-                double o = -1;
-                DjxTeamId *d;
-                int k, dup = 0;
-                if (vt != MJSON_TOK_OBJECT ||
-                    !mjson_get_number(teams + vo, vl, "$.team.team_ordinal", &o))
-                    continue;
-                for (k = 0; k < s_djx_teams.n; k++) if (s_djx_teams.id[k].ordinal == (int32_t)o) dup = 1;
-                if (dup || s_djx_teams.n >= 256) continue;   /* the original stops at the first match */
-                d = &s_djx_teams.id[s_djx_teams.n++];
-                memset(d, 0, sizeof *d);
-                d->ordinal = (int32_t)o;
-                mjson_get_string(teams + vo, vl, "$.uuid", d->uuid, sizeof d->uuid);
-                mjson_get_string(teams + vo, vl, "$.checksum", d->checksum, sizeof d->checksum);
-            }
-        }
+    } else base = dj_slurp_country_teams(file, team_file, sizeof team_file, &jlen);
+    if (!base) return NULL;
+    djx_begin(&s_djx_scratch, file, is_pool, pool_json, team_file);
+    const char *teams = NULL;
+    int teams_len = 0;
+    if (mjson_find(base, jlen, "$.teams", &teams, &teams_len) == MJSON_TOK_ARRAY) {
+        int pos = 0, vo, vl, vt;
+        while ((pos = fast_array_next(teams, teams_len, pos, &vo, &vl, &vt)) != 0)
+            if (vt == MJSON_TOK_OBJECT) djx_add(&s_djx_scratch, teams + vo, vl);
     }
     free(base);
-    s_djx_teams.file = file; s_djx_teams.is_pool = is_pool;
-    snprintf(s_djx_teams.pool_json, sizeof s_djx_teams.pool_json, "%s", is_pool ? pool_json : "");
-    s_djx_teams.valid = 1;
-    return 1;
+    return djx_store(&s_djx_scratch);
+}
+/* Collect the canonical IDs while visiting the same object as the native
+ * packed roster decoder. Retain the original file order and missing-ID rules. */
+static void dj_read_team_ids(const char *obj, int len, TeamDbIds *ids)
+{
+    const char *players;
+    int players_len;
+    memset(ids, 0, sizeof *ids);
+    mjson_get_string(obj, len, "$.uuid", ids->uuid, (int)sizeof ids->uuid);
+    mjson_get_string(obj, len, "$.checksum", ids->checksum, (int)sizeof ids->checksum);
+    if (mjson_find(obj, len, "$.players", &players, &players_len) == MJSON_TOK_ARRAY) {
+        int pos = 0, vo, vl, vt, p = 0;
+        while (p < TEAM_PLAYERS &&
+               (pos = fast_array_next(players, players_len, pos, &vo, &vl, &vt)) != 0) {
+            if (vt == MJSON_TOK_OBJECT)
+                mjson_get_string(players + vo, vl, "$.uuid",
+                                 ids->player[p], (int)sizeof ids->player[p]);
+            ++p;
+        }
+    }
+}
+/* The TEAM and its source IDs are decoded in one file read and outer walk.
+ * Capture EXTRA binding metadata on the same pass, only for modern clubs.
+ * A truncated native output may still index all source ordinals, as before. */
+static int dj_load_team_bundle(const char *json, int len, TeamFileEx *out, int max,
+                               TeamDbIds *ids, int file, int is_pool,
+                               const char *pool_json, const char *team_file)
+{
+    const char *arr;
+    int al, pos = 0, vo, vl, vt, n = 0;
+    if (mjson_find(json, len, "$.teams", &arr, &al) != MJSON_TOK_ARRAY) return -1;
+    const int seed = World_Current() == WORLD_2627 && file >= 0 && file <= 255 &&
+                     (file < 80 || file > 85) && !djx_cached(file, is_pool, pool_json);
+    if (seed) djx_begin(&s_djx_scratch, file, is_pool, pool_json, team_file);
+    while ((n < max || seed) &&
+           (pos = fast_array_next(arr, al, pos, &vo, &vl, &vt)) != 0) {
+        if (vt != MJSON_TOK_OBJECT) continue;
+        if (n < max) {
+            memset(&out[n], 0, sizeof out[n]);
+            load_team_file_ex_slice(arr + vo, vl, (uint8_t *)&out[n]);
+            if (ids) dj_read_team_ids(arr + vo, vl, &ids[n]);
+            ++n;
+        }
+        if (seed) djx_add(&s_djx_scratch, arr + vo, vl);
+    }
+    if (seed && n > 0) (void)djx_store(&s_djx_scratch);
+    return n;
 }
 static int djx_extra_load(const char *path)
 {
@@ -3638,17 +3710,17 @@ int32_t DataJson_LoadTeamExtras(int32_t file, int32_t ordinal, PlayerFile *out, 
         pool_json=pools[i].json;
         break;
     }
-    if (!djx_teams_load(file, is_pool, pool_json))
-        return 0;
-    for (k = 0; k < s_djx_teams.n; k++)
-        if (s_djx_teams.id[k].ordinal == ordinal) {
-            club_uuid = s_djx_teams.id[k].uuid; club_checksum = s_djx_teams.id[k].checksum; break;
+    const DjxTeams *source = djx_teams_load(file, is_pool, pool_json);
+    if (!source) return 0;
+    for (k = 0; k < source->n; k++)
+        if (source->id[k].ordinal == ordinal) {
+            club_uuid = source->id[k].uuid; club_checksum = source->id[k].checksum; break;
         }
     if (!club_uuid || !club_uuid[0] || !club_checksum[0])
         return 0;
 
-    const char *leaf = strrchr(s_djx_teams.team_file, '/');
-    leaf = leaf ? leaf + 1 : s_djx_teams.team_file;
+    const char *leaf = strrchr(source->team_file, '/');
+    leaf = leaf ? leaf + 1 : source->team_file;
     if (!*leaf || strchr(leaf, '\\'))
         return 0;
     char path[256];
@@ -3695,7 +3767,19 @@ int DataJson_LoadWorldTeamFile(const char *name, unsigned char *teamFileBuf, int
     char *jj = dj_slurp(wpath, &jlen);
     if (!jj)
         return -1;
-    int n = DataJson_LoadTeamArray(jj, jlen, (struct TeamFileEx *)(teamFileBuf + 2), maxTeams);
+    int source_file = -1;
+    if (World_Current() == WORLD_2627) {
+        int32_t npools = 0;
+        const TeamPool *pools = World_TeamPools(&npools);
+        for (int32_t i = 0; i < npools; ++i) if (!strcmp(pools[i].json, name)) {
+            if (source_file >= 0) { source_file = -1; break; }
+            source_file = pools[i].file;
+        }
+    }
+    char team_file[128];
+    snprintf(team_file, sizeof team_file, "teams/%s", name);
+    int n = dj_load_team_bundle(jj, jlen, (TeamFileEx *)(teamFileBuf + 2),
+                                maxTeams, NULL, source_file, 1, name, team_file);
     free(jj);
     if (n <= 0)
         return -1;
@@ -3722,29 +3806,15 @@ int DataJson_LoadTeamIdsForCountry(int countryNum, struct TeamDbIds *out, int ma
         while (n < maxTeams && (pos = fast_array_next(arr, arr_len, pos, &voff, &vlen, &vt)) != 0) {
             if (vt != MJSON_TOK_OBJECT)
                 continue;
-            struct TeamDbIds *ids = &out[n++];
-            const char *players;
-            int players_len;
-            memset(ids, 0, sizeof *ids);
-            mjson_get_string(arr + voff, vlen, "$.uuid", ids->uuid, (int)sizeof ids->uuid);
-            mjson_get_string(arr + voff, vlen, "$.checksum", ids->checksum, (int)sizeof ids->checksum);
-            if (mjson_find(arr + voff, vlen, "$.players", &players, &players_len) == MJSON_TOK_ARRAY) {
-                int pos2 = 0, voff2, vlen2, vt2, p = 0;
-                while (p < TEAM_PLAYERS &&
-                       (pos2 = fast_array_next(players, players_len, pos2, &voff2, &vlen2, &vt2)) != 0) {
-                    if (vt2 == MJSON_TOK_OBJECT)
-                        mjson_get_string(players + voff2, vlen2, "$.uuid",
-                                         ids->player[p], (int)sizeof ids->player[p]);
-                    p++;
-                }
-            }
+            dj_read_team_ids(arr + voff, vlen, &out[n++]);
         }
     }
     free(jj);
     return n > 0 ? n : -1;
 }
 
-int DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, int maxTeams)
+int DataJson_LoadTeamFileForCountryWithIds(int countryNum, unsigned char *teamFileBuf,
+                                           int maxTeams, TeamDbIds *ids)
 {
     char team_file[128];
     int jlen = 0;
@@ -3752,8 +3822,8 @@ int DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, 
     if (!jj)
         return -1;
 
-    int n = DataJson_LoadTeamArray(jj, jlen,
-                                   (struct TeamFileEx *)(teamFileBuf + 2), maxTeams);
+    int n = dj_load_team_bundle(jj, jlen, (TeamFileEx *)(teamFileBuf + 2),
+                                maxTeams, ids, countryNum, 0, "", team_file);
     free(jj);
     if (n <= 0)
         return -1;
@@ -3776,6 +3846,10 @@ int DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, 
         }
     }
     return n;
+}
+int DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, int maxTeams)
+{
+    return DataJson_LoadTeamFileForCountryWithIds(countryNum, teamFileBuf, maxTeams, NULL);
 }
 
 /* ----------------------------------------------------------------------------
@@ -4869,11 +4943,44 @@ int DataJson_SelfTest(void)
     buf[n] = '\0';
     fclose(f);
 
-    static TeamFileEx t[64];
+    static TeamFileEx t[64], bundled[64];
+    static TeamDbIds bundle_ids[64];
     int cnt = DataJson_LoadTeamArray(buf, (int)n, t, 64);
+    int bundled_count = dj_load_team_bundle(buf, (int)n, bundled, 64,
+                                             bundle_ids, -1, 0, "", "");
+    int ok = cnt >= 0 && bundled_count == cnt &&
+             memcmp(t, bundled, (size_t)cnt * sizeof t[0]) == 0;
+    /* Check every bundled ID against the source object independently of
+       the packed decoder; the diagnostic has no cache or file side effect. */
+    {
+        const char *arr;
+        int al, pos = 0, vo, vl, vt, k = 0;
+        if (mjson_find(buf, (int)n, "$.teams", &arr, &al) != MJSON_TOK_ARRAY)
+            ok = 0;
+        else {
+            while (k < bundled_count &&
+                   (pos = fast_array_next(arr, al, pos, &vo, &vl, &vt)) != 0) {
+                if (vt != MJSON_TOK_OBJECT) continue;
+                char uuid[TEAM_UUID_TEXT] = {0};
+                char checksum[TEAM_CHECKSUM_TEXT] = {0};
+                mjson_get_string(arr + vo, vl, "$.uuid", uuid, sizeof uuid);
+                mjson_get_string(arr + vo, vl, "$.checksum", checksum, sizeof checksum);
+                if (strcmp(uuid, bundle_ids[k].uuid) ||
+                    strcmp(checksum, bundle_ids[k].checksum)) ok = 0;
+                for (int p = 0; p < TEAM_PLAYERS; ++p) {
+                    char key[64], player_uuid[TEAM_UUID_TEXT] = {0};
+                    snprintf(key, sizeof key, "$.players[%d].uuid", p);
+                    mjson_get_string(arr + vo, vl, key, player_uuid, sizeof player_uuid);
+                    if (strcmp(player_uuid, bundle_ids[k].player[p])) ok = 0;
+                }
+                ++k;
+            }
+            if (k != bundled_count) ok = 0;
+        }
+    }
+    printf("[data-json] selftest TEAM/IDs same input: %s\n", ok ? "PASS" : "FAIL");
     free(buf);
 
-    int ok = 1;
 #define CHK(c) do { if (!(c)) { printf("[data-json]   FAIL: %s\n", #c); ok = 0; } } while (0)
     CHK(cnt == 40);
     CHK(t[0].team.countryNumber == 33);

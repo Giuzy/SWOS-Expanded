@@ -1,3 +1,6 @@
+## 30/11/2026 — EXTRA candidate validation (no new active data)
+User approves filling missing attributes later. All 48 nonempty EXTRA shards at HEAD 8cc19e88ce69770fd3730fd2507f78a24ddcc878 read: 855 club/name groups, 227 nonempty club rows, 1034 observations (TM390/OFB72/WP572); 415 role-code candidates, 134 identity review, 80 clubs over 14-extra capacity if appended indiscriminately. 88 season2026 + 374 season2026/27 + 572 current-not-July1/edition, zero explicit July1; none contains a full PlayerFile or nationality. The same candidate shards preserve nominal evidence and source IDs; no duplicate overlay or second catalogue. Need verified club/person/nationality and explicit unknown-attribute representation before runtime activation; existing valid records, source slots and CAR preserved. See RG-ROSTER-EXTRA-IMPORT. No data fabricated or activated. EA local DB/shards absent in repository tree.
+
 # Rose reali 2026/27 — archivio integrativo dati (17/11/2026)
 
 Origine: **OpenSWOS-World-2627.zip** ufficiale caricato dall'utente.

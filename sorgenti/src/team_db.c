@@ -40,8 +40,8 @@ extern uint16_t _gameType;
 extern void SetTeamGlobalNumbers(uint16_t numTeams, uint8_t *firstTeam);
 
 extern int16_t LoadFileEx(uint8_t *filename, uint8_t *dest, uint32_t *outFileSize);
-extern int     DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, int maxTeams);
-extern int     DataJson_LoadTeamIdsForCountry(int countryNum, struct TeamDbIds *out, int maxTeams);
+extern int     DataJson_LoadTeamFileForCountryWithIds(int countryNum, unsigned char *teamFileBuf,
+                                                       int maxTeams, struct TeamDbIds *ids);
 
 enum {
     kTeamRecord = 684,
@@ -216,14 +216,12 @@ static int32_t read_country(int32_t country, uint8_t *records, uint32_t size, Te
      * source as LoadTeamFile. Modern JSON belongs only to WORLD_2627. */
     if (World_Current() == WORLD_2627 &&
         !(json && json[0] == '0' && json[1] == '\0') &&
-        (count = DataJson_LoadTeamFileForCountry(country, records, kMaxTeamsInFile)) > 0) {
-        int id_count=DataJson_LoadTeamIdsForCountry(country, ids, kMaxTeamsInFile);
+        (count = DataJson_LoadTeamFileForCountryWithIds(country, records, kMaxTeamsInFile, ids)) > 0) {
         if (ExpandedNational_IsModernFile(country)) {
             /* The common loader has already validated all 16 slots per team.
              * Keep canonical IDs/checksums; never derive a modern player from
              * a historic slot, and use the same global numbering as OG. */
-            if(id_count!=count)return 0;
-            const TeamFileEx *t=(const TeamFileEx *)(records+2);
+             const TeamFileEx *t=(const TeamFileEx *)(records+2);
             for(int j=0;j<count;j++){
                 char checksum[TEAM_CHECKSUM_TEXT];
                 TeamDb_Checksum(&t[j],checksum);
@@ -232,8 +230,7 @@ static int32_t read_country(int32_t country, uint8_t *records, uint32_t size, Te
                     if(!ids[j].player[p][0])return 0;
             }
             SetTeamGlobalNumbers((uint16_t)count,records+2);
-        } else if(id_count!=count)
-            memset(ids, 0, sizeof *ids * kMaxTeamsInFile);
+        }
         return count;
     }
     if(ExpandedNational_IsModernFile(country))return 0;

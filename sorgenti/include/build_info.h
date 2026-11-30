@@ -345,7 +345,9 @@
  * EXTRA roster, CT suggestion call-ups and club physical state, WORLD regional
  * coverage ratios. Nominal clubs stay non-playing; no CAR format change.
  * Windows build/gameplay/CONTINUE NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.378"
+/* v379 candidate: share TEAM decoding, canonical IDs and EXTRA binding metadata.
+ * Existing EXTRA resident player store and CAR format unchanged. */
+#define SWOS_EXPANDED_VERSION "00.13.379"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

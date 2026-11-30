@@ -90,6 +90,9 @@ int DataJson_LoadTeamArray(const char *json, int len, struct TeamFileEx *out, in
    teamFileBuf (2-byte host-native count + TeamFileEx records). Returns the team
    count (>0), or -1 to fall back to the binary TEAM.NNN. See LoadTeamFile. */
 int DataJson_LoadTeamFileForCountry(int countryNum, unsigned char *teamFileBuf, int maxTeams);
+struct TeamDbIds;
+int DataJson_LoadTeamFileForCountryWithIds(int countryNum, unsigned char *teamFileBuf,
+                                           int maxTeams, struct TeamDbIds *ids);
 /* Parse one cup/playoff competition record (JSON object slice) into a
    CompetitionCup (`out`, passed as void* — the type is an anonymous typedef).
    isPlayoff sets the Competition.isPlayoff discriminator; name[] strings are

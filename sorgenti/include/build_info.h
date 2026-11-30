@@ -338,7 +338,10 @@
 /* v373: common matchday order for CE match, strength preview and reserve nomination; Windows NP. */
 /* v374: fixture-scoped board availability and pre-claim CE/OG economic rank. Full build and CPU throughput NOT PROVEN. */
 /* v375: full OG random amplitude, equal controls; diagnostic tags and isolated mock link fix. Windows QA pending. */
-#define SWOS_EXPANDED_VERSION "00.13.375"
+/* v00.13.376: CE derived stage index (tables, ties, phase completion), incremental
+ * fixture insertion proof, PD index per edition/team, raw roster and national
+ * person indices, one matchday planning per CPU match, MATCH_PROFILE. */
+#define SWOS_EXPANDED_VERSION "00.13.376"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

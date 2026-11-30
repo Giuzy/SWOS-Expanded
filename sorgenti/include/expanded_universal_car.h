@@ -50,6 +50,10 @@ int ExpandedUniversal_ArchiveContains(ExpandedEditionKey edition);
 int ExpandedUniversal_CarPeekClock(const char *json,int size,int32_t *day);
 /* v289: world passed explicitly, so a worker thread never reads World_Current(). */
 int ExpandedUniversal_CarValidateFor(const char *json,int size,uint16_t world);
+/* v00.13.376: ONE parse = CarValidateFor result, plus present/day as
+ * CarPeekClockFor would return them (both parse the same section). */
+int ExpandedUniversal_CarValidatePeekFor(const char *json,int size,uint16_t world,
+                                         int *present,int32_t *day);
 int ExpandedUniversal_CarPeekClockFor(const char *json,int size,uint16_t world,
                                       int32_t *day);
 uint16_t ExpandedUniversal_CarSnapshotWorld(const ExpandedUniversalCarSnapshot *s);

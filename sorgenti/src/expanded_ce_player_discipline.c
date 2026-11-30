@@ -1,6 +1,7 @@
 /* v00.13.359 player discipline per competition edition: see header. */
 #include "expanded_ce_player_discipline.h"
 #include "expanded_player_identity.h"
+#include "expanded_recent_set.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,24 +15,68 @@ static uint32_t s_n, s_cap;
 /* journal of the latest events (undo after a failed durable save, idempotence) */
 #define PD_JOURNAL 256u
 typedef struct PdJ { uint64_t event_id; uint32_t team; uint8_t kind; int32_t idx; PdRec before; } PdJ;
-static PdJ s_j[PD_JOURNAL * 8u];
-static uint32_t s_jn;
-static uint64_t s_done[PD_JOURNAL];
-static uint32_t s_done_team[PD_JOURNAL];
-static uint8_t s_done_kind[PD_JOURNAL];
-static uint32_t s_done_n;
+/* v00.13.376 ring journal (O(1) push/pop, the oldest entry is overwritten
+ * exactly as the former memmove dropped it) and O(1) applied-event set */
+#define PD_JCAP (PD_JOURNAL * 8u)
+static PdJ s_j[PD_JCAP];
+static uint32_t s_jn,s_jhead;
+static RecentSet s_done;
 
+/* v00.13.376 derived index (edition, team) -> records (RG-CE-FORWARD-PERF):
+ * hash heads + per-record next links; rebuilt whenever the record array is
+ * replaced or shrinks, extended on every append. Readers per match no longer
+ * scan every record of every competition. */
+static uint32_t *s_ix_head,s_ix_cap,s_ix_n;   /* head: record+1, 0 empty */
+static uint32_t *s_ix_next;                   /* per record: next record+1 */
+static uint32_t ix_hash(uint32_t c,int32_t s,uint16_t q,uint32_t team)
+{
+    uint64_t h=UINT64_C(14695981039346656037);
+    const uint32_t v[4]={c,(uint32_t)s,q,team};
+    unsigned i;
+    for(i=0;i<sizeof v;++i){h^=((const uint8_t *)v)[i];h*=UINT64_C(1099511628211);}
+    return (uint32_t)(h^(h>>32));
+}
+static void ix_free(void){free(s_ix_head);free(s_ix_next);s_ix_head=s_ix_next=NULL;s_ix_cap=s_ix_n=0u;}
+static int ix_rebuild(void)
+{
+    uint32_t cap=256u,i;
+    ix_free();
+    while(cap<s_n*2u+2u)cap*=2u;
+    s_ix_head=(uint32_t *)calloc(cap,sizeof *s_ix_head);
+    s_ix_next=(uint32_t *)calloc(s_cap?s_cap:1u,sizeof *s_ix_next);
+    if(!s_ix_head || !s_ix_next){ix_free();return 0;}
+    s_ix_cap=cap;
+    for(i=0;i<s_n;++i) {
+        const uint32_t b=ix_hash(s_rec[i].k.competition,s_rec[i].k.start_day,s_rec[i].k.sequence,s_rec[i].k.team)&(cap-1u);
+        s_ix_next[i]=s_ix_head[b];s_ix_head[b]=i+1u;
+    }
+    s_ix_n=s_n;
+    return 1;
+}
+/* first record+1 of the bucket of (edition, team); callers re-check the key */
+static uint32_t ix_first(uint32_t c,int32_t s,uint16_t q,uint32_t team)
+{
+    if(s_ix_n!=s_n && !ix_rebuild())return 0u;
+    if(!s_ix_cap)return 0u;
+    return s_ix_head[ix_hash(c,s,q,team)&(s_ix_cap-1u)];
+}
 void ExpPd_Reset(void)
 {
-    free(s_rec);s_rec=NULL;s_n=s_cap=0u;s_jn=0u;s_done_n=0u;
+    free(s_rec);s_rec=NULL;s_n=s_cap=0u;s_jn=0u;s_jhead=0u;rs_reset(&s_done);
+    ix_free();
 }
 uint32_t ExpPd_Count(void){return s_n;}
 static int same_ed(const ExpPdKey *k,uint32_t c,int32_t s,uint16_t q)
 {return k->competition==c && k->start_day==s && k->sequence==q;}
 static int find(uint32_t c,int32_t s,uint16_t q,uint32_t team,uint32_t player)
 {
-    uint32_t i;
-    for(i=0;i<s_n;++i)
+    uint32_t i=ix_first(c,s,q,team);
+    if(s_ix_cap || !s_n) {
+        for(;i;i=s_ix_next[i-1u])
+            if(same_ed(&s_rec[i-1u].k,c,s,q) && s_rec[i-1u].k.team==team && s_rec[i-1u].k.player==player)return (int)(i-1u);
+        return -1;
+    }
+    for(i=0;i<s_n;++i)   /* index unavailable (memory): the original scan */
         if(same_ed(&s_rec[i].k,c,s,q) && s_rec[i].k.team==team && s_rec[i].k.player==player)return (int)i;
     return -1;
 }
@@ -46,30 +91,24 @@ static int add(uint32_t c,int32_t s,uint16_t q,uint32_t team,uint32_t player)
     memset(&s_rec[s_n],0,sizeof s_rec[s_n]);
     s_rec[s_n].k.competition=c;s_rec[s_n].k.start_day=s;s_rec[s_n].k.sequence=q;
     s_rec[s_n].k.team=team;s_rec[s_n].k.player=player;
+    if(s_ix_cap && s_ix_n==s_n && (s_n+1u)*2u+2u<=s_ix_cap) {   /* append to the index */
+        uint32_t *nn=(uint32_t *)realloc(s_ix_next,(size_t)s_cap*sizeof *nn);
+        if(nn) {
+            const uint32_t b=ix_hash(c,s,q,team)&(s_ix_cap-1u);
+            s_ix_next=nn;s_ix_next[s_n]=s_ix_head[b];s_ix_head[b]=s_n+1u;++s_ix_n;
+        }
+    }
     return (int)s_n++;
 }
-static int done(uint64_t ev,uint32_t team,uint8_t kind)
-{
-    uint32_t i;
-    for(i=0;i<s_done_n;++i)if(s_done[i]==ev && s_done_team[i]==team && s_done_kind[i]==kind)return 1;
-    return 0;
-}
-static void mark(uint64_t ev,uint32_t team,uint8_t kind)
-{
-    if(s_done_n==PD_JOURNAL) {   /* keep the latest */
-        memmove(s_done,s_done+1,(PD_JOURNAL-1u)*sizeof *s_done);
-        memmove(s_done_team,s_done_team+1,(PD_JOURNAL-1u)*sizeof *s_done_team);
-        memmove(s_done_kind,s_done_kind+1,(PD_JOURNAL-1u)*sizeof *s_done_kind);
-        --s_done_n;
-    }
-    s_done[s_done_n]=ev;s_done_team[s_done_n]=team;s_done_kind[s_done_n]=kind;++s_done_n;
-}
+static int done(uint64_t ev,uint32_t team,uint8_t kind){return rs_has(&s_done,ev,team,kind);}
+static void mark(uint64_t ev,uint32_t team,uint8_t kind){rs_add(&s_done,ev,team,kind);}
 static void journal(uint64_t ev,uint32_t team,uint8_t kind,int32_t idx,const PdRec *before)
 {
-    if(s_jn==sizeof s_j/sizeof s_j[0]){memmove(s_j,s_j+1,(s_jn-1u)*sizeof *s_j);--s_jn;}
-    s_j[s_jn].event_id=ev;s_j[s_jn].team=team;s_j[s_jn].kind=kind;s_j[s_jn].idx=idx;
-    if(before)s_j[s_jn].before=*before;else memset(&s_j[s_jn].before,0,sizeof s_j[s_jn].before);
-    ++s_jn;
+    PdJ *j=&s_j[s_jhead];
+    j->event_id=ev;j->team=team;j->kind=kind;j->idx=idx;
+    if(before)j->before=*before;else memset(&j->before,0,sizeof j->before);
+    s_jhead=(s_jhead+1u)%PD_JCAP;
+    if(s_jn<PD_JCAP)++s_jn;
 }
 /* number of new yellow-accumulation suspensions when the count goes a -> b */
 static uint8_t crossed(const ExpPdRules *r,uint8_t a,uint8_t b)
@@ -107,20 +146,38 @@ int ExpPd_RecordCards(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team,
     mark(ev,team,1u);
     return 1;
 }
+/* records of (edition, team) in ascending record order (= the original scan order) */
+static uint32_t team_records(uint32_t c,int32_t s,uint16_t q,uint32_t team,uint32_t *out,uint32_t cap)
+{
+    uint32_t i=ix_first(c,s,q,team),n=0u;
+    if(s_ix_cap || !s_n) {
+        for(;i && n<cap;i=s_ix_next[i-1u])
+            if(same_ed(&s_rec[i-1u].k,c,s,q) && s_rec[i-1u].k.team==team)out[n++]=i-1u;
+        {   uint32_t a,b;   /* bucket order is newest first: restore ascending order */
+            for(a=1u;a<n;++a){const uint32_t x=out[a];b=a;while(b && out[b-1u]>x){out[b]=out[b-1u];--b;}out[b]=x;}
+        }
+        return n;
+    }
+    for(i=0;i<s_n && n<cap;++i)if(same_ed(&s_rec[i].k,c,s,q) && s_rec[i].k.team==team)out[n++]=i;
+    return n;
+}
 uint32_t ExpPd_Suspended(uint32_t c,int32_t s,uint16_t q,uint32_t team,uint32_t *players,uint32_t cap)
 {
-    uint32_t i,n=0;
-    for(i=0;i<s_n && n<cap;++i)
-        if(same_ed(&s_rec[i].k,c,s,q) && s_rec[i].k.team==team && (s_rec[i].susp_y || s_rec[i].susp_r))
-            players[n++]=s_rec[i].k.player;
+    uint32_t rec[256],i,m,n=0;
+    m=team_records(c,s,q,team,rec,256u);
+    for(i=0;i<m && n<cap;++i)
+        if(s_rec[rec[i]].susp_y || s_rec[rec[i]].susp_r)players[n++]=s_rec[rec[i]].k.player;
     return n;
 }
 int ExpPd_Serve(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team)
 {
     uint32_t i;
+    uint32_t rec[256],m,z;
     if(done(ev,team,2u))return 0;
-    for(i=0;i<s_n;++i) {
+    m=team_records(c,s,q,team,rec,256u);
+    for(z=0;z<m;++z) {
         PdRec before;
+        i=rec[z];
         if(!same_ed(&s_rec[i].k,c,s,q) || s_rec[i].k.team!=team || (!s_rec[i].susp_y && !s_rec[i].susp_r))continue;
         before=s_rec[i];journal(ev,team,2u,(int32_t)i,&before);
         if(s_rec[i].susp_r)--s_rec[i].susp_r;   /* the dismissal suspension first */
@@ -152,20 +209,19 @@ void ExpPd_UndoEvent(uint64_t ev)
 {
     uint32_t i;
     int created_max=-1;
-    while(s_jn && s_j[s_jn-1u].event_id==ev) {
-        PdJ *j=&s_j[--s_jn];
+    while(s_jn && s_j[(s_jhead+PD_JCAP-1u)%PD_JCAP].event_id==ev) {
+        PdJ *j;
+        s_jhead=(s_jhead+PD_JCAP-1u)%PD_JCAP;--s_jn;
+        j=&s_j[s_jhead];
         if(j->before.k.competition)s_rec[j->idx]=j->before;
         else if(j->idx>created_max)created_max=j->idx;
     }
     if(created_max>=0 && (uint32_t)created_max+1u==s_n) {   /* records created by this event (at the end) */
         while(s_n && s_rec[s_n-1u].yellows==0u && s_rec[s_n-1u].susp_y==0u && s_rec[s_n-1u].susp_r==0u)--s_n;
+        ix_free();   /* shrunk: the index is rebuilt on the next read */
     }
-    for(i=0;i<s_done_n;) {
-        if(s_done[i]==ev){memmove(s_done+i,s_done+i+1,(s_done_n-i-1u)*sizeof *s_done);
-            memmove(s_done_team+i,s_done_team+i+1,(s_done_n-i-1u)*sizeof *s_done_team);
-            memmove(s_done_kind+i,s_done_kind+i+1,(s_done_n-i-1u)*sizeof *s_done_kind);--s_done_n;}
-        else ++i;
-    }
+    (void)i;
+    rs_remove_event(&s_done,ev);
 }
 void ExpPd_Totals(uint32_t c,int32_t s,uint16_t q,uint32_t *y,uint32_t *sy,uint32_t *sr)
 {
@@ -231,7 +287,7 @@ int ExpPd_Decode(const char *t)
     const char *pi;
     if(!parse(t,&r,&n))return 0;
     ExpPd_Reset();
-    s_rec=r;s_n=s_cap=n;
+    s_rec=r;s_n=s_cap=n;   /* the index is rebuilt on the next read */
     if((pi=strstr(t,"PI01;"))!=NULL)(void)ExpPid_Decode(pi);   /* validated by parse */
     return 1;
 }

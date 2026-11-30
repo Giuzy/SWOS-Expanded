@@ -96,6 +96,20 @@ typedef int (*mjson_cb_t)(int event, const char *buf, int offset, int len,
 #endif
 
 int mjson(const char *buf, int len, mjson_cb_t cb, void *ud);
+#if !defined(MJSON_TOP_INDEX)
+#if defined(__m68k__) || defined(__amigaos__) || defined(__amigaos4__)
+#define MJSON_TOP_INDEX 0
+#else
+#define MJSON_TOP_INDEX 1
+#define MJSON_TLS __thread
+#endif
+#endif
+#if MJSON_TOP_INDEX
+/* v00.13.376 per-thread top-level key index of one buffer (see mjson.c);
+ * begin returns 1 when this call installed it, pass that to end. */
+int mjson_top_index_begin(const char *buf, int len);
+void mjson_top_index_end(int begun);
+#endif
 int mjson_find(const char *buf, int len, const char *jp, const char **tp,
                int *tl);
 /* Integer-only number lookup; works on every target. SWOS save data

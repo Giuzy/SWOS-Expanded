@@ -7,6 +7,13 @@ REM ONE CLICK, all historical and current tests, no save manipulation.
 REM No test executable is allowed to act as a second gameplay engine.
 set "SWOS_DIAGNOSTIC_SESSION=1"
 set "SWOS_DIAGNOSTIC_CAPTURE=1"
+set "SWOS_DIAGNOSTIC_QUIET_MATCH="
+REM v00.13.376: optional clean FORWARD timing. Per-match log lines are
+REM skipped, MATCH_PROFILE / FORWARD / START timings and errors stay.
+echo.
+echo Log di ogni partita: S = completi (predefinito), N = FORWARD pulito per misurare i tempi
+choice /C SN /N /T 15 /D S /M "Log completi per ogni partita? [S/N] (15 s: S) "
+if errorlevel 2 set "SWOS_DIAGNOSTIC_QUIET_MATCH=1"
 set "RESULTS_ROOT=%~dp0diagnostica\RISULTATI_DIAGNOSTICI"
 if not exist "%RESULTS_ROOT%" mkdir "%RESULTS_ROOT%"
 if not exist "%RESULTS_ROOT%" (
@@ -63,6 +70,11 @@ for /f "delims=" %%H in ('git rev-parse --verify HEAD 2^>nul') do set "REVISION=
  echo [TEST MANUALI] Dopo autosave: torna al TITLE; il parser verifica la compatibilita' CAR sul disco.
  echo [TEST MANUALI] Champions/Europa/Conference, UEFA storica, Libertadores e tornei nazionali NON sono provati dal solo inventario.
 ) > "%SESSION%\LEGGIMI_RISULTATI.txt"
+if defined SWOS_DIAGNOSTIC_QUIET_MATCH (
+ >> "%SESSION%\LEGGIMI_RISULTATI.txt" echo TIPO_SESSIONE=FORWARD_PULITO log per partita disattivati, tempi reali
+) else (
+ >> "%SESSION%\LEGGIMI_RISULTATI.txt" echo TIPO_SESSIONE=COMPLETA log per partita attivi, tempi gonfiati dai log
+)
 
 REM A previous SWOS.log must NEVER be mistaken for gameplay of this build.
 REM Move historical LOG ONLY into this session; no saves are touched.

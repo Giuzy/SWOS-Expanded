@@ -2591,3 +2591,6 @@ V CT suggestions own sorted copies for current selector session, no persistent p
 
 ## 29/11/2026 — v371 / CE_ROSTERS false rejection
 V diagnostic v370 RUN2 rejects CE_ROSTERS after valid Zstd decode. Exact pool guard was unbounded above the 2560 pre-national table: 69 registered added_global values 2560..2628 (teams.c SetTeamGlobalNumbers / expanded_national_2627.h) were classified as unregistered reserve club IDs. Catalog uses NATIONAL typed raw identity; CAR persists all catalog rosters, irrespective of manager job. In ExpCeSharedPool_SavedRosterOK check modern national raw against same immutable registry and exact added_global, not pool reservation; retain existing old-national and club/pool gates. Isolated predicate over real copies: 69 rejects -> 0 of 2256 per copy, typed fixture coverage complete. No new writer or CAR mutation. Full restore Windows NP; see RG v371 and SAVE.
+
+### v00.13.376 — RG-CE-FORWARD-PERF: indici derivati e prova d'inserimento incrementale
+Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova incrementale dell'inserimento fixture, indice disciplina per squadra, rose per numero squadra, una pianificazione della formazione per partita CPU, profilo esclusivo per FORWARD. Misure, limiti e aperti in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md).

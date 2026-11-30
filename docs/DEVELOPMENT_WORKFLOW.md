@@ -1860,3 +1860,6 @@ Diagnostic ZIP v361 HEAD 94006d70f9acd6ff3982c31601bb848b631372dc EXIT1; all gam
 
 ### v00.13.360 (ter) — identità condivisa del giocatore club/nazionale
 Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazionali, collegata a un solo record club, omonimi da verificare, posizione club seguita nei trasferimenti), sincronizzazione dello stato fisico OG club↔nazionale prima/dopo ogni gara CE (bit 2–7), cartellini e statistiche per persona nel witness, PI01 nel CAR con PD01. Scheda RG-PLAYER-SHARED-IDENTITY.
+
+### v00.13.376 — RG-CE-FORWARD-PERF: indici derivati e prova d'inserimento incrementale
+Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova incrementale dell'inserimento fixture, indice disciplina per squadra, rose per numero squadra, una pianificazione della formazione per partita CPU, profilo esclusivo per FORWARD. Misure, limiti e aperti in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md).

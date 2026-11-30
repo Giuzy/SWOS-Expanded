@@ -435,6 +435,9 @@ uint32_t ExpCe_DefinitionCount(void);
 const ExpCeDef *ExpCe_DefinitionAt(uint32_t i);
 const ExpCeDef *ExpCe_Definition(uint32_t id);
 uint32_t ExpCe_EditionCount(void);
+/* v00.13.376: a not yet resolved WIN/LOSE play-off placeholder of a generated
+ * national fixture (id range only: usable before definitions are loaded) */
+int ExpCe_IsPlaceholderKey(ExpandedClubKey k);
 const ExpCeEdition *ExpCe_EditionAt(uint32_t i);
 const ExpCeEdition *ExpCe_Edition(ExpandedEditionKey key);
 uint32_t ExpCe_PostponementCount(void);

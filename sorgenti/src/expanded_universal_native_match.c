@@ -5,6 +5,7 @@
  */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_native_match.h"
+#include "expanded_universal_live.h" /* v00.13.376 exclusive profile */
 #include "expanded_ce_admin.h"
 #include "expanded_ce_engine.h"
 #include "game_init.h"
@@ -19,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SDL.h> /* timer/main thread scope published atomically */
+static uint64_t s_md_prepared_event;   /* v00.13.376 matchday order kept from NativePrepare */
 
 extern uint16_t _gameType, _exitGameFlag, _gameCanceled, _isCareer;
 extern uint16_t _quitToDos; /* SDL close/crash/quit request, never clear here */
@@ -178,8 +180,10 @@ int ExpandedUniversal_NativePrepare(
     ExpandedUniversalNativeMatch *context,
     const ExpandedUniversalFixture *fixture)
 {
+    const uint64_t perf_t0=ExpPerf_NowUs();
     const int r=exp_native_prepare_inner(context,fixture);
     if(!r)pd_restore();
+    ExpPerf_Add(EXP_MPF_PREPARE,perf_t0);
     return r;
 }
 static int exp_native_prepare_inner(
@@ -265,7 +269,11 @@ static int exp_native_prepare_inner(
         if(!ExpCe_HistoricalResult(fixture,&admin) && !ExpCeAdmin_Decide(fixture,&admin,&why)) {
             int ok=MatchSim_BeginMatchday(context->home,context->away,
                 (unsigned)context->maximum_substitutes,(int16_t)context->match_parameters);
-            MatchSim_EndMatchday();
+            /* v00.13.376: an unattended match runs right after this preparation with
+             * the same rosters, marks and rules: keep the proven matchday order for
+             * it (one planning per fixture); a manager match may still be edited */
+            if(ok && !context->interactive)s_md_prepared_event=fixture->event_id;
+            else {MatchSim_EndMatchday();s_md_prepared_event=0u;}
             if(!ok){fprintf(stderr,"[matchday] INVALID_XI before claim event=%llu\n",(unsigned long long)fixture->event_id);return 0;}
         }
     }
@@ -336,15 +344,29 @@ void ExpandedPlayerIdentity_EnsureBuilt(void)
     int32_t c,t;
     if(ExpPid_Ready() || World_Current()!=WORLD_2627 || !ExpandedUniversalCatalog_RosterCount())return;
     ExpPid_BuildBegin();
-    for(c=80;c<=85;++c)                       /* national team files */
-        for(t=0;;++t) {
-            const TeamDbEntry *e=TeamDb_Entry(c,t);
-            unsigned k;
-            if(!e)break;
-            for(k=0;k<TEAM_PLAYERS;++k)
-                (void)ExpPid_AddNational(pid_team_no(&e->team),(uint8_t)k,(const char *)e->team.players[k].playerName,
-                                         e->team.players[k].nationality);
+    /* v00.13.376 (DIAGNOSTICA_SESSIONE_5: 3.9 s of START): the national team
+     * records come from the world catalog, already loaded at START (the same
+     * TeamFileEx the CE matches use), not from a second, lazily parsed TeamDb
+     * bank. Deterministic person order: by national team number. */
+    {
+        uint16_t nat[512];
+        uint32_t nn=0u,a2,b2;
+        for(i=0;i<ExpandedUniversalCatalog_RosterCount() && nn<512u;++i) {
+            const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
+            if(r && pid_is_national(r))nat[nn++]=pid_team_no(r);
         }
+        for(a2=1u;a2<nn;++a2){const uint16_t x=nat[a2];b2=a2;while(b2 && nat[b2-1u]>x){nat[b2]=nat[b2-1u];--b2;}nat[b2]=x;}
+        for(a2=0u;a2<nn;++a2) {
+            const TeamFileEx *r=ExpandedUniversalCatalog_RosterByRaw(nat[a2]);
+            unsigned k;
+            if(a2 && nat[a2]==nat[a2-1u])continue;
+            if(!r)continue;
+            for(k=0;k<16u;++k)
+                (void)ExpPid_AddNational(nat[a2],(uint8_t)k,(const char *)r->players[k].playerName,
+                                         r->players[k].nationality);
+        }
+    }
+    (void)c;(void)t;
     for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {   /* every club of the world */
         const TeamFileEx *r=ExpandedUniversalCatalog_RosterAt(i);
         unsigned k;
@@ -648,10 +670,13 @@ static int exp_universal_native_quick_result(
      * are not modified by this invalidation (RG-QUICK-STATUS-SYMMETRY). */
     c->home->team.playerValuesDirty=TEAM_VALUES_DIRTY;
     c->away->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+    {   const uint64_t perf_q=ExpPerf_NowUs();   /* v00.13.376 inner OG scorer only */
     CalculateViewResult(&scoring.base,(uint16_t)c->og_mode_flag,
         (uint16_t)(c->minimum_substitutes>5?5:c->minimum_substitutes),
         (uint16_t)c->maximum_substitutes,0u,
         c->home,c->away,&home,&away);
+        ExpPerf_Add(EXP_MPF_QUICK_CALC,perf_q);
+    }
     {   extern uint8_t g_expQuickStatusComputer; g_expQuickStatusComputer=0u; }
     {
         /* Fase 2: deciding match of a knockout tie, OG quick resolvers in
@@ -718,7 +743,8 @@ static int exp_universal_native_quick_result(
     {
         static int diagnostic=-1;
         const Uint64 elapsed=Platform_NowMs()-started;
-        if(diagnostic<0)diagnostic=getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL;
+        if(diagnostic<0)diagnostic=getenv("SWOS_DIAGNOSTIC_SESSION")!=NULL &&
+                                  !getenv("SWOS_DIAGNOSTIC_QUIET_MATCH");   /* v00.13.376 */
         if(diagnostic || c->home==&_careerTeam || c->away==&_careerTeam ||
            elapsed>=100u)
             fprintf(stderr,"[universal-native] OG_QUICK_RESULT "
@@ -739,8 +765,11 @@ int ExpandedUniversal_NativeRunOriginal(
     ExpandedUniversalMatchWitness *witness)
 {
     int r;
+    uint64_t perf_t0=ExpPerf_NowUs();
     s_pd_path=0u;
     r=exp_native_run_inner(user,fixture,witness);
+    ExpPerf_Add(EXP_MPF_OG,perf_t0);
+    perf_t0=ExpPerf_NowUs();
     if(r && witness && witness->valid) {
         if(s_pd_path==1u)pd_witness_quick(witness);
         else if(s_pd_path==2u)pd_witness_50hz(witness);
@@ -802,6 +831,7 @@ int ExpandedUniversal_NativeRunOriginal(
     MatchSim_EndMatchday();
     pd_restore();
     s_pid_home=s_pid_away=NULL;
+    ExpPerf_Add(EXP_MPF_WITNESS,perf_t0);
     return r;
 }
 static int exp_native_run_inner(
@@ -851,7 +881,11 @@ static int exp_native_run_inner(
             return 1;
         }
     }
-    if(!MatchSim_BeginMatchday(c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
+    {   const int reuse=!c->interactive && s_md_prepared_event && s_md_prepared_event==fixture->event_id &&
+                        MatchSim_MatchdayOrder(c->home) && MatchSim_MatchdayOrder(c->away);
+        s_md_prepared_event=0u;
+        if(!reuse && !MatchSim_BeginMatchday(c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
+    }
     MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
     if(!c->interactive) {
         int quick_ok;

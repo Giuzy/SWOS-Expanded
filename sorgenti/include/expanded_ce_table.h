@@ -64,6 +64,13 @@ void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,voi
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
 /* v00.13.358 FIFA ranking position of a national team (FIFA_RANK criterion) */
 void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa);
+/* v00.13.376 derived stage index (RG-CE-FORWARD-PERF): positions of the
+ * fixtures of (edition, stage) in registry order. Returns 1 and *n (rows
+ * copied up to cap) when the index is valid for this registry, 0 = the
+ * reader falls back to the full scan (same result, never an authority). */
+typedef int (*ExpCeStageRows)(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+                              uint32_t stage,uint32_t *pos,uint32_t cap,uint32_t *n);
+void ExpCeTable_SetRowsHook(ExpCeStageRows rows);
 /* 1 = every fixture of (edition, stage) is PLAYED (no SCHEDULED/CLAIMED). */
 int ExpCeTable_StageComplete(const ExpandedUniversalRegistry *r,
                              ExpandedEditionKey edition,uint32_t stage,

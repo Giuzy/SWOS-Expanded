@@ -5,6 +5,7 @@
  * Never call this again on an accepted contract or team change.
  */
 #include "expanded_world_live.h"
+#include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 #include "world.h"
 #include "game_types.h"
 #include "teams.h"
@@ -209,6 +210,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
     fprintf(stderr,"[world-import-start] attempt=%lu first-year=%u old-clubs=%lu cup-matches=%lu historical-titles=%lu\n",
             (unsigned long)attempt,(unsigned)World_FirstYear(),
             (unsigned long)oldClubs,(unsigned long)oldMatches,(unsigned long)oldTitles);
+    ExpStartPerf_Mark("world_import_begin");
     memset(&s_import_audit,0,sizeof s_import_audit);
     memset(s_import_reasons,0,sizeof s_import_reasons);
     memset(s_import_cup_records,0,sizeof s_import_cup_records);
@@ -356,6 +358,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
             }
         }
         fprintf(stderr,"[universal-catalog] NATIONAL_TEAMS added=%u failed=%u\n",nat,natfail);
+        ExpStartPerf_Mark("national_teams_loaded");
     }
     _teamsLoaded=0;
     s_import_runtime.rows=s_import_rows_seen;
@@ -377,6 +380,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
         if(!catalog_sealed)
             fprintf(stderr,"[universal-catalog] SEAL_FAILED world=%s\n",
                     World_Tag());
+        ExpStartPerf_Mark("clubs_and_catalog_built");
         s_import_audit.scheduled_leagues=ExpandedWorldLive_NativeScheduleLeagues();
         s_import_runtime.status=ExpandedWorldLive_ImportComplete(&s_import_runtime,catalog_sealed)?2u:3u;
         s_import_runtime.cups_matches_after=

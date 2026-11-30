@@ -91,6 +91,15 @@ typedef struct {
     PlayerFile p[SQX_MAX];
 } Block;
 static Block    s_cache[NCACHE];
+static Block  **s_all[WORLD_COUNT];        /* v00.13.376 resident blocks, per world, by team number */
+static void sqx_resident_free(void)
+{
+    for (int i = 0; i < (int)WORLD_COUNT; i++) {
+        if (!s_all[i]) continue;
+        for (uint32_t t = 0; t < 65536u; t++) free(s_all[i][t]);
+        free(s_all[i]); s_all[i] = NULL;
+    }
+}
 static uint8_t  s_rr;
 static uint32_t s_gen = 1;              /* bumped by every departure / load */
 
@@ -166,6 +175,33 @@ static Block *block(uint16_t team)
     if(source<0)return &invalid;
     team=(uint16_t)source;
     const int8_t w = (int8_t)World_Current();
+    /* v00.13.376 (RG-CE-FORWARD-PERF, measured SESSION_3: CE prepare 2.5 ms of
+     * 3.3 ms per CPU match): the 8-entry round-robin cache missed on almost
+     * every world match and re-read the club's extras JSON. Each club's block
+     * now stays resident, direct-indexed by team number (OG principle: data in
+     * memory, numeric index); the departures generation is checked as before. */
+    if (w >= 0 && w < (int8_t)WORLD_COUNT) {
+        if (!s_all[w]) s_all[w] = (Block **)calloc(65536u, sizeof *s_all[w]);
+        if (s_all[w]) {
+            Block *b = s_all[w][team];
+            if (b) {
+                if (b->gen != s_gen)
+                    work_out_gone(b);
+                return b;
+            }
+            b = (Block *)calloc(1u, sizeof *b);
+            if (b) {
+                b->team = team;
+                b->world = w;
+                b->valid = 1;
+                const int32_t n = DataJson_LoadTeamExtras(team >> 8, team & 0xFF, b->p, SQX_MAX);
+                b->n = (uint8_t)(n > 0 ? n : 0);
+                work_out_gone(b);
+                s_all[w][team] = b;
+                return b;
+            }
+        }
+    }
     for (int32_t i = 0; i < NCACHE; i++) {
         Block *b = &s_cache[i];
         if (b->valid && b->team == team && b->world == w) {
@@ -538,6 +574,7 @@ void SquadExtras_TestRequests(void) {}
 
 void SquadExtras_Reset(void)
 {
+    sqx_resident_free();   /* v00.13.376: reloaded on demand for the new career */
     s_added = 0;
     g_sqx.n = g_sqx.ring = 0;
 #ifdef SWOS_SDL_BUILD

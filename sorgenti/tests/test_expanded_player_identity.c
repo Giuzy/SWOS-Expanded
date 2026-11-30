@@ -7,6 +7,7 @@
 #include <string.h>
 #include "expanded_player_identity.h"
 #include "expanded_ce_player_discipline.h"
+#include "expanded_recent_set.h"
 int main(void)
 {
     uint32_t a,g,pa,pb,pc,pd,pid[4];
@@ -61,6 +62,21 @@ int main(void)
         t2=ExpPd_Encode();assert(t2 && !strcmp(t,t2));
         free(t);free(t2);
         assert(!ExpPd_Validate("PD01;0;PI01;1;0;broken"));
+    }
+    {   /* v00.13.376 O(1) recent set: newest RS_CAP kept, older forgotten, removal exact */
+        static RecentSet rs;uint64_t e;
+        rs_reset(&rs);
+        for(e=1;e<=10000u;++e)rs_add(&rs,e,(uint32_t)(e%7u),(uint8_t)(e%3u));
+        for(e=1;e<=10000u;++e)assert(rs_has(&rs,e,(uint32_t)(e%7u),(uint8_t)(e%3u))==(e>10000u-RS_CAP));
+        for(e=6000;e<=10000u;e+=3u)rs_remove_event(&rs,e);
+        for(e=10000u-RS_CAP+1u;e<=10000u;++e)assert(rs_has(&rs,e,(uint32_t)(e%7u),(uint8_t)(e%3u))==((e-6000u)%3u!=0u || e<6000u));
+        /* journal overflow: 20000 events recorded, the last one undone exactly */
+        for(e=0;e<20000u;++e){uint32_t pp=pa;uint8_t kk=EXP_PID_KIND_CLUB,ap=1,go=0;
+            assert(ExpPid_RecordMatch(500000u+e,7u,1,&pp,&kk,&ap,&go));}
+        ExpPid_Stats(pa,7u,EXP_PID_KIND_ANY,&a,&g);assert(a==20000u);
+        ExpPid_UndoEvent(500000u+19999u);
+        ExpPid_Stats(pa,7u,EXP_PID_KIND_ANY,&a,&g);assert(a==19999u);
+        assert(!ExpPid_RecordMatch(500000u+19998u,7u,1,pid,kind,app,goals));   /* recent: no double update */
     }
     puts("PLAYER_IDENTITY_LINK_HOMONYMS_TRANSFER_STATS_ONCE_UNDO_PD01_PI01_ROUNDTRIP=PASS");
     puts("OG_INJURY_SYNC_WINDOWS_GAMEPLAY=NOT_TESTED");

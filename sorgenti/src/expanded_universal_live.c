@@ -5,6 +5,7 @@
  */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_live.h"
+#include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 #include "expanded_universal_world_catalog.h"
 #include "expanded_universal_career_dispatch.h"
 #include "expanded_universal_car.h"
@@ -27,12 +28,38 @@ extern uint16_t _quitToDos; /* SDL close: do not durably claim another match */
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <time.h>
+#endif
+ExpPerfProfile g_expPerf;
+uint64_t ExpPerf_NowUs(void)   /* monotonic microseconds (diagnostics only) */
+{
+#ifdef _WIN32
+    static LARGE_INTEGER freq;
+    LARGE_INTEGER c;
+    if(!freq.QuadPart)QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&c);
+    return freq.QuadPart?(uint64_t)((double)c.QuadPart*1000000.0/(double)freq.QuadPart):0u;
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC,&ts);
+    return (uint64_t)ts.tv_sec*1000000u+(uint64_t)ts.tv_nsec/1000u;
+#endif
+}
 extern TeamFileEx _careerTeam;
 extern uint16_t _gameType,_selTeamNumber;
 extern uint16_t _youreSacked; /* sacked = unemployed for every OG reader */
 /* RAM-only completed quick matches since last explicit batch checkpoint.
  * Accumulates across FORWARD calls; not a persisted journal field. */
 static uint32_t s_cpu_batch_pending;
+/* v00.13.376 (user 30/11/2026): an UNEMPLOYED career checkpoints the RAM CPU
+ * backlog every 30 civil days instead of the count threshold; an employed
+ * career keeps the count threshold plus the durable CLAIMED/COMPLETED saves
+ * of every manager match. INT32_MIN = start counting at the next check. */
+static int32_t s_last_cpu_flush_day=INT32_MIN;
+#define EXP_UNEMPLOYED_CHECKPOINT_DAYS 30
 /* Main-thread, shared by ordinary and debug CE advancement; no queue. */
 static int s_forward_busy;
 /* v292: FNV-1a/64 chain over (event id, score) of the RAM-only quick results
@@ -61,6 +88,12 @@ static void exp_backlog_note(const ExpandedUniversalRegistry *r,
  * checkpoints every 1000 quick results so the short scripted runs reach the
  * automatic snapshot activation AND real mode=ASYNC writes. Same code path,
  * same results; only the checkpoint cadence differs. */
+static int exp_live_quiet_match(void)   /* v00.13.376 clean FORWARD timing */
+{
+    static int cached=-1;
+    if(cached<0)cached=getenv("SWOS_DIAGNOSTIC_QUIET_MATCH")!=NULL;
+    return cached;
+}
 static int exp_live_diagnostic(void)
 {
     static int cached=-1;
@@ -174,10 +207,21 @@ int ExpandedUniversalLive_CanRestoreRosters(void)
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     uint32_t i;
     if(!ExpandedUniversalLive_Active())return 1;
-    for(i=0;i<r->fixture_count;++i)
-        if(!ExpandedUniversalCatalog_Roster(r->fixtures[i].home) ||
-           !ExpandedUniversalCatalog_Roster(r->fixtures[i].away))
+    /* v00.13.376 (DIAGNOSTICA_SESSIONE_2 SAVE RESTORE FAILED): a future
+     * national fixture may still hold a WIN/LOSE play-off placeholder; it has
+     * no roster by design and is replaced by the real team when the tie is
+     * decided (resolve_placeholders). Same rule the live path already uses. */
+    for(i=0;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        if((!ExpCe_IsPlaceholderKey(f->home) && !ExpandedUniversalCatalog_Roster(f->home)) ||
+           (!ExpCe_IsPlaceholderKey(f->away) && !ExpandedUniversalCatalog_Roster(f->away))) {
+            fprintf(stderr,"[universal-car-rosters] RESTORE_MISSING_ROSTER event=%llu "
+                "home=%lu/%u away=%lu/%u\n",(unsigned long long)f->event_id,
+                (unsigned long)f->home.stable_club,(unsigned)f->home.kind,
+                (unsigned long)f->away.stable_club,(unsigned)f->away.kind);
             return 0;
+        }
+    }
     return 1;
 }
 
@@ -292,8 +336,13 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
             "play their first edition; lifecycle disabled)\n",World_Tag());
         return 0;
     }
+    ExpStartPerf_Mark("ce_begin_world");
+    fprintf(stderr,"[session] per-match-logs=%s diagnostic=%s\n",
+        exp_live_quiet_match()?"OFF_CLEAN_FORWARD":"ON",exp_live_diagnostic()?"ON":"OFF");
     ExpandedPlayerIdentity_EnsureBuilt();   /* v00.13.360 shared identity club/national */
+    ExpStartPerf_Mark("player_identity");
     (void)ExpCe_Tick(r,&s_ce_host,r->scheduler.clock.day_index);
+    ExpStartPerf_Mark("ce_first_tick");
     return 1;
 }
 /* CONTINUE: called by the loader once rosters/catalog are back. */
@@ -302,15 +351,20 @@ int ExpandedUniversalLive_EngineRestore(void)
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     char *hex;
     if(World_Current()!=WORLD_2627 || !r){ExpFifa_Reset();return 1;}
-    if(!exp_live_engine_definitions())return 0;
+    if(!exp_live_engine_definitions()) {
+        fprintf(stderr,"[ce-engine] RESTORE_FAILED step=DEFINITIONS\n");
+        return 0;
+    }
     hex=ExpandedUniversal_CarTakeLifecycle();
     if(hex) {
         const int ok=ExpCe_DecodeHex(hex,strlen(hex),(uint16_t)World_Current());
         free(hex);
-        if(!ok)return 0; /* already validated in the preflight */
+        if(!ok){fprintf(stderr,"[ce-engine] RESTORE_FAILED step=UL01_DECODE\n");return 0;}
     } else if(!ExpCe_BeginWorld(r,&s_ce_host,(uint16_t)World_Current(),
-                                World_FirstYear()))
+                                World_FirstYear())) {
+        fprintf(stderr,"[ce-engine] RESTORE_FAILED step=REGISTRY_REBUILD\n");
         return 0; /* pre-v296 CAR: rebuilt from the registry */
+    }
     fprintf(stderr,"[ce-engine] RESTORED editions=%lu source=%s changed=%d\n",
         (unsigned long)ExpCe_EditionCount(),hex?"UL01":"REGISTRY_REBUILD",
         ExpCe_ValidateAfterRestore(r,&s_ce_host));
@@ -461,6 +515,7 @@ int ExpandedUniversalLive_Start(void)
         return 0;
     }
     validated_ms=Platform_NowMs();
+    ExpStartPerf_Mark("registry_validated");
     fprintf(stderr,"[universal-perf] START_REGISTRY register=%lu "
         "sorted-validated-ms=%llu no-old-OG=1\n",
         (unsigned long)registered,
@@ -534,7 +589,9 @@ static ExpandedUniversalResult run_match(
     const int human=manager_key(&manager);
     const uint16_t game_before=_gameType;
     ExpandedUniversalResult result;
+    uint64_t perf_t0;
     if(!f)return EXP_UNIVERSAL_INVALID;
+    perf_t0=ExpPerf_NowUs();
     {
         /* Fase 2: the rules of THIS fixture (competition + phase) from the
          * CE engine: bench, substitutions, OG discipline mode, knockout
@@ -592,9 +649,13 @@ static ExpandedUniversalResult run_match(
     ctx.competition_name=f->competition_type==0u?"LEAGUE":"CUP";
     ctx.match_postprocess=0;
     ctx.interactive=(uint8_t)(interactive!=0);
+    ExpPerf_Add(EXP_MPF_RULES,perf_t0);
+    perf_t0=ExpPerf_NowUs();
     /* Only genuine table phases have a rank; KO remains neutral. */
     if(EXP_CE_STAGE_GROUP(f->key.stage)!=EXP_CE_KO_GROUP)
         exp_live_economic(f,&ctx,human,manager);
+    ExpPerf_Add(EXP_MPF_ECONOMIC,perf_t0);
+    perf_t0=ExpPerf_NowUs();
     _gameType=GAME_TYPE_CAREER; /* unemployed CPU still uses OG match */
     /* The original quick scorer runs identically in both modes. Only
      * unattended CPU/debug matches may defer CAR until block commit. */
@@ -602,9 +663,10 @@ static ExpandedUniversalResult run_match(
         ExpandedUniversal_CareerExecuteNextCpuBatch(f->day_index,&ctx):
         ExpandedUniversal_CareerExecuteNext(f->day_index,&ctx);
     _gameType=game_before;
+    ExpPerf_Add(EXP_MPF_EXECUTE,perf_t0);
     /* Detailed successful unattended fixtures belong to the diagnostic log.
      * Retain every failure, manual/manager fixture, and all CAR witnesses. */
-    if(exp_live_diagnostic() || !cpu_batch || interactive ||
+    if((exp_live_diagnostic() && !exp_live_quiet_match()) || !cpu_batch || interactive ||
        ctx.home==&_careerTeam || ctx.away==&_careerTeam || result!=EXP_UNIVERSAL_OK)
         fprintf(stderr,"[universal-live] OG_MATCH event=%llu "
             "role=%s result=%d CAR_ONE_WITNESS=1\n",
@@ -632,6 +694,7 @@ static int exp_live_flush_cpu(ExpandedUniversalRegistry *r)
         if(!async)s_async_failed=0; /* a synchronous save is durable again */
     }
     {s_cpu_batch_pending=0u;s_backlog_digest=0u;}
+    s_last_cpu_flush_day=r->scheduler.clock.day_index;
     return 1;
 }
 /* An ASYNC CAR write that failed left its results only in RAM: treat the
@@ -650,6 +713,7 @@ static void exp_live_check_async_failure(void)
 void ExpandedUniversalLive_ResetCpuBatch(void)
 {
     {s_cpu_batch_pending=0u;s_backlog_digest=0u;}
+    s_last_cpu_flush_day=INT32_MIN;
     s_async_failed=0;
 }
 /* OG CAREER board round: the manager's league fixtures of the same edition
@@ -758,6 +822,15 @@ static void exp_forward_report(const ExpForwardPerf *p)
         (unsigned long long)p->peek_ms,p->cpu_calls,
         (unsigned long long)p->cpu_ms,(unsigned long long)p->flush_ms,
         p->pump_calls,(unsigned long long)p->max_pump_gap_ms,p->title_updates);
+    {   /* v00.13.376 exclusive per-match sections (mean microseconds) */
+        static const char *nm[EXP_MPF_COUNT]={"rules_tie","economic","prepare","og_run","witness_identity","commit","execute_total","og_calculate_view_result"};
+        char line[512];size_t o=0;int k;
+        for(k=0;k<EXP_MPF_COUNT && o<sizeof line;++k)
+            o+=(size_t)snprintf(line+o,sizeof line-o," %s=%u/%.1fus",nm[k],g_expPerf.n[k],
+                g_expPerf.n[k]?(double)g_expPerf.us[k]/(double)g_expPerf.n[k]:0.0);
+        fprintf(stderr,"[universal-perf] MATCH_PROFILE%s\n",line);
+        memset(&g_expPerf,0,sizeof g_expPerf);
+    }
 }
 
 static int exp_universal_live_advance_impl(ExpandedWorldDate target,
@@ -781,11 +854,22 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
      * recomputes it from the previous complete CAR, never replaying a
      * durable result. */
     exp_live_check_async_failure();
-    if(s_cpu_batch_pending>=exp_cpu_threshold()) {
+    {   ExpandedClubKey mk;
+        const int employed=manager_key(&mk);
+        const int32_t today=r->scheduler.clock.day_index;
+        int due;
+        if(employed)due=s_cpu_batch_pending>=exp_cpu_threshold();
+        else {
+            if(s_last_cpu_flush_day==INT32_MIN)s_last_cpu_flush_day=today;
+            due=s_cpu_batch_pending && (s_async_failed ||
+                today-s_last_cpu_flush_day>=EXP_UNEMPLOYED_CHECKPOINT_DAYS);
+        }
+    if(due) {
         const Uint64 started=Platform_NowMs();
         const int flushed=exp_live_flush_cpu(r);
         perf->flush_ms+=Platform_NowMs()-started;
         if(!flushed)return 0;
+    }
     }
     /* The manager fixture is never executed by ordinary FORWARD, so its
      * round anchor cannot change inside this call. DEBUG keeps old path. */
@@ -909,7 +993,7 @@ static int exp_universal_live_advance_impl(ExpandedWorldDate target,
             elapsed_ms=Platform_NowMs()-started_ms;
             perf->cpu_ms+=elapsed_ms;
             ++perf->cpu_calls;
-            if(exp_live_diagnostic() || debug_autosim_manager || manager_due ||
+            if((exp_live_diagnostic() && !exp_live_quiet_match()) || debug_autosim_manager || manager_due ||
                elapsed_ms>=100u || match_result!=EXP_UNIVERSAL_OK)
                 fprintf(stderr,"[universal-live] CPU_MATCH_TIMING "
                     "ordinal=%lu event=%llu role=%s elapsed_ms=%llu "

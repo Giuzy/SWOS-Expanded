@@ -62,7 +62,7 @@ def squad_templates(body):
                 yield body[m.end():m.end()+token.start()]
                 break
 
-def squad_rows(wikitext):
+def squad_rows(wikitext,with_nationality=False):
     # Only explicit senior/current squad headings and football squad templates.
     # No arbitrary article links, past players, reserve/youth or loan-out lists.
     headings=list(re.finditer(r"(?m)^(={2,6})\s*([^=\n]+?)\s*\1\s*$",wikitext))
@@ -82,6 +82,9 @@ def squad_rows(wikitext):
             if ":" in link or not valid_club_name(label) or "{{" in label:continue
             role=re.search(r"(?:^|\|)\s*pos\s*=\s*([^|{}\[\]]+)",template,re.I)
             pair=(link,label,role.group(1).strip() if role else None)
+            if with_nationality:
+                nation=re.search(r"(?:^|\|)\s*nat\s*=\s*(?:\{\{\s*flagicon\s*\|\s*([A-Za-z]{3})\s*\}\}|([A-Za-z]{3}))\s*(?=\||$)",template,re.I)
+                pair+=(next((x.upper() for x in nation.groups() if x),None) if nation else None,)
             if pair not in rows:rows.append(pair)
     return rows
 
@@ -97,7 +100,7 @@ class Wiki:
         if field=="wiki_squad_players":
             from player_roles import enrich
             for old in seq:
-                if {k:v for k,v in old.items() if k!="positionObservations"}=={k:v for k,v in row.items() if k!="positionObservations"}:
+                if {k:v for k,v in old.items() if k not in ("positionObservations","profileObservations")}=={k:v for k,v in row.items() if k not in ("positionObservations","profileObservations")}:
                     enrich(self.cp,old,row);return False
         if row not in seq:self.cp.append(seq,row);return True
         return False
@@ -141,12 +144,14 @@ class Wiki:
         r=rev[0];rev_id=r.get("revid");content=r.get("slots",{}).get("main",{}).get("content")
         if not rev_id or not isinstance(content,str):return []
         from player_roles import position_evidence
+        from player_profiles import evidence
         source="https://en.wikipedia.org/w/index.php?oldid="+str(rev_id)
         data=[{"playerLabel":label,"wikiPlayerPage":link,"clubQid":club,
                "source":"https://en.wikipedia.org/w/index.php?oldid="+str(rev_id),
                "sourceRevision":rev_id,"revisionTime":r.get("timestamp"),
                "scope":"CURRENT_SQUAD_NOT_JULY1_OR_EDITION",
-               **({"positionObservations":position_evidence(pos,"Wikipedia","CURRENT_SQUAD_NOT_JULY1_OR_EDITION",source)} if pos else {})} for link,label,pos in squad_rows(content)]
+               **({"positionObservations":position_evidence(pos,"Wikipedia","CURRENT_SQUAD_NOT_JULY1_OR_EDITION",source)} if pos else {}),
+               **({"profileObservations":evidence("nationality",nat,"Wikipedia",source,scope="SOURCE_SQUAD_NATIONALITY_CODE")} if nat else {})} for link,label,pos,nat in squad_rows(content,with_nationality=True)]
         self.pages[club]=data;return data
     def collect(self,owner,club,name,country,source,source_id,known):
         if not club or not valid_club_name(name):return
@@ -198,6 +203,8 @@ def selftest():
 ==Former players==
 {{Fs player|name=[[Old Player]]}}
 """
+    assert squad_rows(text,with_nationality=True)[0]==("Player One","Player One","GK","COM")
+    assert squad_rows("==Current squad==\n{{Fs player|nat={{flagicon|SEN}}|pos=GK|name=[[New Player]]}}",with_nationality=True)==[("New Player","New Player","GK","SEN")]
     assert squad_names(text)==[("Player One","Player One"),("Player Two (footballer)","Player Two")]
     assert squad_rows("==Current squad==\n{{Fs player|nat={{flagicon|SEN}}|pos=GK|name=[[New Player]]}}")==[("New Player","New Player","GK")]
     assert not squad_rows("==Current squad==\n{{Fs player|nat={{flagicon|SEN}}|name=[[Incomplete Player]]")

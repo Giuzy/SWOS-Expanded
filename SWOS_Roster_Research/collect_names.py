@@ -20,6 +20,8 @@ PREFIX = '''PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX p: <http://www.wikidata.org/prop/>
 PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX schema: <http://schema.org/>
 PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX bd: <http://www.bigdata.com/rdf#>
@@ -291,7 +293,7 @@ def roster_metrics(results,targets,known,year):
     gaps=[(uid,e) for uid,e in results["existing_club_gaps"].items() if uid in known]
     def roles(obj):
         if isinstance(obj,dict):
-            return len(obj.get("positionObservations",[]))+sum(roles(v) for k,v in obj.items() if k!="positionObservations")
+            return len(obj.get("positionObservations",[]))+sum(roles(v) for k,v in obj.items() if k not in ("positionObservations","profileObservations"))
         if isinstance(obj,list):return sum(roles(v) for v in obj)
         return 0
     return {"countries_without_club_candidates":len(active)-sum(bool(p["clubs"]) for p in previews),
@@ -433,6 +435,8 @@ def main(baseline=None):
         apply_identities(cp,[("a",sample_gaps["a"])],[{"input":"Other","club":"Q2"},{"input":"Same","club":"Q1"},{"input":"Same","club":"invalid"}])
         assert sample_gaps["a"]["identity_candidates"]==["Q1"] and "identity_candidates" not in sample_gaps["b"]
         assert deferred_error(HostCooldown("test")) and not deferred_error(ValueError("bad"))
+        from player_profiles import selftest as profiles_selftest
+        profiles_selftest()
         from player_roles import selftest as roles_selftest
         roles_selftest()
         from role_backfill import selftest as backfill_selftest
@@ -620,7 +624,7 @@ def main(baseline=None):
                             pos=position_evidence(r.get("positionLabel"),"Wikidata","CAREER_POSITION_NOT_EDITION",r.get("player"),r.get("position"))
                             if pos:row["positionObservations"]=pos
                             from player_roles import enrich
-                            matches=[old for old in leads if {k:v for k,v in old.items() if k!="positionObservations"}=={k:v for k,v in row.items() if k!="positionObservations"}]
+                            matches=[old for old in leads if {k:v for k,v in old.items() if k not in ("positionObservations","profileObservations")}=={k:v for k,v in row.items() if k not in ("positionObservations","profileObservations")}]
                             if matches:enrich(cp,matches[0],row)
                             else:cp.append(leads,row)
                     added+=len(c.get("players",[]))-before
@@ -810,7 +814,7 @@ def main(baseline=None):
         def run_role(q,label):
             rows=run(q,label)
             return None if query_failed else rows
-        print("\nPHASE 2/3: backfill missing roles on existing country observations",flush=True)
+        print("\nPHASE 2/3: backfill missing roles, birth dates and nationalities on existing country observations",flush=True)
         backfill([bycode[t["fifa"]] for t in targets],cp,tm,run_role,YEAR,allow_tm=not args.skip_transfermarkt,allow_wd=not args.alternative_only)
         flush_query_status()
         prepare_import(path,preview,include_extras=False,data=results,year=YEAR)
@@ -846,7 +850,7 @@ def main(baseline=None):
             for uid,e in extra_total.walk(extra_jobs,lambda job:job[0] in eligible):
                 if uid in known and e.get('association'):
                     wiki.extra(e,known[uid]);save()
-        print("\nPHASE 3/3: backfill missing roles on already collected EXTRA observations",flush=True)
+        print("\nPHASE 3/3: backfill missing roles, birth dates and nationalities on already collected EXTRA observations",flush=True)
         backfill(gaps.values(),cp,tm,run_role,YEAR,allow_tm=not args.skip_transfermarkt,allow_wd=not args.alternative_only)
     finally:
         try:

@@ -98,8 +98,22 @@ def merge_compatible(work,published,path=()):
         return merged
     if isinstance(work,list):
         field=path[-1] if path else None
-        if field in ("errors","positionObservations","name_matches","wiki_squad_players",
-                     "wiki_club_leads","wikidata_undated_players","domestic_source_observations","identity_candidates","externalSportsSourceLeads") or (len(path)==2 and path[0]=="officialCountrySourceLeads" and re.fullmatch(r"[A-Z]{3}",str(path[1]))):
+        if field in ("wiki_squad_players","wikidata_undated_players"):
+            # Keep source membership and revision identity exactly as before;
+            # only enrich the same observation, never add a second copy for new evidence.
+            result=list(work)
+            def key(row):
+                return encode({k:v for k,v in row.items() if k not in ("positionObservations","profileObservations")})
+            by_key={key(row):i for i,row in enumerate(result)}
+            for row in published:
+                k=key(row)
+                if k in by_key:
+                    i=by_key[k]
+                    result[i]=merge_compatible(result[i],row,path+(str(i),))
+                else:by_key[k]=len(result);result.append(row)
+            return result
+        if field in ("errors","positionObservations","profileObservations","name_matches",
+                     "wiki_club_leads","domestic_source_observations","identity_candidates","externalSportsSourceLeads") or (len(path)==2 and path[0]=="officialCountrySourceLeads" and re.fullmatch(r"[A-Z]{3}",str(path[1]))):
             # Append-only observations, not authoritative player records.
             merged=list(work);seen={encode(row) for row in work}
             for row in published:

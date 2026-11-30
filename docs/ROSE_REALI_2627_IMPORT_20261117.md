@@ -1,3 +1,6 @@
+## 30/11/2026 — Player profile research and recovered data
+See RG-RESEARCH-PLAYER-PROFILES and RG-RESEARCH-FM-LEADS for the new additive age/nationality observations, recovered push audit, evidence and limits. Existing BAT/SQLite/cache unchanged in structure; no new native player or CAR data in this script-only update. Close all BATs before pull. Integrated and online tests NP.
+
 ## 30/11/2026 — Offline batch EXTRA planner (v381, no active data)
 Recovered local audit covers 855/855 groups: 82 exact, 265 alias leads, 474 unmatched locally, 34 unbound; not new-player counts. Offline `SWOS_Roster_Research/verified_extra_batch.py` prepares all supplied verified proofs together, preserving base and previous EXTRA slots, with no writes or automatic source certification. Synthetic selftest PASS; complete real-data run and Windows/gameplay/CONTINUE NP. See RG-ROSTER-EXTRA-IMPORT / NAME for limits and remaining evidence. No new active players.
 

@@ -211,7 +211,7 @@ def table_header_summary(page):
     tables=list(page.all("table"))
     return len(tables),[sorted({norm(n.text())[:80] for n in t.all("th")})[:16] for t in tables[:8]]
 
-def table_links(page,pattern,with_positions=False):
+def table_links(page,pattern,with_positions=False,with_profiles=False):
     # Use primary schema, not the count of tables with class items.
     # Header columns from nested tables are excluded.
     players="/profil/spieler/" in pattern
@@ -232,7 +232,8 @@ def table_links(page,pattern,with_positions=False):
         if rows:
             if players and with_positions:
                 from player_roles import position_evidence, merge_positions
-                positions={}
+                from player_profiles import tm_profile, merge_profiles
+                positions={};profiles={}
                 # The exact same primary squad table and player ID must bind the position.
                 for tr in t.all("tr"):
                     if not own(tr):continue
@@ -253,11 +254,13 @@ def table_links(page,pattern,with_positions=False):
                     header_rows=[h for h in t.all("tr") if own(h) and any(x.tag=="th" for x in h.children)]
                     for h in header_rows:
                         heads=[x for x in h.children if x.tag in ("th","td")]
+                        if with_profiles and len(heads)==len(cells):
+                            profiles[pid]=merge_profiles(profiles.get(pid),tm_profile(cells,[norm(x.text()) for x in heads]))
                         if len(heads)==len(cells) and sum(norm(x.text())=="position" for x in heads)==1:
                             index=next(j for j,x in enumerate(heads) if norm(x.text())=="position")
                             raw.append(cells[index].text())
                     positions[pid]=merge_positions(positions.get(pid,[]),*[position_evidence(v,"Transfermarkt","SOURCE_SQUAD_POSITION_NOT_JULY1") for v in raw])
-                candidates.append({pid:(name,positions.get(pid,[])) for pid,name in rows.items()})
+                candidates.append({pid:(name,positions.get(pid,[]),profiles.get(pid,[])) if with_profiles else (name,positions.get(pid,[])) for pid,name in rows.items()})
             else:candidates.append(rows)
     unique=[]
     for candidate in candidates:
@@ -384,15 +387,16 @@ class Transfermarkt:
         key=(entry["transfermarktClubId"],entry["club"],entry["season"],self.year)
         if key not in self.squad_results:
             page,_,path=edition_page(self,path,"players",entry["club"],entry["transfermarktClubId"],self.year,entry["season"])
-            players=table_links(page,r"/profil/spieler/([1-9][0-9]*)(?:/|$)",with_positions=True)
+            players=table_links(page,r"/profil/spieler/([1-9][0-9]*)(?:/|$)",with_positions=True,with_profiles=True)
             self.squad_results[key]=(path,players)
             if players:self.validated_squad_paths.add(path)
         else:path,players=self.squad_results[key]
-        for pid,(name,positions) in players.items():
+        for pid,(name,positions,profiles) in players.items():
             if norm(name) in known:continue
             found+=1
             row=dict(entry,transfermarktPlayerId=pid,playerLabel=name,source=BASE+path)
             if positions:row["positionObservations"]=[dict(p,evidence=BASE+path) for p in positions]
+            if profiles:row["profileObservations"]=[dict(p,evidence=BASE+path) for p in profiles]
             add_unique(self.cp,owner,"transfermarkt_players",row)
         self.cp.save()
         report(label,*outcome(found,len(owner.get("transfermarkt_players",[]))-before,len(owner.get("name_matches",[]))-reviews))
@@ -473,6 +477,9 @@ class Transfermarkt:
         else:raise ValueError("Unknown research phase")
 
 def selftest():
+    bio=parse('<table class="items"><tr><th>Player</th><th>Date of birth/Age</th><th>Nationality</th></tr><tr><td><a href="/a/profil/spieler/456">Real Name</a></td><td>Jul 2, 2004 (22)</td><td><img title="France"><img title="Algeria"></td></tr></table>')
+    result=table_links(bio,r"/profil/spieler/([1-9][0-9]*)(?:/|$)",with_positions=True,with_profiles=True)
+    assert [(p["kind"],p["value"]) for p in result["456"][2]]==[("birthDate","2004-07-02"),("nationality","France"),("nationality","Algeria")]
     assert table_header_summary(Page("").root)==(0,[])
     assert table_header_summary(Page("<table><tr><th>Points</th></tr></table>").root)==(1,[["points"]])
     many=Page("<table><tr><th>Points</th></tr></table>"*12).root

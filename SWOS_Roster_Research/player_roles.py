@@ -49,10 +49,13 @@ def merge_positions(*lists):
 
 def enrich(cp,old,row):
     merged=merge_positions(old.get("positionObservations"),row.get("positionObservations"))
-    if merged!=old.get("positionObservations",[]):
-        cp.update(old,positionObservations=merged)
-        return True
-    return False
+    from player_profiles import merge_profiles
+    profiles=merge_profiles(old.get("profileObservations"),row.get("profileObservations"))
+    fields={}
+    if merged!=old.get("positionObservations",[]):fields["positionObservations"]=merged
+    if profiles!=old.get("profileObservations",[]):fields["profileObservations"]=profiles
+    if fields:cp.update(old,**fields)
+    return bool(fields)
 
 def projection(rows):
     # Never hide conflicts, never force a position without a positive mapping.

@@ -105,6 +105,7 @@ def add_unique(cp,owner,field,row):
                     "existing":list(observation_key(other,matches[0]) or ()),
                     "source":row.get("source"),"source_title":row.get("source_title")}
             if row.get("positionObservations"):review["positionObservations"]=row["positionObservations"]
+            if row.get("profileObservations"):review["profileObservations"]=row["profileObservations"]
             reviews=cp.ensure(owner,"name_matches",[])
             if review not in reviews:cp.append(reviews,review)
             return False

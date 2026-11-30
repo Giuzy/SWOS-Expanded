@@ -4750,7 +4750,11 @@ int Expanded_AutoCareer_SaveChecked(const char *reason) {
     /* Read-only native OG snapshot AFTER successful disk write. This is
      * evidence of CURRENT RAM state, not proof it was serialized. */
     extern void Expanded_OGWorld_LogCheckpoint(const char *);
-    Expanded_OGWorld_LogCheckpoint("SAVE_AFTER");
+    /* v00.13.376 (RG-CE-SAVE-SCALE, measured ~70 ms and ~300 log lines per
+     * save): the read-only OG audits run after every save except unattended
+     * CPU batch checkpoints, unless a diagnostic session asks for them. */
+    if(!reason || strcmp(reason,"universal-cpu-batch") || getenv("SWOS_DIAGNOSTIC_SESSION"))
+        Expanded_OGWorld_LogCheckpoint("SAVE_AFTER");
     /* At TITLE, prove that the named .CAR can be read from disk and that
      * schema, kind and WORLD match. Do not perform a LOAD on live OG state;
      * cross-process resume and fixtures require a separate test. */

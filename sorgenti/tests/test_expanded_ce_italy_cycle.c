@@ -275,14 +275,23 @@ static int has_key(const ExpCeEdition *e,uint32_t club)
     return 0;
 }
 static unsigned s_checks,s_restores,s_moves;
+/* 30/11 long run: SWOS_CE_YEARS=N runs N seasons (default 5 = the original
+ * test). Real CE + real Italian definitions; OG match MOCKED (deterministic). */
+static uint32_t ce_end_year(void)
+{
+    const char *e=getenv("SWOS_CE_YEARS");
+    const long n=e?strtol(e,NULL,10):5L;
+    return 2026u+(uint32_t)(n>=5L && n<=200L?n:5L);
+}
 int main(void)
 {
-    uint32_t i,k,y,m,div;
+    uint32_t i,k,y,m,div,max_fix=0u,end_y;
     setup();
+    end_y=ce_end_year();
     /* the Supercoppa and the ceased historical competitions: nothing is regenerated */
     for(i=0;i<ExpCe_DefinitionCount();++i)assert(!strstr(ExpCe_DefinitionAt(i)->name,"NSL"));
-    for(y=2026u;y<=2031u;++y)
-      for(m=(y==2026u?8u:1u);m<=12u && !(y==2031u && m>7u);++m) {
+    for(y=2026u;y<=end_y;++y)
+      for(m=(y==2026u?8u:1u);m<=12u && !(y==end_y && m>7u);++m) {
         uint32_t seen=0u;
         run_until(D((int)y,(int)m,1));
         for(div=0u;div<14u;++div) {
@@ -337,11 +346,14 @@ int main(void)
             }
         }
         assert(ExpandedUniversal_ValidateRestore(R()) && s_dupes==0u);
+        if(R()->fixture_count>max_fix)max_fix=R()->fixture_count;
+        if(m==7u)printf("[cycle] %u-07 fixtures=%lu archive=%lu editions=%lu\n",(unsigned)y,
+            (unsigned long)R()->fixture_count,(unsigned long)ExpandedUniversal_ArchiveCount(),(unsigned long)ExpCe_EditionCount());
         ++s_checks;
         save_restore();++s_restores;
     }
     /* ===== Serie A <-> Serie B <-> Serie C movements, year by year ===== */
-    for(y=2026u;y<=2029u;++y) {
+    for(y=2026u;y+2u<=end_y;++y) {
         const ExpCeEdition *a=edition_of(it_comp(0u),(uint16_t)y),*an=edition_of(it_comp(0u),(uint16_t)(y+1u)),
                            *b=edition_of(it_comp(1u),(uint16_t)y),*bn=edition_of(it_comp(1u),(uint16_t)(y+1u));
         uint32_t relA[3],upB[3],relB[4],nrelB=0u,lo=0u,j;
@@ -399,7 +411,8 @@ int main(void)
             assert(sm && sm->champion==t0 && sm->runner_up==t1);
         }
     }
-    printf("[cycle] checks=%u restores=%u year-transitions=%u dupes=%u\n",s_checks,s_restores,s_moves,s_dupes);
+    printf("[cycle] checks=%u restores=%u year-transitions=%u dupes=%u seasons=%u max_fixtures=%u\n",
+           s_checks,s_restores,s_moves,s_dupes,(unsigned)(end_y-2026u),(unsigned)max_fix);
     puts("ITALY_CYCLE_FIVE_YEARS_REAL_DEFINITIONS_A_B_C_MOVEMENTS_RESTORE_TROPHIES=PASS");
     return 0;
 }

@@ -138,7 +138,16 @@ for script in sorgenti/tests/run_test*.sh sorgenti/tests/run_audit_competition_f
         run_test_expanded_universal_live.sh|\
         run_test_expanded_ce_engine.sh|run_test_expanded_ce_data.sh|\
         run_test_expanded_f12_compare.sh|run_test_save_car_zstd.sh|\
-        run_test_expanded_og_fixture_hash.sh)
+        run_test_expanded_og_fixture_hash.sh|\
+        run_test_expanded_ce_australia_cycle.sh|run_test_expanded_ce_calendar_validator.sh|\
+        run_test_expanded_ce_draw.sh|run_test_expanded_ce_euro.sh|\
+        run_test_expanded_ce_euro_cycle.sh|run_test_expanded_ce_italy_cycle.sh|\
+        run_test_expanded_ce_player_discipline.sh|run_test_expanded_ce_table_criteria.sh|\
+        run_test_expanded_fifa_ranking.sh|run_test_expanded_player_identity.sh|\
+        run_test_expanded_universal_registry_scale.sh|run_test_expanded_ce_scale.sh|\
+        run_test_mjson_top_index.sh|run_test_save_fast_emit.sh)
+            # v00.13.376 review 30/11: the CE runners above from australia_cycle
+            # on were NOT_RUN_UNCLASSIFIED; all PASS locally (ce_scale ~1 min).
             run_one "$script" ;;
         run_test_engine_suite.sh|run_test_legacy_suite.sh)
             exclude_one "$script" "DUPLICATE_AGGREGATE" ;;
@@ -148,6 +157,10 @@ for script in sorgenti/tests/run_test*.sh sorgenti/tests/run_audit_competition_f
             exclude_one "$script" "OBSOLETE_LWE_SIMULATION" ;;
         run_test_career_init_lifecycle.sh|run_test_join_import_instrumentation.sh)
             exclude_one "$script" "OBSOLETE_OG_LWE_WIRING_ASSUMPTION" ;;
+        run_test_expanded_ce_world_cycle.sh)
+            # 30/11: whole real catalogue, ~5 min per season; run by hand with
+            # SWOS_CE_YEARS=N (PASS 1 season locally). Italy 70y: SWOS_CE_YEARS=70.
+            exclude_one "$script" "LONG_RUN_OPT_IN" ;;
         run_test11_offer.sh)
             exclude_one "$script" "OLD_ISOLATED_OFFER_HARNESS_NOT_NATIVE_RESIDENT" ;;
         *)

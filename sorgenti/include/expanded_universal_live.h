@@ -41,5 +41,15 @@ int ExpandedUniversalLive_ViewManagerResult(void); /* OG fast, same CAR */
  * 0 not owned, 1 blocked, 2 OG quick result recorded (CPU RAM batch). */
 int ExpandedUniversalLive_ViewRoundCpuResult(uint64_t event_id);
 int ExpandedUniversalLive_CanRestoreRosters(void);
+/* v00.13.376 exclusive CE match-path profile (RG-CE-FORWARD-PERF):
+ * microseconds accumulated per section since the last FORWARD report;
+ * aggregated, one line per FORWARD, never one line per match. */
+enum { EXP_MPF_RULES, EXP_MPF_ECONOMIC, EXP_MPF_PREPARE, EXP_MPF_OG, EXP_MPF_WITNESS,
+       EXP_MPF_COMMIT, EXP_MPF_EXECUTE, EXP_MPF_QUICK_CALC, EXP_MPF_COUNT };
+typedef struct ExpPerfProfile { uint64_t us[EXP_MPF_COUNT]; uint32_t n[EXP_MPF_COUNT]; } ExpPerfProfile;
+extern ExpPerfProfile g_expPerf;
+uint64_t ExpPerf_NowUs(void);
+static inline void ExpPerf_Add(int slot,uint64_t since)
+{const uint64_t now=ExpPerf_NowUs();g_expPerf.us[slot]+=now-since;++g_expPerf.n[slot];}
 #endif
 #endif

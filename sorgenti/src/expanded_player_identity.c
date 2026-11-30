@@ -1,5 +1,6 @@
 /* v00.13.360 shared player identity club/national: see header. */
 #include "expanded_player_identity.h"
+#include "expanded_recent_set.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,15 +17,18 @@ static PidState s;
 /* journal of the latest events (undo, idempotence); not persisted: a played
  * fixture never runs again after CONTINUE */
 #define PID_JOURNAL 4096u
-static struct { uint64_t ev; uint32_t row; uint32_t apps,goals; uint8_t created; } s_j[PID_JOURNAL*4u];
-static uint32_t s_jn;
-static uint64_t s_done[PID_JOURNAL];
-static uint32_t s_done_n;
+/* v00.13.376 ring journal + O(1) applied-event set (no memmove when full) */
+#define PID_JCAP (PID_JOURNAL*4u)
+static struct { uint64_t ev; uint32_t row; uint32_t apps,goals; uint8_t created; } s_j[PID_JCAP];
+static uint32_t s_jn,s_jhead;
+static RecentSet s_done;
 
+static void natkey_free(void);
 void ExpPid_Reset(void)
 {
+    natkey_free();
     free(s.p);free(s.rows);free(s.rh);free(s.fh);
-    memset(&s,0,sizeof s);s_jn=0u;s_done_n=0u;
+    memset(&s,0,sizeof s);s_jn=0u;s_jhead=0u;rs_reset(&s_done);
 }
 uint32_t ExpPid_Count(void){return s.n;}
 int ExpPid_Ready(void){return s.ready;}
@@ -122,9 +126,31 @@ void ExpPid_BuildEnd(void)
 }
 const ExpPidPerson *ExpPid_At(uint32_t i){return i<s.n?&s.p[i]:NULL;}
 const ExpPidPerson *ExpPid_Get(uint32_t pid){return pid && pid<=s.n?&s.p[pid-1u]:NULL;}
-uint32_t ExpPid_ForNational(uint16_t team,uint8_t idx)
+/* v00.13.376 (team, index) -> person: sorted key array, binary search,
+ * rebuilt after a reset/decode or when the person count changes */
+static uint32_t s_natkey_n;
+static uint64_t *s_nk;   /* (team<<8|idx)<<32 | person index */
+static int nk_cmp(const void *a,const void *b)
+{const uint64_t x=*(const uint64_t *)a,y=*(const uint64_t *)b;return x<y?-1:x>y?1:0;}
+static void natkey_build(void)
 {
     uint32_t i;
+    free(s_nk);s_nk=NULL;s_natkey_n=0u;
+    if(!s.n || !(s_nk=(uint64_t *)malloc((size_t)s.n*sizeof *s_nk)))return;
+    for(i=0;i<s.n;++i)s_nk[i]=((uint64_t)(((uint32_t)s.p[i].nat_team<<8)|s.p[i].nat_idx)<<32)|i;
+    qsort(s_nk,s.n,sizeof *s_nk,nk_cmp);
+    s_natkey_n=s.n;
+}
+uint32_t ExpPid_ForNational(uint16_t team,uint8_t idx)
+{
+    const uint64_t k=(uint64_t)(((uint32_t)team<<8)|idx)<<32;
+    uint32_t lo=0u,hi,i;
+    if(s_natkey_n!=s.n)natkey_build();
+    if(s_nk && s_natkey_n==s.n) {
+        hi=s.n;
+        while(lo<hi){const uint32_t mid=lo+(hi-lo)/2u;if((s_nk[mid]&UINT64_C(0xFFFFFFFF00000000))<k)lo=mid+1u;else hi=mid;}
+        return lo<s.n && (s_nk[lo]&UINT64_C(0xFFFFFFFF00000000))==k?s.p[(uint32_t)s_nk[lo]].pid:0u;
+    }
     for(i=0;i<s.n;++i)if(s.p[i].nat_team==team && s.p[i].nat_idx==idx)return s.p[i].pid;
     return 0u;
 }
@@ -142,6 +168,7 @@ void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx)
 {
     if(pid && pid<=s.n){s.p[pid-1u].club_team=team;s.p[pid-1u].club_idx=idx;}
 }
+static void natkey_free(void){free(s_nk);s_nk=NULL;s_natkey_n=0u;}
 uint32_t ExpPid_CountStatus(uint8_t st)
 {uint32_t i,c=0u;for(i=0;i<s.n;++i)if(s.p[i].status==st)++c;return c;}
 /* ---- statistics ---- */
@@ -193,7 +220,7 @@ static int row_find(uint32_t pid,uint32_t comp,uint8_t kind,int create,int *crea
     if(created)*created=1;
     return (int)s.nrows++;
 }
-static int done(uint64_t ev){uint32_t i;for(i=0;i<s_done_n;++i)if(s_done[i]==ev)return 1;return 0;}
+static int done(uint64_t ev){return rs_has(&s_done,ev,0u,0u);}
 int ExpPid_RecordMatch(uint64_t ev,uint32_t comp,uint32_t n,const uint32_t *pids,
                        const uint8_t *kind,const uint8_t *apps,const uint8_t *goals)
 {
@@ -205,28 +232,29 @@ int ExpPid_RecordMatch(uint64_t ev,uint32_t comp,uint32_t n,const uint32_t *pids
         r=row_find(pids[i],comp,kind[i],1,&created);
         if(r<0)return 0;
         s.rows[r].apps+=apps?apps[i]:0u;s.rows[r].goals+=goals?goals[i]:0u;
-        if(s_jn==sizeof s_j/sizeof s_j[0]){memmove(s_j,s_j+1,(s_jn-1u)*sizeof s_j[0]);--s_jn;}
-        s_j[s_jn].ev=ev;s_j[s_jn].row=(uint32_t)r;s_j[s_jn].apps=apps?apps[i]:0u;
-        s_j[s_jn].goals=goals?goals[i]:0u;s_j[s_jn].created=(uint8_t)created;++s_jn;
+        s_j[s_jhead].ev=ev;s_j[s_jhead].row=(uint32_t)r;s_j[s_jhead].apps=apps?apps[i]:0u;
+        s_j[s_jhead].goals=goals?goals[i]:0u;s_j[s_jhead].created=(uint8_t)created;
+        s_jhead=(s_jhead+1u)%PID_JCAP;
+        if(s_jn<PID_JCAP)++s_jn;
         ++any;
     }
-    if(s_done_n==PID_JOURNAL){memmove(s_done,s_done+1,(PID_JOURNAL-1u)*sizeof *s_done);--s_done_n;}
-    s_done[s_done_n++]=ev;
+    rs_add(&s_done,ev,0u,0u);
     return any?1:0;
 }
 void ExpPid_UndoEvent(uint64_t ev)
 {
     uint32_t i;
     int drop=0;
-    while(s_jn && s_j[s_jn-1u].ev==ev) {
-        const uint32_t r=s_j[--s_jn].row;
-        s.rows[r].apps-=s_j[s_jn].apps;s.rows[r].goals-=s_j[s_jn].goals;
-        if(s_j[s_jn].created && r+1u==s.nrows && !s.rows[r].apps && !s.rows[r].goals){--s.nrows;drop=1;}
+    while(s_jn && s_j[(s_jhead+PID_JCAP-1u)%PID_JCAP].ev==ev) {
+        uint32_t r;
+        s_jhead=(s_jhead+PID_JCAP-1u)%PID_JCAP;--s_jn;
+        r=s_j[s_jhead].row;
+        s.rows[r].apps-=s_j[s_jhead].apps;s.rows[r].goals-=s_j[s_jhead].goals;
+        if(s_j[s_jhead].created && r+1u==s.nrows && !s.rows[r].apps && !s.rows[r].goals){--s.nrows;drop=1;}
     }
     if(drop)(void)rh_rebuild(s.nrows);
-    for(i=0;i<s_done_n;)
-        if(s_done[i]==ev){memmove(s_done+i,s_done+i+1,(s_done_n-i-1u)*sizeof *s_done);--s_done_n;}
-        else ++i;
+    (void)i;
+    rs_remove_event(&s_done,ev);
 }
 void ExpPid_Stats(uint32_t pid,uint32_t comp,uint8_t kind,uint32_t *apps,uint32_t *goals)
 {

@@ -73,9 +73,11 @@ static int cat_grow(void **array,uint32_t *cap,uint32_t need,size_t size)
     *array=tmp;*cap=next;
     return 1;
 }
+static void cat_raw_index_free(void);
 void ExpandedUniversalCatalog_Reset(void)
 {
     uint32_t i;
+    cat_raw_index_free();   /* v00.13.376 */
     for(i=0;i<s_catalog.nclubs;++i)free(s_catalog.clubs[i].roster);
     free(s_catalog.roster_index);
     free(s_catalog.clubs);
@@ -686,10 +688,33 @@ void ExpandedUniversalCatalog_ObserveNativeTeam(const TeamFileEx *t)
 }
 /* v342: any CE catalog club by its raw OG id (country<<8|ordinal), e.g. a pool club
  * absent from the TEAM file. NULL outside the 2627 CE catalog. */
+/* v00.13.376 raw team number -> first catalog club (same answer as the scan
+ * below), derived, rebuilt when the club list changes; verified on use. */
+static uint32_t *s_raw_idx;
+static uint32_t s_raw_n;
+static const void *s_raw_clubs;
+static void cat_raw_index_free(void){free(s_raw_idx);s_raw_idx=NULL;s_raw_n=0u;s_raw_clubs=NULL;}
 TeamFileEx *ExpandedUniversalCatalog_RosterByRaw(uint16_t raw)
 {
     uint32_t i;
     if(World_Current()!=WORLD_2627 || !s_catalog.active)return NULL;
+    if(s_raw_n!=s_catalog.nclubs || s_raw_clubs!=(const void *)s_catalog.clubs || !s_raw_idx) {
+        free(s_raw_idx);s_raw_idx=(uint32_t *)calloc(65536u,sizeof *s_raw_idx);s_raw_n=0u;s_raw_clubs=NULL;
+        if(s_raw_idx) {
+            for(i=0;i<s_catalog.nclubs;++i) {
+                const TeamFileEx *t=s_catalog.clubs[i].roster;
+                const uint16_t k=t?(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal):0u;
+                if(t && !s_raw_idx[k])s_raw_idx[k]=i+1u;
+            }
+            s_raw_n=s_catalog.nclubs;s_raw_clubs=(const void *)s_catalog.clubs;
+        }
+    }
+    if(s_raw_idx && s_raw_n==s_catalog.nclubs) {
+        const uint32_t v=s_raw_idx[raw];
+        TeamFileEx *t=v && v<=s_catalog.nclubs?s_catalog.clubs[v-1u].roster:NULL;
+        if(!v)return NULL;
+        if(t && (((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal)==raw)return t;
+    }
     for(i=0;i<s_catalog.nclubs;++i) {
         TeamFileEx *t=s_catalog.clubs[i].roster;
         if(t && (((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal)==raw)return t;

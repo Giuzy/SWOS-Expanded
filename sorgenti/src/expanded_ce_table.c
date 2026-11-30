@@ -49,6 +49,28 @@ static ExpCeAccessRank s_interim;
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim){s_interim=interim;}
 static ExpCeAccessRank s_fifa;
 void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa){s_fifa=fifa;}
+/* v00.13.376 stage rows: only the fixtures of one (edition, stage), in
+ * registry order, instead of a scan of the whole world registry */
+static ExpCeStageRows s_rows;
+void ExpCeTable_SetRowsHook(ExpCeStageRows rows){s_rows=rows;}
+typedef struct TbRows { uint32_t *pos; uint32_t n; int idx; uint32_t buf[256]; } TbRows;
+static void tb_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uint32_t stage,TbRows *t)
+{
+    uint32_t n=0u;
+    t->idx=0;t->pos=t->buf;t->n=0u;
+    if(!s_rows || !s_rows(r,ed,stage,t->buf,256u,&n))return;
+    if(n>256u) {
+        uint32_t *p=(uint32_t *)malloc((size_t)n*sizeof *p);
+        uint32_t m=0u;
+        if(!p)return;
+        if(!s_rows(r,ed,stage,p,n,&m) || m!=n){free(p);return;}
+        t->pos=p;
+    }
+    t->n=n;t->idx=1;
+}
+static void tb_rows_free(TbRows *t){if(t->pos!=t->buf)free(t->pos);t->pos=t->buf;}
+#define TB_COUNT(t,r) ((t).idx?(t).n:(r)->fixture_count)
+#define TB_AT(t,k) ((t).idx?(t).pos[k]:(k))
 typedef struct TbCtx {
     const ExpandedUniversalRegistry *r;
     ExpandedEditionKey edition;
@@ -100,9 +122,12 @@ static int mini_values(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     mini=(ExpCeTableRow *)calloc(n?n:1u,sizeof *mini);
     if(!mini)return 0;
     for(i=0;i<n;++i)mini[i].club=rows[from+i].club;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
-        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
+    {   TbRows tr;uint32_t k;
+    tb_rows(r,c->edition,c->stage,&tr);
+    for(k=0;k<TB_COUNT(tr,r);++k) {
+        const uint32_t q=TB_AT(tr,k);
+        const ExpandedUniversalFixture *f=&r->fixtures[q];
+        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[q];
         int hi,ai;
         ExpFixtureScoreLite s;
         if(!fixture_in(c,f) || l->state!=EXP_FIXTURE_PLAYED)continue;
@@ -113,6 +138,7 @@ static int mini_values(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
         s.pen_home=l->score.penalties_home;s.pen_away=l->score.penalties_away;
         row_apply(&mini[hi],&mini[ai],&s,c->rules);
     }
+    tb_rows_free(&tr);}
     for(i=0;i<n;++i) {
         const ExpCeTableRow *m=&mini[i];
         values[i]=tb==EXP_CE_TB_H2H_POINTS?(int64_t)m->points:
@@ -143,20 +169,24 @@ static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t f
     uint32_t i,k;
     if(!s_disc)return 0;
     for(k=0;k<to-from;++k)values[k]=0;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,c->edition,c->stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {
+        const ExpandedUniversalFixture *f;
         uint32_t ph=0,pa=0;
         int hi=-1,ai=-1;
+        i=TB_AT(tr,z);f=&r->fixtures[i];
         if(!fixture_in(c,f) || r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)continue;
         for(k=0;k<to-from;++k){
             if(ExpandedClubKey_Equal(rows[from+k].club,f->home))hi=(int)k;
             if(ExpandedClubKey_Equal(rows[from+k].club,f->away))ai=(int)k;
         }
         if(hi<0 && ai<0)continue;
-        if(!s_disc(s_hook_user,f->event_id,&ph,&pa))return 0;
+        if(!s_disc(s_hook_user,f->event_id,&ph,&pa)){tb_rows_free(&tr);return 0;}
         if(hi>=0)values[hi]-=(int64_t)ph;  /* fewer points ranks higher */
         if(ai>=0)values[ai]-=(int64_t)pa;
     }
+    tb_rows_free(&tr);}
     return 1;
 }
 /* Sort rows[from..to) by criterion index ci, then recurse on equal runs.
@@ -201,10 +231,13 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     } else if(tb==EXP_CE_TB_MATCH_PENALTIES) {
         /* v00.13.358: ranking shoot-outs won against the other level clubs */
         uint32_t k,q,i2;
+        TbRows tr;uint32_t z;
         for(k=0;k<n;++k)values[k]=0;
-        for(i2=0;i2<c->r->fixture_count;++i2) {
-            const ExpandedUniversalFixture *f=&c->r->fixtures[i2];
-            const ExpandedFixtureLedgerEntry *l=&c->r->ledger.entries[i2];
+        tb_rows(c->r,c->edition,c->stage,&tr);
+        for(z=0;z<TB_COUNT(tr,c->r);++z) {
+            const ExpandedUniversalFixture *f;
+            const ExpandedFixtureLedgerEntry *l;
+            i2=TB_AT(tr,z);f=&c->r->fixtures[i2];l=&c->r->ledger.entries[i2];
             int hi=-1,ai=-1;
             if(!(l->score.flags&EXP_CE_SCORE_POSITION_PSO) || l->state!=EXP_FIXTURE_PLAYED ||
                !ExpandedEditionKey_Equal(f->key.edition,c->edition) || f->key.stage!=c->stage)continue;
@@ -214,6 +247,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
             if(hi<0 || ai<0 || l->score.penalties_home==l->score.penalties_away)continue;
             ++values[l->score.penalties_home>l->score.penalties_away?hi:ai];
         }
+        tb_rows_free(&tr);
     } else if(tb==EXP_CE_TB_OPP_POINTS || tb==EXP_CE_TB_OPP_GOAL_DIFF || tb==EXP_CE_TB_OPP_GOALS_FOR) {
         uint32_t k;
         for(k=0;k<n;++k)values[k]=tb==EXP_CE_TB_OPP_POINTS?rows[from+k].opp_points:
@@ -289,25 +323,28 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
        !ExpCeRules_ValidateTable(rules,NULL))return 0;
     c.r=r;c.edition=edition;c.stage=stage;c.rules=rules;
     c.name_cmp=name_cmp;c.user=user;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
-        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,edition,stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {
+        const ExpandedUniversalFixture *f;
+        const ExpandedFixtureLedgerEntry *l;
         int hi,ai;
         ExpFixtureScoreLite s;
-        if(!ExpandedFixtureKey_Equal(f->key,l->key))return 0;
+        i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
+        if(!ExpandedFixtureKey_Equal(f->key,l->key)){tb_rows_free(&tr);return 0;}
         if(!fixture_in(&c,f))continue;
-        if(f->key.replay!=0u)return 0;
+        if(f->key.replay!=0u){tb_rows_free(&tr);return 0;}
         hi=row_find(rows,n,f->home);
         if(hi<0) {
-            if(n==capacity)return 0;
+            if(n==capacity){tb_rows_free(&tr);return 0;}
             memset(&rows[n],0,sizeof rows[n]);rows[n].club=f->home;hi=(int)n++;
         }
         ai=row_find(rows,n,f->away);
         if(ai<0) {
-            if(n==capacity)return 0;
+            if(n==capacity){tb_rows_free(&tr);return 0;}
             memset(&rows[n],0,sizeof rows[n]);rows[n].club=f->away;ai=(int)n++;
         }
-        if(l->state==EXP_FIXTURE_CLAIMED)return 0; /* unresolved */
+        if(l->state==EXP_FIXTURE_CLAIMED){tb_rows_free(&tr);return 0;} /* unresolved */
         if(l->state!=EXP_FIXTURE_PLAYED)continue;
         s.home=l->score.home;s.away=l->score.away;
         s.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
@@ -315,6 +352,7 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         row_apply(&rows[hi],&rows[ai],&s,rules);
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++historical;
     }
+    tb_rows_free(&tr);}
     if(historical){
         const HistoryRule *h=NULL;uint32_t j,k;
         for(j=0;j<s_history_n;++j)if(ExpandedEditionKey_Equal(s_history[j].edition,edition))h=&s_history[j];
@@ -325,9 +363,12 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             rows[k].points-=h->deductions[j].points;
         }
     }
-    for(i=0;i<r->fixture_count;++i) {   /* v00.13.358 opponents' totals (complete stats) */
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,edition,stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {   /* v00.13.358 opponents' totals (complete stats) */
+        const ExpandedUniversalFixture *f;
         int hi,ai;
+        i=TB_AT(tr,z);f=&r->fixtures[i];
         if(!fixture_in(&c,f) || r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)continue;
         hi=row_find(rows,n,f->home);ai=row_find(rows,n,f->away);
         if(hi<0 || ai<0)continue;
@@ -338,6 +379,7 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         rows[ai].opp_goal_diff+=(int64_t)rows[hi].goals_for-(int64_t)rows[hi].goals_against;
         rows[ai].opp_goals_for+=rows[hi].goals_for;
     }
+    tb_rows_free(&tr);}
     if(!rank_segment(&c,rows,0u,n,0u))return 0;
     for(i=0;i<n;++i)rows[i].rank=i+1u;
     *used=n;
@@ -350,13 +392,17 @@ int ExpCeTable_StageComplete(const ExpandedUniversalRegistry *r,
     uint32_t i,n=0u;
     if(fixtures)*fixtures=0u;
     if(!r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,edition,stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {
+        const ExpandedUniversalFixture *f;
+        i=TB_AT(tr,z);f=&r->fixtures[i];
         if(!ExpandedEditionKey_Equal(f->key.edition,edition) ||
            f->key.stage!=stage)continue;
         ++n;
-        if(r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)return 0;
+        if(r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED){tb_rows_free(&tr);return 0;}
     }
+    tb_rows_free(&tr);}
     if(fixtures)*fixtures=n;
     return n>0u;
 }
@@ -377,14 +423,18 @@ ExpCeTieResult ExpCeTie_Resolve(const ExpandedUniversalRegistry *r,
        !r->fixtures || r->fixture_count!=r->ledger.count)
         return EXP_CE_TIE_INVALID;
     legs=rules->legs;
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *f=&r->fixtures[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,edition,stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {
+        const ExpandedUniversalFixture *f;
+        i=TB_AT(tr,z);f=&r->fixtures[i];
         if(!ExpandedEditionKey_Equal(f->key.edition,edition) ||
            f->key.stage!=stage || f->key.tie!=tie)continue;
-        if(f->key.leg>=legs || f->key.replay || leg[f->key.leg])
-            return EXP_CE_TIE_INVALID;
+        if(f->key.leg>=legs || f->key.replay || leg[f->key.leg]){tb_rows_free(&tr);
+            return EXP_CE_TIE_INVALID;}
         leg[f->key.leg]=f;led[f->key.leg]=&r->ledger.entries[i];
     }
+    tb_rows_free(&tr);}
     for(i=0;i<legs;++i)
         if(!leg[i])return EXP_CE_TIE_INVALID;
     a=leg[0]->home;b=leg[0]->away;
@@ -439,12 +489,16 @@ int ExpCeTie_MatchContext(const ExpandedUniversalRegistry *r,
     if(!rules->needs_winner)return 1;
     if(rules->legs==1u){*decides_tie=1u;return 1;}
     if(f->key.leg==0u)return 1; /* first leg: a level score is final */
-    for(i=0;i<r->fixture_count;++i) {
-        const ExpandedUniversalFixture *g=&r->fixtures[i];
-        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
+    {   TbRows tr;uint32_t z;
+    tb_rows(r,f->key.edition,f->key.stage,&tr);
+    for(z=0;z<TB_COUNT(tr,r);++z) {
+        const ExpandedUniversalFixture *g;
+        const ExpandedFixtureLedgerEntry *l;
+        i=TB_AT(tr,z);g=&r->fixtures[i];l=&r->ledger.entries[i];
         if(!ExpandedEditionKey_Equal(g->key.edition,f->key.edition) ||
            g->key.stage!=f->key.stage || g->key.tie!=f->key.tie ||
            g->key.leg!=0u)continue;
+        tb_rows_free(&tr);
         if(l->state!=EXP_FIXTURE_PLAYED ||
            !ExpandedClubKey_Equal(g->home,f->away) ||
            !ExpandedClubKey_Equal(g->away,f->home))return 0;
@@ -453,5 +507,6 @@ int ExpCeTie_MatchContext(const ExpandedUniversalRegistry *r,
         *decides_tie=1u;
         return 1;
     }
+    tb_rows_free(&tr);}
     return 0;
 }

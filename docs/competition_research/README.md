@@ -501,3 +501,21 @@ Base eca51e10600aad430906bfa2d9db233403c65efa, 00.13.300; RG-012/019/021 RG-T10/
 
 ## 25/11/2026 — Block 179: women source contamination (research only)
 Base eca51e10600aad430906bfa2d9db233403c65efa, 00.13.300; RG-012/019/021 RG-T10/16. Exact current 8 Git sheet blobs, 25 ITA/NED/POR/BEL rows, 38 observation versions scanned for explicit female document paths; manual initial records inspected where present, not full certification. All 33 matching original corpus titles verified. 1162 rule/table evidence occurrences and 94 published table candidates in rows 24,56,57,79,186,187,275,286 quarantined via closure/AUTOMATIC_SEMANTIC_AUDIT_179.json (915f547249fcc1a96245440c12edcca0c7c97890); no matched event locators. Do not treat repeated across worlds as unique real-world records. Derived membership evidence needs review. Canonical matrix 59b12b9259dcee0d912b9f32554eb79f8693097e; 27 conflict rows; 5 P/528 I/0 V; all ten field counts independently recounted unchanged. Cumulative targeted source review 47/533, NOT complete manual/automatic semantic audit. Raw archive untouched; parser enforcement/physical purge not proven. No actual female competition rows identified; do not remove men's competition IDs. Writers research/deep_pass/consolidate/closure_pass/insert, readers canonical matrix/INDEX/COVERAGE. No runtime/CAR/build changes or commit.
+
+## readiness (30/11/2026)
+
+`python tools/competition_research/matrix_query.py readiness [--world 2627] [--country ITA] [--limit N] [--offset N]`
+
+- Lists the rows closest to integration, the ones with the fewest open fields, first. Each row is a compact array: open, id, world, name, openFields.
+- I, P and ? count as open; V and NA count as closed. The ranking is derived only: no promotion, no certification.
+- It reads only the index and the shards, like `missing`/`next`. Use it to choose what to research next without loading the matrix into context.
+- 30/11, later: `readiness` columns are now open, id, world, name, nominal (N = no `?`), verifiedV (count of V), nextResearch (first open field in integration order: identity → participants → format → regulation → dates → …), openFields.
+- Two more columns for 2627 rows, from the country shard `SWOS_Roster_Research/results_2627/countries/<FIFA>.json` (read-only, one shard per country on the page):
+  - `country:gapClubs/missingSlots/noDataClubs/newTargets`;
+  - stage: BASE (identity, participants, format or regulation still open) or RULES (only later fields open).
+- The roster figures are per country: the shard does not record which competition each club plays in. Real integration also needs rosters with no gaps.
+- 30/11 `strict_online.py` (BAT AVVIA_RICERCA_COMPETIZIONI):
+  - Rows are now visited in readiness order: first the countries whose closest row has the fewest open fields, and inside each country the rows with the fewest gaps.
+  - Only the order changes. Same rows, same gates, same per-country checkpoints, same file recovery.
+  - At the end the log prints `SOURCE_YIELD source=… calls leads seconds leads_per_min` for archive-discovery, source-catalogue and official-federation, to compare each source's yield against its time.
+  - Self-test PASS; online run not tested.

@@ -2939,3 +2939,6 @@ CT SUGGEST PLAYERS cached during current squad-selector session; A adds/removes 
 
 ## 29/11/2026 — v00.13.371
 CAR CONTINUE regression CE_ROSTERS: 69 added national global IDs incorrectly rejected by the old club pool range check. Reader now verifies exact national raw/global identity against the existing registry; club and pool validation remains intact. Real diagnostic 2256 rosters per copy, 69 false rejections before/zero after in isolated C predicate; no missing typed fixture participant. No save rewrite. v370 Windows compile EXIT0 and 58/58 OG_CURRENT_TESTS, actual CONTINUE failed. v371 full Windows build/CONTINUE pending. See RG and SAVE.
+
+### v00.13.376 — RG-CE-FORWARD-PERF: indici derivati e prova d'inserimento incrementale
+Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova incrementale dell'inserimento fixture, indice disciplina per squadra, rose per numero squadra, una pianificazione della formazione per partita CPU, profilo esclusivo per FORWARD. Misure, limiti e aperti in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md).

@@ -115,6 +115,8 @@ static int ph_decode(uint32_t stable,uint32_t *gs,uint32_t *i,uint32_t *side)
     return *gs>=1u && *gs<=s_ngspec && *i<s_gspec[*gs-1u].nph;
 }
 static void ExpCe_AllocReset(void);
+static void sx_clear(void);
+static int ce_stage_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uint32_t st,uint32_t *pos,uint32_t cap,uint32_t *n);
 /* ---- v00.13.360 verified historical fixtures/results (definition "historical") ---- */
 typedef struct ExpCeHist {
     uint32_t def,home,away;
@@ -136,6 +138,8 @@ void ExpCe_Reset(void)
     ExpCeTable_SetHooks(ce_access_rank,ce_discipline_of,NULL);
     ExpCeTable_SetInterimHook(ce_interim_rank);
     ExpCeTable_SetFifaHook(ce_fifa_rank);
+    ExpCeTable_SetRowsHook(ce_stage_rows);   /* v00.13.376 */
+    sx_clear();
     ExpCeTable_HistoryReset();
     free(s_ce.defs);free(s_ce.eds);free(s_ce.posts);
     memset(&s_ce,0,sizeof s_ce);
@@ -153,6 +157,11 @@ static ExpCeDef *def_find(uint32_t id)
 }
 const ExpCeDef *ExpCe_Definition(uint32_t id){return def_find(id);}
 uint32_t ExpCe_EditionCount(void){return s_ce.neds;}
+int ExpCe_IsPlaceholderKey(ExpandedClubKey k)
+{
+    return k.kind==EXP_PARTICIPANT_NATIONAL &&
+           (k.stable_club&0xF000u)==0xF000u && k.stable_club<=0xFFFFu;
+}
 const ExpCeEdition *ExpCe_EditionAt(uint32_t i){return i<s_ce.neds?&s_ce.eds[i]:NULL;}
 static ExpCeEdition *ed_find(ExpandedEditionKey k)
 {
@@ -635,6 +644,135 @@ static uint64_t fixture_event_id(const ExpandedFixtureKey *k)
     h&=UINT64_C(0x0fffffffffffffff);
     if(!h)h=1u;
     return ((uint64_t)k->edition.competition.world<<60)|h;
+}
+/* ---- v00.13.376 derived stage index (RG-CE-FORWARD-PERF) ----
+ * (edition, stage) -> event ids of its fixtures. Derived only: maintained by
+ * the CE when IT inserts or prunes through the host, rebuilt from the
+ * registry when the registry changed by any other path (other pointer,
+ * count or layout revision), and abandoned (full-scan fallback) the moment
+ * an id is not found. Readers get positions in registry order, so their
+ * iteration order is exactly the full scan's. Never an authority, never in
+ * the CAR. */
+typedef struct SxEntry { ExpandedEditionKey ed; uint32_t stage; uint64_t *ids; uint32_t n,cap; uint8_t used; } SxEntry;
+static SxEntry *s_sx;
+static uint32_t s_sxcap,s_sxused,s_sxtotal;
+static const ExpandedUniversalRegistry *s_sxreg;
+static uint64_t s_sxrev;
+static int s_sxok;
+static uint32_t sx_hash(ExpandedEditionKey ed,uint32_t st)
+{
+    uint32_t v[5]={ed.competition.stable_competition,(uint32_t)ed.start_day,ed.sequence,ed.competition.world,st};
+    uint64_t h=UINT64_C(14695981039346656037);
+    unsigned i;
+    for(i=0;i<sizeof v;++i){h^=((const uint8_t *)v)[i];h*=UINT64_C(1099511628211);}
+    return (uint32_t)(h^(h>>32));
+}
+static void sx_clear(void)
+{
+    uint32_t i;
+    for(i=0;i<s_sxcap;++i)free(s_sx[i].ids);
+    free(s_sx);s_sx=NULL;s_sxcap=s_sxused=s_sxtotal=0u;s_sxreg=NULL;s_sxrev=0u;s_sxok=0;
+}
+static SxEntry *sx_slot(ExpandedEditionKey ed,uint32_t st,int create)
+{
+    uint32_t h,i;
+    if(create && (s_sxused+1u)*2u>s_sxcap) {        /* grow: rehash moving the id vectors */
+        const uint32_t nc=s_sxcap?s_sxcap*2u:1024u;
+        SxEntry *nt=(SxEntry *)calloc(nc,sizeof *nt);
+        if(!nt)return NULL;
+        for(i=0;i<s_sxcap;++i)if(s_sx[i].used) {
+            uint32_t k=sx_hash(s_sx[i].ed,s_sx[i].stage)&(nc-1u);
+            while(nt[k].used)k=(k+1u)&(nc-1u);
+            nt[k]=s_sx[i];
+        }
+        free(s_sx);s_sx=nt;s_sxcap=nc;
+    }
+    if(!s_sxcap)return NULL;
+    h=sx_hash(ed,st)&(s_sxcap-1u);
+    while(s_sx[h].used) {
+        if(s_sx[h].stage==st && ExpandedEditionKey_Equal(s_sx[h].ed,ed))return &s_sx[h];
+        h=(h+1u)&(s_sxcap-1u);
+    }
+    if(!create)return NULL;
+    memset(&s_sx[h],0,sizeof s_sx[h]);
+    s_sx[h].ed=ed;s_sx[h].stage=st;s_sx[h].used=1u;++s_sxused;
+    return &s_sx[h];
+}
+static int sx_add(const ExpandedUniversalFixture *f)
+{
+    SxEntry *e=sx_slot(f->key.edition,f->key.stage,1);
+    if(!e)return 0;
+    if(e->n==e->cap) {
+        const uint32_t nc=e->cap?e->cap*2u:8u;
+        uint64_t *ni=(uint64_t *)realloc(e->ids,nc*sizeof *ni);
+        if(!ni)return 0;
+        e->ids=ni;e->cap=nc;
+    }
+    e->ids[e->n++]=f->event_id;
+    return 1;
+}
+static int sx_rebuild(const ExpandedUniversalRegistry *r)
+{
+    uint32_t i;
+    sx_clear();
+    if(!r || !r->fixtures)return 0;
+    for(i=0;i<r->fixture_count;++i)if(!sx_add(&r->fixtures[i])){sx_clear();return 0;}
+    s_sxreg=r;s_sxtotal=r->fixture_count;s_sxrev=r->position_revision;s_sxok=1;
+    return 1;
+}
+static int sx_current(const ExpandedUniversalRegistry *r)
+{
+    return s_sxok && s_sxreg==r && s_sxtotal==r->fixture_count && s_sxrev==r->position_revision;
+}
+/* after the CE inserted n fixtures through the host */
+static void sx_after_insert(const ExpandedUniversalRegistry *r,const ExpandedUniversalFixture *f,uint32_t n,
+                            uint32_t count_before,uint64_t rev_before)
+{
+    uint32_t i;
+    if(!s_sxok || s_sxreg!=r || s_sxtotal!=count_before || s_sxrev!=rev_before ||
+       r->fixture_count!=count_before+n){s_sxok=0;return;}
+    for(i=0;i<n;++i)if(!sx_add(&f[i])){s_sxok=0;return;}
+    s_sxtotal=r->fixture_count;s_sxrev=r->position_revision;
+}
+/* after the CE pruned an edition through the host */
+static void sx_after_prune(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,
+                           uint32_t count_before,uint64_t rev_before)
+{
+    uint32_t i,removed=0u;
+    if(!s_sxok || s_sxreg!=r || s_sxtotal!=count_before || s_sxrev!=rev_before){s_sxok=0;return;}
+    for(i=0;i<s_sxcap;++i)
+        if(s_sx[i].used && ExpandedEditionKey_Equal(s_sx[i].ed,ed)){removed+=s_sx[i].n;s_sx[i].n=0u;}
+    if(count_before-removed!=r->fixture_count){s_sxok=0;return;}
+    s_sxtotal=r->fixture_count;s_sxrev=r->position_revision;
+}
+static int sx_pos_cmp(const void *a,const void *b)
+{const uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;return x<y?-1:x>y?1:0;}
+static int sx_prune_call(const ExpandedUniversalRegistry *r,const ExpCeHost *host,ExpandedEditionKey ed)
+{
+    const uint32_t cb=r?r->fixture_count:0u;
+    const uint64_t rb=r?r->position_revision:0u;
+    if(!host->prune(host->user,ed))return 0;
+    if(r)sx_after_prune(r,ed,cb,rb);else s_sxok=0;
+    return 1;
+}
+static int ce_stage_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uint32_t st,
+                         uint32_t *pos,uint32_t cap,uint32_t *n)
+{
+    const SxEntry *e;
+    uint32_t i;
+    if(!r || !r->fixtures || !r->fixtures_sorted_by_event || !n)return 0;
+    if(!sx_current(r) && !sx_rebuild(r))return 0;
+    e=sx_slot(ed,st,0);
+    *n=e?e->n:0u;
+    if(!e || e->n>cap)return 1;
+    for(i=0;i<e->n;++i) {
+        const ExpandedUniversalFixture *f=
+            ExpandedUniversal_Find((ExpandedUniversalRegistry *)r,e->ids[i]);
+        if(!f || f->key.stage!=st || !ExpandedEditionKey_Equal(f->key.edition,ed)){s_sxok=0;return 0;}
+        pos[i]=(uint32_t)(f-r->fixtures);
+    }
+    if(e->n>1u)qsort(pos,e->n,sizeof *pos,sx_pos_cmp);   /* registry order = full-scan order */
+    return 1;
 }
 typedef struct GenBuf {
     ExpandedUniversalFixture *f;
@@ -2779,6 +2917,7 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             snprintf(why,whylen,"phase %u: generated fixture invalid",(unsigned)phase);
             *block=EXP_CE_BLOCK_CAPACITY;goto done;
         }
+    {   const uint32_t cb=r?r->fixture_count:0u;const uint64_t rb=r?r->position_revision:0u;
     if(!resolve_collisions(r,host,&g,today) ||
        !host || !host->insert || !host->insert(host->user,g.f,g.n)) {
         snprintf(why,whylen,"phase %u: %lu fixtures rejected by the registry "
@@ -2786,7 +2925,7 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                  (unsigned long)g.n);
         *block=EXP_CE_BLOCK_COLLISION;goto done;
     }
-    (void)r;
+    if(r)sx_after_insert(r,g.f,g.n,cb,rb);}
     ok=1;
     fprintf(stderr,"[ce-engine] PHASE_GENERATED world=%u competition=%lu "
         "edition=%ld year=%u phase=%u kind=%s fixtures=%lu entrants=%lu "
@@ -3104,6 +3243,7 @@ static int generate_playout(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             *block=EXP_CE_BLOCK_CAPACITY;return -1;
         }
     }
+    s_sxok=0;   /* v00.13.376 rare path: the stage index is rebuilt on the next read */
     if(!host || !host->insert || !host->insert(host->user,fx,ph->match.legs)) {
         snprintf(why,wl,"play-out: fixtures rejected by the registry");
         *block=EXP_CE_BLOCK_COLLISION;return -1;
@@ -4339,7 +4479,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 const ExpCeEdition *n=&s_ce.eds[j];
                 if(n->def_id==e->def_id && n->year>e->year &&
                    n->state>=EXP_CE_ED_SCHEDULED && host && host->prune &&
-                   host->prune(host->user,e->key)) {
+                   sx_prune_call(r,host,e->key)) {
                     e->phase_ready=2u; /* fixtures pruned */
                     ed_log("EDITION_PRUNED",e,NULL);
                     ++moved;break;

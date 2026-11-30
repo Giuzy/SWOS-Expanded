@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Acquire exact men's competition sources into the canonical research matrix, not runtime."""
-import argparse, collections, datetime as dt, hashlib, json, os, re, tempfile, urllib.request, sys
+import argparse, collections, datetime as dt, hashlib, json, os, re, tempfile, time, urllib.request, sys
 from pathlib import Path
 from matrix_storage import read_matrix, plan_matrix
 from research_checkpoint import publish as publish_checkpoint, recover as recover_checkpoint, writer_lock, selftest as checkpoint_selftest
@@ -180,7 +180,20 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
         return fields
     missing_rows={row_id(row) for row in selected if row_gaps(row)}
     overall=WorkTotal("Competition matrix rows",len(selected),"with applicable gaps",len(missing_rows))
-    for row in overall.walk(sorted(selected,key=group_key),lambda row:row_id(row) in missing_rows):
+    # 30/11 readiness order: countries whose closest row has the fewest open
+    # fields first, and inside a country fewest gaps first. Order only: same
+    # rows, same gates, per-country checkpoints unchanged.
+    gap_n={row_id(row):len(row_gaps(row)) for row in selected}
+    best={}
+    for row in selected:
+        if gap_n[row_id(row)]:best[group_key(row)]=min(best.get(group_key(row),99),gap_n[row_id(row)])
+    ready_key=lambda row:(best.get(group_key(row),99),group_key(row),gap_n[row_id(row)] or 99)
+    source_yield={}
+    def timed(name,fn):
+        t=time.monotonic();out=fn() or []
+        y=source_yield.setdefault(name,[0,0,0.0]);y[0]+=1;y[1]+=len(out);y[2]+=time.monotonic()-t
+        return out
+    for row in overall.walk(sorted(selected,key=ready_key),lambda row:row_id(row) in missing_rows):
         country=group_key(row)
         if last_country is not None and country!=last_country:checkpoint(last_country)
         last_country=country
@@ -193,11 +206,11 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
         ident=row.get("technicalIdentity",{})
         old_lead_count=lead_count
         # Store source leads only in the canonical row, never promote V/P/I.
-        leads=discovery.leads(row)
+        leads=list(timed("archive-discovery",lambda:discovery.leads(row)))
         if fm_sources is not None:
-            leads+=fm_sources.row(row)
+            leads+=timed("source-catalogue",lambda:fm_sources.row(row))
             official=getattr(fm_sources,"official",None)
-            if official is not None:leads+=official.row(row,fields)
+            if official is not None:leads+=timed("official-federation",lambda:official.row(row,fields))
         if leads:
             old=row.get("strictSourceLeads",[])
             merged,added=merge_source_leads(old,leads)
@@ -298,6 +311,8 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             errors.append([row.get("row"),"Football-Data: "+str(e)]);report("Football-Data "+label,"ERROR",str(e))
     checkpoint(last_country or "Competition matrix",complete=True)
     print("Scanned",scanned,"/",len(selected),"rows; new source leads",lead_count,"rows without route/lead",no_source,flush=True)
+    for name,(calls,n,secs) in sorted(source_yield.items()):
+        print(f"SOURCE_YIELD source={name} calls={calls} leads={n} seconds={secs:.1f} leads_per_min={(n*60/secs) if secs>0 else 0:.1f}",flush=True)
     report("Competition matrix","SAVED",f"{inserted} new evidence packets; {written_count} file writes")
     print("Observations",inserted,"errors",len(errors),"archive index errors",len(discovery.errors),"files",written_count,flush=True)
     print(f"RESULT competition matrix | new evidence packets={inserted} | new source leads={lead_count} | rows handled={len(processed)}/{len(selected)} | rows without route/lead={no_source} | errors={len(errors)} | archive errors={len(discovery.errors)} | file writes={written_count} | no automatic V/P promotion",flush=True)

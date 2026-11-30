@@ -6,7 +6,22 @@ from pathlib import Path
 from matrix_storage import raw,read_index,read_row,read_matrix,selftest,key
 MATRIX=Path(__file__).resolve().parents[2]/"docs/competition_research/closure/AUTOMATIC_INSERTION.json"
 LEGACY=("name","identity","participants","format","calendar","regulation","movement","qualification","july1","evolution")
+READY_ORDER=("identity","participants","format","regulation","roundDates","competitionDays","qualification","movement","july1","seasonChange","evolution","name","calendar")
 OPERATIONAL=("name","identity","participants","format","regulation","movement","qualification","july1","roundDates","competitionDays","evolution","seasonChange")
+ROSTER=Path(__file__).resolve().parents[2]/"SWOS_Roster_Research/results_2627/countries"
+_roster_cache={}
+def roster_state(code):
+    """2627 roster readiness of a country from its existing shard (read-only):
+    [clubs with roster gaps, missing roster slots, NO DATA clubs, new target clubs];
+    None when the country has no shard. Country level only: club->competition
+    membership is not in the shard."""
+    if code in _roster_cache:return _roster_cache[code]
+    f=ROSTER/f"{code}.json";v=None
+    if code and f.is_file():
+        d=json.loads(f.read_text(encoding="utf-8"));g=d.get("existing_club_gaps",{}) or {}
+        v=[len(g),sum(int(x.get("capacity_gap",0) or 0) for x in g.values()),
+           sum(x.get("status")=="NO DATA" for x in g.values()),len(d.get("targets",[]) or [])]
+    _roster_cache[code]=v;return v
 def emit(x):print(json.dumps(x,ensure_ascii=False,separators=(",",":")))
 def states(r,mode):return r.get("operationalFields" if mode=="operational" else "fields",{})
 def label(r,mode):
@@ -15,7 +30,7 @@ def label(r,mode):
             "fields":states(r,mode),"path":r.get("path",r.get("inventoryPath"))}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -76,6 +91,35 @@ def main():
               "fields":{k:dict(Counter(states(r,a.mode).get(k,"?") for r in rows)) for k in names},
               "statuses":dict(Counter(label(r,a.mode)["status"] for r in rows)),
               "note":"NA separate; ? includes unreviewed; not certification"});return
+    if a.command=="readiness":
+        # Compact, derived, read-only: rows with the fewest open fields (I/P/?)
+        # first. V and NA count as closed; nothing is promoted or certified.
+        out=[]
+        for r in rows:
+            st=states(r,a.mode)
+            op=[k for k in names if st.get(k,"?") in ("I","P","?")]
+            if not op:continue
+            # nominal = no '?' left; verified = number of V; next = first open
+            # field in integration order (who plays, how, when, then the rest)
+            nxt=next((k for k in READY_ORDER if k in op),op[0])
+            out.append((len(op),str(r.get("row",r.get("researchKey"))),r["world"],(r.get("name") or "")[:40],
+                        "N" if all(st.get(k,"?")!="?" for k in names) else "-",
+                        sum(st.get(k)=="V" for k in names),nxt,
+                        ",".join(f"{k}:{st.get(k,'?')}" for k in op),r))
+        out.sort(key=lambda x:(x[0],x[2],x[1]))
+        page=[list(x) for x in out[a.offset:a.offset+a.limit]]
+        for x in page:
+            r0=x.pop()
+            try:c=r0.get("country") or key(r0)
+            except Exception:c=None
+            rs=roster_state(c) if x[2]=="2627" else None
+            # integration: K = rules closed but rosters still have gaps/targets
+            x.insert(7,(c or "-")+(":"+"/".join(map(str,rs)) if rs else ":-"))
+            x.insert(8,"CE" if x[0]==0 else ("RULES" if x[6] not in ("identity","participants","format","regulation") else "BASE"))
+        emit({"open_rows":len(out),"closed_rows":len(rows)-len(out),"offset":a.offset,
+              "cols":"open,id,world,name,nominal(N=no ?),verifiedV,nextResearch,country:gapClubs/missingSlots/noDataClubs/newTargets,stage(BASE=identity..regulation open;RULES=later fields open),openFields",
+              "rows":page,
+              "note":"derived only; V/NA closed, I/P/? open; roster figures are country level from SWOS_Roster_Research shards; not certification"});return
     if a.command in ("missing","next"):
         wanted=[a.field] if a.field else names
         rows=[r for r in rows if any(states(r,a.mode).get(k,"?") in ("I","P","?") for k in wanted)]

@@ -391,8 +391,14 @@ int main(void)
     assert(s_50hz==0u && s_interactive_prepares==0u && s_prompts==0u);
     assert(s_quick==NFIX && count_state(EXP_FIXTURE_PLAYED)==NFIX);
     for(k=0;k<NFIX;++k)assert(s_runs[k]==1u && s_ok_runs[k]==1u);
-    /* FORWARD stop is not an autosave (v286 policy: batch below 4000). */
-    assert(s_saves==0u);
+    /* FORWARD stop is not an autosave. v00.13.376 (user 30/11/2026): an
+     * UNEMPLOYED career checkpoints its RAM backlog every 30 civil days, so
+     * a FORWARD through the season saves at most once per 30 days (batch
+     * saves only, never a per-match save). */
+    {   const int32_t span=s_round_day[ROUNDS-1u]+3-s_round_day[0];
+        assert(s_saves==s_batch_saves && s_saves<=(unsigned)(span/30)+1u);
+        printf("UNEMPLOYED_30_DAY_CHECKPOINTS saves=%u span_days=%ld\n",s_saves,(long)span);
+    }
     { int32_t today=-1; assert(ExpandedUniversalLive_TodayIndex(&today) &&
           today==s_round_day[ROUNDS-1u]+3); }
     check_standings(0u);check_standings(1u);

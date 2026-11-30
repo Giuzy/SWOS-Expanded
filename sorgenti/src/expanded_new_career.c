@@ -2,6 +2,7 @@
  * 0.10.70: +1.5 logical px for NEW CAREER C only; audio stays disabled. */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_new_career.h"
+#include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 #include "expanded_world_map.h"
 #include "expanded_png.h"
 #include "expanded_club_font.h" /* fallback only: runtime uses existing bitmap atlas */
@@ -542,6 +543,7 @@ static void action(int row,int direction){
    _fireResetFlag=1;
    s_previous_fire=1;
    fprintf(stderr,"[new-career] START_CONFIRM_CONSUMED before-child-menu=1 no-auto-forward=1\n");
+   ExpStartPerf_Mark("confirm");
    ChooseTeamAndStartCareer();
   }
   break;

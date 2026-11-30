@@ -1,4 +1,5 @@
 #include "expanded_new_career.h"
+#include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 /*
  * Amiga SWOS RE Project
  * SWOS Amiga C/68000 Reversed by Ben Baker (https://github.com/benbaker76)
@@ -346,6 +347,7 @@ void ChooseTeamAndStartCareer(void)
             _fireResetFlag=1;
             return;
         }
+        ExpStartPerf_Mark("world_import_end");
         fprintf(stderr,"[living-world] START imported %lu clubs, "
                        "%lu league records, %lu LWE fixtures\n",
                 (unsigned long)ExpandedWorldLive_Clubs(),

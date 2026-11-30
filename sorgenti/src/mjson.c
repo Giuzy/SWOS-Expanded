@@ -301,10 +301,110 @@ static int mjson_get_cb(int tok, const char *s, int off, int len, void *ud) {
   return 0;
 }
 
+/* v00.13.376 (RG-CE-FORWARD-PERF): optional per-thread index of the TOP
+ * level keys of ONE document. A whole-CAR validation used to call
+ * mjson_find on the same 15 MB image about 18 times, each one tokenising
+ * from the start up to its key. While an index is active, a "$.key..." search
+ * on exactly that buffer jumps to the key's value (one pass in total). The
+ * index is built only if the whole document is valid and every top-level key
+ * is unique; otherwise it stays off and mjson_find behaves as before. Answers
+ * are identical: same token type, pointer and length. */
+#if MJSON_TOP_INDEX
+#include <stdlib.h>
+typedef struct { int koff, klen, voff, vlen, type; } MjsonTopEntry;
+typedef struct {
+  const char *buf; int len; int n, cap; MjsonTopEntry *e;
+  int depth, pending, ok;
+} MjsonTopIndex;
+static MJSON_TLS MjsonTopIndex *s_mjson_top;
+static int mjson_top_cb(int tok, const char *s, int off, int len, void *ud) {
+  MjsonTopIndex *x = (MjsonTopIndex *) ud;
+  if (tok == '{' || tok == '[') {
+    if (x->depth == 1 && x->pending >= 0) {
+      x->e[x->pending].voff = off;
+      x->e[x->pending].type = tok == '{' ? MJSON_TOK_OBJECT : MJSON_TOK_ARRAY;
+    }
+    x->depth++;
+  } else if (tok == '}' || tok == ']') {
+    x->depth--;
+    if (x->depth == 1 && x->pending >= 0) {
+      x->e[x->pending].vlen = off - x->e[x->pending].voff + 1;
+      x->pending = -1;
+    }
+  } else if (tok == MJSON_TOK_KEY && x->depth == 1) {
+    int k;
+    if (len < 2 || s[off] != '"' || s[off + len - 1] != '"') { x->ok = 0; return 1; }
+    for (k = 0; k < x->n; k++)
+      if (x->e[k].klen == len - 2 && !memcmp(s + x->e[k].koff, s + off + 1, (size_t) len - 2)) {
+        x->ok = 0; return 1;   /* duplicate key: keep the original search */
+      }
+    if (x->n == x->cap) {
+      int nc = x->cap ? x->cap * 2 : 64;
+      MjsonTopEntry *ne = (MjsonTopEntry *) realloc(x->e, (size_t) nc * sizeof *ne);
+      if (!ne) { x->ok = 0; return 1; }
+      x->e = ne; x->cap = nc;
+    }
+    x->e[x->n].koff = off + 1; x->e[x->n].klen = len - 2;
+    x->e[x->n].voff = -1; x->e[x->n].vlen = 0; x->e[x->n].type = MJSON_TOK_INVALID;
+    x->pending = x->n++;
+  } else if (MJSON_TOK_IS_VALUE(tok) && x->depth == 1 && x->pending >= 0) {
+    x->e[x->pending].voff = off; x->e[x->pending].vlen = len;
+    x->e[x->pending].type = tok;
+    x->pending = -1;
+  }
+  return 0;
+}
+int mjson_top_index_begin(const char *buf, int len) {
+  MjsonTopIndex *x;
+  if (s_mjson_top || !buf || len <= 0) return 0;
+  x = (MjsonTopIndex *) calloc(1, sizeof *x);
+  if (!x) return 0;
+  x->buf = buf; x->len = len; x->pending = -1; x->ok = 1;
+  if (mjson(buf, len, mjson_top_cb, x) <= 0 || !x->ok || x->depth != 0 || x->pending >= 0) {
+    free(x->e); free(x);
+    return 0;
+  }
+  s_mjson_top = x;
+  return 1;
+}
+void mjson_top_index_end(int begun) {
+  if (!begun || !s_mjson_top) return;
+  free(s_mjson_top->e); free(s_mjson_top);
+  s_mjson_top = NULL;
+}
+#endif
+
 int mjson_find(const char *s, int n, const char *jp, const char **tp, int *tl) {
   struct msjon_get_data data = {jp, 1,  0,  0,  0,
                                 0,  -1, tp, tl, MJSON_TOK_INVALID};
   if (jp[0] != '$') return MJSON_TOK_INVALID;
+#if MJSON_TOP_INDEX
+  if (s_mjson_top && s == s_mjson_top->buf && n == s_mjson_top->len && jp[1] == '.') {
+    const MjsonTopIndex *x = s_mjson_top;
+    const char *seg = jp + 2;
+    int sl = 0, k;
+    while (seg[sl] && seg[sl] != '.' && seg[sl] != '[' && seg[sl] != '\\') sl++;
+    if (sl > 0 && seg[sl] != '\\') {
+      for (k = 0; k < x->n; k++)
+        if (x->e[k].klen == sl && !memcmp(s + x->e[k].koff, seg, (size_t) sl)) break;
+      if (k == x->n) return MJSON_TOK_INVALID;   /* key absent from a valid document */
+      if (!seg[sl]) {
+        if (tp) *tp = s + x->e[k].voff;
+        if (tl) *tl = x->e[k].vlen;
+        return x->e[k].type;
+      }
+      if (seg[sl] == '.' && x->e[k].type == MJSON_TOK_OBJECT) {
+        char sub[256];
+        const size_t rl = strlen(seg + sl);
+        if (rl + 2 <= sizeof sub) {
+          sub[0] = '$'; memcpy(sub + 1, seg + sl, rl + 1);
+          return mjson_find(s + x->e[k].voff, x->e[k].vlen, sub, tp, tl);
+        }
+      }
+      /* other shapes: the original search below */
+    }
+  }
+#endif
   if (mjson(s, n, mjson_get_cb, &data) < 0) return MJSON_TOK_INVALID;
   return data.tok;
 }

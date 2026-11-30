@@ -750,6 +750,17 @@ int ExpandedUniversal_CarValidateFor(const char *json,int size,uint16_t world)
     exp_car_clear(&candidate);
     return ok;
 }
+int ExpandedUniversal_CarValidatePeekFor(const char *json,int size,uint16_t world,
+                                         int *present,int32_t *day)
+{
+    ExpandedCarWorld candidate={0};
+    int p=0;
+    const int ok=exp_car_parse(json,size,&candidate,&p,world);
+    if(present)*present=ok && p;
+    if(day)*day=ok && p ? candidate.reg.scheduler.clock.day_index : 0;
+    exp_car_clear(&candidate);
+    return ok;
+}
 int ExpandedUniversal_CarValidate(const char *json,int size)
 {
     return ExpandedUniversal_CarValidateFor(json,size,(uint16_t)World_Current());
@@ -1366,6 +1377,165 @@ static int exp_car_merge_insert(ExpandedCarWorld *w,const ExpCarBackup *b,
     *merged=1;
     return 1;
 }
+/* ---- v00.13.376 incremental insertion proof (RG-CE-FORWARD-PERF) ----
+ * Inserting n CE fixtures into a registry already proven valid needs the
+ * full ValidateRestore (O(N log N) over the whole world, plus a full backup
+ * copy) only when the new rows could collide with old ones. Derived sets of
+ * fixture-key hashes and (day, world, club) hashes, rebuilt from the
+ * registry whenever it changed by another path, prove the new rows in
+ * O(n log N): ids absent (indexed Find), keys and club-days absent, new rows
+ * unique among themselves, event fields valid. Any hash hit (true duplicate
+ * or a 64-bit collision) takes the original slow path with its complete
+ * proof, so the accepted/rejected outcome is unchanged. */
+/* 64-bit fingerprints: with 1.2 M rows a 32-bit set sends ~30% of the
+ * inserts to the full proof (measured); 64-bit makes that negligible. The
+ * club-day set holds only days >= the civil clock at build time (new rows
+ * are never earlier; an earlier row takes the full proof). */
+typedef struct ExpCarHashSet { uint64_t *v; uint32_t cap,n; } ExpCarHashSet;
+static struct { ExpCarHashSet key,day; const ExpandedUniversalRegistry *reg;
+                uint32_t count; uint64_t rev; int32_t day_from; int ok; } s_fast;
+static void fast_invalidate(void){s_fast.ok=0;}
+static uint64_t fast_fnv(const void *d,size_t n)
+{
+    const uint8_t *b=(const uint8_t *)d;
+    uint64_t h=UINT64_C(14695981039346656037);
+    size_t i;
+    for(i=0;i<n;++i){h^=b[i];h*=UINT64_C(1099511628211);}
+    return h|1u;
+}
+static uint64_t fast_key_h(const ExpandedFixtureKey *k)
+{
+    const uint32_t v[8]={k->edition.competition.world,k->edition.competition.stable_competition,
+        (uint32_t)k->edition.start_day,k->edition.sequence,k->stage,k->tie,k->leg,k->replay};
+    return fast_fnv(v,sizeof v);
+}
+static uint64_t fast_day_h(int32_t day,ExpandedClubKey c)
+{
+    const uint32_t v[3]={(uint32_t)day,c.world,c.stable_club};   /* same fields as the full proof */
+    return fast_fnv(v,sizeof v);
+}
+static int hs_has(const ExpCarHashSet *s,uint64_t x)
+{
+    uint32_t h;
+    if(!s->cap)return 0;
+    h=(uint32_t)(x^(x>>32))&(s->cap-1u);
+    while(s->v[h]){if(s->v[h]==x)return 1;h=(h+1u)&(s->cap-1u);}
+    return 0;
+}
+static int hs_add(ExpCarHashSet *s,uint64_t x)
+{
+    uint32_t h;
+    if((s->n+1u)*2u>s->cap) {
+        const uint32_t nc=s->cap?s->cap*2u:4096u;
+        uint64_t *nv=(uint64_t *)calloc(nc,sizeof *nv);
+        uint32_t i;
+        if(!nv)return 0;
+        for(i=0;i<s->cap;++i)if(s->v[i]) {
+            uint32_t k=(uint32_t)(s->v[i]^(s->v[i]>>32))&(nc-1u);
+            while(nv[k])k=(k+1u)&(nc-1u);
+            nv[k]=s->v[i];
+        }
+        free(s->v);s->v=nv;s->cap=nc;
+    }
+    h=(uint32_t)(x^(x>>32))&(s->cap-1u);
+    while(s->v[h]){if(s->v[h]==x)return 1;h=(h+1u)&(s->cap-1u);}
+    s->v[h]=x;++s->n;
+    return 1;
+}
+static void hs_free(ExpCarHashSet *s){free(s->v);memset(s,0,sizeof *s);}
+static int fast_ready(const ExpandedUniversalRegistry *r)
+{
+    uint32_t i;
+    if(s_fast.ok && s_fast.reg==r && s_fast.count==r->fixture_count && s_fast.rev==r->position_revision &&
+       r->position_revision)return 1;
+    hs_free(&s_fast.key);hs_free(&s_fast.day);s_fast.ok=0;
+    if(!r->position_revision || !r->fixtures_sorted_by_event)return 0;
+    s_fast.day_from=r->scheduler.clock.day_index;
+    for(i=0;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        if(!hs_add(&s_fast.key,fast_key_h(&f->key)) ||
+           (f->day_index>=s_fast.day_from && (!hs_add(&s_fast.day,fast_day_h(f->day_index,f->home)) ||
+            !hs_add(&s_fast.day,fast_day_h(f->day_index,f->away))))){hs_free(&s_fast.key);hs_free(&s_fast.day);return 0;}
+    }
+    s_fast.reg=r;s_fast.count=r->fixture_count;s_fast.rev=r->position_revision;s_fast.ok=1;
+    return 1;
+}
+static int u64_cmp(const void *a,const void *b)
+{const uint64_t x=*(const uint64_t *)a,y=*(const uint64_t *)b;return x<y?-1:x>y?1:0;}
+/* 1 inserted (proven), 0 not decidable here: caller takes the slow path */
+static int fast_insert(ExpandedCarWorld *w,const ExpandedUniversalFixture *f,uint32_t n)
+{
+    ExpandedUniversalRegistry *r=&w->reg;
+    ExpCarPair *p=NULL;
+    ExpandedScheduledEvent *ev=NULL;
+    uint64_t *tmp=NULL;
+    uint32_t i,base=r->fixture_count;
+    int ok=0;
+    if(!n || n>65536u || !r->fixtures_sorted_by_event || !fast_ready(r))return 0;
+    if(!(tmp=(uint64_t *)malloc((size_t)n*2u*sizeof *tmp)))return 0;
+    for(i=0;i<n;++i) {           /* ids, keys: absent and unique */
+        if(f[i].day_index<s_fast.day_from)goto out;   /* earlier than the club-day set */
+        if(!f[i].event_id || ExpandedUniversal_Find(r,f[i].event_id) ||
+           hs_has(&s_fast.key,fast_key_h(&f[i].key)))goto out;
+        tmp[i]=f[i].event_id;tmp[n+i]=fast_key_h(&f[i].key);
+    }
+    qsort(tmp,n,sizeof *tmp,u64_cmp);qsort(tmp+n,n,sizeof *tmp,u64_cmp);
+    for(i=1;i<n;++i)if(tmp[i]==tmp[i-1u] || tmp[n+i]==tmp[n+i-1u])goto out;
+    free(tmp);
+    if(!(tmp=(uint64_t *)malloc((size_t)n*2u*sizeof *tmp)))return 0;
+    for(i=0;i<n;++i) {           /* club-days: absent and unique */
+        tmp[2u*i]=fast_day_h(f[i].day_index,f[i].home);tmp[2u*i+1u]=fast_day_h(f[i].day_index,f[i].away);
+        if(hs_has(&s_fast.day,tmp[2u*i]) || hs_has(&s_fast.day,tmp[2u*i+1u]))goto out;
+    }
+    qsort(tmp,2u*n,sizeof *tmp,u64_cmp);
+    for(i=1;i<2u*n;++i)if(tmp[i]==tmp[i-1u])goto out;
+    /* rows, sorted: pairs by id, events chronologically */
+    p=(ExpCarPair *)malloc((size_t)n*sizeof *p);
+    ev=(ExpandedScheduledEvent *)malloc((size_t)n*sizeof *ev);
+    if(!p || !ev)goto out;
+    for(i=0;i<n;++i) {
+        ExpandedFixtureScore hs;
+        const int past=f[i].day_index<r->scheduler.clock.day_index && ExpCe_HistoricalResult(&f[i],&hs);
+        ExpandedWorldDate dt;
+        if(!ExpandedWorld_IndexToDate(f[i].day_index,&dt))goto out;
+        p[i].f=f[i];
+        memset(&p[i].l,0,sizeof p[i].l);
+        p[i].l.key=f[i].key;
+        p[i].l.state=past?EXP_FIXTURE_PLAYED:EXP_FIXTURE_SCHEDULED;
+        if(past)p[i].l.score=hs;
+        ev[i]=(ExpandedScheduledEvent){f[i].event_id,0u,f[i].day_index,10u,EXP_EVENT_FIXTURE,
+                                       past?EXP_EVENT_COMPLETE:EXP_EVENT_PENDING};
+    }
+    qsort(p,n,sizeof *p,exp_car_pair_cmp);
+    qsort(ev,n,sizeof *ev,exp_car_chrono_cmp);
+    exp_car_touch_positions(r);
+    if(!exp_car_reserve(w,base+n))goto out;
+    {   /* in-place backward merges: the old rows stay sorted, nothing is lost on any path */
+        int64_t a=(int64_t)base-1,b2=(int64_t)n-1,k=(int64_t)(base+n)-1;
+        while(b2>=0) {
+            if(a>=0 && r->fixtures[a].event_id>p[b2].f.event_id) {
+                r->fixtures[k]=r->fixtures[a];r->ledger.entries[k]=r->ledger.entries[a];--a;
+            } else {r->fixtures[k]=p[b2].f;r->ledger.entries[k]=p[b2].l;--b2;}
+            --k;
+        }
+        a=(int64_t)base-1;b2=(int64_t)n-1;k=(int64_t)(base+n)-1;
+        while(b2>=0) {
+            if(a>=0 && exp_car_chrono_cmp(&r->scheduler.events[a],&ev[b2])>0)r->scheduler.events[k--]=r->scheduler.events[a--];
+            else r->scheduler.events[k--]=ev[b2--];
+        }
+    }
+    r->fixture_count=r->ledger.count=r->scheduler.count=base+n;
+    r->fixtures_sorted_by_event=1u;r->pending_hint=0u;r->scheduler.pending_hint=0u;
+    for(i=0;i<n;++i) {
+        if(!hs_add(&s_fast.key,fast_key_h(&f[i].key)) || !hs_add(&s_fast.day,fast_day_h(f[i].day_index,f[i].home)) ||
+           !hs_add(&s_fast.day,fast_day_h(f[i].day_index,f[i].away))){s_fast.ok=0;break;}
+    }
+    if(s_fast.ok){s_fast.count=r->fixture_count;s_fast.rev=r->position_revision;}
+    ok=1;
+out:
+    free(tmp);free(p);free(ev);
+    return ok;
+}
 int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
                                         uint32_t n)
 {
@@ -1389,6 +1559,14 @@ int ExpandedUniversal_CarInsertFixtures(const ExpandedUniversalFixture *f,
            !(ExpCe_HistoricalResult(&f[i],&hs) && (hs.flags&EXP_CE_SCORE_HISTORICAL_PRE)))return 0;
     }
     started=Platform_NowMs();
+    if(!getenv("SWOS_CAR_FULL_INSERT_PROOF") && fast_insert(w,f,n)) {   /* v00.13.376 */
+        validated=Platform_NowMs();
+        if(validated-started>=100u || getenv("SWOS_DIAGNOSTIC_SESSION"))
+            fprintf(stderr,"[universal-perf] INSERT_TIMING old=%lu added=%lu fast=1 total_ms=%llu\n",
+                    (unsigned long)(r->fixture_count-n),(unsigned long)n,(unsigned long long)(validated-started));
+        return 1;
+    }
+    fast_invalidate();
     /* Invalidate before reserve, merge or rollback, including failed attempts. */
     exp_car_touch_positions(r);
     if(!exp_car_reserve(w,r->fixture_count+n) || !exp_car_backup(w,&b))return 0;
@@ -1512,6 +1690,7 @@ int ExpandedUniversal_CarRescheduleEvent(uint64_t event_id,int32_t new_day)
     if(world>=WORLD_COUNT || !s_worlds[world].active)return 0;
     w=&s_worlds[world];r=&w->reg;
     f=ExpandedUniversal_Find(r,event_id);
+    fast_invalidate();   /* v00.13.376 club-day set changes */
     if(!f || new_day<r->scheduler.clock.day_index ||
        new_day<f->key.edition.start_day || !exp_car_backup(w,&b))return 0;
     if(ExpandedUniversal_EntryFor(r,f)->state!=EXP_FIXTURE_SCHEDULED) {

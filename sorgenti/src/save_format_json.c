@@ -401,7 +401,24 @@ static int savejson_universal_owner(const char *json,int size)
 }
 /* v289: world and first year are PARAMETERS so the CarWriter thread validates
  * a snapshot image without reading any game global. */
+static int savejson_career_civil_clock_ok_impl(const char *json,int size,
+    int log_reject,WorldId world,uint16_t first_year_expected);
+/* v00.13.376: same checks, with a one-pass top-level key index of the image
+ * active on this thread (mjson_top_index_begin), so the ~18 section lookups
+ * no longer re-tokenise the 15 MB image from its start. */
 static int savejson_career_civil_clock_ok_for(const char *json,int size,
+    int log_reject,WorldId world,uint16_t first_year_expected)
+{
+#if MJSON_TOP_INDEX
+    const int idx=mjson_top_index_begin(json,size);
+    const int ok=savejson_career_civil_clock_ok_impl(json,size,log_reject,world,first_year_expected);
+    mjson_top_index_end(idx);
+    return ok;
+#else
+    return savejson_career_civil_clock_ok_impl(json,size,log_reject,world,first_year_expected);
+#endif
+}
+static int savejson_career_civil_clock_ok_impl(const char *json,int size,
     int log_reject,WorldId world,uint16_t first_year_expected)
 {
     const char *clock=NULL;
@@ -436,7 +453,12 @@ static int savejson_career_civil_clock_ok_for(const char *json,int size,
     /* Even the Title compatibility probe must reject a corrupt future
      * universal fixture/CLAIMED ledger BEFORE any career/world mutation.
      * Absent/null on old CAR is accepted; the new section is opt-in. */
-    if(!ExpandedUniversal_CarValidateFor(json,size,(uint16_t)world)) {
+    int cePresent=0;
+    int32_t ceDay=0;
+    /* v00.13.376: one parse of the CE section serves both checks below
+     * (it was parsed twice: ~2 x 300 ms per 14 MB snapshot) */
+    if(!ExpandedUniversal_CarValidatePeekFor(json,size,(uint16_t)world,
+                                             &cePresent,&ceDay)) {
         if(log_reject)fprintf(stderr,
             "[universal-car] INVALID_LEDGER_OR_WORLD old-save-preserved=1\n");
         return 0;
@@ -445,9 +467,7 @@ static int savejson_career_civil_clock_ok_for(const char *json,int size,
      * same CAR are ONE clock. A divergent file is corrupt: reject it before
      * any state is replaced. Old CAR (CE section absent) are not affected. */
     if(is_universal) {
-        int32_t ceDay=0;
-        if(!ExpandedUniversal_CarPeekClockFor(json,size,(uint16_t)world,&ceDay) ||
-           (long)ceDay!=now) {
+        if(!cePresent || (long)ceDay!=now) {
             if(log_reject)fprintf(stderr,
                 "[universal-car] CLOCK_DIVERGES_FROM_CIVIL ce=%ld civil=%ld "
                 "old-save-preserved=1\n",(long)ceDay,now);
@@ -516,6 +536,7 @@ typedef struct {
     int      oom;
 } JsonOutBuf;
 
+#include "save_fast_emit.h" /* v00.13.376 byte-identical fast emitters */
 static int json_out_emit(const char *chunk, int chunk_len, void *ud)
 {
     JsonOutBuf *o = (JsonOutBuf *)ud;
@@ -632,8 +653,8 @@ static void emit_season_informations(mjson_print_fn_t fn, void *fnd)
     for (uint32_t i = 0; i < SAVE_SI_ENTRY_COUNT; i++) {
         const SeasonInformations *e = &arr[i];
 
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
-        mjson_printf(fn, fnd, "%s", "{");
+        if (i > 0) sfj_lit(fn, fnd, ",");
+        sfj_lit(fn, fnd, "{");
 
         mjson_printf(fn, fnd, "%Q:%u,", "club_no", (unsigned)e->clubNo);
         emit_string_field(fn, fnd, "club_name",
@@ -643,11 +664,11 @@ static void emit_season_informations(mjson_print_fn_t fn, void *fnd)
 
         /* Four per-season comp-name strings. */
         emit_str_pool_field(fn, fnd, "league_str", e->leagueStrPtr);
-        mjson_printf(fn, fnd, "%s", ",");
+        sfj_lit(fn, fnd, ",");
         emit_str_pool_field(fn, fnd, "str_1", e->strPtr1);
-        mjson_printf(fn, fnd, "%s", ",");
+        sfj_lit(fn, fnd, ",");
         emit_str_pool_field(fn, fnd, "str_2", e->strPtr2);
-        mjson_printf(fn, fnd, "%s", ",");
+        sfj_lit(fn, fnd, ",");
         emit_str_pool_field(fn, fnd, "str_3", e->strPtr3);
 
         mjson_printf(fn, fnd, ",%Q:%u,",
@@ -655,7 +676,7 @@ static void emit_season_informations(mjson_print_fn_t fn, void *fnd)
         emit_string_field(fn, fnd, "best_scorer_name",
                           (const uint8_t *)e->bestScorerName,
                           sizeof(e->bestScorerName));
-        mjson_printf(fn, fnd, "%s", ",");
+        sfj_lit(fn, fnd, ",");
         emit_string_field(fn, fnd, "second_scorer_name",
                           (const uint8_t *)e->secondScorerName,
                           sizeof(e->secondScorerName));
@@ -686,7 +707,7 @@ static void emit_season_informations(mjson_print_fn_t fn, void *fnd)
             "tournament_status", (unsigned)e->tournamentStatus,
             "manager_status", (int)e->managerStatus);
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 /* Parse `season_informations` array from JSON, overwriting the 20
@@ -1733,7 +1754,7 @@ static void emit_scalar_table(mjson_print_fn_t fn, void *fnd,
     mjson_printf(fn, fnd, "%Q:{", section_key);
     int first = 1;
     for (const FieldDesc *f = table; f->type != FLD_END; f++) {
-        if (!first) mjson_printf(fn, fnd, "%s", ",");
+        if (!first) sfj_lit(fn, fnd, ",");
         first = 0;
         const uint8_t *p = (const uint8_t *)f->addr;
         switch (f->type) {
@@ -1772,10 +1793,10 @@ static void emit_scalar_table(mjson_print_fn_t fn, void *fnd,
             const uint32_t len = emitted_len(f, p);
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i < len; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%u", (unsigned)p[i]);
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         }
         case FLD_U16_ARRAY:
@@ -1783,26 +1804,26 @@ static void emit_scalar_table(mjson_print_fn_t fn, void *fnd,
              * on-disk value is byte-order-independent. */
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i + 1 < f->size; i += 2) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%u", (unsigned)*(uint16_t *)(p + i));
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         case FLD_U32_ARRAY:
             /* Each 32-bit word as host-native-read decimal — endian-neutral
              * on disk. See FLD_U32_ARRAY in the enum. */
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i + 3 < f->size; i += 4) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%ld", (long)*(int32_t *)(p + i));
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         default:
             break;
         }
     }
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* ---------- Walk-once dispatch for scalar-table loads ----------
@@ -2453,26 +2474,26 @@ static void emit_str_at(mjson_print_fn_t fn, void *fnd,
 static void emit_u8_at(mjson_print_fn_t fn, void *fnd,
                        const char *key, const uint8_t *base, size_t off)
 {
-    mjson_printf(fn, fnd, "%Q:%u", key, (unsigned)base[off]);
+    sfj_kv_u(fn, fnd, key, (unsigned)base[off]);
 }
 
 static void emit_s8_at(mjson_print_fn_t fn, void *fnd,
                        const char *key, const uint8_t *base, size_t off)
 {
-    mjson_printf(fn, fnd, "%Q:%d", key, (int)(int8_t)base[off]);
+    sfj_kv_d(fn, fnd, key, (int)(int8_t)base[off]);
 }
 
 /* Emit one nibble of a packed byte as an editable JSON number (0-15). */
 static void emit_nibble_hi_at(mjson_print_fn_t fn, void *fnd,
                               const char *key, const uint8_t *base, size_t off)
 {
-    mjson_printf(fn, fnd, "%Q:%u", key, (unsigned)((base[off] >> 4) & 0x0F));
+    sfj_kv_u(fn, fnd, key, (unsigned)((base[off] >> 4) & 0x0F));
 }
 
 static void emit_nibble_lo_at(mjson_print_fn_t fn, void *fnd,
                               const char *key, const uint8_t *base, size_t off)
 {
-    mjson_printf(fn, fnd, "%Q:%u", key, (unsigned)(base[off] & 0x0F));
+    sfj_kv_u(fn, fnd, key, (unsigned)(base[off] & 0x0F));
 }
 
 /* Right-justify shift for a contiguous bit mask (trailing-zero count). */
@@ -2488,28 +2509,27 @@ static int mask_shift(unsigned mask)
 static void emit_bits_at(mjson_print_fn_t fn, void *fnd, const char *key,
                          const uint8_t *base, size_t off, unsigned mask)
 {
-    mjson_printf(fn, fnd, "%Q:%u", key,
-                 (unsigned)((base[off] & mask) >> mask_shift(mask)));
+    sfj_kv_u(fn, fnd, key, (unsigned)((base[off] & mask) >> mask_shift(mask)));
 }
 
 static void emit_s16_at(mjson_print_fn_t fn, void *fnd,
                         const char *key, const uint8_t *base, size_t off)
 {
-    mjson_printf(fn, fnd, "%Q:%d", key, (int)*(int16_t *)(base + off));
+    sfj_kv_d(fn, fnd, key, (int)*(int16_t *)(base + off));
 }
 
 static void emit_u16_at(mjson_print_fn_t fn, void *fnd,
                         const char *key, const uint8_t *base, size_t off)
 {
     uint16_t v; memcpy(&v, base + off, sizeof(v));   /* memcpy: packed-array elements may be unaligned */
-    mjson_printf(fn, fnd, "%Q:%u", key, (unsigned)v);
+    sfj_kv_u(fn, fnd, key, (unsigned)v);
 }
 
 static void emit_u32_at(mjson_print_fn_t fn, void *fnd,
                         const char *key, const uint8_t *base, size_t off)
 {
     uint32_t v; memcpy(&v, base + off, sizeof(v));
-    mjson_printf(fn, fnd, "%Q:%lu", key, (unsigned long)v);
+    sfj_kv_u(fn, fnd, key, (unsigned long)v);
 }
 
 static void emit_bytes_at(mjson_print_fn_t fn, void *fnd,
@@ -2518,10 +2538,14 @@ static void emit_bytes_at(mjson_print_fn_t fn, void *fnd,
 {
     mjson_printf(fn, fnd, "%Q:[", key);
     for (size_t i = 0; i < len; i++) {
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
-        mjson_printf(fn, fnd, "%u", (unsigned)base[off + i]);
+        char nb[8]; int nl = 0; unsigned v = base[off + i];
+        if (i > 0) nb[nl++] = ',';
+        if (v >= 100) nb[nl++] = (char)('0' + v / 100);
+        if (v >= 10) nb[nl++] = (char)('0' + (v / 10) % 10);
+        nb[nl++] = (char)('0' + v % 10);
+        fn(nb, nl, fnd);
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 static void load_str_at(const char *buf, int buflen, const char *path,
@@ -2589,57 +2613,57 @@ static void load_bytes_at(const char *buf, int buflen, const char *path,
 static void emit_player_file_body(mjson_print_fn_t fn, void *fnd,
                                   const uint8_t *p)
 {
-    mjson_printf(fn, fnd, "%s", "{");
+    sfj_lit(fn, fnd, "{");
     emit_s8_at  (fn, fnd, "nationality",          p, offsetof(PlayerFile, nationality));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "cached_match_value",   p, offsetof(PlayerFile, cachedMatchValue));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "shirt_number",         p, offsetof(PlayerFile, shirtNumber));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     /* player_name now 23 bytes: the 22-char name + its NUL terminator (the former
      * separate "field_19" byte, folded into the name buffer 2026-06-19). */
     emit_str_at (fn, fnd, "player_name",          p, offsetof(PlayerFile, playerName), 23);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     /* positionAndFace byte split: position (bits 5-7), face (bits 3-4), flags (bits 0-2:
      * inform/loan/trialist — runtime, 0 in static team data). 2026-06-22. */
     emit_bits_at(fn, fnd, "position", p, offsetof(PlayerFile, positionAndFace), PF_POSITION_MASK);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bits_at(fn, fnd, "face",     p, offsetof(PlayerFile, positionAndFace), PF_FACE_MASK);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bits_at(fn, fnd, "flags",    p, offsetof(PlayerFile, positionAndFace), 0x07);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     /* cardsInjuries byte split: cards (bits 0-1), injury (bits 2-4), status_bucket
      * (bits 5-7) — all runtime career state, 0 in static team data. */
     emit_bits_at(fn, fnd, "cards",         p, offsetof(PlayerFile, cardsInjuries), 0x03);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bits_at(fn, fnd, "injury",        p, offsetof(PlayerFile, cardsInjuries), 0x1C);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bits_at(fn, fnd, "status_bucket", p, offsetof(PlayerFile, cardsInjuries), 0xE0);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "passing",              p, offsetof(PlayerFile, passing));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     /* The three skill bytes are nibble pairs (hi=first label, lo=second — see the
      * PlayerFile struct comments + match_sim.c skill-unpack). Split into six editable
      * fields 2026-06-22; load recombines them. (Pre-split saves used the packed keys
      * velocity_heading/tackling_control/speed_finishing — still read for back-compat.) */
     emit_nibble_hi_at(fn, fnd, "velocity",  p, offsetof(PlayerFile, velocityHeading));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_nibble_lo_at(fn, fnd, "heading",   p, offsetof(PlayerFile, velocityHeading));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_nibble_hi_at(fn, fnd, "tackling",  p, offsetof(PlayerFile, tacklingControl));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_nibble_lo_at(fn, fnd, "control",   p, offsetof(PlayerFile, tacklingControl));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_nibble_hi_at(fn, fnd, "speed",     p, offsetof(PlayerFile, speedFinishing));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_nibble_lo_at(fn, fnd, "finishing", p, offsetof(PlayerFile, speedFinishing));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "price",                p, offsetof(PlayerFile, price));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bytes_at(fn, fnd,"goal_stats",           p, offsetof(PlayerFile, goalStats), 4);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "form",                 p, offsetof(PlayerFile, form));
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* ---------- Walk-once dispatch for struct-relative fields ----------
@@ -2744,10 +2768,10 @@ static void load_struct_object(const char *slice, int slen, uint8_t *base,
 static void emit_struct_object(mjson_print_fn_t fn, void *fnd,
                                const uint8_t *base, const StructFieldDesc *table)
 {
-    mjson_printf(fn, fnd, "%s", "{");
+    sfj_lit(fn, fnd, "{");
     int first = 1;
     for (const StructFieldDesc *f = table; f->name; f++) {
-        if (!first) mjson_printf(fn, fnd, "%s", ",");
+        if (!first) sfj_lit(fn, fnd, ",");
         first = 0;
         switch (f->type) {
         case FLD_U8:    emit_u8_at   (fn, fnd, f->name, base, f->offset); break;
@@ -2764,7 +2788,7 @@ static void emit_struct_object(mjson_print_fn_t fn, void *fnd,
         default:        mjson_printf(fn, fnd, "%Q:0", f->name); break;
         }
     }
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* PlayerFile field table — keys must match emit_player_file_body. */
@@ -2879,15 +2903,15 @@ static void load_player_file_body(const char *buf, int buflen, uint8_t *p)
 static void emit_market_player_body(mjson_print_fn_t fn, void *fnd,
                                     const uint8_t *base)
 {
-    mjson_printf(fn, fnd, "%s", "{");
+    sfj_lit(fn, fnd, "{");
     emit_s16_at (fn, fnd, "team_id",        base, offsetof(MarketPlayer, teamId));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "player_ordinal", base, offsetof(MarketPlayer, playerOrdinal));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s8_at  (fn, fnd, "padding",        base, offsetof(MarketPlayer, padding));
     mjson_printf(fn, fnd, ",%Q:", "player");
     emit_player_file_body(fn, fnd, base + offsetof(MarketPlayer, player));
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* Load a MarketPlayer from a JSON object slice. Mirror of
@@ -2926,66 +2950,74 @@ static void load_market_player_body(const char *buf, int buflen, uint8_t *base)
     }
 }
 
-static void emit_team_file_ex_body(mjson_print_fn_t fn, void *fnd,
+/* v00.13.376: the club text = head (team object + ',"players":[') + 16 player
+ * bodies separated by ',' + ']}'. Split so the CAR roster cache can reuse the
+ * text of unchanged players (same bytes as emit_team_file_ex_body). */
+static void emit_team_file_ex_head(mjson_print_fn_t fn, void *fnd,
                                    const uint8_t *base)
 {
     const uint8_t *team = base + offsetof(TeamFileEx, team);
     mjson_printf(fn, fnd, "{%Q:{", "team");
     emit_u8_at  (fn, fnd, "country_number",     team, offsetof(TeamFile, countryNumber));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "team_ordinal",       team, offsetof(TeamFile, teamOrdinal));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_s16_at (fn, fnd, "global_team_number", team, offsetof(TeamFile, globalTeamNumber));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "team_controls",      team, offsetof(TeamFile, teamControls));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_str_at (fn, fnd, "team_name",          team, offsetof(TeamFile, teamName), 17);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "writes_zero_here",   team, offsetof(TeamFile, writesZeroHere));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "and_with_0xfe",      team, offsetof(TeamFile, andWith0xFE));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "tactics",            team, offsetof(TeamFile, tactics));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "league",             team, offsetof(TeamFile, league));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     /* Kit colors as 10 named fields (primary + secondary, each: shirt_type, stripes,
      * basic, shorts, socks) — clearer to edit than a flat 10-byte array. 2026-06-22. */
     emit_u8_at(fn, fnd, "primary_shirt_type",      team, offsetof(TeamFile, prShirtType));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "primary_stripes_color",   team, offsetof(TeamFile, prStripesColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "primary_basic_color",     team, offsetof(TeamFile, prBasicColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "primary_shorts_color",    team, offsetof(TeamFile, prShortsColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "primary_socks_color",     team, offsetof(TeamFile, prSocksColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "secondary_shirt_type",    team, offsetof(TeamFile, secShirtType));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "secondary_stripes_color", team, offsetof(TeamFile, secStripesColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "secondary_basic_color",   team, offsetof(TeamFile, secBasicColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "secondary_shorts_color",  team, offsetof(TeamFile, secShortsColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at(fn, fnd, "secondary_socks_color",   team, offsetof(TeamFile, secSocksColor));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_str_at (fn, fnd, "coach_name",         team, offsetof(TeamFile, coachName), 23);
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_u8_at  (fn, fnd, "player_values_dirty",team, offsetof(TeamFile, playerValuesDirty));
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_bytes_at(fn, fnd,"player_numbers",     team, offsetof(TeamFile, playerNumbers), 16);
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 
     mjson_printf(fn, fnd, ",%Q:[", "players");
+}
+static void emit_team_file_ex_body(mjson_print_fn_t fn, void *fnd,
+                                   const uint8_t *base)
+{
+    emit_team_file_ex_head(fn, fnd, base);
     for (int i = 0; i < 16; i++) {
         const uint8_t *p = base + offsetof(TeamFileEx, players)
                                 + (size_t)i * sizeof(PlayerFile);
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+        if (i > 0) sfj_lit(fn, fnd, ",");
         emit_player_file_body(fn, fnd, p);
     }
-    mjson_printf(fn, fnd, "%s", "]}");
+    sfj_lit(fn, fnd, "]}");
 }
 
 /* world_playoff's arrays in the career save: numbers by name (include/world_playoff.h). */
@@ -3486,94 +3518,166 @@ static char *dj_slurp_country_teams(int countryNum, char *team_file, int team_fi
  * the OG 684-byte TEAM record. The overlay must match BOTH the source club UUID
  * and the checksum of the sixteen base players currently in Expanded.
  * Source: official OpenSWOS World 2627, supplied/approved by the project owner. */
+/* v00.13.376 (RG-CE-FORWARD-PERF, DIAGNOSTICA_SESSIONE_6: 3.8 s of START):
+ * the extras of every club were loaded one club at a time, each call reading
+ * and scanning the WHOLE country teams JSON and the WHOLE country extras JSON.
+ * The parsed identities are now memoised per file: ordinal -> club uuid and
+ * checksum for the country teams file, and uuid+checksum -> extra_players
+ * span for the extras file, built by ONE pass. The data files do not change
+ * while the game runs; results are exactly those of the original scans
+ * (first matching team, same uuid/checksum/country checks, same player
+ * loader, same mismatch log). */
+typedef struct DjxTeamId { int32_t ordinal; char uuid[80], checksum[40]; } DjxTeamId;
+typedef struct DjxExtra { int32_t country; char uuid[80], checksum[40]; int off, len; } DjxExtra;
+static struct {
+    int valid, is_pool; int32_t file; char pool_json[96]; char team_file[128];
+    int n; DjxTeamId id[256];
+} s_djx_teams;
+static struct {
+    int valid; char path[256]; char *text; int len;
+    int n, cap; DjxExtra *e;
+} s_djx_extra;
+static int djx_teams_load(int32_t file, int is_pool, const char *pool_json)
+{
+    char *base;
+    int jlen = 0;
+    if (s_djx_teams.valid && s_djx_teams.file == file && s_djx_teams.is_pool == is_pool &&
+        (!is_pool || !strcmp(s_djx_teams.pool_json, pool_json)))
+        return 1;
+    s_djx_teams.valid = 0; s_djx_teams.n = 0;
+    if (is_pool) {
+        char path[256];
+        snprintf(s_djx_teams.team_file, sizeof s_djx_teams.team_file, "teams/%s", pool_json);
+        snprintf(path, sizeof path, "data_json/worlds/2627/%s", s_djx_teams.team_file);
+        base = dj_slurp(path, &jlen);
+    } else base = dj_slurp_country_teams(file, s_djx_teams.team_file, sizeof s_djx_teams.team_file, &jlen);
+    if (!base) return 0;
+    {
+        const char *teams = NULL;
+        int teams_len = 0;
+        if (mjson_find(base, jlen, "$.teams", &teams, &teams_len) == MJSON_TOK_ARRAY) {
+            int pos = 0, vo, vl, vt;
+            while ((pos = fast_array_next(teams, teams_len, pos, &vo, &vl, &vt)) != 0) {
+                double o = -1;
+                DjxTeamId *d;
+                int k, dup = 0;
+                if (vt != MJSON_TOK_OBJECT ||
+                    !mjson_get_number(teams + vo, vl, "$.team.team_ordinal", &o))
+                    continue;
+                for (k = 0; k < s_djx_teams.n; k++) if (s_djx_teams.id[k].ordinal == (int32_t)o) dup = 1;
+                if (dup || s_djx_teams.n >= 256) continue;   /* the original stops at the first match */
+                d = &s_djx_teams.id[s_djx_teams.n++];
+                memset(d, 0, sizeof *d);
+                d->ordinal = (int32_t)o;
+                mjson_get_string(teams + vo, vl, "$.uuid", d->uuid, sizeof d->uuid);
+                mjson_get_string(teams + vo, vl, "$.checksum", d->checksum, sizeof d->checksum);
+            }
+        }
+    }
+    free(base);
+    s_djx_teams.file = file; s_djx_teams.is_pool = is_pool;
+    snprintf(s_djx_teams.pool_json, sizeof s_djx_teams.pool_json, "%s", is_pool ? pool_json : "");
+    s_djx_teams.valid = 1;
+    return 1;
+}
+static int djx_extra_load(const char *path)
+{
+    const char *arr = NULL;
+    int arr_len = 0;
+    if (s_djx_extra.valid && !strcmp(s_djx_extra.path, path)) return s_djx_extra.text != NULL;
+    free(s_djx_extra.text); free(s_djx_extra.e);
+    memset(&s_djx_extra, 0, sizeof s_djx_extra);
+    snprintf(s_djx_extra.path, sizeof s_djx_extra.path, "%s", path);
+    s_djx_extra.valid = 1;
+    s_djx_extra.text = dj_slurp(path, &s_djx_extra.len);
+    if (!s_djx_extra.text) return 0;
+    if (mjson_find(s_djx_extra.text, s_djx_extra.len, "$.teams", &arr, &arr_len) == MJSON_TOK_ARRAY) {
+        int pos = 0, vo, vl, vt;
+        while ((pos = fast_array_next(arr, arr_len, pos, &vo, &vl, &vt)) != 0) {
+            double country = -1;
+            DjxExtra *x;
+            const char *extra = NULL;
+            int extra_len = 0;
+            if (vt != MJSON_TOK_OBJECT) continue;
+            if (s_djx_extra.n == s_djx_extra.cap) {
+                const int nc = s_djx_extra.cap ? s_djx_extra.cap * 2 : 64;
+                DjxExtra *ne = (DjxExtra *)realloc(s_djx_extra.e, (size_t)nc * sizeof *ne);
+                if (!ne) break;
+                s_djx_extra.e = ne; s_djx_extra.cap = nc;
+            }
+            x = &s_djx_extra.e[s_djx_extra.n];
+            memset(x, 0, sizeof *x);
+            if (!mjson_get_number(arr + vo, vl, "$.team.country_number", &country) ||
+                !mjson_get_string(arr + vo, vl, "$.uuid", x->uuid, sizeof x->uuid) ||
+                !mjson_get_string(arr + vo, vl, "$.checksum", x->checksum, sizeof x->checksum))
+                continue;
+            x->country = (int32_t)country;
+            x->off = -1;
+            if (mjson_find(arr + vo, vl, "$.extra_players", &extra, &extra_len) == MJSON_TOK_ARRAY) {
+                x->off = (int)(extra - s_djx_extra.text); x->len = extra_len;
+            }
+            s_djx_extra.n++;
+        }
+    }
+    return 1;
+}
 int32_t DataJson_LoadTeamExtras(int32_t file, int32_t ordinal, PlayerFile *out, int32_t max)
 {
     if (World_Current() != WORLD_2627 || !out || max <= 0 || max > 14 ||
         file < 0 || file > 255 || ordinal < 0 || ordinal > 255)
         return 0;
-    char team_file[128], club_uuid[80] = {0}, club_checksum[40] = {0};
-    int jlen = 0;
+    const char *club_uuid = NULL, *club_checksum = NULL;
     /* Off-file pools are source records, not new playable countries. */
-    char *base = NULL;
     int32_t npools=0;
     const TeamPool *pools=World_TeamPools(&npools);
-    int is_pool=0;
+    int is_pool=0, k;
+    const char *pool_json="";
     for(int32_t i=0;i<npools;++i)if(pools[i].file==file) {
-        char path[256];
         is_pool=1;
         if(ordinal>=pools[i].count)return 0;
-        snprintf(team_file,sizeof team_file,"teams/%s",pools[i].json);
-        snprintf(path,sizeof path,"data_json/worlds/2627/%s",team_file);
-        base=dj_slurp(path,&jlen);
+        pool_json=pools[i].json;
         break;
     }
-    if(!is_pool)base=dj_slurp_country_teams(file,team_file,sizeof team_file,&jlen);
-    if (!base)
+    if (!djx_teams_load(file, is_pool, pool_json))
         return 0;
-    const char *teams = NULL;
-    int teams_len = 0;
-    if (mjson_find(base, jlen, "$.teams", &teams, &teams_len) == MJSON_TOK_ARRAY) {
-        int pos = 0, vo, vl, vt;
-        while ((pos = fast_array_next(teams, teams_len, pos, &vo, &vl, &vt)) != 0) {
-            double o = -1;
-            if (vt != MJSON_TOK_OBJECT ||
-                !mjson_get_number(teams + vo, vl, "$.team.team_ordinal", &o) ||
-                (int32_t)o != ordinal)
-                continue;
-            mjson_get_string(teams + vo, vl, "$.uuid", club_uuid, sizeof club_uuid);
-            mjson_get_string(teams + vo, vl, "$.checksum", club_checksum, sizeof club_checksum);
-            break;
+    for (k = 0; k < s_djx_teams.n; k++)
+        if (s_djx_teams.id[k].ordinal == ordinal) {
+            club_uuid = s_djx_teams.id[k].uuid; club_checksum = s_djx_teams.id[k].checksum; break;
         }
-    }
-    free(base);
-    if (!club_uuid[0] || !club_checksum[0])
+    if (!club_uuid || !club_uuid[0] || !club_checksum[0])
         return 0;
 
-    const char *leaf = strrchr(team_file, '/');
-    leaf = leaf ? leaf + 1 : team_file;
+    const char *leaf = strrchr(s_djx_teams.team_file, '/');
+    leaf = leaf ? leaf + 1 : s_djx_teams.team_file;
     if (!*leaf || strchr(leaf, '\\'))
         return 0;
     char path[256];
     snprintf(path, sizeof path, "data_json/worlds/2627/squad_extras/%s", leaf);
-    int olen = 0;
-    char *extra_file = dj_slurp(path, &olen);
-    if (!extra_file)
+    if (!djx_extra_load(path))
         return 0;
 
     int found = 0, count = 0;
-    const char *arr = NULL;
-    int arr_len = 0;
-    if (mjson_find(extra_file, olen, "$.teams", &arr, &arr_len) == MJSON_TOK_ARRAY) {
-        int pos = 0, vo, vl, vt;
-        while ((pos = fast_array_next(arr, arr_len, pos, &vo, &vl, &vt)) != 0) {
-            char uuid[80] = {0}, checksum[40] = {0};
-            double country = -1;
-            if (vt != MJSON_TOK_OBJECT ||
-                !mjson_get_number(arr + vo, vl, "$.team.country_number", &country) ||
-                (int32_t)country != file ||
-                !mjson_get_string(arr + vo, vl, "$.uuid", uuid, sizeof uuid) ||
-                !mjson_get_string(arr + vo, vl, "$.checksum", checksum, sizeof checksum) ||
-                strcmp(uuid, club_uuid) || strcmp(checksum, club_checksum))
-                continue;
-            found = 1;
-            const char *extra = NULL;
-            int extra_len = 0;
-            if (mjson_find(arr + vo, vl, "$.extra_players", &extra, &extra_len) == MJSON_TOK_ARRAY) {
-                int at = 0, po, pl, pt;
-                while (count < max &&
-                       (at = fast_array_next(extra, extra_len, at, &po, &pl, &pt)) != 0) {
-                    if (pt != MJSON_TOK_OBJECT) continue;
-                    PlayerFile p;
-                    memset(&p, 0, sizeof p);
-                    load_player_file_body(extra + po, pl, (uint8_t *)&p);
-                    if (p.playerName[0])
-                        out[count++] = p;
-                }
+    for (k = 0; k < s_djx_extra.n; k++) {
+        const DjxExtra *x = &s_djx_extra.e[k];
+        if (x->country != file || strcmp(x->uuid, club_uuid) || strcmp(x->checksum, club_checksum))
+            continue;
+        found = 1;
+        if (x->off >= 0) {
+            const char *extra = s_djx_extra.text + x->off;
+            const int extra_len = x->len;
+            int at = 0, po, pl, pt;
+            while (count < max &&
+                   (at = fast_array_next(extra, extra_len, at, &po, &pl, &pt)) != 0) {
+                if (pt != MJSON_TOK_OBJECT) continue;
+                PlayerFile p;
+                memset(&p, 0, sizeof p);
+                load_player_file_body(extra + po, pl, (uint8_t *)&p);
+                if (p.playerName[0])
+                    out[count++] = p;
             }
-            break;
         }
+        break;
     }
-    free(extra_file);
     if (!found)
         SWOS_DBG("[squad-extras] %d/%d: overlay UUID/checksum mismatch (ignored)\\n", (int)file, (int)ordinal);
     return count;
@@ -5046,7 +5150,7 @@ static void emit_comp_copy_teamlists(mjson_print_fn_t fn, void *fnd)
     for (int index = 0; index < CAREER_CONTESTS_CAP; index++) {
         const CompetitionCareer *e = &_careerContests[index];
         if ((uintptr_t)e->competition == 0xFFFFFFFFu) break;
-        if (!first) mjson_printf(fn, fnd, "%s", ",");
+        if (!first) sfj_lit(fn, fnd, ",");
         first = 0;
         /* A preloaded world may have a missing/invalid copy. A low
          * pointer must not be passed to CRT when the first AUTO saves. */
@@ -5058,7 +5162,7 @@ static void emit_comp_copy_teamlists(mjson_print_fn_t fn, void *fnd)
             fprintf(stderr,"[save-pointer-guard] career-copy index=%d "
                            "invalid-record=1 omitted=1\n",index);
 #endif
-            mjson_printf(fn, fnd, "%s", "[]");
+            sfj_lit(fn, fnd, "[]");
             continue;
         }
         const uint8_t *base = (const uint8_t *)e->competitionCopy;
@@ -5068,18 +5172,18 @@ static void emit_comp_copy_teamlists(mjson_print_fn_t fn, void *fnd)
         uint16_t off = (uint16_t)(7u + base[7]
                        + 2u * (sizeof(char *) - sizeof(uint32_t)));
         if (off < text_end || off >= e->templateSize) {
-            mjson_printf(fn, fnd, "%s", "[]");   /* no team list / unsafe */
+            sfj_lit(fn, fnd, "[]");   /* no team list / unsafe */
             continue;
         }
         uint16_t len = (uint16_t)(e->templateSize - off);
-        mjson_printf(fn, fnd, "%s", "[");
+        sfj_lit(fn, fnd, "[");
         for (uint16_t i = 0; i < len; i++) {
-            if (i) mjson_printf(fn, fnd, "%s", ",");
+            if (i) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)base[off + i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 /* Reconstruct the *Copy region: templates → *Copy, then re-apply the two
@@ -5168,13 +5272,13 @@ static void emit_cache_strides(mjson_print_fn_t fn, void *fnd)
     for (int i = 0; i < count; i++) {
         if (off + 4 > TSKC_SIZE) break;
         uint16_t stride = *(uint16_t *)(base + off + 2);
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+        if (i > 0) sfj_lit(fn, fnd, ",");
         mjson_printf(fn, fnd, "%u", (unsigned)stride);
         if (stride < 10 || stride > TSKC_SIZE - off ||
             (uint32_t)base[off + 5] > (uint32_t)(stride-10u)/12u) break;
         off += stride;
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 
     /* Pass 2: per-game-record score fields (packed,agg,pen) in walk order. */
     mjson_printf(fn, fnd, ",%Q:[", "cache_scores");
@@ -5192,14 +5296,14 @@ static void emit_cache_strides(mjson_print_fn_t fn, void *fnd)
             uint16_t packed = *(uint16_t *)(base + rec + 6);
             uint16_t agg    = *(uint16_t *)(base + rec + 8);
             uint16_t pen    = *(uint16_t *)(base + rec + 10);
-            if (!first) mjson_printf(fn, fnd, "%s", ",");
+            if (!first) sfj_lit(fn, fnd, ",");
             first = 0;
             mjson_printf(fn, fnd, "%u,%u,%u",
                          (unsigned)packed, (unsigned)agg, (unsigned)pen);
         }
         off += stride;
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 static void fixup_cache_strides_on_load(const char *buf, int buflen)
@@ -5521,7 +5625,7 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
     }
 
     /* competitionName[36] — char string. */
-    mjson_printf(fn, fnd, "%s", ",");
+    sfj_lit(fn, fnd, ",");
     emit_string_field(fn, fnd, "name",
                       (const uint8_t *)b->competitionName,
                       sizeof(b->competitionName));
@@ -5555,11 +5659,11 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
         mjson_printf(fn, fnd, ",%Q:[", "team_ids");
         if (tids) {
             for (uint32_t i = 0; i < tlen; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%u", (unsigned)tids[i]);
             }
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 
     /* matchData union (0xEA bytes) — struct-anchored byte blob. This is the
@@ -5591,10 +5695,10 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
         const uint8_t *md = (const uint8_t *)&s->matchData;
         mjson_printf(fn, fnd, ",%Q:[", "matchdata_raw");
         for (uint32_t i = 0; i < (uint32_t)sizeof(s->matchData); i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)md[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 
     /* LEAGUE teamEntryOffsets — standings-sorted positions (value/18 =
@@ -5612,10 +5716,10 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
         const uint16_t *eo = s->matchData.league.teamEntryOffsets;
         mjson_printf(fn, fnd, ",%Q:[", "team_entry_offsets");
         for (int16_t i = 0; i < nt; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)eo[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 
     /* LEAGUE progress run — DIYCompetitionEx 0x1BE..0x24D. NOT covered by the
@@ -5645,11 +5749,11 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
          * cross-target, so struct-anchor it here. */
         mjson_printf(fn, fnd, ",%Q:[", "phase_start_months");
         for (int i = 0; i < 128; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u",
                          (unsigned)s->leagueSectionState.phaseStartMonths[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
 
         /* matchData.league host-native uint16 SCALARS (parent 0x64,0x66,0x68,
          * 0x6A,0x6C). Like teamEntryOffsets they ride the matchData byte blob,
@@ -5697,11 +5801,11 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
             int32_t aligned_offset;
             memcpy(&aligned_offset, ot + (size_t)i * sizeof aligned_offset,
                    sizeof aligned_offset);
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%d",
                          (int)diy_teamseloffset_to_identity(aligned_offset));
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
 
         /* CUP teamGridPairings[64] — uint8 grid-slot indices; the cup
          * bracket reads slot1/slot2 = teamGridPairings[currentMatchIndex*2
@@ -5716,10 +5820,10 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
         const uint8_t *gp = s->teamGridPairings;
         mjson_printf(fn, fnd, ",%Q:[", "team_grid_pairings");
         for (int i = 0; i < 64; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)gp[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
 
         /* CUP knockout score arrays — three parallel int16 arrays indexed
          * by match (diy_competition.c:2515-2517), HOST-NATIVE so they
@@ -5738,22 +5842,22 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
             const int16_t *pn = (const int16_t *)&s->leagueSectionState.phaseStartMonths[0];
             mjson_printf(fn, fnd, ",%Q:[", "cup_score_tab");
             for (int i = 0; i < 18; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%d", (int)st[i]);
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             mjson_printf(fn, fnd, ",%Q:[", "cup_score_agg");
             for (int i = 0; i < 18; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%d", (int)ag[i]);
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             mjson_printf(fn, fnd, ",%Q:[", "cup_score_pen");
             for (int i = 0; i < 18; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%d", (int)pn[i]);
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
         }
 
         /* CUP round-config + bracket-state uint16s, plus the per-round config
@@ -5792,22 +5896,22 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
             "cup_cur_month_idx",       (unsigned)s->bracketScratch.curMonthIdx);
         mjson_printf(fn, fnd, ",%Q:[", "cup_round_legs");
         for (int i = 0; i < 6; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)s->matchData.cup.roundLegs[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
         mjson_printf(fn, fnd, ",%Q:[", "cup_round_extra_time");
         for (int i = 0; i < 6; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)s->matchData.cup.roundExtraTime[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
         mjson_printf(fn, fnd, ",%Q:[", "cup_round_penalties");
         for (int i = 0; i < 6; i++) {
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd, "%u", (unsigned)s->matchData.cup.roundPenalties[i]);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 
     /* TOURNAMENT (type 2) slot records — the 6-element DIYTournamentSlot
@@ -5840,7 +5944,7 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
         mjson_printf(fn, fnd, ",%Q:[", "tournament_slots");
         for (int si = 0; si < 6; si++) {
             const DIYTournamentSlot *sl = &slots[si];
-            if (si > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (si > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd,
                 "{%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,"
                 "%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u}",
@@ -5858,10 +5962,10 @@ static void emit_comp_slot(mjson_print_fn_t fn, void *fnd,
                 "format_172",       (unsigned)sl->formatFlag172,
                 "matches_per_slot", (unsigned)sl->matchesPerSlot);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* Load a comp slot emitted by emit_comp_slot over the struct at `s`
@@ -6145,7 +6249,7 @@ static void emit_competition_overrides(mjson_print_fn_t fn, void *fnd)
         mjson_printf(fn, fnd, ",%Q:[", "league_rows");
         for (int i = 0; i < DIY_OVR_LEAGUE_ROWS; i++) {
             DIYTeamStats *r = diy_ovr_row(comp, i);
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd,
                 "{%Q:%d,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u}",
                 "id",  (int)diy_teamseloffset_to_identity(r->teamSelOffset),
@@ -6157,7 +6261,7 @@ static void emit_competition_overrides(mjson_print_fn_t fn, void *fnd)
                 "ga",  (unsigned)r->goalsAgainst,
                 "pts", (unsigned)r->points);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
         /* A world league's split (league_split.c), by name: its state rides in the rows past
          * 32, which the rows above carry as numbers -- this restores it byte for byte after. */
         const LeagueSplitState *st = &comp->leagueSplit;
@@ -6170,12 +6274,12 @@ static void emit_competition_overrides(mjson_print_fn_t fn, void *fnd)
                 mjson_printf(fn, fnd, ",%Q:[", names[a]);
                 for (int i = 0; i < LEAGUE_SPLIT_MAX_CLUBS; i++)
                     mjson_printf(fn, fnd, i ? ",%d" : "%d", (int)arr[a][i]);
-                mjson_printf(fn, fnd, "%s", "]");
+                sfj_lit(fn, fnd, "]");
             }
-            mjson_printf(fn, fnd, "%s", "}");
+            sfj_lit(fn, fnd, "}");
         }
     }
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 /* Apply the league standings override over whatever the raw blobs left in
@@ -6272,7 +6376,7 @@ static void emit_ctx_league_standings(mjson_print_fn_t fn, void *fnd,
     mjson_printf(fn, fnd, ",\n  %Q:[", sk);
     for (int i = 0; i < DIY_OVR_LEAGUE_ROWS; i++) {
         DIYTeamStats *r = diy_ovr_row((DIYCompetitionEx *)slot, i);
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+        if (i > 0) sfj_lit(fn, fnd, ",");
         mjson_printf(fn, fnd,
             "{%Q:%d,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u}",
             "id",  (int)diy_teamseloffset_to_identity(r->teamSelOffset),
@@ -6284,7 +6388,7 @@ static void emit_ctx_league_standings(mjson_print_fn_t fn, void *fnd,
             "ga",  (unsigned)r->goalsAgainst,
             "pts", (unsigned)r->points);
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 static void load_ctx_league_standings(const char *src, int src_size,
@@ -6381,10 +6485,10 @@ static void emit_stage_cupfull(mjson_print_fn_t fn, void *fnd, const char *stage
     const uint8_t *ct = (const uint8_t *)stage->cupTeamIds;
     mjson_printf(fn, fnd, ",%Q:[", fk);
     for (int i = 0; i < masterN * 2; i++) {
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+        if (i > 0) sfj_lit(fn, fnd, ",");
         mjson_printf(fn, fnd, "%u", (unsigned)ct[i]);
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 }
 
 static void load_stage_cupfull(const char *src, int src_size, const char *stageKey,
@@ -6426,7 +6530,7 @@ static void emit_ctx_stage(mjson_print_fn_t fn, void *fnd, const char *key,
         mjson_printf(fn, fnd, ",\n  %Q:[", sk);
         for (uint16_t i = 0; i < nrows; i++) {
             DIYTeamStats *r = diy_ovr_row((DIYCompetitionEx *)stage, i);
-            if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (i > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd,
                 "{%Q:%d,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u}",
                 "so",  (int)r->teamSelOffset,
@@ -6438,7 +6542,7 @@ static void emit_ctx_stage(mjson_print_fn_t fn, void *fnd, const char *key,
                 "ga",  (unsigned)r->goalsAgainst,
                 "pts", (unsigned)r->points);
         }
-        mjson_printf(fn, fnd, "%s", "]");
+        sfj_lit(fn, fnd, "]");
     }
 }
 
@@ -6753,12 +6857,14 @@ static CarSnap *car_snap_capture(void)
 typedef struct CarRosterCache {
     TeamFileEx *raw;      /* raw bytes of the last serialised generation */
     uint32_t *off,*len;   /* per-club text span inside text */
+    uint32_t *hlen;       /* v00.13.376 head length of the club text */
+    uint32_t *pso,*psl;   /* v00.13.376 16 player spans per club (relative start, length) */
     char *text;
     size_t text_len,text_cap;
     uint32_t count,cap;
 } CarRosterCache;
 static CarRosterCache s_rosterCache;
-static unsigned long s_rcHits,s_rcMisses;
+static unsigned long s_rcHits,s_rcMisses,s_rcPlayerHits;
 static int s_rcOff,s_rcChecks; /* self-check of the first cached outputs */
 enum { CAR_RC_MAX_TEXT=96u*1024u*1024u };
 static void car_rc_invalidate(void)
@@ -6777,7 +6883,16 @@ static int car_rc_reserve(CarRosterCache *c,uint32_t n)
         c->off=o;
         l=(uint32_t *)realloc(c->len,(size_t)n*sizeof *l);
         if(!l)return 0;
-        c->len=l;c->cap=n;
+        c->len=l;
+        l=(uint32_t *)realloc(c->hlen,(size_t)n*sizeof *l);
+        if(!l)return 0;
+        c->hlen=l;
+        l=(uint32_t *)realloc(c->pso,(size_t)n*16u*sizeof *l);
+        if(!l)return 0;
+        c->pso=l;
+        l=(uint32_t *)realloc(c->psl,(size_t)n*16u*sizeof *l);
+        if(!l)return 0;
+        c->psl=l;c->cap=n;
     }
     return 1;
 }
@@ -6787,10 +6902,10 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
     CarRosterCache *c=&s_rosterCache;
     const uint32_t n=s->roster_count;
     uint32_t i;
-    uint32_t *noff=NULL,*nlen=NULL;
+    uint32_t *noff=NULL,*nlen=NULL,*nhlen=NULL,*npso=NULL,*npsl=NULL;
     TeamFileEx *nraw=NULL;
     int ok=0;
-    unsigned long hits0=s_rcHits;
+    unsigned long hits0=s_rcHits,phits0=s_rcPlayerHits;
     free(s->rcuts);s->rcuts=NULL;s->nrcuts=0u;
     if(n>CAR_BLOCK_CLUBS)
         s->rcuts=(uint32_t *)calloc((size_t)(n/CAR_BLOCK_CLUBS),sizeof *s->rcuts);
@@ -6799,7 +6914,10 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
         noff=(uint32_t *)malloc((size_t)(n?n:1u)*sizeof *noff);
         nlen=(uint32_t *)malloc((size_t)(n?n:1u)*sizeof *nlen);
         nraw=(TeamFileEx *)malloc((size_t)(n?n:1u)*sizeof *nraw);
-        if(!noff || !nlen || !nraw)use_cache=0;
+        nhlen=(uint32_t *)malloc((size_t)(n?n:1u)*sizeof *nhlen);
+        npso=(uint32_t *)malloc((size_t)(n?n:1u)*16u*sizeof *npso);
+        npsl=(uint32_t *)malloc((size_t)(n?n:1u)*16u*sizeof *npsl);
+        if(!noff || !nlen || !nraw || !nhlen || !npso || !npsl)use_cache=0;
     }
     if(use_cache)memcpy(nraw,s->rosters,(size_t)n*sizeof *nraw); /* RAW, before
         emit_str_at normalises the private snapshot copy */
@@ -6816,10 +6934,36 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
            (size_t)c->off[i]+c->len[i]<=c->text_len) {
             json_out_emit(c->text+c->off[i],(int)c->len[i],roster);
             ++s_rcHits;
+            nhlen[i]=c->hlen[i];
+            memcpy(npso+(size_t)i*16u,c->pso+(size_t)i*16u,16u*sizeof *npso);
+            memcpy(npsl+(size_t)i*16u,c->psl+(size_t)i*16u,16u*sizeof *npsl);
+        } else if(use_cache) {
+            /* v00.13.376 incremental: a changed club re-serialises only its
+             * changed head/players; unchanged players reuse their text (same
+             * bytes: the text of a record is a pure function of its bytes) */
+            const int prev=i<c->count && (size_t)c->off[i]+c->len[i]<=c->text_len;
+            const char *pt=prev?c->text+c->off[i]:NULL;
+            unsigned k;
+            if(prev && !memcmp(&c->raw[i].team,&nraw[i].team,sizeof c->raw[i].team))
+                json_out_emit(pt,(int)c->hlen[i],roster);
+            else emit_team_file_ex_head(json_out_emit,roster,(const uint8_t *)&s->rosters[i]);
+            nhlen[i]=(uint32_t)(roster->len-start);
+            for(k=0;k<16u;++k) {
+                size_t ps;
+                if(k)json_out_emit(",",1,roster);
+                ps=roster->len;
+                if(prev && !memcmp(&c->raw[i].players[k],&nraw[i].players[k],sizeof(PlayerFile))) {
+                    json_out_emit(pt+c->pso[(size_t)i*16u+k],(int)c->psl[(size_t)i*16u+k],roster);
+                    ++s_rcPlayerHits;
+                } else emit_player_file_body(json_out_emit,roster,
+                        (const uint8_t *)&s->rosters[i]+offsetof(TeamFileEx,players)+(size_t)k*sizeof(PlayerFile));
+                npso[(size_t)i*16u+k]=(uint32_t)(ps-start);npsl[(size_t)i*16u+k]=(uint32_t)(roster->len-ps);
+            }
+            json_out_emit("]}",2,roster);
+            ++s_rcMisses;
         } else {
             emit_team_file_ex_body(json_out_emit,roster,
                 (const uint8_t *)&s->rosters[i]);
-            if(use_cache)++s_rcMisses;
         }
         if(use_cache) {
             if(start>UINT32_MAX || roster->len-start>UINT32_MAX)use_cache=0;
@@ -6827,7 +6971,7 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
         }
     }
     if(roster->oom || !roster->ptr) {car_rc_invalidate();goto done;}
-    if(use_cache && s_rcHits>hits0 && s_rcChecks<3) {
+    if(use_cache && (s_rcHits>hits0 || s_rcPlayerHits>phits0) && s_rcChecks<3) {
         /* prove cached == uncached on the first generations that hit */
         JsonOutBuf plain={0};
         uint32_t k;
@@ -6848,7 +6992,7 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
             goto done;
         }
         fprintf(stderr,"[car-cache] ROSTER_BLOCK_CACHE EQUIVALENCE PASS "
-            "check=%d hits=%lu misses=%lu\n",s_rcChecks,s_rcHits,s_rcMisses);
+            "check=%d hits=%lu misses=%lu player_hits=%lu\n",s_rcChecks,s_rcHits,s_rcMisses,s_rcPlayerHits);
         if(plain.ptr)swos_io_free(plain.ptr);
     }
     if(use_cache && roster->len<=CAR_RC_MAX_TEXT && car_rc_reserve(c,n)) {
@@ -6860,12 +7004,15 @@ static int car_roster_serialise(CarSnap *s,JsonOutBuf *roster,int use_cache)
             memcpy(c->raw,nraw,(size_t)n*sizeof *nraw);
             memcpy(c->off,noff,(size_t)n*sizeof *noff);
             memcpy(c->len,nlen,(size_t)n*sizeof *nlen);
+            memcpy(c->hlen,nhlen,(size_t)n*sizeof *nhlen);
+            memcpy(c->pso,npso,(size_t)n*16u*sizeof *npso);
+            memcpy(c->psl,npsl,(size_t)n*16u*sizeof *npsl);
             c->count=n;
         } else car_rc_invalidate();
     } else car_rc_invalidate();
     ok=1;
 done:
-    free(noff);free(nlen);free(nraw);
+    free(noff);free(nlen);free(nraw);free(nhlen);free(npso);free(npsl);
     return ok;
 }
 static int car_snap_serialise_parts(CarSnap *s,JsonOutBuf *roster,
@@ -6956,7 +7103,7 @@ static void car_ops_free_ctx(void *ctx) { car_snap_free((CarSnap *)ctx); }
  * mismatch switches it off for the session. SWOS_CAR_SNAPSHOT=1 forces it on
  * (no proof), SWOS_CAR_SNAPSHOT_VERIFY=1 keeps verifying forever, and
  * SWOS_CAR_SNAPSHOT_OFF=1 disables it. */
-#define CAR_SNAP_PROOF_SAVES 3
+#define CAR_SNAP_PROOF_SAVES 1   /* v00.13.376 user decision 30/11: one proof save per session */
 static CarGate s_carGate;
 static int s_carGateReady;
 static void car_gate_env(CarGateEnv *e)
@@ -9456,7 +9603,7 @@ static void emit_scalar_table_comp(mjson_print_fn_t fn, void *fnd,
     int first = 1;
     for (const FieldDesc *f = table; f->type != FLD_END; f++) {
         if (!f->comp) continue;
-        if (!first) mjson_printf(fn, fnd, "%s", ",");
+        if (!first) sfj_lit(fn, fnd, ",");
         first = 0;
         const uint8_t *p = (const uint8_t *)f->addr;
         switch (f->type) {
@@ -9488,10 +9635,10 @@ static void emit_scalar_table_comp(mjson_print_fn_t fn, void *fnd,
         case FLD_BYTES:
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i < f->size; i++) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%u", (unsigned)p[i]);
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         case FLD_U16_ARRAY:
             /* Endian-neutral decimal words — see emit_scalar_table. The
@@ -9500,24 +9647,24 @@ static void emit_scalar_table_comp(mjson_print_fn_t fn, void *fnd,
              * silently drop the comp header (zeroed on load → panic). */
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i + 1 < f->size; i += 2) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%u", (unsigned)*(uint16_t *)(p + i));
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         case FLD_U32_ARRAY:
             mjson_printf(fn, fnd, "%Q:[", f->name);
             for (uint32_t i = 0; i + 3 < f->size; i += 4) {
-                if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (i > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%ld", (long)*(int32_t *)(p + i));
             }
-            mjson_printf(fn, fnd, "%s", "]");
+            sfj_lit(fn, fnd, "]");
             break;
         default:
             break;
         }
     }
-    mjson_printf(fn, fnd, "%s", "}");
+    sfj_lit(fn, fnd, "}");
 }
 
 static void load_scalar_table_comp(const char *buf, int buflen,
@@ -10260,7 +10407,7 @@ static void emit_team_game(mjson_print_fn_t fn, void *fnd,
 
     mjson_printf(fn, fnd, ",%Q:[", "players");
     for (int i = 0; i < 16; i++) {
-        if (i > 0) mjson_printf(fn, fnd, "%s", ",");
+        if (i > 0) sfj_lit(fn, fnd, ",");
         const uint8_t *p = tg + offsetof(TeamGame, players)
                               + (size_t)i * sizeof(struct PlayerInfo);
         mjson_printf(fn, fnd,
@@ -10296,9 +10443,9 @@ static void emit_team_game(mjson_print_fn_t fn, void *fnd,
             "face_2",        (int)(int8_t)p[offsetof(struct PlayerInfo, face2)]);
         emit_str_at(fn, fnd, "full_name", (uint8_t *)p,
                     offsetof(struct PlayerInfo, fullName), 23);
-        mjson_printf(fn, fnd, "%s", "}");
+        sfj_lit(fn, fnd, "}");
     }
-    mjson_printf(fn, fnd, "%s", "]}");
+    sfj_lit(fn, fnd, "]}");
 }
 
 /* Sliced variant — caller has already located the TeamGame's JSON
@@ -10441,7 +10588,7 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
         if (entry & 0x80000000u) {
             /* Close previous frame */
             if (frame_open) {
-                mjson_printf(fn, fnd, "%s", "]}");
+                sfj_lit(fn, fnd, "]}");
             }
 
             /* New frame: read 3 × u32. camera x|0x8000, camera y, goals u16+u16, anim u16+u16 (dup). */
@@ -10453,7 +10600,7 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
             uint16_t team2_goals = (uint16_t)(goals & 0xFFFF);
             uint16_t anim_state  = (uint16_t)(anim >> 16);  /* low half duplicates high */
 
-            if (frames_emitted > 0) mjson_printf(fn, fnd, "%s", ",");
+            if (frames_emitted > 0) sfj_lit(fn, fnd, ",");
             mjson_printf(fn, fnd,
                 "{%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:%u,%Q:[",
                 "cam_x", (unsigned)cam_x,
@@ -10475,7 +10622,7 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
                 /* Sprite without a preceding frame — preserve as a
                  * leading-sprites array on a synthetic frame. Rare but
                  * possible if the scene starts mid-frame. */
-                if (frames_emitted > 0) mjson_printf(fn, fnd, "%s", ",");
+                if (frames_emitted > 0) sfj_lit(fn, fnd, ",");
                 mjson_printf(fn, fnd, "%s",
                     "{\"cam_x\":0,\"cam_y\":0,\"team_1_goals\":0,"
                     "\"team_2_goals\":0,\"anim_patterns_state\":0,"
@@ -10484,7 +10631,7 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
                 frame_first_sprite = 1;
                 frames_emitted++;
             }
-            if (!frame_first_sprite) mjson_printf(fn, fnd, "%s", ",");
+            if (!frame_first_sprite) sfj_lit(fn, fnd, ",");
             frame_first_sprite = 0;
             mjson_printf(fn, fnd, "{%Q:%u,%Q:%u,%Q:%u}",
                          "index", (unsigned)idx,
@@ -10495,9 +10642,9 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
     }
 
     if (frame_open) {
-        mjson_printf(fn, fnd, "%s", "]}");
+        sfj_lit(fn, fnd, "]}");
     }
-    mjson_printf(fn, fnd, "%s", "]");
+    sfj_lit(fn, fnd, "]");
 
     /* Trailing bytes: everything from eos_off..HIL_SCENE_SIZE (the
      * ring-buffer garbage past the active region). Emit as a byte
@@ -10505,10 +10652,10 @@ static void emit_scene(mjson_print_fn_t fn, void *fnd,
     mjson_printf(fn, fnd, ",%Q:%u,%Q:[",
                  "eos_offset", (unsigned)eos_off, "trailing");
     for (uint32_t i = eos_off; i < HIL_SCENE_SIZE; i++) {
-        if (i > eos_off) mjson_printf(fn, fnd, "%s", ",");
+        if (i > eos_off) sfj_lit(fn, fnd, ",");
         mjson_printf(fn, fnd, "%u", (unsigned)scene[i]);
     }
-    mjson_printf(fn, fnd, "%s", "]}");
+    sfj_lit(fn, fnd, "]}");
 }
 
 /* Forward decl — caller-provides slice variant. */

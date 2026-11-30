@@ -380,11 +380,10 @@ void ChooseTeamAndStartCareer(void)
          * team dialog, as for a club (regions -> national teams), showing national
          * teams only (OG ChooseTeamsDialog showNational=1). BACK returns to setup. */
         extern uint8_t _plNationality;
-        extern uint8_t _aSelectTeamToMa[];
         extern TeamFileEx *_selectedTeamPtr;
         int16_t national;
-        extern void ChooseTeamsDialog(uint16_t,uint16_t,uint16_t,uint8_t *,void *);
-        ChooseTeamsDialog(0, 1, 0, _aSelectTeamToMa, (void *)0);
+        extern void Expanded_SelectStartNationalToManage(void);
+        Expanded_SelectStartNationalToManage();
         if (_selectedTeamPtr == 0) {
             Expanded_CareerDiscardAbortedStart("national-team-selection-back");
             extern uint16_t _fireResetFlag;

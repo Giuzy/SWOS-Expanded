@@ -1972,7 +1972,25 @@ static void ui_squad_prepare(void) {
               e->downEntry=(int8_t)(i==44?28:i+1);
           }
           Menu *current=(Menu *)_currentMenu;
-          if(current && current->selectedEntry &&
+          extern int Expanded_StartSquadPreviewActive(void);
+          extern void Expanded_StartSquadAccept(MenuEntry *);
+          if(Expanded_StartSquadPreviewActive()) {
+              MenuEntry *accept=&_menuEntries[9];
+              accept->isInvisible=0;accept->isDisabled=0;
+              accept->onSelect=Expanded_StartSquadAccept;accept->controlMask=0x21u;
+              accept->upEntry=43;accept->downEntry=28;
+              accept->leftEntry=43;accept->rightEntry=28;
+              for(unsigned i=28;i<=43;i++) {
+                  MenuEntry *e=&_menuEntries[i];
+                  e->rightEntry=9;
+                  e->upEntry=(int8_t)(i==28?9:i-1);
+                  e->downEntry=(int8_t)(i==43?9:i+1);
+              }
+              if(current && (!current->selectedEntry ||
+                 current->selectedEntry->isInvisible ||
+                 current->selectedEntry->isDisabled))
+                  current->selectedEntry=&_menuEntries[28];
+          } else if(current && current->selectedEntry &&
              current->selectedEntry->ordinal>=6 &&
              current->selectedEntry->ordinal<=11)
               current->selectedEntry=&_menuEntries[28];
@@ -2043,6 +2061,8 @@ void Expanded_UI_Prepare(void) {
     /* Native layout is retained; nominal mode removes unsafe callbacks
      * again after the shared layout preparation. */
     Expanded_NominalMenuPrepare();
+    { extern void Expanded_StartSquadMenuPrepare(void);
+      Expanded_StartSquadMenuPrepare(); }
 }
 void Expanded_UI_Before(void) {
     if(!ui_load()) return;
@@ -3229,6 +3249,8 @@ static void ui_button(unsigned ordinal,const char *caption) {
        (kind==3 && ordinal==7)) fill=230;
     if((kind==2 && ordinal==11) || (kind==3 && ordinal==9)) fill=72;
     if(kind==5 || kind==6) fill=14;
+    if(kind==8 && ordinal==9u){extern int Expanded_StartSquadPreviewActive(void);
+        if(Expanded_StartSquadPreviewActive())fill=14;}
     if(kind==4 && ordinal==3) fill=14; /* ACCEPT: green */
     if(kind==4 && ordinal==4) fill=88; /* DECLINE: red */
     if(kind==4 && ordinal==5) fill=72; /* BACK: brown */
@@ -3422,6 +3444,8 @@ static void ui_squad_render(void) {
         rect(6,96+row*8,308,8,(row&1)?40:42);
     rect(3,234,314,20,40);cb_box_outline(3,234,314,20,204);
     const int nominal=Expanded_NominalMenuMode()==2;
+    extern int Expanded_StartSquadPreviewActive(void);
+    const int startPreview=Expanded_StartSquadPreviewActive();
     TeamFileEx *team=nominal?NULL:(TeamFileEx*)(uintptr_t)_squadTeamFilePtr;
     if(!nominal && !team) return;
     char line[96];
@@ -3447,7 +3471,7 @@ static void ui_squad_render(void) {
     /* The actual balance and chosen game currency, never a fixed mockup. */
     int64_t bank=_newBalance;
     uint64_t absBank=(uint64_t)(bank<0?-bank:bank);
-    if(nominal)snprintf(line,sizeof line,"BANK NO DATA");
+    if(nominal||startPreview)snprintf(line,sizeof line,"BANK NO DATA");
     else if(absBank<1000000u)
         snprintf(line,sizeof line,"BANK %s%c%lu,%03lu",bank<0?"-":"",
                  Expanded_CurrencyGlyph(),(unsigned long)(absBank/1000u),
@@ -3487,14 +3511,15 @@ static void ui_squad_render(void) {
             ui_native_text(311,y,48,2,"-",1);
             continue;
         }
-        const PlayerFile *p=Expanded_SquadRowPlayer(i);
+        extern const PlayerFile *Expanded_StartSquadPlayer(unsigned);
+        const PlayerFile *p=startPreview?Expanded_StartSquadPlayer(i):Expanded_SquadRowPlayer(i);
         if(!p) continue;
         int y=Expanded_SquadRowY(i);
         /* Pending swap is orange-red, even when the cursor moves away.
          * The focused row is blue with white SIDE markers only: no white
          * horizontal line is allowed to slice through player-name glyphs. */
-        unsigned fileIndex=Expanded_SquadRowFileIndex(i);
-        int swapping=_squadPrevSelectedPlayerIndex!=0xFFFFu &&
+        unsigned fileIndex=startPreview?0xffffu:Expanded_SquadRowFileIndex(i);
+        int swapping=!startPreview && _squadPrevSelectedPlayerIndex!=0xFFFFu &&
                      fileIndex==_squadPrevSelectedPlayerIndex;
         if(swapping) {
             rect(10,y-2,300,8,72);
@@ -3538,24 +3563,30 @@ static void ui_squad_render(void) {
     }
     /* Team-wide form and morale, both percentage + shared five-face scale. */
     rect(5,49,84,19,40);cb_box_outline(5,49,84,19,204);
-    if(nominal)snprintf(line,sizeof line,"FORM NO DATA");
+    if(nominal||startPreview)snprintf(line,sizeof line,"FORM NO DATA");
     else snprintf(line,sizeof line,"FORM %u%%",(unsigned)_expandedCurrentForm);
     ui_native_text(37,55,65,15,line,0);
-    if(!nominal)cb_mood_face(80,58,_expandedCurrentForm);
+    if(!nominal&&!startPreview)cb_mood_face(80,58,_expandedCurrentForm);
     rect(231,49,85,19,40);cb_box_outline(231,49,85,19,204);
-    if(nominal)snprintf(line,sizeof line,"MORALE NO DATA");
+    if(nominal||startPreview)snprintf(line,sizeof line,"MORALE NO DATA");
     else snprintf(line,sizeof line,"MORALE %u%%",(unsigned)_expandedTeamMorale);
     ui_native_text(265,55,72,15,line,0);
-    if(!nominal)cb_mood_face(307,58,_expandedTeamMorale);
+    if(!nominal&&!startPreview)cb_mood_face(307,58,_expandedTeamMorale);
     if(nominal){
         unsigned total=Expanded_NominalSquadCount(),first=Expanded_NominalSquadOffset()+1u;
         unsigned last=first+16u;if(last>total)last=total;
         snprintf(line,sizeof line,"PLAYERS %u-%u / %u",first,last,total);
         ui_native_text(9,242,134,2,line,-1);
-        ui_button(9,"EXIT");
+        ui_button(9,startPreview?"ACCEPT":"EXIT");
         return;
     }
-    if(team->team.coachName[0]) {
+    if(startPreview){
+        extern unsigned Expanded_StartSquadCount(void),Expanded_StartSquadOffset(void);
+        unsigned total=Expanded_StartSquadCount(),first=Expanded_StartSquadOffset()+1u;
+        unsigned last=first+16u;if(last>total)last=total;
+        snprintf(line,sizeof line,"PLAYERS %u-%u / %u",first,last,total);
+        ui_native_text(9,242,134,2,line,-1);
+    }else if(team->team.coachName[0]) {
         snprintf(line,sizeof line,"COACH: %.22s",(const char*)team->team.coachName);
         ui_native_ellipsis(9,242,134,2,line,-1);
     }
@@ -3563,7 +3594,8 @@ static void ui_squad_render(void) {
     else if(!_menuEntries[8].isInvisible) ui_button(8,"GOALS");
     if(!_menuEntries[6].isInvisible) ui_button(6,"TRAINING");
     { extern int Expanded_OfferSquadReadOnly(void);
-      if(!Expanded_OfferSquadReadOnly()) {
+      if(startPreview)ui_button(9,"ACCEPT");
+      else if(!Expanded_OfferSquadReadOnly()) {
           if(!_menuEntries[9].isInvisible) ui_button(9,"EXIT");
           if(!_menuEntries[10].isInvisible) ui_button(10,"EXIT");
       }

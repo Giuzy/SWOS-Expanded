@@ -341,7 +341,11 @@
 /* v00.13.376: CE derived stage index (tables, ties, phase completion), incremental
  * fixture insertion proof, PD index per edition/team, raw roster and national
  * person indices, one matchday planning per CPU match, MATCH_PROFILE. */
-#define SWOS_EXPANDED_VERSION "00.13.376"
+/* v00.13.377: START club/CT readonly squad preview, native and available
+ * EXTRA roster, CT suggestion call-ups and club physical state, WORLD regional
+ * coverage ratios. Nominal clubs stay non-playing; no CAR format change.
+ * Windows build/gameplay/CONTINUE NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.377"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -5,6 +5,7 @@
 #include <SDL.h>
 typedef struct ExpWorldMapCounts {
     int federations, official, clubs, nationals; /* -1 = unavailable */
+    int clubs_total, nationals_total; /* distinct families in game catalogue */
 } ExpWorldMapCounts;
 typedef void (*ExpWorldMapText)(SDL_Renderer *,const char *,float,float,
                                 float,float,float,int);

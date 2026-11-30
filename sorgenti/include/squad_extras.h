@@ -88,6 +88,12 @@ PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index);
 PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index);
 PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index);
 const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index);
+/* One lookup of the existing resident club block; mask uses source slots
+ * 16+i. No persistent record promotion or second cache. */
+uint16_t SquadExtras_CopyCallupRoster(uint16_t team,PlayerFile out[SQX_MAX]);
+/* Actual match only: resolve exact explicitly called-up club record,
+ * validate source identity before promoting to the persistent CPU store. */
+PlayerFile *SquadExtras_CallupPhysicalRecord(uint16_t team,uint16_t index,const PlayerFile *expected);
 /* The checksum of a club's players 17.. as its team file has them, in order (the team check's
  * TEAMCHECK_PROTOCOL_EXTRAS); 0: the club has none. */
 int32_t     SquadExtras_Checksum(uint16_t team, uint8_t out[8]);

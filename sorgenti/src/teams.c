@@ -2354,6 +2354,20 @@ void ChooseTeamsFriendlyCommon2(MenuEntry *entry)
     int8_t idx = (int8_t)_teamsIndex[d0];
     int16_t idx16 = (int16_t)idx;
     TeamFileEx *team = (TeamFileEx *)_teamsPtrTable[(uint16_t)idx16];
+#ifdef SWOS_SDL_BUILD
+    {
+        extern int Expanded_StartTeamPickerActive(void),Expanded_StartTeamPreview(TeamFileEx *);
+        /* Before publishing a selection: a cancelled preview stays in the
+         * same native list, not back to NEW CAREER or into InitCareer. */
+        if(Expanded_StartTeamPickerActive() && !_chooseTeamsFunc &&
+           _careerSquadScreenDidSelectPlayerFlag) {
+            if(!Expanded_StartTeamPreview(team)){
+                _selectedTeamPtr=NULL;_selectedTeamCountryNumber=0xffffu;
+                return;
+            }
+        }
+    }
+#endif
     _selectedTeamPtr = team;
     _selectedTeamCountryNumber = BE_READ_U16(team);
 
@@ -3770,6 +3784,8 @@ show_team_picker:
         if(_selectedTeamIndex>=0 && (unsigned)_selectedTeamIndex<nominalCountry->count){
             const ExpNominalClub *club=&nominalCountry->clubs[(unsigned)_selectedTeamIndex];
             if(Expanded_StartClubPickerActive()){
+                PushLastSelectedTeam();
+                if(!Expanded_NominalStartPreview(nominalCountry,club))goto loc_E012;
                 Expanded_NominalStartSelect(nominalCountry,club);
                 _chooseTeamsResult=1;
                 goto exit_return; /* unwind native picker before WORLD can re-enter it */

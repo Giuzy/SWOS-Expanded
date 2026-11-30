@@ -1807,6 +1807,8 @@ static MenuEntry *expanded_picker_wrap(Menu *menu,MenuEntry *current,uint16_t di
     unsigned lo=0u,hi=0u,parity=0u;
     int twoColumns=0;
     if(offerSquad){
+        extern int Expanded_StartSquadPreviewActive(void);
+        if(Expanded_StartSquadPreviewActive())return NULL; /* ACCEPT is reachable at row edges */
         if(id<28u || id>43u)return NULL;
         lo=28u;hi=43u;
     } else if(id>=1u && id<=10u){lo=1u;hi=10u;parity=id&1u;twoColumns=1;}
@@ -2097,7 +2099,9 @@ void MenuProc(void)
         extern int Expanded_NominalCareerActive(void),Expanded_NominalMenuMode(void);
         /* No automatic advancement from the unbound trial, including
          * while its nested WORLD viewer is open. */
-        if(!Expanded_NominalCareerActive() && Expanded_NominalMenuMode()!=2){
+        extern int Expanded_StartSquadPreviewActive(void);
+        if(!Expanded_NominalCareerActive() && Expanded_NominalMenuMode()!=2 &&
+           !Expanded_StartSquadPreviewActive()){
             extern int Expanded_OGStress_Tick(void);
             extern void CareerAutopilot_Tick(void),Expanded_MidseasonJoin_Tick(void);
             if(Expanded_OGStress_Tick())return;
@@ -2223,8 +2227,13 @@ void MenuProc(void)
            Expanded_OfferSquadReadOnly() &&
            (_fire || _shortFire || _pl1Fire)) {
             const unsigned ord=selectedEntry?selectedEntry->ordinal:0xffffu;
+            extern int Expanded_StartSquadPreviewActive(void);
+            extern void Expanded_StartSquadAccept(MenuEntry *);
+            const int accept=selectedEntry && ord==9u &&
+                Expanded_StartSquadPreviewActive() &&
+                selectedEntry->onSelect==Expanded_StartSquadAccept;
             if(!selectedEntry || selectedEntry->isInvisible ||
-               selectedEntry->isDisabled || ord<64u) {
+               selectedEntry->isDisabled || (ord<64u && !accept)) {
                 fprintf(stderr,"[og-offer-squad] BLOCK action=%u readonly=1\n",ord);
                 _fireResetFlag=1;
                 _fire=0; _shortFire=0; _pl1Fire=0;
@@ -2362,6 +2371,10 @@ no_event_or_done:
 #ifdef SWOS_SDL_BUILD
         { extern int Expanded_CtSelectorScroll(unsigned,unsigned);
           if(selectedEntry && Expanded_CtSelectorScroll(selectedEntry->ordinal,dirIdx)){
+              DrawMenu();return;
+          } }
+        { extern int Expanded_StartSquadScroll(unsigned,unsigned);
+          if(selectedEntry && Expanded_StartSquadScroll(selectedEntry->ordinal,dirIdx)){
               DrawMenu();return;
           } }
         { extern int Expanded_NominalSquadScroll(unsigned,unsigned);

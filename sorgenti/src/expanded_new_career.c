@@ -372,7 +372,8 @@ void Expanded_NewCareer_WorldMapText(SDL_Renderer*r,const char*s,float x,float y
  if(!f->texture||!f->glyph['A'].advance)return;
  float total=0.f,top=0.f,bottom=0.f;
  for(const unsigned char*p=(const unsigned char*)s;*p;++p){
-  unsigned ch=*p;if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
+  unsigned ch=*p;if((kind==4||kind==5)&&ch=='|')ch=' ';
+  if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
   CareerGlyph*g=&f->glyph[ch];total+=g->advance;
   if(g->bearingY<top)top=(float)g->bearingY;
   if(g->bearingY+g->rect.h>bottom)bottom=(float)(g->bearingY+g->rect.h);
@@ -386,7 +387,12 @@ void Expanded_NewCareer_WorldMapText(SDL_Renderer*r,const char*s,float x,float y
   SDL_SetTextureColorMod(f->texture,pass<4?0:255,pass<4?0:kind==1?226:255,pass<4?0:kind==1?72:255);
   float at=x-total*scale*.5f;
   for(const unsigned char*p=(const unsigned char*)s;*p;++p){
-   unsigned ch=*p;if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
+   unsigned ch=*p;
+   if((kind==4||kind==5)&&ch=='|'){
+    ch=' ';
+    if(pass==4)SDL_SetTextureColorMod(f->texture,kind==4?82:255,kind==4?255:75,kind==4?100:75);
+   }
+   if(ch>='a'&&ch<='z')ch-=32u;if(ch<32u||ch>126u)ch='?';
    CareerGlyph*g=&f->glyph[ch];
    if(g->rect.w>0&&g->rect.h>0){
     SDL_FRect d={(at+g->bearingX*scale+dx[pass])*sx,

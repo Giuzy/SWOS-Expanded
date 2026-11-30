@@ -2,6 +2,7 @@
  * Ranking is deliberately absent from this WORLD root for now. */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_world_map.h"
+#include "expanded_world_map_totals.h"
 #include "expanded_national_2627.h"
 #include "expanded_ce_engine.h"
 #include "comp_identity.h"
@@ -46,7 +47,9 @@ static void init_counts(void)
 {
     memset(home_region,0,sizeof home_region);
     for(unsigned k=0;k<6;++k){
-        counts[k]=(ExpWorldMapCounts){0,-1,0,0};
+        const unsigned w=World_Current()==WORLD_2627?1u:0u;
+        counts[k]=(ExpWorldMapCounts){0,kExpWorldFederationTotal[w][k],0,0,
+            kExpWorldClubTotal[w][k],kExpWorldNationalTotal[w][k]};
         const uint8_t *p=region_countries(k+80u);
         if(!p){counts[k].federations=-1;continue;}
         for(unsigned i=0;i<(World_ContinentCountries((uint8_t)(k+80u))?64u:44u)&&p[i]!=255u;++i)
@@ -73,6 +76,7 @@ static void init_counts(void)
 static int ce_kind(const ExpCeDef *d,unsigned depth)
 {
     if(!d||depth>8u)return -1;
+    if((d->family?d->family:d->id)==13116930u)return EXP_PARTICIPANT_NATIONAL;
     if(d->origin==EXP_CE_ORIGIN_LEAGUE)return EXP_PARTICIPANT_CLUB;
     if(d->nfirst)return d->first[0].club.kind;
     for(uint32_t i=0;i<ExpCe_EditionCount();++i){
@@ -102,13 +106,27 @@ static unsigned ce_region(const ExpCeDef *d)
      * is audited at integration, never inferred from participants alone. */
     return 0;
 }
-static int previous_profile(const ExpCeDef *d,uint32_t i,int kind,unsigned region)
+/* Only the sporting authority of the active world contributes to ACTIVE.
+ * A modern native-only viewer/record is not an OG match running alongside CE.
+ * A loaded blocked definition is not an active competition. The family is
+ * counted once across dated profiles, even during its season break. */
+static int ce_profile_active(const ExpCeDef *d)
 {
-    uint32_t family=d->family?d->family:d->id;
+    if(!d || d->missing[0] || !d->nphases)return 0;
+    for(uint32_t i=0;i<ExpCe_EditionCount();++i){
+        const ExpCeEdition *e=ExpCe_EditionAt(i);
+        if(e && e->def_id==d->id && e->block==EXP_CE_BLOCK_NONE &&
+           e->state>=EXP_CE_ED_PARTICIPANTS)return 1;
+    }
+    return 0;
+}
+static int previous_active_profile(const ExpCeDef *d,uint32_t i)
+{
+    const uint32_t family=d->family?d->family:d->id;
     for(uint32_t j=0;j<i;++j){
         const ExpCeDef *p=ExpCe_DefinitionAt(j);
-        if(p&&p->world==d->world&&(p->family?p->family:p->id)==family&&
-           ce_region(p)==region&&ce_kind(p,0)==kind)return 1;
+        if(p && p->world==d->world && (p->family?p->family:p->id)==family &&
+           ce_profile_active(p))return 1;
     }
     return 0;
 }
@@ -123,27 +141,37 @@ static void modern_counts(void)
     }
     for(uint32_t i=0;i<n;++i){
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
-        if(!d||d->world!=(uint16_t)World_Current())continue;
-        unsigned r=ce_region(d);
-        if(!r){
-            fprintf(stderr,"[world-map] unassigned/global CE definition %u %s\n",(unsigned)d->id,d->name);
+        if(!d || d->world!=(uint16_t)World_Current() ||
+           !ce_profile_active(d) || previous_active_profile(d,i))continue;
+        const uint32_t family=d->family?d->family:d->id;
+        /* FIFA World Cup is global; one family in each region, not six
+         * instances of the tournament or separate counts of its groups. */
+        if(family==13116930u){
+            for(unsigned k=0;k<6;++k)
+                if(counts[k].nationals>=0)++counts[k].nationals;
             continue;
         }
-        int kind=ce_kind(d,0);
+        const unsigned r=ce_region(d);
+        if(!r){
+            fprintf(stderr,"[world-map] active CE family without scope %u %s\n",(unsigned)family,d->name);
+            for(unsigned k=0;k<6;++k)counts[k].clubs=counts[k].nationals=-1;
+            continue;
+        }
+        const int kind=ce_kind(d,0);
         ExpWorldMapCounts *c=&counts[r-80u];
-        if(home_region[d->country]==r&&!represented[d->country]&&kind==EXP_PARTICIPANT_CLUB){
+        if(home_region[d->country]==r && !represented[d->country] &&
+           kind==EXP_PARTICIPANT_CLUB){
             represented[d->country]=1;++c->federations;
         }
         if(kind<0){c->clubs=c->nationals=-1;continue;}
-        if(d->origin==EXP_CE_ORIGIN_JSON&&previous_profile(d,i,kind,r))continue;
-        if(kind==EXP_PARTICIPANT_CLUB&&c->clubs>=0)++c->clubs;
-        if(kind==EXP_PARTICIPANT_NATIONAL&&c->nationals>=0)++c->nationals;
+        if(kind==EXP_PARTICIPANT_CLUB && c->clubs>=0)++c->clubs;
+        if(kind==EXP_PARTICIPANT_NATIONAL && c->nationals>=0)++c->nationals;
     }
 }
 /* Legacy catalogue: only native competition records, not the active draw.
  * Region and country tables are already installed by the selected world.
  * -2 separates cups, -1 terminates; 252 is the European WCQ group link. */
-static void og_count_table(unsigned slot,ExpWorldMapCounts *c,int region)
+static void og_count_table(unsigned slot,ExpWorldMapCounts *c,int region,uint8_t seen[256])
 {
     void *const *list=(void *const *)_competitionsTable[slot];
     if(!list)return;
@@ -151,9 +179,16 @@ static void og_count_table(unsigned slot,ExpWorldMapCounts *c,int region)
         uintptr_t v=(uintptr_t)list[i];
         if(v==(uintptr_t)-1||!v)return;
         if(v==(uintptr_t)-2)continue;
-        if(v<256u){if(region&&v==252u)++c->nationals;continue;}
+        if(v<256u){
+            if(region&&v==252u&&_competitionsTable[252]&&!seen[COMPID_worldCupQualifyingGroup1]){
+                seen[COMPID_worldCupQualifyingGroup1]=1;++c->nationals;
+            }
+            continue;
+        }
         const Competition *d=(const Competition *)v;
-        if(comp_is_tour_or_friendly(d->compId))continue;
+        const unsigned id=(uint8_t)d->compId;
+        if(comp_is_tour_or_friendly(d->compId) || seen[id])continue;
+        seen[id]=1;
         if(!IsClubTeamsContest(v)){++c->nationals;continue;}
         if(d->type==0&&!comp_is_type0_cup(d->compId)){
             int divisions=((const CompLeagueHeader *)d)->divisionsCount;
@@ -165,10 +200,23 @@ static void refresh_counts(void)
 {
     init_counts();
     if(World_Current()==WORLD_2627){modern_counts();return;}
-    for(unsigned k=0;k<6;++k)og_count_table(k+80u,&counts[k],1);
+    uint8_t seen[6][256]={{0}};
+    for(unsigned k=0;k<6;++k)og_count_table(k+80u,&counts[k],1,seen[k]);
     for(unsigned c=0;c<255u;++c)
         if(home_region[c]>=80u&&home_region[c]<=85u)
-            og_count_table(c,&counts[home_region[c]-80u],0);
+            og_count_table(c,&counts[home_region[c]-80u],0,seen[home_region[c]-80u]);
+    /* The original global selector owns the WC final tournament; it is not
+     * listed under each continent. Count the one actual record everywhere. */
+    const QualifyingGroup *world=(const QualifyingGroup *)_competitionsTable[254];
+    if(world){
+        const uintptr_t p=(uintptr_t)((void *const *)world)[0];
+        if(p>256u && p!=(uintptr_t)-1 && p!=(uintptr_t)-2){
+            const unsigned id=(uint8_t)((const Competition *)p)->compId;
+            if(id==COMPID_worldCup || id==COMPID_worldCup2)
+                for(unsigned k=0;k<6;++k)
+                    if(!seen[k][COMPID_worldCup]&&!seen[k][COMPID_worldCup2])++counts[k].nationals;
+        }
+    }
 }
 void Expanded_WorldMap_SetScope(int enabled)
 {

@@ -14,6 +14,7 @@ enum { WM_W=1536, WM_H=1024, WM_FIRST=80, WM_N=6 };
 /* Shared existing bitmap-font renderer adapter: x is centred; y is top;
  * max_width and x/y are 1664x936 reference units, sx/sy are output scales.
  * kind: 0 info, 1 small yellow focus name, 2 small white WORLD title.
+ * 4/5: white label, green/red ratio after | (a space, not a glyph).
  * Adapter must measure/fit glyphs, outline for contrast, and never wrap. */
 
 typedef struct {SDL_Texture *t; int x,y,w,h;} WmLayer;
@@ -130,13 +131,23 @@ static void wm_number(char *dst,size_t n,int v)
     if(v<0)snprintf(dst,n,"N/A");
     else snprintf(dst,n,"%d",v);
 }
+static void wm_ratio(SDL_Renderer *r,ExpWorldMapText text,const char *label,
+    int active,int total,float x,float y,float maxw,float sx,float sy)
+{
+    char a[24],b[24],line[96];
+    /* Never turn an inconsistency into a green result or silently clamp it. */
+    const int known=active>=0 && total>=0 && active<=total;
+    wm_number(a,sizeof a,active);
+    wm_number(b,sizeof b,active>total && total>=0?-1:total);
+    snprintf(line,sizeof line,"%s%s%s/%s",label,known?"|":" ",a,b);
+    text(r,line,x,y,maxw,sx,sy,known?(active==total?4:5):0);
+}
 /* Present only. Caller supplies active-world counts derived from current
  * catalog and CE/OG read-only adapters, and the existing font adapter.
  * No hardcoded membership, totals, competition IDs or persisted UI state. */
 int Expanded_WorldMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
                           const ExpWorldMapCounts *c,ExpWorldMapText text)
 {
-    char f[24],o[24],cl[24],nt[24],line[96];
     unsigned k;
     if(!r||r!=wm_owner||!wm_base||!wm_legend||!text||
        w<=0.f||h<=0.f||(region!=0u&&(region<WM_FIRST||region>=WM_FIRST+WM_N)))return 0;
@@ -158,18 +169,9 @@ int Expanded_WorldMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
     const float tx=ax+wm_anchor[k][0]*sc,ty=ay+wm_anchor[k][1]*sc;
     const float maxw=wm_max_width[k]*sc;
     text(r,wm_names[k],tx,ty,maxw,sx,sy,3);
-    const int valid=c&&c->federations>=0&&(c->official<0||c->federations<=c->official);
-    wm_number(f,sizeof f,valid?c->federations:-1);
-    wm_number(o,sizeof o,c?c->official:-1);
-    snprintf(line,sizeof line,"FEDERATIONS %s/%s",f,o);
-    text(r,line,tx,ty+19.f,maxw,sx,sy,0);
-    const int cv=c?c->clubs:-1,nv=c?c->nationals:-1;
-    wm_number(cl,sizeof cl,cv);wm_number(nt,sizeof nt,nv);
-    if(cv>=0&&nv>=0)snprintf(line,sizeof line,"COMPETITIONS %lld",(long long)cv+nv);
-    else snprintf(line,sizeof line,"COMPETITIONS N/A");
-    text(r,line,tx,ty+38.f,maxw,sx,sy,0);
-    snprintf(line,sizeof line,"%s CLUB / %s NATIONAL",cl,nt);
-    text(r,line,tx,ty+57.f,maxw,sx,sy,0);
+    wm_ratio(r,text,"FEDERATIONS:",c?c->federations:-1,c?c->official:-1,tx,ty+19.f,maxw,sx,sy);
+    wm_ratio(r,text,"COMPETITIONS CLUB:",c?c->clubs:-1,c?c->clubs_total:-1,tx,ty+38.f,maxw,sx,sy);
+    wm_ratio(r,text,"COMPETITIONS NATIONALS:",c?c->nationals:-1,c?c->nationals_total:-1,tx,ty+57.f,maxw,sx,sy);
     return SDL_RenderCopyF(r,wm_legend,NULL,&legend)==0;
 }
 #endif

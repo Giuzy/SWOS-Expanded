@@ -11,6 +11,7 @@
 #include "player_face3.h"
 #include "menus.h"
 #include "expanded_ct_roster.h"
+#include "squad_extras.h"
 #ifdef SWOS_SDL_BUILD
 /* PlatformInitOptions + Settings_Save, for the OPTIONS -> GAMEPLAY row. Guarded
  * because this header reaches platform_sdl.h and therefore SDL.h, which the
@@ -936,6 +937,33 @@ extern uint8_t _squadMenu[];
 /* Only the temporary offer snapshot uses this guarded read-only mode. */
 static uint8_t s_expandedOfferSquadReadOnly;
 int Expanded_OfferSquadReadOnly(void) { return s_expandedOfferSquadReadOnly!=0; }
+#ifdef SWOS_SDL_BUILD
+/* Only NEW CAREER's original club/national picker may confirm a preview.
+ * 1 = native roster snapshot, 2 = nominal source-only roster. */
+static int s_startTeamPicker,s_startSquadPreview,s_startSquadAccepted;
+/* Only the chosen roster, not an expanded TEAM ABI or a second DB. */
+static struct { TeamFile header; PlayerFile players[16u+SQX_MAX]; } s_startRoster;
+static unsigned s_startRosterCount,s_startRosterOffset;
+unsigned Expanded_StartSquadCount(void){return s_startRosterCount;}
+unsigned Expanded_StartSquadOffset(void){return s_startRosterOffset;}
+const PlayerFile *Expanded_StartSquadPlayer(unsigned row)
+{
+    unsigned i=s_startRosterOffset+row;
+    return s_startSquadPreview==1 && row<17u && i<s_startRosterCount?
+        &s_startRoster.players[i]:NULL;
+}
+void Expanded_StartSquadMenuPrepare(void);
+int Expanded_StartTeamPickerActive(void){return s_startTeamPicker;}
+int Expanded_StartSquadPreviewActive(void){return s_startSquadPreview!=0;}
+void Expanded_StartSquadAccept(MenuEntry *entry)
+{
+    if(!s_startTeamPicker || !s_startSquadPreview || !entry ||
+       entry->ordinal!=9u || entry->isDisabled || entry->isInvisible)return;
+    s_startSquadAccepted=1;
+    _fireResetFlag=1;
+    SetExitMenuFlag();
+}
+#endif
 extern uint16_t _squadPrevSelectedPlayerIndex;
 extern uint16_t _isSquadViewMode;
 extern uintptr_t _squadTeamFilePtr;
@@ -1934,6 +1962,7 @@ __attribute__((used, externally_visible))
 void SquadFinish(void)
 {
 #ifdef SWOS_SDL_BUILD
+    if(s_startSquadPreview==1){Expanded_StartSquadMenuPrepare();return;}
     if(Expanded_NominalMenuMode()==2){Expanded_NominalMenuPrepare();return;}
 #endif
     TeamFile *teamPtr = (TeamFile *)_squadTeamFilePtr;
@@ -2052,6 +2081,12 @@ void SquadFinish(void)
             _menuEntries[idx].isDisabled=1;
         }
     }
+#ifdef SWOS_SDL_BUILD
+    /* Stars use the actual player attributes, not the mutating OG
+     * match-strength routine. The temporary START snapshot needs no
+     * computation of a prospective matchday strength or commit of tactics. */
+    if(s_startSquadPreview==1)return;
+#endif
     SquadCommitPositionsAndUpdateSkill();
     SquadMenuSavePlayerPositions();
 }
@@ -2065,6 +2100,7 @@ __attribute__((used, externally_visible))
 void SquadInit(void)
 {
 #ifdef SWOS_SDL_BUILD
+    if(s_startSquadPreview==1){Expanded_StartSquadMenuPrepare();return;}
     if(Expanded_NominalMenuMode()==2){Expanded_NominalMenuPrepare();return;}
 #endif
     memset(s_expandedSquadRow,0,sizeof s_expandedSquadRow);
@@ -7751,6 +7787,7 @@ void Expanded_NominalPreviewReset(void)
     s_nominalPendingCountry=s_nominalCareerCountry=s_nominalSquadCountry=NULL;
     s_nominalPendingClub=s_nominalCareerClub=s_nominalSquadClub=NULL;
     s_nominalOffset=0;s_expStartClubPicker=0;s_nominalContractAccepted=0;
+    s_startTeamPicker=s_startSquadPreview=s_startSquadAccepted=0;
 }
 void Expanded_NominalStartSelect(const ExpNominalCountry *country,const ExpNominalClub *club)
 {
@@ -7804,6 +7841,16 @@ void Expanded_ShowNominalSquad(const ExpNominalCountry *country,const ExpNominal
     s_nominalSquadCountry=NULL;s_nominalSquadClub=NULL;s_nominalOffset=0;
     _fireResetFlag=1;
 }
+int Expanded_NominalStartPreview(const ExpNominalCountry *country,const ExpNominalClub *club)
+{
+    if(!s_startTeamPicker || s_startSquadPreview || !country || !club)return 0;
+    s_startSquadPreview=2;s_startSquadAccepted=0;
+    Expanded_ShowNominalSquad(country,club);
+    const int accepted=s_startSquadAccepted;
+    s_startSquadPreview=s_startSquadAccepted=0;
+    _fireResetFlag=1;
+    return accepted;
+}
 static void nominal_squad(MenuEntry *e)
 {
     (void)e;Expanded_ShowNominalSquad(s_nominalCareerCountry,s_nominalCareerClub);
@@ -7821,6 +7868,43 @@ static void nominal_nav(MenuEntry *e,int left,int right,int up,int down)
     e->upEntry=(int8_t)up;e->downEntry=(int8_t)down;
     e->directionLeft=e->directionRight=e->directionUp=e->directionDown=0;
     e->skipLeftEntry=e->skipRightEntry=e->skipUpEntry=e->skipDownEntry=-1;
+}
+int Expanded_StartSquadScroll(unsigned ordinal,unsigned direction)
+{
+    if(s_startSquadPreview!=1 || ordinal<28u || ordinal>44u)return 0;
+    const unsigned next=ExpNominalSquad_Offset(s_startRosterCount,s_startRosterOffset,
+        ordinal-28u,direction);
+    if(next==s_startRosterOffset)return 0;
+    s_startRosterOffset=next;return 1;
+}
+void Expanded_StartSquadMenuPrepare(void)
+{
+    if(s_startSquadPreview!=1 || _currentMenuPtr!=(uintptr_t)_squadMenu)return;
+    Menu *menu=(Menu *)_currentMenu;
+    if(!menu || menu->numEntries<64u)return;
+    /* Never run OG player callbacks on rows beyond physical TEAM storage. */
+    menu->onDraw=NULL;
+    for(unsigned n=0;n<menu->numEntries;++n){
+        MenuEntry *e=&_menuEntries[n];
+        e->onSelect=NULL;e->beforeDraw=NULL;e->afterDrawCb=NULL;
+        e->isInvisible=1;e->isDisabled=1;
+        e->background=NO_BACKGROUND;e->content=NO_FOREGROUND;
+        e->stringFlags&=(uint16_t)~(1u<<13);
+        nominal_nav(e,-1,-1,-1,-1);
+    }
+    unsigned rows=s_startRosterCount-s_startRosterOffset;
+    if(rows>17u)rows=17u;
+    for(unsigned i=0;i<rows;++i){
+        MenuEntry *e=&_menuEntries[28u+i];
+        e->isInvisible=0;e->isDisabled=0;
+        nominal_nav(e,-1,9,i?27+(int)i:9,i+1u<rows?29+(int)i:9);
+    }
+    MenuEntry *accept=&_menuEntries[9];
+    accept->isInvisible=0;accept->isDisabled=0;
+    accept->onSelect=Expanded_StartSquadAccept;accept->controlMask=0x21u;
+    nominal_nav(accept,rows?27+(int)rows:-1,-1,rows?27+(int)rows:-1,rows?28:-1);
+    const unsigned sel=menu->selectedEntry?menu->selectedEntry->ordinal:0xffffu;
+    if(sel!=9u && (sel<28u || sel>=28u+rows))menu->selectedEntry=rows?&_menuEntries[28]:accept;
 }
 void Expanded_NominalMenuPrepare(void)
 {
@@ -7870,7 +7954,9 @@ void Expanded_NominalMenuPrepare(void)
             nominal_nav(e,-1,9,i?27+(int)i:9,i+1u<rows?29+(int)i:9);
         }
         MenuEntry *exit=&_menuEntries[9];
-        exit->isInvisible=0;exit->isDisabled=0;exit->onSelect=nominal_exit;exit->controlMask=0x21u;
+        exit->isInvisible=0;exit->isDisabled=0;
+        exit->onSelect=s_startSquadPreview==2?Expanded_StartSquadAccept:nominal_exit;
+        exit->controlMask=0x21u;
         nominal_nav(exit,rows?27+(int)rows:-1,-1,rows?27+(int)rows:-1,rows?28:-1);
         const unsigned sel=menu->selectedEntry?menu->selectedEntry->ordinal:0xffffu;
         if(sel!=9u && (sel<28u || sel>=28u+rows))menu->selectedEntry=exit;
@@ -7905,17 +7991,21 @@ int Expanded_RunSelectedNominalCareer(void)
 void Expanded_SelectStartClubToManage(void)
 {
     s_nominalPendingCountry=NULL;s_nominalPendingClub=NULL;
-    if(!ExpandedNational_Active()){
-        SelectTeamToManage();
-        return;
-    }
-    const int previous=s_expStartClubPicker;
+    const int previous=s_expStartClubPicker,previousStart=s_startTeamPicker;
     const uint16_t oldCompetitionOnly=_chooseCompetitionOnly;
-    s_expStartClubPicker=1;
-    _chooseCompetitionOnly=0; /* real club selection, not WORLD competition selection */
+    s_startTeamPicker=1;
+    s_expStartClubPicker=ExpandedNational_Active();
+    if(s_expStartClubPicker)_chooseCompetitionOnly=0;
     SelectTeamToManage();
     _chooseCompetitionOnly=oldCompetitionOnly;
-    s_expStartClubPicker=previous;
+    s_expStartClubPicker=previous;s_startTeamPicker=previousStart;
+}
+void Expanded_SelectStartNationalToManage(void)
+{
+    const int previous=s_startTeamPicker;
+    s_startTeamPicker=1;
+    ChooseTeamsDialog(0,1,0,_aSelectTeamToMa,(void *)0);
+    s_startTeamPicker=previous;
 }
 #endif
 
@@ -8372,13 +8462,14 @@ int Expanded_CtSuggestionRemove(uint16_t team,uint16_t idx,const uint8_t *name)
     return 1;
 }
 /* Only explicit suggestion selection reaches this shared OG writer.
- * EXTRA awaits shared physical-state identity readers beyond base 16. */
+ * Source slot 16..29 is the validated live EXTRA record, never TEAM tail. */
 int Expanded_CtSuggestionAdd(uint16_t team,uint16_t idx,const PlayerFile *p,
                              const uint8_t *clubName)
 {
     if(_gameType!=GAME_TYPE_CAREER || !_isNationalSelector || _youreSacked ||
        _careerNationalTeamHasPendingAddPlayer || !p || !clubName ||
-       idx>=16u || ((team>>8)>=80u && (team>>8)<=85u) ||
+       idx>=16u+SQX_MAX || (idx>=16u && World_Current()!=WORLD_2627) ||
+       ((team>>8)>=80u && (team>>8)<=85u) ||
        team==0xffffu || team==_selTeamNumber ||
        p->nationality!=(int8_t)_nationalTeamNationality ||
        !p->playerName[0] || (uint8_t)p->playerName[0]==0xffu)return 0;
@@ -8929,6 +9020,56 @@ void Expanded_ShowOfferSquadReadOnly(TeamFileEx *snapshot)
     memcpy(_oldPlayerPositionsArray,savedOldPositions,sizeof savedOldPositions);
     s_expandedOfferSquadReadOnly=0;
     fprintf(stderr,"[og-offer-squad] CLOSE restored-manager=1 snapshot=UNCHANGED_EXPECTED\n");
+}
+int Expanded_StartTeamPreview(TeamFileEx *snapshot)
+{
+    if(!snapshot || !s_startTeamPicker || s_startSquadPreview ||
+       !Expanded_UI_EnsureArt())return 0;
+    const uint16_t savedNational=_isNationalSquad,savedCount=_squadDisplayCount;
+    const uint16_t savedBreak=_squadPrevSelectedBreakPos;
+    s_startRoster.header=snapshot->team;
+    s_startRosterCount=s_startRosterOffset=0;
+    uint32_t seen=0;
+    for(unsigned i=0;i<16u;++i){
+        const unsigned k=(uint8_t)snapshot->team.playerNumbers[i];
+        if(k>=16u || (seen&(UINT32_C(1)<<k)))continue;
+        seen|=UINT32_C(1)<<k;
+        const PlayerFile *p=&snapshot->players[k];
+        if(p->playerName[0] && (uint8_t)p->playerName[0]!=0xffu)
+            s_startRoster.players[s_startRosterCount++]=*p;
+    }
+    /* The native TEAM is already loaded by the picker. Read only its
+     * resident EXTRA block; no scan of other clubs or repeat on redraw. */
+    PlayerFile extra[SQX_MAX];
+    const uint16_t team=(uint16_t)(((uint16_t)snapshot->team.countryNumber<<8)|snapshot->team.teamOrdinal);
+    const uint16_t mask=SquadExtras_CopyCallupRoster(team,extra);
+    for(unsigned i=0;i<SQX_MAX;++i)
+        if(mask&(1u<<i))s_startRoster.players[s_startRosterCount++]=extra[i];
+    if(!s_startRosterCount)return 0;
+    s_startSquadPreview=1;s_startSquadAccepted=0;
+    _fireResetFlag=1;
+    /* Read-only START uses the existing shared view; no extra TEAM copy.
+     * Native row callbacks are suppressed for the preview and renderer
+     * uses the compact snapshot. Restore all view scope on return. */
+    const uintptr_t oldPtr=_squadTeamFilePtr;
+    const uint16_t oldMode=_isSquadViewMode;
+    extern void InputSDL_ClearOfferSquadExit(void),Expanded_SquadPopupClose(void);
+    InputSDL_ClearOfferSquadExit();Expanded_SquadPopupClose();
+    _squadTeamFilePtr=(uintptr_t)snapshot;
+    _isSquadViewMode=0;
+    s_expandedOfferSquadReadOnly=1;
+    ShowMenu(_squadMenu);
+    InputSDL_ClearOfferSquadExit();Expanded_SquadPopupClose();
+    s_expandedOfferSquadReadOnly=0;
+    _squadTeamFilePtr=oldPtr;_isSquadViewMode=oldMode;
+    const int accepted=s_startSquadAccepted;
+    s_startSquadPreview=s_startSquadAccepted=0;
+    _isNationalSquad=savedNational;_squadDisplayCount=savedCount;
+    _squadPrevSelectedBreakPos=savedBreak;
+    s_startRosterCount=s_startRosterOffset=0;
+    Expanded_SquadClearRowCache();
+    _fireResetFlag=1;
+    return accepted;
 }
 #endif
 

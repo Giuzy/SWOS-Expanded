@@ -322,7 +322,7 @@ static PlayerFile *bench_player(uint16_t team,int32_t n,uint16_t *index,int prom
     if (World_Current() == WORLD_9697 || n < 0)
         return NULL;
     Block *b = block(team);
-    const int32_t career = SquadExtras_On();
+    const int32_t career = _gameType==GAME_TYPE_CAREER; /* CPU club state also while managing a nation */
     for (int32_t i = 0; i < b->n; i++) {
         if (!b->p[i].playerName[0] || (career && ((b->gone >> i) & 1)))
             continue;
@@ -351,7 +351,7 @@ static PlayerFile *bench_record(uint16_t team,uint16_t index,int promote)
 {
     if (World_Current() == WORLD_9697 || index < 16 || index >= 16 + SQX_MAX)
         return NULL;
-    if(SquadExtras_On() && team!=_selTeamNumber)
+    if(_gameType==GAME_TYPE_CAREER && team!=_selTeamNumber)
         return effective_player(block(team),index,promote);
     Block *b = block(team);
     const int32_t i = index - 16;
@@ -366,8 +366,32 @@ PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index)
 /* CT scouting is a read-only club query, independent of the club manager gate. */
 const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index)
 {
-    if(World_Current()==WORLD_9697 || index<16u || index>=16u+SQX_MAX)return NULL;
+    if(World_Current()==WORLD_9697 || ((team>>8)>=80u && (team>>8)<=85u) ||
+       index<16u || index>=16u+SQX_MAX)return NULL;
     return effective_player(block(team),index,0);
+}
+PlayerFile *SquadExtras_CallupPhysicalRecord(uint16_t team,uint16_t index,const PlayerFile *expected)
+{
+    if(!expected || World_Current()!=WORLD_2627 || _gameType!=GAME_TYPE_CAREER ||
+       ((team>>8)>=80u && (team>>8)<=85u) || index<16u || index>=16u+SQX_MAX)return NULL;
+    Block *b=block(team);
+    const PlayerFile *p=effective_player(b,index,0);
+    if(!p || p->nationality!=expected->nationality ||
+       !same_name(p->playerName,expected->playerName))return NULL;
+    return effective_player(b,index,1);
+}
+uint16_t SquadExtras_CopyCallupRoster(uint16_t team,PlayerFile out[SQX_MAX])
+{
+    if(!out || World_Current()==WORLD_9697 ||
+       ((team>>8)>=80u && (team>>8)<=85u))return 0;
+    Block *b=block(team);
+    uint16_t mask=0;
+    for(unsigned i=0;i<b->n && i<SQX_MAX;++i){
+        const PlayerFile *p=effective_player(b,(uint16_t)(16u+i),0);
+        if(!p || (uint8_t)p->playerName[0]==0xffu)continue;
+        out[i]=*p;mask|=(uint16_t)(1u<<i);
+    }
+    return mask;
 }
 
 int32_t SquadExtras_Nth(uint16_t team, int32_t n)
@@ -554,6 +578,8 @@ PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index) { (void)team;
 PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index){(void)team;(void)n;(void)index;return 0;}
 PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
 const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
+uint16_t SquadExtras_CopyCallupRoster(uint16_t team,PlayerFile out[SQX_MAX]){(void)team;(void)out;return 0;}
+PlayerFile *SquadExtras_CallupPhysicalRecord(uint16_t team,uint16_t index,const PlayerFile *expected){(void)team;(void)index;(void)expected;return 0;}
 int32_t SquadExtras_Checksum(uint16_t team, uint8_t out[8]) { (void)team; (void)out; return 0; }
 uint16_t SquadExtras_MarketPick(uint16_t team, uint16_t pick) { (void)team; return pick; }
 void SquadExtras_Left(uint16_t team, uint16_t index, const int8_t *name)

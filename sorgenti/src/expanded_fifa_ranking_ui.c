@@ -106,8 +106,10 @@ static int ct_suggest_team(const TeamFileEx *t,int extras)
     if(!t || (t->team.countryNumber>=80u && t->team.countryNumber<=85u))return 1;
     for(unsigned i=0;i<16u;++i)if(!ct_suggest_append(t,&t->players[i],i))return 0;
     if(extras){const uint16_t raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
-        for(unsigned i=16u;i<30u;++i)
-            if(!ct_suggest_append(t,SquadExtras_PeekCallupRecord(raw,(uint16_t)i),i))return 0;
+        PlayerFile p[SQX_MAX];
+        const uint16_t mask=SquadExtras_CopyCallupRoster(raw,p);
+        for(unsigned i=0;i<SQX_MAX;++i)
+            if((mask&(1u<<i)) && !ct_suggest_append(t,&p[i],16u+i))return 0;
     }
     return 1;
 }
@@ -287,12 +289,14 @@ void Expanded_NationRankingControl(void)
                 s_ct_message="PLAYER REMOVED";ct_suggest_refresh_called();ct_suggest_title();
             }else s_ct_message="PLAYER UNAVAILABLE";
         }
-        else if(v->slot>=16u)s_ct_message="EXTRA CALL-UP NOT AVAILABLE";
         else {
             const TeamFileEx *t=NULL;
             if(World_Current()==WORLD_2627)t=ExpandedUniversalCatalog_RosterByRaw(v->team);
             else if(TeamDb_Team(v->team>>8,v->team&0xffu))t=GetTeamPointer(v->team);
-            const PlayerFile *pf=t?&t->players[v->slot]:NULL;
+            const PlayerFile *pf=NULL;
+            if(t && v->slot<16u)pf=&t->players[v->slot];
+            else if(t && World_Current()==WORLD_2627 && v->slot<16u+SQX_MAX)
+                pf=SquadExtras_PeekCallupRecord(v->team,v->slot);
             if(!pf || memcmp(pf->playerName,v->raw_name,sizeof v->raw_name) ||
                pf->nationality!=(int8_t)_nationalTeamNationality ||
                (((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal)!=v->team)

@@ -472,8 +472,22 @@ static void pid_sync(TeamFileEx *home,TeamFileEx *away,int after)
         if(!pid_is_national(t))continue;
         for(k=0;k<cap;++k) {
             PlayerFile *nat=(PlayerFile *)((uint8_t *)t+sizeof(TeamFile)+k*sizeof(PlayerFile)),*club;
-            const uint32_t pid=pid_of_slot(t,k);
-            if(!pid || (uint8_t)nat->playerName[0]==0xFFu || !(club=pid_club_record(pid)) || club==nat)continue;
+            if(!nat->playerName[0] || (uint8_t)nat->playerName[0]==0xFFu)continue;
+            /* Explicit CT call-up: use the existing exact club/slot lookup
+             * even when the person is not in the initial national PID list.
+             * No global search and no inferred identity from name alone. */
+            const uint16_t *lk=(const uint16_t *)_careerUnavailablePlayerLookupTable;
+            if(t==&_careerTeam && lk[2u*k]!=0xffffu &&
+               lk[2u*k+1u]>=16u && lk[2u*k+1u]<16u+SQX_MAX){
+                const uint16_t raw=lk[2u*k],idx=lk[2u*k+1u];
+                TeamFileEx *source=ExpandedUniversalCatalog_RosterByRaw(raw);
+                if(!source || pid_is_national(source))continue;
+                club=SquadExtras_CallupPhysicalRecord(raw,idx,nat);
+                if(!club || club==nat)continue;
+            }else{
+                const uint32_t pid=pid_of_slot(t,k);
+                if(!pid || !(club=pid_club_record(pid)) || club==nat)continue;
+            }
             if(after)club->cardsInjuries=(uint8_t)((club->cardsInjuries&~PID_PHYS_BITS)|(nat->cardsInjuries&PID_PHYS_BITS));
             else nat->cardsInjuries=(uint8_t)((nat->cardsInjuries&~PID_PHYS_BITS)|(club->cardsInjuries&PID_PHYS_BITS));
             ++n;

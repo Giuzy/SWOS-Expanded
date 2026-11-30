@@ -611,6 +611,7 @@ static inline unsigned ExpNominalSquad_Offset(unsigned count,unsigned offset,
 }
 #ifdef SWOS_SDL_BUILD
 void Expanded_NominalStartSelect(const ExpNominalCountry *,const ExpNominalClub *);
+int Expanded_NominalStartPreview(const ExpNominalCountry *,const ExpNominalClub *);
 int Expanded_RunSelectedNominalCareer(void);
 void Expanded_NominalPreviewReset(void);
 void Expanded_ShowNominalSquad(const ExpNominalCountry *,const ExpNominalClub *);

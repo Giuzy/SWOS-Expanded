@@ -423,3 +423,93 @@ The `player_identity` phase still took 3,858 ms. The TeamDb read was not the cau
   1. Find out which edition the revalidation changes, and why.
   2. A long overnight run (`SWOS_CE_YEARS=10+`).
   3. Real club identities from `teams/*.json` instead of synthetic slots.
+
+
+# Audit of the future block CAR (30/11, no implementation)
+
+## A1. Writers that must invalidate an edition's block (the "dirty" set)
+
+These are all the points that change persistent CE state today, checked by grep on the v376 source.
+
+| writer | file | what it changes | block to invalidate |
+|---|---|---|---|
+| `ExpandedUniversal_CarInsertFixtures` | expanded_universal_car.c | adds fixtures, ledger and events (bumps `position_revision`) | edition of the inserted fixtures |
+| `ExpandedUniversal_CarPruneEdition` | expanded_universal_car.c | removes an edition's fixtures (the archive keeps the summary) | that edition (block removed) and the archive |
+| `ExpandedUniversal_CarHoldEdition` | expanded_universal_car.c | HELD/released state of the events | edition |
+| `ExpandedUniversal_CarRescheduleEvent` | expanded_universal_car.c:1700 | fixture `day_index` | edition, plus the global club/day check |
+| `CarSaveClaim` / `CarSaveRelease` / `CarSaveCompletion` / `CarSaveCpuBatch(Ex)` | expanded_universal_car.c | ledger CLAIMED/COMPLETED, score, events, clock | edition of the fixture and the clock header |
+| `ExpandedUniversal_RunDue` (registry) | fixture registry | due → claim/complete path | edition |
+| **`resolve_placeholders`** | expanded_ce_engine.c:4224 | **writes the fixtures' `home`/`away` directly, without bumping `position_revision`** | every edition that contains the placeholder. **Critical: without an explicit dirty mark the cache would keep the placeholder.** |
+| historical result (`HISTORICAL_PRE`) | expanded_ce_engine.c:2635 | ledger score of pre-START fixtures | edition |
+| `ExpCe_Tick` and the `ed_log` transitions (CREATED, PARTICIPANTS, RULES_ADOPTED, SCHEDULED, ACTIVE, PHASE_ADVANCED/SKIPPED, COMPLETED, ARCHIVED, PRUNED, BLOCKED, DEFERRED, INTERIM_SNAPSHOT, LAST_EDITION) | expanded_ce_engine.c | the edition's lifecycle record (UL01) | lifecycle block of the edition |
+| `ExpCe_BlockEdition` | engine:3314 | block/why | edition lifecycle and its dependants |
+| `ExpCe_SetPoolClubs` | engine:5594 | pool entrants | lifecycle of the editions that use them |
+| `ExpCe_BeginWorld` / `ExpCe_DecodeHex` / `CarRestore` / `CarBegin` | engine / car | the whole state | everything (full rebuild of the cache) |
+| `ExpandedUniversal_ArchiveCloseEdition` | car | archive summaries (UA01) | archive block (append-only) |
+| `FifaRecord`, `DisciplineRecord`, `PlayerDisciplineRecord`, `PlayerIdentityRecord` | car | global FR01 / discipline / PD / PI sections | their own sections: global, not per edition. Candidates for append-only journal blocks. |
+
+**Design rule:** do not rely on `position_revision`. Add an explicit `ExpCar_MarkDirty(edition)` called by every writer in the table. A debug test should compare the cached bytes against a full re-serialisation, as the roster `EQUIVALENCE PASS` does today.
+
+## A2. Global readers and checks for SAVE / CONTINUE
+
+These must stay, or be recomputed. They are not per-block.
+
+- **Clock:** `living_world.now` must equal the CE registry clock (`CarPeekClock`, v284) and `first_year`. It stays in a header block.
+- **Registry** (`ExpandedUniversal_ValidateRestore`): event_id and fixture key globally unique, club/day unique, ledger↔fixture↔event pairing, no completion in the future.
+  - Per-block validation is not enough: event_id or club/day collisions between editions need a global index.
+  - At CONTINUE the index is rebuilt in full (today about 1.5 s at 1.2M with the index).
+  - At SAVE the insert hash sets already held in memory are enough.
+- **Archive:** `ExpArchive_AuditFixtures` (archive against fixtures/ledger), and no archived edition may still own live fixtures.
+- **Lifecycle:** `ExpCe_ValidateHex` (UL01), then `ExpCe_ValidateAfterRestore` after the restore. The latter may legitimately change state: 1 time in 12 in the world_cycle test.
+- **Qualifications / placeholders:** successor and provenance of the editions. Unresolved placeholders are allowed only in national fixtures (`ExpCe_IsPlaceholderKey`, CanRestoreRosters fix v376).
+- **Rosters / identity:**
+  - `universal_rosters` is mandatory for a universal CAR;
+  - `CarCoversClubs`: every club fixture has a roster (nationals excluded);
+  - `CanRestoreRosters`;
+  - PI01/PD (player identity and discipline), validated by `ExpPd_Validate`.
+- **FIFA:** `ExpFifa_Decode` against the seed identity (211 nations).
+- **RNG:** `random_seed` and the other RNG fields stay in the main JSON sections (`FX("random_seed")`), captured in the same synchronous pass as the snapshot. The block format must not move them out of that instant.
+- **Anti-replay:**
+  - ledger CLAIMED → CONTINUE with `replay=FORBIDDEN_ON_CLAIMED`, plus the recovery mark (`CarMarkRecovery`);
+  - in the tests, the `s_dupes` counter;
+  - this must stay global: ledger states travel with their edition's block, but the "no CLAIMED without recovery" check covers all of them.
+- **Owner:** `savejson_universal_owner_for` (universal_engine is a string), plus `og_resident` for old CARs.
+
+## A3. Negative tests to prepare for the block format
+
+**Already measured on the current format** (`car_baseline` in run_test_expanded_ce_scale.sh):
+- a flipped hex digit is REFUSED;
+- a cut inside the registry, a cut at half and a missing closing brace are ACCEPTED by the CE validator alone. A missing section counts as an "old CAR"; the refusal comes from the full check and the container hash.
+
+**Cases needed for the new format.** Each one must be REFUSED by the CE format itself, keeping the CAR (file-preserved) and logging the reason.
+1. **Missing block:** the index lists edition E but its block is absent.
+2. **Truncated block:** wrong length or per-block hash mismatch.
+3. **Duplicate block:** two blocks for the same edition, or the same event_id in two blocks.
+4. **Stale block:** a block from an earlier generation (generation/digest in the index does not match), for example after a partial write or a copy from another CAR.
+5. **Wrong world:** a world=9697 block inside a 2627 CAR, or the reverse.
+6. **Index vs content:** a block holding fixtures of an edition other than the declared one.
+7. **Global collision across blocks:** the same club/day in two different blocks. The global check must catch it, not the per-block one.
+8. **Missing global section** (clock/registry header) while blocks are present.
+9. **Old CAR without an index:** it is converted; after the first save the digest equals the old one (round-trip like `car_baseline`).
+
+**Harness:** extend `car_baseline` (synthetic deterministic registry, 30k→1.2M) and `test_expanded_ce_world_cycle` (real catalogue) with these cases. A field-wise digest is already available (`reg_digest`, `sig`).
+
+## A4. Atomic write without temporary copies or double serialisations
+
+**Current flow (v376: `car_ops_prepare` → encode → write → verify)**
+1. Snapshot capture: copy of the rosters and of **the whole CE registry** (6 MB at 33k fixtures, about 250 MB at 1.2M).
+2. Serialisation of the roster and CE parts.
+3. `CarImage_Splice` into **one full image**: another copy of everything.
+4. Validation of the full image (`savejson_career_civil_clock_ok_for`, now about 65 ms at 33k).
+5. Block plan and zstd, reusing unchanged frames.
+6. `swos_io_save_atomic` (temp file, then rename).
+7. Byte-by-byte read-back: the file is decoded and compared with the image (memcmp).
+
+**Copies and work that can be removed**
+- **(a) Copy-on-write snapshot per edition:** copy only the dirty editions (A1). Clean editions are already serialised in the cache with immutable bytes.
+- **(b) No splice:** zstd can compress straight from a list of parts (main, cached blocks, new blocks), and the per-block frames are already independent. This removes the full image from RAM, which is the 0.7 GB peak measured by car_baseline at 1.2M.
+- **(c) Validate only the new blocks,** plus the global A2 checks on in-memory indexes. A clean block keeps the validation result of its identical bytes, keyed by hash.
+- **(d) Verify by per-block hash** after the read-back, without rebuilding the image for a full memcmp. The container hash already covers the file's integrity.
+- **(e) Atomicity unchanged:** the whole file is still written to a temp file and renamed. Writing only the changed blocks to disk (an append/journal file) would be a later step needing separate approval.
+
+**Expected effect** (estimate, not measured): at 1.2M a typical weekly save touches only the editions that played that week (a few percent). That means a few hundred ms instead of 4–8 s, and a RAM peak close to the size of the dirty blocks instead of about 0.7 GB.

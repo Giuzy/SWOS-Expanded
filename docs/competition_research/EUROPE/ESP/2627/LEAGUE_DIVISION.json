@@ -61878,6 +61878,33 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:9c77415906104aec7658ec79c0160a456b7c9e1fb93970de55cc6e5daa58df5c": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+          "fields": {
+            "calendar": {
+              "matches": 138,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-27",
+                "2026-11-28"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Sat": 46,
+                "Sun": 50,
+                "Mon": 13,
+                "Wed": 6,
+                "Thu": 6,
+                "Fri": 13,
+                "Tue": 4
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
         }
       }
     }
@@ -87261,6 +87288,31 @@
                 "Fri": 12,
                 "Sat": 63,
                 "Sun": 63,
+                "Mon": 24
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:3ac17e3d19dea3de2c44a629b1245fccffa260ecb64b62af0436ed468ef05fca": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/SP2.csv",
+          "fields": {
+            "calendar": {
+              "matches": 172,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-27",
+                "2026-11-28",
+                "2026-11-29"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 13,
+                "Sat": 68,
+                "Sun": 67,
                 "Mon": 24
               },
               "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"

@@ -22188,6 +22188,29 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:45c64e3ab9525dc09711b67110306e4b8cd97c6626a4e55e173dd928f543ebdd": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+          "fields": {
+            "calendar": {
+              "matches": 105,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": []
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 10,
+                "Sat": 37,
+                "Sun": 42,
+                "Mon": 14,
+                "Wed": 1,
+                "Thu": 1
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
         }
       }
     }

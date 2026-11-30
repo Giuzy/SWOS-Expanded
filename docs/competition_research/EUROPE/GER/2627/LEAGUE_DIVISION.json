@@ -22404,6 +22404,26 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:9f2486701e3cacd90fce64985b7cc28032392738098df73440688d36a8447186": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "fields": {
+            "calendar": {
+              "matches": 99,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": []
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 11,
+                "Sat": 63,
+                "Sun": 25
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
         }
       }
     }
@@ -57306,6 +57326,30 @@
                 "Fri": 23,
                 "Sat": 49,
                 "Sun": 36
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:fcf469c8ab2f447dd520d87d71bc266546d13541446bbd4195035babedaf6eb0": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/D2.csv",
+          "fields": {
+            "calendar": {
+              "matches": 117,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-27",
+                "2026-11-28",
+                "2026-11-29"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 25,
+                "Sat": 53,
+                "Sun": 39
               },
               "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
             }

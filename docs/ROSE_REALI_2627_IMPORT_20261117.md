@@ -1,3 +1,9 @@
+## 30/11/2026 — Offline batch EXTRA planner (v381, no active data)
+Recovered local audit covers 855/855 groups: 82 exact, 265 alias leads, 474 unmatched locally, 34 unbound; not new-player counts. Offline `SWOS_Roster_Research/verified_extra_batch.py` prepares all supplied verified proofs together, preserving base and previous EXTRA slots, with no writes or automatic source certification. Synthetic selftest PASS; complete real-data run and Windows/gameplay/CONTINUE NP. See RG-ROSTER-EXTRA-IMPORT / NAME for limits and remaining evidence. No new active players.
+
+## 30/11/2026 — Post-v381 EXTRA audit
+All original candidate shards checked; source-ID join confirms six already imported, and partial active-roster join demonstrates many nominal aliases. See RG-ROSTER-EXTRA-IMPORT / NAME (full candidate census and partial live-data join) for counts, evidence and limits. No active data added; unresolved candidates remain in their original evidence shards.
+
 ## 30/11/2026 — v381 candidate: EXTRA batch
 Three additional verified EXTRA players (Alex Graham, Kane Richardson, Marouane Admar) appended across England/France, existing base unchanged, no new runtime readers/writers. Four already-present aliases excluded; incomplete/late/uncertain candidates held. Evidence and limits in RG-ROSTER-EXTRA-IMPORT / NAME. ST SI, C/Windows/gameplay/CONTINUE/performance NP.
 

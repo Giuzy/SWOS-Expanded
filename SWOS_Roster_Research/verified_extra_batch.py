@@ -1,0 +1,269 @@
+"""Offline, read-only planning of verified EXTRA appends. Never runs in the game.
+
+Inputs are the already-loaded canonical TEAM/EXTRA documents, original candidate
+shards, national map and packed pool names. Output contains only replacement
+EXTRA documents in memory. Publish them together in the normal reviewed Git
+commit, not by a second runtime writer or by altering the research SQLite.
+"""
+from copy import deepcopy
+import re
+import unicodedata
+import uuid
+from hashlib import sha1
+import json
+from pathlib import Path
+
+# Same UUID namespace and match checksum as sorgenti/scripts/world_import.py.
+NAMESPACE = uuid.UUID('af19cc5a-6529-537b-935b-407bd73b75fb')
+SKILLS = ('passing', 'velocity', 'heading', 'tackling', 'control', 'speed', 'finishing')
+CUTOFF = '2026-07-01'
+
+
+def norm(value):
+    value = str(value).casefold().translate(str.maketrans({'ø': 'o', 'ł': 'l', 'ð': 'd', 'þ': 'th'}))
+    return ''.join(c for c in unicodedata.normalize('NFKD', value) if c.isalnum())
+
+
+def canonical(club_id, slot=None):
+    key = '2627/team/' + club_id
+    if slot is not None:
+        key += '/player/' + str(slot)
+    return str(uuid.uuid5(NAMESPACE, key))
+
+
+def checksum(players):
+    return sha1(bytes(x for p in players for x in (p['position'] & 7, *(p[k] & 15 for k in SKILLS), p['price'] & 255))).hexdigest()[:16]
+
+
+def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, proofs):
+    """Return (replacement_docs, outcomes); no input mutation, no writes.
+
+    A proof is an explicitly verified source join, not a nominal observation.
+    Required: clubKey, clubId, source, sourceId, candidateName, fullName,
+    gameName, fifa, position, shirt, cutoff, identityEvidence, membershipEvidence,
+    sources (URLs). The caller must review actual evidence incl. aliases and
+    senior registration; presence of these fields is NOT independent certification.
+    pool_names must include all non-placeholder real packed pool player names.
+    """
+    owners, overlays, names, ids, observed, national = {}, {}, set(), set(), {}, {}
+    existing_sources, aliases, associations = set(), {}, {}
+    def remember(name, identity):
+        names.add(norm(name))
+        parts = str(name).split()
+        if parts and norm(parts[-1]):
+            aliases.setdefault(norm(parts[-1]), set()).add(identity)
+    for r in national_records:
+        fifa, code = r['fifa'], r['expanded']['nationality']
+        if fifa in national or type(code) is not int or not 0 <= code < 214:
+            raise ValueError('invalid nationality mapping')
+        national[fifa] = code
+        raw_file = r.get('source', {}).get('team_file')
+        if raw_file is not None and raw_file != 255:
+            associations.setdefault(raw_file, set()).add(fifa)
+    for folder, docs in (('TEAM', team_docs), ('EXTRA', extra_docs)):
+        for file, doc in docs.items():
+            if doc.get('type') != ('team' if folder == 'TEAM' else 'squad_extras'):
+                raise ValueError('unexpected source type: ' + file)
+            if folder == 'EXTRA' and str(doc.get('world')) != '2627':
+                raise ValueError('wrong EXTRA world: ' + file)
+            for row in doc['teams']:
+                # National TEAM records are representations of people, not a
+                # second club membership; do not treat them as duplicate clubs.
+                if row['team']['country_number'] in range(80, 86):
+                    continue
+                uid = row['uuid']
+                index = owners if folder == 'TEAM' else overlays
+                if uid in index:
+                    raise ValueError('duplicate club key: ' + uid)
+                index[uid] = (file, row)
+                for p in row['players' if folder == 'TEAM' else 'extra_players']:
+                    remember(p['player_name'], p['uuid'])
+                    research = p.get('research', {})
+                    if research.get('full_name'):
+                        remember(research['full_name'], p['uuid'])
+                    if research.get('source') and research.get('source_id'):
+                        existing_sources.add((research['source'], str(research['source_id'])))
+                    if p['uuid'] in ids:
+                        raise ValueError('duplicate player UUID: ' + p['uuid'])
+                    ids.add(p['uuid'])
+    for name in pool_names:
+        remember(name, 'pool:' + norm(name))
+    for doc in candidate_docs.values():
+        if doc.get('schema') != 'SWOS_NOMINAL_EXTRA_CANDIDATES_1':
+            raise ValueError('unexpected candidate schema')
+        for club in doc['clubs']:
+            for g in club['groups']:
+                for o in g['observations']:
+                    key = (club['clubKey'], o['source'], str(o['sourceId']))
+                    observed.setdefault(key, set()).add((norm(g['name']), doc.get('country'), club.get('association'), club.get('file')))
+    changed, outcomes, used_sources = {}, [], set()
+    proofs = sorted(proofs, key=lambda p: (str(p.get('clubKey')), str(p.get('source')), str(p.get('sourceId'))))
+    for p in proofs:
+        key = (p.get('clubKey'), p.get('source'), str(p.get('sourceId')))
+        uid = key[0]
+        def reject(reason):
+            outcomes.append((key, reason))
+        if (p.get('cutoff') != CUTOFF or not isinstance(p.get('identityEvidence'), str) or not p['identityEvidence'].strip()
+                or not isinstance(p.get('membershipEvidence'), str) or not p['membershipEvidence'].strip()
+                or not isinstance(p.get('sources'), list) or not p['sources']
+                or any(not isinstance(s, str) or not s.startswith('https://') for s in p['sources'])):
+            reject('MISSING_VERIFIED_EVIDENCE'); continue
+        candidate = norm(p.get('candidateName', ''))
+        observations = observed.get(key, set())
+        if not candidate or len(observations) != 1 or next(iter(observations))[0] != candidate:
+            reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
+        if key[1:] in existing_sources:
+            reject('SOURCE_ALREADY_PRESENT'); continue
+        if key[1:] in used_sources:
+            reject('DUPLICATE_BATCH_SOURCE'); continue
+        if uid not in owners or not isinstance(p.get('clubId'), str) or not p['clubId'].startswith('club:') or canonical(p['clubId']) != uid:
+            reject('CLUB_ID_MISMATCH'); continue
+        file, base = owners[uid]
+        head = base['team']
+        _, country, association, candidate_file = next(iter(observations))
+        if country != association or candidate_file != file or associations.get(head['country_number']) != {country}:
+            reject('ASSOCIATION_OR_FILE_MISMATCH'); continue
+        if file not in extra_docs or extra_docs[file].get('country') != head['country_number']:
+            reject('OVERLAY_FILE_MISMATCH'); continue
+        old_file, old = overlays.get(uid, (file, None))
+        roster = base['players']
+        if len(roster) != 16 or checksum(roster) != base['checksum'] or old_file != file:
+            reject('BASE_CHECKSUM_OR_BINDING'); continue
+        if old is not None and (old['checksum'] != base['checksum'] or any(old['team'].get(k) != head[k] for k in ('country_number', 'team_ordinal', 'team_name'))):
+            reject('OVERLAY_BINDING'); continue
+        current_doc = changed.get(file, extra_docs[file])
+        current = next((r for r in current_doc['teams'] if r['uuid'] == uid), None)
+        extras = [] if current is None else current['extra_players']
+        if len(extras) >= 14:
+            reject('ROSTER_FULL'); continue
+        if any(re.match(r'^(TEST|RESERVE)(?:\s|$)', x['player_name'], re.I) for x in roster):
+            reject('BASE_PLACEHOLDER_REVIEW'); continue
+        if any(x['uuid'] != canonical(p['clubId'], i) for i, x in enumerate(roster + extras)):
+            reject('NONCANONICAL_SLOT'); continue
+        full, game = p.get('fullName'), p.get('gameName')
+        role, shirt, fifa = p.get('position'), p.get('shirt'), p.get('fifa')
+        if (not isinstance(full, str) or not norm(full) or not isinstance(game, str) or not game
+                or game != game.upper() or not game.isascii() or not 1 <= len(game) <= 22
+                or not re.fullmatch(r"[A-Z0-9 .'-]+", game) or type(role) is not int or not 0 <= role <= 7
+                or type(shirt) is not int or not 1 <= shirt <= 99 or fifa not in national):
+            reject('INVALID_PLAYER_FIELDS'); continue
+        if {norm(full), norm(game), candidate} & names:
+            reject('NAME_ALREADY_PRESENT_OR_HOMONYM'); continue
+        # Surname hits are review leads, not proof of the same person.
+        # Require explicit per-existing-record clearances for these leads.
+        possible = set()
+        for label in (full, game, p['candidateName']):
+            possible.update(aliases.get(norm(label.split()[-1]), ()))
+        reviewed = p.get('reviewedAliases', [])
+        if not isinstance(reviewed, list) or any(not isinstance(x, str) for x in reviewed) or possible - set(reviewed):
+            reject('POSSIBLE_ALIAS_REVIEW:' + ','.join(sorted(possible))); continue
+        if any(x['shirt_number'] == shirt for x in roster + extras):
+            reject('SHIRT_ALREADY_USED'); continue
+        new_uuid = canonical(p['clubId'], len(roster) + len(extras))
+        if new_uuid in ids:
+            reject('PLAYER_UUID_COLLISION'); continue
+        player = {'uuid': new_uuid, 'nationality': national[fifa], 'cached_match_value': 0,
+                  'shirt_number': shirt, 'player_name': game, 'position': role, 'face': 0,
+                  'flags': 0, 'cards': 0, 'injury': 0, 'status_bucket': 0,
+                  **dict.fromkeys(SKILLS, 0), 'price': 0, 'goal_stats': [0, 0, 0, 0], 'form': 0,
+                  'research': {'status': 'ATTRIBUTES_PENDING_ZERO', 'source': key[1], 'source_id': key[2],
+                               'full_name': full, 'fifa': fifa, 'membership_cutoff': CUTOFF,
+                               'identity_evidence': p['identityEvidence'], 'membership_evidence': p['membershipEvidence'],
+                               'reviewed_aliases': sorted(possible),
+                               'unknown_attributes': [*SKILLS, 'price', 'face'], 'sources': list(p['sources'])}}
+        if file not in changed:
+            changed[file] = deepcopy(extra_docs[file])
+        dest = next((r for r in changed[file]['teams'] if r['uuid'] == uid), None)
+        if dest is None:
+            dest = {'uuid': uid, 'checksum': base['checksum'],
+                    'team': {k: head[k] for k in ('country_number', 'team_ordinal', 'team_name')}, 'extra_players': []}
+            changed[file]['teams'].append(dest)
+        dest['extra_players'].append(player)
+        for label in (full, game, p['candidateName']):
+            remember(label, new_uuid)
+        ids.add(new_uuid); used_sources.add(key[1:])
+        outcomes.append((key, 'APPEND_PREPARED'))
+    return changed, outcomes
+
+
+def prepare(root, proofs):
+    """One read per input file, no file writes; use only from offline tooling."""
+    root = Path(root)
+    world = root / 'data_json/worlds/2627'
+    research = root / 'SWOS_Roster_Research/results_2627/import_candidates'
+    def read(path):
+        return json.loads(path.read_text(encoding='utf-8-sig'))
+    def load(folder):
+        return {p.name: read(p) for p in sorted(folder.glob('*.json'))}
+    teams, extras, candidates = load(world / 'teams'), load(world / 'squad_extras'), load(research / 'extras')
+    manifest = read(root / 'diagnostica/squad_extras_2627_manifest.json')
+    expected = {r['filename'] for r in manifest['country_files']}
+    if not expected or not expected <= teams.keys() or not expected <= extras.keys():
+        raise ValueError('incomplete native input files')
+    index = read(research / 'INDEX.json')
+    if index.get('schema') != 'SWOS_NOMINAL_IMPORT_INDEX_1' or index.get('researchYear') != 2026:
+        raise ValueError('wrong candidate index')
+    # The retained index is a completeness guard, not a sporting authority.
+    expected = {r['country'] + '.json': (r['clubs'], r['nameGroups']) for r in index['extras']}
+    actual = {file: (len(d['clubs']), sum(len(c['groups']) for c in d['clubs'])) for file, d in candidates.items()}
+    if not expected or expected != actual:
+        raise ValueError('candidate shard/index mismatch')
+    nationals = read(root / 'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')['records']
+    pool = read(world / 'competitions/bottom_pools.json')
+    names = []
+    for club in pool['clubs']:
+        for p in club.get('roster', {}).get('real_players', []):
+            record = bytes.fromhex(p['record'])
+            if len(record) != 38:
+                raise ValueError('invalid packed pool player')
+            name = record[3:26].split(b'\0', 1)[0].decode('latin-1').strip()
+            if not name:
+                raise ValueError('empty packed pool name')
+            names.append(name)
+    changed, outcomes = plan(teams, extras, candidates, nationals, names, proofs)
+    return {str((world / 'squad_extras' / file).relative_to(root)): doc for file, doc in changed.items()}, outcomes
+
+
+def selftest():
+    club = 'club:eng.example'
+    uid = canonical(club)
+    base = [{'uuid': canonical(club, i), 'player_name': 'BASE ' + str(i), 'position': 0,
+             'shirt_number': i + 1, 'price': 1, **dict.fromkeys(SKILLS, 0)} for i in range(16)]
+    row = {'uuid': uid, 'checksum': checksum(base), 'team': {'country_number': 8, 'team_ordinal': 1, 'team_name': 'EXAMPLE'}, 'players': base}
+    teams = {'ENG.json': {'type': 'team', 'teams': [row]}}
+    extras = {'ENG.json': {'type': 'squad_extras', 'world': '2627', 'country': 8, 'teams': []}}
+    groups = [{'name': name, 'observations': [{'source': 'TM', 'sourceId': str(i)}]} for i, name in enumerate(('Player One', 'Player Two', 'Player Three'), 1)]
+    candidates = {'ENG': {'schema': 'SWOS_NOMINAL_EXTRA_CANDIDATES_1', 'country': 'ENG', 'clubs': [{'clubKey': uid, 'association': 'ENG', 'file': 'ENG.json', 'groups': groups}]}}
+    nationals = [{'fifa': 'ENG', 'expanded': {'nationality': 8}, 'source': {'team_file': 8}}]
+    def proof(i, name, shirt):
+        return {'clubKey': uid, 'clubId': club, 'source': 'TM', 'sourceId': str(i), 'candidateName': name,
+                'fullName': name, 'gameName': name.upper(), 'fifa': 'ENG', 'position': 6, 'shirt': shirt,
+                'cutoff': CUTOFF, 'identityEvidence': 'synthetic identity', 'membershipEvidence': 'synthetic membership',
+                'sources': ['https://example.invalid/synthetic']}
+    a, b, c = proof(1, 'Player One', 30), proof(2, 'Player Two', 31), proof(3, 'Player Three', 31)
+    before = deepcopy((teams, extras, candidates))
+    out, results = plan(teams, extras, candidates, nationals, [], [c, b, a])
+    assert [r[1] for r in results] == ['APPEND_PREPARED', 'APPEND_PREPARED', 'SHIRT_ALREADY_USED']
+    ps = out['ENG.json']['teams'][0]['extra_players']
+    assert [x['uuid'] for x in ps] == [canonical(club, 16), canonical(club, 17)]
+    assert all(x['price'] == 0 and x['nationality'] == 8 for x in ps)
+    assert (teams, extras, candidates) == before
+    assert plan(teams, out, candidates, nationals, [], [a])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
+    assert plan(teams, extras, candidates, nationals, ['Player One'], [a])[1][0][1] == 'NAME_ALREADY_PRESENT_OR_HOMONYM'
+    assert plan(teams, extras, candidates, nationals, ['A. ONE'], [a])[1][0][1].startswith('POSSIBLE_ALIAS_REVIEW:')
+    assert plan(teams, extras, candidates, nationals, ['A. ONE'], [dict(a, reviewedAliases=['pool:aone'])])[1][0][1] == 'APPEND_PREPARED'
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, cutoff='2026-07-02')])[1][0][1] == 'MISSING_VERIFIED_EVIDENCE'
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, fifa='XXX')])[1][0][1] == 'INVALID_PLAYER_FIELDS'
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, sourceId='99')])[1][0][1] == 'SOURCE_ID_OR_CANDIDATE_MISMATCH'
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, clubId='club:eng.other')])[1][0][1] == 'CLUB_ID_MISMATCH'
+    full = deepcopy(out)
+    full['ENG.json']['teams'][0]['extra_players'] = [dict(ps[0], uuid=canonical(club, i), player_name='EXTRA '+str(i), shirt_number=40+i) for i in range(16, 30)]
+    for record in full['ENG.json']['teams'][0]['extra_players']:
+        record.pop('research', None)
+    assert plan(teams, full, candidates, nationals, [], [a])[1][0][1] == 'ROSTER_FULL'
+    assert norm('Þórður Ø Ł') == 'thord urol'.replace(' ', '')
+
+
+if __name__ == '__main__':
+    selftest()
+    print('verified EXTRA batch planner: PASS (synthetic only)')

@@ -347,7 +347,8 @@
  * Windows build/gameplay/CONTINUE NOT PROVEN. */
 /* v379 candidate: share TEAM decoding, canonical IDs and EXTRA binding metadata.
  * Existing EXTRA resident player store and CAR format unchanged. */
-#define SWOS_EXPANDED_VERSION "00.13.379"
+/* v380 candidate: append three verified EXTRA records; unknown attributes zero, provenance marked. */
+#define SWOS_EXPANDED_VERSION "00.13.380"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

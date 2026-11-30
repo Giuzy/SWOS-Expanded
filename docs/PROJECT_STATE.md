@@ -1,3 +1,6 @@
+## 30/11/2026 — EXTRA incremental import and unknown-attribute policy
+User authorizes zero only for missing attributes, with later redesign of attribute system. First three source-verified candidates prepared append-only: NEO DOBSON NORTHAMPTON TOWN (ENG, role 7, shirt 40, 27->28); LUKE BROWNE NOTTS COUNTY (IRL, role 3, shirt 23, 29->30); BENJAMIN RHYS HUGHES CAMBRIDGE UNITED (WAL, role 0, shirt 25, 23->24). Provenance and unknown attribute markers are in the same EXTRA records; source membership, identity and duplicate audit in RG-ROSTER-EXTRA-IMPORT. No fabricated nationality, no new data reader, no second roster, no change to valid records or 9697/CAR. No claim of complete 855 candidates or gameplay. Windows QA pending.
+
 ## 30/11/2026 — EXTRA validation v379
 User approves subsequent completion of missing attributes. All 855 name groups validated as source candidates, not 855 playable records. Exact counts and import blockers in RG-ROSTER-EXTRA-IMPORT and ROSE_REALI. No new active player records. Same-read diagnostic added, execution pending.
 

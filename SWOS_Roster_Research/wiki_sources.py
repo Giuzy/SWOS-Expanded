@@ -99,9 +99,11 @@ class Wiki:
         seq=self.cp.ensure(owner,field,[])
         if field=="wiki_squad_players":
             from player_roles import enrich
+            from research_noop import wiki_same
             for old in seq:
                 if {k:v for k,v in old.items() if k not in ("positionObservations","profileObservations")}=={k:v for k,v in row.items() if k not in ("positionObservations","profileObservations")}:
                     enrich(self.cp,old,row);return False
+                if wiki_same(old,row):return False
         if row not in seq:self.cp.append(seq,row);return True
         return False
     def error(self,label,e):

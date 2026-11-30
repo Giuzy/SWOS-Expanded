@@ -31,7 +31,11 @@ def words(s):
 STRUCTURE_TERMS={
     "singleLeg":r"\b(?:single[- ]leg|one[- ]legged)\b",
     "twoLegs":r"\b(?:two[- ]legged|two legs|home and away)\b",
-    "roundRobin":r"\bround[- ]robin\b",
+    "roundRobin":r"\b(?:round[- ]robin|play each ?other (?:once|twice|three times|four times))\b",
+    "averagePoints":r"\b(?:average points|promedio|points average)\b",
+    "pointsCarry":r"\b(?:points (?:are )?(?:carried|retained|halved|reset)|carry over points)\b",
+    "bestPlaced":r"\b(?:better|higher|best)[- ]placed\b",
+    "tieBreak":r"\b(?:tie[- ]?break|goal difference|head[- ]to[- ]head)\b",
     "split":r"\b(?:league split|split into|championship group|relegation group)\b",
     "knockout":r"\b(?:knock[- ]?out|single elimination)\b",
     "playoffs":r"\bplay[- ]?offs?\b",
@@ -57,6 +61,24 @@ def structured_mentions(s):
     if windows:out["monthRangesMentioned"]=windows
     years=sorted({int(x) for x in re.findall(r"\b20\d{2}\b",s)})
     if years:out["yearsMentioned"]=years
+    for key,pattern in (
+        ("teamCountChangesMentioned",r"\b(?:expands?|changes?|transitions?|increase[sd]?|decrease[sd]?) from (\d{1,3})(?: teams(?: in 20\d{2})?)? to (\d{1,3}) teams\b"),
+        ("groupSizeRangesMentioned",r"\bgroups? of (\d{1,3}) to (\d{1,3}) teams\b")):
+        values=sorted({(int(a),int(b)) for a,b in re.findall(pattern,s,re.I)})
+        if values:out[key]=[list(v) for v in values]
+    for key,pattern in (
+        ("teamCountsMentioned",r"\b(\d{1,3}) teams\b"),
+        ("averageSeasonsMentioned",r"\baverage points of the last (\d{1,2}) seasons\b"),
+        ("tournamentTeamsMentioned",r"\b(\d{1,3})[- ]team tournament\b"),
+        ("qualifyingPlacesMentioned",r"\b(?:best|top) (\d{1,3}) teams qualify\b")):
+        values=sorted({int(v) for v in re.findall(pattern,s,re.I)})
+        if values:out[key]=values
+    dates=set()
+    for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+("+monthpat+r")\b",s,re.I):
+        if 1<=int(m[1])<=31:dates.add((MONTHS.index(m[2].title())+1,int(m[1])))
+    for m in re.finditer(r"\b("+monthpat+r")\s+(\d{1,2})(?:st|nd|rd|th)?\b",s,re.I):
+        if 1<=int(m[2])<=31:dates.add((MONTHS.index(m[1].title())+1,int(m[2])))
+    if dates:out["monthDayMentions"]=[list(v) for v in sorted(dates)]
     return out
 
 class Lines(HTMLParser):
@@ -139,7 +161,16 @@ def master(raw,region,names):
             normalized_note=words(s)
             named=[item for item in section["competitions"]
                    if len(norm(item["name"]))>=5 and re.search(r"(?<!\w)"+re.escape(words(item["name"]))+r"(?!\w)",normalized_note)]
-            # Avoid attributing a shared or multi-competition statement to one row.
+            # Country-scoped hints must never certify one competition.
+            if len(named)!=1:
+                details=structured_mentions(s)
+                relevant=topics(s)
+                if details or relevant:
+                    hint={"competitionsMentioned":[x["name"] for x in named],
+                          "reviewTopics":relevant,"adaptationMentioned":bool(RISK.search(s)),
+                          "noteSha256":hashlib.sha256(s.encode("utf-8")).hexdigest(),**details}
+                    values=section.setdefault("countryStatementLeads",[])
+                    if hint not in values:values.append(hint)
             for item in named if len(named)==1 else []:
                 facts={}
                 for key,pattern in (("groupsMentioned",r"\b(\d{1,2})\s+groups\b"),
@@ -236,7 +267,7 @@ class Sources:
                 matches=[x for x in p["competitions"] if x["sourceCategory"]==wanted and
                     (norm(x["name"])==norm(row.get("name","")) or
                      (wanted=="LEAGUE_TIER" and tier and x.get("sourceTier")==tier[1]))]
-                if matches:out.append(dict(p,competitions=matches))
+                if matches:out.append(dict({k:v for k,v in p.items() if k!="countryStatementLeads"},competitions=matches))
             elif p["source"]=="Falsobohemio" and cat=="LEAGUE_DIVISION" and tier and int(tier[1])<=(p.get("claimedTierCount") or 0):out.append(p)
         return out
 
@@ -255,6 +286,11 @@ def selftest():
     p2=master(m2,"CONMEBOL",names)["BOL"][0]
     assert p2["competitions"][0]["modStatementLeads"][0]["mentions"]=={"teamsMentioned":16,"roundsMentioned":30,"relegationPlacesMentioned":2}
     assert len(p2["competitions"][1]["modStatementLeads"])==1
+    assert p2["countryStatementLeads"][-1]["competitionsMentioned"]==["Division Profesional","Copa Bolivia"]
+    assert structured_mentions("Serie C expands from 20 to 24 teams in 2026")["teamCountChangesMentioned"]==[[20,24]]
+    assert structured_mentions("groups of 7 to 9 teams; average points of the last 3 seasons")["groupSizeRangesMentioned"]==[[7,9]]
+    assert structured_mentions("average points of the last 3 seasons")["averageSeasonsMentioned"]==[3]
+    assert structured_mentions("4 team tournament on 12 May and May 18")["monthDayMentions"]==[[5,12],[5,18]]
     m3=m.replace(b"</ul>",b"<li>Copa Bolivia: two-legged knockout from October to November 2025</li><li>Super Copa BoliviaX single-leg</li></ul>")
     notes=master(m3,"CONMEBOL",names)["BOL"][0]["competitions"][1]["modStatementLeads"]
     assert len(notes)==2 and notes[-1]["structureTerms"]==["knockout","twoLegs"]

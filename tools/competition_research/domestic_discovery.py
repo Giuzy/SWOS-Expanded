@@ -4,6 +4,7 @@ Derived research only; no native IDs, no CE writes, no future results.
 import json,re,urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from roster_storage import atomic,read
+from research_noop import candidate_facts, known_lead
 from research_status import report, progress
 from http_retry import time_budget, check_budget, DeadlineExceeded, HostCooldown
 from transfermarkt_source import (Transfermarkt,BASE,COUNTRY,TIER,NON_LEAGUE,BAD,
@@ -37,6 +38,21 @@ def result_status(candidates,seen,errors,added):
         return "NO DATA" if candidates else "NO ADAPTER"
     if errors or len(seen)<2:return "PARTIAL"
     return "ACQUIRED" if added else "NO NEW DATA"
+
+def publish_candidate(path, packet):
+    if path.exists():
+        if candidate_facts(read(path))==candidate_facts(packet):return False
+    elif not any(packet.get(k) for k in ("observations","externalSportsSourceLeads","archiveSourceLeads")):
+        return False
+    atomic(path,packet)
+    return True
+
+def finish_search(path, packet, baseline, status):
+    if candidate_facts(packet)!=baseline and any(packet.get(k) for k in ("observations","externalSportsSourceLeads","archiveSourceLeads")):
+        packet["lastSearch"]=status
+        atomic(path,packet)
+    else:
+        print("DIAG domestic run (local only) | "+packet["country"]+" | "+json.dumps(status,ensure_ascii=False),flush=True)
 
 def catalogue_rule_fields(obs,packet,refresh):
     related=[p for p in obs if p.get("kind")==packet["kind"] and (p.get("wikidataId")==packet.get("wikidataId") or (p.get("source")=="Wikidata" and p.get("sourceId")==packet.get("wikidataId")))]
@@ -86,16 +102,17 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
             path=output/(country+".json")
             old=read(path) if path.exists() else {"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1","country":country,"observations":[]}
             if old.get("country")!=country or old.get("schema")!="SWOS_DOMESTIC_COMPETITION_CANDIDATES_1":raise ValueError("Competition candidate file identity mismatch")
+            baseline=json.loads(json.dumps(candidate_facts(old),ensure_ascii=False))
             obs=old["observations"];before=len(obs);errors=[];seen=set();incomplete=False
             report(label,"SEARCHING","first tier and domestic cup")
             seeds=[];covered={p["kind"] for p in obs if p.get("kind") in ("LEAGUE_DIVISION","NATIONAL_CUP") and p.get("participants") and p.get("fields",{}).get("participants")=="V"};seen.update(p["kind"] for p in obs if p.get("kind") in ("LEAGUE_DIVISION","NATIONAL_CUP") and p.get("fields",{}).get("identity") in ("P","V"));review=False
             from sports_sources import source_leads
             existing_leads=old.setdefault("externalSportsSourceLeads",[])
             for lead in source_leads(country,year):
-                if lead not in existing_leads:existing_leads.append(lead)
+                if not known_lead(existing_leads,lead):existing_leads.append(lead)
             if fm_sources is not None and year==2026:
                 for lead in fm_sources.country(country,year)+([fm_sources.global_lead] if fm_sources.global_lead else []):
-                    if lead not in existing_leads:existing_leads.append(lead)
+                    if not known_lead(existing_leads,lead):existing_leads.append(lead)
                 official=getattr(fm_sources,"official",None)
                 if official is not None:
                     # Country catalogue is not a canonical matrix; only unresolved
@@ -104,15 +121,15 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                         not any(p.get("kind")==kind and p.get("fields",{}).get(f) in ("V","NA") for p in obs)
                         for kind in ("LEAGUE_DIVISION","NATIONAL_CUP"))}
                     for lead in official.country(country,unresolved,year):
-                        if lead not in existing_leads:existing_leads.append(lead)
-                atomic(path,old)
+                        if not known_lead(existing_leads,lead):existing_leads.append(lead)
+                publish_candidate(path,old)
             if archive is not None:
                 try:
                     with time_budget(10):
                         leads=archive.leads({"world":"2627","country":country})
                     merged={p["url"]:p for p in old.get("archiveSourceLeads",[])}
                     for lead in leads:merged.setdefault(lead["url"],lead)
-                    if merged:old["archiveSourceLeads"]=list(merged.values());atomic(path,old)
+                    if merged:old["archiveSourceLeads"]=list(merged.values());publish_candidate(path,old)
                 except Exception as e:errors.append(["RSSSF archive discovery",str(e)]);incomplete=True
             if catalogue is not None:
                 try:
@@ -128,7 +145,7 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                                 packet["fields"]["participants"]="P";covered.add(p["kind"])
                         else:review=True
                         key=observation_key(packet)
-                        if key not in keys:obs.append(packet);keys.add(key);atomic(path,old)
+                        if key not in keys:obs.append(packet);keys.add(key);publish_candidate(path,old)
                     # Directory identity alone does not close participant gaps.
                 except Exception as e:
                     incomplete=True;errors.append(["Domestic catalogue",str(e)]);report(label+"/Catalogue","ERROR",str(e))
@@ -156,7 +173,7 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                                     "fields":{f:"I" for f in FIELDS}}
                             packet["fields"].update(name="P",identity="P")
                             if r.get("source")=="WikipediaDirectory":packet["identityEvidenceSource"]=r["sourceUrl"]
-                            if packet not in obs:obs.append(packet);atomic(path,old)
+                            if packet not in obs:obs.append(packet);publish_candidate(path,old)
                             seen.add(kind)
                             if any(p.get("source")=="Wikidata" and p.get("sourceId")==lid and p.get("participants") for p in obs):continue
                             edition_jobs.setdefault(lid,(r,packet))
@@ -176,13 +193,12 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                                                  sourceUrl="https://www.wikidata.org/wiki/"+sid,
                                                  participants=[{"sourceId":k,"name":v} for k,v in sorted(clubs.items())],
                                                  fields=dict(packet["fields"],participants="P"))
-                                    if edition not in obs:obs.append(edition);atomic(path,old)
+                                    if edition not in obs:obs.append(edition);publish_candidate(path,old)
                             except (DeadlineExceeded,HostCooldown):raise
                             except Exception as e:incomplete=True;errors.append(["Wikidata",lid,str(e)]);report(label+"/Wikidata","ERROR",str(e))
                 except Exception as e:incomplete=True;errors.append(["Wikidata",str(e)]);report(label+"/Wikidata","ERROR",str(e))
             if tm.blocked:
-                old["lastSearch"]={"status":{k:"FOUND" if k in seen else "UNKNOWN" for k in ("LEAGUE_DIVISION","NATIONAL_CUP")},"errors":errors+[["Transfermarkt","blocked"]],"complete":False}
-                atomic(path,old)
+                finish_search(path,old,baseline,{"status":{k:"FOUND" if k in seen else "UNKNOWN" for k in ("LEAGUE_DIVISION","NATIONAL_CUP")},"errors":errors+[["Transfermarkt","blocked"]],"complete":False})
                 counts["handled"]+=1;counts["deferred"]+=1;counts["with_errors"]+=1
                 report(label,"PARTIAL" if seen else "NOT SEARCHED","Transfermarkt blocked; retry later")
                 continue
@@ -214,7 +230,7 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                         except ValueError as e:
                             errors.append([code,"participants",str(e)])
                         if packet not in obs:obs.append(packet)
-                        atomic(path,old)
+                        publish_candidate(path,old)
                         report(item,"FOUND",f"{season}; {len(packet.get('participants',[]))} observed participants; remaining fields unresolved")
                     except Exception as e:
                         errors.append([code,str(e)]);report(item,"ERROR",str(e))
@@ -223,8 +239,7 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
                             incomplete=True
                             if isinstance(e,(DeadlineExceeded,HostCooldown)):break
                 status={k:"FOUND" if k in seen else "UNKNOWN" for k in ("LEAGUE_DIVISION","NATIONAL_CUP")}
-                old["lastSearch"]={"status":status,"errors":errors,"complete":not tm.blocked and not incomplete}
-                atomic(path,old)
+                finish_search(path,old,baseline,{"status":status,"errors":errors,"complete":not tm.blocked and not incomplete})
                 print(f"DIAG domestic | country={country} previous={before} current={len(obs)} new={len(obs)-before} errors={len(errors)} incomplete={incomplete}",flush=True)
                 counts["handled"]+=1
                 counts["with_errors"]+=int(bool(errors))
@@ -233,8 +248,7 @@ def run(root,only=None,tm_factory=Transfermarkt,wiki_query=None,year=2026,source
             except Exception as e:
                 if blocks_source(e):tm.blocked=True
                 errors.append(["country",str(e)])
-                old["lastSearch"]={"status":{k:"FOUND" if k in seen else "UNKNOWN" for k in ("LEAGUE_DIVISION","NATIONAL_CUP")},"errors":errors,"complete":False}
-                atomic(path,old)
+                finish_search(path,old,baseline,{"status":{k:"FOUND" if k in seen else "UNKNOWN" for k in ("LEAGUE_DIVISION","NATIONAL_CUP")},"errors":errors,"complete":False})
                 counts["handled"]+=1;counts["with_errors"]+=1
                 counts["deferred" if isinstance(e,(DeadlineExceeded,HostCooldown,TimeoutError)) or tm.blocked else "failed"]+=1
                 report(label,"ERROR",str(e))
@@ -286,8 +300,12 @@ def selftest():
         assert "Requested season not evidenced" in bz["lastSearch"]["errors"][0][1]
         assert bz["lastSearch"]["complete"]
         assert [x["sourceId"] for x in bb["observations"]]==["BB1"]
+        before={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in out.glob("*.json")}
         assert run(root,tm_factory=FakeTM)==2
         assert read(out/"BLZ.json")==bz and read(out/"BRB.json")==bb
+        assert before=={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in out.glob("*.json")}
+        empty=out/"XXX.json"
+        assert not publish_candidate(empty,{"country":"XXX","observations":[],"externalSportsSourceLeads":[]}) and not empty.exists()
         # Timeout in Wiki must not erase earlier evidence or stop TM/next country.
         wiki_calls=[]
         def failed_wiki(q):
@@ -297,14 +315,11 @@ def selftest():
         assert len(wiki_calls)==2
         for country,old_packet in (("BLZ",bz),("BRB",bb)):
             packet=read(out/(country+".json"))
-            assert packet["observations"]==old_packet["observations"]
-            assert not packet["lastSearch"]["complete"]
-            assert packet["lastSearch"]["errors"][0]==["Wikidata","synthetic Wiki timeout"]
+            assert packet==old_packet  # transient failures stay in the local log
         class TimeoutTM(FakeTM):
             def page(self,path):
                 if path==COUNTRY+"11/saison_id/2026":raise DeadlineExceeded("synthetic TM timeout")
                 return super().page(path)
         assert run(root,tm_factory=TimeoutTM)==2
-        assert read(out/"BLZ.json")["observations"]==bz["observations"]
-        assert not read(out/"BLZ.json")["lastSearch"]["complete"]
+        assert read(out/"BLZ.json")==bz
         assert read(out/"BRB.json")==bb

@@ -5,6 +5,7 @@ from pathlib import Path
 from roster_storage import Store, StorageFailure, PublicationConflict, recover_snapshot, query_status_record, selftest as storage_selftest
 from http_retry import fetch, HostCooldown, DeadlineExceeded, BLOCKED, INFLIGHT, NEXT
 from research_status import report, outcome, progress, show_progress, WorkTotal
+from research_noop import known_lead, selftest as noop_selftest
 from player_roles import position_evidence, merge_positions
 from season_config import output_dir, cutoff, year_value
 
@@ -93,8 +94,8 @@ class SQLiteCheckpoint(Checkpoint):
                 self.dirty=False
                 self.unpublished+=int(changed)
             if self.unpublished and (force or self.unpublished>=self.publish_every or self.clock()-self.last_publish>=self.publish_seconds):
-                self.store.publish()
-                report("Roster country JSON","SAVED",f"{self.unpublished} durable SQLite checkpoints published")
+                published=self.store.publish(semantic_only=True)
+                report("Roster country JSON","SAVED" if published else "NO NEW DATA",f"{self.unpublished} durable SQLite checkpoints; "+("new research published" if published else "run metadata kept local"))
                 self.unpublished=0
                 self.last_publish=self.clock()
         except BaseException as exc:
@@ -370,6 +371,7 @@ def main(baseline=None):
             else:
                 raise AssertionError("Concurrent modification not detected")
         storage_selftest()
+        noop_selftest()
         # Actual SQLite durability/reopen with JSON publication deferred.
         from roster_storage import atomic, load_snapshot
         with TemporaryDirectory() as folder:
@@ -441,6 +443,8 @@ def main(baseline=None):
         roles_selftest()
         from role_backfill import selftest as backfill_selftest
         backfill_selftest()
+        from reep_source import selftest as reep_selftest
+        reep_selftest()
         from domestic_catalog import selftest as catalogue_selftest
         catalogue_selftest()
         from official_rule_sources import selftest as official_selftest
@@ -487,14 +491,14 @@ def main(baseline=None):
     results=store.load()
     if args.export_only:
         try:
-            store.publish();prepare_import(path,preview,data=results,year=YEAR)
+            store.publish(semantic_only=True);prepare_import(path,preview,data=results,year=YEAR)
             if YEAR!=2026:
                 from annual_delta import write_delta
                 write_delta(root,YEAR,scope='rosters')
         finally:store.close()
         return
     # Recover/publish work from earlier interrupted or pre-checkpoint runs first.
-    try:store.publish()
+    try:store.publish(semantic_only=True)
     except BaseException:
         store.close();raise
     cp=SQLiteCheckpoint(path,results,store,publish_every=20,publish_seconds=30)
@@ -656,7 +660,7 @@ def main(baseline=None):
                     for lead in packet.get("externalSportsSourceLeads",[]):
                         if lead.get("source")=="Daveincid" and lead.get("sourceScope")=="GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE":
                             leads=cp.ensure(bycode[code],"externalSportsSourceLeads",[])
-                            if lead not in leads:cp.append(leads,lead)
+                            if not known_lead(leads,lead):cp.append(leads,lead)
                 except (OSError,ValueError):continue
         # The competition BAT is an independent writer. Its atomic per-country
         # files can be read, never modified here; import only scoped observations.
@@ -694,7 +698,7 @@ def main(baseline=None):
             packets,seeds,errors=catalogue.country(code,YEAR)
             leads=cp.ensure(owner,"externalSportsSourceLeads",[])
             for lead in source_leads(code,YEAR):
-                if lead not in leads:cp.append(leads,lead)
+                if not known_lead(leads,lead):cp.append(leads,lead)
             observations=cp.ensure(owner,"domestic_source_observations",[])
             keys={domestic_key(p) for p in observations}
             for p in packets:
@@ -727,7 +731,7 @@ def main(baseline=None):
                 if leads:
                     dest=cp.ensure(country_leads,code,[])
                     for lead in leads:
-                        if lead not in dest:cp.append(dest,lead)
+                        if not known_lead(dest,lead):cp.append(dest,lead)
                 save()
         if not args.alternative_only:
             # All already collected archive names remain usable on retry, not
@@ -852,10 +856,13 @@ def main(baseline=None):
                     wiki.extra(e,known[uid]);save()
         print("\nPHASE 3/3: backfill missing roles, birth dates and nationalities on already collected EXTRA observations",flush=True)
         backfill(gaps.values(),cp,tm,run_role,YEAR,allow_tm=not args.skip_transfermarkt,allow_wd=not args.alternative_only)
+        if not args.skip_alternative:
+            from reep_source import backfill as reep_backfill
+            reep_backfill([bycode[t["fifa"]] for t in targets]+list(gaps.values()),cp,CACHE)
     finally:
         try:
             if not cp.failed:
-                flush_query_status();store.publish()
+                flush_query_status();store.publish(semantic_only=True)
         finally:store.close()
     groups=[extra_candidates_by_name(e,known[uid]) for uid,e in gaps.items() if uid in known]
     prepare_import(path,preview,data=results,year=YEAR)

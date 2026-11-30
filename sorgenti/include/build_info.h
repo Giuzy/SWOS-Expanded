@@ -349,7 +349,8 @@
  * Existing EXTRA resident player store and CAR format unchanged. */
 /* v380 candidate: append three verified EXTRA records; unknown attributes zero, provenance marked. */
 /* v381 candidate: complete typed participant collision keys; dynamic busy-day scratch. */
-#define SWOS_EXPANDED_VERSION "00.13.381"
+/* v382: one source-supported Polish EXTRA append; no reader/format change. */
+#define SWOS_EXPANDED_VERSION "00.13.382"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

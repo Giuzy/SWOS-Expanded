@@ -278,7 +278,13 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
             report("Import EXTRA "+country,"FOUND" if n else "NO DATA",f"{n} distinct club/name groups; not native player slots")
     else:
         extra_summary=retained_extra_summary(output,only)
-    atomic(output/("INDEX_"+only+".json" if only else "INDEX.json"),{"schema":"SWOS_NOMINAL_IMPORT_INDEX_1","researchYear":year,"countries":summary,"extras":extra_summary,"extrasIncluded":include_extras or bool(extra_summary),"extrasRefreshed":include_extras})
+    index_path=output/("INDEX_"+only+".json" if only else "INDEX.json")
+    index={"schema":"SWOS_NOMINAL_IMPORT_INDEX_1","researchYear":year,"countries":summary,"extras":extra_summary,"extrasIncluded":include_extras or bool(extra_summary),"extrasRefreshed":include_extras}
+    if index_path.exists():
+        previous=json.loads(index_path.read_text(encoding="utf-8-sig"))
+        if {k:v for k,v in previous.items() if k!="extrasRefreshed"}=={k:v for k,v in index.items() if k!="extrasRefreshed"}:
+            index=previous
+    atomic(index_path,index)
     return summary
 def selftest():
     import tempfile

@@ -1,3 +1,15 @@
+## 30/11/2026 — Reep identity backfill and actual import scope
+See RG-RESEARCH-REEP: profile/ID evidence only, no new membership or active record. World of SWOS already imported; continue verified batch EXTRA and CE mapping from available archives.
+
+## 30/11/2026 — External player/competition importer survey
+See RG-ROSTER-EXTRA-IMPORT / EA / CE: external importers and FM extraction candidates for links, source claims, gaps and next validation. No imported records.
+
+## 30/11/2026 — decisione utente: accelerare EXTRA e acquisire età
+L'utente chiede di inserire in blocco almeno i 445 unmatched locali, senza prolungare la certificazione individuale, e di acquisire anche l'età. Non equivalgono a 445 record runtime pronti: il censimento conserva nome/club/fonte e solo parte dei ruoli; nazionalità, maglia e nascita non sono presenti nei gruppi. V: schema effettivo `import_candidates/extras/ENG.json`, `POL.json`, `verified_extra_batch.py` e precheck RG-ROSTER-EXTRA-IMPORT/NAME: il planner richiede nazionalità mappata, ruolo 0..7, maglia libera, slot UUID/checksum, max 14 extra e identità non duplicata. Ridurre verifiche ripetute; arricchire per pagina rosa/ID fonte in batch, distinguere appartenenza stagionale provvisoria da prova 1 luglio; non inventare nazionalità, ruolo o data di nascita. Proposta tecnica non ancora implementata: conservare data di nascita o anno/età osservata con data e fonte nel record di ricerca, non alterare ABI PlayerFile/CAR senza progetto esplicito; calcolo al 1/7/2026 solo da data sufficientemente precisa. Maglia di gioco provvisoria richiede policy esplicita se quella reale è ignota. V HEAD branch 21a50a851983972e150181671cb191030c23dee5 v381; clone locale fallito DNS. Preparato Semik v382 precedente conservato. Nessun altro nuovo giocatore, nessuna build o commit in questo passaggio; non dichiarare 445 importati. ST lettura schema e HEAD SI; acquisizione profili, join globale, planner reale, C/Windows/gameplay/CONTINUE NP.
+
+## 30/11/2026 — v382 candidate: Polish EXTRA append and completed same-club audit
+855/855 groups checked locally (121 exact, 255 alias leads, 445 unmatched, 34 pool-unbound after TUR normalization correction). One append prepared: Ksawery Semik, Gornik Zabrze, POL, role 6, #24, 27→28, stable slot27. Official transfer and June return, later first-team listing; July1 permanent selection not directly documented. Unknown attributes zero per approval. Targeted global surname/pool scan and append ST SI; full real planner, C/Windows/gameplay/CONTINUE/performance NP. No changes to existing players/TEAM/9697/UI/CAR. See RG-ROSTER-EXTRA-IMPORT / NAME.
+
 ## 30/11/2026 — Player profile research and recovered data
 See RG-RESEARCH-PLAYER-PROFILES and RG-RESEARCH-FM-LEADS for the new additive age/nationality observations, recovered push audit, evidence and limits. Existing BAT/SQLite/cache unchanged in structure; no new native player or CAR data in this script-only update. Close all BATs before pull. Integrated and online tests NP.
 

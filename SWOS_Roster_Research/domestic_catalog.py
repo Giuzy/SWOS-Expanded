@@ -184,7 +184,7 @@ def rsssf_packets(raw,country,year,errors=None):
     return packets
 
 def observation_key(p):
-    return (p.get("source"),p.get("country"),p.get("kind"),p.get("sourceId"),p.get("name"),p.get("season"),p.get("scope"),p.get("wikidataId"),p.get("identityEvidence"),tuple(sorted((x.get("name",""),str(x.get("sourceId",""))) for x in p.get("participants",[]))),tuple(sorted(p.get("officialSourceLeads",[]))),tuple(sorted((x["field"],x["heading"],x["revision"],json.dumps(x.get("facts",[]),sort_keys=True)) for x in p.get("researchSectionLeads",[]))))
+    return (p.get("source"),p.get("country"),p.get("kind"),p.get("sourceId"),p.get("name"),p.get("season"),p.get("scope"),p.get("wikidataId"),p.get("identityEvidence"),tuple(sorted((x.get("name",""),str(x.get("sourceId",""))) for x in p.get("participants",[]))),tuple(sorted(p.get("officialSourceLeads",[]))),tuple(sorted((x["field"],x["heading"],json.dumps(x.get("facts",[]),sort_keys=True)) for x in p.get("researchSectionLeads",[]))))
 
 RULE_SECTIONS={
     "format":("format","competition format","league format","tournament format","competition system","league system"),

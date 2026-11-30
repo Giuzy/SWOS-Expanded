@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"SWOS_Roster_Research"))
 from http_retry import fetch as request_bytes
 from research_status import report, outcome, progress, show_progress, WorkTotal
+from research_noop import merge_leads, selftest as noop_selftest
 from competition_sources import Cached, Discovery, fd_route, fd_packet, rsssf_route, rsssf_packet, RSSSF, wanted as gap_fields, selftest as sources_selftest
 from research import COUNTRIES
 from evidence_delta import delta as evidence_delta, selftest as delta_selftest
@@ -29,15 +30,7 @@ def read(p):return json.loads(p.read_text(encoding="utf-8-sig"))
 def encode(x):return (json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode()
 def matrix_digest(obj):return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 def merge_source_leads(old, leads):
-    # FM documentation is versioned by content, not merely by its stable URL.
-    # Retain older evidence; deduplicate identical packets on repeated runs.
-    merged=list(old); urls={x['url'] for x in old}; added=0
-    for lead in leads:
-        if lead.get('scope')=='FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE':
-            if lead in merged: continue
-        elif lead['url'] in urls: continue
-        merged.append(lead); urls.add(lead['url']); added+=1
-    return merged,added
+    return merge_leads(old, leads, archive_url_only=True)
 def states(row):
     s=dict(row.get("fields",{}));s.update(row.get("operationalFields",{}));return s
 def missing(row,k):return states(row).get(k,"I")=="I"
@@ -110,14 +103,16 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
         else:changes[p][1]=obj
     def row_id(row):return row.get("row",row.get("researchKey"))
     def group_key(row):return row.get("technicalIdentity",{}).get("country") or row.get("country") or "GLOBAL_"+row["world"]
+    row_baseline={row_id(row):matrix_digest(row) for row in selected}
     def checkpoint(label,complete=False):
         nonlocal baseline,coverage_baseline,written_count
+        # A scan, retry or cached duplicate alone must not rewrite the matrix.
+        if not changes and matrix_digest(matrix)==baseline and not (complete and written_count):return
         for row in selected:
             rid=row_id(row)
-            if not complete and rid not in processed:continue
+            if matrix_digest(row)==row_baseline[rid]:continue
             st=states(row);partial=set(row.get("strictAcquisitionFields",[]))
             row["acquisitionAvailability"]={k:("AVAILABLE" if st.get(k)=="V" else "NA" if st.get(k)=="NA" else "PARTIAL" if st.get(k)=="P" or k in partial else "UNKNOWN" if st.get(k,"?")=="?" else "NO DATA" if k in searched[rid] else "SOURCE_ERROR" if k in attempted[rid] else "NOT_SEARCHED") for k in FIELDS}
-        if not complete and not changes and matrix_digest(matrix)==baseline:return
         if matrix_digest(read_matrix(mp))!=baseline or cp.read_bytes()!=coverage_baseline:
             raise RuntimeError("Concurrent matrix change; preserve current files and restart")
         matrix["strictAcquisitionSummary"]={"routes":len(ROUTES),"footballDataRoutes":fd_routes,"rowsScanned":scanned,"inventorySelected":len(selected),"gapCounts":gaps,"newObservations":inserted,"newSourceLeads":lead_count,"rowsWithoutRouteOrLead":no_source,"july1ApplicabilityUnknown":sum(states(r).get("july1","?")=="?" for r in selected),"errors":errors,"archiveIndexErrors":discovery.errors,"runComplete":complete,"rowsProcessed":len(processed),"scope":"OpenFootball exact routes, Football-Data observed league CSV, RSSSF two scoped 2026 participant routes plus archive leads, BetExplorer inspected 2026 first-tier routes; NO DATA is not absence; UNKNOWN is unreviewed; SOURCE_ERROR and NOT_SEARCHED distinguish missing adapter from a successful search. RSSSF links are not field evidence. No automatic status promotion."}
@@ -131,6 +126,7 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
         pending.update({p:(p.read_bytes(),data) for p,data in plan_matrix(mp,matrix).items()})
         n=publish_checkpoint(root,journal,pending)
         written_count+=n;changes.clear();baseline=matrix_digest(matrix);coverage_baseline=cp.read_bytes()
+        row_baseline.update((row_id(row),matrix_digest(row)) for row in selected)
         if n:report(label,"SAVED",f"{n} files; {inserted} new evidence packets so far")
     for route in progress("OpenFootball catalogue routes",ROUTES,overall=True):
         if changes:checkpoint("OpenFootball")
@@ -313,7 +309,7 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
     print("Scanned",scanned,"/",len(selected),"rows; new source leads",lead_count,"rows without route/lead",no_source,flush=True)
     for name,(calls,n,secs) in sorted(source_yield.items()):
         print(f"SOURCE_YIELD source={name} calls={calls} leads={n} seconds={secs:.1f} leads_per_min={(n*60/secs) if secs>0 else 0:.1f}",flush=True)
-    report("Competition matrix","SAVED",f"{inserted} new evidence packets; {written_count} file writes")
+    report("Competition matrix","SAVED" if written_count else "NO NEW DATA",f"{inserted} new evidence packets; {written_count} file writes")
     print("Observations",inserted,"errors",len(errors),"archive index errors",len(discovery.errors),"files",written_count,flush=True)
     print(f"RESULT competition matrix | new evidence packets={inserted} | new source leads={lead_count} | rows handled={len(processed)}/{len(selected)} | rows without route/lead={no_source} | errors={len(errors)} | archive errors={len(discovery.errors)} | file writes={written_count} | no automatic V/P promotion",flush=True)
 def selftest():
@@ -323,13 +319,14 @@ def selftest():
     assert matrix_digest({'a':1,'b':2})==matrix_digest({'b':2,'a':1})
     sources_selftest()
     delta_selftest()
+    noop_selftest()
     prior={"url":"fm","scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","pageSha256":"old"}
     archive={"url":"archive","scope":"archive"}
     new=dict(prior,pageSha256="new",competitions=[{"name":"League"}])
     old=[prior,archive]
     merged,added=merge_source_leads(old,[new,new,dict(archive,label="other")])
     assert added==1 and merged==old+[new]
-    assert merge_source_leads(merged,[new])==(merged,0) and prior["pageSha256"]=="old"
+    assert merge_source_leads(merged,[new,dict(new,pageSha256="cosmetic")])==(merged,0) and prior["pageSha256"]=="old"
     r=(1,"ENG","div1","2026-27/x.json","Men League 2026/27",2)
     a={"name":r[4],"matches":[{"round":"Matchday 1","date":"2026-08-01","team1":"A","team2":"B","score":{"ft":[9,0]}},{"round":"Matchday 2","date":"2026-08-08","team1":"B","team2":"A"}]}
     assert validate(encode(a),r)["july1"]==[]

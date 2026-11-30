@@ -1,3 +1,6 @@
+## 30/11/2026 — v382 candidate: Polish EXTRA append and completed same-club audit
+855/855 groups checked locally (121 exact, 255 alias leads, 445 unmatched, 34 pool-unbound after TUR normalization correction). One append prepared: Ksawery Semik, Gornik Zabrze, POL, role 6, #24, 27→28, stable slot27. Official transfer and June return, later first-team listing; July1 permanent selection not directly documented. Unknown attributes zero per approval. Targeted global surname/pool scan and append ST SI; full real planner, C/Windows/gameplay/CONTINUE/performance NP. No changes to existing players/TEAM/9697/UI/CAR. See RG-ROSTER-EXTRA-IMPORT / NAME.
+
 ## 30/11/2026 — v381 candidate: EXTRA batch
 Three additional verified EXTRA players (Alex Graham, Kane Richardson, Marouane Admar) appended across England/France, existing base unchanged, no new runtime readers/writers. Four already-present aliases excluded; incomplete/late/uncertain candidates held. Evidence and limits in RG-ROSTER-EXTRA-IMPORT / NAME. ST SI, C/Windows/gameplay/CONTINUE/performance NP.
 

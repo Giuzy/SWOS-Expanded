@@ -182,7 +182,7 @@ def main(argv):
         print("Invalid research launcher", file=sys.stderr)
         return 2
     mode, *args = argv
-    path = ROOT / "diagnostica" / "LOG" / ("RICERCA_" + mode + ".log")
+    path = ROOT / "diagnostica" / "LOG" / "local" / ("RICERCA_" + mode + ".log")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         log = path.open("a+", encoding="utf-8", newline="\n")
@@ -205,7 +205,7 @@ def main(argv):
         previous = signal.signal(signal.SIGINT, run.interrupt)
         rc = 1
         try:
-            run.write(f"[START] {stamp()} | {mode}\n[LOG] diagnostica/LOG/{path.name}\n")
+            run.write(f"[START] {stamp()} | {mode}\n[LOG] {path.relative_to(ROOT).as_posix()}\n")
             rc = run.run(mode, args)
         except Exception:
             run.write(traceback.format_exc())

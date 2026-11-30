@@ -5,6 +5,7 @@ import re
 import sqlite3
 import tempfile
 from pathlib import Path
+from research_noop import roster_facts
 
 SCHEMA = "COUNTRY_SHARDS_V1"
 def encode(value):
@@ -304,17 +305,18 @@ class Store:
             raise RuntimeError("Roster export verification failed")
         self._state("snapshot",digest(data))
         self.db.execute("DELETE FROM state WHERE key='export_pending'")
-    def publish(self):
+    def publish(self, semantic_only=False):
         self.db.execute("BEGIN IMMEDIATE")
         try:
             self._check()
             if self._pending_export() is None:
                 data=self.load()
                 published=self.db.execute("SELECT value FROM state WHERE key='snapshot'").fetchone()[0]
-                if digest(load_snapshot(self.path))!=published:
+                seed=load_snapshot(self.path)
+                if digest(seed)!=published:
                     raise PublicationConflict("Published roster changed; SQLite checkpoint retained; reconciliation required",self.dbpath,retryable=True)
-                if digest(data)==published and read(self.path).get("storage")==SCHEMA:
-                    self.db.commit();return
+                if read(self.path).get("storage")==SCHEMA and (digest(data)==published or (semantic_only and roster_facts(data)==roster_facts(seed))):
+                    self.db.commit();return False
                 paths=self._publication(data)
                 self._state("export_pending",encode({"digest":digest(data),"old":{
                     p.relative_to(self.path.parent).as_posix():digest(read(p)) if p.exists() else None for p in paths}}))
@@ -324,6 +326,7 @@ class Store:
             self._check()
             self._recover_export()
             self.db.commit()
+            return True
         except BaseException:
             self.db.rollback()
             raise
@@ -349,6 +352,19 @@ def recover_snapshot(dbpath,folder):
     finally:store.db.close()
 
 def selftest():
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/"candidates.json";db=Path(d)/"work.sqlite3"
+        atomic(p,{"targets":[{"fifa":"ENG"}],"existing_club_gaps":{},"errors":[]})
+        w=Store(p,db);w.publish()
+        paths=list(Path(d).rglob("*.json"));before={x:(x.read_bytes(),x.stat().st_mtime_ns) for x in paths}
+        data=w.load();data["errors"].append({"phase":"repeat error"});w.save(data)
+        assert not w.publish(semantic_only=True)
+        assert before=={x:(x.read_bytes(),x.stat().st_mtime_ns) for x in Path(d).rglob("*.json")}
+        w.close();w=Store(p,db)
+        assert w.load()["errors"]==[{"phase":"repeat error"}]
+        data=w.load();data["targets"][0]["players"]=[{"player":"Q1"}];w.save(data)
+        assert w.publish(semantic_only=True) and load_snapshot(p)==data
+        w.close()
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/"candidates.json"
         initial={"targets":[{"fifa":"ENG","leagues":[]}],"existing_club_gaps":{"x":{"association":"ENG","players":[]}},"errors":[{"phase":"old"}]}

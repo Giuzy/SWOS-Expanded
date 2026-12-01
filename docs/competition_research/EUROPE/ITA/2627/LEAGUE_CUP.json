@@ -237,6 +237,26 @@
           }
         }
       }
+    },
+    "manualReview20261201": {
+      "status": "REVIEWED_RESEARCH_NOT_RUNTIME",
+      "packet": "closure/automatic_insertion/ITA/2627/323.json#cupResearchInput",
+      "verifiedFields": {
+        "name": "V",
+        "identity": "P",
+        "participants": "V",
+        "format": "V",
+        "regulation": "V",
+        "movement": "NA",
+        "qualification": "V",
+        "july1": "NA",
+        "roundDates": "V",
+        "competitionDays": "V",
+        "evolution": "P",
+        "seasonChange": "V"
+      },
+      "priorEvidencePreserved": true,
+      "notes": "Corrected opening to August14 from published programme, nominal August16 retained. Full 60/60 native UUID join, geographic groups and seeds evidence, regulation 36/L reproduction, prizes, dates, history; remaining fields explicitly P. No future results. Block2: NOIF art49 and major Coppa Italia entry/fallback verified; yellow threshold corroborated, exact CGS application P. Block3: CGS arts19/21 discipline; native identity audit; R2 exception isolated, QF confirmed 8 Dec, R16 dates confirmed but day split candidate. 7V/3P/2NA; no runtime. Block4: official Lega Serie C programme 26 Oct verifies R16 3 Tue + 5 Wed; 8V/2P/2NA. Numeric ID is internal CE allocation, not missing public data."
     }
   }
 ]

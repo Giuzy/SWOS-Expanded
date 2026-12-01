@@ -1,1 +1,2256 @@
-{"archiveSourceLeads":[{"label":"Cambodia","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesc/cambod2027.html"}],"country":"CAM","externalSportsSourceLeads":[{"scope":"INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE","source":"GlobalSportsArchive","url":"https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614"},{"scope":"INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE","source":"GlobalSportsArchive","url":"https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050"},{"scope":"COUNTRY_DIRECTORY_NOT_FIELD_EVIDENCE","source":"League321","url":"https://www.league321.com/cambodia-football.html"},{"scope":"COMPETITION_ROUTE_NOT_EDITION_EVIDENCE","source":"Sofascore","url":"https://www.sofascore.com/football/tournament/cambodia/hun-sen-cup/18539"},{"adaptationMentioned":false,"competitions":[{"name":"Cambodian Premier League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Hun Sen Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"League cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"CAM","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"CAM","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"UNVERIFIED_DIRECTORY_ADDRESS","country":"CAM","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.facebook.com/camfootball1933/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"CAM","directory":"https://inside.fifa.com/en/about-fifa/associations/CAM","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://the-ffc.org"},{"authority":"CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED","country":"CAM","label":"Inspected landing page","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"a377918d6b8b1183ebc608dc87576e68886d05568c1b14ff0afa04d4fa755fc5","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/download"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"/premier-league","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/premier-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"/league-2","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/league-2"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"/development-league","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/development-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"Club","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/clubs"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"Fixtures","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/fixtures"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"Calendar","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/calendar"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"Statistics","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.cpl-cambodia.com/premier-league/stats/player"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Competition Regulations Cambodian Premier League 2026/27","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1784714317Amended_CPL_2026-27_COMPETITION_REGULATIONS.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"CPL Rules and Regulations 2024-25","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1723612394CPL_Rules_and_Regulations_2024-25_(ENG).pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Rule & Regulation Cambodian Premier League 22","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082174Rule_&_Regulation_CPL_22.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"CL2 2026_27 COMPETITION REGULATIONS_KH","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1792725191CL2_2026_27_COMPETITION_REGULATIONS_KH.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Cambodian League 2 - Rule and Regulation as of 2023/24","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1694769434Cambodian_League_2_-_Rule_and_Regulation_as_of_14_Sep_2023.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Cambodian League 2 Rule and Regulation Update on 14 Mar 2022","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082327Cambodian_League_2_Rule_and_Regulation_Update_on_14_Mar_2022_2.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Rule and Regulation of Cambodian League Cup 2023","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1675136026Rule_and_Regulation_of_Cambodian_League_Cup_2023.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Rule & Regulation Cambodian League Cup 22","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082265Rule_&_Regulation_of_CLC_22.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"PDF_LINK","label":"Krud Cambodian Super Cup 2026 Rules and Regulations","parent":"https://www.cpl-cambodia.com/download","reviewTopics":["format","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1787372835CSC_2026_Rules_and_Regulations.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"/profile/history","parent":"https://the-ffc.org","reviewTopics":["evolution"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://the-ffc.org/profile/history"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"៣០ មករា ២០២៥ Football Federation of Cambodia’s President Meets National Team Following ASEAN Cup 2024","parent":"https://the-ffc.org","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://the-ffc.org/news/football-federation-of-cambodias-president-meets-national-team-following-asean-cup-2024"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"CAM","documentKind":"HTML_LINK","label":"៣០ មករា ២០២៥ Cambodia National Team’s Gratitude and Commitment After ASEAN Cup 2024 Journey","parent":"https://the-ffc.org","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://the-ffc.org/news/cambodia-national-teams-gratitude-and-commitment-after-asean-cup-2024-journey-000000"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"CAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"CAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"}],"lastSearch":{"complete":false,"errors":[["BetExplorer","BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"FOUND"}},"observations":[{"country":"CAM","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/79/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"C. Premier League","participants":[{"name":"Phnom Penh Crown","sourceId":"16043"},{"name":"Nagaworld FC","sourceId":"25381"},{"name":"Svay Rieng","sourceId":"25383"},{"name":"Royal Cambodian Armed Forces","sourceId":"25384"},{"name":"MOI - Kompong Dewa FC","sourceId":"38230"},{"name":"Boeung Ket","sourceId":"40311"},{"name":"Angkor Tiger FC","sourceId":"49301"},{"name":"Kirivong Sok Sen Chey FC","sourceId":"57450"},{"name":"Visakha FC","sourceId":"65680"},{"name":"ISI Dangkor Senchey FC","sourceId":"78383"},{"name":"Life FC","sourceId":"98796"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"KHM1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/KHM1/saison_id/2026"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Cambodian Premier League","officialSourceLeads":["http://www.ffcambodia.com/"],"pageUrl":"https://en.wikipedia.org/wiki/Cambodian_Premier_League","researchSectionLeads":[{"field":"evolution","heading":"History","revision":1380197594,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1380197594#History"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Cambodian Premier League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","wikidataId":"Q1090809"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Hun Sen Cup","pageUrl":"https://en.wikipedia.org/wiki/Hun_Sen_Cup","researchSectionLeads":[{"field":"format","heading":"Format","revision":1385036889,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1385036889#Format"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Hun Sen Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","wikidataId":"Q3000412"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","kind":"LEAGUE_DIVISION","name":"Cambodian Premier League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q1090809","sourceUrl":"https://www.wikidata.org/wiki/Q1090809"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","kind":"NATIONAL_CUP","name":"Hun Sen Cup","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q3000412","sourceUrl":"https://www.wikidata.org/wiki/Q3000412"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Cambodia Premier League","participants":[{"name":"Angkor Tiger"},{"name":"Boeung Ket"},{"name":"ISI Dangkor Senchey FC"},{"name":"Kirivong Sok Sen Chey"},{"name":"Life FC Sihanoukville"},{"name":"MoI Kampong Dewa"},{"name":"Nagaworld"},{"name":"Phnom Penh Crown"},{"name":"Preah Khan Reach Svay Rieng"},{"name":"Royal Cambodian Armed Forces"},{"name":"Visakha"}],"scope":"SEASON_PARTICIPANT_LABELS_NOT_JULY1","season":"2026/27","source":"RSSSF","sourceId":"Cambodia Premier League","sourceSection":"Cambodia Premier League 2026/27","sourceUrl":"https://www.rsssf.org/tablesc/cambod2027.html"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Cambodian Premier League","officialSourceLeads":["http://www.ffcambodia.com/"],"pageUrl":"https://en.wikipedia.org/wiki/Cambodian_Premier_League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Cambodian Premier League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","wikidataId":"Q1090809"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Hun Sen Cup","pageUrl":"https://en.wikipedia.org/wiki/Hun_Sen_Cup","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Hun Sen Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia","wikidataId":"Q3000412"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Cambodian Premier League","scope":"COMPETITION_IDENTITY_NOT_PARTICIPANTS","season":"2026/27","source":"GlobalSportsArchive","sourceId":"81614","sourceUrl":"https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614"},{"country":"CAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Hun Sen Cup","scope":"COMPETITION_IDENTITY_NOT_PARTICIPANTS","season":"2026/27","source":"GlobalSportsArchive","sourceId":"81050","sourceUrl":"https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1","pilotResearchAudits":[{"date":"2026-12-01","head":"f7dfe8afcf73f5469f0c5588e8c700cb45e534fb","scope":"REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE","world":"2627","country":"CAM","source":"Transfermarkt","sourceId":"KHM1","season":"2026/27","category":"LEAGUE_DIVISION","name":"Cambodian Premier League","fields":{"name":"V","identity":"V","participants":"P","format":"P","regulation":"P","movement":"P","qualification":"P","july1":"NA","roundDates":"P","competitionDays":"P","evolution":"P","seasonChange":"P"},"sources":{"officialAnnouncement":"https://cpl-cambodia.com/post/289","officialOpening":"https://cpl-cambodia.com/post/300","officialDownload":"https://www.cpl-cambodia.com/download","regulationJune":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1780651024CPL_2026-27_COMPETITION_REGULATIONS.pdf","regulationPages":{"formatAndTieBreak":12,"movement":14,"qualification":15,"foreignQuota":18,"bench":26,"substitutions":27,"discipline":66},"amendedJuly":"https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1784714317Amended_CPL_2026-27_COMPETITION_REGULATIONS.pdf","officialFixturePage":"https://mail.cpl-cambodia.com/","officialRainStatement":"https://mail.cpl-cambodia.com/post/305","officialRound9":"https://cpl-cambodia.com/post/317","officialQualificationPrior":"https://cpl-cambodia.com/post/245","firstRound":"https://www.livesoccertv.com/competitions/cambodia/cambodia-premier-league/","resultsIndex":"https://matchdaysync.com/leagues/cambodia-cambodian-premier-league/results?season=2026-27","fixturesIndex":"https://matchdaysync.com/leagues/cambodia-cambodian-premier-league/fixtures?season=2026-27&split=home","secondaryEndA":"https://it.wikipedia.org/wiki/Premier_League_2026-2027_(Cambogia)","secondaryEndB":"https://liquipedia.net/lab/Football/FFC/Cambodian_Premier_League/2026-27"},"participants":{"officialClubCount":11,"sourceIds":["16043","25381","25383","25384","38230","40311","49301","57450","65680","78383","98796"],"nominalHeaderBlob":"c2d22490afccb18f58d6b438af455185c349d651","nominalClubCount":11,"nominalPlayerObservations":328,"nativeRegistrationVerified":false,"limits":"Sporting participant list confirmed by CPL announcement; all eleven already in nominal projection, current native TEAM/EXTRA mapping and July1 player membership not certified; no new club duplicates."},"format":{"status":"P_JUNE_OFFICIAL_INDEXED_ART6_4","stage1":{"teams":11,"meetings":2,"rounds":22,"gamesPerClub":20,"matches":110,"byesPerRound":1},"stage2":{"splitByStage1Rank":true,"top":{"teams":6,"meetings":2,"rounds":10,"gamesPerClub":10,"matches":30},"bottom":{"teams":5,"meetings":2,"rounds":10,"gamesPerClub":8,"matches":20,"byesPerRound":1},"carryPoints":"NOT_EXPLICITLY_VERIFIED"},"regularAndSplitMatches":160,"seasonRoundsIfAligned":32,"points":[3,1,0],"champion":"highest final points in top six","limits":"June official document indexed text only; amended July PDF inaccessible. Stage2 points carry/tie mechanism and stage dates need full text. Do not equate group count with clubs played or create synthetic byes as fixtures."},"regulation":{"status":"P_JUNE_OFFICIAL_INDEXED_EXCERPTS","match":{"benchMaximum":10,"matchSquadMaximum":21,"ordinarySubs":5,"ordinaryWindows":3,"foreignRegistrationMaximum":7,"foreignStartingListMaximum":6,"foreignOnPitchMaximum":5,"concussion":"Laws of the Game; detailed implementation not extracted"},"stage1TieBreak":["points","head-to-head points","head-to-head goal difference","head-to-head goals","reapply head-to-head to still tied subset","overall goal difference","overall goals","penalties if exactly two still tied and final match against one another","head-to-head fair play","overall discipline points ascending","draw lots"],"discipline":{"yellowThreshold":3,"yellowSuspension":1,"redSuspensionMinimum":1,"doubleYellowSuspension":1,"limits":"repeat accumulation/reset/carry between stages and exact fair play appendix not verified"},"limits":"June arts7.1,18 (page 18),31–33,84; no assertion amended version unchanged, no extra time rules for cross-tier playoff inferred."},"movement":{"status":"P_JUNE_ART8","secondTierChampion":"eligible with national licence; fallback second then third; no promotion if none licensed","bottomClubPlayoff":"last CPL vs League 2 runner-up, two legs, venue order conditional on floodlights; exact tie-break and interaction with fallback unresolved","licensing":"unlicensed CPL clubs subject to relegation; unlicensed last club can be replaced by licensed League 2 runner-up without playoff; article8.5 context incomplete; number of clubs may change","limits":"League2 not native CE and applicant eligibility required. Full July amendment + exact rule 8.5 required before applying; do not model as fixed 1 up/1 down."},"qualification":{"status":"P","championAfcLead":"June article indexed page15 indicates champion represents country in AFC club competition","precedingSeason":"FFC criteria for 2026/27 uses 2025/26 CPL and Hun Sen Cup plus licensing; 2027/28 slot count and access rounds not verified","limits":"No automatic qualification guessed; AFC allocation must resolve per edition."},"roundDates":{"firstMatch":"2026-09-05","firstMatchStatus":"V official announcement/opening","lastDateCandidates":["2027-05-17","2027-05-29"],"lastDateStatus":"P_CONFLICT_SECONDARY","july1":{"status":"NA","reason":"2026/27 competition not started on 2026-07-01; 2025/26 ended May; no future scores imported"},"openingBoundaryCandidate":"2026-09-04","templateKind":"GAME_TEMPLATE_2026 after 1 July","limits":"Full round calendar, breaks, split transition, playoff dates and actual expiry unknown; date conflict not resolved."},"competitionDays":{"basis":"six non-contiguous complete five-match first-stage round samples; indexed counts and published official fixtures, no scores","rounds":[{"week":1,"dates":[["2026-09-05",2],["2026-09-06",3]],"source":"LiveSoccerTV first-round programme + indexed MatchDaySync results"},{"week":2,"dates":[["2026-09-12",3],["2026-09-13",2]],"source":"indexed MatchDaySync result counts"},{"week":3,"dates":[["2026-09-19",2],["2026-09-20",3]],"source":"indexed MatchDaySync result counts"},{"week":4,"dates":[["2026-10-17",2],["2026-10-18",2],["2026-10-19",1]],"source":"indexed MatchDaySync original schedule (11 October snapshot); CPL statement confirms Monday fixture interrupted during play, not evidence of change to Monday"},{"week":10,"dates":[["2026-12-05",2],["2026-12-06",3]],"source":"CPL official current published schedule"},{"week":11,"dates":[["2026-12-12",2],["2026-12-13",3]],"source":"CPL official current published schedule"}],"sampleMatches":30,"weights":{"SAT":13,"SUN":16,"MON":1},"additionalDateLead":{"date":"2026-12-30","weekday":"WED","source":"GSA indexed reschedule lead, originally 29 November in separate secondary feed; not yet reconciled, exclude from ordinary distribution","status":"P"},"limits":"Provider indices cannot all be opened, mixed planned/played counts; official Week10/11 and opening round full; weeks4/2/3 source snippets; other rounds and phase2 uncounted. No claim only three weekdays used."},"evolution":{"status":"P","previousSeason":"2025/26 also 11, league retains eleven according to official opening; League2 cancellation/no movement is secondary lead only","limits":"Historical catalog since 1996 and annual changes not complete."},"seasonChange":{"status":"P","openingBoundaryCandidate":"2026-09-04","rule":"Previous edition must complete before new edition; one day before first scheduled match per approved game policy","limits":"No global June30 reset or invented dates; need confirmed expiry/League2 playoff."},"limits":["Full June PDF fetch 403 and July amended PDF cache miss; evidence is indexed page text, not visual inspection of full file","Never promote raw candidate statuses automatically or activate native club/roster/calendar/CE/CAR changes","No post-cutoff score or future real pairing imported"]}]}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Cambodia",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesc/cambod2027.html"
+    }
+  ],
+  "country": "CAM",
+  "externalSportsSourceLeads": [
+    {
+      "scope": "INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE",
+      "source": "GlobalSportsArchive",
+      "url": "https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614"
+    },
+    {
+      "scope": "INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE",
+      "source": "GlobalSportsArchive",
+      "url": "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050"
+    },
+    {
+      "scope": "COUNTRY_DIRECTORY_NOT_FIELD_EVIDENCE",
+      "source": "League321",
+      "url": "https://www.league321.com/cambodia-football.html"
+    },
+    {
+      "scope": "COMPETITION_ROUTE_NOT_EDITION_EVIDENCE",
+      "source": "Sofascore",
+      "url": "https://www.sofascore.com/football/tournament/cambodia/hun-sen-cup/18539"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Cambodian Premier League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Hun Sen Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "League cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "CAM",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "CAM",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "UNVERIFIED_DIRECTORY_ADDRESS",
+      "country": "CAM",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.facebook.com/camfootball1933/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "CAM",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/CAM",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://the-ffc.org"
+    },
+    {
+      "authority": "CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED",
+      "country": "CAM",
+      "label": "Inspected landing page",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "a377918d6b8b1183ebc608dc87576e68886d05568c1b14ff0afa04d4fa755fc5",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/download"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "/premier-league",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/premier-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "/league-2",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/league-2"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "/development-league",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/development-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "Club",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/clubs"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "Fixtures",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/fixtures"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "Calendar",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/calendar"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "Statistics",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.cpl-cambodia.com/premier-league/stats/player"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Competition Regulations Cambodian Premier League 2026/27",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1784714317Amended_CPL_2026-27_COMPETITION_REGULATIONS.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "CPL Rules and Regulations 2024-25",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1723612394CPL_Rules_and_Regulations_2024-25_(ENG).pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Rule & Regulation Cambodian Premier League 22",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082174Rule_&_Regulation_CPL_22.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "CL2 2026_27 COMPETITION REGULATIONS_KH",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1792725191CL2_2026_27_COMPETITION_REGULATIONS_KH.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Cambodian League 2 - Rule and Regulation as of 2023/24",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1694769434Cambodian_League_2_-_Rule_and_Regulation_as_of_14_Sep_2023.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Cambodian League 2 Rule and Regulation Update on 14 Mar 2022",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082327Cambodian_League_2_Rule_and_Regulation_Update_on_14_Mar_2022_2.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Rule and Regulation of Cambodian League Cup 2023",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1675136026Rule_and_Regulation_of_Cambodian_League_Cup_2023.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Rule & Regulation Cambodian League Cup 22",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1666082265Rule_&_Regulation_of_CLC_22.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "PDF_LINK",
+      "label": "Krud Cambodian Super Cup 2026 Rules and Regulations",
+      "parent": "https://www.cpl-cambodia.com/download",
+      "reviewTopics": [
+        "format",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1787372835CSC_2026_Rules_and_Regulations.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "/profile/history",
+      "parent": "https://the-ffc.org",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://the-ffc.org/profile/history"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "៣០ មករា ២០២៥ Football Federation of Cambodia’s President Meets National Team Following ASEAN Cup 2024",
+      "parent": "https://the-ffc.org",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://the-ffc.org/news/football-federation-of-cambodias-president-meets-national-team-following-asean-cup-2024"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "CAM",
+      "documentKind": "HTML_LINK",
+      "label": "៣០ មករា ២០២៥ Cambodia National Team’s Gratitude and Commitment After ASEAN Cup 2024 Journey",
+      "parent": "https://the-ffc.org",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://the-ffc.org/news/cambodia-national-teams-gratitude-and-commitment-after-asean-cup-2024-journey-000000"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "CAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "CAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "BetExplorer",
+        "BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "FOUND"
+    }
+  },
+  "observations": [
+    {
+      "country": "CAM",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/79/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "C. Premier League",
+      "participants": [
+        {
+          "name": "Phnom Penh Crown",
+          "sourceId": "16043"
+        },
+        {
+          "name": "Nagaworld FC",
+          "sourceId": "25381"
+        },
+        {
+          "name": "Svay Rieng",
+          "sourceId": "25383"
+        },
+        {
+          "name": "Royal Cambodian Armed Forces",
+          "sourceId": "25384"
+        },
+        {
+          "name": "MOI - Kompong Dewa FC",
+          "sourceId": "38230"
+        },
+        {
+          "name": "Boeung Ket",
+          "sourceId": "40311"
+        },
+        {
+          "name": "Angkor Tiger FC",
+          "sourceId": "49301"
+        },
+        {
+          "name": "Kirivong Sok Sen Chey FC",
+          "sourceId": "57450"
+        },
+        {
+          "name": "Visakha FC",
+          "sourceId": "65680"
+        },
+        {
+          "name": "ISI Dangkor Senchey FC",
+          "sourceId": "78383"
+        },
+        {
+          "name": "Life FC",
+          "sourceId": "98796"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "KHM1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/KHM1/saison_id/2026"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Cambodian Premier League",
+      "officialSourceLeads": [
+        "http://www.ffcambodia.com/"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Cambodian_Premier_League",
+      "researchSectionLeads": [
+        {
+          "field": "evolution",
+          "heading": "History",
+          "revision": 1380197594,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1380197594#History"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Cambodian Premier League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "wikidataId": "Q1090809"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Hun Sen Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Hun_Sen_Cup",
+      "researchSectionLeads": [
+        {
+          "field": "format",
+          "heading": "Format",
+          "revision": 1385036889,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1385036889#Format"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Hun Sen Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "wikidataId": "Q3000412"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "kind": "LEAGUE_DIVISION",
+      "name": "Cambodian Premier League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q1090809",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1090809"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "kind": "NATIONAL_CUP",
+      "name": "Hun Sen Cup",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q3000412",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q3000412"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Cambodia Premier League",
+      "participants": [
+        {
+          "name": "Angkor Tiger"
+        },
+        {
+          "name": "Boeung Ket"
+        },
+        {
+          "name": "ISI Dangkor Senchey FC"
+        },
+        {
+          "name": "Kirivong Sok Sen Chey"
+        },
+        {
+          "name": "Life FC Sihanoukville"
+        },
+        {
+          "name": "MoI Kampong Dewa"
+        },
+        {
+          "name": "Nagaworld"
+        },
+        {
+          "name": "Phnom Penh Crown"
+        },
+        {
+          "name": "Preah Khan Reach Svay Rieng"
+        },
+        {
+          "name": "Royal Cambodian Armed Forces"
+        },
+        {
+          "name": "Visakha"
+        }
+      ],
+      "scope": "SEASON_PARTICIPANT_LABELS_NOT_JULY1",
+      "season": "2026/27",
+      "source": "RSSSF",
+      "sourceId": "Cambodia Premier League",
+      "sourceSection": "Cambodia Premier League 2026/27",
+      "sourceUrl": "https://www.rsssf.org/tablesc/cambod2027.html"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Cambodian Premier League",
+      "officialSourceLeads": [
+        "http://www.ffcambodia.com/"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Cambodian_Premier_League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Cambodian Premier League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "wikidataId": "Q1090809"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Hun Sen Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Hun_Sen_Cup",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Hun Sen Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
+      "wikidataId": "Q3000412"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Cambodian Premier League",
+      "scope": "COMPETITION_IDENTITY_NOT_PARTICIPANTS",
+      "season": "2026/27",
+      "source": "GlobalSportsArchive",
+      "sourceId": "81614",
+      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614"
+    },
+    {
+      "country": "CAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Hun Sen Cup",
+      "scope": "COMPETITION_IDENTITY_NOT_PARTICIPANTS",
+      "season": "2026/27",
+      "source": "GlobalSportsArchive",
+      "sourceId": "81050",
+      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-01",
+      "head": "f7dfe8afcf73f5469f0c5588e8c700cb45e534fb",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "CAM",
+      "source": "Transfermarkt",
+      "sourceId": "KHM1",
+      "season": "2026/27",
+      "category": "LEAGUE_DIVISION",
+      "name": "Cambodian Premier League",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": {
+        "officialAnnouncement": "https://cpl-cambodia.com/post/289",
+        "officialOpening": "https://cpl-cambodia.com/post/300",
+        "officialDownload": "https://www.cpl-cambodia.com/download",
+        "regulationJune": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1780651024CPL_2026-27_COMPETITION_REGULATIONS.pdf",
+        "regulationPages": {
+          "formatAndTieBreak": 12,
+          "movement": 14,
+          "qualification": 15,
+          "foreignQuota": 18,
+          "bench": 26,
+          "substitutions": 27,
+          "discipline": 66
+        },
+        "amendedJuly": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1784714317Amended_CPL_2026-27_COMPETITION_REGULATIONS.pdf",
+        "officialFixturePage": "https://mail.cpl-cambodia.com/",
+        "officialRainStatement": "https://mail.cpl-cambodia.com/post/305",
+        "officialRound9": "https://cpl-cambodia.com/post/317",
+        "officialQualificationPrior": "https://cpl-cambodia.com/post/245",
+        "firstRound": "https://www.livesoccertv.com/competitions/cambodia/cambodia-premier-league/",
+        "resultsIndex": "https://matchdaysync.com/leagues/cambodia-cambodian-premier-league/results?season=2026-27",
+        "fixturesIndex": "https://matchdaysync.com/leagues/cambodia-cambodian-premier-league/fixtures?season=2026-27&split=home",
+        "secondaryEndA": "https://it.wikipedia.org/wiki/Premier_League_2026-2027_(Cambogia)",
+        "secondaryEndB": "https://liquipedia.net/lab/Football/FFC/Cambodian_Premier_League/2026-27"
+      },
+      "participants": {
+        "officialClubCount": 11,
+        "sourceIds": [
+          "16043",
+          "25381",
+          "25383",
+          "25384",
+          "38230",
+          "40311",
+          "49301",
+          "57450",
+          "65680",
+          "78383",
+          "98796"
+        ],
+        "nominalHeaderBlob": "c2d22490afccb18f58d6b438af455185c349d651",
+        "nominalClubCount": 11,
+        "nominalPlayerObservations": 328,
+        "nativeRegistrationVerified": false,
+        "limits": "Sporting participant list confirmed by CPL announcement; all eleven already in nominal projection, current native TEAM/EXTRA mapping and July1 player membership not certified; no new club duplicates."
+      },
+      "format": {
+        "status": "P_JUNE_OFFICIAL_INDEXED_ART6_4",
+        "stage1": {
+          "teams": 11,
+          "meetings": 2,
+          "rounds": 22,
+          "gamesPerClub": 20,
+          "matches": 110,
+          "byesPerRound": 1
+        },
+        "stage2": {
+          "splitByStage1Rank": true,
+          "top": {
+            "teams": 6,
+            "meetings": 2,
+            "rounds": 10,
+            "gamesPerClub": 10,
+            "matches": 30
+          },
+          "bottom": {
+            "teams": 5,
+            "meetings": 2,
+            "rounds": 10,
+            "gamesPerClub": 8,
+            "matches": 20,
+            "byesPerRound": 1
+          },
+          "carryPoints": "NOT_EXPLICITLY_VERIFIED"
+        },
+        "regularAndSplitMatches": 160,
+        "seasonRoundsIfAligned": 32,
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "champion": "highest final points in top six",
+        "limits": "June official document indexed text only; amended July PDF inaccessible. Stage2 points carry/tie mechanism and stage dates need full text. Do not equate group count with clubs played or create synthetic byes as fixtures."
+      },
+      "regulation": {
+        "status": "P_JUNE_OFFICIAL_INDEXED_EXCERPTS",
+        "match": {
+          "benchMaximum": 10,
+          "matchSquadMaximum": 21,
+          "ordinarySubs": 5,
+          "ordinaryWindows": 3,
+          "foreignRegistrationMaximum": 7,
+          "foreignStartingListMaximum": 6,
+          "foreignOnPitchMaximum": 5,
+          "concussion": "Laws of the Game; detailed implementation not extracted"
+        },
+        "stage1TieBreak": [
+          "points",
+          "head-to-head points",
+          "head-to-head goal difference",
+          "head-to-head goals",
+          "reapply head-to-head to still tied subset",
+          "overall goal difference",
+          "overall goals",
+          "penalties if exactly two still tied and final match against one another",
+          "head-to-head fair play",
+          "overall discipline points ascending",
+          "draw lots"
+        ],
+        "discipline": {
+          "yellowThreshold": 3,
+          "yellowSuspension": 1,
+          "redSuspensionMinimum": 1,
+          "doubleYellowSuspension": 1,
+          "limits": "repeat accumulation/reset/carry between stages and exact fair play appendix not verified"
+        },
+        "limits": "June arts7.1,18 (page 18),31–33,84; no assertion amended version unchanged, no extra time rules for cross-tier playoff inferred."
+      },
+      "movement": {
+        "status": "P_JUNE_ART8",
+        "secondTierChampion": "eligible with national licence; fallback second then third; no promotion if none licensed",
+        "bottomClubPlayoff": "last CPL vs League 2 runner-up, two legs, venue order conditional on floodlights; exact tie-break and interaction with fallback unresolved",
+        "licensing": "unlicensed CPL clubs subject to relegation; unlicensed last club can be replaced by licensed League 2 runner-up without playoff; article8.5 context incomplete; number of clubs may change",
+        "limits": "League2 not native CE and applicant eligibility required. Full July amendment + exact rule 8.5 required before applying; do not model as fixed 1 up/1 down."
+      },
+      "qualification": {
+        "status": "P",
+        "championAfcLead": "June article indexed page15 indicates champion represents country in AFC club competition",
+        "precedingSeason": "FFC criteria for 2026/27 uses 2025/26 CPL and Hun Sen Cup plus licensing; 2027/28 slot count and access rounds not verified",
+        "limits": "No automatic qualification guessed; AFC allocation must resolve per edition."
+      },
+      "roundDates": {
+        "firstMatch": "2026-09-05",
+        "firstMatchStatus": "V official announcement/opening",
+        "lastDateCandidates": [
+          "2027-05-17",
+          "2027-05-29"
+        ],
+        "lastDateStatus": "P_CONFLICT_SECONDARY",
+        "july1": {
+          "status": "NA",
+          "reason": "2026/27 competition not started on 2026-07-01; 2025/26 ended May; no future scores imported"
+        },
+        "openingBoundaryCandidate": "2026-09-04",
+        "templateKind": "GAME_TEMPLATE_2026 after 1 July",
+        "limits": "Full round calendar, breaks, split transition, playoff dates and actual expiry unknown; date conflict not resolved."
+      },
+      "competitionDays": {
+        "basis": "six non-contiguous complete five-match first-stage round samples; indexed counts and published official fixtures, no scores",
+        "rounds": [
+          {
+            "week": 1,
+            "dates": [
+              [
+                "2026-09-05",
+                2
+              ],
+              [
+                "2026-09-06",
+                3
+              ]
+            ],
+            "source": "LiveSoccerTV first-round programme + indexed MatchDaySync results"
+          },
+          {
+            "week": 2,
+            "dates": [
+              [
+                "2026-09-12",
+                3
+              ],
+              [
+                "2026-09-13",
+                2
+              ]
+            ],
+            "source": "indexed MatchDaySync result counts"
+          },
+          {
+            "week": 3,
+            "dates": [
+              [
+                "2026-09-19",
+                2
+              ],
+              [
+                "2026-09-20",
+                3
+              ]
+            ],
+            "source": "indexed MatchDaySync result counts"
+          },
+          {
+            "week": 4,
+            "dates": [
+              [
+                "2026-10-17",
+                2
+              ],
+              [
+                "2026-10-18",
+                2
+              ],
+              [
+                "2026-10-19",
+                1
+              ]
+            ],
+            "source": "indexed MatchDaySync original schedule (11 October snapshot); CPL statement confirms Monday fixture interrupted during play, not evidence of change to Monday"
+          },
+          {
+            "week": 10,
+            "dates": [
+              [
+                "2026-12-05",
+                2
+              ],
+              [
+                "2026-12-06",
+                3
+              ]
+            ],
+            "source": "CPL official current published schedule"
+          },
+          {
+            "week": 11,
+            "dates": [
+              [
+                "2026-12-12",
+                2
+              ],
+              [
+                "2026-12-13",
+                3
+              ]
+            ],
+            "source": "CPL official current published schedule"
+          }
+        ],
+        "sampleMatches": 30,
+        "weights": {
+          "SAT": 13,
+          "SUN": 16,
+          "MON": 1
+        },
+        "additionalDateLead": {
+          "date": "2026-12-30",
+          "weekday": "WED",
+          "source": "GSA indexed reschedule lead, originally 29 November in separate secondary feed; not yet reconciled, exclude from ordinary distribution",
+          "status": "P"
+        },
+        "limits": "Provider indices cannot all be opened, mixed planned/played counts; official Week10/11 and opening round full; weeks4/2/3 source snippets; other rounds and phase2 uncounted. No claim only three weekdays used."
+      },
+      "evolution": {
+        "status": "P",
+        "previousSeason": "2025/26 also 11, league retains eleven according to official opening; League2 cancellation/no movement is secondary lead only",
+        "limits": "Historical catalog since 1996 and annual changes not complete."
+      },
+      "seasonChange": {
+        "status": "P",
+        "openingBoundaryCandidate": "2026-09-04",
+        "rule": "Previous edition must complete before new edition; one day before first scheduled match per approved game policy",
+        "limits": "No global June30 reset or invented dates; need confirmed expiry/League2 playoff."
+      },
+      "limits": [
+        "Full June PDF fetch 403 and July amended PDF cache miss; evidence is indexed page text, not visual inspection of full file",
+        "Never promote raw candidate statuses automatically or activate native club/roster/calendar/CE/CAR changes",
+        "No post-cutoff score or future real pairing imported"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "head": "53731df743bbf86d87c847d4843d2f379658e654",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "CAM",
+      "category": "LEAGUE_DIVISION",
+      "name": "Cambodian League 2",
+      "season": "2026/27",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "P",
+        "regulation": "I",
+        "movement": "P",
+        "qualification": "?",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "officialClubCount": 5,
+        "names": [
+          "Phnom Penh City FC",
+          "Lion King FC",
+          "Siem Reap United",
+          "Chheu Tom Pursat FC",
+          "Kandal United FC"
+        ],
+        "source": "https://www.cpl-cambodia.com/post/315",
+        "sourceDate": "2026-11-26",
+        "nativeRegistrationVerified": false,
+        "existingKHM1ExactNameMatches": 0
+      },
+      "format": {
+        "status": "P",
+        "observedRounds": [
+          1,
+          2
+        ],
+        "observedMatchesPerWeek": 2,
+        "oddTeamByeExpected": true,
+        "meetings": "UNKNOWN",
+        "totalRounds": "UNKNOWN",
+        "totalMatches": "UNKNOWN"
+      },
+      "movement": {
+        "status": "P_SECONDARY_CORROBORATION_JUNE_CPL_ART8",
+        "champion": "direct promotion subject to national club licence",
+        "runnerUp": "two-leg playoff against last CPL club",
+        "limits": "licence fallback and tie-break require full amended rules",
+        "source": "https://sppthmey.com.kh/archives/97916"
+      },
+      "roundDates": {
+        "firstObservedOfficialMatch": "2026-11-22",
+        "openingDateCandidates": [
+          "2026-11-21",
+          "2026-11-22"
+        ],
+        "lastDateCandidate": "2027-04-12",
+        "status": "P",
+        "july1": "NA not started",
+        "template": "GAME_TEMPLATE_2026; no scores or future pairings"
+      },
+      "competitionDays": {
+        "sampleBasis": "official published weeks 2–7: 2 games per week; week2 28/29 Nov, week3 5/6 Dec, week4 12/13 Dec, week5 19/20 Dec, week6 26/27 Dec, week7 2/3 Jan",
+        "weights": {
+          "SAT": 6,
+          "SUN": 6
+        },
+        "sampleMatches": 12,
+        "status": "P_NOT_FULL_CALENDAR"
+      },
+      "evolution": {
+        "status": "P",
+        "returnAnnouncement": "2026-10-04",
+        "priorEdition": "2023/24 observed in official archive; intervening seasons and full history unverified"
+      },
+      "sources": {
+        "officialNews": "https://www.cpl-cambodia.com/post/315",
+        "officialSchedule": "https://mail.cpl-cambodia.com/",
+        "officialOverview": "https://cpl-cambodia.com/league-2",
+        "officialNewsIndex": "https://cpl-cambodia.com/public/league-2/posts",
+        "regulation": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1792725191CL2_2026_27_COMPETITION_REGULATIONS_KH.pdf",
+        "secondaryDates": "https://orcascore.com/en/league/cambodian-league-two",
+        "secondaryMovement": "https://sppthmey.com.kh/archives/97916"
+      },
+      "relatedEvidence": {
+        "premierLeague": "League 2 active this edition; do not model no promotion/relegation as current. Exact cross-tier licence and playoff conditions remain P.",
+        "superCup": {
+          "name": "Cambodian Super Cup",
+          "commercialName": "Krud Cambodian Super Cup 2026",
+          "date": "2026-08-30",
+          "participants": [
+            "Preah Khan Reach Svay Rieng",
+            "Visakha"
+          ],
+          "source": "https://cpl-cambodia.com/post/299",
+          "officialDate": "https://cpl-cambodia.com/super-cup",
+          "status": "P_RULES_AND_ENTRY_NOT_EXTRACTED",
+          "july1": "NA",
+          "noResultImported": true
+        },
+        "hunSenCup": {
+          "season": "2026/27",
+          "status": "P_PROVIDER_EVIDENCE",
+          "observedPhases": [
+            "provincial group stage",
+            "provincial quarter-finals",
+            "provincial semi-finals",
+            "provincial third place",
+            "provincial final",
+            "national playoffs",
+            "national round of 16",
+            "national quarter-finals",
+            "national semi-finals",
+            "national third place",
+            "national final"
+          ],
+          "firstDateLead": "2026-07-28",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050",
+            "https://www.playmakerstats.com/competition/cambodian-cup",
+            "https://orcascore.com/en/league/hun-sen-cup?tab=fixtures"
+          ],
+          "limits": "exact opening, pre-START eligibility, participant identities, provincial/first-tier alias contamination, qualification and legs unverified; no scores imported"
+        }
+      },
+      "limits": [
+        "Official news full page cache miss; indexed text names five clubs; official schedules corroborate all five.",
+        "All three current official PDF links inaccessible; no full regulation or screenshot inspected.",
+        "No native IDs, no new matrix row, no automatic V promotion, no runtime, no CAR. First-tier data preserved."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "head": "53731df743bbf86d87c847d4843d2f379658e654",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "CAM",
+      "category": "CROSS_COMPETITION_DEPENDENCIES",
+      "name": "CPL / CL2 / Hun Sen Cup",
+      "corrections": {
+        "league2Opening": {
+          "date": "2026-11-22",
+          "status": "V",
+          "sources": [
+            "https://www.cpl-cambodia.com/league-2",
+            "https://troryorng.com/article/357471.html",
+            "https://www.thmeythmey.com/detail/164408"
+          ],
+          "basis": "official indexed two matches plus dated local reports announcing 22 Nov, supersedes secondary 21 Nov lead",
+          "seasonChange": "2026-11-21 per approved day-before-first rule; future renewal depends on closure"
+        },
+        "hunSenCupOpening": {
+          "date": "2026-07-21",
+          "status": "V",
+          "sources": [
+            "https://akp.gov.kh/kh/post/detail/376276",
+            "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050",
+            "https://www.zerozero.pt/edicao/hun-sen-cup-2026-27/220400/calendario?redirm=1"
+          ],
+          "basis": "AKP national news agency indexed announcement and two independent schedule indices agree; supersedes 28 July lead",
+          "july1": "NA"
+        }
+      },
+      "league2": {
+        "fields": {
+          "name": "V",
+          "identity": "V",
+          "participants": "V",
+          "format": "P",
+          "regulation": "P",
+          "movement": "P",
+          "qualification": "?",
+          "july1": "NA",
+          "roundDates": "P",
+          "competitionDays": "P",
+          "evolution": "P",
+          "seasonChange": "P"
+        },
+        "calendar": {
+          "sampleMatches": 14,
+          "weights": {
+            "SAT": 6,
+            "SUN": 8
+          },
+          "basis": "previous verified/candidate matchweek2–7 sample 12; opening week 2 Sunday matches per official indexed result dates only; no scores; full calendar unknown"
+        },
+        "regulationLead": {
+          "foreignOnPitch": 5,
+          "u22OnPitch": 1,
+          "status": "P_SECONDARY_ONLY",
+          "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cambodian_League_2",
+          "limits": "U22 requirement versus maximum/definition not verified; no runtime rule"
+        },
+        "rosterLeads": {
+          "scope": "UNVERIFIED_SEASON_MEMBERSHIP_CANDIDATES_NO_NATIVE_IMPORT",
+          "clubs": [
+            {
+              "name": "Lion King FC",
+              "source": "GlobalSportsArchive",
+              "sourceId": "67859",
+              "url": "https://globalsportsarchive.com/en/soccer/team/lion-king-fc/67859/squad",
+              "status": "club ID corroborated; squad page cache miss"
+            },
+            {
+              "name": "Phnom Penh City FC",
+              "source": "GlobalSportsArchive",
+              "sourceId": "78444",
+              "url": "https://globalsportsarchive.com/en/soccer/team/phnom-penh-city-fc/78444/head-to-head",
+              "status": "club ID lead; not Phnom Penh Crown"
+            },
+            {
+              "name": "Siem Reap United",
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cambodian_League_2",
+              "names": [
+                "Yuya Kuriyama",
+                "Okereke Timothy",
+                "Oyemade Victor",
+                "Timothy Afolabi",
+                "Yahaya Saidu Yunisa"
+              ],
+              "status": "indexed edition foreign player table, not full roster; last name also indexed club article; no July1 membership"
+            },
+            {
+              "name": "Chheu Tom Pursat FC",
+              "status": "no reliable roster acquired"
+            },
+            {
+              "name": "Kandal United FC",
+              "status": "no reliable roster acquired"
+            }
+          ],
+          "completeRosters": 0
+        }
+      },
+      "afc": {
+        "domesticNomination202627": {
+          "status": "V",
+          "source": "https://cpl-cambodia.com/post/245",
+          "date": "2026-01-28",
+          "sportingSeason": "2025/26",
+          "orderedSources": [
+            "CPL champion",
+            "CPL runner-up",
+            "Hun Sen Cup champion",
+            "CPL third"
+          ],
+          "requiresInternationalClubLicence": true,
+          "additionalSlotStatement": "FFC January notice conditional on Cambodian ACGL winner, subject to AFC entry rules; later amended rules supersede when applicable; do not hardcode additional slot",
+          "limits": "2027/28 domestic nomination order not independently confirmed"
+        },
+        "slots202627": {
+          "status": "V_TOTAL_P_COLUMNS_VISUAL",
+          "source": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Men%27s-Club-Competitions-2026-27-Slot-Allocation-4-May-2026.pdf",
+          "rankEast": 10,
+          "total": 2,
+          "aclTwoDirect": 1,
+          "aclTwoPreliminary": 1,
+          "columnsStatus": "indexed table confirms columns; updated PDF text flattens blanks; screenshot cache miss"
+        },
+        "slots202728": {
+          "status": "V",
+          "source": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+          "page": 2,
+          "screenshotVerified": true,
+          "rankEast": 9,
+          "aclTwoDirect": 1,
+          "aclTwoPreliminary": 1,
+          "total": 2,
+          "aclElite": 0,
+          "acglAllocated": 0
+        },
+        "licences202627": {
+          "status": "V_ANNOUNCED_AFC_LICENCES_NOT_DOMESTIC_OR_FUTURE",
+          "source": "https://cpl-cambodia.com/post/282",
+          "clubs": [
+            "Angkor Tiger FC",
+            "Boeung Ket FC",
+            "Phnom Penh Crown FC",
+            "Preah Khan Reach Svay Rieng FC",
+            "Visakha FC"
+          ]
+        }
+      },
+      "hunSenCup": {
+        "fields": {
+          "name": "V",
+          "identity": "V",
+          "participants": "P",
+          "format": "P",
+          "regulation": "I",
+          "movement": "NA",
+          "qualification": "P",
+          "july1": "NA",
+          "roundDates": "P",
+          "competitionDays": "I",
+          "evolution": "P",
+          "seasonChange": "P"
+        },
+        "provincial": {
+          "teams": 19,
+          "groups": 5,
+          "announcedWindow": [
+            "2026-07-21",
+            "2026-11-01"
+          ],
+          "nationalTopTierEntrants": 11,
+          "source": "https://akp.gov.kh/kh/post/detail/376276",
+          "status": "indexed official national news agency; window not full competition, subsequent November provincial matches require reconciliation; no final date assumed"
+        }
+      },
+      "limits": [
+        "Amended CPL and CL2 PDFs still inaccessible; June CPL PDF 403, indexed excerpts only, no screenshot available. No complete CL2 roster, no confirmed point carry or exact cross-tier playoff ties/eligibility. Preserve all earlier evidence; corrections supersede earlier leads, no future results imported. No canonical matrix promotion, runtime or native mapping."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "head": "53731df743bbf86d87c847d4843d2f379658e654",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "CAM",
+      "category": "CROSS_COMPETITION_DEPENDENCIES",
+      "name": "CPL split and CL2 match-sheet evidence",
+      "premierLeague": {
+        "format": {
+          "status": "P_AMENDED_RULE_NOT_INSPECTED; CARRY_CORROBORATED_FOR_2627",
+          "carryPoints": true,
+          "carryScope": "ALL_POINTS_FROM_STAGE_1_IN_BOTH_SPLIT_GROUPS",
+          "evidence": [
+            {
+              "source": "https://liquipedia.net/lab/Football/FFC/Cambodian_Premier_League/2026-27",
+              "status": "CURRENT_EDITION_INDEXED_EXPLICIT_CARRY; full page 403"
+            },
+            {
+              "source": "https://www.rsssf.org/tablesc/cambod2026.html",
+              "status": "PREVIOUS_EDITION_REGULAR_TABLE"
+            },
+            {
+              "source": "https://liquipedia.net/lab/Football/FFC/Cambodian_Premier_League/2025-26/Championship",
+              "status": "PREVIOUS_EDITION_CUMULATIVE_TABLE"
+            },
+            {
+              "source": "https://cpl.sgp1.cdn.digitaloceanspaces.com/documents/1780651024CPL_2026-27_COMPETITION_REGULATIONS.pdf#page=12",
+              "status": "JUNE_ART6_4_6_8_INDEXED_ONLY; full PDF 403"
+            }
+          ],
+          "stage1": {
+            "clubs": 11,
+            "meetings": 2,
+            "rounds": 22,
+            "matches": 110
+          },
+          "stage2": {
+            "top": {
+              "clubs": 6,
+              "meetings": 2,
+              "matches": 30,
+              "gamesPerClub": 10
+            },
+            "bottom": {
+              "clubs": 5,
+              "meetings": 2,
+              "matches": 20,
+              "gamesPerClub": 8
+            }
+          },
+          "totalMatches": 160,
+          "limits": "No July amendment text/screenshot. Carry of other tie-break statistics, exact stage dates and rules not fully certified; previous edition standings corroborate cumulative totals but not all current tie-break details."
+        }
+      },
+      "league2": {
+        "format": {
+          "status": "P",
+          "source": "https://mail.cpl-cambodia.com/",
+          "observation": "Official listing labels weeks 3–5 Round 1 and weeks 6–7 Round 2; 5 weeks per first cycle, 2 fixtures/week, 10 matches per cycle; total cycles unverified."
+        },
+        "rosterEvidence": {
+          "scope": "OFFICIAL_MATCH_SHEET_SEASON_OBSERVATION_NOT_FULL_REGISTERED_ROSTER_OR_JULY1",
+          "matchSource": "https://cpl-cambodia.com/public/match/1031",
+          "matchDate": "2026-11-22",
+          "dateBasis": "official CL2 programme first week + match-centre side/venue; match-centre indexed sheet",
+          "clubs": [
+            {
+              "club": "Chheu Tom Pursat FC",
+              "side": "home",
+              "players": [
+                {
+                  "shirt": 22,
+                  "name": "BO PANHA",
+                  "position": "GK",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 93,
+                  "name": "PON TAININH",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": true
+                },
+                {
+                  "shirt": 2,
+                  "name": "MAN SEMRY",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 3,
+                  "name": "KIM RATHA",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 5,
+                  "name": "DERN SOPHEAKDEY",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 6,
+                  "name": "KHERT SEAVMINH",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 9,
+                  "name": "MAO PISETH",
+                  "position": "FWD",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 10,
+                  "name": "TON CHAN",
+                  "position": "FWD",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 11,
+                  "name": "PHAN MAKARA",
+                  "position": "MID",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 18,
+                  "name": "PHEAP MITHONA",
+                  "position": "FWD",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 25,
+                  "name": "HANG PUTHEARA",
+                  "position": "FWD",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 1,
+                  "name": "KDEB SOCHAN",
+                  "position": "GK",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 4,
+                  "name": "NAN BUNNIN",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 7,
+                  "name": "YEM BORA",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 8,
+                  "name": "MEN SIMEN",
+                  "position": "MID",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 12,
+                  "name": "NHEAT CHANSARUN",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 15,
+                  "name": "POV KIMPHENG",
+                  "position": "MID",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 20,
+                  "name": "PENH POV",
+                  "position": "FWD",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 23,
+                  "name": "SEK PANHABUN",
+                  "position": "MID",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 34,
+                  "name": "SREY SOKCHAN",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 47,
+                  "name": "KONG VIREAK",
+                  "position": "FWD",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                }
+              ]
+            },
+            {
+              "club": "Phnom Penh City FC",
+              "side": "away",
+              "players": [
+                {
+                  "shirt": 68,
+                  "name": "CHHOY LAIHEANG",
+                  "position": "GK",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 18,
+                  "name": "Leng Makara",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": true
+                },
+                {
+                  "shirt": 4,
+                  "name": "ROEUN DAVID",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 9,
+                  "name": "Morn Bunthab",
+                  "position": "FWD",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 11,
+                  "name": "EANG PANHA",
+                  "position": "MID",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 19,
+                  "name": "SON VANDETH",
+                  "position": "MID",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 21,
+                  "name": "SOR SAMUTH",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 22,
+                  "name": "IT SONY",
+                  "position": "MID",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 35,
+                  "name": "TAKAI NOA",
+                  "position": "MID",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 66,
+                  "name": "REM BORA",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 99,
+                  "name": "NHOEM LYHUOR",
+                  "position": "DEF",
+                  "matchSheetRole": "STARTING_XI",
+                  "captain": false
+                },
+                {
+                  "shirt": 1,
+                  "name": "SOEN THEARY",
+                  "position": "GK",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 6,
+                  "name": "TOUCH NAKHIM",
+                  "position": "MID",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 7,
+                  "name": "BROS SORPHEORN",
+                  "position": "FWD",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 10,
+                  "name": "Y BUNNARATH",
+                  "position": "MID",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 14,
+                  "name": "DON SEYHA",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 16,
+                  "name": "KIM CHANVEASNA",
+                  "position": "GK",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 20,
+                  "name": "FATHY HAMDY FATHY",
+                  "position": "FWD",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 23,
+                  "name": "VORN CHANKAKADA",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 25,
+                  "name": "KHEMRAK PHALLY",
+                  "position": "DEF",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                },
+                {
+                  "shirt": 69,
+                  "name": "CHHOM PHEARUN",
+                  "position": "FWD",
+                  "matchSheetRole": "SUBSTITUTE",
+                  "captain": false
+                }
+              ]
+            }
+          ],
+          "playerObservations": 42,
+          "limits": "Source spelling and shirts preserved; no permanent player IDs, age, nationality or skill inferred. Starting XI/subs not complete registered squad. No automatic import into nominal header, SQLite, TEAM or EXTRA. Full page cache miss but indexed match sheet complete.",
+          "secondaryLeads": {
+            "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cambodian_League_2",
+            "scope": "P_NOT_OFFICIAL_MATCH_SHEET; do not merge by name",
+            "clubs": [
+              {
+                "club": "Kandal United FC",
+                "names": [
+                  "Ryusei Osabe",
+                  "Yudai Sugahara",
+                  "Ifenyi Danial",
+                  "Santigie Koroma"
+                ]
+              },
+              {
+                "club": "Lion King FC",
+                "names": [
+                  "Cesar Farfán",
+                  "Masayoshi Takeuchi",
+                  "Shinya Komoto",
+                  "Taiga Kusano",
+                  "Han Seung-min",
+                  "Koryu Ikeda"
+                ]
+              },
+              {
+                "club": "Phnom Penh City FC",
+                "names": [
+                  "Hamdy Fathy Mamoun",
+                  "Takai Noah",
+                  "Esoh Paul Omogba",
+                  "Matthew Ndubuisi Igwebuike",
+                  "Okoh Okwudili Augustine"
+                ],
+                "aliasReview": [
+                  [
+                    "Hamdy Fathy Mamoun",
+                    "FATHY HAMDY FATHY"
+                  ],
+                  [
+                    "Takai Noah",
+                    "TAKAI NOA"
+                  ]
+                ],
+                "excludedFormer": [
+                  "Opara Frank Kelechi"
+                ]
+              }
+            ],
+            "priorSiemReapFiveRetained": true
+          },
+          "otherMatchSheets": "No other completed match sheet with populated names retrieved; match1040/1042/1043 display empty and opposite home/away pairing from played fixtures, not used as official played sheets.",
+          "officialAppLead": "https://play.google.com/store/apps/details?id=com.cpl_cambodia.cpl_app",
+          "officialAppStatus": "Public listing advertises lineups/club profiles; not accessed or automated.",
+          "officialCompetitionProviderId": "81991",
+          "providerSource": "https://globalsportsarchive.com/en/soccer/competition/cambodian-league-2-2026-2027/81991",
+          "minimum16DocumentedClubs": 2,
+          "completeRegisteredRosters": 0
+        },
+        "fields": {
+          "name": "V",
+          "identity": "V",
+          "participants": "V",
+          "format": "P",
+          "regulation": "P",
+          "movement": "P",
+          "qualification": "?",
+          "july1": "NA",
+          "roundDates": "P",
+          "competitionDays": "P",
+          "evolution": "P",
+          "seasonChange": "P"
+        }
+      },
+      "limits": [
+        "No future fixture scores or pre-START assumptions. No automatic canonical status promotions. No UI/CE/runtime/save changes. Source terms restrict systematic scraping; only individually surfaced public match-sheet evidence reviewed, no bypass or bulk scrape."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "head": "53731df743bbf86d87c847d4843d2f379658e654",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "CAM",
+      "category": "CROSS_COMPETITION_DEPENDENCIES",
+      "name": "Existing club reuse, CL2 calendar and Super Cup qualification",
+      "existingDataAudit": {
+        "existingClubs": 11,
+        "existingNominal": 328,
+        "nativeNominalHeaderContainsBoth": true,
+        "candidateCL2NameMatches": [],
+        "rawCL2NameMatches": [],
+        "rawTransfermarktClubCount": 11,
+        "rawTransfermarktPlayerCount": 328,
+        "superCupClubs": [
+          {
+            "name": "Svay Rieng",
+            "sourceId": "25383",
+            "nominal": 34
+          },
+          {
+            "name": "Visakha FC",
+            "sourceId": "65680",
+            "nominal": 32
+          }
+        ],
+        "sources": {
+          "raw": "SWOS_Roster_Research/results_2627/countries/CAM.json",
+          "candidate": "SWOS_Roster_Research/results_2627/import_candidates/clubs/CAM.json",
+          "viewer": "sorgenti/include/expanded_nominal_world_2627.h"
+        },
+        "limits": "Nominal not native TEAM/EXTRA or cutoff certification. No CL2 membership inferred from unrelated player name strings."
+      },
+      "league2": {
+        "fields": {
+          "name": "V",
+          "identity": "V",
+          "participants": "V",
+          "format": "P",
+          "regulation": "P",
+          "movement": "P",
+          "qualification": "?",
+          "july1": "NA",
+          "roundDates": "P",
+          "competitionDays": "P",
+          "evolution": "P",
+          "seasonChange": "P"
+        },
+        "calendar": {
+          "status": "P_OFFICIAL_FIRST7_SECONDARY_REMAINDER",
+          "template": "GAME_TEMPLATE_2026",
+          "rounds": [
+            {
+              "round": 1,
+              "dates": [
+                "2026-11-22"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 2,
+              "dates": [
+                "2026-11-28",
+                "2026-11-29"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 3,
+              "dates": [
+                "2026-12-05",
+                "2026-12-06"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 4,
+              "dates": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 5,
+              "dates": [
+                "2026-12-19",
+                "2026-12-20"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 6,
+              "dates": [
+                "2026-12-26",
+                "2026-12-27"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 7,
+              "dates": [
+                "2027-01-02",
+                "2027-01-03"
+              ],
+              "provenance": "OFFICIAL_PUBLISHED_PROGRAMME",
+              "games": 2
+            },
+            {
+              "round": 8,
+              "dates": [
+                "2027-01-09",
+                "2027-01-10"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 9,
+              "dates": [
+                "2027-01-16",
+                "2027-01-17"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 10,
+              "dates": [
+                "2027-01-23",
+                "2027-01-24"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 11,
+              "dates": [
+                "2027-01-30",
+                "2027-01-31"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 12,
+              "dates": [
+                "2027-02-06",
+                "2027-02-07"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 13,
+              "dates": [
+                "2027-02-13",
+                "2027-02-14"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 14,
+              "dates": [
+                "2027-02-20",
+                "2027-02-21"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 15,
+              "dates": [
+                "2027-02-27",
+                "2027-02-28"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 16,
+              "dates": [
+                "2027-03-06",
+                "2027-03-07"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 17,
+              "dates": [
+                "2027-03-13",
+                "2027-03-14"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 18,
+              "dates": [
+                "2027-03-20",
+                "2027-03-21"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 19,
+              "dates": [
+                "2027-04-03",
+                "2027-04-04"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            },
+            {
+              "round": 20,
+              "dates": [
+                "2027-04-10",
+                "2027-04-11"
+              ],
+              "provenance": "SECONDARY_CALENDAR_CANDIDATE",
+              "games": 2
+            }
+          ],
+          "firstMatch": "2026-11-22",
+          "lastMatchCandidate": "2027-04-11",
+          "breakCandidate": [
+            "2027-03-27",
+            "2027-03-28"
+          ],
+          "formatCandidate": {
+            "clubs": 5,
+            "meetings": 4,
+            "rounds": 20,
+            "gamesPerClub": 16,
+            "totalMatches": 40,
+            "byesPerRound": 1
+          },
+          "weekdayCandidate": {
+            "SAT": 19,
+            "SUN": 21
+          },
+          "sources": [
+            "https://mail.cpl-cambodia.com/",
+            "https://www.cpl-cambodia.com/league-2",
+            "https://tipste.com/en/schedule/league/cambodian-league-two/fixtures",
+            "https://orcascore.com/en/league/cambodian-league-two"
+          ],
+          "limits": "Secondary provider labels 20 rounds and two games/round but reports 38 total and individual future pairings differ from official; official first seven matchweeks dates corroborated, later dates and 4 cycles/40 games are inferred and not V. OrcaScore final date 12 Apr differs by one day; do not activate or import individual future fixtures/results."
+        }
+      },
+      "superCup": {
+        "fields": {
+          "name": "V",
+          "identity": "V",
+          "participants": "V",
+          "format": "V",
+          "regulation": "P",
+          "movement": "NA",
+          "qualification": "P",
+          "july1": "NA",
+          "roundDates": "V",
+          "competitionDays": "V",
+          "evolution": "P",
+          "seasonChange": "V"
+        },
+        "name": "Cambodian Super Cup",
+        "edition": "2026",
+        "commercialName": "Krud Cambodian Super Cup",
+        "firstEdition": {
+          "date": "2026-08-30",
+          "day": "SUN",
+          "venue": "Morodok Techo National Stadium",
+          "entrants": [
+            {
+              "name": "Svay Rieng",
+              "sourceId": "25383",
+              "nominal": 34
+            },
+            {
+              "name": "Visakha FC",
+              "sourceId": "65680",
+              "nominal": 32
+            }
+          ],
+          "firstEditionSource": "https://cpl-cambodia.com/public/super-cup",
+          "corroboratingSource": "https://cpl-cambodia.com/post/299",
+          "noPostCutoffResultImported": true
+        },
+        "format": {
+          "kind": "KNOCKOUT",
+          "teams": 2,
+          "legs": 1,
+          "fixtureCount": 1
+        },
+        "preStartQualification": {
+          "leagueChampion": {
+            "name": "Svay Rieng",
+            "sourceId": "25383",
+            "date": "2026-05-17"
+          },
+          "cupWinner": {
+            "name": "Svay Rieng",
+            "sourceId": "25383",
+            "date": "2026-05-24"
+          },
+          "cupRunnerUp": {
+            "name": "Visakha FC",
+            "sourceId": "65680",
+            "date": "2026-05-24"
+          },
+          "sources": [
+            "https://phnompenhpost.com/sport/svay-rieng-complete-domestic-double-heartbreaking-shoot-out-defeat-for-visakha/",
+            "https://www.rsssf.org/tablesc/cambod2026.html",
+            "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2025-2026/76886",
+            "https://rsssf.org/tablesc/cambodsupcuphist.html"
+          ],
+          "status": "V_PRE_START_ACTUAL_ENTRANTS; P_GENERAL_RULE",
+          "fallbackObserved": "Losing national cup finalist when same club wins league and national cup; observed 2024 and 2026; no automatic rule certified for other contingencies"
+        },
+        "seasonChange": {
+          "date": "08-29",
+          "basis": "approved day-before-first-match template; no future official dates assumed"
+        },
+        "history": {
+          "start": "2021 season first match in 2022",
+          "pastEditions": "2021, 2022, 2023/24, 2024/25, 2025/26 per RSSSF archive",
+          "status": "P_FULL_REGULATION_EVOLUTION_NOT_RECONCILED"
+        },
+        "limits": "2026 official regulation PDF unavailable; tie-break/ET/subs/discipline and future fallback rule P. No new club, no UI/runtime/IDs or future result."
+      },
+      "limits": [
+        "No native club/roster/CE publication. No new verified CL2 names in this block; previous sheets preserved. Raw archive searched before web; official vs candidate separated."
+      ]
+    }
+  ]
+}

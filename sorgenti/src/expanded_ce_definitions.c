@@ -134,6 +134,16 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         fprintf(stderr,"[ce-engine] LEAGUE_MATCH_OVERRIDES definitions=%d\n",mo);
                         if(mo<0)po=-1;
                     }
+                    if(po>=0) {
+                        const int regional=ExpCe_LoadRegionalExchanges(bytes,(int)size,world);
+                        fprintf(stderr,"[ce-engine] REGIONAL_EXCHANGES definitions=%d\n",regional);
+                        if(regional<0)po=-1;
+                    }
+                    if(po>=0) {
+                        const int post=ExpCe_LoadLeaguePostseasons(bytes,(int)size,world);
+                        fprintf(stderr,"[ce-engine] LEAGUE_POSTSEASONS definitions=%d\n",post);
+                        if(post<0)po=-1;
+                    }
                     fprintf(stderr,"[ce-engine] LEAGUE_PLAYOUTS definitions=%d",po);
                     fputc(10,stderr);
                     if(po<0)finals=-1;
@@ -162,6 +172,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
             free(bytes);fclose(file);
         }
     }
+    if(world==WORLD_2627 && !ExpCe_ValidatePostseasonLinks(world))return -2;
     if(world==WORLD_2627){
         ExpCeHistoryData h={0};
         if(!ExpCeHistory_Load(&h))return -2;

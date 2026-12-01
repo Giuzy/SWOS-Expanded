@@ -213,7 +213,7 @@ def missing(fields):
 def row_target(row):
     key = row['technicalIdentity']
     return dict(kind='row', row=row['row'], world=row['world'], country=key['country'],
-                id=key['id'], detail=key['detail'], label=row['name'])
+                id=key['id'], detail=key['detail'], label=row['name'] or '[' + key.get('category','SPEC') + ': ' + key['id'] + ']')
 
 
 def candidate_target(obs):
@@ -423,7 +423,136 @@ def selection_selftest():
                 assert len(menu(manifest)) == 8
         with patch(__name__ + '.prompt', return_value='0'):
             assert menu(manifest) == []
-    print('PASS offline selection and identity checks; 12-field status')
+    sample = {'target':a,'fieldStatuses':{'roundDates':'?'},'compilerResult':{'fieldActions':{'identity':'ALREADY PRESENT','roundDates':'APPLIED'}}}
+    rendered = compact_report(sample,{'Calendario':True})
+    assert 'Date dei turni al 1 luglio: APPLIED' in rendered and 'Calendario: CONNECTED' in rendered
+    assert 'Highest score: NOT CONNECTED' in rendered and 'Playout: NOT CONNECTED' in rendered
+    assert 'Calendario: NOT CONNECTED' in compact_report({'target':a},{'Calendario':True})
+    na = {'target':a,'fieldStatuses':{'july1':'NA','evolution':'NA','qualification':'?'},
+          'compilerResult':{'fieldActions':{'identity':'ALREADY PRESENT','playout':'NOT APPLICABLE'}}}
+    rendered=compact_report(na,{})
+    assert 'Situazione al 1 luglio: NOT APPLICABLE' in rendered
+    assert 'Playout dati: NOT APPLICABLE' in rendered and 'Playout: NOT APPLICABLE' in rendered
+    assert 'Playoff: NOT CONNECTED' in rendered and 'Collegamento coppa: NOT CONNECTED' in rendered
+    assert 'Qualificazioni: NO DATA' in rendered and 'Evoluzione 1996-2026 (priorita bassa): NO DATA' in rendered
+    na['researchAudit']={'fields':{'july1':'P'}}
+    assert 'Situazione al 1 luglio: NOT CONNECTED' in compact_report(na,{})
+    print('PASS offline selection and identity checks; 12-field status and compact report')
+
+
+# Compact per-competition report. Evidence V/P/I/NA/? is not an action.
+REPORT_FIELDS = (
+    ('name','Nome'), ('identity','Identita'), ('participants','Partecipanti'),
+    ('format','Formato'), ('regulation','Regolamento'),
+    ('movement','Promozioni e retrocessioni'), ('qualification','Qualificazioni'),
+    ('july1','Situazione al 1 luglio'), ('roundDates','Date dei turni al 1 luglio'),
+    ('competitionDays','Giorni di competizione'), ('evolution','Evoluzione 1996-2026 (priorita bassa)'),
+    ('seasonChange','Data cambio stagione'))
+REPORT_LINKS = ('Calendario','Highest score','Rules','Teams','View world','Squad','Start',
+                'Playoff','Playout','Collegamento coppa')
+# CONNECTED here certifies an inspected static reader route, not a played match.
+# The shared native league catalogue, rules board and WORLD table have source
+# anchors; other screens require separate evidence and must not be inferred.
+SOURCE_ROUTES = {
+    'Calendario': [('sorgenti/src/expanded_universal_world_catalog.c','cat_make_league('),
+                   ('sorgenti/src/expanded_universal_world_catalog.c','cat_plan_league_days(l,'),
+                   ('sorgenti/src/expanded_universal_live.c','ExpandedUniversalLive_ManagerNext(')],
+    'Start': [('sorgenti/src/expanded_universal_world_catalog.c','cat_make_league(l,s)'),
+              ('sorgenti/src/expanded_ce_definitions.c','ExpCe_BuildWorldDefinitions(')],
+    'Rules': [('sorgenti/src/diy_competition.c','ExpCeViewer_OpenBasicRules(f->key.edition)'),
+              ('sorgenti/src/expanded_ce_viewer.c','ExpCeViewer_OpenRules(')],
+    'View world': [('sorgenti/src/career_status.c','ExpandedUniversal_OGBoardViewLeague(country,record,division)'),
+                   ('sorgenti/src/diy_competition.c','ce_board_project(')],
+    'Teams': [('sorgenti/src/diy_competition.c','ce_board_add(clubs,&n,x->home)'),
+              ('sorgenti/src/diy_competition.c','ExpandedUniversalCatalog_Roster(clubs[i])'),
+              ('sorgenti/src/diy_competition.c','leagueTeamIds+(size_t)i*2u')],
+}
+
+
+def static_routes(root):
+    cache = {}
+    result = {}
+    for label, checks in SOURCE_ROUTES.items():
+        def has(path, anchor):
+            if path not in cache:
+                try: cache[path]=(root/path).read_text(encoding='utf-8')
+                except (OSError, UnicodeError): cache[path]=''
+            return anchor in cache[path]
+        result[label] = all(has(path,anchor) for path,anchor in checks)
+    return result
+
+
+def compact_report(result, routes):
+    target = result['target']
+    c = result.get('compilerResult', {})
+    actions = c.get('fieldActions', {})
+    evidence = result.get('fieldStatuses', {})
+    review = result.get('researchAudit', {}).get('fields', {})
+    sport_links = c.get('sportLinks',{})
+    def status_text(s):
+        return 'NOT CONNECTED (ready in audit, not applied)' if s=='READY' else s
+    facts = c.get('facts', {})
+    verified_native = actions.get('identity')=='ALREADY PRESENT'
+    lines = [f"=== {target['label']} | {target.get('world',target.get('season','?'))} | {target.get('row',target.get('researchKey',target.get('sourceId','?')))} ==="]
+    for key,label in REPORT_FIELDS:
+        ev = evidence.get(key,'?')
+        reviewed = review.get(key,ev)
+        status = actions.get(key)
+        if status is None:
+            # NA in a matching matrix field is explicit applicability evidence.
+            # The old evolution NA may mean deferred work, not no history.
+            if reviewed=='NA' and key!='evolution':
+                status='NOT APPLICABLE'
+            else:
+                status = 'NOT CONNECTED' if reviewed in ('V','P') or key in ('regulation','movement','qualification') and any(facts.get('configuredSport',{}).values()) else 'NO DATA'
+        note = f" [matrix={ev}; reviewed={reviewed}]" if reviewed!=ev else f" [evidence={ev}]"
+        if key=='july1' and status=='NOT APPLICABLE': note += ' (no pre-START edition state to import)'
+        if key=='evolution' and reviewed=='NA' and status=='NO DATA':
+            note += ' (legacy NA may mean deferred; not certified inapplicable)'
+        if key=='regulation' and 'matchOverride' in actions:
+            note += ' (match rules: '+status_text(actions['matchOverride'])+'; full regulation not certified)'
+        if key=='seasonChange' and 'openingBoundaryCandidate' in facts:
+            note += ' target='+facts['openingBoundaryCandidate']+'; boundary reader not implemented'
+        lines.append(f'{label}: {status_text(status)}{note}')
+    lines.append('--- Dettaglio sportivo ---')
+    for key,label in (('matchOverride','Regole partita/panchina/cambi'),('parallelLevel','Scambio gruppi'),
+                      ('finals','Playoff/spareggi dati'),('playout','Playout dati')):
+        lines.append(f"{label}: {status_text(actions.get(key,'NO DATA'))}")
+    for key,label in (('nationalPlayoff','Playoff nazionale'),('regionalExchange','Scambio regionale'),('familyPlayout','Playout collegati al grafo')):
+        if key in actions: lines.append(f'{label}: {status_text(actions[key])}')
+    lines.append('--- Collegamenti (source only; gameplay NOT TESTED) ---')
+    for label in REPORT_LINKS:
+        connected = verified_native and routes.get(label,False)
+        detail = 'static reader; runtime NOT TESTED' if connected else 'not certified / unsupported route'
+        if label in ('Playoff','Playout'):
+            key=('nationalPlayoff' if label=='Playoff' else 'familyPlayout') if 'nationalPlayoff' in actions else ('finals' if label=='Playoff' else 'playout')
+            connected=verified_native and sport_links.get(key,False) and actions.get(key) in ('ALREADY PRESENT','APPLIED')
+            if connected:
+                detail='verified definition + supported static CE reader; gameplay NOT TESTED'
+            elif facts.get('configuredSport',{}).get(key):
+                detail='definition present; activation and movement not certified by this importer'
+        if label=='Teams' and connected:
+            detail='native board entrant/roster projection; exact menu action NOT TESTED'
+        if label=='Squad':
+            detail='career Squad route not certified; STATS VIEW SQUADS projection is not the same screen'
+        if label=='Highest score':
+            detail='competition scorer reader not certified'
+        if label=='Collegamento coppa':
+            detail='qualification compiler not connected'
+        link_status='CONNECTED' if connected else 'NOT CONNECTED'
+        if label in ('Playoff','Playout') and actions.get('finals' if label=='Playoff' else 'playout')=='NOT APPLICABLE':
+            link_status='NOT APPLICABLE';detail='explicit sourced NA for this sporting phase'
+        lines.append(f"{label}: {link_status} ({detail})")
+    if facts:
+        lines.append('Native: '+json.dumps(facts,ensure_ascii=False,separators=(',',':')))
+        lines.append('Calendario dati: '+status_text(actions.get('calendar','NO DATA')))
+    for note in c.get('sportNotes',[]):
+        lines.append('Sport: '+note)
+    if c.get('reason') or result.get('reason'):
+        lines.append('Motivo: '+str(c.get('reason') or result.get('reason')))
+    for limit in c.get('limits',[]):
+        lines.append('Limite: '+limit)
+    return '\n'.join(lines)
 
 
 def interactive_main():
@@ -455,14 +584,19 @@ def interactive_main():
             if result['status'] == 'CALENDAR_PACKET_REVIEWED':
                 c = compiled[result['target']['row']]
                 result.update(status=c['status'], published=c['published'], compilerResult=c)
+    routes = static_routes(ROOT)
     for result in results:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(compact_report(result,routes))
     published = sum(bool(x.get('published')) for x in results)
     current = sum(x['status'] == 'ALREADY_CURRENT' for x in results)
     ready = sum(x['status'] == 'READY' for x in results)
     blocked = len(results)-published-current-ready
-    print(f'RESULT INSERIMENTO | selected={len(targets)} | ready={ready} | blocked={blocked} | published={published} | alreadyCurrent={current} | mode={"APPLY" if apply else "AUDIT"}')
-    return int(blocked > 0)
+    sport_pending=sum(any(v in ('NO DATA','NOT CONNECTED','MATCHING ERROR')
+                          for k,v in x.get('compilerResult',{}).get('fieldActions',{}).items()
+                          if k in ('matchOverride','parallelLevel','finals','playout','movement','qualification','nationalPlayoff','regionalExchange','familyPlayout')) for x in results)
+    matching=sum(any(v=='MATCHING ERROR' for v in x.get('compilerResult',{}).get('fieldActions',{}).values()) for x in results)
+    print(f'RESULT INSERIMENTO | selected={len(targets)} | ready={ready} | blocked={blocked} | published={published} | alreadyCurrent={current} | sportPending={sport_pending} | matchingErrors={matching} | mode={"APPLY" if apply else "AUDIT"}')
+    return int(blocked > 0 or matching > 0)
 
 
 if __name__ == '__main__':

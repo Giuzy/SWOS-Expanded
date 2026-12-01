@@ -1,0 +1,90 @@
+#ifndef EXPANDED_CE_RANKED_PLAYOFF_H
+#define EXPANDED_CE_RANKED_PLAYOFF_H
+#include <stdint.h>
+#include <string.h>
+/* Bounds follow the existing CE: 16 groups, 128 participants per edition. */
+#define EXP_CE_RP_GROUPS 16u
+#define EXP_CE_RP_ENTRANTS 128u
+#define EXP_CE_RP_ROWS (EXP_CE_RP_GROUPS*EXP_CE_RP_ENTRANTS)
+typedef struct ExpCeRpRow {
+    uint32_t club,points,wins,goals,lot;
+    uint8_t group,rank;
+} ExpCeRpRow;
+typedef struct ExpCeRpSlot {
+    uint32_t club;
+    uint8_t group,rank,join,seed;
+} ExpCeRpSlot;
+typedef struct ExpCeRpSpec {
+    uint8_t groups,first,last,entry[EXP_CE_RP_ENTRANTS];
+    uint8_t wildcard,eligible_first,eligible_last,fallback,wildcard_join;
+} ExpCeRpSpec;
+static const ExpCeRpRow *ExpCeRp_Find(const ExpCeRpRow *rows,uint32_t n,uint32_t club)
+{
+    uint32_t i;
+    for(i=0;i<n;++i)if(rows[i].club==club)return &rows[i];
+    return 0;
+}
+static const ExpCeRpRow *ExpCeRp_Rank(const ExpCeRpRow *rows,uint32_t n,uint8_t g,uint8_t r)
+{
+    uint32_t i;
+    for(i=0;i<n;++i)if(rows[i].group==g && rows[i].rank==r)return &rows[i];
+    return 0;
+}
+static int ExpCeRp_Better(const ExpCeRpRow *a,const ExpCeRpRow *b)
+{
+    if(a->rank!=b->rank)return a->rank<b->rank;
+    if(a->points!=b->points)return a->points>b->points;
+    if(a->wins!=b->wins)return a->wins>b->wins;
+    if(a->goals!=b->goals)return a->goals>b->goals;
+    return a->lot<b->lot;
+}
+/* Inputs are completed authoritative tables and an already-decided wildcard
+ * final. Lot is a unique CE draw order used only after all sporting criteria.
+ * Selection is atomic and never substitutes an unknown cup result. */
+static int ExpCeRp_Select(const ExpCeRpSpec *s,const ExpCeRpRow *rows,uint32_t n,
+                          uint32_t winner,uint32_t runner,ExpCeRpSlot *out,uint32_t *used)
+{
+    ExpCeRpSlot work[EXP_CE_RP_ENTRANTS];
+    const ExpCeRpRow *wild=0,*w=0,*l=0;
+    uint32_t i,j,k=0u,expected;
+    uint8_t g;
+    if(!s || !rows || !out || !used || !n || n>EXP_CE_RP_ROWS || !s->groups ||
+       s->groups>EXP_CE_RP_GROUPS || !s->first || s->last<s->first || s->last>=EXP_CE_RP_ENTRANTS)return 0;
+    expected=(uint32_t)s->groups*(s->last-s->first+1u)+s->wildcard;
+    if(expected>EXP_CE_RP_ENTRANTS || s->wildcard>1u)return 0;
+    for(i=0;i<n;++i){
+        if(!rows[i].club || !rows[i].group || rows[i].group>s->groups || !rows[i].rank)return 0;
+        for(j=0;j<i;++j)if(rows[i].club==rows[j].club || rows[i].lot==rows[j].lot ||
+            (rows[i].group==rows[j].group && rows[i].rank==rows[j].rank))return 0;
+    }
+    if(s->wildcard){
+        if(!winner || !runner || winner==runner || s->eligible_first>s->eligible_last ||
+           !s->eligible_first || !s->fallback || !(w=ExpCeRp_Find(rows,n,winner)))return 0;
+        l=ExpCeRp_Find(rows,n,runner);
+        if(w->rank>=s->eligible_first && w->rank<=s->eligible_last)wild=w;
+        else if(l && l->rank>=s->eligible_first && l->rank<=s->eligible_last)wild=l;
+        else wild=ExpCeRp_Rank(rows,n,w->group,s->fallback);
+        if(!wild || wild->rank<s->eligible_first || wild->rank>s->eligible_last)return 0;
+    }
+    for(g=1u;g<=s->groups;++g){
+        uint32_t slot=s->first,r;
+        const uint32_t end=s->last+(wild && wild->group==g && wild->rank>=s->first && wild->rank<=s->last);
+        for(r=s->first;r<=end;++r){
+            const ExpCeRpRow *x=ExpCeRp_Rank(rows,n,g,(uint8_t)r);
+            if(!x)return 0;
+            if(x==wild)continue;
+            if(slot>s->last || k>=expected)return 0;
+            work[k++]=(ExpCeRpSlot){x->club,g,x->rank,s->entry[slot++],0u};
+        }
+        if(slot!=(uint32_t)s->last+1u)return 0;
+    }
+    if(wild){if(k>=expected)return 0;work[k++]=(ExpCeRpSlot){wild->club,wild->group,wild->rank,s->wildcard_join,0u};}
+    if(k!=expected)return 0;
+    for(i=0;i<k;++i){
+        const ExpCeRpRow *a=ExpCeRp_Find(rows,n,work[i].club);uint32_t rank=1u;
+        for(j=0;j<k;++j)if(i!=j && ExpCeRp_Better(ExpCeRp_Find(rows,n,work[j].club),a))++rank;
+        work[i].seed=(uint8_t)rank;
+    }
+    memcpy(out,work,k*sizeof *out);*used=k;return 1;
+}
+#endif

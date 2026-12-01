@@ -35,6 +35,7 @@
 /* v310: stage phase index reserved for the league PLAY-OUT (a parallel relegation
  * tie between two table ranks); never a position of the linear phase chain */
 #define EXP_CE_PLAYOUT_PHASE 7u
+#define EXP_CE_MAX_PLAYOUT_PAIRS 8u
 
 typedef enum ExpCeEditionState {
     EXP_CE_ED_CREATED = 1,
@@ -274,6 +275,15 @@ typedef struct ExpCeDef {
      * promoted; each relegated club replaces a promoted one in the SAME group
      * (i-th relegated -> group of the i-th promoted): group sizes never change. */
     uint8_t par_n,par_groups[8],par_per_group,par_extra;
+    uint32_t par_extra_competition; /* optional same-year CE winner, no ranking fallback */
+    uint64_t regional_exchange_hash; /* optional family routing definition, not CAR state */
+    /* JSON postseason of completed regular tables from several league groups.
+     * Entrants/ranks/seed/join phase already persist in the existing edition. */
+    uint8_t ranked_groups,ranked_first,ranked_last,ranked_start_offset;
+    uint32_t ranked_leagues[EXP_CE_MAX_GROUPS],ranked_wildcard;
+    uint8_t ranked_entry[EXP_CE_MAX_ENTRANTS];
+    uint8_t ranked_eligible_first,ranked_eligible_last,ranked_fallback,ranked_wildcard_join;
+    uint8_t ranked_mode[EXP_CE_MAX_PHASES],ranked_best_previous[EXP_CE_MAX_PHASES];
     /* v311 conditional rules decided by the REGULAR table (derived, never stored):
      * finals skipped (the best fin_gap_hi directly promoted) when the points of
      * rank fin_gap_hi exceed those of rank fin_gap_lo by MORE than fin_gap_min;
@@ -299,6 +309,8 @@ typedef struct ExpCeDef {
     uint32_t xch_route_club[16];
     uint8_t xch_route_div[16];
     uint8_t has_playout,playout_hi,playout_lo,playout_relegated_total;
+    uint8_t playout_extra_count,playout_extra_hi[EXP_CE_MAX_PLAYOUT_PAIRS-1u],
+            playout_extra_lo[EXP_CE_MAX_PLAYOUT_PAIRS-1u];
     ExpCePhaseDef playout;
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
@@ -482,6 +494,8 @@ int ExpCe_RulesForFixture(const ExpandedUniversalFixture *f,
                           ExpCeMatchRules *match,ExpCeTableRules *table);
 /* 1 = this league definition's play-out is active (see has_playout). */
 int ExpCe_PlayoutActive(const ExpCeDef *d);
+uint32_t ExpCe_PlayoutPairCount(const ExpCeDef *d);
+int ExpCe_PlayoutPairRanks(const ExpCeDef *d,uint32_t pair,uint8_t *hi,uint8_t *lo);
 /* 1 = the finals / play-out of this edition are skipped by their points-gap rule
  * (regular table complete and the gap exceeded). Reader only. */
 int ExpCe_FinalsSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e);
@@ -496,6 +510,9 @@ int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world);
 /* the shared pool clubs of (country, division): stable keys, replaces the list. */
 int ExpCe_SetPoolClubs(uint8_t country,uint8_t comp_id,uint8_t division,const uint32_t *keys,uint32_t n);
 int ExpCe_LoadLeaguePlayouts(const char *json,int len,uint16_t world);
+int ExpCe_LoadRegionalExchanges(const char *json,int len,uint16_t world);
+int ExpCe_LoadLeaguePostseasons(const char *json,int len,uint16_t world);
+int ExpCe_ValidatePostseasonLinks(uint16_t world);
 /* The relegation loser of the play-out of an edition: 1 decided (club set), 0 not
  * decided / none. Reader only. */
 int ExpCe_PlayoutLoser(const ExpandedUniversalRegistry *r,const ExpCeDef *d,

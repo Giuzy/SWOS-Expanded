@@ -876,7 +876,10 @@ int ExpCeViewer_OpenRules(ExpandedEditionKey key)
         if(d->par_n) {
             cv_rule_u("LOWER DIVISION GROUPS",d->par_n);
             cv_rule_u("PROMOTED PER GROUP",d->par_per_group);
-            cv_rule_u("EXTRA BEST NEXT-PLACED",d->par_extra);
+            if(d->par_extra_competition) {
+                const ExpCeDef *from=ExpCe_Definition(d->par_extra_competition);
+                cv_add("EXTRA PROMOTION WINNER FROM",from && from->world==d->world?from->name:"NO DATA",CV_COLOR_NORMAL);
+            } else cv_rule_u("EXTRA BEST NEXT-PLACED",d->par_extra);
         }
         if(e->partial)cv_add("PARTIAL EDITION","MOVEMENTS NOT CERTIFIED",CV_COLOR_NORMAL);
         if(d->promoted) {
@@ -902,7 +905,7 @@ int ExpCeViewer_OpenRules(ExpandedEditionKey key)
         }
         if(d->relegated && !d->pool_playoff && d->clubs>=d->relegated) {
             const unsigned direct=(unsigned)d->relegated-
-                (ExpCe_PlayoutActive(d)?1u:0u);
+                (ExpCe_PlayoutActive(d)?ExpCe_PlayoutPairCount(d):0u);
             if(direct) {
                 snprintf(value,sizeof value,"BOTTOM %u",direct);
                 cv_add("DIRECT RELEGATION",value,CV_COLOR_NORMAL);
@@ -915,16 +918,19 @@ int ExpCeViewer_OpenRules(ExpandedEditionKey key)
                 cv_add("PLAYOUT","CLUB VS POOL CHALLENGER",CV_COLOR_NORMAL);
                 if(active)cv_add("LOSER","TO POOL",CV_COLOR_NORMAL);
             } else {
-                snprintf(value,sizeof value,"RANK %u VS %u",(unsigned)d->playout_hi,
-                         (unsigned)d->playout_lo);
-                cv_add("PLAYOUT FOR SURVIVAL",value,CV_COLOR_NORMAL);
-                if(active)cv_add("LOSER","RELEGATED",CV_COLOR_NORMAL);
-                if(active && d->playout_gap_min) {
-                    snprintf(label,sizeof label,"RANK %u OVER %u BY MORE THAN",
-                             (unsigned)d->playout_hi,(unsigned)d->playout_lo);
-                    snprintf(value,sizeof value,"%u PTS",(unsigned)d->playout_gap_min);
-                    cv_add(label,value,CV_COLOR_NORMAL);
-                    cv_add("THEN SKIP PLAYOUT","LOWER RANK RELEGATED",CV_COLOR_NORMAL);
+                unsigned i;
+                for(i=0u;i<ExpCe_PlayoutPairCount(d);++i){
+                    uint8_t hi=0,lo=0;
+                    if(!ExpCe_PlayoutPairRanks(d,i,&hi,&lo))continue;
+                    snprintf(value,sizeof value,"RANK %u VS %u",(unsigned)hi,(unsigned)lo);
+                    cv_add("PLAYOUT FOR SURVIVAL",value,CV_COLOR_NORMAL);
+                    if(active)cv_add("LOSER","RELEGATED",CV_COLOR_NORMAL);
+                    if(active && d->playout_gap_min) {
+                        snprintf(label,sizeof label,"RANK %u OVER %u BY MORE THAN",(unsigned)hi,(unsigned)lo);
+                        snprintf(value,sizeof value,"%u PTS",(unsigned)d->playout_gap_min);
+                        cv_add(label,value,CV_COLOR_NORMAL);
+                        cv_add("THEN SKIP PLAYOUT","LOWER RANK RELEGATED",CV_COLOR_NORMAL);
+                    }
                 }
             }
             cv_rule_phase(&d->playout,"PLAYOUT");

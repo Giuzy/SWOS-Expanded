@@ -1687,6 +1687,109 @@ int main(void)
         assert(!s_dupes && ExpandedUniversal_ValidateRestore(R()));
         puts("LEAGUE_PLAYOUT_BRANCH_RELATIVE_DAYS_LOSER_RELEGATED_ONLY_WHEN_DATA_ALLOWS=PASS");
     }
+    /* Multiple disjoint playout ties share dates, but not fixture identity or relegation outcome. */
+    {
+        static const char jp[]="{\"schema\":1,\"leagues\":[{\"team_number\":27,\"comp_id\":1,\"division\":0,"
+            "\"playout\":{\"rank_hi\":4,\"rank_lo\":7,\"additional_pairs\":[{\"rank_hi\":5,\"rank_lo\":6}],\"relegated_total\":3,\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\","
+            "\"higher_home\":2,\"match\":{\"legs\":2,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0},"
+            "\"after_phase_end\":{\"phase\":0,\"days\":[7,14]}}}]}";
+        const uint8_t country=27u;
+        const ExpCeWindow w={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+        const uint32_t top=ExpCe_LeagueCompetitionId(country,1u,0u),low=ExpCe_LeagueCompetitionId(country,1u,1u);
+        uint32_t div,k,q,nf=0u;
+        int32_t last_reg=INT32_MIN;
+        uint32_t reg[8]={0};
+        const ExpCeEdition *t26,*t27,*l27;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        s_ran_n=s_et=s_pens=s_dupes=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},512u));
+        for(div=0u;div<2u;++div) {
+            ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
+            ExpandedUniversalFixture fx[56];
+            Rr8 u;
+            assert(d && ExpCe_LeagueDefinition(WORLD_2627,country,1u,(uint8_t)div,2u,8u,2u,3u,3u,5u,
+                (uint8_t)(div?3u:0u),(uint8_t)(div?0u:3u),0u,0u,&w,d));
+            assert(ExpCe_AddDefinition(d));free(d);
+            memset(&u,0,sizeof u);u.out=fx;u.country=country;u.div=(uint8_t)div;
+            u.comp=ExpCe_LeagueCompetitionId(country,1u,(uint8_t)div);
+            u.start=D(2026,8,1);u.day0=D(2026,8,2)+(int32_t)div;
+            for(k=0u;k<8u;++k)u.c[k]=C(country,1u+div*8u+k);
+            assert(ExpandedUniversal_GenerateRoundRobin(8u,2u,rr8,&u) && u.n==56u);
+            assert(ExpandedUniversal_CarInsertFixtures(fx,u.n));
+        }
+        {   /* Reject a rank shared by two ties without changing the definition. */
+            char bad[sizeof jp];char *p;
+            memcpy(bad,jp,sizeof jp);
+            p=strstr(bad,"additional_pairs");
+            assert(p && (p=strstr(p,"\"rank_hi\":5")));
+            p[strlen("\"rank_hi\":")]='4';
+            assert(ExpCe_LoadLeaguePlayouts(bad,(int)strlen(bad),WORLD_2627)==-1);
+            assert(!ExpCe_Definition(top)->has_playout);
+        }
+        assert(ExpCe_LoadLeaguePlayouts(jp,(int)strlen(jp),WORLD_2627)==1);
+        assert(ExpCe_PlayoutPairCount(ExpCe_Definition(top))==2u);
+        assert(ExpCe_PlayoutActive(ExpCe_Definition(top)) && !ExpCe_PlayoutActive(ExpCe_Definition(low)));
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+        {
+            int32_t day;int captured=0;
+            for(day=D(2026,10,25);day<D(2027,2,1) && !captured;++day) {
+                run_until(day);
+                t26=edition_of(top,2026);
+                if(!t26 || t26->state!=EXP_CE_ED_ACTIVE)continue;
+                nf=0u;
+                for(k=0;k<R()->fixture_count;++k) {
+                    const ExpandedUniversalFixture *f=&R()->fixtures[k];
+                    if(!ExpandedEditionKey_Equal(f->key.edition,t26->key))continue;
+                    if(EXP_CE_STAGE_PHASE(f->key.stage)==0u && f->day_index>last_reg)last_reg=f->day_index;
+                    if(EXP_CE_STAGE_PHASE(f->key.stage)==EXP_CE_PLAYOUT_PHASE){
+                        ++nf;
+                        assert(f->day_index==last_reg+(f->key.leg?14:7));
+                        assert(f->competition_type==0u);
+                    }
+                }
+                if(nf==4u) {
+                    ExpCeTableRules tr;ExpCeTableRow rows[8];uint32_t nr=0u;
+                    assert(ExpCe_TableRules(t26->key,EXP_CE_STAGE(0u,1u),&tr) &&
+                           ExpCeTable_Compute(R(),t26->key,EXP_CE_STAGE(0u,1u),&tr,NULL,NULL,rows,8,&nr) && nr==8u);
+                    for(k=0;k<8u;++k)reg[k]=rows[k].club.stable_club;
+                    for(k=0;k<R()->fixture_count;++k) {   /* only ranks 5 and 6 meet in the play-out */
+                        const ExpandedUniversalFixture *f=&R()->fixtures[k];
+                        if(ExpandedEditionKey_Equal(f->key.edition,t26->key) &&
+                           EXP_CE_STAGE_PHASE(f->key.stage)==EXP_CE_PLAYOUT_PHASE) {
+                            uint32_t hi,lo;
+                            assert(f->key.tie==1u || f->key.tie==2u);
+                            hi=f->key.tie==1u?reg[3]:reg[4];lo=f->key.tie==1u?reg[6]:reg[5];
+                            assert((f->home.stable_club==hi && f->away.stable_club==lo) ||
+                                   (f->home.stable_club==lo && f->away.stable_club==hi));
+                            if(f->key.leg==1u)assert(f->home.stable_club==hi);
+                        }
+                    }
+                    captured=1;
+                }
+            }
+            assert(captured);
+        }
+        run_until(D(2027,3,1));
+        t26=edition_of(top,2026);
+        assert(t26 && !t26->block && t26->state>=EXP_CE_ED_COMPLETED);
+        t27=edition_of(top,2027);l27=edition_of(low,2027);
+        assert(t27 && l27 && !t27->block && !l27->block && t27->nentrants==8u && l27->nentrants==8u);
+        /* Exactly one direct drop and exactly one loser from each tie. */
+        {   uint32_t nrel=0u,direct=0u,first=0u,second=0u;
+            for(q=0;q<l27->nentrants;++q)
+                if(l27->entrants[q].source==EXP_CE_SRC_RELEGATED){
+                    const uint32_t club=l27->entrants[q].club.stable_club;
+                    ++nrel;
+                    direct+=club==reg[7];
+                    first+=club==reg[3] || club==reg[6];
+                    second+=club==reg[4] || club==reg[5];
+                    assert(!entrant_source_has(t27,club));
+                }
+            assert(nrel==3u && direct==1u && first==1u && second==1u);
+        }
+        assert(!s_dupes && ExpandedUniversal_ValidateRestore(R()));
+        puts("LEAGUE_MULTI_PLAYOUT_DISJOINT_TIES_ATOMIC_ROLLOVER=PASS");
+    }
     {   /* v311: both scenarios of the Italian-like family */
         SceneOut a,b;
         memset(&a,0,sizeof a);memset(&b,0,sizeof b);

@@ -355,7 +355,11 @@
  * frames reused for unchanged weeks; UE01/02/03 CARs still load and convert at
  * the first save); O(1) calendar arithmetic; hashed registry/scheduler proofs;
  * radix restore order. Same reject conditions. Windows gameplay NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.384"
+/* v385: reviewed competition importer with compact field/connection report,
+ * idempotent native counts/calendar publication, optional CE multi-playout,
+ * ranked postseason and regional exchange; C graph stays inactive until verified.
+ * UE04 save changes retained; full build/gameplay/CONTINUE NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.385"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

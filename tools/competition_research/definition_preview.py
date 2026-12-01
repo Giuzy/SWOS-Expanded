@@ -3,6 +3,7 @@
 import argparse
 import copy
 import json
+import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -158,7 +159,7 @@ def selftest():
     print('PASS definition_preview weights and classified samples')
 
 
-def main():
+def numeric_preview():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('rows', type=int, nargs='*')
     p.add_argument('--self-test', action='store_true')
@@ -186,5 +187,226 @@ def main():
     return int(any(x['status'] == 'BLOCKED' for x in output))
 
 
+ROOT = Path(__file__).resolve().parents[2]
+DOCS = ROOT / 'docs/competition_research'
+MATRIX = DOCS / 'closure/AUTOMATIC_INSERTION.json'
+CANDIDATES = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates'
+FIELDS = ('name', 'identity', 'participants', 'format', 'regulation', 'movement',
+          'qualification', 'july1', 'roundDates', 'competitionDays', 'seasonChange')
+
+
+def missing(fields):
+    return {k: fields.get(k, '?') for k in FIELDS if fields.get(k) not in ('V', 'NA')}
+
+
+def row_target(row):
+    key = row['technicalIdentity']
+    return dict(kind='row', row=row['row'], world=row['world'], country=key['country'],
+                id=key['id'], detail=key['detail'], label=row['name'])
+
+
+def candidate_target(obs):
+    return dict(kind='candidate', country=obs['country'], source=obs['source'],
+                sourceId=obs['sourceId'], season=obs['season'], category=obs['kind'], label=obs['name'])
+
+
+def identity(target):
+    keys = {'row': ('row', 'world', 'country', 'id', 'detail'),
+            'candidate': ('country', 'source', 'sourceId', 'season', 'category'),
+            'ce-only': ('researchKey', 'world', 'country')}
+    return (target['kind'], *(target[k] for k in keys[target['kind']]))
+
+
+def distinct(targets):
+    out = {}
+    for t in targets:
+        out.setdefault(identity(t), t)
+    return list(out.values())
+
+
+def choose(text, count):
+    if text.strip().lower() == 'all':
+        return list(range(count))
+    numbers = list(dict.fromkeys(int(x.strip()) - 1 for x in text.split(',')))
+    if not numbers or any(n < 0 or n >= count for n in numbers):
+        raise ValueError('Selezione fuori intervallo')
+    return numbers
+
+
+def observations(country):
+    from matrix_storage import raw
+    if not isinstance(country, str) or not re.fullmatch('[A-Z]{3}', country):
+        raise ValueError('Invalid candidate country')
+    path = CANDIDATES / (country + '.json')
+    if not path.is_file():
+        return []
+    data = raw(path)
+    if data['country'] != country:
+        raise ValueError('Candidate country mismatch')
+    return [x for x in data['observations'] if x.get('country') == country and
+            all(x.get(k) for k in ('source', 'sourceId', 'season', 'kind', 'name'))]
+
+
+def nominal_match(target, participants):
+    # Audit the existing read-only projection; never allocate native IDs from it.
+    if target['source'] != 'Transfermarkt' or target['season'] != '2026/27':
+        return None
+    country, source = target['country'], target['sourceId']
+    if not re.fullmatch('[A-Z]{3}', country) or not re.fullmatch('[A-Za-z0-9]+', source):
+        return None
+    path = ROOT / 'sorgenti/include/expanded_nominal_world_2627.h'
+    data = path.read_text(encoding='utf-8')
+    if not re.search(r'/\* ' + country + r': source shard [0-9a-f]{40}, ' + re.escape(source) + r'\. \*/', data):
+        return None
+    block = re.search(r'static const ExpNominalClub expNominal_' + country + r'\[\]=\{(.*?)\n\};', data, re.S)
+    if not block:
+        return None
+    ids = re.findall(r'^\s*\{"([^"\n]+)",', block[1], re.M)
+    incoming = [p.get('sourceId') for p in participants]
+    if not incoming or not all(incoming) or len(set(incoming)) != len(incoming) or len(set(ids)) != len(ids):
+        return None
+    return {'matchedNominalClubIds': sorted(set(ids) & set(incoming)),
+            'nominalClubCount': len(ids), 'participantCount': len(incoming),
+            'unmatchedParticipantIds': sorted(set(incoming) - set(ids)),
+            'nativeRegistrationVerified': False}
+
+
+def run_target(target, manifest):
+    from matrix_storage import raw, read_row
+    out = {'target': target, 'status': 'BLOCKED', 'published': False}
+    if target['kind'] == 'row':
+        row = read_row(MATRIX, target['row'])
+        require(identity(row_target(row)) == identity(target), 'Matrix row identity changed')
+        fields = row.get('operationalFields', row.get('fields', {}))
+        out['missingFields'] = missing(fields)
+        if row.get('operationalStatus') != 'COMPLETA_VERIFICATA':
+            out['reason'] = 'Operational evidence not verified'
+            return out
+        if target['world'] != '2627':
+            out['reason'] = 'Historical importer not implemented'
+            return out
+        path = (DOCS / row['inventoryPath']).resolve()
+        require(path.is_relative_to(DOCS.resolve()) and path.suffix == '.json', 'Invalid inventory path')
+        evidence = unique(raw(path), lambda x: x.get('row') == target['row'], 'source row')
+        base = ROOT / 'data_json/worlds/2627/competitions'
+        out['preview'] = preview(row, evidence, raw(base / 'leagues.json'), raw(base / 'league_calendar.json'))
+        out['status'] = out['preview']['status']
+        return out
+    if target['kind'] == 'ce-only':
+        item = unique(manifest['ceOnlyEntries'], lambda x: (x['researchKey'], x['world'], x.get('country')) ==
+                      (target['researchKey'], target['world'], target['country']), 'CE-only identity')
+        out.update(missingFields=missing(item.get('operationalFields', {})), reason='CE-only compiler not implemented')
+        return out
+    require(target['kind'] == 'candidate', 'Invalid target kind')
+    matches = [x for x in observations(target['country']) if identity(candidate_target(x)) == identity(target)]
+    require(matches, 'Candidate identity not found')
+    # Same-source conflicting packets are not merged or promoted automatically.
+    facts = {(json.dumps(x.get('fields', {}), sort_keys=True), json.dumps(x.get('participants', []), sort_keys=True)) for x in matches}
+    require(len(facts) == 1, 'Conflicting candidate packets')
+    obs = matches[0]
+    out.update(missingFields=missing(obs.get('fields', {})),
+               reason='New competition registration/compiler not implemented; candidate evidence is not certified',
+               nominalIdentityAudit=nominal_match(target, obs.get('participants', [])))
+    return out
+
+
+def country_targets(country, manifest):
+    from matrix_storage import read_index
+    rows = [row_target(x) for x in read_index(MATRIX, country)] if country in manifest['rowShards'] else []
+    rows += [dict(kind='ce-only', researchKey=x['researchKey'], world=x['world'], country=x.get('country'), label=x['name'])
+             for x in manifest.get('ceOnlyEntries', []) if x.get('country') == country or
+             (not x.get('country') and country == 'GLOBAL_' + x['world'])]
+    if re.fullmatch('[A-Z]{3}', country):
+        rows += [candidate_target(x) for x in observations(country)]
+    return distinct(rows)
+
+
+def prompt(message):
+    print(message, flush=True)
+    return input().strip()
+
+
+def menu(manifest):
+    mode = prompt('1 - Prova Serie B + Serie C + Cambogia\n2 - Scegli paese/competizioni\n0 - Esci')
+    if mode == '0':
+        return []
+    if mode == '1':
+        return load_pilots()
+    if mode != '2':
+        raise ValueError('Scelta non valida')
+    countries = sorted(set(manifest['rowShards']) | {p.stem for p in CANDIDATES.glob('*.json') if re.fullmatch('[A-Z]{3}', p.stem)} |
+                       {x['country'] for x in manifest.get('ceOnlyEntries', []) if x.get('country')})
+    print('Paesi: ' + ', '.join(countries))
+    country = prompt('Codice paese (oppure GLOBAL_2627 / GLOBAL_9697):').upper()
+    if country not in countries:
+        raise ValueError('Paese non presente')
+    targets = country_targets(country, manifest)
+    for i, t in enumerate(targets, 1):
+        print(f'{i} - {t["label"]} | {t.get("world", t.get("season"))} | {t.get("row", t.get("sourceId", t.get("researchKey")))} | {t["kind"]}')
+    return [targets[i] for i in choose(prompt('Numeri separati da virgola, oppure all:'), len(targets))]
+
+
+def load_pilots():
+    # Fixed convenience shortcut only; the general menu reads the current catalogue.
+    from matrix_storage import read_row
+    targets = []
+    for rid, detail in ((187, 'div2'), (188, 'div3'), (189, 'div4'), (190, 'div5')):
+        t = row_target(read_row(MATRIX, rid))
+        require(identity(t) == ('row', rid, '2627', 'ITA', '_italianLeague', detail), 'Pilot row identity changed')
+        targets.append(t)
+    targets.append(dict(kind='candidate', country='CAM', source='Transfermarkt',
+                        sourceId='KHM1', season='2026/27', category='LEAGUE_DIVISION',
+                        label='Cambodian Premier League'))
+    return targets
+
+
+def selection_selftest():
+    assert choose('2,1,2', 3) == [1, 0]
+    assert choose('all', 3) == [0, 1, 2]
+    for value in ('0', '4', 'x', ''):
+        try: choose(value, 3)
+        except ValueError: pass
+        else: raise AssertionError('Invalid selection accepted')
+    a = dict(kind='row', row=1, world='2627', country='ITA', id='L', detail='div1', label='A')
+    assert distinct([a, dict(a, label='alias'), dict(a, row=2)]) == [a, dict(a, row=2)]
+    assert missing({'name': 'V', 'july1': 'NA', 'format': 'P'})['format'] == 'P'
+    assert 'july1' not in missing({'july1': 'NA'})
+    print('PASS offline selection and identity checks')
+
+
+def interactive_main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--self-test', action='store_true')
+    p.add_argument('--pilot', action='store_true')
+    p.add_argument('--menu', action='store_true')
+    args = p.parse_args()
+    selection_selftest()
+    selftest()
+    if args.self_test:
+        return 0
+    from matrix_storage import raw
+    manifest = raw(MATRIX)
+    targets = load_pilots() if args.pilot else menu(manifest)
+    blocked = 0
+    for target in targets:
+        try:
+            result = run_target(target, manifest)
+        except (ValueError, KeyError, TypeError, IndexError, OSError, AttributeError) as exc:
+            result = {'target': target, 'status': 'BLOCKED', 'reason': str(exc), 'published': False}
+        blocked += int(result['status'] == 'BLOCKED')
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(f'RESULT INSERIMENTO | selected={len(targets)} | preview={len(targets)-blocked} | blocked={blocked} | published=0')
+    return int(blocked > 0)
+
+
 if __name__ == '__main__':
-    raise SystemExit(main())
+    try:
+        import sys
+        if '--menu' in sys.argv or '--pilot' in sys.argv:
+            raise SystemExit(interactive_main())
+        if '--self-test' in sys.argv:
+            selection_selftest()
+        raise SystemExit(numeric_preview())
+    except (ValueError, KeyError, TypeError, OSError, EOFError) as exc:
+        print('ERROR INSERIMENTO:', exc)
+        raise SystemExit(2)

@@ -1,3 +1,6 @@
+## 01/12/2026 — Inseritore offline: tre piloti concordati (tool, v382)
+AVVIA_INSERIMENTO_COMPETIZIONI.bat opens the reusable catalogue menu or the exact pilot set B187/C188-190/CAM KHM1. One publishable diagnostic log, no config or runtime writes. B verified data/calendar preview only; C native divisions, missing verified sporting evidence; CAM 11 nominal clubs/328 observations and all 11 participant source IDs match, not native playable registration. Isolated Python tests SI; actual Windows/CE/GP/CAR NP. RG-CE-DEFINITION-IMPORT.
+
 ## 01/12/2026 — Competition definition importer v1 (research tool, v382)
 Read-only candidates for verified 2627 native double-round-robin divisions, pilot Serie A/B rows186/187. Weighted observed weekdays, separate ordinary/midweek, positive weights only, candidate window/anchors and source pauses. Existing active JSON/OG/CAR unchanged; CE weighted calendar reader and validation still required. Isolated Python PASS; real clone/Windows/runtime NP. See RG-CE-DEFINITION-IMPORT.
 

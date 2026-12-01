@@ -13,6 +13,7 @@ import traceback
 ROOT = Path(__file__).resolve().parent.parent
 MODES = {
     "COMPETIZIONI": "tools/competition_research/strict_online.py",
+    "INSERIMENTO": "tools/competition_research/definition_preview.py",
     "GIOCATORI": "SWOS_Roster_Research/collect_names.py",
     "STATS_EA": "SWOS_Roster_Research/collect_ea.py",
 }
@@ -135,6 +136,9 @@ class Run:
     def run(self, mode, args):
         executable = sys.executable
         script = ROOT / MODES[mode]
+        if mode == "INSERIMENTO":
+            self.write("Anteprima offline inseritore CE (sola lettura; nessuna pubblicazione)...\n")
+            return self.python(executable, script, *(args or ["--menu"]))
         if mode == "COMPETIZIONI":
             preview = ROOT / "tools/competition_research/definition_preview.py"
             if args and args[0] == "--definition-preview":
@@ -145,9 +149,6 @@ class Run:
                 return rc
             if args == ["--self-test"]:
                 return self.python(executable, preview, "--self-test")
-            if not args:
-                self.write("Anteprima inseritore definizioni CE (sola lettura)...\n")
-                return self.python(executable, preview)
             return rc
         if mode == "GIOCATORI":
             roster = ROOT / "SWOS_Roster_Research"
@@ -193,7 +194,9 @@ def main(argv):
         print("Invalid research launcher", file=sys.stderr)
         return 2
     mode, *args = argv
-    path = ROOT / "diagnostica" / "LOG" / "local" / ("RICERCA_" + mode + ".log")
+    log_dir = ROOT / "diagnostica" / "LOG"
+    path = (log_dir / "INSERIMENTO_COMPETIZIONI.log" if mode == "INSERIMENTO"
+            else log_dir / "local" / ("RICERCA_" + mode + ".log"))
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         log = path.open("a+", encoding="utf-8", newline="\n")

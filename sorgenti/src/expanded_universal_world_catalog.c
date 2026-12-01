@@ -362,6 +362,7 @@ static int cat_month_day_on_or_after(uint16_t year,uint8_t month,uint8_t day,
 /* v00.13.354: breaks of the last planned league (read by its day profile) */
 static ExpandedDatePlanBreak s_cat_breaks[EXP_DATE_PLAN_MAX_BREAKS];
 static uint32_t s_cat_nbreaks;
+static int32_t s_cat_last_day;
 /* Data-driven civil dates for every round: window, weekdays, rest, breaks
  * all from league_calendar.json. OG native phases are NOT consulted. */
 static int cat_plan_league_days(const CatalogLeague *l,uint32_t rounds,
@@ -390,6 +391,7 @@ static int cat_plan_league_days(const CatalogLeague *l,uint32_t rounds,
     policy.match_weekdays=r->match_weekdays;
     policy.extra_weekdays=r->extra_weekdays;
     policy.min_rest_days=r->min_rest_days;
+    ExpCalResearch_SetTemplate(&r->cal.research,year,&policy);
     for(i=0;i<r->break_count && i<EXP_DATE_PLAN_MAX_BREAKS;++i) {
         const ExpandedUniversalJsonLeagueBreak *b=&r->breaks[i];
         ExpandedDatePlanBreak *dst=&policy.breaks[policy.break_count];
@@ -422,6 +424,7 @@ static int cat_plan_league_days(const CatalogLeague *l,uint32_t rounds,
         return 0;
     }
     *first_day=policy.first_day;
+    s_cat_last_day=policy.last_day;
     return 1;
 }
 /* Construct one full edition from approved historical first-cycle
@@ -629,7 +632,7 @@ static int cat_make_league(const CatalogLeague *l,const ExpCeHistorySeed *seed)
             l->rule.extras.rounds?keys:NULL,&l->rule.extras,
             ExpPair_Seed(id,first_day),cat_pair_emit,&p))goto rollback;
     }
-    if(l->rule.cal.nprofile && s_catalog.nfixtures>saved_count) {
+    if((l->rule.cal.nprofile || l->rule.cal.research.weighted) && s_catalog.nfixtures>saved_count) {
         /* v00.13.354 day profile on this league's fixtures (shared routine) */
         const uint32_t cnt=s_catalog.nfixtures-saved_count;
         ExpandedUniversalFixture *tmp=(ExpandedUniversalFixture *)malloc((size_t)cnt*sizeof *tmp);
@@ -639,7 +642,11 @@ static int cat_make_league(const CatalogLeague *l,const ExpCeHistorySeed *seed)
             ((uint32_t)l->comp_id<<16)|((uint32_t)(l->division+1u)<<8)|1u;
         if(!tmp)goto rollback;
         for(k=0u;k<cnt;++k)tmp[k]=s_catalog.fixtures[saved_count+k].fixture;
-        ExpCal_ApplyDayProfile(tmp,cnt,&l->rule.cal,l->rule.match_weekdays,l->rule.min_rest_days,
+        if(l->rule.cal.research.weighted) {
+            if(!ExpCalResearch_Apply(tmp,cnt,&l->rule.cal.research,l->rule.match_weekdays,l->rule.min_rest_days,
+                round_days,p.total_rounds,first_day,s_cat_last_day,ExpPair_Seed(cid,first_day)^2u,
+                cat_profile_free_day,&pc,&moved,&kept,&skipped)){free(tmp);goto rollback;}
+        } else ExpCal_ApplyDayProfile(tmp,cnt,&l->rule.cal,l->rule.match_weekdays,l->rule.min_rest_days,
             round_days,p.total_rounds,first_day,ExpPair_Seed(cid,first_day)^2u,
             cat_profile_free_day,&pc,&moved,&kept,&skipped);
         for(k=0u;k<cnt;++k) {

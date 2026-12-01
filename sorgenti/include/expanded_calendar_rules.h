@@ -18,18 +18,20 @@
 #include "expanded_universal_pairings.h"
 #include "expanded_universal_fixture_registry.h"
 #include "expanded_world_time.h"
+#include "expanded_calendar_research.h"
 
 #define EXP_CAL_RR_MAX 128u
 typedef struct ExpCalRules {
     uint8_t return_order, min_return_gap, max_run, cal_draw, nprofile;
     int8_t profile_off[7];
     uint8_t profile_n[7];
+    ExpCalResearchRules research;
 } ExpCalRules;
 
 static inline int ExpCal_Used(const ExpCalRules *c)
 {
     return c && (c->return_order || c->min_return_gap || c->max_run ||
-                 c->cal_draw || c->nprofile);
+                 c->cal_draw || c->nprofile || c->research.nrounds || c->research.weighted);
 }
 /* {"return_order":"MIRROR"|"ASYMMETRIC","min_return_gap":N,"max_run":N,
  *  "calendar_draw":"EDITION","day_profile":[{"day":"FRI","matches":1},...]}
@@ -89,6 +91,8 @@ static inline int ExpCal_Parse(const char *o, int ol, uint8_t weekdays,
                 c->profile_off[b]=x;c->profile_n[b]=y;
             }
     }
+    if(!ExpCalResearch_Parse(o,ol,&c->research,why,wl))return 0;
+    if(c->nprofile && c->research.weighted){snprintf(why,wl,"calendar.day_profile and weekday_weights conflict");return 0;}
     return 1;
 }
 static inline uint64_t ExpCal_Hash(uint64_t h, const ExpCalRules *c)
@@ -102,7 +106,7 @@ static inline uint64_t ExpCal_Hash(uint64_t h, const ExpCalRules *c)
     h^=c->cal_draw;h*=UINT64_C(1099511628211);
     for(z=0u;z<c->nprofile;++z){h^=(uint8_t)c->profile_off[z];h*=UINT64_C(1099511628211);
         h^=c->profile_n[z];h*=UINT64_C(1099511628211);}
-    return h;
+    return ExpCalResearch_Hash(h,&c->research);
 }
 
 /* ---- calendar draw: deterministic shuffle of the club order ---- */

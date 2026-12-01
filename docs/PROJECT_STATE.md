@@ -2975,3 +2975,6 @@ CAR CONTINUE regression CE_ROSTERS: 69 added national global IDs incorrectly rej
 
 ### v00.13.376 — RG-CE-FORWARD-PERF: indici derivati e prova d'inserimento incrementale
 Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova incrementale dell'inserimento fixture, indice disciplina per squadra, rose per numero squadra, una pianificazione della formazione per partita CPU, profilo esclusivo per FORWARD. Misure, limiti e aperti in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md).
+
+## 01/12/2026 — v00.13.383 candidato
+Matrice 186–190 con calendari regolari verificati, pubblicatore universale atomico e lettore CE comune per ancore/pesi. Coppa Italia Serie C e playoff nazionale pendenti; nessuna dichiarazione Windows/EXE/gameplay/CONTINUE PASS. Vedi RG-CE-DEFINITION-IMPORT / CE_CALENDAR_GENERATOR.md.

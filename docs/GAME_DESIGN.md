@@ -1510,3 +1510,6 @@ User clarification before commit: A adds when below30 and compatible empty slot 
 
 ### v00.13.370 — user-approved
 CT suggestion list retained in RAM during the current selector session; A again on an exactly identified called-up player removes via OG. A on uncalled base player adds or enters existing compatible replacement; B and 20/30 rules unchanged. CE FORWARD ignores repeated inputs while busy and requires a fresh confirmation; no new simulation. Legacy 9697 advance unchanged. Career-load rejection message distinguishes actual schema incompatibility from other failures. Windows QA pending.
+
+## 01/12/2026 — Inserimento universale, Serie C
+Decisione utente: solo la matrice contiene dati di ricerca; l'inseritore pubblica i JSON CE e i collegamenti attraverso capacità generiche, mai modifiche manuali specifiche per campionato. Serie C senza sosta generale per nazionali, coerente con calendario Lega Pro, mantenendo le pause delle altre leghe. Coppa Italia Serie C prossima prova; quarto promosso C deve essere il vincitore del vero playoff, non la migliore seconda. Non ancora implementato; regola provvisoria precedente dichiarata. Vedi RG-CE-DEFINITION-IMPORT e CE_CALENDAR_GENERATOR.md.

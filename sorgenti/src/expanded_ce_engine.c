@@ -529,6 +529,7 @@ static int busy_build(const ExpandedUniversalRegistry *r,const ExpCeEntrant *ent
 /* breaks of the last planned window (read by the day profile) */
 static ExpandedDatePlanBreak s_plan_breaks[EXP_DATE_PLAN_MAX_BREAKS];
 static uint32_t s_plan_nbreaks;
+static int32_t s_plan_first_day,s_plan_last_day;
 static int s_plan_national;   /* edition being planned has national teams */
 static uint8_t s_plan_intl;   /* effective international window types of the phase */
 /* Plan `rounds` civil days for a phase. earliest = first allowed day. */
@@ -540,6 +541,7 @@ static int plan_phase_days_ex(const ExpCeDef *d,const ExpCeEdition *e,
                               uint32_t rounds,int32_t *days)
 {
     s_plan_nbreaks=0u;
+    s_plan_first_day=INT32_MIN;s_plan_last_day=INT32_MAX;
     s_plan_national=e && e->participant_kind==EXP_PARTICIPANT_NATIONAL;
     s_plan_intl=ph->window.intl;
     if(s_plan_intl==EXP_INTL_INHERIT)   /* league finals/play-outs: same as the league season */
@@ -574,6 +576,10 @@ static int plan_window_days(const ExpCePhaseDef *ph,int32_t edition_start,
         x=(ExpandedWorldDate){(uint16_t)(fs.year+w->last_year_offset),
                               w->last_m,w->last_d};
         if(!ExpandedWorld_DateToIndex(x,&last))return 0;
+    }
+    { ExpandedWorldDate season;
+        if(!ExpandedWorld_IndexToDate(first,&season))return 0;
+        ExpCalResearch_SetTemplate(&ph->cal.research,season.year,&pol);
     }
     if(first<earliest)first=earliest;
     if(last<first)return 0;
@@ -623,6 +629,7 @@ static int plan_window_days(const ExpCePhaseDef *ph,int32_t edition_start,
                                              rounds,days,&ext);
         /* the day profile later moves single games: same breaks */
         s_plan_nbreaks=pol.break_count;
+        s_plan_first_day=pol.first_day;s_plan_last_day=pol.last_day;
         memcpy(s_plan_breaks,pol.breaks,sizeof s_plan_breaks);
         if(ok && ext)fprintf(stderr,"[ce-intl] WINDOW_EXTENDED_AFTER_INTERNATIONAL_BREAK +%ld days "
                              "(window end %ld -> %ld)\n",(long)ext,(long)last,(long)pol.last_day);
@@ -1032,7 +1039,7 @@ static uint32_t validate_table_phase(const GenBuf *g,const ExpCeDef *d,const Exp
         x.mirror=(uint8_t)(ph->meetings<2u?0u:ph->cal.return_order==1u?2u:ph->extras.rounds?0u:1u);
         ExpCev_Init(&rep);
         ExpCev_RoundRobin(g->f,g->n,e->key,EXP_CE_STAGE(phase,gi+1u),&x,&rep);
-        ExpCev_Global(g->f,g->n,ph->cal.nprofile?(ph->window.rest>1u?ph->window.rest:1u):0u,&rep);
+        ExpCev_Global(g->f,g->n,(ph->cal.nprofile||ph->cal.research.weighted)?(ph->window.rest>1u?ph->window.rest:1u):0u,&rep);
         snprintf(tag,sizeof tag,"competition=%lu edition=%ld phase=%u group=%u",
                  (unsigned long)d->id,(long)e->key.start_day,(unsigned)phase,(unsigned)gi+1u);
         hard+=ExpCev_Log(&rep,tag);
@@ -2821,11 +2828,18 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 *block=EXP_CE_BLOCK_CAPACITY;goto done;
             }
         }
-        if(ph->cal.nprofile) {
+        if(ph->cal.nprofile || ph->cal.research.weighted) {
             uint32_t moved=0u,kept=0u,skipped=0u;
             ProfileCtx pc={r};
             const int32_t lo=earliest>e->key.start_day?earliest:e->key.start_day;
-            ExpCal_ApplyDayProfile(g.f,g.n,&ph->cal,ph->window.weekdays,ph->window.rest,
+            if(ph->cal.research.weighted) {
+                const int32_t first=lo>s_plan_first_day?lo:s_plan_first_day;
+                if(!ExpCalResearch_Apply(g.f,g.n,&ph->cal.research,ph->window.weekdays,ph->window.rest,
+                    days,rounds,first,s_plan_last_day,draw_seed(e,phase),profile_free_day,&pc,&moved,&kept,&skipped)){
+                    snprintf(why,whylen,"phase %u: weighted calendar failed",(unsigned)phase);
+                    *block=EXP_CE_BLOCK_CAPACITY;goto done;
+                }
+            } else ExpCal_ApplyDayProfile(g.f,g.n,&ph->cal,ph->window.weekdays,ph->window.rest,
                 days,rounds,lo,draw_seed(e,phase),profile_free_day,&pc,&moved,&kept,&skipped);
             fprintf(stderr,"[ce-engine] DAY_PROFILE competition=%lu edition=%ld phase=%u "
                 "moved=%lu kept_on_round_day=%lu rounds_not_profiled=%lu\n",(unsigned long)d->id,

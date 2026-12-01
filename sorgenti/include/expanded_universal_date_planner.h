@@ -28,6 +28,8 @@ typedef struct ExpandedDatePlanPolicy {
      * participating clubs already has a fixture of another competition. */
     int (*blocked)(void *ctx, int32_t day);
     void *blocked_ctx;
+    const int32_t *round_template; /* optional reviewed anchors, matching edition only */
+    uint32_t round_template_count;
 } ExpandedDatePlanPolicy;
 
 /* Result reasons for diagnostics (0 = planned). */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CE importer v1: verified research -> candidate league definition; never publishes."""
+"""Universal CE selection, read-only audit and reviewed calendar publication."""
 import argparse
 import copy
 import json
@@ -133,7 +133,7 @@ def preview(row, evidence, leagues, calendar):
             'source': row['inventoryPath'], 'roundCount': rounds, 'regularGames': games,
             'ordinaryRounds': rounds-len(mid), 'midweekRounds': len(mid), 'weekdayProbabilities': probability,
             'sourcePauses': pauses, 'changes': changes, 'candidateCalendarRow': candidate,
-            'blockers': ['CE has no weighted ordinary/midweek weekday reader yet; fixed day_profile is not equivalent.',
+            'blockers': ['Read-only legacy preview; no reviewed typed calendarCompilerInput publication packet.',
                          'Pause reconciliation, sporting rules, qualifications, current DB identities, collision handling and CAR compatibility require CE validation.'], 'published': False}
 
 
@@ -174,7 +174,8 @@ def numeric_preview():
     data = root / 'data_json/worlds/2627/competitions'
     leagues, calendar = raw(data / 'leagues.json'), raw(data / 'league_calendar.json')
     output = []
-    for rid in dict.fromkeys(args.rows or [186, 187]):
+    require(bool(args.rows), 'Select explicit row IDs or use the general menu')
+    for rid in dict.fromkeys(args.rows):
         try:
             row = read_row(manifest, rid)
             path = (docs / row['inventoryPath']).resolve()
@@ -192,11 +193,21 @@ DOCS = ROOT / 'docs/competition_research'
 MATRIX = DOCS / 'closure/AUTOMATIC_INSERTION.json'
 CANDIDATES = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates'
 FIELDS = ('name', 'identity', 'participants', 'format', 'regulation', 'movement',
-          'qualification', 'july1', 'roundDates', 'competitionDays', 'seasonChange')
+          'qualification', 'july1', 'roundDates', 'competitionDays', 'evolution', 'seasonChange')
+
+
+def field_report(fields):
+    statuses = {k: fields.get(k, '?') for k in FIELDS}
+    require(all(v in ('V', 'P', 'I', 'NA', '?') for v in statuses.values()), 'Invalid field status')
+    gaps = {k: v for k, v in statuses.items() if v not in ('V', 'NA')}
+    return {'fieldStatuses': statuses,
+            'fieldCounts': {v: sum(x == v for x in statuses.values()) for v in ('V', 'P', 'I', 'NA', '?')},
+            'missingFields': gaps,
+            'operationalMissingFields': {k: v for k, v in gaps.items() if k != 'evolution'}}
 
 
 def missing(fields):
-    return {k: fields.get(k, '?') for k in FIELDS if fields.get(k) not in ('V', 'NA')}
+    return field_report(fields)['missingFields']
 
 
 def row_target(row):
@@ -278,7 +289,15 @@ def run_target(target, manifest):
         row = read_row(MATRIX, target['row'])
         require(identity(row_target(row)) == identity(target), 'Matrix row identity changed')
         fields = row.get('operationalFields', row.get('fields', {}))
-        out['missingFields'] = missing(fields)
+        out.update(field_report(fields))
+        if 'calendarImportCandidate' in row:
+            out['savedCalendarCandidate'] = row['calendarImportCandidate']
+        if 'pilotResearchAudit' in row:
+            out['researchAudit'] = row['pilotResearchAudit']
+        if 'calendarCompilerInput' in row:
+            out['status'] = 'CALENDAR_PACKET_REVIEWED'
+            out['scope'] = row['calendarCompilerInput']['scope']
+            return out
         if row.get('operationalStatus') != 'COMPLETA_VERIFICATA':
             out['reason'] = 'Operational evidence not verified'
             return out
@@ -295,7 +314,7 @@ def run_target(target, manifest):
     if target['kind'] == 'ce-only':
         item = unique(manifest['ceOnlyEntries'], lambda x: (x['researchKey'], x['world'], x.get('country')) ==
                       (target['researchKey'], target['world'], target['country']), 'CE-only identity')
-        out.update(missingFields=missing(item.get('operationalFields', {})), reason='CE-only compiler not implemented')
+        out.update(field_report(item.get('operationalFields', {})), reason='CE-only compiler not implemented')
         return out
     require(target['kind'] == 'candidate', 'Invalid target kind')
     matches = [x for x in observations(target['country']) if identity(candidate_target(x)) == identity(target)]
@@ -304,7 +323,7 @@ def run_target(target, manifest):
     facts = {(json.dumps(x.get('fields', {}), sort_keys=True), json.dumps(x.get('participants', []), sort_keys=True)) for x in matches}
     require(len(facts) == 1, 'Conflicting candidate packets')
     obs = matches[0]
-    out.update(missingFields=missing(obs.get('fields', {})),
+    out.update(field_report(obs.get('fields', {})),
                reason='New competition registration/compiler not implemented; candidate evidence is not certified',
                nominalIdentityAudit=nominal_match(target, obs.get('participants', [])))
     return out
@@ -326,16 +345,39 @@ def prompt(message):
     return input().strip()
 
 
-def menu(manifest):
-    mode = prompt('1 - Prova Serie B + Serie C + Cambogia\n2 - Scegli paese/competizioni\n0 - Esci')
+def catalogue_countries(manifest):
+    ce_countries = {x.get('country') or 'GLOBAL_' + x['world']
+                    for x in manifest.get('ceOnlyEntries', [])}
+    return sorted(set(manifest['rowShards']) |
+                  {p.stem for p in CANDIDATES.glob('*.json') if re.fullmatch('[A-Z]{3}', p.stem)} |
+                  ce_countries)
+
+
+def verified_targets(manifest):
+    from matrix_storage import read_country
+    rows = [row_target(x) for country in manifest['rowShards']
+            for x in read_country(MATRIX, country)
+            if x.get('operationalStatus') == 'COMPLETA_VERIFICATA' or 'calendarCompilerInput' in x]
+    rows += [dict(kind='ce-only', researchKey=x['researchKey'], world=x['world'],
+                  country=x.get('country'), label=x['name'])
+             for x in manifest.get('ceOnlyEntries', [])
+             if x.get('operationalStatus') == 'COMPLETA_VERIFICATA']
+    return distinct(rows)
+
+
+def menu(manifest, with_mode=False):
+    mode = prompt('1 - Importa tutti i dati verificati compatibili\n2 - Scegli paese/competizioni (inserimento)\n3 - Verifica intero catalogo e lacune (sola lettura)\n0 - Esci')
+    def finish(targets):
+        return (targets, mode in ('1','2')) if with_mode else targets
     if mode == '0':
-        return []
+        return finish([])
     if mode == '1':
-        return load_pilots()
+        return finish(verified_targets(manifest))
+    countries = catalogue_countries(manifest)
+    if mode == '3':
+        return finish(distinct(t for country in countries for t in country_targets(country, manifest)))
     if mode != '2':
         raise ValueError('Scelta non valida')
-    countries = sorted(set(manifest['rowShards']) | {p.stem for p in CANDIDATES.glob('*.json') if re.fullmatch('[A-Z]{3}', p.stem)} |
-                       {x['country'] for x in manifest.get('ceOnlyEntries', []) if x.get('country')})
     print('Paesi: ' + ', '.join(countries))
     country = prompt('Codice paese (oppure GLOBAL_2627 / GLOBAL_9697):').upper()
     if country not in countries:
@@ -343,21 +385,7 @@ def menu(manifest):
     targets = country_targets(country, manifest)
     for i, t in enumerate(targets, 1):
         print(f'{i} - {t["label"]} | {t.get("world", t.get("season"))} | {t.get("row", t.get("sourceId", t.get("researchKey")))} | {t["kind"]}')
-    return [targets[i] for i in choose(prompt('Numeri separati da virgola, oppure all:'), len(targets))]
-
-
-def load_pilots():
-    # Fixed convenience shortcut only; the general menu reads the current catalogue.
-    from matrix_storage import read_row
-    targets = []
-    for rid, detail in ((187, 'div2'), (188, 'div3'), (189, 'div4'), (190, 'div5')):
-        t = row_target(read_row(MATRIX, rid))
-        require(identity(t) == ('row', rid, '2627', 'ITA', '_italianLeague', detail), 'Pilot row identity changed')
-        targets.append(t)
-    targets.append(dict(kind='candidate', country='CAM', source='Transfermarkt',
-                        sourceId='KHM1', season='2026/27', category='LEAGUE_DIVISION',
-                        label='Cambodian Premier League'))
-    return targets
+    return finish([targets[i] for i in choose(prompt('Numeri separati da virgola, oppure all:'), len(targets))])
 
 
 def selection_selftest():
@@ -371,41 +399,81 @@ def selection_selftest():
     assert distinct([a, dict(a, label='alias'), dict(a, row=2)]) == [a, dict(a, row=2)]
     assert missing({'name': 'V', 'july1': 'NA', 'format': 'P'})['format'] == 'P'
     assert 'july1' not in missing({'july1': 'NA'})
-    print('PASS offline selection and identity checks')
+    report = field_report({'evolution': 'P', 'july1': 'NA'})
+    assert len(report['fieldStatuses']) == 12 and sum(report['fieldCounts'].values()) == 12
+    assert report['missingFields']['evolution'] == 'P' and 'evolution' not in report['operationalMissingFields']
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    with TemporaryDirectory() as td, patch(__name__ + '.CANDIDATES', Path(td)):
+        (Path(td) / 'CAM.json').touch()
+        manifest = {'rowShards': {'ITA': 'x', 'ENG': 'y'}, 'ceOnlyEntries': [
+            {'world': '9697', 'country': None, 'researchKey': 'g', 'name': 'Global',
+             'operationalStatus': 'COMPLETA_VERIFICATA'}]}
+        assert catalogue_countries(manifest) == ['CAM', 'ENG', 'GLOBAL_9697', 'ITA']
+        verified = {'row': 1, 'world': '2627', 'name': 'A',
+                    'technicalIdentity': {'country': 'ITA', 'id': 'L', 'detail': 'div1'},
+                    'operationalStatus': 'COMPLETA_VERIFICATA'}
+        pending = dict(verified, row=2, operationalStatus='INCOMPLETA')
+        with patch('matrix_storage.read_country', return_value=[verified, pending]):
+            assert [x['kind'] for x in verified_targets(manifest)] == ['row', 'ce-only']
+            with patch(__name__ + '.prompt', return_value='1'):
+                assert menu(manifest) == verified_targets(manifest)
+        with patch(__name__ + '.country_targets', side_effect=lambda c, m: [dict(a, row=i, country=c) for i in range(2)]):
+            with patch(__name__ + '.prompt', return_value='3'):
+                assert len(menu(manifest)) == 8
+        with patch(__name__ + '.prompt', return_value='0'):
+            assert menu(manifest) == []
+    print('PASS offline selection and identity checks; 12-field status')
 
 
 def interactive_main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--self-test', action='store_true')
-    p.add_argument('--pilot', action='store_true')
     p.add_argument('--menu', action='store_true')
     args = p.parse_args()
+    from definition_publish import publish, selftest as publish_selftest
     selection_selftest()
     selftest()
+    publish_selftest()
     if args.self_test:
         return 0
-    from matrix_storage import raw
+    from matrix_storage import raw, read_row
     manifest = raw(MATRIX)
-    targets = load_pilots() if args.pilot else menu(manifest)
-    blocked = 0
+    targets, apply = menu(manifest, with_mode=True)
+    results, packets = [], []
     for target in targets:
         try:
             result = run_target(target, manifest)
+            if result['status'] == 'CALENDAR_PACKET_REVIEWED':
+                packets.append(read_row(MATRIX, target['row']))
         except (ValueError, KeyError, TypeError, IndexError, OSError, AttributeError) as exc:
             result = {'target': target, 'status': 'BLOCKED', 'reason': str(exc), 'published': False}
-        blocked += int(result['status'] == 'BLOCKED')
+        results.append(result)
+    if packets:
+        compiled = {x['row']:x for x in publish(ROOT, packets, apply=apply)}
+        for result in results:
+            if result['status'] == 'CALENDAR_PACKET_REVIEWED':
+                c = compiled[result['target']['row']]
+                result.update(status=c['status'], published=c['published'], compilerResult=c)
+    for result in results:
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(f'RESULT INSERIMENTO | selected={len(targets)} | preview={len(targets)-blocked} | blocked={blocked} | published=0')
+    published = sum(bool(x.get('published')) for x in results)
+    current = sum(x['status'] == 'ALREADY_CURRENT' for x in results)
+    ready = sum(x['status'] == 'READY' for x in results)
+    blocked = len(results)-published-current-ready
+    print(f'RESULT INSERIMENTO | selected={len(targets)} | ready={ready} | blocked={blocked} | published={published} | alreadyCurrent={current} | mode={"APPLY" if apply else "AUDIT"}')
     return int(blocked > 0)
 
 
 if __name__ == '__main__':
     try:
         import sys
-        if '--menu' in sys.argv or '--pilot' in sys.argv:
+        if '--menu' in sys.argv:
             raise SystemExit(interactive_main())
         if '--self-test' in sys.argv:
             selection_selftest()
+            from definition_publish import selftest as publish_selftest
+            publish_selftest()
         raise SystemExit(numeric_preview())
     except (ValueError, KeyError, TypeError, OSError, EOFError) as exc:
         print('ERROR INSERIMENTO:', exc)

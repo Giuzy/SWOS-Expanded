@@ -67,6 +67,18 @@ int ExpandedDatePlanner_Plan(const ExpandedDatePlanPolicy *policy,
        policy->last_day-policy->first_day>=EXP_DATE_PLAN_MAX_WINDOW ||
        !(policy->match_weekdays&0x7fu) ||
        policy->break_count>EXP_DATE_PLAN_MAX_BREAKS)goto done;
+    if(policy->round_template || policy->round_template_count) {
+        if(!policy->round_template || policy->round_template_count!=rounds)goto done;
+        for(i=0u;i<rounds;++i) {
+            d=policy->round_template[i];
+            if(d<policy->first_day || d>policy->last_day || plan_in_break(policy,d)){
+                reason=EXP_DATE_PLAN_NOT_ENOUGH_DAYS;goto done;
+            }
+            if(i && d-policy->round_template[i-1u]<gap){reason=EXP_DATE_PLAN_REST_VIOLATION;goto done;}
+        }
+        memcpy(out_days,policy->round_template,(size_t)rounds*sizeof *out_days);
+        reason=EXP_DATE_PLAN_OK;goto done;
+    }
     span=(uint32_t)(policy->last_day-policy->first_day)+1u;
     preferred=(int32_t *)malloc((size_t)span*sizeof *preferred);
     extra=(int32_t *)malloc((size_t)span*sizeof *extra);

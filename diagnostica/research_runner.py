@@ -137,7 +137,7 @@ class Run:
         executable = sys.executable
         script = ROOT / MODES[mode]
         if mode == "INSERIMENTO":
-            self.write("Anteprima offline inseritore CE (sola lettura; nessuna pubblicazione)...\n")
+            self.write("Inseritore universale CE: scrittura dati verificati compatibili (opzione 3 sola lettura). Ricompilare il gioco prima di provarli; nessuna modifica CAR.\n")
             return self.python(executable, script, *(args or ["--menu"]))
         if mode == "COMPETIZIONI":
             preview = ROOT / "tools/competition_research/definition_preview.py"

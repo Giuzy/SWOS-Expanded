@@ -1866,3 +1866,6 @@ Modulo `expanded_player_identity` (persona = nome + nazionalità dei file nazion
 
 ### v00.13.376 — RG-CE-FORWARD-PERF: indici derivati e prova d'inserimento incrementale
 Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova incrementale dell'inserimento fixture, indice disciplina per squadra, rose per numero squadra, una pianificazione della formazione per partita CPU, profilo esclusivo per FORWARD. Misure, limiti e aperti in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md).
+
+## 01/12/2026 — BAT inserimento effettivo
+Dopo pull/chiusura BAT, doppio clic AVVIA_INSERIMENTO_COMPETIZIONI.bat: 1 importa campi compatibili verificati, 2 seleziona paese/competizioni e importa, 3 audit sola lettura. Log distingue PUBLISHED_CALENDAR_FIELDS, ALREADY_CURRENT, READY e BLOCKED; pubblicazione JSON non equivale a test CE/OG. Nuova build necessaria prima di avvio; non sovrascrivere CAR validi. Compilatori non supportati restano bloccati.

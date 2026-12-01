@@ -350,7 +350,8 @@
 /* v380 candidate: append three verified EXTRA records; unknown attributes zero, provenance marked. */
 /* v381 candidate: complete typed participant collision keys; dynamic busy-day scratch. */
 /* v382: one source-supported Polish EXTRA append; no reader/format change. */
-#define SWOS_EXPANDED_VERSION "00.13.382"
+/* v383: universal reviewed calendar publication and shared CE round/weight reader. */
+#define SWOS_EXPANDED_VERSION "00.13.383"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

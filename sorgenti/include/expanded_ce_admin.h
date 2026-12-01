@@ -27,7 +27,11 @@ int ExpCe_LoadTestClubs(uint16_t world);
  * -1 when the file is malformed (then NOTHING is loaded: no half policy). */
 int ExpCeAdmin_LoadJson(const char *json,int len,uint16_t world);
 uint32_t ExpCeAdmin_Count(void);
-int ExpCeAdmin_IsTest(ExpandedClubKey club);
+int ExpCeAdmin_IsTest(ExpandedClubKey club);   /* test_clubs.json list OR a shared-pool club flagged administrative_test */
+/* v00.13.387 clubs of the shared bottom pool with administrative_test=true: the same CE policy
+ * (real club wins, TEST vs TEST by pair hash) applies to them. Rebuilt by each pool import. */
+void ExpCeAdmin_PoolTestSet(uint16_t world,const uint32_t *keys,uint32_t n);
+int ExpCeAdmin_IsListedTest(ExpandedClubKey club);   /* the test_clubs.json list only */
 /* v311: a REAL club that only carries TEST players (listed in
  * "real_clubs_with_test_players"): imported to the catalog although outside every
  * league, plays genuine OG matches, NEVER an administrative result. */

@@ -20,6 +20,11 @@
 #include "expanded_universal_live.h"
 #include "world.h"
 #include "expanded_ce_shared_pool_data.h"
+/* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
+static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
+    {35,192,"SPAIN_POOL.json",4,0},{14,193,"GERMANY_POOL.json",4,0},{25,195,"HOLLAND_POOL.json",6,0},
+    {29,196,"PORTUGAL_POOL.json",5,0}};
+const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
 
 TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey k)
 {
@@ -128,23 +133,35 @@ static int ok_done(void *u,const ExpandedUniversalRegistry *r,
                    const ExpandedUniversalFixture *f,const ExpandedUniversalCompletion *p)
 {(void)u;(void)r;(void)f;(void)p;return 1;}
 static const ExpandedUniversalOps OPS={ok_claim,og_mock,ok_done,NULL,NULL,NULL};
+/* Same lifecycle policy as the game's FORWARD (expanded_universal_live.c): the CE
+ * tick runs once at each civil day and once more when that day's results are in
+ * (closes phases, may add same-day fixtures), NOT once per match (that made the
+ * gate ~6 ms per match at 45k fixtures: 98% of its time). */
 static void run_until(int32_t until)
 {
     for(;;) {
-        ExpandedUniversalRegistry *r=R();
-        const ExpandedUniversalFixture *f=NULL;
-        const int32_t today=r->scheduler.clock.day_index;
-        ExpandedUniversalResult res;
-        assert(ExpCe_Tick(r,&H,today)>=0);
-        r=R();
-        res=ExpandedUniversal_Peek(r,today,&f);
-        if(res==EXP_UNIVERSAL_DUE) {
-            assert(ExpandedUniversal_RunDue(r,today,&OPS)==EXP_UNIVERSAL_OK);
-            continue;
+        const int32_t today=R()->scheduler.clock.day_index;
+        int ran=0;
+        assert(ExpCe_Tick(R(),&H,today)>=0);
+        for(;;) {
+            ExpandedUniversalRegistry *r=R();
+            const ExpandedUniversalFixture *f=NULL;
+            const ExpandedUniversalResult res=ExpandedUniversal_Peek(r,today,&f);
+            if(res==EXP_UNIVERSAL_DUE) {
+                assert(ExpandedUniversal_RunDue(r,today,&OPS)==EXP_UNIVERSAL_OK);
+                ran=1;
+                continue;
+            }
+            assert(res==EXP_UNIVERSAL_EMPTY);
+            break;
         }
-        assert(res==EXP_UNIVERSAL_EMPTY);
+        if(ran) {
+            const int changes=ExpCe_Tick(R(),&H,today);
+            assert(changes>=0);
+            if(changes>0)continue;       /* phase closed: new fixtures of the same day */
+        }
         if(today>=until)return;
-        r->scheduler.clock.day_index=today+1;
+        R()->scheduler.clock.day_index=today+1;
     }
 }
 

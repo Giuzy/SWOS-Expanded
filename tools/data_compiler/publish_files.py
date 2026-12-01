@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Atomic multi-file publication with backup and rollback.
+
+publish({relative path: python object}) writes every file to a temporary
+sibling, then replaces all of them; the previous bytes are kept in
+<file dir>/.compiler_backups/<name>.<timestamp>.bak. If any step fails, the
+files already replaced are restored. Identical content is not rewritten.
+"""
+import json
+import shutil
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def encode(obj):
+    return (json.dumps(obj, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+
+
+def publish(docs):
+    plan = []
+    for rel, obj in docs.items():
+        target = (ROOT / rel).resolve()
+        if not target.is_relative_to(ROOT.resolve()):
+            raise ValueError('path outside the repository: ' + rel)
+        data = obj if isinstance(obj, bytes) else encode(obj)
+        if target.is_file() and target.read_bytes() == data:
+            continue
+        plan.append((target, data))
+    stamp = time.strftime('%Y%m%d-%H%M%S')
+    done = []
+    try:
+        for target, data in plan:
+            tmp = target.with_name(target.name + '.tmp')
+            tmp.write_bytes(data)
+        for target, data in plan:
+            bak = None
+            if target.is_file():
+                bdir = target.parent / '.compiler_backups'
+                bdir.mkdir(exist_ok=True)
+                bak = bdir / (target.name + '.' + stamp + '.bak')
+                shutil.copy2(target, bak)
+            target.with_name(target.name + '.tmp').replace(target)
+            done.append((target, bak))
+    except OSError:
+        for target, bak in reversed(done):
+            if bak:
+                shutil.copy2(bak, target)
+            else:
+                target.unlink(missing_ok=True)
+        raise
+    finally:
+        for target, _ in plan:
+            target.with_name(target.name + '.tmp').unlink(missing_ok=True)
+    return len(done)

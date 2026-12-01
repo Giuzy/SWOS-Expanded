@@ -114,7 +114,35 @@ int ExpCeAdmin_IsRealWithTestPlayers(ExpandedClubKey club)
     }
     return lo<s_admin.nreal && s_admin.real[lo]==club.stable_club;
 }
+static uint32_t *s_pool_test;   /* sorted; survives ExpCeAdmin_LoadJson/Reset of the list */
+static uint32_t s_pool_test_n;
+static uint16_t s_pool_test_world;
+void ExpCeAdmin_PoolTestSet(uint16_t world,const uint32_t *keys,uint32_t n)
+{
+    free(s_pool_test);s_pool_test=NULL;s_pool_test_n=0u;s_pool_test_world=world;
+    if(!keys || !n)return;
+    s_pool_test=(uint32_t *)malloc((size_t)n*sizeof *s_pool_test);
+    if(!s_pool_test)return;
+    memcpy(s_pool_test,keys,(size_t)n*sizeof *s_pool_test);
+    qsort(s_pool_test,n,sizeof *s_pool_test,cmp_u32);
+    s_pool_test_n=n;
+}
+static int pool_test_has(ExpandedClubKey club)
+{
+    uint32_t lo=0u,hi=s_pool_test_n;
+    if(!s_pool_test_n || club.world!=s_pool_test_world)return 0;
+    while(lo<hi) {
+        const uint32_t mid=lo+(hi-lo)/2u;
+        if(s_pool_test[mid]<club.stable_club)lo=mid+1u;
+        else hi=mid;
+    }
+    return lo<s_pool_test_n && s_pool_test[lo]==club.stable_club;
+}
 int ExpCeAdmin_IsTest(ExpandedClubKey club)
+{
+    return ExpCeAdmin_IsListedTest(club) || pool_test_has(club);
+}
+int ExpCeAdmin_IsListedTest(ExpandedClubKey club)
 {
     uint32_t lo=0u,hi=s_admin.count;
     if(!s_admin.loaded || club.world!=s_admin.world)return 0;

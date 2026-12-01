@@ -82,6 +82,19 @@ int main(void)
     /* a failed reload never leaves the previous policy half-applied */
     assert(ExpCeAdmin_LoadJson(GOOD,(int)strlen(GOOD),2627u)==4);
     assert(ExpCeAdmin_LoadJson("{\"schema\":1}",12,2627u)==-1 && ExpCeAdmin_Count()==4u);
+    /* v00.13.387 shared-pool clubs flagged administrative_test: same policy, set survives a list reload */
+    {   const uint32_t pk[2]={(44u<<16)|90u,(44u<<16)|91u};
+        ExpandedUniversalFixture f=fx(K(44,90),K(44,1),1u,100,0);
+        ExpCeAdmin_PoolTestSet(2627u,pk,2u);
+        assert(ExpCeAdmin_IsTest(K(44,90)) && !ExpCeAdmin_IsListedTest(K(44,90)) && !ExpCeAdmin_IsTest(K(44,92)));
+        assert(ExpCeAdmin_Decide(&f,&s,&why) && s.home==0 && s.away==3 && (s.flags&EXP_CE_SCORE_ADMIN_TEST));
+        assert(ExpCeAdmin_LoadJson(GOOD,(int)strlen(GOOD),2627u)==4 && ExpCeAdmin_IsTest(K(44,91)));
+        f=fx(K(44,90),K(44,91),7u,100,0);
+        assert(ExpCeAdmin_Decide(&f,&s,&why) && !strcmp(why,"TEST_VS_TEST_PAIR_WINNER"));
+        { ExpandedClubKey o=K(44,90);o.world=9697u;assert(!ExpCeAdmin_IsTest(o)); }
+        ExpCeAdmin_PoolTestSet(2627u,NULL,0u);
+        assert(!ExpCeAdmin_IsTest(K(44,90)) && ExpCeAdmin_IsTest(K(44,57)));
+    }
     puts("EXP_CE_ADMIN_TEST_CLUBS=PASS_ISOLATED_ONLY");
     puts("OG_NATIVE_HOOK_GAMEPLAY_WINDOWS=NOT_TESTED_HERE");
     return 0;

@@ -1,416 +1,149 @@
-[START] 2026-12-01T03:07:58+01:00 | INSERIMENTO
+[START] 2026-12-01T19:27:20+01:00 | INSERIMENTO
 [LOG] diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
 Inseritore universale CE: scrittura dati verificati compatibili (opzione 3 sola lettura). Ricompilare il gioco prima di provarli; nessuna modifica CAR.
-[TOTAL TIME 00:00:00] PASS offline selection and identity checks; 12-field status
+[TOTAL TIME 00:00:00] PASS offline selection and identity checks; 12-field status and compact report
 [TOTAL TIME 00:00:00] PASS definition_preview weights and classified samples
-[TOTAL TIME 00:00:00] PASS definition_publish staged atomic write / no-op / identity mismatch
+[TOTAL TIME 00:00:00] PASS definition_publish staged atomic write / no-op / identity mismatch / sport field guards / native family rollback
 [TOTAL TIME 00:00:00] 1 - Importa tutti i dati verificati compatibili
 [TOTAL TIME 00:00:00] 2 - Scegli paese/competizioni (inserimento)
 [TOTAL TIME 00:00:00] 3 - Verifica intero catalogo e lacune (sola lettura)
 [TOTAL TIME 00:00:00] 0 - Esci
-[TOTAL TIME 00:00:04] Paesi: AFG, AIA, ALB, ALG, AND, ANG, ARG, ARM, ARU, ASA, ATG, AUS, AUT, AZE, BAH, BAN, BDI, BEL, BEN, BER, BFA, BHR, BHU, BIH, BLR, BLZ, BOL, BOT, BRA, BRB, BRU, BUL, CAM, CAN, CAY, CGO, CHA, CHI, CHN, CIV, CMR, COD, COK, COL, COM, CPV, CRC, CRO, CTA, CUB, CUW, CYP, CZE, DEN, DJI, DMA, DOM, ECU, EGY, ENG, EQG, ERI, ESP, EST, ETH, FIJ, FIN, FRA, FRO, GAB, GAM, GEO, GER, GHA, GIB, GLOBAL_2627, GLOBAL_9697, GNB, GRE, GRN, GUA, GUI, GUM, GUY, HAI, HKG, HON, HUN, IDN, IND, IRL, IRN, IRQ, ISL, ISR, ITA, JAM, JOR, JPN, KAZ, KEN, KGZ, KOR, KOS, KSA, KUW, LAO, LBN, LBR, LBY, LCA, LES, LIE, LTU, LUX, LVA, MAC, MAD, MAR, MAS, MDA, MDV, MEX, MKD, MLI, MLT, MNE, MNG, MOZ, MRI, MSR, MTN, MWI, MYA, NAM, NCA, NCL, NED, NEP, NGA, NIG, NIR, NOR, NZL, OMA, PAK, PAN, PAR, PER, PHI, PLE, PNG, POL, POR, PRK, PUR, QAT, ROU, RSA, RUS, RWA, SAM, SCO, SDN, SEN, SEY, SGP, SKN, SLE, SLV, SMR, SOL, SOM, SRB, SRI, SSD, STP, SUI, SUR, SVK, SVN, SWE, SWZ, SYR, TAH, TAN, TCA, TGA, THA, TJK, TKM, TLS, TOG, TPE, TRI, TUN, TUR, UAE, UGA, UKR, URU, USA, UZB, VAN, VEN, VGB, VIE, VIN, VIR, WAL, YEM, ZAM, ZIM
-[TOTAL TIME 00:00:04] Codice paese (oppure GLOBAL_2627 / GLOBAL_9697):
-[TOTAL TIME 00:00:10] 1 - Serie A | 9697 | 56 | row
-[TOTAL TIME 00:00:10] 2 - Serie B | 9697 | 57 | row
-[TOTAL TIME 00:00:10] 3 - Coppa Italia | 9697 | 157 | row
-[TOTAL TIME 00:00:10] 4 - Serie A | 2627 | 186 | row
-[TOTAL TIME 00:00:10] 5 - Serie B | 2627 | 187 | row
-[TOTAL TIME 00:00:10] 6 - Serie C Girone A | 2627 | 188 | row
-[TOTAL TIME 00:00:10] 7 - Serie C Girone B | 2627 | 189 | row
-[TOTAL TIME 00:00:10] 8 - Serie C Girone C | 2627 | 190 | row
-[TOTAL TIME 00:00:10] 9 - Serie D Girone A | 2627 | 191 | row
-[TOTAL TIME 00:00:10] 10 - Serie D Girone B | 2627 | 192 | row
-[TOTAL TIME 00:00:10] 11 - Serie D Girone C | 2627 | 193 | row
-[TOTAL TIME 00:00:10] 12 - Serie D Girone D | 2627 | 194 | row
-[TOTAL TIME 00:00:10] 13 - Serie D Girone E | 2627 | 195 | row
-[TOTAL TIME 00:00:10] 14 - Serie D Girone F | 2627 | 196 | row
-[TOTAL TIME 00:00:10] 15 - Serie D Girone G | 2627 | 197 | row
-[TOTAL TIME 00:00:10] 16 - Serie D Girone H | 2627 | 198 | row
-[TOTAL TIME 00:00:10] 17 - Serie D Girone I | 2627 | 199 | row
-[TOTAL TIME 00:00:10] 18 - Coppa Italia | 2627 | 322 | row
-[TOTAL TIME 00:00:10] 19 - Coppa Italia Serie C | 2627 | 323 | row
-[TOTAL TIME 00:00:10] 20 -  | 2627 | 448 | row
-[TOTAL TIME 00:00:10] 21 -  | 2627 | 521 | row
-[TOTAL TIME 00:00:10] 22 - SUPERCOPPA ITALIANA | 2627 | 2627:ITA:SUPERCUP | ce-only
-[TOTAL TIME 00:00:10] Numeri separati da virgola, oppure all:
-[TOTAL TIME 00:00:33] {
-[TOTAL TIME 00:00:33]   "target": {
-[TOTAL TIME 00:00:33]     "kind": "row",
-[TOTAL TIME 00:00:33]     "row": 188,
-[TOTAL TIME 00:00:33]     "world": "2627",
-[TOTAL TIME 00:00:33]     "country": "ITA",
-[TOTAL TIME 00:00:33]     "id": "_italianLeague",
-[TOTAL TIME 00:00:33]     "detail": "div3",
-[TOTAL TIME 00:00:33]     "label": "Serie C Girone A"
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "status": "ALREADY_CURRENT",
-[TOTAL TIME 00:00:33]   "published": false,
-[TOTAL TIME 00:00:33]   "fieldStatuses": {
-[TOTAL TIME 00:00:33]     "name": "P",
-[TOTAL TIME 00:00:33]     "identity": "P",
-[TOTAL TIME 00:00:33]     "participants": "I",
-[TOTAL TIME 00:00:33]     "format": "I",
-[TOTAL TIME 00:00:33]     "regulation": "I",
-[TOTAL TIME 00:00:33]     "movement": "I",
-[TOTAL TIME 00:00:33]     "qualification": "I",
-[TOTAL TIME 00:00:33]     "july1": "NA",
-[TOTAL TIME 00:00:33]     "roundDates": "?",
-[TOTAL TIME 00:00:33]     "competitionDays": "?",
-[TOTAL TIME 00:00:33]     "evolution": "I",
-[TOTAL TIME 00:00:33]     "seasonChange": "?"
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "fieldCounts": {
-[TOTAL TIME 00:00:33]     "V": 0,
-[TOTAL TIME 00:00:33]     "P": 2,
-[TOTAL TIME 00:00:33]     "I": 6,
-[TOTAL TIME 00:00:33]     "NA": 1,
-[TOTAL TIME 00:00:33]     "?": 3
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "missingFields": {
-[TOTAL TIME 00:00:33]     "name": "P",
-[TOTAL TIME 00:00:33]     "identity": "P",
-[TOTAL TIME 00:00:33]     "participants": "I",
-[TOTAL TIME 00:00:33]     "format": "I",
-[TOTAL TIME 00:00:33]     "regulation": "I",
-[TOTAL TIME 00:00:33]     "movement": "I",
-[TOTAL TIME 00:00:33]     "qualification": "I",
-[TOTAL TIME 00:00:33]     "roundDates": "?",
-[TOTAL TIME 00:00:33]     "competitionDays": "?",
-[TOTAL TIME 00:00:33]     "evolution": "I",
-[TOTAL TIME 00:00:33]     "seasonChange": "?"
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "operationalMissingFields": {
-[TOTAL TIME 00:00:33]     "name": "P",
-[TOTAL TIME 00:00:33]     "identity": "P",
-[TOTAL TIME 00:00:33]     "participants": "I",
-[TOTAL TIME 00:00:33]     "format": "I",
-[TOTAL TIME 00:00:33]     "regulation": "I",
-[TOTAL TIME 00:00:33]     "movement": "I",
-[TOTAL TIME 00:00:33]     "qualification": "I",
-[TOTAL TIME 00:00:33]     "roundDates": "?",
-[TOTAL TIME 00:00:33]     "competitionDays": "?",
-[TOTAL TIME 00:00:33]     "seasonChange": "?"
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "researchAudit": {
-[TOTAL TIME 00:00:33]     "date": "2026-12-01",
-[TOTAL TIME 00:00:33]     "head": "f7dfe8afcf73f5469f0c5588e8c700cb45e534fb",
-[TOTAL TIME 00:00:33]     "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
-[TOTAL TIME 00:00:33]     "world": "2627",
-[TOTAL TIME 00:00:33]     "country": "ITA",
-[TOTAL TIME 00:00:33]     "competitionId": 61,
-[TOTAL TIME 00:00:33]     "divisionZeroBased": 2,
-[TOTAL TIME 00:00:33]     "row": 188,
-[TOTAL TIME 00:00:33]     "group": "A",
-[TOTAL TIME 00:00:33]     "fields": {
-[TOTAL TIME 00:00:33]       "name": "V",
-[TOTAL TIME 00:00:33]       "identity": "V",
-[TOTAL TIME 00:00:33]       "participants": "P",
-[TOTAL TIME 00:00:33]       "format": "P",
-[TOTAL TIME 00:00:33]       "regulation": "P",
-[TOTAL TIME 00:00:33]       "movement": "P",
-[TOTAL TIME 00:00:33]       "qualification": "P",
-[TOTAL TIME 00:00:33]       "july1": "NA",
-[TOTAL TIME 00:00:33]       "roundDates": "P",
-[TOTAL TIME 00:00:33]       "competitionDays": "P",
-[TOTAL TIME 00:00:33]       "evolution": "P",
-[TOTAL TIME 00:00:33]       "seasonChange": "P"
-[TOTAL TIME 00:00:33]     },
-[TOTAL TIME 00:00:33]     "sources": {
-[TOTAL TIME 00:00:33]       "nativeArchiveBlob": "270dca90dbdb76206f968a4ddf706d7c0be756d8",
-[TOTAL TIME 00:00:33]       "nativeDbHistoricalBlob": "d03139fce63f52249222186845fd6e5943aa4bf8",
-[TOTAL TIME 00:00:33]       "calendar": "https://www.seriec.com/date-stagionali",
-[TOTAL TIME 00:00:33]       "announcedCalendar": "https://sport.sky.it/calcio/serie-c/2026/07/30/serie-c-girone-a-calendario-giornate-partite-2026-2027",
-[TOTAL TIME 00:00:33]       "officialBaseRules": "https://files.figc.it/view/acePublic/alias/contentid/1qzg5l96u12qfpnd689/0/tit3_noif_art_da47a70_------------aggiornato-al_CU209A_del_06-05-2026.pdf",
-[TOTAL TIME 00:00:33]       "officialOrganico": "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-30L.pdf",
-[TOTAL TIME 00:00:33]       "officialSeasonDates": "https://www.seriec.com/date-stagionali",
-[TOTAL TIME 00:00:33]       "crossCheckCalendar": "https://www.tuttomercatoweb.com/serie-c/serie-2026-2027-calendario-completo-girone-a-lecco-u-brescia-8a-2258563"
-[TOTAL TIME 00:00:33]     },
-[TOTAL TIME 00:00:33]     "regularSeason": {
-[TOTAL TIME 00:00:33]       "teams": 20,
-[TOTAL TIME 00:00:33]       "groups": 3,
-[TOTAL TIME 00:00:33]       "meetings": 2,
-[TOTAL TIME 00:00:33]       "rounds": 38,
-[TOTAL TIME 00:00:33]       "matches": 380,
-[TOTAL TIME 00:00:33]       "points": [
-[TOTAL TIME 00:00:33]         3,
-[TOTAL TIME 00:00:33]         1,
-[TOTAL TIME 00:00:33]         0
-[TOTAL TIME 00:00:33]       ],
-[TOTAL TIME 00:00:33]       "firstMatch": "2026-08-21",
-[TOTAL TIME 00:00:33]       "regularEnd": "2027-04-25",
-[TOTAL TIME 00:00:33]       "winterSunday": "2026-12-27",
-[TOTAL TIME 00:00:33]       "nominalRoundDates": [
-[TOTAL TIME 00:00:33]         "2026-08-23",
-[TOTAL TIME 00:00:33]         "2026-08-30",
-[TOTAL TIME 00:00:33]         "2026-09-06",
-[TOTAL TIME 00:00:33]         "2026-09-13",
-[TOTAL TIME 00:00:33]         "2026-09-17",
-[TOTAL TIME 00:00:33]         "2026-09-20",
-[TOTAL TIME 00:00:33]         "2026-09-27",
-[TOTAL TIME 00:00:33]         "2026-10-04",
-[TOTAL TIME 00:00:33]         "2026-10-11",
-[TOTAL TIME 00:00:33]         "2026-10-18",
-[TOTAL TIME 00:00:33]         "2026-10-25",
-[TOTAL TIME 00:00:33]         "2026-11-01",
-[TOTAL TIME 00:00:33]         "2026-11-08",
-[TOTAL TIME 00:00:33]         "2026-11-15",
-[TOTAL TIME 00:00:33]         "2026-11-22",
-[TOTAL TIME 00:00:33]         "2026-11-29",
-[TOTAL TIME 00:00:33]         "2026-12-06",
-[TOTAL TIME 00:00:33]         "2026-12-13",
-[TOTAL TIME 00:00:33]         "2026-12-20",
-[TOTAL TIME 00:00:33]         "2027-01-03",
-[TOTAL TIME 00:00:33]         "2027-01-10",
-[TOTAL TIME 00:00:33]         "2027-01-17",
-[TOTAL TIME 00:00:33]         "2027-01-24",
-[TOTAL TIME 00:00:33]         "2027-01-31",
-[TOTAL TIME 00:00:33]         "2027-02-07",
-[TOTAL TIME 00:00:33]         "2027-02-10",
-[TOTAL TIME 00:00:33]         "2027-02-14",
-[TOTAL TIME 00:00:33]         "2027-02-21",
-[TOTAL TIME 00:00:33]         "2027-02-28",
-[TOTAL TIME 00:00:33]         "2027-03-03",
-[TOTAL TIME 00:00:33]         "2027-03-07",
-[TOTAL TIME 00:00:33]         "2027-03-14",
-[TOTAL TIME 00:00:33]         "2027-03-21",
-[TOTAL TIME 00:00:33]         "2027-03-27",
-[TOTAL TIME 00:00:33]         "2027-04-04",
-[TOTAL TIME 00:00:33]         "2027-04-11",
-[TOTAL TIME 00:00:33]         "2027-04-18",
-[TOTAL TIME 00:00:33]         "2027-04-25"
-[TOTAL TIME 00:00:33]       ],
-[TOTAL TIME 00:00:33]       "midweekNominalDates": [
-[TOTAL TIME 00:00:33]         "2026-09-17",
-[TOTAL TIME 00:00:33]         "2027-02-10",
-[TOTAL TIME 00:00:33]         "2027-03-03"
-[TOTAL TIME 00:00:33]       ],
-[TOTAL TIME 00:00:33]       "kind": "GAME_TEMPLATE_2026; nominal rounds from announced calendar and official seasonal anchors, corrected R34 March 27 and Girone C R4 September 12; no future fixtures/results",
-[TOTAL TIME 00:00:33]       "noMatchesByJuly1": true,
-[TOTAL TIME 00:00:33]       "openingBoundaryCandidate": "2026-08-20",
-[TOTAL TIME 00:00:33]       "internationalBreaks": "NONE_LEAGUE_WIDE_USER_DECISION_2026-12-01; announced schedule continues during FIFA windows"
-[TOTAL TIME 00:00:33]     },
-[TOTAL TIME 00:00:33]     "weekdaySample": {
-[TOTAL TIME 00:00:33]       "basis": "published first 8 rounds dated 31 July, not played/reschedule-corrected",
-[TOTAL TIME 00:00:33]       "countsByRound": [
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 1,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "FRI": 2,
-[TOTAL TIME 00:00:33]             "SAT": 5,
-[TOTAL TIME 00:00:33]             "SUN": 2,
-[TOTAL TIME 00:00:33]             "MON": 1
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 2,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SUN": 5,
-[TOTAL TIME 00:00:33]             "MON": 5
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 3,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SUN": 6,
-[TOTAL TIME 00:00:33]             "MON": 4
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 4,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SUN": 10
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 5,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "THU": 10
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 6,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SUN": 7,
-[TOTAL TIME 00:00:33]             "MON": 3
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 7,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SAT": 5,
-[TOTAL TIME 00:00:33]             "SUN": 5
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         {
-[TOTAL TIME 00:00:33]           "round": 8,
-[TOTAL TIME 00:00:33]           "weights": {
-[TOTAL TIME 00:00:33]             "SAT": 5,
-[TOTAL TIME 00:00:33]             "SUN": 5
-[TOTAL TIME 00:00:33]           }
-[TOTAL TIME 00:00:33]         }
-[TOTAL TIME 00:00:33]       ],
-[TOTAL TIME 00:00:33]       "ordinary": {
-[TOTAL TIME 00:00:33]         "sampleMatches": 70,
-[TOTAL TIME 00:00:33]         "weights": {
-[TOTAL TIME 00:00:33]           "FRI": 2,
-[TOTAL TIME 00:00:33]           "SAT": 15,
-[TOTAL TIME 00:00:33]           "SUN": 40,
-[TOTAL TIME 00:00:33]           "MON": 13
-[TOTAL TIME 00:00:33]         }
-[TOTAL TIME 00:00:33]       },
-[TOTAL TIME 00:00:33]       "midweek": {
-[TOTAL TIME 00:00:33]         "sampleMatches": 10,
-[TOTAL TIME 00:00:33]         "weights": {
-[TOTAL TIME 00:00:33]           "THU": 10
-[TOTAL TIME 00:00:33]         }
-[TOTAL TIME 00:00:33]       },
-[TOTAL TIME 00:00:33]       "all": {
-[TOTAL TIME 00:00:33]         "sampleMatches": 80,
-[TOTAL TIME 00:00:33]         "weights": {
-[TOTAL TIME 00:00:33]           "FRI": 2,
-[TOTAL TIME 00:00:33]           "SAT": 15,
-[TOTAL TIME 00:00:33]           "SUN": 40,
-[TOTAL TIME 00:00:33]           "MON": 13,
-[TOTAL TIME 00:00:33]           "THU": 10
-[TOTAL TIME 00:00:33]         }
-[TOTAL TIME 00:00:33]       },
-[TOTAL TIME 00:00:33]       "limits": "One observed midweek only; remaining midweek rounds and published R9+ not counted. Do not treat unsampled days as impossible."
-[TOTAL TIME 00:00:33]     },
-[TOTAL TIME 00:00:33]     "baseRules": {
-[TOTAL TIME 00:00:33]       "version": "NOIF art49 updated CU209/A 06-05-2026, further season-specific derogations pending check",
-[TOTAL TIME 00:00:33]       "promotionsTotal": 4,
-[TOTAL TIME 00:00:33]       "directPerGroup": 1,
-[TOTAL TIME 00:00:33]       "relegationsTotal": 9,
-[TOTAL TIME 00:00:33]       "directRelegationRank": 20,
-[TOTAL TIME 00:00:33]       "playout": {
-[TOTAL TIME 00:00:33]         "pairs": [
-[TOTAL TIME 00:00:33]           [
-[TOTAL TIME 00:00:33]             16,
-[TOTAL TIME 00:00:33]             19
-[TOTAL TIME 00:00:33]           ],
-[TOTAL TIME 00:00:33]           [
-[TOTAL TIME 00:00:33]             17,
-[TOTAL TIME 00:00:33]             18
-[TOTAL TIME 00:00:33]           ]
-[TOTAL TIME 00:00:33]         ],
-[TOTAL TIME 00:00:33]         "legs": 2,
-[TOTAL TIME 00:00:33]         "higherHomeLeg": 2,
-[TOTAL TIME 00:00:33]         "skipGapStrictlyGreaterThan": 8,
-[TOTAL TIME 00:00:33]         "tieBreak": "two-match points, aggregate goal difference, better regular position"
-[TOTAL TIME 00:00:33]       },
-[TOTAL TIME 00:00:33]       "playoff": {
-[TOTAL TIME 00:00:33]         "participants": 28,
-[TOTAL TIME 00:00:33]         "groupFirst": {
-[TOTAL TIME 00:00:33]           "ranks": [
-[TOTAL TIME 00:00:33]             5,
-[TOTAL TIME 00:00:33]             6,
-[TOTAL TIME 00:00:33]             7,
-[TOTAL TIME 00:00:33]             8,
-[TOTAL TIME 00:00:33]             9,
-[TOTAL TIME 00:00:33]             10
-[TOTAL TIME 00:00:33]           ],
-[TOTAL TIME 00:00:33]           "pairs": [
-[TOTAL TIME 00:00:33]             [
-[TOTAL TIME 00:00:33]               5,
-[TOTAL TIME 00:00:33]               10
-[TOTAL TIME 00:00:33]             ],
-[TOTAL TIME 00:00:33]             [
-[TOTAL TIME 00:00:33]               6,
-[TOTAL TIME 00:00:33]               9
-[TOTAL TIME 00:00:33]             ],
-[TOTAL TIME 00:00:33]             [
-[TOTAL TIME 00:00:33]               7,
-[TOTAL TIME 00:00:33]               8
-[TOTAL TIME 00:00:33]             ]
-[TOTAL TIME 00:00:33]           ],
-[TOTAL TIME 00:00:33]           "legs": 1,
-[TOTAL TIME 00:00:33]           "tie": "better regular rank"
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         "groupSecond": {
-[TOTAL TIME 00:00:33]           "addRank": 4,
-[TOTAL TIME 00:00:33]           "reseeding": "highest vs lowest; other two",
-[TOTAL TIME 00:00:33]           "legs": 1,
-[TOTAL TIME 00:00:33]           "tie": "better regular rank"
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         "nationalFirst": {
-[TOTAL TIME 00:00:33]           "teams": 10,
-[TOTAL TIME 00:00:33]           "fromGroup": 6,
-[TOTAL TIME 00:00:33]           "addRank3": 3,
-[TOTAL TIME 00:00:33]           "cupSlot": 1,
-[TOTAL TIME 00:00:33]           "seeds": "three third-ranked + cup entrant + best group winner",
-[TOTAL TIME 00:00:33]           "legs": 2,
-[TOTAL TIME 00:00:33]           "tie": "two-match points, aggregate goal difference, seeded club"
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         "nationalSecond": {
-[TOTAL TIME 00:00:33]           "teams": 8,
-[TOTAL TIME 00:00:33]           "fromPrevious": 5,
-[TOTAL TIME 00:00:33]           "addRank2": 3,
-[TOTAL TIME 00:00:33]           "seeds": "three second-ranked + best surviving club",
-[TOTAL TIME 00:00:33]           "legs": 2,
-[TOTAL TIME 00:00:33]           "tie": "two-match points, aggregate goal difference, seeded club"
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         "finalFour": {
-[TOTAL TIME 00:00:33]           "teams": 4,
-[TOTAL TIME 00:00:33]           "semifinalLegs": 2,
-[TOTAL TIME 00:00:33]           "finalLegs": 2,
-[TOTAL TIME 00:00:33]           "draw": "unseeded",
-[TOTAL TIME 00:00:33]           "tie": "two-match points, aggregate goal difference, ET, penalties"
-[TOTAL TIME 00:00:33]         },
-[TOTAL TIME 00:00:33]         "cupEntryReplacement": "cup winner ineligible (ranks 1–3, relegated, playout or renounces): finalist then fourth of winner's group with rank11 exceptional entry; if cup entrant otherwise rank4–10, group rolls to rank11; see art49 II for exact conditions",
-[TOTAL TIME 00:00:33]         "crossGroupRanking": [
-[TOTAL TIME 00:00:33]           "regular rank",
-[TOTAL TIME 00:00:33]           "points",
-[TOTAL TIME 00:00:33]           "wins",
-[TOTAL TIME 00:00:33]           "goals scored",
-[TOTAL TIME 00:00:33]           "draw lots"
-[TOTAL TIME 00:00:33]         ],
-[TOTAL TIME 00:00:33]         "additionalPromotion": "final winner, not best next-placed fallback",
-[TOTAL TIME 00:00:33]         "matchesIfAllPlayed": 39
-[TOTAL TIME 00:00:33]       },
-[TOTAL TIME 00:00:33]       "tableTieBreak": [
-[TOTAL TIME 00:00:33]         "head-to-head points",
-[TOTAL TIME 00:00:33]         "head-to-head goal difference",
-[TOTAL TIME 00:00:33]         "overall goal difference",
-[TOTAL TIME 00:00:33]         "overall goals scored",
-[TOTAL TIME 00:00:33]         "overall goals conceded ascending",
-[TOTAL TIME 00:00:33]         "overall wins",
-[TOTAL TIME 00:00:33]         "overall losses ascending",
-[TOTAL TIME 00:00:33]         "away wins",
-[TOTAL TIME 00:00:33]         "home losses ascending"
-[TOTAL TIME 00:00:33]       ],
-[TOTAL TIME 00:00:33]       "limits": [
-[TOTAL TIME 00:00:33]         "NOIF base, not certified latest edition-specific derogations",
-[TOTAL TIME 00:00:33]         "coppa participant/qualifier mapping, phase dates, bench/substitutions, discipline, reserve team eligibility and geography/Serie D group assignment not closed"
-[TOTAL TIME 00:00:33]       ]
-[TOTAL TIME 00:00:33]     },
-[TOTAL TIME 00:00:33]     "limits": [
-[TOTAL TIME 00:00:33]       "Existing legacy matrix fields unchanged pending canonical operational review",
-[TOTAL TIME 00:00:33]       "Current HEAD native club mapping and all match allocations still to be verified; 60 historical database names aligned",
-[TOTAL TIME 00:00:33]       "No future official fixtures/results imported, no runtime changes"
-[TOTAL TIME 00:00:33]     ],
-[TOTAL TIME 00:00:33]     "currentNativeDbCheck": {
-[TOTAL TIME 00:00:33]       "blob": "d03139fce63f52249222186845fd6e5943aa4bf8",
-[TOTAL TIME 00:00:33]       "count": 20,
-[TOTAL TIME 00:00:33]       "division": 2,
-[TOTAL TIME 00:00:33]       "uniqueUuid": true,
-[TOTAL TIME 00:00:33]       "scope": "Current HEAD matches historical DB blob; native IDs checked, published participant names previously reconciled; does not certify unresolved sporting rules."
-[TOTAL TIME 00:00:33]     }
-[TOTAL TIME 00:00:33]   },
-[TOTAL TIME 00:00:33]   "scope": "VERIFIED_CALENDAR_FIELDS_ONLY_NOT_FULL_SPORTING_CLOSURE",
-[TOTAL TIME 00:00:33]   "compilerResult": {
-[TOTAL TIME 00:00:33]     "row": 188,
-[TOTAL TIME 00:00:33]     "selector": [
-[TOTAL TIME 00:00:33]       20,
-[TOTAL TIME 00:00:33]       61,
-[TOTAL TIME 00:00:33]       2
-[TOTAL TIME 00:00:33]     ],
-[TOTAL TIME 00:00:33]     "status": "ALREADY_CURRENT",
-[TOTAL TIME 00:00:33]     "published": false,
-[TOTAL TIME 00:00:33]     "limits": [
-[TOTAL TIME 00:00:33]       "Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config."
-[TOTAL TIME 00:00:33]     ]
-[TOTAL TIME 00:00:33]   }
-[TOTAL TIME 00:00:33] }
-[TOTAL TIME 00:00:33] RESULT INSERIMENTO | selected=1 | ready=0 | blocked=0 | published=0 | alreadyCurrent=1 | mode=APPLY
+[TOTAL TIME 00:00:09] Paesi: AFG, AIA, ALB, ALG, AND, ANG, ARG, ARM, ARU, ASA, ATG, AUS, AUT, AZE, BAH, BAN, BDI, BEL, BEN, BER, BFA, BHR, BHU, BIH, BLR, BLZ, BOL, BOT, BRA, BRB, BRU, BUL, CAM, CAN, CAY, CGO, CHA, CHI, CHN, CIV, CMR, COD, COK, COL, COM, CPV, CRC, CRO, CTA, CUB, CUW, CYP, CZE, DEN, DJI, DMA, DOM, ECU, EGY, ENG, EQG, ERI, ESP, EST, ETH, FIJ, FIN, FRA, FRO, GAB, GAM, GEO, GER, GHA, GIB, GLOBAL_2627, GLOBAL_9697, GNB, GRE, GRN, GUA, GUI, GUM, GUY, HAI, HKG, HON, HUN, IDN, IND, IRL, IRN, IRQ, ISL, ISR, ITA, JAM, JOR, JPN, KAZ, KEN, KGZ, KOR, KOS, KSA, KUW, LAO, LBN, LBR, LBY, LCA, LES, LIE, LTU, LUX, LVA, MAC, MAD, MAR, MAS, MDA, MDV, MEX, MKD, MLI, MLT, MNE, MNG, MOZ, MRI, MSR, MTN, MWI, MYA, NAM, NCA, NCL, NED, NEP, NGA, NIG, NIR, NOR, NZL, OMA, PAK, PAN, PAR, PER, PHI, PLE, PNG, POL, POR, PRK, PUR, QAT, ROU, RSA, RUS, RWA, SAM, SCO, SDN, SEN, SEY, SGP, SKN, SLE, SLV, SMR, SOL, SOM, SRB, SRI, SSD, STP, SUI, SUR, SVK, SVN, SWE, SWZ, SYR, TAH, TAN, TCA, TGA, THA, TJK, TKM, TLS, TOG, TPE, TRI, TUN, TUR, UAE, UGA, UKR, URU, USA, UZB, VAN, VEN, VGB, VIE, VIN, VIR, WAL, YEM, ZAM, ZIM
+[TOTAL TIME 00:00:09] Codice paese (oppure GLOBAL_2627 / GLOBAL_9697):
+[TOTAL TIME 00:00:17] 1 - Serie A | 9697 | 56 | row
+[TOTAL TIME 00:00:17] 2 - Serie B | 9697 | 57 | row
+[TOTAL TIME 00:00:17] 3 - Coppa Italia | 9697 | 157 | row
+[TOTAL TIME 00:00:17] 4 - Serie A | 2627 | 186 | row
+[TOTAL TIME 00:00:17] 5 - Serie B | 2627 | 187 | row
+[TOTAL TIME 00:00:17] 6 - Serie C Girone A | 2627 | 188 | row
+[TOTAL TIME 00:00:17] 7 - Serie C Girone B | 2627 | 189 | row
+[TOTAL TIME 00:00:17] 8 - Serie C Girone C | 2627 | 190 | row
+[TOTAL TIME 00:00:17] 9 - Serie D Girone A | 2627 | 191 | row
+[TOTAL TIME 00:00:17] 10 - Serie D Girone B | 2627 | 192 | row
+[TOTAL TIME 00:00:17] 11 - Serie D Girone C | 2627 | 193 | row
+[TOTAL TIME 00:00:17] 12 - Serie D Girone D | 2627 | 194 | row
+[TOTAL TIME 00:00:17] 13 - Serie D Girone E | 2627 | 195 | row
+[TOTAL TIME 00:00:17] 14 - Serie D Girone F | 2627 | 196 | row
+[TOTAL TIME 00:00:17] 15 - Serie D Girone G | 2627 | 197 | row
+[TOTAL TIME 00:00:17] 16 - Serie D Girone H | 2627 | 198 | row
+[TOTAL TIME 00:00:17] 17 - Serie D Girone I | 2627 | 199 | row
+[TOTAL TIME 00:00:17] 18 - Coppa Italia | 2627 | 322 | row
+[TOTAL TIME 00:00:17] 19 - Coppa Italia Serie C | 2627 | 323 | row
+[TOTAL TIME 00:00:17] 20 - [LEAGUE_PLAYOFF_PLAYOUT_SPEC: Italy] | 2627 | 448 | row
+[TOTAL TIME 00:00:17] 21 - [LEAGUE_PARALLEL_GROUPS_SPEC: Italy] | 2627 | 521 | row
+[TOTAL TIME 00:00:17] 22 - SUPERCOPPA ITALIANA | 2627 | 2627:ITA:SUPERCUP | ce-only
+[TOTAL TIME 00:00:17] Numeri separati da virgola, oppure all:
+[TOTAL TIME 00:00:56] === Serie C Girone A | 2627 | 188 ===
+[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
+[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
+[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
+[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE A","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
+[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
+[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
+[TOTAL TIME 00:00:56] === Serie C Girone B | 2627 | 189 ===
+[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
+[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
+[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
+[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE B","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
+[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
+[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
+[TOTAL TIME 00:00:56] === Serie C Girone C | 2627 | 190 ===
+[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
+[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
+[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
+[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
+[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE C","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
+[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
+[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
+[TOTAL TIME 00:00:56] RESULT INSERIMENTO | selected=3 | ready=0 | blocked=0 | published=0 | alreadyCurrent=3 | sportPending=3 | matchingErrors=0 | mode=APPLY
 
-[END] 2026-12-01T03:08:31+01:00 | EXIT=0 | TOTAL TIME=00:00:33
+[END] 2026-12-01T19:28:17+01:00 | EXIT=0 | TOTAL TIME=00:00:56

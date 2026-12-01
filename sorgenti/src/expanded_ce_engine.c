@@ -328,7 +328,7 @@ static uint64_t def_hash(const ExpCeDef *d)
             h^=d->xch_route_div[i];h*=UINT64_C(1099511628211);}}
     if(d->pool_direct||d->pool_playoff){unsigned i;h^=0x6Du;h*=UINT64_C(1099511628211);
         h^=d->pool_direct;h*=UINT64_C(1099511628211);h^=d->pool_playoff;h*=UINT64_C(1099511628211);
-        for(i=0u;i<d->pool_n && i<8u;++i){h^=(uint8_t)d->pool_clubs[i];h*=UINT64_C(1099511628211);
+        for(i=0u;i<d->pool_n && i<16u;++i){h^=(uint8_t)d->pool_clubs[i];h*=UINT64_C(1099511628211);
             h^=(uint8_t)(d->pool_clubs[i]>>8);h*=UINT64_C(1099511628211);h^=(uint8_t)(d->pool_clubs[i]>>16);h*=UINT64_C(1099511628211);}}
     if(d->par_n) {
         unsigned i;
@@ -3168,7 +3168,8 @@ static int playout_pairs_valid(const ExpCeDef *d,uint32_t total)
 int ExpCe_PlayoutActive(const ExpCeDef *d)
 {
     if(d && d->origin==EXP_CE_ORIGIN_LEAGUE && d->has_playout && d->pool_playoff)
-        return !d->missing[0] && !d->playout_extra_count && d->pool_direct && d->pool_n>d->pool_direct;
+        return !d->missing[0] && d->pool_direct && d->pool_playoff==ExpCe_PlayoutPairCount(d) &&
+               d->pool_n>=d->pool_direct+d->pool_playoff;   /* v387: one pair per play-out pair */
     return d && d->origin==EXP_CE_ORIGIN_LEAGUE && !d->missing[0] &&
            d->relegated==d->playout_relegated_total && playout_pairs_valid(d,d->relegated);
 }
@@ -3434,11 +3435,11 @@ static int generate_playout(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         if(playout_pair_skipped(r,d,e,pair))continue;
         if(d->pool_playoff) {   /* v311: upper = just above the direct drop, lower = pool challenger */
             uint32_t pool[16],np=pool_roles(d,e,pool,16u);
-            if(np==UINT32_MAX || np<=d->pool_direct || nr<=d->pool_direct+1u) {
+            if(np==UINT32_MAX || np<d->pool_direct+d->pool_playoff || nr<=d->pool_direct+d->pool_playoff) {
                 snprintf(why,wl,"play-out: bottom pool has no challenger");return -1;
             }
-            hi=rows[nr-d->pool_direct-1u].club;
-            lo=(ExpandedClubKey){e->key.competition.world,pool[d->pool_direct],EXP_PARTICIPANT_CLUB};
+            hi=rows[nr-d->pool_direct-1u-pair].club;      /* v387: pair i = i-th club above the direct drop */
+            lo=(ExpandedClubKey){e->key.competition.world,pool[d->pool_direct+pair],EXP_PARTICIPANT_CLUB};
         } else {
             uint8_t rh=0,rl=0;
             if(!ExpCe_PlayoutPairRanks(d,pair,&rh,&rl) || nr<rl){
@@ -4108,20 +4109,20 @@ static int league_independent_rollover(ExpandedUniversalRegistry *r,
     if(d->pool_direct && !e->partial && league_rank_count(e)==e->nentrants && e->nentrants<=64u) {
         /* v311 bottom pool exchange: complete regular order, deterministic roles, the OG
          * play-out winner when a challenger plays; one atomic successor */
-        uint32_t members[64],ranked[64],pool[16],np,nxm[64],nxp[16],win=0u,k;
-        ExpCePoolSwap work[8];
+        uint32_t members[64],ranked[64],pool[16],np,nxm[64],nxp[16],win[EXP_CE_MAX_PLAYOUT_PAIRS]={0},k;
+        ExpCePoolSwap work[16];
         int rc;
         for(k=0u;k<e->nentrants;++k){members[k]=e->entrants[k].club.stable_club;ranked[k]=league_rank_at(e,k);}
         np=pool_roles(d,e,pool,16u);
         if(np==UINT32_MAX || np<d->pool_direct+d->pool_playoff)goto pool_fail;
-        if(d->pool_playoff) {
+        for(k=0u;k<d->pool_playoff && k<EXP_CE_MAX_PLAYOUT_PAIRS;++k) {   /* v387: every pair decided */
             ExpandedClubKey w,l;
-            if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(EXP_CE_PLAYOUT_PHASE,EXP_CE_KO_GROUP),1u,
+            if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(EXP_CE_PLAYOUT_PHASE,EXP_CE_KO_GROUP),k+1u,
                                 &d->playout.match,&w,&l)!=EXP_CE_TIE_DECIDED)goto pool_fail;
-            win=w.stable_club;
+            win[k]=w.stable_club;
         }
-        rc=ExpCePool_Transition(1,1,members,ranked,e->nentrants,pool,np,d->pool_direct,d->pool_playoff,
-                                win,work,8u,nxm,nxp);
+        rc=ExpCePool_TransitionN(1,1,members,ranked,e->nentrants,pool,np,d->pool_direct,d->pool_playoff,
+                                 win,work,16u,nxm,nxp);
         if(rc!=EXP_CE_POOL_READY)goto pool_fail;
         if(xr==1) {                              /* v340: exchange with the top league through the pool */
             uint32_t nn=e->nentrants,xin[4],nxin=0u;
@@ -6037,7 +6038,7 @@ int ExpCe_SetPoolClubs(uint8_t country,uint8_t comp_id,uint8_t division,const ui
 {
     ExpCeDef *d=(ExpCeDef *)def_find(ExpCe_LeagueCompetitionId(country,comp_id,division));
     uint32_t i,j;
-    if(!d || d->origin!=EXP_CE_ORIGIN_LEAGUE || n>8u || (n && !keys))return 0;
+    if(!d || d->origin!=EXP_CE_ORIGIN_LEAGUE || n>16u || (n && !keys))return 0;
     for(i=0u;i<n;++i) {
         if(!keys[i])return 0;
         for(j=0u;j<i;++j)if(keys[j]==keys[i])return 0;
@@ -6191,13 +6192,13 @@ int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world)
            mjson_get_number(row,vl,"$.team_number",&country)<=0 ||
            mjson_get_number(row,vl,"$.comp_id",&comp)<=0 ||
            mjson_get_number(row,vl,"$.division",&div)<=0 ||
-           mjson_get_number(o,ol,"$.direct",&dir)<=0 || dir<1 || dir>3)return -1;
+           mjson_get_number(o,ol,"$.direct",&dir)<=0 || dir<1 || dir>15)return -1;   /* v387: 1..15 (was 1..3); pool <= 16 clubs */
         (void)mjson_get_number(o,ol,"$.playoff",&po);
-        if(po!=0 && po!=1)return -1;
+        if(po<0 || po>(double)EXP_CE_MAX_PLAYOUT_PAIRS || po!=(double)(int)po)return -1;   /* v387: pairs (was 0|1) */
         d=(ExpCeDef *)def_find(ExpCe_LeagueCompetitionId((uint8_t)country,(uint8_t)comp,(uint8_t)div));
         if(!d)continue;
         if(d->world!=world || d->origin!=EXP_CE_ORIGIN_LEAGUE || d->missing[0] || d->nphases<1u ||
-           (po && (!d->has_playout || d->playout_extra_count)))return -1;
+           (po && (!d->has_playout || ExpCe_PlayoutPairCount(d)!=(uint32_t)po)))return -1;
         d->pool_direct=(uint8_t)dir;d->pool_playoff=(uint8_t)po;
         d->rules_hash=def_hash(d);
         ++added;

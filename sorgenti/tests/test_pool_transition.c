@@ -143,6 +143,30 @@ int main(void)
       assert(ExpCePool_Balance(UINT32_MAX,1,0,&up,&down)==EXP_CE_POOL_INVALID && up==2 && down==2);
     }
     cross_region();cross_repeat();cross_consecutive();
+    {   /* v00.13.387 several play-out pairs: ranked 1..12, direct 3, two pairs
+         * (ranked[8] vs pool[3], ranked[7] vs pool[4]); an undecided pair WAITs, a challenger swaps with the club it beat */
+        uint32_t rk[12],mem[12],pl[6]={101,102,103,104,105,106},nm[12],np2[6],w[2],i;
+        ExpCePoolSwap sw[8]={{0,0}};
+        uint32_t cnt=0;
+        for(i=0;i<12;++i){rk[i]=mem[i]=i+1u;}
+        w[0]=0;w[1]=0;
+        assert(ExpCePool_PlanN(rk,12,pl,6,3,2,w,sw,8,&cnt)==EXP_CE_POOL_WAIT);
+        w[0]=9;w[1]=105;                                  /* pair0: club above the drop (rank 9) holds; pair1: challenger wins */
+        assert(ExpCePool_PlanN(rk,12,pl,6,3,2,w,sw,8,&cnt)==EXP_CE_POOL_READY && cnt==4);
+        assert(sw[0].relegated==12 && sw[0].promoted==101 && sw[2].relegated==10 && sw[2].promoted==103);
+        assert(sw[3].relegated==8 && sw[3].promoted==105);
+        w[0]=7;                                            /* not a participant of pair 0 */
+        assert(ExpCePool_PlanN(rk,12,pl,6,3,2,w,sw,8,&cnt)==EXP_CE_POOL_INVALID);
+        w[0]=104;w[1]=8;
+        assert(ExpCePool_TransitionN(1,1,mem,rk,12,pl,6,3,2,w,sw,8,nm,np2)==EXP_CE_POOL_READY);
+        for(i=0;i<12;++i)assert(nm[i]!=12u && nm[i]!=11u && nm[i]!=10u && nm[i]!=9u);   /* three direct + the beaten club */
+        assert(nm[8]==104u && nm[7]==8u);
+        assert(ExpCePool_PlanN(rk,12,pl,6,3,9,w,sw,8,&cnt)==EXP_CE_POOL_INVALID);       /* more than 8 pairs */
+        { uint32_t one=105;                                /* the 0/1-pair form is unchanged */
+          assert(ExpCePool_Plan(rk,12,pl,6,3,1,one,sw,8,&cnt)==EXP_CE_POOL_INVALID);
+          one=104;assert(ExpCePool_Plan(rk,12,pl,6,3,1,one,sw,8,&cnt)==EXP_CE_POOL_READY && cnt==4);
+          assert(ExpCePool_Plan(rk,12,pl,6,3,0,5,sw,8,&cnt)==EXP_CE_POOL_INVALID); }
+    }
     exercise(1,1);exercise(3,0);exercise(2,0);exercise(0,0);
     puts("BOTTOM_POOL_TRANSITION_ISOLATED=PASS 4000 ordinary + 1000 cross-region cycles + consecutive borrowing");
     return 0;

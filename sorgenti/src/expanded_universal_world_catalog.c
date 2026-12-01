@@ -748,13 +748,14 @@ static int cat_import_shared_pool(void)
     TeamFileEx *stage=NULL;
     uint32_t i,j,old=s_catalog.nclubs;
     int ok=0;
+    ExpCeAdmin_PoolTestSet((uint16_t)WORLD_2627,NULL,0u);   /* rebuilt below */
     if(!ExpCeSharedPool_Load(&p))goto done;
     if(!p.n){ok=1;goto done;}
     stage=(TeamFileEx *)calloc(p.n,sizeof *stage);
     if(!stage)goto done;
     for(i=0;i<p.n;++i) {
         ExpandedClubKey k={(uint16_t)WORLD_2627,p.rows[i].key,EXP_PARTICIPANT_CLUB};
-        if(s_catalog.native_raw_seen[p.rows[i].raw] || ExpCeAdmin_IsTest(k))goto done;
+        if(s_catalog.native_raw_seen[p.rows[i].raw] || ExpCeAdmin_IsListedTest(k))goto done;
         for(j=0;j<old;++j)
             if(s_catalog.clubs[j].key.stable_club==k.stable_club ||
                (uint16_t)s_catalog.clubs[j].roster->team.globalTeamNumber==p.rows[i].global)
@@ -763,6 +764,13 @@ static int cat_import_shared_pool(void)
     }
     for(i=0;i<p.n;++i)
         if(!ExpandedUniversalCatalog_AddClub(&stage[i]))goto done;
+    {   /* v00.13.387 pool clubs flagged administrative_test: result assigned by the CE policy */
+        uint32_t *tk=(uint32_t *)malloc(((size_t)p.n+1u)*sizeof *tk),nt=0u;
+        if(!tk)goto done;
+        for(i=0;i<p.n;++i)if(p.rows[i].admin)tk[nt++]=p.rows[i].key;
+        ExpCeAdmin_PoolTestSet((uint16_t)WORLD_2627,tk,nt);
+        free(tk);
+    }
     ok=1;
 done:
     if(!ok) {
@@ -772,6 +780,13 @@ done:
     }
     fprintf(stderr,"[ce-bottom-pool] SHARED_ROSTERS count=%lu status=%s no-native-base-shift=1\n",
         (unsigned long)(ok?p.n:0u),ok?"REGISTERED":"REJECTED");
+    {   /* v00.13.387 real capacity of the shared pool (data compiler plans against it) */
+        extern uint16_t _teamsCountryNumbers[256];
+        const uint32_t end=_teamsCountryNumbers[255],cap=EXP_CE_POOL_SAVED_CAPACITY;
+        fprintf(stderr,"[ce-bottom-pool] CAPACITY native_end=%lu saved_capacity=%lu margin=%u max_pool_id=%ld used=%lu\n",
+            (unsigned long)end,(unsigned long)cap,(unsigned)EXP_CE_POOL_NATIVE_MARGIN,
+            (long)cap-(long)end-(long)EXP_CE_POOL_NATIVE_MARGIN,(unsigned long)(ok?p.n:0u));
+    }
     free(stage);ExpCeSharedPool_Free(&p);return ok;
 }
 int ExpandedUniversalCatalog_Seal(void)

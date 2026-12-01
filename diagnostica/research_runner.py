@@ -13,7 +13,7 @@ import traceback
 ROOT = Path(__file__).resolve().parent.parent
 MODES = {
     "COMPETIZIONI": "tools/competition_research/strict_online.py",
-    "INSERIMENTO": "tools/competition_research/definition_preview.py",
+    "INSERIMENTO": "tools/data_compiler/inserter.py",   # 02/12: unified C/R/S data compiler
     "GIOCATORI": "SWOS_Roster_Research/collect_names.py",
     "STATS_EA": "SWOS_Roster_Research/collect_ea.py",
 }
@@ -137,7 +137,7 @@ class Run:
         executable = sys.executable
         script = ROOT / MODES[mode]
         if mode == "INSERIMENTO":
-            self.write("Inseritore universale CE: scrittura dati verificati compatibili (opzione 3 sola lettura). Ricompilare il gioco prima di provarli; nessuna modifica CAR.\n")
+            self.write("Inseritore universale dati: competizioni (C), rose (R), statistiche EA (S). Solo dati V; opzione 3 sola lettura; cancello CE reale prima di scrivere; nessun CAR o salvataggio toccato. Ricompilare il gioco prima di provare i dati.\n")
             return self.python(executable, script, *(args or ["--menu"]))
         if mode == "COMPETIZIONI":
             preview = ROOT / "tools/competition_research/definition_preview.py"

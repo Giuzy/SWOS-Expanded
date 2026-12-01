@@ -1,0 +1,710 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "competition",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:ADOPTED:13177090",
+  "category": "NATIONAL_TEAM",
+  "confederation": "UEFA",
+  "country": "201"
+ },
+ "fields": {
+  "identity": {
+   "state": "P",
+   "value": {
+    "id": 13177090,
+    "name": "UEFA NATIONS LEAGUE",
+    "country": 201,
+    "type": 2
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "viewer": {
+   "state": "P",
+   "value": {
+    "viewer_button": true,
+    "viewer_region": 80
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "participants": {
+   "state": "P",
+   "value": {
+    "first_edition": {
+     "year": 2028,
+     "from_sources": true
+    },
+    "next_entrants": [
+     {
+      "source": "LEAGUE_RANK",
+      "competition": 13177090,
+      "alt_competition": 13176834,
+      "from": 1,
+      "to": 54,
+      "note": "access list = final ranking of the previous edition (2026/27 for 2028/29)"
+     }
+    ],
+    "participants": "NATIONAL",
+    "family": 13176834,
+    "cycle_years": 2
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "qualification": {
+   "state": "P",
+   "value": {
+    "final_ranking": [
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "winner": [
+         7,
+         1
+        ]
+       },
+       {
+        "loser": [
+         7,
+         1
+        ]
+       },
+       {
+        "winner": [
+         6,
+         1
+        ]
+       },
+       {
+        "loser": [
+         6,
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 2
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "winners": 3
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         19,
+         21
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 3
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         16,
+         18
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "winners": 4
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         37,
+         39
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 4
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         34,
+         36
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "interim": [
+         46,
+         54
+        ]
+       }
+      ]
+     }
+    ],
+    "final_ranking_note": "SWOS_PROVISIONAL: ranks 1-18 = next League A (final four, QF losers, best non-qualified third, A/B winners, League B group winners), 19-36 = League B, 37-54 = League C; OFFICIAL concept: top 18 A, next 18 B, rest C after knockout and movement",
+    "interim": {
+     "phase": 0,
+     "tiers": [
+      3,
+      3,
+      3
+     ],
+     "cross": [
+      "GROUP_POSITION",
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "WINS",
+      "AWAY_WINS",
+      "DISCIPLINE",
+      "ACCESS_LIST"
+     ],
+     "exclude_last_unequal": false,
+     "note": "SWOS_PROVISIONAL (user 28/11/2026): best thirds and league ranking by group position, points, goal difference, goals, away goals, wins, away wins, discipline, access-list rank (2026/27 criteria, equal groups)"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "regulation": {
+   "state": "P",
+   "value": {
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "table": {
+   "state": "P",
+   "value": {
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "H2H_GOALS_FOR",
+      "H2H_REAPPLY",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "WINS",
+      "AWAY_WINS",
+      "DISCIPLINE",
+      "ACCESS_LIST"
+     ],
+     "provenance": "GAME_TEMPLATE",
+     "note": "SWOS_PROVISIONAL: 2026/27 art. 15 order reused (H2H on unequal meetings as played)"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "calendar": {
+   "state": "P",
+   "value": {
+    "expiry": {
+     "date": "06-30",
+     "year_offset": 1
+    },
+    "phases": {
+     "0": {
+      "window": {
+       "first": "09-24",
+       "last": "11-17",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 3,
+       "international_breaks": ""
+      },
+      "first_edition_days": [
+       "2028-09-21",
+       "2028-09-24",
+       "2028-09-28",
+       "2028-10-01",
+       "2028-11-16",
+       "2028-11-19"
+      ]
+     },
+     "1": {
+      "window": {
+       "first": "03-25",
+       "last": "03-30",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "2": {
+      "window": {
+       "first": "03-25",
+       "last": "03-30",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "3": {
+      "window": {
+       "first": "03-25",
+       "last": "03-30",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "4": {
+      "window": {
+       "first": "06-09",
+       "last": "06-10",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 3,
+       "international_breaks": ""
+      }
+     },
+     "5": {
+      "window": {
+       "first": "06-13",
+       "last": "06-13",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "6": {
+      "window": {
+       "first": "06-13",
+       "last": "06-13",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     }
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "evolution": {
+   "state": "P",
+   "value": {
+    "missing": "",
+    "rules_source": "OFFICIAL_CONCEPT+GAME_TEMPLATE_2026_27",
+    "source": "NATIONAL_TEAM_QUALIFIER_GROUP.json row 536 block12SuccessorConstraints/block15ConditionalReuseDecision + user decision 28/11/2026"
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  },
+  "format": {
+   "state": "P",
+   "value": {
+    "phases": [
+     {
+      "name": "LEAGUE PHASE",
+      "group_labels": [
+       "A1",
+       "A2",
+       "A3",
+       "B1",
+       "B2",
+       "B3",
+       "C1",
+       "C2",
+       "C3"
+      ],
+      "kind": "TABLE",
+      "groups": 9,
+      "meetings": 1,
+      "pairing": "BANDED_POTS",
+      "bands": {
+       "size": 18,
+       "groups": 3,
+       "per_group": 2
+      },
+      "round_template": [
+       [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       [
+        [
+         5,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         4
+        ]
+       ],
+       [
+        [
+         4,
+         0
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       [
+        [
+         0,
+         3
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         2,
+         4
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         5,
+         4
+        ]
+       ]
+      ],
+      "qualify": 2,
+      "qualify_groups": 3,
+      "fifa": {
+       "importance": 15
+      },
+      "status": "OFFICIAL: 3 leagues x 18 (access list 1-18 A, 19-36 B, 37-54 C), 3 groups of 6, 3 pots of 2 per group (local bands 1-6/7-12/13-18), same-pot opponent home and away, one game v each other team; SWOS_PROVISIONAL: CE draw, venue pattern and round order, 2028 days = GAME_TEMPLATE_2026 candidate lanes (block13), later editions from the window"
+     },
+     {
+      "name": "QUARTER-FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "POT_PAIRS",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "interim_pots": {
+       "hi": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "lo": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "status": "OFFICIAL: League A group winners + runners-up + 2 best thirds; SWOS_PROVISIONAL: draw interim 1-4 v 5-8, higher hosts leg 2"
+     },
+     {
+      "name": "PLAY-OFF A/B",
+      "kind": "KNOCKOUT",
+      "pairing": "POT_PAIRS",
+      "higher_home": 2,
+      "parallel": true,
+      "interim_pots": {
+       "hi": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+       ],
+       "lo": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+       ]
+      },
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "note": "A/B: League A 4th+5th (interim 10-15) v League B 2nd+3rd (22-27); 2026/27 draw procedure; higher league hosts leg 2",
+      "status": "USER_DECISION 28/11/2026 / SWOS_PROVISIONAL"
+     },
+     {
+      "name": "PLAY-OFF B/C",
+      "kind": "KNOCKOUT",
+      "pairing": "POT_PAIRS",
+      "higher_home": 2,
+      "parallel": true,
+      "interim_pots": {
+       "hi": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+       ],
+       "lo": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+       ]
+      },
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "note": "B/C: League B 4th+5th (interim 28-33) v League C 2nd+3rd (40-45)",
+      "status": "USER_DECISION 28/11/2026 / SWOS_PROVISIONAL"
+     },
+     {
+      "name": "SEMI-FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "higher_home": 1,
+      "source_phase": 2,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "fifa": {
+       "importance": 25
+      }
+     },
+     {
+      "name": "THIRD PLACE",
+      "kind": "KNOCKOUT",
+      "pairing": "SOURCES",
+      "higher_home": 1,
+      "ties": [
+       {
+        "home": {
+         "loser": [
+          4,
+          1
+         ]
+        },
+        "away": {
+         "loser": [
+          4,
+          2
+         ]
+        }
+       }
+      ],
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "note": "third-place match: penalties directly after 90 minutes; same day as final; parallel independent ties from semifinal losers"
+     },
+     {
+      "name": "FINAL",
+      "kind": "KNOCKOUT",
+      "pairing": "SOURCES",
+      "higher_home": 1,
+      "parallel": true,
+      "ties": [
+       {
+        "home": {
+         "winner": [
+          4,
+          1
+         ]
+        },
+        "away": {
+         "winner": [
+          4,
+          2
+         ]
+        }
+       }
+      ],
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "fifa": {
+       "importance": 25
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13177090 (active, owner-approved)"
+    }
+   ]
+  }
+ },
+ "approvedPartial": [
+  "calendar",
+  "evolution",
+  "format",
+  "identity",
+  "participants",
+  "qualification",
+  "regulation",
+  "table",
+  "viewer"
+ ],
+ "provenance": {
+  "producer": "tools/data_compiler/adopt.py",
+  "note": "adoption of an active hand-written definition; states are P, approval = already active"
+ }
+}

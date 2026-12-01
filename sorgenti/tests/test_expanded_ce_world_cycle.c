@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include <string.h>
 #include "expanded_universal_car.h"
 #include "expanded_ce_engine.h"
@@ -25,6 +26,12 @@
 #include "expanded_universal_live.h"
 #include "world.h"
 #include "expanded_ce_shared_pool_data.h"
+/* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
+static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
+    {35,192,"SPAIN_POOL.json",4,0},{14,193,"GERMANY_POOL.json",4,0},{25,195,"HOLLAND_POOL.json",6,0},
+    {29,196,"PORTUGAL_POOL.json",5,0}};
+const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
+uint32_t ExpCeViewer_TestBuild(uint32_t def_id,char *title,size_t n);   /* EXP_CE_VIEWER_PURE */
 
 TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey k)
 {
@@ -45,8 +52,14 @@ uint8_t World_FileCountry(uint8_t f){return f;}
 uint16_t World_Slot(uint8_t f,uint8_t o){(void)f;return o;}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
+/* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a
+ * candidate data tree (default: the repository root, as before). */
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
-{snprintf(buf,sz,"../%s",rel);return buf;}
+{
+    const char *root=getenv("SWOS_CE_DATA_ROOT");
+    snprintf(buf,sz,"%s/%s",root&&root[0]?root:"..",rel);
+    return buf;
+}
 unsigned long long Platform_NowMs(void){return 0;}
 void ExpandedUniversalLive_ResetCpuBatch(void){}
 void ExpandedUniversalLive_RegisterClock(void){}
@@ -88,8 +101,27 @@ static int32_t D(int y,int m,int d)
 static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry();}
 
 /* ---- mock OG: deterministic, varied scores; level knockout ties go to extra time / penalties ---- */
-static uint64_t s_ran[40000];
-static uint32_t s_ran_n,s_dupes,s_admin;
+/* anti-replay: every executed event id, open addressing (no size limit) */
+static uint64_t *s_ran;
+static uint32_t s_ran_n,s_ran_cap,s_dupes,s_admin;
+static uint64_t mixh(uint64_t x){x^=x>>33;x*=UINT64_C(0xff51afd7ed558ccd);x^=x>>33;return x;}
+static void ran_add(uint64_t id)
+{
+    uint32_t i;
+    if((s_ran_n+1u)*2u>s_ran_cap) {
+        const uint32_t nc=s_ran_cap?s_ran_cap*2u:(1u<<16);
+        uint64_t *n=(uint64_t *)calloc(nc,sizeof *n),*o=s_ran;
+        const uint32_t oc=s_ran_cap;
+        assert(n);
+        s_ran=n;s_ran_cap=nc;s_ran_n=0u;
+        for(i=0;i<oc;++i)if(o[i]){uint32_t k=(uint32_t)mixh(o[i])&(nc-1u);while(s_ran[k])k=(k+1u)&(nc-1u);s_ran[k]=o[i];++s_ran_n;}
+        free(o);
+    }
+    {   uint32_t k=(uint32_t)mixh(id)&(s_ran_cap-1u);
+        while(s_ran[k]){if(s_ran[k]==id){++s_dupes;return;}k=(k+1u)&(s_ran_cap-1u);}
+        s_ran[k]=id;++s_ran_n;
+    }
+}
 static uint64_t mix(uint64_t x){x^=x>>33;x*=UINT64_C(0xff51afd7ed558ccd);x^=x>>33;return x;}
 static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversalMatchWitness *w)
 {
@@ -103,8 +135,8 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
     const char *why=NULL;
     uint32_t i;
     (void)user;
-    for(i=0;i<s_ran_n;++i)if(s_ran[i]==f->event_id)++s_dupes;
-    if(s_ran_n<sizeof s_ran/sizeof *s_ran)s_ran[s_ran_n++]=f->event_id;
+    (void)i;
+    ran_add(f->event_id);
     memset(w,0,sizeof *w);
     w->key=f->key;w->home=f->home;w->away=f->away;w->day_index=f->day_index;
     if(ExpCeAdmin_Decide(f,&admin,&why)){++s_admin;w->score=admin;w->valid=1u;return 1;}
@@ -133,23 +165,35 @@ static int ok_done(void *u,const ExpandedUniversalRegistry *r,
                    const ExpandedUniversalFixture *f,const ExpandedUniversalCompletion *p)
 {(void)u;(void)r;(void)f;(void)p;return 1;}
 static const ExpandedUniversalOps OPS={ok_claim,og_mock,ok_done,NULL,NULL,NULL};
+/* Same lifecycle policy as the game's FORWARD (expanded_universal_live.c): the CE
+ * tick runs once at each civil day and once more when that day's results are in
+ * (closes phases, may add same-day fixtures), NOT once per match (that made the
+ * gate ~6 ms per match at 45k fixtures: 98% of its time). */
 static void run_until(int32_t until)
 {
     for(;;) {
-        ExpandedUniversalRegistry *r=R();
-        const ExpandedUniversalFixture *f=NULL;
-        const int32_t today=r->scheduler.clock.day_index;
-        ExpandedUniversalResult res;
-        assert(ExpCe_Tick(r,&H,today)>=0);
-        r=R();
-        res=ExpandedUniversal_Peek(r,today,&f);
-        if(res==EXP_UNIVERSAL_DUE) {
-            assert(ExpandedUniversal_RunDue(r,today,&OPS)==EXP_UNIVERSAL_OK);
-            continue;
+        const int32_t today=R()->scheduler.clock.day_index;
+        int ran=0;
+        assert(ExpCe_Tick(R(),&H,today)>=0);
+        for(;;) {
+            ExpandedUniversalRegistry *r=R();
+            const ExpandedUniversalFixture *f=NULL;
+            const ExpandedUniversalResult res=ExpandedUniversal_Peek(r,today,&f);
+            if(res==EXP_UNIVERSAL_DUE) {
+                assert(ExpandedUniversal_RunDue(r,today,&OPS)==EXP_UNIVERSAL_OK);
+                ran=1;
+                continue;
+            }
+            assert(res==EXP_UNIVERSAL_EMPTY);
+            break;
         }
-        assert(res==EXP_UNIVERSAL_EMPTY);
+        if(ran) {
+            const int changes=ExpCe_Tick(R(),&H,today);
+            assert(changes>=0);
+            if(changes>0)continue;       /* phase closed: new fixtures of the same day */
+        }
         if(today>=until)return;
-        r->scheduler.clock.day_index=today+1;
+        R()->scheduler.clock.day_index=today+1;
     }
 }
 
@@ -225,6 +269,7 @@ static __attribute__((unused)) int has(const ExpCeEdition *e,uint32_t slot)
 static void setup(void)
 {
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    free(s_ran);s_ran=NULL;s_ran_cap=0u;
     s_ran_n=s_dupes=s_admin=0u;
     assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},65536u));
     assert(ExpandedUniversalJsonLeagues_Load());
@@ -259,11 +304,15 @@ static uint64_t sig(void)
     }
     return h;
 }
+/* gate progress / time profile (counter printed per month) */
+static double g_emit,g_validate,g_restore,g_sig,g_run;
+static double wall_ms(void){return (double)clock()*1000.0/(double)CLOCKS_PER_SEC;}
 static ExpCeEdition *s_snap;static uint32_t s_snap_n,s_post_restore_changes;
 static void save_restore(void)
 {
-    static char disk[1<<23];
+    static char disk[1<<26];
     int len;
+    double t0=wall_ms();
     const uint64_t before=sig();
     {   uint32_t i;
         s_snap_n=ExpCe_EditionCount();
@@ -271,13 +320,16 @@ static void save_restore(void)
         for(i=0;i<s_snap_n;++i)s_snap[i]=*ExpCe_EditionAt(i);
     }
     const int32_t today=R()->scheduler.clock.day_index;
+    g_sig+=wall_ms()-t0;t0=wall_ms();
     assert(Expanded_AutoCareer_SaveChecked("it-cycle"));
+    g_emit+=wall_ms()-t0;t0=wall_ms();
     assert(s_disk_len<(int)sizeof disk-1);
     memcpy(disk,s_disk,(size_t)s_disk_len);len=s_disk_len;disk[len]=0;
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
     assert(ExpandedUniversal_CarValidate(disk,len));
+    g_validate+=wall_ms()-t0;t0=wall_ms();
     assert(ExpandedUniversal_CarRestore(disk,len));
     {   char *hex=ExpandedUniversal_CarTakeLifecycle();
         assert(hex && ExpCe_DecodeHex(hex,strlen(hex),WORLD_2627));free(hex);
@@ -308,6 +360,7 @@ static void save_restore(void)
         assert(changed>=0);
         if(changed)++s_post_restore_changes;
     }
+    g_restore+=wall_ms()-t0;
     assert(R()->scheduler.clock.day_index==today);
 }
 static uint32_t rank_at(const ExpCeEdition *e,uint32_t i)
@@ -344,7 +397,9 @@ int main(void)
            (unsigned long)R()->fixture_count,(unsigned long)ExpCe_DefinitionCount());
     for(y=2026u;y<=end_y;++y)
       for(m=(y==2026u?8u:1u);m<=12u && !(y==end_y && m>7u);++m) {
+        const double tr0=wall_ms();
         run_until(D((int)y,(int)m,1));
+        g_run+=wall_ms()-tr0;
         assert(ExpandedUniversal_ValidateRestore(R()) && s_dupes==0u);
         if(R()->fixture_count>max_fix)max_fix=R()->fixture_count;
         blocked=0u;
@@ -361,9 +416,70 @@ int main(void)
             (unsigned long)ExpCe_EditionCount(),(unsigned)blocked);
         ++s_checks;
         save_restore();++s_restores;
+        {   const unsigned total=(end_y-2026u)*12u,done=s_checks;
+            printf("[gate] progress %u/%u months (%u-%02u) | run %.1fs  save-emit %.1fs  validate %.1fs  restore %.1fs  digest %.1fs\n",
+                   done,total,(unsigned)y,(unsigned)m,g_run/1000.0,g_emit/1000.0,g_validate/1000.0,g_restore/1000.0,g_sig/1000.0);
+            fflush(stdout);
+        }
       }
     printf("[world] checks=%u restores=%u post_restore_revalidation_changes=%u dupes=%u seasons=%u max_fixtures=%u blocked_now=%u\n",
            s_checks,s_restores,s_post_restore_changes,s_dupes,(unsigned)(end_y-2026u),(unsigned)max_fix,(unsigned)blocked);
+    /* VIEW COMPETITIONS connection: every definition with a viewer entry must build its page
+     * (same builder as the game), and no two definitions may share a region button slot. */
+    uint32_t v_defs=0u,v_built=0u,v_region_conf=0u;
+    char v_failed[512]="";
+    {
+        char title[96];
+        for(i=0;i<ExpCe_DefinitionCount();++i) {
+            const ExpCeDef *d=ExpCe_DefinitionAt(i);
+            uint32_t k;
+            if(!d || (!d->viewer_button && !d->viewer_region))continue;
+            ++v_defs;
+            if(ExpCeViewer_TestBuild(d->id,title,sizeof title)>0u)++v_built;
+            else if(strlen(v_failed)+24u<sizeof v_failed)
+                snprintf(v_failed+strlen(v_failed),sizeof v_failed-strlen(v_failed),"%s%lu",v_failed[0]?",":"",(unsigned long)d->id);
+            for(k=0;k<i;++k) {
+                const ExpCeDef *o=ExpCe_DefinitionAt(k);
+                if(o && d->viewer_region && o->viewer_region==d->viewer_region && o->viewer_region_slot==d->viewer_region_slot &&
+                   o->world==d->world && o->family!=d->family && o->id!=d->family && d->id!=o->family)++v_region_conf;
+            }
+        }
+    }
+    {   /* machine-readable gate report for tools/data_compiler (one entry per
+         * competition: editions created/completed/archived/blocked + reason) */
+        const char *rp=getenv("SWOS_CE_GATE_REPORT");
+        FILE *o=rp&&rp[0]?fopen(rp,"w"):NULL;
+        if(o) {
+            uint32_t k,done=0u;
+            fprintf(o,"{\"schema\":\"ce-gate-1\",\"leagues\":%u,\"skipped\":%u,\"definitions\":%lu,\"seasons\":%u,"
+                      "\"checks\":%u,\"restores\":%u,\"dupes\":%u,\"revalidationChanges\":%u,\"maxFixtures\":%u,"
+                      "\"archive\":%lu,\"viewer\":{\"definitions\":%u,\"built\":%u,\"regionConflicts\":%u,\"failed\":\"%s\"},\"competitions\":[",(unsigned)s_leagues,(unsigned)s_skipped,
+                    (unsigned long)ExpCe_DefinitionCount(),(unsigned)(end_y-2026u),s_checks,s_restores,s_dupes,
+                    s_post_restore_changes,(unsigned)max_fix,(unsigned long)ExpandedUniversal_ArchiveCount(),
+                    (unsigned)v_defs,(unsigned)v_built,(unsigned)v_region_conf,v_failed);
+            for(i=0;i<ExpCe_DefinitionCount();++i) {
+                const ExpCeDef *d=ExpCe_DefinitionAt(i);
+                uint32_t eds=0u,comp=0u,arch=0u,blk=0u;
+                const char *why="";
+                for(k=0;k<ExpCe_EditionCount();++k) {
+                    const ExpCeEdition *x=ExpCe_EditionAt(k);
+                    if(x->key.competition.stable_competition!=d->id)continue;
+                    ++eds;
+                    if(x->state>=EXP_CE_ED_COMPLETED)++comp;
+                    if(x->state==EXP_CE_ED_ARCHIVED)++arch;
+                    if(x->block){++blk;why=x->why;}
+                }
+                fprintf(o,"%s{\"id\":%lu,\"name\":\"",done?",":"",(unsigned long)d->id);
+                for(k=0;d->name[k];++k)if(d->name[k]!='"' && d->name[k]!='\\' && (unsigned char)d->name[k]>=32u)fputc(d->name[k],o);
+                fprintf(o,"\",\"editions\":%u,\"completed\":%u,\"archived\":%u,\"blocked\":%u,\"why\":\"",eds,comp,arch,blk);
+                for(k=0;why[k];++k)if(why[k]!='"' && why[k]!='\\' && (unsigned char)why[k]>=32u)fputc(why[k],o);
+                fputs("\"}",o);
+                ++done;
+            }
+            fputs("]}\n",o);
+            fclose(o);
+        }
+    }
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

@@ -1,0 +1,187 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "competition",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:ADOPTED:1310978",
+  "category": "SUPER_CUP",
+  "confederation": "NATIONAL",
+  "country": "20"
+ },
+ "fields": {
+  "identity": {
+   "state": "P",
+   "value": {
+    "id": 1310978,
+    "name": "SUPERCOPPA ITALIANA",
+    "country": 20,
+    "type": 1
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "viewer": {
+   "state": "P",
+   "value": {
+    "viewer_button": true
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "participants": {
+   "state": "P",
+   "value": {
+    "first_edition": {
+     "year": 2026,
+     "entrants": [
+      {
+       "club": "20:1",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "20:9",
+       "source": "VERIFIED"
+      }
+     ]
+    },
+    "next_entrants": [
+     {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 20,
+       "comp_id": 61,
+       "division": 0
+      },
+      "from": 1,
+      "to": 1
+     },
+     {
+      "source": "LISTED",
+      "count": 1,
+      "clubs": [
+       "44:79"
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "regulation": {
+   "state": "P",
+   "value": {
+    "match": {
+     "bench": 15,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "authentic_regulation": {
+     "bench": 7,
+     "substitutions": 5,
+     "extra_time_minutes": 30,
+     "penalties": true,
+     "note": "research card EUROPE/ITA/2627/SUPERCUP.json: 5 substitutions, 3 windows, match list max 26 (= 11 + bench 15); applied by the engine since v333; the older bench-7 figure is superseded"
+    },
+    "og_reference": {
+     "competition": "Serie A (leagues.json _italianLeague, division 0)",
+     "applied": {
+      "bench": 5,
+      "subs": 3
+     },
+     "reason": "same country, OG-native substitution limits; modern bench/substitution rules are not representable without changing the OG bench limit (not approved)"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "calendar": {
+   "state": "P",
+   "value": {
+    "expiry": {
+     "date": "12-21",
+     "year_offset": 1
+    },
+    "phases": {
+     "0": {
+      "window": {
+       "first": "12-22",
+       "last": "12-22",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 0,
+       "international_breaks": "FIFA"
+      },
+      "first_edition_days": [
+       "2026-12-22"
+      ]
+     }
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "evolution": {
+   "state": "P",
+   "value": {
+    "source": "25/11/2026 approved brief: first edition single final Inter-Lazio, GAME_TEMPLATE date 22/12/2026, edition change 21/12; competition NOT in the original OG catalogue (first competition added entirely through the CE, no OG slot)."
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  },
+  "format": {
+   "state": "P",
+   "value": {
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "LISTED",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 1310978 (active, owner-approved)"
+    }
+   ]
+  }
+ },
+ "approvedPartial": [
+  "calendar",
+  "evolution",
+  "format",
+  "identity",
+  "participants",
+  "regulation",
+  "viewer"
+ ],
+ "provenance": {
+  "producer": "tools/data_compiler/adopt.py",
+  "note": "adoption of an active hand-written definition; states are P, approval = already active"
+ }
+}

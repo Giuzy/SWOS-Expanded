@@ -1,0 +1,1149 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "competition",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:ADOPTED:13181186",
+  "category": "NATIONAL_TEAM",
+  "confederation": "UEFA",
+  "country": "201"
+ },
+ "fields": {
+  "identity": {
+   "state": "P",
+   "value": {
+    "id": 13181186,
+    "name": "UEFA EURO",
+    "country": 201,
+    "type": 2
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "viewer": {
+   "state": "P",
+   "value": {
+    "viewer_button": true,
+    "viewer_region": 80,
+    "viewer_region_slot": 1
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "participants": {
+   "state": "P",
+   "value": {
+    "first_edition": {
+     "year": 2032,
+     "from_sources": true
+    },
+    "next_entrants": [
+     {
+      "source": "LEAGUE_RANK",
+      "competition": 13177090,
+      "from": 1,
+      "to": 54,
+      "note": "UNL final ranking (A+B after B/C movement = 1-36, C = 37-54) of the edition before the qualifiers"
+     }
+    ],
+    "participants": "NATIONAL",
+    "start_year_offset": 1,
+    "family": 13180930,
+    "cycle_years": 4
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "qualification": {
+   "state": "P",
+   "value": {
+    "allocation": {
+     "direct_ranks": [
+      1,
+      20
+     ],
+     "direct_total": 20,
+     "automatic": [
+      {
+       "year": 2032,
+       "teams": [
+        "80:23",
+        "80:45"
+       ]
+      }
+     ],
+     "reserved_max": 0,
+     "pool": [
+      {
+       "ranks": [
+        [
+         1,
+         36
+        ]
+       ],
+       "max": 12,
+       "note": "next League 1 teams (non-host, not direct)"
+      },
+      {
+       "ranks": [
+        [
+         37,
+         54
+        ]
+       ],
+       "max": 4,
+       "note": "best League 2 teams (group winners, then best runner-up)"
+      }
+     ],
+     "size_by_reserved": [
+      16
+     ],
+     "ties_phase": 2,
+     "paths_final_phase": 3,
+     "status": "USER-APPROVED GAME_TEMPLATE 28/11/2026: hosts automatic (2032 ITA/TUR, later hosts unknown: none), direct = best non-host EQ ranks up to 20 qualified, 16 play-off teams, 4 winners"
+    },
+    "final_ranking": [
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "winner": [
+         8,
+         1
+        ]
+       },
+       {
+        "loser": [
+         8,
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 7
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 6
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "losers": 5
+       }
+      ]
+     },
+     {
+      "order": "INTERIM",
+      "select": [
+       {
+        "rest": true
+       }
+      ]
+     }
+    ],
+    "final_ranking_note": "GAME_TEMPLATE_2028",
+    "interim": {
+     "phase": 0,
+     "tiers": [
+      3,
+      3
+     ],
+     "exclude_last_unequal": false,
+     "cross": [
+      "GROUP_POSITION",
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "WINS",
+      "AWAY_WINS",
+      "OPP_POINTS",
+      "OPP_GOAL_DIFF",
+      "OPP_GOALS_FOR",
+      "DISCIPLINE",
+      "FIFA_RANK"
+     ],
+     "note": "EQ overall ranking: League 1 (ranks 1-36) then League 2 (37-54), each by group position then the UCL comparator (block13)"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "regulation": {
+   "state": "P",
+   "value": {
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        3,
+        5
+       ],
+       "each_after": 5
+      },
+      {
+       "phases": [
+        4,
+        8
+       ],
+       "thresholds": [
+        2,
+        4
+       ]
+      }
+     ],
+     "resets": [
+      {
+       "enter_phase": 2,
+       "clear_yellows": true
+      },
+      {
+       "enter_phase": 4,
+       "clear_yellows": true,
+       "clear_yellow_suspensions": true
+      },
+      {
+       "enter_phase": 7,
+       "clear_yellows": true
+      }
+     ],
+     "status": "GAME_TEMPLATE_2028 Art 64 (same phase roles: qualifying, play-offs, final tournament, after the quarter-finals)"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "table": {
+   "state": "P",
+   "value": {
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "WINS",
+      "AWAY_WINS",
+      "OPP_POINTS",
+      "OPP_GOAL_DIFF",
+      "OPP_GOALS_FOR",
+      "DISCIPLINE",
+      "FIFA_RANK"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "calendar": {
+   "state": "P",
+   "value": {
+    "expiry": {
+     "date": "07-31",
+     "year_offset": 0
+    },
+    "phases": {
+     "0": {
+      "window": {
+       "first": "09-01",
+       "last": "11-21",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": "",
+       "play_in": "FIFA"
+      }
+     },
+     "1": {
+      "window": {
+       "first": "03-19",
+       "last": "03-31",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": "",
+       "play_in": "FIFA"
+      }
+     },
+     "2": {
+      "window": {
+       "first": "03-19",
+       "last": "03-31",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": "",
+       "play_in": "FIFA"
+      }
+     },
+     "3": {
+      "window": {
+       "first": "06-11",
+       "last": "06-24",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "4": {
+      "window": {
+       "first": "06-27",
+       "last": "06-30",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "5": {
+      "window": {
+       "first": "07-03",
+       "last": "07-04",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "6": {
+      "window": {
+       "first": "07-07",
+       "last": "07-08",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2,
+       "international_breaks": ""
+      }
+     },
+     "7": {
+      "window": {
+       "first": "07-12",
+       "last": "07-12",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 0,
+       "international_breaks": ""
+      }
+     }
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "evolution": {
+   "state": "P",
+   "value": {
+    "missing": "",
+    "rules_source": "OFFICIAL_CONCEPT_2026+GAME_TEMPLATE_2028+GAME_TEMPLATE_2026",
+    "source": "NATIONAL_TEAM_QUALIFIER_GROUP.json row 535 block9/block12/block13/block15 + EURO 2028 definition + user decisions 28/11/2026"
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  },
+  "format": {
+   "state": "P",
+   "value": {
+    "phases": [
+     {
+      "name": "QUALIFYING GROUPS",
+      "kind": "TABLE",
+      "groups": 6,
+      "meetings": 1,
+      "qualify": 2,
+      "group_labels": [
+       "L1 A",
+       "L1 B",
+       "L1 C",
+       "L2 A",
+       "L2 B",
+       "L2 C"
+      ],
+      "pairing": "CONSTRAINED_POTS",
+      "constrained_draw": {
+       "group_sizes": [
+        12,
+        12,
+        12,
+        6,
+        6,
+        6
+       ],
+       "pots": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+       ],
+       "pot_groups": [
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         4,
+         5,
+         6
+        ],
+        [
+         4,
+         5,
+         6
+        ],
+        [
+         4,
+         5,
+         6
+        ]
+       ],
+       "pot_max_per_group": 2,
+       "prohibited": [
+        [
+         "80:1",
+         "80:3"
+        ],
+        [
+         "80:4",
+         "80:46"
+        ],
+        [
+         "80:51",
+         "80:42"
+        ],
+        [
+         "80:53",
+         "80:50"
+        ],
+        [
+         "80:53",
+         "80:48"
+        ]
+       ],
+       "round_templates": [
+        {
+         "size": 12,
+         "from_round": 1,
+         "rounds": [
+          [
+           [
+            10,
+            11
+           ],
+           [
+            4,
+            5
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            8,
+            3
+           ],
+           [
+            6,
+            1
+           ],
+           [
+            7,
+            2
+           ]
+          ],
+          [
+           [
+            9,
+            4
+           ],
+           [
+            2,
+            3
+           ],
+           [
+            0,
+            1
+           ],
+           [
+            8,
+            7
+           ],
+           [
+            11,
+            6
+           ],
+           [
+            10,
+            5
+           ]
+          ],
+          [
+           [
+            0,
+            8
+           ],
+           [
+            1,
+            9
+           ],
+           [
+            7,
+            4
+           ],
+           [
+            3,
+            11
+           ],
+           [
+            5,
+            6
+           ],
+           [
+            2,
+            10
+           ]
+          ],
+          [
+           [
+            4,
+            3
+           ],
+           [
+            8,
+            9
+           ],
+           [
+            10,
+            1
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            11,
+            2
+           ],
+           [
+            6,
+            7
+           ]
+          ],
+          [
+           [
+            0,
+            4
+           ],
+           [
+            3,
+            7
+           ],
+           [
+            1,
+            5
+           ],
+           [
+            9,
+            10
+           ],
+           [
+            2,
+            6
+           ],
+           [
+            11,
+            8
+           ]
+          ],
+          [
+           [
+            4,
+            8
+           ],
+           [
+            5,
+            9
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            6,
+            10
+           ],
+           [
+            7,
+            11
+           ]
+          ]
+         ]
+        },
+        {
+         "size": 6,
+         "from_round": 1,
+         "rounds": [
+          [
+           [
+            0,
+            1
+           ],
+           [
+            2,
+            3
+           ],
+           [
+            4,
+            5
+           ]
+          ],
+          [
+           [
+            5,
+            0
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            3,
+            4
+           ]
+          ],
+          [
+           [
+            4,
+            0
+           ],
+           [
+            1,
+            3
+           ],
+           [
+            2,
+            5
+           ]
+          ],
+          [
+           [
+            0,
+            3
+           ],
+           [
+            5,
+            1
+           ],
+           [
+            2,
+            4
+           ]
+          ],
+          [
+           [
+            0,
+            2
+           ],
+           [
+            4,
+            1
+           ],
+           [
+            3,
+            5
+           ]
+          ],
+          [
+           [
+            1,
+            0
+           ],
+           [
+            3,
+            2
+           ],
+           [
+            5,
+            4
+           ]
+          ]
+         ]
+        }
+       ],
+       "status": "OFFICIAL concept (row535 block9): L1 3x12 from UNL ranks 1-36, pots of 12 split in halves of 6 (2 per group each), L2 3x6 from ranks 37-54, pots of 6 (2 per group); GAME_TEMPLATE_2028: prohibited pairs; winter/travel limits of the 2028 4/5-team groups not applicable to the new format (not reused); SWOS_PROVISIONAL: CE draw order and round orders (3H/3A, max 2 in a row)"
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "table": {
+       "points": [
+        3,
+        1,
+        0
+       ],
+       "tiebreak": [
+        "POINTS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "AWAY_GOALS_FOR",
+        "WINS",
+        "AWAY_WINS",
+        "OPP_POINTS",
+        "OPP_GOAL_DIFF",
+        "OPP_GOALS_FOR",
+        "DISCIPLINE",
+        "FIFA_RANK"
+       ],
+       "provenance": "GAME_TEMPLATE",
+       "note": "user-approved block13: UCL 2026/27 art. 18 comparator for unequal schedules (not official 2030/32)"
+      },
+      "status": "OFFICIAL concept + GAME_TEMPLATE_2026 windows: 6 matchdays in the September/October and November FIFA windows of the year before the final tournament"
+     },
+     {
+      "name": "PLAY-OFF SEMI-FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "ALLOCATION",
+      "higher_home": 1,
+      "variants": [
+       0
+      ],
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "status": "GAME_TEMPLATE_2026/2028 (block12): 16 teams in 4 paths, pots P1..P4 by EQ rank (League 1 before League 2), P1 v P4, P2 v P3, P1/P2 host"
+     },
+     {
+      "name": "PLAY-OFF FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 1,
+      "variants": [
+       0
+      ],
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "fifa": {
+       "importance": 25
+      },
+      "status": "GAME_TEMPLATE_2028: the winner of the semi-final involving P1 hosts the path final"
+     },
+     {
+      "name": "FINAL TOURNAMENT GROUPS",
+      "kind": "TABLE",
+      "groups": 6,
+      "meetings": 1,
+      "group_labels": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "pairing": "CONSTRAINED_POTS",
+      "entrants": "QUALIFIED",
+      "constrained_draw": {
+       "group_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+       ],
+       "pots": [
+        6,
+        6,
+        6,
+        6
+       ],
+       "one_per_pot": true,
+       "slot1_pot": 1,
+       "early_draw": "2031-12-06",
+       "placeholder_pot": 4,
+       "round_templates": [
+        {
+         "size": 4,
+         "from_round": 1,
+         "rounds": [
+          [
+           [
+            0,
+            1
+           ],
+           [
+            2,
+            3
+           ]
+          ],
+          [
+           [
+            0,
+            2
+           ],
+           [
+            1,
+            3
+           ]
+          ],
+          [
+           [
+            3,
+            0
+           ],
+           [
+            1,
+            2
+           ]
+          ]
+         ]
+        }
+       ],
+       "status": "GAME_TEMPLATE_2028 (Art18 + block11/12): 4 pots of 6 by EQ overall rank, hosts (automatic) in pot 1 at position 1, other positions CE draw; early draw first Saturday of December (GAME_TEMPLATE date) with the 4 play-off path placeholders in pot 4; later editions draw after the play-offs",
+       "pot1_automatic": true
+      },
+      "table": {
+       "points": [
+        3,
+        1,
+        0
+       ],
+       "tiebreak": [
+        "POINTS",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "MATCH_PENALTIES",
+        "DISCIPLINE",
+        "INTERIM_RANK"
+       ],
+       "provenance": "VERIFIED",
+       "note": "row529 format.groupTie; MATCH_PENALTIES = Art 20.02 ranking shoot-out (two clubs level on points and goals, last group match against each other drawn, no other club on those points; OG penalty routine, result/points/goals unchanged); INTERIM_RANK = EURO qualifying overall rank"
+      },
+      "match": {
+       "legs": 1,
+       "bench": 15
+      },
+      "fifa": {
+       "importance": 35
+      },
+      "qualify": 2,
+      "qualify_groups": 6
+     },
+     {
+      "name": "ROUND OF 16",
+      "kind": "KNOCKOUT",
+      "pairing": "SOURCES",
+      "higher_home": 1,
+      "source_table_phase": 4,
+      "ties": [
+       {
+        "home": {
+         "group": [
+          2,
+          1
+         ]
+        },
+        "away": {
+         "third": 0
+        }
+       },
+       {
+        "home": {
+         "group": [
+          1,
+          1
+         ]
+        },
+        "away": {
+         "group": [
+          3,
+          2
+         ]
+        }
+       },
+       {
+        "home": {
+         "group": [
+          6,
+          1
+         ]
+        },
+        "away": {
+         "third": 3
+        }
+       },
+       {
+        "home": {
+         "group": [
+          4,
+          2
+         ]
+        },
+        "away": {
+         "group": [
+          5,
+          2
+         ]
+        }
+       },
+       {
+        "home": {
+         "group": [
+          5,
+          1
+         ]
+        },
+        "away": {
+         "third": 2
+        }
+       },
+       {
+        "home": {
+         "group": [
+          4,
+          1
+         ]
+        },
+        "away": {
+         "group": [
+          6,
+          2
+         ]
+        }
+       },
+       {
+        "home": {
+         "group": [
+          3,
+          1
+         ]
+        },
+        "away": {
+         "third": 1
+        }
+       },
+       {
+        "home": {
+         "group": [
+          1,
+          2
+         ]
+        },
+        "away": {
+         "group": [
+          2,
+          2
+         ]
+        }
+       }
+      ],
+      "best_thirds": {
+       "count": 4,
+       "cross": [
+        "POINTS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "WINS",
+        "DISCIPLINE",
+        "INTERIM_RANK"
+       ]
+      },
+      "third_mapping": [
+       "ABCD:ADBC",
+       "ABCE:AEBC",
+       "ABCF:AFBC",
+       "ABDE:DEAB",
+       "ABDF:DFAB",
+       "ABEF:EFBA",
+       "ACDE:EDCA",
+       "ACDF:FDCA",
+       "ACEF:EFCA",
+       "ADEF:EFDA",
+       "BCDE:EDBC",
+       "BCDF:FDCB",
+       "BCEF:FECB",
+       "BDEF:FEDB",
+       "CDEF:FEDC"
+      ],
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0,
+       "bench": 15
+      },
+      "fifa": {
+       "importance": 35
+      }
+     },
+     {
+      "name": "QUARTER-FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0,
+       "bench": 15
+      },
+      "fifa": {
+       "importance": 40
+      }
+     },
+     {
+      "name": "SEMI-FINALS",
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0,
+       "bench": 15
+      },
+      "fifa": {
+       "importance": 40
+      }
+     },
+     {
+      "name": "FINAL",
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "away_goals": 0,
+       "bench": 15
+      },
+      "fifa": {
+       "importance": 40
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 13181186 (active, owner-approved)"
+    }
+   ]
+  }
+ },
+ "approvedPartial": [
+  "calendar",
+  "evolution",
+  "format",
+  "identity",
+  "participants",
+  "qualification",
+  "regulation",
+  "table",
+  "viewer"
+ ],
+ "provenance": {
+  "producer": "tools/data_compiler/adopt.py",
+  "note": "adoption of an active hand-written definition; states are P, approval = already active"
+ }
+}

@@ -21,6 +21,44 @@ def deadline_value():return getattr(_LOCAL,'deadline',None)
 class DeadlineExceeded(TimeoutError):pass
 class HostCooldown(RuntimeError):pass
 
+# v00.13.387: hosts that fail for a reason that does not change within a week (name not
+# resolved, certificate invalid, HTTP 401/403/410) are remembered across sessions, so the
+# research BATs stop re-asking the same dead federation sites every run. A file in the
+# ignored research cache; entries expire after DEAD_DAYS; SWOS_DEAD_HOSTS_OFF=1 ignores it.
+import json,os,socket,ssl
+from pathlib import Path
+DEAD_FILE=Path(os.environ.get("SWOS_DEAD_HOSTS") or Path(__file__).resolve().parents[1]/"tools/competition_research/cache/dead_hosts.json")
+DEAD_DAYS=7
+
+def _dead_load():
+    try:return json.loads(DEAD_FILE.read_text(encoding="utf-8"))
+    except (OSError,ValueError):return {}
+
+def dead_reason(host):
+    if os.environ.get("SWOS_DEAD_HOSTS_OFF"):return None
+    entry=_dead_load().get(host)
+    return entry["reason"] if entry and entry.get("until",0)>time.time() else None
+
+def mark_dead(host,reason):
+    data=_dead_load()
+    now=time.time()
+    data={h:e for h,e in data.items() if e.get("until",0)>now}
+    data[host]={"reason":reason,"until":now+DEAD_DAYS*86400}
+    try:
+        DEAD_FILE.parent.mkdir(parents=True,exist_ok=True)
+        tmp=DEAD_FILE.with_suffix(".tmp");tmp.write_text(json.dumps(data,indent=1),encoding="utf-8");tmp.replace(DEAD_FILE)
+    except OSError:pass
+
+def dead_cause(exc):
+    """A reason string if the failure is a lasting one, else None."""
+    if isinstance(exc,urllib.error.HTTPError):
+        return "HTTP %d"%exc.code if exc.code in (401,403,410) else None
+    if isinstance(exc,urllib.error.URLError):
+        r=exc.reason
+        if isinstance(r,socket.gaierror):return "name not resolved"
+        if isinstance(r,ssl.SSLCertVerificationError):return "certificate invalid"
+    return None
+
 @contextmanager
 def time_budget(seconds):
     previous=deadline_value()
@@ -44,6 +82,10 @@ def wait_after(header, now=None):
 
 def fetch(req,timeout=60,attempts=4,interval=2,limit=64*1024*1024,opener=None,sleep=None,clock=None,total=180):
     host=urllib.parse.urlsplit(req.full_url).netloc
+    why=dead_reason(host)
+    if why:
+        print(f"HTTP {host} — SKIPPED: known lasting failure ({why}); retried after {DEAD_DAYS} days",flush=True)
+        raise HostCooldown("known dead host: "+host+" ("+why+")")
     with _HOST_LOCKS_GUARD:lock=_HOST_LOCKS.setdefault(host,threading.Lock())
     if not lock.acquire(blocking=False):
         raise HostCooldown("HTTP host busy: "+host)
@@ -103,6 +145,8 @@ def _fetch(req,timeout=60,attempts=4,interval=2,limit=64*1024*1024,opener=None,s
             log(f"DONE: {len(value)} bytes")
             return value
         e=value
+        cause=dead_cause(e)
+        if cause and opener is urllib.request.urlopen:mark_dead(host,cause)   # not for injected test openers
         if not isinstance(e,(urllib.error.HTTPError,urllib.error.URLError,TimeoutError)) or (isinstance(e,urllib.error.HTTPError) and e.code not in RETRYABLE):
             log(f"ERROR: {type(e).__name__}: {e}");raise e
         delay=max(4*2**n,wait_after(e.headers.get("Retry-After")) if isinstance(e,urllib.error.HTTPError) and e.headers else 0)

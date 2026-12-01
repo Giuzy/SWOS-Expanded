@@ -114,9 +114,9 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                             uint32_t di;
                             for(di=0u;di<ExpCe_DefinitionCount();++di) {
                                 const ExpCeDef *dd=ExpCe_DefinitionAt(di);
-                                uint32_t keys[8],kn=0u,ri;
+                                uint32_t keys[16],kn=0u,ri;
                                 if(!dd || !dd->pool_direct)continue;
-                                for(ri=0u;ri<sp.n && kn<8u;++ri)
+                                for(ri=0u;ri<sp.n && kn<16u;++ri)
                                     if(sp.rows[ri].country==dd->country && sp.rows[ri].division==dd->division)
                                         keys[kn++]=sp.rows[ri].key;
                                 if(!ExpCe_SetPoolClubs(dd->country,dd->comp_id,dd->division,keys,kn))po=-1;

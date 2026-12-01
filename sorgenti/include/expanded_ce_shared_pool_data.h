@@ -11,6 +11,7 @@
 #include "swos_io.h"
 #include "game_types.h"
 #include "world.h"
+#include "team_pool.h"   /* v00.13.387: World_TeamPools (off-file pools of a country) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,6 +20,7 @@ typedef struct ExpCeSharedPoolRow {
     uint32_t id, key;
     uint16_t raw,global;
     uint8_t country,division;
+    uint8_t admin;          /* v00.13.387 administrative_test: result assigned by the CE policy, no OG match */
     char name[18];
     uint16_t real_mask;
     PlayerFile real_players[16];
@@ -29,6 +31,18 @@ typedef struct ExpCeSharedPoolData {
 } ExpCeSharedPoolData;
 static inline void ExpCeSharedPool_Free(ExpCeSharedPoolData *p)
 {free(p->rows);p->rows=NULL;p->n=0;}
+/* v00.13.387: a country whose own TEAM file has no free ordinal (ITALY: 256) hosts the raw keys of
+ * its TEST pool clubs in the world's off-file pool of that country (ITALY_POOL.json = file 194,
+ * 42 teams: ordinals >= 42 are free). The key keeps the same shape as for a second file
+ * (slot = 256 + ordinal); only ordinals AFTER the pool file's own teams are accepted. */
+static inline int ExpCeSharedPool_OffFile(uint32_t country,uint32_t file,uint32_t ord)
+{
+    int32_t n=0,i;
+    const TeamPool *tp=World_TeamPools(&n);
+    for(i=0;i<n && tp;++i)
+        if((uint32_t)tp[i].country==country && (uint32_t)tp[i].file==file)return ord>=(uint32_t)tp[i].count;
+    return 0;
+}
 static inline int ExpCeSharedPool_Number(const char *j,int n,const char *path,
     uint32_t max,uint32_t *out)
 {
@@ -124,18 +138,22 @@ static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
            strlen(x.name)>17u ||
            mjson_get_string(j,vl,"$.key",key,sizeof key)<=0 ||
            mjson_find(j,vl,"$.administrative_test",&flag,&flen)==MJSON_TOK_INVALID ||
-           flen!=5 || memcmp(flag,"false",5u) ||
+           !((flen==5 && !memcmp(flag,"false",5u)) || (flen==4 && !memcmp(flag,"true",4u))) ||
            (file>=80u && file<=85u))goto done;
-        if(World_FileCountry((uint8_t)file)!=country)goto done;
         x.raw=(uint16_t)((file<<8)|ord);
-        {uint16_t slot=World_Slot((uint8_t)file,(uint8_t)ord);
-         if(World_SlotTeam((uint8_t)country,slot)!=x.raw)goto done;
+        {uint16_t slot;
+         if(ExpCeSharedPool_OffFile(country,file,ord))slot=(uint16_t)(256u+ord);   /* off-file pool of the country */
+         else {
+            if(World_FileCountry((uint8_t)file)!=country)goto done;
+            slot=World_Slot((uint8_t)file,(uint8_t)ord);
+            if(World_SlotTeam((uint8_t)country,slot)!=x.raw)goto done;
+         }
          x.key=(country<<16)|(slot+1u);
          snprintf(expect,sizeof expect,"%u:%u",(unsigned)country,(unsigned)slot+1u);}
         if(strcmp(key,expect) ||
            !ExpCePool_GlobalSlot(EXP_CE_POOL_SAVED_CAPACITY,_teamsCountryNumbers[255],id,&x.global))
             goto done;
-        x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;
+        x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=(flen==4);
         if(!ExpCeSharedPool_ReadReal(j,vl,&x))goto done;
         for(i=0;i<p.n;++i)
             if(p.rows[i].id==id || p.rows[i].raw==x.raw || p.rows[i].key==x.key)goto done;

@@ -37,10 +37,10 @@ static inline int ExpCePool_Recover(const uint32_t *universe,uint32_t nu,
  * caller commits the successor once through CE/CAR; this is not a writer.
  * All input/output/work buffers must be disjoint, sized as declared.
  * WAIT/INVALID leave both output arrays unchanged. */
-static inline int ExpCePool_Transition(int bottom,int complete,
+static inline int ExpCePool_TransitionN(int bottom,int complete,
     const uint32_t *members,const uint32_t *ranked,uint32_t nm,
     const uint32_t *pool,uint32_t np,uint32_t direct,uint32_t playoff,
-    uint32_t winner,ExpCePoolSwap *work,uint32_t cap,
+    const uint32_t *winners,ExpCePoolSwap *work,uint32_t cap,
     uint32_t *next_members,uint32_t *next_pool)
 {
     uint32_t i,j,k,n=0;
@@ -53,7 +53,7 @@ static inline int ExpCePool_Transition(int bottom,int complete,
         for(j=0;j<nm && ranked[j]!=members[i];++j){}
         if(j==nm)return EXP_CE_POOL_INVALID;
     }
-    rc=ExpCePool_Plan(ranked,nm,pool,np,direct,playoff,winner,work,cap,&n);
+    rc=ExpCePool_PlanN(ranked,nm,pool,np,direct,playoff,winners,work,cap,&n);
     if(rc!=EXP_CE_POOL_READY)return rc;
     for(i=0;i<nm;++i){
         next_members[i]=members[i];
@@ -68,6 +68,16 @@ static inline int ExpCePool_Transition(int bottom,int complete,
         }
     }
     return EXP_CE_POOL_READY;
+}
+static inline int ExpCePool_Transition(int bottom,int complete,
+    const uint32_t *members,const uint32_t *ranked,uint32_t nm,
+    const uint32_t *pool,uint32_t np,uint32_t direct,uint32_t playoff,
+    uint32_t winner,ExpCePoolSwap *work,uint32_t cap,
+    uint32_t *next_members,uint32_t *next_pool)
+{
+    if(playoff>1u || (!playoff && winner))return EXP_CE_POOL_INVALID;
+    return ExpCePool_TransitionN(bottom,complete,members,ranked,nm,pool,np,direct,playoff,
+                                 &winner,work,cap,next_members,next_pool);
 }
 /* Cross-pyramid transaction planner. No country-specific rules, scores,
  * RNG or publication to CE/CAR. Caller provides a complete regular rank,

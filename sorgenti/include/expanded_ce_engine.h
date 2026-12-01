@@ -298,7 +298,7 @@ typedef struct ExpCeDef {
      * configured pool clubs) in the current membership: no new persistent state. Roles
      * (direct entrants vs challenger) come from a deterministic CE draw. */
     uint8_t pool_direct,pool_playoff,pool_n;
-    uint32_t pool_clubs[8];
+    uint32_t pool_clubs[16];   /* v00.13.387: 16 (was 8): up to 15 direct exchanges per bottom division */
     /* v340 LEAGUE EXCHANGE (row `exchange` of league_calendar.json): the winner of competition
      * `xch_champ` (same edition year) that is not already a member replaces the club ranked
      * `xch_rank` of this league at rollover; the relegated club returns to the region (league

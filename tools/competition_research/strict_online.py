@@ -240,6 +240,37 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
                 report(source_label,"ACQUIRED" if fresh else "NO NEW DATA",f"{len(fresh.get('participants',[]))} new labels; {len(packet['participants'])} observed")
             except Exception as e:
                 errors.append([rid,"RSSSF: "+str(e)]);report(source_label,"ERROR",str(e))
+        # Wikipedia season pages (v387 research source): page found by exact season+name, country
+        # checked through the page categories; one source with its revision id proposes a value,
+        # never a state. Cached; at most 25 s per row.
+        if row["world"]=="2627" and ident.get("category")=="LEAGUE_DIVISION" and "row" in row and            any(f in fields for f in ("participants","format","calendar","movement")):
+            rid=row["row"];source_label="Wikipedia "+label
+            try:
+                import wikipedia_seasons as wps
+                from http_retry import time_budget
+                cname=wps.country_name(ident.get("country"))
+                with time_budget(25):
+                    wfields,wsources=wps.packet_for(row.get("name",""),2026,cname,cache) if cname and row.get("name") else (None,[])
+                if not wfields:
+                    report(source_label,"NO DATA","no verified season page for this exact name and country")
+                else:
+                    rel=index["rowPath"][str(rid)];sheet=(docs/rel).resolve()
+                    if not sheet.is_relative_to(docs.resolve()) or sheet.suffix!=".json":raise ValueError("Bad path")
+                    records=changes[sheet][1] if sheet in changes else read(sheet)
+                    matches=[r for r in records if r.get("row")==rid]
+                    if len(matches)!=1:raise ValueError("Sheet row mismatch")
+                    rec=matches[0]
+                    if (rec.get("world"),rec.get("country"),rec.get("detail"),rec.get("id"))!=(row["world"],ident.get("country"),ident.get("detail"),ident.get("id")):raise ValueError("Sheet identity mismatch")
+                    key="wikipedia:season:"+hashlib.sha256(encode(wfields)).hexdigest()
+                    target=rec.setdefault("automaticResearch",{}).setdefault("strictAcquisition",{})
+                    if key not in target:
+                        target[key]={"document":wsources,"fields":wfields,"deltaOnly":True,"scope":"Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"}
+                        stage(sheet,records);inserted+=1
+                    row["strictAcquisitionFields"]=sorted(set(row.get("strictAcquisitionFields",[]))|set(wfields))
+                    row.setdefault("evidenceRefs",{})["strictAcquisition"]=rel+"#row"+str(rid)
+                    report(source_label,"ACQUIRED",",".join(sorted(wfields)))
+            except Exception as e:
+                errors.append([row.get("row"),"Wikipedia: "+str(e)]);report(source_label,"ERROR",str(e))
         # Exact country and first-tier route; no loose name matching, no cup,
         # historical edition or noncatalogue insertion. Labels are partial.
         beurl=bet_route(country,2026) if row["world"]=="2627" and ident.get("category")=="LEAGUE_DIVISION" and ident.get("detail")=="div1" and "row" in row else None

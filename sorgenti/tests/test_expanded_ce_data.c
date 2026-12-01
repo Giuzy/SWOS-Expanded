@@ -12,6 +12,11 @@
 #include "expanded_universal_json_leagues.h"
 #include "world.h"
 #include "expanded_ce_shared_pool_data.h"
+/* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
+static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
+    {35,192,"SPAIN_POOL.json",4,0},{14,193,"GERMANY_POOL.json",4,0},{25,195,"HOLLAND_POOL.json",6,0},
+    {29,196,"PORTUGAL_POOL.json",5,0}};
+const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
 #include "expanded_world_live.h"
 void *swos_io_realloc(void *p,uint32_t n){return realloc(p,n);}
 WorldId World_Current(void){return WORLD_2627;}

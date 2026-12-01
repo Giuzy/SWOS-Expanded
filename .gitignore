@@ -95,3 +95,9 @@ RAPPORTO_PULIZIA_SWOS.txt
 
 # Live research diagnostics are local; retain previous tracked log snapshots untouched.
 /diagnostica/LOG/local/
+
+# 02/12 data compiler: derived caches and publication backups (never tracked)
+tools/data_compiler/.cache/
+**/.compiler_backups/
+tools/data_compiler/__pycache__/
+SWOS_Roster_Research/ea_local/packets/

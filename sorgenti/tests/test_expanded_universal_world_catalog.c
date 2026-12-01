@@ -2,6 +2,7 @@
  * Mock of the JSON reader only; C11 catalog + circle algorithm are real.
  * This is NOT Windows gameplay, OG50Hz, full JSON parsing or CAR.
  */
+#include "team_pool.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -14,6 +15,8 @@ const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
 {(void)rel;snprintf(buf,sz,"%s","/nonexistent/none.json");return buf;}
 void *swos_io_realloc(void *p,uint32_t n){return realloc(p,n);}
 int ExpCeAdmin_IsTest(ExpandedClubKey c){(void)c;return 0;}
+int ExpCeAdmin_IsListedTest(ExpandedClubKey c){(void)c;return 0;}
+void ExpCeAdmin_PoolTestSet(uint16_t w,const uint32_t *k,uint32_t n){(void)w;(void)k;(void)n;}
 uint16_t _teamsCountryNumbers[256];
 #include "expanded_universal_world_catalog.h"
 #include "expanded_universal_pairings.h"
@@ -21,6 +24,11 @@ uint16_t _teamsCountryNumbers[256];
 #include "expanded_ce_calendar_validator.h"
 #include "expanded_universal_date_planner.h"
 #include "world.h"
+/* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
+static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
+    {35,192,"SPAIN_POOL.json",4,0},{14,193,"GERMANY_POOL.json",4,0},{25,195,"HOLLAND_POOL.json",6,0},
+    {29,196,"PORTUGAL_POOL.json",5,0}};
+const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
 static WorldId s_world=WORLD_2627;
 static int s_json_ok=1;
 WorldId World_Current(void){return s_world;}

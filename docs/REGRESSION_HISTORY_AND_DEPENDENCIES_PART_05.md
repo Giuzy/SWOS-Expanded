@@ -1,3 +1,40 @@
+## 02/12/2026 — RG-RESEARCH-WIKIPEDIA / RG-HTTP-DEAD-HOSTS (script, nessun runtime)
+Decisioni utente 02/12: una fonte basta, niente modelli con valori inventati, aggiornare i BAT esistenti. wikipedia_seasons.py (infobox/Team changes/League table, controllo paese dalle categorie, revisione come fonte) integrato in strict_online.py (BAT competizioni): prove di parsing su 6 leghe reali, evidenza "wikipedia:season:<hash>" senza cambiare stati; http_retry.py: memoria 7 giorni degli host con fallimento duraturo (DNS, certificato, 401/403/410) in cache/dead_hosts.json. Self-test strict_online e http_retry PASS; BAT online NP; alias di nome (es. Primera Division = La Liga) non risolti: NO PAGE.
+
+## 02/12/2026 — RG-DATA-COMPILER v387 (2): pool TEST con risultato d'ufficio, chiavi Italia, play-out a più coppie
+Decisioni utente 02/12. Runtime: ExpCeAdmin_PoolTestSet/IsListedTest (insieme dei pool sopravvive al reload di test_clubs.json), administrative_test true nel loader dei pool, chiavi raw dal pool fuori-file del paese (World_TeamPools, ordinali dopo le squadre del file; Italia = file 194 da 42), pool.playoff = numero di coppie 0..8, ExpCePool_PlanN/TransitionN (wrapper 0/1 invariati), work[16]. Test: admin PASS, test_pool_transition N coppie, POOL_TWO_PLAYOUT_PAIRS 3 stagioni, ce_data/engine/italy/australia/euro/real_competitions/live/car/catalog/world_cycle PASS; EXE rigenerato. Limiti: capacità globale del pool (log CAPACITY da leggere), Windows e schermate NP, dati V mancanti per quasi tutti i pool.
+
+## 02/12/2026 — RG-DATA-COMPILER v387: gate veloce, pool fino a 15 scambi / 16 squadre, adozione, menu
+Base 53731df7. Harness CE: tick una volta al giorno (policy del gioco) invece che a ogni partita: 2 stagioni sull'intero catalogo 37 s (prima ~10 min); contatore per mese. Runtime: pool_clubs[16], loader pool direct 1..15, work[16], log [ce-bottom-pool] CAPACITY; test POOL_CAPS PASS; ce_engine/data/italy/australia/euro/universal_car/catalog/live PASS. Adozione: 11 definizioni CE a mano con packet_key (+464 byte, stesso contenuto). Script: viewer.py (campi menu derivati), pools con play-out e capacità globale (ipotesi native_end 2313), adopt.py, patch testuale del file. Limiti: capacità reale del pool da leggere dal log CAPACITY; Italia: chiavi raw libere assenti nel file 20 (decisione utente su un namespace); Windows e menu a schermo NP. Versione 00.13.387, build EXE OK.
+
+## 02/12/2026 — RG-DATA-COMPILER: compilatore universale dati (script, nessun runtime)
+Base 53731df7 v00.13.386. Autorizzazione utente 01/12 (piano completo; P mai attivati senza approvazione; conversione EA sospesa; pool test leghe minori). Nuovo `tools/data_compiler/`:
+- `packets.py` (schema swos-packet-1, stati per campo, dipendenze);
+- `ce_contract.py`: CE_CAPABILITIES.json generato dai lettori C, 23 lettori e 281 path; i campi non letti sono NOT CONNECTED;
+- `compile_ce.py`: pacchetto → definizione CE, idempotente, conflitto con le definizioni a mano, backup/rollback;
+- `gate.py`: CE reale su cartella temporanea, con baseline in cache e regressioni per id;
+- `matrix_packets.py`: 234 competizioni non di lega;
+- `rosters.py`: 855 candidati, nessuno V; pubblica solo con verified_extra_batch;
+- `stats.py`: EA fc26/fc27, 4054 collegamenti candidati P, nessuna abilità scritta;
+- `pools.py`: pool TEST delle ultime divisioni = retrocessioni V; 107 NO DATA, League Two BLOCKED per la riga calendario di famiglia;
+- `publish_files.py`, `inserter.py`: menu unico C/R/S, modi 1/2/3, BAT AVVIA_INSERIMENTO_COMPETIZIONI via research_runner.
+
+Harness `test_expanded_ce_world_cycle.c`:
+- `SWOS_CE_DATA_ROOT`, `SWOS_CE_GATE_REPORT` (JSON per competizione), anti-replay senza limite;
+- default invariato: 1 stagione PASS, 134 leghe, 145 definizioni.
+
+Prova del cancello sui dati attuali (1 anno): dupes 0, Supercoppa CE_PASS, Australia Cup CE_BLOCKED (competizione sorgente bloccata dai club sintetici dell'harness), Libertadores NOT_EXERCISED.
+- Da qui la regola "nessuna regressione rispetto alla baseline", invece di "tutto PASS".
+
+Limiti:
+- 9697 NOT CONNECTED (il CE non ha un file di definizioni 9697);
+- adozione delle 11 definizioni a mano non fatta;
+- connessioni ai menu non verificate;
+- cancello lento (~5 min/stagione);
+- Issue #2 non aggiornabile da questo ambiente (gh assente).
+
+Test: self-test dei moduli PASS; menu modo 3 sull'intero catalogo; modo 2 su ENG. Nessuna build del gioco necessaria (solo script e test). Windows BAT NP.
+
 ## 01/12/2026 — RG-CE-TABLE-OVERRIDE / RG-CE-DEFINITION-IMPORT (v386 source, no build)
 Base 491895b88973d53085d093b34ce06bdd0cc9c4d8 v385. User authorizes activating verified data despite existing career compatibility risk, and universal importer support; now authorizes one commit. V FIGC CU244/A iii(a-e), https://files.figc.it/version/c%3AZmUzYzk0MzUtMzU0Zi00%3AYTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf. PDF text V, screenshot cache miss. V old ExpCeTable rank_segment_h recalculates mini_values on residual run; native ExpCe_LeagueDefinition uses POINTS/GD/GF/NAME. New opt-in H2H_GROUP_GOAL_DIFF uses original contiguous points-tied group after H2H_POINTS, leaves old enum IDs/subset behaviour unchanged; only POINTS/H2H_POINTS prefix accepted. LOT existing deterministic draw. Generic ExpCe_LoadLeagueTableOverrides uses existing table parser and def_hash, only initial TABLE order, unchanged points; 2627 definitions reader, no new CAR fields/writer or UI. Row186 table_override and reviewed packet; importer generic tableOverride, rejects unsupported external hooks and preserves conflicts; no full regulation closure claim. V JS exact JSON selector and equality of all other calendar fields. C test source with A/B/C all 7 points, A/B 4 mini points and different original-group GD; old residual comparator differs. Python test source adds ready/idempotent/missing capability/invalid order/conflict. First preparation aborted before Git write due unavailable TextEncoder; retried. Audit found ce_source read only engine.c, so fixed-group capability falsely missing; include rules.h, rules.c and table.c. Optional files individually read to preserve engine-only isolated fixture capability. C/Python/Windows/gameplay/CAR NOT RUN. Existing started editions may RULES_CHANGED block; user accepts risk, restore gate retained, no save mutation. Precheck RG-MOVEMENT-308, RG-CE-CALENDAR-UPGRADE-354, RG-CE-DEFINITION-IMPORT, RG-CE-SAVE-SCALE, RG-T10/16/19/20. Remaining: actual equal-point rank-boundary playoff with 1/2 legs and UEFA finalist exemption, edition lifecycle/qualifications/OG, derby rules, test script and current save migration. Do not model ordinary playout as unconditional or declare full closure.
 

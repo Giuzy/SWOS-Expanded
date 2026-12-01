@@ -1,0 +1,171 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "competition",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:ADOPTED:2949378",
+  "category": "NATIONAL_CUP",
+  "confederation": "NATIONAL",
+  "country": "45"
+ },
+ "fields": {
+  "identity": {
+   "state": "P",
+   "value": {
+    "id": 2949378,
+    "name": "COPA BOLIVIA",
+    "country": 45,
+    "type": 2
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "participants": {
+   "state": "P",
+   "value": {
+    "first_edition": {
+     "year": 2026,
+     "entrants": []
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "regulation": {
+   "state": "P",
+   "value": {
+    "match": {
+     "bench": 5,
+     "subs": 3,
+     "discipline": 1,
+     "provenance": "OG_NATIVE"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "table": {
+   "state": "P",
+   "value": {
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "NAME"
+     ],
+     "provenance": "OG_NATIVE"
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "calendar": {
+   "state": "P",
+   "value": {
+    "expiry": {
+     "date": "01-14",
+     "year_offset": 1
+    }
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "evolution": {
+   "state": "P",
+   "value": {
+    "missing": "16 interseries (clasico) fixtures not authenticated/dated; group->knockout pairing rule not verified; first-edition entrant slots not mapped to CE keys",
+    "source": "copa_bolivia_2026_groups.json (fbf.com.bo, erbol.com.bo, vision360.bo)"
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  },
+  "format": {
+   "state": "P",
+   "value": {
+    "phases": [
+     {
+      "kind": "TABLE",
+      "groups": 4,
+      "meetings": 2,
+      "qualify": 2,
+      "pairing": "LISTED",
+      "missing": "interseries fixtures"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "CROSS_GROUPS",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "missing": "pairing rule and dates"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "missing": "dates"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "missing": "dates"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "ref": "ce_competitions.json hand-written definition id 2949378 (active, owner-approved)"
+    }
+   ]
+  }
+ },
+ "approvedPartial": [
+  "calendar",
+  "evolution",
+  "format",
+  "identity",
+  "participants",
+  "regulation",
+  "table"
+ ],
+ "provenance": {
+  "producer": "tools/data_compiler/adopt.py",
+  "note": "adoption of an active hand-written definition; states are P, approval = already active"
+ }
+}

@@ -1,3 +1,6 @@
+## 01/12/2026 — Competition definition importer v1 (research tool, v382)
+Read-only candidates for verified 2627 native double-round-robin divisions, pilot Serie A/B rows186/187. Weighted observed weekdays, separate ordinary/midweek, positive weights only, candidate window/anchors and source pauses. Existing active JSON/OG/CAR unchanged; CE weighted calendar reader and validation still required. Isolated Python PASS; real clone/Windows/runtime NP. See RG-CE-DEFINITION-IMPORT.
+
 ## 30/11/2026 — v382 candidate: Polish EXTRA append and completed same-club audit
 855/855 groups checked locally (121 exact, 255 alias leads, 445 unmatched, 34 pool-unbound after TUR normalization correction). One append prepared: Ksawery Semik, Gornik Zabrze, POL, role 6, #24, 27→28, stable slot27. Official transfer and June return, later first-team listing; July1 permanent selection not directly documented. Unknown attributes zero per approval. Targeted global surname/pool scan and append ST SI; full real planner, C/Windows/gameplay/CONTINUE/performance NP. No changes to existing players/TEAM/9697/UI/CAR. See RG-ROSTER-EXTRA-IMPORT / NAME.
 

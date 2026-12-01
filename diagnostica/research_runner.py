@@ -136,8 +136,19 @@ class Run:
         executable = sys.executable
         script = ROOT / MODES[mode]
         if mode == "COMPETIZIONI":
+            preview = ROOT / "tools/competition_research/definition_preview.py"
+            if args and args[0] == "--definition-preview":
+                return self.python(executable, preview, *args[1:])
             self.write("Verifica automatica e ripresa ricerca competizioni...\n")
-            return self.python(executable, script, *args)
+            rc = self.python(executable, script, *args)
+            if rc:
+                return rc
+            if args == ["--self-test"]:
+                return self.python(executable, preview, "--self-test")
+            if not args:
+                self.write("Anteprima inseritore definizioni CE (sola lettura)...\n")
+                return self.python(executable, preview)
+            return rc
         if mode == "GIOCATORI":
             roster = ROOT / "SWOS_Roster_Research"
             first = args[0].lower() if args else ""

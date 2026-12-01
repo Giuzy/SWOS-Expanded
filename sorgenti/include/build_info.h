@@ -351,7 +351,11 @@
 /* v381 candidate: complete typed participant collision keys; dynamic busy-day scratch. */
 /* v382: one source-supported Polish EXTRA append; no reader/format change. */
 /* v383: universal reviewed calendar publication and shared CE round/weight reader. */
-#define SWOS_EXPANDED_VERSION "00.13.383"
+/* v384: CAR "UE04" CE registry in civil-week blocks (cached text + container
+ * frames reused for unchanged weeks; UE01/02/03 CARs still load and convert at
+ * the first save); O(1) calendar arithmetic; hashed registry/scheduler proofs;
+ * radix restore order. Same reject conditions. Windows gameplay NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.384"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

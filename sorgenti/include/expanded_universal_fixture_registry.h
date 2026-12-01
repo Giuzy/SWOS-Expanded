@@ -378,6 +378,104 @@ static inline int ExpandedUniversal_DayCompare(const void *aa,const void *bb)
     if(a->kind!=b->kind)return a->kind<b->kind?-1:1;
     return a->club<b->club?-1:a->club>b->club?1:0;
 }
+/* v00.13.384 O(n) hashed proof for the normal layout (fixtures strictly
+ * ordered by event id, ledger aligned row by row). Same reject conditions as
+ * the sorted proof below: unique event ids on both sides and the same id set,
+ * unique fixture keys, unique club/day (two appearances of one club on one
+ * day included), and the per-row state rules. Returns 1/0, or -1 when the
+ * layout is not the normal one or memory is short (the caller then runs the
+ * sorted proof). Derived temporary tables only. */
+static inline uint64_t ExpandedUniversal_Mix64(uint64_t h)
+{
+    h^=h>>33;h*=UINT64_C(0xFF51AFD7ED558CCD);h^=h>>33;
+    h*=UINT64_C(0xC4CEB9FE1A85EC53);h^=h>>33;return h;
+}
+static inline uint64_t ExpandedUniversal_KeyHash(ExpandedFixtureKey k)
+{
+    uint64_t h=ExpandedUniversal_Mix64(((uint64_t)k.edition.competition.world<<32)^k.edition.competition.stable_competition);
+    h=ExpandedUniversal_Mix64(h^((uint64_t)(uint32_t)k.edition.start_day<<16)^k.edition.sequence);
+    h=ExpandedUniversal_Mix64(h^((uint64_t)k.stage<<32)^k.tie);
+    return ExpandedUniversal_Mix64(h^((uint64_t)k.leg<<16)^k.replay);
+}
+static inline int ExpandedUniversal_ValidateHashed(ExpandedUniversalRegistry *r)
+{
+    const uint32_t n=r->fixture_count;
+    uint32_t cap=1u,i,mask,dmask,dcap;
+    uint32_t *ev=NULL,*key=NULL,*day=NULL;
+    int ok=0;
+    for(i=1u;i<n;++i)if(r->fixtures[i-1u].event_id>=r->fixtures[i].event_id)return -1;
+    for(i=0u;i<n;++i)if(!ExpandedFixtureKey_Equal(r->fixtures[i].key,r->ledger.entries[i].key))return -1;
+    while(cap<2u*n && cap<(1u<<30))cap<<=1;
+    if(cap<2u*n)return -1;
+    dcap=cap<(1u<<30)?cap<<1:0u;
+    if(!dcap)return -1;
+    mask=cap-1u;dmask=dcap-1u;
+    ev=(uint32_t *)calloc(cap,sizeof *ev);
+    key=(uint32_t *)calloc(cap,sizeof *key);
+    day=(uint32_t *)calloc(dcap,sizeof *day);
+    if(!ev || !key || !day){free(ev);free(key);free(day);return -1;}
+    for(i=0;i<n;++i) {   /* event ids: unique */
+        const uint64_t id=r->scheduler.events[i].id;
+        uint32_t s=(uint32_t)ExpandedUniversal_Mix64(id)&mask;
+        while(ev[s]) {
+            if(r->scheduler.events[ev[s]-1u].id==id)goto done;
+            s=(s+1u)&mask;
+        }
+        ev[s]=i+1u;
+    }
+    for(i=0;i<n;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        const ExpandedFixtureLedgerEntry *claim=&r->ledger.entries[i];
+        const ExpandedScheduledEvent *e=NULL;
+        uint32_t s,side;
+        if(!ExpandedUniversal_FixtureValid(f) ||
+           f->key.edition.competition.world!=r->world || !f->event_id)goto done;
+        s=(uint32_t)ExpandedUniversal_Mix64(f->event_id)&mask;   /* same id set */
+        while(ev[s]) {
+            if(r->scheduler.events[ev[s]-1u].id==f->event_id){e=&r->scheduler.events[ev[s]-1u];break;}
+            s=(s+1u)&mask;
+        }
+        if(!e)goto done;
+        s=(uint32_t)ExpandedUniversal_KeyHash(f->key)&mask;      /* unique fixture key */
+        while(key[s]) {
+            if(ExpandedUniversal_KeyCompareValue(r->fixtures[key[s]-1u].key,f->key)==0)goto done;
+            s=(s+1u)&mask;
+        }
+        key[s]=i+1u;
+        for(side=0u;side<2u;++side) {                            /* unique club/day */
+            const ExpandedClubKey c=side?f->away:f->home;
+            const uint64_t h=ExpandedUniversal_Mix64(((uint64_t)(uint32_t)f->day_index<<32)^
+                ((uint64_t)c.world<<24)^((uint64_t)c.kind<<16)^ExpandedUniversal_Mix64(c.stable_club));
+            uint32_t t=(uint32_t)h&dmask;
+            while(day[t]) {
+                const uint32_t o=day[t]-1u;
+                const ExpandedUniversalFixture *g=&r->fixtures[o>>1];
+                const ExpandedClubKey oc=(o&1u)?g->away:g->home;
+                if(g->day_index==f->day_index && oc.world==c.world && oc.kind==c.kind &&
+                   oc.stable_club==c.stable_club)goto done;
+                t=(t+1u)&dmask;
+            }
+            day[t]=(i<<1|side)+1u;
+        }
+        if(e->kind!=EXP_EVENT_FIXTURE || e->day_index!=f->day_index ||
+           (claim->state==EXP_FIXTURE_PLAYED &&
+             e->state!=EXP_EVENT_COMPLETE) ||
+           (claim->state!=EXP_FIXTURE_PLAYED &&
+             e->state!=EXP_EVENT_PENDING && e->state!=EXP_EVENT_HELD) ||
+           (e->state==EXP_EVENT_HELD &&
+             claim->state!=EXP_FIXTURE_SCHEDULED) ||
+           (claim->state!=EXP_FIXTURE_SCHEDULED &&
+            claim->state!=EXP_FIXTURE_CLAIMED &&
+            claim->state!=EXP_FIXTURE_PLAYED) ||
+           (claim->state==EXP_FIXTURE_SCHEDULED &&
+            e->state!=EXP_EVENT_HELD &&
+            f->day_index<r->scheduler.clock.day_index))goto done;
+    }
+    ok=1;
+done:
+    free(ev);free(key);free(day);
+    return ok;
+}
 /* Read-only O(n log n) full validation: identical reject conditions as
  * the original nested scans, without quadratic START/CAR cost. */
 static inline int ExpandedUniversal_ValidateRestore(ExpandedUniversalRegistry *r)
@@ -395,6 +493,9 @@ static inline int ExpandedUniversal_ValidateRestore(ExpandedUniversalRegistry *r
     n=r->fixture_count;
     if(!n)return 1;
     if(n>UINT32_MAX/2u)return 0;
+    {   const int fast=getenv("SWOS_REGISTRY_SORTED_PROOF")?-1:ExpandedUniversal_ValidateHashed(r);
+        if(fast>=0)return fast;
+    }
 #if SIZE_MAX < UINT64_MAX
     if((size_t)n>SIZE_MAX/sizeof *fixturesById ||
        (size_t)n>SIZE_MAX/sizeof *eventsById ||

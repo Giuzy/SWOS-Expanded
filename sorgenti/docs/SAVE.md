@@ -5,6 +5,29 @@ Approved: CT 30 call-ups with continuous OG list; min20 remains readiness thresh
 
 The outer `universal_lifecycle` prefix UL01: is unchanged. The inner magic UL03 is emitted only if a league edition contains a distinct regular ranking; each edition gets a 16-bit count and stable club IDs after its championship order. UL01/UL02 decode unchanged, UL03 validates complete regular membership/no duplicates; older readers reject UL03 rather than overwrite it. Inline and snapshot share encode_hex. Existing active A-League rules hash differs, RULES_CHANGED blocks rather than silently changing its schedule. No migration of existing saves or Windows CONTINUE proven.
 
+## 01/12/2026 — v00.13.384: UE04 (registro CE a blocchi per settimana)
+
+`universal_engine` ora scrive `UE04:` + hex di un'intestazione + hex dei blocchi.
+
+**Intestazione** (little-endian):
+- mondo u16, giorno i32, numero di blocchi u32, righe u32;
+- per ogni blocco: chiave settimana `day_index/7` u32, start i32 = 0, seq u16 = 0, pad, righe u32, byte u32, hash u64;
+- hash u64 dell'intestazione.
+
+**Blocco:** uno stream `UE03` indipendente (campo giorno = 0) con le righe di quella settimana, in ordine di event id.
+
+**Rifiuti** (fail-closed, file preservato): hash dell'intestazione o del blocco, blocchi non strettamente crescenti (duplicato), riga di un'altra settimana, mondo, totale righe o numero di blocchi incoerenti, byte dopo l'ultimo blocco. Poi i controlli globali completi (`ExpandedUniversal_ValidateRestore`).
+
+**Restore:** riordino per event id e cronologico (radix), quindi registro identico a quello salvato.
+
+**Riuso** (derivato, mai nel CAR):
+- testo dei blocchi invariati, con hash del contenuto e cache protetta da lock; `SWOS_CAR_BLOCK_VERIFY=1` ricodifica tutto e confronta;
+- frame zstd di ogni pezzo ≥ 64 KB, tramite `ExpandedUniversal_Ue04BlockCuts`.
+
+**Compatibilità:** UE01/UE02/UE03 restano leggibili e diventano UE04 al primo salvataggio. `SWOS_CAR_UE03=1` scrive ancora UE03 per i confronti. Un CAR UE04 non è leggibile dalle build ≤ v383.
+
+Test: universal_car, ce_engine, ce_scale (9 negativi, round-trip 30k→1,2M identico), cicli Italia ed EURO con SAVE/CONTINUE. CONTINUE su Windows NON PROVATO.
+
 ## 24/11/2026 — v00.13.299: UE03 / UL02 (tipo partecipante e convocazioni)
 `universal_engine` scrive `UE03:` (25 colonne: le 23 di UE02 + `home_kind`, `away_kind`); i salvataggi `UE02:` si leggono con tipo CLUB. Il blob `universal_lifecycle` (prefisso testo `UL01:` invariato) contiene il magic interno `UL02` con `participant_kind` per edizione, il tipo di ogni partecipante e un contatore di liste convocati (sempre 0 da v00.13.300: le convocazioni sono dell'OG; i record scritti dalla v299 vengono letti e scartati); `UL01` resta leggibile. Una CAR v299 non è leggibile da build ≤ v298. Windows CONTINUE NON PROVATO.
 

@@ -1,3 +1,35 @@
+## 01/12/2026 — v384 / RG-CE-SAVE-SCALE: CAR UE04 a blocchi per settimana, prove globali in O(n)
+
+**Precheck:** RG-CE-SAVE-SCALE, RG-CE-SAVE-SNAPSHOT (v290 UE02 / cache roster), v299 UE03, audit A1–A4 in [CE_PERFORMANCE_V376.md](CE_PERFORMANCE_V376.md). **Autorizzazione:** utente 01/12 ("implementiamo il salvataggio a blocchi").
+
+**Implementato (source + test isolati + build EXE OK):**
+1. **Formato UE04** a blocchi per settimana civile (vedi `sorgenti/docs/SAVE.md`).
+   - Misurato: con blocchi per edizione, a ogni salvataggio settimanale cambiavano quasi tutte le edizioni; con blocchi per settimana se ne ricodificano circa 5 su 76 nel ciclo Italia mensile.
+   - Le modifiche si rilevano dall'hash del contenuto: nessun writer può sfuggire, compresi `resolve_placeholders` e il risultato storico.
+2. **Calendario in O(1):** `ExpandedWorld_IndexToDate`/`DateToIndex`. Prima c'era un ciclo su ogni anno dal 1900, chiamato milioni di volte. Confronto esaustivo con le vecchie funzioni da -3 a 110600 nel test `world_time_all_days`.
+3. **Prove globali in O(n):**
+   - `ExpandedUniversal_ValidateHashed`, solo per il layout normale (ordinato e allineato), con stesse condizioni di rifiuto; il layout non allineato resta sul percorso ordinato. `SWOS_REGISTRY_SORTED_PROOF=1` forza il percorso ordinato.
+   - `ExpandedEventScheduler_IdsHashed` per n ≥ 4096.
+4. **Emissione:** mappa id→evento al posto del qsort; raggruppamento in O(n) dei blocchi.
+
+**Misure** (test isolato, registro sintetico 1,2M, prima → dopo):
+
+| voce | prima | dopo |
+|---|---|---|
+| validate registro | 678 ms | 313 ms |
+| emit, primo salvataggio | 2000 ms | 621 ms |
+| emit, salvataggio successivo invariato | 895 ms | 411 ms |
+| controllo dell'immagine (con indice) | 1533 ms | 822 ms |
+| restore | 2190 ms | 1471 ms |
+
+**Negativi:** CAR_UE04_NEGATIVE 9 casi tutti rifiutati: hash del blocco, hash dell'intestazione, troncato, byte in coda, chiave duplicata, settimana sbagliata, mondo, totale righe, numero di blocchi.
+
+**Test:** 31 runner CE/CAR, 29 PASS. Fallimenti noti:
+- `expanded_universal_league_calendar`: dati del calendario Serie A cambiati dai commit v383 (nessun file locale toccato); da riallineare a parte;
+- `ce_engine`: aggiornato per accettare UE04, ora PASS.
+
+**Windows (DIAGNOSTICA_SESSIONE_1 del 01/12 17:26, v384):** RUN1 nuova carriera, 9 salvataggi DURABLE_AND_BYTE_VERIFIED; RUN2 CONTINUE UE04 OK (CONTINUE_RESTORED, ce-engine RESTORED 143 edizioni). CAR_UE04_BLOCKS reused=70..84 encoded=0 sui salvataggi senza nuove partite; emit 2–5 ms, prepare 52–82 ms, salvataggio totale 74–132 ms con 29k partite. La conversione di un CAR UE03 su Windows non è stata ancora esercitata (provata nei test isolati). **Gameplay completo non certificato.** Il controllo dell'immagine al SAVE decodifica ancora tutti i blocchi: saltare quelli già verificati è il passo successivo.
+
 ## 01/12/2026 — RG-CE-DEFINITION-IMPORT / RG-CE-CALENDAR-UPGRADE-354: general menu and day-profile clarification
 HEAD f7dfe8afcf73f5469f0c5588e8c700cb45e534fb v00.13.382; user removes dedicated B/C/CAM menu and requests all verified countries. Prepared definition_preview.py 9b44526e4c6e50c7f6026952c19e6876877b859b replaces preset/default numeric pilot with global verified operational selection (both worlds, CE-only included), country/multiple selection and full catalogue/gaps audit; GLOBAL keys from CE-only also discoverable. Readers matrix_storage indexes and candidate shards, full row identity rechecked; no writer, no runtime publish, no automatic V promotion. Incomplete/candidate evidence remains visible through audit; unsupported compilers remain BLOCKED. V current Claude code expanded_ce_engine.c a2cb5fe8f97e740736f6a699d2d9cb434f831ed4 L2828 calls ExpCal_ApplyDayProfile; league_calendar.json 19c720085eeeb3e769176d438d098c562451a519 L59 Serie A fixed FRI1 SAT3 SUN5 MON1; CE_CALENDAR_GENERATOR.md 1b5ea842c493e6aad75a5c47e0008e88bef0315b L354/373/374 documents fixed per-match profile and midweek limit, not a weighted reader. Existing generator must be reused, not replaced. START catalogue route parity remains unverified (prior RG-354), no runtime modification. Synthetic selection tests added; not executed here, source anchors checked SI; Python/BAT Windows/CE/OG/CONTINUE NP. No commit, no build, no save mutation.
 

@@ -9,29 +9,35 @@ static uint8_t month_days(uint16_t y, uint8_t month) {
     if (month < 1u || month > 12u) return 0;
     return (uint8_t)(lengths[month - 1u] + (month == 2u && leap(y)));
 }
+/* v00.13.384 O(1) calendar arithmetic (was a loop over every year since
+ * 1900, called millions of times by the registry validation at 1.2M fixtures).
+ * Same Gregorian rules and range; tests/test_expanded_world_time.c compares
+ * both directions with the old loops for every day 1900..2200. */
+static int32_t leaps_before(uint32_t y) {   /* leap years in [1, y) */
+    const uint32_t p = y - 1u;
+    return (int32_t)(p / 4u - p / 100u + p / 400u);
+}
+static int32_t year_start(uint16_t y) {      /* day index of 1 January y */
+    return (int32_t)(365u * (uint32_t)(y - WORLD_FIRST_YEAR)) +
+           leaps_before(y) - leaps_before(WORLD_FIRST_YEAR);
+}
+static const uint16_t cumulative_days[13] = {0,31,59,90,120,151,181,212,243,273,304,334,365};
 int ExpandedWorld_DateToIndex(ExpandedWorldDate date, int32_t *out_index) {
-    int32_t total = 0;
     if (!out_index || date.year < WORLD_FIRST_YEAR || date.year > WORLD_LAST_YEAR ||
         date.day < 1u || date.day > month_days(date.year, date.month)) return 0;
-    for (uint16_t y = WORLD_FIRST_YEAR; y < date.year; ++y)
-        total += leap(y) ? 366 : 365;
-    for (uint8_t m = 1u; m < date.month; ++m)
-        total += month_days(date.year, m);
-    *out_index = total + (int32_t)date.day - 1;
+    *out_index = year_start(date.year) + (int32_t)cumulative_days[date.month - 1u] +
+                 (date.month > 2u && leap(date.year) ? 1 : 0) + (int32_t)date.day - 1;
     return 1;
 }
 int ExpandedWorld_IndexToDate(int32_t day_index, ExpandedWorldDate *out_date) {
     int32_t remaining = day_index;
-    uint16_t year = WORLD_FIRST_YEAR;
+    uint16_t year;
     uint8_t month = 1u;
     if (!out_date || remaining < 0) return 0;
-    while (year <= WORLD_LAST_YEAR) {
-        int days = leap(year) ? 366 : 365;
-        if (remaining < days) break;
-        remaining -= days;
-        ++year;
-    }
-    if (year > WORLD_LAST_YEAR) return 0;
+    if (remaining >= year_start(WORLD_LAST_YEAR) + (leap(WORLD_LAST_YEAR) ? 366 : 365)) return 0;
+    year = (uint16_t)(WORLD_FIRST_YEAR + (uint32_t)remaining / 366u);   /* never past the answer */
+    while (year < WORLD_LAST_YEAR && year_start((uint16_t)(year + 1u)) <= remaining) ++year;
+    remaining -= year_start(year);
     for (;;) {
         int days = month_days(year, month);
         if (remaining < days) break;

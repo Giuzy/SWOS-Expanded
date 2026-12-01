@@ -513,3 +513,17 @@ These must stay, or be recomputed. They are not per-block.
 - **(e) Atomicity unchanged:** the whole file is still written to a temp file and renamed. Writing only the changed blocks to disk (an append/journal file) would be a later step needing separate approval.
 
 **Expected effect** (estimate, not measured): at 1.2M a typical weekly save touches only the editions that played that week (a few percent). That means a few hundred ms instead of 4–8 s, and a RAM peak close to the size of the dirty blocks instead of about 0.7 GB.
+
+## v384 implemented (01/12): week blocks UE04
+
+See the RG entry of 01/12 "v384 / RG-CE-SAVE-SCALE" for measurements and tests.
+
+Differences from the audit:
+- **Blocks per week, not per edition.** Measured: with per-edition blocks almost every edition is touched by a weekly save.
+- **Dirty state from the content hash**, not from writers (A1). This drops the risk of a missed writer, such as `resolve_placeholders`.
+- **zstd frame reuse** through cuts at block boundaries (A4 point b, partial). The full image is still assembled.
+
+Still open:
+- skipping the decode of already-verified blocks in the save-time check (A4c);
+- removing the full image (A4b);
+- registry insert is still O(n) per stage.

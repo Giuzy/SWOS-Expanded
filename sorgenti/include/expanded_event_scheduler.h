@@ -200,12 +200,67 @@ static inline int ExpandedEvent_IdCompleted(const ExpandedEventIdState *ids,
     return lo<count && ids[lo].id==id &&
            ids[lo].state==EXP_EVENT_COMPLETE;
 }
+/* v00.13.384 O(n) duplicate-id / prerequisite proof by an open-addressing
+ * table (same reject conditions as the sorted proof below). -1 = memory
+ * short: the caller runs the sorted proof. */
+static inline uint32_t ExpandedEvent_IdHash(uint64_t id)
+{id^=id>>33;id*=UINT64_C(0xFF51AFD7ED558CCD);id^=id>>33;return (uint32_t)id;}
+static inline int ExpandedEventScheduler_IdsHashed(const ExpandedEventScheduler *s)
+{
+    uint32_t cap=16u,mask,i,*t;
+    int ok=0;
+    while(cap<2u*s->count && cap<(1u<<30))cap<<=1;
+    if(cap<2u*s->count)return -1;
+    t=(uint32_t *)calloc(cap,sizeof *t);
+    if(!t)return -1;
+    mask=cap-1u;
+    for(i=0;i<s->count;++i) {
+        uint32_t k=ExpandedEvent_IdHash(s->events[i].id)&mask;
+        while(t[k]) {
+            if(s->events[t[k]-1u].id==s->events[i].id)goto done;   /* duplicate id */
+            k=(k+1u)&mask;
+        }
+        t[k]=i+1u;
+    }
+    for(i=0;i<s->count;++i) {
+        const ExpandedScheduledEvent *e=&s->events[i];
+        if(e->state==EXP_EVENT_COMPLETE && e->requires_id) {
+            uint32_t k=ExpandedEvent_IdHash(e->requires_id)&mask;
+            const ExpandedScheduledEvent *q=NULL;
+            while(t[k]) {
+                if(s->events[t[k]-1u].id==e->requires_id){q=&s->events[t[k]-1u];break;}
+                k=(k+1u)&mask;
+            }
+            if(!q || q->state!=EXP_EVENT_COMPLETE)goto done;
+        }
+    }
+    ok=1;
+done:
+    free(t);
+    return ok;
+}
 static inline int ExpandedEventScheduler_ValidateRestore(const ExpandedEventScheduler *s)
 {
     uint32_t i;
     ExpandedEventIdState *ids;
     if(!ExpandedEventScheduler_Valid(s))return 0;
     if(!s->count)return 1;
+    if(s->count>=4096u) {   /* per-event rules first (same as below), ids by table */
+        int fast;
+        for(i=0;i<s->count;++i) {
+            const ExpandedScheduledEvent *e=&s->events[i];
+            ExpandedWorldDate date;
+            if(!e->id || e->requires_id==e->id ||
+               !ExpandedWorld_IndexToDate(e->day_index,&date) ||
+               e->kind<EXP_EVENT_QUALIFICATION || e->kind>EXP_EVENT_NATIVE_TICK ||
+               (e->state!=EXP_EVENT_PENDING && e->state!=EXP_EVENT_COMPLETE &&
+                e->state!=EXP_EVENT_HELD) ||
+               (e->state==EXP_EVENT_COMPLETE && e->day_index>s->clock.day_index) ||
+               (i && !ExpandedEvent_Before(&s->events[i-1u],e)))return 0;
+        }
+        fast=ExpandedEventScheduler_IdsHashed(s);
+        if(fast>=0)return fast;
+    }
 #if SIZE_MAX < UINT64_MAX
     if((size_t)s->count>SIZE_MAX/sizeof *ids)return 0;
 #endif

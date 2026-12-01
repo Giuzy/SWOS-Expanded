@@ -7167,7 +7167,7 @@ static int car_ops_prepare(void *ctx,uint8_t **json,uint32_t *len)
     car_block_plan_clear();
     {   /* block boundaries: roster groups and the CE section stay separate so
          * an unchanged group / section reuses its compressed frame. */
-        const size_t cap=(size_t)s->nrcuts+8u;
+        const size_t cap=(size_t)s->nrcuts+8u+4096u;   /* + UE04 week pieces */
         uint32_t *cuts=(uint32_t *)malloc(cap*sizeof *cuts);
         size_t nc=0u,j;
         const size_t r0=s->p1s,r1=s->p1s+roster.len,
@@ -7179,7 +7179,14 @@ static int car_ops_prepare(void *ctx,uint8_t **json,uint32_t *len)
                 {cuts[nc++]=(uint32_t)v_;prev=(uint32_t)v_;} } while(0)
             ADDCUT(r0);
             for(j=0;j<s->nrcuts;++j)ADDCUT(r0+s->rcuts[j]);
-            ADDCUT(r1);ADDCUT(c0);ADDCUT(c1);
+            ADDCUT(r1);ADDCUT(c0);
+            {   /* v00.13.384: one zstd piece per UE04 week block (>=64 KB),
+                 * so the unchanged weeks reuse their compressed frame */
+                uint32_t wc[4096];
+                const uint32_t nw=ExpandedUniversal_Ue04BlockCuts((const char *)ce.ptr,ce.len,wc,4096u,65536u);
+                for(j=0;j<nw;++j)ADDCUT(c0+wc[j]);
+            }
+            ADDCUT(c1);
 #undef ADDCUT
             if(nc) {
                 s_blockCuts=cuts;s_blockCutsN=(uint32_t)nc;

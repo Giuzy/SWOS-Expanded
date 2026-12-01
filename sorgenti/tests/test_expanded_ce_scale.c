@@ -4,6 +4,7 @@
  * no QUICK/50 Hz match is run; it measures the CE work around a match as
  * the world grows to 1.2 million fixtures, and proves the indexed readers
  * return exactly what the full scans return. */
+#include "expanded_car_compact.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -91,6 +92,27 @@ static void car_baseline(void)
     emit_ms=now_ms()-t0;
     buf=gb.p;
     len=(int)strlen(buf);
+    {   /* v00.13.384 container pieces: every cut starts exactly on a UE03 block */
+        static uint32_t cu[8192];
+        uint32_t k;
+        const uint32_t nc=ExpandedUniversal_Ue04BlockCuts(buf,(size_t)len,cu,8192u,0u);
+        assert(nc>0u);
+        for(k=0;k<nc;++k){assert(!memcmp(buf+cu[k],"55453033",8u));if(k)assert(cu[k]>cu[k-1u]);}
+        printf("CAR_UE04_WEEK_BLOCKS fixtures=%lu blocks=%lu\n",(unsigned long)r->fixture_count,(unsigned long)nc);
+    }
+    {   /* v00.13.384 second save of the same registry: unchanged editions reuse
+         * their block; one played result dirties one edition. Bytes must equal
+         * the first save (no change) and the file stays valid. */
+        GBuf g2={0};
+        double t1=now_ms(),e2;
+        assert(mjson_printf(gbuf_emit,&g2,"{%Q:{%Q:%ld}","living_world","now",(long)r->scheduler.clock.day_index)>0);
+        assert(ExpandedUniversal_CarEmit(gbuf_emit,&g2));
+        assert(mjson_printf(gbuf_emit,&g2,"}")>0);
+        e2=now_ms()-t1;
+        assert(g2.n==(size_t)len && !memcmp(g2.p,buf,(size_t)len));
+        printf("CAR_RESAVE fixtures=%lu unchanged_emit_ms=%.0f identical=1\n",(unsigned long)r->fixture_count,e2);
+        free(g2.p);
+    }
     t0=now_ms();assert(ExpandedUniversal_CarValidateFor(buf,len,WORLD_2627));val_ms=now_ms()-t0;
     t0=now_ms();b=mjson_top_index_begin(buf,len);
     assert(ExpandedUniversal_CarValidateFor(buf,len,WORLD_2627));mjson_top_index_end(b);val_idx_ms=now_ms()-t0;
@@ -104,6 +126,53 @@ static void car_baseline(void)
            (unsigned long)r->fixture_count,len,emit_ms,val_ms,val_idx_ms,res_ms,(unsigned long long)d1,
            ws0,ws1,pk1,cm0,cm1);
     if(!g_negatives_done) {
+        /* v00.13.384 UE04 block-format negatives: each damaged copy must be
+         * REFUSED by the CE validator itself (not only by the container). */
+        char *u4=strstr(buf,"\"universal_engine\":\"UE04:");
+        assert(u4);
+        {
+            const size_t h0=(size_t)(u4-buf)+strlen("\"universal_engine\":\"UE04:");
+            const size_t h1=(size_t)(strchr(buf+h0,'"')-buf);
+            const size_t hexn=h1-h0,binn=hexn/2u;
+            uint8_t *bin=(uint8_t *)malloc(binn),*mut=(uint8_t *)malloc(binn+64u);
+            char *copy=(char *)malloc((size_t)len+256u);
+            uint32_t nb,k;
+            size_t hl,first;
+            int cases=0;
+            assert(bin && mut && copy && ExpCarCompact_HexDecode(buf+h0,hexn,bin,binn)==binn);
+            nb=(uint32_t)(bin[6]|bin[7]<<8|bin[8]<<16|(uint32_t)bin[9]<<24);
+            hl=14u+(size_t)nb*28u+8u;first=hl;
+            assert(nb>=3u);
+#define REHASH(b_) do{const uint64_t h_=ExpandedUniversal_Ue04Hash((b_),hl-8u);for(k=0;k<8u;++k)(b_)[hl-8u+k]=(uint8_t)(h_>>(8u*k));}while(0)
+#define TRY(name,b_,n_) do{ size_t hx_=ExpCarCompact_HexEncode((b_),(n_),NULL,0u); \
+            memcpy(copy,buf,h0); \
+            assert(ExpCarCompact_HexEncode((b_),(n_),copy+h0,hx_)==hx_); \
+            strcpy(copy+h0+hx_,buf+h1); \
+            if(ExpandedUniversal_CarValidateFor(copy,(int)strlen(copy),WORLD_2627)){printf("UE04_NEG %s ACCEPTED\n",name);assert(0);} \
+            ++cases; }while(0)
+            /* 1 payload byte changed (block hash) */
+            memcpy(mut,bin,binn);mut[first+20u]^=0x01u;TRY("block_hash",mut,binn);
+            /* 2 header byte changed without rehash */
+            memcpy(mut,bin,binn);mut[14u+4u]^=0x01u;TRY("header_hash",mut,binn);
+            /* 3 truncated: last block cut short */
+            TRY("truncated",bin,binn-7u);
+            /* 4 extra bytes after the last block */
+            memcpy(mut,bin,binn);mut[binn]=0u;TRY("trailing",mut,binn+1u);
+            /* 5 duplicate block key (entry 1 = entry 0), header rehashed */
+            memcpy(mut,bin,binn);memcpy(mut+14u+28u,mut+14u,12u);REHASH(mut);TRY("duplicate_key",mut,binn);
+            /* 6 block declared for another week (stale / misplaced), rehashed */
+            memcpy(mut,bin,binn);mut[14u+28u]^=0x01u;REHASH(mut);TRY("wrong_week",mut,binn);
+            /* 7 another world in the header, rehashed */
+            memcpy(mut,bin,binn);mut[0]=(uint8_t)WORLD_9697;mut[1]=0u;REHASH(mut);TRY("wrong_world",mut,binn);
+            /* 8 row total disagrees (a missing block's rows), rehashed */
+            memcpy(mut,bin,binn);mut[10]^=0x01u;REHASH(mut);TRY("row_total",mut,binn);
+            /* 9 block count disagrees (a block dropped from the index), rehashed */
+            memcpy(mut,bin,binn);mut[6]=(uint8_t)(mut[6]-1u);REHASH(mut);TRY("block_count",mut,binn);
+#undef TRY
+#undef REHASH
+            printf("CAR_UE04_NEGATIVE cases=%d all_refused=1\n",cases);
+            free(bin);free(mut);free(copy);
+        }
         /* corruption / interrupted write / flipped byte must be refused */
         char *u=strstr(buf,"\"universal_engine\":\"");
         int ok=1,last;

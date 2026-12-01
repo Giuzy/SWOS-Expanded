@@ -1313,7 +1313,7 @@ int main(void)
         assert(Expanded_AutoCareer_SaveChecked("national"));
         disk2=(char *)malloc((size_t)s_disk_len+1u);assert(disk2);
         memcpy(disk2,s_disk,(size_t)s_disk_len);len2=s_disk_len;disk2[len2]=0;
-        assert(strstr(disk2,"UE03:"));
+        assert(strstr(disk2,"UE04:") || strstr(disk2,"UE03:"));   /* v00.13.384 week blocks */
         ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
         assert(ExpCe_LoadJsonDefinitions(nj,(int)strlen(nj),WORLD_2627,"n.json")==1);
         assert(ExpandedUniversal_CarRestore(disk2,len2));

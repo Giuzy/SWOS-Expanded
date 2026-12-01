@@ -1,9 +1,27 @@
 #include <assert.h>
 #include <stdio.h>
 #include "expanded_world_time.h"
+/* v00.13.384: the pre-384 loop implementations, kept as the reference for the
+ * O(1) conversion (every day of the range, both directions, out of range). */
+static int ref_leap(unsigned y){return y%4u==0u && (y%100u!=0u || y%400u==0u);}
+static int ref_index_to_date(int32_t rem, ExpandedWorldDate *o) {
+    unsigned y=1900u,m=1u;
+    static const unsigned L[12]={31,28,31,30,31,30,31,31,30,31,30,31};
+    if(rem<0)return 0;
+    while(y<=2200u){int dd=ref_leap(y)?366:365;if(rem<dd)break;rem-=dd;++y;}
+    if(y>2200u)return 0;
+    for(;;){int dd=(int)L[m-1u]+(m==2u && ref_leap(y));if(rem<dd)break;rem-=dd;++m;}
+    o->year=(uint16_t)y;o->month=(uint8_t)m;o->day=(uint8_t)(rem+1);return 1;
+}
 int main(void) {
     ExpandedWorldDate d, back;
     int32_t n, max, previous;
+    for (n = -3; n <= 110600; ++n) {   /* beyond 31/12/2200 = 110,206 */
+        ExpandedWorldDate a={0,0,0},b={0,0,0};
+        const int ra=ExpandedWorld_IndexToDate(n,&a),rb=ref_index_to_date(n,&b);
+        assert(ra==rb);
+        if(ra)assert(a.year==b.year && a.month==b.month && a.day==b.day);
+    }
     assert(ExpandedWorld_DateToIndex((ExpandedWorldDate){2200,12,31}, &max));
     for (n = 0; n <= max; ++n) {
         assert(ExpandedWorld_IndexToDate(n, &d));

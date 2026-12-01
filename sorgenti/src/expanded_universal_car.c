@@ -170,13 +170,43 @@ static int exp_car_chrono_cmp(const void *aa,const void *bb)
 typedef struct ExpCarRowCtx {
     const ExpandedUniversalRegistry *r;
     const ExpandedCarEventIndex *events;
+    const uint32_t *emap;uint32_t emask;   /* v00.13.384 id -> event (O(1)), replaces the sorted index */
 } ExpCarRowCtx;
+static uint32_t exp_car_idhash(uint64_t id)
+{id^=id>>33;id*=UINT64_C(0xFF51AFD7ED558CCD);id^=id>>33;return (uint32_t)id;}
+static const ExpandedScheduledEvent *exp_car_event_map(const ExpCarRowCtx *x,uint64_t id)
+{
+    uint32_t s=exp_car_idhash(id)&x->emask;
+    while(x->emap[s]) {
+        const ExpandedScheduledEvent *e=&x->r->scheduler.events[x->emap[s]-1u];
+        if(e->id==id)return e;
+        s=(s+1u)&x->emask;
+    }
+    return NULL;
+}
+/* map of the scheduler events by id; NULL on memory shortage (caller falls back) */
+static uint32_t *exp_car_event_map_build(const ExpandedUniversalRegistry *r,uint32_t *mask)
+{
+    uint32_t cap=16u,i;
+    uint32_t *m;
+    while(cap<2u*r->scheduler.count && cap<(1u<<30))cap<<=1;
+    if(cap<2u*r->scheduler.count)return NULL;
+    m=(uint32_t *)calloc(cap,sizeof *m);
+    if(!m)return NULL;
+    for(i=0;i<r->scheduler.count;++i) {
+        uint32_t s=exp_car_idhash(r->scheduler.events[i].id)&(cap-1u);
+        while(m[s])s=(s+1u)&(cap-1u);
+        m[s]=i+1u;
+    }
+    *mask=cap-1u;
+    return m;
+}
 static int exp_car_row_get(uint32_t i,uint64_t *v,void *user)
 {
     const ExpCarRowCtx *x=(const ExpCarRowCtx *)user;
     const ExpandedUniversalFixture *f=&x->r->fixtures[i];
     const ExpandedFixtureLedgerEntry *claim=&x->r->ledger.entries[i];
-    const ExpandedScheduledEvent *e=exp_car_event(
+    const ExpandedScheduledEvent *e=x->emap?exp_car_event_map(x,f->event_id):exp_car_event(
         x->events,x->r->scheduler.count,f->event_id);
     /* Rows stay aligned fixture/ledger/event; a misaligned ledger fails
      * closed instead of writing another fixture's result. */
@@ -195,6 +225,321 @@ static int exp_car_row_get(uint32_t i,uint64_t *v,void *user)
     v[20]=claim->score.flags;v[21]=e->state;v[22]=e->priority;
     v[23]=f->home.kind;v[24]=f->away.kind;
     return 1;
+}
+/* ===== v00.13.384 "UE04": the CE registry saved in blocks (one per civil week of play) =====
+ * (block key = day_index/7 stored in the "competition" slot of the header
+ * entry, start/sequence 0; the per-edition design was measured: with saves
+ * after every week of play almost every edition is touched, a week is not) 
+ * universal_engine = "UE04:" + hex(header) + hex(block 1) + ... + hex(block n).
+ * header (little endian): world u16, day i32, nblocks u32, rows u32, then per
+ * block {competition u32, start_day i32, sequence u16, pad u16, rows u32,
+ * bytes u32, hash u64} and a trailing hash u64 of the header itself.
+ * block = an independent UE03 compact stream (day field 0) of the edition's
+ * rows in event-id order. Blocks are in strictly increasing edition order
+ * (no duplicate edition). An edition whose rows did not change since the last
+ * save reuses its encoded text (cache keyed by edition + content hash): the
+ * encoded bytes are a pure function of the rows, so the file is identical to
+ * a full re-encode (SWOS_CAR_BLOCK_VERIFY=1 re-encodes and compares). The
+ * cache is derived data only, never in the CAR. */
+#include <stdatomic.h>
+#define EXP_UE4_HEAD 14u
+#define EXP_UE4_ENTRY 28u
+static uint64_t exp_h64(const void *data,size_t n,uint64_t h)
+{
+    const uint8_t *b=(const uint8_t *)data;
+    size_t i=0u;
+    h^=UINT64_C(0x9E3779B97F4A7C15)+n;
+    for(;i+8u<=n;i+=8u) {
+        uint64_t v;
+        memcpy(&v,b+i,8u);
+        h^=v*UINT64_C(0x87C37B91114253D5);
+        h=(h<<31|h>>33)*UINT64_C(0x4CF5AD432745937F);
+    }
+    for(;i<n;++i){h^=b[i];h*=UINT64_C(0x100000001B3);}
+    h^=h>>33;h*=UINT64_C(0xFF51AFD7ED558CCD);h^=h>>33;
+    return h;
+}
+typedef struct ExpUe4Cache {
+    uint32_t comp,nrows,binlen;int32_t start;uint16_t seq;uint16_t world;
+    uint64_t content,binhash,used;
+    char *hex;size_t hexlen;
+} ExpUe4Cache;
+static ExpUe4Cache *s_ue4c;
+static uint32_t s_ue4n,s_ue4cap;
+static uint64_t s_ue4gen;
+static atomic_flag s_ue4lock=ATOMIC_FLAG_INIT;
+static unsigned long s_ue4reused,s_ue4encoded;
+static void exp_ue4_lock(void){while(atomic_flag_test_and_set(&s_ue4lock)){}}
+static void exp_ue4_unlock(void){atomic_flag_clear(&s_ue4lock);}
+typedef struct ExpUe4Block {
+    uint32_t comp,first,nrows;int32_t start;uint16_t seq;
+    uint64_t content;
+    const char *hex;size_t hexlen;uint32_t binlen;uint64_t binhash;
+    char *owned;   /* freshly encoded text not (yet) owned by the cache */
+} ExpUe4Block;
+typedef struct ExpUe4RowCtx {const ExpCarRowCtx *base;const uint32_t *rows;} ExpUe4RowCtx;
+static int exp_ue4_row_get(uint32_t i,uint64_t *v,void *user)
+{
+    const ExpUe4RowCtx *x=(const ExpUe4RowCtx *)user;
+    return exp_car_row_get(x->rows[i],v,(void *)x->base);
+}
+static int exp_ue4_key_cmp(uint32_t ca,int32_t sa,uint16_t qa,uint32_t cb,int32_t sb,uint16_t qb)
+{
+    return ca!=cb?(ca<cb?-1:1):sa!=sb?(sa<sb?-1:1):qa!=qb?(qa<qb?-1:1):0;
+}
+static ExpUe4Cache *exp_ue4_find(uint16_t world,const ExpUe4Block *b)
+{
+    uint32_t i;
+    for(i=0;i<s_ue4n;++i) {   /* small: one entry per live edition */
+        ExpUe4Cache *c=&s_ue4c[i];
+        if(c->world==world && c->comp==b->comp && c->start==b->start && c->seq==b->seq)return c;
+    }
+    return NULL;
+}
+/* Builds the blocks of r (canonical order). Returns the number of blocks or
+ * -1. rows_out: row indices grouped by block. */
+static int exp_ue4_blk_cmp(const void *aa,const void *bb)
+{
+    const ExpUe4Block *a=(const ExpUe4Block *)aa,*b=(const ExpUe4Block *)bb;
+    return exp_ue4_key_cmp(a->comp,a->start,a->seq,b->comp,b->start,b->seq);
+}
+static uint32_t exp_ue4_khash(uint32_t c,int32_t st,uint16_t q)
+{return exp_car_idhash(((uint64_t)c<<32)^((uint64_t)(uint32_t)st<<8)^q);}
+/* Builds the blocks of r in canonical edition order, O(n): rows grouped by a
+ * hash of the edition key, each block keeping the registry (event-id) row
+ * order. rows_out: row indices grouped by block. Returns nblocks or -1. */
+static long exp_ue4_build(const ExpandedUniversalRegistry *r,const ExpCarRowCtx *ctx,
+                          uint32_t **rows_out,ExpUe4Block **blocks_out)
+{
+    const uint32_t n=r->fixture_count;
+    uint32_t *rows=(uint32_t *)malloc(((size_t)n?n:1u)*sizeof *rows);
+    uint32_t *blk=(uint32_t *)malloc(((size_t)n?n:1u)*sizeof *blk);
+    uint32_t *map=NULL,*rank=NULL,*fill=NULL;
+    ExpUe4Block *bl=NULL;
+    uint32_t i,nb=0u,cap=0u,mcap=1024u;
+    uint64_t v[EXP_CCOL];
+    if(!rows || !blk)goto fail;
+    map=(uint32_t *)calloc(mcap,sizeof *map);
+    if(!map)goto fail;
+    for(i=0;i<n;++i) {
+        /* block key = civil WEEK of the match (day_index/7): a save after a
+         * week of play re-encodes only that week's block, not every edition */
+        const uint32_t c=(uint32_t)r->fixtures[i].day_index/7u;
+        const struct {int32_t start_day;uint16_t sequence;} kk={0,0},*k=&kk;
+        uint32_t sl=exp_ue4_khash(c,k->start_day,k->sequence)&(mcap-1u);
+        while(map[sl] && exp_ue4_key_cmp(bl[map[sl]-1u].comp,bl[map[sl]-1u].start,bl[map[sl]-1u].seq,
+                                         c,k->start_day,k->sequence))sl=(sl+1u)&(mcap-1u);
+        if(!map[sl]) {
+            if(nb==cap) {
+                const uint32_t nc=cap?cap*2u:256u;
+                ExpUe4Block *q=(ExpUe4Block *)realloc(bl,(size_t)nc*sizeof *q);
+                if(!q)goto fail;
+                bl=q;cap=nc;
+            }
+            memset(&bl[nb],0,sizeof bl[nb]);
+            bl[nb].comp=c;bl[nb].start=k->start_day;bl[nb].seq=k->sequence;
+            map[sl]=++nb;
+            if(nb*2u>mcap) {   /* keep the table at most half full */
+                uint32_t j,nm=mcap*2u,*m2=(uint32_t *)calloc(nm,sizeof *m2);
+                if(!m2)goto fail;
+                for(j=0;j<nb;++j) {
+                    uint32_t t=exp_ue4_khash(bl[j].comp,bl[j].start,bl[j].seq)&(nm-1u);
+                    while(m2[t])t=(t+1u)&(nm-1u);
+                    m2[t]=j+1u;
+                }
+                free(map);map=m2;mcap=nm;
+                sl=0u;   /* not used below */
+                blk[i]=nb-1u;++bl[nb-1u].nrows;
+                continue;
+            }
+        }
+        blk[i]=map[sl]-1u;++bl[map[sl]-1u].nrows;
+    }
+    /* canonical order of the blocks, then counting placement of the rows */
+    {
+        uint32_t j,at=0u;
+        for(j=0;j<nb;++j)bl[j].first=j;   /* remember the discovery id */
+        qsort(bl,nb,sizeof *bl,exp_ue4_blk_cmp);
+        rank=(uint32_t *)malloc(((size_t)nb?nb:1u)*sizeof *rank);
+        fill=(uint32_t *)malloc(((size_t)nb?nb:1u)*sizeof *fill);
+        if(!rank || !fill)goto fail;
+        for(j=0;j<nb;++j){rank[bl[j].first]=j;fill[j]=at;bl[j].first=at;at+=bl[j].nrows;}
+        for(i=0;i<n;++i)rows[fill[rank[blk[i]]]++]=i;
+        for(j=0;j<nb;++j) {
+            uint32_t k;
+            bl[j].content=UINT64_C(0x6A09E667F3BCC908);
+            for(k=0;k<bl[j].nrows;++k) {
+                if(!exp_car_row_get(rows[bl[j].first+k],v,(void *)ctx))goto fail;
+                bl[j].content=exp_h64(v,sizeof v,bl[j].content);
+            }
+        }
+    }
+    free(blk);free(map);free(rank);free(fill);
+    *rows_out=rows;*blocks_out=bl;
+    return (long)nb;
+fail:
+    free(rows);free(blk);free(map);free(rank);free(fill);free(bl);
+    return -1;
+}
+static int exp_ue4_encode_block(const ExpandedUniversalRegistry *r,const ExpCarRowCtx *ctx,
+                                const uint32_t *rows,ExpUe4Block *b)
+{
+    ExpUe4RowCtx x;
+    size_t binlen=0u,hexlen;
+    uint8_t *bin;
+    x.base=ctx;x.rows=rows+b->first;
+    bin=ExpCarCompact_Encode(r->world,0,b->nrows,exp_ue4_row_get,&x,&binlen);
+    if(!bin || binlen>UINT32_MAX){free(bin);return 0;}
+    hexlen=ExpCarCompact_HexEncode(bin,binlen,NULL,0u);
+    b->owned=(hexlen==(size_t)-1)?NULL:(char *)malloc(hexlen+1u);
+    if(!b->owned || ExpCarCompact_HexEncode(bin,binlen,b->owned,hexlen)!=hexlen) {
+        free(bin);free(b->owned);b->owned=NULL;return 0;
+    }
+    b->owned[hexlen]=0;
+    b->binhash=exp_h64(bin,binlen,0u);b->binlen=(uint32_t)binlen;
+    b->hex=b->owned;b->hexlen=hexlen;
+    free(bin);
+    return 1;
+}
+static void put_le(uint8_t *o,uint64_t v,unsigned bytes){unsigned i;for(i=0;i<bytes;++i)o[i]=(uint8_t)(v>>(8u*i));}
+static uint64_t get_le(const uint8_t *o,unsigned bytes){uint64_t v=0;unsigned i;for(i=0;i<bytes;++i)v|=(uint64_t)o[i]<<(8u*i);return v;}
+/* Emits the UE04 universal_engine field. 1 on success. */
+static int exp_ue4_emit(ExpandedUniversalRegistry *r,const ExpCarRowCtx *ctx,
+                        mjson_print_fn_t output,void *user,size_t *bytes_out,
+                        unsigned long *reused,unsigned long *encoded)
+{
+    uint32_t *rows=NULL;
+    ExpUe4Block *bl=NULL;
+    long nb;
+    uint8_t *head=NULL;
+    char *hhex=NULL;
+    size_t hlen,hhexlen,total=0u;
+    uint32_t i;
+    int ok=0;
+    const int verify=getenv("SWOS_CAR_BLOCK_VERIFY")!=NULL;
+    *reused=*encoded=0u;
+    exp_ue4_lock();                      /* also guards the qsort context */
+    nb=exp_ue4_build(r,ctx,&rows,&bl);
+    if(nb<0){exp_ue4_unlock();return 0;}
+    ++s_ue4gen;
+    for(i=0;i<(uint32_t)nb;++i) {
+        ExpUe4Block *b=&bl[i];
+        ExpUe4Cache *c=exp_ue4_find(r->world,b);
+        if(c && c->content==b->content && c->nrows==b->nrows && c->hex) {
+            b->hex=c->hex;b->hexlen=c->hexlen;b->binlen=c->binlen;b->binhash=c->binhash;
+            c->used=s_ue4gen;++*reused;
+            if(verify) {   /* debug: the cached text must equal a fresh encode */
+                ExpUe4Block t=*b;
+                t.owned=NULL;
+                if(!exp_ue4_encode_block(r,ctx,rows,&t) || t.hexlen!=c->hexlen ||
+                   memcmp(t.hex,c->hex,c->hexlen)) {
+                    fprintf(stderr,"[universal-car] UE04_BLOCK_CACHE_MISMATCH comp=%lu start=%ld\n",
+                            (unsigned long)b->comp,(long)b->start);
+                    free(t.owned);goto out;
+                }
+                free(t.owned);
+            }
+            continue;
+        }
+        if(!exp_ue4_encode_block(r,ctx,rows,b))goto out;
+        ++*encoded;
+        if(!c) {
+            if(s_ue4n==s_ue4cap) {
+                const uint32_t nc=s_ue4cap?s_ue4cap*2u:256u;
+                ExpUe4Cache *q=(ExpUe4Cache *)realloc(s_ue4c,(size_t)nc*sizeof *q);
+                if(!q)goto out;
+                s_ue4c=q;s_ue4cap=nc;
+            }
+            c=&s_ue4c[s_ue4n++];
+            memset(c,0,sizeof *c);
+            c->world=r->world;c->comp=b->comp;c->start=b->start;c->seq=b->seq;
+        }
+        free(c->hex);
+        c->hex=b->owned;c->hexlen=b->hexlen;b->owned=NULL;
+        c->content=b->content;c->nrows=b->nrows;c->binlen=b->binlen;c->binhash=b->binhash;
+        c->used=s_ue4gen;
+    }
+    /* header */
+    hlen=EXP_UE4_HEAD+(size_t)nb*EXP_UE4_ENTRY+8u;
+    head=(uint8_t *)calloc(1u,hlen);
+    if(!head)goto out;
+    put_le(head,r->world,2u);put_le(head+2,(uint32_t)r->scheduler.clock.day_index,4u);
+    put_le(head+6,(uint64_t)nb,4u);put_le(head+10,r->fixture_count,4u);
+    for(i=0;i<(uint32_t)nb;++i) {
+        uint8_t *e=head+EXP_UE4_HEAD+(size_t)i*EXP_UE4_ENTRY;
+        put_le(e,bl[i].comp,4u);put_le(e+4,(uint32_t)bl[i].start,4u);put_le(e+8,bl[i].seq,2u);
+        put_le(e+12,bl[i].nrows,4u);put_le(e+16,bl[i].binlen,4u);put_le(e+20,bl[i].binhash,8u);
+    }
+    put_le(head+hlen-8u,exp_h64(head,hlen-8u,0u),8u);
+    hhexlen=ExpCarCompact_HexEncode(head,hlen,NULL,0u);
+    hhex=(char *)malloc(hhexlen+1u);
+    if(!hhex || ExpCarCompact_HexEncode(head,hlen,hhex,hhexlen)!=hhexlen)goto out;
+    if(mjson_printf(output,user,",\n  %Q:\"UE04:","universal_engine")<=0 ||
+       output(hhex,(int)hhexlen,user)<=0)goto out;
+    total=5u+hhexlen;
+    for(i=0;i<(uint32_t)nb;++i) {
+        if(bl[i].hexlen>(size_t)INT_MAX || output(bl[i].hex,(int)bl[i].hexlen,user)<=0)goto out;
+        total+=bl[i].hexlen;
+    }
+    if(output("\"",1,user)<=0)goto out;
+    /* drop the cache entries of editions that left the registry (pruned) */
+    {
+        uint32_t k=0u;
+        for(i=0;i<s_ue4n;++i) {
+            if(s_ue4c[i].world==r->world && s_ue4c[i].used!=s_ue4gen){free(s_ue4c[i].hex);continue;}
+            s_ue4c[k++]=s_ue4c[i];
+        }
+        s_ue4n=k;
+    }
+    *bytes_out=total;
+    ok=1;
+out:
+    exp_ue4_unlock();
+    for(i=0;bl && i<(uint32_t)nb;++i)free(bl[i].owned);
+    free(bl);free(rows);free(head);free(hhex);
+    if(ok){s_ue4reused+=*reused;s_ue4encoded+=*encoded;}
+    return ok;
+}
+static int exp_ue4_hexbyte(const char *p,uint8_t *o)
+{
+    int i,v=0;
+    for(i=0;i<2;++i) {
+        const char c=p[i];
+        v=v*16+(c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:-1000);
+    }
+    if(v<0)return 0;
+    *o=(uint8_t)v;return 1;
+}
+static int exp_ue4_hexle(const char *p,unsigned bytes,uint64_t *v)
+{
+    unsigned i;uint8_t b;
+    *v=0u;
+    for(i=0;i<bytes;++i){if(!exp_ue4_hexbyte(p+2u*i,&b))return 0;*v|=(uint64_t)b<<(8u*i);}
+    return 1;
+}
+uint64_t ExpandedUniversal_Ue04Hash(const void *data,size_t n){return exp_h64(data,n,0u);}
+uint32_t ExpandedUniversal_Ue04BlockCuts(const char *ce,size_t len,uint32_t *cuts,
+                                         uint32_t cap,size_t min_bytes)
+{
+    static const char tag[]="\"universal_engine\":\"UE04:";
+    const char *p=NULL,*end=ce?ce+len:NULL;
+    size_t i,hhex,at,last;
+    uint64_t nb=0u,v;
+    uint32_t n=0u;
+    if(!ce || !cuts || !cap)return 0u;
+    for(i=0;i+sizeof tag-1u<=len;++i)
+        if(ce[i]=='"' && !memcmp(ce+i,tag,sizeof tag-1u)){p=ce+i+sizeof tag-1u;break;}
+    if(!p || (size_t)(end-p)<2u*(EXP_UE4_HEAD+8u) || !exp_ue4_hexle(p+12,4u,&nb))return 0u;
+    hhex=2u*(EXP_UE4_HEAD+(size_t)nb*EXP_UE4_ENTRY+8u);
+    if((size_t)(end-p)<hhex)return 0u;
+    at=(size_t)(p-ce)+hhex;last=(size_t)(p-ce);
+    for(i=0;i<(size_t)nb;++i) {
+        if(!exp_ue4_hexle(p+2u*(EXP_UE4_HEAD+i*EXP_UE4_ENTRY+16u),4u,&v))return 0u;
+        if(at-last>=min_bytes && n<cap && at<=UINT32_MAX){cuts[n++]=(uint32_t)at;last=at;}
+        at+=2u*(size_t)v;
+        if(at>len)return 0u;
+    }
+    return n;
 }
 /* Emit core: reads ONLY through r (live registry or an owned snapshot copy).
  * v290: compact "UE02:" columnar binary (hex text in the same JSON field). */
@@ -223,18 +568,37 @@ static int exp_car_emit_registry(ExpandedUniversalRegistry *r,
 #if SIZE_MAX < UINT64_MAX
     if((size_t)r->scheduler.count>SIZE_MAX/sizeof *events)return 0;
 #endif
-    events=(ExpandedCarEventIndex *)malloc(
-        ((size_t)r->scheduler.count?(size_t)r->scheduler.count:1u)*sizeof *events);
-    if(!events)return 0;
-    for(i=0;i<r->scheduler.count;++i)
-        events[i]=(ExpandedCarEventIndex){
-            r->scheduler.events[i].id,&r->scheduler.events[i]};
-    qsort(events,(size_t)r->scheduler.count,sizeof *events,
-          exp_car_event_index_cmp);
-    ctx.r=r;ctx.events=events;
+    memset(&ctx,0,sizeof ctx);
+    ctx.r=r;
+    {   uint32_t *em=exp_car_event_map_build(r,&ctx.emask);
+        ctx.emap=em;
+        events=NULL;
+        if(!em) {   /* memory short: the sorted index, as before */
+            events=(ExpandedCarEventIndex *)malloc(
+                ((size_t)r->scheduler.count?(size_t)r->scheduler.count:1u)*sizeof *events);
+            if(!events)return 0;
+            for(i=0;i<r->scheduler.count;++i)
+                events[i]=(ExpandedCarEventIndex){
+                    r->scheduler.events[i].id,&r->scheduler.events[i]};
+            qsort(events,(size_t)r->scheduler.count,sizeof *events,
+                  exp_car_event_index_cmp);
+        }
+        ctx.events=events;
+    }
+    if(!getenv("SWOS_CAR_UE03")) {
+        /* v00.13.384 one block per edition (UE04); SWOS_CAR_UE03=1 keeps the
+         * single-stream format for comparisons */
+        unsigned long reused=0u,encoded=0u;
+        size_t bytes=0u;
+        result=exp_ue4_emit(r,&ctx,output,user,&bytes,&reused,&encoded);
+        free(events);free((void *)ctx.emap);
+        binlen=bytes;hexlen=bytes>5u?bytes-5u:0u;
+        fprintf(stderr,"[universal-perf] CAR_UE04_BLOCKS reused=%lu encoded=%lu\n",reused,encoded);
+        if(result<=0){result=0;goto ue4_done;}
+    } else {
     bin=ExpCarCompact_Encode(r->world,r->scheduler.clock.day_index,
         r->fixture_count,exp_car_row_get,&ctx,&binlen);
-    free(events);
+    free(events);free((void *)ctx.emap);
     if(!bin)return 0;
     hexlen=ExpCarCompact_HexEncode(bin,binlen,NULL,0u);
     if(hexlen==(size_t)-1 || hexlen>(size_t)INT_MAX-16u) {free(bin);return 0;}
@@ -246,6 +610,7 @@ static int exp_car_emit_registry(ExpandedUniversalRegistry *r,
     }
     text[5u+hexlen]=0;
     result=mjson_printf(output,user,",\n  %Q:%Q","universal_engine",text);
+    }
     if(result>0 && archive && archive->count) {
         /* v290: edition archive (absent field = empty archive) */
         size_t alen=0u,ahex;
@@ -283,9 +648,10 @@ static int exp_car_emit_registry(ExpandedUniversalRegistry *r,
         result=mjson_printf(output,user,",\n  %Q:%Q","ce_discipline",disc_text);
     if(result>0 && pdisc_text)
         result=mjson_printf(output,user,",\n  %Q:%Q","ce_player_discipline",pdisc_text);
-    fprintf(stderr,"[universal-perf] CAR_EMIT_TIMING format=UE02 "
+ue4_done:
+    fprintf(stderr,"[universal-perf] CAR_EMIT_TIMING format=%s "
         "fixtures=%lu binary_bytes=%lu json_bytes=%lu validate_ms=%llu "
-        "encode_ms=%llu status=%s\n",
+        "encode_ms=%llu status=%s\n",getenv("SWOS_CAR_UE03")?"UE03":"UE04",
         (unsigned long)r->fixture_count,(unsigned long)binlen,
         (unsigned long)(5u+hexlen),
         (unsigned long long)(validated_ms-started_ms),
@@ -499,6 +865,156 @@ fail:
     free(bin);exp_car_clear(candidate);return 0;
 }
 
+/* v00.13.384 UE04 reader: every check of UE03 plus the block structure
+ * (header hash, strictly increasing editions = no duplicate, per-block length
+ * and hash, rows belong to their declared edition, row total, nothing after
+ * the last block). Rows are put back in event-id order, so the restored
+ * registry is the one that was saved. */
+/* LSD radix sort (16-bit digits, stable) of (hi,lo,idx) records by hi then lo;
+ * nhi/nlo = number of 16-bit digits to sort. Exact total order, O(n). */
+typedef struct ExpUe4Rec {uint64_t lo,hi;uint32_t idx;} ExpUe4Rec;
+static int exp_ue4_radix(ExpUe4Rec *a,uint32_t n,unsigned nlo,unsigned nhi)
+{
+    ExpUe4Rec *b=(ExpUe4Rec *)malloc(((size_t)n?n:1u)*sizeof *b),*src=a,*dst;
+    uint32_t *cnt=(uint32_t *)malloc(65536u*sizeof *cnt);
+    unsigned pass;
+    if(!b || !cnt){free(b);free(cnt);return 0;}
+    dst=b;
+    for(pass=0;pass<nlo+nhi;++pass) {
+        const int use_hi=pass>=nlo;
+        const unsigned shift=16u*(use_hi?pass-nlo:pass);
+        uint32_t i,sum=0u;
+        memset(cnt,0,65536u*sizeof *cnt);
+        for(i=0;i<n;++i)++cnt[((use_hi?src[i].hi:src[i].lo)>>shift)&0xFFFFu];
+        for(i=0;i<65536u;++i){const uint32_t c=cnt[i];cnt[i]=sum;sum+=c;}
+        for(i=0;i<n;++i)dst[cnt[((use_hi?src[i].hi:src[i].lo)>>shift)&0xFFFFu]++]=src[i];
+        {ExpUe4Rec *t=src;src=dst;dst=t;}
+    }
+    if(src!=a)memcpy(a,src,(size_t)n*sizeof *a);
+    free(b);free(cnt);
+    return 1;
+}
+static int exp_car_parse_ue04(const char *json,int size,const char *text,
+    size_t len,ExpandedCarWorld *candidate,int *present,uint16_t expected_world)
+{
+    uint8_t *bin=NULL;
+    size_t binlen,hlen,at;
+    uint32_t nb,total,i,row=0u;
+    uint16_t world;
+    int32_t day;
+    ExpandedWorldDate date;
+    long civil_day=0;
+    uint64_t v[EXP_CCOL];
+    int32_t pstart=0;uint32_t pcomp=0;uint16_t pseq=0;
+    const Uint64 tm0=Platform_NowMs();
+    Uint64 tm1=0,tm2=0,tm3=0,tm4=0;
+    if(len<5u+2u*(EXP_UE4_HEAD+8u))return 0;
+    binlen=ExpCarCompact_HexDecode(text+5,len-5u,NULL,0u);
+    if(binlen==(size_t)-1 || binlen<EXP_UE4_HEAD+8u)return 0;
+    bin=(uint8_t *)malloc(binlen);
+    if(!bin || ExpCarCompact_HexDecode(text+5,len-5u,bin,binlen)!=binlen){free(bin);return 0;}
+    tm1=Platform_NowMs();
+    world=(uint16_t)get_le(bin,2u);day=(int32_t)(uint32_t)get_le(bin+2,4u);
+    nb=(uint32_t)get_le(bin+6,4u);total=(uint32_t)get_le(bin+10,4u);
+    if(world>=WORLD_COUNT || world!=expected_world || day<0 ||
+       !ExpandedWorld_IndexToDate(day,&date) ||
+       (uint64_t)nb*EXP_UE4_ENTRY+EXP_UE4_HEAD+8u>binlen ||
+       mjson_get_long(json,size,"$.living_world.now",&civil_day)<=0 || civil_day!=day)
+        goto fail0;
+    hlen=EXP_UE4_HEAD+(size_t)nb*EXP_UE4_ENTRY+8u;
+    if(get_le(bin+hlen-8u,8u)!=exp_h64(bin,hlen-8u,0u))goto fail0;
+    if((uint64_t)total*EXP_CCOL_UE02>binlen || !exp_car_alloc(candidate,world,total,date))goto fail0;
+    candidate->reg.fixture_count=candidate->reg.ledger.count=candidate->reg.scheduler.count=total;
+    at=hlen;
+    for(i=0;i<nb;++i) {
+        const uint8_t *e=bin+EXP_UE4_HEAD+(size_t)i*EXP_UE4_ENTRY;
+        const uint32_t comp=(uint32_t)get_le(e,4u),nrows=(uint32_t)get_le(e+12,4u),blen=(uint32_t)get_le(e+16,4u);
+        const int32_t start=(int32_t)(uint32_t)get_le(e+4,4u);
+        const uint16_t seq=(uint16_t)get_le(e+8,2u);
+        ExpCarCompactReader rd;
+        uint32_t k;
+        if(i && exp_ue4_key_cmp(pcomp,pstart,pseq,comp,start,seq)>=0)goto fail;   /* order / duplicate */
+        pcomp=comp;pstart=start;pseq=seq;
+        if(!nrows || (uint64_t)at+blen>binlen || (uint64_t)row+nrows>total ||
+           get_le(e+20,8u)!=exp_h64(bin+at,blen,0u) ||
+           !ExpCarCompact_Open(&rd,bin+at,blen) || rd.world!=world || rd.day!=0 || rd.n!=nrows)
+            goto fail;
+        for(k=0;k<nrows;++k,++row) {
+            ExpandedUniversalFixture *f=&candidate->fixtures[row];
+            ExpandedFixtureLedgerEntry *claim=&candidate->ledger[row];
+            ExpandedScheduledEvent ev={0};
+            if(!ExpCarCompact_Next(&rd,v))goto fail;
+            f->event_id=v[0];ev.id=f->event_id;ev.requires_id=v[1];
+            f->key.edition.competition.stable_competition=(uint32_t)v[2];
+            f->key.edition.start_day=(int32_t)(uint32_t)v[3];
+            f->key.edition.sequence=(uint16_t)v[4];
+            f->key.stage=(uint32_t)v[5];f->key.tie=(uint32_t)v[6];
+            f->key.leg=(uint16_t)v[7];f->key.replay=(uint16_t)v[8];
+            f->home.stable_club=(uint32_t)v[9];f->away.stable_club=(uint32_t)v[10];
+            f->home.kind=(uint8_t)v[23];f->away.kind=(uint8_t)v[24];
+            f->day_index=(int32_t)(uint32_t)v[11];
+            if(f->day_index<0 || (uint32_t)f->day_index/7u!=comp || start!=0 || seq!=0)goto fail;  /* row of another week block */
+            f->country=(uint16_t)v[12];f->slot=(uint8_t)v[13];
+            f->competition_type=(uint8_t)v[14];
+            claim->state=(uint8_t)v[15];
+            claim->score.home=(uint16_t)v[16];claim->score.away=(uint16_t)v[17];
+            claim->score.penalties_home=(uint16_t)v[18];
+            claim->score.penalties_away=(uint16_t)v[19];
+            claim->score.flags=(uint8_t)v[20];
+            ev.state=(uint8_t)v[21];ev.priority=(uint16_t)v[22];
+            f->key.edition.competition.world=world;
+            f->home.world=world;f->away.world=world;
+            claim->key=f->key;
+            ev.day_index=f->day_index;ev.kind=EXP_EVENT_FIXTURE;
+            candidate->events[row]=ev;
+            if(claim->state==EXP_FIXTURE_CLAIMED)candidate->reg.recovery_required=1u;
+        }
+        if(!ExpCarCompact_Finish(&rd))goto fail;
+        at+=blen;
+    }
+    if(at!=binlen || row!=total)goto fail;   /* missing rows or trailing bytes */
+    tm2=Platform_NowMs();
+    {   /* back to event-id order (the saved registry order) and the events to
+         * chronological order (day, priority, id): exact radix sorts */
+        ExpUe4Rec *rec=(ExpUe4Rec *)malloc(((size_t)total?total:1u)*sizeof *rec);
+        ExpandedUniversalFixture *nf=(ExpandedUniversalFixture *)malloc(((size_t)total?total:1u)*sizeof *nf);
+        ExpandedFixtureLedgerEntry *nl=(ExpandedFixtureLedgerEntry *)malloc(((size_t)total?total:1u)*sizeof *nl);
+        ExpandedScheduledEvent *ne=(ExpandedScheduledEvent *)malloc(((size_t)total?total:1u)*sizeof *ne);
+        if(!rec || !nf || !nl || !ne){free(rec);free(nf);free(nl);free(ne);goto fail;}
+        for(i=0;i<total;++i){rec[i].lo=candidate->fixtures[i].event_id;rec[i].hi=0u;rec[i].idx=i;}
+        if(!exp_ue4_radix(rec,total,4u,0u)){free(rec);free(nf);free(nl);free(ne);goto fail;}
+        for(i=0;i<total;++i){nf[i]=candidate->fixtures[rec[i].idx];nl[i]=candidate->ledger[rec[i].idx];}
+        memcpy(candidate->fixtures,nf,(size_t)total*sizeof *nf);
+        memcpy(candidate->ledger,nl,(size_t)total*sizeof *nl);
+        for(i=0;i<total;++i) {
+            const ExpandedScheduledEvent *e=&candidate->events[i];
+            rec[i].lo=e->id;
+            rec[i].hi=((uint64_t)((uint32_t)e->day_index^0x80000000u)<<16)|e->priority;
+            rec[i].idx=i;
+        }
+        if(!exp_ue4_radix(rec,total,4u,3u)){free(rec);free(nf);free(nl);free(ne);goto fail;}
+        for(i=0;i<total;++i)ne[i]=candidate->events[rec[i].idx];
+        memcpy(candidate->events,ne,(size_t)total*sizeof *ne);
+        free(rec);free(nf);free(nl);free(ne);
+    }
+    tm3=Platform_NowMs();
+    candidate->reg.fixtures_sorted_by_event=1u;
+    for(i=1u;i<total;++i)
+        if(candidate->fixtures[i-1u].event_id>=candidate->fixtures[i].event_id) {
+            candidate->reg.fixtures_sorted_by_event=0u;break;
+        }
+    if(!ExpandedUniversal_ValidateRestore(&candidate->reg))goto fail;   /* global: ids, keys, club/day, pairing */
+    tm4=Platform_NowMs();
+    if(getenv("SWOS_UE04_TIMING"))
+        fprintf(stderr,"[universal-perf] UE04_PARSE rows=%lu hex_ms=%llu decode_ms=%llu sort_ms=%llu validate_ms=%llu\n",
+            (unsigned long)total,(unsigned long long)(tm1-tm0),(unsigned long long)(tm2-tm1),
+            (unsigned long long)(tm3-tm2),(unsigned long long)(tm4-tm3));
+    free(bin);*present=1;return 1;
+fail:
+    exp_car_clear(candidate);
+fail0:
+    free(bin);return 0;
+}
 static int exp_car_parse_registry(const char *json,int size,
                           ExpandedCarWorld *candidate,int *present,
                           uint16_t expected_world)
@@ -525,6 +1041,11 @@ static int exp_car_parse_registry(const char *json,int size,
         free(text);return 0;
     }
     len=strlen(text);
+    if(len>=5u && memcmp(text,"UE04:",5u)==0) {
+        const int ok=exp_car_parse_ue04(json,size,text,len,candidate,present,expected_world);
+        free(text);
+        return ok;
+    }
     if(len>=5u && (memcmp(text,"UE02:",5u)==0 || memcmp(text,"UE03:",5u)==0)) {
         const int ok=exp_car_parse_ue02(json,size,text,len,candidate,
                                         present,expected_world);

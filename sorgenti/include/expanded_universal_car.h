@@ -50,6 +50,14 @@ int ExpandedUniversal_ArchiveContains(ExpandedEditionKey edition);
 int ExpandedUniversal_CarPeekClock(const char *json,int size,int32_t *day);
 /* v289: world passed explicitly, so a worker thread never reads World_Current(). */
 int ExpandedUniversal_CarValidateFor(const char *json,int size,uint16_t world);
+/* v00.13.384 PURE (writer-thread safe): byte offsets, inside a serialised CE
+ * section, where the UE04 week blocks start (adjacent blocks merged until each
+ * piece is at least min_bytes). The container compresses each piece on its
+ * own, so an unchanged week reuses its compressed frame. Returns the count. */
+/* v00.13.384 the UE04 block/header hash (exported for the negative tests) */
+uint64_t ExpandedUniversal_Ue04Hash(const void *data,size_t n);
+uint32_t ExpandedUniversal_Ue04BlockCuts(const char *ce,size_t len,uint32_t *cuts,
+                                         uint32_t cap,size_t min_bytes);
 /* v00.13.376: ONE parse = CarValidateFor result, plus present/day as
  * CarPeekClockFor would return them (both parse the same section). */
 int ExpandedUniversal_CarValidatePeekFor(const char *json,int size,uint16_t world,

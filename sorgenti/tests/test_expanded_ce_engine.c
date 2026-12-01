@@ -2665,6 +2665,37 @@ int main(void)
         ExpIntl_Reset();
         puts("CALENDAR_RULES_ASYMMETRIC_GAP_DRAW_DAY_PROFILE_VALIDATED_DETERMINISTIC=PASS");
     }
+    /* Ranked postseason loader: full nested family path, exact failure reason.
+     * Synthetic structural inputs ONLY; not real dates or a gameplay test. */
+    {
+        static const char *const cases[]={
+            "{\"schema\":1,\"leagues\":[{\"team_number\":28,\"comp_id\":1,\"division\":0,\"ranked_playoff_definition\":{\"id\":486605058,\"name\":\"TEST RANKED POSTSEASON\",\"country\":28,\"type\":2,\"first_edition\":{\"year\":2026,\"from_sources\":true},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0,\"provenance\":\"GAME_TEMPLATE\",\"bench\":5,\"subs\":3},\"window\":{\"first\":\"05-10\",\"last\":\"05-10\",\"weekdays\":\"SUN\",\"rest\":3}}],\"ranked_playoff\":{\"leagues\":[486605569],\"rank_from\":2,\"rank_to\":3,\"start_year_offset\":1,\"entry_by_rank\":[0,0],\"phase_modes\":[{\"mode\":\"GROUP_RESEED\",\"best_previous\":0}]}}},{\"team_number\":28,\"comp_id\":1,\"division\":1,\"parallel_level\":{\"groups\":[2],\"promoted_per_group\":1,\"extra_promoted\":1,\"extra_winner_competition\":486605058}}]}",
+            "{\"schema\":1,\"leagues\":[{\"team_number\":28,\"comp_id\":1,\"division\":0,\"ranked_playoff_definition\":{\"id\":486605058,\"name\":\"TEST RANKED POSTSEASON\",\"country\":28,\"type\":2,\"first_edition\":{\"year\":2026,\"from_sources\":true},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0,\"bench\":5,\"subs\":3},\"window\":{\"first\":\"05-10\",\"last\":\"05-10\",\"weekdays\":\"SUN\",\"rest\":3}}],\"ranked_playoff\":{\"leagues\":[486605569],\"rank_from\":2,\"rank_to\":3,\"start_year_offset\":1,\"entry_by_rank\":[0,0],\"phase_modes\":[{\"mode\":\"GROUP_RESEED\",\"best_previous\":0}]}}},{\"team_number\":28,\"comp_id\":1,\"division\":1,\"parallel_level\":{\"groups\":[2],\"promoted_per_group\":1,\"extra_promoted\":1,\"extra_winner_competition\":486605058}}]}",
+            "{\"schema\":1,\"leagues\":[{\"team_number\":28,\"comp_id\":1,\"division\":0,\"ranked_playoff_definition\":{\"id\":486605058,\"name\":\"TEST RANKED POSTSEASON\",\"country\":28,\"type\":2,\"first_edition\":{\"year\":2026,\"from_sources\":true},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0,\"provenance\":\"GAME_TEMPLATE\",\"bench\":5,\"subs\":3}}],\"ranked_playoff\":{\"leagues\":[486605569],\"rank_from\":2,\"rank_to\":3,\"start_year_offset\":1,\"entry_by_rank\":[0,0],\"phase_modes\":[{\"mode\":\"GROUP_RESEED\",\"best_previous\":0}]}}},{\"team_number\":28,\"comp_id\":1,\"division\":1,\"parallel_level\":{\"groups\":[2],\"promoted_per_group\":1,\"extra_promoted\":1,\"extra_winner_competition\":486605058}}]}",
+            "{\"schema\":1,\"leagues\":[{\"team_number\":28,\"comp_id\":1,\"division\":0,\"ranked_playoff_definition\":{\"id\":486605058,\"name\":\"TEST RANKED POSTSEASON\",\"country\":28,\"type\":2,\"first_edition\":{\"year\":2026,\"from_sources\":true},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":0,\"rank_tiebreak\":1,\"away_goals\":0,\"provenance\":\"GAME_TEMPLATE\",\"bench\":5,\"subs\":3},\"window\":{\"first\":\"05-10\",\"last\":\"05-10\",\"weekdays\":\"SUN\",\"rest\":3}}],\"ranked_playoff\":{\"leagues\":[486605825],\"rank_from\":2,\"rank_to\":3,\"start_year_offset\":1,\"entry_by_rank\":[0,0],\"phase_modes\":[{\"mode\":\"GROUP_RESEED\",\"best_previous\":0}]}}},{\"team_number\":28,\"comp_id\":1,\"division\":1,\"parallel_level\":{\"groups\":[2],\"promoted_per_group\":1,\"extra_promoted\":1,\"extra_winner_competition\":486605058}}]}"
+        };
+        const ExpCeWindow w={8,1,6,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+        unsigned n,g;
+        for(n=0u;n<4u;++n){
+            const ExpCeDef *post;
+            ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+            for(g=0u;g<3u;++g){
+                ExpCeDef *d=calloc(1u,sizeof *d);
+                assert(d && ExpCe_LeagueDefinition(WORLD_2627,28u,1u,(uint8_t)g,3u,8u,2u,3u,3u,5u,
+                    (uint8_t)(g?1u:0u),(uint8_t)(g<2u?1u:0u),0u,0u,&w,d));
+                assert(ExpCe_AddDefinition(d));free(d);
+            }
+            assert(ExpCe_LoadParallelLevels(cases[n],(int)strlen(cases[n]),WORLD_2627)==1);
+            assert(ExpCe_LoadLeaguePostseasons(cases[n],(int)strlen(cases[n]),WORLD_2627)==(n? -1:1));
+            post=ExpCe_Definition(486605058u);assert(post);
+            if(n==0u){assert(!post->missing[0] && ExpCe_ValidatePostseasonLinks(WORLD_2627));}
+            if(n==1u)assert(strstr(post->missing,"no verified source"));
+            if(n==2u)assert(strstr(post->missing,"no date window/days"));
+            if(n==3u)assert(!post->missing[0]); /* cross-link rejects a different group */
+        }
+        ExpCe_Reset();
+        puts("RANKED_POSTSEASON_LOADER_POSITIVE_MISSING_PROVENANCE_DATES_WRONG_GROUP=PASS");
+    }
     puts("FASE2_CE_ENGINE_ISOLATED=PASS");
     puts("OG_QUICK_50HZ_SUB_WINDOWS_MENUS_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

@@ -426,9 +426,6 @@ static int def_check(ExpCeDef *d)
         snprintf(d->missing,sizeof d->missing,"definition: id/type/phases invalid");
         return 0;
     }
-    if(!ranked_definition_valid(d)){
-        snprintf(d->missing,sizeof d->missing,"ranked_playoff: invalid dependency/phase shape");return 0;
-    }
     for(p=0;p<d->nphases;++p) {
         ExpCePhaseDef *ph=&d->phases[p];
         if(ph->kind==EXP_CE_PHASE_TABLE && ph->table.draw_penalties &&
@@ -499,6 +496,9 @@ static int def_check(ExpCeDef *d)
                      "phase %u: qualifiers to next phase missing",(unsigned)p);
             return 0;
         }
+    }
+    if(!ranked_definition_valid(d)){
+        snprintf(d->missing,sizeof d->missing,"ranked_playoff: invalid dependency/phase shape");return 0;
     }
     {
         const ExpCePhaseDef *last=&d->phases[d->nphases-1u];
@@ -6731,7 +6731,8 @@ static int parse_ranked_playoff(const char *j,int len,ExpCeDef *d)
         if(!ranked_number(a+vo,vl,"$.best_previous",0,EXP_CE_MAX_ENTRANTS/2u,&x))return 0;
         d->ranked_best_previous[i++]=(uint8_t)x;
     }
-    return off>=0 && i==d->nphases && ranked_definition_valid(d);
+    /* Semantic shape is checked by def_check AFTER per-phase errors. */
+    return off>=0 && i==d->nphases;
 }
 int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                               const char *source_file)

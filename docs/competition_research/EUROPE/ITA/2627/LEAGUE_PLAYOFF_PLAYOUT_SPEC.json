@@ -204,6 +204,189 @@
           }
         }
       }
+    },
+    "serieCPostseasonTemplate20261201": {
+      "date": "2026-12-01",
+      "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b",
+      "world": "2627",
+      "scope": "GAME_TEMPLATE_2026_USER_APPROVED_NOT_OFFICIAL_2027",
+      "approval": "User approved 01/12/2026",
+      "competition": 356319490,
+      "referenceRegularEnd": "2026-04-26",
+      "announcedRegularEnd2027": "2027-04-25",
+      "phases": [
+        {
+          "phase": "GROUP_FIRST",
+          "dates": [
+            "2026-05-03"
+          ],
+          "matches": 9,
+          "offsetFromReferenceRegularEnd": [
+            7
+          ],
+          "observedWeekdays": [
+            "SUN"
+          ]
+        },
+        {
+          "phase": "GROUP_SECOND",
+          "dates": [
+            "2026-05-06"
+          ],
+          "matches": 6,
+          "offsetFromReferenceRegularEnd": [
+            10
+          ],
+          "observedWeekdays": [
+            "WED"
+          ]
+        },
+        {
+          "phase": "NATIONAL_FIRST",
+          "dates": [
+            "2026-05-10",
+            "2026-05-13"
+          ],
+          "matches": 10,
+          "offsetFromReferenceRegularEnd": [
+            14,
+            17
+          ],
+          "observedWeekdays": [
+            "SUN",
+            "WED"
+          ]
+        },
+        {
+          "phase": "NATIONAL_SECOND",
+          "dates": [
+            "2026-05-17",
+            "2026-05-20"
+          ],
+          "matches": 8,
+          "offsetFromReferenceRegularEnd": [
+            21,
+            24
+          ],
+          "observedWeekdays": [
+            "SUN",
+            "WED"
+          ]
+        },
+        {
+          "phase": "SEMIFINAL",
+          "dates": [
+            "2026-05-24",
+            "2026-05-27"
+          ],
+          "matches": 4,
+          "offsetFromReferenceRegularEnd": [
+            28,
+            31
+          ],
+          "observedWeekdays": [
+            "SUN",
+            "WED"
+          ]
+        },
+        {
+          "phase": "FINAL",
+          "dates": [
+            "2026-06-02",
+            "2026-06-07"
+          ],
+          "matches": 2,
+          "offsetFromReferenceRegularEnd": [
+            37,
+            42
+          ],
+          "observedWeekdays": [
+            "TUE",
+            "SUN"
+          ]
+        }
+      ],
+      "matches": 39,
+      "scheduledLegDays": 10,
+      "weatherContinuation": {
+        "scheduled": "2026-06-02",
+        "completed": "2026-06-03",
+        "sameFixture": true,
+        "repeatAsTemplate": false
+      },
+      "sources": [
+        "https://www.seriec.com/playoff",
+        "https://www.seriec.com/news-detail/gli-abbinamenti-playoff-e-playout",
+        "https://www.seriec.com/news-detail/partite-e-orari-del-secondo-turno-playoff",
+        "https://www.seriec.com/news-detail/designazioni-1turnonaz-ritorno-13maggio26",
+        "https://www.seriec.com/news-detail/abbinamenti-secondo-turno-nazionale-playoff2526",
+        "https://www.seriec.com/news-detail/partono-i-playoff-della-serie-c-lavoropiu-e-presenting-partner",
+        "https://www.seriec.com/news-detail/termina-in-pareggio-finale-andata-playoff-unionbrescia-ascoli",
+        "https://www.seriec.com/date-stagionali"
+      ],
+      "rules": {
+        "source": "https://files.figc.it/view/acePublic/alias/contentid/1qzg5l96u12qfpnd689/0/tit3_noif_art_da47a70_------------aggiornato-al_CU209A_del_06-05-2026.pdf",
+        "pagesZeroBased": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "crossGroupSeedOrder": [
+          "regular_position_ASC",
+          "points_DESC",
+          "wins_DESC",
+          "goals_for_DESC",
+          "draw_lots"
+        ],
+        "wildcard": "Cup winner unless ranks1-3, direct relegation, playout eligibility or renunciation; then losing finalist; then fourth in winner's group; shift to eleventh if candidate had rank4-10.",
+        "finalFour": "Unrestricted draw of bracket and match order, no seeding; ET and penalties after level aggregate.",
+        "playoutHome": "Lower-ranked hosts first leg, higher-ranked second; rank tiebreak; gap >8 skips pair.",
+        "temporaryDerogation2025_26": {
+          "source": "https://files.figc.it/version/c%3ANDgyYmY0YTEtMjZhMy00%3AMDhhYWY2N2QtYmRkMi00/114%20-%20Deroga%20Art.%2049%20NOIF%20-%20Playoff%20e%20playout%20Serie%20C%202025-2026.pdf",
+          "scope": "2025/26 only, 19-club B following exclusion, points/wins/goals multiplied by 38/36, eight relegations; do not apply to full 20/20/20 model.",
+          "visualVerification": "PDF screenshot cache miss; text retrieved"
+        },
+        "reserveTeams": {
+          "source": "https://files.figc.it/version/c%3AMWM3NDFkYTMtNTEzMC00%3AOTMyZGU1YzgtYzcwNi00/222%20-%20Seconde%20Squadre%20-%20Disposizioni%20partecipazione%20al%20Campionato%20Serie%20C%202026-2027.pdf",
+          "document": "FIGC CU222/A 06/05/2026",
+          "status": "V_TEXT; PDF screenshot failed",
+          "category": "Second teams may reach B, but must be in a division below parent; if same division arises, second team goes to lower professional division; relegation to D permitted.",
+          "majorCup": "Second teams cannot enter major Coppa Italia; participate in Coppa Italia C.",
+          "playerEligibility": "Roster/appearance eligibility and administrative 0-3 sanctions are specified in CU222/A; runtime coverage not established. Do not equate reserve teams to senior teams.",
+          "limits": "Exact replacement when ineligible promotion winner, parent relegation and game policy still need validation; no automatic rule added."
+        },
+        "cupSeedFallback": {
+          "source": "https://www.tifocosenza.it/2026/07/29/coppa-italia-serie-c-2026-2027-il-regolamento-completo/",
+          "document": "Regulation CU36/L 29/07/2026 reproduced by Tifo Cosenza, sections 1,2.1,2.2",
+          "status": "P_FOR_EXCEPTION",
+          "normal": "Four same-edition Serie C entrants to major Coppa Italia enter at R2, one per geographic group. 56 others enter first round.",
+          "exception": "No separate replacement rule for missing 4th seed found in inspected regulation. Major cup eligibility/substitution rules are distinct (row323); do not invent a fallback. If fewer/more than four eligible actual entrants, unresolved until verified or approved game policy."
+        },
+        "playoffMatchRuleLead": {
+          "source": "https://www.lega-pro.com/com/2526-88DIV.pdf",
+          "document": "CU88/DIV 09/04/2026",
+          "status": "P",
+          "evidence": "Indexed official page7 confirms 5 substitutions and extra-time sixth. Direct PDF redirects to homepage, new host path inaccessible; no complete bench/windows/discipline verification from this source. Cup C match rules cannot be silently copied to playoff."
+        }
+      },
+      "limits": [
+        "No 2027 official playoff dates. User-approved historical template; compiler must choose consistent existing window semantics and CE match provenance, not copy fixtures or results.",
+        "NOIF verified seed comparison is for national playoff, not the separate Coppa Italia Serie C group seeding fallback. Cup fallback still unconfirmed.",
+        "Reserve-team eligibility/replacement and renunciation runtime behavior require separate source and policy check. No activation by research."
+      ],
+      "fieldStatus": {
+        "identity": "V",
+        "format": "V",
+        "referenceRoundDates": "V",
+        "futureOfficialDates": "I",
+        "template": "APPROVED",
+        "qualificationRules": "V",
+        "matchProvenanceAndDiscipline": "P",
+        "movement": "V",
+        "routing": "P",
+        "runtime": "NOT_TESTED"
+      }
     }
   }
 ]

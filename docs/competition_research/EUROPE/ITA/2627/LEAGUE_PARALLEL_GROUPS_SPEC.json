@@ -114,6 +114,4917 @@
           }
         }
       }
+    },
+    "geographicResearch20261201": {
+      "date": "2026-12-01",
+      "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b",
+      "world": "2627",
+      "scope": "RESEARCH_CANDIDATES_ONLY",
+      "catalog": {
+        "path": "data_json/worlds/2627/teams/ITALY.json",
+        "blob": "d03139fce63f52249222186845fd6e5943aa4bf8",
+        "count": 256
+      },
+      "sources": {
+        "membershipC": "https://www.seriec.com/clubs",
+        "membershipDLead": "https://lnd.it/seried/attivita-interregionale/i-gironi-del-campionato-2026-2027/",
+        "municipalData": {
+          "repo": "opendatasicilia/comuni-italiani",
+          "files": [
+            {
+              "path": "dati/comuni.csv",
+              "blob": "1223bef77e60873752347ec51bda6a39d82c1b85"
+            },
+            {
+              "path": "dati/coordinate.csv",
+              "blob": "fa9641d45f92d2946fe4e3ffb643961acdf61f02"
+            },
+            {
+              "path": "dati/wikidata.csv",
+              "blob": "3d7f53b6d2a5c1f540936a7c825dfae9a7999323"
+            }
+          ],
+          "schema": "https://github.com/opendatasicilia/comuni-italiani/blob/main/dati/README.md",
+          "crs": "EPSG:4326",
+          "coordinateRole": "municipal hall point, NOT stadium and NOT direct Wikidata P625 retrieval"
+        }
+      },
+      "notes": [
+        "Each stable game key and UUID is retained; no real membership changes, no results.",
+        "Municipality candidates are manually proposed, not individually certified club-to-city relations. Exact unique municipal name and ISTAT join verifies the location record only. QIDs identify municipalities, not clubs. No automatic choice among multiple locations; no home-venue/registered-seat selection or geographic grouping rule approved.",
+        "Separate reserve parent/venue coordinates; Roma municipality is not Ostia locality. All records remain P for club routing. 42 off-file pool clubs not in this scope; need them if a future route includes them.",
+        "LND real group sizes/members differ from native catalogue; do not replace catalogue."
+      ],
+      "municipalities": {
+        "100005": {
+          "municipality": "Prato",
+          "province": "PO",
+          "region": "Toscana",
+          "lat": 43.935718,
+          "lon": 11.094147,
+          "wikidata": "Q13377"
+        },
+        "101010": {
+          "municipality": "Crotone",
+          "province": "KR",
+          "region": "Calabria",
+          "lat": 39.187389,
+          "lon": 16.878282,
+          "wikidata": "Q6681"
+        },
+        "102047": {
+          "municipality": "Vibo Valentia",
+          "province": "VV",
+          "region": "Calabria",
+          "lat": 38.626656,
+          "lon": 16.098693,
+          "wikidata": "Q13625"
+        },
+        "108015": {
+          "municipality": "Carate Brianza",
+          "province": "MB",
+          "region": "Lombardia",
+          "lat": 45.676549,
+          "lon": 9.237162,
+          "wikidata": "Q40906"
+        },
+        "108033": {
+          "municipality": "Monza",
+          "province": "MB",
+          "region": "Lombardia",
+          "lat": 45.583442,
+          "lon": 9.273526,
+          "wikidata": "Q6252"
+        },
+        "108037": {
+          "municipality": "Renate",
+          "province": "MB",
+          "region": "Lombardia",
+          "lat": 45.724378,
+          "lon": 9.279944,
+          "wikidata": "Q40980"
+        },
+        "108048": {
+          "municipality": "Verano Brianza",
+          "province": "MB",
+          "region": "Lombardia",
+          "lat": 45.688186,
+          "lon": 9.230477,
+          "wikidata": "Q40897"
+        },
+        "108050": {
+          "municipality": "Vimercate",
+          "province": "MB",
+          "region": "Lombardia",
+          "lat": 45.613963,
+          "lon": 9.37006,
+          "wikidata": "Q187696"
+        },
+        "110001": {
+          "municipality": "Andria",
+          "province": "BT",
+          "region": "Puglia",
+          "lat": 41.227646,
+          "lon": 16.295435,
+          "wikidata": "Q13486"
+        },
+        "110002": {
+          "municipality": "Barletta",
+          "province": "BT",
+          "region": "Puglia",
+          "lat": 41.321498,
+          "lon": 16.28687,
+          "wikidata": "Q13470"
+        },
+        "110003": {
+          "municipality": "Bisceglie",
+          "province": "BT",
+          "region": "Puglia",
+          "lat": 41.240274,
+          "lon": 16.501011,
+          "wikidata": "Q23178"
+        },
+        "111041": {
+          "municipality": "Monastir",
+          "province": "SU",
+          "region": "Sardegna",
+          "lat": 39.38474,
+          "lon": 9.044841,
+          "wikidata": "Q284304"
+        },
+        "111042": {
+          "municipality": "Muravera",
+          "province": "SU",
+          "region": "Sardegna",
+          "lat": 39.420945,
+          "lon": 9.573551,
+          "wikidata": "Q284363"
+        },
+        "063049": {
+          "municipality": "Napoli",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.835934,
+          "lon": 14.248783,
+          "wikidata": "Q2634"
+        },
+        "058091": {
+          "municipality": "Roma",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 41.89332,
+          "lon": 12.482932,
+          "wikidata": "Q3940419"
+        },
+        "013075": {
+          "municipality": "Como",
+          "province": "CO",
+          "region": "Lombardia",
+          "lat": 45.939476,
+          "lon": 9.14941,
+          "wikidata": "Q1308"
+        },
+        "001272": {
+          "municipality": "Torino",
+          "province": "TO",
+          "region": "Piemonte",
+          "lat": 45.067755,
+          "lon": 7.682489,
+          "wikidata": "Q495"
+        },
+        "016024": {
+          "municipality": "Bergamo",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.756656,
+          "lon": 9.754219,
+          "wikidata": "Q628"
+        },
+        "037006": {
+          "municipality": "Bologna",
+          "province": "BO",
+          "region": "Emilia-Romagna",
+          "lat": 44.493758,
+          "lon": 11.343031,
+          "wikidata": "Q1891"
+        },
+        "030129": {
+          "municipality": "Udine",
+          "province": "UD",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 46.063463,
+          "lon": 13.235838,
+          "wikidata": "Q2790"
+        },
+        "036040": {
+          "municipality": "Sassuolo",
+          "province": "MO",
+          "region": "Emilia-Romagna",
+          "lat": 44.540977,
+          "lon": 10.782902,
+          "wikidata": "Q8598"
+        },
+        "034027": {
+          "municipality": "Parma",
+          "province": "PR",
+          "region": "Emilia-Romagna",
+          "lat": 44.801368,
+          "lon": 10.328083,
+          "wikidata": "Q2683"
+        },
+        "092009": {
+          "municipality": "Cagliari",
+          "province": "CA",
+          "region": "Sardegna",
+          "lat": 39.216953,
+          "lon": 9.112851,
+          "wikidata": "Q1897"
+        },
+        "048017": {
+          "municipality": "Firenze",
+          "province": "FI",
+          "region": "Toscana",
+          "lat": 43.769871,
+          "lon": 11.255576,
+          "wikidata": "Q2044"
+        },
+        "010025": {
+          "municipality": "Genova",
+          "province": "GE",
+          "region": "Liguria",
+          "lat": 44.40726,
+          "lon": 8.933862,
+          "wikidata": "Q1449"
+        },
+        "075035": {
+          "municipality": "Lecce",
+          "province": "LE",
+          "region": "Puglia",
+          "lat": 40.152217,
+          "lon": 18.226063,
+          "wikidata": "Q13386"
+        },
+        "027042": {
+          "municipality": "Venezia",
+          "province": "VE",
+          "region": "Veneto",
+          "lat": 45.437191,
+          "lon": 12.33459,
+          "wikidata": "Q641"
+        },
+        "060038": {
+          "municipality": "Frosinone",
+          "province": "FR",
+          "region": "Lazio",
+          "lat": 41.628259,
+          "lon": 13.576332,
+          "wikidata": "Q13413"
+        },
+        "082053": {
+          "municipality": "Palermo",
+          "province": "PA",
+          "region": "Sicilia",
+          "lat": 38.111227,
+          "lon": 13.352443,
+          "wikidata": "Q2656"
+        },
+        "079023": {
+          "municipality": "Catanzaro",
+          "province": "CZ",
+          "region": "Calabria",
+          "lat": 38.82996,
+          "lon": 16.431557,
+          "wikidata": "Q3883"
+        },
+        "036023": {
+          "municipality": "Modena",
+          "province": "MO",
+          "region": "Emilia-Romagna",
+          "lat": 44.538473,
+          "lon": 10.935961,
+          "wikidata": "Q279"
+        },
+        "063024": {
+          "municipality": "Castellammare di Stabia",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.694305,
+          "lon": 14.480481,
+          "wikidata": "Q6737"
+        },
+        "064008": {
+          "municipality": "Avellino",
+          "province": "AV",
+          "region": "Campania",
+          "lat": 40.996545,
+          "lon": 15.140569,
+          "wikidata": "Q13433"
+        },
+        "028060": {
+          "municipality": "Padova",
+          "province": "PD",
+          "region": "Veneto",
+          "lat": 45.407717,
+          "lon": 11.873446,
+          "wikidata": "Q617"
+        },
+        "040007": {
+          "municipality": "Cesena",
+          "province": "FC",
+          "region": "Emilia-Romagna",
+          "lat": 44.136352,
+          "lon": 12.242244,
+          "wikidata": "Q6662"
+        },
+        "020030": {
+          "municipality": "Mantova",
+          "province": "MN",
+          "region": "Lombardia",
+          "lat": 45.169362,
+          "lon": 10.670616,
+          "wikidata": "Q6247"
+        },
+        "045003": {
+          "municipality": "Carrara",
+          "province": "MS",
+          "region": "Toscana",
+          "lat": 44.07918,
+          "lon": 10.102353,
+          "wikidata": "Q13372"
+        },
+        "010015": {
+          "municipality": "Chiavari",
+          "province": "GE",
+          "region": "Liguria",
+          "lat": 44.316449,
+          "lon": 9.323338,
+          "wikidata": "Q266941"
+        },
+        "048014": {
+          "municipality": "Empoli",
+          "province": "FI",
+          "region": "Toscana",
+          "lat": 43.719488,
+          "lon": 10.945856,
+          "wikidata": "Q6697"
+        },
+        "021008": {
+          "municipality": "Bolzano",
+          "province": "BZ",
+          "region": "Trentino-Alto Adige/Südtirol",
+          "lat": 46.655942,
+          "lon": 11.229637,
+          "wikidata": "Q6526"
+        },
+        "019036": {
+          "municipality": "Cremona",
+          "province": "CR",
+          "region": "Lombardia",
+          "lat": 45.220864,
+          "lon": 10.037038,
+          "wikidata": "Q6231"
+        },
+        "023091": {
+          "municipality": "Verona",
+          "province": "VR",
+          "region": "Veneto",
+          "lat": 45.438496,
+          "lon": 10.992412,
+          "wikidata": "Q2028"
+        },
+        "050026": {
+          "municipality": "Pisa",
+          "province": "PI",
+          "region": "Toscana",
+          "lat": 43.71594,
+          "lon": 10.401862,
+          "wikidata": "Q13375"
+        },
+        "024116": {
+          "municipality": "Vicenza",
+          "province": "VI",
+          "region": "Veneto",
+          "lat": 45.634859,
+          "lon": 11.406354,
+          "wikidata": "Q6537"
+        },
+        "051002": {
+          "municipality": "Arezzo",
+          "province": "AR",
+          "region": "Toscana",
+          "lat": 43.517202,
+          "lon": 11.763879,
+          "wikidata": "Q13378"
+        },
+        "062008": {
+          "municipality": "Benevento",
+          "province": "BN",
+          "region": "Campania",
+          "lat": 41.247688,
+          "lon": 14.705941,
+          "wikidata": "Q13437"
+        },
+        "044007": {
+          "municipality": "Ascoli Piceno",
+          "province": "AP",
+          "region": "Marche",
+          "lat": 42.88342,
+          "lon": 13.539593,
+          "wikidata": "Q6624"
+        },
+        "017029": {
+          "municipality": "Brescia",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.77958,
+          "lon": 10.425873,
+          "wikidata": "Q6221"
+        },
+        "097042": {
+          "municipality": "Lecco",
+          "province": "LC",
+          "region": "Lombardia",
+          "lat": 45.900548,
+          "lon": 9.412025,
+          "wikidata": "Q6237"
+        },
+        "022205": {
+          "municipality": "Trento",
+          "province": "TN",
+          "region": "Trentino-Alto Adige/Südtirol",
+          "lat": 46.066423,
+          "lon": 11.12576,
+          "wikidata": "Q3376"
+        },
+        "006003": {
+          "municipality": "Alessandria",
+          "province": "AL",
+          "region": "Piemonte",
+          "lat": 44.834953,
+          "lon": 8.74503,
+          "wikidata": "Q6088"
+        },
+        "028032": {
+          "municipality": "Cittadella",
+          "province": "PD",
+          "region": "Veneto",
+          "lat": 45.648794,
+          "lon": 11.78358,
+          "wikidata": "Q6671"
+        },
+        "017096": {
+          "municipality": "Lumezzane",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.648258,
+          "lon": 10.264546,
+          "wikidata": "Q105070"
+        },
+        "024008": {
+          "municipality": "Arzignano",
+          "province": "VI",
+          "region": "Veneto",
+          "lat": 45.519292,
+          "lon": 11.338594,
+          "wikidata": "Q47342"
+        },
+        "015108": {
+          "municipality": "Gorgonzola",
+          "province": "MI",
+          "region": "Lombardia",
+          "lat": 45.531574,
+          "lon": 9.404651,
+          "wikidata": "Q43055"
+        },
+        "016004": {
+          "municipality": "Albino",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.760814,
+          "lon": 9.79683,
+          "wikidata": "Q53489"
+        },
+        "016124": {
+          "municipality": "Leffe",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.800686,
+          "lon": 9.885456,
+          "wikidata": "Q101190"
+        },
+        "016245": {
+          "municipality": "Zanica",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.63946,
+          "lon": 9.684126,
+          "wikidata": "Q101810"
+        },
+        "003106": {
+          "municipality": "Novara",
+          "province": "NO",
+          "region": "Piemonte",
+          "lat": 45.58425,
+          "lon": 8.545997,
+          "wikidata": "Q6046"
+        },
+        "036005": {
+          "municipality": "Carpi",
+          "province": "MO",
+          "region": "Emilia-Romagna",
+          "lat": 44.78357,
+          "lon": 10.885452,
+          "wikidata": "Q100041"
+        },
+        "002158": {
+          "municipality": "Vercelli",
+          "province": "VC",
+          "region": "Piemonte",
+          "lat": 45.555383,
+          "lon": 8.346284,
+          "wikidata": "Q5990"
+        },
+        "017127": {
+          "municipality": "Ospitaletto",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.555222,
+          "lon": 10.073946,
+          "wikidata": "Q105416"
+        },
+        "019035": {
+          "municipality": "Crema",
+          "province": "CR",
+          "region": "Lombardia",
+          "lat": 45.362828,
+          "lon": 9.687457,
+          "wikidata": "Q42793"
+        },
+        "025006": {
+          "municipality": "Belluno",
+          "province": "BL",
+          "region": "Veneto",
+          "lat": 46.280541,
+          "lon": 12.078914,
+          "wikidata": "Q6558"
+        },
+        "026086": {
+          "municipality": "Treviso",
+          "province": "TV",
+          "region": "Veneto",
+          "lat": 45.806691,
+          "lon": 12.206316,
+          "wikidata": "Q5475"
+        },
+        "017067": {
+          "municipality": "Desenzano del Garda",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.469485,
+          "lon": 10.538947,
+          "wikidata": "Q104577"
+        },
+        "039014": {
+          "municipality": "Ravenna",
+          "province": "RA",
+          "region": "Emilia-Romagna",
+          "lat": 44.364061,
+          "lon": 12.059009,
+          "wikidata": "Q13364"
+        },
+        "070006": {
+          "municipality": "Campobasso",
+          "province": "CB",
+          "region": "Molise",
+          "lat": 41.717265,
+          "lon": 14.826227,
+          "wikidata": "Q3497"
+        },
+        "052020": {
+          "municipality": "Piancastagnaio",
+          "province": "SI",
+          "region": "Toscana",
+          "lat": 42.848967,
+          "lon": 11.692881,
+          "wikidata": "Q91292"
+        },
+        "067035": {
+          "municipality": "Pineto",
+          "province": "TE",
+          "region": "Abruzzo",
+          "lat": 42.607771,
+          "lon": 14.067103,
+          "wikidata": "Q51462"
+        },
+        "054024": {
+          "municipality": "Gubbio",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 43.351788,
+          "lon": 12.577267,
+          "wikidata": "Q20458"
+        },
+        "041044": {
+          "municipality": "Pesaro",
+          "province": "PU",
+          "region": "Marche",
+          "lat": 43.909811,
+          "lon": 12.913123,
+          "wikidata": "Q13134"
+        },
+        "049009": {
+          "municipality": "Livorno",
+          "province": "LI",
+          "region": "Toscana",
+          "lat": 42.790219,
+          "lon": 10.340281,
+          "wikidata": "Q6761"
+        },
+        "016053": {
+          "municipality": "Caravaggio",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.49726,
+          "lon": 9.64374,
+          "wikidata": "Q100145"
+        },
+        "040012": {
+          "municipality": "Forlì",
+          "province": "FC",
+          "region": "Emilia-Romagna",
+          "lat": 44.222728,
+          "lon": 12.041273,
+          "wikidata": "Q13367"
+        },
+        "054039": {
+          "municipality": "Perugia",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 43.107032,
+          "lon": 12.402996,
+          "wikidata": "Q3437"
+        },
+        "059011": {
+          "municipality": "Latina",
+          "province": "LT",
+          "region": "Lazio",
+          "lat": 41.459526,
+          "lon": 13.012591,
+          "wikidata": "Q13410"
+        },
+        "044066": {
+          "municipality": "San Benedetto del Tronto",
+          "province": "AP",
+          "region": "Marche",
+          "lat": 42.952533,
+          "lon": 13.880714,
+          "wikidata": "Q13140"
+        },
+        "090064": {
+          "municipality": "Sassari",
+          "province": "SS",
+          "region": "Sardegna",
+          "lat": 40.7778,
+          "lon": 8.921997,
+          "wikidata": "Q13629"
+        },
+        "035033": {
+          "municipality": "Reggio nell'Emilia",
+          "province": "RE",
+          "region": "Emilia-Romagna",
+          "lat": 44.608664,
+          "lon": 10.594797,
+          "wikidata": "Q13360"
+        },
+        "068028": {
+          "municipality": "Pescara",
+          "province": "PE",
+          "region": "Abruzzo",
+          "lat": 42.310262,
+          "lon": 13.95759,
+          "wikidata": "Q2704"
+        },
+        "011015": {
+          "municipality": "La Spezia",
+          "province": "SP",
+          "region": "Liguria",
+          "lat": 44.238366,
+          "lon": 9.691233,
+          "wikidata": "Q8611"
+        },
+        "009064": {
+          "municipality": "Vado Ligure",
+          "province": "SV",
+          "region": "Liguria",
+          "lat": 44.27144,
+          "lon": 8.43822,
+          "wikidata": "Q271350"
+        },
+        "053011": {
+          "municipality": "Grosseto",
+          "province": "GR",
+          "region": "Toscana",
+          "lat": 42.77511,
+          "lon": 11.287804,
+          "wikidata": "Q6716"
+        },
+        "087015": {
+          "municipality": "Catania",
+          "province": "CT",
+          "region": "Sicilia",
+          "lat": 37.502236,
+          "lon": 15.08738,
+          "wikidata": "Q1903"
+        },
+        "065116": {
+          "municipality": "Salerno",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.419442,
+          "lon": 15.310756,
+          "wikidata": "Q1083"
+        },
+        "078045": {
+          "municipality": "Cosenza",
+          "province": "CS",
+          "region": "Calabria",
+          "lat": 39.596685,
+          "lon": 16.333056,
+          "wikidata": "Q13619"
+        },
+        "061022": {
+          "municipality": "Caserta",
+          "province": "CE",
+          "region": "Campania",
+          "lat": 41.203483,
+          "lon": 14.117058,
+          "wikidata": "Q1906"
+        },
+        "075016": {
+          "municipality": "Casarano",
+          "province": "LE",
+          "region": "Puglia",
+          "lat": 40.01082,
+          "lon": 18.161765,
+          "wikidata": "Q52125"
+        },
+        "072030": {
+          "municipality": "Monopoli",
+          "province": "BA",
+          "region": "Puglia",
+          "lat": 40.952237,
+          "lon": 17.299948,
+          "wikidata": "Q51835"
+        },
+        "071020": {
+          "municipality": "Cerignola",
+          "province": "FG",
+          "region": "Puglia",
+          "lat": 41.264812,
+          "lon": 15.899665,
+          "wikidata": "Q19277"
+        },
+        "076063": {
+          "municipality": "Potenza",
+          "province": "PZ",
+          "region": "Basilicata",
+          "lat": 40.518319,
+          "lon": 15.82096,
+          "wikidata": "Q3543"
+        },
+        "015209": {
+          "municipality": "Sesto San Giovanni",
+          "province": "MI",
+          "region": "Lombardia",
+          "lat": 45.535722,
+          "lon": 9.237655,
+          "wikidata": "Q43005"
+        },
+        "072004": {
+          "municipality": "Altamura",
+          "province": "BA",
+          "region": "Puglia",
+          "lat": 40.82856,
+          "lon": 16.552731,
+          "wikidata": "Q19306"
+        },
+        "065037": {
+          "municipality": "Cava de' Tirreni",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.700462,
+          "lon": 14.706263,
+          "wikidata": "Q19272"
+        },
+        "076059": {
+          "municipality": "Picerno",
+          "province": "PZ",
+          "region": "Basilicata",
+          "lat": 40.638456,
+          "lon": 15.635874,
+          "wikidata": "Q52634"
+        },
+        "063080": {
+          "municipality": "Sorrento",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.624906,
+          "lon": 14.374836,
+          "wikidata": "Q72672"
+        },
+        "063034": {
+          "municipality": "Giugliano in Campania",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.928687,
+          "lon": 14.200699,
+          "wikidata": "Q72125"
+        },
+        "071024": {
+          "municipality": "Foggia",
+          "province": "FG",
+          "region": "Puglia",
+          "lat": 41.502811,
+          "lon": 15.4529,
+          "wikidata": "Q13464"
+        },
+        "072006": {
+          "municipality": "Bari",
+          "province": "BA",
+          "region": "Puglia",
+          "lat": 41.125784,
+          "lon": 16.862029,
+          "wikidata": "Q3519"
+        },
+        "065137": {
+          "municipality": "Scafati",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.749989,
+          "lon": 14.526949,
+          "wikidata": "Q42446"
+        },
+        "063083": {
+          "municipality": "Torre Annunziata",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.752524,
+          "lon": 14.455004,
+          "wikidata": "Q72712"
+        },
+        "096004": {
+          "municipality": "Biella",
+          "province": "BI",
+          "region": "Piemonte",
+          "lat": 45.566954,
+          "lon": 8.086912,
+          "wikidata": "Q18021"
+        },
+        "001309": {
+          "municipality": "Vinovo",
+          "province": "TO",
+          "region": "Piemonte",
+          "lat": 44.94839,
+          "lon": 7.633929,
+          "wikidata": "Q10361"
+        },
+        "010059": {
+          "municipality": "Sestri Levante",
+          "province": "GE",
+          "region": "Liguria",
+          "lat": 44.271453,
+          "lon": 9.395863,
+          "wikidata": "Q194081"
+        },
+        "008055": {
+          "municipality": "Sanremo",
+          "province": "IM",
+          "region": "Liguria",
+          "lat": 43.819825,
+          "lon": 7.774883,
+          "wikidata": "Q33962"
+        },
+        "006177": {
+          "municipality": "Valenza",
+          "province": "AL",
+          "region": "Piemonte",
+          "lat": 45.014025,
+          "lon": 8.645821,
+          "wikidata": "Q17689"
+        },
+        "009022": {
+          "municipality": "Celle Ligure",
+          "province": "SV",
+          "region": "Liguria",
+          "lat": 44.346322,
+          "lon": 8.544321,
+          "wikidata": "Q270613"
+        },
+        "009065": {
+          "municipality": "Varazze",
+          "province": "SV",
+          "region": "Liguria",
+          "lat": 44.3593,
+          "lon": 8.575327,
+          "wikidata": "Q271358"
+        },
+        "004203": {
+          "municipality": "Saluzzo",
+          "province": "CN",
+          "region": "Piemonte",
+          "lat": 44.644605,
+          "lon": 7.492601,
+          "wikidata": "Q20454"
+        },
+        "008031": {
+          "municipality": "Imperia",
+          "province": "IM",
+          "region": "Liguria",
+          "lat": 43.958375,
+          "lon": 7.866743,
+          "wikidata": "Q13318"
+        },
+        "006174": {
+          "municipality": "Tortona",
+          "province": "AL",
+          "region": "Piemonte",
+          "lat": 44.89666,
+          "lon": 8.864128,
+          "wikidata": "Q17686"
+        },
+        "003076": {
+          "municipality": "Gozzano",
+          "province": "NO",
+          "region": "Piemonte",
+          "lat": 45.746457,
+          "lon": 8.436067,
+          "wikidata": "Q22462"
+        },
+        "005005": {
+          "municipality": "Asti",
+          "province": "AT",
+          "region": "Piemonte",
+          "lat": 44.826013,
+          "lon": 8.202686,
+          "wikidata": "Q6122"
+        },
+        "004029": {
+          "municipality": "Bra",
+          "province": "CN",
+          "region": "Piemonte",
+          "lat": 44.697678,
+          "lon": 7.854271,
+          "wikidata": "Q18382"
+        },
+        "002016": {
+          "municipality": "Borgosesia",
+          "province": "VC",
+          "region": "Piemonte",
+          "lat": 45.716668,
+          "lon": 8.276857,
+          "wikidata": "Q24901"
+        },
+        "011022": {
+          "municipality": "Portovenere",
+          "province": "SP",
+          "region": "Liguria",
+          "lat": 44.05066,
+          "lon": 9.834458,
+          "wikidata": "Q188315"
+        },
+        "009038": {
+          "municipality": "Millesimo",
+          "province": "SV",
+          "region": "Liguria",
+          "lat": 44.367536,
+          "lon": 8.201746,
+          "wikidata": "Q270858"
+        },
+        "033032": {
+          "municipality": "Piacenza",
+          "province": "PC",
+          "region": "Emilia-Romagna",
+          "lat": 44.847635,
+          "lon": 9.666531,
+          "wikidata": "Q13329"
+        },
+        "017133": {
+          "municipality": "Palazzolo sull'Oglio",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.599069,
+          "lon": 9.884966,
+          "wikidata": "Q111353"
+        },
+        "016042": {
+          "municipality": "Brusaporto",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.670846,
+          "lon": 9.761354,
+          "wikidata": "Q100018"
+        },
+        "016194": {
+          "municipality": "Scanzorosciate",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.710782,
+          "lon": 9.735055,
+          "wikidata": "Q101563"
+        },
+        "017166": {
+          "municipality": "Rovato",
+          "province": "BS",
+          "region": "Lombardia",
+          "lat": 45.567038,
+          "lon": 9.998601,
+          "wikidata": "Q111639"
+        },
+        "016239": {
+          "municipality": "Villa d'Almè",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.749682,
+          "lon": 9.614451,
+          "wikidata": "Q101763"
+        },
+        "016075": {
+          "municipality": "Ciserano",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.585281,
+          "lon": 9.60085,
+          "wikidata": "Q100371"
+        },
+        "023017": {
+          "municipality": "Caldiero",
+          "province": "VR",
+          "region": "Veneto",
+          "lat": 45.414388,
+          "lon": 11.177392,
+          "wikidata": "Q46625"
+        },
+        "016120": {
+          "municipality": "Grumello del Monte",
+          "province": "BG",
+          "region": "Lombardia",
+          "lat": 45.637181,
+          "lon": 9.876759,
+          "wikidata": "Q101161"
+        },
+        "033021": {
+          "municipality": "Fiorenzuola d'Arda",
+          "province": "PC",
+          "region": "Emilia-Romagna",
+          "lat": 44.928084,
+          "lon": 9.910722,
+          "wikidata": "Q102767"
+        },
+        "033049": {
+          "municipality": "Alta Val Tidone",
+          "province": "PC",
+          "region": "Emilia-Romagna",
+          "lat": 44.919977,
+          "lon": 9.347182,
+          "wikidata": "Q47007923"
+        },
+        "015221": {
+          "municipality": "Trezzo sull'Adda",
+          "province": "MI",
+          "region": "Lombardia",
+          "lat": 45.608718,
+          "lon": 9.519844,
+          "wikidata": "Q43090"
+        },
+        "023044": {
+          "municipality": "Legnago",
+          "province": "VR",
+          "region": "Veneto",
+          "lat": 45.192498,
+          "lon": 11.311127,
+          "wikidata": "Q48027"
+        },
+        "027008": {
+          "municipality": "Chioggia",
+          "province": "VE",
+          "region": "Veneto",
+          "lat": 45.218894,
+          "lon": 12.27858,
+          "wikidata": "Q55416"
+        },
+        "028037": {
+          "municipality": "Este",
+          "province": "PD",
+          "region": "Veneto",
+          "lat": 45.224007,
+          "lon": 11.659796,
+          "wikidata": "Q34607"
+        },
+        "030049": {
+          "municipality": "Lignano Sabbiadoro",
+          "province": "UD",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 45.689368,
+          "lon": 13.138566,
+          "wikidata": "Q53273"
+        },
+        "030018": {
+          "municipality": "Carlino",
+          "province": "UD",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 45.80225,
+          "lon": 13.188223,
+          "wikidata": "Q53235"
+        },
+        "030064": {
+          "municipality": "Muzzana del Turgnano",
+          "province": "UD",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 45.818109,
+          "lon": 13.129263,
+          "wikidata": "Q53291"
+        },
+        "024012": {
+          "municipality": "Bassano del Grappa",
+          "province": "VI",
+          "region": "Veneto",
+          "lat": 45.766911,
+          "lon": 11.734347,
+          "wikidata": "Q47094"
+        },
+        "026021": {
+          "municipality": "Conegliano",
+          "province": "TV",
+          "region": "Veneto",
+          "lat": 45.886217,
+          "lon": 12.297757,
+          "wikidata": "Q47224"
+        },
+        "028017": {
+          "municipality": "Campodarsego",
+          "province": "PD",
+          "region": "Veneto",
+          "lat": 45.502855,
+          "lon": 11.907496,
+          "wikidata": "Q34621"
+        },
+        "024004": {
+          "municipality": "Altavilla Vicentina",
+          "province": "VI",
+          "region": "Veneto",
+          "lat": 45.508429,
+          "lon": 11.470686,
+          "wikidata": "Q46867"
+        },
+        "027026": {
+          "municipality": "Noale",
+          "province": "VE",
+          "region": "Veneto",
+          "lat": 45.550123,
+          "lon": 12.072088,
+          "wikidata": "Q46968"
+        },
+        "028077": {
+          "municipality": "San Martino di Lupari",
+          "province": "PD",
+          "region": "Veneto",
+          "lat": 45.648659,
+          "lon": 11.85698,
+          "wikidata": "Q34365"
+        },
+        "021051": {
+          "municipality": "Merano",
+          "province": "BZ",
+          "region": "Trentino-Alto Adige/Südtirol",
+          "lat": 46.669555,
+          "lon": 11.159418,
+          "wikidata": "Q131605"
+        },
+        "032006": {
+          "municipality": "Trieste",
+          "province": "TS",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 45.650481,
+          "lon": 13.793126,
+          "wikidata": "Q546"
+        },
+        "027033": {
+          "municipality": "San Donà di Piave",
+          "province": "VE",
+          "region": "Veneto",
+          "lat": 45.629481,
+          "lon": 12.564106,
+          "wikidata": "Q47557"
+        },
+        "030062": {
+          "municipality": "Mortegliano",
+          "province": "UD",
+          "region": "Friuli-Venezia Giulia",
+          "lat": 45.945806,
+          "lon": 13.172796,
+          "wikidata": "Q53288"
+        },
+        "024100": {
+          "municipality": "Schio",
+          "province": "VI",
+          "region": "Veneto",
+          "lat": 45.711351,
+          "lon": 11.355359,
+          "wikidata": "Q47262"
+        },
+        "097016": {
+          "municipality": "Casatenovo",
+          "province": "LC",
+          "region": "Lombardia",
+          "lat": 45.696378,
+          "lon": 9.311646,
+          "wikidata": "Q42477"
+        },
+        "097048": {
+          "municipality": "Merate",
+          "province": "LC",
+          "region": "Lombardia",
+          "lat": 45.698679,
+          "lon": 9.411648,
+          "wikidata": "Q42931"
+        },
+        "035006": {
+          "municipality": "Brescello",
+          "province": "RE",
+          "region": "Emilia-Romagna",
+          "lat": 44.901224,
+          "lon": 10.515728,
+          "wikidata": "Q111113"
+        },
+        "047014": {
+          "municipality": "Pistoia",
+          "province": "PT",
+          "region": "Toscana",
+          "lat": 43.974096,
+          "lon": 10.868708,
+          "wikidata": "Q13376"
+        },
+        "012133": {
+          "municipality": "Varese",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.839713,
+          "lon": 8.754158,
+          "wikidata": "Q6285"
+        },
+        "018024": {
+          "municipality": "Broni",
+          "province": "PV",
+          "region": "Lombardia",
+          "lat": 45.062162,
+          "lon": 9.261191,
+          "wikidata": "Q40958"
+        },
+        "035020": {
+          "municipality": "Correggio",
+          "province": "RE",
+          "region": "Emilia-Romagna",
+          "lat": 44.770561,
+          "lon": 10.779783,
+          "wikidata": "Q111176"
+        },
+        "098050": {
+          "municipality": "Sant'Angelo Lodigiano",
+          "province": "LO",
+          "region": "Lombardia",
+          "lat": 45.238067,
+          "lon": 9.408656,
+          "wikidata": "Q42220"
+        },
+        "012042": {
+          "municipality": "Castellanza",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.612374,
+          "lon": 8.897038,
+          "wikidata": "Q147015"
+        },
+        "018110": {
+          "municipality": "Pavia",
+          "province": "PV",
+          "region": "Lombardia",
+          "lat": 45.036855,
+          "lon": 9.137825,
+          "wikidata": "Q6259"
+        },
+        "012137": {
+          "municipality": "Venegono Superiore",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.751383,
+          "lon": 8.90476,
+          "wikidata": "Q39649"
+        },
+        "012046": {
+          "municipality": "Castiglione Olona",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.755476,
+          "lon": 8.866883,
+          "wikidata": "Q40274"
+        },
+        "099003": {
+          "municipality": "Coriano",
+          "province": "RN",
+          "region": "Emilia-Romagna",
+          "lat": 43.965186,
+          "lon": 12.602374,
+          "wikidata": "Q111804"
+        },
+        "012026": {
+          "municipality": "Busto Arsizio",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.611906,
+          "lon": 8.852052,
+          "wikidata": "Q1155"
+        },
+        "050029": {
+          "municipality": "Pontedera",
+          "province": "PI",
+          "region": "Toscana",
+          "lat": 43.663454,
+          "lon": 10.635485,
+          "wikidata": "Q103219"
+        },
+        "012121": {
+          "municipality": "Solbiate Arno",
+          "province": "VA",
+          "region": "Lombardia",
+          "lat": 45.719056,
+          "lon": 8.814344,
+          "wikidata": "Q39622"
+        },
+        "015007": {
+          "municipality": "Arconate",
+          "province": "MI",
+          "region": "Lombardia",
+          "lat": 45.540664,
+          "lon": 8.848162,
+          "wikidata": "Q42900"
+        },
+        "046001": {
+          "municipality": "Altopascio",
+          "province": "LU",
+          "region": "Toscana",
+          "lat": 43.815041,
+          "lon": 10.674396,
+          "wikidata": "Q216385"
+        },
+        "052032": {
+          "municipality": "Siena",
+          "province": "SI",
+          "region": "Toscana",
+          "lat": 43.167225,
+          "lon": 11.467181,
+          "wikidata": "Q2751"
+        },
+        "056021": {
+          "municipality": "Civita Castellana",
+          "province": "VT",
+          "region": "Lazio",
+          "lat": 42.295226,
+          "lon": 12.40917,
+          "wikidata": "Q160954"
+        },
+        "046028": {
+          "municipality": "Seravezza",
+          "province": "LU",
+          "region": "Toscana",
+          "lat": 43.994721,
+          "lon": 10.225772,
+          "wikidata": "Q221193"
+        },
+        "051039": {
+          "municipality": "Terranuova Bracciolini",
+          "province": "AR",
+          "region": "Toscana",
+          "lat": 43.551208,
+          "lon": 11.585827,
+          "wikidata": "Q52104"
+        },
+        "048041": {
+          "municipality": "Scandicci",
+          "province": "FI",
+          "region": "Toscana",
+          "lat": 43.75671,
+          "lon": 11.184762,
+          "wikidata": "Q82842"
+        },
+        "051026": {
+          "municipality": "Montevarchi",
+          "province": "AR",
+          "region": "Toscana",
+          "lat": 43.5235,
+          "lon": 11.567591,
+          "wikidata": "Q52089"
+        },
+        "037019": {
+          "municipality": "Castel Maggiore",
+          "province": "BO",
+          "region": "Emilia-Romagna",
+          "lat": 44.575685,
+          "lon": 11.36481,
+          "wikidata": "Q94757"
+        },
+        "046011": {
+          "municipality": "Coreglia Antelminelli",
+          "province": "LU",
+          "region": "Toscana",
+          "lat": 44.063653,
+          "lon": 10.525509,
+          "wikidata": "Q216977"
+        },
+        "046004": {
+          "municipality": "Borgo a Mozzano",
+          "province": "LU",
+          "region": "Toscana",
+          "lat": 43.978948,
+          "lon": 10.545703,
+          "wikidata": "Q216492"
+        },
+        "048054": {
+          "municipality": "Barberino Tavarnelle",
+          "province": "FI",
+          "region": "Toscana",
+          "lat": 43.545562,
+          "lon": 11.204681,
+          "wikidata": "Q60287354"
+        },
+        "053010": {
+          "municipality": "Gavorrano",
+          "province": "GR",
+          "region": "Toscana",
+          "lat": 42.925374,
+          "lon": 10.905803,
+          "wikidata": "Q188598"
+        },
+        "037057": {
+          "municipality": "Sasso Marconi",
+          "province": "BO",
+          "region": "Emilia-Romagna",
+          "lat": 44.399632,
+          "lon": 11.247554,
+          "wikidata": "Q94997"
+        },
+        "055032": {
+          "municipality": "Terni",
+          "province": "TR",
+          "region": "Umbria",
+          "lat": 42.653752,
+          "lon": 12.439812,
+          "wikidata": "Q8621"
+        },
+        "046017": {
+          "municipality": "Lucca",
+          "province": "LU",
+          "region": "Toscana",
+          "lat": 44.017764,
+          "lon": 10.45443,
+          "wikidata": "Q13373"
+        },
+        "037008": {
+          "municipality": "Budrio",
+          "province": "BO",
+          "region": "Emilia-Romagna",
+          "lat": 44.537863,
+          "lon": 11.535498,
+          "wikidata": "Q94617"
+        },
+        "042002": {
+          "municipality": "Ancona",
+          "province": "AN",
+          "region": "Marche",
+          "lat": 43.48012,
+          "lon": 13.218791,
+          "wikidata": "Q3415"
+        },
+        "067041": {
+          "municipality": "Teramo",
+          "province": "TE",
+          "region": "Abruzzo",
+          "lat": 42.658118,
+          "lon": 13.699625,
+          "wikidata": "Q13137"
+        },
+        "067032": {
+          "municipality": "Notaresco",
+          "province": "TE",
+          "region": "Abruzzo",
+          "lat": 42.654145,
+          "lon": 13.894698,
+          "wikidata": "Q51458"
+        },
+        "054018": {
+          "municipality": "Foligno",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 42.956183,
+          "lon": 12.703334,
+          "wikidata": "Q20436"
+        },
+        "066049": {
+          "municipality": "L'Aquila",
+          "province": "AQ",
+          "region": "Abruzzo",
+          "lat": 42.136885,
+          "lon": 13.610341,
+          "wikidata": "Q3476"
+        },
+        "067025": {
+          "municipality": "Giulianova",
+          "province": "TE",
+          "region": "Abruzzo",
+          "lat": 42.753486,
+          "lon": 13.966701,
+          "wikidata": "Q51450"
+        },
+        "042045": {
+          "municipality": "Senigallia",
+          "province": "AN",
+          "region": "Marche",
+          "lat": 43.714906,
+          "lon": 13.217742,
+          "wikidata": "Q124925"
+        },
+        "041015": {
+          "municipality": "Fossombrone",
+          "province": "PU",
+          "region": "Marche",
+          "lat": 43.690797,
+          "lon": 12.812612,
+          "wikidata": "Q190646"
+        },
+        "054013": {
+          "municipality": "Città di Castello",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 43.457421,
+          "lon": 12.240312,
+          "wikidata": "Q20413"
+        },
+        "070078": {
+          "municipality": "Termoli",
+          "province": "CB",
+          "region": "Molise",
+          "lat": 41.998327,
+          "lon": 14.993937,
+          "wikidata": "Q118642"
+        },
+        "043023": {
+          "municipality": "Macerata",
+          "province": "MC",
+          "region": "Marche",
+          "lat": 43.152978,
+          "lon": 13.150882,
+          "wikidata": "Q13135"
+        },
+        "043044": {
+          "municipality": "Recanati",
+          "province": "MC",
+          "region": "Marche",
+          "lat": 43.403508,
+          "lon": 13.548602,
+          "wikidata": "Q83362"
+        },
+        "054001": {
+          "municipality": "Assisi",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 43.071195,
+          "lon": 12.614667,
+          "wikidata": "Q20103"
+        },
+        "067038": {
+          "municipality": "Sant'Egidio alla Vibrata",
+          "province": "TE",
+          "region": "Abruzzo",
+          "lat": 42.821048,
+          "lon": 13.717891,
+          "wikidata": "Q51464"
+        },
+        "041068": {
+          "municipality": "Vallefoglia",
+          "province": "PU",
+          "region": "Marche",
+          "lat": 43.828405,
+          "lon": 12.7247,
+          "wikidata": "Q15516697"
+        },
+        "069046": {
+          "municipality": "Lanciano",
+          "province": "CH",
+          "region": "Abruzzo",
+          "lat": 42.230532,
+          "lon": 14.390779,
+          "wikidata": "Q8645"
+        },
+        "054041": {
+          "municipality": "Pietralunga",
+          "province": "PG",
+          "region": "Umbria",
+          "lat": 43.442205,
+          "lon": 12.437194,
+          "wikidata": "Q20513"
+        },
+        "065088": {
+          "municipality": "Pagani",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.749888,
+          "lon": 14.613323,
+          "wikidata": "Q81263"
+        },
+        "058003": {
+          "municipality": "Albano Laziale",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 41.728889,
+          "lon": 12.658269,
+          "wikidata": "Q191115"
+        },
+        "065154": {
+          "municipality": "Vallo della Lucania",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.229704,
+          "lon": 15.26576,
+          "wikidata": "Q81786"
+        },
+        "063002": {
+          "municipality": "Afragola",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.926012,
+          "lon": 14.310831,
+          "wikidata": "Q71610"
+        },
+        "091089": {
+          "municipality": "Tertenia",
+          "province": "NU",
+          "region": "Sardegna",
+          "lat": 39.696757,
+          "lon": 9.577684,
+          "wikidata": "Q340611"
+        },
+        "058079": {
+          "municipality": "Pomezia",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 41.667529,
+          "lon": 12.504786,
+          "wikidata": "Q243172"
+        },
+        "090091": {
+          "municipality": "Budoni",
+          "province": "SS",
+          "region": "Sardegna",
+          "lat": 40.707631,
+          "lon": 9.69949,
+          "wikidata": "Q340683"
+        },
+        "065135": {
+          "municipality": "Sarno",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.810811,
+          "lon": 14.619839,
+          "wikidata": "Q81658"
+        },
+        "058007": {
+          "municipality": "Anzio",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 41.447101,
+          "lon": 12.628562,
+          "wikidata": "Q241717"
+        },
+        "058015": {
+          "municipality": "Campagnano di Roma",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 42.141078,
+          "lon": 12.383669,
+          "wikidata": "Q241911"
+        },
+        "058120": {
+          "municipality": "Fiumicino",
+          "province": "RM",
+          "region": "Lazio",
+          "lat": 41.767566,
+          "lon": 12.233947,
+          "wikidata": "Q19326"
+        },
+        "090051": {
+          "municipality": "Ossi",
+          "province": "SS",
+          "region": "Sardegna",
+          "lat": 40.67486,
+          "lon": 8.591714,
+          "wikidata": "Q391142"
+        },
+        "094052": {
+          "municipality": "Venafro",
+          "province": "IS",
+          "region": "Molise",
+          "lat": 41.483425,
+          "lon": 14.045112,
+          "wikidata": "Q279711"
+        },
+        "073013": {
+          "municipality": "Martina Franca",
+          "province": "TA",
+          "region": "Puglia",
+          "lat": 40.704238,
+          "lon": 17.339991,
+          "wikidata": "Q52020"
+        },
+        "075052": {
+          "municipality": "Nardò",
+          "province": "LE",
+          "region": "Puglia",
+          "lat": 40.176261,
+          "lon": 18.030637,
+          "wikidata": "Q52169"
+        },
+        "072023": {
+          "municipality": "Gravina in Puglia",
+          "province": "BA",
+          "region": "Puglia",
+          "lat": 40.819725,
+          "lon": 16.422779,
+          "wikidata": "Q51829"
+        },
+        "065078": {
+          "municipality": "Nocera Inferiore",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.747213,
+          "lon": 14.64332,
+          "wikidata": "Q81138"
+        },
+        "074008": {
+          "municipality": "Francavilla Fontana",
+          "province": "BR",
+          "region": "Puglia",
+          "lat": 40.530162,
+          "lon": 17.582677,
+          "wikidata": "Q51866"
+        },
+        "076034": {
+          "municipality": "Francavilla in Sinni",
+          "province": "PZ",
+          "region": "Basilicata",
+          "lat": 40.080192,
+          "lon": 16.203224,
+          "wikidata": "Q52572"
+        },
+        "063052": {
+          "municipality": "Palma Campania",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.864917,
+          "lon": 14.548733,
+          "wikidata": "Q72342"
+        },
+        "063060": {
+          "municipality": "Pozzuoli",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.822643,
+          "lon": 14.121911,
+          "wikidata": "Q72425"
+        },
+        "071029": {
+          "municipality": "Manfredonia",
+          "province": "FG",
+          "region": "Puglia",
+          "lat": 41.625473,
+          "lon": 15.909593,
+          "wikidata": "Q19286"
+        },
+        "063037": {
+          "municipality": "Ischia",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.734205,
+          "lon": 13.947125,
+          "wikidata": "Q72134"
+        },
+        "063084": {
+          "municipality": "Torre del Greco",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.787921,
+          "lon": 14.368281,
+          "wikidata": "Q72719"
+        },
+        "074001": {
+          "municipality": "Brindisi",
+          "province": "BR",
+          "region": "Puglia",
+          "lat": 40.636227,
+          "lon": 17.688501,
+          "wikidata": "Q13496"
+        },
+        "061083": {
+          "municipality": "Santa Maria Capua Vetere",
+          "province": "CE",
+          "region": "Campania",
+          "lat": 41.079922,
+          "lon": 14.256397,
+          "wikidata": "Q58894"
+        },
+        "065050": {
+          "municipality": "Eboli",
+          "province": "SA",
+          "region": "Campania",
+          "lat": 40.617515,
+          "lon": 15.056944,
+          "wikidata": "Q80933"
+        },
+        "063031": {
+          "municipality": "Forio",
+          "province": "NA",
+          "region": "Campania",
+          "lat": 40.736842,
+          "lon": 13.858135,
+          "wikidata": "Q72114"
+        },
+        "085004": {
+          "municipality": "Caltanissetta",
+          "province": "CL",
+          "region": "Sicilia",
+          "lat": 37.489941,
+          "lon": 14.063162,
+          "wikidata": "Q13680"
+        },
+        "080063": {
+          "municipality": "Reggio di Calabria",
+          "province": "RC",
+          "region": "Calabria",
+          "lat": 38.103539,
+          "lon": 15.639756,
+          "wikidata": "Q8471"
+        },
+        "083005": {
+          "municipality": "Barcellona Pozzo di Gotto",
+          "province": "ME",
+          "region": "Sicilia",
+          "lat": 38.148306,
+          "lon": 15.217552,
+          "wikidata": "Q42495"
+        },
+        "079160": {
+          "municipality": "Lamezia Terme",
+          "province": "CZ",
+          "region": "Calabria",
+          "lat": 38.964507,
+          "lon": 16.302145,
+          "wikidata": "Q53643"
+        },
+        "083049": {
+          "municipality": "Milazzo",
+          "province": "ME",
+          "region": "Sicilia",
+          "lat": 38.220805,
+          "lon": 15.241513,
+          "wikidata": "Q487929"
+        },
+        "085007": {
+          "municipality": "Gela",
+          "province": "CL",
+          "region": "Sicilia",
+          "lat": 37.066436,
+          "lon": 14.250244,
+          "wikidata": "Q39971"
+        },
+        "084017": {
+          "municipality": "Favara",
+          "province": "AG",
+          "region": "Sicilia",
+          "lat": 37.316197,
+          "lon": 13.662417,
+          "wikidata": "Q431544"
+        },
+        "086009": {
+          "municipality": "Enna",
+          "province": "EN",
+          "region": "Sicilia",
+          "lat": 37.566757,
+          "lon": 14.280747,
+          "wikidata": "Q13687"
+        },
+        "088009": {
+          "municipality": "Ragusa",
+          "province": "RG",
+          "region": "Sicilia",
+          "lat": 36.921983,
+          "lon": 14.721345,
+          "wikidata": "Q13674"
+        },
+        "089017": {
+          "municipality": "Siracusa",
+          "province": "SR",
+          "region": "Sicilia",
+          "lat": 37.064614,
+          "lon": 15.29072,
+          "wikidata": "Q13670"
+        },
+        "081021": {
+          "municipality": "Trapani",
+          "province": "TP",
+          "region": "Sicilia",
+          "lat": 38.017432,
+          "lon": 12.515992,
+          "wikidata": "Q13664"
+        },
+        "088006": {
+          "municipality": "Modica",
+          "province": "RG",
+          "region": "Sicilia",
+          "lat": 36.858921,
+          "lon": 14.761302,
+          "wikidata": "Q34102"
+        },
+        "078101": {
+          "municipality": "Praia a Mare",
+          "province": "CS",
+          "region": "Calabria",
+          "lat": 39.900902,
+          "lon": 15.779276,
+          "wikidata": "Q53938"
+        },
+        "078149": {
+          "municipality": "Tortora",
+          "province": "CS",
+          "region": "Calabria",
+          "lat": 39.941303,
+          "lon": 15.805176,
+          "wikidata": "Q54028"
+        },
+        "089002": {
+          "municipality": "Avola",
+          "province": "SR",
+          "region": "Sicilia",
+          "lat": 36.909516,
+          "lon": 15.135001,
+          "wikidata": "Q489929"
+        },
+        "084021": {
+          "municipality": "Licata",
+          "province": "AG",
+          "region": "Sicilia",
+          "lat": 37.101636,
+          "lon": 13.937615,
+          "wikidata": "Q431760"
+        },
+        "015146": {
+          "municipality": "Milano",
+          "province": "MI",
+          "region": "Lombardia",
+          "wikidata": "Q490",
+          "wikidataSource": "https://www.wikidata.org/wiki/Q490",
+          "lat": 45.4668,
+          "lon": 9.1905
+        },
+        "058047": {
+          "municipality": "Guidonia Montecelio",
+          "province": "RM",
+          "region": "Lazio",
+          "wikidata": "Q242710",
+          "wikidataSource": "https://www.wikidata.org/wiki/Q242710",
+          "lat": 41.984273,
+          "lon": 12.695319
+        }
+      },
+      "clubs": [
+        {
+          "club": "20:1",
+          "uuid": "5ea29452-fd30-51c0-ab1d-970521e8e08a",
+          "name": "INTER",
+          "division": 0,
+          "municipalityCandidates": [
+            "015146"
+          ],
+          "query": "Milano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:2",
+          "uuid": "64f78ca6-a835-568d-a2dc-fa7430bf029d",
+          "name": "NAPOLI",
+          "division": 0,
+          "municipalityCandidates": [
+            "063049"
+          ],
+          "query": "Napoli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:3",
+          "uuid": "28248df7-6296-55eb-a4f9-e9316191b9b9",
+          "name": "ROMA",
+          "division": 0,
+          "municipalityCandidates": [
+            "058091"
+          ],
+          "query": "Roma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:4",
+          "uuid": "eff5ba85-934d-5e0c-aebf-d38858b9576f",
+          "name": "COMO",
+          "division": 0,
+          "municipalityCandidates": [
+            "013075"
+          ],
+          "query": "Como",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:5",
+          "uuid": "c219c629-1d36-57b4-9f8c-898ae2b7558c",
+          "name": "MILAN",
+          "division": 0,
+          "municipalityCandidates": [
+            "015146"
+          ],
+          "query": "Milano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:6",
+          "uuid": "12cc22f0-814f-59cf-ab15-f68fd7ba8327",
+          "name": "JUVENTUS",
+          "division": 0,
+          "municipalityCandidates": [
+            "001272"
+          ],
+          "query": "Torino",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:7",
+          "uuid": "91bf8ac9-f9fc-5d50-a6d3-4b15c3292ead",
+          "name": "ATALANTA",
+          "division": 0,
+          "municipalityCandidates": [
+            "016024"
+          ],
+          "query": "Bergamo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:8",
+          "uuid": "61186117-fdb8-5c7a-b36e-8152d671c128",
+          "name": "BOLOGNA",
+          "division": 0,
+          "municipalityCandidates": [
+            "037006"
+          ],
+          "query": "Bologna",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:9",
+          "uuid": "8f1f7bee-15c9-5e08-9965-eb7e01eda8dc",
+          "name": "LAZIO",
+          "division": 0,
+          "municipalityCandidates": [
+            "058091"
+          ],
+          "query": "Roma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:10",
+          "uuid": "5067b719-58bb-5843-86b8-372ab145f72b",
+          "name": "UDINESE",
+          "division": 0,
+          "municipalityCandidates": [
+            "030129"
+          ],
+          "query": "Udine",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:11",
+          "uuid": "d4955232-a9b2-5ffa-9de5-5e8d7ff68389",
+          "name": "SASSUOLO",
+          "division": 0,
+          "municipalityCandidates": [
+            "036040"
+          ],
+          "query": "Sassuolo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:12",
+          "uuid": "b62f2ba1-45d4-5378-a2e9-81a4cc75246c",
+          "name": "TORINO",
+          "division": 0,
+          "municipalityCandidates": [
+            "001272"
+          ],
+          "query": "Torino",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:13",
+          "uuid": "425fe11b-5415-5d58-bb46-a23e4a42c6f5",
+          "name": "PARMA",
+          "division": 0,
+          "municipalityCandidates": [
+            "034027"
+          ],
+          "query": "Parma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:14",
+          "uuid": "8a99a7aa-d10c-5928-b72c-cc7831fcd9e9",
+          "name": "CAGLIARI",
+          "division": 0,
+          "municipalityCandidates": [
+            "092009"
+          ],
+          "query": "Cagliari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:15",
+          "uuid": "8b5c5ae4-b9b0-5934-a5d2-223581ce5a2d",
+          "name": "FIORENTINA",
+          "division": 0,
+          "municipalityCandidates": [
+            "048017"
+          ],
+          "query": "Firenze",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:16",
+          "uuid": "a164d132-084c-5ba4-a640-e7067ffadfa0",
+          "name": "GENOA",
+          "division": 0,
+          "municipalityCandidates": [
+            "010025"
+          ],
+          "query": "Genova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:17",
+          "uuid": "c97b7ac8-1a16-5231-905c-619fa96ae8d8",
+          "name": "LECCE",
+          "division": 0,
+          "municipalityCandidates": [
+            "075035"
+          ],
+          "query": "Lecce",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:18",
+          "uuid": "0fc4dcde-e332-5568-8cf2-fe55b9639158",
+          "name": "VENEZIA",
+          "division": 0,
+          "municipalityCandidates": [
+            "027042"
+          ],
+          "query": "Venezia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:19",
+          "uuid": "9bcb6abf-4e14-5ec3-8661-e62fd213a6a6",
+          "name": "FROSINONE",
+          "division": 0,
+          "municipalityCandidates": [
+            "060038"
+          ],
+          "query": "Frosinone",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:20",
+          "uuid": "f27e7ddb-8932-5769-8f13-f3dccaef2b46",
+          "name": "MONZA",
+          "division": 0,
+          "municipalityCandidates": [
+            "108033"
+          ],
+          "query": "Monza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:21",
+          "uuid": "b5e4f29f-5cb0-59af-87a0-89385f384ece",
+          "name": "PALERMO",
+          "division": 1,
+          "municipalityCandidates": [
+            "082053"
+          ],
+          "query": "Palermo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:22",
+          "uuid": "c4d2c9fa-80fd-51da-acd8-225754e1d32e",
+          "name": "CATANZARO",
+          "division": 1,
+          "municipalityCandidates": [
+            "079023"
+          ],
+          "query": "Catanzaro",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:23",
+          "uuid": "e0d80974-50a0-55d5-8afb-a356c8ad2acb",
+          "name": "MODENA",
+          "division": 1,
+          "municipalityCandidates": [
+            "036023"
+          ],
+          "query": "Modena",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:24",
+          "uuid": "b46c264c-faf4-5976-ad82-78dcf51d1c6b",
+          "name": "JUVE STABIA",
+          "division": 1,
+          "municipalityCandidates": [
+            "063024"
+          ],
+          "query": "Castellammare di Stabia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:25",
+          "uuid": "080b1b93-068c-5cc2-bc74-764d2f411694",
+          "name": "AVELLINO",
+          "division": 1,
+          "municipalityCandidates": [
+            "064008"
+          ],
+          "query": "Avellino",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:26",
+          "uuid": "b0c6f0ec-6ea2-52c4-abcf-2e7bd2081f83",
+          "name": "PADOVA",
+          "division": 1,
+          "municipalityCandidates": [
+            "028060"
+          ],
+          "query": "Padova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:27",
+          "uuid": "3ab97d03-3479-5a1c-8f39-fbd6286359fc",
+          "name": "CESENA",
+          "division": 1,
+          "municipalityCandidates": [
+            "040007"
+          ],
+          "query": "Cesena",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:28",
+          "uuid": "9442ca4f-29f1-5856-a883-aedaee7a3ac7",
+          "name": "MANTOVA",
+          "division": 1,
+          "municipalityCandidates": [
+            "020030"
+          ],
+          "query": "Mantova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:29",
+          "uuid": "320ca4e4-dc81-5658-b63d-05bf2cab95e3",
+          "name": "CARRARESE",
+          "division": 1,
+          "municipalityCandidates": [
+            "045003"
+          ],
+          "query": "Carrara",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:30",
+          "uuid": "5b7f72a5-44a7-5738-aa6e-468b9b189f62",
+          "name": "SAMPDORIA",
+          "division": 1,
+          "municipalityCandidates": [
+            "010025"
+          ],
+          "query": "Genova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:31",
+          "uuid": "8ce1ed54-235c-58f6-a097-6fb74fa4d416",
+          "name": "VIRTUS ENTELLA",
+          "division": 1,
+          "municipalityCandidates": [
+            "010015"
+          ],
+          "query": "Chiavari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:32",
+          "uuid": "e87914da-7cc1-5f30-a181-2625a12fd892",
+          "name": "EMPOLI",
+          "division": 1,
+          "municipalityCandidates": [
+            "048014"
+          ],
+          "query": "Empoli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:33",
+          "uuid": "b237a800-ee37-5c59-b0f0-ae92c209b6d7",
+          "name": "SUDTIROL",
+          "division": 1,
+          "municipalityCandidates": [
+            "021008"
+          ],
+          "query": "Bolzano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:34",
+          "uuid": "4df3a062-d609-518d-959f-41f0ff2b39fc",
+          "name": "CREMONESE",
+          "division": 1,
+          "municipalityCandidates": [
+            "019036"
+          ],
+          "query": "Cremona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:35",
+          "uuid": "d2c95290-e06e-5b08-beec-95b910fe2ad2",
+          "name": "HELLAS VERONA",
+          "division": 1,
+          "municipalityCandidates": [
+            "023091"
+          ],
+          "query": "Verona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:36",
+          "uuid": "762d2f2e-d821-5399-95af-509499681927",
+          "name": "PISA",
+          "division": 1,
+          "municipalityCandidates": [
+            "050026"
+          ],
+          "query": "Pisa",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:37",
+          "uuid": "325e48e3-bfad-591d-8f7b-a877135402e4",
+          "name": "VICENZA",
+          "division": 1,
+          "municipalityCandidates": [
+            "024116"
+          ],
+          "query": "Vicenza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:38",
+          "uuid": "a76f50b2-0597-5e4e-a993-022129f4f403",
+          "name": "AREZZO",
+          "division": 1,
+          "municipalityCandidates": [
+            "051002"
+          ],
+          "query": "Arezzo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:39",
+          "uuid": "c2016de0-6738-5b0f-8d77-879e08b7e01e",
+          "name": "BENEVENTO",
+          "division": 1,
+          "municipalityCandidates": [
+            "062008"
+          ],
+          "query": "Benevento",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:40",
+          "uuid": "42a13fc8-1d6b-5e84-8836-2fbf72769dd9",
+          "name": "ASCOLI",
+          "division": 1,
+          "municipalityCandidates": [
+            "044007"
+          ],
+          "query": "Ascoli Piceno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:41",
+          "uuid": "73b1d081-22dc-5412-9c7d-6534a0aa6ae0",
+          "name": "UNION BRESCIA",
+          "division": 2,
+          "municipalityCandidates": [
+            "017029"
+          ],
+          "query": "Brescia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:42",
+          "uuid": "f4fd5936-f910-5c06-939d-fe8017f5c31f",
+          "name": "RENATE",
+          "division": 2,
+          "municipalityCandidates": [
+            "108037"
+          ],
+          "query": "Renate",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:43",
+          "uuid": "d8b7c8e3-61ed-51ad-af72-9cbfd9d6fabc",
+          "name": "LECCO",
+          "division": 2,
+          "municipalityCandidates": [
+            "097042"
+          ],
+          "query": "Lecco",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:44",
+          "uuid": "110c67a9-ba2d-5148-b80f-494d334d77cb",
+          "name": "TRENTO",
+          "division": 2,
+          "municipalityCandidates": [
+            "022205"
+          ],
+          "query": "Trento",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:45",
+          "uuid": "b466c34d-cef5-5ed3-ba37-eabfba1891f4",
+          "name": "JUVENTUS NG",
+          "division": 2,
+          "municipalityCandidates": [
+            "001272",
+            "006003"
+          ],
+          "query": "Torino;Alessandria",
+          "clubLocationStatus": "P",
+          "role": "parent_city_and_home_venue",
+          "source": "https://www.juventus.com/it/news/articoli/la-juventus-next-gen-giochera-al-moccagatta-anche-nella-stagione-2026-27",
+          "note": "Torino parent; Alessandria home 2026/27."
+        },
+        {
+          "club": "20:46",
+          "uuid": "a6cdc4f9-a2b8-5136-a250-c114b45f8398",
+          "name": "CITTADELLA",
+          "division": 2,
+          "municipalityCandidates": [
+            "028032"
+          ],
+          "query": "Cittadella",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:47",
+          "uuid": "7c7af138-92f8-5403-9650-f3b86193aabc",
+          "name": "LUMEZZANE",
+          "division": 2,
+          "municipalityCandidates": [
+            "017096"
+          ],
+          "query": "Lumezzane",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:48",
+          "uuid": "21967dd7-869b-5744-8275-26c38c820336",
+          "name": "ALCIONE MILANO",
+          "division": 2,
+          "municipalityCandidates": [
+            "015146"
+          ],
+          "query": "Milano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:49",
+          "uuid": "a4b862db-521b-5f26-b066-8d59bdecbdf3",
+          "name": "ARZIGNANO V.",
+          "division": 2,
+          "municipalityCandidates": [
+            "024008"
+          ],
+          "query": "Arzignano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:50",
+          "uuid": "5e5dc153-cedc-5165-af9e-472ffae3287e",
+          "name": "GIANA ERMINIO",
+          "division": 2,
+          "municipalityCandidates": [
+            "015108"
+          ],
+          "query": "Gorgonzola",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:51",
+          "uuid": "2827e5cc-99a6-5b25-895d-2f15673ae056",
+          "name": "ALBINOLEFFE",
+          "division": 2,
+          "municipalityCandidates": [
+            "016004",
+            "016124",
+            "016245"
+          ],
+          "query": "Albino;Leffe;Zanica",
+          "clubLocationStatus": "P",
+          "role": "multi_municipality",
+          "note": "Albino/Leffe names; Zanica facility candidate; do not choose silently."
+        },
+        {
+          "club": "20:52",
+          "uuid": "1b5ae8fa-0d33-5ace-b749-0272eed6454a",
+          "name": "NOVARA",
+          "division": 2,
+          "municipalityCandidates": [
+            "003106"
+          ],
+          "query": "Novara",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:53",
+          "uuid": "304e4917-60f1-5d58-bef0-b6bab3b98666",
+          "name": "CARPI",
+          "division": 2,
+          "municipalityCandidates": [
+            "036005"
+          ],
+          "query": "Carpi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:54",
+          "uuid": "c8c42235-14a3-5529-b52b-59e21bffdb55",
+          "name": "PRO VERCELLI",
+          "division": 2,
+          "municipalityCandidates": [
+            "002158"
+          ],
+          "query": "Vercelli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:55",
+          "uuid": "18629191-0b83-5e3d-8a2d-ea69dcbe4ed6",
+          "name": "OSPITALETTO F.",
+          "division": 2,
+          "municipalityCandidates": [
+            "017127"
+          ],
+          "query": "Ospitaletto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:56",
+          "uuid": "60b30cfd-033b-5048-8996-cc4508d4b635",
+          "name": "PERGOLETTESE",
+          "division": 2,
+          "municipalityCandidates": [
+            "019035"
+          ],
+          "query": "Crema",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:57",
+          "uuid": "d9c2302d-1124-5ebc-b12e-bcba5e42a047",
+          "name": "DOLOMITI BELL.",
+          "division": 2,
+          "municipalityCandidates": [
+            "025006"
+          ],
+          "query": "Belluno",
+          "clubLocationStatus": "P",
+          "role": "club_municipality",
+          "source": "https://www.seriec.com/clubs/dolomiti-bellunesi"
+        },
+        {
+          "club": "20:58",
+          "uuid": "053ac368-0145-5e69-8485-54aa79c60d12",
+          "name": "FOLGORE CARATESE",
+          "division": 2,
+          "municipalityCandidates": [
+            "108015",
+            "108048"
+          ],
+          "query": "Carate Brianza;Verano Brianza",
+          "clubLocationStatus": "P",
+          "role": "multi_municipality",
+          "source": "https://sportitaliavillage.it/stadio-sportitalia-village/"
+        },
+        {
+          "club": "20:59",
+          "uuid": "250cabfe-5b8a-521f-b6a9-b40db051b59f",
+          "name": "TREVISO",
+          "division": 2,
+          "municipalityCandidates": [
+            "026086"
+          ],
+          "query": "Treviso",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:60",
+          "uuid": "71a32ebd-6442-5745-b36e-999e08cca3e1",
+          "name": "DESENZANO",
+          "division": 2,
+          "municipalityCandidates": [
+            "017067"
+          ],
+          "query": "Desenzano del Garda",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:61",
+          "uuid": "668dedc7-e44c-5394-a6a2-aa31a0e61493",
+          "name": "RAVENNA",
+          "division": 3,
+          "municipalityCandidates": [
+            "039014"
+          ],
+          "query": "Ravenna",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:62",
+          "uuid": "85ef8e52-97df-569a-9604-0e9547a0b683",
+          "name": "CAMPOBASSO",
+          "division": 3,
+          "municipalityCandidates": [
+            "070006"
+          ],
+          "query": "Campobasso",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:63",
+          "uuid": "4552b098-37de-510a-9d12-994e7e3b35a6",
+          "name": "PIANESE",
+          "division": 3,
+          "municipalityCandidates": [
+            "052020"
+          ],
+          "query": "Piancastagnaio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:64",
+          "uuid": "10d444b6-27ac-5110-8e8b-d0cda3e14428",
+          "name": "PINETO",
+          "division": 3,
+          "municipalityCandidates": [
+            "067035"
+          ],
+          "query": "Pineto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:65",
+          "uuid": "754f7264-7175-581a-a98f-8c7048d67f3a",
+          "name": "GUBBIO",
+          "division": 3,
+          "municipalityCandidates": [
+            "054024"
+          ],
+          "query": "Gubbio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:66",
+          "uuid": "8ecf8b9c-dbc2-5232-962d-5e56f2e42ae4",
+          "name": "VIS PESARO",
+          "division": 3,
+          "municipalityCandidates": [
+            "041044"
+          ],
+          "query": "Pesaro",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:67",
+          "uuid": "8d007b29-4fee-50d5-8e64-62354513b7b0",
+          "name": "LIVORNO",
+          "division": 3,
+          "municipalityCandidates": [
+            "049009"
+          ],
+          "query": "Livorno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:68",
+          "uuid": "b1262273-ed9f-540f-a011-699b3ccd1694",
+          "name": "ATALANTA U23",
+          "division": 3,
+          "municipalityCandidates": [
+            "016024",
+            "016053"
+          ],
+          "query": "Bergamo;Caravaggio",
+          "clubLocationStatus": "P",
+          "role": "parent_city_and_home_venue",
+          "source": "https://www.atalanta.it/news/under-23-partnership-atalanta-comune-e-usd-caravaggio",
+          "note": "Bergamo parent; Caravaggio home."
+        },
+        {
+          "club": "20:69",
+          "uuid": "6eb4365d-22d5-5d81-a3dd-ffb431725831",
+          "name": "FORLI",
+          "division": 3,
+          "municipalityCandidates": [
+            "040012"
+          ],
+          "query": "Forlì",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:70",
+          "uuid": "67b378cb-bcb9-51c5-98e4-93c405e27b23",
+          "name": "PERUGIA",
+          "division": 3,
+          "municipalityCandidates": [
+            "054039"
+          ],
+          "query": "Perugia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:71",
+          "uuid": "582b420c-d156-561d-90f4-2ca7678074af",
+          "name": "LATINA",
+          "division": 3,
+          "municipalityCandidates": [
+            "059011"
+          ],
+          "query": "Latina",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:72",
+          "uuid": "904fff26-ad56-53cb-a34d-e522a2e7014c",
+          "name": "GUIDONIA M.",
+          "division": 3,
+          "municipalityCandidates": [
+            "058047"
+          ],
+          "query": "Guidonia Montecelio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:73",
+          "uuid": "a348088d-0c6e-5bd3-ab43-87678014c412",
+          "name": "SAMBENEDETTESE",
+          "division": 3,
+          "municipalityCandidates": [
+            "044066"
+          ],
+          "query": "San Benedetto del Tronto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:74",
+          "uuid": "9f59b024-6f85-51ae-8f86-f171cacb9a8a",
+          "name": "TORRES",
+          "division": 3,
+          "municipalityCandidates": [
+            "090064"
+          ],
+          "query": "Sassari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:75",
+          "uuid": "2354300e-e760-553c-8974-f6c029629362",
+          "name": "REGGIANA",
+          "division": 3,
+          "municipalityCandidates": [
+            "035033"
+          ],
+          "query": "Reggio nell'Emilia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:76",
+          "uuid": "9dcd1984-b97d-5d94-bed2-ac63d29d74f5",
+          "name": "PESCARA",
+          "division": 3,
+          "municipalityCandidates": [
+            "068028"
+          ],
+          "query": "Pescara",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:77",
+          "uuid": "f5a4743f-20f4-588e-9685-ed55ea10ef8d",
+          "name": "SPEZIA",
+          "division": 3,
+          "municipalityCandidates": [
+            "011015"
+          ],
+          "query": "La Spezia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:78",
+          "uuid": "7ee41739-3289-5e26-99ce-5760c8c47584",
+          "name": "VADO",
+          "division": 3,
+          "municipalityCandidates": [
+            "009064"
+          ],
+          "query": "Vado Ligure",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:79",
+          "uuid": "7ca8aa76-7295-52bb-a199-281b4e296ad0",
+          "name": "GROSSETO",
+          "division": 3,
+          "municipalityCandidates": [
+            "053011"
+          ],
+          "query": "Grosseto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:80",
+          "uuid": "1a5d2f4e-7525-5cea-a98c-d825aa117cc4",
+          "name": "OSTIAMARE",
+          "division": 3,
+          "municipalityCandidates": [
+            "058091"
+          ],
+          "query": "Roma",
+          "clubLocationStatus": "P",
+          "role": "municipality_not_locality",
+          "note": "Ostia locality; Roma municipality, not Ostia stadium coordinates."
+        },
+        {
+          "club": "20:81",
+          "uuid": "ef4c70b1-dc9d-5ae3-ae81-fd2b7ea89c34",
+          "name": "CATANIA",
+          "division": 4,
+          "municipalityCandidates": [
+            "087015"
+          ],
+          "query": "Catania",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:82",
+          "uuid": "8eaf6342-2afb-542c-b5c6-211ad19abcbd",
+          "name": "SALERNITANA",
+          "division": 4,
+          "municipalityCandidates": [
+            "065116"
+          ],
+          "query": "Salerno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:83",
+          "uuid": "0ae797b6-458b-536b-8cbb-62d5cc21cc0d",
+          "name": "COSENZA",
+          "division": 4,
+          "municipalityCandidates": [
+            "078045"
+          ],
+          "query": "Cosenza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:84",
+          "uuid": "e9706cb0-2274-55e5-b3b8-82147739270c",
+          "name": "CASERTANA",
+          "division": 4,
+          "municipalityCandidates": [
+            "061022"
+          ],
+          "query": "Caserta",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:85",
+          "uuid": "bd17df49-2e7d-5cbd-8e6d-d79c42eb9d12",
+          "name": "CROTONE",
+          "division": 4,
+          "municipalityCandidates": [
+            "101010"
+          ],
+          "query": "Crotone",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:86",
+          "uuid": "5d0b2db0-13a8-52ac-b185-cb073db3d9cb",
+          "name": "CASARANO",
+          "division": 4,
+          "municipalityCandidates": [
+            "075016"
+          ],
+          "query": "Casarano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:87",
+          "uuid": "2c5a8335-059d-5395-9737-6328d061cec1",
+          "name": "MONOPOLI",
+          "division": 4,
+          "municipalityCandidates": [
+            "072030"
+          ],
+          "query": "Monopoli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:88",
+          "uuid": "8908b4bf-5af4-5aa5-8583-cb4a224095de",
+          "name": "AUDACE CERIGNOLA",
+          "division": 4,
+          "municipalityCandidates": [
+            "071020"
+          ],
+          "query": "Cerignola",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:89",
+          "uuid": "5f5dad4f-8dc6-5b6d-a81e-38c20a78d694",
+          "name": "POTENZA",
+          "division": 4,
+          "municipalityCandidates": [
+            "076063"
+          ],
+          "query": "Potenza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:90",
+          "uuid": "0a459c91-46be-5b99-baab-af825bdee289",
+          "name": "INTER U23",
+          "division": 4,
+          "municipalityCandidates": [
+            "015209",
+            "015146"
+          ],
+          "query": "Milano;Sesto San Giovanni",
+          "clubLocationStatus": "P",
+          "role": "parent_city_and_home_venue",
+          "source": "https://www.inter.it/it/biglietti",
+          "note": "Milano parent; Sesto San Giovanni home."
+        },
+        {
+          "club": "20:91",
+          "uuid": "929339bf-5193-5c59-9f5b-6456771b34cf",
+          "name": "ALTAMURA",
+          "division": 4,
+          "municipalityCandidates": [
+            "072004"
+          ],
+          "query": "Altamura",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:92",
+          "uuid": "1948cbb9-76fb-5c2f-b3e0-658b19e12fe4",
+          "name": "CAVESE",
+          "division": 4,
+          "municipalityCandidates": [
+            "065037"
+          ],
+          "query": "Cava de' Tirreni",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:93",
+          "uuid": "efe6bcb1-6986-56be-920d-40829a255ed6",
+          "name": "PICERNO",
+          "division": 4,
+          "municipalityCandidates": [
+            "076059"
+          ],
+          "query": "Picerno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:94",
+          "uuid": "4fe9a2fc-de14-58fb-95fd-e8a6414ab036",
+          "name": "SORRENTO",
+          "division": 4,
+          "municipalityCandidates": [
+            "063080"
+          ],
+          "query": "Sorrento",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:95",
+          "uuid": "a7a1ccc1-13bb-5690-955b-71d3c71c4b2a",
+          "name": "GIUGLIANO",
+          "division": 4,
+          "municipalityCandidates": [
+            "063034"
+          ],
+          "query": "Giugliano in Campania",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:96",
+          "uuid": "281af570-70b7-5f81-9c8d-774f3cb6fc12",
+          "name": "FOGGIA",
+          "division": 4,
+          "municipalityCandidates": [
+            "071024"
+          ],
+          "query": "Foggia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:97",
+          "uuid": "97058738-dc34-551b-9b09-5c360c71522c",
+          "name": "BARI",
+          "division": 4,
+          "municipalityCandidates": [
+            "072006"
+          ],
+          "query": "Bari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:98",
+          "uuid": "4d46abfe-ee4c-53e8-8fee-142142516840",
+          "name": "SCAFATESE",
+          "division": 4,
+          "municipalityCandidates": [
+            "065137"
+          ],
+          "query": "Scafati",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:99",
+          "uuid": "bd256cbb-380a-50a3-a225-9916baf184f1",
+          "name": "BARLETTA",
+          "division": 4,
+          "municipalityCandidates": [
+            "110002"
+          ],
+          "query": "Barletta",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:100",
+          "uuid": "5cbc90c5-0a1e-51d7-9480-a6cdd67ebe81",
+          "name": "SAVOIA",
+          "division": 4,
+          "municipalityCandidates": [
+            "063083"
+          ],
+          "query": "Torre Annunziata",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:101",
+          "uuid": "c6baf3fe-02f2-5faa-b434-73fe88894fd9",
+          "name": "LIGORNA",
+          "division": 5,
+          "municipalityCandidates": [
+            "010025"
+          ],
+          "query": "Genova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:102",
+          "uuid": "d58ab9fd-aef9-58a8-89ea-0fe03f43f24a",
+          "name": "BIELLESE",
+          "division": 5,
+          "municipalityCandidates": [
+            "096004"
+          ],
+          "query": "Biella",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:103",
+          "uuid": "25be1f66-a92d-5fab-bd2d-658e04cef09e",
+          "name": "CHISOLA",
+          "division": 5,
+          "municipalityCandidates": [
+            "001309"
+          ],
+          "query": "Vinovo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:104",
+          "uuid": "6146c9df-b96e-5abb-b124-14bb4d2fe6bc",
+          "name": "SESTRI LEVANTE",
+          "division": 5,
+          "municipalityCandidates": [
+            "010059"
+          ],
+          "query": "Sestri Levante",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:105",
+          "uuid": "c2325998-353e-51d0-980c-6a1d78079cd1",
+          "name": "SANREMESE",
+          "division": 5,
+          "municipalityCandidates": [
+            "008055"
+          ],
+          "query": "Sanremo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:106",
+          "uuid": "33e87071-ea3a-5505-967a-b9b68c78ecb0",
+          "name": "VALENZANA MADO",
+          "division": 5,
+          "municipalityCandidates": [
+            "006177"
+          ],
+          "query": "Valenza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:107",
+          "uuid": "53d3fe15-9c49-566a-9566-d27679543ec6",
+          "name": "CELLE VARAZZE",
+          "division": 5,
+          "municipalityCandidates": [
+            "009022",
+            "009065"
+          ],
+          "query": "Celle Ligure;Varazze",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:108",
+          "uuid": "c71ebdf1-50d8-53b4-933a-62d889fb01c3",
+          "name": "SALUZZO",
+          "division": 5,
+          "municipalityCandidates": [
+            "004203"
+          ],
+          "query": "Saluzzo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:109",
+          "uuid": "ee177ce5-ac2b-527b-96be-c275fbf4652e",
+          "name": "IMPERIA",
+          "division": 5,
+          "municipalityCandidates": [
+            "008031"
+          ],
+          "query": "Imperia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:110",
+          "uuid": "838b3f26-baf0-5f43-b5c1-2953a8dbecf0",
+          "name": "DERTHONA",
+          "division": 5,
+          "municipalityCandidates": [
+            "006174"
+          ],
+          "query": "Tortona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:111",
+          "uuid": "e779ba4b-4b1a-5e73-93dc-b5df88be4380",
+          "name": "GOZZANO",
+          "division": 5,
+          "municipalityCandidates": [
+            "003076"
+          ],
+          "query": "Gozzano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:112",
+          "uuid": "1bbd1a82-4d11-50d6-895f-1e140551361b",
+          "name": "ASTI",
+          "division": 5,
+          "municipalityCandidates": [
+            "005005"
+          ],
+          "query": "Asti",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:113",
+          "uuid": "004b8012-da30-51ed-837d-49e76bb6546a",
+          "name": "BRA",
+          "division": 5,
+          "municipalityCandidates": [
+            "004029"
+          ],
+          "query": "Bra",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:114",
+          "uuid": "40787319-38a7-59b1-9fbe-8c0e30b1bd57",
+          "name": "ALESSANDRIA",
+          "division": 5,
+          "municipalityCandidates": [
+            "006003"
+          ],
+          "query": "Alessandria",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:115",
+          "uuid": "1f43ad3b-7fd6-58a4-8400-e12d3dcf5063",
+          "name": "BORGOSESIA",
+          "division": 5,
+          "municipalityCandidates": [
+            "002016"
+          ],
+          "query": "Borgosesia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:116",
+          "uuid": "882e7360-f1b8-5470-910e-9840fefa81e6",
+          "name": "FEZZANESE",
+          "division": 5,
+          "municipalityCandidates": [
+            "011022"
+          ],
+          "query": "Portovenere",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:117",
+          "uuid": "e7f5cf4b-c977-5f06-9f5b-ee111adeb800",
+          "name": "MILLESIMO",
+          "division": 5,
+          "municipalityCandidates": [
+            "009038"
+          ],
+          "query": "Millesimo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:118",
+          "uuid": "e80188ee-179a-59d6-9267-4bf79344b0e2",
+          "name": "CHIEVOVERONA",
+          "division": 6,
+          "municipalityCandidates": [
+            "023091"
+          ],
+          "query": "Verona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:119",
+          "uuid": "39eb015a-2931-54b5-a34d-a7a3ffd4d23d",
+          "name": "MILAN FUTURO",
+          "division": 6,
+          "municipalityCandidates": [
+            "015146"
+          ],
+          "query": "Milano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:120",
+          "uuid": "1d2688ba-02a8-5a4d-b529-d461a2a401bd",
+          "name": "PIACENZA",
+          "division": 6,
+          "municipalityCandidates": [
+            "033032"
+          ],
+          "query": "Piacenza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:121",
+          "uuid": "def866d9-1761-5db1-9841-bf8e05c82b30",
+          "name": "LEON",
+          "division": 6,
+          "municipalityCandidates": [
+            "108050"
+          ],
+          "query": "Vimercate",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:122",
+          "uuid": "1315f8ae-4d12-552f-a0db-0fb85164ba80",
+          "name": "PALAZZOLO",
+          "division": 6,
+          "municipalityCandidates": [
+            "017133"
+          ],
+          "query": "Palazzolo sull'Oglio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:123",
+          "uuid": "093f06c8-24fb-5f99-8f03-053221997ad0",
+          "name": "BRUSAPORTO",
+          "division": 6,
+          "municipalityCandidates": [
+            "016042"
+          ],
+          "query": "Brusaporto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:124",
+          "uuid": "2e9662dd-bcc7-5d4d-aef5-a807a02daab2",
+          "name": "SCANZOROSCIATE",
+          "division": 6,
+          "municipalityCandidates": [
+            "016194"
+          ],
+          "query": "Scanzorosciate",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:125",
+          "uuid": "2668dde4-d947-56ad-a8fc-e2f93a23f381",
+          "name": "ROVATO",
+          "division": 6,
+          "municipalityCandidates": [
+            "017166"
+          ],
+          "query": "Rovato",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:126",
+          "uuid": "b7fb682a-5d43-5112-8005-6316ead49ad3",
+          "name": "VILLA VALLE",
+          "division": 6,
+          "municipalityCandidates": [
+            "016239"
+          ],
+          "query": "Villa d'Almè",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:127",
+          "uuid": "757c052d-2879-50ee-a199-992e50dd0702",
+          "name": "VIRTUS CISERANO",
+          "division": 6,
+          "municipalityCandidates": [
+            "016075",
+            "016024"
+          ],
+          "query": "Ciserano;Bergamo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:128",
+          "uuid": "30596d6e-b5db-5cac-ae55-bc4e8fbbf5bc",
+          "name": "CLUB MILANO",
+          "division": 6,
+          "municipalityCandidates": [
+            "015146"
+          ],
+          "query": "Milano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:129",
+          "uuid": "64245b42-b6d0-5ea4-aa44-9628d669c0f0",
+          "name": "CALDIERO TERME",
+          "division": 6,
+          "municipalityCandidates": [
+            "023017"
+          ],
+          "query": "Caldiero",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:130",
+          "uuid": "affde13a-514e-5d5d-bcc8-1e2a9751c1db",
+          "name": "REAL CALEPINA",
+          "division": 6,
+          "municipalityCandidates": [
+            "016120"
+          ],
+          "query": "Grumello del Monte",
+          "clubLocationStatus": "P",
+          "source": "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/registro_dettaglio.html?id_societa=27099"
+        },
+        {
+          "club": "20:131",
+          "uuid": "7c4b88d8-c368-58e1-aefd-102c528a8499",
+          "name": "VIRTUS VERONA",
+          "division": 6,
+          "municipalityCandidates": [
+            "023091"
+          ],
+          "query": "Verona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:132",
+          "uuid": "2a6fcf37-2954-51ef-a8be-acc0073bf122",
+          "name": "FIORENZUOLA",
+          "division": 6,
+          "municipalityCandidates": [
+            "033021"
+          ],
+          "query": "Fiorenzuola d'Arda",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:133",
+          "uuid": "35087c5a-1fc5-52c2-a134-77fb25727205",
+          "name": "NIBBIANO VALT.",
+          "division": 6,
+          "municipalityCandidates": [
+            "033049"
+          ],
+          "query": "Alta Val Tidone",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:134",
+          "uuid": "b4dcb708-d8bd-5d65-85ee-a1a5ecd99f4e",
+          "name": "TRITIUM",
+          "division": 6,
+          "municipalityCandidates": [
+            "015221"
+          ],
+          "query": "Trezzo sull'Adda",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:135",
+          "uuid": "0bc61e78-0aab-54d1-9c46-7149e5fb5b9a",
+          "name": "LEGNAGO SALUS",
+          "division": 7,
+          "municipalityCandidates": [
+            "023044"
+          ],
+          "query": "Legnago",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:136",
+          "uuid": "8226a185-6d11-5789-9223-4215043caa45",
+          "name": "UNION CLODIENSE",
+          "division": 7,
+          "municipalityCandidates": [
+            "027008"
+          ],
+          "query": "Chioggia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:137",
+          "uuid": "45084505-4d03-577c-8ec6-fdc95045ac5c",
+          "name": "ESTE",
+          "division": 7,
+          "municipalityCandidates": [
+            "028037"
+          ],
+          "query": "Este",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:138",
+          "uuid": "c281dd40-f4f4-5c3d-bdaa-b8b90bdaa672",
+          "name": "MESTRE",
+          "division": 7,
+          "municipalityCandidates": [
+            "027042"
+          ],
+          "query": "Venezia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:139",
+          "uuid": "2f33a46f-dea6-5a16-9fae-6d35e2ce66c2",
+          "name": "BRIAN LIGNANO",
+          "division": 7,
+          "municipalityCandidates": [
+            "030049"
+          ],
+          "query": "Lignano Sabbiadoro",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:140",
+          "uuid": "84c370e7-d78e-5d6d-a036-eab97d129e0e",
+          "name": "CJARLINS MUZANE",
+          "division": 7,
+          "municipalityCandidates": [
+            "030018",
+            "030064"
+          ],
+          "query": "Carlino;Muzzana del Turgnano",
+          "clubLocationStatus": "P",
+          "role": "multi_municipality",
+          "source": "https://www.cjarlinsmuzane.it/la-societa/sede-e-impianti-sportivi/"
+        },
+        {
+          "club": "20:141",
+          "uuid": "d061b560-ccb8-5fb2-9547-291d67f1000e",
+          "name": "BASSANO",
+          "division": 7,
+          "municipalityCandidates": [
+            "024012"
+          ],
+          "query": "Bassano del Grappa",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:142",
+          "uuid": "26ccd9d2-4a86-51b8-ac02-0751a62c0f24",
+          "name": "CONEGLIANO",
+          "division": 7,
+          "municipalityCandidates": [
+            "026021"
+          ],
+          "query": "Conegliano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:143",
+          "uuid": "51739d6d-a9d6-5057-bc47-1545ad29f6ac",
+          "name": "CAMPODARSEGO",
+          "division": 7,
+          "municipalityCandidates": [
+            "028017"
+          ],
+          "query": "Campodarsego",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:144",
+          "uuid": "2be2a838-c6c6-5cca-806e-2727f190616a",
+          "name": "LA ROCCA ALTAV.",
+          "division": 7,
+          "municipalityCandidates": [
+            "024004"
+          ],
+          "query": "Altavilla Vicentina",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:145",
+          "uuid": "2e693034-cd45-5c58-9e2b-913f1b22125d",
+          "name": "CALVI NOALE",
+          "division": 7,
+          "municipalityCandidates": [
+            "027026"
+          ],
+          "query": "Noale",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:146",
+          "uuid": "a8d770b4-f213-5384-8e53-998144ba9960",
+          "name": "LUPARENSE",
+          "division": 7,
+          "municipalityCandidates": [
+            "028077"
+          ],
+          "query": "San Martino di Lupari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:147",
+          "uuid": "d923a9f9-1e30-5b07-aed5-e3c8c80ce640",
+          "name": "OBERMAIS",
+          "division": 7,
+          "municipalityCandidates": [
+            "021051"
+          ],
+          "query": "Merano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:148",
+          "uuid": "97892d57-d302-5edc-9481-cf4d1540cd22",
+          "name": "TRIESTINA",
+          "division": 7,
+          "municipalityCandidates": [
+            "032006"
+          ],
+          "query": "Trieste",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:149",
+          "uuid": "54022cad-036c-5e91-bfad-70e91eb7a95e",
+          "name": "SANDONA",
+          "division": 7,
+          "municipalityCandidates": [
+            "027033"
+          ],
+          "query": "San Donà di Piave",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:150",
+          "uuid": "37dfa798-47f6-5975-8c67-5a59d3f8c9de",
+          "name": "LME",
+          "division": 7,
+          "municipalityCandidates": [
+            "030062"
+          ],
+          "query": "Mortegliano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:151",
+          "uuid": "8a25749b-5ebc-5799-af5b-5c854051c1be",
+          "name": "SCHIO",
+          "division": 7,
+          "municipalityCandidates": [
+            "024100"
+          ],
+          "query": "Schio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:152",
+          "uuid": "51a45b59-ab2a-5cf8-b11e-5cbe525ae4dd",
+          "name": "CASATESE MERATE",
+          "division": 8,
+          "municipalityCandidates": [
+            "097016",
+            "097048"
+          ],
+          "query": "Casatenovo;Merate",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:153",
+          "uuid": "765c30d5-b207-5fe7-ad37-902518602cae",
+          "name": "LENTIGIONE",
+          "division": 8,
+          "municipalityCandidates": [
+            "035006"
+          ],
+          "query": "Brescello",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:154",
+          "uuid": "eb303aaa-bace-5b83-9527-c718d8c0da55",
+          "name": "PISTOIESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "047014"
+          ],
+          "query": "Pistoia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:155",
+          "uuid": "2a73a5c6-794a-5521-8bc3-520e8a5a8466",
+          "name": "VARESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "012133"
+          ],
+          "query": "Varese",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:156",
+          "uuid": "f760287e-e07e-5b8d-9360-34bf65e45a66",
+          "name": "OLTREPO",
+          "division": 8,
+          "municipalityCandidates": [
+            "018024"
+          ],
+          "query": "Broni",
+          "clubLocationStatus": "P",
+          "source": "https://www.oltrepofbc.it/contatti"
+        },
+        {
+          "club": "20:157",
+          "uuid": "b6ab2b82-46fc-52bd-9066-f31b68054cdb",
+          "name": "PRO SESTO",
+          "division": 8,
+          "municipalityCandidates": [
+            "015209"
+          ],
+          "query": "Sesto San Giovanni",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:158",
+          "uuid": "a56b2cbd-d002-5a84-aeee-504acdf1677a",
+          "name": "CITTADELLA MOD.",
+          "division": 8,
+          "municipalityCandidates": [
+            "036023"
+          ],
+          "query": "Modena",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:159",
+          "uuid": "8e0e1cbb-72ff-5d68-b648-518e35401919",
+          "name": "CORREGGESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "035020"
+          ],
+          "query": "Correggio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:160",
+          "uuid": "3a17d65d-5d27-5eda-9faf-fffce9c71cce",
+          "name": "SANT'ANGELO",
+          "division": 8,
+          "municipalityCandidates": [
+            "098050"
+          ],
+          "query": "Sant'Angelo Lodigiano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:161",
+          "uuid": "5dbd614d-a154-5d00-a4d8-44864a7a5c70",
+          "name": "CASTELLANZESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "012042"
+          ],
+          "query": "Castellanza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:162",
+          "uuid": "5b2f11d4-e6ee-534b-b8a0-73f2a12d3909",
+          "name": "CREMA",
+          "division": 8,
+          "municipalityCandidates": [
+            "019035"
+          ],
+          "query": "Crema",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:163",
+          "uuid": "189dc2e0-2451-5cca-89a1-b03bf0d019b8",
+          "name": "PAVIA",
+          "division": 8,
+          "municipalityCandidates": [
+            "018110"
+          ],
+          "query": "Pavia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:164",
+          "uuid": "95231df8-256f-5df4-aa06-7a8d57acc784",
+          "name": "VARESINA",
+          "division": 8,
+          "municipalityCandidates": [
+            "012137",
+            "012046"
+          ],
+          "query": "Venegono Superiore;Castiglione Olona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:165",
+          "uuid": "5fd989c5-1b3f-57a0-8915-c63bb79cf9b4",
+          "name": "TROPICAL CORIANO",
+          "division": 8,
+          "municipalityCandidates": [
+            "099003"
+          ],
+          "query": "Coriano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:166",
+          "uuid": "305be227-672d-5e52-b0d0-d2342534859c",
+          "name": "PRO PATRIA",
+          "division": 8,
+          "municipalityCandidates": [
+            "012026"
+          ],
+          "query": "Busto Arsizio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:167",
+          "uuid": "0ce31cf9-bb4f-5f8a-ba68-a01f690a90df",
+          "name": "PONTEDERA",
+          "division": 8,
+          "municipalityCandidates": [
+            "050029"
+          ],
+          "query": "Pontedera",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:168",
+          "uuid": "d8d43e7f-7ebd-5696-bb64-b7510b72ea4d",
+          "name": "SOLBIATESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "012121"
+          ],
+          "query": "Solbiate Arno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:169",
+          "uuid": "b5824f6e-fbf9-589e-aa1d-e711c9c334dc",
+          "name": "ARCONATESE",
+          "division": 8,
+          "municipalityCandidates": [
+            "015007"
+          ],
+          "query": "Arconate",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:170",
+          "uuid": "4e522848-9f3f-5dc4-bcf0-0019170b1067",
+          "name": "TAU ALTOPASCIO",
+          "division": 9,
+          "municipalityCandidates": [
+            "046001"
+          ],
+          "query": "Altopascio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:171",
+          "uuid": "85d221f1-804c-5ebd-8c32-2ff9481fbd6c",
+          "name": "PRATO",
+          "division": 9,
+          "municipalityCandidates": [
+            "100005"
+          ],
+          "query": "Prato",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:172",
+          "uuid": "850cc89e-cd58-5ffa-9fdb-9cd7e6c0cb61",
+          "name": "SIENA",
+          "division": 9,
+          "municipalityCandidates": [
+            "052032"
+          ],
+          "query": "Siena",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:173",
+          "uuid": "01153d28-0023-5550-9451-6617a9038bdc",
+          "name": "FLAMINIA",
+          "division": 9,
+          "municipalityCandidates": [
+            "056021"
+          ],
+          "query": "Civita Castellana",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:174",
+          "uuid": "ee414a8e-8c24-557c-a4a4-96e4c033df32",
+          "name": "SERAVEZZA",
+          "division": 9,
+          "municipalityCandidates": [
+            "046028"
+          ],
+          "query": "Seravezza",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:175",
+          "uuid": "d6cf7aee-a808-5a8c-8966-e804920afaf7",
+          "name": "TERRANUOVA T.",
+          "division": 9,
+          "municipalityCandidates": [
+            "051039"
+          ],
+          "query": "Terranuova Bracciolini",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:176",
+          "uuid": "6682eb57-9d74-5ee9-81d0-5295e478a814",
+          "name": "SCANDICCI",
+          "division": 9,
+          "municipalityCandidates": [
+            "048041"
+          ],
+          "query": "Scandicci",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:177",
+          "uuid": "054e4012-b937-59c9-a50b-b1a29f4e24b1",
+          "name": "MONTEVARCHI",
+          "division": 9,
+          "municipalityCandidates": [
+            "051026"
+          ],
+          "query": "Montevarchi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:178",
+          "uuid": "5d64377b-d295-5493-95e7-760e9c0789e2",
+          "name": "PROGRESSO",
+          "division": 9,
+          "municipalityCandidates": [
+            "037019"
+          ],
+          "query": "Castel Maggiore",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:179",
+          "uuid": "c88db551-7341-56fb-8f3e-bbb57cdd573a",
+          "name": "GHIVIBORGO",
+          "division": 9,
+          "municipalityCandidates": [
+            "046011",
+            "046004"
+          ],
+          "query": "Coreglia Antelminelli;Borgo a Mozzano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:180",
+          "uuid": "0fb222e7-db3e-5251-86e4-42f9533301a9",
+          "name": "SAN DONATO TAV.",
+          "division": 9,
+          "municipalityCandidates": [
+            "048054"
+          ],
+          "query": "Barberino Tavarnelle",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:181",
+          "uuid": "6ee03238-8d67-5125-bedd-e5eb7ae44a74",
+          "name": "FOLL. GAVORRANO",
+          "division": 9,
+          "municipalityCandidates": [
+            "053010"
+          ],
+          "query": "Gavorrano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:182",
+          "uuid": "547d88d2-bc30-568f-87db-9022b97cd2e4",
+          "name": "SASSO MARCONI",
+          "division": 9,
+          "municipalityCandidates": [
+            "037057"
+          ],
+          "query": "Sasso Marconi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:183",
+          "uuid": "e491687a-91bb-502c-8857-aec1f5122a89",
+          "name": "NUOVA TERNANA",
+          "division": 9,
+          "municipalityCandidates": [
+            "055032"
+          ],
+          "query": "Terni",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:184",
+          "uuid": "5a39e5fd-4dcc-5bb6-8075-da634978d2b2",
+          "name": "LUCCHESE",
+          "division": 9,
+          "municipalityCandidates": [
+            "046017"
+          ],
+          "query": "Lucca",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:185",
+          "uuid": "7023d5cf-7912-5b9f-a58a-609e99e01b82",
+          "name": "MEZZOLARA",
+          "division": 9,
+          "municipalityCandidates": [
+            "037008"
+          ],
+          "query": "Budrio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:186",
+          "uuid": "eb4727d1-b3e8-59cd-980f-4ff600cbeb0a",
+          "name": "RONDINELLA",
+          "division": 9,
+          "municipalityCandidates": [
+            "048017"
+          ],
+          "query": "Firenze",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:187",
+          "uuid": "6f93ad41-2dc7-54b0-9ad2-b6644c0d5c70",
+          "name": "ANCONA",
+          "division": 10,
+          "municipalityCandidates": [
+            "042002"
+          ],
+          "query": "Ancona",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:188",
+          "uuid": "c71ba7eb-8ae9-5a3c-a79e-67ec34fbbe34",
+          "name": "TERAMO",
+          "division": 10,
+          "municipalityCandidates": [
+            "067041"
+          ],
+          "query": "Teramo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:189",
+          "uuid": "d99a2305-c924-5aeb-b3fb-0421e742386b",
+          "name": "ATLETICO ASCOLI",
+          "division": 10,
+          "municipalityCandidates": [
+            "044007"
+          ],
+          "query": "Ascoli Piceno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:190",
+          "uuid": "433ed92a-b549-5a3e-a47b-304bb4266e0d",
+          "name": "NOTARESCO",
+          "division": 10,
+          "municipalityCandidates": [
+            "067032"
+          ],
+          "query": "Notaresco",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:191",
+          "uuid": "992bfa28-913d-5e3d-84be-1701ecdc8ec0",
+          "name": "FOLIGNO",
+          "division": 10,
+          "municipalityCandidates": [
+            "054018"
+          ],
+          "query": "Foligno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:192",
+          "uuid": "1e69e009-2818-535e-9ddd-34fa6e6574d4",
+          "name": "L'AQUILA",
+          "division": 10,
+          "municipalityCandidates": [
+            "066049"
+          ],
+          "query": "L'Aquila",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:193",
+          "uuid": "a09c6b3c-cca6-5ae5-b663-7dd89d4ba6be",
+          "name": "GIULIANOVA",
+          "division": 10,
+          "municipalityCandidates": [
+            "067025"
+          ],
+          "query": "Giulianova",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:194",
+          "uuid": "aa41a489-6f70-5bbe-a204-0d215d4204ad",
+          "name": "VIGOR SENIGALLIA",
+          "division": 10,
+          "municipalityCandidates": [
+            "042045"
+          ],
+          "query": "Senigallia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:195",
+          "uuid": "93e84610-bc28-57a5-b93b-c3be4709862e",
+          "name": "FORSEMPRONESE",
+          "division": 10,
+          "municipalityCandidates": [
+            "041015"
+          ],
+          "query": "Fossombrone",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:196",
+          "uuid": "f20cced7-8861-56d9-aeaf-02120da2b93b",
+          "name": "TRESTINA",
+          "division": 10,
+          "municipalityCandidates": [
+            "054013"
+          ],
+          "query": "Città di Castello",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:197",
+          "uuid": "c9bc347b-3140-5af1-bf84-9bd48e02e047",
+          "name": "TERMOLI",
+          "division": 10,
+          "municipalityCandidates": [
+            "070078"
+          ],
+          "query": "Termoli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:198",
+          "uuid": "dce2c6d9-e77d-5490-a408-5705d85cb707",
+          "name": "MACERATESE",
+          "division": 10,
+          "municipalityCandidates": [
+            "043023"
+          ],
+          "query": "Macerata",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:199",
+          "uuid": "266da194-db29-51d9-825a-a10b314a0c7a",
+          "name": "RECANATESE",
+          "division": 10,
+          "municipalityCandidates": [
+            "043044"
+          ],
+          "query": "Recanati",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:200",
+          "uuid": "4145c26e-f70f-5702-a519-ca65e2910920",
+          "name": "ANGELANA",
+          "division": 10,
+          "municipalityCandidates": [
+            "054001"
+          ],
+          "query": "Assisi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:201",
+          "uuid": "fb91989f-00c0-5ff3-8ca1-c57bf7bd6f09",
+          "name": "SANTEGIDIESE",
+          "division": 10,
+          "municipalityCandidates": [
+            "067038"
+          ],
+          "query": "Sant'Egidio alla Vibrata",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:202",
+          "uuid": "cf4733e5-e720-5905-a14c-bd31ab18e50c",
+          "name": "MONTECCHIO GALLO",
+          "division": 10,
+          "municipalityCandidates": [
+            "041068"
+          ],
+          "query": "Vallefoglia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:203",
+          "uuid": "3eefa9b3-a756-50f7-ae5f-1ec46c56605b",
+          "name": "LANCIANO",
+          "division": 10,
+          "municipalityCandidates": [
+            "069046"
+          ],
+          "query": "Lanciano",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:204",
+          "uuid": "0ea0de4f-b1d9-5fed-9eda-7c9215eefeee",
+          "name": "PIETRALUNGHESE",
+          "division": 10,
+          "municipalityCandidates": [
+            "054041"
+          ],
+          "query": "Pietralunga",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:205",
+          "uuid": "af082d2c-7c0a-5f08-8439-88ae31df630e",
+          "name": "TRASTEVERE",
+          "division": 11,
+          "municipalityCandidates": [
+            "058091"
+          ],
+          "query": "Roma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:206",
+          "uuid": "6b100f9a-e383-58ac-8464-395564986e36",
+          "name": "ASD MONASTIR",
+          "division": 11,
+          "municipalityCandidates": [
+            "111041"
+          ],
+          "query": "Monastir",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:207",
+          "uuid": "effe13eb-02dd-5b9b-b30d-f782d2e93d81",
+          "name": "PAGANESE",
+          "division": 11,
+          "municipalityCandidates": [
+            "065088"
+          ],
+          "query": "Pagani",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:208",
+          "uuid": "e603504b-267a-589e-bf50-ca6599429392",
+          "name": "ALBALONGA",
+          "division": 11,
+          "municipalityCandidates": [
+            "058003"
+          ],
+          "query": "Albano Laziale",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:209",
+          "uuid": "12b5a799-873b-5271-8427-281d0e142d37",
+          "name": "GELBISON",
+          "division": 11,
+          "municipalityCandidates": [
+            "065154"
+          ],
+          "query": "Vallo della Lucania",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:210",
+          "uuid": "ecac1584-24fe-5d40-8fa5-d77d1e60ab98",
+          "name": "LATTE DOLCE",
+          "division": 11,
+          "municipalityCandidates": [
+            "090064"
+          ],
+          "query": "Sassari",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:211",
+          "uuid": "2567d039-7e80-5a90-9437-0eeb14c80823",
+          "name": "AFRAGOLESE",
+          "division": 11,
+          "municipalityCandidates": [
+            "063002"
+          ],
+          "query": "Afragola",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:212",
+          "uuid": "b46c63b4-b689-56a9-a3cc-142570f4056d",
+          "name": "COS SARRABUS",
+          "division": 11,
+          "municipalityCandidates": [
+            "091089",
+            "111042"
+          ],
+          "query": "Tertenia;Muravera",
+          "clubLocationStatus": "P",
+          "role": "multi_municipality",
+          "source": "https://sardegna.diariosportivo.it/squadra/muravera",
+          "note": "Tertenia listed as seat; Muravera candidate historic identity."
+        },
+        {
+          "club": "20:213",
+          "uuid": "712f2ef1-6167-5d6d-992d-3311ef5e8c37",
+          "name": "UNIPOMEZIA",
+          "division": 11,
+          "municipalityCandidates": [
+            "058079"
+          ],
+          "query": "Pomezia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:214",
+          "uuid": "5b0db06a-679a-5250-8eab-c04cc939fb1c",
+          "name": "BUDONI",
+          "division": 11,
+          "municipalityCandidates": [
+            "090091"
+          ],
+          "query": "Budoni",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:215",
+          "uuid": "e06980ac-5cf8-5def-b3d9-7ecd752c6546",
+          "name": "ATL. LODIGIANI",
+          "division": 11,
+          "municipalityCandidates": [
+            "058091"
+          ],
+          "query": "Roma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:216",
+          "uuid": "b5872842-e268-5b26-b869-f623eafe743a",
+          "name": "SARNESE",
+          "division": 11,
+          "municipalityCandidates": [
+            "065135"
+          ],
+          "query": "Sarno",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:217",
+          "uuid": "74478d60-1004-5c9a-8dad-4ca5a80881fd",
+          "name": "ANZIO",
+          "division": 11,
+          "municipalityCandidates": [
+            "058007"
+          ],
+          "query": "Anzio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:218",
+          "uuid": "f1e6190c-7fe0-5539-a227-1baa026455a8",
+          "name": "CERTOSA CAMPAGN.",
+          "division": 11,
+          "municipalityCandidates": [
+            "058015",
+            "058091"
+          ],
+          "query": "Campagnano di Roma;Roma",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:219",
+          "uuid": "c20deace-97a4-56ff-885c-0fd27de90c4c",
+          "name": "ARANOVA",
+          "division": 11,
+          "municipalityCandidates": [
+            "058120"
+          ],
+          "query": "Fiumicino",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:220",
+          "uuid": "9150cfba-137a-57e8-956e-1b23e4d8d3f3",
+          "name": "OSSESE",
+          "division": 11,
+          "municipalityCandidates": [
+            "090051"
+          ],
+          "query": "Ossi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:221",
+          "uuid": "7eca434d-9904-51c8-9637-6148e7da02c7",
+          "name": "VENAFRO",
+          "division": 11,
+          "municipalityCandidates": [
+            "094052"
+          ],
+          "query": "Venafro",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:222",
+          "uuid": "9c33f954-7eaa-5c67-b44e-addd76c0a1e4",
+          "name": "MARTINA",
+          "division": 12,
+          "municipalityCandidates": [
+            "073013"
+          ],
+          "query": "Martina Franca",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:223",
+          "uuid": "41ea8d75-c42b-5273-8c60-0dd32a436525",
+          "name": "NARDO",
+          "division": 12,
+          "municipalityCandidates": [
+            "075052"
+          ],
+          "query": "Nardò",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:224",
+          "uuid": "252c1d6d-abf6-5c0d-97b1-4546eb04bc6b",
+          "name": "GRAVINA",
+          "division": 12,
+          "municipalityCandidates": [
+            "072023"
+          ],
+          "query": "Gravina in Puglia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:225",
+          "uuid": "aefdba4b-478f-5d6c-8e64-e1c9e91e91b5",
+          "name": "NOCERINA",
+          "division": 12,
+          "municipalityCandidates": [
+            "065078"
+          ],
+          "query": "Nocera Inferiore",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:226",
+          "uuid": "fbce64fb-cda4-577a-a2a1-eacc97b4b4b1",
+          "name": "FIDELIS ANDRIA",
+          "division": 12,
+          "municipalityCandidates": [
+            "110001"
+          ],
+          "query": "Andria",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:227",
+          "uuid": "50b52778-85a5-5418-af10-52e616c2da6c",
+          "name": "V. FRANCAVILLA",
+          "division": 12,
+          "municipalityCandidates": [
+            "074008"
+          ],
+          "query": "Francavilla Fontana",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:228",
+          "uuid": "90308605-780f-5a15-b7e1-9407114eb896",
+          "name": "FRANCAVILLA",
+          "division": 12,
+          "municipalityCandidates": [
+            "076034"
+          ],
+          "query": "Francavilla in Sinni",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:229",
+          "uuid": "85c1c9c1-8c1a-5ebe-94ad-02abb415fb2e",
+          "name": "PALMESE",
+          "division": 12,
+          "municipalityCandidates": [
+            "063052"
+          ],
+          "query": "Palma Campania",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:230",
+          "uuid": "04a71cf6-6c43-5ce7-84df-f7d684ba20f4",
+          "name": "PUTEOLI R.NORM.",
+          "division": 12,
+          "municipalityCandidates": [
+            "063060"
+          ],
+          "query": "Pozzuoli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:231",
+          "uuid": "7ff53c25-30dc-5c74-8c65-e0bab963594f",
+          "name": "MANFREDONIA",
+          "division": 12,
+          "municipalityCandidates": [
+            "071029"
+          ],
+          "query": "Manfredonia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:232",
+          "uuid": "ca8e8306-28f7-5134-9607-02eb5b8c452d",
+          "name": "ISCHIA",
+          "division": 12,
+          "municipalityCandidates": [
+            "063037"
+          ],
+          "query": "Ischia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:233",
+          "uuid": "7b7a7699-e321-583b-8338-6b8b467c3de1",
+          "name": "TURRIS",
+          "division": 12,
+          "municipalityCandidates": [
+            "063084"
+          ],
+          "query": "Torre del Greco",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:234",
+          "uuid": "abe31fd4-334f-56be-9f65-3dbda123b1b3",
+          "name": "BRINDISI",
+          "division": 12,
+          "municipalityCandidates": [
+            "074001"
+          ],
+          "query": "Brindisi",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:235",
+          "uuid": "a3328015-a000-5062-905b-a2fc675633bb",
+          "name": "BISCEGLIE",
+          "division": 12,
+          "municipalityCandidates": [
+            "110003"
+          ],
+          "query": "Bisceglie",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:236",
+          "uuid": "8b15de82-8a48-54a8-b333-fd5790a8dae8",
+          "name": "GLADIATOR",
+          "division": 12,
+          "municipalityCandidates": [
+            "061083"
+          ],
+          "query": "Santa Maria Capua Vetere",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:237",
+          "uuid": "fec36fa0-ae93-5ca2-b330-1265f835b2dd",
+          "name": "EBOLITANA",
+          "division": 12,
+          "municipalityCandidates": [
+            "065050"
+          ],
+          "query": "Eboli",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:238",
+          "uuid": "35d84924-3f4f-5811-be11-54b0c2650815",
+          "name": "REAL FORIO",
+          "division": 12,
+          "municipalityCandidates": [
+            "063031"
+          ],
+          "query": "Forio",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:239",
+          "uuid": "c98548e2-ba1e-53ef-9ef1-8fe186c3a8e3",
+          "name": "NISSA",
+          "division": 13,
+          "municipalityCandidates": [
+            "085004"
+          ],
+          "query": "Caltanissetta",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:240",
+          "uuid": "1567d373-12bb-5079-8e32-66074ac484e6",
+          "name": "REGGINA",
+          "division": 13,
+          "municipalityCandidates": [
+            "080063"
+          ],
+          "query": "Reggio di Calabria",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:241",
+          "uuid": "94ad9692-f457-5399-9c94-34d65dfe6daa",
+          "name": "ATHLETIC PALERMO",
+          "division": 13,
+          "municipalityCandidates": [
+            "082053"
+          ],
+          "query": "Palermo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:242",
+          "uuid": "456a7d10-00a6-5005-a77d-d8ec73382b11",
+          "name": "IGEA VIRTUS",
+          "division": 13,
+          "municipalityCandidates": [
+            "083005"
+          ],
+          "query": "Barcellona Pozzo di Gotto",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:243",
+          "uuid": "0e435eee-a3b8-59f4-97e2-cd5625275595",
+          "name": "SAMBIASE",
+          "division": 13,
+          "municipalityCandidates": [
+            "079160"
+          ],
+          "query": "Lamezia Terme",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:244",
+          "uuid": "ec8fd25a-88c2-5e46-b60f-d7768506d6a9",
+          "name": "MILAZZO",
+          "division": 13,
+          "municipalityCandidates": [
+            "083049"
+          ],
+          "query": "Milazzo",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:245",
+          "uuid": "c3c84a60-0794-5f3b-a6d8-37993e84c737",
+          "name": "VIGOR LAMEZIA",
+          "division": 13,
+          "municipalityCandidates": [
+            "079160"
+          ],
+          "query": "Lamezia Terme",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:246",
+          "uuid": "bbb692d4-330e-56d9-a4b5-6179e79338e7",
+          "name": "GELA",
+          "division": 13,
+          "municipalityCandidates": [
+            "085007"
+          ],
+          "query": "Gela",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:247",
+          "uuid": "3c483740-d2e1-5069-bff9-4b040fccd38d",
+          "name": "CASTRUMFAVARA",
+          "division": 13,
+          "municipalityCandidates": [
+            "084017"
+          ],
+          "query": "Favara",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:248",
+          "uuid": "8236378b-0509-502c-9a9f-b09be3b65276",
+          "name": "ENNA",
+          "division": 13,
+          "municipalityCandidates": [
+            "086009"
+          ],
+          "query": "Enna",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:249",
+          "uuid": "3eebdb75-8168-5f79-8d2f-8f2bfcd76748",
+          "name": "VIBONESE",
+          "division": 13,
+          "municipalityCandidates": [
+            "102047"
+          ],
+          "query": "Vibo Valentia",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:250",
+          "uuid": "191922ff-3d1a-59d3-982f-75e315cea015",
+          "name": "RAGUSA",
+          "division": 13,
+          "municipalityCandidates": [
+            "088009"
+          ],
+          "query": "Ragusa",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:251",
+          "uuid": "7b233834-6240-56d0-b909-82c67c30e072",
+          "name": "SIRACUSA",
+          "division": 13,
+          "municipalityCandidates": [
+            "089017"
+          ],
+          "query": "Siracusa",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:252",
+          "uuid": "51205aa0-3598-5add-9e56-d511407c9771",
+          "name": "TRAPANI",
+          "division": 13,
+          "municipalityCandidates": [
+            "081021"
+          ],
+          "query": "Trapani",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:253",
+          "uuid": "f642d5fb-2711-52c7-b821-20c1e8d99ed5",
+          "name": "MODICA",
+          "division": 13,
+          "municipalityCandidates": [
+            "088006"
+          ],
+          "query": "Modica",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:254",
+          "uuid": "a9b6eef8-6409-5d8b-8bbd-783501fd28c2",
+          "name": "DIGIESSE",
+          "division": 13,
+          "municipalityCandidates": [
+            "078101",
+            "078149"
+          ],
+          "query": "Praia a Mare;Tortora",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:255",
+          "uuid": "924f88cc-2368-511c-a989-985cde28d0e3",
+          "name": "AVOLA",
+          "division": 13,
+          "municipalityCandidates": [
+            "089002"
+          ],
+          "query": "Avola",
+          "clubLocationStatus": "P"
+        },
+        {
+          "club": "20:256",
+          "uuid": "465f3402-4690-5c85-9182-a7e6fe7b2437",
+          "name": "LICATA",
+          "division": 13,
+          "municipalityCandidates": [
+            "084021"
+          ],
+          "query": "Licata",
+          "clubLocationStatus": "P"
+        }
+      ],
+      "unmatched": [],
+      "metrics": {
+        "catalogClubs": 256,
+        "clubsWithAtLeastOneCoordinate": 256,
+        "serieCClubs": 60,
+        "serieCWithCoordinate": 60,
+        "clubLocationCertified": 0,
+        "municipalities": 243
+      },
+      "resolvedSourceGaps": [
+        {
+          "slot": 1,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        },
+        {
+          "slot": 5,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        },
+        {
+          "slot": 48,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        },
+        {
+          "slot": 72,
+          "code": "058047",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q242710"
+        },
+        {
+          "slot": 90,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        },
+        {
+          "slot": 119,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        },
+        {
+          "slot": 128,
+          "code": "015146",
+          "reason": "municipality QID absent in pinned CSV; matched direct Wikidata ISTAT ID",
+          "wikidata": "Q490"
+        }
+      ],
+      "identityAudit": {
+        "status": "V_SOURCE_STATIC_NOT_RUNTIME_TEST",
+        "source": "sorgenti/src/expanded_universal_world_catalog.c cat_key, L114-118; sorgenti/src/world.c World_Slot L91-100; sorgenti/src/expanded_ce_engine.c parse_club L5232-5239",
+        "mapping": "single native file country20: ordinal zero-based; CE stable key country:ordinal+1",
+        "oldCupEvidence": {
+          "path": "docs/competition_research/closure/automatic_insertion/ITA/2627/323.json",
+          "blob": "ae40b4b63cb4f37e3c307bbe00294475ba733707",
+          "uuidMatches": 60,
+          "legacyStableClubOffByOne": 60,
+          "action": "Claude compiler must use UUID and derive 1-based CE key, not consume legacy research stableClub literally; raw evidence retained, Claude local changes unknown."
+        }
+      }
     }
   }
 ]

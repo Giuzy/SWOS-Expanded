@@ -21,6 +21,7 @@
 #include "expanded_ce_pool.h"
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_calendar_validator.h"
+#include "expanded_ce_geo.h"
 #include "expanded_international_windows.h"
 
 /* ---- stubs required by the CAR module ---- */
@@ -341,6 +342,47 @@ static const char *k_json =
 "  {\"source\":\"CUP_WINNER\",\"competition\":327682,\"reallocate\":true},"
 "  {\"source\":\"LEAGUE_RANK\",\"league\":{\"country\":16,\"comp_id\":1,\"division\":0},\"from\":1,\"to\":3,\"reallocate\":true},"
 "  {\"source\":\"LEAGUE_RANK\",\"league\":{\"country\":17,\"comp_id\":1,\"division\":0},\"from\":1,\"to\":4}]},"
+/* v00.13.388: draw only inside the entrants' groups (g1 = 16:1,16:2,16:3,16:4; g2 = 16:5..16:8), the
+ * lower drawn slot hosts; round 2 joins two late clubs (16:9, 16:10) that host a club that did not */
+"{\"id\":983042,\"name\":\"GROUP DRAW CUP\",\"country\":16,\"type\":1,"
+" \"match\":{\"bench\":5,\"subs\":3,\"discipline\":1,\"provenance\":\"GAME_TEMPLATE\"},"
+" \"phases\":["
+"  {\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"draw_within_groups\":true,"
+"   \"host_rule\":{\"type\":\"SECOND_DRAWN_HOSTS\"},"
+"   \"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"09-01\",\"last\":\"09-14\",\"weekdays\":\"TUE\",\"rest\":3}},"
+"  {\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,"
+"   \"host_rule\":{\"type\":\"LATE_ENTRANT_HOSTS\"},"
+"   \"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"09-22\",\"last\":\"09-30\",\"weekdays\":\"TUE\",\"rest\":3}}],"
+" \"first_edition\":{\"year\":2026,\"entrants\":["
+"  {\"club\":\"16:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"16:2\",\"source\":\"VERIFIED\",\"group\":1},"
+"  {\"club\":\"16:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"16:4\",\"source\":\"VERIFIED\",\"group\":1},"
+"  {\"club\":\"16:5\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"16:6\",\"source\":\"VERIFIED\",\"group\":2},"
+"  {\"club\":\"16:7\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"16:8\",\"source\":\"VERIFIED\",\"group\":2},"
+"  {\"club\":\"16:9\",\"source\":\"VERIFIED\",\"join_phase\":1},{\"club\":\"16:10\",\"source\":\"VERIFIED\",\"join_phase\":1}]}},"
+/* v00.13.388: GEOGRAPHIC groups generated from verified positions (2 groups, 3 ties each), 2 late seeds placed by distance */
+"{\"id\":1048578,\"name\":\"GEO CUP\",\"country\":16,\"type\":1,"
+" \"match\":{\"bench\":5,\"subs\":3,\"discipline\":1,\"provenance\":\"GAME_TEMPLATE\"},"
+" \"phases\":["
+"  {\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"draw_within_groups\":true,\"draw_groups\":2,"
+"   \"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"09-01\",\"last\":\"09-14\",\"weekdays\":\"TUE\",\"rest\":3}},"
+"  {\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"draw_within_groups\":true,\"draw_groups\":2,"
+"   \"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"09-22\",\"last\":\"09-30\",\"weekdays\":\"TUE\",\"rest\":3}}],"
+" \"first_edition\":{\"year\":2026,\"entrants\":["
+"  {\"club\":\"16:21\",\"source\":\"VERIFIED\"},{\"club\":\"16:22\",\"source\":\"VERIFIED\"},{\"club\":\"16:23\",\"source\":\"VERIFIED\"},{\"club\":\"16:24\",\"source\":\"VERIFIED\"},{\"club\":\"16:25\",\"source\":\"VERIFIED\"},{\"club\":\"16:26\",\"source\":\"VERIFIED\"},{\"club\":\"16:27\",\"source\":\"VERIFIED\"},{\"club\":\"16:28\",\"source\":\"VERIFIED\"},{\"club\":\"16:29\",\"source\":\"VERIFIED\"},{\"club\":\"16:30\",\"source\":\"VERIFIED\"},{\"club\":\"16:31\",\"source\":\"VERIFIED\"},{\"club\":\"16:32\",\"source\":\"VERIFIED\"},"
+"  {\"club\":\"16:33\",\"source\":\"VERIFIED\",\"join_phase\":1},{\"club\":\"16:34\",\"source\":\"VERIFIED\",\"join_phase\":1}]}},"
+/* same, but one club has no verified location: the edition is blocked, nothing guessed */
+"{\"id\":1114114,\"name\":\"GEO MISSING CUP\",\"country\":16,\"type\":1,"
+" \"match\":{\"bench\":5,\"subs\":3,\"discipline\":1,\"provenance\":\"GAME_TEMPLATE\"},"
+" \"phases\":["
+"  {\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"draw_within_groups\":true,\"draw_groups\":2,"
+"   \"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"10-06\",\"last\":\"10-20\",\"weekdays\":\"TUE\",\"rest\":3}}],"
+" \"first_edition\":{\"year\":2026,\"entrants\":["
+"  {\"club\":\"16:21\",\"source\":\"VERIFIED\"},{\"club\":\"16:22\",\"source\":\"VERIFIED\"},{\"club\":\"16:23\",\"source\":\"VERIFIED\"},{\"club\":\"16:24\",\"source\":\"VERIFIED\"},{\"club\":\"16:90\",\"source\":\"VERIFIED\"},{\"club\":\"16:91\",\"source\":\"VERIFIED\"}]}},"
 /* v309: second round on days RELATIVE to the actual end of phase 0 */
 "{\"id\":851970,\"name\":\"REL CUP\",\"country\":16,\"type\":1,"
 " \"match\":{\"bench\":5,\"subs\":3,\"discipline\":1,\"provenance\":\"GAME_TEMPLATE\"},"
@@ -417,7 +459,11 @@ static void setup_world(void)
     add_league(18,0,1,0,0,3);
     s_skip_first=2u;first_league_edition(18,0,1u);s_skip_first=0u;
     add_league_window(19,&CW);
-    assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"test.json")==9);
+    {   static const char k_geo[]="{\"schema\":1,\"clubs\":[{\"club\":\"16:21\",\"lat_e6\":45000000,\"lon_e6\":9100000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:22\",\"lat_e6\":45050000,\"lon_e6\":9200000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:23\",\"lat_e6\":45100000,\"lon_e6\":9300000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:24\",\"lat_e6\":45150000,\"lon_e6\":9400000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:25\",\"lat_e6\":45200000,\"lon_e6\":9000000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:26\",\"lat_e6\":45250000,\"lon_e6\":9100000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:33\",\"lat_e6\":45250000,\"lon_e6\":9300000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:27\",\"lat_e6\":38300000,\"lon_e6\":14200000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:28\",\"lat_e6\":38000000,\"lon_e6\":14300000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:29\",\"lat_e6\":38050000,\"lon_e6\":14400000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:30\",\"lat_e6\":38100000,\"lon_e6\":14000000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:31\",\"lat_e6\":38150000,\"lon_e6\":14100000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:32\",\"lat_e6\":38200000,\"lon_e6\":14200000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:34\",\"lat_e6\":38300000,\"lon_e6\":14400000,\"state\":\"V\",\"source\":\"test\"},{\"club\":\"16:22\",\"lat_e6\":0,\"lon_e6\":0,\"state\":\"P\",\"source\":\"ignored: not verified\"}]}";
+        assert(ExpCeGeo_LoadJson(k_geo,(int)strlen(k_geo))==14);   /* the P row is not loaded */
+        { int32_t a,b; assert(ExpCeGeo_Find((16u<<16)|21u,&a,&b) && a>44000000 && !ExpCeGeo_Find((16u<<16)|90u,&a,&b)); }
+    }
+    assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"test.json")==12);
     assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
 }
 
@@ -1048,6 +1094,38 @@ int main(void)
         assert(seen==2u && fin==1u);
     }
     puts("HOST_RULE_NON_MEMBER_HOSTS_GENERIC_JSON=PASS");
+    {   /* v00.13.388 generic mechanisms: group-restricted draw, second-drawn host, late-entrant host */
+        uint32_t r0=0u,r1=0u;
+        for(i=0;i<R()->fixture_count;++i) {
+            const ExpandedUniversalFixture *f=&R()->fixtures[i];
+            const uint32_t h=f->home.stable_club&0xffffu,a=f->away.stable_club&0xffffu;
+            if(f->key.edition.competition.stable_competition!=983042u ||
+               f->key.edition.start_day>D(2027,1,1))continue;
+            if(EXP_CE_STAGE_PHASE(f->key.stage)==0u) {
+                ++r0;
+                assert((h<=4u)==(a<=4u) && h>=1u && a>=1u && h<=8u && a<=8u);   /* same group */
+            } else {
+                ++r1;
+                if((h>=9u)!=(a>=9u))assert(h>=9u);                              /* the late club hosts */
+            }
+        }
+        assert(r0==4u && r1==3u);
+    }
+    puts("KNOCKOUT_DRAW_WITHIN_GROUPS_AND_HOST_BY_DRAW_SLOT_OR_LATE_ENTRY=PASS");
+    {   /* v00.13.388 geographic groups: every tie joins clubs of the same region, the seeds join their own region */
+        uint32_t r0=0u,r1=0u,i2,missing_fixtures=0u;
+        for(i2=0;i2<R()->fixture_count;++i2) {
+            const ExpandedUniversalFixture *f=&R()->fixtures[i2];
+            const uint32_t h=f->home.stable_club&0xffffu,a=f->away.stable_club&0xffffu;
+            if(f->key.edition.competition.stable_competition==1114114u)++missing_fixtures;
+            if(f->key.edition.competition.stable_competition!=1048578u || f->key.edition.start_day>D(2027,1,1))continue;
+            assert(((h>=21u && h<=26u) || h==33u)==((a>=21u && a<=26u) || a==33u));   /* same region */
+            if(EXP_CE_STAGE_PHASE(f->key.stage)==0u)++r0; else ++r1;
+        }
+        assert(r0==6u && r1==4u);        /* 12 clubs in 2 geographic groups, then 6 winners + 2 seeds */
+        assert(missing_fixtures==0u);    /* a club without a verified location: no fixtures, nothing guessed */
+    }
+    puts("GEOGRAPHIC_GROUPS_FROM_VERIFIED_POSITIONS_STORED_WITH_EDITION_SEEDS_BY_DISTANCE_MISSING_POSITION_BLOCKS=PASS");
     puts("SOURCES_LISTED_POOL_AND_EXCLUDE_NO_DUPLICATE_NO_RANDOM=PASS");
     puts("BLOCKED_DEFINITION_ISOLATED_DEPENDENTS_NOT_RUN=PASS");
     (void)champ_cont26;
@@ -1081,7 +1159,7 @@ int main(void)
         add_league(16,0,3,0,1,3);add_league(16,1,3,1,1,3);add_league(16,2,3,1,0,3);
         add_league(17,0,3,0,2,3);add_league(17,1,3,1,0,3);add_league(17,2,3,1,0,3);
         add_league(18,0,1,0,0,3);add_league_window(19,&CW);
-        assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"t")==9);
+        assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"t")==12);
         assert(ExpandedUniversal_CarValidate(disk,len));
         assert(ExpandedUniversal_CarRestore(disk,len));
         {

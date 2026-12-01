@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Universal normalization of research already collected (read only, nothing duplicated).
+
+Research left competition data in several structures of the matrix row. This module
+reads them where they are and presents them in the compiler's vocabulary, ONE generic
+adapter per STRUCTURE (never per country or competition):
+
+  ceDefinitionCompilerInput   already normalized: passed through
+  cupResearchInput            single cup / tournament research card (phases, rules, calendar, entrants)
+  calendarCompilerInput, sportCompilerInput, familyCompilerInput, pilotResearchAudit(s)
+                              league route: consumed by definition_preview/definition_publish
+                              (reported here as such, never converted twice)
+
+Rules: nothing is invented; a value is only copied or computed by a fixed rule from
+the structure (weekday of a verified date, month-day of a verified date). Whatever the
+CE cannot execute exactly is listed in `unmapped` with the missing generic mechanism,
+and the packet field is CAPPED at P (never published, never silently approximated).
+States are those of the row (operationalFields / verification); a cap only lowers.
+"""
+import datetime
+import json
+import re
+from pathlib import Path
+
+LEAGUES = Path(__file__).resolve().parents[2] / 'data_json/worlds/2627/competitions/leagues.json'
+
+LEAGUE_STRUCTURES = ('calendarCompilerInput', 'sportCompilerInput', 'familyCompilerInput',
+                     'pilotResearchAudit', 'pilotResearchAudits')
+DAYS = ('MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN')
+
+
+def md(date):
+    return date[5:7] + '-' + date[8:10]
+
+
+def weekdays(dates):
+    return ','.join(sorted({DAYS[datetime.date.fromisoformat(d).weekday()] for d in dates}, key=DAYS.index))
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _native_keys(c):
+    """uuid -> CE club key 'country:slot' from the native team file named by the card. The research keys
+    use 0-based team ordinals; the CE key is ordinal + 1 (slot = World_Slot + 1). Derived from the UUID, never
+    from the research key. Empty when the card names no readable native file."""
+    path = c.get('nativeDbPath')
+    if not path:
+        return {}
+    try:
+        d = json.loads((ROOT / path).read_text(encoding='utf-8'))
+        return {t['uuid']: '%d:%d' % (d['country'], t['team']['team_ordinal'] + 1) for t in d['teams']}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def _clubs(struct):
+    """CE key of every participant uuid named anywhere in the structure (uuid + stableClub pairs say WHICH clubs;
+    the key itself comes from the native file)."""
+    seen = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('uuid') and o.get('stableClub'):
+                seen.add(o['uuid'])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(struct)
+    nk = _native_keys(struct)
+    return {u: nk[u] for u in seen if u in nk}
+
+
+def _group_map(c):
+    """uuid -> group number from the card's observed group template (the CE keeps a club's group for later
+    editions); the clubs entering later are placed by the card's own per-group seed candidate."""
+    ge = c.get('groupEvidence') or {}
+    gm = {}
+    for g in ge.get('groups') or []:
+        for cl in g.get('clubs') or []:
+            if cl.get('uuid'):
+                gm[cl['uuid']] = g.get('group')
+        sc = g.get('r2SeedCandidate')
+        if isinstance(sc, dict) and sc.get('uuid'):
+            gm[sc['uuid']] = g.get('group')
+    return gm
+
+
+def _phase_pairing(ph, groups_ok, late_ok):
+    """(pairing, node extras, unmet). Each rule is mapped only when the card says it in the words of a
+    CE mechanism: 'host drawn' / 'home leg order' -> higher_home 1; 'draw position lower hosts' ->
+    host_rule SECOND_DRAWN_HOSTS; 'seeded club hosts' (clubs entering that phase) -> LATE_ENTRANT_HOSTS;
+    a draw restricted to the card's fixed groups -> draw_within_groups."""
+    text = (ph.get('draw') or '').lower()
+    unmet, extra = [], {}
+    if ph.get('groups') and ph.get('groupSize'):
+        if groups_ok:
+            extra['draw_within_groups'] = True
+            extra['draw_groups'] = ph['groups']   # later editions: generated geographically from verified positions
+        else:
+            unmet.append('draw restricted to groups but the card does not place every club in a group')
+    if 'host drawn' in text or 'home leg order' in text:
+        extra['higher_home'] = 1
+    elif 'lower hosts' in text and 'position' in text:
+        extra['higher_home'] = 1
+        extra['host_rule'] = {'type': 'SECOND_DRAWN_HOSTS'}
+    elif 'seeded club hosts' in text and late_ok and ph.get('newEntrants'):
+        extra['higher_home'] = 1
+        extra['host_rule'] = {'type': 'LATE_ENTRANT_HOSTS'}
+    elif 'host' in text:
+        unmet.append('host rule not expressible by a CE mechanism: ' + text[:60])
+    return ('BRACKET' if 'bracket' in text else 'DRAW'), extra, unmet
+
+
+def _next_entrants(c, n_participants, late_phase):
+    """Later editions of a cup open to the clubs of native league divisions ("All admitted ... clubs"):
+    the clubs that are MEMBERS of those divisions in the same season (promotion/relegation already
+    applied by the CE). Seeds entering a later round, when the card names them as the cup winner plus
+    one runner-up per division, come first (join_phase), only if still members, never twice.
+    Only when the divisions' sizes sum to the verified participant count. Returns (list, unmapped)."""
+    sel = c.get('nativeLeagueSelector') or {}
+    if not (str(c.get('entryRule', '')).lower().startswith('all admitted') and sel.get('divisions') and n_participants):
+        return None, []
+    try:
+        lg = [x for x in json.loads(LEAGUES.read_text(encoding='utf-8'))['leagues']
+              if x['comp']['team_number'] == sel['country'] and x['comp']['comp_id'] == sel['compId']][0]
+        sizes = [lg['divisions'][d]['teams'] for d in sel['divisions']]
+    except (OSError, ValueError, KeyError, IndexError):
+        return None, []
+    if sum(sizes) != n_participants:
+        return None, []
+    leagues = [{'country': sel['country'], 'comp_id': sel['compId'], 'division': d} for d in sel['divisions']]
+    out, unmapped = [], []
+    ny = (c.get('qualification') or {}).get('nextYear') or {}
+    if late_phase is not None:
+        slots = ny.get('otherSerieCSlots') or []
+        if (str(ny.get('default', '')).lower().startswith('cup winner') and len(slots) == len(leagues) and
+                'runners-up' in str(ny.get('otherEntry', '')).lower()):
+            out.append({'source': 'CUP_WINNER', 'competition': 'SELF', 'join_phase': late_phase,
+                        'only_members_of': leagues, 'skip_qualified': True})
+            for lgx in leagues:
+                out.append({'source': 'LEAGUE_RANK', 'league': lgx, 'from': 2, 'to': 2, 'join_phase': late_phase,
+                            'only_members_of': leagues, 'skip_qualified': True})
+            if ny.get('runnerUpReplacement') or ny.get('replacement'):
+                unmapped.append('replacement of an ineligible seed (best eligible club of the national playoff '
+                                'second round) needs the league playoff graph: not expressible yet')
+        else:
+            unmapped.append('late entrants of later editions are not described as cup winner + one runner-up per division')
+    for lgx in leagues:
+        out.append({'source': 'LEAGUE_MEMBERS', 'league': lgx, 'skip_qualified': True})
+    return out, unmapped
+
+
+def _cup(c):
+    out, unmapped, sources = {}, {}, []
+    for k, v in (c.get('sources') or {}).items():
+        if isinstance(v, str) and v.startswith('http'):
+            sources.append({'url': v, 'ref': k})
+    mr = c.get('matchRules') or {}
+    phases, cal_phases, un = [], {}, []
+    gmap = _group_map(c)
+    uu0 = c.get('participantUuids') or []
+    groups_ok = bool(uu0) and all(u in gmap for u in uu0)
+    late = [(i, ph.get('newEntrants')) for i, ph in enumerate(c.get('phases') or []) if ph.get('newEntrants')]
+    seeds0 = [x.get('uuid') for x in c.get('initialSeeds') or []]
+    late_ok = (len(late) == 1 and len(seeds0) == late[0][1] and set(seeds0) <= set(uu0) and
+               (c.get('phases') or [{}])[0].get('entrants') == len(uu0) - late[0][1])
+    for i, ph in enumerate(c.get('phases') or []):
+        legs = ph.get('legs')
+        if legs not in (1, 2):
+            un.append('phase %s: legs %r' % (ph.get('phase'), legs))
+            continue
+        rule = mr.get('singleLeg' if legs == 1 else 'twoLeg') or {}
+        m = {'legs': legs}
+        if legs == 1:
+            m['extra_time'] = 1 if rule.get('extraTime') else 0
+        if legs == 2 and rule.get('awayGoals') is False:
+            m['away_goals'] = 0
+        m['penalties'] = 1 if (rule.get('penalties') or legs == 2) else 0
+        pairing, extra, unmet = _phase_pairing(ph, groups_ok, late_ok)
+        un += ['phase %s: %s' % (ph.get('phase'), u) for u in unmet]
+        phases.append(dict({'kind': 'KNOCKOUT', 'pairing': pairing, 'match': m}, **extra))
+        dates = ph.get('dates') or []
+        win = ph.get('publishedWindow') or ([min(dates), max(dates)] if dates else None)
+        if dates and win:
+            cal_phases[str(len(phases) - 1)] = {
+                'window': {'first': md(win[0]), 'last': md(win[1]), 'weekdays': weekdays(dates)},
+                'first_edition_days': list(dates)}
+        else:
+            un.append('phase %s: no verified date' % ph.get('phase'))
+    if phases:
+        out['format'] = {'phases': phases}
+    total = sum((p.get('ties') or 0) * (p.get('legs') or 0) for p in c.get('phases') or [])
+    if c.get('totalMatches') is not None and total != c.get('totalMatches'):
+        un.append('totalMatches %s differs from ties x legs of the phases (%d)' % (c.get('totalMatches'), total))
+    if un:
+        unmapped['format'] = un
+    if cal_phases and len(cal_phases) == len(phases):
+        cal = {'phases': cal_phases}
+        tmpl = (c.get('calendar') or {}).get('seasonChangeTemplate')
+        if tmpl and re.fullmatch(r'\d\d-\d\d', tmpl):
+            cal['expiry'] = {'date': tmpl, 'year_offset': 1}
+        out['calendar'] = cal
+    clubs = _clubs(c)
+    uu = c.get('participantUuids') or []
+    seeds = seeds0
+    join = {}
+    if late:
+        # clubs entering after the first phase: only mapped when the card names exactly that many
+        # seeds for the single later entry phase (CE: first_edition.entrants[].join_phase, 0-based)
+        if late_ok:
+            join = {u: late[0][0] for u in seeds}
+        else:
+            unmapped['participants'] = ['entrants joining later phases %s cannot be tied to named clubs' % late]
+    if uu and all(u in clubs for u in uu) and len(uu) == c.get('participants') and 'participants' not in unmapped:
+        out['participants'] = {'first_edition': {
+            'year': int(str(c.get('edition', '2026'))[:4]),
+            'entrants': [dict({'club': clubs[u], 'source': 'VERIFIED'},
+                              **({'join_phase': join[u]} if u in join else {}),
+                              **({'group': gmap[u]} if groups_ok and isinstance(gmap.get(u), int) and 1 <= gmap[u] <= 16 else {}))
+                         for u in uu]}}
+    elif uu and 'participants' not in unmapped:
+        unmapped['participants'] = ['%d of %d participant uuids lack a native club key' % (
+            sum(1 for u in uu if u not in clubs), len(uu))]
+    nxt, nxt_un = _next_entrants(c, len(uu), late[0][0] if late_ok else None)
+    if nxt and 'participants' in out:
+        out['participants']['next_entrants'] = nxt
+    if nxt_un:
+        unmapped.setdefault('participants', []).extend(nxt_un)
+    match = {}
+    for src, dst in (('bench', 'bench'), ('substitutions', 'subs'), ('windows', 'windows'),
+                     ('extraTimeAdditionalSubs', 'et_extra_subs'), ('extraTimeAdditionalWindow', 'et_extra_windows')):
+        if isinstance(mr.get(src), int):
+            match[dst] = mr[src]
+    if mr.get('halfTimeFree'):
+        match['halftime_free'] = 1
+    if match:
+        match['discipline'] = 1
+        match['provenance'] = 'VERIFIED'   # CE vocabulary VERIFIED|GAME_TEMPLATE|OG_NATIVE; the packet state still gates publication
+        out['regulation'] = {'match': match}
+    q = c.get('qualification') or {}
+    if q:
+        unmapped['qualification'] = ['routes %s -> %s: CE route not implemented (%s)' % (
+            (q.get('sameYear') or {}).get('destination'), (q.get('nextYear') or {}).get('destination'),
+            (q.get('status') or '')[:60])]
+    sel = c.get('nativeLeagueSelector') or {}
+    if c.get('displayName') and sel.get('country') is not None and phases:
+        kinds = {p['kind'] for p in phases}
+        out['identity'] = {'name': c['displayName'].upper(), 'country': sel['country'],
+                           'type': 1 if kinds == {'KNOCKOUT'} else 2}
+    return out, unmapped, sources
+
+
+def embedded_definitions(row):
+    """Complete CE definitions that a family structure carries as a component of the family (e.g. a
+    national playoff of parallel divisions): any `familyCompilerInput.fields.<name>.definition` with an id
+    and phases. One generic reader for every family field, never per competition."""
+    fam = row.get('familyCompilerInput') or {}
+    out = []
+    for name, val in (fam.get('fields') or {}).items():
+        d = val.get('definition') if isinstance(val, dict) else None
+        if isinstance(d, dict) and isinstance(d.get('phases'), list) and type(d.get('id')) is int:
+            out.append({'field': name, 'definition': d, 'extra': {k: v for k, v in val.items() if k != 'definition'},
+                        'state': (fam.get('verification') or {}).get(name, '?'),
+                        'sources': [{'url': u, 'ref': k} for k, u in (fam.get('sources') or {}).items()
+                                    if isinstance(u, str) and u.startswith('http')]})
+    return out
+
+
+def embedded_fields(emb):
+    """-> (fields {name: {state,value,sources,unmapped?}}) for a packet of the embedded definition.
+    The phase `window` objects are split into the calendar field; windows with null values = no verified
+    dates = calendar '?' (nothing invented). The state of every field is the family field's own."""
+    d, st, src = emb['definition'], emb['state'], emb['sources']
+    phases, cal, dated = [], {}, True
+    for i, ph in enumerate(d['phases']):
+        ph = dict(ph)
+        entry = {}
+        w = ph.pop('window', None)
+        if isinstance(w, dict) and all(w.get(k) is not None for k in ('first', 'last', 'weekdays')):
+            entry['window'] = w
+        rel = ph.pop('after_phase_end', None)       # days after the real end of an earlier phase (CE: nrel)
+        if isinstance(rel, dict) and type(rel.get('phase')) is int and 0 <= rel['phase'] < i and                 isinstance(rel.get('days'), list) and rel['days'] and all(type(x) is int for x in rel['days']):
+            entry['after_phase_end'] = rel
+        fe = ph.pop('first_edition_days', None)
+        if fe and 'window' in entry:
+            entry['first_edition_days'] = fe
+        if entry.get('window') or entry.get('after_phase_end'):
+            cal[str(i)] = entry
+        else:
+            dated = False
+        phases.append(ph)
+    fmt = {'phases': phases}
+    if 'ranked_playoff' in d:
+        fmt['ranked_playoff'] = d['ranked_playoff']
+    f = {'identity': {'state': st, 'value': {k: d[k] for k in ('id', 'name', 'country', 'type') if k in d}, 'sources': src},
+         'format': {'state': st, 'value': fmt, 'sources': src}}
+    if 'first_edition' in d:
+        f['participants'] = {'state': st, 'value': {'first_edition': d['first_edition']}, 'sources': src}
+    if isinstance(d.get('match'), dict) and d['match'].get('provenance'):
+        f['regulation'] = {'state': st, 'value': {'match': d['match']}, 'sources': src}
+    else:   # the CE refuses a definition whose match rules have no provenance: it must come from research
+        f['regulation'] = {'state': '?', 'unmapped': ['match rules (bench, subs, provenance) pending in the research']}
+    if dated and cal:
+        f['calendar'] = {'state': st, 'value': {'phases': cal}, 'sources': src}
+    else:
+        f['calendar'] = {'state': '?', 'unmapped': ['no verified window for %d of %d phases (dates pending in the research)' % (
+            len(d['phases']) - len(cal), len(d['phases']))]}
+    return f
+
+
+def derive(row):
+    """-> {'values','sources','unmapped','structures','league'}; values empty when nothing usable."""
+    if row.get('ceDefinitionCompilerInput'):
+        r = row['ceDefinitionCompilerInput']
+        return {'values': {k: v for k, v in r.items() if k != 'sources'}, 'sources': r.get('sources') or [],
+                'unmapped': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
+    st = [k for k in LEAGUE_STRUCTURES if k in row]
+    if row.get('cupResearchInput'):
+        vals, un, src = _cup(row['cupResearchInput'])
+        return {'values': vals, 'sources': src, 'unmapped': un, 'structures': ['cupResearchInput'] + st,
+                'league': False}
+    return {'values': {}, 'sources': [], 'unmapped': {}, 'structures': st, 'league': bool(st)}
+
+
+def selftest():
+    import tempfile
+    tf = Path(tempfile.mkdtemp()) / 'native.json'
+    tf.write_text(json.dumps({'country': 20, 'teams': [{'uuid': 'a', 'team': {'team_ordinal': 0}}, {'uuid': 'b', 'team': {'team_ordinal': 1}}]}), encoding='utf-8')
+    NATIVE_FIXTURE = str(tf)
+    c = {'phases': [{'phase': 'R1', 'legs': 1, 'ties': 1, 'dates': ['2026-08-16'],
+                     'publishedWindow': ['2026-08-14', '2026-08-16'], 'draw': 'open draw'},
+                    {'phase': 'F', 'legs': 2, 'ties': 1, 'dates': ['2027-03-17', '2027-03-31']}],
+         'totalMatches': 3, 'matchRules': {'singleLeg': {'extraTime': False, 'penalties': True},
+                                           'twoLeg': {'awayGoals': False}, 'bench': 7, 'substitutions': 5,
+                                           'windows': 3, 'halfTimeFree': True},
+         'participantUuids': ['a', 'b'], 'participants': 2, 'edition': '2026/27', 'displayName': 'Test Cup',
+         'nativeLeagueSelector': {'country': 20}, 'calendar': {'seasonChangeTemplate': '08-13'},
+         'nativeDbPath': NATIVE_FIXTURE,
+         'initialSeeds': [{'uuid': 'a', 'stableClub': '20:1'}, {'uuid': 'b', 'stableClub': '20:2'}],
+         'sources': {'x': 'https://example.org'}}
+    v, un, src = _cup(c)
+    assert v['format']['phases'][0] == {'kind': 'KNOCKOUT', 'pairing': 'DRAW',
+                                        'match': {'legs': 1, 'extra_time': 0, 'penalties': 1}}
+    c['phases'][0]['draw'] = 'open draw and host drawn'
+    assert _cup(c)[0]['format']['phases'][0]['higher_home'] == 1
+    assert v['calendar']['phases']['1']['window'] == {'first': '03-17', 'last': '03-31', 'weekdays': 'WED'}
+    assert v['participants']['first_edition']['entrants'][0]['club'] == '20:1' and 'format' not in un
+    assert v['identity']['type'] == 1 and src[0]['ref'] == 'x'
+    c['phases'][0].update(groups=4, groupSize=14, draw='geographic groups; draw position lower hosts')
+    v, un, _ = _cup(c)
+    assert len(un['format']) == 1 and 'groups' in un['format'][0], un   # no group template on the card
+    c['groupEvidence'] = {'groups': [{'group': 1, 'clubs': [{'uuid': 'a'}, {'uuid': 'b'}]}]}
+    v, un, _ = _cup(c)
+    ph0 = v['format']['phases'][0]
+    assert 'format' not in un and ph0['draw_within_groups'] and ph0['host_rule'] == {'type': 'SECOND_DRAWN_HOSTS'}
+    print('PASS normalize: one generic adapter per structure, unmet mechanisms listed, nothing invented')
+
+
+if __name__ == '__main__':
+    selftest()

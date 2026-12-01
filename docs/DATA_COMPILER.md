@@ -230,3 +230,14 @@ Una capacità nuova del CE compare da sola (contratto rigenerato); le chiavi non
 - `tools/competition_research/wikipedia_aliases.json` ({paese: {nome matrice: [nomi Wikipedia]}}): usata solo dopo un NO PAGE. Le righe senza pagina si accumulano in `cache/wikipedia_misses.json` per riempire la tabella.
 - `tools/data_compiler/review.py`, voce 1 del menu di `AVVIA_INSERIMENTO_COMPETIZIONI.bat`: mostra ogni campo P con valore e fonti; solo la risposta "s" lo porta a V (`confirmedBy/confirmedAt`), scrittura atomica con backup `.json.bak`.
 - Aspetto giocatori: per i giocatori già OG si conservano i valori esistenti; per i nuovi nessun valore inventato (decisione utente: pelle importante, capelli meno).
+
+## v00.13.388: normalizzazione, id, cancello campionati
+- `normalize.py` (un adattatore per struttura, mai per paese), `ids.py` + `docs/competition_research/ids/ce_ids.json` (id stabili, riuso delle definizioni esistenti, idempotente), `review.py` (Rivedi bozze), cancello CE multi-anno anche prima di scrivere i campionati.
+- Il rapporto del BAT elenca per ogni bloccata la classe: DATI MANCANTI / DATI DA NORMALIZZARE / IDENTITA / CAPACITA CE MANCANTE / COLLEGAMENTO MENU / test falliti, e i club dei paesi nuovi (nativi, nome simile, nuovi).
+- Meccanismi CE generici emersi dalla Coppa Italia Serie C: AGGIUNTI (v388) `draw_within_groups` e `host_rule` SECOND_DRAWN_HOSTS / LATE_ENTRANT_HOSTS (vedi RG-CE-KO-GROUP-DRAW-HOST). Ancora mancante: vincitrice che entra in competizioni non CE (playoff nazionale Serie C, Coppa Italia maggiore).
+- `match.provenance` del CE: solo VERIFIED, GAME_TEMPLATE, OG_NATIVE.
+
+## Gruppi geografici e posizioni dei club (v00.13.388)
+- CE: `draw_within_groups` + `draw_groups` (gruppi generati dalle posizioni verificate, bilanciati, deterministici, salvati nell'edizione); fonti `LEAGUE_MEMBERS`, `join_phase`, `skip_qualified`, `only_members_of`. Dettagli e limiti in RG-CE-GEO-GROUPS.
+- `locations.py` produce `club_locations.json` (solo V) e un file di candidati/non trovati; il BAT ricerca giocatori lo esegue dopo la ricerca. Senza posizioni verificate le edizioni successive alla prima di una competizione a gruppi geografici si bloccano con il nome del club (nessun ripiego).
+- Normalizzatore: `draw_groups` dai gruppi osservati, teste di serie = vincitrice + secondine di ogni divisione (solo se la scheda lo dice), membri delle divisioni come fonte dalle edizioni successive; la sostituzione delle teste di serie non idonee richiede il grafo playoff (non espressibile) e limita `participants` a P.

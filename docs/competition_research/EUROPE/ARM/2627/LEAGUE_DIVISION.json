@@ -7260,6 +7260,60 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:8a6a30a0d4f450cd1aa8c246d96464945a7bc49707ce7d626287ec5d891778ed": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388883483",
+            "https://en.wikipedia.org/w/index.php?oldid=1385102192"
+          ],
+          "fields": {
+            "participants": [
+              "Alashkert",
+              "Ararat Yerevan",
+              "Ararat-Armenia",
+              "BKMA",
+              "Gandzasar Kapan",
+              "Noah",
+              "Pyunik",
+              "Sardarapat",
+              "Shirak",
+              "Syunik",
+              "Urartu",
+              "Van",
+              "Alashkert",
+              "Ararat Yerevan",
+              "Ararat-Armenia",
+              "BKMA",
+              "Gandzasar",
+              "Noah",
+              "Pyunik",
+              "Sardarapat",
+              "Shirak",
+              "Syunik",
+              "Urartu",
+              "Van"
+            ],
+            "format": {
+              "teams": 12,
+              "matches": 48
+            },
+            "seasonWindow": {
+              "first": "31 July 2026",
+              "last": null,
+              "page": "2026–27 Armenian Premier League"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Armenian Premier League",
+              "relegatedAtEnd": 0,
+              "relegatedClubs": [],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

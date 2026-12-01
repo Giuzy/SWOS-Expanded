@@ -50081,6 +50081,25 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "wikipedia:season:3eff77306bc82dd41b8b6ec13ec858a424e10cbeb3026afa12d7f541b4fe1181": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1387369086"
+          ],
+          "fields": {
+            "movementPrevSeason": {
+              "season": "2025–26 Ligue 1",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "Nantes",
+                "Metz"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }
@@ -82462,6 +82481,54 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "wikipedia:season:adde6c295d3752afba663b3d6edb3424636b8b09d20ecf0e6064f25ae6592856": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1387425139",
+            "https://en.wikipedia.org/w/index.php?oldid=1384151536"
+          ],
+          "fields": {
+            "participants": [
+              "Annecy",
+              "Boulogne",
+              "Clermont",
+              "Dijon",
+              "Dunkerque",
+              "Grenoble",
+              "Guingamp",
+              "Laval",
+              "Metz",
+              "Montpellier",
+              "Nancy",
+              "Nantes",
+              "Pau",
+              "Red Star",
+              "Reims",
+              "Rodez",
+              "Saint-Étienne",
+              "Sochaux"
+            ],
+            "format": {
+              "teams": 18
+            },
+            "seasonWindow": {
+              "first": "8 August 2026",
+              "last": "22 May 2027",
+              "page": "2026–27 Ligue 2"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Ligue 2",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "Amiens",
+                "Bastia"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }

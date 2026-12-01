@@ -402,6 +402,25 @@ int main(void)
         g_run+=wall_ms()-tr0;
         assert(ExpandedUniversal_ValidateRestore(R()) && s_dupes==0u);
         if(R()->fixture_count>max_fix)max_fix=R()->fixture_count;
+        {   /* v00.13.388 diagnostic: SWOS_CE_DUMP_COMP=<id> prints every fixture of that competition once, dated */
+            static int32_t dumped=INT32_MIN;
+            const char *dc=getenv("SWOS_CE_DUMP_COMP");
+            if(dc && dc[0]) {
+                const uint32_t want=(uint32_t)strtoul(dc,NULL,10);
+                const int32_t today=D((int)y,(int)m,1);
+                uint32_t q;
+                for(q=0;q<R()->fixture_count;++q) {
+                    const ExpandedUniversalFixture *f=&R()->fixtures[q];
+                    ExpandedWorldDate dd;
+                    if(f->key.edition.competition.stable_competition!=want || f->day_index<=dumped || f->day_index>=today)continue;
+                    if(!ExpandedWorld_IndexToDate(f->day_index,&dd))continue;
+                    printf("[dump] comp=%u phase=%u %04u-%02u-%02u %lu-%lu\n",(unsigned)want,(unsigned)EXP_CE_STAGE_PHASE(f->key.stage),
+                           (unsigned)dd.year,(unsigned)dd.month,(unsigned)dd.day,
+                           (unsigned long)f->home.stable_club,(unsigned long)f->away.stable_club);
+                }
+                dumped=today-1;
+            }
+        }
         blocked=0u;
         for(i=0;i<ExpCe_EditionCount();++i) {
             const ExpCeEdition *x=ExpCe_EditionAt(i);
@@ -478,6 +497,36 @@ int main(void)
             }
             fputs("]}\n",o);
             fclose(o);
+        }
+    }
+    {   /* v00.13.388 diagnostic: SWOS_CE_DUMP_EDITIONS=<id>[,<id>] prints, per edition of those competitions, how every
+         * entrant got there (source kind and source competition): promotions, relegations, playoff winner */
+        const char *de=getenv("SWOS_CE_DUMP_EDITIONS");
+        if(de && de[0]) {
+            uint32_t k;
+            for(k=0;k<ExpCe_EditionCount();++k) {
+                const ExpCeEdition *x=ExpCe_EditionAt(k);
+                char tag[24];
+                uint32_t q;
+                snprintf(tag,sizeof tag,"%lu",(unsigned long)x->key.competition.stable_competition);
+                if(!strstr(de,tag))continue;
+                printf("[edition] comp=%s year=%u state=%d entrants=%u final=%u |",tag,(unsigned)x->year,(int)x->state,
+                       (unsigned)x->nentrants,(unsigned)x->nfinal);
+                for(q=0;q<x->nentrants && q<4u+0u;++q)(void)0;
+                {   unsigned cnt[64][2]={{0}};unsigned nk=0,z;
+                    for(q=0;q<x->nentrants;++q) {
+                        for(z=0;z<nk && !(cnt[z][0]==x->entrants[q].source*100000u+(x->entrants[q].from_competition&0xffffu) && 1);++z){}
+                        if(z==nk && nk<64u){cnt[nk][0]=x->entrants[q].source*100000u+(x->entrants[q].from_competition&0xffffu);cnt[nk][1]=0;++nk;}
+                        if(z<64u)++cnt[z][1];
+                    }
+                    for(z=0;z<nk;++z)printf(" src%u/from%u=%u",cnt[z][0]/100000u,cnt[z][0]%100000u,cnt[z][1]);
+                }
+                for(q=0;q<x->nentrants;++q)
+                    if(x->entrants[q].source==EXP_CE_SRC_PROMOTED)
+                        printf(" promoted=%lu",(unsigned long)x->entrants[q].club.stable_club);
+                if(x->nfinal)printf(" winner=%lu",(unsigned long)x->final_order[0]);
+                printf("\n");
+            }
         }
     }
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");

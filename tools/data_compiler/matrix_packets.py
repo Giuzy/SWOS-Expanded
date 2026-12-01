@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools/competition_research'))
 sys.path.insert(0, str(HERE))
+import normalize  # noqa: E402
 import packets  # noqa: E402
 
 MATRIX = ROOT / 'docs/competition_research/closure/AUTOMATIC_INSERTION.json'
@@ -47,14 +48,33 @@ def confederation(row):
     return m.group(1) if m else 'FIFA'
 
 
+def reviewed_cover(reviewed):
+    """Matrix fields whose verified content the normalized values already carry."""
+    cov = {}
+    if 'calendar' in reviewed:
+        cov.update(roundDates='calendar', competitionDays='calendar', seasonChange='calendar')
+    if 'identity' in reviewed:
+        cov['name'] = 'identity'
+    return cov
+
+
 def from_row(row, country):
     tid = row.get('technicalIdentity', {})
     cat = tid.get('category')
     if cat in LEAGUE_ROUTE or cat not in CATEGORY:
         return None
-    states = row.get('operationalFields', row.get('fields', {})) or {}
-    reviewed = row.get('ceDefinitionCompilerInput') or {}
-    srcs = reviewed.get('sources') or []
+    states = dict(row.get('operationalFields', row.get('fields', {})) or {})
+    d = normalize.derive(row)
+    reviewed, srcs, unmapped = d['values'], d['sources'], d['unmapped']
+    import blocks
+    for why in blocks.parity(reviewed):   # scripts and CE must agree: nothing the engine would not accept
+        for name in ('format', 'participants'):
+            if name in reviewed:
+                unmapped.setdefault(name, []).append('script/CE parity: ' + why)
+    # the packet 'calendar' is the matrix pair roundDates + competitionDays (both must agree)
+    if 'calendar' in reviewed and 'calendar' not in states:
+        pair = (states.get('roundDates'), states.get('competitionDays'))
+        states['calendar'] = 'V' if pair == ('V', 'V') else ('P' if 'P' in pair or 'V' in pair else '?')
     fields = {}
     for name in packets.FIELDS['competition']:
         st = states.get(name)
@@ -64,29 +84,66 @@ def from_row(row, country):
         if name in reviewed:
             f['value'] = reviewed[name]
             f['sources'] = srcs
+            if name in unmapped and st == 'V':   # a mechanism the CE lacks: never published as complete
+                f['state'] = 'P'
+                f['matrixState'] = 'V'
+            if name in unmapped:
+                f['unmapped'] = unmapped[name]
+        elif name in reviewed_cover(reviewed) and st == 'V':
+            f['value'] = 'covered by field ' + reviewed_cover(reviewed)[name]   # text, never merged
+            f['sources'] = srcs
         elif st == 'V':
             f['state'] = '?'   # V in the matrix but no normalized value: not compilable (kept as gap)
             f['matrixState'] = 'V'
+            if name in unmapped:
+                f['unmapped'] = unmapped[name]
         fields[name] = f
+    if 'identity' in reviewed and fields.get('identity'):
+        # the matrix keeps identity P only because the numeric CE id is absent; the id is assigned
+        # deterministically (ids.py) and the name field carries the verification
+        if states.get('name') == 'V' and 'country' in reviewed['identity']:
+            fields['identity']['state'] = 'V'
+            fields['identity']['identityBasis'] = 'name V; numeric id assigned by ids.py'
     # calendar is split in the matrix (roundDates/competitionDays); keep it explicit
     return {'schema': packets.SCHEMA, 'domain': 'competition', 'world': row['world'],
             'season': '2026-27' if row['world'] == '2627' else '1996-97',
             'identity': {'key': '%s:%s:%s' % (row['world'], country, row.get('row')), 'category': CATEGORY[cat],
                          'confederation': confederation(row), 'country': tid.get('country') or country,
-                         'researchCategory': cat, 'row': row.get('row')},
+                         'researchCategory': cat, 'row': row.get('row'),
+                         'technicalKey': ':'.join(str(x) for x in (row['world'], tid.get('country'), cat, tid.get('id'), tid.get('detail') or ''))},
             'fields': fields, 'provenance': {'producer': 'matrix:' + str(row.get('inventoryPath'))},
             '_name': row.get('name')}
+
+
+def embedded_packet(row, emb):
+    tid = row.get('technicalIdentity', {})
+    d = emb['definition']
+    return {'schema': packets.SCHEMA, 'domain': 'competition', 'world': row['world'],
+            'season': '2026-27' if row['world'] == '2627' else '1996-97',
+            'identity': {'key': '%s:%s:EMB:%d' % (row['world'], tid.get('country'), d['id']), 'category': 'PLAYOFF',
+                         'confederation': 'NATIONAL', 'country': tid.get('country'), 'researchCategory': 'EMBEDDED_FAMILY',
+                         'row': row.get('row'), 'technicalKey': '%s:%s:EMB:%d' % (row['world'], tid.get('country'), d['id'])},
+            'fields': normalize.embedded_fields(emb),
+            'provenance': {'producer': 'matrix-embedded:' + str(row.get('inventoryPath'))},
+            '_name': d.get('name'), '_wildcardName': emb['extra'].get('wildcardName'),
+            '_upperDivision': emb['extra'].get('upperDivision')}
 
 
 def all_packets():
     from matrix_storage import raw, read_country
     m = raw(MATRIX)
     out = []
+    seen = set()
     for country in m['rowShards']:
         for row in read_country(MATRIX, country):
             p = from_row(row, country)
             if p:
                 out.append(p)
+            for emb in normalize.embedded_definitions(row):   # same definition in several rows: one packet
+                ep = embedded_packet(row, emb)
+                if ep['identity']['key'] not in seen:
+                    seen.add(ep['identity']['key'])
+                    out.append(ep)
     return out
 
 

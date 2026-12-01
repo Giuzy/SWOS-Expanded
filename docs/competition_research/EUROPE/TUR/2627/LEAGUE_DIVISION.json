@@ -33249,6 +33249,32 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:d5055c09d40d42f39941db618cf59c04202bb08fb5f0b6df13afc478ec06f1ee": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+          "fields": {
+            "calendar": {
+              "matches": 117,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-27",
+                "2026-11-28",
+                "2026-11-29",
+                "2026-11-30"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 13,
+                "Sat": 44,
+                "Sun": 44,
+                "Mon": 16
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
         }
       }
     }

@@ -61905,6 +61905,32 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:c84a26c428b16ee1f8b2d4adb31e4e125f2e39f258d80b36bc7d09dfc3ab32e8": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+          "fields": {
+            "calendar": {
+              "matches": 139,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-30"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Sat": 46,
+                "Sun": 50,
+                "Mon": 14,
+                "Wed": 6,
+                "Thu": 6,
+                "Fri": 13,
+                "Tue": 4
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
         }
       }
     }
@@ -87314,6 +87340,29 @@
                 "Sat": 68,
                 "Sun": 67,
                 "Mon": 24
+              },
+              "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "football-data:delta:89134b2d530554fdc12ea6fb176ac68026ce7273e8ed464149d7ac7a24360a65": {
+          "document": "https://www.football-data.co.uk/mmz4281/2627/SP2.csv",
+          "fields": {
+            "calendar": {
+              "matches": 173,
+              "scope": "OBSERVED_DATES_NOT_ROUND_TEMPLATE",
+              "observedDates": [
+                "2026-11-30"
+              ]
+            },
+            "competitionDays": {
+              "observedWeekdays": {
+                "Fri": 13,
+                "Sat": 68,
+                "Sun": 67,
+                "Mon": 25
               },
               "scope": "OBSERVED_NOT_TEMPLATE_POSTPONEMENTS_NOT_RESOLVED"
             }

@@ -182,7 +182,13 @@ class Run:
             if rc:
                 self.write("Verifica non superata. Dati esistenti preservati. Controllare il log.\n")
                 return rc
-        return self.python(executable, script, *defaults, *args)
+        rc = self.python(executable, script, *defaults, *args)
+        if mode == "GIOCATORI" and not args and not rc and not self.cancelled:
+            # v00.13.388: verified club positions (Wikidata) for the geographic groups of the CE;
+            # resumable, only clubs still without a verified position, limited per run
+            self.write("Posizioni dei club (gruppi geografici del CE)...\n")
+            self.python(sys.executable, ROOT / "tools/data_compiler/locations.py", "--run")
+        return rc
 
 
 def stamp():

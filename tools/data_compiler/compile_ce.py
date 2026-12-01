@@ -76,6 +76,34 @@ def unconnected(defn, leaves):
     return out
 
 
+def is_postseason(defn):
+    """A ranked_playoff definition is the postseason of a league: id = league id + 1 (low byte 2)."""
+    return isinstance(defn.get('ranked_playoff'), dict) and (defn['id'] & 0xff) == 2 and ((defn['id'] - 1) & 0xff) == 1
+
+
+def postseason_calendar(calendar_bytes, defn, upper_division):
+    """league_calendar.json with (1) `ranked_playoff_definition` on the league's division-0 row and
+    (2) the promotion link `parallel_level.extra_winner_competition` on the upper division's row, as ONE
+    change (the CE refuses either alone). Textual patch of those two rows only. Raises ValueError."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools/competition_research'))
+    import definition_publish as dp
+    cal = json.loads(calendar_bytes)
+    country, comp = (defn['id'] >> 24) - 1, (defn['id'] >> 16) & 0xff
+    rows = {l.get('division'): l for l in cal['leagues'] if l.get('team_number') == country and l.get('comp_id') == comp}
+    if 0 not in rows or upper_division not in rows or not isinstance(rows[upper_division].get('parallel_level'), dict):
+        raise ValueError('league rows for division 0 and a parallel upper division %r not found' % (upper_division,))
+    top = copy.deepcopy(rows[0])
+    top['ranked_playoff_definition'] = {k: v for k, v in defn.items() if k not in ('packet_key', 'source', 'viewer_button')}
+    up = copy.deepcopy(rows[upper_division])
+    cur = up['parallel_level'].get('extra_winner_competition')
+    if cur not in (None, defn['id']):
+        raise ValueError('upper division already promotes from competition %r' % (cur,))
+    up['parallel_level']['extra_winner_competition'] = defn['id']
+    staged = {dp.selector(top): top, dp.selector(up): up}
+    return dp.render_array_update(calendar_bytes, cal, staged, dp.selector)
+
+
 def compile_packet(p, contract, approved_partial=()):
     """Returns {'status','definition','fields','reason','notConnected'}."""
     packets.validate(p)
@@ -126,7 +154,12 @@ def compile_packet(p, contract, approved_partial=()):
     defn['packet_key'] = p['identity']['key']
     if 'source' not in defn:   # an adopted definition keeps its own source text
         defn['source'] = 'compiled from packet ' + p['identity']['key'] + ' (' + p['season'] + '); ' + '; '.join(srcs[:8])
-    if str(p['provenance'].get('producer', '')).endswith('adopt.py'):   # adopted: behaviour unchanged, nothing derived
+    if p['identity'].get('researchCategory') == 'EMBEDDED_FAMILY' and st.get('regulation') != 'PUBLISHABLE':
+        res.update(status='BLOCKED', reason='postseason needs its own regulation (match rules with provenance): %s' % st.get('regulation'))
+        return res
+    if p['identity'].get('researchCategory') == 'EMBEDDED_FAMILY':   # component of a league family: no menu button of its own
+        vf, region_needed, vnote = {}, None, 'family component: reached through its league'
+    elif str(p['provenance'].get('producer', '')).endswith('adopt.py'):   # adopted: behaviour unchanged, nothing derived
         vf, region_needed, vnote = {}, None, 'adopted: as declared'
     else:
         vf, region_needed, vnote = viewer.derive(defn, p['identity']['category'], p['identity'].get('confederation'))

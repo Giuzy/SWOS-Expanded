@@ -669,7 +669,7 @@ def stage_family_graphs(root,rows,out,staged,native_before,native_staged,calenda
                 report['fieldActions']['qualification']=acts['nationalPlayoff']
 
 
-def publish(root, rows, apply=False):
+def publish(root, rows, apply=False, gate_fn=None):
     """Stage every compatible row; publish verified independent JSON changes.
     A native movement family is atomic in leagues.json; the calendar writer
     only changes independent data when native counts change.
@@ -765,6 +765,14 @@ def publish(root, rows, apply=False):
         updates.append((path,original,render_array_update(original,calendar,staged,selector)))
     if native_staged:
         updates.append((native_path,native_original,render_array_update(native_original,native_before,native_staged,native_selector)))
+    if gate_fn is not None:
+        # v00.13.388: the real multi-year CE gate sees every changed file together BEFORE any is replaced
+        gate_ok, gate_msg = gate_fn({'competitions/'+p.relative_to(base).as_posix(): new for p, _, new in updates})
+        if not gate_ok:
+            for item in out:
+                if item['status']=='READY':
+                    item.update(status='BLOCKED',published=False,reason='CE gate: '+str(gate_msg))
+            return out
     replace_independent(updates)
     for item in out:
         if item['status']=='READY':

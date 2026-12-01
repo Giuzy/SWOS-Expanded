@@ -30,7 +30,7 @@ def _env():
     return env
 
 
-def run(candidate_files, years=2, timeout=3600, log=None):
+def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
     """candidate_files: {relative path under data_json/worlds/2627/: bytes}.
     Returns the parsed gate report (dict) with 'ok' and 'error' keys added."""
     with tempfile.TemporaryDirectory(prefix='swos_ce_gate_') as td:
@@ -56,8 +56,8 @@ def run(candidate_files, years=2, timeout=3600, log=None):
         except (OSError, subprocess.TimeoutExpired) as e:
             return {'ok': False, 'error': 'gate not runnable: ' + str(e)}
         if log is not None:
-            log.write(proc.stdout[-20000:])
-            log.write(proc.stderr[-20000:])
+            log.write(proc.stdout[-log_chars:])
+            log.write(proc.stderr[-log_chars:])
         if proc.returncode != 0 or not report.is_file():
             tail = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
             return {'ok': False, 'error': 'CE gate failed (exit %d): %s' % (proc.returncode, ' | '.join(tail))}

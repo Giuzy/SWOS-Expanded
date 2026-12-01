@@ -30185,6 +30185,35 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:3f73221fc025adc8c48fdc10c6e2eb0e2923815c1440d101fd30f82567243964": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388842263"
+          ],
+          "fields": {
+            "participants": [
+              "Avispa Fukuoka",
+              "Gamba Osaka",
+              "Kashiwa Reysol",
+              "Machida Zelvia",
+              "Sanfrecce Hiroshima",
+              "Tokyo Verdy",
+              "Vissel Kobe"
+            ],
+            "format": {
+              "teams": 20,
+              "matches": 167
+            },
+            "seasonWindow": {
+              "first": "7 August 2026",
+              "last": "29 April 2026",
+              "page": "2026–27 J1 League"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   },
@@ -44930,6 +44959,108 @@
             "july1": "NA",
             "evolution": "I"
           }
+        }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:b74a51d78b6b83d23caadc81adb9e3f0cbfa1db7a9c1f1f543486e7aa672eb5c": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388692923"
+          ],
+          "fields": {
+            "participants": [
+              "Albirex Niigata",
+              "Blaublitz Akita",
+              "FC Imabari",
+              "Fujieda MYFC",
+              "Hokkaido Consadole Sapporo",
+              "Iwaki FC",
+              "Júbilo Iwata",
+              "Kataller Toyama",
+              "Montedio Yamagata",
+              "Oita Trinita",
+              "Omiya Ardija",
+              "Sagan Tosu",
+              "Shonan Bellmare",
+              "Tegevajaro Miyazaki",
+              "Tochigi City",
+              "Tokushima Vortis",
+              "Vanraure Hachinohe",
+              "Vegalta Sendai",
+              "Ventforet Kofu",
+              "Yokohama FC",
+              "Albirex Niigata",
+              "Blaublitz Akita",
+              "FC Imabari",
+              "Fujieda MYFC",
+              "Hokkaido Consadole Sapporo",
+              "Iwaki FC",
+              "Júbilo Iwata",
+              "Kataller Toyama",
+              "Montedio Yamagata",
+              "Oita Trinita",
+              "Omiya Ardija",
+              "Sagan Tosu",
+              "Shonan Bellmare",
+              "Tegevajaro Miyazaki",
+              "Tochigi City",
+              "Tokushima Vortis",
+              "Vanraure Hachinohe",
+              "Vegalta Sendai",
+              "Ventforet Kofu",
+              "Yokohama FC",
+              "Albirex Niigata",
+              "Blaublitz Akita",
+              "FC Imabari",
+              "Fujieda MYFC",
+              "Hokkaido Consadole Sapporo",
+              "Iwaki FC",
+              "Júbilo Iwata",
+              "Kataller Toyama",
+              "Montedio Yamagata",
+              "Oita Trinita",
+              "Omiya Ardija",
+              "Sagan Tosu",
+              "Shonan Bellmare",
+              "Tegevajaro Miyazaki",
+              "Tochigi City",
+              "Tokushima Vortis",
+              "Vanraure Hachinohe",
+              "Vegalta Sendai",
+              "Ventforet Kofu",
+              "Yokohama FC",
+              "Albirex Niigata",
+              "Blaublitz Akita",
+              "FC Imabari",
+              "Fujieda MYFC",
+              "Hokkaido Consadole Sapporo",
+              "Iwaki FC",
+              "Júbilo Iwata",
+              "Kataller Toyama",
+              "Montedio Yamagata",
+              "Oita Trinita",
+              "Omiya Ardija",
+              "Sagan Tosu",
+              "Shonan Bellmare",
+              "Tegevajaro Miyazaki",
+              "Tochigi City",
+              "Tokushima Vortis",
+              "Vanraure Hachinohe",
+              "Vegalta Sendai",
+              "Ventforet Kofu",
+              "Yokohama FC"
+            ],
+            "format": {
+              "teams": 27,
+              "matches": 200
+            },
+            "seasonWindow": {
+              "first": "8 August 2026",
+              "last": null,
+              "page": "2026–27 J2 League"
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }

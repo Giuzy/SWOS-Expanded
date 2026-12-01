@@ -23154,6 +23154,69 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:1a4ea173277bfc7843aac28da3f62226231b2e5857ce85a7d0118e6f14d0b188": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388841467",
+            "https://en.wikipedia.org/w/index.php?oldid=1384578022"
+          ],
+          "fields": {
+            "participants": [
+              "Audax Italiano",
+              "Cobresal",
+              "Colo-Colo",
+              "Coquimbo Unido",
+              "Deportes Concepción",
+              "Deportes La Serena",
+              "Deportes Limache",
+              "Everton",
+              "Huachipato",
+              "O'Higgins",
+              "Palestino",
+              "Unión La Calera",
+              "Universidad Católica",
+              "Universidad de Chile",
+              "Universidad de Concepción",
+              "Audax Italiano",
+              "Cobresal",
+              "Colo-Colo",
+              "Coquimbo Unido",
+              "Deportes Concepción",
+              "Deportes La Serena",
+              "Deportes Limache",
+              "Everton",
+              "Huachipato",
+              "O'Higgins",
+              "Palestino",
+              "Unión La Calera",
+              "Universidad Católica",
+              "Universidad de Chile",
+              "Universidad de Concepción"
+            ],
+            "format": {
+              "teams": 15,
+              "matches": 232
+            },
+            "seasonWindow": {
+              "first": "6 December 2026",
+              "last": null,
+              "page": "2026 Liga de Primera"
+            },
+            "movementPrevSeason": {
+              "season": "2025 Liga de Primera",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "Deportes Iquique",
+                "Unión Española"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

@@ -6432,6 +6432,58 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:32b80850f7957809261d555e9ce7aa57a454d15739412f20785d9ad59c0b8f6a": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1389105076",
+            "https://en.wikipedia.org/w/index.php?oldid=1384891929"
+          ],
+          "fields": {
+            "participants": [
+              "College 1975",
+              "Europa",
+              "Europa Point",
+              "Glacis United",
+              "Hound Dogs",
+              "Lincoln Red Imps",
+              "Lions Gibraltar",
+              "Lynx",
+              "FC Magpies",
+              "Mons Calpe",
+              "St Joseph's",
+              "College 1975",
+              "Europa",
+              "Europa Point",
+              "Glacis United",
+              "Hound Dogs",
+              "Lincoln Red Imps",
+              "Lions Gibraltar",
+              "Lynx",
+              "FC Magpies",
+              "Mons Calpe",
+              "St Joseph's"
+            ],
+            "format": {
+              "teams": 11,
+              "matches": 58
+            },
+            "seasonWindow": {
+              "first": "21 August 2026",
+              "last": "25 April 2027",
+              "page": "2026–27 Gibraltar Football League"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Gibraltar Football League",
+              "relegatedAtEnd": 0,
+              "relegatedClubs": [],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

@@ -2965,31 +2965,420 @@
   },
   "strictAcquisitionSummary": {
     "routes": 9,
-    "footballDataRoutes": 14,
-    "rowsScanned": 182,
+    "footballDataRoutes": 19,
+    "rowsScanned": 361,
     "inventorySelected": 362,
     "gapCounts": {
-      "name": 339,
+      "name": 338,
       "identity": 339,
-      "participants": 330,
-      "format": 349,
-      "regulation": 356,
-      "movement": 231,
-      "qualification": 359,
+      "participants": 329,
+      "format": 348,
+      "regulation": 355,
+      "movement": 230,
+      "qualification": 358,
       "july1": 71,
-      "roundDates": 354,
-      "competitionDays": 355,
+      "roundDates": 353,
+      "competitionDays": 354,
       "evolution": 360,
-      "seasonChange": 355
+      "seasonChange": 354
     },
-    "newObservations": 13,
-    "newSourceLeads": 128,
+    "newObservations": 21,
+    "newSourceLeads": 434,
     "rowsWithoutRouteOrLead": 76,
-    "july1ApplicabilityUnknown": 97,
-    "errors": [],
+    "july1ApplicabilityUnknown": 96,
+    "errors": [
+      [
+        189,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        190,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        191,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        192,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        193,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        194,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        195,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        196,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        197,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        198,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        199,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        208,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        233,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        234,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        231,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        241,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        286,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        287,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        235,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        236,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        245,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        275,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        276,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        200,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        201,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        212,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        213,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        214,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        225,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        226,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        227,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        228,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        230,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        248,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        251,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        255,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        256,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        257,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        262,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        263,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        266,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        269,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        273,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        274,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        277,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        284,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        285,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        289,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        290,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        291,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        292,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        293,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        294,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        295,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        302,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        303,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        304,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        305,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        306,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        308,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        309,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        312,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        313,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        314,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        315,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        316,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        319,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        203,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        204,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        205,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        215,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        217,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        218,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        220,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        223,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        224,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        229,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        237,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        242,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        252,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        253,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        254,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        260,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        261,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        265,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        270,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        271,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        278,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        279,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        280,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        281,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        282,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        297,
+        "Wikipedia: HTTP Error 429: Too Many Requests"
+      ],
+      [
+        298,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        307,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        317,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ],
+      [
+        318,
+        "Wikipedia: HTTP host cooldown: en.wikipedia.org"
+      ]
+    ],
     "archiveIndexErrors": {},
-    "runComplete": false,
-    "rowsProcessed": 183,
+    "runComplete": true,
+    "rowsProcessed": 362,
     "scope": "OpenFootball exact routes, Football-Data observed league CSV, RSSSF two scoped 2026 participant routes plus archive leads, BetExplorer inspected 2026 first-tier routes; NO DATA is not absence; UNKNOWN is unreviewed; SOURCE_ERROR and NOT_SEARCHED distinguish missing adapter from a successful search. RSSSF links are not field evidence. No automatic status promotion.",
     "fmDocumentation": {
       "globalReference": {
@@ -2997,7 +3386,7 @@
         "url": "https://fmdaveincid.com/",
         "label": "Daveincid FM26 research reference",
         "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
-        "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+        "pageSha256": "6d28d2bbb08c81e9036a8096cff595eed3226fd39a4f9ac9ba0682c8b989f4f4",
         "reviewTopics": [
           "evolution",
           "finance",
@@ -3027,15 +3416,21 @@
       "sourceErrors": {
         "RSSSF association directory": "HTTP host busy: www.rsssf.org",
         "Federation AFG": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "FIFA association ATG https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation ATG": "HTTP Error 500: Internal Server Error",
+        "FIFA association BAH https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation BAH": "Previous timed-out request still closing: bahamasfa.net",
+        "FIFA association BLZ https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BRB https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation BRB": "HTTP deadline: barbadosfa.com/download/competition-rules-2026/",
         "FIFA association COD https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association COD https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
+        "FIFA association CPV https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "FIFA association CUB https://inside.fifa.com/en/about-fifa/associations/": "FIFA website absent or ambiguous",
         "FIFA association CUB https://inside.fifa.com/about-fifa/associations/": "FIFA website absent or ambiguous",
         "Federation DJI": "HTTP Error 403: Forbidden",
         "Federation ERI": "Cross-domain redirect not accepted: https://www.aubergedupontsaintpierre.com/zh/menus/",
         "Federation GNB": "HTTP Error 403: Forbidden",
+        "FIFA association HAI https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "FIFA association KGZ https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association KGZ https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
         "FIFA association LBY https://inside.fifa.com/en/about-fifa/associations/": "FIFA website absent or ambiguous",
@@ -3043,69 +3438,80 @@
         "Federation MSR": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation NEP": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.the-anfa.com'. (_ssl.c:1010)>",
         "Federation RWA": "<urlopen error _ssl.c:993: The handshake operation timed out>",
-        "FIFA association TAH https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation TCA": "HTTP Error 404: Not Found",
         "Federation TGA": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation TLS": "<urlopen error [Errno 11002] getaddrinfo failed>",
-        "Federation UZB": "HTTP Error 500: Internal Server Error",
         "Federation VAN": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "Federation BAN": "HTTP Error 404: Not Found",
+        "FIFA association BAN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BAN https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BDI https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BDI https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BEN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation BEN": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
-        "Federation BOT": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.bfa.co.bw'. (_ssl.c:1010)>",
+        "FIFA association BFA https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation BFA": "HTTP deadline: www.fbf.bf",
+        "FIFA association BHR https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association BOT https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation BOT": "HTTP deadline: www.bfa.co.bw",
         "Federation CIV": "Cross-domain redirect not accepted: https://www.fifciv.com/",
-        "FIFA association GUY https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association GUI https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation GUY": "HTTP Error 403: Forbidden",
         "Federation IDN": "HTTP Error 403: Forbidden",
-        "Federation IRQ": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "Federation JAM": "HTTP Error 404: Not Found",
-        "Federation JOR": "'ascii' codec can't encode characters in position 29-34: ordinal not in range(128)",
+        "FIFA association IRQ https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association IRQ https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
+        "FIFA association JAM https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association JAM https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
+        "FIFA association JOR https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association JOR https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
+        "FIFA association KEN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "FIFA association KEN https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
         "Federation LAO": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.laoff.org.la'. (_ssl.c:1010)>",
+        "FIFA association MAS https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation MAS": "HTTP host cooldown: www.fam.org.my",
+        "FIFA association MWI https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation MWI": "HTTP Error 403: Forbidden",
         "FIFA association NCA https://inside.fifa.com/en/about-fifa/associations/": "FIFA website absent or ambiguous",
         "FIFA association NCA https://inside.fifa.com/about-fifa/associations/": "FIFA website absent or ambiguous",
+        "FIFA association OMA https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation OMA": "<urlopen error [Errno 11001] getaddrinfo failed>",
         "Federation PNG": "<urlopen error timed out>",
         "FIFA association PRK https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association PRK https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
         "Federation SDN": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "FIFA association SLE https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation SRI": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "FIFA association SWZ https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation SWZ": "Previous timed-out request still closing: nfas.org.sz",
         "Federation SYR": "<urlopen error [Errno 11002] getaddrinfo failed>",
         "Federation TAN": "HTTP Error 403: Forbidden",
+        "Federation UGA": "<urlopen error timed out>",
         "Federation YEM": "HTTP Error 521: <none>",
         "Federation ZAM": "<urlopen error [Errno 11001] getaddrinfo failed>",
-        "FIFA association ITA https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
         "Federation ENG": "The read operation timed out",
         "FIFA association FRO https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association FRO https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
+        "Federation POR": "HTTP Error 403: Forbidden",
         "FIFA association NED https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
         "FIFA association NED https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
         "Federation ALB": "HTTP Error 403: Forbidden",
-        "FIFA association ALG https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation ALG": "HTTP deadline: www.faf.dz",
-        "FIFA association BUL https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association BUL https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
-        "FIFA association CRO https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association CRO https://inside.fifa.com/about-fifa/associations/": "HTTP deadline: inside.fifa.com/about-fifa/associations/CRO",
-        "FIFA association CYP https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association CYP https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
-        "FIFA association CZE https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association CZE https://inside.fifa.com/about-fifa/associations/": "HTTP deadline: inside.fifa.com/about-fifa/associations/CZE",
-        "FIFA association DEN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association DEN https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
-        "FIFA association EGY https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association EGY https://inside.fifa.com/about-fifa/associations/": "HTTP deadline: inside.fifa.com/about-fifa/associations/EGY",
-        "FIFA association FIN https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association FIN https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
-        "FIFA association GHA https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association GHA https://inside.fifa.com/about-fifa/associations/": "HTTP deadline: inside.fifa.com/about-fifa/associations/GHA",
-        "FIFA association GIB https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "FIFA association GIB https://inside.fifa.com/about-fifa/associations/": "The read operation timed out",
-        "FIFA association GRE https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
-        "Federation GRE": "HTTP deadline: www.epo.gr",
-        "Federation HUN": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
+        "Federation ALG": "<urlopen error timed out>",
+        "Federation CZE": "HTTP Error 403: Forbidden",
+        "Federation EGY": "HTTP Error 403: Forbidden",
+        "Federation HUN": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+        "Federation ISR": "HTTP Error 403: Forbidden",
+        "Federation PER": "<urlopen error [Errno 11001] getaddrinfo failed>",
+        "Federation SUI": "HTTP Error 403: Forbidden",
+        "Federation SVN": "HTTP Error 403: Forbidden",
+        "FIFA association TUR https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
+        "FIFA association TUR https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
+        "Federation ARG": "Cross-domain redirect not accepted: https://www.afa.com.ar/",
+        "Federation BLR": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+        "FIFA association CHI https://inside.fifa.com/en/about-fifa/associations/": "The read operation timed out",
+        "Federation CRC": "<urlopen error [Errno 11001] getaddrinfo failed>",
+        "Federation IND": "HTTP Error 500: Internal Server Error",
+        "FIFA association IRL https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
+        "FIFA association IRL https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found",
+        "Federation MAR": "HTTP Error 403: Forbidden",
+        "Federation SWE": "HTTP Error 403: Forbidden",
+        "FIFA association USA https://inside.fifa.com/en/about-fifa/associations/": "FIFA country name not found",
+        "FIFA association USA https://inside.fifa.com/about-fifa/associations/": "FIFA country name not found"
       },
       "scope": "FEDERATION_DOCUMENT_LEADS_ONLY_NOT_FIELD_EVIDENCE"
     }

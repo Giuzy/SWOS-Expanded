@@ -17781,6 +17781,54 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:f6da684e0e10569a38a26220ecea4a618cbfdef859d5fae18cf98d45c95158b6": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1387338304",
+            "https://en.wikipedia.org/w/index.php?oldid=1385166272"
+          ],
+          "fields": {
+            "participants": [
+              "Aduana",
+              "All Blacks",
+              "Asante Kotoko",
+              "Ashantigold SC 04",
+              "Bechem United",
+              "Berekum Chelsea",
+              "Bibiani GoldStars",
+              "Dreams",
+              "Hearts of Oak",
+              "Heart of Lions",
+              "Karela",
+              "Medeama",
+              "Samartex",
+              "Vision"
+            ],
+            "format": {
+              "teams": 18,
+              "matches": 108
+            },
+            "seasonWindow": {
+              "first": "5 September 2026",
+              "last": null,
+              "page": "2026–27 Ghana Premier League"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Ghana Premier League",
+              "relegatedAtEnd": 3,
+              "relegatedClubs": [
+                "Eleven Wonders",
+                "Hohoe United",
+                "Nations"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

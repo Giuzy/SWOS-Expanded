@@ -116641,6 +116641,62 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "wikipedia:season:53a62c689d2b4b9679f42d4da479a21a886ad0aca459f16b0348f16cf904e8aa": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1389055948",
+            "https://en.wikipedia.org/w/index.php?oldid=1386365119"
+          ],
+          "fields": {
+            "participants": [
+              "Birmingham City",
+              "Blackburn Rovers",
+              "Bolton Wanderers",
+              "Bristol City",
+              "Burnley",
+              "Cardiff City",
+              "Charlton Athletic",
+              "Derby County",
+              "Lincoln City",
+              "Norwich City",
+              "Middlesbrough",
+              "Millwall",
+              "Portsmouth",
+              "Preston North End",
+              "Queens Park Rangers",
+              "Sheffield United",
+              "Southampton",
+              "Stoke City",
+              "Swansea City",
+              "Watford",
+              "West Bromwich Albion",
+              "West Ham United",
+              "Wolverhampton Wanderers",
+              "Wrexham"
+            ],
+            "format": {
+              "teams": 24,
+              "matches": 216
+            },
+            "seasonWindow": {
+              "first": "14 August 2026",
+              "last": "1 May 2027",
+              "page": "2026–27 EFL Championship"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 EFL Championship",
+              "relegatedAtEnd": 3,
+              "relegatedClubs": [
+                "Oxford United",
+                "Leicester City",
+                "Sheffield Wednesday"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }

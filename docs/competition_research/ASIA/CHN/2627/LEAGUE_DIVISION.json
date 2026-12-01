@@ -3642,6 +3642,103 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:b70313186d6c27ed8e1460f974e3f519f0aa68391803ffb83d7aa9c8c68cf61d": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1387604764",
+            "https://en.wikipedia.org/w/index.php?oldid=1384178422"
+          ],
+          "fields": {
+            "participants": [
+              "Beijing Guoan",
+              "Chengdu Rongcheng",
+              "Chongqing Tonglianglong",
+              "Dalian Yingbo",
+              "Henan",
+              "Liaoning Tieren",
+              "Qingdao Hainiu",
+              "Qingdao West Coast",
+              "Shandong Taishan",
+              "Shanghai Port",
+              "Shanghai Shenhua",
+              "Shenzhen Peng City",
+              "Tianjin Jinmen Tiger",
+              "Wuhan Three Towns",
+              "Yunnan Yukun",
+              "Zhejiang",
+              "Beijing Guoan",
+              "Chengdu Rongcheng",
+              "Chongqing Tonglianglong",
+              "Dalian Yingbo",
+              "Henan",
+              "Liaoning Tieren",
+              "Qingdao Hainiu",
+              "Qingdao West Coast",
+              "Shandong Taishan",
+              "Shanghai Port",
+              "Shanghai Shenhua",
+              "Shenzhen Peng City",
+              "Tianjin Jinmen Tiger",
+              "Wuhan Three Towns",
+              "Yunnan Yukun",
+              "Zhejiang",
+              "Beijing Guoan",
+              "Chengdu Rongcheng",
+              "Chongqing Tonglianglong",
+              "Dalian Yingbo",
+              "Henan",
+              "Liaoning Tieren",
+              "Qingdao Hainiu",
+              "Qingdao West Coast",
+              "Shandong Taishan",
+              "Shanghai Port",
+              "Shanghai Shenhua",
+              "Shenzhen Peng City",
+              "Tianjin Jinmen Tiger",
+              "Wuhan Three Towns",
+              "Yunnan Yukun",
+              "Zhejiang",
+              "Beijing Guoan",
+              "Chengdu Rongcheng",
+              "Chongqing Tonglianglong",
+              "Dalian Yingbo",
+              "Henan",
+              "Liaoning Tieren",
+              "Qingdao Hainiu",
+              "Qingdao West Coast",
+              "Shandong Taishan",
+              "Shanghai Port",
+              "Shanghai Shenhua",
+              "Shenzhen Peng City",
+              "Tianjin Jinmen Tiger",
+              "Wuhan Three Towns",
+              "Yunnan Yukun",
+              "Zhejiang"
+            ],
+            "format": {
+              "teams": 16,
+              "matches": 240
+            },
+            "seasonWindow": {
+              "first": "20 November 2025",
+              "last": "20 November 2025",
+              "page": "2026 Chinese Super League"
+            },
+            "movementPrevSeason": {
+              "season": "2025 Chinese Super League",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "Meizhou Hakka",
+                "Changchun Yatai"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

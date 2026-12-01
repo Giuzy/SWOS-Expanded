@@ -41,7 +41,7 @@ import ce_contract  # noqa: E402
 STAGE_RULES = (
     ('PAIRING', ('pairing', 'pots', 'bands', 'seeding', 'constrained_draw', 'host_rule', 'host_draw', 'one_per_pot',
                  'pot_groups', 'pot_max_per_group', 'pot1_automatic', 'pot1_mandatory', 'pot1_best_of', 'slot1_pot',
-                 'fixed', 'early_draw', 'higher_home', 'separate_paths', 'interim_pots', 'placeholder_pot', 'cross',
+                 'fixed', 'early_draw', 'higher_home', 'draw_within_groups', 'host_rule', 'separate_paths', 'interim_pots', 'placeholder_pot', 'cross',
                  'pairs', 'additional_pairs', 'max_pairs_per_group', 'max_per_group', 'variants', 'two_leg_variants')),
     ('MATCH_RULES', ('match', 'legs', 'extra_time', 'penalties', 'away_goals', 'bench', 'subs', 'discipline', 'et',
                      'halftime_free', 'et_extra_subs', 'et_extra_windows', 'draw_penalties')),
@@ -165,10 +165,29 @@ def compose(spec, vocab=None):
 
 
 def engine_vocab():
-    """Pairings the engine accepts, read from its source (never a copy kept here)."""
+    """What the engine accepts, read from its source (never a copy kept here): stage pairings,
+    participant source kinds and host rule types. A capability added to the CE appears here by itself."""
     src = (HERE.parents[1] / 'sorgenti/src/expanded_ce_engine.c').read_text(encoding='utf-8', errors='replace')
     i = src.index('k_pairings[]')
-    return {'pairings': re.findall(r'\{"([A-Z_]+)",EXP_CE_PAIR', src[i:i + 1500])}
+    return {'pairings': re.findall(r'\{"([A-Z_]+)",EXP_CE_PAIR', src[i:i + 1500]),
+            'sources': re.findall(r'strcmp\(t,"([A-Z_]+)"\)==0\)sp->source=', src),
+            'host_rules': re.findall(r'strcmp\(ht,"([A-Z_]+)"\)==0', src)}
+
+
+def parity(values):
+    """CE <-> scripts parity for a normalized definition: every pairing, participant source and host
+    rule the scripts emit must be accepted by the engine. Returns the list of violations."""
+    v, bad = engine_vocab(), []
+    for i, ph in enumerate((values.get('format') or {}).get('phases', [])):
+        if ph.get('pairing') not in v['pairings']:
+            bad.append('phase %d pairing %r' % (i, ph.get('pairing')))
+        hr = (ph.get('host_rule') or {}).get('type')
+        if hr and hr not in v['host_rules']:
+            bad.append('phase %d host_rule %r' % (i, hr))
+    for sp in (values.get('participants') or {}).get('next_entrants', []):
+        if sp.get('source') not in v['sources']:
+            bad.append('next_entrants source %r' % sp.get('source'))
+    return bad
 
 
 def decompose(fmt):
@@ -213,6 +232,12 @@ def selftest():
             assert msg in str(e), (msg, str(e))
         else:
             raise AssertionError('invalid spec accepted: ' + msg)
+    gk = {'core': 'KNOCKOUT', 'pairing': 'DRAW', 'higher_home': 1, 'draw_within_groups': True,
+          'host_rule': {'type': 'LATE_ENTRANT_HOSTS'}, 'match': {'legs': 1, 'penalties': 1}}
+    assert compose({'stages': [gk]}, engine_vocab())['phases'][0]['draw_within_groups'] is True
+    ev = engine_vocab()
+    assert {'LEAGUE_MEMBERS', 'CUP_WINNER', 'LEAGUE_RANK'} <= set(ev['sources']) and {'SECOND_DRAWN_HOSTS', 'LATE_ENTRANT_HOSTS'} <= set(ev['host_rules'])
+    assert parity({'format': {'phases': [{'pairing': 'TELEPORT'}]}}) and not parity({'format': {'phases': [{'pairing': 'DRAW', 'host_rule': {'type': 'SECOND_DRAWN_HOSTS'}}]}})
     assert 'DRAW' in engine_vocab()['pairings'] and len(engine_vocab()['pairings']) == 15
     n = roundtrip_adopted()
     print('PASS blocks: %d adopted real definitions rebuilt identically from modules;' % n)

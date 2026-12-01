@@ -23845,6 +23845,61 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:b9f7218df24455e270fb43108e800c393fc1a28520d31c01b42903335a74d300": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388720887",
+            "https://en.wikipedia.org/w/index.php?oldid=1360752212"
+          ],
+          "fields": {
+            "participants": [
+              "Austria Lustenau",
+              "Austria Wien",
+              "Grazer AK",
+              "TSV Hartberg",
+              "LASK",
+              "SK Rapid",
+              "Red Bull Salzburg",
+              "SCR Altach",
+              "SV Ried",
+              "Sturm Graz",
+              "WSG Tirol",
+              "Wolfsberger",
+              "Austria Lustenau",
+              "Austria Wien",
+              "Grazer AK",
+              "Hartberg",
+              "LASK",
+              "SK Rapid",
+              "Red Bull Salzburg",
+              "SCR Altach",
+              "SV Ried",
+              "Sturm Graz",
+              "WSG Tirol",
+              "Wolfsberg"
+            ],
+            "format": {
+              "teams": 12
+            },
+            "seasonWindow": {
+              "first": "1 August 2026",
+              "last": "17 May 2027",
+              "page": "2026–27 Austrian Football Bundesliga"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 ÖFB Frauen Bundesliga",
+              "relegatedAtEnd": 1,
+              "relegatedClubs": [
+                "SV Neulengbach"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

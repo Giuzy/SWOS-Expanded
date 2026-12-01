@@ -22424,6 +22424,39 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "wikipedia:season:71d2ae2199573829da8cf22aeabbdc96c85303e8779a94291cfe7dbe3dfe1226": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388898696",
+            "https://en.wikipedia.org/w/index.php?oldid=1381750517"
+          ],
+          "fields": {
+            "format": {
+              "matches": 99
+            },
+            "seasonWindow": {
+              "first": "28 August 2026",
+              "last": "22 May 2027",
+              "page": "2026–27 Bundesliga"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Bundesliga",
+              "relegatedAtEnd": 3,
+              "relegatedClubs": [
+                "VfL Wolfsburg",
+                "1. FC Heidenheim",
+                "FC St. Pauli"
+              ],
+              "promotedIn": [
+                "1. FC Köln"
+              ],
+              "relegatedOut": [
+                "Holstein Kiel"
+              ]
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }
@@ -57356,6 +57389,40 @@
           },
           "deltaOnly": true,
           "scope": "P delta only: not a complete roster; observed dates and clubs, no scores, no certified rules"
+        },
+        "wikipedia:season:e269fdd4210d6e4189c419bf381058d8c1e32719f6308b428719fc5f50c50c6f": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1388708302",
+            "https://en.wikipedia.org/w/index.php?oldid=1389115905"
+          ],
+          "fields": {
+            "format": {
+              "matches": 117
+            },
+            "seasonWindow": {
+              "first": "7 August 2026",
+              "last": "23 May 2027",
+              "page": "2026–27 2. Bundesliga"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 2. Bundesliga",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "Fortuna Düsseldorf",
+                "Preußen Münster"
+              ],
+              "promotedIn": [
+                "Arminia Bielefeld",
+                "1. FC Köln"
+              ],
+              "relegatedOut": [
+                "Holstein Kiel",
+                "SSV Ulm"
+              ]
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
         }
       }
     }

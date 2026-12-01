@@ -23,6 +23,7 @@ void ExpCeAdmin_Reset(void);
 /* Reads data_json/worlds/2627/competitions/test_clubs.json (defined in
  * expanded_ce_definitions.c, runtime only). Safe to call repeatedly. */
 int ExpCe_LoadTestClubs(uint16_t world);
+int ExpCe_LoadClubLocations(uint16_t world);   /* v00.13.388 club_locations.json (verified positions only) */
 /* Loads the policy and the TEST club list. Returns the number of clubs, or
  * -1 when the file is malformed (then NOTHING is loaded: no half policy). */
 int ExpCeAdmin_LoadJson(const char *json,int len,uint16_t world);

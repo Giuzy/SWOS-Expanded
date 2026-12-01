@@ -117,9 +117,11 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_JOIN = 13,         /* enters directly at a later phase */
     EXP_CE_SRC_INTERIM_RANK = 15, /* v00.13.357 rank in another competition's
                                      interim snapshot (e.g. UNL interim -> EURO) */
-    EXP_CE_SRC_KEPT_NO_MOVEMENT = 14 /* previous edition was partial (began
+    EXP_CE_SRC_KEPT_NO_MOVEMENT = 14, /* previous edition was partial (began
                                         before START): same clubs, no
                                         promotion/relegation applied */
+    EXP_CE_SRC_LEAGUE_MEMBERS = 16 /* v00.13.388 member of a competition's edition of the SAME season
+                                      (after promotion/relegation), in that edition's order */
 } ExpCeSource;
 
 typedef struct ExpCeEntrant {
@@ -165,6 +167,15 @@ typedef struct ExpCePhaseDef {
      * of this competition (e.g. the A-League), the OTHER club hosts. 0 =
      * none. Never applied to the last phase (neutral final). */
     uint32_t host_nonmember_comp;
+    /* v00.13.388 generic KNOCKOUT mechanisms (Coppa Italia Serie C, any cup):
+     * draw_in_groups 1: pairing DRAW pairs only entrants of the same `group` (the first_edition
+     *   `group`, kept for later editions by club key); every group must have an even size.
+     * host_mode 1 SECOND_DRAWN_HOSTS: the club drawn into the lower slot hosts (single leg);
+     * host_mode 2 LATE_ENTRANT_HOSTS: in a pair with exactly one club that joined THIS phase
+     *   (join_phase == phase) that club hosts (single leg). 0 = none. */
+    uint8_t draw_in_groups;
+    uint8_t draw_group_count;   /* >0: groups are generated GEOGRAPHICALLY (balanced) when the edition has none */
+    uint8_t host_mode;
     /* v309: knockout round days RELATIVE to the actual last day of an earlier
      * phase of the same edition (e.g. Serie B play-offs: +4, +8/+11, +16/+21
      * days after the regular season really ended). One value per leg round. */
@@ -253,6 +264,16 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint32_t exclude[EXP_CE_MAX_EXCLUDE];
     uint32_t alt_competition;     /* v00.13.355: used while `competition` has
                                      no edition yet (format successor) */
+    /* v00.13.388 generic additions:
+     *  - join_phase: the clubs of this source enter at that phase (0-based; late entrants / seeds);
+     *  - skip_qualified: a club already qualified by an earlier source, or not eligible, is skipped
+     *    WITHOUT consuming or requiring a replacement slot;
+     *  - only_members_of: a club qualifies only if it is a member of the same-season edition of one
+     *    of these competitions (e.g. still in the league the cup is open to). */
+    uint8_t join_phase;
+    uint8_t skip_qualified;
+    uint8_t nmembers_of;
+    uint32_t members_of[4];
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {
@@ -283,6 +304,10 @@ typedef struct ExpCeDef {
     uint32_t ranked_leagues[EXP_CE_MAX_GROUPS],ranked_wildcard;
     uint8_t ranked_entry[EXP_CE_MAX_ENTRANTS];
     uint8_t ranked_eligible_first,ranked_eligible_last,ranked_fallback,ranked_wildcard_join;
+    /* v00.13.388 ranked_playoff.after_leagues_end.days: the FIRST phase is played these days after the actual
+     * last day of the source leagues' regular season of the same season (one day per leg); 0 = use the window */
+    uint8_t ranked_rel_n;
+    int16_t ranked_rel[2];
     uint8_t ranked_mode[EXP_CE_MAX_PHASES],ranked_best_previous[EXP_CE_MAX_PHASES];
     /* v311 conditional rules decided by the REGULAR table (derived, never stored):
      * finals skipped (the best fin_gap_hi directly promoted) when the points of

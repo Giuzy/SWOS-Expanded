@@ -4940,6 +4940,103 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:cb7cdd478f9498cb9d11355e530447a21b00404b77653141f00862802777fdbf": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1385015913",
+            "https://en.wikipedia.org/w/index.php?oldid=1385544261"
+          ],
+          "fields": {
+            "participants": [
+              "AC Oulu",
+              "Inter Turku",
+              "FC Lahti",
+              "FF Jaro",
+              "HJK",
+              "IF Gnistan",
+              "IFK Mariehamn",
+              "Ilves",
+              "KuPS",
+              "SJK",
+              "TPS",
+              "VPS",
+              "AC Oulu",
+              "Inter Turku",
+              "FC Lahti",
+              "FF Jaro",
+              "HJK",
+              "IF Gnistan",
+              "IFK Mariehamn",
+              "Ilves",
+              "KuPS",
+              "SJK",
+              "TPS",
+              "VPS",
+              "AC Oulu",
+              "Inter Turku",
+              "HJK",
+              "IF Gnistan",
+              "KuPS",
+              "VPS",
+              "AC Oulu",
+              "Inter Turku",
+              "HJK",
+              "IF Gnistan",
+              "KuPS",
+              "VPS",
+              "FC Lahti",
+              "FF Jaro",
+              "IFK Mariehamn",
+              "Ilves",
+              "SJK",
+              "TPS",
+              "FC Lahti",
+              "FF Jaro",
+              "IFK Mariehamn",
+              "Ilves",
+              "SJK",
+              "TPS",
+              "Inter Turku",
+              "KuPS",
+              "HJK",
+              "IF Gnistan",
+              "VPS",
+              "AC Oulu",
+              "FC Lahti",
+              "Ilves",
+              "TPS",
+              "SJK",
+              "FF Jaro",
+              "IFK Mariehamn"
+            ],
+            "format": {
+              "teams": 17,
+              "matches": 58
+            },
+            "seasonWindow": {
+              "first": "1 November 2026",
+              "last": null,
+              "page": "2026 Veikkausliiga"
+            },
+            "movementPrevSeason": {
+              "season": "2025 Veikkausliiga",
+              "relegatedAtEnd": 2,
+              "relegatedClubs": [
+                "KTP",
+                "Haka"
+              ],
+              "promotedIn": [
+                "KTP"
+              ],
+              "relegatedOut": [
+                "EIF"
+              ]
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

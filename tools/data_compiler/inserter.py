@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / 'tools/competition_research'))
 import ce_contract  # noqa: E402
 import compile_ce  # noqa: E402
 import gate  # noqa: E402
+import ids  # noqa: E402
 import packets  # noqa: E402
 import review  # noqa: E402
 
@@ -93,7 +94,86 @@ def ce_packets(match):
         if match(world=p['world'], country=ident.get('country'), confederation=ident['confederation'],
                  key=ident['key'], name=name):
             chosen.append((path, p))
+    assign_ids(chosen)
+    resolve_wildcards(chosen, ids.existing_definitions())
     return chosen, bad
+
+
+NEW_IDS = {}   # key -> id assigned in this run (saved to the ledger only when published)
+
+
+def assign_ids(chosen):
+    """Deterministic CE ids for packets whose identity has name/country/type but no id."""
+    led = ids.load_ledger()
+    defs = ids.existing_definitions()
+    before = dict(led.get('ids', {}))
+    for _, p in chosen:
+        f = p['fields'].get('identity')
+        v = (f or {}).get('value')
+        if not isinstance(v, dict) or 'id' in v or not v.get('name') or v.get('country') is None:
+            continue
+        key = p['identity'].get('technicalKey') or p['identity']['key']
+        try:
+            v['id'], how = ids.assign(key, v['name'], p['identity']['confederation'], v['country'], led, defs)
+        except ValueError as e:
+            f['state'] = '?'
+            f['idError'] = str(e)
+            continue
+        f['idBasis'] = how
+        pv = (p['fields'].get('participants') or {}).get('value')
+        for src in (pv.get('next_entrants') or []) if isinstance(pv, dict) else []:
+            if src.get('competition') == 'SELF':
+                src['competition'] = v['id']
+        if led['ids'].get(key) != before.get(key):
+            NEW_IDS[key] = v['id']
+
+
+def resolve_wildcards(chosen, defs):
+    """ranked_playoff.wildcard.competition given by NAME (the cup whose winner is the wildcard) -> its CE id,
+    from the definitions of this run and the existing ones; unresolved = the field stays P with the reason."""
+    by = {}
+    for did, dcountry, dname in defs:
+        by[(dcountry, ids.norm(dname))] = did
+    for _, p in chosen:
+        v = (p['fields'].get('identity') or {}).get('value')
+        if isinstance(v, dict) and 'id' in v:
+            by[(v.get('country'), ids.norm(v.get('name')))] = v['id']
+    for _, p in chosen:
+        wn = p.get('_wildcardName')
+        rp = ((p['fields'].get('format') or {}).get('value') or {}).get('ranked_playoff')
+        if not wn or not isinstance(rp, dict) or not isinstance(rp.get('wildcard'), dict):
+            continue
+        country = ((p['fields'].get('identity') or {}).get('value') or {}).get('country')
+        cid = by.get((country, ids.norm(wn)))
+        if cid:
+            rp['wildcard']['competition'] = cid
+        else:
+            f = p['fields']['format']
+            f['state'] = 'P' if f.get('state') == 'V' else f.get('state')
+            f.setdefault('unmapped', []).append('wildcard competition %r has no CE definition yet' % wn)
+
+
+def classify(p, r):
+    """Why a competition is not published, in the user's six classes (first matching cause)."""
+    if r['status'] == 'READY':
+        return 'PRONTA'
+    if r['status'] == 'NOT_CONNECTED' or (r.get('reason') or '').startswith('9697 CE definition file'):
+        return 'CAPACITA CE MANCANTE'
+    f = p['fields']
+    if any(u for v in f.values() for u in (v.get('unmapped') or []) if 'pending in the research' not in u):
+        return 'CAPACITA CE MANCANTE'
+    st = r['fields']
+    if any('pending in the research' in u for v in f.values() for u in (v.get('unmapped') or [])):
+        return 'DATI MANCANTI'
+    if any(st.get(n) == 'NO DATA' for n in ('participants', 'format')) and not any(v.get('matrixState') == 'V' for v in f.values()):
+        return 'DATI MANCANTI'
+    if st.get('identity') not in (None, 'PUBLISHABLE') or any(v.get('idError') for v in f.values()):
+        return 'IDENTITA O DIPENDENZE IRRISOLTE'
+    if any(v.get('matrixState') == 'V' for v in f.values()):
+        return 'DATI DA NORMALIZZARE'
+    if r.get('regionNeeded'):
+        return 'COLLEGAMENTO MENU MANCANTE'
+    return 'DATI MANCANTI'
 
 
 def run_competitions(mode, match, apply, approved_partial, years, out):
@@ -105,10 +185,25 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
     results = [compile_ce.compile_packet(p, contract, approved_partial) for _, p in chosen]
     names = {p['identity']['key']: (((p['fields'].get('identity') or {}).get('value') or {}).get('name') or p.get('_name') or '')
              for _, p in chosen}
+    # postseasons (id = league id + 1) are written to league_calendar.json TOGETHER with the promotion link of
+    # the upper division, never to ce_competitions.json (the CE refuses either half alone)
+    cal_path = compile_ce.CE_FILE.parent / 'league_calendar.json'
+    cal_old = cal_bytes = cal_path.read_bytes()
+    posts = []
+    for (_, p), r in zip(chosen, results):
+        if r['status'] == 'READY' and compile_ce.is_postseason(r['definition']):
+            try:
+                if p.get('_upperDivision') is None:
+                    raise ValueError('the family does not name the upper (promoting) division')
+                cal_bytes = compile_ce.postseason_calendar(cal_bytes, r['definition'], p['_upperDivision'])
+                posts.append(r)
+            except (ValueError, KeyError) as e:
+                r.update(status='BLOCKED', reason='postseason route: %s' % e)
+    post_keys = {r['key'] for r in posts}
     doc = json.loads(compile_ce.CE_FILE.read_text(encoding='utf-8'))
-    new_doc, actions = compile_ce.merge_into(doc, results)
-    changed = new_doc != doc
-    semantic = any(a in ('ADDED', 'UPDATED') for a in actions.values())   # ADOPTED = same definition + packet_key only
+    new_doc, actions = compile_ce.merge_into(doc, [r for r in results if r['key'] not in post_keys])
+    changed = new_doc != doc or cal_bytes != cal_old
+    semantic = any(a in ('ADDED', 'UPDATED') for a in actions.values()) or bool(posts)   # ADOPTED = same definition + packet_key only
     gate_rep = None
     raw_old = compile_ce.CE_FILE.read_bytes()
     by_id = {r['definition']['id']: (actions[r['key']], r['definition']) for r in results
@@ -121,7 +216,10 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
         changed = False
     if apply and changed:
         out.append('Cancello CE reale (%d anni, dati temporanei)...' % years)
-        gate_rep = gate.run({'competitions/ce_competitions.json': patched}, years=years)
+        gate_files = {'competitions/ce_competitions.json': patched}
+        if cal_bytes != cal_old:
+            gate_files['competitions/league_calendar.json'] = cal_bytes
+        gate_rep = gate.run(gate_files, years=years)
     for r in results:
         line = '=== %s | %s | %s' % (r['key'], names.get(r['key'], ''), r['status'])
         if r.get('reason'):
@@ -136,10 +234,17 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
             line += ' | gate ' + gate.verdict(gate_rep, r['definition']['id'], years)
         out.append(line)
         out.append('    campi: ' + ', '.join('%s=%s' % kv for kv in r['fields'].items()))
+    cls = {}
+    for (_, p), r in zip(chosen, results):
+        cls.setdefault(classify(p, r), []).append(r['key'])
+    out.append('CLASSIFICAZIONE: ' + ' | '.join('%s=%d' % (k, len(v)) for k, v in sorted(cls.items())))
+    for k, v in sorted(cls.items()):
+        if k != 'PRONTA':
+            out.append('    %s: %s' % (k, ', '.join(v[:12]) + (' ...' if len(v) > 12 else '')))
     published = 0
     if apply and changed:
         changed_ids = {r['definition']['id'] for r in results if r['status'] == 'READY'
-                       and actions.get(r['key']) in ('ADDED', 'UPDATED')}
+                       and (actions.get(r['key']) in ('ADDED', 'UPDATED') or r['key'] in post_keys)}
         base = gate.baseline(years)
         failing = gate.regressions(base, gate_rep, changed_ids, years) if gate_rep and gate_rep.get('ok') and base.get('ok') else []
         if not gate_rep or not gate_rep.get('ok') or not base.get('ok') or failing:
@@ -147,11 +252,21 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
                        ((gate_rep or {}).get('error') or base.get('error') or
                         ', '.join('%s %s' % x for x in failing)))
         else:
-            bak = compile_ce.publish(patched)
-            published = sum(a in ('ADDED', 'UPDATED') for a in actions.values())
+            if cal_bytes != cal_old:   # postseason: definition + promotion link + cup together, atomically with rollback
+                import publish_files
+                publish_files.publish({'data_json/worlds/2627/competitions/ce_competitions.json': patched,
+                                       'data_json/worlds/2627/competitions/league_calendar.json': cal_bytes})
+                bak = None
+            else:
+                bak = compile_ce.publish(patched)
+            published = sum(a in ('ADDED', 'UPDATED') for a in actions.values()) + len(posts)
+            led = ids.load_ledger()
+            led.setdefault('ids', {}).update({k: v for k, v in NEW_IDS.items()})
+            ids.save_ledger(led)
             out.append('PUBBLICATO ce_competitions.json (backup: %s)' % (bak.relative_to(ROOT) if bak else 'nessuna modifica'))
     # league divisions: the reviewed league route, same selection
-    league = run_leagues(mode, match, apply, out)
+    run_new_country_clubs(match, out)
+    league = run_leagues(mode, match, apply, out, years)
     league += ' | ' + run_pools(match, apply, years, out)
     out.append('RESULT COMPETIZIONI | pacchetti CE=%d | ready=%d | bloccati=%d | not connected=%d | pubblicati=%d | %s'
                % (len(results), sum(r['status'] == 'READY' for r in results),
@@ -159,7 +274,55 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
                   published, league))
 
 
-def run_leagues(mode, match, apply, out):
+def native_club_names():
+    """Normalized names of every club already in the native team files (never duplicated)."""
+    names = {}
+    for f in (ROOT / 'data_json/worlds/2627/teams').glob('*.json'):
+        try:
+            d = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        for t in d.get('teams', []):
+            n = (t.get('team') or {}).get('team_name')
+            if n:
+                names.setdefault(ids.norm(n), []).append(f.stem)
+    return names
+
+
+def run_new_country_clubs(match, out):
+    """Clubs of the league candidates (countries not in the league files): which are already native,
+    which would be new. Club records need kit colours, tactics and coach, which research does not
+    verify: nothing is created here (no invented attributes)."""
+    cand = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates'
+    native = native_club_names()
+    rows = []
+    for f in sorted(cand.glob('*.json')):
+        try:
+            d = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if not match(world='2627', country=d.get('country'), confederation=None, key=d.get('country'), name=d.get('country')):
+            continue
+        for o in d.get('observations', []):
+            if o.get('kind') != 'LEAGUE_DIVISION' or not o.get('participants'):
+                continue
+            have, similar, new = [], [], []
+            for p in o['participants']:
+                k = ids.norm(p['name'])
+                if k in native:
+                    have.append(p['name'])
+                elif len(k) >= 6 and any(k in n or (len(n) >= 6 and n in k) for n in native):
+                    similar.append(p['name'])     # e.g. sponsor prefix: reviewed by a person, never duplicated or merged here
+                else:
+                    new.append(p['name'])
+            rows.append('%s %s: %d clubs | nativi %d (%s) | nome simile da verificare %d (%s) | nuovi %d' % (
+                d['country'], o['name'], len(o['participants']), len(have), ', '.join(have[:3]),
+                len(similar), ', '.join(similar[:3]), len(new)))
+    out.append('NUOVI CLUB (candidati campionato): %d competizioni; creazione nativa NON eseguita: servono colori maglia, tattica e allenatore verificati' % len(rows))
+    out.extend('    ' + r for r in rows[:12])
+
+
+def run_leagues(mode, match, apply, out, years=5):
     try:
         import definition_preview as dp
         from definition_publish import publish
@@ -187,7 +350,15 @@ def run_leagues(mode, match, apply, out):
             r = {'target': t, 'status': 'BLOCKED', 'reason': str(exc), 'published': False}
         results.append(r)
     if packets_rows:
-        compiled = {x['row']: x for x in publish(ROOT, packets_rows, apply=apply)}
+        def league_gate(files):
+            rep = gate.run(files, years=years)
+            base = gate.baseline(years)
+            worse = gate.regressions(base, rep, set(), years) if rep.get('ok') and base.get('ok') else []
+            if not rep.get('ok') or not base.get('ok') or worse:
+                return False, rep.get('error') or base.get('error') or ', '.join('%s %s' % x for x in worse)
+            return True, 'ok'
+        compiled = {x['row']: x for x in publish(ROOT, packets_rows, apply=apply,
+                                                 gate_fn=league_gate if apply else None)}
         for r in results:
             if r['status'] == 'CALENDAR_PACKET_REVIEWED':
                 c = compiled[r['target']['row']]

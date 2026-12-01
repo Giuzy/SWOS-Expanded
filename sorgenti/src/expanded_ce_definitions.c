@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "expanded_ce_geo.h"
 
 /* TEST clubs + administrative-result policy (optional test_clubs.json). Also called
  * BEFORE the roster import so TEST clubs outside every league still get a catalog
@@ -41,6 +42,32 @@ int ExpCe_LoadTestClubs(uint16_t world)
                 world==WORLD_2627?"2627":"9697",n,
                 n<0?"MALFORMED_NO_ADMIN_RESULTS":"administrative-results=ON");
         }
+    return n;
+}
+
+/* v00.13.388: verified club positions (optional club_locations.json of the world), the ONLY
+ * geographic input of the engine. Returns clubs loaded, -1 malformed, 0 no file. */
+int ExpCe_LoadClubLocations(uint16_t world)
+{
+    char path[1024],rel[96];
+    FILE *file;
+    int n=0;
+    snprintf(rel,sizeof rel,"data_json/worlds/%s/competitions/club_locations.json",world==WORLD_2627?"2627":"9697");
+    ExpCeGeo_Clear();
+    file=fopen(swos_data_path(rel,path,(uint32_t)sizeof path),"rb");
+    if(file) {
+        long size=0;
+        char *bytes=NULL;
+        n=-1;
+        if(fseek(file,0,SEEK_END)==0 && (size=ftell(file))>0 && size<16L*1024L*1024L &&
+           fseek(file,0,SEEK_SET)==0 && (bytes=(char *)malloc((size_t)size+1u))!=NULL &&
+           fread(bytes,1,(size_t)size,file)==(size_t)size) {
+            bytes[size]=0;
+            n=ExpCeGeo_LoadJson(bytes,(int)size);
+        }
+        free(bytes);fclose(file);
+        fprintf(stderr,"[ce-engine] CLUB_LOCATIONS world=%s verified=%d\n",world==WORLD_2627?"2627":"9697",n);
+    }
     return n;
 }
 
@@ -193,6 +220,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
         ExpCeHistory_Free(&h);
     }
     (void)ExpCe_LoadTestClubs(world);
+    (void)ExpCe_LoadClubLocations(world);
     fprintf(stderr,"[ce-engine] DEFINITIONS world=%s leagues=%lu json=%d "
         "source=leagues.json+league_calendar.json+ce_competitions.json\n",
         world==WORLD_2627?"2627":"9697",(unsigned long)leagues,json);

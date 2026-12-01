@@ -1059,6 +1059,72 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:189899c44e5f217a46b8eb46696425a43042e83b67b4c7e9b8583ba7e847faa0": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1386755018",
+            "https://en.wikipedia.org/w/index.php?oldid=1382239175"
+          ],
+          "fields": {
+            "participants": [
+              "MAS Fez",
+              "RS Berkane",
+              "Raja CA",
+              "AS FAR",
+              "Wydad AC",
+              "DH El Jadida",
+              "IR Tanger",
+              "FUS Rabat",
+              "COD Meknes",
+              "KAC Marrakech",
+              "RCA Zemamra",
+              "HUS Agadir",
+              "UTS Rabat",
+              "MA Tétouan",
+              "WS Temara",
+              "US Amal Tiznit",
+              "MAS Fez",
+              "RS Berkane",
+              "Raja CA",
+              "AS FAR",
+              "Wydad AC",
+              "DH El Jadida",
+              "IR Tanger",
+              "FUS Rabat",
+              "COD Meknes",
+              "KAC Marrakech",
+              "RCA Zemamra",
+              "HUS Agadir",
+              "UTS Rabat",
+              "MA Tétouan",
+              "WS Temara",
+              "US Amal Tiznit"
+            ],
+            "format": {
+              "teams": 16,
+              "matches": 55
+            },
+            "seasonWindow": {
+              "first": "24 September 2026",
+              "last": null,
+              "page": "2026–27 Botola Pro"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Botola Pro",
+              "relegatedAtEnd": 3,
+              "relegatedClubs": [
+                "Olympic Dcheira",
+                "US Yacoub Mansour",
+                "Olympic Safi"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

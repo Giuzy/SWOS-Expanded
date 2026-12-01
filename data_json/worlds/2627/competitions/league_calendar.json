@@ -20,7 +20,16 @@
     {
       "id": "_italianLeague",
       "team_number": 20,
-      "match_override": {"bench": 12, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "VERIFIED", "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"},
+      "match_override": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+      },
       "comp_id": 61,
       "first_match": "08-22",
       "last_match": "05-30",
@@ -31,51 +40,247 @@
       "international_breaks": "FIFA,UEFA",
       "breaks": [
         {
-          "from": "09-27",
-          "to": "09-27",
-          "season": 2026
-        },
-        {
-          "from": "10-04",
-          "to": "10-04",
-          "season": 2026
-        },
-        {
-          "from": "11-15",
-          "to": "11-15",
-          "season": 2026
-        },
-        {
           "from": "12-27",
           "to": "12-27"
-        },
-        {
-          "from": "03-28",
-          "to": "03-28",
-          "season": 2026
         }
       ],
       "division": 0,
-      "calendar_rules": {"return_order": "ASYMMETRIC", "min_return_gap": 8, "calendar_draw": "EDITION", "day_profile": [{"day": "FRI", "matches": 1}, {"day": "SAT", "matches": 3}, {"day": "SUN", "matches": 5}, {"day": "MON", "matches": 1}], "provenance": "VERIFIED", "source": "Lega Serie A criteri compilazione calendario 2026/27 (asimmetria, distanza minima 8 giornate); profilo FRI1 SAT3 SUN5 MON1 row186 roundTemplateAudit; midweek and derby restrictions NOT modelled (see docs/CE_CALENDAR_GENERATOR.md)"},
-      "template_scope": "row186 GAME_TEMPLATE_2026 regular window; exact round distribution/tie playoffs pending"
+      "calendar_rules": {
+        "return_order": "ASYMMETRIC",
+        "min_return_gap": 8,
+        "calendar_draw": "EDITION",
+        "provenance": "VERIFIED",
+        "source": "Lega Serie A criteri compilazione calendario 2026/27 (asimmetria, distanza minima 8 giornate); profilo FRI1 SAT3 SUN5 MON1 row186 roundTemplateAudit; midweek and derby restrictions NOT modelled (see docs/CE_CALENDAR_GENERATOR.md)",
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "MON",
+              "weight": 16
+            },
+            {
+              "day": "FRI",
+              "weight": 7
+            },
+            {
+              "day": "SAT",
+              "weight": 39
+            },
+            {
+              "day": "SUN",
+              "weight": 48
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 3
+            },
+            {
+              "day": "WED",
+              "weight": 5
+            },
+            {
+              "day": "THU",
+              "weight": 2
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-23",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-30",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-20",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-11",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-18",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-25",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-28",
+              "midweek": true
+            },
+            {
+              "date": "2026-11-01",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-08",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-06",
+              "midweek": true
+            },
+            {
+              "date": "2027-01-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-31",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-28",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-04",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-11",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-18",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-25",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-02",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-09",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-16",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-23",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-30",
+              "midweek": false
+            }
+          ]
+        },
+        "research_calendar_source": "EUROPE/ITA/2627/LEAGUE_DIVISION.json#roundTemplateAudit"
+      },
+      "template_scope": "GAME_TEMPLATE_2026; verified calendar fields only; sporting rules unchanged"
     },
     {
       "id": "_italianLeague",
       "team_number": 20,
-      "match_override": {"bench": 12, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "VERIFIED", "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"},
+      "match_override": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+      },
       "comp_id": 61,
-      "first_match": "09-01",
-      "last_match": "05-03",
+      "first_match": "08-21",
+      "last_match": "05-16",
       "last_match_year_offset": 1,
-      "match_weekdays": "SUN",
-      "extra_weekdays": "WED",
+      "match_weekdays": "SAT",
+      "extra_weekdays": "TUE",
       "min_rest_days": 3,
       "international_breaks": "FIFA,UEFA",
-      "breaks": [],
+      "breaks": [
+        {
+          "from": "12-28",
+          "to": "01-08"
+        }
+      ],
       "division": 1,
-      "template_scope": "row187 Serie B GAME_TEMPLATE_2026: play-off for the 3rd promotion (ranks 3-8) with days relative to the real end of the regular season; playout / 4th relegation, direct-promotion gap rules and extra time + penalties when regular points are equal are NOT implemented",
+      "template_scope": "GAME_TEMPLATE_2026; verified calendar fields only; sporting rules unchanged",
       "parallel_level": {
-        "groups": [2, 3, 4],
+        "groups": [
+          2,
+          3,
+          4
+        ],
         "promoted_per_group": 1,
         "extra_promoted": 1,
         "provenance": "USER_APPROVED_GAME_POLICY_26_11_2026: Serie C (three parallel groups) promotes 4 for now (3 group winners + the best next-placed club by points per game, goal difference, goals for, lower group); each relegated club replaces a promoted one in the same group, so every group keeps 20 clubs; geography is NOT modelled"
@@ -88,79 +293,930 @@
         "kind": "KNOCKOUT",
         "pairing": "LISTED",
         "higher_home": 2,
-        "match": {"legs": 2, "extra_time": 0, "penalties": 0, "rank_tiebreak": 2, "away_goals": 0},
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 0,
+          "rank_tiebreak": 2,
+          "away_goals": 0
+        },
         "skip_if_gap_points_greater_than": 4,
-        "after_phase_end": {"phase": 0, "days": [7, 14]}
+        "after_phase_end": {
+          "phase": 0,
+          "days": [
+            7,
+            14
+          ]
+        }
       },
       "finals": {
         "qualify": 8,
         "qualify_from": 3,
         "promotion_playoff": true,
-        "skip_if_gap": {"hi_rank": 3, "lo_rank": 4, "points_greater_than": 14},
+        "skip_if_gap": {
+          "hi_rank": 3,
+          "lo_rank": 4,
+          "points_greater_than": 14
+        },
         "provenance": "GAME_TEMPLATE_2026; EUROPE/ITA/2627/LEAGUE_PLAYOFF_PLAYOUT_SPEC.json additionalRules.serieB; +4, +8/+11, +16/+21 days from the end of the regular season",
         "phases": [
           {
-            "kind": "KNOCKOUT", "pairing": "RESEED_TABLE", "byes": 2, "higher_home": 1,
-            "match": {"legs": 1, "extra_time": 1, "penalties": 0, "rank_tiebreak": 1, "away_goals": 0},
-            "after_phase_end": {"phase": 0, "days": [4]}
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "byes": 2,
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 0,
+              "rank_tiebreak": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                4
+              ]
+            }
           },
           {
-            "kind": "KNOCKOUT", "pairing": "SEEDED", "higher_home": 2,
-            "match": {"legs": 2, "extra_time": 0, "penalties": 0, "rank_tiebreak": 1, "away_goals": 0},
-            "after_phase_end": {"phase": 0, "days": [8, 11]}
+            "kind": "KNOCKOUT",
+            "pairing": "SEEDED",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 0,
+              "penalties": 0,
+              "rank_tiebreak": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                8,
+                11
+              ]
+            }
           },
           {
-            "kind": "KNOCKOUT", "pairing": "RESEED_TABLE", "higher_home": 2,
-            "match": {"legs": 2, "extra_time": 0, "penalties": 0, "rank_tiebreak": 2, "away_goals": 0},
-            "after_phase_end": {"phase": 0, "days": [16, 21]}
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 0,
+              "penalties": 0,
+              "rank_tiebreak": 2,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                16,
+                21
+              ]
+            }
           }
         ]
+      },
+      "calendar_rules": {
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "MON",
+              "weight": 2
+            },
+            {
+              "day": "FRI",
+              "weight": 16
+            },
+            {
+              "day": "SAT",
+              "weight": 114
+            },
+            {
+              "day": "SUN",
+              "weight": 68
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 18
+            },
+            {
+              "day": "WED",
+              "weight": 12
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-10",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-17",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-24",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-27",
+              "midweek": true
+            },
+            {
+              "date": "2026-10-31",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-07",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-21",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-24",
+              "midweek": true
+            },
+            {
+              "date": "2026-11-28",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-08",
+              "midweek": true
+            },
+            {
+              "date": "2026-12-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-09",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-16",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-23",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-30",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-06",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-13",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-02",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-06",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-13",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-01",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-08",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-14",
+              "midweek": false
+            }
+          ]
+        },
+        "research_calendar_source": "EUROPE/ITA/2627/LEAGUE_DIVISION.json#roundTemplateAudit"
       }
     },
     {
       "id": "_italianLeague",
       "team_number": 20,
-      "match_override": {"bench": 12, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "VERIFIED", "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"},
+      "match_override": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+      },
       "comp_id": 61,
-      "first_match": "09-01",
-      "last_match": "05-03",
+      "first_match": "08-21",
+      "last_match": "04-25",
       "last_match_year_offset": 1,
       "match_weekdays": "SUN",
       "extra_weekdays": "WED",
       "min_rest_days": 3,
-      "international_breaks": "FIFA,UEFA",
-      "breaks": [],
-      "division": 2
+      "international_breaks": "",
+      "breaks": [
+        {
+          "from": "12-27",
+          "to": "12-27"
+        }
+      ],
+      "division": 2,
+      "calendar_rules": {
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "MON",
+              "weight": 13
+            },
+            {
+              "day": "FRI",
+              "weight": 2
+            },
+            {
+              "day": "SAT",
+              "weight": 15
+            },
+            {
+              "day": "SUN",
+              "weight": 40
+            }
+          ],
+          "midweek": [
+            {
+              "day": "THU",
+              "weight": 10
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-23",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-30",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-17",
+              "midweek": true
+            },
+            {
+              "date": "2026-09-20",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-27",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-04",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-11",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-18",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-25",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-01",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-08",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-15",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-31",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-10",
+              "midweek": true
+            },
+            {
+              "date": "2027-02-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-28",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-03",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-04",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-11",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-18",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-25",
+              "midweek": false
+            }
+          ]
+        },
+        "research_calendar_source": "https://sport.sky.it/calcio/serie-c/2026/07/30/serie-c-girone-a-calendario-giornate-partite-2026-2027"
+      },
+      "template_scope": "GAME_TEMPLATE_2026; verified calendar fields only; sporting rules unchanged"
     },
     {
       "id": "_italianLeague",
       "team_number": 20,
-      "match_override": {"bench": 12, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "VERIFIED", "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"},
+      "match_override": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+      },
       "comp_id": 61,
-      "first_match": "09-01",
-      "last_match": "05-03",
+      "first_match": "08-21",
+      "last_match": "04-25",
       "last_match_year_offset": 1,
       "match_weekdays": "SUN",
       "extra_weekdays": "WED",
       "min_rest_days": 3,
-      "international_breaks": "FIFA,UEFA",
-      "breaks": [],
-      "division": 3
+      "international_breaks": "",
+      "breaks": [
+        {
+          "from": "12-27",
+          "to": "12-27"
+        }
+      ],
+      "division": 3,
+      "calendar_rules": {
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "MON",
+              "weight": 5
+            },
+            {
+              "day": "FRI",
+              "weight": 2
+            },
+            {
+              "day": "SAT",
+              "weight": 30
+            },
+            {
+              "day": "SUN",
+              "weight": 33
+            }
+          ],
+          "midweek": [
+            {
+              "day": "WED",
+              "weight": 10
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-23",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-30",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-16",
+              "midweek": true
+            },
+            {
+              "date": "2026-09-20",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-27",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-04",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-11",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-18",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-25",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-01",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-08",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-15",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-31",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-10",
+              "midweek": true
+            },
+            {
+              "date": "2027-02-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-28",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-03",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-04",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-11",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-18",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-25",
+              "midweek": false
+            }
+          ]
+        },
+        "research_calendar_source": "https://sport.sky.it/calcio/serie-c/2026/07/30/serie-c-girone-b-calendario-giornate-partite-2026-2027"
+      },
+      "template_scope": "GAME_TEMPLATE_2026; verified calendar fields only; sporting rules unchanged"
     },
     {
       "id": "_italianLeague",
       "team_number": 20,
-      "match_override": {"bench": 12, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "VERIFIED", "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"},
+      "match_override": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+      },
       "comp_id": 61,
-      "first_match": "09-01",
-      "last_match": "05-03",
+      "first_match": "08-21",
+      "last_match": "04-25",
       "last_match_year_offset": 1,
       "match_weekdays": "SUN",
       "extra_weekdays": "WED",
       "min_rest_days": 3,
-      "international_breaks": "FIFA,UEFA",
-      "breaks": [],
-      "division": 4
+      "international_breaks": "",
+      "breaks": [
+        {
+          "from": "12-27",
+          "to": "12-27"
+        }
+      ],
+      "division": 4,
+      "calendar_rules": {
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "MON",
+              "weight": 5
+            },
+            {
+              "day": "FRI",
+              "weight": 11
+            },
+            {
+              "day": "SAT",
+              "weight": 34
+            },
+            {
+              "day": "SUN",
+              "weight": 20
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 10
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-23",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-30",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-15",
+              "midweek": true
+            },
+            {
+              "date": "2026-09-20",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-27",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-04",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-11",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-18",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-25",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-01",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-08",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-15",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-06",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-13",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-31",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-10",
+              "midweek": true
+            },
+            {
+              "date": "2027-02-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-28",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-03",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-07",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-14",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-21",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-04",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-11",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-18",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-25",
+              "midweek": false
+            }
+          ]
+        },
+        "research_calendar_source": "https://sport.sky.it/calcio/serie-c/2026/07/30/serie-c-girone-c-calendario-giornate-partite-2026-2027"
+      },
+      "template_scope": "GAME_TEMPLATE_2026; verified calendar fields only; sporting rules unchanged"
     },
     {
       "id": "_italianLeague",

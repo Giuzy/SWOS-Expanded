@@ -192,14 +192,14 @@ static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t f
 /* Sort rows[from..to) by criterion index ci, then recurse on equal runs.
  * h2h_n: size of the segment on which the current H2H block started. */
 static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
-                          uint32_t to,uint32_t ci,uint32_t h2h_n);
+                          uint32_t to,uint32_t ci,uint32_t h2h_n,uint32_t h2h_from);
 static int rank_segment(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
                         uint32_t to,uint32_t ci)
 {
-    return rank_segment_h(c,rows,from,to,ci,0u);
+    return rank_segment_h(c,rows,from,to,ci,0u,from);
 }
 static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
-                          uint32_t to,uint32_t ci,uint32_t h2h_n)
+                          uint32_t to,uint32_t ci,uint32_t h2h_n,uint32_t h2h_from)
 {
     const ExpCeTableRules *t=c->rules;
     uint32_t n=to-from,i,j,run;
@@ -212,16 +212,27 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
         uint32_t s=ci;
         while(s>0u && t->tiebreak[s-1u]>=EXP_CE_TB_H2H_POINTS &&
               t->tiebreak[s-1u]<=EXP_CE_TB_H2H_AWAY_GOALS)--s;
-        if(h2h_n && n<h2h_n)return rank_segment_h(c,rows,from,to,s,n);
-        return rank_segment_h(c,rows,from,to,ci+1u,0u);
+        if(h2h_n && n<h2h_n)return rank_segment_h(c,rows,from,to,s,n,from);
+        return rank_segment_h(c,rows,from,to,ci+1u,0u,from);
     }
     if(tb>=EXP_CE_TB_H2H_POINTS && tb<=EXP_CE_TB_H2H_AWAY_GOALS &&
        (ci==0u || t->tiebreak[ci-1u]<EXP_CE_TB_H2H_POINTS || t->tiebreak[ci-1u]>EXP_CE_TB_H2H_AWAY_GOALS))
-        h2h_n=n;                       /* a new H2H block starts on these clubs */
+        {h2h_n=n;h2h_from=from;}        /* a new H2H block starts on these clubs */
     values=(int64_t *)malloc((size_t)n*sizeof *values);
     if(!values)return 0;
     if(tb>=EXP_CE_TB_H2H_POINTS && tb<=EXP_CE_TB_H2H_AWAY_GOALS) {
         if(!mini_values(c,rows,from,to,tb,values)){free(values);return 0;}
+    } else if(tb==EXP_CE_TB_H2H_GROUP_GOAL_DIFF) {
+        /* Original equal-points group remains contiguous after H2H_POINTS. */
+        int64_t *all;
+        if(h2h_n<n || h2h_from>from || to-h2h_from>h2h_n){free(values);return 0;}
+        all=(int64_t *)malloc((size_t)h2h_n*sizeof *all);
+        if(!all){free(values);return 0;}
+        if(!mini_values(c,rows,h2h_from,h2h_from+h2h_n,EXP_CE_TB_H2H_GOAL_DIFF,all)){
+            free(all);free(values);return 0;
+        }
+        for(i=0;i<n;++i)values[i]=all[from-h2h_from+i];
+        free(all);
     } else if(tb==EXP_CE_TB_DISCIPLINE) {
         if(!discipline_values(c,rows,from,to,values)) {
             /* unknown card data: not decisive (next criterion), logged */
@@ -301,7 +312,7 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     }
     for(i=0;i<n;i=run) {
         for(run=i+1u;run<n && values[run]==values[i];++run){}
-        if(run-i>1u && !rank_segment_h(c,rows,from+i,from+run,ci+1u,h2h_n)) {
+        if(run-i>1u && !rank_segment_h(c,rows,from+i,from+run,ci+1u,h2h_n,h2h_from)) {
             free(values);return 0;
         }
     }

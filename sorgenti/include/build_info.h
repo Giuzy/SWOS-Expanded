@@ -359,7 +359,8 @@
  * idempotent native counts/calendar publication, optional CE multi-playout,
  * ranked postseason and regional exchange; C graph stays inactive until verified.
  * UE04 save changes retained; full build/gameplay/CONTINUE NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.385"
+/* v386: optional fixed-group H2H tiebreak and verified importer field. */
+#define SWOS_EXPANDED_VERSION "00.13.386"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

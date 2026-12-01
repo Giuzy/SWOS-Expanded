@@ -71,6 +71,7 @@ typedef enum ExpCeTieBreak {
     EXP_CE_TB_INTERIM_RANK,    /* v00.13.357 better rank in the edition's interim
                                   snapshot (e.g. EURO qualifying overall ranking
                                   in the final tournament): total order */
+    EXP_CE_TB_H2H_GROUP_GOAL_DIFF, /* GD against original points-tied group */
     EXP_CE_TB_COUNT
 } ExpCeTieBreak;
 

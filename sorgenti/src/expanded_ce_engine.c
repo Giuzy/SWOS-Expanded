@@ -6135,6 +6135,45 @@ int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world)
     if(off<0)return -1;
     return applied;
 }
+/* Optional generic initial TABLE tiebreak override. Restore gate unchanged. */
+int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world)
+{
+    const char *arr=NULL;
+    int alen=0,off=0,ko,kl,vo,vl,vt,applied=0;
+    double schema=0;
+    if(!json || mjson_get_number(json,len,"$.schema",&schema)<=0 || schema!=1 ||
+       mjson_find(json,len,"$.leagues",&arr,&alen)!=MJSON_TOK_ARRAY)return -1;
+    while((off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
+        const char *row=arr+vo,*o=NULL,*tb=NULL;
+        int ol=0,tl=0;
+        double country=0,comp=0,div=0;
+        ExpCeDef *d;
+        ExpCeTableRules t;
+        ExpCeRuleError err;
+        if(vt!=MJSON_TOK_OBJECT || mjson_find(row,vl,"$.table_override",&o,&ol)!=MJSON_TOK_OBJECT)continue;
+        if(mjson_get_number(row,vl,"$.team_number",&country)<=0 ||
+           mjson_get_number(row,vl,"$.comp_id",&comp)<=0 ||
+           mjson_get_number(row,vl,"$.division",&div)<=0 ||
+           country<0 || country>255 || comp<0 || comp>255 || div<0 || div>255 ||
+           country!=(uint8_t)country || comp!=(uint8_t)comp || div!=(uint8_t)div)return -1;
+        d=(ExpCeDef *)def_find(ExpCe_LeagueCompetitionId((uint8_t)country,(uint8_t)comp,(uint8_t)div));
+        if(!d)continue;
+        if(d->world!=world || d->origin!=EXP_CE_ORIGIN_LEAGUE || d->missing[0] ||
+           !d->nphases || d->phases[0].kind!=EXP_CE_PHASE_TABLE ||
+           mjson_find(o,ol,"$.tiebreak",&tb,&tl)!=MJSON_TOK_ARRAY ||
+           !ExpCeRules_ParseTable(o,ol,&d->phases[0].table,&t,&err))return -1;
+        if(t.win!=d->phases[0].table.win || t.draw!=d->phases[0].table.draw ||
+           t.loss!=d->phases[0].table.loss ||
+           t.draw_penalties!=d->phases[0].table.draw_penalties ||
+           t.draw_pen_win!=d->phases[0].table.draw_pen_win ||
+           t.draw_pen_loss!=d->phases[0].table.draw_pen_loss)return -1;
+        d->phases[0].table=t;
+        d->rules_hash=def_hash(d);
+        ++applied;
+    }
+    return off<0?-1:applied;
+}
+
 int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world)
 {
     const char *arr=NULL;

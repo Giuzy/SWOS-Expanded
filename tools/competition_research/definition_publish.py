@@ -107,11 +107,12 @@ def compile_row(root, row, leagues, calendar, windows):
 # Field-level sporting compiler for the existing CE league reader. A reviewed
 # packet is not an arbitrary JSON patch: only the supported keys below are
 # accepted, and existing divergent sporting rules are never silently replaced.
-SPORT_FIELDS = ('matchOverride', 'movement', 'parallelLevel', 'finals', 'playout',
+SPORT_FIELDS = ('tableOverride', 'matchOverride', 'movement', 'parallelLevel', 'finals', 'playout',
                 'qualification')
-SPORT_KEYS = {'matchOverride':'match_override', 'parallelLevel':'parallel_level',
+SPORT_KEYS = {'tableOverride':'table_override', 'matchOverride':'match_override', 'parallelLevel':'parallel_level',
               'finals':'finals', 'playout':'playout'}
 SPORT_CAPS = {
+    'tableOverride':'ExpCe_LoadLeagueTableOverrides(',
     'matchOverride':'ExpCe_LoadLeagueMatchOverrides(',
     'parallelLevel':'ExpCe_LoadParallelLevels(',
     'finals':'ExpCe_LoadLeagueFinals(',
@@ -135,9 +136,18 @@ def semantics(x):
 
 def ce_source(root):
     try:
-        return (root/'sorgenti/src/expanded_ce_engine.c').read_text(encoding='utf-8')
+        source = (root/'sorgenti/src/expanded_ce_engine.c').read_text(encoding='utf-8')
     except (OSError, UnicodeError):
         return ''
+    # Older isolated fixtures only provide engine.c. Missing optional rule
+    # source must not disable unrelated capabilities.
+    for p in ('sorgenti/include/expanded_ce_rules.h', 'sorgenti/src/expanded_ce_rules.c',
+              'sorgenti/src/expanded_ce_table.c'):
+        try:
+            source += '\n' + (root/p).read_text(encoding='utf-8')
+        except (OSError, UnicodeError):
+            pass
+    return source
 
 
 def check_ko(ph, rest):
@@ -330,7 +340,29 @@ def compile_sport(root,row,new,native,calendar,source=None):
             continue
         key=SPORT_KEYS[field]
         try:
-            if field=='matchOverride': check_match_override(obj); supported=True
+            if field=='tableOverride':
+                need(isinstance(obj,dict) and set(obj)<={'tiebreak','provenance','source'} and
+                     obj.get('provenance') in ('VERIFIED','GAME_TEMPLATE'), 'Invalid table override')
+                tb=obj['tiebreak']
+                known={'POINTS','GOAL_DIFF','GOALS_FOR','WINS','AWAY_GOALS_FOR','H2H_POINTS',
+                       'H2H_GOAL_DIFF','H2H_GOALS_FOR','H2H_AWAY_GOALS','NAME','LOT',
+                       'H2H_REAPPLY','H2H_GROUP_GOAL_DIFF','AWAY_WINS','DISCIPLINE',
+                       'ACCESS_LIST','OPP_POINTS','OPP_GOAL_DIFF','OPP_GOALS_FOR',
+                       'FIFA_RANK','MATCH_PENALTIES','INTERIM_RANK'}
+                terminal={'NAME','LOT','ACCESS_LIST','FIFA_RANK','INTERIM_RANK'}
+                h2h={'H2H_POINTS','H2H_GOAL_DIFF','H2H_GOALS_FOR','H2H_AWAY_GOALS'}
+                need(isinstance(tb,list) and 1<=len(tb)<=16 and
+                     all(isinstance(x,str) and x in known for x in tb) and
+                     len(set(tb))==len(tb) and tb[-1] in terminal and
+                     not terminal.intersection(tb[:-1]), 'Invalid table tiebreak order')
+                need('H2H_GROUP_GOAL_DIFF' not in tb or tb[:3]==
+                     ['POINTS','H2H_POINTS','H2H_GROUP_GOAL_DIFF'], 'Invalid fixed H2H group')
+                need('H2H_REAPPLY' not in tb or (tb.index('H2H_REAPPLY')>0 and
+                     tb[tb.index('H2H_REAPPLY')-1] in h2h), 'Invalid H2H reapplication')
+                supported=not set(tb).intersection({'ACCESS_LIST','FIFA_RANK','INTERIM_RANK','DISCIPLINE','MATCH_PENALTIES'})
+                if 'H2H_GROUP_GOAL_DIFF' in tb:
+                    supported=supported and 'EXP_CE_TB_H2H_GROUP_GOAL_DIFF' in source
+            elif field=='matchOverride': check_match_override(obj); supported=True
             elif field=='parallelLevel': supported=parallel_valid(obj) and parallel_route(obj,d)
             elif field=='finals':
                 check_finals(obj,n,promoted,rest); supported=up_ok
@@ -409,7 +441,7 @@ def plan_native_movement(root,rows,leagues,calendar,windows,source):
             continue
         # A special transition must be handled as one sporting dependency
         # graph, not by altering the base counts independently.
-        if any(set(row['sportCompilerInput']['fields'])-{'movement','matchOverride'} for _,_,row in items):
+        if any(set(row['sportCompilerInput']['fields'])-{'movement','matchOverride','tableOverride'} for _,_,row in items):
             continue
         if any(any(x.get(k) for k in ('finals','playout','parallel_level','pool','exchange','regional_exchange','ranked_playoff_definition'))
                for x in calendar['leagues'] if selector(x)[:2]==family[:2]):
@@ -702,9 +734,9 @@ def publish(root, rows, apply=False):
             # Aggregate status is conservative: a partially published regulation
             # or movement is not represented as full sporting closure.
             fields.update(sport_actions)
-            if 'matchOverride' in sport_actions:
-                # Match rules are a subfield, not certification of every regulation.
-                fields['regulation'] = 'MATCHING ERROR' if sport_actions['matchOverride']=='MATCHING ERROR' else 'NOT CONNECTED'
+            if 'matchOverride' in sport_actions or 'tableOverride' in sport_actions:
+                # Subfields are not certification of every regulation.
+                fields['regulation'] = 'MATCHING ERROR' if any(sport_actions.get(k)=='MATCHING ERROR' for k in ('matchOverride','tableOverride')) else 'NOT CONNECTED'
             if 'movement' in sport_actions and any(sport_actions.get(k) in ('NOT CONNECTED','MATCHING ERROR')
                                                   for k in ('parallelLevel','finals','playout','qualification')):
                 fields['movement'] = 'MATCHING ERROR' if any(sport_actions.get(k)=='MATCHING ERROR' for k in ('parallelLevel','finals','playout')) else 'NOT CONNECTED'
@@ -882,6 +914,28 @@ def selftest():
         assert actions['playout']=='NOT CONNECTED'
         actions,_,_=compile_sport(root,row,new,native,calendar,'ExpCe_LoadLeaguePlayouts(')
         assert actions['playout']=='NOT CONNECTED'
+        # Fixed original mini-table: generic importer, idempotency, invalid order,
+        # missing capability, and conflicting existing configuration.
+        table={'tiebreak':['POINTS','H2H_POINTS','H2H_GROUP_GOAL_DIFF','GOAL_DIFF','GOALS_FOR','LOT'],
+               'provenance':'VERIFIED'}
+        tr=copy.deepcopy(row)
+        tr['sportCompilerInput'].update(fields={'tableOverride':table},
+                                        verification={'tableOverride':'V'},
+                                        sources={'tableOverride':'fixture'})
+        candidate=copy.deepcopy(new)
+        cap='ExpCe_LoadLeagueTableOverrides( EXP_CE_TB_H2H_GROUP_GOAL_DIFF'
+        acts,links,_=compile_sport(root,tr,candidate,native,calendar,cap)
+        assert acts=={'tableOverride':'READY'} and links['tableOverride']
+        assert candidate['table_override']==table
+        assert compile_sport(root,tr,candidate,native,calendar,cap)[0]['tableOverride']=='ALREADY PRESENT'
+        assert compile_sport(root,tr,copy.deepcopy(new),native,calendar,'ExpCe_LoadLeagueTableOverrides(')[0]['tableOverride']=='NOT CONNECTED'
+        bad=copy.deepcopy(tr)
+        bad['sportCompilerInput']['fields']['tableOverride']['tiebreak']=['POINTS','H2H_GROUP_GOAL_DIFF','LOT']
+        assert compile_sport(root,bad,copy.deepcopy(new),native,calendar,cap)[0]['tableOverride']=='MATCHING ERROR'
+        conflict=copy.deepcopy(tr)
+        conflict['sportCompilerInput']['fields']['tableOverride']['tiebreak']=['POINTS','GOAL_DIFF','LOT']
+        assert compile_sport(root,conflict,candidate,native,calendar,cap)[0]['tableOverride']=='MATCHING ERROR'
+        assert candidate['table_override']==table
         native['divisions'][1]['promoted']=2
         actions,_,_=compile_sport(root,row,new,native,calendar,src)
         assert actions['movement']=='NOT CONNECTED' and actions['playout']=='NOT CONNECTED'

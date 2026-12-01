@@ -515,7 +515,7 @@ def compact_report(result, routes):
             note += ' target='+facts['openingBoundaryCandidate']+'; boundary reader not implemented'
         lines.append(f'{label}: {status_text(status)}{note}')
     lines.append('--- Dettaglio sportivo ---')
-    for key,label in (('matchOverride','Regole partita/panchina/cambi'),('parallelLevel','Scambio gruppi'),
+    for key,label in (('tableOverride','Criteri classifica e scontri diretti'),('matchOverride','Regole partita/panchina/cambi'),('parallelLevel','Scambio gruppi'),
                       ('finals','Playoff/spareggi dati'),('playout','Playout dati')):
         lines.append(f"{label}: {status_text(actions.get(key,'NO DATA'))}")
     for key,label in (('nationalPlayoff','Playoff nazionale'),('regionalExchange','Scambio regionale'),('familyPlayout','Playout collegati al grafo')):
@@ -593,7 +593,7 @@ def interactive_main():
     blocked = len(results)-published-current-ready
     sport_pending=sum(any(v in ('NO DATA','NOT CONNECTED','MATCHING ERROR')
                           for k,v in x.get('compilerResult',{}).get('fieldActions',{}).items()
-                          if k in ('matchOverride','parallelLevel','finals','playout','movement','qualification','nationalPlayoff','regionalExchange','familyPlayout')) for x in results)
+                          if k in ('tableOverride','matchOverride','parallelLevel','finals','playout','movement','qualification','nationalPlayoff','regionalExchange','familyPlayout')) for x in results)
     matching=sum(any(v=='MATCHING ERROR' for v in x.get('compilerResult',{}).get('fieldActions',{}).values()) for x in results)
     print(f'RESULT INSERIMENTO | selected={len(targets)} | ready={ready} | blocked={blocked} | published={published} | alreadyCurrent={current} | sportPending={sport_pending} | matchingErrors={matching} | mode={"APPLY" if apply else "AUDIT"}')
     return int(blocked > 0 or matching > 0)

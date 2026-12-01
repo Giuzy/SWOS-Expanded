@@ -31,6 +31,7 @@
         "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
       },
       "comp_id": 61,
+      "table_override": {"tiebreak":["POINTS","H2H_POINTS","H2H_GROUP_GOAL_DIFF","GOAL_DIFF","GOALS_FOR","LOT"],"provenance":"VERIFIED","source":"FIGC CU244/A published 27/05/2026, art.51 NOIF derogation iii(a-e). https://files.figc.it/version/c%3AZmUzYzk0MzUtMzU0Zi00%3AYTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf"},
       "first_match": "08-22",
       "last_match": "05-30",
       "last_match_year_offset": 1,

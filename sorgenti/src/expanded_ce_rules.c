@@ -17,7 +17,7 @@ static const char *const k_tb_names[EXP_CE_TB_COUNT]={
     "END","POINTS","GOAL_DIFF","GOALS_FOR","WINS","AWAY_GOALS_FOR",
     "H2H_POINTS","H2H_GOAL_DIFF","H2H_GOALS_FOR","H2H_AWAY_GOALS",
     "NAME","LOT",
-    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST","OPP_POINTS","OPP_GOAL_DIFF","OPP_GOALS_FOR","FIFA_RANK","MATCH_PENALTIES","INTERIM_RANK"
+    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST","OPP_POINTS","OPP_GOAL_DIFF","OPP_GOALS_FOR","FIFA_RANK","MATCH_PENALTIES","INTERIM_RANK","H2H_GROUP_GOAL_DIFF"
 };
 const char *ExpCeRules_TieBreakName(uint8_t tb)
 {
@@ -105,6 +105,9 @@ int ExpCeRules_ValidateTable(const ExpCeTableRules *t,ExpCeRuleError *err)
             return rule_fail(err,"table.tiebreak","unknown criterion");
         if(seen[tb])return rule_fail(err,"table.tiebreak","duplicate criterion");
         seen[tb]=1u;
+        if(tb==EXP_CE_TB_H2H_GROUP_GOAL_DIFF &&
+           (i!=2u || t->tiebreak[0]!=EXP_CE_TB_POINTS || t->tiebreak[1]!=EXP_CE_TB_H2H_POINTS))
+            return rule_fail(err,"table.tiebreak","H2H_GROUP_GOAL_DIFF requires POINTS,H2H_POINTS first");
         if((tb==EXP_CE_TB_NAME || tb==EXP_CE_TB_LOT || tb==EXP_CE_TB_ACCESS_LIST ||
             tb==EXP_CE_TB_INTERIM_RANK || tb==EXP_CE_TB_FIFA_RANK) && i+1u!=t->ntb)
             return rule_fail(err,"table.tiebreak","NAME/LOT/ACCESS_LIST/INTERIM_RANK/FIFA_RANK must be last");

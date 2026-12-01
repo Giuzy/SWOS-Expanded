@@ -1161,6 +1161,52 @@ int main(void)
     }
     puts("TABLE_POINTS_AND_TIEBREAKS_FROM_RULES=PASS");
 
+    /* Fixed original equal-points mini-table, not a residual subset. */
+    {
+        ExpandedUniversalFixture fx[15];
+        ExpandedUniversalRegistry *r;
+        ExpCeTableRules t,old;
+        ExpCeMatchRules m;
+        ExpCeRuleError er;
+        ExpCeTableRow rows[6];
+        uint32_t i,j,k=0u,n=0u,pa=99u,pb=99u;
+        static const uint8_t sc[15][2]={{0,0},{3,0},{0,0},{0,0},{0,0},
+            {1,0},{10,0},{0,1},{0,1},{1,0},{1,0},{0,0},{0,1},{0,1},{1,0}};
+        static const char J[]="{\"tiebreak\":[\"POINTS\",\"H2H_POINTS\",\"H2H_GROUP_GOAL_DIFF\",\"GOAL_DIFF\",\"GOALS_FOR\",\"LOT\"],\"provenance\":\"VERIFIED\"}";
+        static const char BAD[]="{\"tiebreak\":[\"POINTS\",\"H2H_GROUP_GOAL_DIFF\",\"LOT\"]}";
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},16u));
+        for(i=0;i<6u;++i)for(j=i+1u;j<6u;++j,++k){
+            memset(&fx[k],0,sizeof fx[k]);
+            fx[k].home=C(30,i+1u);fx[k].away=C(30,j+1u);
+            fx[k].day_index=D(2026,8,2)+(int32_t)k;
+            fx[k].key.edition.competition=(ExpandedCompetitionKey){WORLD_2627,0x1e000102u};
+            fx[k].key.edition.start_day=D(2026,8,1);fx[k].key.stage=1u;fx[k].key.tie=k+1u;
+            fx[k].event_id=((uint64_t)WORLD_2627<<60)|(k+1u);
+        }
+        assert(ExpandedUniversal_CarInsertFixtures(fx,15u));
+        r=R();
+        for(k=0;k<15u;++k){
+            r->ledger.entries[k].state=EXP_FIXTURE_PLAYED;
+            r->ledger.entries[k].score.home=sc[k][0];
+            r->ledger.entries[k].score.away=sc[k][1];
+        }
+        assert(ExpCeRules_FromOgLeague(3,3,5,&old,&m));
+        assert(ExpCeRules_ParseTable(J,(int)strlen(J),&old,&t,&er));
+        assert(!ExpCeRules_ParseTable(BAD,(int)strlen(BAD),&old,&old,&er));
+        old=t;old.tiebreak[2]=EXP_CE_TB_H2H_GOAL_DIFF;
+        assert(ExpCeTable_Compute(r,fx[0].key.edition,1u,&old,NULL,NULL,rows,6,&n) && n==6u);
+        for(i=0;i<n;++i){if(ExpandedClubKey_Equal(rows[i].club,C(30,1)))pa=i;
+            if(ExpandedClubKey_Equal(rows[i].club,C(30,2)))pb=i;}
+        assert(pb<pa && pa<n && rows[pa].points==7u && rows[pb].points==7u);
+        assert(ExpCeTable_Compute(r,fx[0].key.edition,1u,&t,NULL,NULL,rows,6,&n) && n==6u);
+        pa=pb=99u;
+        for(i=0;i<n;++i){if(ExpandedClubKey_Equal(rows[i].club,C(30,1)))pa=i;
+            if(ExpandedClubKey_Equal(rows[i].club,C(30,2)))pb=i;}
+        assert(pa<pb && pb<n);
+    }
+    puts("TABLE_FIXED_ORIGINAL_POINTS_GROUP=PASS");
+
     /* ===== v309: drawn match decided on penalties (Australian Championship groups) ===== */
     {
         static const char J[]="{\"points\":[3,1,0],\"draw_penalties\":[2,1],"

@@ -1,0 +1,365 @@
+[START] 2026-12-01T02:16:35+01:00 | INSERIMENTO
+[LOG] diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
+Anteprima offline inseritore CE (sola lettura; nessuna pubblicazione)...
+[TOTAL TIME 00:00:00] PASS offline selection and identity checks
+[TOTAL TIME 00:00:00] PASS definition_preview weights and classified samples
+[TOTAL TIME 00:00:00] 1 - Prova Serie B + Serie C + Cambogia
+[TOTAL TIME 00:00:00] 2 - Scegli paese/competizioni
+[TOTAL TIME 00:00:00] 0 - Esci
+[TOTAL TIME 00:00:03] {
+[TOTAL TIME 00:00:03]   "target": {
+[TOTAL TIME 00:00:03]     "kind": "row",
+[TOTAL TIME 00:00:03]     "row": 187,
+[TOTAL TIME 00:00:03]     "world": "2627",
+[TOTAL TIME 00:00:03]     "country": "ITA",
+[TOTAL TIME 00:00:03]     "id": "_italianLeague",
+[TOTAL TIME 00:00:03]     "detail": "div2",
+[TOTAL TIME 00:00:03]     "label": "Serie B"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "status": "CANDIDATE_NOT_RUNTIME_VALIDATED",
+[TOTAL TIME 00:00:03]   "published": false,
+[TOTAL TIME 00:00:03]   "missingFields": {},
+[TOTAL TIME 00:00:03]   "preview": {
+[TOTAL TIME 00:00:03]     "row": 187,
+[TOTAL TIME 00:00:03]     "world": "2627",
+[TOTAL TIME 00:00:03]     "selector": [
+[TOTAL TIME 00:00:03]       20,
+[TOTAL TIME 00:00:03]       61,
+[TOTAL TIME 00:00:03]       1
+[TOTAL TIME 00:00:03]     ],
+[TOTAL TIME 00:00:03]     "status": "CANDIDATE_NOT_RUNTIME_VALIDATED",
+[TOTAL TIME 00:00:03]     "template": "GAME_TEMPLATE_2026",
+[TOTAL TIME 00:00:03]     "source": "EUROPE/ITA/2627/LEAGUE_DIVISION.json",
+[TOTAL TIME 00:00:03]     "roundCount": 38,
+[TOTAL TIME 00:00:03]     "regularGames": 380,
+[TOTAL TIME 00:00:03]     "ordinaryRounds": 34,
+[TOTAL TIME 00:00:03]     "midweekRounds": 4,
+[TOTAL TIME 00:00:03]     "weekdayProbabilities": {
+[TOTAL TIME 00:00:03]       "basis": "published round profile, not a normative rule",
+[TOTAL TIME 00:00:03]       "ordinary": {
+[TOTAL TIME 00:00:03]         "sampleMatches": 200,
+[TOTAL TIME 00:00:03]         "weights": {
+[TOTAL TIME 00:00:03]           "MON": 2,
+[TOTAL TIME 00:00:03]           "FRI": 16,
+[TOTAL TIME 00:00:03]           "SAT": 114,
+[TOTAL TIME 00:00:03]           "SUN": 68
+[TOTAL TIME 00:00:03]         }
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "midweek": {
+[TOTAL TIME 00:00:03]         "sampleMatches": 30,
+[TOTAL TIME 00:00:03]         "weights": {
+[TOTAL TIME 00:00:03]           "TUE": 18,
+[TOTAL TIME 00:00:03]           "WED": 12
+[TOTAL TIME 00:00:03]         }
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "all": {
+[TOTAL TIME 00:00:03]         "sampleMatches": 230,
+[TOTAL TIME 00:00:03]         "weights": {
+[TOTAL TIME 00:00:03]           "MON": 2,
+[TOTAL TIME 00:00:03]           "TUE": 18,
+[TOTAL TIME 00:00:03]           "WED": 12,
+[TOTAL TIME 00:00:03]           "FRI": 16,
+[TOTAL TIME 00:00:03]           "SAT": 114,
+[TOTAL TIME 00:00:03]           "SUN": 68
+[TOTAL TIME 00:00:03]         }
+[TOTAL TIME 00:00:03]       }
+[TOTAL TIME 00:00:03]     },
+[TOTAL TIME 00:00:03]     "sourcePauses": [
+[TOTAL TIME 00:00:03]       {
+[TOTAL TIME 00:00:03]         "from": "2026-09-21",
+[TOTAL TIME 00:00:03]         "to": "2026-10-06"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       {
+[TOTAL TIME 00:00:03]         "from": "2026-11-09",
+[TOTAL TIME 00:00:03]         "to": "2026-11-17"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       {
+[TOTAL TIME 00:00:03]         "from": "2026-12-28",
+[TOTAL TIME 00:00:03]         "to": "2027-01-08"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       {
+[TOTAL TIME 00:00:03]         "from": "2027-03-22",
+[TOTAL TIME 00:00:03]         "to": "2027-03-30"
+[TOTAL TIME 00:00:03]       }
+[TOTAL TIME 00:00:03]     ],
+[TOTAL TIME 00:00:03]     "changes": {
+[TOTAL TIME 00:00:03]       "first_match": {
+[TOTAL TIME 00:00:03]         "before": "09-01",
+[TOTAL TIME 00:00:03]         "candidate": "08-21"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "last_match": {
+[TOTAL TIME 00:00:03]         "before": "05-03",
+[TOTAL TIME 00:00:03]         "candidate": "05-16"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "match_weekdays": {
+[TOTAL TIME 00:00:03]         "before": "SUN",
+[TOTAL TIME 00:00:03]         "candidate": "SAT"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "extra_weekdays": {
+[TOTAL TIME 00:00:03]         "before": "WED",
+[TOTAL TIME 00:00:03]         "candidate": "TUE"
+[TOTAL TIME 00:00:03]       }
+[TOTAL TIME 00:00:03]     },
+[TOTAL TIME 00:00:03]     "candidateCalendarRow": {
+[TOTAL TIME 00:00:03]       "id": "_italianLeague",
+[TOTAL TIME 00:00:03]       "team_number": 20,
+[TOTAL TIME 00:00:03]       "match_override": {
+[TOTAL TIME 00:00:03]         "bench": 12,
+[TOTAL TIME 00:00:03]         "subs": 5,
+[TOTAL TIME 00:00:03]         "windows": 3,
+[TOTAL TIME 00:00:03]         "halftime_free": 1,
+[TOTAL TIME 00:00:03]         "et_extra_subs": 1,
+[TOTAL TIME 00:00:03]         "et_extra_windows": 1,
+[TOTAL TIME 00:00:03]         "provenance": "VERIFIED",
+[TOTAL TIME 00:00:03]         "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "comp_id": 61,
+[TOTAL TIME 00:00:03]       "first_match": "08-21",
+[TOTAL TIME 00:00:03]       "last_match": "05-16",
+[TOTAL TIME 00:00:03]       "last_match_year_offset": 1,
+[TOTAL TIME 00:00:03]       "match_weekdays": "SAT",
+[TOTAL TIME 00:00:03]       "extra_weekdays": "TUE",
+[TOTAL TIME 00:00:03]       "min_rest_days": 3,
+[TOTAL TIME 00:00:03]       "international_breaks": "FIFA,UEFA",
+[TOTAL TIME 00:00:03]       "breaks": [],
+[TOTAL TIME 00:00:03]       "division": 1,
+[TOTAL TIME 00:00:03]       "template_scope": "row187 Serie B GAME_TEMPLATE_2026: play-off for the 3rd promotion (ranks 3-8) with days relative to the real end of the regular season; playout / 4th relegation, direct-promotion gap rules and extra time + penalties when regular points are equal are NOT implemented",
+[TOTAL TIME 00:00:03]       "parallel_level": {
+[TOTAL TIME 00:00:03]         "groups": [
+[TOTAL TIME 00:00:03]           2,
+[TOTAL TIME 00:00:03]           3,
+[TOTAL TIME 00:00:03]           4
+[TOTAL TIME 00:00:03]         ],
+[TOTAL TIME 00:00:03]         "promoted_per_group": 1,
+[TOTAL TIME 00:00:03]         "extra_promoted": 1,
+[TOTAL TIME 00:00:03]         "provenance": "USER_APPROVED_GAME_POLICY_26_11_2026: Serie C (three parallel groups) promotes 4 for now (3 group winners + the best next-placed club by points per game, goal difference, goals for, lower group); each relegated club replaces a promoted one in the same group, so every group keeps 20 clubs; geography is NOT modelled"
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "playout": {
+[TOTAL TIME 00:00:03]         "rank_hi": 16,
+[TOTAL TIME 00:00:03]         "rank_lo": 17,
+[TOTAL TIME 00:00:03]         "relegated_total": 4,
+[TOTAL TIME 00:00:03]         "provenance": "GAME_TEMPLATE_2026; EUROPE/ITA/2627/LEAGUE_PLAYOFF_PLAYOUT_SPEC.json additionalRules.serieB: playout ranks 16-17, two legs, second leg at the better rank, +7/+14 days; ACTIVE ONLY when the data give 4 relegations from this division and 4 promotions from the one below (today the native Serie C promotes 3: inactive, no club or result is invented)",
+[TOTAL TIME 00:00:03]         "kind": "KNOCKOUT",
+[TOTAL TIME 00:00:03]         "pairing": "LISTED",
+[TOTAL TIME 00:00:03]         "higher_home": 2,
+[TOTAL TIME 00:00:03]         "match": {
+[TOTAL TIME 00:00:03]           "legs": 2,
+[TOTAL TIME 00:00:03]           "extra_time": 0,
+[TOTAL TIME 00:00:03]           "penalties": 0,
+[TOTAL TIME 00:00:03]           "rank_tiebreak": 2,
+[TOTAL TIME 00:00:03]           "away_goals": 0
+[TOTAL TIME 00:00:03]         },
+[TOTAL TIME 00:00:03]         "skip_if_gap_points_greater_than": 4,
+[TOTAL TIME 00:00:03]         "after_phase_end": {
+[TOTAL TIME 00:00:03]           "phase": 0,
+[TOTAL TIME 00:00:03]           "days": [
+[TOTAL TIME 00:00:03]             7,
+[TOTAL TIME 00:00:03]             14
+[TOTAL TIME 00:00:03]           ]
+[TOTAL TIME 00:00:03]         }
+[TOTAL TIME 00:00:03]       },
+[TOTAL TIME 00:00:03]       "finals": {
+[TOTAL TIME 00:00:03]         "qualify": 8,
+[TOTAL TIME 00:00:03]         "qualify_from": 3,
+[TOTAL TIME 00:00:03]         "promotion_playoff": true,
+[TOTAL TIME 00:00:03]         "skip_if_gap": {
+[TOTAL TIME 00:00:03]           "hi_rank": 3,
+[TOTAL TIME 00:00:03]           "lo_rank": 4,
+[TOTAL TIME 00:00:03]           "points_greater_than": 14
+[TOTAL TIME 00:00:03]         },
+[TOTAL TIME 00:00:03]         "provenance": "GAME_TEMPLATE_2026; EUROPE/ITA/2627/LEAGUE_PLAYOFF_PLAYOUT_SPEC.json additionalRules.serieB; +4, +8/+11, +16/+21 days from the end of the regular season",
+[TOTAL TIME 00:00:03]         "phases": [
+[TOTAL TIME 00:00:03]           {
+[TOTAL TIME 00:00:03]             "kind": "KNOCKOUT",
+[TOTAL TIME 00:00:03]             "pairing": "RESEED_TABLE",
+[TOTAL TIME 00:00:03]             "byes": 2,
+[TOTAL TIME 00:00:03]             "higher_home": 1,
+[TOTAL TIME 00:00:03]             "match": {
+[TOTAL TIME 00:00:03]               "legs": 1,
+[TOTAL TIME 00:00:03]               "extra_time": 1,
+[TOTAL TIME 00:00:03]               "penalties": 0,
+[TOTAL TIME 00:00:03]               "rank_tiebreak": 1,
+[TOTAL TIME 00:00:03]               "away_goals": 0
+[TOTAL TIME 00:00:03]             },
+[TOTAL TIME 00:00:03]             "after_phase_end": {
+[TOTAL TIME 00:00:03]               "phase": 0,
+[TOTAL TIME 00:00:03]               "days": [
+[TOTAL TIME 00:00:03]                 4
+[TOTAL TIME 00:00:03]               ]
+[TOTAL TIME 00:00:03]             }
+[TOTAL TIME 00:00:03]           },
+[TOTAL TIME 00:00:03]           {
+[TOTAL TIME 00:00:03]             "kind": "KNOCKOUT",
+[TOTAL TIME 00:00:03]             "pairing": "SEEDED",
+[TOTAL TIME 00:00:03]             "higher_home": 2,
+[TOTAL TIME 00:00:03]             "match": {
+[TOTAL TIME 00:00:03]               "legs": 2,
+[TOTAL TIME 00:00:03]               "extra_time": 0,
+[TOTAL TIME 00:00:03]               "penalties": 0,
+[TOTAL TIME 00:00:03]               "rank_tiebreak": 1,
+[TOTAL TIME 00:00:03]               "away_goals": 0
+[TOTAL TIME 00:00:03]             },
+[TOTAL TIME 00:00:03]             "after_phase_end": {
+[TOTAL TIME 00:00:03]               "phase": 0,
+[TOTAL TIME 00:00:03]               "days": [
+[TOTAL TIME 00:00:03]                 8,
+[TOTAL TIME 00:00:03]                 11
+[TOTAL TIME 00:00:03]               ]
+[TOTAL TIME 00:00:03]             }
+[TOTAL TIME 00:00:03]           },
+[TOTAL TIME 00:00:03]           {
+[TOTAL TIME 00:00:03]             "kind": "KNOCKOUT",
+[TOTAL TIME 00:00:03]             "pairing": "RESEED_TABLE",
+[TOTAL TIME 00:00:03]             "higher_home": 2,
+[TOTAL TIME 00:00:03]             "match": {
+[TOTAL TIME 00:00:03]               "legs": 2,
+[TOTAL TIME 00:00:03]               "extra_time": 0,
+[TOTAL TIME 00:00:03]               "penalties": 0,
+[TOTAL TIME 00:00:03]               "rank_tiebreak": 2,
+[TOTAL TIME 00:00:03]               "away_goals": 0
+[TOTAL TIME 00:00:03]             },
+[TOTAL TIME 00:00:03]             "after_phase_end": {
+[TOTAL TIME 00:00:03]               "phase": 0,
+[TOTAL TIME 00:00:03]               "days": [
+[TOTAL TIME 00:00:03]                 16,
+[TOTAL TIME 00:00:03]                 21
+[TOTAL TIME 00:00:03]               ]
+[TOTAL TIME 00:00:03]             }
+[TOTAL TIME 00:00:03]           }
+[TOTAL TIME 00:00:03]         ]
+[TOTAL TIME 00:00:03]       }
+[TOTAL TIME 00:00:03]     },
+[TOTAL TIME 00:00:03]     "blockers": [
+[TOTAL TIME 00:00:03]       "CE has no weighted ordinary/midweek weekday reader yet; fixed day_profile is not equivalent.",
+[TOTAL TIME 00:00:03]       "Pause reconciliation, sporting rules, qualifications, current DB identities, collision handling and CAR compatibility require CE validation."
+[TOTAL TIME 00:00:03]     ],
+[TOTAL TIME 00:00:03]     "published": false
+[TOTAL TIME 00:00:03]   }
+[TOTAL TIME 00:00:03] }
+[TOTAL TIME 00:00:03] {
+[TOTAL TIME 00:00:03]   "target": {
+[TOTAL TIME 00:00:03]     "kind": "row",
+[TOTAL TIME 00:00:03]     "row": 188,
+[TOTAL TIME 00:00:03]     "world": "2627",
+[TOTAL TIME 00:00:03]     "country": "ITA",
+[TOTAL TIME 00:00:03]     "id": "_italianLeague",
+[TOTAL TIME 00:00:03]     "detail": "div3",
+[TOTAL TIME 00:00:03]     "label": "Serie C Girone A"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "status": "BLOCKED",
+[TOTAL TIME 00:00:03]   "published": false,
+[TOTAL TIME 00:00:03]   "missingFields": {
+[TOTAL TIME 00:00:03]     "name": "P",
+[TOTAL TIME 00:00:03]     "identity": "P",
+[TOTAL TIME 00:00:03]     "participants": "I",
+[TOTAL TIME 00:00:03]     "format": "I",
+[TOTAL TIME 00:00:03]     "regulation": "I",
+[TOTAL TIME 00:00:03]     "movement": "I",
+[TOTAL TIME 00:00:03]     "qualification": "I",
+[TOTAL TIME 00:00:03]     "roundDates": "?",
+[TOTAL TIME 00:00:03]     "competitionDays": "?",
+[TOTAL TIME 00:00:03]     "seasonChange": "?"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "reason": "Operational evidence not verified"
+[TOTAL TIME 00:00:03] }
+[TOTAL TIME 00:00:03] {
+[TOTAL TIME 00:00:03]   "target": {
+[TOTAL TIME 00:00:03]     "kind": "row",
+[TOTAL TIME 00:00:03]     "row": 189,
+[TOTAL TIME 00:00:03]     "world": "2627",
+[TOTAL TIME 00:00:03]     "country": "ITA",
+[TOTAL TIME 00:00:03]     "id": "_italianLeague",
+[TOTAL TIME 00:00:03]     "detail": "div4",
+[TOTAL TIME 00:00:03]     "label": "Serie C Girone B"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "status": "BLOCKED",
+[TOTAL TIME 00:00:03]   "published": false,
+[TOTAL TIME 00:00:03]   "missingFields": {
+[TOTAL TIME 00:00:03]     "name": "P",
+[TOTAL TIME 00:00:03]     "identity": "P",
+[TOTAL TIME 00:00:03]     "participants": "I",
+[TOTAL TIME 00:00:03]     "format": "I",
+[TOTAL TIME 00:00:03]     "regulation": "I",
+[TOTAL TIME 00:00:03]     "movement": "I",
+[TOTAL TIME 00:00:03]     "qualification": "I",
+[TOTAL TIME 00:00:03]     "roundDates": "?",
+[TOTAL TIME 00:00:03]     "competitionDays": "?",
+[TOTAL TIME 00:00:03]     "seasonChange": "?"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "reason": "Operational evidence not verified"
+[TOTAL TIME 00:00:03] }
+[TOTAL TIME 00:00:03] {
+[TOTAL TIME 00:00:03]   "target": {
+[TOTAL TIME 00:00:03]     "kind": "row",
+[TOTAL TIME 00:00:03]     "row": 190,
+[TOTAL TIME 00:00:03]     "world": "2627",
+[TOTAL TIME 00:00:03]     "country": "ITA",
+[TOTAL TIME 00:00:03]     "id": "_italianLeague",
+[TOTAL TIME 00:00:03]     "detail": "div5",
+[TOTAL TIME 00:00:03]     "label": "Serie C Girone C"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "status": "BLOCKED",
+[TOTAL TIME 00:00:03]   "published": false,
+[TOTAL TIME 00:00:03]   "missingFields": {
+[TOTAL TIME 00:00:03]     "name": "P",
+[TOTAL TIME 00:00:03]     "identity": "P",
+[TOTAL TIME 00:00:03]     "participants": "I",
+[TOTAL TIME 00:00:03]     "format": "I",
+[TOTAL TIME 00:00:03]     "regulation": "I",
+[TOTAL TIME 00:00:03]     "movement": "I",
+[TOTAL TIME 00:00:03]     "qualification": "I",
+[TOTAL TIME 00:00:03]     "roundDates": "?",
+[TOTAL TIME 00:00:03]     "competitionDays": "?",
+[TOTAL TIME 00:00:03]     "seasonChange": "?"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "reason": "Operational evidence not verified"
+[TOTAL TIME 00:00:03] }
+[TOTAL TIME 00:00:03] {
+[TOTAL TIME 00:00:03]   "target": {
+[TOTAL TIME 00:00:03]     "kind": "candidate",
+[TOTAL TIME 00:00:03]     "country": "CAM",
+[TOTAL TIME 00:00:03]     "source": "Transfermarkt",
+[TOTAL TIME 00:00:03]     "sourceId": "KHM1",
+[TOTAL TIME 00:00:03]     "season": "2026/27",
+[TOTAL TIME 00:00:03]     "category": "LEAGUE_DIVISION",
+[TOTAL TIME 00:00:03]     "label": "Cambodian Premier League"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "status": "BLOCKED",
+[TOTAL TIME 00:00:03]   "published": false,
+[TOTAL TIME 00:00:03]   "missingFields": {
+[TOTAL TIME 00:00:03]     "name": "P",
+[TOTAL TIME 00:00:03]     "identity": "P",
+[TOTAL TIME 00:00:03]     "participants": "P",
+[TOTAL TIME 00:00:03]     "format": "I",
+[TOTAL TIME 00:00:03]     "regulation": "I",
+[TOTAL TIME 00:00:03]     "movement": "I",
+[TOTAL TIME 00:00:03]     "qualification": "I",
+[TOTAL TIME 00:00:03]     "july1": "I",
+[TOTAL TIME 00:00:03]     "roundDates": "I",
+[TOTAL TIME 00:00:03]     "competitionDays": "I",
+[TOTAL TIME 00:00:03]     "seasonChange": "I"
+[TOTAL TIME 00:00:03]   },
+[TOTAL TIME 00:00:03]   "reason": "New competition registration/compiler not implemented; candidate evidence is not certified",
+[TOTAL TIME 00:00:03]   "nominalIdentityAudit": {
+[TOTAL TIME 00:00:03]     "matchedNominalClubIds": [
+[TOTAL TIME 00:00:03]       "16043",
+[TOTAL TIME 00:00:03]       "25381",
+[TOTAL TIME 00:00:03]       "25383",
+[TOTAL TIME 00:00:03]       "25384",
+[TOTAL TIME 00:00:03]       "38230",
+[TOTAL TIME 00:00:03]       "40311",
+[TOTAL TIME 00:00:03]       "49301",
+[TOTAL TIME 00:00:03]       "57450",
+[TOTAL TIME 00:00:03]       "65680",
+[TOTAL TIME 00:00:03]       "78383",
+[TOTAL TIME 00:00:03]       "98796"
+[TOTAL TIME 00:00:03]     ],
+[TOTAL TIME 00:00:03]     "nominalClubCount": 11,
+[TOTAL TIME 00:00:03]     "participantCount": 11,
+[TOTAL TIME 00:00:03]     "unmatchedParticipantIds": [],
+[TOTAL TIME 00:00:03]     "nativeRegistrationVerified": false
+[TOTAL TIME 00:00:03]   }
+[TOTAL TIME 00:00:03] }
+[TOTAL TIME 00:00:03] RESULT INSERIMENTO | selected=5 | preview=1 | blocked=4 | published=0
+
+[END] 2026-12-01T02:16:39+01:00 | EXIT=1 | TOTAL TIME=00:00:03

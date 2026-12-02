@@ -42,7 +42,7 @@ FIELDS = {
     'competition': ('name', 'identity', 'participants', 'format', 'regulation', 'table', 'calendar',
                     'roundDates', 'competitionDays', 'movement', 'qualification', 'draw', 'july1',
                     'evolution', 'seasonChange', 'viewer'),
-    'club': ('name', 'identity', 'league', 'stadium', 'kit', 'roster'),
+    'club': ('name', 'identity', 'league', 'stadium', 'kit', 'coach', 'tactics', 'roster'),
     'player': ('name', 'identity', 'club', 'position', 'shirt', 'birthDate', 'nationality', 'category'),
     'stats': ('attributes', 'overall', 'position', 'edition'),
 }

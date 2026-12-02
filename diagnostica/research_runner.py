@@ -9,6 +9,8 @@ import sys
 import threading
 import time
 import traceback
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import research_delta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MODES = {
@@ -37,6 +39,7 @@ def elapsed_text(seconds):
 
 class Run:
     def __init__(self, log, mode):
+        self.counters = {}
         self.log = log
         self.mode = mode
         self.total = ""
@@ -103,6 +106,8 @@ class Run:
         self.cancelled = True
 
     def write(self, text):
+        for line in text.splitlines():
+            research_delta.count_line(self.counters, line)
         self.log.write(text)
         self.log.flush()
         sys.stdout.write(text)
@@ -217,6 +222,12 @@ def main(argv):
         except OSError as exc:
             print(f"Log occupato o non bloccabile; nessuna sovrascrittura: {path}: {exc}", file=sys.stderr)
             return 2
+        log.seek(0)
+        old = log.read()
+        interrupted_note = None
+        if old.strip() and "[END]" not in old[-400:]:
+            last = [l for l in old.splitlines() if l.strip()][-1][:160]
+            interrupted_note = "RIPRESA: l'esecuzione precedente era stata interrotta (nessun [END]); ultima riga: " + last
         log.truncate(0)
         log.seek(0)
         if hasattr(sys.stdout, "reconfigure"):
@@ -228,7 +239,13 @@ def main(argv):
         rc = 1
         try:
             run.write(f"[START] {stamp()} | {mode}\n[LOG] {path.relative_to(ROOT).as_posix()}\n")
+            if interrupted_note:
+                run.write(interrupted_note + chr(10))
+            before = research_delta.snapshot() if mode != "INSERIMENTO" and "--self-test" not in args else None
             rc = run.run(mode, args)
+            if before is not None:
+                for line in research_delta.report(before, research_delta.snapshot(), run.counters, mode):
+                    run.write(line + chr(10))
         except Exception:
             run.write(traceback.format_exc())
         finally:

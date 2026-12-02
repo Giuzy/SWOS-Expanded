@@ -358,7 +358,7 @@ void States_SeasonEnd(uint8_t country)
         g_stateChampions[s] = ours(ws, ss_champ[s]);
 
     /* the pools: the identities of the states' file's slots, into ours */
-    const int32_t base = _teamsCountryNumbers[country] + ws->firstState;
+    const int32_t base = World_CountryBase(country) + ws->firstState;
     RI_MGR = (int16_t)_careerTeam.team.globalTeamNumber;
     ri_season(ws->pools, (const signed char *)_diyLeagueSeasonStateTable, ws->world, s_rank, base);
     const int32_t nmap = ws->pools[8] | ws->pools[9] << 8;

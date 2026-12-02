@@ -1,0 +1,276 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:ISI_DANGKOR_SENC",
+  "country": "CAM",
+  "name": "ISI DANGKOR SENC"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "ISI DANGKOR SENC",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "ISI DANGKOR SENC",
+    "displayName": "ISI Dangkor Senchey FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 7,
+     "basic": 7,
+     "shorts": 7,
+     "socks": 7
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    },
+    "notes": [
+     "kit 1: shirt colour approximated to light blue (distance 10301)"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Hul Kimhuy"
+     },
+     {
+      "no": 2,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sek Chanpraseth"
+     },
+     {
+      "no": 3,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Matheus Freitas"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Kan Mo"
+     },
+     {
+      "no": 5,
+      "pos": "MF",
+      "nat": "JPN",
+      "name": "Takahiro Tezuka"
+     },
+     {
+      "no": 6,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Yudai Ogawa"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "GUI",
+      "name": "Lancine Diakite"
+     },
+     {
+      "no": 8,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Un Sotherith"
+     },
+     {
+      "no": 9,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Kang Sen"
+     },
+     {
+      "no": 10,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Kouch Sokumpheak"
+     },
+     {
+      "no": 11,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Long David"
+     },
+     {
+      "no": 12,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ry Leap Pheng"
+     },
+     {
+      "no": 13,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "John Euro"
+     },
+     {
+      "no": 14,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Phan Sophen"
+     },
+     {
+      "no": 15,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Phork Seavleng"
+     },
+     {
+      "no": 16,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ya Math"
+     },
+     {
+      "no": 17,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sath Rosib"
+     },
+     {
+      "no": 18,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sam Ol Tina"
+     },
+     {
+      "no": 20,
+      "pos": "FW",
+      "nat": "JPN",
+      "name": "Daizo Horikoshi"
+     },
+     {
+      "no": 21,
+      "pos": "FW",
+      "nat": "JPN",
+      "name": "Shintaro Shimizu"
+     },
+     {
+      "no": 22,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Kendeth Sotheavathana"
+     },
+     {
+      "no": 23,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ro Sithoun"
+     },
+     {
+      "no": 24,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Noem Ovanda"
+     },
+     {
+      "no": 25,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Oeun Sokpaga"
+     },
+     {
+      "no": 26,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Eang Rosalim"
+     },
+     {
+      "no": 27,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Rous Sereysophorn"
+     },
+     {
+      "no": 37,
+      "pos": "FW",
+      "nat": "CMR",
+      "name": "Privat Mbarga"
+     },
+     {
+      "no": 93,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Thierry Bin"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Conor Nestor",
+    "coachId": "K2627-002560"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388174299",
+     "ref": "wikipedia revision 1388174299"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

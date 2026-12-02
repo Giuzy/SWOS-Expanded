@@ -1776,8 +1776,8 @@ void DIY_ValidateLeagueScratchBuffer(void)
         extern uint16_t _teamsCountryNumbers[256];
         const uint8_t c = World_FileCountry(_teamFileBuffer[2]);
         if (count && World_SecondFile(c)) {
-            offset = _teamsCountryNumbers[c];
-            count = (uint16_t)(_teamsCountryNumbers[c + 1] - offset);
+            offset = World_CountryBase((uint8_t)c);
+            count = World_CountryCount((uint8_t)c);
         }
     }
 #endif

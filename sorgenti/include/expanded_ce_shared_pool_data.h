@@ -151,7 +151,7 @@ static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
          x.key=(country<<16)|(slot+1u);
          snprintf(expect,sizeof expect,"%u:%u",(unsigned)country,(unsigned)slot+1u);}
         if(strcmp(key,expect) ||
-           !ExpCePool_GlobalSlot(EXP_CE_POOL_SAVED_CAPACITY,_teamsCountryNumbers[255],id,&x.global))
+           !ExpCePool_GlobalSlot(EXP_CE_POOL_SAVED_CAPACITY,World_NativeEnd(),id,&x.global))
             goto done;
         x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=(flen==4);
         if(!ExpCeSharedPool_ReadReal(j,vl,&x))goto done;
@@ -200,7 +200,7 @@ static inline int ExpCeSharedPool_SavedRosterOK(const ExpCeSharedPoolData *p,
         /* Original national records keep their previous native-range check. */
     }
     if(x)return g==x->global;
-    return !ExpCePool_IsReservedGlobal(_teamsCountryNumbers[255],g);
+    return !ExpCePool_IsReservedGlobal(World_NativeEnd(),g);
 }
 static inline void ExpCeSharedPool_Materialize(const ExpCeSharedPoolRow *x,TeamFileEx *t)
 {

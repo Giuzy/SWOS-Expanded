@@ -1,0 +1,282 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:NAGAWORLD",
+  "country": "CAM",
+  "name": "NAGAWORLD"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "NAGAWORLD",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "NAGAWORLD",
+    "displayName": "Nagaworld FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 10,
+     "basic": 10,
+     "shorts": 10,
+     "socks": 10
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    },
+    "notes": [
+     "kit 1: shirt colour approximated to purple (distance 3709)"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Reth Lyheng"
+     },
+     {
+      "no": 3,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Matheus Mega"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chhong Bunnath"
+     },
+     {
+      "no": 5,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Hout Vanneth"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Lucas Venuto"
+     },
+     {
+      "no": 8,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Vann Tailamey"
+     },
+     {
+      "no": 10,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Ean Pisey"
+     },
+     {
+      "no": 11,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Mohammath Hamisi"
+     },
+     {
+      "no": 12,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sos Suhana"
+     },
+     {
+      "no": 14,
+      "pos": "MF",
+      "nat": "JPN",
+      "name": "Sonosuke Onda"
+     },
+     {
+      "no": 15,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Uk Devin"
+     },
+     {
+      "no": 16,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Seth Mahamatsales"
+     },
+     {
+      "no": 18,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Touth Sarouth"
+     },
+     {
+      "no": 19,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Im Som Oun"
+     },
+     {
+      "no": 20,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Kibe"
+     },
+     {
+      "no": 21,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Reth Kattamy"
+     },
+     {
+      "no": 22,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Lucas Arthur"
+     },
+     {
+      "no": 23,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Nen Sothearoth"
+     },
+     {
+      "no": 26,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chea Sokmeng"
+     },
+     {
+      "no": 27,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Nat Sinan"
+     },
+     {
+      "no": 29,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Phoy Phanna"
+     },
+     {
+      "no": 30,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Foeut Falah"
+     },
+     {
+      "no": 31,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Sambath Samnang"
+     },
+     {
+      "no": 33,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Seng Sovanara"
+     },
+     {
+      "no": 63,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Tin Ladin"
+     },
+     {
+      "no": 70,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Filipe Vasconcelos"
+     },
+     {
+      "no": 77,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Rafael Klein"
+     },
+     {
+      "no": 79,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Phat Sokha"
+     },
+     {
+      "no": 99,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Bernardo Diniz"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Ray Victor",
+    "coachId": "K2627-002555"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388054159",
+     "ref": "wikipedia revision 1388054159"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

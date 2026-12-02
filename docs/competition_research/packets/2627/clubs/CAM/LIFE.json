@@ -1,0 +1,273 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:LIFE",
+  "country": "CAM",
+  "name": "LIFE"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "LIFE",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "LIFE",
+    "displayName": "Life FC",
+    "possibleSameAs": [
+     "2627:CAM:CLUB:LIFE_SIHANOUKVIL"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 7,
+     "basic": 7,
+     "shorts": 7,
+     "socks": 7
+    },
+    "notes": [
+     "kit 2: shirt colour approximated to light blue (distance 5270)"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "BRA",
+      "name": "João Manoel"
+     },
+     {
+      "no": 2,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ouk Som Eng"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Cleberson Victor"
+     },
+     {
+      "no": 5,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Mean Vicheka"
+     },
+     {
+      "no": 6,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Choung Makara"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "André Ferreira"
+     },
+     {
+      "no": 8,
+      "pos": "MF",
+      "nat": "SRB",
+      "name": "Nemanja Krusevac"
+     },
+     {
+      "no": 9,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Khem Langkhe"
+     },
+     {
+      "no": 10,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Teath Kimheng"
+     },
+     {
+      "no": 11,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Lucas Serra"
+     },
+     {
+      "no": 12,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Kour Sopheak"
+     },
+     {
+      "no": 13,
+      "pos": "MF",
+      "nat": "JPN",
+      "name": "Kanta Asami"
+     },
+     {
+      "no": 17,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Kea Piseth"
+     },
+     {
+      "no": 21,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sean Sopheaktra"
+     },
+     {
+      "no": 22,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Ron Chongmieng"
+     },
+     {
+      "no": 25,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Say Chantola"
+     },
+     {
+      "no": 27,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Hak Vuthy"
+     },
+     {
+      "no": 30,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Chan Meta"
+     },
+     {
+      "no": 34,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Mon Soktikun"
+     },
+     {
+      "no": 36,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Vi Chandara"
+     },
+     {
+      "no": 40,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Phem Taosinh"
+     },
+     {
+      "no": 47,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "David Malis"
+     },
+     {
+      "no": 66,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Vann Vit"
+     },
+     {
+      "no": 72,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Pok Roza"
+     },
+     {
+      "no": 77,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Nat Neth"
+     },
+     {
+      "no": 88,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Le Songpov"
+     },
+     {
+      "no": 99,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Bruno Ernandes"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Arthur Ferreira",
+    "coachId": "K2627-002561"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388185984",
+     "ref": "wikipedia revision 1388185984"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:BOEUNG_KET",
+  "country": "CAM",
+  "name": "BOEUNG KET"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "BOEUNG KET",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Boeung+Ket",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "BOEUNG KET",
+    "displayName": "Boeung Ket"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Boeung+Ket",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "kit": {
+   "state": "?",
+   "unmapped": [
+    "no infobox found"
+   ]
+  },
+  "roster": {
+   "state": "?",
+   "unmapped": [
+    "no squad table on the page"
+   ]
+  },
+  "coach": {
+   "state": "?",
+   "unmapped": [
+    "no manager in the infobox"
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

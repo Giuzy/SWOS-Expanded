@@ -132,7 +132,7 @@ static int32_t build(const WorldCup *c, TeamId *out)
         /* the division's clubs this season (its base, moved by the league's table), by slot */
         for (int32_t q = 0; q < lg->clubs; q++) {
             const LeagueGroupClub *k = &lg->club[q];
-            const uint16_t glob = (uint16_t)(_teamsCountryNumbers[c->country] + k->slot);
+            const uint16_t glob = (uint16_t)(World_CountryBase(c->country) + k->slot);
             if (k->base + (int8_t)_diyLeagueSeasonStateTable[glob] == dv)
                 cand[m++] = k->slot;
         }

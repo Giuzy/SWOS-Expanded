@@ -382,7 +382,7 @@ static void cd_make(const WorldCupD *c)
         const int32_t b = c->base[i];
         if (b == 0xFF)
             continue;
-        const int32_t dv = b + (int8_t)_diyLeagueSeasonStateTable[_teamsCountryNumbers[lf] + i];
+        const int32_t dv = b + (int8_t)_diyLeagueSeasonStateTable[World_CountryBase(lf) + i];
         if (dv < df || dv >= df + dc)
             continue;
         int32_t e = 0x40;                                       /* (unknown) */
@@ -735,7 +735,7 @@ int32_t CupD_Member(uint8_t file, uint8_t ordinal)
     const uint16_t slot = World_Slot(file, ordinal);
     if (!c || World_FileCountry(file) != c->country || c->base[slot] == 0xFF)
         return 0;
-    const uint16_t glob = (uint16_t)(_teamsCountryNumbers[c->country] + slot);
+    const uint16_t glob = (uint16_t)(World_CountryBase(c->country) + slot);
     const int32_t dv = c->base[slot] + (int8_t)_diyLeagueSeasonStateTable[glob];
     return dv >= c->first && dv < c->first + c->groups;
 }

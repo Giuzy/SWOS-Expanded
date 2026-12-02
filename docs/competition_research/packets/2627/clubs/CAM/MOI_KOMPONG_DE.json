@@ -1,0 +1,307 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:MOI_KOMPONG_DE",
+  "country": "CAM",
+  "name": "MOI - KOMPONG DE"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "MOI - KOMPONG DE",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "MOI - KOMPONG DE",
+    "displayName": "MOI - Kompong Dewa FC",
+    "possibleSameAs": [
+     "2627:CAM:CLUB:MOI_KAMPONG_DEWA"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "notes": []
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Kim Chanveasna"
+     },
+     {
+      "no": 2,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "In Khindaro"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Loem Vatana"
+     },
+     {
+      "no": 6,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chan Sanith"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Keo Oudom"
+     },
+     {
+      "no": 8,
+      "pos": "MF",
+      "nat": "JPN",
+      "name": "Takara Masutani"
+     },
+     {
+      "no": 9,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Sitha Mathew"
+     },
+     {
+      "no": 10,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "San Kimheng"
+     },
+     {
+      "no": 12,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sri Piseth"
+     },
+     {
+      "no": 13,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Saveng Samnang"
+     },
+     {
+      "no": 14,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sonn Thavisiv"
+     },
+     {
+      "no": 15,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Phoa Theara"
+     },
+     {
+      "no": 16,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ny Sokry"
+     },
+     {
+      "no": 17,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Khorn Narong"
+     },
+     {
+      "no": 18,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "San Sovathe"
+     },
+     {
+      "no": 19,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Soun Savdy"
+     },
+     {
+      "no": 20,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Alisher Mirzaev (on loan from Visakha)"
+     },
+     {
+      "no": 22,
+      "pos": "FW",
+      "nat": "KOR",
+      "name": "Kim Hyeon-su"
+     },
+     {
+      "no": 23,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "San Bora"
+     },
+     {
+      "no": 27,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Mon Rado"
+     },
+     {
+      "no": 28,
+      "pos": "GK",
+      "nat": "BRA",
+      "name": "Dida"
+     },
+     {
+      "no": 39,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Phach Socheavila (on loan from Phnom Penh Crown)"
+     },
+     {
+      "no": 41,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sdaeng Phanhasopheaktra"
+     },
+     {
+      "no": 44,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Pedro Henrique"
+     },
+     {
+      "no": 47,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Soeun Solido"
+     },
+     {
+      "no": 54,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Mon Vanda"
+     },
+     {
+      "no": 65,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Vong Visal"
+     },
+     {
+      "no": 66,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Dy Pharunn"
+     },
+     {
+      "no": 88,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Lo Rasi"
+     },
+     {
+      "no": 94,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Maurício Barbosa"
+     },
+     {
+      "no": 96,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Charleston Silva"
+     },
+     {
+      "no": 97,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Thol Rithy"
+     },
+     {
+      "no": null,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Mat Farib"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Alex Dorado",
+    "coachId": "K2627-002556"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
+     "ref": "wikipedia revision 1388184106"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

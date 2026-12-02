@@ -1,0 +1,258 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:KIRIVONG_SOK_SEN",
+  "country": "CAM",
+  "name": "KIRIVONG SOK SEN"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "KIRIVONG SOK SEN",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "KIRIVONG SOK SEN",
+    "displayName": "Kirivong Sok Sen Chey FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "notes": [
+     "kit 1: shirt colour approximated to green (distance 15941)"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "WAL",
+      "name": "Adam Przybek"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Em Chhumsideth"
+     },
+     {
+      "no": 5,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Oeun Dy"
+     },
+     {
+      "no": 6,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sros Rayuth"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Huy Sophearak"
+     },
+     {
+      "no": 8,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Hikaru Mizuno"
+     },
+     {
+      "no": 10,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Kouch Dani"
+     },
+     {
+      "no": 11,
+      "pos": "DF",
+      "nat": "ENG",
+      "name": "Louis Hall"
+     },
+     {
+      "no": 12,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ath Ountoch"
+     },
+     {
+      "no": 13,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chou Hav"
+     },
+     {
+      "no": 15,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Koeut Meas"
+     },
+     {
+      "no": 17,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Lim Visal"
+     },
+     {
+      "no": 18,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Dor Rozzan"
+     },
+     {
+      "no": 19,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Touch Manoch"
+     },
+     {
+      "no": 23,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Soeng Sombo Rithy"
+     },
+     {
+      "no": 24,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sao Vaify"
+     },
+     {
+      "no": 33,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Lang Bunleap"
+     },
+     {
+      "no": 45,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Sou Sovaneat"
+     },
+     {
+      "no": 46,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Hang Dalik"
+     },
+     {
+      "no": 58,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Kong Lyhour"
+     },
+     {
+      "no": 70,
+      "pos": "FW",
+      "nat": "CMR",
+      "name": "Louis Willy Ndongo"
+     },
+     {
+      "no": 77,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Sot Monyrothanak"
+     },
+     {
+      "no": 87,
+      "pos": "MF",
+      "nat": "SUI",
+      "name": "Sinclair Baddy Dega"
+     },
+     {
+      "no": 97,
+      "pos": "FW",
+      "nat": "CRO",
+      "name": "Jacob Tarasenko"
+     },
+     {
+      "no": 99,
+      "pos": "DF",
+      "nat": "USA",
+      "name": "Jonny Campbell"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Alistair Heath",
+    "coachId": "K2627-002558"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388088803",
+     "ref": "wikipedia revision 1388088803"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

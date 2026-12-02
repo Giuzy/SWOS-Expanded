@@ -1,0 +1,250 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:ANGKOR_TIGER",
+  "country": "CAM",
+  "name": "ANGKOR TIGER"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "ANGKOR TIGER",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "ANGKOR TIGER",
+    "displayName": "Angkor Tiger FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "notes": []
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "ESP",
+      "name": "Arnau Riera"
+     },
+     {
+      "no": 2,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Han Ty"
+     },
+     {
+      "no": 3,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Yang Phumin"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Im Vakhim"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "GER",
+      "name": "Stephan Mensah"
+     },
+     {
+      "no": 8,
+      "pos": "MF",
+      "nat": "SER",
+      "name": "Irfan Zulfic"
+     },
+     {
+      "no": 10,
+      "pos": "FW",
+      "nat": "SSD",
+      "name": "Manny Aguek"
+     },
+     {
+      "no": 11,
+      "pos": "FW",
+      "nat": "JPN",
+      "name": "Mikhael Akatsuka"
+     },
+     {
+      "no": 13,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Chea Vansak"
+     },
+     {
+      "no": 14,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Tum Makara"
+     },
+     {
+      "no": 16,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Sou Menghong"
+     },
+     {
+      "no": 17,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sokry Sofan"
+     },
+     {
+      "no": 19,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Chanvibol Davit"
+     },
+     {
+      "no": 20,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Ly Sosea"
+     },
+     {
+      "no": 22,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Yi Bunheng"
+     },
+     {
+      "no": 23,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Koy Noraksakada"
+     },
+     {
+      "no": 24,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chhom Sokhay"
+     },
+     {
+      "no": 26,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Moth Sattya"
+     },
+     {
+      "no": 27,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Nu Chenmakara"
+     },
+     {
+      "no": 39,
+      "pos": "DF",
+      "nat": "JPN",
+      "name": "Takuto Yasuoka"
+     },
+     {
+      "no": 42,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Hort Chhenchen"
+     },
+     {
+      "no": 71,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "You Panha"
+     },
+     {
+      "no": 87,
+      "pos": "DF",
+      "nat": "NED",
+      "name": "Ruben Hoogenhout"
+     },
+     {
+      "no": 88,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Oung Kimsou"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Sotaro Yasunaga",
+    "coachId": "K2627-002557"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388143389",
+     "ref": "wikipedia revision 1388143389"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

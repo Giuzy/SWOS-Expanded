@@ -20,6 +20,8 @@ season and the league name, and (when given) the infobox competition link
 points to the same name. Anything else is NO PAGE, not a fallback.
 """
 import json
+import os
+import time
 import re
 import sys
 import urllib.parse
@@ -35,12 +37,76 @@ UA = 'SWOSExpandedResearch/1.0 (football data research tool; read only)'
 DASH = '–'
 
 
+class SourceUnavailable(OSError):
+    """Rate limit, server error or timeout after the polite retries: NOT 'no page' (callers must not record a
+    negative result and must retry on the next run)."""
+
+
+STATS = {'requests': 0, 'cached': 0, 'unavailable': 0}
+CACHE_DIR = HERE / 'cache' / 'wikipedia'
+CACHE_DAYS = 7
+_LAST_CALL = [0.0]
+
+
+def _disk_get(url):
+    import hashlib
+    p = CACHE_DIR / (hashlib.sha256(url.encode()).hexdigest() + '.json')
+    try:
+        if p.exists() and time.time() - p.stat().st_mtime < CACHE_DAYS * 86400:
+            return p.read_bytes()
+    except OSError:
+        pass
+    return None
+
+
+def _disk_put(url, raw):
+    import hashlib
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        p = CACHE_DIR / (hashlib.sha256(url.encode()).hexdigest() + '.json')
+        tmp = p.with_suffix('.tmp')
+        tmp.write_bytes(raw if isinstance(raw, bytes) else raw.encode('utf-8'))
+        os.replace(tmp, p)
+    except OSError:
+        pass
+
+
+def _fetch(url, timeout):
+    """One request at most per second; 429/5xx/timeouts wait (Retry-After, capped) and retry, then SourceUnavailable."""
+    import urllib.error
+    last = None
+    for n in range(4):
+        wait = 1.6 - (time.time() - _LAST_CALL[0])
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_CALL[0] = time.time()
+        try:
+            STATS['requests'] += 1
+            return request_bytes(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout, attempts=1)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+            ra = e.headers.get('Retry-After') if e.headers else None
+            time.sleep(min(float(ra) if ra and ra.isdigit() else 8.0 * 2 ** n, 60.0))
+        except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as e:
+            last = e
+            time.sleep(min(3.0 * 2 ** n, 30.0))
+    STATS['unavailable'] += 1
+    raise SourceUnavailable('Wikipedia unavailable after retries: %s' % (last,))
+
+
 def api(params, cache=None, timeout=30):
     url = API + '?' + urllib.parse.urlencode(dict(params, format='json', formatversion='2'))
     if cache is not None:
         raw = cache.get(url)
     else:
-        raw = request_bytes(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout, attempts=3)
+        raw = _disk_get(url)
+        if raw is not None:
+            STATS['cached'] += 1
+        else:
+            raw = _fetch(url, timeout)
+            _disk_put(url, raw)
     return json.loads(raw.decode('utf-8') if isinstance(raw, bytes) else raw)
 
 

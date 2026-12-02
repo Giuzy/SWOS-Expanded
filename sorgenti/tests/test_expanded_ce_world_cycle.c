@@ -310,6 +310,44 @@ static void first_seasons(void)
     }
     assert(load_clubs());
     assert(ExpandedUniversalCatalog_Seal());
+    {   /* phase 0 (capacity plan): the indexed shared-pool lookup equals the original linear scan for EVERY raw id */
+        static TeamFileEx *ref[65536];
+        uint32_t i,k,hits=0u;
+        clock_t t0,t1,t2;
+        for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
+            const TeamFileEx *t=ExpandedUniversalCatalog_RosterAt(i);
+            const uint16_t raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+            if(!ref[raw] && ExpCePool_IsReservedGlobal(World_NativeEnd(),(uint16_t)t->team.globalTeamNumber))
+                ref[raw]=(TeamFileEx *)t;
+        }
+        t0=clock();
+        for(k=0;k<65536u;++k) {
+            TeamFileEx *got=ExpandedUniversalCatalog_SharedPoolRoster((uint16_t)k);   /* first call builds the index */
+            if(k==0u){t1=clock();}
+            assert(got==ref[k]);hits+=got!=NULL;
+        }
+        t2=clock();
+        {   /* the ORIGINAL linear scan, for the cost comparison (per lookup) */
+            clock_t l0=clock();
+            volatile uintptr_t sink=0;(void)sink;
+            for(k=0;k<20000u;++k) {
+                const uint32_t raw=k&0xffffu;
+                for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
+                    const TeamFileEx *t=ExpandedUniversalCatalog_RosterAt(i);
+                    if((uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal)==raw &&
+                       ExpCePool_IsReservedGlobal(World_NativeEnd(),(uint16_t)t->team.globalTeamNumber)){sink=sink+(uintptr_t)t;break;}
+                }
+            }
+            fprintf(stderr,"[pool-index] LINEAR_BASELINE %.1f ns/lookup over %lu clubs (original code path)\n",
+                (double)(clock()-l0)*1e9/CLOCKS_PER_SEC/20000.0,(unsigned long)ExpandedUniversalCatalog_RosterCount());
+        }
+        t2=clock();
+        for(k=0;k<20000000u;++k)(void)ExpandedUniversalCatalog_SharedPoolRoster((uint16_t)(k&0xffffu));
+        fprintf(stderr,"[pool-index] EQUIVALENT_TO_LINEAR raws=65536 pool_hits=%u clubs=%lu first-call(build)=%.3f ms, 20M indexed lookups=%.1f ms index_bytes=%lu\n",
+            hits,(unsigned long)ExpandedUniversalCatalog_RosterCount(),(double)(t1-t0)*1000.0/CLOCKS_PER_SEC,
+            (double)(clock()-t2)*1000.0/CLOCKS_PER_SEC,(unsigned long)(65536u*sizeof(uint32_t)));
+        (void)t2;
+    }
     assert(ExpandedUniversalLive_Start());
 }
 static int cmp_u64(const void *a,const void *b)

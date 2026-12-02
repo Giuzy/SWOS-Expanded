@@ -1,149 +1,681 @@
-[START] 2026-12-01T19:27:20+01:00 | INSERIMENTO
+[START] 2026-12-02T01:40:58+01:00 | INSERIMENTO
 [LOG] diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
-Inseritore universale CE: scrittura dati verificati compatibili (opzione 3 sola lettura). Ricompilare il gioco prima di provarli; nessuna modifica CAR.
-[TOTAL TIME 00:00:00] PASS offline selection and identity checks; 12-field status and compact report
-[TOTAL TIME 00:00:00] PASS definition_preview weights and classified samples
-[TOTAL TIME 00:00:00] PASS definition_publish staged atomic write / no-op / identity mismatch / sport field guards / native family rollback
-[TOTAL TIME 00:00:00] 1 - Importa tutti i dati verificati compatibili
-[TOTAL TIME 00:00:00] 2 - Scegli paese/competizioni (inserimento)
-[TOTAL TIME 00:00:00] 3 - Verifica intero catalogo e lacune (sola lettura)
-[TOTAL TIME 00:00:00] 0 - Esci
-[TOTAL TIME 00:00:09] Paesi: AFG, AIA, ALB, ALG, AND, ANG, ARG, ARM, ARU, ASA, ATG, AUS, AUT, AZE, BAH, BAN, BDI, BEL, BEN, BER, BFA, BHR, BHU, BIH, BLR, BLZ, BOL, BOT, BRA, BRB, BRU, BUL, CAM, CAN, CAY, CGO, CHA, CHI, CHN, CIV, CMR, COD, COK, COL, COM, CPV, CRC, CRO, CTA, CUB, CUW, CYP, CZE, DEN, DJI, DMA, DOM, ECU, EGY, ENG, EQG, ERI, ESP, EST, ETH, FIJ, FIN, FRA, FRO, GAB, GAM, GEO, GER, GHA, GIB, GLOBAL_2627, GLOBAL_9697, GNB, GRE, GRN, GUA, GUI, GUM, GUY, HAI, HKG, HON, HUN, IDN, IND, IRL, IRN, IRQ, ISL, ISR, ITA, JAM, JOR, JPN, KAZ, KEN, KGZ, KOR, KOS, KSA, KUW, LAO, LBN, LBR, LBY, LCA, LES, LIE, LTU, LUX, LVA, MAC, MAD, MAR, MAS, MDA, MDV, MEX, MKD, MLI, MLT, MNE, MNG, MOZ, MRI, MSR, MTN, MWI, MYA, NAM, NCA, NCL, NED, NEP, NGA, NIG, NIR, NOR, NZL, OMA, PAK, PAN, PAR, PER, PHI, PLE, PNG, POL, POR, PRK, PUR, QAT, ROU, RSA, RUS, RWA, SAM, SCO, SDN, SEN, SEY, SGP, SKN, SLE, SLV, SMR, SOL, SOM, SRB, SRI, SSD, STP, SUI, SUR, SVK, SVN, SWE, SWZ, SYR, TAH, TAN, TCA, TGA, THA, TJK, TKM, TLS, TOG, TPE, TRI, TUN, TUR, UAE, UGA, UKR, URU, USA, UZB, VAN, VEN, VGB, VIE, VIN, VIR, WAL, YEM, ZAM, ZIM
-[TOTAL TIME 00:00:09] Codice paese (oppure GLOBAL_2627 / GLOBAL_9697):
-[TOTAL TIME 00:00:17] 1 - Serie A | 9697 | 56 | row
-[TOTAL TIME 00:00:17] 2 - Serie B | 9697 | 57 | row
-[TOTAL TIME 00:00:17] 3 - Coppa Italia | 9697 | 157 | row
-[TOTAL TIME 00:00:17] 4 - Serie A | 2627 | 186 | row
-[TOTAL TIME 00:00:17] 5 - Serie B | 2627 | 187 | row
-[TOTAL TIME 00:00:17] 6 - Serie C Girone A | 2627 | 188 | row
-[TOTAL TIME 00:00:17] 7 - Serie C Girone B | 2627 | 189 | row
-[TOTAL TIME 00:00:17] 8 - Serie C Girone C | 2627 | 190 | row
-[TOTAL TIME 00:00:17] 9 - Serie D Girone A | 2627 | 191 | row
-[TOTAL TIME 00:00:17] 10 - Serie D Girone B | 2627 | 192 | row
-[TOTAL TIME 00:00:17] 11 - Serie D Girone C | 2627 | 193 | row
-[TOTAL TIME 00:00:17] 12 - Serie D Girone D | 2627 | 194 | row
-[TOTAL TIME 00:00:17] 13 - Serie D Girone E | 2627 | 195 | row
-[TOTAL TIME 00:00:17] 14 - Serie D Girone F | 2627 | 196 | row
-[TOTAL TIME 00:00:17] 15 - Serie D Girone G | 2627 | 197 | row
-[TOTAL TIME 00:00:17] 16 - Serie D Girone H | 2627 | 198 | row
-[TOTAL TIME 00:00:17] 17 - Serie D Girone I | 2627 | 199 | row
-[TOTAL TIME 00:00:17] 18 - Coppa Italia | 2627 | 322 | row
-[TOTAL TIME 00:00:17] 19 - Coppa Italia Serie C | 2627 | 323 | row
-[TOTAL TIME 00:00:17] 20 - [LEAGUE_PLAYOFF_PLAYOUT_SPEC: Italy] | 2627 | 448 | row
-[TOTAL TIME 00:00:17] 21 - [LEAGUE_PARALLEL_GROUPS_SPEC: Italy] | 2627 | 521 | row
-[TOTAL TIME 00:00:17] 22 - SUPERCOPPA ITALIANA | 2627 | 2627:ITA:SUPERCUP | ce-only
-[TOTAL TIME 00:00:17] Numeri separati da virgola, oppure all:
-[TOTAL TIME 00:00:56] === Serie C Girone A | 2627 | 188 ===
-[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
-[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
-[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
-[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
-[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
-[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
-[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
-[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
-[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
-[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
-[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
-[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE A","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
-[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
-[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
-[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
-[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
-[TOTAL TIME 00:00:56] === Serie C Girone B | 2627 | 189 ===
-[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
-[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
-[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
-[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
-[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
-[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
-[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
-[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
-[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
-[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
-[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
-[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE B","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
-[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
-[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
-[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
-[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
-[TOTAL TIME 00:00:56] === Serie C Girone C | 2627 | 190 ===
-[TOTAL TIME 00:00:56] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
-[TOTAL TIME 00:00:56] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
-[TOTAL TIME 00:00:56] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
-[TOTAL TIME 00:00:56] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
-[TOTAL TIME 00:00:56] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
-[TOTAL TIME 00:00:56] --- Dettaglio sportivo ---
-[TOTAL TIME 00:00:56] Regole partita/panchina/cambi: NO DATA
-[TOTAL TIME 00:00:56] Scambio gruppi: NO DATA
-[TOTAL TIME 00:00:56] Playoff/spareggi dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout dati: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playoff nazionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Scambio regionale: NOT CONNECTED
-[TOTAL TIME 00:00:56] Playout collegati al grafo: NOT CONNECTED
-[TOTAL TIME 00:00:56] --- Collegamenti (source only; gameplay NOT TESTED) ---
-[TOTAL TIME 00:00:56] Calendario: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Highest score: NOT CONNECTED (competition scorer reader not certified)
-[TOTAL TIME 00:00:56] Rules: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
-[TOTAL TIME 00:00:56] View world: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
-[TOTAL TIME 00:00:56] Start: CONNECTED (static reader; runtime NOT TESTED)
-[TOTAL TIME 00:00:56] Playoff: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Playout: NOT CONNECTED (not certified / unsupported route)
-[TOTAL TIME 00:00:56] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
-[TOTAL TIME 00:00:56] Native: {"nativeNameKey":"SERIE C GIRONE C","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
-[TOTAL TIME 00:00:56] Calendario dati: ALREADY PRESENT
-[TOTAL TIME 00:00:56] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
-[TOTAL TIME 00:00:56] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
-[TOTAL TIME 00:00:56] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
-[TOTAL TIME 00:00:56] RESULT INSERIMENTO | selected=3 | ready=0 | blocked=0 | published=0 | alreadyCurrent=3 | sportPending=3 | matchingErrors=0 | mode=APPLY
+Inseritore universale dati: competizioni (C), rose (R), statistiche EA (S). Solo dati V; opzione 3 sola lettura; cancello CE reale prima di scrivere; nessun CAR o salvataggio toccato. Ricompilare il gioco prima di provare i dati.
+[TOTAL TIME 00:00:00] PASS packets schema / states kept / dependencies / P not published without approval
+[TOTAL TIME 00:00:00] PASS compile_ce ready / P blocked / NOT CONNECTED / idempotent merge / hand-written conflict / textual patch
+[TOTAL TIME 00:00:00] PASS gate verdicts / baseline regressions
+[TOTAL TIME 00:00:00] PASS review: P becomes V only on an explicit yes, atomic with backup
+[TOTAL TIME 00:00:00] 0 - Inserimento dati   1 - Rivedi bozze (conferma P -> V)
+[TOTAL TIME 00:00:41] Cosa inserire? C = competizioni, R = rose, S = statistiche EA (es. C, CR, CRS; invio = tutto)
+[TOTAL TIME 00:00:50] 1 - Inserisci tutto il verificato
+[TOTAL TIME 00:00:50] 2 - Seleziona per paese / confederazione / competizione internazionale
+[TOTAL TIME 00:00:50] 3 - Solo verifica e lacune (nessuna scrittura)
+[TOTAL TIME 00:00:50] 0 - Esci
+[TOTAL TIME 00:01:14] INSERIMENTO domini=C modo=1 selezione=tutto scrittura=SI
+[TOTAL TIME 00:01:14] RIEPILOGO COMPETIZIONI: 246 pacchetti | CAPACITA CE MANCANTE=95 | DATI MANCANTI=139 | IDENTITA O DIPENDENZE IRRISOLTE=1 | PRONTA=11
+[TOTAL TIME 00:01:14]     116  DATI MANCANTI: required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO
+[TOTAL TIME 00:01:14]      94  CAPACITA CE MANCANTE: 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]      12  DATI MANCANTI: required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PA
+[TOTAL TIME 00:01:14]       7  DATI MANCANTI: required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calend
+[TOTAL TIME 00:01:14]       2  DATI MANCANTI: required fields not publishable: identity=NO DATA, participants=NO DATA, format=PARTIAL_NOT_APP
+[TOTAL TIME 00:01:14]       1  DATI MANCANTI: required fields not publishable: identity=NO DATA, participants=PARTIAL_NOT_APPROVED, format=NO
+[TOTAL TIME 00:01:14]       1  IDENTITA O DIPENDENZE IRRISOLTE: required fields not publishable: identity=NO DATA, participants=PARTIAL_NOT_A
+[TOTAL TIME 00:01:14]       1  DATI MANCANTI: required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=PARTIAL_NOT_APPROV
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13107458 | COPA LIBERTADORES | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:1310978 | SUPERCOPPA ITALIANA | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=NO DATA, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13116930 | FIFA WORLD CUP | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13176834 | UEFA NATIONS LEAGUE | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13177090 | UEFA NATIONS LEAGUE | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13180930 | UEFA EURO | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13181186 | UEFA EURO | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:13185026 | WORLD CUP QUALIFYING UEFA | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=PUBLISHABLE, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:2884098 | AUSTRALIAN CHAMPIONSHIP | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:2884866 | AUSTRALIA CUP | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=NO DATA, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=PUBLISHABLE
+[TOTAL TIME 00:01:14] === 2627:ADOPTED:2949378 | COPA BOLIVIA | READY | menu: adopted: as declared | ALREADY_CURRENT
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PUBLISHABLE, participants=PUBLISHABLE, format=PUBLISHABLE, regulation=PUBLISHABLE, table=PUBLISHABLE, calendar=PUBLISHABLE, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=PUBLISHABLE, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ALB:112 | Albanian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ALB:324 | Kupa e Shqipërisë | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ALG:148 | Coupe d'Algérie | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ALG:325 | Coupe d'Algérie | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:AND:326 | Copa Constitució | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ARG:327 | Copa Argentina AXION energy | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ARM:328 | Hayastani Gavat | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:AUS:162 | NSL Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:AUS:329 | Australia Cup | BLOCKED | required fields not publishable: identity=NO DATA, participants=PARTIAL_NOT_APPROVED, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=PARTIAL_NOT_APPROVED, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NO DATA, evolution=PARTIAL_NOT_APPROVED, seasonChange=PARTIAL_NOT_APPROVED, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:AUT:113 | ÖFB Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:AUT:330 | ÖFB Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:AZE:331 | Azərbaycan Kuboku | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:BEL:115 | Beker van België / Coupe de Belgique | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BEL:332 | Beker van België / Coupe de Belgique | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BIH:333 | Kup Bosne i Hercegovine | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:BLR:114 | Belarusian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BLR:334 | Betera-Kubak Bielarusi | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BOL:320 | Copa de la División Profesional | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BOL:335 | Copa Bolivia | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BRA:336 | Copa Betano do Brasil | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=PARTIAL_NOT_APPROVED, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:BUL:116 | Bulgarian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:BUL:337 | Sesame Купа на България | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CAN:338 | TELUS Canadian Championship | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CHI:339 | Copa Chile | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CHI:340 | Copa de la Liga | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CHN:341 | Chinese Football Association Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:COL:342 | Copa Colombia | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CRC:343 | Torneo de Copa | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:CRO:117 | Croatian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CRO:344 | SuperSport Hrvatski nogometni kup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:CYP:118 | Cypriot Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CYP:345 | Κύπελλο Coca Cola Α’ & Β’ Κατηγορίας | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:CZE:119 | Raab Karcher Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:CZE:346 | MOL Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:DEN:120 | Danish Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:DEN:347 | DBU Pokalen / Landspokalturneringen | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ECU:348 | Copa Ecuador | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:EGY:349 | Egypt Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:EGY:350 | Egypt Capital Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ENG:151 | FA Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ENG:152 | Football League Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ENG:153 | FA Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ENG:154 | Football League Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ENG:351 | FA Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ENG:352 | EFL Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ESP:160 | Copa del Rey | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ESP:353 | Copa del Rey | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:EST:121 | Estonian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:EST:354 | Evald Tipneri karikavõistlused | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:FIN:123 | Finnish Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:FIN:355 | Suomen Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:FIN:356 | Liigacup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:FRA:155 | Coupe de France | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:FRA:357 | Coupe de France | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:FRO:122 | Faroe Islands Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:FRO:358 | Løgmanssteypið | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=PARTIAL_NOT_APPROVED, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GEO:359 | Davit Kipiani Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GER:156 | DFB-Pokal | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GER:360 | DFB-Pokal | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GHA:361 | MTN FA Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GIB:362 | Rock Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:321 | Copa Libertadores | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:423 | Copa Libertadores | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:424 | Copa Sudamericana | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:425 | Recopa Sudamericana | BLOCKED | required fields not publishable: identity=NO DATA, participants=PARTIAL_NOT_APPROVED, format=PARTIAL_NOT_APPROVED, calendar=PARTIAL_NOT_APPROVED
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=PARTIAL_NOT_APPROVED, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=PARTIAL_NOT_APPROVED, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NOT APPLICABLE, evolution=PARTIAL_NOT_APPROVED, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:426 | CONCACAF Champions Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:427 | AFC Champions League Elite | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:428 | AFC Champions League Two | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:429 | AFC Challenge League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:430 | CAF Champions League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:431 | CAF Confederation Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:432 | CAF Super Cup | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NOT APPLICABLE, evolution=PARTIAL_NOT_APPROVED, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:433 | OFC Champions League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:434 | FIFA Intercontinental Cup | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=PARTIAL_NOT_APPROVED
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=PARTIAL_NOT_APPROVED, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:435 | Campeonato Paulista | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:436 | Campeonato Carioca | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:437 | Campeonato Mineiro | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:438 | Campeonato Gaúcho | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:439 | Campeonato Alagoano Série A | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:440 | Campeonato Baiano | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:441 | Campeonato Cearense Série A | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:442 | Campeonato Goiano de Profissionais da 1ª Divisão | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:443 | Campeonato Mato-grossense | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:444 | Campeonato Paraense Série A1 | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:445 | Campeonato Pernambucano Série A1 | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:446 | Campeonato Paranaense | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:447 | Campeonato Catarinense | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:525 | UEFA Champions League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:526 | UEFA Europa League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:527 | UEFA Conference League | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:528 | FIFA World Cup 26 | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=PARTIAL_NOT_APPROVED, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:529 | UEFA European Championship | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:530 | CONMEBOL Copa América | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:531 | Africa Cup of Nations | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:532 | CONCACAF Gold Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:533 | AFC Asian Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:534 | OFC Men's Nations Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:535 | FIFA World Cup qualifying | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GLOBAL_2627:536 | UEFA European Championship qualifying | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:89 | UEFA Cup Winners' Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:90 | UEFA Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:91 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:92 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:93 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:94 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:95 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:96 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:97 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:98 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:99 | FIFA World Cup OFC qualifying | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:103 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:104 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:105 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:106 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:107 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:108 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:109 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:110 |  | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:111 | OFC Nations Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:165 | UEFA Champions League | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:166 | FIFA World Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:167 | FIFA World Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:168 | FIFA World Cup CONCACAF qualifying | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:169 | FIFA World Cup CONMEBOL qualifying | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:170 | FIFA World Cup CAF qualifying | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:171 | FIFA World Cup AFC qualifying | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:172 | UEFA European Championship | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:173 | UEFA European Championship | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:174 | Copa América | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:175 | Africa Cup of Nations | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:176 | CONCACAF Gold Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:177 | AFC Asian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:178 | Copa Libertadores | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:179 | Football League First Division promotion playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:180 | Football League Second Division promotion playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:181 | Football League Third Division promotion playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:182 | Nacompetitie | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:183 | Premier/First Division promotion relegation playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:184 | Primera/Segunda A promotion relegation playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GLOBAL_9697:185 | Primera/Segunda promotion relegation playoff | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:GRE:124 | Greek Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:GRE:363 | Kypello Elladas | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:HUN:125 | Magyar Kupa | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:HUN:364 | Magyar Kupa | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:IND:365 | Super Cup | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:IRL:127 | FAI Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:IRL:366 | Club Orange Men's FAI Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=PARTIAL_NOT_APPROVED, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:IRN:367 | Hazfi Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ISL:126 | Mjólkurbikarinn | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ISL:368 | Mjólkurbikar karla | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ISL:369 | Lengjubikar karla - A deild | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ISR:128 | Israel State Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ISR:370 | Gvia HaMedina Winner | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ITA:157 | Coppa Italia | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ITA:EMB:356319490 | SERIE C PLAYOFF | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=PARTIAL_NOT_APPROVED, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=PARTIAL_NOT_APPROVED, participants=PARTIAL_NOT_APPROVED, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ITA:322 | Coppa Italia | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ITA:323 | COPPA ITALIA SERIE C | BLOCKED | required fields not publishable: participants=PARTIAL_NOT_APPROVED, format=BLOCKED_BY:participants, calendar=BLOCKED_BY:format
+[TOTAL TIME 00:01:14]     campi: name=PUBLISHABLE, identity=PUBLISHABLE, participants=PARTIAL_NOT_APPROVED, format=BLOCKED_BY:participants, regulation=BLOCKED_BY:format, table=NO DATA, calendar=BLOCKED_BY:format, roundDates=BLOCKED_BY:format, competitionDays=BLOCKED_BY:format,roundDates, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=PARTIAL_NOT_APPROVED, seasonChange=BLOCKED_BY:calendar, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:JPN:163 | J.League Yamazaki Nabisco Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:JPN:164 | Emperor's Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:JPN:371 | J.LEAGUE YAMAZAKI BISCUITS Levain CUP | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:JPN:372 | 天皇杯 JFA 第106回全日本サッカー選手権大会 | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:KAZ:373 | Olimpbet QFL Qazaqstan Kubogy | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:KOR:374 | Hana Bank Korea Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:KOS:375 | Kupa e Kosovës | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:KSA:376 | Custodian of the Two Holy Mosques Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:LIE:377 | Interum FL-Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:LTU:130 | Lithuanian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:LTU:378 | LFF Taurė | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:LUX:131 | Coupe de Luxembourg | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:LUX:379 | Loterie Nationale Coupe de Luxembourg | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:LVA:129 | Latvian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:LVA:380 | LVBET Latvijas kauss | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:MAR:381 | Coupe du Trône | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:MDA:382 | Cupa Orange | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:MKD:383 | Kup na Makedonija | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:MLT:132 | Rothmans FA Trophy | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:MLT:384 | Meridianbet FA Trophy | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:MNE:385 | Kup Crne Gore | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:NED:161 | KNVB Beker | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:NED:386 | KNVB Beker | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:NIR:133 | Irish Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:NIR:387 | Clearer Water Irish Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:NIR:388 | BetMcLean Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:NOR:134 | Norwegian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:NOR:389 | Norgesmesterskapet | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:NZL:390 | Delivereasy Chatham Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:PAR:391 | Copa Paraguay | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:PER:392 | Copa Caliente de la Liga | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:POL:135 | Puchar Polski | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:POL:393 | Puchar Polski | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:POR:136 | Taça de Portugal | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:POR:394 | Taça de Portugal | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:POR:395 | Taça da Liga | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=PARTIAL_NOT_APPROVED
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=PARTIAL_NOT_APPROVED, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NOT APPLICABLE, evolution=PARTIAL_NOT_APPROVED, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:QAT:396 | Amir Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:QAT:397 | QSL Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:ROU:137 | Cupa României | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:ROU:398 | Cupa României | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:RSA:149 | BobSave SuperBowl | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:RSA:399 | Nedbank Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:RSA:400 | Carling Knockout | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:RUS:138 | Kubok Rossii | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:RUS:401 | FONBET Russian Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SCO:158 | Scottish Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SCO:159 | Scottish League Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SCO:402 | Scottish Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SCO:403 | Scottish League Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SLV:404 | Copa Presidente GanaPlay | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SMR:139 | Coppa Titano | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SMR:405 | Coppa Titano | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SRB:147 | Kup Jugoslavije | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SRB:406 | Mozzart Bet Kup Srbije | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SUI:143 | Schweizer Cup / Coupe de Suisse | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SUI:407 | Swiss Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SUR:408 | Beker van Suriname | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SVK:140 | Slovenský pohár | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SVK:409 | Slovnaft Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=PARTIAL_NOT_APPROVED, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SVN:141 | Slovenian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SVN:410 | Pokal Pivovarna Union | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:SWE:142 | Svenska Cupen | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:SWE:411 | Svenska Cupen | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:TPE:150 | CTFA Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:TPE:412 | 全國總統盃足球錦標賽 | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:TUN:413 | Coupe de Tunisie | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:TUR:144 | Türkiye Kupası | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:TUR:414 | Türkiye Kupası | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:UAE:415 | President's Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:UAE:416 | ADIB Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:UKR:145 | Ukrainian Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:UKR:417 | Beton Кубок України | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:URU:418 | Copa AUF Uruguay | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:USA:419 | Lamar Hunt U.S. Open Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=PARTIAL_NOT_APPROVED, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:VEN:420 | Copa Venezuela | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=PARTIAL_NOT_APPROVED, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 9697:WAL:146 | Welsh Cup | BLOCKED | 9697 CE definition file not implemented in the engine (NOT CONNECTED)
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NO DATA, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:WAL:421 | FAW Welsh Cup | BLOCKED | required fields not publishable: identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=PARTIAL_NOT_APPROVED, identity=PARTIAL_NOT_APPROVED, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NOT APPLICABLE, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] === 2627:WAL:422 | Welsh League Cup | BLOCKED | required fields not publishable: identity=NO DATA, participants=NO DATA, format=NO DATA, calendar=NO DATA
+[TOTAL TIME 00:01:14]     campi: name=NO DATA, identity=NO DATA, participants=NO DATA, format=NO DATA, regulation=NO DATA, table=NO DATA, calendar=NO DATA, roundDates=NO DATA, competitionDays=NO DATA, movement=NO DATA, qualification=NO DATA, draw=NO DATA, july1=NOT APPLICABLE, evolution=NO DATA, seasonChange=NO DATA, viewer=NO DATA
+[TOTAL TIME 00:01:14] CLASSIFICAZIONE: CAPACITA CE MANCANTE=95 | DATI MANCANTI=139 | IDENTITA O DIPENDENZE IRRISOLTE=1 | PRONTA=11
+[TOTAL TIME 00:01:14]     CAPACITA CE MANCANTE: 9697:ALB:112, 9697:ALG:148, 9697:AUS:162, 9697:AUT:113, 9697:BEL:115, 9697:BLR:114, 9697:BUL:116, 9697:CRO:117, 9697:CYP:118, 9697:CZE:119, 9697:DEN:120, 9697:ENG:151 ...
+[TOTAL TIME 00:01:14]     DATI MANCANTI: 2627:ALB:324, 2627:ALG:325, 2627:AND:326, 2627:ARG:327, 2627:ARM:328, 2627:AUS:329, 2627:AUT:330, 2627:AZE:331, 2627:BEL:332, 2627:BIH:333, 2627:BLR:334, 2627:BOL:320 ...
+[TOTAL TIME 00:01:14]     IDENTITA O DIPENDENZE IRRISOLTE: 2627:GLOBAL_2627:425
+[TOTAL TIME 00:01:14] NUOVI CLUB (candidati campionato): 40 competizioni; creazione nativa NON eseguita: servono colori maglia, tattica e allenatore verificati
+[TOTAL TIME 00:01:14]     AFG Afghanistan Champions League: 10 clubs | nativi 0 () | nome simile da verificare 1 (Abu Muslim (Farah)) | nuovi 9
+[TOTAL TIME 00:01:14]     AIA AFA Football League: 10 clubs | nativi 0 () | nome simile da verificare 1 (Attackers FC) | nuovi 9
+[TOTAL TIME 00:01:14]     BAN BFL: 13 clubs | nativi 0 () | nome simile da verificare 5 (Brothers Union, Mohammedan SC (Dhaka), Bangladesh Police FC) | nuovi 8
+[TOTAL TIME 00:01:14]     BHU Bhutan Premier League: 8 clubs | nativi 0 () | nome simile da verificare 1 (Royal Thimphu College) | nuovi 7
+[TOTAL TIME 00:01:14]     BLZ Liga de Belice Apertura: 7 clubs | nativi 0 () | nome simile da verificare 2 (Progresso FC, San Pedro Pirates FC) | nuovi 5
+[TOTAL TIME 00:01:14]     BRU Brunei Super League: 13 clubs | nativi 0 () | nome simile da verificare 2 (Kasuka FC, Brunei DPMM FC II) | nuovi 11
+[TOTAL TIME 00:01:14]     CAM C. Premier League: 11 clubs | nativi 1 (Phnom Penh Crown) | nome simile da verificare 2 (Svay Rieng, Royal Cambodian Armed Forces) | nuovi 8
+[TOTAL TIME 00:01:14]     CAM Cambodia Premier League: 11 clubs | nativi 1 (Phnom Penh Crown) | nome simile da verificare 1 (Royal Cambodian Armed Forces) | nuovi 9
+[TOTAL TIME 00:01:14]     COM D1 Comores: 30 clubs | nativi 0 () | nome simile da verificare 3 (Gombessa Sport de Mutsamudu, Atomic Ngomé de Ntsoudjini, Fomboni Football Club) | nuovi 27
+[TOTAL TIME 00:01:14]     DOM Liga Dominicana Apertura: 8 clubs | nativi 0 () | nome simile da verificare 2 (Atlético Vega Real, Delfines del Este FC) | nuovi 6
+[TOTAL TIME 00:01:14]     ETH Premier League: 18 clubs | nativi 0 () | nome simile da verificare 3 (Ethiopia Nigd Bank SA, Ethiopia Bunna SC, Ethiopian Insurance Corporation SA) | nuovi 15
+[TOTAL TIME 00:01:14]     FIJ Fiji Premier League: 10 clubs | nativi 0 () | nome simile da verificare 0 () | nuovi 10
+[TOTAL TIME 00:01:14]     bozze club (divisa, allenatore, tattica 0) preparate dalla ricerca: 0; da confermare nel menu «Rivedi bozze» (stato P)
+[TOTAL TIME 00:01:14] === Serie A | 2627 | 186 ===
+[TOTAL TIME 00:01:14] Nome: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Identita: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Partecipanti: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Formato: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Regolamento: NOT CONNECTED [evidence=V]
+[TOTAL TIME 00:01:14] Promozioni e retrocessioni: NOT CONNECTED [evidence=V]
+[TOTAL TIME 00:01:14] Qualificazioni: NOT CONNECTED [evidence=V]
+[TOTAL TIME 00:01:14] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:01:14] Date dei turni al 1 luglio: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Giorni di competizione: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [evidence=P]
+[TOTAL TIME 00:01:14] Data cambio stagione: NOT CONNECTED [evidence=V] target=2026-08-21; boundary reader not implemented
+[TOTAL TIME 00:01:14] --- Dettaglio sportivo ---
+[TOTAL TIME 00:01:14] Criteri classifica e scontri diretti: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:01:14] Scambio gruppi: NO DATA
+[TOTAL TIME 00:01:14] Playoff/spareggi dati: NO DATA
+[TOTAL TIME 00:01:14] Playout dati: NO DATA
+[TOTAL TIME 00:01:14] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:01:14] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:01:14] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:01:14] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:01:14] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:01:14] Native: {"nativeNameKey":"_aSerieA","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-22","2027-05-30"],"openingBoundaryCandidate":"2026-08-21","nativeMovement":{"promoted":0,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:01:14] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Limite: Calendar fields only; no future individual fixtures or results; existing sporting rules preserved.
+[TOTAL TIME 00:01:14] Limite: Final table only: title/relegation equal-points playoffs and UEFA finalist exception require separate CE capability. LOT is existing deterministic CE draw. No future scores.
+[TOTAL TIME 00:01:14] === Serie B | 2627 | 187 ===
+[TOTAL TIME 00:01:14] Nome: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Identita: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Partecipanti: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Formato: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Regolamento: NOT CONNECTED [evidence=V] (match rules: ALREADY PRESENT; full regulation not certified)
+[TOTAL TIME 00:01:14] Promozioni e retrocessioni: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Qualificazioni: NOT CONNECTED [evidence=V]
+[TOTAL TIME 00:01:14] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:01:14] Date dei turni al 1 luglio: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Giorni di competizione: ALREADY PRESENT [evidence=V]
+[TOTAL TIME 00:01:14] Evoluzione 1996-2026 (priorita bassa): NO DATA [evidence=NA] (legacy NA may mean deferred; not certified inapplicable)
+[TOTAL TIME 00:01:14] Data cambio stagione: NOT CONNECTED [evidence=V] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:01:14] --- Dettaglio sportivo ---
+[TOTAL TIME 00:01:14] Criteri classifica e scontri diretti: NO DATA
+[TOTAL TIME 00:01:14] Regole partita/panchina/cambi: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Scambio gruppi: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Playoff/spareggi dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Playout dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:01:14] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:01:14] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:01:14] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:01:14] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Playoff: CONNECTED (verified definition + supported static CE reader; gameplay NOT TESTED)
+[TOTAL TIME 00:01:14] Playout: CONNECTED (verified definition + supported static CE reader; gameplay NOT TESTED)
+[TOTAL TIME 00:01:14] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:01:14] Native: {"nativeNameKey":"_aSerieB","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-05-16"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":3,"relegated":4},"configuredSport":{"match_override":true,"finals":true,"playout":true,"parallel_level":true}}
+[TOTAL TIME 00:01:14] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Limite: Calendar fields only; no future individual fixtures or results; existing sporting rules preserved.
+[TOTAL TIME 00:01:14] Limite: Parallel lower promotion is still the previously approved provisional policy; not authentic Serie C playoff. Native movement counts 3 up/4 down must match. Dates are GAME_TEMPLATE_2026, not official future fixtures.
+[TOTAL TIME 00:01:14] === Serie C Girone B | 2627 | 189 ===
+[TOTAL TIME 00:01:14] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:01:14] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:01:14] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:01:14] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:01:14] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:01:14] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:01:14] --- Dettaglio sportivo ---
+[TOTAL TIME 00:01:14] Criteri classifica e scontri diretti: NO DATA
+[TOTAL TIME 00:01:14] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:01:14] Scambio gruppi: NO DATA
+[TOTAL TIME 00:01:14] Playoff/spareggi dati: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playout dati: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playoff nazionale: NOT CONNECTED
+[TOTAL TIME 00:01:14] Scambio regionale: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playout collegati al grafo: NOT CONNECTED
+[TOTAL TIME 00:01:14] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:01:14] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:01:14] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:01:14] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:01:14] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:01:14] Native: {"nativeNameKey":"SERIE C GIRONE B","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:01:14] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
+[TOTAL TIME 00:01:14] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
+[TOTAL TIME 00:01:14] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
+[TOTAL TIME 00:01:14] === Serie C Girone C | 2627 | 190 ===
+[TOTAL TIME 00:01:14] Nome: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:01:14] Identita: ALREADY PRESENT [matrix=P; reviewed=V]
+[TOTAL TIME 00:01:14] Partecipanti: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Formato: ALREADY PRESENT [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Regolamento: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Promozioni e retrocessioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Qualificazioni: NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Situazione al 1 luglio: NOT APPLICABLE [evidence=NA] (no pre-START edition state to import)
+[TOTAL TIME 00:01:14] Date dei turni al 1 luglio: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:01:14] Giorni di competizione: ALREADY PRESENT [matrix=?; reviewed=P]
+[TOTAL TIME 00:01:14] Evoluzione 1996-2026 (priorita bassa): NOT CONNECTED [matrix=I; reviewed=P]
+[TOTAL TIME 00:01:14] Data cambio stagione: NOT CONNECTED [matrix=?; reviewed=P] target=2026-08-20; boundary reader not implemented
+[TOTAL TIME 00:01:14] --- Dettaglio sportivo ---
+[TOTAL TIME 00:01:14] Criteri classifica e scontri diretti: NO DATA
+[TOTAL TIME 00:01:14] Regole partita/panchina/cambi: NO DATA
+[TOTAL TIME 00:01:14] Scambio gruppi: NO DATA
+[TOTAL TIME 00:01:14] Playoff/spareggi dati: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playout dati: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playoff nazionale: NOT CONNECTED
+[TOTAL TIME 00:01:14] Scambio regionale: NOT CONNECTED
+[TOTAL TIME 00:01:14] Playout collegati al grafo: NOT CONNECTED
+[TOTAL TIME 00:01:14] --- Collegamenti (source only; gameplay NOT TESTED) ---
+[TOTAL TIME 00:01:14] Calendario: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Highest score: NOT CONNECTED (competition scorer reader not certified)
+[TOTAL TIME 00:01:14] Rules: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Teams: CONNECTED (native board entrant/roster projection; exact menu action NOT TESTED)
+[TOTAL TIME 00:01:14] View world: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Squad: NOT CONNECTED (career Squad route not certified; STATS VIEW SQUADS projection is not the same screen)
+[TOTAL TIME 00:01:14] Start: CONNECTED (static reader; runtime NOT TESTED)
+[TOTAL TIME 00:01:14] Playoff: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Playout: NOT CONNECTED (not certified / unsupported route)
+[TOTAL TIME 00:01:14] Collegamento coppa: NOT CONNECTED (qualification compiler not connected)
+[TOTAL TIME 00:01:14] Native: {"nativeNameKey":"SERIE C GIRONE C","nativeClubCount":20,"nativeRounds":38,"regularWindow":["2026-08-21","2027-04-25"],"openingBoundaryCandidate":"2026-08-20","nativeMovement":{"promoted":1,"relegated":3},"configuredSport":{"match_override":true,"finals":false,"playout":false,"parallel_level":false}}
+[TOTAL TIME 00:01:14] Calendario dati: ALREADY PRESENT
+[TOTAL TIME 00:01:14] Sport: Family graph not fully reviewed: nationalPlayoff, regionalExchange, familyPlayout
+[TOTAL TIME 00:01:14] Limite: Regular calendar only: current native membership and sample counts verified, not full rules. Sample of 8 rounds (1 midweek), not exhaustive; later midweek dates representative. Playoff national, Coppa Italia Serie C qualifier, double playout, discipline and D geography not compiled; preserve existing sporting config.
+[TOTAL TIME 00:01:14] Limite: Base NOIF rules; candidate family graph prepared but not active, see familyCompilerInput. Coppa Italia C and geographic routes pending. No new fallback.
+[TOTAL TIME 00:01:14] POOL _englishLeague div4 R=2 BLOCKED no explicit calendar row for the division
+[TOTAL TIME 00:01:14] RESULT COMPETIZIONI | pacchetti CE=246 | ready=11 | bloccati=235 | not connected=0 | pubblicati=0 | campionati selezionati=8 pubblicati=0 | pool: pianificabili=0 senza dati=107
 
-[END] 2026-12-01T19:28:17+01:00 | EXIT=0 | TOTAL TIME=00:00:56
+[END] 2026-12-02T01:42:12+01:00 | EXIT=0 | TOTAL TIME=00:01:14

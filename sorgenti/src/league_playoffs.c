@@ -808,7 +808,7 @@ static void pr_seed(uint8_t country)
     g_promedio.n = 0;
     for (int i = 0; i < k && i < PROMEDIO_CLUBS; i++) {
         LeaguePromedioClub *c = &g_promedio.c[g_promedio.n++];
-        c->glob = (u16)(_teamsCountryNumbers[country] + t[i].ordinal);
+        c->glob = (u16)(World_CountryBase(country) + t[i].ordinal);
         c->p[0] = t[i].points2; c->m[0] = t[i].matches2; c->p[1] = t[i].points1; c->m[1] = t[i].matches1;
     }
     g_promedio.init = 1;
@@ -1482,7 +1482,7 @@ void LeaguePlayoffs_Decide(uint16_t country, const int8_t *table, int8_t *scratc
     /* Each club's move as the Mod makes it: its record's by place, the play-offs' on top. */
     const LeagueGroups *lg = LeagueGroups_ForCountry(country);
     const int32_t lowest = lg ? lg->level[lg->levels - 1].first : lp->divisions - 1;
-    const u16 base = _teamsCountryNumbers[country], manager = (u16)_careerTeam.team.globalTeamNumber;
+    const u16 base = World_CountryBase(country), manager = (u16)_careerTeam.team.globalTeamNumber;
     for (int32_t d = 0; d < lp->divisions; d++) {
         const int32_t n = s_in.n[d];
         for (int32_t k = 0; k < n; k++) {

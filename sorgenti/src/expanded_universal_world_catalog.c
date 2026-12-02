@@ -700,7 +700,13 @@ void ExpandedUniversalCatalog_ObserveNativeTeam(const TeamFileEx *t)
 static uint32_t *s_raw_idx;
 static uint32_t s_raw_n;
 static const void *s_raw_clubs;
-static void cat_raw_index_free(void){free(s_raw_idx);s_raw_idx=NULL;s_raw_n=0u;s_raw_clubs=NULL;}
+/* Phase 0 (docs/CAPACITY_EXPANSION_PLAN.md): the shared-pool lookup runs on every team fetch of a match, so it
+ * is indexed like the raw lookup: raw -> first club (catalog order) whose global number is reserved for the pool.
+ * Built once with the raw index; rebuilt when the club set or the native end changes. */
+static uint32_t *s_pool_idx;
+static uint32_t s_pool_end=UINT32_MAX,s_pool_n;
+static const void *s_pool_clubs;
+static void cat_raw_index_free(void){free(s_raw_idx);s_raw_idx=NULL;s_raw_n=0u;s_raw_clubs=NULL;free(s_pool_idx);s_pool_idx=NULL;s_pool_end=UINT32_MAX;s_pool_n=0u;s_pool_clubs=NULL;}
 TeamFileEx *ExpandedUniversalCatalog_RosterByRaw(uint16_t raw)
 {
     uint32_t i;
@@ -730,13 +736,31 @@ TeamFileEx *ExpandedUniversalCatalog_RosterByRaw(uint16_t raw)
 }
 TeamFileEx *ExpandedUniversalCatalog_SharedPoolRoster(uint16_t raw)
 {
-    extern uint16_t _teamsCountryNumbers[256];
     uint32_t i;
     if(World_Current()!=WORLD_2627 || !s_catalog.active)return NULL;
+    if(!s_pool_idx || s_pool_end!=(uint32_t)World_NativeEnd() || s_pool_n!=s_catalog.nclubs ||
+       s_pool_clubs!=(const void *)s_catalog.clubs) {
+        free(s_pool_idx);s_pool_idx=(uint32_t *)calloc(65536u,sizeof *s_pool_idx);s_pool_end=UINT32_MAX;
+        if(s_pool_idx) {
+            for(i=0;i<s_catalog.nclubs;++i) {
+                const TeamFileEx *t=s_catalog.clubs[i].roster;
+                if(t && ExpCePool_IsReservedGlobal(World_NativeEnd(),(uint16_t)t->team.globalTeamNumber)) {
+                    const uint16_t k=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);
+                    if(!s_pool_idx[k])s_pool_idx[k]=i+1u;
+                }
+            }
+            s_pool_end=(uint32_t)World_NativeEnd();
+            s_pool_n=s_catalog.nclubs;s_pool_clubs=(const void *)s_catalog.clubs;
+        }
+    }
+    if(s_pool_idx && s_pool_end==(uint32_t)World_NativeEnd()) {
+        const uint32_t v=s_pool_idx[raw];
+        return v && v<=s_catalog.nclubs?s_catalog.clubs[v-1u].roster:NULL;
+    }
     for(i=0;i<s_catalog.nclubs;++i) {
         TeamFileEx *t=s_catalog.clubs[i].roster;
         if((((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal)==raw &&
-           ExpCePool_IsReservedGlobal(_teamsCountryNumbers[255],
+           ExpCePool_IsReservedGlobal(World_NativeEnd(),
                (uint16_t)t->team.globalTeamNumber))
             return t;
     }
@@ -782,7 +806,7 @@ done:
         (unsigned long)(ok?p.n:0u),ok?"REGISTERED":"REJECTED");
     {   /* v00.13.387 real capacity of the shared pool (data compiler plans against it) */
         extern uint16_t _teamsCountryNumbers[256];
-        const uint32_t end=_teamsCountryNumbers[255],cap=EXP_CE_POOL_SAVED_CAPACITY;
+        const uint32_t end=World_NativeEnd(),cap=EXP_CE_POOL_SAVED_CAPACITY;
         fprintf(stderr,"[ce-bottom-pool] CAPACITY native_end=%lu saved_capacity=%lu margin=%u max_pool_id=%ld used=%lu\n",
             (unsigned long)end,(unsigned long)cap,(unsigned)EXP_CE_POOL_NATIVE_MARGIN,
             (long)cap-(long)end-(long)EXP_CE_POOL_NATIVE_MARGIN,(unsigned long)(ok?p.n:0u));

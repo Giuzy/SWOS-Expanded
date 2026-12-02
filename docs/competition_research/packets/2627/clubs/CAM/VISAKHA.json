@@ -1,0 +1,301 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:VISAKHA",
+  "country": "CAM",
+  "name": "VISAKHA"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "VISAKHA",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "VISAKHA",
+    "displayName": "Visakha FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  },
+  "kit": {
+   "state": "P",
+   "value": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "notes": [
+     "kit 1: shirt colour approximated to blue (distance 4282)",
+     "kit 2: pattern 'visakha2022a' approximated to plain"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  },
+  "roster": {
+   "state": "P",
+   "value": {
+    "players": [
+     {
+      "no": 1,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Keo Soksela"
+     },
+     {
+      "no": 2,
+      "pos": "DF",
+      "nat": "LAT",
+      "name": "Vitālijs Jagodinskis"
+     },
+     {
+      "no": 4,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Lucas Ambiel"
+     },
+     {
+      "no": 5,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sor Rotana"
+     },
+     {
+      "no": 7,
+      "pos": "FW",
+      "nat": "CMR",
+      "name": "Donovan Ewolo"
+     },
+     {
+      "no": 9,
+      "pos": "FW",
+      "nat": "NED",
+      "name": "Sherwin Seedorf"
+     },
+     {
+      "no": 11,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sin Kakada"
+     },
+     {
+      "no": 12,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Ly Sok Kryya"
+     },
+     {
+      "no": 13,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Vy Phanith"
+     },
+     {
+      "no": 15,
+      "pos": "FW",
+      "nat": "GAM",
+      "name": "Ousman Gai"
+     },
+     {
+      "no": 17,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Lim Pisoth"
+     },
+     {
+      "no": 19,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Cheng Meng"
+     },
+     {
+      "no": 20,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Sin Sophanat"
+     },
+     {
+      "no": 21,
+      "pos": "FW",
+      "nat": "BRA",
+      "name": "Cristian Roque"
+     },
+     {
+      "no": 23,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "In Sodavid"
+     },
+     {
+      "no": 25,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ken Chansopheak"
+     },
+     {
+      "no": 26,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Chan Sarapich"
+     },
+     {
+      "no": 27,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Ouk Sovann"
+     },
+     {
+      "no": 28,
+      "pos": "FW",
+      "nat": "BOL",
+      "name": "Jaume Cuéllar"
+     },
+     {
+      "no": 29,
+      "pos": "DF",
+      "nat": "BRA",
+      "name": "Eduardo Thuram"
+     },
+     {
+      "no": 33,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Chhert Samdy"
+     },
+     {
+      "no": 34,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Tha Kriya"
+     },
+     {
+      "no": 37,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Siem Raksa"
+     },
+     {
+      "no": 42,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sorn Chanreaksmey"
+     },
+     {
+      "no": 45,
+      "pos": "MF",
+      "nat": "FRA",
+      "name": "Aly Ndom"
+     },
+     {
+      "no": 56,
+      "pos": "GK",
+      "nat": "CAM",
+      "name": "Soeun Rithvirakvathana"
+     },
+     {
+      "no": 70,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Andrés Nieto"
+     },
+     {
+      "no": 77,
+      "pos": "FW",
+      "nat": "CAM",
+      "name": "Hav Soknet"
+     },
+     {
+      "no": 82,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Koem Chhayheng"
+     },
+     {
+      "no": 88,
+      "pos": "MF",
+      "nat": "CAM",
+      "name": "Sin Sovannmakara"
+     },
+     {
+      "no": 91,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Phan Vreak"
+     },
+     {
+      "no": 99,
+      "pos": "DF",
+      "nat": "CAM",
+      "name": "Leng Nora"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  },
+  "coach": {
+   "state": "P",
+   "value": {
+    "name": "Warren Moon",
+    "coachId": "K2627-002559"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  },
+  "tactics": {
+   "state": "I",
+   "value": {
+    "tactics": 0,
+    "basis": "native convention (no formation stated)"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1388153455",
+     "ref": "wikipedia revision 1388153455"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

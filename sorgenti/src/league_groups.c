@@ -74,7 +74,7 @@ static void apply_one(const LeagueGroups *lg, const int8_t *table, int8_t *scrat
     uint8_t occ[LEAGUE_GROUPS_MAX_LEVELS][LEAGUE_GROUPS_MAX_GROUPS] = { { 0 } };
     uint8_t parallel[LEAGUE_GROUPS_MAX_LEVELS];   /* its index among the levels of groups */
     uint8_t pending[WORLD_SLOTS] = { 0 };         /* by club */
-    const uint16_t base = _teamsCountryNumbers[lg->country];
+    const uint16_t base = World_CountryBase(lg->country);
     int32_t np = 0;
 
     if (lg->levels > LEAGUE_GROUPS_MAX_LEVELS || lg->clubs > WORLD_SLOTS)

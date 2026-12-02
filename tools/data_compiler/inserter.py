@@ -47,9 +47,9 @@ def prompt(msg):
 def choose_domains(text):
     t = text.upper().replace(' ', '').replace(',', '')
     if t in ('', 'TUTTO', 'ALL'):
-        return ('C', 'R', 'S')
-    if not t or any(c not in 'CRS' for c in t):
-        raise ValueError('Domini: C, R, S o combinazioni (es. CR)')
+        return ('C', 'R', 'S', 'K')
+    if not t or any(c not in 'CRSK' for c in t):
+        raise ValueError('Domini: C, R, S, K o combinazioni (es. CK)')
     return tuple(dict.fromkeys(t))
 
 
@@ -416,7 +416,29 @@ def run_pools(match, apply, years, out):
 
 
 # ------------------------------------------------------------- rosters / stats
-def run_rosters(mode, match, apply, out):
+def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None):
+    """Domain K: the clubs of the confirmed (V) club packets that are not native yet go into the native guest team
+    files. Only clubs whose name, identity, kit, coach and squad were confirmed in 'Rivedi bozze'; nothing else."""
+    import coaches
+    import native_clubs
+    cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
+    ok, bad = packets.load_dir(cdir) if cdir.is_dir() else ([], [])
+    chosen = [(pth, p) for pth, p in ok if p['domain'] == 'club' and
+              match(world=p['world'], country=p['identity'].get('country'), confederation=None,
+                    key=p['identity']['key'], name=p['identity'].get('name'))]
+    for pth, err in bad:
+        out.append('PACCHETTO CLUB NON VALIDO %s: %s' % (pth, err))
+    db = coaches.load('2627', coach_path)
+    lines, written = native_clubs.plan_and_apply('2627', chosen, db, apply and mode in ('1', '2'), files=files)
+    if apply and written:
+        coaches.validate(db, '2627')
+        coaches.save(db, coach_path)
+    out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
+        len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
+    out.extend('    ' + l for l in lines)
+
+
+
     import rosters
     out.extend(rosters.report(match, apply))
 
@@ -443,6 +465,15 @@ def main():
     compile_ce.selftest()
     gate.selftest()
     review.selftest()
+    import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
+    coaches.selftest()
+    coach_research.selftest()
+    club_drafts.selftest()
+    import native_clubs
+    native_clubs.selftest()
+    for w in coaches.WORLDS:
+        if coaches.path(w).exists():
+            coaches.load(w)
     if a.self_test:
         print('PASS inserter self-test')
         return 0
@@ -451,7 +482,7 @@ def main():
     if prompt('0 - Inserimento dati   1 - Rivedi bozze (conferma P -> V)') == '1':
         review.run(PACKETS)
         return 0
-    domains = choose_domains(prompt('Cosa inserire? C = competizioni, R = rose, S = statistiche EA (es. C, CR, CRS; invio = tutto)'))
+    domains = choose_domains(prompt('Cosa inserire? C = competizioni, R = rose, S = statistiche EA, K = club nuovi (es. C, CK; invio = tutto)'))
     mode = prompt('1 - Inserisci tutto il verificato\n2 - Seleziona per paese / confederazione / competizione internazionale\n3 - Solo verifica e lacune (nessuna scrittura)\n0 - Esci')
     if mode == '0':
         return 0
@@ -467,6 +498,8 @@ def main():
         run_rosters(mode, match, apply, out)
     if 'S' in domains:
         run_stats(mode, match, apply, out)
+    if 'K' in domains:
+        run_new_clubs(mode, match, apply, out)
     for line in out:
         print(line)
     return 0

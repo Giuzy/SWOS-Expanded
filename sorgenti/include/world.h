@@ -82,6 +82,16 @@ void     World_SyncSecondFiles(void);
 #define World_SyncSecondFiles()         ((void)0)
 #endif
 
+/* Phase 0 of docs/CAPACITY_EXPANSION_PLAN.md: the ONLY reader of the per-country global-number table
+ * (_teamsCountryNumbers). Same values as the direct reads they replace; a later phase can change the
+ * table behind these without touching the callers. A country's base is the global number of its slot 0,
+ * its count the distance to the next base, the native end the table's last entry. */
+extern uint16_t _teamsCountryNumbers[256];
+static inline uint16_t World_CountryBase(uint8_t country) { return _teamsCountryNumbers[country]; }
+static inline uint16_t World_CountryCount(uint8_t country)
+{ return (uint16_t)(_teamsCountryNumbers[country + 1] - _teamsCountryNumbers[country]); }
+static inline uint16_t World_NativeEnd(void) { return _teamsCountryNumbers[255]; }
+
 #ifndef SWOS_SDL_BUILD
 /* The Amiga reads no SWOS.ini: a drawer made for a world says so in data/WORLD (its tag;
  * OpenSWOS Setup writes it). None: 96/97. */

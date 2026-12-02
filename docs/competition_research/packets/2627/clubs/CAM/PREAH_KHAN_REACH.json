@@ -1,0 +1,59 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:PREAH_KHAN_REACH",
+  "country": "CAM",
+  "name": "PREAH KHAN REACH"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "PREAH KHAN REACH",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Preah+Khan+Reach+Svay+Rieng",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "PREAH KHAN REACH",
+    "displayName": "Preah Khan Reach Svay Rieng"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Preah+Khan+Reach+Svay+Rieng",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "kit": {
+   "state": "?",
+   "unmapped": [
+    "no infobox found"
+   ]
+  },
+  "roster": {
+   "state": "?",
+   "unmapped": [
+    "no squad table on the page"
+   ]
+  },
+  "coach": {
+   "state": "?",
+   "unmapped": [
+    "no manager in the infobox"
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:CAM:CLUB:MOI_KAMPONG_DEWA",
+  "country": "CAM",
+  "name": "MOI KAMPONG DEWA"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "MOI KAMPONG DEWA",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=MoI+Kampong+Dewa",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "CAM",
+    "name": "MOI KAMPONG DEWA",
+    "displayName": "MoI Kampong Dewa",
+    "possibleSameAs": [
+     "2627:CAM:CLUB:MOI_KOMPONG_DE"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=MoI+Kampong+Dewa",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "kit": {
+   "state": "?",
+   "unmapped": [
+    "no infobox found"
+   ]
+  },
+  "roster": {
+   "state": "?",
+   "unmapped": [
+    "no squad table on the page"
+   ]
+  },
+  "coach": {
+   "state": "?",
+   "unmapped": [
+    "no manager in the infobox"
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

@@ -61,15 +61,15 @@ def validate(raw,route):
     if any(len(g)!=n//2 or len({t for _,a,b in g for t in (a,b)})!=n for g in rounds.values()):raise ValueError("Incomplete round membership")
     return {"participants":sorted(clubs),"format":{"teams":n,"cycles":2,"rounds":len(rounds)},
        "roundDates":[{"round":r,"first":min(x[0] for x in g).isoformat(),"last":max(x[0] for x in g).isoformat()} for r,g in sorted(rounds.items())],"july1":sorted(pre)}
-def apply(root,download=fetch,refresh=False,only_country=None,only_world=None,fm_sources=None):
+def apply(root,download=fetch,refresh=False,only_country=None,only_world=None,fm_sources=None,only_fields=None):
     cache=root/"tools/competition_research/cache/strict_online"
     journal=cache/"publication_pending.json"
     with writer_lock(cache/"publication.lock"):
         recovered=recover_checkpoint(root,journal)
         if recovered:report("Competition matrix","SAVED",f"recovered {recovered} files")
-        return apply_locked(root,journal,download,refresh,only_country,only_world,fm_sources)
+        return apply_locked(root,journal,download,refresh,only_country,only_world,fm_sources,only_fields)
 
-def apply_locked(root,journal,download,refresh,only_country,only_world,fm_sources=None):
+def apply_locked(root,journal,download,refresh,only_country,only_world,fm_sources=None,only_fields=None):
     docs=root/"docs/competition_research";index=read(docs/"INDEX.json")
     mp=docs/index["canonicalFieldMatrix"];cp=docs/"COVERAGE.json";matrix=read_matrix(mp);coverage=read(cp)
     rows={r["row"]:r for r in matrix["rows"]}
@@ -80,9 +80,19 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
     cache=Cached(root/"tools/competition_research/cache/strict_online",refresh)
     discovery=Discovery(cache,COUNTRIES)
     allrows=matrix["rows"]+matrix.get("ceOnlyEntries",[])
-    selected=[r for r in allrows if (not only_country or (r.get("technicalIdentity",{}).get("country") or r.get("country"))==only_country) and (not only_world or r["world"]==only_world)]
+    field_scope=set(only_fields) if only_fields is not None else set(FIELDS)|{"calendar"}
+    if not field_scope or not field_scope <= set(FIELDS)|{"calendar"}:
+        raise ValueError("Invalid research field scope")
+    def row_gaps(row):
+        fields=gap_fields(row,tuple(k for k in FIELDS if k in field_scope))
+        if "calendar" in field_scope and states(row).get("calendar") in ("P","I") and not all(states(row).get(k)=="V" for k in ("roundDates","competitionDays")):
+            fields=list(dict.fromkeys(fields+["calendar"]))
+        return fields
+    selected=[r for r in allrows if (not only_country or (r.get("technicalIdentity",{}).get("country") or r.get("country") or "GLOBAL_"+r["world"])==only_country) and (not only_world or r["world"]==only_world)]
+    if only_fields is not None:
+        selected=[r for r in selected if row_gaps(r)]
     selected_ids={r["row"] for r in selected if "row" in r}
-    gaps={k:sum(k in gap_fields(r,FIELDS) for r in selected) for k in FIELDS}
+    gaps={k:sum(k in row_gaps(r) for r in selected) for k in sorted(field_scope)}
     print("Matrix scan",len(selected),"competitions; gaps",gaps,flush=True)
     scanned=0;lead_count=0;fd_routes=0
     searched=collections.defaultdict(set)
@@ -112,7 +122,9 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             rid=row_id(row)
             if matrix_digest(row)==row_baseline[rid]:continue
             st=states(row);partial=set(row.get("strictAcquisitionFields",[]))
-            row["acquisitionAvailability"]={k:("AVAILABLE" if st.get(k)=="V" else "NA" if st.get(k)=="NA" else "PARTIAL" if st.get(k)=="P" or k in partial else "UNKNOWN" if st.get(k,"?")=="?" else "NO DATA" if k in searched[rid] else "SOURCE_ERROR" if k in attempted[rid] else "NOT_SEARCHED") for k in FIELDS}
+            availability=dict(row.get("acquisitionAvailability",{})) if only_fields is not None else {}
+            availability.update({k:("AVAILABLE" if st.get(k)=="V" else "NA" if st.get(k)=="NA" else "PARTIAL" if st.get(k)=="P" or k in partial else "UNKNOWN" if st.get(k,"?")=="?" else "NO DATA" if k in searched[rid] else "SOURCE_ERROR" if k in attempted[rid] else "NOT_SEARCHED") for k in FIELDS if k in field_scope})
+            row["acquisitionAvailability"]=availability
         if matrix_digest(read_matrix(mp))!=baseline or cp.read_bytes()!=coverage_baseline:
             raise RuntimeError("Concurrent matrix change; preserve current files and restart")
         matrix["strictAcquisitionSummary"]={"routes":len(ROUTES),"footballDataRoutes":fd_routes,"rowsScanned":scanned,"inventorySelected":len(selected),"gapCounts":gaps,"newObservations":inserted,"newSourceLeads":lead_count,"rowsWithoutRouteOrLead":no_source,"july1ApplicabilityUnknown":sum(states(r).get("july1","?")=="?" for r in selected),"errors":errors,"archiveIndexErrors":discovery.errors,"runComplete":complete,"rowsProcessed":len(processed),"scope":"OpenFootball exact routes, Football-Data observed league CSV, RSSSF two scoped 2026 participant routes plus archive leads, BetExplorer inspected 2026 first-tier routes; NO DATA is not absence; UNKNOWN is unreviewed; SOURCE_ERROR and NOT_SEARCHED distinguish missing adapter from a successful search. RSSSF links are not field evidence. No automatic status promotion."}
@@ -120,6 +132,7 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             matrix["strictAcquisitionSummary"]["fmDocumentation"]={"globalReference":fm_sources.global_lead,"sourceErrors":fm_sources.errors,"coverage":fm_sources.coverage(),"scope":"PUBLIC_FM_DOCUMENTATION_ONLY_NOT_FIELD_EVIDENCE"}
             official=getattr(fm_sources,"official",None)
             if official is not None:matrix["strictAcquisitionSummary"]["officialDiscovery"]={"sourceErrors":official.errors,"scope":"FEDERATION_DOCUMENT_LEADS_ONLY_NOT_FIELD_EVIDENCE"}
+        if only_fields is not None:matrix["strictAcquisitionSummary"]["targetedFields"]=sorted(field_scope)
         coverage["strictAcquisitionSummary"]=matrix["strictAcquisitionSummary"]
         stage(cp,coverage)
         pending={p:(old,encode(obj)) for p,(old,obj) in changes.items() if json.loads(old)!=obj}
@@ -136,7 +149,7 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
         ident=row.get("technicalIdentity",{})
         if (row.get("world"),ident.get("country"),ident.get("detail"),ident.get("category"))!=("2627",country,tier,"LEAGUE_DIVISION"):
             errors.append([rid,"identity mismatch"]);continue
-        wanted=gap_fields(row,("participants","format","roundDates","july1"))
+        wanted=gap_fields(row,tuple(k for k in ("participants","format","roundDates","july1") if k in field_scope))
         label=f"OpenFootball {country}/{rid} {title}"
         if not wanted:
             report(label,"SKIPPED","no applicable field gaps");continue
@@ -170,10 +183,6 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
             errors.append([rid,str(e)]);report(label,"ERROR",str(e))
     checkpoint("OpenFootball")
     last_country=None
-    def row_gaps(row):
-        fields=gap_fields(row,FIELDS)
-        if states(row).get("calendar") in ("P","I") and not all(states(row).get(k)=="V" for k in ("roundDates","competitionDays")):fields=list(dict.fromkeys(fields+["calendar"]))
-        return fields
     missing_rows={row_id(row) for row in selected if row_gaps(row)}
     overall=WorkTotal("Competition matrix rows",len(selected),"with applicable gaps",len(missing_rows))
     # 30/11 readiness order: countries whose closest row has the fewest open
@@ -251,8 +260,10 @@ def apply_locked(root,journal,download,refresh,only_country,only_world,fm_source
                 cname=wps.country_name(ident.get("country"))
                 with time_budget(25):
                     wfields,wsources=wps.packet_for(row.get("name",""),2026,cname,cache) if cname and row.get("name") else (None,[])
+                if only_fields is not None and wfields:
+                    wfields={k:v for k,v in wfields.items() if k in fields}
                 if not wfields:
-                    report(source_label,"NO DATA","no verified season page for this exact name and country")
+                    report(source_label,"NO DATA","no verified season page or selected fields for this exact name and country")
                 else:
                     rel=index["rowPath"][str(rid)];sheet=(docs/rel).resolve()
                     if not sheet.is_relative_to(docs.resolve()) or sheet.suffix!=".json":raise ValueError("Bad path")
@@ -374,6 +385,7 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--repo-root",type=Path,default=ROOT);a.add_argument("--refresh",action="store_true");a.add_argument("--country");a.add_argument("--world",choices=("9697","2627"),default="2627")
     from season_config import year_value,output_dir,cutoff
     a.add_argument("--year",type=year_value,default=2026,help="Later years: isolated domestic identity/entrant survey; no old matrix writes")
+    a.add_argument("--fields", help="Comma-separated matrix gap fields; exact targeted research, 2627/2026 only")
     x=a.parse_args();selftest()
     from research_status import selftest as progress_selftest
     progress_selftest()
@@ -396,6 +408,8 @@ def main():
     if x.self_test:return
     root=x.repo_root.resolve()
     if x.year!=2026 and x.world!="2627":a.error("--year cannot be combined with historical world")
+    only_fields=tuple(dict.fromkeys(x.fields.split(","))) if x.fields else None
+    if only_fields is not None and (x.year!=2026 or x.world!="2627" or not set(only_fields)<=set(FIELDS)|{"calendar"}):a.error("invalid targeted fields/world/year")
     fm_sources=None
     if x.world=="2627" and x.year==2026:
         from fm_rule_sources import Sources
@@ -405,9 +419,9 @@ def main():
         fm_sources.load()
         from official_rule_sources import Sources as OfficialSources, Cache as OfficialCache
         fm_sources.official=OfficialSources(OfficialCache(root/"tools/competition_research/cache/official_discovery",x.refresh),national,ALIASES)
-    phase_total=2 if x.world=="2627" else 1
+    phase_total=2 if x.world=="2627" and only_fields is None else 1
     show_progress("Competition research phases",0,phase_total)
-    if x.world=="2627":
+    if x.world=="2627" and only_fields is None:
         import collect_names as roster_wiki
         roster_wiki.YEAR=x.year;roster_wiki.CUTOFF=cutoff(x.year)
         roster_wiki.CACHE=output_dir(root,x.year)/"sources"/"competition_wiki"
@@ -420,8 +434,8 @@ def main():
         write_delta(root,x.year,scope='competitions')
         show_progress("Competition research phases",phase_total,phase_total)
         return
-    apply(root,refresh=x.refresh,only_country=x.country,only_world=x.world,fm_sources=fm_sources)
-    if x.world=="2627":
+    apply(root,refresh=x.refresh,only_country=x.country,only_world=x.world,fm_sources=fm_sources,only_fields=only_fields)
+    if x.world=="2627" and only_fields is None:
         from import_candidates import prepare
         snapshot=root/"SWOS_Roster_Research/results_2627/candidates.json"
         if snapshot.exists():

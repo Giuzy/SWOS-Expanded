@@ -1,3 +1,13 @@
+## 02/12/2026 — Prima attivazione: competizioni e rose contestuali
+- C (default) incorpora le rose verificate dei partecipanti esatti: controllo del record nativo a 16 giocatori nominati, nessuna rosa TEST/RESERVE, identità club/nazione separata e alias manifest risolto, niente associazione per nome. Per prime edizioni da fonti si controllano gli insiemi possibili delle fonti identificabili; fonte/club non risolto blocca il nuovo pacchetto. Campionati nativi usano gli UUID certificati dal compiler della divisione.
+- `rosters.prepare_for_clubs` usa il planner EXTRA già verificato per gli UUID esatti, senza modificare gli attributi base o convertire EA; le sostituzioni EXTRA e CE entrano nello stesso gate e batch di pubblicazione (rollback in caso di errore ordinario). R separato resta solo per aggiornamenti successivi e ora usa l'associazione del club, non la nazionalità del giocatore. La verifica non scrive.
+- Limite esplicito: i pacchetti K non hanno ancora un legame certificato tra un nuovo UUID/slot nativo pianificato e il partecipante CE; C+K pianifica K in sola verifica e non pubblica club separatamente dopo un gate fallito. Non si può attivare una competizione con questi club finché manca tale legame. Le rose native esistenti non vengono sostituite integralmente; solo EXTRA già V aggiungibili. Nessuna promozione P→V o attivazione di competizioni in questa modifica.
+
+## 02/12/2026 — Console operativa inseritore e ricerca mirata (decisione utente)
+- BAT ufficiale invariato, doppio clic. Menu 1/2 inserimento, 3 verifica anche selettiva, 4 ricerca mirata per campo e paese, 0 esci. Titoli maiuscoli, progressi reali per pacchetto/campionato, riepilogo breve; log fisso integrale conserva i dettagli. Codici/numeri paese derivati dal catalogo e mappa nazionale. La revisione manuale P→V non compare più nel menu; il vecchio comando tecnico esplicito resta per sviluppatori, nessuna promozione automatica.
+- Ricerca mirata 2627: selezione multipla dei campi applicabili P/I/?; luglio1 solo P/I, NA escluso, calendario legacy escluso se entrambe le componenti operative V. `strict_online --fields` filtra righe e adattatori, salta l'acquisizione domestica generale e la preview rose; conserva gli stati non selezionati e gli stessi checkpoint/delta/quarantene. Riferimenti a fonti non sono evidenza certificata; nessun risultato sportivo inventato. Non garantisce copertura delle fonti.
+- Corretto il confine mancante della funzione `run_rosters`: prima il codice R era annidato nel dominio K e R causava NameError. Modalità 3 non riscrive il contratto CE derivato. Motore, dati attivi, CAR, build_info invariati.
+
 # Universal data compiler (competitions, rosters, EA stats)
 
 **User assignment (01/12/2026), base v00.13.386 / 53731df.**

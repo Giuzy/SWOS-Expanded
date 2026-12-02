@@ -105,13 +105,14 @@ class Run:
         # output instead of killing it while it is saving a checkpoint.
         self.cancelled = True
 
-    def write(self, text):
+    def write(self, text, display=True):
         for line in text.splitlines():
             research_delta.count_line(self.counters, line)
         self.log.write(text)
         self.log.flush()
-        sys.stdout.write(text)
-        sys.stdout.flush()
+        if display:
+            sys.stdout.write(text)
+            sys.stdout.flush()
 
     def python(self, executable, *args):
         if self.cancelled:
@@ -127,6 +128,16 @@ class Run:
             omitted=0
             for line in child.stdout:
                 clean=line.rstrip()
+                if self.mode == "INSERIMENTO" and "--self-test" not in args and "--review" not in args:
+                    self.write(line, display=False)  # every technical line survives in the fixed log
+                    marker = "@@SWOS_UI@@ "
+                    if line.startswith(marker):
+                        sys.stdout.write(line[len(marker):])
+                        sys.stdout.flush()
+                    elif clean.startswith(("ERROR INSERIMENTO:", "RESULT competition matrix |")):
+                        sys.stdout.write(line[:300] + ("\n" if not line[:300].endswith("\n") else ""))
+                        sys.stdout.flush()
+                    continue
                 routine=(not clean or clean.startswith("HTTP ") and (" — ATTEMPT " in clean or " — DONE:" in clean or " — PACING:" in clean))
                 progress_line=clean.startswith(("PROGRESS ","TOTAL ")) or bool(re.match(r"^.+ — ACTION \d+/\d+ ",clean))
                 if self.mode in ("COMPETIZIONI","GIOCATORI") and "--self-test" not in args and (routine or progress_line):
@@ -136,13 +147,16 @@ class Run:
                 self.write(self.display_line(line))
             if omitted:self.write(f"[LOG] {omitted} routine lines sampled/suppressed; errors and RESULT retained.\n")
             rc = child.wait()
+        if self.mode == "INSERIMENTO" and rc and not self.cancelled:
+            self.write("ERRORE: ESITO %d. CONSULTARE IL LOG TECNICO.\n" % rc)
         return 130 if self.cancelled else rc
 
     def run(self, mode, args):
         executable = sys.executable
         script = ROOT / MODES[mode]
         if mode == "INSERIMENTO":
-            self.write("Inseritore universale dati: competizioni (C), rose (R), statistiche EA (S). Solo dati V; opzione 3 sola lettura; cancello CE reale prima di scrivere; nessun CAR o salvataggio toccato. Ricompilare il gioco prima di provare i dati.\n")
+            self.env["SWOS_INSERT_UI"] = "1"
+            self.write("INSERITORE UNIVERSALE | SOLO DATI VERIFICATI | LOG TECNICO SU DISCO\n")
             return self.python(executable, script, *(args or ["--menu"]))
         if mode == "COMPETIZIONI":
             preview = ROOT / "tools/competition_research/definition_preview.py"

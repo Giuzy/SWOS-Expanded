@@ -669,7 +669,7 @@ def stage_family_graphs(root,rows,out,staged,native_before,native_staged,calenda
                 report['fieldActions']['qualification']=acts['nationalPlayoff']
 
 
-def publish(root, rows, apply=False, gate_fn=None):
+def publish(root, rows, apply=False, gate_fn=None, companion_fn=None):
     """Stage every compatible row; publish verified independent JSON changes.
     A native movement family is atomic in leagues.json; the calendar writer
     only changes independent data when native counts change.
@@ -758,16 +758,34 @@ def publish(root, rows, apply=False, gate_fn=None):
     # Never publish a partial native family after a failed selected row.
     need(native_changed<={x['row'] for x in out if x['status']=='READY' and
                           x['fieldActions'].get('movement')=='READY'}, 'Native family batch validation failed')
-    if not apply or not (staged or native_staged):
+    if not (staged or native_staged):
+        return out
+    companions = {}
+    if companion_fn is not None:
+        ready_ids = {x['row'] for x in out if x['status'] == 'READY'}
+        try:
+            companions = companion_fn([r for r in rows if r['row'] in ready_ids])
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            for item in out:
+                if item['status'] == 'READY':
+                    item.update(status='BLOCKED', published=False, reason='ROSE: '+str(exc))
+            return out
+    if not apply:
         return out
     updates=[]
     if staged:
         updates.append((path,original,render_array_update(original,calendar,staged,selector)))
     if native_staged:
         updates.append((native_path,native_original,render_array_update(native_original,native_before,native_staged,native_selector)))
+    for rel, data in companions.items():
+        p = (root / rel).resolve()
+        if not p.is_relative_to((base.parent / 'squad_extras').resolve()) or not p.is_file():
+            raise ValueError('invalid contextual EXTRA path: '+str(rel))
+        if p.read_bytes() != data:
+            updates.insert(0, (p, p.read_bytes(), data))
     if gate_fn is not None:
-        # v00.13.388: the real multi-year CE gate sees every changed file together BEFORE any is replaced
-        gate_ok, gate_msg = gate_fn({'competitions/'+p.relative_to(base).as_posix(): new for p, _, new in updates})
+        # CE and verified roster files are tested together before any replacement.
+        gate_ok, gate_msg = gate_fn({p.relative_to(base.parent.resolve()).as_posix(): new for p, _, new in updates})
         if not gate_ok:
             for item in out:
                 if item['status']=='READY':

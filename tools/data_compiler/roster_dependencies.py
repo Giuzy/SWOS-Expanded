@@ -1,0 +1,160 @@
+"""Read-only native roster preflight for first competition activation.
+
+No name matching or automatic allocation of missing club identities. The same
+verified EXTRA planner is used for joint publication and the standalone R path.
+"""
+import json
+import re
+from collections import defaultdict
+
+
+class NativeRosters:
+    def __init__(self, world):
+        self.by_key = {}
+        self.by_uuid = defaultdict(list)
+        self.aliases = {}
+        self.leagues = {}
+        self.world = world
+        for path in sorted((world / 'teams').glob('*.json')):
+            d = json.loads(path.read_text(encoding='utf-8-sig'))
+            for rec in d.get('teams', []):
+                team = rec['team']
+                c, o = team['country_number'], team['team_ordinal']
+                national = 80 <= c <= 85
+                key = ('nation:' if national else 'club:') + '%d:%d' % (c, o if national else o+1)
+                if key in self.by_key:
+                    raise ValueError('duplicate native team key ' + key)
+                self.by_key[key] = rec
+                self.by_uuid[rec['uuid']].append(key)
+        manifest = world / 'competitions/team_files.json'
+        files = []
+        if manifest.exists():
+            m = json.loads(manifest.read_text(encoding='utf-8-sig'))
+            self.aliases = {'club:' + a['from']: 'club:' + a['to'] for a in m.get('aliases', [])}
+            files = m.get('files', [])
+        self.logical_country = {f['number']: f.get('country', f['number']) for f in files}
+        league_file = world / 'competitions/leagues.json'
+        if league_file.exists():
+            for league in json.loads(league_file.read_text(encoding='utf-8-sig'))['leagues']:
+                comp = league['comp']
+                for div, row in enumerate(league['divisions']):
+                    key = (comp['team_number'], comp['comp_id'], div)
+                    if key in self.leagues:
+                        raise ValueError('duplicate native league ' + str(key))
+                    self.leagues[key] = row['teams']
+
+    def resolve(self, key):
+        seen = set()
+        while key in self.aliases:
+            if key in seen:
+                raise ValueError('native alias cycle ' + key)
+            seen.add(key)
+            key = self.aliases[key]
+        return key
+
+    def check(self, key):
+        key = self.resolve(key)
+        rec = self.by_key.get(key)
+        if rec is None:
+            raise ValueError('club/nation not native: ' + key)
+        players = rec.get('players') or []
+        if (len(players) != 16 or len({p.get('uuid') for p in players}) != 16 or
+                any(not p.get('uuid') or not str(p.get('player_name') or '').strip() or
+                    re.match(r'^(TEST|RESERVE)(?:\s|$)', str(p.get('player_name') or ''), re.I)
+                    for p in players)):
+            raise ValueError('native roster incomplete or placeholder: ' + key)
+        return rec['uuid'] if key.startswith('club:') else None
+
+    def league_keys(self, league):
+        k = tuple(league.get(x) for x in ('country', 'comp_id', 'division'))
+        if k not in self.leagues:
+            raise ValueError('unresolved native league source ' + str(k))
+        country, _, div = k
+        keys = set()
+        for key, rec in self.by_key.items():
+            team = rec['team']
+            if (key.startswith('club:') and
+                    self.logical_country.get(team['country_number'], team['country_number']) == country and
+                    team.get('league') == div):
+                keys.add(self.resolve(key))
+        if len(keys) != self.leagues[k]:
+            raise ValueError('native league roster/member count mismatch ' + str(k))
+        return keys
+
+    def first_keys(self, definition, definitions, seen=()):
+        """Conservative superset for qualification-driven first editions.
+        Unknown source types block only an unactivated definition; no guessed club.
+        """
+        did = definition['id']
+        if did in seen:
+            raise ValueError('first-edition dependency cycle ' + str(did))
+        first = definition.get('first_edition') or {}
+        keys = set()
+        for entry in first.get('entrants') or []:
+            kind = 'club' if 'club' in entry else 'nation' if 'nation' in entry else None
+            if kind is None or entry.get('source') != 'VERIFIED':
+                raise ValueError('unverified first-edition participant')
+            keys.add(kind + ':' + entry[kind])
+        if first.get('from_sources'):
+            for src in definition.get('next_entrants') or []:
+                kind = src.get('source')
+                if kind == 'LISTED':
+                    keys.update('club:' + k for k in src.get('clubs', []))
+                    keys.update('nation:' + k for k in src.get('nations', []))
+                elif kind == 'LEAGUE_RANK' and 'league' in src:
+                    keys.update(self.league_keys(src['league']))
+                elif src.get('competition') in definitions:
+                    keys.update(self.first_keys(definitions[src['competition']], definitions, seen + (did,)))
+                else:
+                    raise ValueError('unresolved first-edition source ' + str(kind))
+        if not keys:
+            raise ValueError('first-edition participants not resolved')
+        return keys
+
+    def first_rosters(self, definition, definitions):
+        return {uid for key in self.first_keys(definition, definitions)
+                if (uid := self.check(key)) is not None}
+
+    def exact_uuids(self, uuids):
+        """Existing league compiler has verified exact participant UUIDs."""
+        for uid in uuids:
+            keys = {self.resolve(k) for k in self.by_uuid.get(uid, []) if k.startswith('club:')}
+            if len(keys) != 1 or self.check(next(iter(keys))) != uid:
+                raise ValueError('unresolved or invalid league roster UUID ' + str(uid))
+        return set(uuids)
+
+
+def selftest():
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as td:
+        w = Path(td)
+        (w/'teams').mkdir()
+        (w/'competitions').mkdir()
+        players = [{'uuid':str(i), 'player_name':'PLAYER '+str(i)} for i in range(16)]
+        rec = {'uuid':'club-a', 'team':{'country_number':20,'team_ordinal':0,'league':0},'players':players}
+        (w/'teams/T.json').write_text(json.dumps({'teams':[rec]}))
+        (w/'competitions/leagues.json').write_text(json.dumps({'leagues':[{'comp':{'team_number':20,'comp_id':61},'divisions':[{'teams':1}]}]}))
+        n = NativeRosters(w)
+        d = {'id':1,'first_edition':{'entrants':[{'club':'20:1','source':'VERIFIED'}]}}
+        assert n.first_rosters(d,{1:d}) == {'club-a'}
+        assert n.exact_uuids(['club-a']) == {'club-a'}
+        q = {'id':2,'first_edition':{'from_sources':True},'next_entrants':[{'source':'LEAGUE_RANK','league':{'country':20,'comp_id':61,'division':0}}]}
+        assert n.first_rosters(q,{2:q}) == {'club-a'}
+        for bad in ({'id':3,'first_edition':{'entrants':[{'club':'20:2','source':'VERIFIED'}]}},
+                    {'id':4,'first_edition':{'entrants':[{'club':'20:1','source':'P'}]}},
+                    {'id':5,'first_edition':{'from_sources':True},'next_entrants':[{'source':'UNKNOWN'}]}):
+            try:
+                n.first_rosters(bad,{})
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('unverified roster accepted')
+        n.by_key['club:20:1']['players'][0]['player_name'] = 'TEST 1'
+        try:
+            n.first_rosters(d,{1:d})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('placeholder accepted')
+    print('PASS native first-edition roster identity / missing / placeholder guards')

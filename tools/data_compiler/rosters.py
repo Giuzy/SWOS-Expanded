@@ -52,7 +52,7 @@ def candidate_packets(country=None):
                                        'position': {'state': STATE_POSITION.get(pos.get('status'), '?'),
                                                     'value': pos.get('swosCode'), 'sources': srcs}},
                             'provenance': {'producer': 'import_candidates/' + path.name},
-                            '_country': doc.get('country'), '_status': g.get('status')})
+                            '_country': doc.get('country'), '_clubKey': club.get('clubKey'), '_status': g.get('status')})
     return out
 
 
@@ -60,17 +60,18 @@ PROOF_FIELDS = ('clubKey', 'clubId', 'source', 'sourceId', 'candidateName', 'ful
                 'position', 'shirt', 'cutoff', 'identityEvidence', 'membershipEvidence', 'sources')
 
 
-def verified_proofs(match):
+def verified_proofs(match, club_keys=None, candidates=None):
     """Reviewed player packets (all required fields V) -> planner proofs."""
     proofs, rejected = [], []
+    associations = {}
+    if club_keys is None:
+        for c in candidate_packets() if candidates is None else candidates:
+            associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
     ok, bad = packets.load_dir(VERIFIED) if VERIFIED.is_dir() else ([], [])
     rejected += ['%s: %s' % (p.name, e) for p, e in bad]
     for path, p in ok:
         st = packets.field_status(p)
         if p['domain'] != 'player' or p['world'] != '2627':
-            continue
-        if not match(world='2627', country=p['identity'].get('nationality'), confederation=None,
-                     key=p['identity']['key'], name=p['identity']['name']):
             continue
         need = ('identity', 'club', 'name', 'position', 'shirt')
         if any(st.get(k) != 'PUBLISHABLE' for k in need):
@@ -86,18 +87,46 @@ def verified_proofs(match):
         if miss:
             rejected.append('%s: proof incomplete (%s)' % (path.name, ', '.join(miss)))
             continue
+        if club_keys is not None:
+            if proof['clubKey'] not in club_keys:
+                continue
+        else:
+            countries = associations.get(proof['clubKey'], set())
+            if len(countries) != 1 or not match(world='2627', country=next(iter(countries)), confederation=None,
+                                                key=p['identity']['key'], name=p['identity']['name']):
+                continue
         proofs.append(proof)
     return proofs, rejected
 
 
+def prepare_for_clubs(club_keys, out):
+    """Plan verified EXTRA for exact participant club UUIDs; never writes."""
+    if not club_keys:
+        return {}
+    proofs, rejected = verified_proofs(lambda **k: True, club_keys=club_keys)
+    out.extend('ROSE CONTESTUALI non pubblicabile ' + r for r in rejected)
+    if not proofs:
+        out.append('RESULT ROSE CONTESTUALI | club=%d | giocatori V da aggiungere=0' % len(club_keys))
+        return {}
+    sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+    import verified_extra_batch as veb
+    import publish_files
+    docs, outcomes = veb.prepare(ROOT, proofs)
+    out.extend('ROSE CONTESTUALI %s: %s' % (key, status) for key, status in outcomes)
+    out.append('RESULT ROSE CONTESTUALI | club=%d | giocatori V=%d | EXTRA pianificati=%d | file=%d' %
+               (len(club_keys), len(proofs), sum(s == 'APPEND_PREPARED' for _, s in outcomes), len(docs)))
+    return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
+
+
 def report(match, apply):
     lines = []
-    cands = [p for p in candidate_packets() if match(world='2627', country=p['_country'], confederation=None,
+    candidates = candidate_packets()
+    cands = [p for p in candidates if match(world='2627', country=p['_country'], confederation=None,
                                                       key=p['identity']['key'], name=p['identity']['name'])]
     st = Counter(p['_status'] for p in cands)
     lines.append('ROSE candidati dalla ricerca=%d (%s); nessuno è V: restano candidati, non importati'
                  % (len(cands), ', '.join('%s=%d' % kv for kv in sorted(st.items()))))
-    proofs, rejected = verified_proofs(match)
+    proofs, rejected = verified_proofs(match, candidates=candidates)
     for r in rejected[:30]:
         lines.append('ROSE non pubblicabile ' + r)
     if not proofs:

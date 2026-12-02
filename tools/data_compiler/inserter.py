@@ -36,19 +36,21 @@ import gate  # noqa: E402
 import ids  # noqa: E402
 import packets  # noqa: E402
 import review  # noqa: E402
+import roster_dependencies
+import rosters
+from operator_ui import ui, heading, ask, choose_country, choose_fields, progress, result_line
 
 PACKETS = ROOT / 'docs/competition_research/packets'
 
 
 def prompt(msg):
-    print(msg, flush=True)
-    return input().strip()
+    return ask(msg)
 
 
 def choose_domains(text):
     t = text.upper().replace(' ', '').replace(',', '')
     if t in ('', 'TUTTO', 'ALL'):
-        return ('C', 'R', 'S', 'K')
+        return ('C',)
     if not t or any(c not in 'CRSK' for c in t):
         raise ValueError('Domini: C, R, S, K o combinazioni (es. CK)')
     return tuple(dict.fromkeys(t))
@@ -56,12 +58,19 @@ def choose_domains(text):
 
 def selection(mode):
     """Returns a predicate on (world, country, confederation, competition key)."""
-    if mode in ('1', '3'):
+    if mode == '1':
         return lambda **k: True, 'tutto'
-    kind = prompt('Selezione: 1 - paese (codice FIFA)  2 - confederazione  3 - competizione internazionale (chiave o nome)')
+    heading('SELEZIONE')
+    kind = prompt('1 - PAESE\n2 - CONFEDERAZIONE\n3 - COMPETIZIONE INTERNAZIONALE\nT - TUTTO\n0 - INDIETRO').upper()
+    if kind == '0':
+        return None, ''
+    if kind == 'T':
+        return lambda **k: True, 'tutto'
     if kind == '1':
-        c = prompt('Codice paese (es. ITA):').upper()
-        return (lambda **k: k.get('country') == c), 'paese ' + c
+        c = choose_country(ROOT)
+        if c is None:
+            return None, ''
+        return (lambda **k: (k.get('country') or 'GLOBAL_' + str(k.get('world'))) == c), 'paese ' + c
     if kind == '2':
         c = prompt('Confederazione (' + ', '.join(packets.CONFEDERATIONS) + '):').upper()
         if c not in packets.CONFEDERATIONS:
@@ -233,6 +242,8 @@ def classify(p, r):
         return 'PRONTA'
     if r['status'] == 'NOT_CONNECTED' or (r.get('reason') or '').startswith('9697 CE definition file'):
         return 'CAPACITA CE MANCANTE'
+    if (r.get('reason') or '').startswith('rose/club prima attivazione:'):
+        return 'CLUB / ROSE MANCANTI'
     if p.get('_dependencyErrors') or (r.get('reason') or '').startswith('packet dependency'):
         return 'IDENTITA O DIPENDENZE IRRISOLTE'
     f = p['fields']
@@ -254,11 +265,37 @@ def classify(p, r):
 
 def run_competitions(mode, match, apply, approved_partial, years, out):
     contract = ce_contract.build()
-    ce_contract.write(contract)
+    if apply:
+        ce_contract.write(contract)
+    ui('ANALISI PACCHETTI CE...')
     chosen, bad = ce_packets(match)
     for path, err in bad:
         out.append('PACCHETTO NON VALIDO %s: %s' % (path.relative_to(ROOT), err))
-    results = [compile_ce.compile_packet(p, contract, approved_partial) for _, p in chosen]
+    results = []
+    for n, (_, p) in enumerate(chosen, 1):
+        results.append(compile_ce.compile_packet(p, contract, approved_partial))
+        progress('PACCHETTI CE', n, len(chosen))
+    # A new competition cannot publish a synthetic/absent first-edition club roster.
+    # Existing native club attributes are preserved; verified EXTRA are staged with CE.
+    active = json.loads(compile_ce.CE_FILE.read_text(encoding='utf-8'))['competitions']
+    active_by_id = {d['id']: d for d in active}
+    all_defs = dict(active_by_id)
+    all_defs.update({r['definition']['id']: r['definition'] for r in results if r['status'] == 'READY'})
+    roster_index = None
+    for r in results:
+        if r['status'] != 'READY':
+            continue
+        d = r['definition']
+        old = active_by_id.get(d['id'])
+        # Only a genuinely new definition (or a changed entrant set) needs the first activation check.
+        if old is not None and old.get('first_edition') == d.get('first_edition') and old.get('next_entrants') == d.get('next_entrants'):
+            continue
+        try:
+            if roster_index is None:
+                roster_index = roster_dependencies.NativeRosters(compile_ce.CE_FILE.parent.parent)
+            r['_rosterClubs'] = roster_index.first_rosters(d, all_defs)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            r.update(status='BLOCKED', reason='rose/club prima attivazione: ' + str(exc))
     block_unready_refs(chosen, results)
     names = {p['identity']['key']: (((p['fields'].get('identity') or {}).get('value') or {}).get('name') or p.get('_name') or '')
              for _, p in chosen}
@@ -301,11 +338,24 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
         out.append('ADOZIONE: %d definizioni ora sotto il compilatore (stesso contenuto, aggiunto packet_key; backup: %s)' %
                    (sum(a == 'ADOPTED' for a in actions.values()), bak.relative_to(ROOT) if bak else '-'))
         changed = False
+    roster_docs = {}
+    if changed and semantic:
+        club_keys = set()
+        for r in results:
+            if r['status'] == 'READY' and (actions.get(r['key']) in ('ADDED', 'UPDATED') or r['key'] in post_keys):
+                club_keys.update(r.get('_rosterClubs', set()))
+        roster_docs = rosters.prepare_for_clubs(club_keys, out)
     if apply and changed:
+        ui('CANCELLO CE REALE: %d ANNI (DATI TEMPORANEI)...' % years)
         out.append('Cancello CE reale (%d anni, dati temporanei)...' % years)
         gate_files = {'competitions/ce_competitions.json': patched}
         if cal_bytes != cal_old:
             gate_files['competitions/league_calendar.json'] = cal_bytes
+        world_prefix = 'data_json/worlds/2627/'
+        for path, data in roster_docs.items():
+            if not path.startswith(world_prefix + 'squad_extras/'):
+                raise ValueError('invalid contextual roster path ' + path)
+            gate_files[path[len(world_prefix):]] = data
         gate_rep = gate.run(gate_files, years=years)
     summary_at = len(out)   # the summary is placed BEFORE the per-competition detail
     for (_, p), r in zip(chosen, results):
@@ -362,10 +412,14 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
                        ((gate_rep or {}).get('error') or base.get('error') or
                         ', '.join('%s %s' % x for x in failing)))
         else:
-            if cal_bytes != cal_old:   # postseason: definition + promotion link + cup together, atomically with rollback
+            if cal_bytes != cal_old or roster_docs:   # CE + verified EXTRA and/or postseason links in one rollback batch
                 import publish_files
-                publish_files.publish({'data_json/worlds/2627/competitions/ce_competitions.json': patched,
-                                       'data_json/worlds/2627/competitions/league_calendar.json': cal_bytes})
+                files = dict(roster_docs)
+                files['data_json/worlds/2627/competitions/ce_competitions.json'] = patched
+                if cal_bytes != cal_old:
+                    files['data_json/worlds/2627/competitions/league_calendar.json'] = cal_bytes
+                publish_files.publish(files)
+                out.append('RESULT ROSE CONTESTUALI PUBBLICAZIONE | file EXTRA=%d' % len(roster_docs))
                 bak = None
             else:
                 bak = compile_ce.publish(patched)
@@ -375,6 +429,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
             ids.save_ledger(led)
             out.append('PUBBLICATO ce_competitions.json (backup: %s)' % (bak.relative_to(ROOT) if bak else 'nessuna modifica'))
     # league divisions: the reviewed league route, same selection
+    ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
     league = run_leagues(mode, match, apply, out, years)
     league += ' | ' + run_pools(match, apply, years, out)
@@ -382,6 +437,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
                % (len(results), sum(r['status'] == 'READY' for r in results),
                   sum(r['status'] == 'BLOCKED' for r in results), sum(r['status'] == 'NOT_CONNECTED' for r in results),
                   published, league))
+    return [(p, r, actions.get(r['key']), r['key'] in post_keys) for (_, p), r in zip(chosen, results)]
 
 
 def native_club_names():
@@ -431,7 +487,7 @@ def run_new_country_clubs(match, out):
     out.append('NUOVI CLUB (candidati campionato): %d competizioni; creazione nativa NON eseguita: servono colori maglia, tattica e allenatore verificati' % len(rows))
     out.extend('    ' + r for r in rows[:12])
     drafts = list((PACKETS / '2627' / 'clubs').rglob('*.json')) if (PACKETS / '2627' / 'clubs').is_dir() else []
-    out.append('    bozze club (divisa, allenatore, tattica 0) preparate dalla ricerca: %d; da confermare nel menu «Rivedi bozze» (stato P)' % len(drafts))
+    out.append('    bozze club dalla ricerca: %d; P resta non pubblicabile senza verifica documentata' % len(drafts))
 
 
 def run_leagues(mode, match, apply, out, years=5):
@@ -453,7 +509,8 @@ def run_leagues(mode, match, apply, out, years=5):
                match(world=t.get('world'), country=t.get('country'), confederation=None,
                      key=str(t.get('row')), name=t.get('label'))]
     results, packets_rows = [], []
-    for t in targets:
+    for n, t in enumerate(targets, 1):
+        progress('CAMPIONATI ' + str(t.get('country') or ''), n, len(targets))
         try:
             r = dp.run_target(t, manifest)
             if r['status'] == 'CALENDAR_PACKET_REVIEWED':
@@ -469,8 +526,15 @@ def run_leagues(mode, match, apply, out, years=5):
             if not rep.get('ok') or not base.get('ok') or worse:
                 return False, rep.get('error') or base.get('error') or ', '.join('%s %s' % x for x in worse)
             return True, 'ok'
+        def contextual_rosters(rows):
+            roster_index = roster_dependencies.NativeRosters(ROOT / 'data_json/worlds/2627')
+            keys = set()
+            for row in rows:
+                keys.update(roster_index.exact_uuids(row['calendarCompilerInput']['participantUuids']))
+            return rosters.prepare_for_clubs(keys, out)
         compiled = {x['row']: x for x in publish(ROOT, packets_rows, apply=apply,
-                                                 gate_fn=league_gate if apply else None)}
+                                                 gate_fn=league_gate if apply else None,
+                                                 companion_fn=contextual_rosters)}
         for r in results:
             if r['status'] == 'CALENDAR_PACKET_REVIEWED':
                 c = compiled[r['target']['row']]
@@ -548,6 +612,7 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         out.append('    MANCANTI/ESCLUSI: ' + '; '.join('%s x%d: %s' % (k[0], v, k[1]) for k, v in sorted(miss.items(), key=lambda kv: -kv[1])))
 
 
+def run_rosters(mode, match, apply, out):
     import rosters
     out.extend(rosters.report(match, apply))
 
@@ -575,6 +640,9 @@ def main():
     compile_ce.selftest()
     gate.selftest()
     review.selftest()
+    import operator_ui
+    operator_ui.selftest()
+    roster_dependencies.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
     coaches.selftest()
     coach_research.selftest()
@@ -589,29 +657,95 @@ def main():
         return 0
     if a.review:
         return 0 if review.run(PACKETS) >= 0 else 1
-    if prompt('0 - Inserimento dati   1 - Rivedi bozze (conferma P -> V)') == '1':
-        review.run(PACKETS)
-        return 0
-    domains = choose_domains(prompt('Cosa inserire? C = competizioni, R = rose, S = statistiche EA, K = club nuovi (es. C, CK; invio = tutto)'))
-    mode = prompt('1 - Inserisci tutto il verificato\n2 - Seleziona per paese / confederazione / competizione internazionale\n3 - Solo verifica e lacune (nessuna scrittura)\n0 - Esci')
+    heading('SWOS EXPANDED - INSERIMENTO DATI')
+    mode = prompt('1 - INSERISCI TUTTO IL VERIFICATO\n2 - INSERISCI PER PAESE / CONFEDERAZIONE / COMPETIZIONE\n3 - VERIFICA DATI E LACUNE (SOLA LETTURA)\n4 - RICERCA MIRATA PER CAMPO\n0 - ESCI')
     if mode == '0':
         return 0
+    if mode == '4':
+        import subprocess
+        country = None
+        scope = prompt('1 - TUTTI I PAESI\n2 - SCEGLI PAESE\n0 - INDIETRO')
+        if scope == '0':
+            return 0
+        if scope == '2':
+            country = choose_country(ROOT)
+            if country is None:
+                return 0
+        elif scope != '1':
+            raise ValueError('Scelta non valida')
+        fields = choose_fields(ROOT, country)
+        if not fields:
+            return 0
+        heading('RICERCA MIRATA IN CORSO')
+        ui('SOLO EVIDENZE E LACUNE SELEZIONATE. NESSUNA PUBBLICAZIONE AUTOMATICA.')
+        cmd = [sys.executable, '-u', str(ROOT / 'tools/competition_research/strict_online.py'), '--fields', ','.join(fields)]
+        if country:
+            cmd += ['--country', country]
+        rc = subprocess.call(cmd, cwd=ROOT)
+        ui('RICERCA TERMINATA - ESITO %d. DETTAGLI NEL LOG.' % rc)
+        return rc
     if mode not in ('1', '2', '3'):
         raise ValueError('Scelta non valida')
+    domains = choose_domains(prompt('C - COMPETIZIONI\nR - ROSE\nK - CLUB NUOVI\nS - STATISTICHE EA (SOLO DATI, CONVERSIONE SOSPESA)\nINVIO = C (COMPETIZIONI + ROSE VERIFICATE); COMBINAZIONI AMMESSE'))
     match, label = selection(mode)
+    if match is None:
+        return 0
     apply = mode in ('1', '2')
     approved = tuple(x for x in a.approve_partial.split(',') if x)
     out = ['INSERIMENTO domini=%s modo=%s selezione=%s scrittura=%s' % (''.join(domains), mode, label, 'SI' if apply else 'NO')]
+    comp_rows = []
+    heading('ELABORAZIONE - ' + label)
     if 'C' in domains:
-        run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out)
-    if 'R' in domains:
+        comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out)
+    if 'R' in domains and 'C' not in domains:
         run_rosters(mode, match, apply, out)
+    elif 'R' in domains:
+        out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:
         run_stats(mode, match, apply, out)
     if 'K' in domains:
-        run_new_clubs(mode, match, apply, out)
+        # New K packets do not yet bind a planned native UUID to a verified CE participant.
+        # With C never publish an independent club batch after a failed competition gate.
+        run_new_clubs(mode, match, apply and 'C' not in domains, out)
+        if 'C' in domains:
+            ui('CLUB NUOVI: SOLO VERIFICA IN C+K; SERVE IDENTITA CE ESATTA PRIMA DELLA PUBBLICAZIONE.')
     for line in out:
         print(line)
+    heading('RIEPILOGO FINALE')
+    if comp_rows:
+        from collections import Counter
+        modern = [(p, r, act, post) for p, r, act, post in comp_rows if p['world'] == '2627']
+        ready = [(p, r) for p, r, act, post in modern if r['status'] == 'READY' and
+                 (post or act in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT'))]
+        ui('PACCHETTI CE 2627: %d  |  COMPILABILI: %d  |  BLOCCATI: %d' %
+           (len(modern), len(ready), len(modern)-len(ready)))
+        ui('9697 FUORI PRIORITA: %d (DATI CONSERVATI)' % (len(comp_rows)-len(modern)))
+        classes = Counter(classify(p, r) if r['status'] != 'READY' else 'CONFLITTO / MENU'
+                          for p, r, act, post in modern if not (r['status'] == 'READY' and
+                          (post or act in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT'))))
+        for name, count in classes.most_common():
+            ui('  %-32s %5d' % (name, count))
+        if ready:
+            heading('COMPILABILI - PRIMA DEL GATE')
+            for p, r in ready[:15]:
+                ui('  ' + str(r['definition'].get('name') or p.get('_name') or r['key'])[:90])
+            if len(ready) > 15:
+                ui('  ... ALTRI %d NEL LOG' % (len(ready)-15))
+        blocked = Counter(p['identity'].get('country') or 'INTERNAZIONALI'
+                          for p, r, act, post in modern if not (r['status'] == 'READY' and
+                          (post or act in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT'))))
+        if blocked:
+            heading('PAESI CON PIU BLOCCHI')
+            for country, count in blocked.most_common(10):
+                ui('  %-22s %5d' % (country, count))
+            if len(blocked) > 10:
+                ui('  ... ALTRI PAESI NEL LOG')
+    for line in out:
+        result_line(line)
+        if line.startswith(('NON PUBBLICATO:', 'POOL NON PUBBLICATI:', 'PUBBLICATO ', 'ADOZIONE:')):
+            ui(line[:160])
+    ui()
+    ui('DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log')
     return 0
 
 

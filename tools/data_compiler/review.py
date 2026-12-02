@@ -50,18 +50,31 @@ def run(root, ask=input, say=print):
     items = drafts(root)
     say('Bozze (P) da rivedere: %d' % len(items))
     done = 0
+    confirmed = set()
     for i, (path, p, name, f) in enumerate(items, 1):
+        if (str(path), name) in confirmed:
+            continue
         say('\n[%d/%d] %s | campo %s' % (i, len(items), p['identity']['key'], name))
         say('Valore: ' + summary(f['value']))
         for s in f['sources'][:3]:
             say('Fonte: ' + str(s.get('url') or s.get('ref')))
-        a = ask('Confermare come verificato (V)?  s = si, invio = salta, q = esci').strip().lower()
+        a = ask('Confermare come verificato (V)?  s = si, a = si a TUTTI i campi P di questo pacchetto, invio = salta, q = esci').strip().lower()
         if a == 'q':
             break
-        if a == 's':
+        if a in ('s', 'a'):
             confirm(path, name)
             done += 1
             say('-> V')
+            if a == 'a':
+                for p2, _, n2, _ in items[i:]:
+                    if p2 == path and n2 != name and Path(p2).exists():
+                        try:
+                            confirm(p2, n2)
+                            confirmed.add((str(p2), n2))
+                            done += 1
+                            say('-> V (%s)' % n2)
+                        except ValueError:
+                            pass
     say('Confermati: %d' % done)
     return done
 
@@ -82,6 +95,12 @@ def selftest():
         assert run(d, ask=lambda m: 's', say=lambda *a: None) == 1
         r = json.loads(f.read_text())['fields']['table']
         assert r['state'] == 'V' and r['confirmedBy'] == 'user' and Path(d, 'x.json.bak').exists()
+        assert not drafts(d)
+        p['fields']['name'] = {'state': 'P', 'value': 'X', 'sources': src}
+        p['fields']['table'] = {'state': 'P', 'value': {'a': 1}, 'sources': src}
+        f2 = Path(d) / 'y.json'
+        f2.write_text(json.dumps(p), encoding='utf-8')
+        assert run(d, ask=lambda m: 'a', say=lambda *x: None) == 2     # 'a': every P field of the packet at once
         assert not drafts(d)
     print('PASS review: P becomes V only on an explicit yes, atomic with backup')
 

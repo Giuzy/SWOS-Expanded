@@ -188,6 +188,8 @@ class Run:
             # resumable, only clubs still without a verified position, limited per run
             self.write("Posizioni dei club (gruppi geografici del CE)...\n")
             self.python(sys.executable, ROOT / "tools/data_compiler/locations.py", "--run")
+            self.write("Bozze dei club dei paesi nuovi (divise, allenatore)..."+chr(10))
+            self.python(sys.executable, ROOT / "tools/data_compiler/club_drafts.py", "--run")
         return rc
 
 

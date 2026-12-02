@@ -1,7 +1,7 @@
 {
  "schema": "ce-capabilities-1",
  "generatedFrom": "sorgenti/src (expanded_ce_engine.c, expanded_ce_rules.c, expanded_ce_draw.c, expanded_ce_table.c, expanded_ce_definitions.c, expanded_ce_admin.c, expanded_universal_json_leagues.c, expanded_ce_discipline.c, expanded_ce_player_discipline.c, expanded_international_windows.c, expanded_fifa_ranking.c, expanded_edition_archive.c)",
- "sourceSha256": "34688a94b38322d8b4d1fe97079626dce4b2e6a5f6a4854e86e04e5e0c208ca9",
+ "sourceSha256": "54a532e5791711dc5ab40f2065089e0dc6f5f549782d81579e725e11e8cbfab4",
  "note": "Derived from the CE readers. A path not listed here is NOT CONNECTED: the compiler must not write it.",
  "dataFiles": {
   "ce_competitions.json": {

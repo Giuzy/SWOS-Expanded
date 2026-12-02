@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORLD_DIRS = ('competitions', 'rankings')
+WORLD_DIRS = ('competitions', 'rankings', 'teams', 'squad_extras')
 
 
 def _env():

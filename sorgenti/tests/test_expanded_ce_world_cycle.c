@@ -26,6 +26,9 @@
 #include "expanded_universal_live.h"
 #include "world.h"
 #include "expanded_ce_shared_pool_data.h"
+#include "expanded_universal_career_dispatch.h"
+#include "expanded_world_live.h"
+#include <dirent.h>
 /* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
 static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
     {35,192,"SPAIN_POOL.json",4,0},{14,193,"GERMANY_POOL.json",4,0},{25,195,"HOLLAND_POOL.json",6,0},
@@ -33,20 +36,44 @@ static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"B
 const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
 uint32_t ExpCeViewer_TestBuild(uint32_t def_id,char *title,size_t n);   /* EXP_CE_VIEWER_PURE */
 
-TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey k)
+/* v00.13.388: the first season is built by the REAL catalog + ExpandedUniversalLive_Start (the runtime path);
+ * only the OG / platform symbols those modules call are mocked here. */
+uint16_t _quitToDos,_gameType,_selTeamNumber=0xffffu,_youreSacked;
+TeamFileEx _careerTeam;
+uint16_t GetAveragePlayerPrice(TeamFileEx *team)
 {
-    static TeamFileEx t;
-    memset(&t,0,sizeof t);
-    snprintf((char *)t.team.teamName,sizeof t.team.teamName,"C%u-%u",
-             (unsigned)(k.stable_club>>16),(unsigned)(k.stable_club&0xffffu));
-    return &t;
+    uint16_t sum=0u;
+    unsigned i;
+    for(i=0u;i<16u;++i)sum+=(uint8_t)team->players[i].price;
+    return (uint16_t)(sum/16u);
 }
-int ExpandedUniversalLive_ClubNameCompare(void *u,ExpandedClubKey a,ExpandedClubKey b)
-{(void)u;return a.stable_club<b.stable_club?-1:a.stable_club>b.stable_club;}
+int16_t MatchSim_PriceRankOffset(int16_t diff,int16_t totalTeams)
+{
+    int32_t divisor=(int32_t)totalTeams-1,pct;
+    if(!divisor)return 0;
+    pct=(int32_t)diff*100/divisor;
+    if(pct>50)pct=50;
+    if(pct< -50)pct=-50;
+    return (int16_t)(pct>>1);
+}
+void Platform_UniversalCpuProgress(uint32_t count){(void)count;}
+void Platform_UniversalCpuPump(void){}
+void Platform_ResourceSample(unsigned mode){(void)mode;}
+static ExpandedWorldClockProvider s_provider;
+void ExpandedWorldLive_SetClockProvider(ExpandedWorldClockProvider p){s_provider=p;}
+int ExpandedUniversal_NativeTeamKey(const TeamFileEx *t,ExpandedClubKey *out){(void)t;(void)out;return 0;}
+void ExpandedUniversal_NativeSetResultPrompt(int on){(void)on;}
+ExpandedUniversalResult ExpandedUniversal_CareerExecuteNext(int32_t d,ExpandedUniversalNativeMatch *m)
+{(void)d;(void)m;return EXP_UNIVERSAL_EMPTY;}
+ExpandedUniversalResult ExpandedUniversal_CareerExecuteNextCpuBatch(int32_t d,ExpandedUniversalNativeMatch *m)
+{(void)d;(void)m;return EXP_UNIVERSAL_EMPTY;}
+void PenaltyShootoutScorerPair(int16_t *a,uint16_t *b){*a=5;*b=4;}
+void ExpandedPlayerIdentity_EnsureBuilt(void){}
 void *swos_io_realloc(void *p,uint32_t n){return realloc(p,n);}
 void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
+const char *World_Tag(void){return "2627";}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
 uint8_t World_FileCountry(uint8_t f){return f;}
 uint16_t World_Slot(uint8_t f,uint8_t o){(void)f;return o;}
@@ -61,8 +88,6 @@ const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
     return buf;
 }
 unsigned long long Platform_NowMs(void){return 0;}
-void ExpandedUniversalLive_ResetCpuBatch(void){}
-void ExpandedUniversalLive_RegisterClock(void){}
 int CarWriter_TakeFailure(void){return 0;}
 
 static char s_disk[1<<27];
@@ -217,39 +242,155 @@ static int em_rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t 
 }
 static uint32_t s_leagues,s_skipped;
 static uint32_t s_comp[512];
+/* One club of the native team files -> TeamFileEx, the record the runtime importer feeds to the catalog */
+static int load_clubs(void)
+{
+    char root[1024],path[1400];
+    DIR *dir;
+    struct dirent *de;
+    uint32_t added=0u;
+    (void)swos_data_path("data_json/worlds/2627/teams",root,(uint32_t)sizeof root);
+    dir=opendir(root);
+    assert(dir);
+    while((de=readdir(dir))!=NULL) {
+        FILE *f;
+        long size;
+        char *bytes;
+        const char *arr=NULL;
+        int al=0,off=0,ko,kl,vo,vl,vt;
+        double cname=0;
+        size_t nl=strlen(de->d_name);
+        if(nl<6u || strcmp(de->d_name+nl-5u,".json")!=0)continue;
+        snprintf(path,sizeof path,"%s/%s",root,de->d_name);
+        f=fopen(path,"rb");
+        if(!f)continue;
+        fseek(f,0,SEEK_END);size=ftell(f);fseek(f,0,SEEK_SET);
+        bytes=(char *)malloc((size_t)size+1u);
+        if(!bytes || fread(bytes,1,(size_t)size,f)!=(size_t)size){free(bytes);fclose(f);continue;}
+        fclose(f);bytes[size]=0;
+        {   char cn[64];   /* club files only (country_name present); guest and pool files are not leagues */
+            if(mjson_get_string(bytes,(int)size,"$.country_name",cn,(int)sizeof cn)<=0 ||
+               mjson_find(bytes,(int)size,"$.teams",&arr,&al)!=MJSON_TOK_ARRAY){free(bytes);continue;}
+        }
+        (void)cname;
+        while((off=mjson_next(arr,al,off,&ko,&kl,&vo,&vl,&vt))>0) {
+            const char *o=arr+vo;
+            double cn=0,to=0,lg=0,gl=0;
+            char nm[40];
+            static TeamFileEx t;
+            if(vt!=MJSON_TOK_OBJECT ||
+               mjson_get_number(o,vl,"$.team.country_number",&cn)<=0 ||
+               mjson_get_number(o,vl,"$.team.team_ordinal",&to)<=0 ||
+               mjson_get_number(o,vl,"$.team.league",&lg)<=0)continue;
+            memset(&t,0,sizeof t);
+            t.team.countryNumber=(uint8_t)cn;t.team.teamOrdinal=(uint8_t)to;t.team.league=(uint8_t)lg;
+            if(mjson_get_number(o,vl,"$.team.global_team_number",&gl)>0)t.team.globalTeamNumber=(uint16_t)gl;
+            if(mjson_get_string(o,vl,"$.team.team_name",nm,(int)sizeof nm)>0)
+                snprintf((char *)t.team.teamName,sizeof t.team.teamName,"%.16s",nm);
+            if(ExpandedUniversalCatalog_AddClub(&t))++added;
+        }
+        free(bytes);
+    }
+    closedir(dir);
+    return added>0u;
+}
 static void first_seasons(void)
 {
-    static ExpandedUniversalFixture fx[8192];
-    uint32_t i,next_slot[256];
-    memset(next_slot,0,sizeof next_slot);
-    for(i=0;i<256u;++i)next_slot[i]=1u;
+    /* the SAME sequence as the runtime importer: catalog Begin, one AddLeague per league rule, AddClub for
+     * every club, Seal (real planner, pairings, day profile, collisions), then ExpandedUniversalLive_Start */
+    uint32_t i;
+    assert(ExpandedUniversalCatalog_Begin());
     for(i=0;i<ExpandedUniversalJsonLeagues_Count();++i) {
         ExpandedUniversalJsonLeague L;
-        Em e;
-        int32_t start=0,day0;
-        ExpandedWorldDate w;
-        uint16_t yy;
-        if(!ExpandedUniversalJsonLeagues_At(i,&L) || !L.has_calendar || L.declared_clubs<2u ||
-           L.declared_clubs>64u){++s_skipped;continue;}
-        e.comp=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
-        if(!ExpCe_Definition(e.comp)){++s_skipped;continue;}
-        /* first window start on or after 2 July 2026 */
-        for(yy=2026u;yy<=2027u;++yy) {
-            w.year=yy;w.month=L.first_month;w.day=L.first_day;
-            if(ExpandedWorld_DateToIndex(w,&start) && start>=D(2026,7,2))break;
-        }
-        if(yy>2027u){++s_skipped;continue;}
-        day0=start;
-        while(ExpandedWorld_Weekday(day0)!=6)++day0;   /* first Sunday */
-        e.comp=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
-        e.out=fx;e.n=0u;e.clubs=L.declared_clubs;e.slot0=next_slot[L.country];e.div=L.division;
-        e.country=L.country;e.start=start;e.day0=day0;e.step=7;
-        next_slot[L.country]+=L.declared_clubs;
-        if(!ExpandedUniversal_GenerateRoundRobin(e.clubs,(L.meetings>=1u && L.meetings<=4u)?L.meetings:2u,em_rr,&e) ||
-           !ExpandedUniversal_CarInsertFixtures(fx,e.n)){++s_skipped;continue;}
-        if(s_leagues<512u)s_comp[s_leagues]=e.comp;
-        ++s_leagues;
+        if(!ExpandedUniversalJsonLeagues_At(i,&L) || !L.has_calendar){++s_skipped;continue;}
+        if(ExpCe_Definition(ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division)) &&
+           ExpandedUniversalCatalog_AddLeague(L.country,L.comp_id,L.division,L.begin_phase,L.end_phase,L.meetings))
+            ++s_leagues;
+        else ++s_skipped;
     }
+    assert(load_clubs());
+    assert(ExpandedUniversalCatalog_Seal());
+    assert(ExpandedUniversalLive_Start());
+}
+static int cmp_u64(const void *a,const void *b)
+{const uint64_t x=*(const uint64_t *)a,y=*(const uint64_t *)b;return x<y?-1:x>y;}
+/* v00.13.388: the first season produced by the real catalog planner must be a complete, valid season:
+ * every league plays n*(n-1)*meetings games, every club (n-1)*meetings, nothing after the league window
+ * ends, no club twice on one day (any competition), no repeated fixture. Result: [first-season] lines. */
+static void verify_first_season(void)
+{
+    uint32_t i,k,leagues=0u,bad=0u,special=0u,n=R()->fixture_count;
+    uint64_t *cd=(uint64_t *)malloc((size_t)n*2u*sizeof *cd);
+    uint32_t m=0u;
+    assert(cd);
+    for(i=0;i<n;++i) {
+        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        cd[m++]=((uint64_t)f->home.stable_club<<32)|(uint32_t)f->day_index;
+        cd[m++]=((uint64_t)f->away.stable_club<<32)|(uint32_t)f->day_index;
+    }
+    qsort(cd,m,sizeof *cd,cmp_u64);
+    for(i=1u;i<m;++i)assert(cd[i]!=cd[i-1u]);          /* no club twice on a day, in any competition */
+    free(cd);
+    for(k=0;k<ExpandedUniversalJsonLeagues_Count();++k) {
+        ExpandedUniversalJsonLeague L;
+        const uint32_t comp=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
+        uint32_t count=0u,per[512]={0};
+        uint32_t clubs[512],nc=0u,j;
+        int32_t last=INT32_MIN,wlast;
+        ExpandedWorldDate wd;
+        if(!ExpandedUniversalJsonLeagues_At(k,&L) || !L.has_calendar)continue;
+        {   const uint32_t cid=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
+            for(i=0;i<n;++i) {
+                const ExpandedUniversalFixture *f=&R()->fixtures[i];
+                uint32_t q;
+                if(f->key.edition.competition.stable_competition!=cid)continue;
+                ++count;
+                if(f->day_index>last)last=f->day_index;
+                for(q=0;q<2u;++q) {
+                    const uint32_t c=q?f->away.stable_club:f->home.stable_club;
+                    for(j=0;j<nc && clubs[j]!=c;++j){}
+                    if(j==nc){assert(nc<512u);clubs[nc++]=c;}
+                    ++per[j];
+                }
+            }
+        }
+        (void)comp;
+        if(!count)continue;
+        ++leagues;
+        {   /* the edition window that starts on/after START; seasons already under way at START (or with extra
+             * rounds / regional rules) are reported, not asserted: part of their games are in the past */
+            ExpandedWorldDate fd;
+            int32_t fidx=0;
+            uint16_t yy;
+            for(yy=2026u;yy<=2027u;++yy) {
+                fd=(ExpandedWorldDate){yy,L.first_month,L.first_day};
+                if(ExpandedWorld_DateToIndex(fd,&fidx) && fidx>=D(2026,7,2))break;
+            }
+            if(yy>2027u || L.extras.rounds || yy!=2026u) {++special;--leagues;continue;}
+            wd=(ExpandedWorldDate){(uint16_t)(yy+L.last_year_offset),L.last_month,L.last_day};
+        }
+        assert(ExpandedWorld_DateToIndex(wd,&wlast));
+        if(nc!=L.declared_clubs || count!=nc*(nc-1u)*(L.meetings?L.meetings:2u)/2u || last>wlast) {
+            static unsigned shown;
+            ++bad;
+            if(shown++<8u) {
+                ExpandedWorldDate ld={0};
+                (void)ExpandedWorld_IndexToDate(last,&ld);
+                printf("[first-season] VIOLATION country=%u comp=%u div=%u clubs=%u declared=%u games=%u expected=%u meetings=%u last=%04u-%02u-%02u window_last=%04u-%02u-%02u\n",
+                       (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division,(unsigned)nc,(unsigned)L.declared_clubs,
+                       (unsigned)count,(unsigned)(nc*(nc-1u)*(L.meetings?L.meetings:2u)/2u),(unsigned)L.meetings,
+                       (unsigned)ld.year,(unsigned)ld.month,(unsigned)ld.day,(unsigned)wd.year,(unsigned)wd.month,(unsigned)wd.day);
+            }
+        }
+        for(j=0;j<nc;++j)if(per[j]!=(nc-1u)*(L.meetings?L.meetings:2u))++bad;
+        if(L.country==20u && L.comp_id==61u && L.division>=2u && L.division<=4u) {   /* Serie C: official 2026/27 reference */
+            assert(count==380u && nc==20u && last==D(2027,4,25));
+            for(j=0;j<nc;++j)assert(per[j]==38u);
+        }
+    }
+    printf("[first-season] real catalog planner: leagues asserted=%u violations=%u; special (under way at START / extra rounds) reported only=%u; Serie C 380 games/group, 38/club, ends 2027-04-25\n",
+           (unsigned)leagues,(unsigned)bad,(unsigned)special);
+    assert(leagues>0u && bad==0u);
 }
 static const ExpCeEdition *edition_of(uint32_t comp,uint16_t year)
 {
@@ -271,12 +412,12 @@ static void setup(void)
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     free(s_ran);s_ran=NULL;s_ran_cap=0u;
     s_ran_n=s_dupes=s_admin=0u;
-    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},65536u));
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
     first_seasons();
     assert(s_leagues>0u);
-    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    /* ExpandedUniversalLive_Start already began the CE world exactly as the runtime does (no second begin) */
+    verify_first_season();
 }
 #define SUPERCOPPA 1310978u
 static uint32_t it_comp(uint32_t div){return ExpCe_LeagueCompetitionId(20u,61u,(uint8_t)div);}
@@ -418,7 +559,37 @@ int main(void)
                            (unsigned)dd.year,(unsigned)dd.month,(unsigned)dd.day,
                            (unsigned long)f->home.stable_club,(unsigned long)f->away.stable_club);
                 }
+                if(y==2026u && m==9u) {   /* fixtures of the competition as planned at the start of the season */
+                    uint32_t cnt=0u;int32_t lo=INT32_MAX,hi=INT32_MIN;
+                    for(q=0;q<R()->fixture_count;++q) {
+                        const ExpandedUniversalFixture *f=&R()->fixtures[q];
+                        if(f->key.edition.competition.stable_competition!=want)continue;
+                        ++cnt;if(f->day_index<lo)lo=f->day_index;if(f->day_index>hi)hi=f->day_index;
+                    }
+                    if(cnt) {
+                        ExpandedWorldDate d1={0},d2={0};
+                        (void)ExpandedWorld_IndexToDate(lo,&d1);(void)ExpandedWorld_IndexToDate(hi,&d2);
+                        printf("[planned] comp=%u fixtures=%u first=%04u-%02u-%02u last=%04u-%02u-%02u\n",(unsigned)want,(unsigned)cnt,
+                               (unsigned)d1.year,(unsigned)d1.month,(unsigned)d1.day,(unsigned)d2.year,(unsigned)d2.month,(unsigned)d2.day);
+                    }
+                }
                 dumped=today-1;
+            }
+        }
+        {   /* v00.13.388 diagnostic: SWOS_CE_DUMP_DAY=YYYY-MM-DD prints, once, every fixture planned on that day */
+            const char *dd=getenv("SWOS_CE_DUMP_DAY");
+            static int done_day;
+            unsigned yy2=0,mm2=0,dd2=0;
+            if(dd && !done_day && y==2026u && m==9u && sscanf(dd,"%u-%u-%u",&yy2,&mm2,&dd2)==3) {
+                int32_t idx=D((int)yy2,(int)mm2,(int)dd2);
+                uint32_t q;
+                done_day=1;
+                for(q=0;q<R()->fixture_count;++q) {
+                    const ExpandedUniversalFixture *f=&R()->fixtures[q];
+                    if(f->day_index==idx)
+                        printf("[day] %s comp=%u %lu-%lu\n",dd,(unsigned)f->key.edition.competition.stable_competition,
+                               (unsigned long)f->home.stable_club,(unsigned long)f->away.stable_club);
+                }
             }
         }
         blocked=0u;

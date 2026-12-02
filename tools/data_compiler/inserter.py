@@ -220,6 +220,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
         if cal_bytes != cal_old:
             gate_files['competitions/league_calendar.json'] = cal_bytes
         gate_rep = gate.run(gate_files, years=years)
+    summary_at = len(out)   # the summary is placed BEFORE the per-competition detail
     for r in results:
         line = '=== %s | %s | %s' % (r['key'], names.get(r['key'], ''), r['status'])
         if r.get('reason'):
@@ -241,6 +242,15 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
     for k, v in sorted(cls.items()):
         if k != 'PRONTA':
             out.append('    %s: %s' % (k, ', '.join(v[:12]) + (' ...' if len(v) > 12 else '')))
+    # compact summary at the top of the competitions block: what is ready, what blocks, the most common reasons
+    why = {}
+    for (_, p), r in zip(chosen, results):
+        if r['status'] != 'READY':
+            key = (classify(p, r) + ': ' + (r.get('reason') or ', '.join(r['notConnected'][:2]) or '?'))[:110]
+            why[key] = why.get(key, 0) + 1
+    head = ['RIEPILOGO COMPETIZIONI: %d pacchetti | %s' % (len(results), ' | '.join('%s=%d' % (k, len(v)) for k, v in sorted(cls.items())))]
+    head += ['    %3d  %s' % (n, k) for k, n in sorted(why.items(), key=lambda kv: -kv[1])[:8]]
+    out[summary_at:summary_at] = head
     published = 0
     if apply and changed:
         changed_ids = {r['definition']['id'] for r in results if r['status'] == 'READY'
@@ -320,6 +330,8 @@ def run_new_country_clubs(match, out):
                 len(similar), ', '.join(similar[:3]), len(new)))
     out.append('NUOVI CLUB (candidati campionato): %d competizioni; creazione nativa NON eseguita: servono colori maglia, tattica e allenatore verificati' % len(rows))
     out.extend('    ' + r for r in rows[:12])
+    drafts = list((PACKETS / '2627' / 'clubs').rglob('*.json')) if (PACKETS / '2627' / 'clubs').is_dir() else []
+    out.append('    bozze club (divisa, allenatore, tattica 0) preparate dalla ricerca: %d; da confermare nel menu «Rivedi bozze» (stato P)' % len(drafts))
 
 
 def run_leagues(mode, match, apply, out, years=5):

@@ -183,7 +183,17 @@ def _cup(c):
         un += ['phase %s: %s' % (ph.get('phase'), u) for u in unmet]
         phases.append(dict({'kind': 'KNOCKOUT', 'pairing': pairing, 'match': m}, **extra))
         dates = ph.get('dates') or []
-        win = ph.get('publishedWindow') or ([min(dates), max(dates)] if dates else None)
+        win = ph.get('publishedWindow')
+        if dates:
+            # Later editions are planned inside a window and a short window with one weekday misses that
+            # weekday in some years. GAME_TEMPLATE window = reference days +-3 (united with the published window),
+            # same weekdays; the first edition keeps its exact days (first_edition_days).
+            lo = datetime.date.fromisoformat(min(dates)) - datetime.timedelta(days=3)
+            hi = datetime.date.fromisoformat(max(dates)) + datetime.timedelta(days=3)
+            if win:
+                lo = min(lo, datetime.date.fromisoformat(win[0]))
+                hi = max(hi, datetime.date.fromisoformat(win[1]))
+            win = [lo.isoformat(), hi.isoformat()]
         if dates and win:
             cal_phases[str(len(phases) - 1)] = {
                 'window': {'first': md(win[0]), 'last': md(win[1]), 'weekdays': weekdays(dates)},
@@ -346,7 +356,7 @@ def selftest():
                                         'match': {'legs': 1, 'extra_time': 0, 'penalties': 1}}
     c['phases'][0]['draw'] = 'open draw and host drawn'
     assert _cup(c)[0]['format']['phases'][0]['higher_home'] == 1
-    assert v['calendar']['phases']['1']['window'] == {'first': '03-17', 'last': '03-31', 'weekdays': 'WED'}
+    assert v['calendar']['phases']['1']['window'] == {'first': '03-14', 'last': '04-03', 'weekdays': 'WED'}
     assert v['participants']['first_edition']['entrants'][0]['club'] == '20:1' and 'format' not in un
     assert v['identity']['type'] == 1 and src[0]['ref'] == 'x'
     c['phases'][0].update(groups=4, groupSize=14, draw='geographic groups; draw position lower hosts')

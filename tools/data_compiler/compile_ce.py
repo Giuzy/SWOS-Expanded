@@ -133,6 +133,13 @@ def compile_packet(p, contract, approved_partial=()):
                    ', '.join('%s=%s' % (f, st.get(f)) for f in missing))
         return res
     f = p['fields']
+    # A verified researched rule which has no CE representation is a real
+    # dependency, not an optional decoration. Never silently omit it.
+    pending = [name for name in ('regulation','qualification','seasonChange')
+               if f.get(name,{}).get('unmapped')]
+    if pending:
+        res.update(status='BLOCKED', reason='sporting dependencies not normalized: ' + ', '.join(pending))
+        return res
     ident = f['identity']['value']
     if not isinstance(ident, dict) or type(ident.get('id')) is not int or not ident.get('name') or 'type' not in ident:
         res.update(status='BLOCKED', reason='identity value needs integer id, name and type')

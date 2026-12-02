@@ -42,6 +42,7 @@ import rosters
 from operator_ui import ui, heading, ask, choose_country, choose_fields, progress, result_line
 import operator_session
 import operator_blockers
+import candidate_registration
 
 PACKETS = ROOT / 'docs/competition_research/packets'
 
@@ -268,6 +269,13 @@ def classify(p, r):
 
 def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None):
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
+    plan, registered = candidate_registration.register(ROOT, match, apply=apply)
+    out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
+               (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
+                sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
+    for e in plan:
+        out.append('    %s | %s | %s | %s' % (e['country'], e['name'], e['status'],
+                   ', '.join('%s=%s' % (k,v) for k,v in e['fields'].items() if v not in ('V','NA'))))
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -488,10 +496,31 @@ def run_new_country_clubs(match, out):
             rows.append('%s %s: %d clubs | nativi %d (%s) | nome simile da verificare %d (%s) | nuovi %d' % (
                 d['country'], o['name'], len(o['participants']), len(have), ', '.join(have[:3]),
                 len(similar), ', '.join(similar[:3]), len(new)))
-    out.append('NUOVI CLUB (candidati campionato): %d competizioni; creazione nativa NON eseguita: servono colori maglia, tattica e allenatore verificati' % len(rows))
+    out.append('NUOVI CLUB (osservazioni di fonte, non competizioni distinte): %d liste; creazione nativa NON eseguita: servono identita, divisa, allenatore e rosa verificati' % len(rows))
     out.extend('    ' + r for r in rows[:12])
-    drafts = list((PACKETS / '2627' / 'clubs').rglob('*.json')) if (PACKETS / '2627' / 'clubs').is_dir() else []
-    out.append('    bozze club dalla ricerca: %d; P resta non pubblicabile senza verifica documentata' % len(drafts))
+    folder = PACKETS / '2627' / 'clubs'
+    draft_packets, _ = packets.load_dir(folder) if folder.is_dir() else ([], [])
+    drafts = [p for _,p in draft_packets if p['domain']=='club' and
+              match(world=p['world'],country=p['identity'].get('country'),confederation=None,
+                    key=p['identity']['key'],name=p['identity'].get('name'))]
+    out.append('    bozze club nella selezione: %d; P resta non pubblicabile senza verifica documentata' % len(drafts))
+
+
+def league_targets(targets, match):
+    from matrix_packets import LEAGUE_ROUTE
+    # Embedded cup/playoff packets may share a source row with a league.
+    # Route the source row by its own technical category, never by row overlap.
+    return [t for t in targets if t.get('kind') == 'row' and t.get('category') in LEAGUE_ROUTE and
+            match(world=t.get('world'), country=t.get('country'), confederation=t.get('confederation'),
+                  key=str(t.get('row')), name=t.get('label'))]
+
+
+def league_target_selftest():
+    rows = [dict(kind='row', row=188, world='2627', country='ITA', category='LEAGUE_DIVISION'),
+            dict(kind='row', row=322, world='2627', country='ITA', category='CUP_NATIONAL'),
+            dict(kind='candidate', row=188, world='2627', country='ITA', category='LEAGUE_DIVISION')]
+    assert league_targets(rows, lambda **k: k['country']=='ITA') == rows[:1]
+    assert not league_targets(rows, lambda **k: k['country']=='CAM')
 
 
 def run_leagues(mode, match, apply, out, years=5, audit=None):
@@ -507,11 +536,7 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
         targets = dp.verified_targets(manifest)
     else:
         targets = [t for c in dp.catalogue_countries(manifest) for t in dp.country_targets(c, manifest)]
-    import matrix_packets
-    non_league = {(mp['world'], str(mp['identity']['row'])) for mp in matrix_packets.all_packets()}
-    targets = [t for t in targets if t.get('kind') == 'row' and (t.get('world'), str(t.get('row'))) not in non_league and
-               match(world=t.get('world'), country=t.get('country'), confederation=None,
-                     key=str(t.get('row')), name=t.get('label'))]
+    targets = league_targets(targets, match)
     results, packets_rows = [], []
     for n, t in enumerate(targets, 1):
         progress('CAMPIONATI ' + str(t.get('country') or ''), n, len(targets))
@@ -526,7 +551,8 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
         def league_gate(files):
             rep = gate.run(files, years=years)
             base = gate.baseline(years)
-            worse = gate.regressions(base, rep, set(), years) if rep.get('ok') and base.get('ok') else []
+            changed_ids = gate.league_changed_ids(ROOT, files)
+            worse = gate.regressions(base, rep, changed_ids, years) if rep.get('ok') and base.get('ok') else []
             if not rep.get('ok') or not base.get('ok') or worse:
                 return False, rep.get('error') or base.get('error') or ', '.join('%s %s' % x for x in worse)
             return True, 'ok'
@@ -650,6 +676,8 @@ def main():
     operator_ui.selftest()
     operator_session.selftest()
     operator_blockers.selftest()
+    candidate_registration.selftest()
+    league_target_selftest()
     roster_dependencies.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
     coaches.selftest()
@@ -686,6 +714,10 @@ def targeted_research():
         country = choose_country(ROOT)
         if country is None:
             return 0
+    # Research mode may register reviewed identities, never active sport data.
+    plan, registered = candidate_registration.register(ROOT, lambda **k: not country or k.get('country')==country, apply=True)
+    if registered:
+        ui('CATALOGO RICERCA: %d NUOVE IDENTITA REGISTRATE; NESSUNA PUBBLICAZIONE SPORTIVA.' % registered)
     fields = choose_fields(ROOT, country)
     if not fields:
         return 0

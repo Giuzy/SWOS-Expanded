@@ -107,6 +107,55 @@ def baseline(years, timeout=3600):
     return rep
 
 
+def league_changed_ids(root, files):
+    """IDs of every division whose native family/calendar changed.
+    Same formula as ExpCe_LeagueCompetitionId; shared calendar selectors
+    affect all family divisions. No success inferred from an unchanged baseline.
+    """
+    base = root / 'data_json/worlds/2627'
+    def read(rel, data=False):
+        if data and rel in files:
+            return json.loads(files[rel])
+        return json.loads((base / rel).read_text(encoding='utf-8-sig'))
+    native = 'competitions/leagues.json'
+    cal = 'competitions/league_calendar.json'
+    def family(x):
+        return (x['comp']['team_number'], x['comp']['comp_id'])
+    def selector(x):
+        return (x['team_number'], x['comp_id'], x.get('division'))
+    def by(doc, key):
+        result = {}
+        for x in doc['leagues']:
+            k=key(x)
+            if k in result:
+                raise ValueError('duplicate league selector ' + str(k))
+            result[k]=x
+        return result
+    old, new = by(read(native), family), by(read(native, True), family)
+    before, after = by(read(cal), selector), by(read(cal, True), selector)
+    changed = set()
+    def add(k, d=None):
+        rows = [x[k] for x in (old,new) if k in x]
+        if not rows:
+            raise ValueError('calendar family missing ' + str(k))
+        divisions = range(max(len(r['divisions']) for r in rows)) if d is None else (d,)
+        for i in divisions:
+            if not (0 <= k[0] <= 255 and 0 <= k[1] <= 255 and 0 <= i < 16):
+                raise ValueError('invalid native league selector ' + str((k,i)))
+            changed.add(((k[0]+1)<<24) | (k[1]<<16) | ((i+1)<<8) | 1)
+    for k in old.keys() | new.keys():
+        if old.get(k)!=new.get(k):
+            add(k)
+    for k in before.keys() | after.keys():
+        if before.get(k)!=after.get(k):
+            add(k[:2],k[2])
+            for row in (before.get(k),after.get(k)):
+                sub = (row or {}).get('ranked_playoff_definition')
+                if isinstance(sub,dict) and type(sub.get('id')) is int:
+                    changed.add(sub['id'])
+    return changed
+
+
 def regressions(base, cand, changed_ids, years):
     """Ids whose verdict got worse than the baseline, plus changed/new ids that
     are blocked or missing. The harness itself has known limits (synthetic
@@ -118,7 +167,7 @@ def regressions(base, cand, changed_ids, years):
         vb = verdict(base, i, years) if any(c['id'] == i for c in base.get('competitions', [])) else None
         vc = verdict(cand, i, years)
         if i in changed_ids:
-            if _rank(vc) == 2:
+            if not vc.startswith('CE_PASS'):
                 bad.append((i, vc))
         elif vb is not None and _rank(vc) > _rank(vb):
             bad.append((i, '%s -> %s' % (vb, vc)))
@@ -149,7 +198,20 @@ def selftest():
     base['viewer'] = {'failed': '', 'regionConflicts': 0}
     r = regressions(base, cand, {3}, 2)
     assert (3, 'MENU_NOT_CONNECTED(viewer page does not build)') in r and (0, 'MENU_REGION_BUTTON_CONFLICT') in r
-    print('PASS gate verdicts / baseline regressions')
+    empty = {'ok':True,'competitions':[dict(cand['competitions'][2],completed=0)]}
+    assert (3,'NOT_COMPLETED_IN_2_YEARS') in regressions({'ok':True,'competitions':[]},empty,{3},2)
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td); p=root/'data_json/worlds/2627/competitions'; p.mkdir(parents=True)
+        l={'leagues':[{'comp':{'team_number':4,'comp_id':7},'divisions':[{},{}]}]}
+        a={'leagues':[{'team_number':4,'comp_id':7,'division':1,'first_match':'08-01'}]}
+        (p/'leagues.json').write_text(json.dumps(l),encoding='utf-8')
+        (p/'league_calendar.json').write_text(json.dumps(a),encoding='utf-8')
+        assert not league_changed_ids(root,{})
+        b={'leagues':[dict(a['leagues'][0],first_match='08-08')]}
+        assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(2<<8)|1}
+        b={'leagues':[{'team_number':4,'comp_id':7,'first_match':'08-08'}]}
+        assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(i<<8)|1 for i in (1,2)}
+    print('PASS gate verdicts / changed league IDs / complete changed editions / baseline regressions')
 
 
 if __name__ == '__main__':

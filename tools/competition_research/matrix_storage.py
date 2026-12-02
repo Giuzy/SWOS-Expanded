@@ -177,26 +177,48 @@ def read_matrix(path):
         m[field]=raw(child(path,relative))
     return m
 
-def plan_matrix(path,obj):
-    if not path.exists() or raw(path).get("matrixStorage")!=V2:return _v1_plan(path,obj)
+def plan_matrix(path,obj,*,additions=()):
+    """Normal writes preserve the inventory; explicit reviewed intake may add rows.
+    No existing row, country, world or source identity may disappear or move.
+    """
+    new_ids={str(i) for i in additions}
+    if not path.exists() or raw(path).get("matrixStorage")!=V2:
+        if new_ids:raise ValueError("Additive registration requires V2")
+        return _v1_plan(path,obj)
     old=raw(path);groups={};seen=set()
+    lookup=dict(old["rowLookup"]);shards=dict(old["rowShards"])
+    excluded={str(r["row"]) for r in old.get("excludedRows",[])}
+    if new_ids & (set(lookup)|excluded):raise ValueError("Registered row ID collision")
     for r in obj["rows"]:
         rid=str(r["row"]);c=key(r)
-        if rid in seen or old["rowLookup"].get(rid)!=c:raise ValueError("Inventory change")
+        if rid in seen:raise ValueError("Inventory change")
+        if rid in new_ids:
+            reg=r.get("candidateRegistration")
+            if r["world"]!="2627" or not isinstance(reg,dict) or not reg.get("key"):
+                raise ValueError("Unreviewed registration")
+            lookup[rid]=c
+            shards.setdefault(c,"automatic_insertion/"+c+".json")
+        elif old["rowLookup"].get(rid)!=c:raise ValueError("Inventory change")
         seen.add(rid);groups.setdefault(c,[]).append(r)
-    if seen!=set(old["rowLookup"]) or set(groups)!=set(old["rowShards"]):raise ValueError("Inventory change")
+    if seen!=set(lookup) or set(groups)!=set(shards):raise ValueError("Inventory change")
     m={k:v for k,v in obj.items() if k!="rows"}
-    m.update(matrixStorage=V2,rowShards=old["rowShards"],rowLookup=old["rowLookup"],metadataShards=old["metadataShards"])
+    m.update(matrixStorage=V2,rowShards=shards,rowLookup=lookup,metadataShards=old["metadataShards"])
     updates={}
-    def put(p,v):
-        if raw(p)!=v:updates[p]=encode(v)
+    def put(p,v,new=False):
+        if new:
+            if p.exists():raise ValueError("Untracked registration path already exists: "+str(p))
+            updates[p]=encode(v)
+        elif raw(p)!=v:updates[p]=encode(v)
     for c,rows in sorted(groups.items()):
         previous={e["row"]:e for e in country_index(path,old,c)};index=[]
         for r in sorted(rows,key=lambda r:r["row"]):
-            relative=previous[r["row"]]["path"]
+            fresh=str(r["row"]) in new_ids
+            relative=row_path(r) if fresh else previous[r["row"]]["path"]
             if relative!=row_path(r):raise ValueError("World changed")
-            put(child(path,relative),r);index.append(project(r,relative))
-        put(child(path,old["rowShards"][c]),{"rowIndex":index})
+            if new_ids and not fresh and r.get("technicalIdentity")!=previous[r["row"]].get("technicalIdentity"):
+                raise ValueError("Existing identity changed during registration")
+            put(child(path,relative),r,fresh);index.append(project(r,relative))
+        put(child(path,shards[c]),{"rowIndex":index},c not in old["rowShards"])
     for field,relative in old["metadataShards"].items():put(child(path,relative),m.pop(field))
     put(path,m)
     return updates

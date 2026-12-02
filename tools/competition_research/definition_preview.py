@@ -213,7 +213,7 @@ def missing(fields):
 def row_target(row):
     key = row['technicalIdentity']
     return dict(kind='row', row=row['row'], world=row['world'], country=key['country'],
-                id=key['id'], detail=key['detail'], label=row['name'] or '[' + key.get('category','SPEC') + ': ' + key['id'] + ']')
+                id=key['id'], detail=key['detail'], category=key.get('category'), label=row['name'] or '[' + key.get('category','SPEC') + ': ' + key['id'] + ']')
 
 
 def candidate_target(obs):
@@ -298,6 +298,9 @@ def run_target(target, manifest):
             out['status'] = 'CALENDAR_PACKET_REVIEWED'
             out['scope'] = row['calendarCompilerInput']['scope']
             return out
+        if row.get('candidateRegistration'):
+            out['reason'] = 'Reviewed research identity registered; native league registration and normalized compiler input required'
+            return out
         if row.get('operationalStatus') != 'COMPLETA_VERIFICATA':
             out['reason'] = 'Operational evidence not verified'
             return out
@@ -357,7 +360,7 @@ def verified_targets(manifest):
     from matrix_storage import read_country
     rows = [row_target(x) for country in manifest['rowShards']
             for x in read_country(MATRIX, country)
-            if x.get('operationalStatus') == 'COMPLETA_VERIFICATA' or 'calendarCompilerInput' in x]
+            if x.get('operationalStatus') == 'COMPLETA_VERIFICATA' or 'calendarCompilerInput' in x or x.get('candidateRegistration')]
     rows += [dict(kind='ce-only', researchKey=x['researchKey'], world=x['world'],
                   country=x.get('country'), label=x['name'])
              for x in manifest.get('ceOnlyEntries', [])

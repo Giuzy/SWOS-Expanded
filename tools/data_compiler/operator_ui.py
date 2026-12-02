@@ -84,11 +84,16 @@ def gap_counts(rows, country=None):
 def choose_fields(root, country=None):
     from matrix_storage import read_matrix
     matrix = read_matrix(root / 'docs/competition_research/closure/AUTOMATIC_INSERTION.json')
-    counts = gap_counts(matrix['rows'] + matrix.get('ceOnlyEntries', []), country)
+    rows = [r for r in matrix['rows'] + matrix.get('ceOnlyEntries', [])
+            if r['world']=='2627' and (not country or group(r)==country)]
+    counts = gap_counts(rows, country)
     fields = [k for k in FIELD_LABELS if counts[k]]
     heading('RICERCA MIRATA - CAMPI MANCANTI 2627')
     if not fields:
-        ui('NESSUN CAMPO MANCANTE NELLA SELEZIONE.')
+        if not rows:
+            ui('NESSUNA RIGA CANONICA NELLA SELEZIONE: IDENTITA DELLE FONTI DA VERIFICARE.')
+        else:
+            ui('NESSUN CAMPO RICERCABILE NELLE RIGHE CANONICHE; NON E UNA CERTIFICAZIONE CE.')
         return ()
     for i, k in enumerate(fields, 1):
         ui('%2d. %-29s %5d' % (i, FIELD_LABELS[k], counts[k]))

@@ -46,7 +46,7 @@ def recover(root,journal):
         if not path.is_relative_to(root.resolve()) or path.suffix!=".json":raise RuntimeError("Invalid research journal path")
         data=base64.b64decode(record["new"],validate=True)
         if checksum(data)!=record["sha"]:raise RuntimeError("Invalid research journal payload")
-        current=checksum(path.read_bytes())
+        current=checksum(path.read_bytes()) if path.exists() else None
         if current not in (record["old"],record["sha"]):raise RuntimeError("External edit during research checkpoint: "+str(path))
         if current!=record["sha"]:pending.append((path,data))
     for path,data in pending:replace(path,data)
@@ -59,8 +59,9 @@ def publish(root,journal,pending):
     if journal.exists():raise RuntimeError("Unrecovered research checkpoint")
     entries={}
     for path,(old,new) in pending.items():
-        if path.read_bytes()!=old:raise RuntimeError("Concurrent research change: "+str(path))
-        entries[path.resolve().relative_to(root.resolve()).as_posix()]={"old":checksum(old),"sha":checksum(new),"new":base64.b64encode(new).decode("ascii")}
+        current=path.read_bytes() if path.exists() else None
+        if current!=old:raise RuntimeError("Concurrent research change: "+str(path))
+        entries[path.resolve().relative_to(root.resolve()).as_posix()]={"old":checksum(old) if old is not None else None,"sha":checksum(new),"new":base64.b64encode(new).decode("ascii")}
     if not entries:return 0
     replace(journal,json.dumps(entries,separators=(",",":")).encode())
     return recover(root,journal)
@@ -81,3 +82,8 @@ def selftest():
         assert b.read_bytes()==b"external" and j.exists()
         b.write_bytes(b"new");assert recover(root,j)==2
         assert a.read_bytes()==b.read_bytes()==b"next" and not j.exists()
+        c=root/"new"/"c.json"
+        assert publish(root,j,{c:(None,b"new")})==1 and c.read_bytes()==b"new"
+        try:publish(root,j,{c:(None,b"other")})
+        except RuntimeError:pass
+        else:raise AssertionError("Existing file accepted as new")

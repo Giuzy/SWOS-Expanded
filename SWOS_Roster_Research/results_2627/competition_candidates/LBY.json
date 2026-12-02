@@ -535,7 +535,91 @@
       "evolution": {
         "formatChange": "28 clubs, two groups for 2026/27"
       },
-      "limits": "No final-stage selection, format and movement conflict resolved beyond cited partial evidence; no invented dates, geographic group assignments, promoted teams or match rules."
+      "limits": "No final-stage selection, format and movement conflict resolved beyond cited partial evidence; no invented dates, geographic group assignments, promoted teams or match rules.",
+      "researchFollowupBlock6_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2026/27",
+        "sources": [
+          {
+            "url": "https://libyaobserver.ly/sports/libyan-football-federation-approves-premier-league-format-new-season",
+            "scope": "INDEXED_TEXT_REPORT_OF_LFF_DECISION_FINAL_PAIRINGS"
+          },
+          {
+            "url": "https://www.alwasat.ly/news/479215",
+            "scope": "INDEXED_DECISION_116_IDENTITY"
+          },
+          {
+            "url": "https://african.football/libyan-football-federation-denies-reports-of-premier-league-postponement/",
+            "scope": "INDEXED_START_DATE_AND_3_DOWN_PER_GROUP"
+          },
+          {
+            "url": "https://libyaobserver.ly/sports/lff-sets-criteria-clubs-participation-african-competitions",
+            "scope": "PRIOR_2025_26_QUALIFICATION_RULE_ONLY"
+          }
+        ],
+        "formatCandidate": {
+          "groups": 2,
+          "clubsPerGroup": 14,
+          "cyclesCandidate": 2,
+          "roundsCandidate": 26,
+          "regularMatchesCandidate": 364,
+          "finalStage": [
+            {
+              "entrants": [
+                "group1_rank1",
+                "group2_rank1"
+              ],
+              "purpose": "TITLE"
+            },
+            {
+              "entrants": [
+                "group1_rank2",
+                "group2_rank2"
+              ],
+              "purpose": "THIRD_PLACE"
+            }
+          ],
+          "finalLegsCandidate": 1,
+          "totalMatchesCandidate": 366
+        },
+        "movement": {
+          "downPerGroup": 3,
+          "totalDown": 6,
+          "up": null
+        },
+        "roundDates": {
+          "announcedOpening": "2026-10-08",
+          "actualOpeningVerified": false
+        },
+        "priorEditionQualification": {
+          "season": "2025/26",
+          "scope": "NOT_PERMANENT_2026_27_RULE",
+          "twoSlots": {
+            "championsLeague": "league champion",
+            "confederationCup": "cup winner"
+          },
+          "fourSlots": {
+            "championsLeague": [
+              "league champion",
+              "league runner-up"
+            ],
+            "confederationCup": [
+              "cup winner",
+              "league rank3"
+            ]
+          }
+        },
+        "fieldStatus": {
+          "format": "P",
+          "movement": "P",
+          "qualification": "P",
+          "roundDates": "P"
+        },
+        "limits": "Top-two final-stage ambiguity clarified by two separate placement matches, not four-team round robin. Direct decision text inaccessible; exact ET, tie rules, promotion and revised calendar remain unknown; prior edition CAF rules not transferred; no future results."
+      }
     }
   ]
 }

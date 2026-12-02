@@ -494,7 +494,107 @@
         "clausuraStart": "2027-01-09",
         "clausuraEnd": "2027-04-17"
       },
-      "limits": "Country ISO shorthand DOM here Dominican Republic, not Dominica (DMA). Exact bracket legs, full calendar, movement and match regulations require primary source. No 2026/27 future results imported."
+      "limits": "Country ISO shorthand DOM here Dominican Republic, not Dominica (DMA). Exact bracket legs, full calendar, movement and match regulations require primary source. No 2026/27 future results imported.",
+      "researchFollowupBlock7_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2025/26",
+        "sources": [
+          {
+            "url": "https://images.concacaf.com/image/private/fl_attachment/prd/voeb37ionr3hxr8wgpvm.pdf",
+            "scope": "OFFICIAL_2026_CARIBBEAN_CUP_ART_5_1_1_TEXT_SCREENSHOT_FAILED"
+          },
+          {
+            "url": "https://www.concacaf.com/competitions/caribbean-cup/news/2026-caribbean-cup-groups-confirmed",
+            "scope": "OFFICIAL_DRAW_2026_05_26_PRE_START"
+          },
+          {
+            "url": "https://www.concacaf.com/competitions/caribbean-cup/news/qualified-teams-confirmed-for-2026-caribbean-cup",
+            "scope": "OFFICIAL_PRE_START_PARTICIPANT_CONFIRMATION_2026_05_24"
+          }
+        ],
+        "qualification": {
+          "target": "CONCACAF Caribbean Cup",
+          "targetEdition": 2026,
+          "slots": 2,
+          "criteria": [
+            "Copa LDF 2025 champion",
+            "Liga LDF 2025/26 champion"
+          ],
+          "doubleChampionReplacement": "Liga LDF 2025/26 finalist",
+          "preStartEntrants": [
+            {
+              "clubSourceId": "47345",
+              "name": "Cibao FC",
+              "group": "B"
+            },
+            {
+              "clubSourceId": "128290",
+              "name": "Salcedo FC",
+              "group": "B"
+            }
+          ],
+          "scope": "2026_ONLY_CUP_YEAR_LABEL_DISCREPANCY_REGULATION_2025_NEWS_2026_NOT_RESOLVED"
+        },
+        "relatedCompetition": {
+          "name": "CONCACAF Caribbean Cup",
+          "edition": 2026,
+          "groups": 2,
+          "clubsPerGroup": 5,
+          "groupCycles": 1,
+          "groupMatches": 20,
+          "homeAwayPerClub": [
+            2,
+            2
+          ],
+          "topPerGroup": 2,
+          "semifinals": [
+            "1A-2B",
+            "1B-2A"
+          ],
+          "semifinalLegs": 2,
+          "secondLegHost": "group winner",
+          "finalLegs": 2,
+          "thirdPlaceLegs": 2,
+          "finalAndThirdPlaceSecondLegHost": "higher accumulated competition points",
+          "totalMatches": 28,
+          "dates": {
+            "groupWeeks": [
+              "2026-08-04/06",
+              "2026-08-18/20",
+              "2026-09-01/03",
+              "2026-09-08/10",
+              "2026-09-15/17"
+            ],
+            "semifinalLegs": [
+              "2026-10-13/15",
+              "2026-10-20/22"
+            ],
+            "finalAndThirdPlaceLegs": [
+              "2026-12-01",
+              "2026-12-05"
+            ]
+          },
+          "qualificationNext": {
+            "competition": "CONCACAF Champions Cup",
+            "edition": 2027,
+            "slots": [
+              "winner",
+              "runner-up",
+              "third place"
+            ],
+            "winnerBye": "round of 16"
+          },
+          "shieldEntrantsAtCutoff": "TWO_UNRESOLVED_SPORTING_SLOTS",
+          "scope": "REFERENCE_FORMAT_AND_PRE_START_DRAW_ONLY_NOT_NEW_COMPETITION_REGISTRATION"
+        },
+        "fieldStatus": {
+          "qualification": "P"
+        },
+        "limits": "Future domestic qualification not established; no post-cutoff results."
+      }
     }
   ]
 }

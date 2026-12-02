@@ -1784,6 +1784,474 @@
           "regulation": "P"
         },
         "limits": "No native IDs, official result-by-result reconciliation, disciplinary seed, full regulation, AFC general allocation, verified playoff leg rules or revised complete schedule. No later actual scores or winner imported. Source-level snapshot internally reconciled; canonical status not promoted."
+      },
+      "movementFollowup20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "season": "2026",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "sources": [
+          {
+            "url": "https://fft.tj/sostoyalas-zherebevka-kalendarya-igr-pervoj-ligi-tadzhikistana-2026/",
+            "authority": "FEDERATION",
+            "section": "First League draw, paragraphs following round 1 draw"
+          },
+          {
+            "url": "https://fft.tj/table/primary-league-widget/",
+            "authority": "FEDERATION",
+            "section": "2026 Higher League introduction, rule only"
+          }
+        ],
+        "facts": {
+          "topTierMovement": {
+            "directDownRank": 12,
+            "directUpSecondTierRank": 1,
+            "playoffTopTierRank": 11,
+            "playoffSecondTierRank": 2,
+            "playoffLegs": null
+          },
+          "secondTierContext": {
+            "clubs": 16,
+            "cycles": 2,
+            "rounds": 30,
+            "matches": 240,
+            "opening": "2026-04-03",
+            "scope": "SUPPORTING_SOURCE_FOR_ACCESS_ONLY_NOT_NEW_PLAYABLE_DIVISION"
+          }
+        },
+        "fieldStatus": {
+          "movement": "V",
+          "regulation": "P"
+        },
+        "limits": "Top-tier relegation corroborated; promotion and playoff pairing confirmed. Number of legs, dates, tie-break and club license rules remain unverified. No future entrants/results."
+      },
+      "researchFollowupBlock6_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2026",
+        "coachSource": {
+          "url": "https://fft.tj/chempionat-tadzhikistana-kogo-zayavili-kluby-vysshej-ligi-na-sezon-2026/",
+          "published": "2026-03-09",
+          "authority": "FEDERATION",
+          "scope": "OFFICIAL_OPENING_SQUADS_AND_COACHES"
+        },
+        "coachObservations": [
+          {
+            "clubSourceId": "34828",
+            "club": "Istiqlol Dushanbe",
+            "nameOriginal": "Виталий Левченко",
+            "nameLatinCandidate": "Vitaliy Levchenko",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 107,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": true
+          },
+          {
+            "clubSourceId": "35489",
+            "club": "Ravshan Kulob",
+            "nameOriginal": "Дмитрий Черышев",
+            "nameLatinCandidate": "Dmitri Cheryshev",
+            "nationalityExplicit": "Russia",
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 172,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "120912",
+            "club": "Sardor Tursunzade",
+            "nameOriginal": "Рустам Ходжаев",
+            "nameLatinCandidate": "Rustam Khodjaev",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 235,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "58802",
+            "club": "Khosilot Farkhor",
+            "nameOriginal": "Шамсиддин Косимов",
+            "nameLatinCandidate": "Shamsiddin Kosimov",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 297,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "14094",
+            "club": "FK Khujand",
+            "nameOriginal": "Милан Миланович",
+            "nameLatinCandidate": "Milan Milanović",
+            "nationalityExplicit": "Serbia",
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 364,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "14117",
+            "club": "Regar-TadAZ Tursunzoda",
+            "nameOriginal": "Алишер Тухтаев",
+            "nameLatinCandidate": "Alisher Tukhtaev",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 426,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": true
+          },
+          {
+            "clubSourceId": "38941",
+            "club": "FK Istaravshan",
+            "nameOriginal": "Шерали Бобокулов",
+            "nameLatinCandidate": "Sherali Bobokulov",
+            "nationalityExplicit": "Uzbekistan",
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 489,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "14103",
+            "club": "Parvoz Bobojon Ghafurov",
+            "nameOriginal": "Тохирджон Муминов",
+            "nameLatinCandidate": "Tohirjon Muminov",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 557,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "46779",
+            "club": "FK Eskhata",
+            "nameOriginal": "Фаррух Марофиев",
+            "nameLatinCandidate": "Farrukh Marofiev",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 618,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "14091",
+            "club": "Barqchi Hisor",
+            "nameOriginal": "Алифбек Беромов",
+            "nameLatinCandidate": "Alifbek Beromov",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 683,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "743",
+            "club": "ZSKA Dushanbe",
+            "nameOriginal": "Хуан Кортес",
+            "nameLatinCandidate": "Juan Cortés",
+            "nationalityExplicit": "Spain",
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 751,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          },
+          {
+            "clubSourceId": "25451",
+            "club": "Vakhsh Bokhtar",
+            "nameOriginal": "Зариф Усмонов",
+            "nameLatinCandidate": "Zarif Usmonov",
+            "nationalityExplicit": null,
+            "role": "HEAD_COACH",
+            "observedOn": "2026-03-09",
+            "sourceLine": 820,
+            "sourceFactState": "V",
+            "july1AppointmentState": "P",
+            "nativePreserve": false
+          }
+        ],
+        "nativePreserve": [
+          {
+            "clubSourceId": "14117",
+            "uuid": "31c27004-23a1-50c9-836d-aef6a7fc2977",
+            "ordinal": 7,
+            "file": "data_json/worlds/2627/teams/GUESTS_AFC.json",
+            "blob": "75408293d6425cdc4cb5c44e7e974baf08de1de7",
+            "action": "KEEP_NATIVE_KIT_COACH_TACTICS"
+          },
+          {
+            "clubSourceId": "34828",
+            "uuid": "3e18ffac-a390-5d8a-93ab-e36e9880fd30",
+            "ordinal": 6,
+            "file": "data_json/worlds/2627/teams/GUESTS_AFC.json",
+            "blob": "75408293d6425cdc4cb5c44e7e974baf08de1de7",
+            "action": "KEEP_NATIVE_KIT_COACH_TACTICS"
+          }
+        ],
+        "rosterSource": {
+          "url": "https://fft.tj/chempionat-tadzhikistana-kogo-zayavili-kluby-vysshej-ligi-na-sezon-2026/",
+          "observedOn": "2026-03-09",
+          "clubs": 12,
+          "scope": "FULL_OFFICIAL_OPENING_REGISTRATION_LIST_LOCATED_NOT_TRANSCRIBED",
+          "roleGroups": [
+            "GK",
+            "DF",
+            "MF",
+            "FW"
+          ],
+          "hasShirtNumbers": true,
+          "hasSomeExplicitNationalities": true,
+          "limits": "Do not infer nationality from unmarked rows; compare exact roster observations with nominal source, no automatic union, not July1 list."
+        },
+        "kitDirectory": {
+          "url": "https://www.footballkitarchive.com/tajikistan-higher-league-kits-2026-l534/",
+          "season": 2026,
+          "scope": "COMMUNITY_ARCHIVE_LABELS_NOT_VISUAL_CONFIRMATION",
+          "clubs": [
+            {
+              "clubSourceId": "14091",
+              "club": "Barqchi Hisor",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "743",
+              "club": "ZSKA Dushanbe",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "46779",
+              "club": "FK Eskhata",
+              "homeListed": true,
+              "awayListed": false,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "34828",
+              "club": "Istiqlol Dushanbe",
+              "homeListed": true,
+              "awayListed": false,
+              "nativePreserve": true
+            },
+            {
+              "clubSourceId": "14103",
+              "club": "Parvoz Bobojon Ghafurov",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "25451",
+              "club": "Vakhsh Bokhtar",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "38941",
+              "club": "FK Istaravshan",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "14094",
+              "club": "FK Khujand",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "58802",
+              "club": "Khosilot Farkhor",
+              "homeListed": true,
+              "awayListed": false,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "35489",
+              "club": "Ravshan Kulob",
+              "homeListed": false,
+              "awayListed": true,
+              "nativePreserve": false
+            },
+            {
+              "clubSourceId": "14117",
+              "club": "Regar-TadAZ Tursunzoda",
+              "homeListed": true,
+              "awayListed": true,
+              "nativePreserve": true
+            },
+            {
+              "clubSourceId": "120912",
+              "club": "Sardor Tursunzade",
+              "homeListed": true,
+              "awayListed": false,
+              "nativePreserve": false
+            }
+          ],
+          "homeListed": 11,
+          "awayListed": 8,
+          "pairsListed": 7
+        },
+        "kitObservations": [
+          {
+            "clubSourceId": "14094",
+            "club": "FK Khujand",
+            "season": 2026,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/fk-khujand-2026-home-kit-487435/",
+            "design": "Plain",
+            "colours": [
+              "Blue",
+              "White"
+            ],
+            "added": "2026-06-05",
+            "mainColourCandidate": "Blue",
+            "state": "P",
+            "mappingCandidate": {
+              "shirt_type": 0,
+              "basic": 5,
+              "stripes": 5,
+              "shorts": 5,
+              "socks": 5
+            },
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          },
+          {
+            "clubSourceId": "38941",
+            "club": "FK Istaravshan",
+            "season": 2026,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/fk-istaravshan-2026-home-kit-465257/",
+            "design": "Graphic",
+            "colours": [
+              "Blue",
+              "White"
+            ],
+            "added": "2026-03-11",
+            "mainColourCandidate": "Blue",
+            "state": "P",
+            "mappingCandidate": null,
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          },
+          {
+            "clubSourceId": "38941",
+            "club": "FK Istaravshan",
+            "season": 2026,
+            "side": "AWAY",
+            "url": "https://www.footballkitarchive.com/fk-istaravshan-2026-away-kit-465258/",
+            "design": "Graphic",
+            "colours": [
+              "White",
+              "Blue"
+            ],
+            "added": "2026-03-11",
+            "mainColourCandidate": "White",
+            "state": "P",
+            "mappingCandidate": null,
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          },
+          {
+            "clubSourceId": "14103",
+            "club": "Parvoz Bobojon Ghafurov",
+            "season": 2026,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/fc-parvoz-2026-home-kit-463666/",
+            "design": "Graphic",
+            "colours": [
+              "Blue",
+              "White"
+            ],
+            "added": "2026-03-07",
+            "mainColourCandidate": "Blue",
+            "state": "P",
+            "mappingCandidate": null,
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          },
+          {
+            "clubSourceId": "14103",
+            "club": "Parvoz Bobojon Ghafurov",
+            "season": 2026,
+            "side": "AWAY",
+            "url": "https://www.footballkitarchive.com/fc-parvoz-2026-away-kit-463667/",
+            "design": "Graphic",
+            "colours": [
+              "White",
+              "Black",
+              "Red"
+            ],
+            "added": "2026-03-07",
+            "mainColourCandidate": "White",
+            "state": "P",
+            "mappingCandidate": null,
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          },
+          {
+            "clubSourceId": "25451",
+            "club": "Vakhsh Bokhtar",
+            "season": 2026,
+            "side": "AWAY",
+            "url": "https://www.footballkitarchive.com/fc-vakhsh-bokhtar-2026-away-kit-487353/",
+            "design": "Plain",
+            "colours": [
+              "Blue",
+              "White"
+            ],
+            "added": "2026-06-05",
+            "mainColourCandidate": "Blue",
+            "state": "P",
+            "mappingCandidate": {
+              "shirt_type": 0,
+              "basic": 5,
+              "stripes": 5,
+              "shorts": 5,
+              "socks": 5
+            },
+            "limit": "Archive textual label order used as candidate, no image verification; graphic pattern not mapped."
+          }
+        ],
+        "checks": {
+          "clubIdMatches": 12,
+          "coachObservations": 12,
+          "newClubCoachObservations": 10,
+          "nativePreserve": 2,
+          "kitColourLabels": 6,
+          "mappedPlainShirts": 2,
+          "completeColourLabelPairs": 2,
+          "completeMappedPairs": 0,
+          "verifiedTactics": 0
+        },
+        "limits": "March observations not certified July1 appointments. No post-cutoff results, no new player rows transcribed, no tactics inferred."
       }
     }
   ]

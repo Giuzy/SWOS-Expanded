@@ -706,7 +706,42 @@
         ],
         "scope": "original announced windows; subsequent AFC-related revisions pending"
       },
-      "limits": "No exact revised schedule, full match rules, future movement/qualification slots; no duplicate result writer proposed as implemented."
+      "limits": "No exact revised schedule, full match rules, future movement/qualification slots; no duplicate result writer proposed as implemented.",
+      "researchFollowupBlock7_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2026/27",
+        "sources": [
+          {
+            "url": "https://www.malaysianfootballleague.com/Content/Post/Watch/6155",
+            "scope": "OFFICIAL_INDEXED_2026_27_AMENDMENT_FULL_PAGE_INACCESSIBLE"
+          },
+          {
+            "url": "https://www.malaysianfootballleague.com/Content/Post/Watch/6328",
+            "scope": "OFFICIAL_INDEXED_ART_4_5_7_I_FULL_PAGE_INACCESSIBLE"
+          }
+        ],
+        "registration": {
+          "priorTotal": 33,
+          "maximumTotal": 38,
+          "localMaximum": 23,
+          "foreignMaximum": 15,
+          "minimumTotal": 20,
+          "matchdayList": {
+            "minimum": 15,
+            "maximum": 20,
+            "minimumGoalkeepers": 2
+          },
+          "salaryCapPercent": 80,
+          "scope": "REAL_REGULATION_NOT_RUNTIME_ROSTER_CAP; preserve excess research; no inference on on-field foreigners"
+        },
+        "fieldStatus": {
+          "regulation": "P"
+        },
+        "limits": "Indexed official excerpts, full regulation and substitution/on-field quota unresolved."
+      }
     }
   ]
 }

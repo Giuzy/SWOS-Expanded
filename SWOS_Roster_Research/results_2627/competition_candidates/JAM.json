@@ -394,7 +394,53 @@
         "laterOpening": "2026-09-13",
         "regularEndCandidate": "2027-05-06"
       },
-      "limits": "Need official current 3-cycle pairing/home-away, playoffs all stages, tie resolution, exact date list, relegation and qualification. Do not copy previous season rulebook as current."
+      "limits": "Need official current 3-cycle pairing/home-away, playoffs all stages, tie resolution, exact date list, relegation and qualification. Do not copy previous season rulebook as current.",
+      "researchFollowupBlock7_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2025/26",
+        "sources": [
+          {
+            "url": "https://images.concacaf.com/image/private/fl_attachment/prd/voeb37ionr3hxr8wgpvm.pdf",
+            "scope": "OFFICIAL_2026_CARIBBEAN_CUP_ART_5_1_3_TEXT_SCREENSHOT_FAILED"
+          },
+          {
+            "url": "https://www.concacaf.com/competitions/caribbean-cup/news/2026-caribbean-cup-groups-confirmed",
+            "scope": "OFFICIAL_DRAW_2026_05_26_PRE_START"
+          },
+          {
+            "url": "https://www.concacaf.com/competitions/caribbean-cup/news/qualified-teams-confirmed-for-2026-caribbean-cup",
+            "scope": "OFFICIAL_PRE_START_PARTICIPANT_CONFIRMATION_2026_05_24"
+          }
+        ],
+        "qualification": {
+          "target": "CONCACAF Caribbean Cup",
+          "targetEdition": 2026,
+          "slots": 2,
+          "criteria": [
+            "Jamaica Premier League 2025/26 champion",
+            "Jamaica Premier League 2025/26 runner-up"
+          ],
+          "preStartEntrants": [
+            {
+              "name": "Portmore United FC",
+              "role": "champion",
+              "group": "B"
+            },
+            {
+              "name": "Cavalier FC",
+              "role": "runner-up",
+              "group": "B"
+            }
+          ]
+        },
+        "fieldStatus": {
+          "qualification": "P"
+        },
+        "limits": "2027 allocation and precise domestic playoff rules unknown. Source ID join pending."
+      }
     }
   ]
 }

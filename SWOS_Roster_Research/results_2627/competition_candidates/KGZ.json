@@ -1785,6 +1785,45 @@
           "clubDayCollisions": 0,
           "futureScores": 0
         }
+      },
+      "movementFollowup20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "season": "2026",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "sources": [
+          {
+            "url": "https://www.kfu.kg/news/1403",
+            "date": "2025-11-17",
+            "authority": "FEDERATION",
+            "section": "2026 league expansion, renaming and promotion decision"
+          },
+          {
+            "url": "https://kfu.kg/news/1324",
+            "authority": "FEDERATION",
+            "section": "Prior transitional rules for 2025 to 2026 only"
+          }
+        ],
+        "facts": {
+          "topTierClubs": 16,
+          "topTierOfficialName": "Высшая Лига",
+          "secondTierOfficialName": "Первая Лига",
+          "movement": {
+            "directDownRank": 16,
+            "directUpSecondTierRank": 1,
+            "additionalPlayoff": null
+          },
+          "evolution": {
+            "previousTopTierClubs": 14,
+            "renamingEffectiveSeason": 2026
+          }
+        },
+        "fieldStatus": {
+          "movement": "V",
+          "evolution": "V"
+        },
+        "limits": "Federation directly confirms one named direct exchange. No assertion about supplementary playoff absence, licensing exceptions, or future entrants; RSSSF separator is not rule evidence. Distinguish transitional 2025 decisions from 2026 rules."
       }
     }
   ]

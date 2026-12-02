@@ -741,7 +741,69 @@
         "restartConfirmed": "2027-01-22",
         "endCandidate": "2027-05-16"
       },
-      "limits": "Current full rules and fixture pairs not extracted; official 2025/26 rulebook cannot certify 2026/27. Young Lions eligibility, SPL2 relations, promotion/relegation and AFC allocations need official current rules."
+      "limits": "Current full rules and fixture pairs not extracted; official 2025/26 rulebook cannot certify 2026/27. Young Lions eligibility, SPL2 relations, promotion/relegation and AFC allocations need official current rules.",
+      "researchFollowupBlock7_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2026/27",
+        "sources": [
+          {
+            "url": "https://spl.sg/teams/fc-jurong/",
+            "scope": "OFFICIAL_CLUB_PROFILE_COACH_CURRENT_NOT_CUTOFF"
+          },
+          {
+            "url": "https://indialive.net/singapore-club-fc-jurongs-new-head-coach-jaswinder-keen-to-collaborate-with-india/",
+            "scope": "SECONDARY_JUNE_2026_APPOINTMENT_REPORT"
+          },
+          {
+            "url": "https://indialive.net/football-skasports-picks-up-minority-stake-in-spls-fc-jurong/",
+            "scope": "SECONDARY_PRE_SEASON_RENAME"
+          },
+          {
+            "url": "https://www.footballkitarchive.com/singapore-premier-league-kits-2026-27-l263/",
+            "scope": "INDEXED_KIT_DIRECTORY_FULL_PAGE_INACCESSIBLE"
+          },
+          {
+            "url": "https://www.footballkitarchive.com/young-lions-2026-27-home-kit-518026/",
+            "scope": "INDEXED_HOME_KIT"
+          },
+          {
+            "url": "https://www.footballkitarchive.com/young-lions-2026-27-away-kit-518024/",
+            "scope": "INDEXED_AWAY_KIT"
+          }
+        ],
+        "coachObservations": [
+          {
+            "clubSourceId": "23472",
+            "name": "Jaswinder Singh",
+            "appointedPeriod": "2026-06",
+            "role": "HEAD_COACH",
+            "state": "P",
+            "scope": "ANNOUNCED_PRE_START_FOR_2026_27_AND_OFFICIAL_PROFILE_CORROBORATION; EXACT_START_DATE_UNVERIFIED"
+          }
+        ],
+        "kitLeads": [
+          {
+            "clubSourceId": "15367",
+            "season": "2026/27",
+            "side": "HOME",
+            "archiveId": 518026
+          },
+          {
+            "clubSourceId": "15367",
+            "season": "2026/27",
+            "side": "AWAY",
+            "archiveId": 518024
+          }
+        ],
+        "checks": {
+          "directKitPagesIndexed": 2,
+          "colourMappings": 0
+        },
+        "limits": "Directory not accessible; 16-side preliminary count not independently verified. No colours or tactics inferred; preserve native club kits and coaches."
+      }
     }
   ]
 }

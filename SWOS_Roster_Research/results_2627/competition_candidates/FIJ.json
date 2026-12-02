@@ -1370,6 +1370,306 @@
           "futureScores": 0
         },
         "limits": "No official complete rulebook or dated cutoff disciplinary state; no final revised date, independent cutoff table, native IDs or confirmed OFC access rule; no canonical promotion."
+      },
+      "movementFollowup20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "season": "2026",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "sources": [
+          {
+            "url": "https://www.fijifootball.com.fj/tailevu-naitasiri-keeps-survival-hopes-alive-with-winning-run/",
+            "date": "2026-07-27",
+            "authority": "FEDERATION",
+            "section": "Relegation rule only; no outcomes extracted"
+          },
+          {
+            "url": "https://www.fijifootball.com.fj/premier-division-set-for-exciting-idc-battle/",
+            "authority": "FEDERATION",
+            "section": "2026 Senior League promotion playoff, second leg; no scores or entrants retained"
+          },
+          {
+            "url": "https://www.fijifootball.com.fj/seaqaqa-make-history-with-first-ever-premier-league-promotion/",
+            "date": "2026-09-19",
+            "authority": "FEDERATION",
+            "section": "Promotion playoff and penalty resolution; no winner or score retained"
+          },
+          {
+            "url": "https://www.fijifootball.com.fj/tavua-leads-viti-levu-league-race/",
+            "authority": "FEDERATION",
+            "section": "2022 zone winners historical precedent only"
+          }
+        ],
+        "facts": {
+          "movement": {
+            "directDownRank": 10,
+            "downCount": 1,
+            "upCount": 1,
+            "sourceCompetition": "Extra Senior League",
+            "promotionPlayoff": {
+              "legs": 2,
+              "penaltiesObserved": true,
+              "exactEntrantSelection2026": null,
+              "aggregateTieBreakRule": null
+            }
+          },
+          "historicalZonePrecedent": {
+            "zones": [
+              "Viti Levu",
+              "Vanua Levu"
+            ],
+            "season": 2022,
+            "scope": "HISTORICAL_ONLY"
+          }
+        },
+        "fieldStatus": {
+          "movement": "P",
+          "regulation": "P"
+        },
+        "limits": "Federation confirms last-place relegation and promotion via observed 2026 two-leg playoff; 2026 zone selection and formal tie-break rule not established. No future names or scores imported. Full regulation and OFC access pending."
+      },
+      "clubResearchFollowup20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "nativePreserve": [
+          {
+            "club": "Rewa FC",
+            "clubSourceId": "13969",
+            "uuid": "416da52c-be32-5469-8bb7-2b3f7fa22bca",
+            "file": "data_json/worlds/2627/teams/GUESTS_OFC.json",
+            "blob": "d78baf2444f7dbbe4a5e05df79622f587f94ae18",
+            "ordinal": 0,
+            "action": "KEEP_NATIVE_KIT_COACH_TACTICS"
+          }
+        ],
+        "candidateNewClubs": 9,
+        "coachObservations": [
+          {
+            "name": "Ravinesh Kumar",
+            "aliases": [],
+            "club": "Ba FC",
+            "clubSourceId": "13942",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-18",
+            "url": "https://www.fijivillage.com/news-feat/ba-ready-for-fiji-fact-challenge-as-coach-backs-new-look-squad-ac8d24/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Alvin Chand",
+            "aliases": [],
+            "club": "Labasa FC",
+            "clubSourceId": "13960",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-18",
+            "url": "https://www.fijivillage.com/feature/labasa-ready-for-fiji-fact-challenge-2efb94/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Anginesh Prasad",
+            "aliases": [
+              "Ajinesh Prasad"
+            ],
+            "club": "Lautoka FC",
+            "clubSourceId": "13961",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-25",
+            "url": "https://fijisun.com.fj/sports/football/lautoka-fc-eyes-fiji-fact-trophy",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Roderick Singh",
+            "aliases": [
+              "Rodeck Singh"
+            ],
+            "club": "Navua FC",
+            "clubSourceId": "18395",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-03-11",
+            "url": "https://www.fbcnews.com.fj/sports/singh-is-new-navua-coach/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Mohammed Zahid Erfhan",
+            "aliases": [],
+            "club": "Suva FA",
+            "clubSourceId": "19622",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-16",
+            "url": "https://www.fijitimes.com.fj/suvas-quest/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Garfil Coaster",
+            "aliases": [
+              "Garfield Coaster"
+            ],
+            "club": "Nadroga FC",
+            "clubSourceId": "35903",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-15",
+            "url": "https://www.fbcnews.com.fj/sports/football/nadroga-out-to-revive-fiji-fact-glory-days/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Abunesh Kapoor",
+            "aliases": [],
+            "club": "Nasinu FC",
+            "clubSourceId": "69397",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-06-16",
+            "url": "https://www.fbcnews.com.fj/sports/nasinu-chasing-historic-fiji-fact-title/",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Shabneel Prasad",
+            "aliases": [],
+            "club": "Tailevu Naitasiri FC",
+            "clubSourceId": "53506",
+            "role": "HEAD_COACH_CANDIDATE",
+            "date": "2026-05-29",
+            "url": "https://fijisun.com.fj/sports/football/tailevunaitasiri-eyes-first-epl-win",
+            "state": "P",
+            "scope": "DATED_PRE_START_OBSERVATION_NOT_CERTIFIED_JULY1_CONTRACT"
+          },
+          {
+            "name": "Raj Dayal",
+            "club": "Nadi FA",
+            "clubSourceId": "13965",
+            "datePrecision": "2025 season",
+            "kind": "HISTORICAL_APPOINTMENT",
+            "url": "https://www.fijifootball.com.fj/dayal-returns-as-nadi-fc-head-coach-for-2025-season/",
+            "state": "P"
+          },
+          {
+            "name": "Salen Lal",
+            "club": "Nadi FA",
+            "clubSourceId": "13965",
+            "date": "2025-10-03",
+            "kind": "HISTORICAL_IDC_APPOINTMENT",
+            "url": "https://www.fijitimes.com.fj/master-lal-to-coach-nadi-fc-for-idc/",
+            "state": "P"
+          }
+        ],
+        "aliasesEvidence": [
+          {
+            "clubSourceId": "13961",
+            "url": "https://www.fbcnews.com.fj/sports/football/aj-eyes-first-fiji-fact-title/",
+            "name": "Ajinesh Prasad"
+          },
+          {
+            "clubSourceId": "18395",
+            "url": "https://www.fbcnews.com.fj/sports/navua-set-for-big-dance/",
+            "name": "Rodeck Singh",
+            "date": "2026-06-27"
+          },
+          {
+            "clubSourceId": "35903",
+            "url": "https://www.fbcnews.com.fj/sports/nadroga-fc-bounces-back-in-style/",
+            "name": "Garfield Coaster",
+            "date": "2026-06-20"
+          }
+        ],
+        "preStartTitleEvidence": [
+          {
+            "coach": "Alvin Chand",
+            "clubSourceId": "13960",
+            "competition": "Fiji FACT",
+            "edition": "2025",
+            "date": "2025-06-08",
+            "role": "COACH",
+            "url": "https://www.fijivillage.com/sports/Labasa-wins-BiC-Fiji-FACT-title-after-beating-Rewa-3-1-in-penalty-shootout-85fx4r/",
+            "state": "P"
+          }
+        ],
+        "kitObservations": [
+          {
+            "clubSourceId": "13960",
+            "club": "Labasa FC",
+            "season": 2025,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/labasa-fa-2025-home-kit-377915/",
+            "colours": [
+              "red",
+              "white"
+            ],
+            "continuitySource": "https://globalsportsarchive.com/en/soccer/team/labasa-fa/14756",
+            "historicalSource": "https://www.rsssf.org/colours/fiji.html",
+            "mappedCandidate": {
+              "basic": 4,
+              "stripes": 1,
+              "shirt_type": 2,
+              "shorts": 4,
+              "socks": 4
+            },
+            "mappingBasis": "GSA club colours match archive labels; RSSSF historical vertical stripes; style approximation, not exact 2026 kit",
+            "state": "P"
+          },
+          {
+            "clubSourceId": "13965",
+            "club": "Nadi FA",
+            "season": 2025,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/nadi-fa-2025-home-kit-377953/",
+            "colours": [
+              "green",
+              "white"
+            ],
+            "historicalSource": "https://www.footballkitarchive.com/nadi-fa-2024-home-kit-235076/",
+            "continuity2026": null,
+            "state": "P",
+            "mappedCandidate": null
+          },
+          {
+            "clubSourceId": "35903",
+            "club": "Nadroga FC",
+            "season": 2025,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/nadroga-fa-2025-home-kit-377922/",
+            "colours": [
+              "yellow",
+              "blue"
+            ],
+            "continuitySource": "https://globalsportsarchive.com/en/soccer/team/nadroga-fa/14759/",
+            "mappedCandidate": null,
+            "limit": "Club colours match archived labels; shirt type and main/secondary layout unverified",
+            "state": "P"
+          },
+          {
+            "clubSourceId": "69397",
+            "club": "Nasinu FC",
+            "season": 2025,
+            "side": "HOME",
+            "url": "https://www.footballkitarchive.com/nasinu-2025-home-kit-378209/",
+            "colours": [
+              "sky blue",
+              "red"
+            ],
+            "continuity2026": null,
+            "mappedCandidate": null,
+            "state": "P"
+          }
+        ],
+        "checks": {
+          "dated2026CoachClubs": 8,
+          "historicalOnlyCoachClubs": 1,
+          "nativePreserve": 1,
+          "historicalKitColourLabels": 4,
+          "clubColourContinuityCandidates": 2,
+          "mappedApproximateHomeShirts": 1,
+          "confirmedComplete2026HomeAwayPairs": 0,
+          "confirmedTactics": 0
+        },
+        "limits": "User permits earlier archive kit if main colour remains same. GSA current club colour labels support continuity only, not verified match kit. 2025 sources remain labelled 2025. Nadi/Nasinu current continuity unverified; away shirts unknown. Name variants are candidates, not global deduplication. No future match results, no native write. Source IDs mapped to existing FIJ candidate clubs only."
       }
     }
   ]

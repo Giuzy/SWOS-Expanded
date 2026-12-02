@@ -175,7 +175,37 @@
         "openingReported": "2026-08-28",
         "scope": "FUFA announcement says season starts that night; full round dates not reconciled"
       },
-      "limits": "18-club official aggregate distinct from initial 12 licensed clubs. No full participant name join or current 2026 movement regulation. No results imported."
+      "limits": "18-club official aggregate distinct from initial 12 licensed clubs. No full participant name join or current 2026 movement regulation. No results imported.",
+      "researchFollowupBlock6_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2026/27",
+        "sources": [
+          {
+            "url": "https://fufa.co.ug/key-amendments-in-the-fufa-competitions-rules-2026/",
+            "date": "2026-08-28",
+            "scope": "OFFICIAL_INDEXED_SUMMARY_OF_2026_AMENDMENTS"
+          },
+          {
+            "url": "https://fufa.co.ug/competitions/uganda-premier-league/",
+            "scope": "OFFICIAL_LEAGUE_INDEX_CONFIRMING_OPENING_ANNOUNCEMENT"
+          }
+        ],
+        "facts": {
+          "openingAnnounced": "2026-08-28",
+          "technicalPersonnel": {
+            "headCoach": "CAF A and Professional Coaching Licence",
+            "assistantCoach": "CAF A and Professional Coaching Licence"
+          }
+        },
+        "fieldStatus": {
+          "regulation": "P",
+          "roundDates": "P"
+        },
+        "limits": "Full current rulebook inaccessible; no exact player quota, relegation, full date list or CAF access certified; no prior split rules assumed current."
+      }
     }
   ]
 }

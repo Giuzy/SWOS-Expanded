@@ -485,7 +485,53 @@
           "2026-11-26"
         ]
       },
-      "limits": "Opening/cutoff and full calendar unresolved; aggregate points eligibility and playoff bracket rules need official regulation, continental slots missing."
+      "limits": "Opening/cutoff and full calendar unresolved; aggregate points eligibility and playoff bracket rules need official regulation, continental slots missing.",
+      "researchFollowupBlock7_20261202": {
+        "date": "2026-12-02",
+        "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+        "world": "2627",
+        "scope": "RESEARCH_ONLY_NO_RUNTIME_NO_CANONICAL_STATE_PROMOTION",
+        "season": "2025/26",
+        "sources": [
+          {
+            "url": "https://images.concacaf.com/image/private/fl_attachment/prd/wf15kn2kn2rza9tdiywn.pdf#page=15",
+            "scope": "OFFICIAL_2026_CENTRAL_AMERICAN_CUP_ART_5_1_6_TEXT_SCREENSHOT_FAILED"
+          },
+          {
+            "url": "https://www.concacaf.com/competitions/central-american-cup/news/2026-central-american-cup-participating-clubs-and-draw-pots-confirmed",
+            "scope": "OFFICIAL_PRE_START_PARTICIPANTS"
+          }
+        ],
+        "qualification": {
+          "target": "CONCACAF Central American Cup",
+          "targetEdition": 2026,
+          "slots": 2,
+          "champions": [
+            "Apertura 2025",
+            "Clausura 2026"
+          ],
+          "doubleChampion": {
+            "sameRunnerUp": "runner-up qualifies",
+            "differentRunnersUp": "higher aggregate season points among those two runners-up only",
+            "ties": "domestic regular-season tie-break criteria"
+          },
+          "licenseRequired": true,
+          "preStartEntrants": [
+            {
+              "clubSourceId": "15748",
+              "name": "Diriangén FC"
+            },
+            {
+              "clubSourceId": "15758",
+              "name": "Real Estelí FC"
+            }
+          ]
+        },
+        "fieldStatus": {
+          "qualification": "P"
+        },
+        "limits": "2026 edition criteria only; 2027 allocation, domestic movement and complete league rules unresolved. No future results."
+      }
     }
   ]
 }

@@ -6749,6 +6749,1179 @@
         "status": "P_NO_NEW_REGULATORY_OR_ROSTER_EVIDENCE"
       },
       "limits": "Day counts and dates are research template inputs, not CE operational closure. Prior exact-date/collision validation must use generated participants. No source match IDs persisted to avoid treating future pairings as runtime fixtures; no actual scores, table, or future qualification saved. Earlier web-only leads not independently reverified in this block."
+    },
+    {
+      "date": "2026-12-02",
+      "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+      "world": "2627",
+      "country": "CAM",
+      "category": "CLUB_RESEARCH",
+      "name": "Cambodia two-division coach observations and kit source leads",
+      "scope": "RESEARCH_ONLY_PERSON_AND_APPOINTMENT_EVIDENCE_NOT_NATIVE_IMPORT",
+      "sourceAccess": "Original user club screenshots not recoverable in current accessible attachments; retrieved public indexed text independently, not claimed visual transcription.",
+      "people": [
+        {
+          "name": "Sotaro Yasunaga",
+          "state": "P",
+          "nationality": "Japan",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Carlos Inarejos",
+          "state": "P",
+          "nationality": "Spain",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162"
+          ]
+        },
+        {
+          "name": "Conor Nestor",
+          "state": "P",
+          "nationality": "Republic of Ireland",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+            "https://cpl-cambodia.com/post/285"
+          ]
+        },
+        {
+          "name": "Alistair Heath",
+          "state": "P",
+          "nationality": "England",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-17/kirivong-sok-sen-chey-fc-vs-visakha-fc/4513718"
+          ]
+        },
+        {
+          "name": "Arthur Ferreira",
+          "state": "P",
+          "nationality": "Brazil",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-19/phnom-penh-crown-fc-vs-life-fc-sihanoukville/4513722"
+          ]
+        },
+        {
+          "name": "Alex Dorado",
+          "state": "P",
+          "nationality": "Spain",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-17/nagaworld-fc-vs-moi-kompong-dewa-fc/4513721",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Khim Borey",
+          "state": "P",
+          "nationality": "Cambodia",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-17/nagaworld-fc-vs-moi-kompong-dewa-fc/4513721",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Oleh Starynskyi",
+          "state": "P",
+          "nationality": "Ukraine",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [
+            "Oleg Starynskyi"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-19/phnom-penh-crown-fc-vs-life-fc-sihanoukville/4513722",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Matthew McConkey",
+          "state": "P",
+          "nationality": "Republic of Ireland",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [
+            "Mattew McConkey"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+            "https://cpl-cambodia.com/post/317"
+          ]
+        },
+        {
+          "name": "Phea Sopheaktra",
+          "state": "P",
+          "nationality": "Cambodia",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Warren Moon",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162"
+          ]
+        },
+        {
+          "name": "ម៉ែន ពិភព",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [
+            "Men Piphup"
+          ],
+          "sources": [
+            "https://troryorng.com/article/357471.html"
+          ]
+        },
+        {
+          "name": "Yuto Shimizu",
+          "state": "P",
+          "nationality": "Japan",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://troryorng.com/article/357471.html"
+          ]
+        },
+        {
+          "name": "កែវ សុផល",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://troryorng.com/article/357471.html"
+          ]
+        },
+        {
+          "name": "សុក វាសនា",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://troryorng.com/article/357471.html"
+          ]
+        },
+        {
+          "name": "PYATETSKIY KORNEEV NIKITA",
+          "state": "P",
+          "nationality": "Spain",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://troryorng.com/article/357471.html"
+          ]
+        },
+        {
+          "name": "Scott Cooper",
+          "state": "P",
+          "nationality": "England",
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/match/2026-10-17/kirivong-sok-sen-chey-fc-vs-visakha-fc/4513718",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Tum Saray",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Satyasagara",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        },
+        {
+          "name": "Jung Dong-gyu",
+          "state": "P",
+          "nationality": null,
+          "sourcePersonId": null,
+          "birthDate": null,
+          "aliases": [],
+          "sources": [
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League"
+          ]
+        }
+      ],
+      "appointments": [
+        {
+          "coachNameRef": "Sotaro Yasunaga",
+          "club": "Angkor Tiger FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Carlos Inarejos",
+          "club": "Boeung Ket",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Conor Nestor",
+          "club": "ISI Dangkor Senchey FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Alistair Heath",
+          "club": "Kirivong Sok Sen Chey FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Arthur Ferreira",
+          "club": "Life FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Alex Dorado",
+          "club": "MOI - Kompong Dewa FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Khim Borey",
+          "club": "Nagaworld FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Oleh Starynskyi",
+          "club": "Phnom Penh Crown",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Matthew McConkey",
+          "club": "Svay Rieng",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Phea Sopheaktra",
+          "club": "Royal Cambodian Armed Forces",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "Warren Moon",
+          "club": "Visakha FC",
+          "edition": "2026-27",
+          "source": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Cambodian_Premier_League&oldid=1386627162",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-19",
+          "asOfStart": "?",
+          "dateMeaning": "revision snapshot; not appointment date"
+        },
+        {
+          "coachNameRef": "ម៉ែន ពិភព",
+          "club": "Chheu Tom Pursat FC",
+          "edition": "2026-27",
+          "source": "https://troryorng.com/article/357471.html",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-20",
+          "asOfStart": "?",
+          "dateMeaning": "dated pre-opening press report"
+        },
+        {
+          "coachNameRef": "Yuto Shimizu",
+          "club": "Kandal United FC",
+          "edition": "2026-27",
+          "source": "https://troryorng.com/article/357471.html",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-20",
+          "asOfStart": "?",
+          "dateMeaning": "dated pre-opening press report"
+        },
+        {
+          "coachNameRef": "កែវ សុផល",
+          "club": "Lion King FC",
+          "edition": "2026-27",
+          "source": "https://troryorng.com/article/357471.html",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-20",
+          "asOfStart": "?",
+          "dateMeaning": "dated pre-opening press report"
+        },
+        {
+          "coachNameRef": "សុក វាសនា",
+          "club": "Phnom Penh City FC",
+          "edition": "2026-27",
+          "source": "https://troryorng.com/article/357471.html",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-20",
+          "asOfStart": "?",
+          "dateMeaning": "dated pre-opening press report"
+        },
+        {
+          "coachNameRef": "PYATETSKIY KORNEEV NIKITA",
+          "club": "Siem Reap United",
+          "edition": "2026-27",
+          "source": "https://troryorng.com/article/357471.html",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-11-20",
+          "asOfStart": "?",
+          "dateMeaning": "dated pre-opening press report"
+        },
+        {
+          "coachNameRef": "Oleh Starynskyi",
+          "club": "Phnom Penh Crown",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-19/phnom-penh-crown-fc-vs-life-fc-sihanoukville/4513722",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-19",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Arthur Ferreira",
+          "club": "Life FC",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-19/phnom-penh-crown-fc-vs-life-fc-sihanoukville/4513722",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-19",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Alistair Heath",
+          "club": "Kirivong Sok Sen Chey FC",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-17/kirivong-sok-sen-chey-fc-vs-visakha-fc/4513718",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-17",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Scott Cooper",
+          "club": "Visakha FC",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-17/kirivong-sok-sen-chey-fc-vs-visakha-fc/4513718",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-17",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Khim Borey",
+          "club": "Nagaworld FC",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-17/nagaworld-fc-vs-moi-kompong-dewa-fc/4513721",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-17",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Alex Dorado",
+          "club": "MOI - Kompong Dewa FC",
+          "edition": "2026-27",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-10-17/nagaworld-fc-vs-moi-kompong-dewa-fc/4513721",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-10-17",
+          "asOfStart": "?",
+          "sourceType": "indexed match sheet; no result imported"
+        },
+        {
+          "coachNameRef": "Sotaro Yasunaga",
+          "club": "Angkor Tiger FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Conor Nestor",
+          "club": "Boeung Ket",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Tum Saray",
+          "club": "ISI Dangkor Senchey FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Satyasagara",
+          "club": "Kirivong Sok Sen Chey FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Jung Dong-gyu",
+          "club": "Life FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Alex Dorado",
+          "club": "MOI - Kompong Dewa FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Khim Borey",
+          "club": "Nagaworld FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Oleh Starynskyi",
+          "club": "Phnom Penh Crown",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Matthew McConkey",
+          "club": "Svay Rieng",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Phea Sopheaktra",
+          "club": "Royal Cambodian Armed Forces",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Scott Cooper",
+          "club": "Visakha FC",
+          "edition": "2025-26",
+          "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Cambodian_Premier_League",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "season personnel table, not a dated contract or 1 July certification"
+        },
+        {
+          "coachNameRef": "Conor Nestor",
+          "club": "ISI Dangkor Senchey FC",
+          "edition": "2026-27",
+          "source": "https://cpl-cambodia.com/post/285",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": "2026-07-06",
+          "asOfStart": "?",
+          "dateMeaning": "official article reports training on 6 July under coach; precise appointment date unknown"
+        },
+        {
+          "coachNameRef": "Matthew McConkey",
+          "club": "Svay Rieng",
+          "edition": "2026-27",
+          "source": "https://cpl-cambodia.com/post/317",
+          "state": "P",
+          "role": "head coach",
+          "observedOn": null,
+          "asOfStart": "?",
+          "dateMeaning": "league week 9 report; no START inference"
+        }
+      ],
+      "formations": [
+        {
+          "club": "Royal Cambodian Armed Forces",
+          "coachNameRef": "Phea Sopheaktra",
+          "observedOn": "2026-02-15",
+          "formation": "5-4-1",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-02-15/isi-dangkor-senchey-fc-vs-royal-cambodian-armed-forces-fc/3861035",
+          "state": "P"
+        },
+        {
+          "club": "Boeung Ket",
+          "coachNameRef": "Conor Nestor",
+          "observedOn": "2026-02-14",
+          "formation": "4-2-3-1",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-02-14/nagaworld-fc-vs-boeung-ket-fc/3861031",
+          "state": "P"
+        },
+        {
+          "club": "Boeung Ket",
+          "coachNameRef": "Conor Nestor",
+          "observedOn": "2026-01-31",
+          "formation": "4-1-4-1",
+          "source": "https://globalsportsarchive.com/en/soccer/match/2026-01-31/kirivong-sok-sen-chey-fc-vs-boeung-ket-fc/3861023",
+          "state": "P"
+        }
+      ],
+      "kitLeads": [
+        {
+          "club": "Angkor Tiger FC",
+          "kit": "home",
+          "source": "https://www.footballkitarchive.com/angkor-tiger-fc-2026-27-home-kit-485437/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Angkor Tiger FC",
+          "kit": "away",
+          "source": "https://www.footballkitarchive.com/angkor-tiger-fc-2026-27-away-kit-495795/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Boeung Ket",
+          "kit": "away",
+          "source": "https://www.footballkitarchive.com/boeung-ket-fc-2026-27-away-kit-485830/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "ISI Dangkor Senchey FC",
+          "kit": "home",
+          "source": "https://www.footballkitarchive.com/isi-dangkor-senchey-2026-27-home-kit-495067/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Visakha FC",
+          "kit": "home",
+          "source": "https://www.footballkitarchive.com/visakha-fc-2026-27-home-kit-517506/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Visakha FC",
+          "kit": "away",
+          "source": "https://www.footballkitarchive.com/visakha-fc-2026-27-away-kit-517504/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Royal Cambodian Armed Forces",
+          "kit": "home",
+          "source": "https://www.footballkitarchive.com/tiffy-army-2026-27-home-kit-516258/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Royal Cambodian Armed Forces",
+          "kit": "away",
+          "source": "https://www.footballkitarchive.com/tiffy-army-2026-27-away-kit-516257/",
+          "state": "P",
+          "shirtColors": null,
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        },
+        {
+          "club": "Nagaworld FC",
+          "kit": "home",
+          "source": "https://www.footballkitarchive.com/nagaworld-2026-27-home-kit-515979/",
+          "state": "P",
+          "shirtColors": [
+            "purple",
+            "white",
+            "gold"
+          ],
+          "shorts": null,
+          "socks": null,
+          "limits": "Indexed title only except NagaWorld indexed colour labels; direct page access failed or not inspected visually. Tiffy Army alias needs native/source identity check."
+        }
+      ],
+      "nativeReuse": [
+        {
+          "club": "Svay Rieng",
+          "uuid": "3c652801-43af-5805-9f36-1e7b93584c5c",
+          "teamFile": "data_json/worlds/2627/teams/GUESTS_AFC.json",
+          "ordinal": 44,
+          "coachName": "MATTHEW MCCONKEY",
+          "tactics": 0,
+          "policy": "preserve installed kit/tactics/name"
+        },
+        {
+          "club": "Phnom Penh Crown",
+          "uuid": "07a74783-d3c5-5f16-aaa7-d175903ebc71",
+          "teamFile": "data_json/worlds/2627/teams/GUESTS_AFC.json",
+          "ordinal": 52,
+          "coachName": "OLEG STARYNSKYI",
+          "tactics": 0,
+          "policy": "preserve installed kit/tactics/name"
+        }
+      ],
+      "summary": {
+        "clubCoachLeads": 16,
+        "league1": 11,
+        "league2": 5,
+        "personNameGroups": 20,
+        "observedFormations": 3,
+        "kitRoutes": 9,
+        "fullNewKitsVerified": 0,
+        "startAppointmentsVerified": 0
+      },
+      "limits": [
+        "Source name groups are research-only, not permanent IDs or certified merges. Khmer names retained literally; transliterations pending. No date of birth or honours verified in this block.",
+        "Season personnel table and dated observations do not certify active appointment at July 1. Later coaching changes must not seed START automatically. Visakha October Scott Cooper vs November Warren Moon; wiki change report Nov11 pending primary corroboration.",
+        "Kit archive league directory https://www.footballkitarchive.com/cambodian-premier-league-kits-2026-27-l631/ and alternative https://www.footyheadlines.com/league/Cambodian%20Premier%20League provide additional routes, not verified complete colours. Purple/gold not native exact palette; no mapping selected.",
+        "No player/fixture/score data altered, no automatic coach fallback, no canonical roster or runtime publication. Existing dossier sole research source; Claude will migrate evidence to independent coach list using agreed schema, without duplicate store."
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "head": "9a29a5927f05ea4bc9e99b47b14c1bce8d10eb53",
+      "world": "2627",
+      "country": "CAM",
+      "category": "CLUB_RESEARCH",
+      "name": "Football Kit Archive complete league directory route audit",
+      "scope": "BROWSER_TEXT_ONLY_ROUTE_VERIFICATION_NOT_VISUAL_COLOR_VERIFICATION",
+      "source": "https://www.footballkitarchive.com/cambodian-premier-league-kits-2026-27-l631/",
+      "items": [
+        {
+          "club": "Angkor Tiger FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/angkor-tiger-fc-2026-27-home-kit-485437/",
+            "sourceKitId": 485437,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/angkor-tiger-fc-2026-27-away-kit-495795/",
+            "sourceKitId": 495795,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Boeung Ket",
+          "home": {
+            "source": "https://www.footballkitarchive.com/boeung-ket-fc-2026-27-home-kit-530534/",
+            "sourceKitId": 530534,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/boeung-ket-fc-2026-27-away-kit-485830/",
+            "sourceKitId": 485830,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "ISI Dangkor Senchey FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/isi-dangkor-senchey-2026-27-home-kit-495067/",
+            "sourceKitId": 495067,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": null,
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Kirivong Sok Sen Chey FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/kirivong-sok-sen-chey-fc-2026-27-home-kit-520660/",
+            "sourceKitId": 520660,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/kirivong-sok-sen-chey-fc-2026-27-away-kit-520659/",
+            "sourceKitId": 520659,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Life FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/life-fc-2026-27-home-kit-530627/",
+            "sourceKitId": 530627,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/life-fc-2026-27-away-kit-530626/",
+            "sourceKitId": 530626,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "MOI - Kompong Dewa FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/moi-kompong-dewa-fc-2026-27-home-kit-526263/",
+            "sourceKitId": 526263,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/moi-kompong-dewa-fc-2026-27-away-kit-526262/",
+            "sourceKitId": 526262,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Nagaworld FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/nagaworld-fc-2026-27-home-kit-515979/",
+            "sourceKitId": 515979,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/nagaworld-fc-2026-27-away-kit-519971/",
+            "sourceKitId": 519971,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Phnom Penh Crown",
+          "home": {
+            "source": "https://www.footballkitarchive.com/phnom-penh-crown-fc-2026-27-home-kit-501162/",
+            "sourceKitId": 501162,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/phnom-penh-crown-fc-2026-27-away-kit-501163/",
+            "sourceKitId": 501163,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "retain native OG kit"
+        },
+        {
+          "club": "Svay Rieng",
+          "home": {
+            "source": "https://www.footballkitarchive.com/pkr-svay-rieng-2026-27-home-kit-516256/",
+            "sourceKitId": 516256,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/pkr-svay-rieng-2026-27-away-kit-530952/",
+            "sourceKitId": 530952,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "retain native OG kit"
+        },
+        {
+          "club": "Royal Cambodian Armed Forces",
+          "home": {
+            "source": "https://www.footballkitarchive.com/royal-cambodian-armed-forces-fc-2026-27-home-kit-516257/",
+            "sourceKitId": 516257,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/royal-cambodian-armed-forces-fc-2026-27-away-kit-516258/",
+            "sourceKitId": 516258,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        },
+        {
+          "club": "Visakha FC",
+          "home": {
+            "source": "https://www.footballkitarchive.com/visakha-fc-2026-27-home-kit-517506/",
+            "sourceKitId": 517506,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "away": {
+            "source": "https://www.footballkitarchive.com/visakha-fc-2026-27-away-kit-517504/",
+            "sourceKitId": 517504,
+            "routeState": "V",
+            "colorsState": "?",
+            "colors": null
+          },
+          "policy": "research candidate only"
+        }
+      ],
+      "summary": {
+        "clubs": 11,
+        "home": 11,
+        "away": 10,
+        "homeAwayRoutes": 21,
+        "additionalClubsWithBoth": 8,
+        "additionalClubs": 9,
+        "newColorObservations": 0
+      },
+      "corrections": [
+        "Current live browser directory labels Royal Cambodian Armed Forces home 516257 and away 516258, superseding reversed historical Tiffy Army route labels for current source; do not infer colors or overwrite native data."
+      ],
+      "limits": [
+        "Browser text lists image filenames only, no visual pixels or color labels. Direct web access to individual pages failed. Previous NagaWorld indexed labels retained unchanged. ISI away absent in this directory, not proof no away kit exists. Need screenshots or accessible image inspection. No shorts/socks inferred."
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "category": "CLUB_RESEARCH",
+      "season": "2026-27",
+      "scope": "USER_SCREENSHOT_SHIRTS_SWOS_MAPPING_CANDIDATE",
+      "source": "https://www.footballkitarchive.com/cambodian-premier-league-kits-2026-27-l631/",
+      "screenshots": [
+        [
+          "image(20261202-131800).png",
+          "2d95235e441509812d9c2ffe4fbaf7459890676104cafc581d8af04742c99a4e"
+        ],
+        [
+          "image(20261202-131843).png",
+          "c13683df26915bc3ed2a9257924a15f2a08d56dc86dcf4b485b7826d2e1df29b"
+        ],
+        [
+          "image(20261202-131854).png",
+          "2c3519721f85847b0331960b7a31694faa4050f5f41db9ec41fac2ebed7ae27e"
+        ]
+      ],
+      "tuple": [
+        "basic",
+        "stripes",
+        "shirt_type"
+      ],
+      "state": "P",
+      "rows": [
+        {
+          "club": "Angkor Tiger FC",
+          "home": [
+            3,
+            3,
+            0
+          ],
+          "away": [
+            2,
+            3,
+            1
+          ],
+          "note": "orange patterned; black body/orange sleeves"
+        },
+        {
+          "club": "Boeung Ket",
+          "home": [
+            1,
+            1,
+            0
+          ],
+          "away": [
+            5,
+            5,
+            0
+          ],
+          "note": "white with red/blue trim; tonal navy/blue vertical stripes simplified"
+        },
+        {
+          "club": "ISI Dangkor Senchey FC",
+          "home": [
+            5,
+            5,
+            0
+          ],
+          "away": null,
+          "note": "tonal blue vertical stripes with gold trim simplified"
+        },
+        {
+          "club": "Kirivong Sok Sen Chey FC",
+          "home": [
+            8,
+            8,
+            0
+          ],
+          "away": [
+            0,
+            0,
+            0
+          ],
+          "note": "tonal green stripes; pale grey patterned away"
+        },
+        {
+          "club": "Life FC",
+          "home": [
+            1,
+            1,
+            0
+          ],
+          "away": [
+            5,
+            5,
+            0
+          ],
+          "note": "white/light blue trim; navy with white collar"
+        },
+        {
+          "club": "MOI - Kompong Dewa FC",
+          "home": [
+            5,
+            5,
+            0
+          ],
+          "away": [
+            7,
+            7,
+            0
+          ],
+          "note": "blue; pale sky blue, red/navy trim"
+        },
+        {
+          "club": "Nagaworld FC",
+          "home": [
+            10,
+            10,
+            0
+          ],
+          "away": [
+            9,
+            9,
+            0
+          ],
+          "note": "purple/white decoration; gold/yellow with green side detail"
+        },
+        {
+          "club": "Royal Cambodian Armed Forces",
+          "home": [
+            4,
+            4,
+            0
+          ],
+          "away": [
+            5,
+            5,
+            0
+          ],
+          "note": "tonal red and blue vertical stripes simplified"
+        },
+        {
+          "club": "Visakha FC",
+          "home": [
+            5,
+            5,
+            0
+          ],
+          "away": [
+            1,
+            1,
+            0
+          ],
+          "note": "blue patterned; white with light blue/grey detailing"
+        }
+      ],
+      "retainNative": [
+        "Phnom Penh Crown",
+        "Svay Rieng"
+      ],
+      "limits": "Visual shirt evidence only; mapped shades/trim approximate; tonal stripes collapse when both colors share palette entry; shorts/socks unknown; no native write. Purple index10 supported by team_colors.c (shares match slot with maroon); compiler palette currently 0..9 only."
     }
   ]
 }

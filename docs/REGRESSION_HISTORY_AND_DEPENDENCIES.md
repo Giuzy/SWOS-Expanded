@@ -2,7 +2,7 @@
 
 **Mandatory precheck:** read the matching RG and RG-T sections, dependencies, prior fixes and failed attempts across all parts before modifications. The index alone is not the regression guide. Search all `docs/REGRESSION_HISTORY_AND_DEPENDENCIES_PART_*.md` for the relevant RG identifiers. Original sequence and content are retained. New entries go at the top of the current part (PART_05); when it approaches 450 KB, create another bounded part and update this index. Do not duplicate history or discard evidence.
 
-- [Part 5 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_05.md) — 98375 bytes; begins: ## 02/12/2026 — RG-CE-DEFINITION-IMPORT / RG-RESEARCH-SEMANTIC-DELTAS: nominal-country competitions batch 5
+- [Part 5 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_05.md) — 111280 bytes; begins: ## 02/12/2026 — RG-RESEARCH-SEMANTIC-DELTAS / RG-CE-WORLDCYCLE-REAL-PLANNER / RG-DATA-COMPILER: latest push audit and evidence recovery
 - [Part 1](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_01.md) — 448808 bytes; begins: ## 01/12/2026 — RG-CE-DEFINITION-IMPORT / RG-CE-CALENDAR-UPGRADE-354: importer v1 read-only candidate
 - [Part 2](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_02.md) — 411466 bytes; begins: ## 23/11/2026 — RG-CE-SAVE-SNAPSHOT v00.13.288: SNAPSHOT IMMUTABILE (FASE 2b) + FORWARD CONCORRENTE (FASE 3), IMPLEMENTATI MA GATED (SOURCE + TEST ISOLATI + BUILD OK; EQUIVALENZA RUNTIME E GAMEPLAY NON PROVATI)
 - [Part 3](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_03.md) — 407642 bytes; begins: ## 21/11/2026 — RG-014/UI-JOB-OFFERS FLASH LOST BY EXPANDED BUTTON RENDER (V SOURCE; USER VISIBILITY REQUIREMENT)

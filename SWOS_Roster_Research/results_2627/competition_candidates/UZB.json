@@ -672,7 +672,1140 @@
         "playoffs": "2026-12-04/12",
         "limit": "July World Cup overlap and actual rearrangements must reconcile; no exact day-slot inference"
       },
-      "limits": "All30 planned round windows transcribed; no complete actual match dates or cutoff scores. Cup group stage before July1 separately requires snapshot; lower tiers not activated."
+      "limits": "All30 planned round windows transcribed; no complete actual match dates or cutoff scores. Cup group stage before July1 separately requires snapshot; lower tiers not activated.",
+      "cutoffFollowup": {
+        "head": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+        "date": "2026-12-02",
+        "exclusiveCutoff": "2026-07-01",
+        "scope": "RESEARCH_ONLY_CUTOFF_BOUNDARY",
+        "source": "https://www.rsssf.org/tableso/oez2026.html",
+        "section": "Super Liga",
+        "observedRound11": {
+          "dates": [
+            "2026-05-02",
+            "2026-05-03",
+            "2026-05-04"
+          ],
+          "resultRows": 8
+        },
+        "observedRound12": {
+          "dates": [
+            "2026-07-16",
+            "2026-07-17",
+            "2026-07-18"
+          ]
+        },
+        "limit": "All rounds1–11 source archive extracted; no independent cutoff table, disciplinary state, native IDs or complete revised calendar. No later scores imported.",
+        "sourceIdNamespace": "Transfermarkt UZ1 season 2026 candidate aliases manually mapped; not native UUIDs",
+        "aliasMap": {
+          "Neftchi": "13306",
+          "Mash'al": "13649",
+          "Dinamo": "15300",
+          "Lokomotiv": "15309",
+          "Navbahor": "15310",
+          "Bunyodkor": "19401",
+          "Andijon": "20099",
+          "Qizilqum": "20115",
+          "Buxoro": "20151",
+          "Nasaf": "20591",
+          "OKMK": "31216",
+          "So'g'diyona": "35157",
+          "Paxtakor": "3718",
+          "Xorazm": "38976",
+          "Qo'qon-1912": "53299",
+          "Surxon": "65036"
+        },
+        "results": [
+          {
+            "round": 1,
+            "date": "2026-02-27",
+            "homeSourceId": "3718",
+            "awaySourceId": "20115",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-02-27",
+            "homeSourceId": "20099",
+            "awaySourceId": "35157",
+            "homeGoals": 4,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-02-27",
+            "homeSourceId": "20151",
+            "awaySourceId": "53299",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-02-28",
+            "homeSourceId": "13306",
+            "awaySourceId": "13649",
+            "homeGoals": 3,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-02-28",
+            "homeSourceId": "15300",
+            "awaySourceId": "15310",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 1,
+            "date": "2026-02-28",
+            "homeSourceId": "15309",
+            "awaySourceId": "65036",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 1,
+            "date": "2026-03-01",
+            "homeSourceId": "20591",
+            "awaySourceId": "38976",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-03-01",
+            "homeSourceId": "31216",
+            "awaySourceId": "19401",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-03-04",
+            "homeSourceId": "20115",
+            "awaySourceId": "20099",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-03-04",
+            "homeSourceId": "53299",
+            "awaySourceId": "3718",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 2,
+            "date": "2026-03-05",
+            "homeSourceId": "65036",
+            "awaySourceId": "13306",
+            "homeGoals": 0,
+            "awayGoals": 3
+          },
+          {
+            "round": 2,
+            "date": "2026-03-05",
+            "homeSourceId": "13649",
+            "awaySourceId": "15309",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 2,
+            "date": "2026-03-05",
+            "homeSourceId": "15310",
+            "awaySourceId": "20151",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-03-06",
+            "homeSourceId": "35157",
+            "awaySourceId": "20591",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 2,
+            "date": "2026-03-06",
+            "homeSourceId": "19401",
+            "awaySourceId": "15300",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 2,
+            "date": "2026-03-06",
+            "homeSourceId": "38976",
+            "awaySourceId": "31216",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-10",
+            "homeSourceId": "13306",
+            "awaySourceId": "20099",
+            "homeGoals": 3,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-10",
+            "homeSourceId": "3718",
+            "awaySourceId": "15310",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 3,
+            "date": "2026-03-10",
+            "homeSourceId": "13649",
+            "awaySourceId": "20115",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 3,
+            "date": "2026-03-11",
+            "homeSourceId": "15309",
+            "awaySourceId": "53299",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-11",
+            "homeSourceId": "20151",
+            "awaySourceId": "38976",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 3,
+            "date": "2026-03-11",
+            "homeSourceId": "65036",
+            "awaySourceId": "19401",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-12",
+            "homeSourceId": "15300",
+            "awaySourceId": "20591",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 3,
+            "date": "2026-03-12",
+            "homeSourceId": "31216",
+            "awaySourceId": "35157",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 4,
+            "date": "2026-03-18",
+            "homeSourceId": "53299",
+            "awaySourceId": "15310",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-18",
+            "homeSourceId": "20115",
+            "awaySourceId": "31216",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-18",
+            "homeSourceId": "38976",
+            "awaySourceId": "19401",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 4,
+            "date": "2026-03-19",
+            "homeSourceId": "20151",
+            "awaySourceId": "15300",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-19",
+            "homeSourceId": "20099",
+            "awaySourceId": "13649",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 4,
+            "date": "2026-03-20",
+            "homeSourceId": "13306",
+            "awaySourceId": "15309",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-20",
+            "homeSourceId": "20591",
+            "awaySourceId": "65036",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-20",
+            "homeSourceId": "35157",
+            "awaySourceId": "3718",
+            "homeGoals": 2,
+            "awayGoals": 4
+          },
+          {
+            "round": 5,
+            "date": "2026-04-02",
+            "homeSourceId": "19401",
+            "awaySourceId": "15309",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 5,
+            "date": "2026-04-02",
+            "homeSourceId": "35157",
+            "awaySourceId": "53299",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 5,
+            "date": "2026-04-03",
+            "homeSourceId": "20591",
+            "awaySourceId": "20099",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 5,
+            "date": "2026-04-03",
+            "homeSourceId": "15310",
+            "awaySourceId": "13649",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 5,
+            "date": "2026-04-03",
+            "homeSourceId": "38976",
+            "awaySourceId": "15300",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 5,
+            "date": "2026-04-04",
+            "homeSourceId": "20115",
+            "awaySourceId": "13306",
+            "homeGoals": 0,
+            "awayGoals": 4
+          },
+          {
+            "round": 5,
+            "date": "2026-04-04",
+            "homeSourceId": "65036",
+            "awaySourceId": "20151",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 5,
+            "date": "2026-04-04",
+            "homeSourceId": "3718",
+            "awaySourceId": "31216",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-07",
+            "homeSourceId": "13649",
+            "awaySourceId": "19401",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-07",
+            "homeSourceId": "20099",
+            "awaySourceId": "15310",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-07",
+            "homeSourceId": "15309",
+            "awaySourceId": "38976",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-08",
+            "homeSourceId": "53299",
+            "awaySourceId": "20591",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-08",
+            "homeSourceId": "31216",
+            "awaySourceId": "65036",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-08",
+            "homeSourceId": "15300",
+            "awaySourceId": "35157",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-09",
+            "homeSourceId": "13306",
+            "awaySourceId": "3718",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-09",
+            "homeSourceId": "20151",
+            "awaySourceId": "20115",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 7,
+            "date": "2026-04-12",
+            "homeSourceId": "15310",
+            "awaySourceId": "65036",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 7,
+            "date": "2026-04-12",
+            "homeSourceId": "15300",
+            "awaySourceId": "15309",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 7,
+            "date": "2026-04-12",
+            "homeSourceId": "20099",
+            "awaySourceId": "31216",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 7,
+            "date": "2026-04-13",
+            "homeSourceId": "3718",
+            "awaySourceId": "13649",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 7,
+            "date": "2026-04-13",
+            "homeSourceId": "20591",
+            "awaySourceId": "20151",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 7,
+            "date": "2026-04-13",
+            "homeSourceId": "20115",
+            "awaySourceId": "35157",
+            "homeGoals": 1,
+            "awayGoals": 3
+          },
+          {
+            "round": 7,
+            "date": "2026-04-14",
+            "homeSourceId": "19401",
+            "awaySourceId": "13306",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 7,
+            "date": "2026-04-14",
+            "homeSourceId": "38976",
+            "awaySourceId": "53299",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 8,
+            "date": "2026-04-17",
+            "homeSourceId": "15309",
+            "awaySourceId": "15310",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 8,
+            "date": "2026-04-17",
+            "homeSourceId": "31216",
+            "awaySourceId": "20151",
+            "homeGoals": 3,
+            "awayGoals": 2
+          },
+          {
+            "round": 8,
+            "date": "2026-04-17",
+            "homeSourceId": "65036",
+            "awaySourceId": "20115",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 8,
+            "date": "2026-04-18",
+            "homeSourceId": "3718",
+            "awaySourceId": "15300",
+            "homeGoals": 4,
+            "awayGoals": 2
+          },
+          {
+            "round": 8,
+            "date": "2026-04-18",
+            "homeSourceId": "13306",
+            "awaySourceId": "20591",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 8,
+            "date": "2026-04-18",
+            "homeSourceId": "13649",
+            "awaySourceId": "38976",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 8,
+            "date": "2026-04-19",
+            "homeSourceId": "35157",
+            "awaySourceId": "19401",
+            "homeGoals": 2,
+            "awayGoals": 3
+          },
+          {
+            "round": 8,
+            "date": "2026-04-19",
+            "homeSourceId": "53299",
+            "awaySourceId": "20099",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 9,
+            "date": "2026-04-22",
+            "homeSourceId": "20151",
+            "awaySourceId": "3718",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 9,
+            "date": "2026-04-22",
+            "homeSourceId": "65036",
+            "awaySourceId": "13649",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 9,
+            "date": "2026-04-23",
+            "homeSourceId": "15310",
+            "awaySourceId": "35157",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 9,
+            "date": "2026-04-23",
+            "homeSourceId": "20591",
+            "awaySourceId": "15309",
+            "homeGoals": 2,
+            "awayGoals": 3
+          },
+          {
+            "round": 9,
+            "date": "2026-04-23",
+            "homeSourceId": "15300",
+            "awaySourceId": "31216",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 9,
+            "date": "2026-04-24",
+            "homeSourceId": "38976",
+            "awaySourceId": "13306",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 9,
+            "date": "2026-04-24",
+            "homeSourceId": "19401",
+            "awaySourceId": "20099",
+            "homeGoals": 1,
+            "awayGoals": 3
+          },
+          {
+            "round": 9,
+            "date": "2026-04-24",
+            "homeSourceId": "20115",
+            "awaySourceId": "53299",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-04-27",
+            "homeSourceId": "13649",
+            "awaySourceId": "20151",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-04-27",
+            "homeSourceId": "31216",
+            "awaySourceId": "15309",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-04-28",
+            "homeSourceId": "3718",
+            "awaySourceId": "20591",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 10,
+            "date": "2026-04-28",
+            "homeSourceId": "35157",
+            "awaySourceId": "65036",
+            "homeGoals": 5,
+            "awayGoals": 2
+          },
+          {
+            "round": 10,
+            "date": "2026-04-28",
+            "homeSourceId": "20099",
+            "awaySourceId": "15300",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-04-29",
+            "homeSourceId": "13306",
+            "awaySourceId": "53299",
+            "homeGoals": 4,
+            "awayGoals": 0
+          },
+          {
+            "round": 10,
+            "date": "2026-04-29",
+            "homeSourceId": "19401",
+            "awaySourceId": "15310",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-04-29",
+            "homeSourceId": "20115",
+            "awaySourceId": "38976",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-02",
+            "homeSourceId": "20151",
+            "awaySourceId": "35157",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 11,
+            "date": "2026-05-02",
+            "homeSourceId": "15300",
+            "awaySourceId": "13649",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 11,
+            "date": "2026-05-03",
+            "homeSourceId": "31216",
+            "awaySourceId": "13306",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-03",
+            "homeSourceId": "65036",
+            "awaySourceId": "3718",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 11,
+            "date": "2026-05-03",
+            "homeSourceId": "53299",
+            "awaySourceId": "19401",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-04",
+            "homeSourceId": "20591",
+            "awaySourceId": "15310",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-04",
+            "homeSourceId": "15309",
+            "awaySourceId": "20115",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-04",
+            "homeSourceId": "38976",
+            "awaySourceId": "20099",
+            "homeGoals": 0,
+            "awayGoals": 3
+          }
+        ],
+        "table": {
+          "columns": [
+            "played",
+            "won",
+            "drawn",
+            "lost",
+            "goalsFor",
+            "goalsAgainst",
+            "points"
+          ],
+          "bySourceId": {
+            "3718": [
+              11,
+              8,
+              2,
+              1,
+              22,
+              12,
+              26
+            ],
+            "13306": [
+              11,
+              9,
+              1,
+              1,
+              25,
+              3,
+              28
+            ],
+            "13649": [
+              11,
+              0,
+              0,
+              11,
+              4,
+              21,
+              0
+            ],
+            "15300": [
+              11,
+              3,
+              2,
+              6,
+              17,
+              21,
+              11
+            ],
+            "15309": [
+              11,
+              5,
+              2,
+              4,
+              14,
+              14,
+              17
+            ],
+            "15310": [
+              11,
+              6,
+              2,
+              3,
+              14,
+              8,
+              20
+            ],
+            "19401": [
+              11,
+              6,
+              1,
+              4,
+              13,
+              11,
+              19
+            ],
+            "20099": [
+              11,
+              5,
+              1,
+              5,
+              16,
+              11,
+              16
+            ],
+            "20115": [
+              11,
+              4,
+              1,
+              6,
+              8,
+              15,
+              13
+            ],
+            "20151": [
+              11,
+              6,
+              2,
+              3,
+              15,
+              11,
+              20
+            ],
+            "20591": [
+              11,
+              3,
+              5,
+              3,
+              12,
+              11,
+              14
+            ],
+            "31216": [
+              11,
+              4,
+              4,
+              3,
+              14,
+              14,
+              16
+            ],
+            "35157": [
+              11,
+              2,
+              3,
+              6,
+              19,
+              25,
+              9
+            ],
+            "38976": [
+              11,
+              3,
+              4,
+              4,
+              9,
+              13,
+              13
+            ],
+            "53299": [
+              11,
+              2,
+              5,
+              4,
+              10,
+              15,
+              11
+            ],
+            "65036": [
+              11,
+              3,
+              3,
+              5,
+              11,
+              18,
+              12
+            ]
+          },
+          "scope": "Derived 3/1/0 arithmetic, not independently verified official cutoff standings; no rank asserted"
+        },
+        "observedPreStartRoundDates": [
+          {
+            "round": 1,
+            "dates": [
+              "2026-02-27",
+              "2026-02-28",
+              "2026-03-01"
+            ]
+          },
+          {
+            "round": 2,
+            "dates": [
+              "2026-03-04",
+              "2026-03-05",
+              "2026-03-06"
+            ]
+          },
+          {
+            "round": 3,
+            "dates": [
+              "2026-03-10",
+              "2026-03-11",
+              "2026-03-12"
+            ]
+          },
+          {
+            "round": 4,
+            "dates": [
+              "2026-03-18",
+              "2026-03-19",
+              "2026-03-20"
+            ]
+          },
+          {
+            "round": 5,
+            "dates": [
+              "2026-04-02",
+              "2026-04-03",
+              "2026-04-04"
+            ]
+          },
+          {
+            "round": 6,
+            "dates": [
+              "2026-04-07",
+              "2026-04-08",
+              "2026-04-09"
+            ]
+          },
+          {
+            "round": 7,
+            "dates": [
+              "2026-04-12",
+              "2026-04-13",
+              "2026-04-14"
+            ]
+          },
+          {
+            "round": 8,
+            "dates": [
+              "2026-04-17",
+              "2026-04-18",
+              "2026-04-19"
+            ]
+          },
+          {
+            "round": 9,
+            "dates": [
+              "2026-04-22",
+              "2026-04-23",
+              "2026-04-24"
+            ]
+          },
+          {
+            "round": 10,
+            "dates": [
+              "2026-04-27",
+              "2026-04-28",
+              "2026-04-29"
+            ]
+          },
+          {
+            "round": 11,
+            "dates": [
+              "2026-05-02",
+              "2026-05-03",
+              "2026-05-04"
+            ]
+          }
+        ],
+        "weekdayCounts": {
+          "encoding": "0 Sunday through 6 Saturday",
+          "sampleMatches": 88,
+          "counts": {
+            "0": 10,
+            "1": 8,
+            "2": 11,
+            "3": 16,
+            "4": 14,
+            "5": 18,
+            "6": 11
+          }
+        },
+        "checks": {
+          "preStartPlayed": 88,
+          "remainingRegularMatches": 152,
+          "clubs": 16,
+          "playedRounds": 11,
+          "eachClubPreStartMatches": 11,
+          "uniqueUnorderedPairs": 88,
+          "clubDayCollision": 0,
+          "futureScores": 0
+        }
+      },
+      "regulationFollowup": {
+        "head": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+        "date": "2026-12-02",
+        "scope": "OFFICIAL_TEXT_SCOPED_FACTS_NOT_RUNTIME",
+        "source": "https://cdn.pfl.uz/match/c5574713-d7df-49c5-9df1-2f9af1f72d6c-d2d68ce4-4914-4bdf-937f-312761843a85.pdf",
+        "documentSeason": "2026",
+        "effectiveFrom": "2025-12-01",
+        "visualCheck": "SCREENSHOT_CACHE_MISS; extracted text inspected",
+        "facts": {
+          "format": {
+            "articles": "5.1–5.3",
+            "regularRounds": 30,
+            "home": 15,
+            "away": 15,
+            "directRelegationRank": 16,
+            "playout": {
+              "ranks": [
+                12,
+                13,
+                14,
+                15
+              ],
+              "legs": 1,
+              "firstPairs": [
+                [
+                  12,
+                  15
+                ],
+                [
+                  13,
+                  14
+                ]
+              ],
+              "firstWinnersStay": 2,
+              "secondMatch": "losers of first stage",
+              "secondWinnerStays": true,
+              "thirdMatch": "second-stage loser vs Proliga rank2 as literal original rule",
+              "winnerPlaysTopTier": true,
+              "totalMatches": 4,
+              "neutralCentralized": true,
+              "nominalHomeHigherRank": true,
+              "extraTime": true,
+              "penalties": true,
+              "substitutions": "Cup/Supercup regulation required"
+            }
+          },
+          "ranking": {
+            "articles": "7.1–7.5",
+            "points": [
+              3,
+              1,
+              0
+            ],
+            "criteria": [
+              "H2H_POINTS",
+              "H2H_GOAL_DIFFERENCE",
+              "OVERALL_GOAL_DIFFERENCE",
+              "OVERALL_GOALS_FOR",
+              "OVERALL_WINS"
+            ],
+            "finalTie": "U19 team result except title or Champions League place => neutral golden match with ET/penalties",
+            "technicalDefeatH2HOverride": true,
+            "limits": "No H2H reapplication or U19 ranking order assumption; requires generic rule support and youth evidence"
+          },
+          "match": {
+            "articles": "15.1,15.5,15.8,15.11–15.12",
+            "minRestHours": 48,
+            "regularMinutes": 90,
+            "bench": 9,
+            "substitutions": 5,
+            "windows": 3,
+            "concussion": "separate instruction",
+            "technicalDefeat": "ineligible entry and win/draw -> award; match goals removed, cautions/red cards retained; existing larger defeat preserved under 9.13"
+          },
+          "eligibility": {
+            "articles": "12.4–12.5,13.3,13.17",
+            "foreignSeasonBase": 6,
+            "foreignExemption": "category 1 can be added beyond base; do not assume count",
+            "foreignOnPitchMax": 5,
+            "seasonListMin": 35,
+            "seasonListMax": 45,
+            "additionalYouthBorn2007OrLater": true,
+            "totalMax": 60,
+            "olderBorn2003OrEarlierMax": 22,
+            "additionalOlderGoalkeepers": 2,
+            "limits": "Real registration roster differs from game 30-player roster; no truncation decision"
+          },
+          "qualification": {
+            "article": "7.7",
+            "literalTarget": "AFC Champions League Elite 2026/27",
+            "championIfLicensed": true,
+            "licenseFallback": "next eligible licensed club",
+            "extraQuota": "next licensed club",
+            "status": "P_EDITION_YEAR_CONFLICT_WITH_CALENDAR_YEAR_2026; no automatic seed"
+          }
+        },
+        "conflicts": [
+          {
+            "field": "movement.thirdMatch",
+            "original": "article 5.3 Proliga second",
+            "later": "2026-02-26 official Proliga ranks 2–5 playoff winner (existing dossier)",
+            "status": "P_RECONCILE_LATER_AMENDMENT",
+            "laterSource": "https://pfl.uz/news/proligada-5-orin-uchun-ham-kurash-kechadi"
+          },
+          {
+            "field": "playoutDates",
+            "source": "https://pfl.uz/news/superliga-2027-yollanmasi-uchun-kurashga-oz-qoldi",
+            "scope": "INDEXED 10 Nov lead; direct cache miss",
+            "limit": "do not assign dates before checking full current notice"
+          }
+        ],
+        "limits": "Disciplinary code, Cup/Supercup substitution rule, amendment precedence, exact AFC edition and full license/access allocations unresolved. No youth competitions added or UI/runtime changed."
+      }
     }
   ]
 }

@@ -588,7 +588,789 @@
         "lastRelegatedCandidate": true,
         "up": "UNKNOWN"
       },
-      "limits": "July1 active state and scores not extracted. Complete date audit, promotion rules, OFC qualification, match regulations missing; no postcutoff outcomes."
+      "limits": "July1 active state and scores not extracted. Complete date audit, promotion rules, OFC qualification, match regulations missing; no postcutoff outcomes.",
+      "cutoffFollowup": {
+        "head": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+        "date": "2026-12-02",
+        "scope": "RESEARCH_ONLY_NO_NATIVE_KEYS",
+        "source": "https://www.fijifootball.com.fj/competition-list/premier-league-2026-2729072397/",
+        "exclusiveCutoff": "2026-07-01",
+        "sourceIdNamespace": "Transfermarkt FIJ1 candidate IDs; federation names manually mapped; Nadi FC/Suva FC vs Nadi FA/Suva FA aliases not native keys",
+        "clubSourceIds": {
+          "Ba FC": "13942",
+          "Labasa FC": "13960",
+          "Lautoka FC": "13961",
+          "Nadi FC": "13965",
+          "Rewa FC": "13969",
+          "Navua FC": "18395",
+          "Suva FC": "19622",
+          "Nadroga FC": "35903",
+          "Tailevu Naitasiri FC": "53506",
+          "Nasinu FC": "69397"
+        },
+        "results": [
+          {
+            "round": 1,
+            "date": "2026-02-21",
+            "sourceFixtureNumber": 4,
+            "homeSourceId": "13960",
+            "awaySourceId": "69397",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 1,
+            "date": "2026-02-22",
+            "sourceFixtureNumber": 1,
+            "homeSourceId": "13961",
+            "awaySourceId": "19622",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 1,
+            "date": "2026-02-22",
+            "sourceFixtureNumber": 5,
+            "homeSourceId": "53506",
+            "awaySourceId": "13969",
+            "homeGoals": 0,
+            "awayGoals": 4
+          },
+          {
+            "round": 1,
+            "date": "2026-02-22",
+            "sourceFixtureNumber": 3,
+            "homeSourceId": "13942",
+            "awaySourceId": "35903",
+            "homeGoals": 5,
+            "awayGoals": 2
+          },
+          {
+            "round": 1,
+            "date": "2026-02-22",
+            "sourceFixtureNumber": 2,
+            "homeSourceId": "18395",
+            "awaySourceId": "13965",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-02-27",
+            "sourceFixtureNumber": 9,
+            "homeSourceId": "35903",
+            "awaySourceId": "18395",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-03-22",
+            "sourceFixtureNumber": 6,
+            "homeSourceId": "53506",
+            "awaySourceId": "13961",
+            "homeGoals": 3,
+            "awayGoals": 3
+          },
+          {
+            "round": 2,
+            "date": "2026-03-22",
+            "sourceFixtureNumber": 7,
+            "homeSourceId": "13969",
+            "awaySourceId": "13960",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 2,
+            "date": "2026-03-22",
+            "sourceFixtureNumber": 8,
+            "homeSourceId": "69397",
+            "awaySourceId": "13942",
+            "homeGoals": 0,
+            "awayGoals": 4
+          },
+          {
+            "round": 2,
+            "date": "2026-04-12",
+            "sourceFixtureNumber": 10,
+            "homeSourceId": "19622",
+            "awaySourceId": "13965",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-08",
+            "sourceFixtureNumber": 15,
+            "homeSourceId": "19622",
+            "awaySourceId": "18395",
+            "homeGoals": 3,
+            "awayGoals": 0
+          },
+          {
+            "round": 3,
+            "date": "2026-03-08",
+            "sourceFixtureNumber": 12,
+            "homeSourceId": "69397",
+            "awaySourceId": "53506",
+            "homeGoals": 4,
+            "awayGoals": 2
+          },
+          {
+            "round": 3,
+            "date": "2026-03-08",
+            "sourceFixtureNumber": 14,
+            "homeSourceId": "13965",
+            "awaySourceId": "13942",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 3,
+            "date": "2026-03-08",
+            "sourceFixtureNumber": 13,
+            "homeSourceId": "35903",
+            "awaySourceId": "13960",
+            "homeGoals": 0,
+            "awayGoals": 5
+          },
+          {
+            "round": 3,
+            "date": "2026-03-08",
+            "sourceFixtureNumber": 11,
+            "homeSourceId": "13969",
+            "awaySourceId": "13961",
+            "homeGoals": 2,
+            "awayGoals": 3
+          },
+          {
+            "round": 4,
+            "date": "2026-03-14",
+            "sourceFixtureNumber": 18,
+            "homeSourceId": "13960",
+            "awaySourceId": "13965",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-15",
+            "sourceFixtureNumber": 19,
+            "homeSourceId": "53506",
+            "awaySourceId": "35903",
+            "homeGoals": 3,
+            "awayGoals": 3
+          },
+          {
+            "round": 4,
+            "date": "2026-03-15",
+            "sourceFixtureNumber": 16,
+            "homeSourceId": "13961",
+            "awaySourceId": "18395",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-15",
+            "sourceFixtureNumber": 17,
+            "homeSourceId": "13942",
+            "awaySourceId": "19622",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 4,
+            "date": "2026-03-15",
+            "sourceFixtureNumber": 20,
+            "homeSourceId": "13969",
+            "awaySourceId": "69397",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 5,
+            "date": "2026-04-18",
+            "sourceFixtureNumber": 21,
+            "homeSourceId": "69397",
+            "awaySourceId": "13961",
+            "homeGoals": 1,
+            "awayGoals": 5
+          },
+          {
+            "round": 5,
+            "date": "2026-04-19",
+            "sourceFixtureNumber": 22,
+            "homeSourceId": "35903",
+            "awaySourceId": "13969",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 5,
+            "date": "2026-04-19",
+            "sourceFixtureNumber": 24,
+            "homeSourceId": "19622",
+            "awaySourceId": "13960",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 5,
+            "date": "2026-04-19",
+            "sourceFixtureNumber": 23,
+            "homeSourceId": "13965",
+            "awaySourceId": "53506",
+            "homeGoals": 4,
+            "awayGoals": 0
+          },
+          {
+            "round": 5,
+            "date": "2026-04-19",
+            "sourceFixtureNumber": 25,
+            "homeSourceId": "18395",
+            "awaySourceId": "13942",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "round": 6,
+            "date": "2026-04-25",
+            "sourceFixtureNumber": 27,
+            "homeSourceId": "13960",
+            "awaySourceId": "18395",
+            "homeGoals": 5,
+            "awayGoals": 2
+          },
+          {
+            "round": 6,
+            "date": "2026-04-26",
+            "sourceFixtureNumber": 26,
+            "homeSourceId": "13961",
+            "awaySourceId": "13942",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-26",
+            "sourceFixtureNumber": 28,
+            "homeSourceId": "53506",
+            "awaySourceId": "19622",
+            "homeGoals": 0,
+            "awayGoals": 8
+          },
+          {
+            "round": 6,
+            "date": "2026-04-26",
+            "sourceFixtureNumber": 29,
+            "homeSourceId": "13969",
+            "awaySourceId": "13965",
+            "homeGoals": 4,
+            "awayGoals": 1
+          },
+          {
+            "round": 6,
+            "date": "2026-04-26",
+            "sourceFixtureNumber": 30,
+            "homeSourceId": "69397",
+            "awaySourceId": "35903",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 7,
+            "date": "2026-05-02",
+            "sourceFixtureNumber": 34,
+            "homeSourceId": "18395",
+            "awaySourceId": "53506",
+            "homeGoals": 4,
+            "awayGoals": 1
+          },
+          {
+            "round": 7,
+            "date": "2026-05-03",
+            "sourceFixtureNumber": 31,
+            "homeSourceId": "35903",
+            "awaySourceId": "13961",
+            "homeGoals": 2,
+            "awayGoals": 3
+          },
+          {
+            "round": 7,
+            "date": "2026-05-03",
+            "sourceFixtureNumber": 35,
+            "homeSourceId": "13942",
+            "awaySourceId": "13960",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 7,
+            "date": "2026-05-03",
+            "sourceFixtureNumber": 32,
+            "homeSourceId": "13965",
+            "awaySourceId": "69397",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 7,
+            "date": "2026-05-06",
+            "sourceFixtureNumber": 33,
+            "homeSourceId": "19622",
+            "awaySourceId": "13969",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 8,
+            "date": "2026-05-09",
+            "sourceFixtureNumber": 38,
+            "homeSourceId": "13969",
+            "awaySourceId": "18395",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "round": 8,
+            "date": "2026-05-10",
+            "sourceFixtureNumber": 37,
+            "homeSourceId": "53506",
+            "awaySourceId": "13942",
+            "homeGoals": 0,
+            "awayGoals": 9
+          },
+          {
+            "round": 8,
+            "date": "2026-05-10",
+            "sourceFixtureNumber": 36,
+            "homeSourceId": "13961",
+            "awaySourceId": "13960",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 8,
+            "date": "2026-05-10",
+            "sourceFixtureNumber": 39,
+            "homeSourceId": "69397",
+            "awaySourceId": "19622",
+            "homeGoals": 3,
+            "awayGoals": 1
+          },
+          {
+            "round": 8,
+            "date": "2026-05-10",
+            "sourceFixtureNumber": 40,
+            "homeSourceId": "35903",
+            "awaySourceId": "13965",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 9,
+            "date": "2026-05-16",
+            "sourceFixtureNumber": 45,
+            "homeSourceId": "13960",
+            "awaySourceId": "53506",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "round": 9,
+            "date": "2026-05-17",
+            "sourceFixtureNumber": 41,
+            "homeSourceId": "13965",
+            "awaySourceId": "13961",
+            "homeGoals": 1,
+            "awayGoals": 2
+          },
+          {
+            "round": 9,
+            "date": "2026-05-17",
+            "sourceFixtureNumber": 43,
+            "homeSourceId": "18395",
+            "awaySourceId": "69397",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 9,
+            "date": "2026-05-17",
+            "sourceFixtureNumber": 42,
+            "homeSourceId": "19622",
+            "awaySourceId": "35903",
+            "homeGoals": 2,
+            "awayGoals": 4
+          },
+          {
+            "round": 9,
+            "date": "2026-05-17",
+            "sourceFixtureNumber": 44,
+            "homeSourceId": "13942",
+            "awaySourceId": "13969",
+            "homeGoals": 2,
+            "awayGoals": 3
+          },
+          {
+            "round": 10,
+            "date": "2026-05-22",
+            "sourceFixtureNumber": 50,
+            "homeSourceId": "13965",
+            "awaySourceId": "19622",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-05-23",
+            "sourceFixtureNumber": 47,
+            "homeSourceId": "13960",
+            "awaySourceId": "13969",
+            "homeGoals": 2,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-05-23",
+            "sourceFixtureNumber": 49,
+            "homeSourceId": "18395",
+            "awaySourceId": "35903",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-05-24",
+            "sourceFixtureNumber": 46,
+            "homeSourceId": "13961",
+            "awaySourceId": "53506",
+            "homeGoals": 5,
+            "awayGoals": 1
+          },
+          {
+            "round": 10,
+            "date": "2026-05-24",
+            "sourceFixtureNumber": 48,
+            "homeSourceId": "13942",
+            "awaySourceId": "69397",
+            "homeGoals": 7,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-29",
+            "sourceFixtureNumber": 54,
+            "homeSourceId": "69397",
+            "awaySourceId": "13960",
+            "homeGoals": 2,
+            "awayGoals": 2
+          },
+          {
+            "round": 11,
+            "date": "2026-05-29",
+            "sourceFixtureNumber": 55,
+            "homeSourceId": "13969",
+            "awaySourceId": "53506",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "round": 11,
+            "date": "2026-05-29",
+            "sourceFixtureNumber": 51,
+            "homeSourceId": "19622",
+            "awaySourceId": "13961",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "round": 11,
+            "date": "2026-05-30",
+            "sourceFixtureNumber": 53,
+            "homeSourceId": "35903",
+            "awaySourceId": "13942",
+            "homeGoals": 0,
+            "awayGoals": 3
+          },
+          {
+            "round": 11,
+            "date": "2026-05-31",
+            "sourceFixtureNumber": 52,
+            "homeSourceId": "13965",
+            "awaySourceId": "18395",
+            "homeGoals": 1,
+            "awayGoals": 0
+          }
+        ],
+        "table": {
+          "columns": [
+            "played",
+            "won",
+            "drawn",
+            "lost",
+            "goalsFor",
+            "goalsAgainst",
+            "points"
+          ],
+          "bySourceId": {
+            "13942": [
+              11,
+              7,
+              2,
+              2,
+              37,
+              10,
+              23
+            ],
+            "13960": [
+              11,
+              6,
+              4,
+              1,
+              22,
+              10,
+              22
+            ],
+            "13961": [
+              11,
+              5,
+              5,
+              1,
+              26,
+              16,
+              20
+            ],
+            "13965": [
+              11,
+              4,
+              1,
+              6,
+              14,
+              17,
+              13
+            ],
+            "13969": [
+              11,
+              6,
+              1,
+              4,
+              19,
+              12,
+              19
+            ],
+            "18395": [
+              11,
+              3,
+              3,
+              5,
+              11,
+              16,
+              12
+            ],
+            "19622": [
+              11,
+              4,
+              3,
+              4,
+              21,
+              13,
+              15
+            ],
+            "35903": [
+              11,
+              2,
+              3,
+              6,
+              15,
+              26,
+              9
+            ],
+            "53506": [
+              11,
+              0,
+              3,
+              8,
+              10,
+              45,
+              3
+            ],
+            "69397": [
+              11,
+              4,
+              3,
+              4,
+              16,
+              26,
+              15
+            ]
+          },
+          "scope": "computed from pre-cutoff results; no independent cutoff table; 3/1/0 arithmetic, disciplinary adjustment not independently excluded"
+        },
+        "calendar": {
+          "kind": "GAME_TEMPLATE_2026_CANDIDATE_OBSERVED_AND_PUBLISHED_NOT_FINAL_REVISED",
+          "rounds": [
+            {
+              "round": 1,
+              "dates": [
+                "2026-02-21",
+                "2026-02-22"
+              ]
+            },
+            {
+              "round": 2,
+              "dates": [
+                "2026-02-27",
+                "2026-03-22",
+                "2026-04-12"
+              ]
+            },
+            {
+              "round": 3,
+              "dates": [
+                "2026-03-08"
+              ]
+            },
+            {
+              "round": 4,
+              "dates": [
+                "2026-03-14",
+                "2026-03-15"
+              ]
+            },
+            {
+              "round": 5,
+              "dates": [
+                "2026-04-18",
+                "2026-04-19"
+              ]
+            },
+            {
+              "round": 6,
+              "dates": [
+                "2026-04-25",
+                "2026-04-26"
+              ]
+            },
+            {
+              "round": 7,
+              "dates": [
+                "2026-05-02",
+                "2026-05-03",
+                "2026-05-06"
+              ]
+            },
+            {
+              "round": 8,
+              "dates": [
+                "2026-05-09",
+                "2026-05-10"
+              ]
+            },
+            {
+              "round": 9,
+              "dates": [
+                "2026-05-16",
+                "2026-05-17"
+              ]
+            },
+            {
+              "round": 10,
+              "dates": [
+                "2026-05-22",
+                "2026-05-23",
+                "2026-05-24"
+              ]
+            },
+            {
+              "round": 11,
+              "dates": [
+                "2026-05-29",
+                "2026-05-30",
+                "2026-05-31"
+              ]
+            },
+            {
+              "round": 12,
+              "dates": [
+                "2026-07-05"
+              ]
+            },
+            {
+              "round": 13,
+              "dates": [
+                "2026-07-12"
+              ]
+            },
+            {
+              "round": 14,
+              "dates": [
+                "2026-07-18",
+                "2026-07-19"
+              ]
+            },
+            {
+              "round": 15,
+              "dates": [
+                "2026-07-26"
+              ]
+            },
+            {
+              "round": 16,
+              "dates": [
+                "2026-08-01",
+                "2026-08-02"
+              ]
+            },
+            {
+              "round": 17,
+              "dates": [
+                "2026-08-08",
+                "2026-08-09"
+              ]
+            },
+            {
+              "round": 18,
+              "dates": [
+                "2026-09-20"
+              ]
+            }
+          ],
+          "weekdayCounts": {
+            "0": 70,
+            "3": 1,
+            "5": 5,
+            "6": 14
+          },
+          "weekdayEncoding": "0=Sunday,1=Monday,...6=Saturday",
+          "sampleMatches": 90,
+          "limit": "Round2 actual dates spread Feb27–Apr12; do not make that span the normal future round window. Source cached after round16, round17/18 still scoreless; round18 Sep20 published conflicts with reported Aug29 finish. No post-cutoff pairings or scores retained."
+        },
+        "rulesLead": {
+          "source": "https://www.fbcnews.com.fj/sports/fiji-fa-enforces-mandatory-game-time-for-youth-players-in-domestic-competitions/",
+          "date": "2026-01-30",
+          "matchdaySquad": 22,
+          "benchDerived": 11,
+          "youthUnder19": 2,
+          "youthUnder17": 1,
+          "minimumYouthFullMatch": 1,
+          "scope": "P_SECONDARY_QUOTING_FEDERATION_BOARD_DECISION; exact age cutoff, exceptions, sanctions, substitutions/windows and native youth enforcement unverified"
+        },
+        "checks": {
+          "preStartPlayed": 55,
+          "remaining": 35,
+          "officialFixtureNumbersUnique": 90,
+          "directedPairsUnique": 90,
+          "clubs": 10,
+          "rounds": 18,
+          "eachClubPreStartMatches": 11,
+          "clubDayCollisions": 0,
+          "futureScores": 0
+        },
+        "limits": "No official complete rulebook or dated cutoff disciplinary state; no final revised date, independent cutoff table, native IDs or confirmed OFC access rule; no canonical promotion."
+      }
     }
   ]
 }

@@ -5025,6 +5025,96 @@
           "action": "Claude compiler must use UUID and derive 1-based CE key, not consume legacy research stableClub literally; raw evidence retained, Claude local changes unknown."
         }
       }
+    },
+    "homeVenueEvidence20261202": {
+      "date": "2026-12-02",
+      "head": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+      "scope": "CURRENT_SEASON_HOME_VENUE_MUNICIPALITY_EVIDENCE_ONLY",
+      "clubs": [
+        {
+          "club": "20:45",
+          "uuid": "b466c34d-cef5-5ed3-ba37-eabfba1891f4",
+          "name": "JUVENTUS NG",
+          "municipalityCode": "006003",
+          "municipality": "Alessandria",
+          "venue": "Stadio Giuseppe Moccagatta",
+          "source": "https://www.juventus.com/it/news/articoli/la-juventus-next-gen-giochera-al-moccagatta-anche-nella-stagione-2026-27?appview=true",
+          "sourceScope": "Season-specific home venue announcement",
+          "homeVenueMunicipalityStatus": "V",
+          "coordinate": {
+            "lat": 44.834953,
+            "lon": 8.74503,
+            "role": "municipal hall representative point, not stadium coordinate",
+            "sourceRef": "geographicResearch20261201.municipalities.006003"
+          },
+          "routingStatus": "P_POLICY_NOT_APPROVED"
+        },
+        {
+          "club": "20:68",
+          "uuid": "b1262273-ed9f-540f-a011-699b3ccd1694",
+          "name": "ATALANTA U23",
+          "municipalityCode": "016053",
+          "municipality": "Caravaggio",
+          "venue": "Stadio Comunale",
+          "source": "https://www.atalanta.it/news/atalanta-u23-pescara-info-tagliandi",
+          "sourceScope": "Season-specific home league ticket notice",
+          "homeVenueMunicipalityStatus": "V",
+          "coordinate": {
+            "lat": 45.49726,
+            "lon": 9.64374,
+            "role": "municipal hall representative point, not stadium coordinate",
+            "sourceRef": "geographicResearch20261201.municipalities.016053"
+          },
+          "routingStatus": "P_POLICY_NOT_APPROVED"
+        },
+        {
+          "club": "20:90",
+          "uuid": "0a459c91-46be-5b99-baab-af825bdee289",
+          "name": "INTER U23",
+          "municipalityCode": "015209",
+          "municipality": "Sesto San Giovanni",
+          "venue": "Stadio Ernesto Breda",
+          "source": "https://www.inter.it/it/notizie/inter-u23-potenza-guida-biglietti-serie-c-2026-27",
+          "sourceScope": "Season-specific home league ticket notice",
+          "homeVenueMunicipalityStatus": "V",
+          "coordinate": {
+            "lat": 45.535722,
+            "lon": 9.237655,
+            "role": "municipal hall representative point, not stadium coordinate",
+            "sourceRef": "geographicResearch20261201.municipalities.015209"
+          },
+          "routingStatus": "P_POLICY_NOT_APPROVED"
+        },
+        {
+          "club": "20:51",
+          "uuid": "2827e5cc-99a6-5b25-895d-2f15673ae056",
+          "name": "ALBINOLEFFE",
+          "municipalityCode": "016245",
+          "municipality": "Zanica",
+          "venue": "AlbinoLeffe Stadium",
+          "source": "https://www.albinoleffe.com/biglietteria/abbonamenti.html",
+          "sourceScope": "Season-specific season ticket notice with venue address",
+          "homeVenueMunicipalityStatus": "V",
+          "coordinate": {
+            "lat": 45.63946,
+            "lon": 9.684126,
+            "role": "municipal hall representative point, not stadium coordinate",
+            "sourceRef": "geographicResearch20261201.municipalities.016245"
+          },
+          "routingStatus": "P_POLICY_NOT_APPROVED"
+        }
+      ],
+      "otherEvidence": {
+        "FolgoreCaratese": "Lega Pro visit to Sportitalia Village Verano Brianza on 25/06/2026 verifies visit/club presence only, not home venue; retain Carate/Verano ambiguity",
+        "url": "https://www.seriec.com/news-detail/visita-istituzionale-della-lega-pro-alla-folgore-caratese"
+      },
+      "metrics": {
+        "currentHomeMunicipalityEvidence": 4,
+        "serieCClubs": 60,
+        "catalogClubs": 256,
+        "routingLocationsCertified": 0
+      },
+      "limits": "Original 256 candidate mappings untouched. Venue municipality is not necessarily club seat or policy for regional assignment. Verify remaining clubs, off-file entrants if applicable, choose consistent routing role only with user approval."
     }
   }
 ]

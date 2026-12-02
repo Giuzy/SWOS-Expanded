@@ -1,1 +1,865 @@
-{"archiveSourceLeads":[{"label":"Belize","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesb/belize2027.html"}],"country":"BLZ","externalSportsSourceLeads":[{"scope":"INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE","source":"GlobalSportsArchive","url":"https://globalsportsarchive.com/en/soccer/competition/premier-league-of-belize-2026-2027/81131"},{"adaptationMentioned":false,"competitions":[{"name":"Belizean Premier League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"}],"country":"BLZ","label":"MasterIgor FM26 research reference","pageSha256":"cbbdd372953347253ae50ef0afed097e924314176d17fc16e1b8af51e7cdb577","region":"CONCACAF","reviewTopics":["format","qualification","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/CONCACAF/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"BLZ","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"CONCACAF","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"BLZ","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.footballfederationbelize.com/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"BLZ","directory":"https://inside.fifa.com/en/about-fifa/associations/BLZ","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footballfederationbelize.com"},{"authority":"CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED","country":"BLZ","label":"Inspected landing page","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"c09cef7ecff0a1c1ff001f9ba8300b310c67537ef19ac3af9f851b788999aa3f","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"PREMIER LEAGUE OF BELIZE","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"ABOUT US","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/about-club/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"SEASON ( 2026-2027 )","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/table/plb-opening-season-2026-2027-2/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"SEASON ( SEASON 2025-26 )","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams-season-2025-26/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"TEAMS ( SEASON 2024-25 )","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams-season-2024-25/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"MATCHES","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/fixtures-results/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"PLB Opening Season 2026/2027","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/plb-opening-season-2026-2027/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"PREMIER LEAGUE OF BELIZE Closing 2026","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/premier-league-of-belize-2026/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Final Leg 1 PLB Closing 2025-26","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/final-leg-1-schedule-plb-2025-2026/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"PREMIER LEAGUE OF BELIZE 2026","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","identity","name","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/premier-league-of-belize-2026/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Final PLB Opening Season 2025-2026","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/matches/verdes-fc-vs-progresso-3/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Semifinals PLB OPENING SEASON 2025-26","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/semifinals-plb-opening-season-2025-2026/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"PLB 2025-26 Opening Season","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/fixtures-list/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Final P-L-B 2025","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","identity","name","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/final-premier-league-of-belize-2025/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Semi Final P-L-B 2025","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["competitionDays","identity","name","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/calendar/semi-final-premier-league-of-belize-2025/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Regulations & Statutes of the PLB","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"STANDINGS 2026-27","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/table/plb-opening-season-2026-2027/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"STANDINGS 2026","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/table/premier-league-of-belize-2026-closing/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"STANDINGS 2025-2026","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/table/premier-league-of-belize-2025-2026/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"PDF_LINK","label":"Read More","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/wp-content/uploads/2026/10/Premier-League-of-Belize-Regulations-2026-Edition.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"PDF_LINK","label":"Read More","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/wp-content/uploads/2025/08/PLB-Statutes-Edition-2021-1-1.pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"TEAMS ( SEASON 2025-26 )","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/table/teams/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Regulations & Statutes of the PLB","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["format","identity","name","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/statutes-of-the-premier-league-of-belize/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/benque-viejo-united/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/benque-viejo-united/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/napoles-fc/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/napoles-fc/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/port-layola/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/port-layola/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/progresso/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/progresso/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/san-pedro/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/san-pedro/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/verdes-fc/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/verdes-fc/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"/teams/wagiya03/","parent":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/teams/wagiya03/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"The Executive Team","parent":"https://www.footballfederationbelize.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/the-executive-team/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Statutes & Regulations","parent":"https://www.footballfederationbelize.com","reviewTopics":["format","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/statutes-regulations/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"National Team","parent":"https://www.footballfederationbelize.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/national-team/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Men’s Beach Team","parent":"https://www.footballfederationbelize.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/mens-beach-team/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Add to cart National Team Home Jersey $ 70.00","parent":"https://www.footballfederationbelize.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/product/national-team-home-jersey/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Add to cart National Team Away Jersey $ 70.00","parent":"https://www.footballfederationbelize.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://footballfederationbelize.com/product/national-team-away-jersey/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BLZ","documentKind":"HTML_LINK","label":"Calendar","parent":"https://www.footballfederationbelize.com","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footballfederationbelize.com/ecwd_calendar/calendar/"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"BLZ","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"CONCACAF","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED","country":"BLZ","label":"Inspected landing page","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"18bbe422d7509d8dea634cb001fe3a5c0f197cf68fb00a40b4bdcbae2f451c8d","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"BLZ","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"}],"lastSearch":{"complete":true,"errors":[["BZ1C","Requested season not evidenced or ambiguous: ['25/26']"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"BLZ","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/20/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Liga de Belice Apertura","participants":[{"name":"Port Layola FC","sourceId":"105892"},{"name":"Progresso FC","sourceId":"113627"},{"name":"Benque Viejo United FC","sourceId":"118512"},{"name":"Napoles FC","sourceId":"139087"},{"name":"Verdes FC","sourceId":"15965"},{"name":"Wagiya SC","sourceId":"15980"},{"name":"San Pedro Pirates FC","sourceId":"71627"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"BZ1A","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/BZ1A/saison_id/2026"},{"country":"BLZ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"LEAGUE_DIVISION","name":"Premier League of Belize","pageUrl":"https://en.wikipedia.org/wiki/Premier_League_of_Belize","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"Premier League of Belize","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Belize"},{"country":"BLZ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Premier League of Belize","scope":"COMPETITION_IDENTITY_NOT_PARTICIPANTS","season":"2026/27","source":"GlobalSportsArchive","sourceId":"81131","sourceUrl":"https://globalsportsarchive.com/en/soccer/competition/premier-league-of-belize-2026-2027/81131"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Belize",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesb/belize2027.html"
+    }
+  ],
+  "country": "BLZ",
+  "externalSportsSourceLeads": [
+    {
+      "scope": "INSPECTED_EDITION_ROUTE_NOT_FIELD_EVIDENCE",
+      "source": "GlobalSportsArchive",
+      "url": "https://globalsportsarchive.com/en/soccer/competition/premier-league-of-belize-2026-2027/81131"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Belizean Premier League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        }
+      ],
+      "country": "BLZ",
+      "countryStatementLeads": [
+        {
+          "adaptationMentioned": false,
+          "competitionsMentioned": [],
+          "noteSha256": "55766be48fcdf94e4c040ab4edb4be8d2e0b8bb2ecaf13c2e74d926a2e0f95b0",
+          "reviewTopics": [
+            "format"
+          ],
+          "structureTerms": [
+            "apertura",
+            "clausura"
+          ]
+        },
+        {
+          "adaptationMentioned": false,
+          "competitionsMentioned": [],
+          "monthRangesMentioned": [
+            [
+              8,
+              9
+            ]
+          ],
+          "noteSha256": "4bfe0eb5431ce38749f2b4f0bd83aa9daab9b5f7435f5dbac163670cd425552c",
+          "reviewTopics": [
+            "qualification",
+            "roundDates"
+          ]
+        }
+      ],
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "cbbdd372953347253ae50ef0afed097e924314176d17fc16e1b8af51e7cdb577",
+      "region": "CONCACAF",
+      "reviewTopics": [
+        "format",
+        "qualification",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/CONCACAF/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "BLZ",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "CONCACAF",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "BLZ",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.footballfederationbelize.com/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "BLZ",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/BLZ",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footballfederationbelize.com"
+    },
+    {
+      "authority": "CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED",
+      "country": "BLZ",
+      "label": "Inspected landing page",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "c09cef7ecff0a1c1ff001f9ba8300b310c67537ef19ac3af9f851b788999aa3f",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "PREMIER LEAGUE OF BELIZE",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "ABOUT US",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/about-club/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "SEASON ( 2026-2027 )",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/table/plb-opening-season-2026-2027-2/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "SEASON ( SEASON 2025-26 )",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams-season-2025-26/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "TEAMS ( SEASON 2024-25 )",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams-season-2024-25/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "MATCHES",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/fixtures-results/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "PLB Opening Season 2026/2027",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/plb-opening-season-2026-2027/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "PREMIER LEAGUE OF BELIZE Closing 2026",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/premier-league-of-belize-2026/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Final Leg 1 PLB Closing 2025-26",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/final-leg-1-schedule-plb-2025-2026/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "PREMIER LEAGUE OF BELIZE 2026",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "identity",
+        "name",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/premier-league-of-belize-2026/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Final PLB Opening Season 2025-2026",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/matches/verdes-fc-vs-progresso-3/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Semifinals PLB OPENING SEASON 2025-26",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/semifinals-plb-opening-season-2025-2026/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "PLB 2025-26 Opening Season",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/fixtures-list/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Final P-L-B 2025",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "identity",
+        "name",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/final-premier-league-of-belize-2025/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Semi Final P-L-B 2025",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "competitionDays",
+        "identity",
+        "name",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/calendar/semi-final-premier-league-of-belize-2025/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Regulations & Statutes of the PLB",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "STANDINGS 2026-27",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/table/plb-opening-season-2026-2027/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "STANDINGS 2026",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/table/premier-league-of-belize-2026-closing/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "STANDINGS 2025-2026",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/table/premier-league-of-belize-2025-2026/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "PDF_LINK",
+      "label": "Read More",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/wp-content/uploads/2026/10/Premier-League-of-Belize-Regulations-2026-Edition.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "PDF_LINK",
+      "label": "Read More",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/wp-content/uploads/2025/08/PLB-Statutes-Edition-2021-1-1.pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "TEAMS ( SEASON 2025-26 )",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/table/teams/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Regulations & Statutes of the PLB",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "format",
+        "identity",
+        "name",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/statutes-of-the-premier-league-of-belize/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/benque-viejo-united/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/benque-viejo-united/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/napoles-fc/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/napoles-fc/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/port-layola/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/port-layola/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/progresso/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/progresso/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/san-pedro/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/san-pedro/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/verdes-fc/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/verdes-fc/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "/teams/wagiya03/",
+      "parent": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/teams/wagiya03/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "The Executive Team",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/the-executive-team/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Statutes & Regulations",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "format",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/statutes-regulations/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "National Team",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/national-team/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Men’s Beach Team",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/mens-beach-team/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Add to cart National Team Home Jersey $ 70.00",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/product/national-team-home-jersey/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Add to cart National Team Away Jersey $ 70.00",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://footballfederationbelize.com/product/national-team-away-jersey/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BLZ",
+      "documentKind": "HTML_LINK",
+      "label": "Calendar",
+      "parent": "https://www.footballfederationbelize.com",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footballfederationbelize.com/ecwd_calendar/calendar/"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "BLZ",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "CONCACAF",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CANDIDATE_CONTENT_NOT_IDENTITY_VERIFIED",
+      "country": "BLZ",
+      "label": "Inspected landing page",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "18bbe422d7509d8dea634cb001fe3a5c0f197cf68fb00a40b4bdcbae2f451c8d",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://plbd1.com/regulations-statutes-of-the-premier-league-of-belize"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "BLZ",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    }
+  ],
+  "lastSearch": {
+    "complete": true,
+    "errors": [
+      [
+        "BZ1C",
+        "Requested season not evidenced or ambiguous: ['25/26']"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "BLZ",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/20/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Liga de Belice Apertura",
+      "participants": [
+        {
+          "name": "Port Layola FC",
+          "sourceId": "105892"
+        },
+        {
+          "name": "Progresso FC",
+          "sourceId": "113627"
+        },
+        {
+          "name": "Benque Viejo United FC",
+          "sourceId": "118512"
+        },
+        {
+          "name": "Napoles FC",
+          "sourceId": "139087"
+        },
+        {
+          "name": "Verdes FC",
+          "sourceId": "15965"
+        },
+        {
+          "name": "Wagiya SC",
+          "sourceId": "15980"
+        },
+        {
+          "name": "San Pedro Pirates FC",
+          "sourceId": "71627"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "BZ1A",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/BZ1A/saison_id/2026"
+    },
+    {
+      "country": "BLZ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Premier League of Belize",
+      "pageUrl": "https://en.wikipedia.org/wiki/Premier_League_of_Belize",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "Premier League of Belize",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Belize"
+    },
+    {
+      "country": "BLZ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Premier League of Belize",
+      "scope": "COMPETITION_IDENTITY_NOT_PARTICIPANTS",
+      "season": "2026/27",
+      "source": "GlobalSportsArchive",
+      "sourceId": "81131",
+      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/premier-league-of-belize-2026-2027/81131"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"
+}

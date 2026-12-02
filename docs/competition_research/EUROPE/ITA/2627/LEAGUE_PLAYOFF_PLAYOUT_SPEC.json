@@ -387,6 +387,125 @@
         "routing": "P",
         "runtime": "NOT_TESTED"
       }
+    },
+    "playoffMatchRuleAudit20261202": {
+      "date": "2026-12-02",
+      "head": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+      "scope": "VERIFIED_GENERAL_AND_REFERENCE_EDITION_RULES; CURRENT_2026_27_SPECIFIC_PLAYOFF_NOTICE_NOT_LOCATED; NOT_RUNTIME",
+      "sources": [
+        {
+          "url": "https://www.lega-pro.com/com/2526-88DIV.pdf#page=7",
+          "document": "Lega Pro CU88/DIV, 09/04/2026, 2025/26 playoff/playout, p.7 (printed 88/481)",
+          "access": "Full indexed PDF text through page-specific URL; screenshot cache miss",
+          "rules": {
+            "substitutions": 5,
+            "windows": 3,
+            "halfTimeFree": true,
+            "extraTimeAdditionalSubstitution": 1,
+            "extraTimeAdditionalWindow": 1,
+            "unusedSubstitutionsAndWindowsCarryToET": true,
+            "simultaneousChangesCountForEachTeam": true,
+            "freeBreaksBeforeETAndBetweenETPeriods": true,
+            "shootoutSubstitution": "No unused ordinary substitutions during shootout, except goalkeeper unable to continue under Law10",
+            "discipline": "Regular-season cautions lose effect, existing suspensions carry into postseason, second postseason caution or sending-off triggers next-match ban (longer sanctions possible), unserved bans carry into following league season"
+          }
+        },
+        {
+          "url": "https://www.figc.it/media/175524/21-modifica-decisioni-ufficiali-figc-regola-3-del-giuoco-del-calcio.pdf",
+          "document": "FIGC CU21/A 28/07/2022, Law3 decision 8, attachment p.2",
+          "access": "Official PDF text, screenshot cache miss",
+          "rules": {
+            "namedReservesMaximum": 15,
+            "scope": "All official competitions organized by Lega Pro"
+          }
+        },
+        {
+          "url": "https://www.figc.it/media/274910/codice-di-giustizia-sportiva-figc_modifica_-aggiornato-al-24-06-2025-in-base-acu326-def-003.pdf",
+          "document": "CGS consolidated 24/06/2025, art19(7), printed p.23",
+          "access": "Official PDF text and screenshot page22 (zero-based) verified",
+          "rules": {
+            "regularYellowCarryToPostseason": false,
+            "postseasonYellowThreshold": 2,
+            "redMinimumAutomaticBan": 1,
+            "unservedBanCarryToNextLeague": true
+          }
+        },
+        {
+          "url": "https://www.tifocosenza.it/2026/07/29/coppa-italia-serie-c-2026-2027-il-regolamento-completo/",
+          "document": "CU36/L 2026/27 Cup regulation reproduction",
+          "scope": "Corroboration of 15 reserve/5 subs/3 windows/ET+1 only; separate competition, not source of playoff-specific sanctions"
+        }
+      ],
+      "candidateGameMatchRules": {
+        "bench": 15,
+        "substitutions": 5,
+        "windows": 3,
+        "extraTimeAdditionalSubstitution": 1,
+        "extraTimeAdditionalWindow": 1,
+        "discipline": {
+          "postseasonYellowThreshold": 2,
+          "resetRegularYellowOnly": true,
+          "preserveUnservedSuspensions": true
+        }
+      },
+      "status": {
+        "reference2025_26": "V_TEXT",
+        "generalBench": "V_TEXT",
+        "generalDiscipline": "V_VISUAL_2025_CONSOLIDATION",
+        "specific2026_27": "P",
+        "compilerApproval": "NOT_REQUESTED_OR_GRANTED_FOR_MATCH_TEMPLATE",
+        "runtime": "NP"
+      },
+      "limits": "No current 2026/27 playoff CU found; general FIGC rules and preceding playoff notice corroborate candidate values. Existing user approval of calendar template is not blanket approval of match template. No silent copy from cup or modification of CE/OG/CAR. No synthetic rule marked verified for 2026/27. Need compare latest CGS/amendments and existing CE reader/writer discipline semantics before implementation."
+    },
+    "reportedRealPlannerTest20261202": {
+      "date": "2026-12-02",
+      "scope": "USER_RELAYED_CLAUDE_LOCAL_TEST_REPORT_NOT_INDEPENDENTLY_EXECUTED",
+      "headAtReview": "4202c478b5ecbff6849dc67d3c6b97d784ef2834",
+      "firstSeasonTestFix": "Real catalogue Begin/AddLeague/AddClub/Seal then ExpandedUniversalLive_Start, remove duplicate CE start; old synthetic weekly test was cause of 360 and artificial May dates per Claude",
+      "leaguesChecked": 96,
+      "leaguesReportedOnly": 38,
+      "violations": 0,
+      "serieC": {
+        "matchesPerGroup": 380,
+        "matchesPerTeam": 38,
+        "last": "2027-04-25",
+        "sameDayDuplicates": 0
+      },
+      "playoff": {
+        "counts": [
+          9,
+          6,
+          10,
+          8,
+          4,
+          2
+        ],
+        "matches": 39,
+        "temporaryMatchRules": true,
+        "dates": [
+          "2027-05-02",
+          "2027-05-05",
+          "2027-05-09",
+          "2027-05-12",
+          "2027-05-16",
+          "2027-05-19",
+          "2027-05-23",
+          "2027-05-26",
+          "2027-06-01",
+          "2027-06-06"
+        ]
+      },
+      "rollover": {
+        "promoted": 4,
+        "relegated": 4,
+        "divisionSize": 20,
+        "duplicates": 0
+      },
+      "threeYearsSaveContinue": "36/36 reported headless",
+      "seventyYears": "IN_PROGRESS_REPORTED",
+      "windowsGameplay": "NP",
+      "limits": "Uncommitted local report; not verified against repository test sources; no independent PASS or canonical activation."
     }
   }
 ]

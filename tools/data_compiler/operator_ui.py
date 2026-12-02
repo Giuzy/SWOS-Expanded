@@ -61,7 +61,7 @@ def choose_country(root):
 
 def wanted_fields(row, fields=None):
     """Same applicability as the strict collector, including the legacy calendar."""
-    from competition_sources import wanted
+    from gap_fields import wanted
     st = dict(row.get('fields', {}))
     st.update(row.get('operationalFields', {}))
     scope = set(FIELD_LABELS if fields is None else fields)

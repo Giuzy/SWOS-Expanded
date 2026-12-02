@@ -28,6 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))  # shared HTTP/research modules, same root as strict_online
 sys.path.insert(0, str(ROOT / 'tools/competition_research'))
 
 import ce_contract  # noqa: E402

@@ -1,5 +1,6 @@
 """Run the three research launchers with a single replace-on-start UTF-8 log each."""
 import datetime
+from collections import deque
 import os
 import re
 from pathlib import Path
@@ -119,6 +120,8 @@ class Run:
             return 130
         self.total="";self.detail="";self.coverage=""
         self.set_title(self.mode)
+        compact = self.mode == 'INSERIMENTO' and '--self-test' not in args and '--review' not in args
+        error_tail = deque(maxlen=14)
         with subprocess.Popen([str(executable), "-u", *map(str, args)], cwd=ROOT,
                               env=self.env, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, text=True,
@@ -128,15 +131,18 @@ class Run:
             omitted=0
             for line in child.stdout:
                 clean=line.rstrip()
-                if self.mode == "INSERIMENTO" and "--self-test" not in args and "--review" not in args:
+                if compact:
                     self.write(line, display=False)  # every technical line survives in the fixed log
                     marker = "@@SWOS_UI@@ "
                     if line.startswith(marker):
                         sys.stdout.write(line[len(marker):])
                         sys.stdout.flush()
-                    elif clean.startswith(("ERROR INSERIMENTO:", "RESULT competition matrix |")):
-                        sys.stdout.write(line[:300] + ("\n" if not line[:300].endswith("\n") else ""))
-                        sys.stdout.flush()
+                    else:
+                        if clean:
+                            error_tail.append(clean)
+                        if clean.startswith(("ERROR INSERIMENTO:", "RESULT competition matrix |")):
+                            sys.stdout.write(line[:300] + ("\n" if not line[:300].endswith("\n") else ""))
+                            sys.stdout.flush()
                     continue
                 routine=(not clean or clean.startswith("HTTP ") and (" — ATTEMPT " in clean or " — DONE:" in clean or " — PACING:" in clean))
                 progress_line=clean.startswith(("PROGRESS ","TOTAL ")) or bool(re.match(r"^.+ — ACTION \d+/\d+ ",clean))
@@ -148,6 +154,10 @@ class Run:
             if omitted:self.write(f"[LOG] {omitted} routine lines sampled/suppressed; errors and RESULT retained.\n")
             rc = child.wait()
         if self.mode == "INSERIMENTO" and rc and not self.cancelled:
+            if compact and error_tail:
+                # The full child output is already in the log; do not duplicate it there.
+                sys.stdout.write("\nULTIME RIGHE DEL DIAGNOSTICO:\n" + "\n".join(error_tail) + "\n")
+                sys.stdout.flush()
             self.write("ERRORE: ESITO %d. CONSULTARE IL LOG TECNICO.\n" % rc)
         return 130 if self.cancelled else rc
 

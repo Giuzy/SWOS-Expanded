@@ -1,3 +1,6 @@
+## 02/12/2026 — Hotfix avvio inseritore
+Log Windows 17:23: ModuleNotFoundError http_retry nel selftest UI. Il selettore di lacune puro è condiviso in `gap_fields.py` senza import di rete; il bootstrap include anche `SWOS_Roster_Research`. Se il processo esce con errore, la console compatta mostra le ultime 14 righe tecniche; il log integrale resta sul disco. Nessun dato sportivo o motore modificato.
+
 ## 02/12/2026 — Prima attivazione: competizioni e rose contestuali
 - C (default) incorpora le rose verificate dei partecipanti esatti: controllo del record nativo a 16 giocatori nominati, nessuna rosa TEST/RESERVE, identità club/nazione separata e alias manifest risolto, niente associazione per nome. Per prime edizioni da fonti si controllano gli insiemi possibili delle fonti identificabili; fonte/club non risolto blocca il nuovo pacchetto. Campionati nativi usano gli UUID certificati dal compiler della divisione.
 - `rosters.prepare_for_clubs` usa il planner EXTRA già verificato per gli UUID esatti, senza modificare gli attributi base o convertire EA; le sostituzioni EXTRA e CE entrano nello stesso gate e batch di pubblicazione (rollback in caso di errore ordinario). R separato resta solo per aggiornamenti successivi e ora usa l'associazione del club, non la nazionalità del giocatore. La verifica non scrive.

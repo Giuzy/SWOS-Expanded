@@ -11,11 +11,7 @@ RSSSF="https://www.rsssf.org/"
 FD_CODES={"ENG":("E0","E1","E2","E3"),"ITA":("I1","I2"),"ESP":("SP1","SP2"),"GER":("D1","D2"),"FRA":("F1","F2"),"NED":("N1",),"POR":("P1",),"BEL":("B1",),"TUR":("T1",),"GRE":("G1",),"SCO":("SC0","SC1","SC2","SC3")}
 BAD=re.compile(r"\b(women|woman|female|ladies|feminine|femenin[oa]|femminile|frauen|damen|feminin|u[- ]?(?:17|18|19|20|21|23)|youth|reserve[s]?)\b",re.I)
 def norm(x):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(x)).encode("ascii","ignore").decode().casefold())
-def states(row):
-    out=dict(row.get("fields",{}));out.update(row.get("operationalFields",{}));return out
-def wanted(row,fields):
-    s=states(row)
-    return [k for k in fields if s.get(k,"?") in ("I","P","?") and (k!="july1" or s.get(k) in ("I","P"))]
+from gap_fields import states, wanted
 def fd_route(row):
     i=row.get("technicalIdentity",{})
     if i.get("category")!="LEAGUE_DIVISION" or row.get("world") not in ("9697","2627"):return None

@@ -8,7 +8,12 @@ failed=0
 run_legacy() {
   local label="$1" script="$2"
   printf '\n===== LEGACY NON-AUTHORITATIVE: %s =====\n' "$label"
-  if /usr/bin/bash "$script"; then
+  local log rc
+  log="$(/usr/bin/bash "$script" 2>&1)"; rc=$?
+  printf '%s\n' "$log"
+  if [[ $rc -eq 0 && "$log" == *RETIRED_BY_DESIGN* ]]; then
+    printf 'LEGACY_TEST=%s result=RETIRED_NOT_RUN\n' "$label"     # never counted as a pass
+  elif [[ $rc -eq 0 ]]; then
     printf 'LEGACY_TEST=%s result=PASS_ISOLATED_ONLY\n' "$label"
   else
     printf 'LEGACY_TEST=%s result=FAIL_OR_OBSOLETE\n' "$label"

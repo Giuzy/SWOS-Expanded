@@ -130,10 +130,24 @@ int main(void)
         assert(ExpandedUniversalJsonLeagues_Find(44,88,1,&n) && n.first_month==2 && n.first_day==6 && n.last_month==8 && n.last_day==30);
         assert(ExpandedUniversalJsonLeagues_Find(44,88,2,&v) && v.first_month==2 && v.first_day==13 && v.last_day==29);
         assert(ExpandedUniversalJsonLeagues_Find(44,88,3,&q) && q.first_month==2 && q.first_day==20 && q.last_day==14);
-        assert(ExpandedUniversalJsonLeagues_Find(20,61,0,&it) && it.first_month==8 && it.first_day==22 && it.last_month==5 && it.last_day==30 && it.break_count==5 && it.breaks[0].season==2026u && it.breaks[3].season==0u &&
+        /* 02/12/2026 (commit 45f25ad9): the 2026 season-only dates 09-27, 10-04, 11-15 and 03-28 are no longer written in
+         * Serie A's row: they are covered by the ONE global international table ("international_breaks"). Only the
+         * recurring 12-27 stays explicit. The coverage itself is asserted below, so the stops cannot silently vanish. */
+        assert(ExpandedUniversalJsonLeagues_Find(20,61,0,&it) && it.first_month==8 && it.first_day==22 && it.last_month==5 && it.last_day==30 && it.break_count==1 &&
                it.intl_breaks==(EXP_INTL_FIFA|EXP_INTL_UEFA) && it.cal.return_order==1u && it.cal.min_return_gap==8u &&
-               it.cal.nprofile==4u && !it.cal_invalid[0]);  /* v00.13.354: FIFA windows from the global table */
-        assert(ExpandedUniversalJsonLeagues_Find(20,61,1,&b) && b.first_month==9 && b.first_day==1 && b.break_count==0);
+               it.cal.research.weighted && !it.cal_invalid[0]);  /* weekday_weights (FRI/SAT/SUN/MON) replace the old fixed profile */
+        {
+            static const ExpandedWorldDate stops[4]={{2026,9,27},{2026,10,4},{2026,11,15},{2027,3,28}};
+            uint32_t k;
+            assert(ExpIntl_Load());
+            for(k=0;k<4u;++k) {
+                int32_t day;
+                ExpIntlWindow w[4];
+                assert(ExpandedWorld_DateToIndex(stops[k],&day));
+                assert(ExpIntl_Overlapping(it.intl_breaks,day,day,w,4u)>=1u);
+            }
+        }
+        assert(ExpandedUniversalJsonLeagues_Find(20,61,1,&b) && b.first_month==8 && b.first_day==21 && b.break_count==1);  /* data 45f25ad9: Serie B starts 08-21 with its winter stop 12-28..01-08 */
     }
     for(c=0;c<256u;++c)for(comp=0;comp<256u;++comp)for(div=0;div<16u;++div) {
         ExpandedUniversalJsonLeague r;

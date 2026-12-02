@@ -2,6 +2,14 @@
 # Real DATA_JSON club membership, original fixture-round C engine, 70 seasons.
 # All catalog failures are reported; no saves modified, no Python required.
 set -euo pipefail
+# 02/12/2026 -- RETIRED: this drives 70 seasons of the Living World Engine's own fixtures, which are OFF by design in
+# the OG-only world (src/expanded_world_live.c: "NO LWE fixtures, scores, friendlies, tables or mobility"). It already
+# failed on HEAD before the capacity work. Coverage: run_test_expanded_ce_world_cycle.sh (CE multi-year cycle, real
+# catalogue) and run_test_expanded_world_live.sh (OG-only contract). SWOS_RUN_RETIRED_LWE_TEST=1 runs it anyway.
+if [ "${SWOS_RUN_RETIRED_LWE_TEST:-0}" != "1" ]; then
+  echo "LWE_REAL_JSON_70Y=RETIRED_BY_DESIGN (LWE off; see the CE multi-year cycle)"
+  exit 0
+fi
 cd "$(dirname "$0")/../.."
 shopt -s nullglob
 catalogs=(data_json/teams/*.json)

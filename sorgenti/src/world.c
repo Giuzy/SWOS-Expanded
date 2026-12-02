@@ -2,6 +2,7 @@
  * world.c -- which football world the game plays (include/world.h).
  */
 #include "world.h"
+#include "swos_types.h"
 
 static const char *const kTags[WORLD_COUNT] = {
     "9697",
@@ -88,31 +89,133 @@ extern uint16_t _teamsCountryNumbers[256];
 extern void *_competitionsTable[];
 extern void *_countriesTable[];
 
-uint16_t World_Slot(uint8_t file, uint8_t ordinal)
+/* ---- a country over N team files (capacity plan phase 2) ----
+ * The baked second file (world_data.c) stays segment 1; further segments are registered at world install
+ * (World_SegRegister), each a team file of its own with its own extension range. A slot is 256*segment + ordinal,
+ * so a country is one logical country in the data and the loader walks its segments in order. */
+extern uint8_t World_BakedSecondFile(uint8_t country);
+extern uint8_t World_BakedFileCountry(uint8_t file);
+static uint8_t s_segOwner[256];             /* file -> its country + 1 (a registered segment); 0: none */
+static uint8_t s_segList[256][255];         /* country -> its registered segment files, in order */
+static uint16_t s_segN[256];
+
+/* the extension ranges, segments and manifest belong to World 2026-27: 9697 never sees them, whatever was registered */
+static int ext_active(void)
+{
+    return World_Current() == WORLD_2627;
+}
+
+uint8_t World_FileCountry(uint8_t file)
+{
+    return s_segOwner[file] && ext_active() ? (uint8_t)(s_segOwner[file] - 1) : World_BakedFileCountry(file);
+}
+
+uint16_t World_Segments(uint8_t country)    /* its segments past the first file (baked second + registered) */
+{
+    return (uint16_t)((World_BakedSecondFile(country) ? 1 : 0) + (ext_active() ? s_segN[country] : 0));
+}
+
+uint8_t World_SegFile(uint8_t country, uint16_t k)   /* segment k's file (0: the country's own); 0 with k > 0: none */
+{
+    const uint8_t baked = World_BakedSecondFile(country);
+    if (!k)
+        return country;
+    if (baked && k == 1)
+        return baked;
+    k = (uint16_t)(k - (baked ? 2 : 1));
+    return k < s_segN[country] && ext_active() ? s_segList[country][k] : 0;
+}
+
+uint8_t World_SecondFile(uint8_t country)
+{
+    return World_SegFile(country, 1);
+}
+
+static uint16_t seg_index(uint8_t file)     /* 0: the country's own file */
 {
     const uint8_t country = World_FileCountry(file);
-    return (uint16_t)(country != file ? 256 + ordinal : ordinal);
+    uint16_t k, n;
+    if (country == file)
+        return 0;
+    for (k = 1, n = World_Segments(country); k <= n; k++)
+        if (World_SegFile(country, k) == file)
+            return k;
+    return 0;
+}
+
+int World_SegRegister(uint8_t country, uint8_t file, uint16_t teams)
+{
+    if (file == country || s_segOwner[file] || World_BakedFileCountry(file) != file ||
+        World_Segments(country) >= 255 || !World_ExtRegister(file, teams))
+        return 0;
+    s_segOwner[file] = (uint8_t)(country + 1);
+    s_segList[country][s_segN[country]++] = file;
+    return 1;
+}
+
+uint16_t World_Slot(uint8_t file, uint8_t ordinal)
+{
+    return (uint16_t)(256 * seg_index(file) + ordinal);
 }
 
 uint16_t World_SlotTeam(uint8_t country, uint16_t slot)
 {
-    const uint8_t second = slot >= 256 ? World_SecondFile(country) : 0;
-    return second ? (uint16_t)(second << 8 | (slot - 256)) : (uint16_t)(country << 8 | (slot & 0xFF));
+    const uint8_t seg = slot >= 256 ? World_SegFile(country, (uint16_t)(slot >> 8)) : 0;
+    return seg ? (uint16_t)(seg << 8 | (slot & 0xFF)) : (uint16_t)(country << 8 | (slot & 0xFF));
 }
+
+/* ---- extension region (include/world.h, capacity plan phase 1) ----
+ * Files whose country has no range in the native table get one here, from GLOBAL_TEAM_NUMBERS upward, in
+ * registration order. No native, pool or national number moves; the ceiling is TeamFile.globalTeamNumber's int16. */
+static uint16_t s_extBase[256], s_extCount[256];
+static uint32_t s_extNext = GLOBAL_TEAM_NUMBERS;
+
+void World_ExtReset(void)
+{
+    for (int i = 0; i < 256; i++) {
+        s_extBase[i] = s_extCount[i] = 0;
+        s_segOwner[i] = 0;
+        s_segN[i] = 0;
+    }
+    s_extNext = GLOBAL_TEAM_NUMBERS;
+}
+
+int World_ExtRegister(uint8_t file, uint16_t teams)
+{
+    if (!teams)
+        return 0;
+    if (s_extBase[file])                              /* once per world: the same size again is fine, another is not */
+        return s_extCount[file] == teams;
+    if (s_extNext + teams > WORLD_GLOBAL_CEILING)     /* would not fit TeamFile.globalTeamNumber */
+        return 0;
+    s_extBase[file] = (uint16_t)s_extNext;
+    s_extCount[file] = teams;
+    s_extNext += teams;
+    return 1;
+}
+
+uint16_t World_ExtBase(uint8_t file)  { return s_extBase[file]; }
+uint16_t World_ExtCount(uint8_t file) { return s_extCount[file]; }
+uint32_t World_GlobalEnd(void)        { return s_extNext; }
 
 uint16_t World_GlobalBase(uint8_t file)
 {
     const uint8_t country = World_FileCountry(file);
+    if (s_extBase[file] && ext_active())              /* a file with an extension range (no native range) */
+        return s_extBase[file];
     return country != file ? (uint16_t)(_teamsCountryNumbers[country] + 256) : _teamsCountryNumbers[file];
 }
 
 void World_SyncSecondFiles(void)
 {
     for (int32_t c = 0; c < 256; c++) {
-        const uint8_t second = World_SecondFile((uint8_t)c);
-        if (second) {
-            _competitionsTable[second] = _competitionsTable[c];
-            _countriesTable[second] = _countriesTable[c];
+        const uint16_t n = World_Segments((uint8_t)c);
+        for (uint16_t k = 1; k <= n; k++) {          /* every segment file plays for its country */
+            const uint8_t second = World_SegFile((uint8_t)c, k);
+            if (second) {
+                _competitionsTable[second] = _competitionsTable[c];
+                _countriesTable[second] = _countriesTable[c];
+            }
         }
     }
 }

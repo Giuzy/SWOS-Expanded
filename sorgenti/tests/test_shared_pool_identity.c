@@ -21,6 +21,10 @@ int main(void)
     assert(!ExpCePool_GlobalSlot(2560,2313,2561,&a));
     assert(!ExpCePool_GlobalSlot(2560,UINT32_MAX,1,&a));
     assert(!ExpCePool_IsReservedGlobal(UINT32_MAX,32767));
+    /* phase 1: the upper bound -- nationals (2560..2628) and the extension region (>=2629) are NOT pool */
+    assert(!ExpCePool_IsReservedGlobal(2313,2560) && !ExpCePool_IsReservedGlobal(2313,2628) &&
+           !ExpCePool_IsReservedGlobal(2313,2629) && !ExpCePool_IsReservedGlobal(2313,32767));
+    assert(ExpCePool_IsReservedGlobal(2313,2559) && ExpCePool_IsReservedGlobal(2313,2441));
     assert(!ExpCePool_GlobalSlot(65536,0,1,&a));
     assert(!ExpCePool_GlobalSlot(2560,2313,1,NULL));
     assert(ExpCePool_GlobalSlot(2560,2313,14,&a) && a==2546);

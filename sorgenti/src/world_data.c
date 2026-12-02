@@ -1538,7 +1538,7 @@ const char *World_CountryTeamFile(uint8_t country)
 #if SWOS_WORLDS
 /* A country over two team files (include/world.h): its second file, and the country a file's
  * clubs play for. */
-uint8_t World_SecondFile(uint8_t country)
+uint8_t World_BakedSecondFile(uint8_t country)
 {
     switch (World_Current()) {
     case WORLD_2627:
@@ -1552,7 +1552,7 @@ uint8_t World_SecondFile(uint8_t country)
     }
 }
 
-uint8_t World_FileCountry(uint8_t file)
+uint8_t World_BakedFileCountry(uint8_t file)
 {
     switch (World_Current()) {
     case WORLD_2627:
@@ -1596,6 +1596,7 @@ static void install_league(CompetitionLeague *dst, const CompetitionLeague *src)
 
 void World_InstallBaked(void)
 {
+    World_ExtReset();                       /* extension ranges belong to one world (capacity plan phase 1) */
     switch (World_Current()) {
 #if SWOS_WORLDS
     case WORLD_2627:

@@ -6,9 +6,13 @@ Input: club packets (domain "club") whose fields name, identity, kit, coach and 
 "Rivedi bozze"; tactics is taken as it is (the native convention 0 when no formation is known).
 Output: one team record per club appended to the country file (created with the next free country number when the
 country is new), in the exact native format (json indent 2, same fields), then the file's `count`.
-REGISTRATION: a new country file is DATA only; the game learns the country from world_data.c (country name string, the
-`case N: return "teams/<NAME>.json"`, `_countriesTable[N]`, the country's league). That is engine data code and is NOT
-written here: the report names the entries that are missing (decision pending with the user).
+REGISTRATION (capacity plan phases 2-3): a country or segment new to the game is registered in the world's manifest
+data_json/worlds/<world>/competitions/team_files.json (number, name, file, club count, logical country, aliases), read by
+the game's loader right after the world is installed; no engine code is edited. A country over 256 clubs is ONE logical
+country: further files (segments, "<NAME>_2.json", ...) take the next free file numbers and name their country in the
+manifest. A club that exists only in a baked guest file (GUESTS_*) and belongs to a real country is MIGRATED: a record with
+the same uuid, players, kits, coach and tactics in the country file, and a manifest alias guest key -> real key (one club,
+one roster, one sporting state); the guest record is left in place.
 
 Rules (user, 02/12/2026 and the native files themselves):
   * clubs already native are never touched or duplicated (name match, same test as the report);
@@ -43,8 +47,6 @@ SLOTS = (0, 1, 2, 3, 3, 4, 5, 6, 6, 7, 7, 0, 3, 6, 7, 5)          # position of 
 PREFER = {0: (0,), 1: (1, 3, 2), 2: (2, 3, 1), 3: (3, 1, 2), 4: (4, 6, 5, 7), 5: (5, 6, 4, 7), 6: (6, 4, 5, 7), 7: (7, 6, 4, 5)}
 POS = {'GK': 0, 'RB': 1, 'LB': 2, 'CB': 3, 'DF': 3, 'D': 3, 'WB': 3, 'SW': 3, 'RW': 4, 'LW': 5, 'DM': 6, 'CM': 6, 'AM': 6,
        'MF': 6, 'M': 6, 'RM': 4, 'LM': 5, 'FW': 7, 'CF': 7, 'ST': 7, 'SS': 7, 'F': 7, 'WG': 4}
-GUEST_FILE = {'AFC': 'GUESTS_AFC.json', 'CAF': 'GUESTS_CAF.json', 'CONCACAF': 'GUESTS_CONCACAF.json', 'OFC': 'GUESTS_OFC.json'}
-TEAMFILE_CONF = {80: 'UEFA', 81: 'CAF', 82: 'CONMEBOL', 83: 'CONCACAF', 84: 'AFC', 85: 'OFC'}
 NS = uuid.uuid5(uuid.NAMESPACE_URL, 'https://us.swos.eu/team-data')
 PLAYER_NUMBERS = [0, 1, 3, 4, 2, 5, 7, 8, 6, 9, 10, 11, 12, 13, 14, 15]   # identical in every native guest team
 
@@ -94,50 +96,31 @@ def assign_slots(players):
     return out, None
 
 
+NAT_ALIASES = {'SER': 'SRB', 'SCG': 'SRB', 'ZAI': 'COD', 'IRI': 'IRN', 'HOL': 'NED', 'DEU': 'GER', 'KVX': 'KOS',   # other
+               'LAT': 'LVA', 'SIN': 'SGP', 'INA': 'IDN', 'GBS': 'GNB', 'CRI': 'CRC', 'PHL': 'PHI', 'LIB': 'LBN'}   # codes of the same nations
+_NAT = {}
+
+
 def nationality_table():
-    """FIFA code -> native nationality index, learned from the native team files: the nationality most players of a
-    country's own clubs carry. Codes it cannot learn are absent (the caller reports them, never guesses)."""
-    import wikipedia_seasons as wps
-    wps.country_name('ITA')
-    name2code = {re.sub(r'[^a-z0-9]', '', n.lower()): c for c, n in wps.FIFA_NAMES.items()}
-    votes = {}
-    tdir = ROOT / 'data_json/worlds/2627/teams'
-    for f in tdir.glob('*.json'):
-        d = json.loads(f.read_text(encoding='utf-8'))
-        code = name2code.get(re.sub(r'[^a-z0-9]', '', (d.get('country_name') or '').lower()))
-        if not code:
-            continue
-        v = votes.setdefault(code, {})
-        for t in d['teams']:
-            for p in t['players']:
-                v[p['nationality']] = v.get(p['nationality'], 0) + 1
-    table = {}
-    for code, v in votes.items():
-        idx, n = max(v.items(), key=lambda kv: kv[1])
-        if n >= 0.5 * sum(v.values()) and sum(v.values()) >= 50:
-            table[code] = idx
-    # a country without a club file (its clubs sit among the guests): learn from the native clubs of the candidate lists
-    cand = ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates'
-    natives = {}
-    for f in tdir.glob('*.json'):
-        for t in json.loads(f.read_text(encoding='utf-8')).get('teams', []):
-            natives[re.sub(r'[^a-z0-9]+', '', (t['team'].get('team_name') or '').lower())] = t
-    for cf in cand.glob('*.json'):
-        code = cf.stem
-        if code in table:
-            continue
-        v = {}
-        for o in json.loads(cf.read_text(encoding='utf-8')).get('observations', []):
-            for p in o.get('participants') or []:
-                k = re.sub(r'[^a-z0-9]+', '', p['name'].lower())
-                t = next((x for nk, x in natives.items() if nk == k or (len(k) >= 6 and k in nk)), None)   # candidate inside the native name (sponsor prefixes), never the reverse
-                for pl in (t or {}).get('players', []):
-                    v[pl['nationality']] = v.get(pl['nationality'], 0) + 1
-        if sum(v.values()) >= 16:
-            idx, cnt = max(v.items(), key=lambda kv: kv[1])
-            if cnt >= 0.5 * sum(v.values()):
-                table[code] = idx
-    return table
+    """FIFA code -> the game's nationality index for ALL 211 national teams, read from the engine's own table
+    (sorgenti/include/expanded_national_2627.h: file, ordinal, nationalityCode, ... "FIFA", name). Nothing is learned
+    or guessed: a code that is not there has NO native representation (every index 0..223 is a real nation)."""
+    if not _NAT:
+        txt = (Path(__file__).resolve().parents[2] / 'sorgenti/include/expanded_national_2627.h').read_text(encoding='utf-8')
+        for m in re.finditer(r'\{\{(\d+),(\d+),(\d+),(\d+),(\d+)\},(\d+),"([A-Z]{3})"', txt):
+            _NAT[m.group(7)] = int(m.group(3))
+        assert len(_NAT) == 211 and len(set(_NAT.values())) == 211, 'national table not read'
+    return dict(_NAT)
+
+
+def nat_index(table, code):
+    code = (code or '').upper()
+    return table.get(code, table.get(NAT_ALIASES.get(code, ''), None))
+
+
+def unknown_nationalities(players, table):
+    """Names of the players whose nationality has no native representation (reported, never replaced)."""
+    return [p['name'] + ' (%s)' % (p.get('nat') or '?') for p in players if nat_index(table, p.get('nat')) is None]
 
 
 def checksum(players):
@@ -158,10 +141,9 @@ def build_team(world, country_number, ordinal, name, coach_name, tactics, kit1, 
         if num is None:
             num = next(n for n in range(1, 100) if n not in used_nums)
         used_nums.add(num)
-        nat = nat_table.get(pl['nat'])
+        nat = nat_index(nat_table, pl['nat'])
         if nat is None:
-            nat = club_nat
-            notes.append('%s: nationality %s not in the native table, club country used' % (pl['name'], pl['nat'] or '?'))
+            raise ValueError('%s: nationality %s has no native representation' % (pl['name'], pl['nat'] or '?'))
         if s['derived']:
             notes.append('%s listed %s plays slot %d as position %d (game convention)' % (pl['name'], pl['pos'], si, s['position']))
         players.append({'uuid': str(uuid.uuid5(tid, 'player/%d' % si)), 'nationality': nat, 'cached_match_value': 0,
@@ -180,21 +162,76 @@ def build_team(world, country_number, ordinal, name, coach_name, tactics, kit1, 
     return {'uuid': str(tid), 'checksum': checksum(players), 'team': team, 'players': players}, notes
 
 
+SQX_MAX = 14                    # extras a club: 16 + 14 = the game's squad of 30 (squad_extras.h)
+
+
+def build_extras(tid, rest, taken, nat_table, limit=SQX_MAX):
+    """The club's extra players (places 17..30): the squad's remaining players with a known position AND a native
+    nationality, in squad order, at most `limit`. Shirt numbers: the source's when free, else the first free one.
+    Skills and price 0 like the base players; returns (players, notes)."""
+    out, notes, taken = [], [], set(taken)
+    for p in rest:
+        if len(out) >= limit:
+            notes.append('EXTRA beyond %d kept in research only: %s' % (limit, p['name']))
+            continue
+        code = POS.get(p['pos'])
+        nat = nat_index(nat_table, p['nat'])
+        if code is None or nat is None:
+            notes.append('EXTRA omitted (%s): %s' % ('no native nationality for %s' % (p['nat'] or '?') if nat is None else 'position %s unknown' % p['pos'], p['name']))
+            continue
+        num = p['no'] if p['no'] and 1 <= p['no'] <= 99 and p['no'] not in taken else next(n for n in range(1, 100) if n not in taken)
+        taken.add(num)
+        out.append({'uuid': str(uuid.uuid5(tid, 'extra/%d' % len(out))), 'nationality': nat, 'cached_match_value': 0,
+                    'shirt_number': num, 'player_name': ascii_upper(p['name'], 22), 'position': code, 'face': 0, 'flags': 0,
+                    'cards': 0, 'injury': 0, 'status_bucket': 0, 'passing': 0, 'velocity': 0, 'heading': 0, 'tackling': 0,
+                    'control': 0, 'speed': 0, 'finishing': 0, 'price': 0, 'goal_stats': [0, 0, 0, 0], 'form': 0})
+    return out, notes
+
+
+def extras_dir(world):
+    return ROOT / 'data_json/worlds' / world / 'squad_extras'
+
+
+def upsert_extras(world, path, team_doc, entries, edir=None):
+    """The squad_extras document of a team file (same leaf name): entries upserted by club uuid, the rest kept."""
+    p = (Path(edir) if edir else extras_dir(world)) / path.name
+    d = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {
+        'type': 'squad_extras', 'world': world, 'country': team_doc['country'], 'source_fingerprint': 'data-compiler', 'teams': []}
+    by = {t['uuid']: i for i, t in enumerate(d['teams'])}
+    for e in entries:
+        if e['uuid'] in by:
+            d['teams'][by[e['uuid']]] = e
+        else:
+            by[e['uuid']] = len(d['teams'])
+            d['teams'].append(e)
+    return p, d
+
+
 def encode(d):
     return (json.dumps(d, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-TEAM_FILE_MAX_TEAMS = 256       # game_types.h; teamOrdinal is uint8_t
+TEAM_FILE_MAX_TEAMS = 256       # game_types.h; teamOrdinal is uint8_t (re-read from the engine by engine_limits())
 
 
-def engine_team_limit():
-    """GLOBAL_TEAM_NUMBERS of the SWOS_WORLDS build (swos_types.h), or None if it cannot be read."""
-    try:
-        m = re.search(r'#if SWOS_WORLDS\s*#define GLOBAL_TEAM_NUMBERS\s+(\d+)',
-                      (ROOT / 'sorgenti/include/swos_types.h').read_text(encoding='utf-8'))
-        return int(m.group(1)) if m else None
-    except OSError:
-        return None
+def engine_limits():
+    """The capacity the ENGINE declares, read from its own headers every run (never a copy of the numbers here):
+    clubs per team file, the first global number of the extension region, the ceiling of TeamFile.globalTeamNumber."""
+    eng = Path(__file__).resolve().parents[2] / 'sorgenti/include'
+    def num(file, pat, default):
+        try:
+            m = re.search(pat, (eng / file).read_text(encoding='utf-8'))
+            return int(m.group(1)) if m else default
+        except OSError:
+            return default
+    return {'file_max': num('game_types.h', r'#define\s+TEAM_FILE_MAX_TEAMS\s+(\d+)', 256),
+            'ext_start': num('swos_types.h', r'#if SWOS_WORLDS\s*#define\s+GLOBAL_TEAM_NUMBERS\s+(\d+)', 2629),
+            'ceiling': num('world.h', r'#define\s+WORLD_GLOBAL_CEILING\s+(\d+)u?', 32768), 'segments': 255}
+
+
+GUEST_FILES = (186, 187, 188, 189)       # the baked guest files (world_data.c): confederation pools, never a real country
+COUNTRY_ALIASES = {'USA': 'UNITEDSTATES', 'UAE': 'UNITEDARABEMIRATES', 'NMACEDONIA': 'NORTHMACEDONIA',
+                   'CZECHREPUBLIC': 'CZECHIA', 'FAROEISLANDS': 'FAROEISLES'}
 
 
 def file_stem(name):
@@ -202,68 +239,156 @@ def file_stem(name):
     return re.sub(r'[^A-Z0-9]+', '_', s).strip('_')
 
 
-def used_country_numbers(world):
-    used = set(range(186, 190))
-    for f in (ROOT / 'data_json/worlds' / world / 'teams').glob('*.json'):
+def norm_country(name):
+    k = re.sub(r'[^A-Z0-9]', '', (name or '').upper())
+    return COUNTRY_ALIASES.get(k, k)
+
+
+def teams_dir(world):
+    return ROOT / 'data_json/worlds' / world / 'teams'
+
+
+def manifest_path(world):
+    return ROOT / 'data_json/worlds' / world / 'competitions/team_files.json'
+
+
+def read_manifest(world, path=None):
+    p = Path(path) if path else manifest_path(world)
+    if p.exists():
+        return json.loads(p.read_text(encoding='utf-8'))
+    return {'files': [], 'aliases': []}
+
+
+def used_file_numbers(world, manifest=None):
+    """Every team-file number in use: the files on disk, the baked guest files and the manifest's."""
+    used = set(GUEST_FILES)
+    for f in teams_dir(world).glob('*.json'):
         try:
             c = json.loads(f.read_text(encoding='utf-8')).get('country')
         except (OSError, ValueError):
             continue
         if isinstance(c, int):
             used.add(c)
+    for e in (manifest or read_manifest(world)).get('files', []):
+        used.add(e['number'])
     return used
 
 
-def country_target(world, cc, cname, files=None):
-    """-> (path, document, is_new). An existing country file is extended; otherwise a new document with the next
-    free country number (>= 99) is prepared for <NAME>.json."""
-    p = Path((files or {}).get(cc) or ROOT / 'data_json/worlds' / world / 'teams' / (file_stem(cname) + '.json'))
-    if p.exists():
-        return p, json.loads(p.read_text(encoding='utf-8')), False
-    free = next(i for i in range(99, 186) if i not in used_country_numbers(world))
-    return p, {'type': 'team', 'country': free, 'country_name': cname.upper(), 'count': 0, 'teams': []}, True
-
-
-def native_name_set(world):
-    names = set()
-    for f in (ROOT / 'data_json/worlds' / world / 'teams').glob('*.json'):
+def find_country_docs(world, cname, files=None, cc=None):
+    """The documents of a country's team files, in segment order: [(path, doc)]. A country is ONE logical country in
+    the data: its own file first, then its manifest segments (same country name)."""
+    want = norm_country(cname)
+    if files and cc in files:
+        p = Path(files[cc])
+        return [(p, json.loads(p.read_text(encoding='utf-8')))] if p.exists() else []
+    docs = []
+    for f in sorted(teams_dir(world).glob('*.json')):
         try:
             d = json.loads(f.read_text(encoding='utf-8'))
         except (OSError, ValueError):
             continue
+        if d.get('country') in GUEST_FILES or not d.get('country_name'):
+            continue
+        if norm_country(d['country_name']) == want:
+            docs.append((f, d))
+    return docs
+
+
+def native_index(world, files=None):
+    """normalized club name -> (file path, document, team record) of every native club (guests included)."""
+    idx, docs = {}, []
+    paths = list(teams_dir(world).glob('*.json')) + [Path(v) for v in (files or {}).values() if Path(v).exists()]
+    for f in paths:
+        try:
+            docs.append((f, json.loads(f.read_text(encoding='utf-8'))))
+        except (OSError, ValueError):
+            continue
+    docs.sort(key=lambda fd: fd[1].get('country') in GUEST_FILES)      # real countries first: a migrated club is found there
+    for f, d in docs:
         for t in d.get('teams', []):
-            names.add(re.sub(r'[^a-z0-9]+', '', (t['team'].get('team_name') or '').lower()))
-    return names
+            k = re.sub(r'[^a-z0-9]+', '', (t['team'].get('team_name') or '').lower())
+            idx.setdefault(k, (f, d, t))
+    return idx
 
 
-def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None):
+def native_name_set(world):
+    return set(native_index(world))
+
+
+class Country:
+    """One logical country being written: its documents (files of at most 256 clubs), new files created on demand."""
+
+    def __init__(self, world, cc, cname, files=None, manifest=None, used=None):
+        self.world, self.cc, self.cname, self.manifest, self.files = world, cc, cname, manifest, files
+        self.used = used            # the file numbers taken, SHARED by every country of one run (no number handed out twice)
+        man = {e['number'] for e in (manifest or {}).get('files', [])}
+        docs = find_country_docs(world, cname, files, cc)
+        # a baked country file (on disk, not in the manifest) is FULL for good: its clubs' global numbers are fixed by
+        # the baked table (resize_country), so a new club of that country goes to a segment of its own, never past its end
+        docs.sort(key=lambda pd: pd[1]['country'] in man)
+        self.docs = [[p, d, False] for p, d in docs]
+        self.baked = {id(d) for _, d in docs if d['country'] not in man}
+
+    def slot(self):
+        """The document entry with room for one more club; a new file (country or segment) when all are full."""
+        for e in self.docs:
+            if len(e[1]['teams']) < TEAM_FILE_MAX_TEAMS and (id(e[1]) not in self.baked):
+                return e
+        if self.used is None:
+            self.used = used_file_numbers(self.world, self.manifest)
+        n = next(i for i in range(99, 256) if i not in self.used)
+        self.used.add(n)
+        stem = file_stem(self.cname) + ('' if not self.docs else '_%d' % (len(self.docs) + 1))
+        over = (self.files or {}).get(self.cc)
+        base = Path(over).with_name(stem + '.json') if over else teams_dir(self.world) / (stem + '.json')
+        e = [base, {'type': 'team', 'country': n, 'country_name': self.cname.upper(), 'count': 0, 'teams': []}, True]
+        self.docs.append(e)
+        return e
+
+
+def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
-    {conf: path} (tests). Never touches a club that is already native."""
+    {cc: path} and `manifest_file` = override manifest path (tests). Never touches a club that is already native.
+    A club that exists only in a baked guest file and belongs to a real country gets a record in that country (same
+    identity, players, kits, coach, tactics) and a manifest ALIAS from its guest key: one club, one roster."""
     import club_drafts
     import coaches as coaches_mod
     import packets as pk
     import wikipedia_seasons as wps
-    natives = native_name_set(world)
-    for fp in (files or {}).values():          # test/override files count as native too (second run = no duplicate)
-        if not Path(fp).exists():
-            continue
-        for t in json.loads(Path(fp).read_text(encoding='utf-8')).get('teams', []):
-            natives.add(re.sub(r'[^a-z0-9]+', '', (t['team'].get('team_name') or '').lower()))
+    idx = native_index(world, files)
+    natives = set(idx)
     nat_table = nationality_table()
-    by_conf, lines = {}, []
+    manifest = read_manifest(world, manifest_file)
+    lim = engine_limits()
+    global TEAM_FILE_MAX_TEAMS
+    TEAM_FILE_MAX_TEAMS = lim['file_max']
+    ext_used = lim['ext_start'] + sum(e['teams'] for e in manifest.get('files', []))
+    by_cc, lines = {}, []
     for path, p in packets_list:
         f = p['fields']
         name = (f.get('name') or {}).get('value') or p['identity']['name']
         cc = p['identity']['country']
-        st = pk.field_status(p)
-        need = [n for n in ('name', 'identity', 'kit', 'coach', 'roster') if st.get(n) != 'PUBLISHABLE']
+        cname = wps.country_name(cc)
+        hit = idx.get(re.sub(r'[^a-z0-9]+', '', name.lower()))
+        if hit and hit[1].get('country') in GUEST_FILES and cname:
+            # homonym guard: the guest club's own players must include the country's nationality (a club of another
+            # country with the same name is never migrated)
+            want = nat_index(nat_table, cc)
+            mine = sum(1 for pl in hit[2]['players'] if pl['nationality'] == want)
+            if want is None or mine * 4 < len(hit[2]['players']):
+                lines.append('SKIP %s: a guest club of that name exists but only %d of its %d players carry the nationality of %s (homonym? review)' % (
+                    name, mine, len(hit[2]['players']), cc))
+                continue
+            by_cc.setdefault(cc, []).append(('MIGRATE', name, hit, cname))    # a guest club of a real country
+            continue
         if club_drafts.is_native(name, natives):      # same test as the drafts: exact or contained (sponsor prefixes)
             lines.append('SKIP %s: already native' % name)
             continue
+        st = pk.field_status(p)
+        need = [n for n in ('name', 'identity', 'kit', 'coach', 'roster') if st.get(n) != 'PUBLISHABLE']
         if need:
             lines.append('BLOCKED %s: not confirmed (V) or missing: %s' % (name, ', '.join('%s=%s' % (n, st.get(n)) for n in need)))
             continue
-        cname = wps.country_name(cc)
         if not cname:
             lines.append('BLOCKED %s: unknown country %s' % (name, cc))
             continue
@@ -275,57 +400,114 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None)
         if not slots:
             lines.append('BLOCKED %s: %s' % (name, why))
             continue
+        missing = unknown_nationalities([sl['player'] for sl in slots], nat_table)
+        if missing:      # no native representation of an unknown nationality exists: the club waits, the players are named
+            lines.append('BLOCKED %s: nationality without a native index for %s' % (name, ', '.join(missing)))
+            continue
         cid = f['coach']['value'].get('coachId')
         coach = next((c for c in coaches_db['coaches'] if c['id'] == cid), None)
         if not coach:
             lines.append('BLOCKED %s: coach id %s not in the coaches database' % (name, cid))
             continue
-        by_conf.setdefault(cc, []).append((name, p, kit, f, slots, coach, cname))
-    written = 0
-    limit = engine_team_limit()
-    world_total = sum(len(json.loads(f.read_text(encoding='utf-8')).get('teams', []))
-                      for f in (ROOT / 'data_json/worlds' / world / 'teams').glob('*.json'))
-    for cc in list(by_conf):                    # engine capacity: never write what the game cannot hold (no constant is raised here)
-        gp0, d0, _ = country_target(world, cc, by_conf[cc][0][6], files)
-        room_c = TEAM_FILE_MAX_TEAMS - len(d0['teams'])
-        room_w = (limit - world_total) if limit else len(by_conf[cc])
-        keep = max(0, min(len(by_conf[cc]), room_c, room_w))
-        for it in by_conf[cc][keep:]:
-            lines.append('BLOCKED %s: engine capacity (country file max %d, world total %d of GLOBAL_TEAM_NUMBERS %s)' % (
-                it[0], TEAM_FILE_MAX_TEAMS, world_total, limit))
-        world_total += keep
-        by_conf[cc] = by_conf[cc][:keep]
-        if not keep:
-            del by_conf[cc]
-    for cc, items in by_conf.items():
-        gp, d, is_new = country_target(world, cc, items[0][6], files)
-        ordinal = max([t['team']['team_ordinal'] for t in d['teams']] + [-1]) + 1
+        by_cc.setdefault(cc, []).append(('ADD', name, p, kit, f, slots, coach, cname))
+    written, touched, new_paths, aliases, extras = 0, {}, set(), [], {}
+    used = used_file_numbers(world, manifest)
+    for cc, items in by_cc.items():
+        cn = Country(world, cc, items[0][-1], files, manifest, used)
         clubnat = nat_table.get(cc, 0)
-        if is_new:
-            lines.append('NEW COUNTRY FILE %s: country number %d (%s)' % (gp.name, d['country'], 'written' if apply else 'would be written'))
-            lines.append('REGISTRATION NEEDED IN THE GAME (not done here): world_data.c country %d "%s" (name string + case + _countriesTable + league)' % (d['country'], d['country_name']))
-        for name, p, kit, f, slots, coach, cname in items:
-            tactics = ((f.get('tactics') or {}).get('value') or {}).get('tactics', 0)
-            rec, notes = build_team(world, d['country'], ordinal, name, coach['name']['full'], tactics, kit['primary'],
-                                    kit['secondary'], slots, nat_table, clubnat)
-            d['teams'].append(rec)
-            if apply:   # the coach (a person) now points at the native club instead of the draft reference
-                coaches_mod.rebind_club(coaches_db, p['identity']['key'], '%d:%d' % (d['country'], ordinal + 1))
-            lines.append('%s %s -> %s ordinal %d, coach %s (%s)%s' % ('ADD' if apply else 'WOULD ADD', name, gp.name, ordinal,
-                                                                    coach['id'], coach['name']['full'],
-                                                                    (' | ' + '; '.join(notes[:3]) + (' ...' if len(notes) > 3 else '')) if notes else ''))
-            ordinal += 1
+        for it in items:
+            if ext_used + 1 > lim['ceiling']:      # the engine's own ceiling of global numbers: never written past it
+                lines.append('BLOCKED %s: engine capacity (global numbers %d of %d)' % (it[1], ext_used, lim['ceiling']))
+                continue
+            if len(cn.docs) > lim['segments']:
+                lines.append('BLOCKED %s: engine capacity (a country takes at most %d segments)' % (it[1], lim['segments']))
+                continue
+            e = cn.slot()
+            ext_used += 1
+            path_, d, is_new = e
+            if is_new and path_ not in new_paths:
+                new_paths.add(path_)
+                lines.append('NEW TEAM FILE %s: file number %d for %s%s' % (
+                    path_.name, d['country'], cn.cname, ' (segment %d)' % len(cn.docs) if len(cn.docs) > 1 else ''))
+            ordinal = max([t['team']['team_ordinal'] for t in d['teams']] + [-1]) + 1
+            if it[0] == 'MIGRATE':
+                _, name, (gf, gd, grec), _cn = it
+                rec = json.loads(json.dumps(grec))          # same uuid, players, kits, coach, tactics: nothing re-derived
+                rec['team']['country_number'], rec['team']['team_ordinal'] = d['country'], ordinal
+                rec['team']['global_team_number'] = 0
+                d['teams'].append(rec)
+                gx = (Path(extras_path) if extras_path else extras_dir(world)) / gf.name     # the guest's EXTRAS travel with him
+                if gx.exists():
+                    for ge in json.loads(gx.read_text(encoding='utf-8')).get('teams', []):
+                        if ge['uuid'] == grec['uuid'] and ge.get('checksum') == grec.get('checksum'):
+                            ne = json.loads(json.dumps(ge))
+                            ne['team'] = dict(ne['team'], country_number=d['country'], team_ordinal=ordinal)
+                            extras.setdefault(str(path_), []).append(ne)
+                aliases.append(('%d:%d' % (gd['country'], grec['team']['team_ordinal'] + 1), '%d:%d' % (d['country'], ordinal + 1)))
+                lines.append('%s %s: guest %d:%d -> %s ordinal %d (identity kept, the guest key becomes an alias)' % (
+                    'MIGRATE' if apply else 'WOULD MIGRATE', name, gd['country'], grec['team']['team_ordinal'], path_.name, ordinal))
+            else:
+                _, name, p, kit, f, slots, coach, _cn = it
+                tactics = ((f.get('tactics') or {}).get('value') or {}).get('tactics', 0)
+                rec, notes = build_team(world, d['country'], ordinal, name, coach['name']['full'], tactics, kit['primary'],
+                                        kit['secondary'], slots, nat_table, None)
+                d['teams'].append(rec)
+                used = {sl['player']['name'] for sl in slots}
+                rest = [pl for pl in f['roster']['value']['players'] if pl['name'] not in used]
+                xp, xnotes = build_extras(uuid.UUID(rec['uuid']), rest, {p_['shirt_number'] for p_ in rec['players']}, nat_table)
+                lines += ['NOTE %s: %s' % (name, xn) for xn in xnotes]      # every omitted/overflowing extra, by name
+                if xp:
+                    extras.setdefault(str(path_), []).append({'uuid': rec['uuid'], 'checksum': rec['checksum'], 'team': {
+                        'country_number': d['country'], 'team_ordinal': ordinal, 'team_name': rec['team']['team_name']},
+                        'extra_players': xp})
+                if apply:   # the coach (a person) now points at the native club instead of the draft reference
+                    coaches_mod.rebind_club(coaches_db, p['identity']['key'], '%d:%d' % (d['country'], ordinal + 1))
+                lines.append('%s %s -> %s ordinal %d, coach %s (%s)%s' % (
+                    'ADD' if apply else 'WOULD ADD', name, path_.name, ordinal, coach['id'], coach['name']['full'],
+                    (' | ' + '; '.join(notes[:3]) + (' ...' if len(notes) > 3 else '')) if notes else ''))
+            touched[str(path_)] = (path_, d, cn)
+    # the manifest: every file this run created or already registered, with its real club count; segments name their country
+    man_files = {e['number']: e for e in manifest.get('files', [])}
+    for pth, d, cn in touched.values():
         d['count'] = len(d['teams'])
-        if apply:
-            gp.parent.mkdir(parents=True, exist_ok=True)
-            if gp.exists():
-                bak = gp.parent / '.compiler_backups'
+        if pth in new_paths or d['country'] in man_files:
+            own = cn.docs[0][1]['country']
+            man_files[d['country']] = dict({'number': d['country'], 'name': d['country_name'], 'file': 'teams/' + pth.name,
+                                            'teams': d['count']}, **({'country': own} if d['country'] != own else {}))
+    alias_list = list(manifest.get('aliases', []))
+    have = {a['from'] for a in alias_list}
+    for frm, to in aliases:
+        if frm not in have:
+            alias_list.append({'from': frm, 'to': to})
+            have.add(frm)
+    out_manifest = {'files': sorted(man_files.values(), key=lambda e: e['number']), 'aliases': alias_list}
+    if apply:
+        for key, entries in extras.items():     # squad_extras beside the team file (same leaf name), upserted by club uuid
+            pth, d, _cn = touched[key]
+            xp, xd = upsert_extras(world, pth, d, entries, extras_path)
+            xp.parent.mkdir(parents=True, exist_ok=True)
+            tmp = xp.with_suffix('.tmp')
+            tmp.write_bytes(encode(xd))
+            os.replace(tmp, xp)
+        for pth, d, cn in touched.values():
+            pth.parent.mkdir(parents=True, exist_ok=True)
+            if pth.exists():
+                bak = pth.parent / '.compiler_backups'
                 bak.mkdir(exist_ok=True)
-                shutil.copy2(gp, bak / ('%s.%d.bak' % (gp.name, int(time.time()))))
-            tmp = gp.with_suffix('.tmp')
+                shutil.copy2(pth, bak / ('%s.%d.bak' % (pth.name, int(time.time()))))
+            tmp = pth.with_suffix('.tmp')
             tmp.write_bytes(encode(d))
-            os.replace(tmp, gp)
+            os.replace(tmp, pth)
             written += 1
+        if touched:
+            mp = Path(manifest_file) if manifest_file else manifest_path(world)
+            mp.parent.mkdir(parents=True, exist_ok=True)
+            tmp = mp.with_suffix('.tmp')
+            tmp.write_bytes(encode(out_manifest))
+            os.replace(tmp, mp)
+            lines.append('MANIFEST %s: %d files, %d aliases' % (mp.name, len(out_manifest['files']), len(alias_list)))
+    lines.append('CAPACITY (read from the engine): %d of %d global numbers used, %d clubs per file, %d files registered' % (
+        ext_used, lim['ceiling'], lim['file_max'], len(out_manifest['files'])))
     return lines, written
 
 
@@ -342,10 +524,10 @@ def selftest():
     assert slots and [s['position'] for s in slots] == list(SLOTS) and sum(1 for s in slots if s['player']['code'] == 0) == 2
     assert assign_slots(pl[:10])[0] is None
     kit = {'shirt_type': 2, 'stripes': 1, 'basic': 4, 'shorts': 4, 'socks': 4}
-    rec, notes = build_team('2627', 187, 99, 'Test Rieng FC', 'Jane Coach', 0, kit, dict(kit, shirt_type=0), slots, {'CAM': 134}, 134)
+    rec, notes = build_team('2627', 187, 99, 'Test Rieng FC', 'Jane Coach', 0, kit, dict(kit, shirt_type=0), slots, {'CAM': 201}, None)
     assert len(rec['players']) == 16 and rec['team']['primary_shirt_type'] == 2 and rec['team']['team_name'] == 'TEST RIENG FC'
     assert rec['checksum'] == checksum(rec['players']) and len({p['uuid'] for p in rec['players']}) == 16
-    assert rec == build_team('2627', 187, 99, 'Test Rieng FC', 'Jane Coach', 0, kit, dict(kit, shirt_type=0), slots, {'CAM': 134}, 134)[0]
+    assert rec == build_team('2627', 187, 99, 'Test Rieng FC', 'Jane Coach', 0, kit, dict(kit, shirt_type=0), slots, {'CAM': 201}, None)[0]
     # the formula agrees with the native data: recompute the checksum of a real native guest team
     d = json.loads((ROOT / 'data_json/worlds/2627/teams/GUESTS_AFC.json').read_text(encoding='utf-8'))
     assert all(checksum(t['players']) == t['checksum'] for t in d['teams'])
@@ -371,24 +553,81 @@ def selftest():
                'provenance': {'producer': 'selftest'}}
         pk.validate(pkt)
         before = {'teams': []}
-        lines, w1 = plan_and_apply('2627', [(td / 'x.json', pkt)], db, True, files={'CAM': gf})
+        mf = td / 'team_files.json'
+        xd = td / 'extras'
+        lines, w1 = plan_and_apply('2627', [(td / 'x.json', pkt)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
         after = json.loads(gf.read_text(encoding='utf-8'))
         assert w1 == 1 and len(after['teams']) == len(before['teams']) + 1 and after['count'] == len(after['teams'])
         assert after['teams'][:len(before['teams'])] == before['teams']          # every existing team untouched
         t = after['teams'][-1]
-        assert after['country'] == 99 and after['country_name'] == 'CAMBODIA' and any('REGISTRATION NEEDED' in l for l in lines)
+        assert after['country'] == 99 and after['country_name'] == 'CAMBODIA' and any(l.startswith('NEW TEAM FILE') for l in lines)
         assert t['team']['team_ordinal'] == 0 and t['team']['country_number'] == 99 and t['team']['tactics'] == 5 and t['team']['secondary_shirt_type'] == 3
         assert t['team']['secondary_basic_color'] == 10 and t['team']['coach_name'] == 'JANE COACH'
         assert rec['current']['club'] == '99:1'                                 # the coach now points at the native club
-        snap = gf.read_bytes()
-        lines2, w2 = plan_and_apply('2627', [(td / 'x.json', pkt)], db, True, files={'CAM': gf})
-        assert w2 == 0 and gf.read_bytes() == snap and any(l.startswith('SKIP') for l in lines2)    # idempotent: no duplicate
+        man = json.loads(mf.read_text(encoding='utf-8'))      # the new country is registered for the game's loader
+        assert man['files'] == [{'number': 99, 'name': 'CAMBODIA', 'file': 'teams/CAMBODIA.json', 'teams': 1}] and man['aliases'] == []
+        xf = json.loads((xd / 'CAMBODIA.json').read_text(encoding='utf-8'))          # the 17th player of the squad = the club's EXTRA
+        assert [len(e['extra_players']) for e in xf['teams']] == [1] and xf['teams'][0]['uuid'] == t['uuid'] and xf['teams'][0]['checksum'] == t['checksum']
+        assert xf['country'] == 99 and xf['teams'][0]['extra_players'][0]['nationality'] == 201 and all(
+            pl['nationality'] == 201 for pl in t['players'])                                    # CAM = 201 in the engine's own table
+        snap, msnap = gf.read_bytes(), mf.read_bytes()
+        lines2, w2 = plan_and_apply('2627', [(td / 'x.json', pkt)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
+        assert w2 == 0 and gf.read_bytes() == snap and mf.read_bytes() == msnap and any(l.startswith('SKIP') for l in lines2)    # idempotent
         pkt2 = json.loads(json.dumps(pkt))
         pkt2['fields']['kit']['state'] = 'P'
         pkt2['identity']['name'] = pkt2['fields']['name']['value'] = 'ZZ OTHER'
-        l3, w3 = plan_and_apply('2627', [(td / 'y.json', pkt2)], db, True, files={'CAM': gf})
+        l3, w3 = plan_and_apply('2627', [(td / 'y.json', pkt2)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
         assert w3 == 0 and any('not confirmed' in x for x in l3)                  # unconfirmed kit: blocked, nothing written
-    print('PASS native_clubs: squad -> 16 lineup slots, native record/uuid/checksum formula (53 real teams agree), byte-exact writer')
+        # an unknown nationality has no native representation: the club is BLOCKED and the player named; an extra is omitted
+        pkt_u = json.loads(json.dumps(pkt))
+        pkt_u['identity']['name'] = pkt_u['fields']['name']['value'] = 'ZZ UNKNOWN NAT'
+        pkt_u['fields']['roster']['value']['players'][3]['nat'] = 'XXX'
+        lu, wu = plan_and_apply('2627', [(td / 'u.json', pkt_u)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
+        assert wu == 0 and any(l.startswith('BLOCKED') and 'Player 3 (XXX)' in l for l in lu)
+        pkt_x = json.loads(json.dumps(pkt))
+        pkt_x['identity']['name'] = pkt_x['fields']['name']['value'] = 'ZZ EXTRA NAT'
+        pkt_x['fields']['roster']['value']['players'][16]['nat'] = 'XXX'                      # the extra: omitted, club inserted
+        lx, wx = plan_and_apply('2627', [(td / 'v.json', pkt_x)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
+        assert wx == 1 and any('EXTRA omitted' in l for l in lx)
+        after = json.loads(gf.read_text(encoding='utf-8'))
+        assert len(after['teams']) == 2 and nat_index({'CAM': 201}, 'SER') is None and nat_index(nationality_table(), 'SER') == 37
+        # a guest club of a real country: same identity in the country file, the guest key is an alias, nothing duplicated
+        gst = td / 'GUESTS_X.json'
+        grec = json.loads(json.dumps(after['teams'][0]))
+        gx = {'type': 'squad_extras', 'world': '2627', 'country': 187, 'teams': [{'uuid': grec['uuid'], 'checksum': grec['checksum'], 'team': {'country_number': 187, 'team_ordinal': 0, 'team_name': 'ZZ GUEST FC'}, 'extra_players': xf['teams'][0]['extra_players']}]}
+        (xd / 'GUESTS_X.json').write_bytes(encode(gx))
+        grec['team'].update(country_number=187, team_ordinal=0, team_name='ZZ GUEST FC')
+        gst.write_bytes(encode({'type': 'team', 'country': 187, 'count': 1, 'teams': [grec]}))
+        pkt3 = json.loads(json.dumps(pkt))
+        pkt3['identity']['name'] = pkt3['fields']['name']['value'] = 'ZZ GUEST FC'
+        l4, w4 = plan_and_apply('2627', [(td / 'z.json', pkt3)], db, True, files={'CAM': gf, 'GST': gst}, manifest_file=mf, extras_path=xd)
+        d4 = json.loads(gf.read_text(encoding='utf-8'))
+        assert w4 == 1 and len(d4['teams']) == 3 and d4['teams'][2]['uuid'] == grec['uuid'] and d4['teams'][2]['players'] == grec['players']
+        assert d4['teams'][2]['team']['team_ordinal'] == 2 and d4['teams'][2]['team']['country_number'] == 99
+        mx = {e['uuid']: e for e in json.loads((xd / 'CAMBODIA.json').read_text(encoding='utf-8'))['teams']}
+        assert mx[grec['uuid']]['team']['team_ordinal'] == 2 and mx[grec['uuid']]['extra_players'] == gx['teams'][0]['extra_players']   # EXTRAS migrated, same ids
+        assert json.loads(mf.read_text(encoding='utf-8'))['aliases'] == [{'from': '187:1', 'to': '99:3'}]
+        snap4, mf4 = gf.read_bytes(), mf.read_bytes()
+        l5, w5 = plan_and_apply('2627', [(td / 'z.json', pkt3)], db, True, files={'CAM': gf, 'GST': gst}, manifest_file=mf, extras_path=xd)
+        assert gf.read_bytes() == snap4 and mf.read_bytes() == mf4                  # second run: no second club, no second alias
+        # a baked country file is never appended to (its global numbers are fixed): the new club opens a SEGMENT of that country
+        baked = td / 'THAILAND.json'
+        baked.write_bytes(encode({'type': 'team', 'country': 50, 'country_name': 'THAILAND', 'count': 1, 'teams': [json.loads(json.dumps(grec))]}))
+        bb = baked.read_bytes()
+        pkt_t = json.loads(json.dumps(pkt))
+        pkt_t['identity'].update(country='THA', name='ZZ BAKED SEGMENT')
+        pkt_t['fields']['name']['value'] = 'ZZ BAKED SEGMENT'
+        lt, wt = plan_and_apply('2627', [(td / 't.json', pkt_t)], db, True, files={'THA': baked}, manifest_file=mf, extras_path=xd)
+        mt = json.loads(mf.read_text(encoding='utf-8'))
+        seg_e = [e for e in mt['files'] if e['name'] == 'THAILAND']
+        assert baked.read_bytes() == bb and wt == 1 and any(l.startswith('NEW TEAM FILE THAILAND_2.json') for l in lt)
+        assert len(seg_e) == 1 and seg_e[0]['country'] == 50 and seg_e[0]['teams'] == 1 and seg_e[0]['file'] == 'teams/THAILAND_2.json'
+        # capacity: a full file opens the next segment (a new file number, the same country, the manifest names it)
+        cn = Country('2627', 'CAM', 'CAMBODIA', files={'CAM': gf}, used={99, 187})
+        cn.docs[0][1]['teams'] += [json.loads(json.dumps(grec)) for _ in range(TEAM_FILE_MAX_TEAMS - len(cn.docs[0][1]['teams']))]
+        seg = cn.slot()
+        assert seg[2] and seg[1]['country'] not in (99, 187) and seg[0].name == 'CAMBODIA_2.json' and len(cn.docs) == 2
+    print('PASS native_clubs: country files, segments past 256, manifest, guest migration with alias, idempotent, byte-exact writer')
 
 
 if __name__ == '__main__':

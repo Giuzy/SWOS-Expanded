@@ -28,6 +28,7 @@ extern uint16_t _teamsLoaded, _teamFileTeamCount;
 extern uint8_t _lastLoadedExtNumber;
 extern uint32_t _teamFileDataSize;
 extern void DataJson_InstallCompetitionGraph(void);
+extern void DataJson_LoadWorldManifest(void);
 extern void WorldCups_Install(void);
 extern void Career_InstallCopaLibertadoresPresetEntry(void);
 /* main.c owns the active SWOS.ini options for the full menu lifetime.
@@ -438,6 +439,7 @@ void WorldSwitch_PrepareAtLoading(void)
         fprintf(stderr,"[world-switch] ERROR: failed to allocate banks; keeping startup world\n");
         free(s_bank[0]);free(s_bank[1]);s_bank[0]=s_bank[1]=NULL;
         World_InstallBaked();
+        DataJson_LoadWorldManifest();
         DataJson_InstallCompetitionGraph();
         WorldCups_Install();
         Career_InstallCopaLibertadoresPresetEntry();
@@ -449,6 +451,7 @@ void WorldSwitch_PrepareAtLoading(void)
             fprintf(stderr,"[world-switch] 2627 UNAVAILABLE: cannot enable JSON teams\n");
         } else {
             World_InstallBaked();
+            DataJson_LoadWorldManifest();
             DataJson_InstallCompetitionGraph();
             WorldCups_Install();
             Career_InstallCopaLibertadoresPresetEntry();

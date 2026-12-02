@@ -1388,8 +1388,8 @@ void DIY_LoadLeagueScratchFromTable(void)
 {
     const volatile uint8_t *src = (const volatile uint8_t *)_diyLeagueSeasonStateTable;
     volatile uint8_t *dst = (volatile uint8_t *)_diyLeagueScratchBuffer;
-    int16_t i;
-    for (i = GLOBAL_TEAM_NUMBERS - 1; i >= 0; i--)
+    int32_t i;
+    for (i = (int32_t)World_GlobalEnd() - 1; i >= 0; i--)
         *dst++ = *src++;
 }
 
@@ -1404,8 +1404,8 @@ void DIY_SaveLeagueScratchToTable(void)
 {
     volatile uint8_t *dst = (volatile uint8_t *)_diyLeagueSeasonStateTable;
     const volatile uint8_t *src = (const volatile uint8_t *)_diyLeagueScratchBuffer;
-    int16_t i;
-    for (i = GLOBAL_TEAM_NUMBERS - 1; i >= 0; i--)
+    int32_t i;
+    for (i = (int32_t)World_GlobalEnd() - 1; i >= 0; i--)
         *dst++ = *src++;
 }
 
@@ -1754,7 +1754,7 @@ void DIY_ValidateLeagueScratchBuffer(void)
      * Use volatile to prevent LTO from optimizing the checksum loop. */
     uint8_t checksum = 0;
     volatile uint8_t *p = _diyLeagueScratchBuffer;
-    for (int16_t i = GLOBAL_TEAM_NUMBERS - 1; i >= 0; i--) {
+    for (int32_t i = (int32_t)World_GlobalEnd() - 1; i >= 0; i--) {
         checksum += *p++;
     }
     if (checksum != 0) {
@@ -1784,8 +1784,8 @@ void DIY_ValidateLeagueScratchBuffer(void)
     /* Fail closed on an invalid OG range before walking the scratch
      * memory. A malformed range must never turn into a Windows access
      * violation or silently corrupt another country's mobility bytes. */
-    if((unsigned)offset>(unsigned)GLOBAL_TEAM_NUMBERS ||
-       (unsigned)count>(unsigned)GLOBAL_TEAM_NUMBERS-(unsigned)offset) {
+    if((unsigned)offset>(unsigned)World_GlobalEnd() ||
+       (unsigned)count>(unsigned)World_GlobalEnd()-(unsigned)offset) {
 #ifdef SWOS_SDL_BUILD
         if(_gameType==4 && EXPANDED_WORLD_OG_ONLY) {
             extern volatile uint16_t _seasonUpdateInProgress;
@@ -1793,7 +1793,7 @@ void DIY_ValidateLeagueScratchBuffer(void)
                 "world=%s file=%u offset=%u count=%u max=%u\n",
                 World_Tag(),(unsigned)_teamFileBuffer[2],
                 (unsigned)offset,(unsigned)count,
-                (unsigned)GLOBAL_TEAM_NUMBERS);
+                (unsigned)World_GlobalEnd());
             if(_seasonUpdateInProgress) {
                 extern void Expanded_YearEndReportFault(const char *);
                 Expanded_YearEndReportFault("OG_MOBILITY_RANGE_INVALID");

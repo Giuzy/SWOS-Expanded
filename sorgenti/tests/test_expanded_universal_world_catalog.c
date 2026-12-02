@@ -289,3 +289,7 @@ int main(void)
     puts("OG_NATIVE_MATCH/CAR/GP/WIN=NOT_TESTED");
     return 0;
 }
+
+/* world_manifest.c registers ranges through world.c; these isolated tests mock the registry */
+int World_ExtRegister(uint8_t f,uint16_t n){(void)f;(void)n;return 1;}
+int World_SegRegister(uint8_t c,uint8_t f,uint16_t n){(void)c;(void)f;(void)n;return 1;}

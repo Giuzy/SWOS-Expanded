@@ -1,0 +1,59 @@
+{
+ "schema": "swos-packet-1",
+ "domain": "club",
+ "world": "2627",
+ "season": "2026-27",
+ "identity": {
+  "key": "2627:AFG:CLUB:ARIANA_KHOST",
+  "country": "AFG",
+  "name": "ARIANA KHOST"
+ },
+ "fields": {
+  "name": {
+   "state": "P",
+   "value": "ARIANA KHOST",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Ariana+Khost+FC",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "identity": {
+   "state": "P",
+   "value": {
+    "country": "AFG",
+    "name": "ARIANA KHOST",
+    "displayName": "Ariana Khost FC"
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Special:Search?search=Ariana+Khost+FC",
+     "ref": "wikipedia revision 0"
+    }
+   ]
+  },
+  "kit": {
+   "state": "?",
+   "unmapped": [
+    "no infobox found"
+   ]
+  },
+  "roster": {
+   "state": "?",
+   "unmapped": [
+    "no squad table on the page"
+   ]
+  },
+  "coach": {
+   "state": "?",
+   "unmapped": [
+    "no manager in the infobox"
+   ]
+  }
+ },
+ "provenance": {
+  "producer": "club_drafts.py",
+  "created": "2026-12-02"
+ }
+}

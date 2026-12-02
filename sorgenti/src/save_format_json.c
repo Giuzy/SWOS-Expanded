@@ -27,6 +27,7 @@
 #include "career_contests_cap.h" /* shared capacity without OG typed extern conflicts */
 #include "endian_helpers.h"
 #include "world.h"             /* "world" in career and competition saves */
+#include "world_manifest.h"    /* team files past the baked ones, club aliases (capacity plan) */
 #include "expanded_og_cache_match.h" /* portable keycache capacity + stream guard */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_world_live.h" /* same .CAR, one ledger */
@@ -933,9 +934,11 @@ static uint32_t emitted_len(const FieldDesc *f, const uint8_t *p)
 {
     if (f->size <= 2000 || strcmp(f->name, "diy_league_season_state_table") != 0)
         return f->size;
-    for (uint32_t i = 2000; i < f->size; i++)
-        if (p[i])
-            return f->size;
+    /* capacity plan phase 1: the table holds up to the int16 ceiling; a save carries what is in use (the last
+     * non-zero entry, never fewer than the original's 2000). The load reads any length, the rest zero. */
+    for (uint32_t i = f->size; i > 2000; i--)
+        if (p[i - 1])
+            return i;
     return 2000;
 }
 
@@ -1170,7 +1173,7 @@ extern CompetitionSlotBuffer _diyCompetitionContextBuf;   /* slot-4 untangle (S2
 /* Other career-overlay byte regions referenced by the scalar table —
  * declared further down for the per-region section but needed earlier
  * for static initialiser address resolution. */
-extern uint8_t  _diyLeagueSeasonStateTable[GLOBAL_TEAM_NUMBERS];
+extern uint8_t  _diyLeagueSeasonStateTable[GLOBAL_TEAM_CAPACITY];
 /* diyTeamIdListType0/1/2 reached via primaryCompetitionBuf casts now (S6). */
 extern uint8_t  _careerUnavailablePlayerLookupTable[];
 extern uint8_t  _careerUnavailablePlayerNames[];
@@ -1623,7 +1626,7 @@ static const FieldDesc s_career_scalars[] = {
      * globalTeamNumber, read in teams.c:setLeagueNumbers and
      * career_init.c when deriving currentDivisionIndex. Editable via the
      * DIY-edit-leagues menu's scratch buffer. Flat int8[2000]. */
-    FA("diy_league_season_state_table",   _diyLeagueSeasonStateTable, GLOBAL_TEAM_NUMBERS, FLD_BYTES),
+    FA("diy_league_season_state_table",   _diyLeagueSeasonStateTable, GLOBAL_TEAM_CAPACITY, FLD_BYTES),
 
     /* DIY team-id lists per competition type (league/cup/hybrid). Each
      * is an array of BE byte-pairs [country, ordinal] — see
@@ -3488,10 +3491,12 @@ static char *dj_slurp_country_teams(int countryNum, char *team_file, int team_fi
         }
     }
     free(cj);
-    if (!team_file[0] && World_CountryTeamFile((uint8_t)countryNum)) {
-        /* A country new to the game: the world's file alone (include/world.h). */
+    if (!team_file[0] && (World_CountryTeamFile((uint8_t)countryNum) || WorldManifest_TeamFile((uint8_t)countryNum))) {
+        /* A country new to the game: the world's file alone (include/world.h). Past the baked ones: the world's
+         * team-file manifest (capacity plan phases 2-3), for a country or a further segment of one. */
         char wpath[256];
-        snprintf(team_file, team_file_size, "%s", World_CountryTeamFile((uint8_t)countryNum));
+        snprintf(team_file, team_file_size, "%s", World_CountryTeamFile((uint8_t)countryNum)
+                 ? World_CountryTeamFile((uint8_t)countryNum) : WorldManifest_TeamFile((uint8_t)countryNum));
         snprintf(wpath, sizeof wpath, "data_json/worlds/%s/%s", World_Tag(), team_file);
         return dj_slurp(wpath, out_len);
     }
@@ -4348,6 +4353,31 @@ static int dj_inplace_load(const char *ids, int idsLen, int isLeague,
         gi++;
     }
     return loaded;
+}
+
+/* The world's team-file manifest (data_json/worlds/<tag>/competitions/team_files.json): a country new to the game,
+ * a country's further segments, club aliases. Called right after World_InstallBaked (which clears the extension
+ * ranges); a world without the file has none -- 9697 never does. Idempotent per call: it starts from nothing. */
+void DataJson_LoadWorldManifest(void)
+{
+    char path[160];
+    int len = 0;
+    char *j;
+    WorldManifest_Reset();
+    if (World_Current() != WORLD_2627)
+        return;
+    snprintf(path, sizeof path, "data_json/worlds/%s/competitions/team_files.json", World_Tag());
+    j = dj_slurp(path, &len);
+    if (!j)
+        return;
+    {
+        WorldManifestReport r;
+        const int ok = WorldManifest_Apply(j, len, &r);
+        fprintf(stderr, "[world-manifest] files=%u segments=%u aliases=%u refused=%u alias_refused=%u global_end=%lu %s\n",
+                (unsigned)r.files, (unsigned)r.segments, (unsigned)r.aliases, (unsigned)r.refused,
+                (unsigned)r.alias_refused, (unsigned long)World_GlobalEnd(), ok ? "OK" : "PARTIAL_REFUSED");
+    }
+    free(j);
 }
 
 void DataJson_InstallCompetitionGraph(void)
@@ -8719,7 +8749,7 @@ static void apply_semantic_load(const char *src, int src_size)
             while ((pos = fast_array_next(arr, alen, pos, &voff, &vlen, &vt)) != 0)
                 n++;
         }
-        for (int i = n > 0 ? n : GLOBAL_TEAM_NUMBERS; i < GLOBAL_TEAM_NUMBERS; i++)
+        for (int i = n > 0 ? n : GLOBAL_TEAM_CAPACITY; i < GLOBAL_TEAM_CAPACITY; i++)
             _diyLeagueSeasonStateTable[i] = 0;
     }
 

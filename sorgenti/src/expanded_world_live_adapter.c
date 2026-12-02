@@ -11,6 +11,7 @@
 #include "teams.h"
 #include "comp_identity.h"
 #include "expanded_universal_world_catalog.h"
+#include "world_manifest.h"
 #include "expanded_ce_admin.h"
 #ifdef SWOS_SDL_BUILD
 #include <stdio.h>
@@ -285,14 +286,16 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
             s_import_audit.imported_clubs+=clubs;
         } else ++s_import_audit.team_files_without_clubs;
 #if SWOS_WORLDS
-        uint8_t second=World_SecondFile(country);
-        if (second && second!=country) {
-            ++s_import_audit.team_files_attempted;
-            unsigned extra=import_file(second,country,(unsigned)divisions,(unsigned)points);
-            if (extra) {
-                ++s_import_audit.team_files_with_clubs;
-                s_import_audit.imported_clubs+=extra;
-            } else ++s_import_audit.team_files_without_clubs;
+        for (uint16_t seg=1; seg<=World_Segments(country); ++seg) {   /* capacity plan phase 2: every segment */
+            const uint8_t second=World_SegFile(country,seg);
+            if (second && second!=country) {
+                ++s_import_audit.team_files_attempted;
+                unsigned extra=import_file(second,country,(unsigned)divisions,(unsigned)points);
+                if (extra) {
+                    ++s_import_audit.team_files_with_clubs;
+                    s_import_audit.imported_clubs+=extra;
+                } else ++s_import_audit.team_files_without_clubs;
+            }
         }
 #endif
         /* Import the official competition dates into each world division.
@@ -359,6 +362,28 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
         }
         fprintf(stderr,"[universal-catalog] NATIONAL_TEAMS added=%u failed=%u\n",nat,natfail);
         ExpStartPerf_Mark("national_teams_loaded");
+        {   /* capacity plan phase 3: the clubs of the world's manifest files (a country or segment new to the game)
+             * enter the catalogue through the SAME team-file loader, as CE participants with a roster and a stable
+             * key; they have no OG league record, so none of them joins the OG league world. */
+            unsigned added=0,failed=0,dup=0,files=0;
+            for(unsigned file=0;file<256u;++file) {
+                unsigned count,i;
+                if(!WorldManifest_TeamFile((uint8_t)file))continue;
+                ++files;
+                _teamsLoaded=0;
+                if(LoadTeamFile((uint8_t)file)!=0){++failed;continue;}
+                count=*(const uint16_t*)_teamFileBuffer;
+                if(count>TEAM_FILE_MAX_TEAMS){++failed;continue;}
+                for(i=0;i<count;++i) {
+                    const TeamFileEx *t=&((const TeamFileEx*)(_teamFileBuffer+2))[i];
+                    if(t->team.countryNumber!=file){++failed;continue;}
+                    ExpandedUniversalCatalog_ObserveNativeTeam(t);
+                    if(ExpandedUniversalCatalog_AddClub(t))++added;else ++dup;
+                }
+            }
+            if(files)fprintf(stderr,"[universal-catalog] MANIFEST_CLUBS files=%u added=%u rejected=%u wrong_file=%u\n",
+                files,added,dup,failed);
+        }
     }
     _teamsLoaded=0;
     s_import_runtime.rows=s_import_rows_seen;
@@ -447,8 +472,10 @@ extern uint8_t _diyLeagueScratchBuffer[];
 int ExpandedWorldLive_StageNativeMobility(void) {
     s_native_mobility_prepared=0;
     if (!ExpandedWorldLive_Clubs()) return 0;
-    uint8_t source_files[256]={0}, seen[GLOBAL_TEAM_NUMBERS]={0};
-    int8_t delta[GLOBAL_TEAM_NUMBERS]={0};
+    static uint8_t seen[GLOBAL_TEAM_CAPACITY];    /* by global number: up to the int16 ABI ceiling (capacity plan phase 1) */
+    static int8_t delta[GLOBAL_TEAM_CAPACITY];
+    uint8_t source_files[256]={0};
+    memset(seen,0,sizeof seen);memset(delta,0,sizeof delta);
     uint8_t season_division[65536];
     memset(season_division,255,sizeof season_division);
     const uint32_t world_leagues=ExpandedWorldLive_Leagues();
@@ -494,7 +521,7 @@ int ExpandedWorldLive_StageNativeMobility(void) {
             if(division==255u) continue; /* Not a scheduled domestic club. */
             const unsigned global=(unsigned)t->team.globalTeamNumber;
             const int diff=(int)division-(int)(int8_t)t->team.league;
-            if(global>=GLOBAL_TEAM_NUMBERS || division>=16u ||
+            if(global>=GLOBAL_TEAM_CAPACITY || division>=16u ||
                diff < -127 || diff > 127 ||
                (seen[global] && delta[global]!=diff)) {
                 fprintf(stderr,"[world-native-roster] invalid mapping "
@@ -519,7 +546,7 @@ int ExpandedWorldLive_StageNativeMobility(void) {
                        "preserved, NOT a successful multi-year join\n");
         return 0;
     }
-    for(unsigned g=0;g<GLOBAL_TEAM_NUMBERS;++g) {
+    for(unsigned g=0;g<GLOBAL_TEAM_CAPACITY;++g) {
         if(!seen[g]) continue;
         _diyLeagueSeasonStateTable[g]=(uint8_t)delta[g];
         _diyLeagueScratchBuffer[g]=(uint8_t)delta[g];

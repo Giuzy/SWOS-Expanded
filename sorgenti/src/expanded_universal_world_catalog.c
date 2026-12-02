@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include "world_manifest.h"
 
 
 typedef struct CatalogClub {
@@ -38,12 +39,14 @@ typedef struct CatalogLeague {
 typedef struct CatalogDayClub {
     int32_t day;
     uint32_t club;
+    uint8_t kind;                    /* club or national: a national's stable id (<= 0x10000) can equal a country-0 club's */
     uint32_t fixture_index;
 } CatalogDayClub;
 
 static struct {
     CatalogClub *clubs;
     CatalogRosterIndex *roster_index;
+    uint32_t *dup;uint32_t dupcap;   /* duplicate-key hash (open addressing, club index + 1; 0 empty) */
     CatalogLeague *leagues;
     ExpandedUniversalCatalogFixture *fixtures;
     uint32_t nclubs,cclubs,nleagues,cleagues,nfixtures,cfixtures;
@@ -74,12 +77,45 @@ static int cat_grow(void **array,uint32_t *cap,uint32_t need,size_t size)
     return 1;
 }
 static void cat_raw_index_free(void);
+/* Duplicate check in O(1) (capacity plan phase 1): AddClub used to compare the new key with every club added
+ * before it (quadratic: ~50 M compares at 10,000 clubs). Open addressing over the key; same Equal predicate. */
+static uint32_t cat_key_hash(ExpandedClubKey k)
+{
+    uint32_t h=k.stable_club*2654435761u;
+    h^=(uint32_t)k.world*40503u;h^=(uint32_t)k.kind*2246822519u;
+    return h^(h>>15);
+}
+static int cat_dup_rebuild(uint32_t want)
+{
+    uint32_t cap=1024u,i,h;
+    uint32_t *t;
+    while(cap<want*2u){if(cap>UINT32_MAX/2u)return 0;cap*=2u;}
+    t=(uint32_t *)calloc(cap,sizeof *t);
+    if(!t)return 0;
+    for(i=0;i<s_catalog.nclubs;++i) {
+        h=cat_key_hash(s_catalog.clubs[i].key)&(cap-1u);
+        while(t[h])h=(h+1u)&(cap-1u);
+        t[h]=i+1u;
+    }
+    free(s_catalog.dup);s_catalog.dup=t;s_catalog.dupcap=cap;
+    return 1;
+}
+static int cat_dup_has(ExpandedClubKey key)
+{
+    uint32_t h=cat_key_hash(key)&(s_catalog.dupcap-1u);
+    while(s_catalog.dup[h]) {
+        if(ExpandedClubKey_Equal(s_catalog.clubs[s_catalog.dup[h]-1u].key,key))return 1;
+        h=(h+1u)&(s_catalog.dupcap-1u);
+    }
+    return 0;
+}
 void ExpandedUniversalCatalog_Reset(void)
 {
     uint32_t i;
     cat_raw_index_free();   /* v00.13.376 */
     for(i=0;i<s_catalog.nclubs;++i)free(s_catalog.clubs[i].roster);
     free(s_catalog.roster_index);
+    free(s_catalog.dup);
     free(s_catalog.clubs);
     free(s_catalog.leagues);
     free(s_catalog.fixtures);
@@ -113,7 +149,7 @@ static int cat_key(const TeamFileEx *team,ExpandedClubKey *out)
     country=World_FileCountry(file);
     slot=World_Slot(file,ordinal);
     packed=(uint16_t)(((uint16_t)file<<8)|ordinal);
-    if(slot>=WORLD_SLOTS || World_SlotTeam(country,slot)!=packed)return 0;
+    if(slot>=WORLD_CE_SLOTS || World_SlotTeam(country,slot)!=packed)return 0;   /* (phase 2: the CE key holds 65535 slots, the OG tables 512) */
     out->world=(uint16_t)WORLD_2627;
     out->stable_club=((uint32_t)country<<16)|(uint32_t)(slot+1u);
     return ExpandedClubKey_Valid(*out);
@@ -125,14 +161,16 @@ int ExpandedUniversalCatalog_KeyOf(const TeamFileEx *team,ExpandedClubKey *out)
 int ExpandedUniversalCatalog_AddClub(const TeamFileEx *team)
 {
     ExpandedClubKey key={0};
-    uint32_t i;
     TeamFileEx *copy;
     CatalogClub *dst;
     if(!s_catalog.active)return World_Current()!=WORLD_2627;
     if(s_catalog.audit.sealed || !cat_key(team,&key))goto reject;
-    for(i=0;i<s_catalog.nclubs;++i)
-        if(ExpandedClubKey_Equal(s_catalog.clubs[i].key,key))
-            goto reject;
+    /* capacity plan phase 3: a record that is only an ALIAS of the same club in its real country is not a second
+     * club (one identity, one roster, one sporting state): accepted as "present", never added twice. */
+    if(key.kind==EXP_PARTICIPANT_CLUB && WorldManifest_AliasOf(key.stable_club))return 1;
+    if(!s_catalog.dup || (s_catalog.nclubs+1u)*2u>s_catalog.dupcap)
+        if(!cat_dup_rebuild(s_catalog.nclubs+1u))goto reject;
+    if(cat_dup_has(key))goto reject;
     if(!cat_grow((void **)&s_catalog.clubs,&s_catalog.cclubs,
                  s_catalog.nclubs+1u,sizeof *s_catalog.clubs))goto reject;
     copy=(TeamFileEx *)malloc(sizeof *copy);
@@ -145,6 +183,11 @@ int ExpandedUniversalCatalog_AddClub(const TeamFileEx *team)
     copy->team.teamName[sizeof copy->team.teamName-1u]=0;
     dst=&s_catalog.clubs[s_catalog.nclubs++];
     dst->roster=copy;dst->key=key;
+    {   /* index the new key (the table was sized above for nclubs+1) */
+        uint32_t h=cat_key_hash(key)&(s_catalog.dupcap-1u);
+        while(s_catalog.dup[h])h=(h+1u)&(s_catalog.dupcap-1u);
+        s_catalog.dup[h]=s_catalog.nclubs;
+    }
     dst->country=World_FileCountry(team->team.countryNumber);
     dst->division=team->team.league;
     if(ExpandedClubKey_IsNational(key)){dst->country=0xffu;dst->division=0xffu;} /* never a league member */
@@ -220,6 +263,10 @@ TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
 {
     uint32_t i;
     if(!s_catalog.active || !ExpandedClubKey_Valid(key))return NULL;
+    if(key.kind==EXP_PARTICIPANT_CLUB) {            /* an alias key answers with the real club (phase 3) */
+        const uint32_t to=WorldManifest_AliasOf(key.stable_club);
+        if(to)key.stable_club=to;
+    }
     if(s_catalog.audit.sealed && s_catalog.roster_index) {
         CatalogRosterIndex query={0};
         const CatalogRosterIndex *found;
@@ -227,6 +274,15 @@ TeamFileEx *ExpandedUniversalCatalog_Roster(ExpandedClubKey key)
         found=(const CatalogRosterIndex *)bsearch(&query,s_catalog.roster_index,
             s_catalog.nclubs,sizeof *s_catalog.roster_index,cat_roster_index_cmp);
         return found?s_catalog.clubs[found->slot].roster:NULL;
+    }
+    if(s_catalog.dup && s_catalog.dupcap) {     /* not sealed yet: the duplicate hash holds every club (O(1), no scan) */
+        uint32_t h=cat_key_hash(key)&(s_catalog.dupcap-1u);
+        while(s_catalog.dup[h]) {
+            if(ExpandedClubKey_Equal(s_catalog.clubs[s_catalog.dup[h]-1u].key,key))
+                return s_catalog.clubs[s_catalog.dup[h]-1u].roster;
+            h=(h+1u)&(s_catalog.dupcap-1u);
+        }
+        return NULL;
     }
     for(i=0;i<s_catalog.nclubs;++i)
         if(ExpandedClubKey_Equal(s_catalog.clubs[i].key,key))
@@ -683,6 +739,7 @@ static int cat_day_cmp(const void *aa,const void *bb)
     const CatalogDayClub *b=(const CatalogDayClub *)bb;
     if(a->day!=b->day)return a->day<b->day?-1:1;
     if(a->club!=b->club)return a->club<b->club?-1:1;
+    if(a->kind!=b->kind)return a->kind<b->kind?-1:1;
     return a->fixture_index<b->fixture_index?-1:
            a->fixture_index>b->fixture_index?1:0;
 }
@@ -845,13 +902,13 @@ int ExpandedUniversalCatalog_Seal(void)
     if(!days)return 0;
     for(i=0;i<n;++i) {
         const ExpandedUniversalFixture *f=&s_catalog.fixtures[i].fixture;
-        days[2u*i]=(CatalogDayClub){f->day_index,f->home.stable_club,i};
-        days[2u*i+1u]=(CatalogDayClub){f->day_index,f->away.stable_club,i};
+        days[2u*i]=(CatalogDayClub){f->day_index,f->home.stable_club,(uint8_t)f->home.kind,i};
+        days[2u*i+1u]=(CatalogDayClub){f->day_index,f->away.stable_club,(uint8_t)f->away.kind,i};
     }
     qsort(days,(size_t)n*2u,sizeof *days,cat_day_cmp);
     for(i=1;i<n*2u;++i)
         if(days[i].day==days[i-1u].day &&
-           days[i].club==days[i-1u].club &&
+           days[i].club==days[i-1u].club && days[i].kind==days[i-1u].kind &&
            days[i].fixture_index!=days[i-1u].fixture_index) {
             ++s_catalog.audit.day_collisions;
             s_catalog.fixtures[days[i].fixture_index].date_collision=1u;

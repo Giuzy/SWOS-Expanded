@@ -1204,7 +1204,7 @@ void InitCareerWorld(void)
     /* Clear 2000 bytes of diyLeagueSeasonStateTable (volatile to prevent memset optimization) */
     {
         volatile uint8_t *p = _diyLeagueSeasonStateTable;
-        for (int16_t i = GLOBAL_TEAM_NUMBERS - 1; i >= 0; i--)
+        for (int32_t i = GLOBAL_TEAM_CAPACITY - 1; i >= 0; i--)
             *p++ = 0;
     }
     TeamPool_Reset();
@@ -3619,7 +3619,7 @@ void Expanded_InitializeClubSeasonState(void)
     /* Verify team loaded and get current division index */
     TeamFileEx *teamFile = VerifyTeamLoaded(_selTeamNumber);
     uint16_t globalTeamNo = teamFile->team.globalTeamNumber;
-    int8_t diyLeagueState = (int8_t)_diyLeagueSeasonStateTable[globalTeamNo];
+    int8_t diyLeagueState = globalTeamNo < GLOBAL_TEAM_CAPACITY ? (int8_t)_diyLeagueSeasonStateTable[globalTeamNo] : 0;
     int16_t divIdx = (int16_t)diyLeagueState + (int16_t)_careerTeamLeague;
     _currentDivisionIndex = (uint16_t)divIdx;
     teamFile->team.league = (uint8_t)divIdx;

@@ -123,6 +123,7 @@ void FrontEndPreLoopSetup(void)
     WorldSwitch_PrepareAtLoading();
 #else
     World_InstallBaked();
+    { extern void DataJson_LoadWorldManifest(void); DataJson_LoadWorldManifest(); }
     WorldCups_Install();
 #endif
 #ifdef SWOS_SDL_BUILD

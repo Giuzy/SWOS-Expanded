@@ -64,6 +64,7 @@ const char    *World_CountryTeamFile(uint8_t country);
  * global numbers run on in the same order (the country's base + the slot), so a slot is a
  * global number less the country's base. (src/world_data.c, generated; src/world.c.) */
 #define WORLD_SLOTS 512                             /* a country's slots: two files' */
+#define WORLD_CE_SLOTS 65535                        /* the CE's stable key holds 16 bits of slot + 1 (phase 2) */
 #if SWOS_WORLDS
 uint8_t  World_SecondFile(uint8_t country);         /* its second file's number, 0: none */
 uint8_t  World_FileCountry(uint8_t file);           /* the country a file's clubs play for */
@@ -88,9 +89,35 @@ void     World_SyncSecondFiles(void);
  * its count the distance to the next base, the native end the table's last entry. */
 extern uint16_t _teamsCountryNumbers[256];
 static inline uint16_t World_CountryBase(uint8_t country) { return _teamsCountryNumbers[country]; }
+/* a country's clubs in the native table; country 255 has no successor entry: its count is 0 (never reads [256]) */
 static inline uint16_t World_CountryCount(uint8_t country)
-{ return (uint16_t)(_teamsCountryNumbers[country + 1] - _teamsCountryNumbers[country]); }
+{ return country == 255 ? 0 : (uint16_t)(_teamsCountryNumbers[country + 1] - _teamsCountryNumbers[country]); }
 static inline uint16_t World_NativeEnd(void) { return _teamsCountryNumbers[255]; }
+/* Extension region (capacity plan phase 1): global numbers from GLOBAL_TEAM_NUMBERS (2629) upward, handed to the
+ * team files of countries that have no range in the native table (their clubs would otherwise share the native
+ * end). Existing numbers never move; a file's range is registered once per world, in registration order, and the
+ * ceiling is the int16_t of TeamFile.globalTeamNumber (World_GlobalCeiling). */
+#define WORLD_GLOBAL_CEILING 32768u        /* TeamFile.globalTeamNumber is int16_t: 0..32767 */
+#if SWOS_WORLDS
+/* Capacity plan phase 2: a country over N team files. The baked second file is segment 1, further segments are
+ * registered here (each also gets its own extension range of `teams` clubs). A slot is 256*segment + ordinal; the
+ * OG-native tables sized WORLD_SLOTS (512) cover the first two segments, the CE (stable key: country<<16 | slot+1)
+ * covers WORLD_CE_SLOTS. */
+uint16_t World_Segments(uint8_t country);                   /* segments past the first file */
+uint8_t  World_SegFile(uint8_t country, uint16_t k);        /* segment k's file (0 = the country's own); 0: none */
+int      World_SegRegister(uint8_t country, uint8_t file, uint16_t teams);   /* 1 ok; 0: refused (taken, no room) */
+void     World_ExtReset(void);                              /* world install / change: no extension ranges */
+int      World_ExtRegister(uint8_t file, uint16_t teams);   /* 1 ok (also when already registered, same size); 0 refused */
+uint16_t World_ExtBase(uint8_t file);                       /* its registered base, 0: none */
+uint16_t World_ExtCount(uint8_t file);                      /* its registered clubs */
+uint32_t World_GlobalEnd(void);                             /* one past the highest global number in use (>= GLOBAL_TEAM_NUMBERS) */
+#else
+#define World_ExtReset()                ((void)0)
+#define World_ExtRegister(file, teams)  0
+#define World_ExtBase(file)             0
+#define World_ExtCount(file)            0
+#define World_GlobalEnd()               ((uint32_t)GLOBAL_TEAM_NUMBERS)
+#endif
 
 #ifndef SWOS_SDL_BUILD
 /* The Amiga reads no SWOS.ini: a drawer made for a world says so in data/WORLD (its tag;

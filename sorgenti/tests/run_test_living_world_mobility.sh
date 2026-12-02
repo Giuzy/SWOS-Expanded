@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 # Native SWOS fixture pairings plus four connected divisions / 70 years.
 set -euo pipefail
+# 02/12/2026 -- RETIRED, not failing silently: this test drove the LWE's own 70-year division mobility, and the LWE
+# generator is OFF by design in the OG-only world (src/expanded_world_live.c: "NO LWE fixtures, scores, friendlies,
+# tables or mobility"; CE + OG are the only authors). It already failed on HEAD before the capacity work (Table() of
+# a world with no LWE fixtures). Its job is covered by run_test_expanded_world_live.sh (WORLD_LIVE_OG_ONLY_CONTRACT)
+# and the CE multi-year cycle (run_test_expanded_ce_world_cycle.sh). SWOS_RUN_RETIRED_LWE_TEST=1 runs it anyway.
+if [ "${SWOS_RUN_RETIRED_LWE_TEST:-0}" != "1" ]; then
+  echo "LWE_MOBILITY_70Y=RETIRED_BY_DESIGN (LWE off in the OG-only world; see run_test_expanded_world_live.sh and the CE cycle)"
+  exit 0
+fi
 cd "$(dirname "$0")/.."
 CC="${CC:-gcc}"
 DIR="$(mktemp -d)"

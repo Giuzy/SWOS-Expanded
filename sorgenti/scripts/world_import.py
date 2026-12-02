@@ -1395,7 +1395,7 @@ const char *World_CountryTeamFile(uint8_t country)
 #if SWOS_WORLDS
 /* A country over two team files (include/world.h): its second file, and the country a file's
  * clubs play for. */
-uint8_t World_SecondFile(uint8_t country)
+uint8_t World_BakedSecondFile(uint8_t country)
 {
     switch (World_Current()) {
 %(second_cases)s
@@ -1404,7 +1404,7 @@ uint8_t World_SecondFile(uint8_t country)
     }
 }
 
-uint8_t World_FileCountry(uint8_t file)
+uint8_t World_BakedFileCountry(uint8_t file)
 {
     switch (World_Current()) {
 %(file_country_cases)s

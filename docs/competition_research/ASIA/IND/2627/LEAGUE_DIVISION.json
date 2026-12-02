@@ -11174,6 +11174,62 @@
             "evolution": "I"
           }
         }
+      },
+      "strictAcquisition": {
+        "wikipedia:season:30ad946ec4183378b4cece2cae0ba1e907f2f489935bc4b15b81ff6b0fddd560": {
+          "document": [
+            "https://en.wikipedia.org/w/index.php?oldid=1389211726",
+            "https://en.wikipedia.org/w/index.php?oldid=1386207141"
+          ],
+          "fields": {
+            "participants": [
+              "Nagaland United",
+              "Sreenidi Deccan",
+              "Gokulam Kerala",
+              "Dempo",
+              "Chanmari",
+              "Real Kashmir",
+              "Shillong Lajong",
+              "Rajasthan United",
+              "Samaleswari",
+              "Bengaluru United",
+              "Mohammedan",
+              "Nagaland United",
+              "Chanmari",
+              "Mohammedan",
+              "Dempo",
+              "Gokulam Kerala",
+              "Samaleswari",
+              "Bengaluru United",
+              "Rajasthan United",
+              "Real Kashmir",
+              "Shillong Lajong",
+              "Sreenidi Deccan"
+            ],
+            "format": {
+              "teams": 11,
+              "matches": 25
+            },
+            "seasonWindow": {
+              "first": "30 October 2026",
+              "last": "8 September 2026",
+              "page": "2026–27 Indian Football League"
+            },
+            "movementPrevSeason": {
+              "season": "2025–26 Indian Football League",
+              "relegatedAtEnd": 3,
+              "relegatedClubs": [
+                "Namdhari",
+                "Churchill Brothers",
+                "Hindustan Times"
+              ],
+              "promotedIn": [],
+              "relegatedOut": []
+            }
+          },
+          "deltaOnly": true,
+          "scope": "Wikipedia season page(s) of the game's first season and the previous one (revision ids in document); single source, not verified; relegation count is a rules proxy from the previous season"
+        }
       }
     }
   }

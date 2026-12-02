@@ -240,7 +240,7 @@ static int em_rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t 
     f->event_id=((uint64_t)WORLD_2627<<60)|((uint64_t)(x->comp&0xFFFFFFFFu)<<20)|((uint64_t)cycle<<12)|(serial+1u);
     return 1;
 }
-static uint32_t s_leagues,s_skipped;
+static uint32_t s_leagues,s_skipped,s_skip_no_rule,s_skip_no_calendar,s_skip_no_definition,s_skip_refused;
 static uint32_t s_comp[512];
 /* One club of the native team files -> TeamFileEx, the record the runtime importer feeds to the catalog */
 static int load_clubs(void)
@@ -302,12 +302,29 @@ static void first_seasons(void)
     assert(ExpandedUniversalCatalog_Begin());
     for(i=0;i<ExpandedUniversalJsonLeagues_Count();++i) {
         ExpandedUniversalJsonLeague L;
-        if(!ExpandedUniversalJsonLeagues_At(i,&L) || !L.has_calendar){++s_skipped;continue;}
-        if(ExpCe_Definition(ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division)) &&
-           ExpandedUniversalCatalog_AddLeague(L.country,L.comp_id,L.division,L.begin_phase,L.end_phase,L.meetings))
+        memset(&L,0,sizeof L);                       /* a failed _At never leaves stack garbage in a field read below */
+        if(!ExpandedUniversalJsonLeagues_At(i,&L)){++s_skipped;++s_skip_no_rule;continue;}
+        if(!L.has_calendar){++s_skipped;++s_skip_no_calendar;continue;}
+        if(!ExpCe_Definition(ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division))){
+            /* a league rule with a calendar but no CE definition: reported by name, never silently dropped */
+            ++s_skipped;++s_skip_no_definition;
+            fprintf(stderr,"[first-season] SKIPPED_NO_DEFINITION country=%u comp=%u division=%u\n",
+                (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division);
+            continue;
+        }
+        if(ExpandedUniversalCatalog_AddLeague(L.country,L.comp_id,L.division,L.begin_phase,L.end_phase,L.meetings))
             ++s_leagues;
-        else ++s_skipped;
+        else{
+            ++s_skipped;++s_skip_refused;
+            fprintf(stderr,"[first-season] SKIPPED_REFUSED country=%u comp=%u division=%u\n",
+                (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division);
+        }
     }
+    fprintf(stderr,"[first-season] LEAGUE_RULES total=%lu added=%lu skipped: no_rule=%lu no_calendar=%lu no_definition=%lu refused=%lu\n",
+        (unsigned long)ExpandedUniversalJsonLeagues_Count(),(unsigned long)s_leagues,(unsigned long)s_skip_no_rule,
+        (unsigned long)s_skip_no_calendar,(unsigned long)s_skip_no_definition,(unsigned long)s_skip_refused);
+    assert(s_skip_refused==0u);                      /* a rule that is complete must be accepted by the catalogue */
+    assert(s_leagues+s_skipped==ExpandedUniversalJsonLeagues_Count());
     assert(load_clubs());
     assert(ExpandedUniversalCatalog_Seal());
     {   /* phase 0 (capacity plan): the indexed shared-pool lookup equals the original linear scan for EVERY raw id */
@@ -742,3 +759,7 @@ int main(void)
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;
 }
+
+/* world_manifest.c registers ranges through world.c; these isolated tests mock the registry */
+int World_ExtRegister(uint8_t f,uint16_t n){(void)f;(void)n;return 1;}
+int World_SegRegister(uint8_t c,uint8_t f,uint16_t n){(void)c;(void)f;(void)n;return 1;}

@@ -21,6 +21,7 @@ backups (rollback) and only in modes 1/2.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -436,7 +437,16 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
         len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
     out.extend('    ' + l for l in lines)
-
+    miss = {}                                # what is MISSING, counted by reason (the lines above name each club / player)
+    for l in lines:
+        m = re.match(r'(BLOCKED|SKIP) [^:]*: (.*)', l)
+        if m:
+            why = re.sub(r'\d+', '#', m.group(2))[:60]
+            if 'nationality' in why:
+                why = 'nazionalita senza indice nativo'
+            miss[(m.group(1), why)] = miss.get((m.group(1), why), 0) + 1
+    if miss:
+        out.append('    MANCANTI/ESCLUSI: ' + '; '.join('%s x%d: %s' % (k[0], v, k[1]) for k, v in sorted(miss.items(), key=lambda kv: -kv[1])))
 
 
     import rosters

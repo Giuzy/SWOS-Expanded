@@ -108,9 +108,13 @@ typedef unsigned long long uint64_t;
  * by them -- the league offsets (_diyLeagueSeasonStateTable, its scratch). The original's
  * 2000 held 96/97's 1730; a world's whole set needs more (World 2026-27: 2,226 clubs). */
 #if SWOS_WORLDS
-#define GLOBAL_TEAM_NUMBERS 2629 /* existing 2560 + 69 modern national-only slots */
+#define GLOBAL_TEAM_NUMBERS 2629 /* existing 2560 + 69 modern national-only slots (native + pool + nationals) */
+/* Capacity plan phase 1: the tables indexed by a global number hold up to TeamFile.globalTeamNumber's int16_t
+ * (0..32767) -- the ABI's own ceiling, not a chosen limit; the part in use is World_GlobalEnd(). */
+#define GLOBAL_TEAM_CAPACITY 32768
 #else
 #define GLOBAL_TEAM_NUMBERS 2000
+#define GLOBAL_TEAM_CAPACITY 2000
 #endif
 
 /* The season end's TMD pool of the European cups' (and the Copa's) club records

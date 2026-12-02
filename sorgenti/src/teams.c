@@ -263,7 +263,7 @@ static void setLeagueNumbersOf(uint8_t *teamBuf)
     team = (TeamFileEx *)(teamBuf + 2);
     for (i = count; i > 0; i--) {
         uint16_t globalNum = (uint16_t)team->team.globalTeamNumber;
-        uint8_t leagueAdj = _diyLeagueSeasonStateTable[globalNum];
+        uint8_t leagueAdj = globalNum < GLOBAL_TEAM_CAPACITY ? _diyLeagueSeasonStateTable[globalNum] : 0;   /* (int16 ABI ceiling: a number past it has no offset) */
         team->team.league += leagueAdj;
         team++;
     }

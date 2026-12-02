@@ -10,7 +10,7 @@ trap 'rm -rf "$DIR"' EXIT
 "$CC" -std=c11 -Iinclude -Wno-unused-but-set-variable -c src/mjson.c -o "$DIR/mjson.o"
 "$CC" -std=c11 -Wall -Wextra -Werror \
   -DSWOS_SDL_BUILD=1 -DSWOS_WORLDS=1 -Iinclude \
-  src/expanded_world_time.c src/expanded_international_windows.c src/expanded_universal_world_catalog.c \
+  src/expanded_world_time.c src/expanded_international_windows.c src/expanded_universal_world_catalog.c src/world_manifest.c \
   src/expanded_universal_date_planner.c \
   src/expanded_ce_calendar_validator.c tests/test_expanded_universal_world_catalog.c "$DIR/mjson.o" \
   -o "$DIR/universal_world_catalog"

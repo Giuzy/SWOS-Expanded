@@ -736,6 +736,6 @@ int32_t CupD_Member(uint8_t file, uint8_t ordinal)
     if (!c || World_FileCountry(file) != c->country || c->base[slot] == 0xFF)
         return 0;
     const uint16_t glob = (uint16_t)(World_CountryBase(c->country) + slot);
-    const int32_t dv = c->base[slot] + (int8_t)_diyLeagueSeasonStateTable[glob];
+    const int32_t dv = c->base[slot] + (int8_t)(glob < GLOBAL_TEAM_CAPACITY ? _diyLeagueSeasonStateTable[glob] : 0);
     return dv >= c->first && dv < c->first + c->groups;
 }

@@ -1,0 +1,47 @@
+{
+  "type": "squad_extras",
+  "world": "2627",
+  "country": 99,
+  "source_fingerprint": "data-compiler",
+  "teams": [
+    {
+      "uuid": "002357fe-5970-57a8-864b-6007e17d6f5a",
+      "checksum": "d7bcffb7ecb2b92a",
+      "team": {
+        "country_number": 99,
+        "team_ordinal": 0,
+        "team_name": "ZZ TEST RIENG"
+      },
+      "extra_players": [
+        {
+          "uuid": "208aa617-2380-59ad-8bb3-21429420f606",
+          "nationality": 201,
+          "cached_match_value": 0,
+          "shirt_number": 17,
+          "player_name": "PLAYER 16",
+          "position": 7,
+          "face": 0,
+          "flags": 0,
+          "cards": 0,
+          "injury": 0,
+          "status_bucket": 0,
+          "passing": 0,
+          "velocity": 0,
+          "heading": 0,
+          "tackling": 0,
+          "control": 0,
+          "speed": 0,
+          "finishing": 0,
+          "price": 0,
+          "goal_stats": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": 0
+        }
+      ]
+    }
+  ]
+}

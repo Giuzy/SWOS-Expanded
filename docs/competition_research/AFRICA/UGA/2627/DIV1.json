@@ -114,5 +114,68 @@
       "playerObservations": 639,
       "scope": "EXACT_SOURCE_ID_MEMBERSHIP_NOT_CERTIFIED_START_ROSTER"
     }
-  }
+  },
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "country": "UGA",
+      "name": "Uganda Premier League",
+      "category": "LEAGUE_DIVISION",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "I",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://upl.co.ug/upl-clubs-take-stock-at-13th-fsll-agm-in-hoima/",
+          "scope": "INDEXED_OFFICIAL_LEAGUE_REPORT_306_FIXTURES_34_MATCHDAYS"
+        },
+        {
+          "url": "https://fufa.co.ug/key-amendments-in-the-fufa-competitions-rules-2026/",
+          "scope": "INDEXED_OFFICIAL_FEDERATION_NOTICE_2026-08-28; full fetch cache miss"
+        },
+        {
+          "url": "https://upl.co.ug/2026-27-fixtures/",
+          "scope": "INDEXED_OFFICIAL_OPENING_FIXTURE_NOTICE_12_LICENSED_CLUBS_NOT_FULL_ENTRANTS"
+        },
+        {
+          "url": "https://fufa.co.ug/fufa-president-announces-suspension-of-2025-2026-supl-format/",
+          "scope": "INDEXED_OFFICIAL_PREVIOUS_SEASON_CHANGE"
+        }
+      ],
+      "format": {
+        "teams": 18,
+        "rounds": 34,
+        "matches": 306,
+        "type": "DOUBLE_ROUND_ROBIN",
+        "typeDerivedFrom": "18×17, 34 matchdays; official league aggregate",
+        "scope": "Do not reuse suspended 2025/26 split"
+      },
+      "regulation": {
+        "u21": "League AGM reports requirement for two U21 on pitch at all times; exact exceptions and 2026 rule text missing"
+      },
+      "movement": {
+        "returnTo16": "secondary lead only; exact promotion/relegation for 2026/27 unresolved"
+      },
+      "roundDates": {
+        "openingReported": "2026-08-28",
+        "scope": "FUFA announcement says season starts that night; full round dates not reconciled"
+      },
+      "limits": "18-club official aggregate distinct from initial 12 licensed clubs. No full participant name join or current 2026 movement regulation. No results imported."
+    }
+  ]
 }

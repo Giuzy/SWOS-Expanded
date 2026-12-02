@@ -1,1 +1,400 @@
-{"archiveSourceLeads":[{"label":"Jamaica","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesj/jam2026.html"}],"country":"JAM","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Premier League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Jamaican Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"JAM","label":"MasterIgor FM26 research reference","pageSha256":"cbbdd372953347253ae50ef0afed097e924314176d17fc16e1b8af51e7cdb577","region":"CONCACAF","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/CONCACAF/readme.html"},{"adaptationMentioned":false,"claimedTierCount":3,"country":"JAM","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"CONCACAF","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"UNVERIFIED_DIRECTORY_ADDRESS","country":"JAM","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.facebook.com/jfffootball/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"JAM","directory":"https://inside.fifa.com/en/about-fifa/associations/JAM","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jff.football"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"claimedTierCount":3,"country":"JAM","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"CONCACAF","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JAM","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"}],"lastSearch":{"complete":true,"errors":[["JPP2","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"JAM","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/76/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Jamaica Premier League","participants":[{"name":"Treasure Beach FC","sourceId":"114574"},{"name":"Racing United FC","sourceId":"120857"},{"name":"Waterhouse FC","sourceId":"13567"},{"name":"Montego Bay United FC","sourceId":"3007"},{"name":"Arnett Gardens FC","sourceId":"30968"},{"name":"Humble Lions FC","sourceId":"37571"},{"name":"Cavalier FC","sourceId":"39197"},{"name":"Portmore United FC","sourceId":"4292"},{"name":"Mount Pleasant FA","sourceId":"68653"},{"name":"Dunbeholden FC","sourceId":"71425"},{"name":"Molynes United FC","sourceId":"89435"},{"name":"Tru Juice FC","sourceId":"89443"},{"name":"Chapelton Maroons","sourceId":"89613"},{"name":"Tivoli Gardens FC","sourceId":"9702"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"JPL1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/JPL1/saison_id/2026"},{"country":"JAM","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"NATIONAL_CUP","name":"JFF Champions Cup","pageUrl":"https://en.wikipedia.org/wiki/JFF_Champions_Cup","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"JFF Champions Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Jamaica"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Jamaica",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesj/jam2026.html"
+    }
+  ],
+  "country": "JAM",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Premier League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Jamaican Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "JAM",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "cbbdd372953347253ae50ef0afed097e924314176d17fc16e1b8af51e7cdb577",
+      "region": "CONCACAF",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/CONCACAF/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 3,
+      "country": "JAM",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "CONCACAF",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "UNVERIFIED_DIRECTORY_ADDRESS",
+      "country": "JAM",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.facebook.com/jfffootball/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "JAM",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/JAM",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jff.football"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 3,
+      "country": "JAM",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "CONCACAF",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JAM",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    }
+  ],
+  "lastSearch": {
+    "complete": true,
+    "errors": [
+      [
+        "JPP2",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "JAM",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/76/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Jamaica Premier League",
+      "participants": [
+        {
+          "name": "Treasure Beach FC",
+          "sourceId": "114574"
+        },
+        {
+          "name": "Racing United FC",
+          "sourceId": "120857"
+        },
+        {
+          "name": "Waterhouse FC",
+          "sourceId": "13567"
+        },
+        {
+          "name": "Montego Bay United FC",
+          "sourceId": "3007"
+        },
+        {
+          "name": "Arnett Gardens FC",
+          "sourceId": "30968"
+        },
+        {
+          "name": "Humble Lions FC",
+          "sourceId": "37571"
+        },
+        {
+          "name": "Cavalier FC",
+          "sourceId": "39197"
+        },
+        {
+          "name": "Portmore United FC",
+          "sourceId": "4292"
+        },
+        {
+          "name": "Mount Pleasant FA",
+          "sourceId": "68653"
+        },
+        {
+          "name": "Dunbeholden FC",
+          "sourceId": "71425"
+        },
+        {
+          "name": "Molynes United FC",
+          "sourceId": "89435"
+        },
+        {
+          "name": "Tru Juice FC",
+          "sourceId": "89443"
+        },
+        {
+          "name": "Chapelton Maroons",
+          "sourceId": "89613"
+        },
+        {
+          "name": "Tivoli Gardens FC",
+          "sourceId": "9702"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "JPL1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/JPL1/saison_id/2026"
+    },
+    {
+      "country": "JAM",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "NATIONAL_CUP",
+      "name": "JFF Champions Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/JFF_Champions_Cup",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "JFF Champions Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Jamaica"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "JAM",
+      "name": "Jamaica Premier League",
+      "fields": {
+        "name": "P",
+        "identity": "P",
+        "participants": "P",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "I",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://soccer-tainment.com/competition/jamaica-national-premier-league/2026-2027",
+          "scope": "SECONDARY_CURRENT_EDITION_FORMAT"
+        },
+        {
+          "url": "https://www.jamaicaobserver.com/2025/07/09/big-shoes-fill/",
+          "scope": "PRIOR_EDITION_FORMAT_NOT_CURRENT_RULE"
+        },
+        {
+          "url": "https://www.jamaicaobserver.com/2026/08/31/wisynco-takes-jpl-title-sponsorship-300-million-five-year-deal/",
+          "scope": "ANNOUNCED_START_SECONDARY"
+        },
+        {
+          "url": "https://www.jamaicaobserver.com/2026/09/13/youthful-jpl-ready-showcase-jamaicas-next-generation-2026-27-season-begins/",
+          "scope": "LATER_SEASON_OPENING_REPORT"
+        },
+        {
+          "url": "https://www.jamaicaobserver.com/2026/09/13/newcomers-tru-juice-ambush-mt-pleasant-historic-jpl-win/",
+          "scope": "PROMOTED_CLUBS_ONLY; post-start scores not retained"
+        }
+      ],
+      "format": {
+        "teams": 14,
+        "cyclesCandidate": 3,
+        "roundsCandidate": 39,
+        "regularMatchesCandidate": 273,
+        "playoff": {
+          "top2": "semi-final direct",
+          "ranks3to6": "quarterfinal two legs aggregate",
+          "laterLegs": "current regulation not verified"
+        }
+      },
+      "movement": {
+        "priorPromoted": [
+          "Tru Juice",
+          "Humble Lion"
+        ],
+        "futureCounts": "unknown"
+      },
+      "roundDates": {
+        "announcedStart": "2026-09-06",
+        "laterOpening": "2026-09-13",
+        "regularEndCandidate": "2027-05-06"
+      },
+      "limits": "Need official current 3-cycle pairing/home-away, playoffs all stages, tie resolution, exact date list, relegation and qualification. Do not copy previous season rulebook as current."
+    }
+  ]
+}

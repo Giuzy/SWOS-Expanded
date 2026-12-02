@@ -1,1 +1,695 @@
-{"archiveSourceLeads":[{"label":"Hongkong","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesh/hk2026.html"}],"country":"HKG","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Hong Kong Premier League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Hong Kong First Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Hong Kong Second Division","sourceCategory":"LEAGUE_TIER","sourceTier":"3"},{"name":"FA Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Senior Challenge Shield","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"League Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Hong Kong-Canton Interport Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"HKG","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["finance"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":5,"country":"HKG","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"HKG","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.hkfa.com/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"HKG","directory":"https://inside.fifa.com/en/about-fifa/associations/HKG","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"PDF_LINK","label":"/upload/2026-27 HKPL Full Fixture (2026.11.16 with Senior Shield and League Cup updates).pdf","parent":"https://www.hkfa.com","reviewTopics":["competitionDays","identity","name","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://resource.hkfa.com/upload/2026-27 HKPL Full Fixture (2026.11.16 with Senior Shield and League Cup updates).pdf"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"標準流浪","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=3"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"東方","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=12"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"東區","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=44"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"高力北區","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=47"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"港會","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=15"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"傑志","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=4"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"冠忠南區","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=50"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"理文","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=320"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"至尊沙田","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=48"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"大埔","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=21"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"和富九龍城","parent":"https://www.hkfa.com","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/hkpl/squad?clubid=45"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49960/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49960/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49959/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49959/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49957/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49957/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49958/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49958/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49956/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49956/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"更多賽事","parent":"https://www.hkfa.com","reviewTopics":["competitionDays","identity","name","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/fixtures"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"HKG","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"HKG","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"claimedTierCount":5,"country":"HKG","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49961/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49961/detail"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"HKG","documentKind":"HTML_LINK","label":"/competitions/result/49962/detail","parent":"https://www.hkfa.com","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.hkfa.com/competitions/result/49962/detail"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"HKG","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"HKG","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"}],"lastSearch":{"complete":false,"errors":[["Wikidata","The read operation timed out"],["HKFA","No Transfermarkt table"],["HKSC","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"HKG","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/218/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Hong Kong Premier League","participants":[{"name":"Hong Kong Football Club","sourceId":"14413"},{"name":"Eastern","sourceId":"15974"},{"name":"Hong Kong Rangers","sourceId":"15976"},{"name":"Kitchee","sourceId":"15979"},{"name":"Tai Po","sourceId":"34329"},{"name":"Sha Tin","sourceId":"34344"},{"name":"Southern District","sourceId":"36670"},{"name":"Kowloon City","sourceId":"36930"},{"name":"Eastern District","sourceId":"48928"},{"name":"Lee Man","sourceId":"61336"},{"name":"North District","sourceId":"62534"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"HGKG","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/HGKG/saison_id/2026"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Hongkong",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesh/hk2026.html"
+    }
+  ],
+  "country": "HKG",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Hong Kong Premier League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Hong Kong First Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Hong Kong Second Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        },
+        {
+          "name": "FA Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Senior Challenge Shield",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "League Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Hong Kong-Canton Interport Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "HKG",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "finance"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 5,
+      "country": "HKG",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "HKG",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.hkfa.com/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "HKG",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/HKG",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "PDF_LINK",
+      "label": "/upload/2026-27 HKPL Full Fixture (2026.11.16 with Senior Shield and League Cup updates).pdf",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "competitionDays",
+        "identity",
+        "name",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://resource.hkfa.com/upload/2026-27 HKPL Full Fixture (2026.11.16 with Senior Shield and League Cup updates).pdf"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "標準流浪",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=3"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "東方",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=12"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "東區",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=44"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "高力北區",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=47"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "港會",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=15"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "傑志",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=4"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "冠忠南區",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=50"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "理文",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=320"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "至尊沙田",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=48"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "大埔",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=21"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "和富九龍城",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/hkpl/squad?clubid=45"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49960/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49960/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49959/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49959/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49957/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49957/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49958/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49958/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49956/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49956/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "更多賽事",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "competitionDays",
+        "identity",
+        "name",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/fixtures"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "HKG",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "HKG",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 5,
+      "country": "HKG",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49961/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49961/detail"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "HKG",
+      "documentKind": "HTML_LINK",
+      "label": "/competitions/result/49962/detail",
+      "parent": "https://www.hkfa.com",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.hkfa.com/competitions/result/49962/detail"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "HKG",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "HKG",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "Wikidata",
+        "The read operation timed out"
+      ],
+      [
+        "HKFA",
+        "No Transfermarkt table"
+      ],
+      [
+        "HKSC",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "HKG",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/218/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Hong Kong Premier League",
+      "participants": [
+        {
+          "name": "Hong Kong Football Club",
+          "sourceId": "14413"
+        },
+        {
+          "name": "Eastern",
+          "sourceId": "15974"
+        },
+        {
+          "name": "Hong Kong Rangers",
+          "sourceId": "15976"
+        },
+        {
+          "name": "Kitchee",
+          "sourceId": "15979"
+        },
+        {
+          "name": "Tai Po",
+          "sourceId": "34329"
+        },
+        {
+          "name": "Sha Tin",
+          "sourceId": "34344"
+        },
+        {
+          "name": "Southern District",
+          "sourceId": "36670"
+        },
+        {
+          "name": "Kowloon City",
+          "sourceId": "36930"
+        },
+        {
+          "name": "Eastern District",
+          "sourceId": "48928"
+        },
+        {
+          "name": "Lee Man",
+          "sourceId": "61336"
+        },
+        {
+          "name": "North District",
+          "sourceId": "62534"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "HGKG",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/HGKG/saison_id/2026"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "HKG",
+      "name": "BOC Life Hong Kong Premier League",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "I",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://resource.hkfa.com/upload/2026-27%20HKPL%20Full%20Fixture%20%282026.11.16%20with%20Senior%20Shield%20and%20League%20Cup%20updates%29.pdf",
+          "scope": "OFFICIAL_PDF_TEXT_VERSION_20261116_PAGES_1_9; SCREENSHOT_CACHE_MISS"
+        },
+        {
+          "url": "https://www.hkfa.com/news/latest-news/22571/detail",
+          "scope": "OFFICIAL_11_CLUBS"
+        }
+      ],
+      "format": {
+        "clubs": 11,
+        "cycles": 2,
+        "rounds": 22,
+        "byesPerRound": 1,
+        "matches": 110
+      },
+      "roundDates": {
+        "firstCandidate": "2026-08-21",
+        "last": "2027-05-23",
+        "calendarVersion": "2026-11-16",
+        "fullPdfAvailable": true,
+        "rowsExtracted": false
+      },
+      "relatedCups": [
+        {
+          "name": "Senior Shield",
+          "format": "single knockout",
+          "extraTime": 30,
+          "penalties": true,
+          "seed": "previous semifinalists enter QF",
+          "cupTied": true
+        },
+        {
+          "name": "League Cup",
+          "format": "double elimination until single final",
+          "routing": "advancement winners continue, losers transfer to redemption; second defeat eliminates",
+          "priorChampionEnters": "advancement round 2",
+          "tieResolution": "nonfinal direct penalties; final ET30 then penalties",
+          "foreignOnPitch": "unlimited",
+          "cupTied": true
+        },
+        {
+          "name": "FA Cup",
+          "format": "single knockout",
+          "extraTime": 30,
+          "penalties": true,
+          "seed": "previous semifinalists enter QF",
+          "cupTied": true,
+          "qualification": "winner second Hong Kong AFC qualifying entrant 2027/28"
+        }
+      ],
+      "limits": "Double RR derived from official 22 rounds/110 numbered fixtures and 11 clubs; complete fixture pair/dates audit and league-specific match/qualification/movement rules outstanding. Triple RR secondary contradicted by official schedule. Cup-tied exception if no appearance; no bracket seed mapping imported."
+    }
+  ]
+}

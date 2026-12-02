@@ -117,5 +117,92 @@
       "playerObservations": 429,
       "scope": "EXACT_SOURCE_ID_MEMBERSHIP_NOT_CERTIFIED_START_ROSTER"
     }
-  }
+  },
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "VIE",
+      "name": "LPBank V.League 1",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "V",
+        "qualification": "I",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://en.vff.org.vn/draw-ceremony-of-the-2026-27-national-professional-football-competitions/",
+          "scope": "FULL_OFFICIAL_FEDERATION_NOTICE_2026-08-12"
+        },
+        {
+          "url": "https://vpf.vn/tin-tuc/tin-vleague/quyet-dinh-ban-hanh-dieu-le-cac-giai-bong-da-chuyen-nghiep-quoc-gia-2026-27/",
+          "scope": "OFFICIAL_REGULATION_DECISION_INDEX_ONLY; cache miss"
+        },
+        {
+          "url": "https://vpf.vn/tin-tuc/tin-vleague/thong-bao-v-v-dieu-chinh-ke-hoach-thi-dau-va-ban-hanh-lich-thi-dau-giai-doan-2-cac-giai-bdcn-qg-2026-27/",
+          "scope": "OFFICIAL_REVISED_SCHEDULE_NOTICE_INDEX"
+        }
+      ],
+      "format": {
+        "teams": 14,
+        "rounds": 26,
+        "matches": 182,
+        "type": "DOUBLE_ROUND_ROBIN"
+      },
+      "regulation": {
+        "foreignRegistered": 4,
+        "foreignOnPitch": 4,
+        "continentalClubCompetitionSquadForeign": 7,
+        "continentalForeignOnPitch": 4,
+        "scope": "Do not infer domestic exceptions or bench/subs/discipline from announcement"
+      },
+      "movement": {
+        "downRanks": [
+          13,
+          14
+        ],
+        "upRanksFromTier2": [
+          1,
+          2
+        ],
+        "tier2": {
+          "teams": 14,
+          "rounds": 26,
+          "matches": 182,
+          "type": "DOUBLE_ROUND_ROBIN",
+          "downRanks": [
+            13,
+            14
+          ],
+          "foreignRegistered": 1,
+          "overseasVietnameseRegistered": 1,
+          "foreignVietnameseOriginRegistered": 2
+        }
+      },
+      "roundDates": {
+        "announcedStart": "2026-09-04",
+        "announcedEnd": "2027-05-22",
+        "tier2Start": "2026-09-11",
+        "tier2End": "2027-05-16",
+        "revision": "November notice revises rounds14–21 and windows22–26; full revised table pending"
+      },
+      "evolution": {
+        "foreignQuotaChange": "3→4 domestic registration and on-pitch per current announcement"
+      },
+      "limits": "No July1 current league games; historical preceding edition separate. Exact club ID join and current regulation PDF/rulebook, latest dates and CAF/AFC allocation not extracted; no runtime."
+    }
+  ]
 }

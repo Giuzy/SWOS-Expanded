@@ -54,5 +54,82 @@
   },
   "operationalStatus": "INCOMPLETA",
   "runtimeVerified": false,
-  "limits": "Identity and source leads only unless explicit season participants are linked below. No official July 1 state, format, rules, calendar, promotion or qualification certified. No runtime ID assigned."
+  "limits": "Identity and source leads only unless explicit season participants are linked below. No official July 1 state, format, rules, calendar, promotion or qualification certified. No runtime ID assigned.",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "NATIONAL_CUP",
+      "country": "VIE",
+      "name": "Vietnam National Cup",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "I",
+        "movement": "NA",
+        "qualification": "I",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://en.vff.org.vn/draw-ceremony-of-the-2026-27-national-professional-football-competitions/",
+          "scope": "FULL_OFFICIAL_FEDERATION_NOTICE"
+        },
+        {
+          "url": "https://vpf.vn/tin-tuc/tin-cup-quoc-gia/dieu-le-giai-bong-da-cup-quoc-gia-2026-27/",
+          "scope": "OFFICIAL_RULEBOOK_INDEX; full fetch cache miss"
+        }
+      ],
+      "participants": {
+        "count": 27,
+        "source": "V.League1+2 excluding Hanoi FC Youth",
+        "scope": "Native keys and actual 27 entrants pending"
+      },
+      "format": {
+        "matches": 29,
+        "phases": [
+          {
+            "name": "qualifying",
+            "legs": 1,
+            "matches": 11
+          },
+          {
+            "name": "R16",
+            "legs": 1,
+            "matches": 8
+          },
+          {
+            "name": "QF",
+            "legs": 1,
+            "matches": 4
+          },
+          {
+            "name": "SF",
+            "legs": 2,
+            "matches": 4
+          },
+          {
+            "name": "final",
+            "legs": 2,
+            "matches": 2
+          }
+        ],
+        "phaseCounts": "Derived 27→16 then knockout, official total29; bye/seed identity unknown"
+      },
+      "roundDates": {
+        "announcedStart": "2026-09-18",
+        "announcedFinalLeg2": "2027-05-30"
+      },
+      "limits": "Official format/count, not tie resolution, hosts, exact dates or future qualification; no fixture/results imported."
+    }
+  ]
 }

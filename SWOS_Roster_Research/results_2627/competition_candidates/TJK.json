@@ -1,1 +1,973 @@
-{"archiveSourceLeads":[{"label":"Tajikistan","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablest/taji2026.html"}],"country":"TJK","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Tajikistan High League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Tajikistan First Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Tajikistan Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"TJK","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"TJK","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"TJK","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.fft.tj/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"TJK","directory":"https://inside.fifa.com/about-fifa/associations/TJK","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.fft.tj"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"TJK","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"TJK","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"TJK","directory":"https://inside.fifa.com/en/about-fifa/associations/TJK","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.fft.tj"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Общая информация","parent":"https://www.fft.tj","reviewTopics":["format"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/obshhaya-informatsiya/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Высшая лига Таджикистана","parent":"https://www.fft.tj","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/vysshaya-liga-tadzhikistana/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Первая лига Таджикистана","parent":"https://www.fft.tj","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/pervaya-liga-tadzhikistana/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Игорь Суров: «Матч со сборной Италии – серьезный вызов для нашей команды»","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/igor-surov-match-so-sbornoj-italii-sereznyj-vyzov-dlya-nashej-komandy/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ИСТИКЛОЛ (ДУШАНБЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/istiklol/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"РЕГАР-ТАДАЗ (ТУРСУНЗАДЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/regar-tadaz/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ХОСИЛОТ (ФАРХОР)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/hosilot/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ЦСКА (ДУШАНБЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/tsska-pamir/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ХУДЖАНД (ХУДЖАНД)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/hudzhand-hudzhand/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Равшан (Куляб)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/ravshan/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ВАХШ (БОХТАР)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/hatlon-bohtar/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"БАРКЧИ (ГИССАР)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/barkchi-gissar/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ЭСХАТА (ХУДЖАНД)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/eshata-hudzhand/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Парвоз (Аэропорт Худжанда)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/parvoz/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"САРДОР (ТУРСУНЗАДЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/sardor-tursunzade/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ИСТАРАВШАН (ИСТАРАВШАН)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/istaravshan-istaravshan/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"посмотреть все","parent":"https://www.fft.tj","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/table/primary-league-widget/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ДУШАНБЕ (ДУШАНБЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/kand-kanibadam/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ИСФАРА (ИСФАРА)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/isfara-isfara/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"МАСТЧОХ (МАСТЧОХ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/mastchoh-mastchoh/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"МОХИР (ЯВАН)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/mohir-yavan/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"НУРЕК (НУРЕК)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/nurek-nurek/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ПАНДЖШЕР (БАЛХИ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/pandzhsher-rumi/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"РАНГОН (РУДАКИ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/rangon-rudaki/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"САРАЗМ (ПЕНДЖИКЕНТ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/sarazm-pendzhikent/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"САРОЙКАМАР (ПЯНДЖ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/sarojkamar-pyandzh/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"САРХАДЧИ (ХАМАДОНИ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/sarhadchi-hamadoni/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"СОМОН (ДАНГАРА)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/somon/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ХУЛБУК (ВОСЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/hulbuk-vose/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ШОДМОН (ГИССАР)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/shodmon-gissar/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"ШОХМАНСУР (ДУШАНБЕ)","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/team/shohmansur-dushanbe/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"посмотреть все","parent":"https://www.fft.tj","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/table/pervaya-liga-2014/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Тоҷики","parent":"https://fft.tj/pervaya-liga-tadzhikistana/","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/tj/ligai-yakumi-to-ikiston-3/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Просмотр всех событий","parent":"https://fft.tj/table/pervaya-liga-2014/","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/calendar/fixtures/"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"TJK","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"«Гулакандоз» стал победителем финальной части чемпионата Таджикистана-2026 среди команд второй лиги","parent":"https://www.fft.tj","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/gulakandoz-stal-pobeditelem-finalnoj-chasti-chempionata-tadzhikistana-2026-sredi-komand-vtoroj-ligi/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"TJK","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"TJK","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"TJK","documentKind":"HTML_LINK","label":"Игорь Суров: «Матч со сборной Италии – серьезный вызов для нашей команды»","parent":"https://fft.tj/table/pervaya-liga-2014/","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://fft.tj/igor-surov-match-so-sbornoj-italii-sereznyj-vyzov-dlya-nashej-komandy/"}],"lastSearch":{"complete":false,"errors":[["BetExplorer","BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"TJK","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/165/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Vysshaya Liga","participants":[{"name":"Sardor Tursunzade","sourceId":"120912"},{"name":"Barqchi Hisor","sourceId":"14091"},{"name":"FK Khujand","sourceId":"14094"},{"name":"Parvoz Bobojon Ghafurov","sourceId":"14103"},{"name":"Regar-TadAZ Tursunzoda","sourceId":"14117"},{"name":"Vakhsh Bokhtar","sourceId":"25451"},{"name":"Istiqlol Dushanbe","sourceId":"34828"},{"name":"Ravshan Kulob","sourceId":"35489"},{"name":"FK Istaravshan","sourceId":"38941"},{"name":"FK Eskhata","sourceId":"46779"},{"name":"Khosilot Farkhor","sourceId":"58802"},{"name":"ZSKA Dushanbe","sourceId":"743"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026","source":"Transfermarkt","sourceId":"TAD1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/TAD1/saison_id/2026"},{"country":"TJK","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Vysshaya Liga","officialSourceLeads":["http://fft.tj"],"pageUrl":"https://en.wikipedia.org/wiki/Tajikistan_Higher_League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Tajikistan Higher League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan","wikidataId":"Q247812"},{"country":"TJK","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"NATIONAL_CUP","name":"Tajikistan Cup","pageUrl":"https://en.wikipedia.org/wiki/Tajik_Cup","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"Tajik Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan"},{"country":"TJK","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan","kind":"LEAGUE_DIVISION","name":"Vysshaya Liga","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q247812","sourceUrl":"https://www.wikidata.org/wiki/Q247812"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Tajikistan",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablest/taji2026.html"
+    }
+  ],
+  "country": "TJK",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Tajikistan High League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Tajikistan First Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Tajikistan Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "TJK",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "TJK",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "TJK",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.fft.tj/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "TJK",
+      "directory": "https://inside.fifa.com/about-fifa/associations/TJK",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.fft.tj"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "TJK",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "TJK",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "TJK",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/TJK",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.fft.tj"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Общая информация",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "format"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/obshhaya-informatsiya/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Высшая лига Таджикистана",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/vysshaya-liga-tadzhikistana/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Первая лига Таджикистана",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/pervaya-liga-tadzhikistana/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Игорь Суров: «Матч со сборной Италии – серьезный вызов для нашей команды»",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/igor-surov-match-so-sbornoj-italii-sereznyj-vyzov-dlya-nashej-komandy/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ИСТИКЛОЛ (ДУШАНБЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/istiklol/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "РЕГАР-ТАДАЗ (ТУРСУНЗАДЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/regar-tadaz/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ХОСИЛОТ (ФАРХОР)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/hosilot/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ЦСКА (ДУШАНБЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/tsska-pamir/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ХУДЖАНД (ХУДЖАНД)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/hudzhand-hudzhand/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Равшан (Куляб)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/ravshan/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ВАХШ (БОХТАР)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/hatlon-bohtar/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "БАРКЧИ (ГИССАР)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/barkchi-gissar/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ЭСХАТА (ХУДЖАНД)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/eshata-hudzhand/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Парвоз (Аэропорт Худжанда)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/parvoz/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "САРДОР (ТУРСУНЗАДЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/sardor-tursunzade/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ИСТАРАВШАН (ИСТАРАВШАН)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/istaravshan-istaravshan/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "посмотреть все",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/table/primary-league-widget/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ДУШАНБЕ (ДУШАНБЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/kand-kanibadam/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ИСФАРА (ИСФАРА)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/isfara-isfara/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "МАСТЧОХ (МАСТЧОХ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/mastchoh-mastchoh/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "МОХИР (ЯВАН)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/mohir-yavan/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "НУРЕК (НУРЕК)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/nurek-nurek/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ПАНДЖШЕР (БАЛХИ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/pandzhsher-rumi/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "РАНГОН (РУДАКИ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/rangon-rudaki/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "САРАЗМ (ПЕНДЖИКЕНТ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/sarazm-pendzhikent/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "САРОЙКАМАР (ПЯНДЖ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/sarojkamar-pyandzh/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "САРХАДЧИ (ХАМАДОНИ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/sarhadchi-hamadoni/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "СОМОН (ДАНГАРА)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/somon/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ХУЛБУК (ВОСЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/hulbuk-vose/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ШОДМОН (ГИССАР)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/shodmon-gissar/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "ШОХМАНСУР (ДУШАНБЕ)",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/team/shohmansur-dushanbe/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "посмотреть все",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/table/pervaya-liga-2014/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Тоҷики",
+      "parent": "https://fft.tj/pervaya-liga-tadzhikistana/",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/tj/ligai-yakumi-to-ikiston-3/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Просмотр всех событий",
+      "parent": "https://fft.tj/table/pervaya-liga-2014/",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/calendar/fixtures/"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "TJK",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "«Гулакандоз» стал победителем финальной части чемпионата Таджикистана-2026 среди команд второй лиги",
+      "parent": "https://www.fft.tj",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/gulakandoz-stal-pobeditelem-finalnoj-chasti-chempionata-tadzhikistana-2026-sredi-komand-vtoroj-ligi/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "TJK",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "TJK",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "TJK",
+      "documentKind": "HTML_LINK",
+      "label": "Игорь Суров: «Матч со сборной Италии – серьезный вызов для нашей команды»",
+      "parent": "https://fft.tj/table/pervaya-liga-2014/",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://fft.tj/igor-surov-match-so-sbornoj-italii-sereznyj-vyzov-dlya-nashej-komandy/"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "BetExplorer",
+        "BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "TJK",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/165/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Vysshaya Liga",
+      "participants": [
+        {
+          "name": "Sardor Tursunzade",
+          "sourceId": "120912"
+        },
+        {
+          "name": "Barqchi Hisor",
+          "sourceId": "14091"
+        },
+        {
+          "name": "FK Khujand",
+          "sourceId": "14094"
+        },
+        {
+          "name": "Parvoz Bobojon Ghafurov",
+          "sourceId": "14103"
+        },
+        {
+          "name": "Regar-TadAZ Tursunzoda",
+          "sourceId": "14117"
+        },
+        {
+          "name": "Vakhsh Bokhtar",
+          "sourceId": "25451"
+        },
+        {
+          "name": "Istiqlol Dushanbe",
+          "sourceId": "34828"
+        },
+        {
+          "name": "Ravshan Kulob",
+          "sourceId": "35489"
+        },
+        {
+          "name": "FK Istaravshan",
+          "sourceId": "38941"
+        },
+        {
+          "name": "FK Eskhata",
+          "sourceId": "46779"
+        },
+        {
+          "name": "Khosilot Farkhor",
+          "sourceId": "58802"
+        },
+        {
+          "name": "ZSKA Dushanbe",
+          "sourceId": "743"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026",
+      "source": "Transfermarkt",
+      "sourceId": "TAD1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/TAD1/saison_id/2026"
+    },
+    {
+      "country": "TJK",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Vysshaya Liga",
+      "officialSourceLeads": [
+        "http://fft.tj"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Tajikistan_Higher_League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Tajikistan Higher League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan",
+      "wikidataId": "Q247812"
+    },
+    {
+      "country": "TJK",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "NATIONAL_CUP",
+      "name": "Tajikistan Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Tajik_Cup",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "Tajik Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan"
+    },
+    {
+      "country": "TJK",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Tajikistan",
+      "kind": "LEAGUE_DIVISION",
+      "name": "Vysshaya Liga",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q247812",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q247812"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "TJK",
+      "name": "Parimatch Tajikistan Higher League",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "V",
+        "qualification": "I",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://fft.tj/sostoyalas-zherebevka-kalendarya-igr-parimatch-chempionata-tadzhikistana-2026-sredi-komand-vysshej-ligi/",
+          "scope": "OFFICIAL_FULL_TEXT_2026_02_05"
+        },
+        {
+          "url": "https://eurasia.football/en/news-en/tajikistan-higher-league-2026-tajikistan-football-season-kicks-off-with-12-clubs/",
+          "scope": "SECONDARY_FOREIGN_QUOTA"
+        }
+      ],
+      "format": {
+        "clubs": 12,
+        "cycles": 2,
+        "rounds": 22,
+        "matches": 132,
+        "draw": "Berger table"
+      },
+      "movement": {
+        "rank12": "direct relegation",
+        "rank11": "playoff against second of First League",
+        "playoffLegs": "UNVERIFIED"
+      },
+      "participantNames": [
+        "Regar-TadAZ",
+        "Istiqlol",
+        "Parvoz",
+        "Hosilot",
+        "Khujand",
+        "Vakhsh",
+        "Barkchi",
+        "Eskhata",
+        "CSKA Dushanbe",
+        "Istaravshan",
+        "Sardor",
+        "Ravshan"
+      ],
+      "regulation": {
+        "foreignRegisteredCandidate": 7,
+        "foreignOnPitchCandidate": 5
+      },
+      "roundDates": {
+        "opening": "2026-03-06"
+      },
+      "limits": "Official opening draw and format confirmed; July1 played results, full calendar, exact aliases, playoff legs and AFC allocation unresolved. No post-cutoff outcomes retained."
+    }
+  ]
+}

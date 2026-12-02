@@ -40,6 +40,8 @@ import review  # noqa: E402
 import roster_dependencies
 import rosters
 from operator_ui import ui, heading, ask, choose_country, choose_fields, progress, result_line
+import operator_session
+import operator_blockers
 
 PACKETS = ROOT / 'docs/competition_research/packets'
 
@@ -264,7 +266,8 @@ def classify(p, r):
     return 'DATI MANCANTI'
 
 
-def run_competitions(mode, match, apply, approved_partial, years, out):
+def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None):
+    NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -432,7 +435,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
     # league divisions: the reviewed league route, same selection
     ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
-    league = run_leagues(mode, match, apply, out, years)
+    league = run_leagues(mode, match, apply, out, years, audit=league_audit)
     league += ' | ' + run_pools(match, apply, years, out)
     out.append('RESULT COMPETIZIONI | pacchetti CE=%d | ready=%d | bloccati=%d | not connected=%d | pubblicati=%d | %s'
                % (len(results), sum(r['status'] == 'READY' for r in results),
@@ -491,7 +494,7 @@ def run_new_country_clubs(match, out):
     out.append('    bozze club dalla ricerca: %d; P resta non pubblicabile senza verifica documentata' % len(drafts))
 
 
-def run_leagues(mode, match, apply, out, years=5):
+def run_leagues(mode, match, apply, out, years=5, audit=None):
     try:
         import definition_preview as dp
         from definition_publish import publish
@@ -544,6 +547,8 @@ def run_leagues(mode, match, apply, out, years=5):
     for r in results:
         if r['status'] not in ('BLOCKED',) or mode != '1':
             out.append(dp.compact_report(r, routes))
+    if audit is not None:
+        audit.extend(results)
     pub = sum(bool(x.get('published')) for x in results)
     return 'campionati selezionati=%d pubblicati=%d' % (len(results), pub)
 
@@ -643,6 +648,8 @@ def main():
     review.selftest()
     import operator_ui
     operator_ui.selftest()
+    operator_session.selftest()
+    operator_blockers.selftest()
     roster_dependencies.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
     coaches.selftest()
@@ -658,39 +665,56 @@ def main():
         return 0
     if a.review:
         return 0 if review.run(PACKETS) >= 0 else 1
-    heading('SWOS EXPANDED - INSERIMENTO DATI')
-    mode = prompt('1 - INSERISCI TUTTO IL VERIFICATO\n2 - INSERISCI PER PAESE / CONFEDERAZIONE / COMPETIZIONE\n3 - VERIFICA DATI E LACUNE (SOLA LETTURA)\n4 - RICERCA MIRATA PER CAMPO\n0 - ESCI')
-    if mode == '0':
-        return 0
-    if mode == '4':
-        import subprocess
-        country = None
+    return operator_session.session(prompt, select_operation,
+                                    lambda mode, choice: execute_operation(mode, choice, a),
+                                    targeted_research,
+                                    lambda choice=None: operator_blockers.show(
+                                        ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs))
+
+
+def targeted_research():
+    import subprocess
+    country = None
+    while True:
         scope = prompt('1 - TUTTI I PAESI\n2 - SCEGLI PAESE\n0 - INDIETRO')
-        if scope == '0':
-            return 0
-        if scope == '2':
-            country = choose_country(ROOT)
-            if country is None:
-                return 0
-        elif scope != '1':
-            raise ValueError('Scelta non valida')
-        fields = choose_fields(ROOT, country)
-        if not fields:
-            return 0
-        heading('RICERCA MIRATA IN CORSO')
-        ui('SOLO EVIDENZE E LACUNE SELEZIONATE. NESSUNA PUBBLICAZIONE AUTOMATICA.')
-        cmd = [sys.executable, '-u', str(ROOT / 'tools/competition_research/strict_online.py'), '--fields', ','.join(fields)]
-        if country:
-            cmd += ['--country', country]
-        rc = subprocess.call(cmd, cwd=ROOT)
-        ui('RICERCA TERMINATA - ESITO %d. DETTAGLI NEL LOG.' % rc)
-        return rc
-    if mode not in ('1', '2', '3'):
-        raise ValueError('Scelta non valida')
-    domains = choose_domains(prompt('C - COMPETIZIONI\nR - ROSE\nK - CLUB NUOVI\nS - STATISTICHE EA (SOLO DATI, CONVERSIONE SOSPESA)\nINVIO = C (COMPETIZIONI + ROSE VERIFICATE); COMBINAZIONI AMMESSE'))
-    match, label = selection(mode)
-    if match is None:
+        if scope in ('0','1','2'):
+            break
+        ui('SCELTA NON VALIDA.')
+    if scope == '0':
         return 0
+    if scope == '2':
+        country = choose_country(ROOT)
+        if country is None:
+            return 0
+    fields = choose_fields(ROOT, country)
+    if not fields:
+        return 0
+    heading('RICERCA MIRATA IN CORSO')
+    ui('SOLO EVIDENZE E LACUNE SELEZIONATE. NESSUNA PUBBLICAZIONE AUTOMATICA.')
+    cmd = [sys.executable, '-u', str(ROOT / 'tools/competition_research/strict_online.py'), '--fields', ','.join(fields)]
+    if country:
+        cmd += ['--country', country]
+    rc = subprocess.call(cmd, cwd=ROOT)
+    ui('RICERCA TERMINATA - ESITO %d. DETTAGLI NEL LOG.' % rc)
+    return rc
+
+
+def select_operation(mode):
+    while True:
+        raw = prompt('C - COMPETIZIONI\nR - ROSE\nK - CLUB NUOVI\nS - STATISTICHE EA (SOLO DATI, CONVERSIONE SOSPESA)\nINVIO = C (COMPETIZIONI + ROSE VERIFICATE)\n0 - INDIETRO')
+        if raw == '0':
+            return None
+        try:
+            domains = choose_domains(raw)
+            match, label = selection(mode)
+        except ValueError as exc:
+            ui('SCELTA NON VALIDA: ' + str(exc))
+            continue
+        return None if match is None else (domains, match, label)
+
+
+def execute_operation(mode, choice, a):
+    domains, match, label = choice
     apply = mode in ('1', '2')
     approved = tuple(x for x in a.approve_partial.split(',') if x)
     out = ['INSERIMENTO domini=%s modo=%s selezione=%s scrittura=%s' % (''.join(domains), mode, label, 'SI' if apply else 'NO')]

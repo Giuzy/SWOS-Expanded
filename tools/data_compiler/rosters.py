@@ -60,7 +60,7 @@ PROOF_FIELDS = ('clubKey', 'clubId', 'source', 'sourceId', 'candidateName', 'ful
                 'position', 'shirt', 'cutoff', 'identityEvidence', 'membershipEvidence', 'sources')
 
 
-def verified_proofs(match, club_keys=None, candidates=None):
+def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None):
     """Reviewed player packets (all required fields V) -> planner proofs."""
     proofs, rejected = [], []
     associations = {}
@@ -68,11 +68,14 @@ def verified_proofs(match, club_keys=None, candidates=None):
         for c in candidate_packets() if candidates is None else candidates:
             associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
     ok, bad = packets.load_dir(VERIFIED) if VERIFIED.is_dir() else ([], [])
-    rejected += ['%s: %s' % (p.name, e) for p, e in bad]
+    if only_player_key is None:
+        rejected += ['%s: %s' % (p.name, e) for p, e in bad]
     for path, p in ok:
-        st = packets.field_status(p)
         if p['domain'] != 'player' or p['world'] != '2627':
             continue
+        if only_player_key is not None and p['identity']['key'] != only_player_key:
+            continue
+        st = packets.field_status(p)
         need = ('identity', 'club', 'name', 'position', 'shirt')
         if any(st.get(k) != 'PUBLISHABLE' for k in need):
             rejected.append('%s: %s' % (path.name, ', '.join('%s=%s' % (k, st.get(k)) for k in need)))

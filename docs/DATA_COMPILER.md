@@ -1,3 +1,6 @@
+## 02/12/2026 — Menu persistente e blocchi di inserimento
+Dopo verifica il BAT rimane aperto: inserisci verificato nella stessa selezione (piano ricalcolato con gate), visualizza blocchi, ricerca mirata, ripeti verifica o torna al menu. Dopo inserimento/ricerca si torna al menu; 0 principale esce. Menu 5: C competizione (incl. candidate), K club, R giocatore/EXTRA, S statistiche EA. Ricerca per nome/ID e paginazione 20 voci; mostra motivi del planner e campi richiesti non utilizzabili, non l'intero log. Le lacune dei candidati non sono tutte necessariamente bloccanti; le EA restano sospese. Nessuna promozione o modifica ai gate.
+
 ## 02/12/2026 — Hotfix avvio inseritore
 Log Windows 17:23: ModuleNotFoundError http_retry nel selftest UI. Il selettore di lacune puro è condiviso in `gap_fields.py` senza import di rete; il bootstrap include anche `SWOS_Roster_Research`. Se il processo esce con errore, la console compatta mostra le ultime 14 righe tecniche; il log integrale resta sul disco. Nessun dato sportivo o motore modificato.
 

@@ -54,5 +54,55 @@
   },
   "operationalStatus": "INCOMPLETA",
   "runtimeVerified": false,
-  "limits": "Identity and source leads only unless explicit season participants are linked below. No official July 1 state, format, rules, calendar, promotion or qualification certified. No runtime ID assigned."
+  "limits": "Identity and source leads only unless explicit season participants are linked below. No official July 1 state, format, rules, calendar, promotion or qualification certified. No runtime ID assigned.",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "country": "UGA",
+      "name": "Uganda Cup",
+      "category": "NATIONAL_CUP",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "P",
+        "regulation": "I",
+        "movement": "NA",
+        "qualification": "I",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "sources": [
+        {
+          "url": "https://fufa.co.ug/fufa-sets-entry-requirements-for-53rd-edition-of-uganda-cup/",
+          "scope": "INDEXED_OFFICIAL_FEDERATION_NOTICE_2026-11-05"
+        }
+      ],
+      "participants": {
+        "automaticR64": {
+          "firstTier": 18,
+          "secondTier": 13,
+          "total": 31
+        },
+        "otherEntrants": "regional/other access not extracted"
+      },
+      "format": {
+        "knockout": true,
+        "entry": "Round of 64",
+        "editionNumber": 53
+      },
+      "roundDates": {
+        "registrationStart": "2026-11-20",
+        "scope": "registration, not a match date"
+      },
+      "limits": "Exact participants, complete lower access, match resolution, dates, qualification and regulation not certified."
+    }
+  ]
 }

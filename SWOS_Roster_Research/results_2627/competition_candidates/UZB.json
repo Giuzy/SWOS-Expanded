@@ -1,1 +1,678 @@
-{"archiveSourceLeads":[{"label":"Uzbekistan","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tableso/oez2026.html"}],"country":"UZB","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Uzbekistan Super League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Uzbekistan Pro League","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Uzbek Birinchi League","sourceCategory":"LEAGUE_TIER","sourceTier":"3"},{"name":"West","sourceCategory":"LEAGUE_TIER","sourceTier":"3.1"},{"name":"Centre","sourceCategory":"LEAGUE_TIER","sourceTier":"3.2"},{"name":"East","sourceCategory":"LEAGUE_TIER","sourceTier":"3.3"},{"name":"Uzbek Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"UZB","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["evolution"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"UZB","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"UZB","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://ufa.uz/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"UZB","directory":"https://inside.fifa.com/en/about-fifa/associations/UZB","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.ufa.uz"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"UZB","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"UZB","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"UZB","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"UZB","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"UZB","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"competitions":[{"name":"Uzbekistan Super League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Uzbekistan Pro League","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Uzbek Birinchi League","sourceCategory":"LEAGUE_TIER","sourceTier":"3"},{"name":"West","sourceCategory":"LEAGUE_TIER","sourceTier":"3.1"},{"name":"Centre","sourceCategory":"LEAGUE_TIER","sourceTier":"3.2"},{"name":"East","sourceCategory":"LEAGUE_TIER","sourceTier":"3.3"},{"name":"Uzbek Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"UZB","countryStatementLeads":[{"adaptationMentioned":false,"competitionsMentioned":[],"noteSha256":"69251d88ea57a4acf419ad8c6a6237efc277d2034192733a4311043163f39b87","reviewTopics":["evolution"],"teamCountsMentioned":[14],"yearsMentioned":[2026]}],"label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["evolution"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"}],"lastSearch":{"complete":false,"errors":[["BetExplorer","BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"],["Wikidata","The read operation timed out"],["Wikidata","HTTP host cooldown: query.wikidata.org"],["KOBU","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"UZB","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/180/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Superliga","participants":[{"name":"Neftchi Fergana","sourceId":"13306"},{"name":"Mash'al Mubarek","sourceId":"13649"},{"name":"Dinamo Samarqand","sourceId":"15300"},{"name":"Lokomotiv Tashkent","sourceId":"15309"},{"name":"Navbahor Namangan","sourceId":"15310"},{"name":"Bunyodkor Tashkent","sourceId":"19401"},{"name":"FC Andijon","sourceId":"20099"},{"name":"FC Qizilqum","sourceId":"20115"},{"name":"FC Buxoro","sourceId":"20151"},{"name":"Nasaf Qarshi","sourceId":"20591"},{"name":"FC OKMK Olmaliq","sourceId":"31216"},{"name":"Sogdiana Jizzakh","sourceId":"35157"},{"name":"Pakhtakor Tashkent","sourceId":"3718"},{"name":"Xorazm Urganch","sourceId":"38976"},{"name":"FC Kokand 1912","sourceId":"53299"},{"name":"Surkhon Termiz","sourceId":"65036"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026","source":"Transfermarkt","sourceId":"UZ1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/UZ1/saison_id/2026"},{"country":"UZB","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Uzbekistan Super League","officialSourceLeads":["https://pfl.uz/","https://pfl.uz/en"],"pageUrl":"https://en.wikipedia.org/wiki/Uzbekistan_Super_League","researchSectionLeads":[{"field":"evolution","heading":"History","revision":1385094966,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1385094966#History"},{"field":"format","heading":"League system","revision":1385094966,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1385094966#League_system"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Uzbekistan Super League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan","wikidataId":"Q856855"},{"country":"UZB","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"NATIONAL_CUP","name":"Uzbekistan Cup","pageUrl":"https://en.wikipedia.org/wiki/Uzbekistan_Cup","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"Uzbekistan Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan"},{"country":"UZB","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan","kind":"LEAGUE_DIVISION","name":"Uzbekistan Super League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q856855","sourceUrl":"https://www.wikidata.org/wiki/Q856855"},{"country":"UZB","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Uzbekistan Super League","officialSourceLeads":["https://pfl.uz/","https://pfl.uz/en"],"pageUrl":"https://en.wikipedia.org/wiki/Uzbekistan_Super_League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Uzbekistan Super League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan","wikidataId":"Q856855"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Uzbekistan",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tableso/oez2026.html"
+    }
+  ],
+  "country": "UZB",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Uzbekistan Super League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Uzbekistan Pro League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Uzbek Birinchi League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        },
+        {
+          "name": "West",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.1"
+        },
+        {
+          "name": "Centre",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.2"
+        },
+        {
+          "name": "East",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.3"
+        },
+        {
+          "name": "Uzbek Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "UZB",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "UZB",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "UZB",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://ufa.uz/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "UZB",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/UZB",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.ufa.uz"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "UZB",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "UZB",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "UZB",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "UZB",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "UZB",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Uzbekistan Super League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Uzbekistan Pro League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Uzbek Birinchi League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        },
+        {
+          "name": "West",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.1"
+        },
+        {
+          "name": "Centre",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.2"
+        },
+        {
+          "name": "East",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3.3"
+        },
+        {
+          "name": "Uzbek Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "UZB",
+      "countryStatementLeads": [
+        {
+          "adaptationMentioned": false,
+          "competitionsMentioned": [],
+          "noteSha256": "69251d88ea57a4acf419ad8c6a6237efc277d2034192733a4311043163f39b87",
+          "reviewTopics": [
+            "evolution"
+          ],
+          "teamCountsMentioned": [
+            14
+          ],
+          "yearsMentioned": [
+            2026
+          ]
+        }
+      ],
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "BetExplorer",
+        "BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"
+      ],
+      [
+        "Wikidata",
+        "The read operation timed out"
+      ],
+      [
+        "Wikidata",
+        "HTTP host cooldown: query.wikidata.org"
+      ],
+      [
+        "KOBU",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "UZB",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/180/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Superliga",
+      "participants": [
+        {
+          "name": "Neftchi Fergana",
+          "sourceId": "13306"
+        },
+        {
+          "name": "Mash'al Mubarek",
+          "sourceId": "13649"
+        },
+        {
+          "name": "Dinamo Samarqand",
+          "sourceId": "15300"
+        },
+        {
+          "name": "Lokomotiv Tashkent",
+          "sourceId": "15309"
+        },
+        {
+          "name": "Navbahor Namangan",
+          "sourceId": "15310"
+        },
+        {
+          "name": "Bunyodkor Tashkent",
+          "sourceId": "19401"
+        },
+        {
+          "name": "FC Andijon",
+          "sourceId": "20099"
+        },
+        {
+          "name": "FC Qizilqum",
+          "sourceId": "20115"
+        },
+        {
+          "name": "FC Buxoro",
+          "sourceId": "20151"
+        },
+        {
+          "name": "Nasaf Qarshi",
+          "sourceId": "20591"
+        },
+        {
+          "name": "FC OKMK Olmaliq",
+          "sourceId": "31216"
+        },
+        {
+          "name": "Sogdiana Jizzakh",
+          "sourceId": "35157"
+        },
+        {
+          "name": "Pakhtakor Tashkent",
+          "sourceId": "3718"
+        },
+        {
+          "name": "Xorazm Urganch",
+          "sourceId": "38976"
+        },
+        {
+          "name": "FC Kokand 1912",
+          "sourceId": "53299"
+        },
+        {
+          "name": "Surkhon Termiz",
+          "sourceId": "65036"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026",
+      "source": "Transfermarkt",
+      "sourceId": "UZ1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/UZ1/saison_id/2026"
+    },
+    {
+      "country": "UZB",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Uzbekistan Super League",
+      "officialSourceLeads": [
+        "https://pfl.uz/",
+        "https://pfl.uz/en"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Uzbekistan_Super_League",
+      "researchSectionLeads": [
+        {
+          "field": "evolution",
+          "heading": "History",
+          "revision": 1385094966,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1385094966#History"
+        },
+        {
+          "field": "format",
+          "heading": "League system",
+          "revision": 1385094966,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1385094966#League_system"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Uzbekistan Super League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan",
+      "wikidataId": "Q856855"
+    },
+    {
+      "country": "UZB",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "NATIONAL_CUP",
+      "name": "Uzbekistan Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Uzbekistan_Cup",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "Uzbekistan Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan"
+    },
+    {
+      "country": "UZB",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan",
+      "kind": "LEAGUE_DIVISION",
+      "name": "Uzbekistan Super League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q856855",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q856855"
+    },
+    {
+      "country": "UZB",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Uzbekistan Super League",
+      "officialSourceLeads": [
+        "https://pfl.uz/",
+        "https://pfl.uz/en"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Uzbekistan_Super_League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Uzbekistan Super League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Uzbekistan",
+      "wikidataId": "Q856855"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "UZB",
+      "name": "Uzbekistan Super League",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "I",
+        "movement": "P",
+        "qualification": "I",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://cdn.pfl.uz/match/6c095630-bacb-4e44-a325-4a0156cab720-f0a486e4-9480-4330-951c-205a230c409d.pdf",
+          "scope": "OFFICIAL_CALENDAR_TEXT; screenshot cache miss; planned not actual dates"
+        },
+        {
+          "url": "https://pfl.uz/en/news/the-league-hosts-strategic-meeting-with-club-directors-ahead-of-2026-season1",
+          "scope": "OFFICIAL_NEW_REGULATION_INTRODUCTION"
+        },
+        {
+          "url": "https://pfl.uz/news/proligada-5-orin-uchun-ham-kurash-kechadi",
+          "scope": "OFFICIAL_2026_PROLEAGUE_ACCESS_2026-02-26"
+        },
+        {
+          "url": "https://pfl.uz/news/16-klub-ishtirokidagi-superliga-formati-yuzasidan-liga-rejasi",
+          "scope": "PRIOR_PLAN_NOT_CURRENT_RULE"
+        },
+        {
+          "url": "https://www.rsssf.org/tableso/oez2026.html",
+          "scope": "FULL_ARCHIVE_CORRECT_SUPER_LIGA_SECTION; cutoff pending"
+        }
+      ],
+      "format": {
+        "teams": 16,
+        "rounds": 30,
+        "matches": 240,
+        "type": "DOUBLE_ROUND_ROBIN"
+      },
+      "movement": {
+        "secondTier": {
+          "teams": 14,
+          "rounds": 26,
+          "firstDirect": true,
+          "playoffRanks": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "firstPairings": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "singleLeg": true,
+          "host": "higher regular rank",
+          "winner": "interdivision playoff",
+          "announcedDates": [
+            "2026-11-24/25",
+            "2026-12-05",
+            "2026-12-12"
+          ]
+        },
+        "topTier": "Previous plan 16th down and 12–15 playoffs, exact 2026 Superleague regulation unresolved; do not assume unchanged"
+      },
+      "july1": {
+        "required": true,
+        "source": "RSSSF current edition; official plan MW1–11 before July1, observed cutoff games pending exact extraction."
+      },
+      "roundDates": {
+        "kind": "GAME_TEMPLATE_2026_CANDIDATE_PUBLISHED_WINDOWS_NOT_ACTUAL",
+        "windows": [
+          "02-27/03-01",
+          "03-04/03-06",
+          "03-10/03-12",
+          "03-17/03-19",
+          "04-02/04-04",
+          "04-07/04-09",
+          "04-12/04-14",
+          "04-17/04-19",
+          "04-22/04-24",
+          "04-27/04-29",
+          "05-02/05-04",
+          "07-16/07-18",
+          "07-21/07-23",
+          "07-26/07-29",
+          "08-01/08-03",
+          "08-04/08-07",
+          "08-12/08-16",
+          "08-18/08-21",
+          "08-23/08-26",
+          "09-03/09-05",
+          "09-09/09-12",
+          "09-18/09-20",
+          "10-09/10-11",
+          "10-16/10-18",
+          "10-23/10-25",
+          "10-30/10-31",
+          "11-07/11-08",
+          "11-21/11-23",
+          "11-27/11-29",
+          "12-02/12-03"
+        ],
+        "playoffs": "2026-12-04/12",
+        "limit": "July World Cup overlap and actual rearrangements must reconcile; no exact day-slot inference"
+      },
+      "limits": "All30 planned round windows transcribed; no complete actual match dates or cutoff scores. Cup group stage before July1 separately requires snapshot; lower tiers not activated."
+    }
+  ]
+}

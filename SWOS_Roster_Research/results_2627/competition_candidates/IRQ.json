@@ -1,1 +1,606 @@
-{"archiveSourceLeads":[{"label":"Iraq","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesi/iraq2026.html"}],"country":"IRQ","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Iraqi Stars League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Iraqi Premier Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"FA Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"IRQ","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":3,"country":"IRQ","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"UNVERIFIED_DIRECTORY_ADDRESS","country":"IRQ","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.iraqfa.com"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"IRQ","directory":"https://inside.fifa.com/en/about-fifa/associations/IRQ","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.ifa.iq"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IRQ","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IRQ","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"claimedTierCount":3,"country":"IRQ","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IRQ","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IRQ","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"}],"lastSearch":{"complete":false,"errors":[["BetExplorer","BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"],["Wikidata","The read operation timed out"],["Wikidata","HTTP host cooldown: query.wikidata.org"],["IRQC","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"IRQ","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/70/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Iraq Stars League","participants":[{"name":"Al-Karma","sourceId":"103329"},{"name":"Golan SC","sourceId":"109254"},{"name":"Al-Gharraf SC","sourceId":"122002"},{"name":"Al-Shorta SC","sourceId":"13593"},{"name":"Erbil SC","sourceId":"13595"},{"name":"Duhok SC","sourceId":"13598"},{"name":"Al-Talaba SC","sourceId":"21726"},{"name":"Al-Quwa Al-Jawiya","sourceId":"23805"},{"name":"Al-Zawraa SC","sourceId":"23806"},{"name":"Al-Mina'a SC","sourceId":"28333"},{"name":"Al-Karkh SC","sourceId":"31272"},{"name":"Karbala'a FC","sourceId":"39299"},{"name":"Zakho SC","sourceId":"39637"},{"name":"Al-Kahrbaa Club","sourceId":"42035"},{"name":"Diyala SC","sourceId":"42036"},{"name":"Al-Naft SC","sourceId":"42274"},{"name":"Naft Missan","sourceId":"48098"},{"name":"Ghaz Al-Shamal SC","sourceId":"59648"},{"name":"Newroz SC","sourceId":"91740"},{"name":"Mosul SC","sourceId":"94968"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"IRQ1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/IRQ1/saison_id/2026"},{"country":"IRQ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Iraq Stars League","pageUrl":"https://en.wikipedia.org/wiki/Iraq_Stars_League","researchSectionLeads":[{"field":"evolution","heading":"History","revision":1386831430,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1386831430#History"},{"field":"format","heading":"Competition format","revision":1386831430,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1386831430#Competition_format"},{"field":"movement","heading":"Promotion and relegation","revision":1386831430,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1386831430#Promotion_and_relegation"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Iraq Stars League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq","wikidataId":"Q248512"},{"country":"IRQ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"NATIONAL_CUP","name":"Iraq FA Cup","pageUrl":"https://en.wikipedia.org/wiki/Iraq_FA_Cup","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"Iraq FA Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq"},{"country":"IRQ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq","kind":"LEAGUE_DIVISION","name":"Iraq Stars League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q248512","sourceUrl":"https://www.wikidata.org/wiki/Q248512"},{"country":"IRQ","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Iraq Stars League","pageUrl":"https://en.wikipedia.org/wiki/Iraq_Stars_League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Iraq Stars League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq","wikidataId":"Q248512"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Iraq",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesi/iraq2026.html"
+    }
+  ],
+  "country": "IRQ",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Iraqi Stars League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Iraqi Premier Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "FA Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "IRQ",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 3,
+      "country": "IRQ",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "UNVERIFIED_DIRECTORY_ADDRESS",
+      "country": "IRQ",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.iraqfa.com"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "IRQ",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/IRQ",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.ifa.iq"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IRQ",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IRQ",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 3,
+      "country": "IRQ",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IRQ",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IRQ",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "BetExplorer",
+        "BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"
+      ],
+      [
+        "Wikidata",
+        "The read operation timed out"
+      ],
+      [
+        "Wikidata",
+        "HTTP host cooldown: query.wikidata.org"
+      ],
+      [
+        "IRQC",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "IRQ",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/70/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Iraq Stars League",
+      "participants": [
+        {
+          "name": "Al-Karma",
+          "sourceId": "103329"
+        },
+        {
+          "name": "Golan SC",
+          "sourceId": "109254"
+        },
+        {
+          "name": "Al-Gharraf SC",
+          "sourceId": "122002"
+        },
+        {
+          "name": "Al-Shorta SC",
+          "sourceId": "13593"
+        },
+        {
+          "name": "Erbil SC",
+          "sourceId": "13595"
+        },
+        {
+          "name": "Duhok SC",
+          "sourceId": "13598"
+        },
+        {
+          "name": "Al-Talaba SC",
+          "sourceId": "21726"
+        },
+        {
+          "name": "Al-Quwa Al-Jawiya",
+          "sourceId": "23805"
+        },
+        {
+          "name": "Al-Zawraa SC",
+          "sourceId": "23806"
+        },
+        {
+          "name": "Al-Mina'a SC",
+          "sourceId": "28333"
+        },
+        {
+          "name": "Al-Karkh SC",
+          "sourceId": "31272"
+        },
+        {
+          "name": "Karbala'a FC",
+          "sourceId": "39299"
+        },
+        {
+          "name": "Zakho SC",
+          "sourceId": "39637"
+        },
+        {
+          "name": "Al-Kahrbaa Club",
+          "sourceId": "42035"
+        },
+        {
+          "name": "Diyala SC",
+          "sourceId": "42036"
+        },
+        {
+          "name": "Al-Naft SC",
+          "sourceId": "42274"
+        },
+        {
+          "name": "Naft Missan",
+          "sourceId": "48098"
+        },
+        {
+          "name": "Ghaz Al-Shamal SC",
+          "sourceId": "59648"
+        },
+        {
+          "name": "Newroz SC",
+          "sourceId": "91740"
+        },
+        {
+          "name": "Mosul SC",
+          "sourceId": "94968"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "IRQ1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/IRQ1/saison_id/2026"
+    },
+    {
+      "country": "IRQ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Iraq Stars League",
+      "pageUrl": "https://en.wikipedia.org/wiki/Iraq_Stars_League",
+      "researchSectionLeads": [
+        {
+          "field": "evolution",
+          "heading": "History",
+          "revision": 1386831430,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1386831430#History"
+        },
+        {
+          "field": "format",
+          "heading": "Competition format",
+          "revision": 1386831430,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1386831430#Competition_format"
+        },
+        {
+          "field": "movement",
+          "heading": "Promotion and relegation",
+          "revision": 1386831430,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1386831430#Promotion_and_relegation"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Iraq Stars League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq",
+      "wikidataId": "Q248512"
+    },
+    {
+      "country": "IRQ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "NATIONAL_CUP",
+      "name": "Iraq FA Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Iraq_FA_Cup",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "Iraq FA Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq"
+    },
+    {
+      "country": "IRQ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq",
+      "kind": "LEAGUE_DIVISION",
+      "name": "Iraq Stars League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q248512",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q248512"
+    },
+    {
+      "country": "IRQ",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Iraq Stars League",
+      "pageUrl": "https://en.wikipedia.org/wiki/Iraq_Stars_League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Iraq Stars League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Iraq",
+      "wikidataId": "Q248512"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "country": "IRQ",
+      "name": "Iraq Stars League",
+      "category": "LEAGUE_DIVISION",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://iraqstarsleague.com/storage/regulations/0nngI290heLGZNTMOGwYOcBQkBrjanVDtrYglLq9.pdf",
+          "scope": "OFFICIAL_ARABIC_REGULATION_TEXT; screenshot cache miss",
+          "articles": [
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            69,
+            70,
+            71
+          ]
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraq_Stars_League",
+          "scope": "INDEXED_SECONDARY_DATES_NOT_RECONCILED"
+        },
+        {
+          "url": "https://www.rotascore.com/en/league/iraqi-stars-league/gy0or5jhl3oqwzv",
+          "scope": "INDEXED_CONFLICT_END_DATE"
+        }
+      ],
+      "format": {
+        "type": "DOUBLE_ROUND_ROBIN",
+        "teams": 20,
+        "rounds": 38,
+        "matches": 380,
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "teamsScope": "20 candidate source count; official art56 says annual count decided by executive"
+      },
+      "regulation": {
+        "ranking": [
+          "POINTS",
+          "OVERALL_GD",
+          "OVERALL_GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF",
+          "WINS",
+          "FEWER_RED",
+          "FEWER_YELLOW",
+          "DRAW_LOTS"
+        ],
+        "bench": 9,
+        "substitutions": 5,
+        "windows": 3,
+        "halfTimeFree": true,
+        "minimumRestHours": 72,
+        "restException": "Federation approval",
+        "yellowSuspensionThreshold": 5,
+        "redAutomaticSuspension": 1,
+        "disciplineScope": "per competition; transfer retains records; special time bans may cross competitions",
+        "withdrawal": "Before end first round invalidate all results; after first round retain first-round results, cancel unfinished second-round results as regulation specifies; federation exceptions possible."
+      },
+      "movement": {
+        "downRanks": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "upRanks": [
+          1,
+          2
+        ],
+        "condition": "FIFA approval or amendment of IFA statute art26(a) effective by 2027-05-30; otherwise prior 2025/26 movement system applies",
+        "fallback": "NOT_VERIFIED; no automatic reduction"
+      },
+      "qualification": {
+        "priority": [
+          "league1",
+          "league2",
+          "league3",
+          "cupWinner",
+          "cupRunnerUp",
+          "league4",
+          "league5",
+          "league6+"
+        ],
+        "allocation": [
+          "league1 AFC Elite",
+          "league2 AFC Two",
+          "league3 Arab Club Cup",
+          "cupWinner and cupRunnerUp Gulf Club Cup"
+        ],
+        "condition": "actual allocated seats/licensing; duplicates or ineligible replaced in same priority, redistribution if allocations change"
+      },
+      "roundDates": {
+        "startCandidate": "2026-08-14",
+        "endCandidates": [
+          "2027-05-28",
+          "2027-06-13"
+        ],
+        "conflict": true
+      },
+      "evolution": {
+        "plannedSizeChange": "20→18 conditional, not definitive"
+      },
+      "limits": "No full calendar, official 20 name reconciliation, prior fallback rule or confirmation of FIFA/statute condition. PDF text extracted; screenshot unavailable. No activation."
+    }
+  ]
+}

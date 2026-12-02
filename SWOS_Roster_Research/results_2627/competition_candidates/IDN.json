@@ -1,1 +1,568 @@
-{"archiveSourceLeads":[{"label":"Indonesia","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesi/indo2026.html"}],"country":"IDN","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Indonesian Super League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Indonesian Championship","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Liga Nusantara","sourceCategory":"LEAGUE_TIER","sourceTier":"3"}],"country":"IDN","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["format","movement"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.5","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":4,"country":"IDN","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"IDN","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.pssi.org/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"IDN","directory":"https://inside.fifa.com/en/about-fifa/associations/IDN","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.pssi.org"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IDN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IDN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"competitions":[{"name":"Indonesian Super League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Indonesian Championship","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"modStatementLeads":[{"adaptationMentioned":false,"mentions":{},"noteSha256":"1f89927beaccfb67eaf4b4c7562a3c3e3745767ef5902c28399fe62c16a185b7","structureTerms":["playoffs"]}],"name":"Liga Nusantara","sourceCategory":"LEAGUE_TIER","sourceTier":"3"}],"country":"IDN","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["format","movement"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.5","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":4,"country":"IDN","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IDN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"IDN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"competitions":[{"name":"Indonesian Super League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Indonesian Championship","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"modStatementLeads":[{"adaptationMentioned":false,"mentions":{},"noteSha256":"1f89927beaccfb67eaf4b4c7562a3c3e3745767ef5902c28399fe62c16a185b7","structureTerms":["playoffs"]}],"name":"Liga Nusantara","sourceCategory":"LEAGUE_TIER","sourceTier":"3"}],"country":"IDN","countryStatementLeads":[{"adaptationMentioned":false,"competitionsMentioned":[],"noteSha256":"1a0a9b70a182f71189c71f482a9e58baf703093e422bc724cc6f1fa25966a6e5","reviewTopics":["format"]}],"label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["format","movement"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.5","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"}],"lastSearch":{"complete":false,"errors":[["Wikidata","The read operation timed out"],["INP1","Requested season not evidenced or ambiguous: ['23/24']"],["INPI","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"IDN","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/68/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Super League","participants":[{"name":"Isenmulang Kalteng FC","sourceId":"100752"},{"name":"Arema FC","sourceId":"12971"},{"name":"PSM Makassar","sourceId":"14104"},{"name":"PERSIB Bandung","sourceId":"14105"},{"name":"Persik Kediri","sourceId":"14106"},{"name":"Persija Jakarta","sourceId":"14107"},{"name":"Persijap Jepara","sourceId":"14108"},{"name":"Persita Tangerang","sourceId":"14112"},{"name":"Persebaya Surabaya","sourceId":"31444"},{"name":"PSS Sleman","sourceId":"38560"},{"name":"Madura United FC","sourceId":"41654"},{"name":"Bali United FC","sourceId":"49425"},{"name":"Borneo FC Samarinda","sourceId":"50276"},{"name":"Bhayangkara Presisi Lampung FC","sourceId":"53944"},{"name":"PSIM Yogyakarta","sourceId":"70596"},{"name":"Dewa United Banten FC","sourceId":"72710"},{"name":"Garudayaksa FC","sourceId":"72750"},{"name":"Java United FC","sourceId":"97916"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"IN1L","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/IN1L/saison_id/2026"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Indonesia",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesi/indo2026.html"
+    }
+  ],
+  "country": "IDN",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Indonesian Super League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Indonesian Championship",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Liga Nusantara",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        }
+      ],
+      "country": "IDN",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "format",
+        "movement"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.5",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 4,
+      "country": "IDN",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "IDN",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.pssi.org/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "IDN",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/IDN",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.pssi.org"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IDN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IDN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Indonesian Super League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Indonesian Championship",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "modStatementLeads": [
+            {
+              "adaptationMentioned": false,
+              "mentions": {},
+              "noteSha256": "1f89927beaccfb67eaf4b4c7562a3c3e3745767ef5902c28399fe62c16a185b7",
+              "structureTerms": [
+                "playoffs"
+              ]
+            }
+          ],
+          "name": "Liga Nusantara",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        }
+      ],
+      "country": "IDN",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "format",
+        "movement"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.5",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 4,
+      "country": "IDN",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IDN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "IDN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Indonesian Super League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Indonesian Championship",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "modStatementLeads": [
+            {
+              "adaptationMentioned": false,
+              "mentions": {},
+              "noteSha256": "1f89927beaccfb67eaf4b4c7562a3c3e3745767ef5902c28399fe62c16a185b7",
+              "structureTerms": [
+                "playoffs"
+              ]
+            }
+          ],
+          "name": "Liga Nusantara",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "3"
+        }
+      ],
+      "country": "IDN",
+      "countryStatementLeads": [
+        {
+          "adaptationMentioned": false,
+          "competitionsMentioned": [],
+          "noteSha256": "1a0a9b70a182f71189c71f482a9e58baf703093e422bc724cc6f1fa25966a6e5",
+          "reviewTopics": [
+            "format"
+          ]
+        }
+      ],
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "format",
+        "movement"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.5",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "Wikidata",
+        "The read operation timed out"
+      ],
+      [
+        "INP1",
+        "Requested season not evidenced or ambiguous: ['23/24']"
+      ],
+      [
+        "INPI",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "IDN",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/68/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Super League",
+      "participants": [
+        {
+          "name": "Isenmulang Kalteng FC",
+          "sourceId": "100752"
+        },
+        {
+          "name": "Arema FC",
+          "sourceId": "12971"
+        },
+        {
+          "name": "PSM Makassar",
+          "sourceId": "14104"
+        },
+        {
+          "name": "PERSIB Bandung",
+          "sourceId": "14105"
+        },
+        {
+          "name": "Persik Kediri",
+          "sourceId": "14106"
+        },
+        {
+          "name": "Persija Jakarta",
+          "sourceId": "14107"
+        },
+        {
+          "name": "Persijap Jepara",
+          "sourceId": "14108"
+        },
+        {
+          "name": "Persita Tangerang",
+          "sourceId": "14112"
+        },
+        {
+          "name": "Persebaya Surabaya",
+          "sourceId": "31444"
+        },
+        {
+          "name": "PSS Sleman",
+          "sourceId": "38560"
+        },
+        {
+          "name": "Madura United FC",
+          "sourceId": "41654"
+        },
+        {
+          "name": "Bali United FC",
+          "sourceId": "49425"
+        },
+        {
+          "name": "Borneo FC Samarinda",
+          "sourceId": "50276"
+        },
+        {
+          "name": "Bhayangkara Presisi Lampung FC",
+          "sourceId": "53944"
+        },
+        {
+          "name": "PSIM Yogyakarta",
+          "sourceId": "70596"
+        },
+        {
+          "name": "Dewa United Banten FC",
+          "sourceId": "72710"
+        },
+        {
+          "name": "Garudayaksa FC",
+          "sourceId": "72750"
+        },
+        {
+          "name": "Java United FC",
+          "sourceId": "97916"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "IN1L",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/IN1L/saison_id/2026"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "country": "IDN",
+      "name": "BRI Super League",
+      "category": "LEAGUE_DIVISION",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://assets.ileague.id/uploads/files/regulasi-bri-super-league-2026-27-20261125130013-t1moeq.pdf",
+          "scope": "OFFICIAL_REGULATION_TEXT; screenshot cache miss",
+          "articles": [
+            3,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            44,
+            47
+          ]
+        },
+        {
+          "url": "https://ileague.id/news/detail/i-league-umumkan-jadwal-kompetisi-musim-2026-27",
+          "scope": "OFFICIAL_ANNOUNCEMENT_2026-05-21"
+        },
+        {
+          "url": "https://www.ileague.id/press/detail/i-league-sesuaikan-jadwal-bri-super-league-2026-27-dan-i-league-cup-2026-27",
+          "scope": "INDEXED_OFFICIAL_NOTICE_LATER_REVISION; full fetch unavailable"
+        }
+      ],
+      "participants": {
+        "count": 18,
+        "officialNames": [
+          "Arema FC",
+          "Bali United FC",
+          "Bhayangkara Presisi Lampung FC",
+          "Borneo FC Samarinda",
+          "Dewa United Banten FC",
+          "Garudayaksa FC",
+          "Isenmulang Kalteng Football Club",
+          "Java United FC",
+          "Madura United FC",
+          "PERSEBAYA Surabaya",
+          "PERSIB Bandung",
+          "PERSIJA Jakarta",
+          "PERSIJAP Jepara",
+          "PERSIK Kediri",
+          "PERSITA",
+          "PSIM Yogyakarta",
+          "PSM Makassar",
+          "PSS Sleman"
+        ],
+        "join": "18/18 nominal label match; explicit aliases Isenmulang Kalteng Football Club=Isenmulang Kalteng FC, PERSITA=Persita Tangerang; no native UUID or player membership certification"
+      },
+      "format": {
+        "type": "DOUBLE_ROUND_ROBIN",
+        "teams": 18,
+        "rounds": 34,
+        "matches": 306,
+        "points": [
+          3,
+          1,
+          0
+        ]
+      },
+      "regulation": {
+        "bench": 12,
+        "substitutions": 5,
+        "windows": 3,
+        "halfTimeFree": true,
+        "concussionExtra": true,
+        "registeredRoster": [
+          18,
+          35
+        ],
+        "minimumGK": 3,
+        "foreignRegistered": 11,
+        "foreignStarting": 7,
+        "foreignBench": 2,
+        "foreignOnPitch": 7,
+        "ranking": [
+          "POINTS",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF",
+          "OVERALL_GD",
+          "OVERALL_GF",
+          "FAIR_PLAY",
+          "DRAW_LOTS"
+        ],
+        "h2h": "Equal games and mutual meetings; reapply to still tied subset; if still unresolved discard H2H calculations and return to overall criteria; exact multiway implementation to verify.",
+        "withdrawal": "After start cancel scheduled games and remove points/goals for withdrawing club and opponents from standings; preserve historical fixture audit, not delete persistent results.",
+        "discipline": "Further detailed thresholds and fair play appendix remain to extract"
+      },
+      "movement": {
+        "downRanks": [
+          16,
+          17,
+          18
+        ],
+        "target": "Championship 2027/28",
+        "up": "Not yet verified against second tier"
+      },
+      "qualification": {
+        "AFC": "League ranks subject to PSSI/AFC allocations and 2026/27 licence, 2027/28",
+        "AFF": "Top ranks subject to PSSI/AFF; exact slots unknown"
+      },
+      "roundDates": {
+        "announcedStart": "2026-09-04",
+        "revisedSchedule": "Late November notice; no complete match-day list extracted"
+      },
+      "evolution": {
+        "leagueCup": "Official May announcement of new parallel League Cup 2026/27; later indexed revised schedule notice; format and participant eligibility remain open"
+      },
+      "limits": "18 official participant labels compared with candidate source list; no runtime club registration. July1 current league edition not started per announcement, prior edition qualification history separate. No future scores or actual fixture IDs. PDF page screenshot unavailable; regulation partial at whole-field level. SourceId must be taken from actual observation rather than assumed."
+    }
+  ]
+}

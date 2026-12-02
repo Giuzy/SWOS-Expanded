@@ -1,1 +1,793 @@
-{"archiveSourceLeads":[{"label":"Bangladesh","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesb/bang2026.html"}],"country":"BAN","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Bangladeshi Premier League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Bangladeshi Champions League","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Federation Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Independence Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"BAN","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.2","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"BAN","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"CORROBORATED_BY_FIFA","country":"BAN","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.bff.com.bd/"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"BAN","directory":"https://inside.fifa.com/en/about-fifa/associations/BAN","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Teams","parent":"https://www.bff.com.bd","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/teams"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Leagues and tournaments","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/leagues-tournaments"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Men's","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/mens-leagues-tournaments"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Domestic","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/mens-domestic-leagues"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Independent Club","parent":"https://www.bff.com.bd","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/independent-club"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Bangladesh Championship League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/bangladesh-championship-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Bangabandhu National Championship","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/bangabandhu-national-championship"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"1st Division Football League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/1st-division-football-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"2nd Division Football League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/2nd-division-football-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"3rd Division Football League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/3rd-division-football-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Pioneer Football League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/pioneer-football-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"BPL Under 18 Club Championship","parent":"https://www.bff.com.bd","reviewTopics":["identity","name","participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/bpl-under-18-club-championship"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Bangladesh Champions League","parent":"https://www.bff.com.bd","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/bangladesh-champions-league"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"BFF Structure","parent":"https://www.bff.com.bd","reviewTopics":["format"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/bff-structure"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Statute","parent":"https://www.bff.com.bd","reviewTopics":["regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/statute"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"Regulations","parent":"https://www.bff.com.bd","reviewTopics":["format","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/category/regulations"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"BAN","documentKind":"HTML_LINK","label":"/news/what-s-coming-up-in-2025-for-our-national-men-s-football-team","parent":"https://www.bff.com.bd","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.bff.com.bd/news/what-s-coming-up-in-2025-for-our-national-men-s-football-team"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"BAN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"BAN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"BAN","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"BAN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"BAN","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"}],"lastSearch":{"complete":false,"errors":[["Wikidata","The read operation timed out"],["Wikidata","HTTP host cooldown: query.wikidata.org"],["BGDP","No Transfermarkt table"],["BGF2","No Transfermarkt table"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"FOUND"}},"observations":[{"country":"BAN","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/16/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"BFL","participants":[{"name":"PWD SC (Dhaka)","sourceId":"132783"},{"name":"City Club (Dhaka)","sourceId":"132850"},{"name":"Chattogram City","sourceId":"138681"},{"name":"Brothers Union","sourceId":"15729"},{"name":"Mohammedan SC (Dhaka)","sourceId":"5700"},{"name":"Arambagh KS","sourceId":"65792"},{"name":"Bashundhara Kings","sourceId":"65793"},{"name":"Rahmatganj MFS","sourceId":"65795"},{"name":"Bangladesh Police FC","sourceId":"75925"},{"name":"Fakirerpool Young Men's Club","sourceId":"77132"},{"name":"Dhaka Wanderers","sourceId":"77135"},{"name":"Fortis FC","sourceId":"92225"},{"name":"Abahani Limited Dhaka","sourceId":"998"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"BGD1","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/BGD1/saison_id/2026"},{"country":"BAN","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Independence Cup","pageUrl":"https://en.wikipedia.org/wiki/Independence_Cup_%28Bangladesh%29","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Independence Cup (Bangladesh)","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh","wikidataId":"Q25241812"},{"country":"BAN","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Federation Cup","officialSourceLeads":["http://www.bffonline.com"],"pageUrl":"https://en.wikipedia.org/wiki/Federation_Cup_%28Bangladesh%29","researchSectionLeads":[{"field":"format","heading":"Competition format","revision":1374579392,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1374579392#Competition_format"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Federation Cup (Bangladesh)","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh","wikidataId":"Q4704214"},{"country":"BAN","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh","kind":"NATIONAL_CUP","name":"Independence Cup","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q25241812","sourceUrl":"https://www.wikidata.org/wiki/Q25241812"},{"country":"BAN","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"NATIONAL_CUP","name":"Federation Cup","officialSourceLeads":["http://www.bffonline.com"],"pageUrl":"https://en.wikipedia.org/wiki/Federation_Cup_%28Bangladesh%29","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Federation Cup (Bangladesh)","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh","wikidataId":"Q4704214"},{"country":"BAN","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh","kind":"NATIONAL_CUP","name":"Federation Cup","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q4704214","sourceUrl":"https://www.wikidata.org/wiki/Q4704214"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Bangladesh",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesb/bang2026.html"
+    }
+  ],
+  "country": "BAN",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Bangladeshi Premier League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Bangladeshi Champions League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Federation Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Independence Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "BAN",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.2",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "BAN",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "CORROBORATED_BY_FIFA",
+      "country": "BAN",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.bff.com.bd/"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "BAN",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/BAN",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Teams",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/teams"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Leagues and tournaments",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/leagues-tournaments"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Men's",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/mens-leagues-tournaments"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Domestic",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/mens-domestic-leagues"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Independent Club",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/independent-club"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Bangladesh Championship League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/bangladesh-championship-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Bangabandhu National Championship",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/bangabandhu-national-championship"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "1st Division Football League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/1st-division-football-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "2nd Division Football League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/2nd-division-football-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "3rd Division Football League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/3rd-division-football-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Pioneer Football League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/pioneer-football-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "BPL Under 18 Club Championship",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name",
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/bpl-under-18-club-championship"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Bangladesh Champions League",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/bangladesh-champions-league"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "BFF Structure",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "format"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/bff-structure"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Statute",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/statute"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "Regulations",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "format",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/category/regulations"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "BAN",
+      "documentKind": "HTML_LINK",
+      "label": "/news/what-s-coming-up-in-2025-for-our-national-men-s-football-team",
+      "parent": "https://www.bff.com.bd",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.bff.com.bd/news/what-s-coming-up-in-2025-for-our-national-men-s-football-team"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "BAN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "BAN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "BAN",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "BAN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "BAN",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "Wikidata",
+        "The read operation timed out"
+      ],
+      [
+        "Wikidata",
+        "HTTP host cooldown: query.wikidata.org"
+      ],
+      [
+        "BGDP",
+        "No Transfermarkt table"
+      ],
+      [
+        "BGF2",
+        "No Transfermarkt table"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "FOUND"
+    }
+  },
+  "observations": [
+    {
+      "country": "BAN",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/16/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "BFL",
+      "participants": [
+        {
+          "name": "PWD SC (Dhaka)",
+          "sourceId": "132783"
+        },
+        {
+          "name": "City Club (Dhaka)",
+          "sourceId": "132850"
+        },
+        {
+          "name": "Chattogram City",
+          "sourceId": "138681"
+        },
+        {
+          "name": "Brothers Union",
+          "sourceId": "15729"
+        },
+        {
+          "name": "Mohammedan SC (Dhaka)",
+          "sourceId": "5700"
+        },
+        {
+          "name": "Arambagh KS",
+          "sourceId": "65792"
+        },
+        {
+          "name": "Bashundhara Kings",
+          "sourceId": "65793"
+        },
+        {
+          "name": "Rahmatganj MFS",
+          "sourceId": "65795"
+        },
+        {
+          "name": "Bangladesh Police FC",
+          "sourceId": "75925"
+        },
+        {
+          "name": "Fakirerpool Young Men's Club",
+          "sourceId": "77132"
+        },
+        {
+          "name": "Dhaka Wanderers",
+          "sourceId": "77135"
+        },
+        {
+          "name": "Fortis FC",
+          "sourceId": "92225"
+        },
+        {
+          "name": "Abahani Limited Dhaka",
+          "sourceId": "998"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "BGD1",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/BGD1/saison_id/2026"
+    },
+    {
+      "country": "BAN",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Independence Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Independence_Cup_%28Bangladesh%29",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Independence Cup (Bangladesh)",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh",
+      "wikidataId": "Q25241812"
+    },
+    {
+      "country": "BAN",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Federation Cup",
+      "officialSourceLeads": [
+        "http://www.bffonline.com"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Federation_Cup_%28Bangladesh%29",
+      "researchSectionLeads": [
+        {
+          "field": "format",
+          "heading": "Competition format",
+          "revision": 1374579392,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1374579392#Competition_format"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Federation Cup (Bangladesh)",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh",
+      "wikidataId": "Q4704214"
+    },
+    {
+      "country": "BAN",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh",
+      "kind": "NATIONAL_CUP",
+      "name": "Independence Cup",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q25241812",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q25241812"
+    },
+    {
+      "country": "BAN",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "NATIONAL_CUP",
+      "name": "Federation Cup",
+      "officialSourceLeads": [
+        "http://www.bffonline.com"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Federation_Cup_%28Bangladesh%29",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Federation Cup (Bangladesh)",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh",
+      "wikidataId": "Q4704214"
+    },
+    {
+      "country": "BAN",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Bangladesh",
+      "kind": "NATIONAL_CUP",
+      "name": "Federation Cup",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q4704214",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q4704214"
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-02",
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "world": "2627",
+      "season": "2026/27",
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "category": "LEAGUE_DIVISION",
+      "country": "BAN",
+      "name": "Bangladesh Football League",
+      "fields": {
+        "name": "P",
+        "identity": "P",
+        "participants": "P",
+        "format": "P",
+        "regulation": "I",
+        "movement": "P",
+        "qualification": "I",
+        "july1": "?",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "sources": [
+        {
+          "url": "https://www.thedailystar.net/sports/football/news/bff-emergency-meeting-halts-bfl-relegation-promotes-3-clubs-bcl-4238511",
+          "scope": "SECONDARY_REPORT_OF_BFF_DECISION"
+        },
+        {
+          "url": "https://www.thedailystar.net/sports/football/news/ready-or-not-the-bfl-begins-today-4275686",
+          "scope": "INDEXED_2026-09-18_OPENING_REPORT"
+        },
+        {
+          "url": "https://it.wikipedia.org/wiki/Football_League_2026-2027_%28Bangladesh%29",
+          "scope": "SECONDARY_CONFLICTING_OPEN_DATE"
+        },
+        {
+          "url": "https://www.thedailystar.net/sports/football/news/domestic-football-return-national-stadium-after-long-layoff-4271026",
+          "scope": "INDEXED_FEDERATION_CUP_2026_27_REPORT"
+        },
+        {
+          "url": "https://www.bff.com.bd/index.php/category/regulations",
+          "scope": "OFFICIAL_DIRECTORY_PRIOR_EDITION_REGULATIONS_NOT_CURRENT"
+        }
+      ],
+      "format": {
+        "teams": 13,
+        "cycles": "unknown; do not assume RR2"
+      },
+      "movement": {
+        "priorEditionRelegationFrozen": true,
+        "priorEditionPromotions": 3,
+        "priorPromotedCandidates": [
+          "Chattogram City",
+          "City Club",
+          "Dhaka Wanderers"
+        ],
+        "future": "unknown"
+      },
+      "roundDates": {
+        "reportedStart": "2026-09-18",
+        "otherSourceStart": "2026-09-28",
+        "conflict": true
+      },
+      "relatedCup": {
+        "name": "Federation Cup",
+        "entrants": 13,
+        "groupStageWindow": [
+          "2026-09-22",
+          "2027-01-12"
+        ],
+        "knockoutMatchesCandidate": 4,
+        "scope": "secondary; exact group format and ties unresolved"
+      },
+      "evolution": {
+        "expansion": "10→13; exceptional prior season freeze not permanent rule"
+      },
+      "limits": "No current regulation, exact league cycles/dates or promotion for 2027/28. No score imported."
+    }
+  ]
+}

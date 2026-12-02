@@ -134,7 +134,18 @@ def _next_entrants(c, n_participants, late_phase):
     leagues = [{'country': sel['country'], 'comp_id': sel['compId'], 'division': d} for d in sel['divisions']]
     out, unmapped = [], []
     ny = (c.get('qualification') or {}).get('nextYear') or {}
-    if late_phase is not None:
+    if late_phase is not None and c.get('lateEntrantsFrom'):
+        link = c['lateEntrantsFrom']
+        count = link.get('expectedCount')
+        if (type(count) is int and 0 < count <= n_participants and
+                isinstance(link.get('competitionRef'), str) and
+                c['phases'][late_phase].get('newEntrants') == count):
+            out.append({'source': 'LEAGUE_MEMBERS', 'competition_ref': link['competitionRef'],
+                        'expected_count': count, 'join_phase': late_phase,
+                        'only_members_of': leagues, 'skip_qualified': True})
+        else:
+            unmapped.append('exact late entrant source identity or count pending in the research')
+    elif late_phase is not None:
         slots = ny.get('otherSerieCSlots') or []
         if (str(ny.get('default', '')).lower().startswith('cup winner') and len(slots) == len(leagues) and
                 'runners-up' in str(ny.get('otherEntry', '')).lower()):
@@ -321,6 +332,110 @@ def embedded_fields(emb):
     return f
 
 
+def _seeded_cup(c):
+    """Generic fixed access-list graph. Accept only the explicit researched
+    seed order, links and dates; a candidate is never promoted by this adapter."""
+    out, unmapped = {}, {}
+    sources = c.get('sources') or []
+    sources = [{'url': x['url'], 'ref': x.get('description', '')} for x in sources
+               if isinstance(x, dict) and str(x.get('url', '')).startswith('http')]
+    try:
+        db = c['nativeDb']
+        nk = _native_keys({'nativeDbPath': db['path']})
+        entries = sorted(c['participants'], key=lambda x: x['seed'])
+        n = len(entries)
+        if not 2 <= n <= 128 or [x['seed'] for x in entries] != list(range(1, n + 1)):
+            raise ValueError('non-contiguous entry seeds')
+        if len({x['uuid'] for x in entries}) != n or any(nk.get(x['uuid']) != x['ceKey'] for x in entries):
+            raise ValueError('native UUID/slot mismatch')
+        country = int(c['country'])
+        if any(not x['ceKey'].startswith(str(country) + ':') for x in entries):
+            raise ValueError('foreign or mismatched native identity')
+        out['identity'] = {'name': c['displayName'].upper(), 'country': country, 'type': 1}
+        out['participants'] = {'first_edition': {'year': int(c['edition'][:4]),
+            'entrants': [{'club': x['ceKey'], 'source': 'VERIFIED', 'join_phase': x['joinPhase']} for x in entries]}}
+        if c.get('nextEntrants'):
+            out['participants']['next_entrants'] = c['nextEntrants']
+        else:
+            unmapped['participants'] = ['verified successor access list and replacement rules pending in the research']
+        graph = c.get('phaseGraph') or []
+        research_phases = c.get('phases') or []
+        if not graph or len(graph) != len(research_phases):
+            raise ValueError('complete explicit phase graph pending in the research')
+        used_seeds = {}
+        phases, cal = [], {}
+        total = 0
+        for i, (g, ph) in enumerate(zip(graph, research_phases)):
+            ties = g['ties']
+            legs = ph['legs']
+            if not 1 <= len(ties) <= 64 or len(ties) != ph['ties'] or legs not in (1, 2):
+                raise ValueError('invalid phase cardinality')
+            prev = len(graph[i-1]['ties']) if i else 0
+            used_winners = set()
+            for tie in ties:
+                for side in ('home', 'away'):
+                    v = tie[side]
+                    if set(v) == {'entry_seed'}:
+                        seed = v['entry_seed']
+                        if type(seed) is not int or not 1 <= seed <= n or seed in used_seeds:
+                            raise ValueError('invalid or repeated entry seed')
+                        used_seeds[seed] = i
+                    elif set(v) == {'winner'}:
+                        pp, tt = v['winner']
+                        if not i or pp != i-1 or type(tt) is not int or not 1 <= tt <= prev or tt in used_winners:
+                            raise ValueError('invalid or repeated preceding-round winner')
+                        used_winners.add(tt)
+                    else:
+                        raise ValueError('unknown graph selector')
+            if used_winners != set(range(1, prev + 1)):
+                raise ValueError('missing preceding-round winner')
+            if ph.get('participants') != 2 * len(ties):
+                raise ValueError('phase participant count mismatch')
+            p = {'kind': 'KNOCKOUT', 'pairing': 'SOURCES', 'higher_home': g['higherHome'],
+                 'ties': ties, 'match': g['match']}
+            if g.get('hostRule'):
+                p['host_rule'] = g['hostRule']
+            if g.get('hostDraw'):
+                p['host_draw'] = True
+            if p['match'].get('legs') != legs:
+                raise ValueError('match leg mismatch')
+            phases.append(p)
+            total += len(ties) * legs
+            dates = ph.get('dates') or []
+            if not dates:
+                raise ValueError('phase dates pending in the research')
+            lo = datetime.date.fromisoformat(min(dates)) - datetime.timedelta(days=3)
+            hi = datetime.date.fromisoformat(max(dates)) + datetime.timedelta(days=3)
+            cal[str(i)] = {'window': {'first': md(lo.isoformat()), 'last': md(hi.isoformat()), 'weekdays': weekdays(dates)}}
+            td = g.get('firstEditionTieDays')
+            if td:
+                if len(td) != len(ties) * legs or any(x not in dates for x in td):
+                    raise ValueError('tie date count or window mismatch')
+                cal[str(i)]['first_edition_tie_days'] = td
+        if (used_seeds != {x['seed']: x['joinPhase'] for x in entries} or
+                len(graph[-1]['ties']) != 1 or total != c['totalMatches']):
+            raise ValueError('entry phase, final or total match mismatch')
+        out['format'] = {'seeded_bracket': True, 'phases': phases}
+        out['calendar'] = {'phases': cal}
+        if c.get('expiry'):
+            out['calendar']['expiry'] = c['expiry']
+        else:
+            unmapped['calendar'] = ['edition renewal template pending in the research']
+        if c.get('ceMatchRules'):
+            out['regulation'] = {'match': c['ceMatchRules']}
+        else:
+            unmapped['regulation'] = ['complete CE match regulation pending in the research']
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        unmapped.setdefault('format', []).append('seed graph: %s (pending in the research)' % exc)
+    verification = c.get('verification') or {}
+    for key in ('identity', 'participants', 'format', 'calendar', 'regulation'):
+        if verification.get(key) != 'V':
+            unmapped.setdefault(key, []).append('seeded cup card %s not V (pending in the research)' % key)
+    if verification.get('qualification') not in ('V', 'NA'):
+        unmapped.setdefault('qualification', []).append('outgoing qualification routes pending in the research')
+    return out, unmapped, sources
+
+
 def derive(row):
     """-> {'values','sources','unmapped','structures','league'}; values empty when nothing usable."""
     if row.get('ceDefinitionCompilerInput'):
@@ -328,6 +443,9 @@ def derive(row):
         return {'values': {k: v for k, v in r.items() if k != 'sources'}, 'sources': r.get('sources') or [],
                 'unmapped': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
     st = [k for k in LEAGUE_STRUCTURES if k in row]
+    if row.get('seededCupResearchInput'):
+        vals, un, src = _seeded_cup(row['seededCupResearchInput'])
+        return {'values': vals, 'sources': src, 'unmapped': un, 'structures': ['seededCupResearchInput'], 'league': False}
     if row.get('cupResearchInput'):
         vals, un, src = _cup(row['cupResearchInput'])
         return {'values': vals, 'sources': src, 'unmapped': un, 'structures': ['cupResearchInput'] + st,

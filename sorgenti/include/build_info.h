@@ -363,7 +363,8 @@
 /* v387: bottom-division pools up to 15 direct exchanges / 16 clubs (was 3 / 8); CAPACITY log line of the shared pool;
  * data compiler (tools/data_compiler) and a faster CE gate harness. No CAR format change. Windows gameplay NOT PROVEN. */
 /* v388 candidate: ranked postseason parser reports phase and link failures; no sporting rules relaxed. */
-#define SWOS_EXPANDED_VERSION "00.13.388"
+/* v389 candidate: opt-in exact same-season membership qualification count; Italy research, no cup activation. */
+#define SWOS_EXPANDED_VERSION "00.13.389"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

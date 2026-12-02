@@ -97,11 +97,13 @@ def from_row(row, country):
             f['matrixState'] = 'V'
             if name in unmapped:
                 f['unmapped'] = unmapped[name]
+        if name in unmapped:
+            f['unmapped'] = unmapped[name]  # include incomplete research even when no normalized value exists
         fields[name] = f
     if 'identity' in reviewed and fields.get('identity'):
         # the matrix keeps identity P only because the numeric CE id is absent; the id is assigned
         # deterministically (ids.py) and the name field carries the verification
-        if states.get('name') == 'V' and 'country' in reviewed['identity']:
+        if states.get('name') == 'V' and 'country' in reviewed['identity'] and 'identity' not in unmapped:
             fields['identity']['state'] = 'V'
             fields['identity']['identityBasis'] = 'name V; numeric id assigned by ids.py'
     # calendar is split in the matrix (roundDates/competitionDays); keep it explicit

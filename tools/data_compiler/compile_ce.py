@@ -116,6 +116,9 @@ def compile_packet(p, contract, approved_partial=()):
     if p['identity']['category'] == 'LEAGUE_DIVISION':
         res.update(status='LEAGUE_ROUTE', reason='league divisions are published by definition_publish.py')
         return res
+    if p.get('_dependencyErrors'):
+        res.update(status='BLOCKED', reason='packet dependency: ' + '; '.join(p['_dependencyErrors']))
+        return res
     if p['world'] != '2627':
         res.update(status='BLOCKED', reason='9697 CE definition file not implemented in the engine (NOT CONNECTED)')
         return res
@@ -144,6 +147,14 @@ def compile_packet(p, contract, approved_partial=()):
                 deep_merge(defn, val)
     except ValueError as e:
         res.update(status='BLOCKED', reason=str(e))
+        return res
+    if defn.get('seeded_bracket') and (not defn.get('next_entrants') or any(
+            f.get(k, {}).get('unmapped') for k in ('identity', 'participants', 'format', 'calendar', 'regulation', 'qualification')) or
+            st.get('regulation') != 'PUBLISHABLE'):
+        res.update(status='BLOCKED', reason='seeded bracket requires verified successor sources, full rules and dates')
+        return res
+    if any('competition_ref' in sp for sp in defn.get('next_entrants', [])):
+        res.update(status='BLOCKED', reason='packet dependency: unresolved exact reference')
         return res
     need = defn.get('phases')
     if not isinstance(need, list) or not need:

@@ -87,18 +87,14 @@ uint8_t _expandedBusinessMaintenancePopupMode=2; /* MAINTENANCE */
 uint8_t _expandedBusinessTravelPopupMode=2; /* TRAVEL */
 uint8_t _expandedResults[5]={0},_expandedResultCount=0,_expandedResultHead=0;
 uint8_t _expandedTravelFatigue=0;
-uint8_t _expandedCurrentForm=65;
-uint8_t _expandedTeamMorale=65;
+uint8_t _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
+uint8_t _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
 /* No Expanded player-specific condition: only team form and morale.
  * The original SWOS PlayerFile.form and trialist/reserve semantics remain. */
 unsigned Expanded_TeamRecentForm(void) {
-    unsigned count=_expandedResultCount>5u?5u:_expandedResultCount;
-    if(!count) return 65u;
-    unsigned total=0;
-    for(unsigned i=0;i<count;i++) total+=_expandedResults[i]>3u?3u:_expandedResults[i];
-    unsigned recent=(total*100u)/(3u*count);
-    unsigned smoothed=(recent*count+65u*(5u-count)+2u)/5u;
-    return smoothed>_expandedTravelFatigue?smoothed-_expandedTravelFatigue:0u;
+    /* Team physical form is not derived from recent wins/losses.
+     * Keep the result ring for other readers, but freeze this metric. */
+    return EXPANDED_TEAM_MOOD_NEUTRAL;
 }
 unsigned Expanded_TeamCurrentPerformancePct(void) {
     return Expanded_TeamPerformancePct(_expandedCurrentForm,_expandedTeamMorale);
@@ -203,18 +199,16 @@ void Expanded_BusinessWeeklyStep(void) {
     unsigned recover=Expanded_FitnessRecovery(_expandedFacilityLevels[4]);
     _expandedTravelFatigue=_expandedTravelFatigue>recover?
          (uint8_t)(_expandedTravelFatigue-recover):0;
-    _expandedCurrentForm=(uint8_t)clamp100((int)_expandedCurrentForm+1);
-    /* Morale drifts gently toward 65 between matches. */
-    if(_expandedTeamMorale<65u) _expandedTeamMorale++;
-    else if(_expandedTeamMorale>65u) _expandedTeamMorale--;
+    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
+    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     if(_newBalance<0) _expandedBoardMood=(uint8_t)clamp100((int)_expandedBoardMood-1);
 }
 void Expanded_TrainingComplete(void) {
     unsigned gain=Expanded_TrainingGain(_expandedFacilityLevels[1],_expandedFacilityLevels[4]);
     _expandedTravelFatigue=_expandedTravelFatigue>gain?
          (uint8_t)(_expandedTravelFatigue-gain):0;
-    _expandedCurrentForm=(uint8_t)clamp100((int)_expandedCurrentForm+(int)(gain/3u+1u));
-    _expandedTeamMorale=(uint8_t)clamp100((int)_expandedTeamMorale+1);
+    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
+    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     /* Training retains SWOS's existing built-in player form mechanics;
      * it does not create a new player-specific condition stat. */
     /* Preserve SWOS's existing form and trialist handling. */
@@ -373,8 +367,7 @@ void Expanded_SentimentMatchResult(int result,int away) {
     _expandedResults[_expandedResultHead]=(uint8_t)(result>0?3:result<0?0:1);
     _expandedResultHead=(uint8_t)((_expandedResultHead+1u)%5u);
     if(_expandedResultCount<5) _expandedResultCount++;
-    _expandedTeamMorale=(uint8_t)clamp100((int)_expandedTeamMorale+
-        (result>0?3:result<0?-4:1));
+    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     /* Travel is charged per AWAY match, not every week.  Home = zero.
      * Original weeklyRunningCosts is club overhead, never mislabeled as travel.
      * All charges enter the same SWOS finance ledger and are saved. */
@@ -393,7 +386,7 @@ void Expanded_SentimentMatchResult(int result,int away) {
         unsigned fatigue=_expandedTravelFatigue+Expanded_AwayFatigue(_expandedFacilityLevels[2]);
         _expandedTravelFatigue=(uint8_t)(fatigue>60?60:fatigue);
     }
-    _expandedCurrentForm=(uint8_t)clamp100((int)_expandedCurrentForm+(result>0?3:result<0?-3:0)-(away?1:0));
+    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
     /* Dismissal is requested only here. The actual modal is opened from
      * PlayMatchMenu / NextMatch, never during the result callback. */
     if((unsigned)_expandedBoardMood+(unsigned)_expandedFanMood<40u)
@@ -458,8 +451,8 @@ static void ensure_club(void)
     _expandedBusinessStaffHover=0;
     _expandedResultCount=_expandedResultHead=_expandedTravelFatigue=0;
     memset(_expandedResults,0,sizeof _expandedResults);
-    _expandedCurrentForm=65;
-    _expandedTeamMorale=65;
+    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
+    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     _expandedFinanceSeasonView=0;
     _expandedBoardMood=(uint8_t)Expanded_InitialBoardLiking(
         _expandedManagerFame,_expandedContractPremiumPct,
@@ -485,8 +478,8 @@ void Expanded_EconomyReset(void)
     _expandedBusinessStaffHover=0;
     _expandedResultCount=_expandedResultHead=_expandedTravelFatigue=0;
     memset(_expandedResults,0,sizeof _expandedResults);
-    _expandedCurrentForm=65;
-    _expandedTeamMorale=65;
+    _expandedCurrentForm=EXPANDED_TEAM_MOOD_NEUTRAL;
+    _expandedTeamMorale=EXPANDED_TEAM_MOOD_NEUTRAL;
     _expandedLowConfidenceMatches=0;
     _expandedContractPremiumPct=0;_expandedSuccessfulRaises=0;
     s_expandedDismissalPending=0;

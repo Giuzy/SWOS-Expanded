@@ -41,7 +41,7 @@ import ce_contract  # noqa: E402
 STAGE_RULES = (
     ('PAIRING', ('pairing', 'pots', 'bands', 'seeding', 'constrained_draw', 'host_rule', 'host_draw', 'one_per_pot',
                  'pot_groups', 'pot_max_per_group', 'pot1_automatic', 'pot1_mandatory', 'pot1_best_of', 'slot1_pot',
-                 'fixed', 'early_draw', 'higher_home', 'draw_within_groups', 'host_rule', 'separate_paths', 'interim_pots', 'placeholder_pot', 'cross',
+                 'fixed', 'early_draw', 'higher_home', 'first_edition_order', 'draw_within_groups', 'host_rule', 'separate_paths', 'interim_pots', 'placeholder_pot', 'cross',
                  'pairs', 'additional_pairs', 'max_pairs_per_group', 'max_per_group', 'variants', 'two_leg_variants')),
     ('MATCH_RULES', ('match', 'legs', 'extra_time', 'penalties', 'away_goals', 'bench', 'subs', 'discipline', 'et',
                      'halftime_free', 'et_extra_subs', 'et_extra_windows', 'draw_penalties')),
@@ -50,13 +50,14 @@ STAGE_RULES = (
     ('TABLE_STAGE', ('groups', 'meetings', 'qualify', 'qualify_groups', 'best_thirds', 'third_mapping', 'group_labels',
                      'group_sizes', 'per_group', 'table', 'round_template', 'round_templates', 'win_groups')),
     ('LINKS', ('ties', 'source_phase', 'source_table_phase', 'winners', 'losers', 'from_round', 'sources',
-               'from_sources', 'join_phase', 'enter_phase')),
+               'from_sources', 'join_phase', 'enter_phase', 'entry_seed')),
 )
 TOP_RULES = (
     ('ENTRANTS', ('first_edition', 'next_entrants', 'allocation', 'participants', 'entrants', 'next_missing',
                   'direct', 'automatic', 'reserved', 'reserved_max', 'direct_total', 'direct_ranks', 'pool',
-                  'entry_by_rank', 'fallback_rank', 'reallocate', 'alt_competition', 'champion_competition',
+                  'entry_by_rank', 'fallback_rank', 'reallocate', 'alt_competition', 'champion_competition', 'expected_count', 'only_members_of', 'skip_qualified',
                   'extra_winner_competition', 'qualified', 'committed', 'committed_last')),
+    ('LINKS', ('seeded_bracket',)),
     ('RANKING', ('final_ranking', 'interim', 'placements_check', 'rank_from', 'rank_to', 'ranked_playoff',
                  'ranked_playoff_definition', 'rank_tiebreak', 'rank_hi', 'rank_lo')),
     ('EDITIONS', ('expiry', 'cycle_years', 'last_year', 'start_year_offset', 'family', 'year', 'year_offset',

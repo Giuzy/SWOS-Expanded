@@ -8587,6 +8587,9 @@ static void apply_semantic_load(const char *src, int src_size)
     memset(_careerUnavailablePlayerNames+340,0,170);
 #endif
     load_scalar_table(src, src_size, "career_scalars", s_career_scalars);
+    /* Expanded team mood is frozen by design; no stale saved modifier. */
+    _expandedCurrentForm=65u;
+    _expandedTeamMorale=65u;
     if (_expandedStadiumLevel < 1 || _expandedStadiumLevel > 5) _expandedStadiumLevel = 1;
     for (int i=0;i<8;i++)
         if (_expandedFacilityLevels[i]<1 || _expandedFacilityLevels[i]>5) _expandedFacilityLevels[i]=1;

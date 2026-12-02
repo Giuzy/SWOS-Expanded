@@ -96,6 +96,7 @@ def ce_packets(match):
                  key=ident['key'], name=name):
             chosen.append((path, p))
     assign_ids(chosen)
+    resolve_packet_refs(chosen)
     resolve_wildcards(chosen, ids.existing_definitions())
     return chosen, bad
 
@@ -154,12 +155,86 @@ def resolve_wildcards(chosen, defs):
             f.setdefault('unmapped', []).append('wildcard competition %r has no CE definition yet' % wn)
 
 
+def resolve_packet_refs(chosen, active=None):
+    """Resolve research packet keys only, never infer a club or competition by name.
+    Forward references are allowed in the same planned transaction."""
+    if active is None:
+        active = json.loads(compile_ce.CE_FILE.read_text(encoding='utf-8'))['competitions']
+    keys = {}
+    for d in active:
+        if d.get('packet_key') and type(d.get('id')) is int:
+            keys.setdefault(d['packet_key'], set()).add(d['id'])
+    for _, p in chosen:
+        v = (p['fields'].get('identity') or {}).get('value') or {}
+        if type(v.get('id')) is int:
+            keys.setdefault(p['identity']['key'], set()).add(v['id'])
+    selected = {p['identity']['key'] for _, p in chosen}
+    for _, p in chosen:
+        v = (p['fields'].get('participants') or {}).get('value') or {}
+        for src in v.get('next_entrants') or []:
+            if 'competition_ref' not in src:
+                continue
+            ref = src['competition_ref']
+            matches = keys.get(ref, set()) if isinstance(ref, str) else set()
+            if (not isinstance(ref, str) or not ref.startswith(p['world'] + ':') or
+                    ref == p['identity']['key'] or len(matches) != 1 or 'competition' in src):
+                p.setdefault('_dependencyErrors', []).append('unresolved exact packet reference %r' % ref)
+                continue
+            src['competition'] = next(iter(matches))
+            del src['competition_ref']
+            if ref in selected:
+                p.setdefault('_dependencyRefs', []).append(ref)
+
+
+def block_unready_refs(chosen, results, actions=None, post_keys=()):
+    """Propagate selected dependency failures before publication (including
+    merge conflicts). Mutual references are permitted if both definitions are ready;
+    the CE gate still checks actual sporting-year dependencies."""
+    by = {r['key']: r for r in results}
+    changed = False
+    while True:
+        step = False
+        for (_, p), r in zip(chosen, results):
+            if r['status'] != 'READY':
+                continue
+            for ref in p.get('_dependencyRefs', []):
+                dep = by.get(ref)
+                if (dep is None or dep['status'] != 'READY' or
+                        (actions is not None and ref not in post_keys and
+                         actions.get(ref) not in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT'))):
+                    r.update(status='BLOCKED', reason='packet dependency not ready: ' + ref)
+                    step = changed = True
+                    break
+        if not step:
+            return changed
+
+
+def packet_ref_selftest():
+    def pk(key, ident, refs=()):
+        return {'world': '2627', 'identity': {'key': key}, 'fields': {
+            'identity': {'value': {'id': ident}},
+            'participants': {'value': {'next_entrants': [{'competition_ref': x} for x in refs]}}}}
+    a, b = pk('2627:X:1', 1, ['2627:X:2']), pk('2627:X:2', 2)
+    chosen = [(None, a), (None, b)]
+    resolve_packet_refs(chosen, [])
+    assert a['fields']['participants']['value']['next_entrants'] == [{'competition': 2}]
+    assert a['_dependencyRefs'] == ['2627:X:2']
+    rs = [{'key': '2627:X:1', 'status': 'READY'}, {'key': '2627:X:2', 'status': 'BLOCKED'}]
+    assert block_unready_refs(chosen, rs) and rs[0]['status'] == 'BLOCKED'
+    c = pk('2627:X:3', 3, ['9697:X:2', '2627:X:4'])
+    resolve_packet_refs([(None, c)], [])
+    assert len(c['_dependencyErrors']) == 2
+    print('PASS exact packet references / missing or cross-world refusal / dependency propagation')
+
+
 def classify(p, r):
     """Why a competition is not published, in the user's six classes (first matching cause)."""
     if r['status'] == 'READY':
         return 'PRONTA'
     if r['status'] == 'NOT_CONNECTED' or (r.get('reason') or '').startswith('9697 CE definition file'):
         return 'CAPACITA CE MANCANTE'
+    if p.get('_dependencyErrors') or (r.get('reason') or '').startswith('packet dependency'):
+        return 'IDENTITA O DIPENDENZE IRRISOLTE'
     f = p['fields']
     if any(u for v in f.values() for u in (v.get('unmapped') or []) if 'pending in the research' not in u):
         return 'CAPACITA CE MANCANTE'
@@ -184,6 +259,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
     for path, err in bad:
         out.append('PACCHETTO NON VALIDO %s: %s' % (path.relative_to(ROOT), err))
     results = [compile_ce.compile_packet(p, contract, approved_partial) for _, p in chosen]
+    block_unready_refs(chosen, results)
     names = {p['identity']['key']: (((p['fields'].get('identity') or {}).get('value') or {}).get('name') or p.get('_name') or '')
              for _, p in chosen}
     # postseasons (id = league id + 1) are written to league_calendar.json TOGETHER with the promotion link of
@@ -203,6 +279,16 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
     post_keys = {r['key'] for r in posts}
     doc = json.loads(compile_ce.CE_FILE.read_text(encoding='utf-8'))
     new_doc, actions = compile_ce.merge_into(doc, [r for r in results if r['key'] not in post_keys])
+    # A rejected source cannot be bypassed by publishing a dependent candidate.
+    if block_unready_refs(chosen, results, actions, post_keys):
+        cal_bytes = cal_old
+        posts = []
+        for (_, p), r in zip(chosen, results):
+            if r['status'] == 'READY' and r['key'] in post_keys:
+                cal_bytes = compile_ce.postseason_calendar(cal_bytes, r['definition'], p['_upperDivision'])
+                posts.append(r)
+        post_keys = {r['key'] for r in posts}
+        new_doc, actions = compile_ce.merge_into(doc, [r for r in results if r['key'] not in post_keys])
     changed = new_doc != doc or cal_bytes != cal_old
     semantic = any(a in ('ADDED', 'UPDATED') for a in actions.values()) or bool(posts)   # ADOPTED = same definition + packet_key only
     gate_rep = None
@@ -222,7 +308,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
             gate_files['competitions/league_calendar.json'] = cal_bytes
         gate_rep = gate.run(gate_files, years=years)
     summary_at = len(out)   # the summary is placed BEFORE the per-competition detail
-    for r in results:
+    for (_, p), r in zip(chosen, results):
         line = '=== %s | %s | %s' % (r['key'], names.get(r['key'], ''), r['status'])
         if r.get('reason'):
             line += ' | ' + r['reason']
@@ -234,8 +320,11 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
             line += ' | ' + actions[r['key']]
         if gate_rep is not None and r['status'] == 'READY':
             line += ' | gate ' + gate.verdict(gate_rep, r['definition']['id'], years)
-        out.append(line)
+        out.append(line + ' | classe: ' + classify(p, r))
         out.append('    campi: ' + ', '.join('%s=%s' % kv for kv in r['fields'].items()))
+        for name, f in p['fields'].items():
+            for reason in f.get('unmapped') or []:
+                out.append('    lacuna %s: %s' % (name, reason))
     cls = {}
     for (_, p), r in zip(chosen, results):
         cls.setdefault(classify(p, r), []).append(r['key'])
@@ -250,6 +339,16 @@ def run_competitions(mode, match, apply, approved_partial, years, out):
             key = (classify(p, r) + ': ' + (r.get('reason') or ', '.join(r['notConnected'][:2]) or '?'))[:110]
             why[key] = why.get(key, 0) + 1
     head = ['RIEPILOGO COMPETIZIONI: %d pacchetti | %s' % (len(results), ' | '.join('%s=%d' % (k, len(v)) for k, v in sorted(cls.items())))]
+    modern = {}
+    og = 0
+    for (_, p), r in zip(chosen, results):
+        if p['world'] == '2627':
+            key = classify(p, r)
+            modern[key] = modern.get(key, 0) + 1
+        else:
+            og += 1
+    head += ['RIEPILOGO OPERATIVO 2627: %d pacchetti | %s' % (sum(modern.values()), ' | '.join('%s=%d' % kv for kv in sorted(modern.items()))),
+             'OG 9697 (fuori priorita corrente): %d pacchetti; dati conservati' % og]
     head += ['    %3d  %s' % (n, k) for k, n in sorted(why.items(), key=lambda kv: -kv[1])[:8]]
     out[summary_at:summary_at] = head
     published = 0
@@ -472,6 +571,7 @@ def main():
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     a = ap.parse_args()
     packets.selftest()
+    packet_ref_selftest()
     compile_ce.selftest()
     gate.selftest()
     review.selftest()

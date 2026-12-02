@@ -243,6 +243,17 @@ static uint64_t def_hash(const ExpCeDef *d)
 {
     uint64_t h=UINT64_C(14695981039346656037);
     uint32_t p;
+    for(p=0;p<d->nsources;++p) {
+        const ExpCeSourceSpec *sp=&d->sources[p];
+        if(sp->expected_count) {
+            uint32_t i,j;
+            const uint32_t values[]={p,sp->competition,sp->expected_count,sp->join_phase,sp->skip_qualified,sp->nmembers_of};
+            h^=0xEDu;h*=UINT64_C(1099511628211);
+            for(i=0;i<sizeof values/sizeof values[0];++i)for(j=0;j<4u;++j){h^=(uint8_t)(values[i]>>(8u*j));h*=UINT64_C(1099511628211);}
+            for(i=0;i<sp->nmembers_of;++i)for(j=0;j<4u;++j){h^=(uint8_t)(sp->members_of[i]>>(8u*j));h*=UINT64_C(1099511628211);}
+        }
+    }
+    if(d->seeded_bracket){h^=0xEBu;h*=UINT64_C(1099511628211);}
     if(d->cycle_years>1u){h^=0xCCu;h*=UINT64_C(1099511628211);h^=d->cycle_years;h*=UINT64_C(1099511628211);}
     if(d->start_year_offset){h^=0x5Fu;h*=UINT64_C(1099511628211);h^=d->start_year_offset;h*=UINT64_C(1099511628211);}
     for(p=0;p<d->nphases;++p) {
@@ -258,6 +269,8 @@ static uint64_t def_hash(const ExpCeDef *d)
         for(i=0;i<8u;++i){h^=(uint8_t)(r>>(8u*i));h*=UINT64_C(1099511628211);}
         for(i=0;i<4u;++i){h^=(uint8_t)(ph->host_nonmember_comp>>(8u*i));h*=UINT64_C(1099511628211);}
         if(ph->draw_in_groups || ph->draw_group_count || ph->host_mode){h^=0xA9u;h*=UINT64_C(1099511628211);h^=ph->draw_in_groups;h*=UINT64_C(1099511628211);h^=ph->draw_group_count;h*=UINT64_C(1099511628211);h^=ph->host_mode;h*=UINT64_C(1099511628211);}   /* only when used: historical hashes unchanged */
+        if(ph->first_host_order){h^=0xECu;h*=UINT64_C(1099511628211);}
+        if(d->seeded_bracket && ph->ntie_days){unsigned z,j;h^=0xEAu;h*=UINT64_C(1099511628211);for(z=0;z<ph->ntie_days;++z)for(j=0;j<4u;++j){h^=(uint8_t)((uint32_t)ph->tie_days[z]>>(8u*j));h*=UINT64_C(1099511628211);}}
         if(ph->nties){unsigned z;h^=0xE7u;h*=UINT64_C(1099511628211);
             for(z=0u;z<ph->nties*6u;++z){h^=ph->tsrc[z/6u][(z/3u)%2u][z%3u];h*=UINT64_C(1099511628211);}}
         if(ph->ngp){unsigned z;h^=0xE1u;h*=UINT64_C(1099511628211);
@@ -416,6 +429,52 @@ static int ranked_definition_valid(const ExpCeDef *d)
     }
     return previous==1u;
 }
+/* A strict single-elimination graph: each entry seed appears once, and
+ * each winner of the immediately previous phase appears once in the next.
+ * No arbitrary country policy, no synthetic winner, no second bracket state. */
+static uint32_t seeded_bracket_joins(const ExpCeDef *d,uint8_t *joins)
+{
+    uint32_t p,t,s,n=0u,i;
+    memset(joins,255,EXP_CE_MAX_ENTRANTS+1u);
+    for(p=0;p<d->nphases;++p) {
+        const ExpCePhaseDef *ph=&d->phases[p];
+        uint8_t used[EXP_CE_MAX_ENTRANTS/2u]={0};
+        const uint32_t prev=p?d->phases[p-1u].nties:0u;
+        if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->pairing!=EXP_CE_PAIR_SOURCES ||
+           !ph->nties || ph->nties>EXP_CE_MAX_ENTRANTS/2u || ph->byes ||
+           ph->parallel || ph->source_phase_p1 || ph->nhi || ph->entrants_qualified ||
+           ph->draw_in_groups || ph->fifa_seeding ||
+           (ph->host_mode && ph->host_mode!=3u) ||
+           (ph->first_host_order && ph->host_mode!=3u) ||
+           (ph->ntie_days && ph->ntie_days!=ph->nties*ph->match.legs))return 0;
+        for(t=0;t<ph->nties;++t)for(s=0;s<2u;++s) {
+            const uint8_t *x=ph->tsrc[t][s];
+            if(x[0]==6u) {
+                if(!x[1] || x[1]>EXP_CE_MAX_ENTRANTS || joins[x[1]]!=255u)return 0;
+                joins[x[1]]=(uint8_t)p;++n;
+            } else if(x[0]==2u && p && x[1]==p-1u && x[2] && x[2]<=prev) {
+                if(used[x[2]-1u]++)return 0;
+            } else return 0;
+        }
+        for(i=0;i<prev;++i)if(!used[i])return 0;
+    }
+    if(!d->nphases || d->phases[d->nphases-1u].nties!=1u || n<2u)return 0;
+    for(i=1u;i<=EXP_CE_MAX_ENTRANTS;++i)
+        if((i<=n)!=(joins[i]!=255u))return 0;
+    return n;
+}
+static int seeded_bracket_entries(const ExpCeDef *d,const ExpCeEntrant *en,uint32_t n)
+{
+    uint8_t joins[EXP_CE_MAX_ENTRANTS+1u],seen[EXP_CE_MAX_ENTRANTS+1u]={0};
+    uint32_t i,j,want=seeded_bracket_joins(d,joins);
+    if(!want || n!=want)return 0;
+    for(i=0;i<n;++i) {
+        const uint32_t seed=en[i].seed;
+        if(!seed || seed>n || seen[seed]++ || en[i].join_phase!=joins[seed])return 0;
+        for(j=0;j<i;++j)if(ExpandedClubKey_Equal(en[i].club,en[j].club))return 0;
+    }
+    return 1;
+}
 static int def_check(ExpCeDef *d)
 {
     uint32_t p;
@@ -495,6 +554,26 @@ static int def_check(ExpCeDef *d)
             snprintf(d->missing,sizeof d->missing,
                      "phase %u: qualifiers to next phase missing",(unsigned)p);
             return 0;
+        }
+    }
+    if(d->seeded_bracket) {
+        uint8_t joins[EXP_CE_MAX_ENTRANTS+1u];
+        if(d->origin!=EXP_CE_ORIGIN_JSON || d->ranked_groups || !seeded_bracket_joins(d,joins) ||
+           (d->nfirst && !seeded_bracket_entries(d,d->first,d->nfirst))) {
+            snprintf(d->missing,sizeof d->missing,"seeded_bracket: invalid graph or entry seeds");return 0;
+        }
+    } else {
+        for(p=0;p<d->nphases;++p) {
+            const ExpCePhaseDef *ph=&d->phases[p];uint32_t t,s;
+            if(ph->nties>8u || ph->host_mode==3u || ph->first_host_order) {
+                snprintf(d->missing,sizeof d->missing,"seeded_bracket required");return 0;
+            }
+            for(t=0;t<ph->nties;++t)for(s=0;s<2u;++s) {
+                const uint8_t *x=ph->tsrc[t][s];
+                if(x[0]==6u || ((x[0]==2u || x[0]==3u) && (!x[1] || x[2]>8u))) {
+                    snprintf(d->missing,sizeof d->missing,"seeded_bracket required for tie source");return 0;
+                }
+            }
         }
     }
     if(!ranked_definition_valid(d)){
@@ -1972,10 +2051,17 @@ static int club_in_current_edition(uint32_t comp,ExpandedClubKey c)
     }
     return best && entrant_has(best->entrants,best->nentrants,c);
 }
-static void apply_host_rule(const ExpCeDef *d,uint32_t phase,KoPair *pairs,uint32_t np)
+static void apply_host_rule(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,KoPair *pairs,uint32_t np)
 {
     const ExpCePhaseDef *ph=&d->phases[phase];
     uint32_t i;
+    if(ph->host_mode==3u) {
+        if(ph->first_host_order && e->year==d->first_year)return;
+        for(i=0;i<np;++i)if(pairs[i].hi.seed>pairs[i].lo.seed) {
+            const ExpCeEntrant x=pairs[i].hi;pairs[i].hi=pairs[i].lo;pairs[i].lo=x;
+        }
+        return;
+    }
     if(ph->host_mode && ph->match.legs==1u) {   /* v00.13.388: swap so that .hi hosts */
         for(i=0;i<np;++i) {
             int swap=0;
@@ -2205,7 +2291,7 @@ static int ko_pairs(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
 {
     if(!fifa_seed_entrants(d,e,phase,ent,n,why,whylen) ||
        !ko_pairs_raw(d,e,phase,ent,n,pairs,np,why,whylen))return 0;
-    apply_host_rule(d,phase,pairs,*np);
+    apply_host_rule(d,e,phase,pairs,*np);
     return 1;
 }
 /* v00.13.357 the registry the phase is being generated for (draw readers) */
@@ -2713,6 +2799,28 @@ static int best_thirds(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
     for(i=0;i<kp->thirds_count;++i)*mask|=(uint16_t)(1u<<(rows[i].group-1u));
     return 1;
 }
+static int seeded_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
+                                 const ExpCeEdition *e,uint32_t phase,ExpCeEntrant *out,uint32_t *n)
+{
+    const ExpCePhaseDef *ph=&d->phases[phase];
+    uint32_t t,s,k=0u;
+    *n=0u;
+    if(!phase && !seeded_bracket_entries(d,e->entrants,e->nentrants))return 0;
+    for(t=0;t<ph->nties;++t)for(s=0;s<2u;++s) {
+        const uint8_t *x=ph->tsrc[t][s];
+        uint32_t i;
+        ExpandedClubKey w={0},l={0};
+        if(x[0]==2u && ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(x[1],EXP_CE_KO_GROUP),
+                        x[2],&d->phases[x[1]].match,&w,&l)!=EXP_CE_TIE_DECIDED)return 0;
+        for(i=0;i<e->nentrants;++i) {
+            const ExpCeEntrant *en=&e->entrants[i];
+            if(x[0]==6u ? (en->seed==x[1] && en->join_phase==phase) : ExpandedClubKey_Equal(en->club,w))break;
+        }
+        if(i==e->nentrants || k>=EXP_CE_MAX_ENTRANTS || entrant_has(out,k,e->entrants[i].club))return 0;
+        out[k++]=e->entrants[i]; /* preserve original access-list seed, join and provenance */
+    }
+    *n=k;return 1;
+}
 static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                               const ExpCeEdition *e,const ExpCeHost *host,uint32_t phase,
                               ExpCeEntrant *out,uint32_t *n)
@@ -2722,6 +2830,7 @@ static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef 
     uint32_t nr=0u,t,s,k=0u;
     int have_table=0;
     *n=0u;
+    if(d->seeded_bracket)return seeded_phase_entrants(r,d,e,phase,out,n);
     if(!ph->nties || ph->nties>8u)return 0;
     for(t=0u;t<ph->nties;++t)
         for(s=0u;s<2u;++s) {
@@ -3157,6 +3266,19 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         }
         /* First-edition KO date lanes: extend the existing one-leg array
          * to tie-major [leg1,leg2] for two-leg ties. Date slots only. */
+        if(d->seeded_bracket && ph->ntie_days && ph->match.legs==1u && e->year==d->first_year) {
+            int32_t first=0,last=0;
+            if(!ph->has_window || ph->ntie_days!=np ||
+               !md_on_or_after(ph->window.first_m,ph->window.first_d,e->key.start_day,&first) ||
+               !md_on_or_after(ph->window.last_m,ph->window.last_d,first,&last)) {
+                snprintf(why,whylen,"phase %u: invalid one-leg date lanes",(unsigned)phase);
+                *block=EXP_CE_BLOCK_DATE_PLAN;goto done;
+            }
+            for(t=0;t<np;++t)if(ph->tie_days[t]<earliest || ph->tie_days[t]<first || ph->tie_days[t]>last) {
+                snprintf(why,whylen,"phase %u: one-leg date lane does not fit",(unsigned)phase);
+                *block=EXP_CE_BLOCK_DATE_PLAN;goto done;
+            }
+        }
         if(ph->ntie_days && ph->match.legs==2u && e->year==d->first_year) {
             int32_t first=0,last=0;
             if(!ph->has_window || ph->ntie_days!=np*2u ||
@@ -3971,6 +4093,26 @@ static const ExpCeEdition *same_season_edition(uint32_t comp,uint16_t year)
     }
     return NULL;
 }
+/* Opt-in exact source: distinguish unknown membership from a permanently
+ * invalid source, without waiting forever for a blocked indirect dependency. */
+static int exact_season_members(uint32_t comp,const ExpCeEdition *target,const ExpCeEdition **out)
+{
+    const ExpCeDef *sd=def_find(comp);
+    const ExpCeEdition *m=NULL;uint32_t i;
+    *out=NULL;
+    if(!sd || sd->world!=target->key.competition.world || sd->missing[0])return -1;
+    for(i=0;i<s_ce.neds;++i) {
+        const ExpCeEdition *x=&s_ce.eds[i];
+        if(x->def_id!=comp || x->year!=target->year)continue;
+        if(m || x->block || x->partial || x->key.competition.world!=target->key.competition.world)return -1;
+        m=x;
+    }
+    if(!m || !m->nentrants)return 0;
+    for(i=0;i<m->nentrants;++i)
+        if(m->entrants[i].club.kind!=EXP_PARTICIPANT_CLUB ||
+           m->entrants[i].club.world!=target->key.competition.world)return -1;
+    *out=m;return 1;
+}
 /* 1 eligible, 0 not eligible, -1 a required edition does not exist yet (wait) */
 static int source_eligible(const ExpCeSourceSpec *sp,const ExpCeEdition *e,ExpandedClubKey c)
 {
@@ -4027,11 +4169,25 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
         if(sp->source==EXP_CE_SRC_LEAGUE_MEMBERS) {
             /* v00.13.388: the clubs that are members of the same-season edition of `competition`
              * (promotion/relegation already applied by the CE), in that edition's order */
-            const ExpCeEdition *m=same_season_edition(sp->competition,e->year);
+            const ExpCeEdition *m=NULL;
             uint32_t q;
-            if(!m) {
-                if(!def_find(sp->competition)){snprintf(why,wl,"source %lu not defined",(unsigned long)sp->competition);return -1;}
-                return 0;   /* wait until that edition's participants are confirmed */
+            const uint32_t before=k;
+            if(sp->expected_count) {
+                int ms=exact_season_members(sp->competition,e,&m);
+                if(ms<0){snprintf(why,wl,"source %lu: membership not certified",(unsigned long)sp->competition);return -1;}
+                if(!ms)return 0;
+                for(q=0;q<sp->nmembers_of;++q) {
+                    const ExpCeEdition *eligible=NULL;
+                    ms=exact_season_members(sp->members_of[q],e,&eligible);
+                    if(ms<0){snprintf(why,wl,"membership source %lu not certified",(unsigned long)sp->members_of[q]);return -1;}
+                    if(!ms)return 0;
+                }
+            } else {
+                m=same_season_edition(sp->competition,e->year);
+                if(!m) {
+                    if(!def_find(sp->competition)){snprintf(why,wl,"source %lu not defined",(unsigned long)sp->competition);return -1;}
+                    return 0;   /* wait until that edition's participants are confirmed */
+                }
             }
             for(q=0;q<m->nentrants;++q) {
                 const ExpandedClubKey c=m->entrants[q].club;
@@ -4047,6 +4203,10 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LEAGUE_MEMBERS,0u,0u,(uint8_t)(k+1u),sp->join_phase,
                                               sp->competition,m->key.start_day};
                 ++k;
+            }
+            if(sp->expected_count && k-before!=sp->expected_count) {
+                snprintf(why,wl,"source %lu: expected %u members, got %lu",(unsigned long)sp->competition,(unsigned)sp->expected_count,(unsigned long)(k-before));
+                return -1;
             }
             continue;
         }
@@ -5920,7 +6080,12 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     if(mjson_find(j,l,"$.host_rule",&o,&ol)==MJSON_TOK_OBJECT) {
         double cc=0,cid=0,dv=0;
         char ht[32];
-        if(json_str(o,ol,"$.type",ht,sizeof ht) &&
+        if(json_str(o,ol,"$.type",ht,sizeof ht) && strcmp(ht,"ENTRY_SEED_HOSTS")==0) {
+            int b=0;
+            if(ph->kind!=EXP_CE_PHASE_KNOCKOUT){snprintf(ph->missing,sizeof ph->missing,"host_rule: KNOCKOUT only");return 0;}
+            ph->host_mode=3u;
+            if(mjson_get_bool(o,ol,"$.first_edition_order",&b)>0)ph->first_host_order=(uint8_t)(b!=0);
+        } else if(json_str(o,ol,"$.type",ht,sizeof ht) &&
            (strcmp(ht,"SECOND_DRAWN_HOSTS")==0 || strcmp(ht,"LATE_ENTRANT_HOSTS")==0)) {
             if(ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->match.legs!=1u) {
                 snprintf(ph->missing,sizeof ph->missing,"host_rule: single-leg KNOCKOUT only");return 0;
@@ -5962,16 +6127,17 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
         int to=0,tk,tkl,tv,tvl,tt;
         while((to=mjson_next(o,ol,to,&tk,&tkl,&tv,&tvl,&tt))>0) {
             unsigned side;
-            if(tt!=MJSON_TOK_OBJECT || ph->nties>=8u){snprintf(ph->missing,sizeof ph->missing,"ties");return 0;}
+            if(tt!=MJSON_TOK_OBJECT || ph->nties>=EXP_CE_MAX_ENTRANTS/2u){snprintf(ph->missing,sizeof ph->missing,"ties");return 0;}
             for(side=0u;side<2u;++side) {
                 const char *sp=NULL;int sl=0;
                 double a=0,b=0;
                 uint8_t *x=ph->tsrc[ph->nties][side];
                 if(mjson_find(o+tv,tvl,side?"$.away":"$.home",&sp,&sl)!=MJSON_TOK_OBJECT){
                     snprintf(ph->missing,sizeof ph->missing,"ties side");return 0;}
-                if(mjson_get_number(sp,sl,"$.rank",&a)>0 && a>=1 && a<=64){x[0]=1u;x[1]=(uint8_t)a;}
+                if(mjson_get_number(sp,sl,"$.entry_seed",&a)>0 && a>=1 && a<=EXP_CE_MAX_ENTRANTS && a==(uint32_t)a){x[0]=6u;x[1]=(uint8_t)a;}
+                else if(mjson_get_number(sp,sl,"$.rank",&a)>0 && a>=1 && a<=64){x[0]=1u;x[1]=(uint8_t)a;}
                 else if(mjson_get_number(sp,sl,"$.winner[0]",&a)>0 && mjson_get_number(sp,sl,"$.winner[1]",&b)>0 &&
-                        a>=1 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=8){x[0]=2u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
+                        a>=0 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=EXP_CE_MAX_ENTRANTS/2u && a==(uint32_t)a && b==(uint32_t)b){x[0]=2u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
                 else if(mjson_get_number(sp,sl,"$.loser[0]",&a)>0 && mjson_get_number(sp,sl,"$.loser[1]",&b)>0 &&
                         a>=1 && a<=EXP_CE_MAX_PHASES-1u && b>=1 && b<=8){x[0]=3u;x[1]=(uint8_t)a;x[2]=(uint8_t)b;}
                 else if(mjson_get_number(sp,sl,"$.group[0]",&a)>0 && mjson_get_number(sp,sl,"$.group[1]",&b)>0 &&
@@ -6022,7 +6188,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
             int off=0,k2,kl2,v2,vl2,t2;
             while((off=mjson_next(o,ol,off,&k2,&kl2,&v2,&vl2,&t2))>0) {
                 unsigned y,m,dd;char t3[16];int32_t idx=0;
-                if(t2!=MJSON_TOK_STRING || vl2!=12 || ph->ntie_days>=16u){snprintf(ph->missing,sizeof ph->missing,"first_edition_tie_days");return 0;}
+                if(t2!=MJSON_TOK_STRING || vl2!=12 || ph->ntie_days>=EXP_CE_MAX_ENTRANTS){snprintf(ph->missing,sizeof ph->missing,"first_edition_tie_days");return 0;}
                 memcpy(t3,o+v2+1,10u);t3[10]=0;
                 if(sscanf(t3,"%4u-%2u-%2u",&y,&m,&dd)!=3 ||
                    !ExpandedWorld_DateToIndex((ExpandedWorldDate){(uint16_t)y,(uint8_t)m,(uint8_t)dd},&idx)){
@@ -7031,6 +7197,15 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                                 sp->members_of[sp->nmembers_of++]=ExpCe_LeagueCompetitionId((uint8_t)mc,(uint8_t)mid,(uint8_t)mdv);
                         }
                 }
+                { const char *ec=NULL; int ecl=0;
+                  if(mjson_find(sj,svl,"$.expected_count",&ec,&ecl)>0) {
+                    if(sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS || mjson_get_number(sj,svl,"$.expected_count",&v)<=0 || v<1 || v>EXP_CE_MAX_ENTRANTS || v!=(uint32_t)v) {
+                        if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"invalid LEAGUE_MEMBERS expected_count");
+                        continue;
+                    }
+                    sp->expected_count=(uint8_t)v;
+                  }
+                }
                 if(sp->source==EXP_CE_SRC_LISTED ? (!sp->count || !sp->nclubs) : !sp->competition)continue;
                 ++d->nsources;
             }
@@ -7078,6 +7253,7 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                 s_hist[s_nhist++]=h;
             }
         }
+        {int sb=0;if(mjson_get_bool(c,vl,"$.seeded_bracket",&sb)>0)d->seeded_bracket=(uint8_t)(sb!=0);}
         {const int tk=mjson_find(c,vl,"$.ranked_playoff",&o,&ol);
          /* v00.13.388: never overwrite a specific reason already recorded (a phase rule such as
           * match.provenance) with the generic text: the cause must reach the log */

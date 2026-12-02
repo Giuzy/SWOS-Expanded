@@ -176,12 +176,13 @@ typedef struct ExpCePhaseDef {
     uint8_t draw_in_groups;
     uint8_t draw_group_count;   /* >0: groups are generated GEOGRAPHICALLY (balanced) when the edition has none */
     uint8_t host_mode;
+    uint8_t first_host_order; /* opt-in first-edition explicit side order for seeded graph */
     /* v309: knockout round days RELATIVE to the actual last day of an earlier
      * phase of the same edition (e.g. Serie B play-offs: +4, +8/+11, +16/+21
      * days after the regular season really ended). One value per leg round. */
     /* v311 SOURCES ties: side kind (1 table rank, 2 winner of tie, 3 loser of tie),
      * then rank | (phase,tie) */
-    uint8_t nties,tsrc[8][2][3];
+    uint8_t nties,tsrc[EXP_CE_MAX_ENTRANTS/2u][2][3];
     uint8_t ngp,gp[8][4];         /* v311 GROUP_TABLE pairs: homeGroup,homeRank,awayGroup,awayRank */
     uint8_t nrel,rel_anchor;
     uint16_t rel[4];
@@ -241,7 +242,7 @@ typedef struct ExpCePhaseDef {
     uint16_t third_key[15];            /* qualifying third groups (bit mask) */
     uint8_t third_val[15][4];          /* group (0-based) per column */
     uint8_t ntie_days;                 /* first edition: one day per tie */
-    int32_t tie_days[16];
+    int32_t tie_days[EXP_CE_MAX_ENTRANTS];
     char missing[80];             /* non-empty: data missing for this phase */
 } ExpCePhaseDef;
 
@@ -258,6 +259,7 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      *    qualification paths the game does not represent yet). No random
      *    choice, no duplicate, an exhausted pool blocks the edition. */
     uint8_t count;                /* LISTED: clubs wanted */
+    uint8_t expected_count;       /* LEAGUE_MEMBERS: exact accepted members, 0 = unspecified */
     uint8_t nclubs;               /* LISTED: pool size */
     uint8_t nexclude;
     uint32_t clubs[EXP_CE_MAX_POOL];
@@ -300,6 +302,7 @@ typedef struct ExpCeDef {
     uint64_t regional_exchange_hash; /* optional family routing definition, not CAR state */
     /* JSON postseason of completed regular tables from several league groups.
      * Entrants/ranks/seed/join phase already persist in the existing edition. */
+    uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
     uint8_t ranked_groups,ranked_first,ranked_last,ranked_start_offset;
     uint32_t ranked_leagues[EXP_CE_MAX_GROUPS],ranked_wildcard;
     uint8_t ranked_entry[EXP_CE_MAX_ENTRANTS];

@@ -274,8 +274,10 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
     for e in plan:
-        out.append('    %s | %s | %s | %s' % (e['country'], e['name'], e['status'],
-                   ', '.join('%s=%s' % (k,v) for k,v in e['fields'].items() if v not in ('V','NA'))))
+        gaps = ', '.join('%s=%s' % (k,v) for k,v in e['fields'].items() if v not in ('V','NA'))
+        out.append('    %s | %s | %s | EVIDENZA=%s | CE=NON PRONTA | %s' %
+                   (e['country'], e['name'], e['status'], e.get('evidenceStatus','NON CLASSIFICATA'),
+                    gaps or 'nessuna lacuna nei 12 campi'))
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)

@@ -50,16 +50,51 @@ def conservative(values):
     return 'I' if 'I' in vals else 'P'
 
 
-def reviewed(root, match):
+def aggregate_state(values):
+    values = list(values)
+    if not values or any(v not in STATES for v in values):
+        raise ValueError('Invalid competition evidence state')
+    if all(v in ('V', 'NA') for v in values):
+        return 'V'
+    if any(v in ('I', '?') for v in values):
+        return 'I'
+    return 'P'
+
+
+def summarize_fields(fields):
+    state = aggregate_state(fields.get(k, '?') for k in FIELDS)
+    return {
+        'state': state,
+        'label': {'V': 'COMPLETA', 'P': 'PARZIALE', 'I': 'INCOMPLETA'}[state],
+        'operationalStatus': {
+            'V': 'COMPLETA_VERIFICATA',
+            'P': 'PARZIALE_RESEARCH_ADVANCED',
+            'I': 'INCOMPLETA_RESEARCH_ADVANCED',
+        }[state],
+    }
+
+
+def identity_key(country, category, name):
+    return '2627:%s:%s:%s' % (country, category, norm(name))
+
+
+def reviewed(root, match, country=None):
     base = root / 'SWOS_Roster_Research/results_2627/competition_candidates'
+    if country is not None and not re.fullmatch('[A-Z]{3}', country):
+        raise ValueError('Invalid reviewed candidate country')
+    paths = [base / (country + '.json')] if country else sorted(base.glob('*.json'))
     found = defaultdict(list)
-    for path in sorted(base.glob('*.json')):
+    aliases = defaultdict(dict)
+    for path in paths:
+        if not path.is_file():
+            continue
         cc = path.stem
         if not re.fullmatch('[A-Z]{3}', cc):
             continue
         d = raw(path)
         if d.get('country') != cc:
             raise ValueError('candidate country mismatch: ' + cc)
+        eligible = {}
         for a in d.get('pilotResearchAudits', []):
             name, cat, st = a.get('name'), a.get('category'), a.get('fields')
             if (a.get('world') != '2627' or a.get('country') != cc or a.get('season') != '2026/27' or
@@ -68,23 +103,69 @@ def reviewed(root, match):
                     not str(a.get('scope', '')).endswith('NOT_CANONICAL_OPERATIONAL_CLOSURE') or
                     any(st.get(k, '?') not in STATES for k in FIELDS)):
                 continue
+            key = identity_key(cc, cat, name)
+            meta = (cat, a['season'])
+            if key in eligible and eligible[key] != meta:
+                raise ValueError('reviewed identity key collision: ' + key)
+            eligible[key] = meta
             urls = sorted(set(source_urls(a)))
-            if not urls:
+            if urls and match(world='2627', country=cc, confederation='NATIONAL', key=key, name=name):
+                found[key].append((path, a, urls))
+        for index, obs in enumerate(d.get('observations', [])):
+            key = obs.get('reviewedIdentityKey')
+            if key is None:
                 continue
-            key = '2627:%s:%s:%s' % (cc, cat, norm(name))
-            if not match(world='2627', country=cc, confederation='NATIONAL', key=key, name=name):
-                continue
-            found[key].append((path, a, urls))
+            if not isinstance(key, str) or not key:
+                raise ValueError('Invalid reviewed identity crosswalk')
+            meta = eligible.get(key)
+            if meta is None:
+                raise ValueError('Unresolved reviewed identity crosswalk: ' + key)
+            cat, season = meta
+            if obs.get('country') != cc or obs.get('kind') != cat:
+                raise ValueError('Reviewed identity crosswalk category/country mismatch: ' + key)
+            scope = obs.get('reviewedIdentityScope')
+            if scope == 'EDITION':
+                if obs.get('season') != season:
+                    raise ValueError('Reviewed edition crosswalk season mismatch: ' + key)
+            elif scope == 'COMPETITION_IDENTITY':
+                if obs.get('season') not in (None, ''):
+                    raise ValueError('Competition-identity crosswalk cannot claim an edition: ' + key)
+            else:
+                raise ValueError('Invalid reviewed identity crosswalk scope: ' + key)
+            for field in ('source', 'name'):
+                if not isinstance(obs.get(field), str) or not obs[field].strip():
+                    raise ValueError('Incomplete reviewed source alias: ' + key)
+            source_id = obs.get('sourceId')
+            if isinstance(source_id, bool) or not isinstance(source_id, (str, int)) or not str(source_id).strip():
+                raise ValueError('Invalid reviewed source ID: ' + key)
+            alias_key = (obs['source'], obs['sourceId'], obs['kind'], scope, obs.get('season'), obs['name'])
+            item = aliases[key].get(alias_key)
+            if item is None:
+                item = {'source': obs['source'], 'sourceId': obs['sourceId'], 'name': obs['name'],
+                        'kind': obs['kind'], 'reviewedIdentityScope': scope,
+                        'season': obs.get('season'), 'observationIndexes': []}
+                aliases[key][alias_key] = item
+            item['observationIndexes'].append(index)
     result = []
     for key, items in sorted(found.items()):
         path, first, _ = items[0]
         cc, cat, name = first['country'], first['category'], first['name']
         st = {k: conservative(a['fields'].get(k, '?') for _, a, _ in items) for k in FIELDS}
         refs = sorted({digest(a) for _, a, _ in items})
+        source_aliases = list(aliases.get(key, {}).values())
+        source_aliases.sort(key=lambda a: (a['source'].casefold(), str(a['sourceId']).casefold(),
+                                           a['reviewedIdentityScope'], a['name'].casefold()))
+        for alias in source_aliases:
+            alias['observationIndexes'] = sorted(alias['observationIndexes'])
+        summary = summarize_fields(st)
         result.append({'key': key, 'country': cc, 'category': cat, 'name': name,
                        'fields': st, 'sourcePath': path.relative_to(root).as_posix(),
                        'auditSha256': refs,
-                       'sources': sorted({u for _, _, urls in items for u in urls})})
+                       'sources': sorted({u for _, _, urls in items for u in urls}),
+                       'sourceAliases': source_aliases,
+                       'evidenceState': summary['state'],
+                       'evidenceStatus': summary['label'],
+                       'operationalStatus': summary['operationalStatus']})
     return result
 
 
@@ -124,18 +205,20 @@ def new_row(e, rid):
     legacy = {k: op[k] for k in ('name', 'identity', 'participants', 'format', 'regulation',
                                   'movement', 'qualification', 'july1', 'evolution')}
     legacy['calendar'] = conservative([op['roundDates'], op['competitionDays']])
-    status = 'I' if any(v in ('I', '?') for v in legacy.values()) else 'P'
+    status = aggregate_state(legacy.values())
+    summary = summarize_fields(op)
     ident = {'world': '2627', 'country': cc, 'category': cat,
              'id': 'reviewed:' + digest(e['key']), 'detail': ''}
     inv = 'reviewed_candidates/%s/2627/%d.json' % (cc, rid)
     reg = {k: e[k] for k in ('key', 'sourcePath', 'auditSha256', 'sources')}
+    reg['sourceAliases'] = e.get('sourceAliases', [])
     return {'row': rid, 'world': '2627', 'name': e['name'], 'status': status, 'fields': legacy,
-            'operationalFields': op, 'operationalStatus': 'INCOMPLETA_RESEARCH_ADVANCED',
+            'operationalFields': op, 'operationalStatus': summary['operationalStatus'],
             'technicalIdentity': ident, 'inventoryPath': inv,
             'gaps': [k for k, v in legacy.items() if v not in ('V', 'NA')], 'conflicts': [],
             'evidenceRefs': {'inventory': inv, 'reviewedCandidate': reg},
             'candidateRegistration': reg,
-            'operationalLimits': ['Reviewed research identity only; native slot, normalized values and CE gate still required.']}
+            'operationalLimits': ['Research-field completion is separate from CE readiness; native slot, normalized values, participant binding and CE gate are still required.']}
 
 
 def inventory_record(row):
@@ -210,15 +293,71 @@ def selftest():
              'name': 'Premier League', 'scope': 'REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE',
              'fields': {'name':'V', 'identity':'V', 'participants':'P', 'july1':'NA'},
              'sources': {'official':'https://example.org/rules'}}
-        d = {'country':'AAA', 'observations':[{'name':'Alias'}], 'pilotResearchAudits': [a, dict(a), dict(a, season='2025/26'), dict(a, name='Unverified', fields={'name':'P','identity':'V'})]}
+        alias_key = identity_key('AAA', 'LEAGUE_DIVISION', 'Premier League')
+        obs = [
+            {'country':'AAA','source':'TM','sourceId':'KHM1','name':'Premier League','kind':'LEAGUE_DIVISION',
+             'season':'2026/27','reviewedIdentityKey':alias_key,'reviewedIdentityScope':'EDITION'},
+            {'country':'AAA','source':'Wiki','sourceId':'Premier League','name':'Premier League','kind':'LEAGUE_DIVISION',
+             'reviewedIdentityKey':alias_key,'reviewedIdentityScope':'COMPETITION_IDENTITY'},
+            {'country':'AAA','source':'Wiki','sourceId':'Premier League','name':'Premier League','kind':'LEAGUE_DIVISION',
+             'reviewedIdentityKey':alias_key,'reviewedIdentityScope':'COMPETITION_IDENTITY'},
+            {'country':'AAA','source':'Numeric','sourceId':81614,'name':'Premier League numeric ID','kind':'LEAGUE_DIVISION',
+             'reviewedIdentityKey':alias_key,'reviewedIdentityScope':'COMPETITION_IDENTITY'},
+            {'country':'AAA','source':'Other','sourceId':'unmapped','name':'Premier League','kind':'LEAGUE_DIVISION',
+             'season':'2026/27'}]
+        d = {'country':'AAA', 'observations':obs, 'pilotResearchAudits': [a, dict(a), dict(a, season='2025/26'), dict(a, name='Unverified', fields={'name':'P','identity':'V'})]}
         (base / 'AAA.json').write_bytes(encode(d))
         matches = lambda **kw: kw['country'] == 'AAA'
         entries = reviewed(root, matches)
         assert len(entries) == 1 and len(entries[0]['auditSha256']) == 1 and entries[0]['fields']['participants'] == 'P'
+        assert entries[0]['evidenceStatus'] == 'INCOMPLETA'  # absent audit fields remain ?
+        assert len(entries[0]['sourceAliases']) == 3
+        assert {str(x['sourceId']) for x in entries[0]['sourceAliases']} == {'KHM1', 'Premier League', '81614'}
+        assert any(isinstance(x['sourceId'], int) and x['sourceId'] == 81614 for x in entries[0]['sourceAliases'])
+        wiki = next(x for x in entries[0]['sourceAliases'] if x['source'] == 'Wiki')
+        assert wiki['observationIndexes'] == [1, 2]
+        assert entries[0]['sources'] == ['https://example.org/rules']  # alias URLs are not copied into the matrix
+        assert reviewed(root, matches, 'AAA') == entries
+        assert not reviewed(root, lambda **kw: False)
         m = {'rows': [], 'ceOnlyEntries': []}
         plan = classify(entries, m)
         r = new_row(plan[0], 9)
+        assert len(r['candidateRegistration']['sourceAliases']) == 3
         assert r['operationalFields']['july1'] == 'NA' and r['operationalFields']['participants'] == 'P'
+        assert r['status'] == 'I' and r['operationalStatus'] == 'INCOMPLETA_RESEARCH_ADVANCED'
+        complete_fields = {k: 'V' for k in FIELDS}
+        complete_fields['july1'] = 'NA'
+        assert summarize_fields(complete_fields) == {
+            'state':'V', 'label':'COMPLETA', 'operationalStatus':'COMPLETA_VERIFICATA'}
+        complete_row = new_row(dict(plan[0], fields=complete_fields), 10)
+        assert complete_row['status'] == 'V'
+        assert complete_row['operationalStatus'] == 'COMPLETA_VERIFICATA'
+        partial_fields = dict(complete_fields, format='P')
+        assert summarize_fields(partial_fields)['operationalStatus'] == 'PARZIALE_RESEARCH_ADVANCED'
+        incomplete_fields = dict(complete_fields, regulation='I')
+        assert summarize_fields(incomplete_fields)['operationalStatus'] == 'INCOMPLETA_RESEARCH_ADVANCED'
+        unknown_fields = dict(complete_fields, regulation='?')
+        assert summarize_fields(unknown_fields)['state'] == 'I'
+        bad = dict(d)
+        bad['observations'] = [dict(x) for x in obs]
+        bad['observations'][0]['reviewedIdentityKey'] = alias_key + ':unknown'
+        (base / 'AAA.json').write_bytes(encode(bad))
+        try: reviewed(root, matches)
+        except ValueError: pass
+        else: raise AssertionError('unresolved crosswalk accepted')
+        bad['observations'][0]['reviewedIdentityKey'] = alias_key
+        bad['observations'][0]['season'] = '2025/26'
+        (base / 'AAA.json').write_bytes(encode(bad))
+        try: reviewed(root, matches)
+        except ValueError: pass
+        else: raise AssertionError('wrong edition crosswalk accepted')
+        bad['observations'][0]['season'] = '2026/27'
+        bad['observations'][0]['reviewedIdentityScope'] = 'COMPETITION_IDENTITY'
+        (base / 'AAA.json').write_bytes(encode(bad))
+        try: reviewed(root, matches)
+        except ValueError: pass
+        else: raise AssertionError('edition with identity scope accepted')
+        (base / 'AAA.json').write_bytes(encode(d))
         assert classify(entries, {'rows':[r]})[0]['status'] == 'ALREADY_REGISTERED'
         other = dict(r, name='Other', candidateRegistration=None)
         assert classify(entries, {'rows':[other]})[0]['status'] == 'CANONICAL_CROSSWALK_REQUIRED'

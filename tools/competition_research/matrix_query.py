@@ -25,9 +25,35 @@ def roster_state(code):
 def emit(x):print(json.dumps(x,ensure_ascii=False,separators=(",",":")))
 def states(r,mode):return r.get("operationalFields" if mode=="operational" else "fields",{})
 def label(r,mode):
-    return {"id":r.get("row",r.get("researchKey")),"world":r["world"],"name":r.get("name"),
-            "status":r.get("operationalStatus" if mode=="operational" else "status","UNREVIEWED"),
-            "fields":states(r,mode),"path":r.get("path",r.get("inventoryPath"))}
+    status=r.get("operationalStatus" if mode=="operational" else "status","UNREVIEWED")
+    # Research-only candidate IDs use a stable prefix; derive their field status
+    # instead of trusting the old hardcoded INCOMPLETA value in existing shards.
+    technical_id=str(r.get("technicalIdentity",{}).get("id",""))
+    research_only=technical_id.startswith("reviewed:")
+    if mode=="operational" and research_only:
+        from candidate_registration import summarize_fields
+        status=summarize_fields(states(r,mode))["operationalStatus"]
+    result={"id":r.get("row",r.get("researchKey")),"world":r["world"],"name":r.get("name"),
+            "status":status,"fields":states(r,mode),"path":r.get("path",r.get("inventoryPath"))}
+    if research_only:
+        result["ceStatus"]="NON REGISTRATA"
+    return result
+
+
+def status_selftest():
+    from candidate_registration import FIELDS, summarize_fields
+    complete={k:"V" for k in FIELDS};complete["july1"]="NA"
+    row={"world":"2627","name":"Complete","technicalIdentity":{"id":"reviewed:abc"},
+         "operationalFields":complete,"operationalStatus":"INCOMPLETA_RESEARCH_ADVANCED",
+         "fields":{"name":"I"},"status":"I"}
+    assert summarize_fields(complete)["operationalStatus"]=="COMPLETA_VERIFICATA"
+    assert label(row,"operational")["status"]=="COMPLETA_VERIFICATA"
+    assert label(row,"operational")["ceStatus"]=="NON REGISTRATA"
+    assert label(row,"legacy")["status"]=="I" and label(row,"legacy")["ceStatus"]=="NON REGISTRATA"
+    partial=dict(complete,format="P")
+    assert label(dict(row,operationalFields=partial),"operational")["status"]=="PARZIALE_RESEARCH_ADVANCED"
+    incomplete=dict(complete,regulation="I")
+    assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness"))
@@ -42,7 +68,7 @@ def main():
     p.add_argument("--full",action="store_true")
     a=p.parse_args()
     if not 1<=a.limit<=100 or a.offset<0:p.error("limit 1..100; non-negative offset")
-    if a.command=="self-test":selftest();print("PASS");return
+    if a.command=="self-test":selftest();status_selftest();print("PASS");return
     m=raw(a.matrix)
     if a.command=="validate":
         d=read_matrix(a.matrix);rows=d["rows"]

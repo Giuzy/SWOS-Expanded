@@ -618,7 +618,9 @@
       "season": "2026/27",
       "source": "Transfermarkt",
       "sourceId": "KHM1",
-      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/KHM1/saison_id/2026"
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/KHM1/saison_id/2026",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "EDITION"
     },
     {
       "country": "CAM",
@@ -656,7 +658,9 @@
       "source": "WikipediaDirectory",
       "sourceId": "Cambodian Premier League",
       "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
-      "wikidataId": "Q1090809"
+      "wikidataId": "Q1090809",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -691,7 +695,9 @@
       "source": "WikipediaDirectory",
       "sourceId": "Hun Sen Cup",
       "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
-      "wikidataId": "Q3000412"
+      "wikidataId": "Q3000412",
+      "reviewedIdentityKey": "2627:CAM:NATIONAL_CUP:hun sen cup",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -715,7 +721,9 @@
       "scope": "COMPETITION_IDENTITY_NOT_EDITION",
       "source": "Wikidata",
       "sourceId": "Q1090809",
-      "sourceUrl": "https://www.wikidata.org/wiki/Q1090809"
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1090809",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -739,7 +747,9 @@
       "scope": "COMPETITION_IDENTITY_NOT_EDITION",
       "source": "Wikidata",
       "sourceId": "Q3000412",
-      "sourceUrl": "https://www.wikidata.org/wiki/Q3000412"
+      "sourceUrl": "https://www.wikidata.org/wiki/Q3000412",
+      "reviewedIdentityKey": "2627:CAM:NATIONAL_CUP:hun sen cup",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -800,7 +810,9 @@
       "source": "RSSSF",
       "sourceId": "Cambodia Premier League",
       "sourceSection": "Cambodia Premier League 2026/27",
-      "sourceUrl": "https://www.rsssf.org/tablesc/cambod2027.html"
+      "sourceUrl": "https://www.rsssf.org/tablesc/cambod2027.html",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "EDITION"
     },
     {
       "country": "CAM",
@@ -829,7 +841,9 @@
       "source": "WikipediaDirectory",
       "sourceId": "Cambodian Premier League",
       "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
-      "wikidataId": "Q1090809"
+      "wikidataId": "Q1090809",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -855,7 +869,9 @@
       "source": "WikipediaDirectory",
       "sourceId": "Hun Sen Cup",
       "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Cambodia",
-      "wikidataId": "Q3000412"
+      "wikidataId": "Q3000412",
+      "reviewedIdentityKey": "2627:CAM:NATIONAL_CUP:hun sen cup",
+      "reviewedIdentityScope": "COMPETITION_IDENTITY"
     },
     {
       "country": "CAM",
@@ -880,7 +896,9 @@
       "season": "2026/27",
       "source": "GlobalSportsArchive",
       "sourceId": "81614",
-      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614"
+      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/cambodian-premier-league-2026-2027/81614",
+      "reviewedIdentityKey": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+      "reviewedIdentityScope": "EDITION"
     },
     {
       "country": "CAM",
@@ -905,7 +923,9 @@
       "season": "2026/27",
       "source": "GlobalSportsArchive",
       "sourceId": "81050",
-      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050"
+      "sourceUrl": "https://globalsportsarchive.com/en/soccer/competition/hun-sen-cup-2026-2027/81050",
+      "reviewedIdentityKey": "2627:CAM:NATIONAL_CUP:hun sen cup",
+      "reviewedIdentityScope": "EDITION"
     }
   ],
   "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",

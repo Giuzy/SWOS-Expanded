@@ -221,9 +221,17 @@ def candidate_target(obs):
                 sourceId=obs['sourceId'], season=obs['season'], category=obs['kind'], label=obs['name'])
 
 
+def reviewed_candidate_target(entry):
+    return dict(kind='reviewed-candidate', key=entry['key'], world='2627',
+                country=entry['country'], season='2026/27', category=entry['category'],
+                label=entry['name'], sourceAliases=entry.get('sourceAliases', []),
+                sources=entry.get('sources', []), fields=entry['fields'])
+
+
 def identity(target):
     keys = {'row': ('row', 'world', 'country', 'id', 'detail'),
             'candidate': ('country', 'source', 'sourceId', 'season', 'category'),
+            'reviewed-candidate': ('key', 'world', 'country', 'season', 'category'),
             'ce-only': ('researchKey', 'world', 'country')}
     return (target['kind'], *(target[k] for k in keys[target['kind']]))
 
@@ -255,6 +263,7 @@ def observations(country):
     if data['country'] != country:
         raise ValueError('Candidate country mismatch')
     return [x for x in data['observations'] if x.get('country') == country and
+            not x.get('reviewedIdentityKey') and
             all(x.get(k) for k in ('source', 'sourceId', 'season', 'kind', 'name'))]
 
 
@@ -299,7 +308,14 @@ def run_target(target, manifest):
             out['scope'] = row['calendarCompilerInput']['scope']
             return out
         if row.get('candidateRegistration'):
-            out['reason'] = 'Reviewed research identity registered; native league registration and normalized compiler input required'
+            from candidate_registration import summarize_fields
+            summary = summarize_fields(fields)
+            out.update(evidenceState=summary['state'], evidenceStatus=summary['label'],
+                       operationalStatus=summary['operationalStatus'],
+                       ceReadiness='NON REGISTRATA: valori normalizzati, binding partecipanti e gate CE richiesti',
+                       sourceAliases=row['candidateRegistration'].get('sourceAliases', []),
+                       sources=row['candidateRegistration'].get('sources', []),
+                       reason='CE NON PRONTA: registrazione nativa, valori normalizzati, binding partecipanti e gate CE richiesti')
             return out
         if row.get('operationalStatus') != 'COMPLETA_VERIFICATA':
             out['reason'] = 'Operational evidence not verified'
@@ -313,6 +329,21 @@ def run_target(target, manifest):
         base = ROOT / 'data_json/worlds/2627/competitions'
         out['preview'] = preview(row, evidence, raw(base / 'leagues.json'), raw(base / 'league_calendar.json'))
         out['status'] = out['preview']['status']
+        return out
+    if target['kind'] == 'reviewed-candidate':
+        from candidate_registration import reviewed, summarize_fields
+        entries = reviewed(ROOT, lambda **k: k.get('country') == target['country'] and
+                           k.get('key') == target['key'], country=target['country'])
+        entry = unique(entries, lambda x: x['key'] == target['key'], 'reviewed research identity')
+        require(identity(reviewed_candidate_target(entry)) == identity(target),
+                'Reviewed research identity changed')
+        summary = summarize_fields(entry['fields'])
+        out.update(field_report(entry['fields']),
+                   evidenceState=summary['state'], evidenceStatus=summary['label'],
+                   operationalStatus=summary['operationalStatus'],
+                   ceReadiness='NON REGISTRATA: valori normalizzati, binding partecipanti e gate CE richiesti',
+                   reason='CE NON PRONTA: registrazione nativa, valori normalizzati, binding partecipanti e gate CE richiesti',
+                   sourceAliases=entry.get('sourceAliases', []), sources=entry.get('sources', []))
         return out
     if target['kind'] == 'ce-only':
         item = unique(manifest['ceOnlyEntries'], lambda x: (x['researchKey'], x['world'], x.get('country')) ==
@@ -333,12 +364,17 @@ def run_target(target, manifest):
 
 
 def country_targets(country, manifest):
-    from matrix_storage import read_index
+    from matrix_storage import read_index, read_country
     rows = [row_target(x) for x in read_index(MATRIX, country)] if country in manifest['rowShards'] else []
     rows += [dict(kind='ce-only', researchKey=x['researchKey'], world=x['world'], country=x.get('country'), label=x['name'])
              for x in manifest.get('ceOnlyEntries', []) if x.get('country') == country or
              (not x.get('country') and country == 'GLOBAL_' + x['world'])]
     if re.fullmatch('[A-Z]{3}', country):
+        from candidate_registration import reviewed
+        registered = ({(r.get('candidateRegistration') or {}).get('key')
+                       for r in read_country(MATRIX, country)} if country in manifest['rowShards'] else set())
+        entries = reviewed(ROOT, lambda **k: k.get('country') == country, country=country)
+        rows += [reviewed_candidate_target(e) for e in entries if e['key'] not in registered]
         rows += [candidate_target(x) for x in observations(country)]
     return distinct(rows)
 
@@ -400,6 +436,20 @@ def selection_selftest():
         else: raise AssertionError('Invalid selection accepted')
     a = dict(kind='row', row=1, world='2627', country='ITA', id='L', detail='div1', label='A')
     assert distinct([a, dict(a, label='alias'), dict(a, row=2)]) == [a, dict(a, row=2)]
+    reviewed_entry = {'key':'2627:CAM:LEAGUE_DIVISION:cambodian premier league',
+                      'country':'CAM','category':'LEAGUE_DIVISION','name':'Cambodian Premier League',
+                      'fields':{'name':'V','identity':'V','participants':'P','format':'P','regulation':'P',
+                                'movement':'P','qualification':'P','july1':'NA','roundDates':'P',
+                                'competitionDays':'P','evolution':'P','seasonChange':'P'},
+                      'sourceAliases':[{'source':'Transfermarkt','sourceId':'KHM1','name':'C. Premier League',
+                                        'kind':'LEAGUE_DIVISION','reviewedIdentityScope':'EDITION',
+                                        'season':'2026/27','observationIndexes':[0]}],
+                      'sources':['https://example.org/audit']}
+    rt = reviewed_candidate_target(reviewed_entry)
+    assert identity(rt) == identity(dict(rt, label='alternate display label'))
+    assert identity(rt) != identity(candidate_target({'country':'CAM','source':'Transfermarkt',
+                                                       'sourceId':'KHM1','season':'2026/27',
+                                                       'kind':'LEAGUE_DIVISION','name':'C. Premier League'}))
     assert missing({'name': 'V', 'july1': 'NA', 'format': 'P'})['format'] == 'P'
     assert 'july1' not in missing({'july1': 'NA'})
     report = field_report({'evolution': 'P', 'july1': 'NA'})
@@ -413,6 +463,57 @@ def selection_selftest():
             {'world': '9697', 'country': None, 'researchKey': 'g', 'name': 'Global',
              'operationalStatus': 'COMPLETA_VERIFICATA'}]}
         assert catalogue_countries(manifest) == ['CAM', 'ENG', 'GLOBAL_9697', 'ITA']
+        from matrix_storage import encode
+        raw_observations = {'country':'CAM','observations':[
+            {'country':'CAM','source':'TM','sourceId':'KHM1','season':'2026/27','kind':'LEAGUE_DIVISION',
+             'name':'C. Premier League','reviewedIdentityKey':reviewed_entry['key'],
+             'reviewedIdentityScope':'EDITION'},
+            {'country':'CAM','source':'Other','sourceId':'Unreviewed','season':'2026/27',
+             'kind':'LEAGUE_DIVISION','name':'Other League'}]}
+        (Path(td) / 'CAM.json').write_bytes(encode(raw_observations))
+        assert [x['sourceId'] for x in observations('CAM')] == ['Unreviewed']
+        with patch('candidate_registration.reviewed', return_value=[reviewed_entry]):
+            targets = country_targets('CAM', {'rowShards':{},'ceOnlyEntries':[]})
+            assert [x['kind'] for x in targets] == ['reviewed-candidate','candidate']
+            assert targets[0]['key'] == reviewed_entry['key']
+            with patch('matrix_storage.read_index', return_value=[]), \
+                 patch('matrix_storage.read_country', return_value=[{'candidateRegistration':{'key':reviewed_entry['key']}}]), \
+                 patch('candidate_registration.reviewed', return_value=[reviewed_entry]):
+                targets_registered = country_targets('CAM', {'rowShards':{'CAM':'CAM.json'},'ceOnlyEntries':[]})
+                assert [x['kind'] for x in targets_registered] == ['candidate']
+        with patch('candidate_registration.reviewed', return_value=[reviewed_entry]):
+            preview = run_target(rt, {})
+            assert preview['fieldStatuses']['participants'] == 'P'
+            assert preview['evidenceStatus'] == 'PARZIALE'
+            assert 'CE NON PRONTA' in preview['reason']
+            assert len(preview['sourceAliases']) == 1
+        complete_fields = {k:'V' for k in FIELDS}
+        complete_fields['july1'] = 'NA'
+        complete_entry = dict(reviewed_entry, fields=complete_fields)
+        complete_target = reviewed_candidate_target(complete_entry)
+        with patch('candidate_registration.reviewed', return_value=[complete_entry]):
+            complete_preview = run_target(complete_target, {})
+            assert complete_preview['evidenceStatus'] == 'COMPLETA'
+            assert complete_preview['operationalStatus'] == 'COMPLETA_VERIFICATA'
+            assert complete_preview['status'] == 'BLOCKED' and 'preview' not in complete_preview
+            assert 'NON REGISTRATA' in complete_preview['ceReadiness']
+        candidate_row = {'row':9, 'world':'2627', 'name':'Complete registered',
+                         'fields':{k:complete_fields[k] for k in ('name','identity','participants','format',
+                                                                  'regulation','movement','qualification',
+                                                                  'july1','evolution')},
+                         'operationalFields':complete_fields,
+                         'operationalStatus':'INCOMPLETA_RESEARCH_ADVANCED',
+                         'technicalIdentity':{'world':'2627','country':'CAM','category':'LEAGUE_DIVISION',
+                                               'id':'reviewed:test','detail':''},
+                         'candidateRegistration':{'key':complete_entry['key'],
+                                                  'sourceAliases':complete_entry['sourceAliases'],
+                                                  'sources':complete_entry['sources']}}
+        with patch('matrix_storage.read_row', return_value=candidate_row):
+            registered_preview = run_target(row_target(candidate_row), {})
+            assert registered_preview['evidenceStatus'] == 'COMPLETA'
+            assert registered_preview['operationalStatus'] == 'COMPLETA_VERIFICATA'
+            assert registered_preview['status'] == 'BLOCKED' and 'preview' not in registered_preview
+            assert 'NON REGISTRATA' in registered_preview['ceReadiness']
         verified = {'row': 1, 'world': '2627', 'name': 'A',
                     'technicalIdentity': {'country': 'ITA', 'id': 'L', 'detail': 'div1'},
                     'operationalStatus': 'COMPLETA_VERIFICATA'}

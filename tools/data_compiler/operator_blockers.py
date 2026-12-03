@@ -79,13 +79,25 @@ def league_lines(r):
     status = r['status']
     if status in ('READY','ALREADY_CURRENT','PUBLISHED_FIELDS','PUBLISHED_CALENDAR_FIELDS'):
         return ['NESSUN BLOCCO DI COMPILAZIONE SUI CAMPI TRATTATI. GATE NON PROVATO IN QUESTA VERIFICA.']
-    lines = ['BLOCCO: '+str(c.get('reason') or r.get('reason') or status)]
+    lines = []
+    if r.get('evidenceStatus'):
+        lines.append('EVIDENZA REVISIONATA: '+str(r['evidenceStatus']))
+        lines.append('CE: '+str(r.get('ceReadiness') or 'NON REGISTRATA / NON PRONTA'))
+    lines.append('BLOCCO: '+str(c.get('reason') or r.get('reason') or status))
     if not c and r.get('fieldStatuses'):
         gaps = r.get('operationalMissingFields',{})
         # These are observed evidence gaps, not a claim that every optional field is required.
         if gaps:
             lines.append('LACUNE OPERATIVE NOTE (NON TUTTE NECESSARIAMENTE BLOCCANTI):')
             lines += ['%s: %s' % (LABELS.get(k,k.upper()),STATES.get(v,v)) for k,v in gaps.items()]
+    aliases = r.get('sourceAliases') or (r.get('target') or {}).get('sourceAliases') or []
+    if aliases:
+        lines.append('FONTI / ALIAS RICONCILIATI (RIFERIMENTI, NON NUOVE COMPETIZIONI):')
+        for a in aliases:
+            scope = ('EDIZIONE ' + str(a.get('season'))) if a.get('reviewedIdentityScope') == 'EDITION' else 'IDENTITA'
+            indexes = ','.join(str(i) for i in a.get('observationIndexes', []))
+            lines.append('  %s / %s - %s (%s; observation %s)' %
+                         (a.get('source'), a.get('sourceId'), a.get('name'), scope, indexes))
     nominal = r.get('nominalIdentityAudit') or {}
     if nominal.get('unmatchedParticipantIds'):
         lines.append('PARTECIPANTI: %d ID NON CORRISPONDENTI AL CATALOGO NOMINALE.' % len(nominal['unmatchedParticipantIds']))
@@ -135,9 +147,17 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             for t in dp.country_targets(country,manifest):
                 if t['kind']=='row':
                     continue
-                key=str(t.get('sourceId',t.get('researchKey','')))
-                if match(world=t.get('world','2627'),country=t.get('country'),confederation=None,key=key,name=t['label']):
-                    items.append((str(t['label'])+' | '+country+' / '+str(t.get('source','CE'))+' / '+key,('candidate',t,manifest)))
+                if t['kind'] == 'reviewed-candidate':
+                    key = str(t['key'])
+                    if match(world=t.get('world','2627'),country=t.get('country'),confederation=None,key=key,name=t['label']):
+                        alias_count = len(t.get('sourceAliases', []))
+                        detail = ('%d fonti' % alias_count) if alias_count else 'audit revisionato'
+                        items.append((str(t['label'])+' | '+country+' / '+str(t.get('season','2026/27'))+' / '+detail,
+                                      ('reviewed-candidate',t,manifest)))
+                else:
+                    key=str(t.get('sourceId',t.get('researchKey','')))
+                    if match(world=t.get('world','2627'),country=t.get('country'),confederation=None,key=key,name=t['label']):
+                        items.append((str(t['label'])+' | '+country+' / '+str(t.get('source','CE'))+' / '+key,('candidate',t,manifest)))
         for line in out:
             print(line)
     elif domain=='K':
@@ -181,7 +201,7 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             lines=ce_lines(*item[1:])
         elif kind=='league':
             lines=league_lines(item[1])
-        elif kind=='candidate':
+        elif kind in ('candidate','reviewed-candidate'):
             import definition_preview as dp
             try:
                 lines=league_lines(dp.run_target(item[1],item[2]))
@@ -262,4 +282,18 @@ def selftest():
     assert any('DATE TURNI' in x for x in lines) and not any('EVOLUZIONE' in x for x in lines)
     assert 'NESSUN BLOCCO PRE-GATE' in ce_lines(p,dict(r,status='READY'),'ADDED',False)[0]
     assert 'BLOCCO' in league_lines({'status':'BLOCKED','reason':'candidate'})[0]
-    print('PASS blocker-only required fields / pre-gate and candidate labels')
+    alias_lines = league_lines({'status':'BLOCKED','reason':'Reviewed identity only',
+                                'fieldStatuses':{'participants':'P'},
+                                'operationalMissingFields':{'participants':'P'},
+                                'sourceAliases':[{'source':'Transfermarkt','sourceId':'KHM1','name':'C. Premier League',
+                                                  'reviewedIdentityScope':'EDITION','season':'2026/27',
+                                                  'observationIndexes':[0]}]})
+    assert any('Transfermarkt / KHM1' in x and 'EDIZIONE 2026/27' in x for x in alias_lines)
+    complete_lines = league_lines({'status':'BLOCKED','reason':'CE NON PRONTA',
+                                   'evidenceStatus':'COMPLETA',
+                                   'ceReadiness':'NON REGISTRATA: valori normalizzati e gate CE richiesti',
+                                   'fieldStatuses':{},'operationalMissingFields':{}})
+    assert complete_lines[0] == 'EVIDENZA REVISIONATA: COMPLETA'
+    assert complete_lines[1].startswith('CE: NON REGISTRATA')
+    assert not any('INCOMPLETO' in x for x in complete_lines[:2])
+    print('PASS blocker-only required fields / pre-gate, candidate, evidence status and reviewed-alias labels')

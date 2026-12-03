@@ -323,11 +323,21 @@ def main(baseline=None):
     ap.add_argument("--refresh-wiki",action="store_true",help="Refresh cached Wikidata, Wikipedia and Transfermarkt responses")
     ap.add_argument("--skip-wikipedia",action="store_true")
     ap.add_argument("--prepare-import",action="store_true",help="Read published JSON only, generate country candidate lists; no downloads")
-    ap.add_argument("--country",help="Limit import preview to one FIFA code (requires --prepare-import)")
+    ap.add_argument("--country",help="FIFA code for --prepare-import, --fm-only or --fm-report")
+    fm_mode=ap.add_mutually_exclusive_group()
+    fm_mode.add_argument("--fm-only",action="store_true",help="FM club and player research only")
+    fm_mode.add_argument("--fm-report",action="store_true",help="Report published FM country/field gaps without HTTP")
+    fm_mode.add_argument("--skip-fm",action="store_true",help="Preserve the previous nominal research path")
+    ap.add_argument("--fm-refresh",action="store_true",help="Refresh successful FM page cache")
+    ap.add_argument("--fm-max-pages",type=int,default=150,help="New HTTP pages per run; cached pages do not count")
+    ap.add_argument("--fm-seeds",type=Path,help="Optional JSON: FIFA code to explicit FM27 nation page URLs")
     ap.add_argument("--skip-alternative",action="store_true")
     ap.add_argument("--alternative-only",action="store_true")
     ap.add_argument("--skip-transfermarkt",action="store_true")
     args=ap.parse_args()
+    if args.fm_max_pages<1:ap.error("--fm-max-pages must be positive")
+    if (args.fm_only or args.fm_report) and (args.prepare_import or args.export_only or args.recover_snapshot):ap.error("Choose one research mode")
+    if (args.fm_only or args.fm_report) and args.year!=2026:ap.error("FM27 research belongs to 2627 only")
     global REFRESH_WIKI
     REFRESH_WIKI=args.refresh_wiki
     assert placeholder("TEST 1") and placeholder("RESERVE 2") and not placeholder("A B")
@@ -461,6 +471,8 @@ def main(baseline=None):
         tm_selftest()
         from import_candidates import selftest as import_selftest
         import_selftest()
+        from fm_roster_source import selftest as fm_selftest
+        fm_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -477,8 +489,14 @@ def main(baseline=None):
         return
     targets=[dict(fifa=r["fifa"],name=r["source"]["name"],new=r["expanded"]["globalNumber"]>=2560) for r in national if YEAR!=2026 or r["source"]["team_file"]==255]
     targets.sort(key=lambda r:(not r["new"],r["fifa"]))
-    if args.country:ap.error("--country requires --prepare-import")
-    index=existing_index(root);path=OUT/"candidates.json";CACHE.mkdir(parents=True,exist_ok=True)
+    if args.country and not (args.fm_only or args.fm_report):ap.error("--country requires --prepare-import, --fm-only or --fm-report")
+    index=existing_index(root);path=OUT/"candidates.json"
+    if args.fm_report:
+        from roster_storage import load_snapshot
+        from fm_roster_source import acquire as acquire_fm
+        acquire_fm(root,OUT,national,index,Checkpoint(None,load_snapshot(path),None),only=args.country,report_only=True)
+        return
+    CACHE.mkdir(parents=True,exist_ok=True)
     if not path.exists() and YEAR!=2026:
         from roster_storage import atomic
         atomic(path,{"targets":[],"existing_club_gaps":{},"errors":[],"cutoff":CUTOFF,"status":"CANONICAL_NOMINAL_RESEARCH_NOT_RUNTIME","researchYear":YEAR})
@@ -511,6 +529,16 @@ def main(baseline=None):
     for t in targets:cp.ensure(bycode,t["fifa"],dict(t,leagues=[],status="NO DATA"))
     cp.update(results,targets=list(bycode.values()))
     save=cp.save
+    if YEAR==2026 and not args.skip_fm:
+        try:
+            from fm_roster_source import acquire as acquire_fm
+            print("\nPHASE FM27: club and player source fields / country coverage",flush=True)
+            acquire_fm(root,OUT,national,index,cp,only=args.country,budget=args.fm_max_pages,refresh=args.fm_refresh,seeds=args.fm_seeds)
+            save(force=True)
+        except BaseException:
+            store.close();raise
+        if args.fm_only:
+            store.close();return
     query_failed=False
     query_status=dict(results.get("wikidataQueryStatus",{}))
     query_errors=[]

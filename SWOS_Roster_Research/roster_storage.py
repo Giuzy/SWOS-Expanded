@@ -34,11 +34,14 @@ def load_snapshot(path):
     if obj.pop("storage")!=SCHEMA:
         raise ValueError("Unknown roster snapshot schema")
     order=obj.pop("targetOrder")
-    targets={};gaps={}
+    targets={};gaps={};fm={}
     for c in obj.pop("countries"):
         if country(c)!=c:
             raise ValueError("Invalid roster country")
         shard=read(path.parent/"countries"/(c+".json"))
+        if "fmResearch" in shard:
+            if "fmResearch" not in obj or c in fm or not isinstance(shard["fmResearch"],dict):raise ValueError("Invalid FM country shard")
+            fm[c]=shard["fmResearch"]
         for t in shard["targets"]:
             if country(t["fifa"])!=c or t["fifa"] in targets:
                 raise ValueError("Wrong/duplicate target")
@@ -51,6 +54,9 @@ def load_snapshot(path):
         raise ValueError("Target order mismatch")
     obj["targets"]=[targets[k] for k in order]
     obj["existing_club_gaps"]=gaps
+    if "fmResearch" in obj:
+        if obj["fmResearch"]!={}:raise ValueError("Invalid FM manifest marker")
+        obj["fmResearch"]=fm
     return obj
 
 def contains_additive(new,old):
@@ -85,7 +91,7 @@ def query_status_record(current,previous=None):
 
 def merge_compatible(work,published,path=()):
     """Merge independent additions; never choose between differing sporting scalar values."""
-    if len(path)==2 and path[0]=="wikidataQueryStatus" and re.fullmatch(r"[0-9a-f]{64}",str(path[1])):
+    if len(path)==2 and path[0] in ("wikidataQueryStatus","fmQueryStatus") and re.fullmatch(r"[0-9a-f]{64}",str(path[1])):
         try:return query_status_record(work,published)
         except ValueError:raise ReconciliationConflict(path)
     if type(work) is not type(published):
@@ -218,13 +224,17 @@ class Store:
     def _state(self,key,value):
         self.db.execute("INSERT INTO state VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(key,value))
     def _rows(self,data):
-        meta={k:v for k,v in data.items() if k not in ("targets","existing_club_gaps")}
+        meta={k:v for k,v in data.items() if k not in ("targets","existing_club_gaps","fmResearch")}
+        if "fmResearch" in data:meta["fmResearch"]={}
         meta["targetOrder"]=[t["fifa"] for t in data["targets"]]
         yield ("meta","root","UNMAPPED",encode(meta))
         for t in data["targets"]:
             yield ("target",t["fifa"],country(t["fifa"]),encode(t))
         for k,v in data["existing_club_gaps"].items():
             yield ("gap",k,country(v.get("association")),encode(v))
+        for k,v in data.get("fmResearch",{}).items():
+            if country(k)!=k or not isinstance(v,dict):raise ValueError("Invalid FM country")
+            yield ("fm",k,k,encode(v))
     def _write(self,data):
         rows=list(self._rows(data))
         if len({r[:2] for r in rows})!=len(rows):
@@ -238,18 +248,21 @@ class Store:
             ON CONFLICT(kind,id) DO UPDATE SET country=excluded.country,payload=excluded.payload""",changed)
         return bool(changed)
     def load(self):
-        targets={};gaps={};meta=None
+        targets={};gaps={};fm={};meta=None
         for kind,k,_,p in self.db.execute("SELECT kind,id,country,payload FROM records"):
             v=json.loads(p)
             if kind=="meta":meta=v
             elif kind=="target":targets[k]=v
             elif kind=="gap":gaps[k]=v
+            elif kind=="fm":fm[k]=v
             else:raise ValueError("Invalid record kind")
         order=meta.pop("targetOrder")
         if len(order)!=len(targets) or set(order)!=set(targets):
             raise ValueError("Database target inventory mismatch")
         meta["targets"]=[targets[k] for k in order]
         meta["existing_club_gaps"]=gaps
+        if "fmResearch" in meta:meta["fmResearch"]=fm
+        elif fm:raise ValueError("FM DB manifest missing")
         return meta
     def _check(self):
         if int(self.db.execute("SELECT value FROM state WHERE key='generation'").fetchone()[0])!=self.generation:
@@ -278,7 +291,11 @@ class Store:
             return groups.setdefault(c,{"targets":[],"existing_club_gaps":{}})
         for t in data["targets"]:group(country(t["fifa"]))["targets"].append(t)
         for k,v in data["existing_club_gaps"].items():group(country(v.get("association")))["existing_club_gaps"][k]=v
-        meta={k:v for k,v in data.items() if k not in ("targets","existing_club_gaps")}
+        for c,v in data.get("fmResearch",{}).items():
+            if country(c)!=c:raise ValueError("Invalid FM country")
+            group(c)["fmResearch"]=v
+        meta={k:v for k,v in data.items() if k not in ("targets","existing_club_gaps","fmResearch")}
+        if "fmResearch" in data:meta["fmResearch"]={}
         meta.update(storage=SCHEMA,countries=sorted(groups),targetOrder=[t["fifa"] for t in data["targets"]])
         paths={self.path.parent/"countries"/(c+".json"):g for c,g in sorted(groups.items())}
         paths[self.path]=meta

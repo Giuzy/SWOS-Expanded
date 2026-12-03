@@ -183,11 +183,11 @@ class Run:
             roster = ROOT / "SWOS_Roster_Research"
             first = args[0].lower() if args else ""
             defaults = []
-            if not args or (len(args) == 1 and first in ("--export-only", "--recover-snapshot")):
+            if not args or "--fm-only" in args or (len(args) == 1 and first in ("--export-only", "--recover-snapshot")):
                 defaults.append("--restart-from-json")
             if not args and not (roster / "results_2627/research.sqlite3.restart").exists():
                 defaults.append("--refresh-wiki")
-            if first not in ("--self-test", "--export-only", "--recover-snapshot", "--prepare-import"):
+            if first not in ("--self-test", "--export-only", "--recover-snapshot", "--prepare-import", "--fm-report"):
                 venv = roster / ".venv"
                 vpython = venv / "Scripts/python.exe" if os.name == "nt" else venv / "bin/python"
                 if not vpython.exists():

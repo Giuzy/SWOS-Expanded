@@ -37,7 +37,7 @@ def merge_leads(old, incoming, archive_url_only=False):
 
 def roster_facts(packet):
     # Root execution history remains durable in SQLite, not discarded.
-    return {k: v for k, v in packet.items() if k not in ("errors", "wikidataQueryStatus")}
+    return {k: v for k, v in packet.items() if k not in ("errors", "wikidataQueryStatus", "fmQueryStatus")}
 
 def candidate_facts(packet):
     return {k: v for k, v in packet.items() if k != "lastSearch" and not (

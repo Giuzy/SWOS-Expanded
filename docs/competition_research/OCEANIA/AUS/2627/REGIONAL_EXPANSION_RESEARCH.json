@@ -20481,5 +20481,1174 @@
       "SouthCardiff": "https://footlab.ai/club/11194",
       "PortDarwin": "https://portdarwinfc.com/npl/"
     }
+  },
+  "poolRosterFollowup20261203": {
+    "status": "PARTIAL_RESEARCH_ONLY",
+    "evidence": [
+      {
+        "club": "North Geelong Warriors",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-03-06",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "names": [
+          "Alexander Mazzaferro",
+          "Anthony Banovac",
+          "Angus Chapman",
+          "Ionut-Casian Anghel",
+          "Sonny Brimmer",
+          "Eisay Adhanom",
+          "Patrick Wall",
+          "Matthew Stosic",
+          "George Elliss",
+          "Shun Nakamura",
+          "Gevaro Nepomuceno",
+          "Spencer Hand",
+          "Kingsley Eshun"
+        ],
+        "notes": "Northcote City, 11 starters then 2 subs."
+      },
+      {
+        "club": "North Geelong Warriors",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-03-28",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "names": [
+          "Alexander Mazzaferro",
+          "Anthony Banovac",
+          "Angus Chapman",
+          "Ionut-Casian Anghel",
+          "Kingsley Eshun",
+          "Eisay Adhanom",
+          "Luke Zivcic",
+          "Matthew Stosic",
+          "George Elliss",
+          "Shun Nakamura",
+          "Gevaro Nepomuceno",
+          "Patrick Wall",
+          "Marcus Peretin",
+          "Sonny Brimmer"
+        ],
+        "notes": "Eltham Redbacks, 11 starters then 3 subs."
+      },
+      {
+        "club": "North Geelong Warriors",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-04-18",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "names": [
+          "Alexander Mazzaferro",
+          "Anthony Banovac",
+          "Angus Chapman",
+          "Sonny Brimmer",
+          "Eisay Adhanom",
+          "Patrick Wall",
+          "Luke Zivcic",
+          "Matthew Stosic",
+          "George Elliss",
+          "Shun Nakamura",
+          "Gevaro Nepomuceno",
+          "Cameron Scerri",
+          "Kingsley Eshun"
+        ],
+        "notes": "Brunswick Juventus, 11 starters then 2 subs."
+      },
+      {
+        "club": "North Geelong Warriors",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-05-02",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "names": [
+          "Alexander Mazzaferro",
+          "Oscar Cosic",
+          "Anthony Banovac",
+          "Cameron Scerri",
+          "Angus Chapman",
+          "Ionut-Casian Anghel",
+          "Kingsley Eshun",
+          "Matthew Stosic",
+          "George Elliss",
+          "Shun Nakamura",
+          "Gevaro Nepomuceno",
+          "Marcus Peretin",
+          "Eisay Adhanom",
+          "Liam Paterson"
+        ],
+        "notes": "Brunswick City, 11 starters then 3 subs."
+      },
+      {
+        "club": "Broadbeach United",
+        "source": "https://footystats.org/clubs/broadbeach-united-sc-721940",
+        "date": null,
+        "scope": "2026_SEASON_PLAYER_STATS_NOT_EXACT_CUTOFF",
+        "names": [
+          "Daniel Fogarty",
+          "Gregory Giovenali",
+          "Tomoki Asakawa",
+          "Damien Smith",
+          "Cooper Skerry",
+          "Nathan Patrick Lowe",
+          "Kyle Borg",
+          "Pasquale De Vita",
+          "Conor Smith",
+          "William Peck",
+          "Michael Moore"
+        ],
+        "notes": "Five additional exact names vs prior 11, Nathan Patrick Lowe likely Nathan Lowe but not merged; conservative count excludes this variant as extra. Source squad labels MF Fogarty/Giovenali/Asakawa, DF Damien Smith, GK Cooper Skerry; roles for other players conflict with earlier data. No match date certified."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells",
+        "date": "2026-03-16",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Nicholas Cowburn",
+          "Beau McDonald",
+          "Michael Sessions",
+          "Jake McGuiness"
+        ],
+        "notes": "R1, coach Joshua Popescu. Publication date not match date."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells",
+        "date": "2026-03-16",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Callum Cousins",
+          "Jemila Oko",
+          "Riley Holohan"
+        ],
+        "notes": "R1, coach Keelan Hamilton."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells",
+        "date": "2026-03-16",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Carter Smith",
+          "Callum Stalling",
+          "Matt Field"
+        ],
+        "notes": "R1, coach Michael Body."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells",
+        "date": "2026-03-16",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Bailey Jenson"
+        ],
+        "notes": "R1, coach Bailey Cox not player. spelling Jenson."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells",
+        "date": "2026-03-16",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Kaman Bol"
+        ],
+        "notes": "R1."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-two-review-red-devils-shut-out-roosters-while-stags-secure",
+        "date": "2026-03-23",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Mitchell Metcalfe",
+          "Reece Holz",
+          "Isaac Parkinson"
+        ],
+        "notes": "R2 Metcalfe/Parkinson goalkeepers; Holz outfielder."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-two-review-red-devils-shut-out-roosters-while-stags-secure",
+        "date": "2026-03-23",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Thomas O'Connor"
+        ],
+        "notes": "R2."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-two-review-red-devils-shut-out-roosters-while-stags-secure",
+        "date": "2026-03-23",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jonah Reed"
+        ],
+        "notes": "R2."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+        "date": "2026-03-30",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Daniel Keelan",
+          "Zayne Morphew-Watson"
+        ],
+        "notes": "R3."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+        "date": "2026-03-30",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jett White",
+          "Jarrod Purcell"
+        ],
+        "notes": "R3."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+        "date": "2026-03-30",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Marcus Field"
+        ],
+        "notes": "R3, separate from Matt Field/Jacob Field; no alias."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+        "date": "2026-03-30",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jake McGuinness"
+        ],
+        "notes": "R3, McGuiness spelling variant retained."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+        "date": "2026-03-30",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Callum Priestley",
+          "Chienglet Gum Chienglet",
+          "Shota Sagara"
+        ],
+        "notes": "R3."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-eight-review-golden-eagles-outclass-dudley-red-devils-claim",
+        "date": "2026-05-18",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Josh Williams"
+        ],
+        "notes": "R8."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-eight-review-golden-eagles-outclass-dudley-red-devils-claim",
+        "date": "2026-05-18",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Campbell Ross",
+          "Callum Stalling",
+          "Samuel Walker",
+          "Cade Thomson",
+          "Josh Frazer Whitten"
+        ],
+        "notes": "R8."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-eight-review-golden-eagles-outclass-dudley-red-devils-claim",
+        "date": "2026-05-18",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jock Thompson",
+          "Aswin Gurung"
+        ],
+        "notes": "R8 Thompson outfield deputized goalkeeper, do not set GK from this."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller",
+        "date": "2026-05-25",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Dylan Christofferson",
+          "Joey Seo",
+          "Jackson McClymont"
+        ],
+        "notes": "R9; bracketed surnames in coach remarks."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-11-review-red-devils-charge-top-while-croatia-edges-out",
+        "date": "2026-06-15",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Cody Carroll",
+          "John Majurovski",
+          "Wesley Pryce",
+          "Beau McDonald",
+          "Jake McGuinness"
+        ],
+        "notes": "R11."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-11-review-red-devils-charge-top-while-croatia-edges-out",
+        "date": "2026-06-15",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Josh Benson",
+          "Angus McLeod",
+          "Raima Itabashi",
+          "Max Brideson",
+          "Jeongbin Kim",
+          "Haku Saito",
+          "Dylan Christofferson",
+          "Shota Sagara"
+        ],
+        "notes": "R11."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-11-review-red-devils-charge-top-while-croatia-edges-out",
+        "date": "2026-06-15",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Oliver Fallon",
+          "Aswin Gurung",
+          "Daniel Keelan"
+        ],
+        "notes": "R11."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-12-review-stags-down-gunners-relegation-six-pointer",
+        "date": "2026-06-22",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jarrod Purcell",
+          "Spencer Clarke",
+          "Kaleb Cox",
+          "Jake Bower"
+        ],
+        "notes": "R12."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-12-review-stags-down-gunners-relegation-six-pointer",
+        "date": "2026-06-22",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "John Majurovski",
+          "Beau McDonald",
+          "Nick Cowburn",
+          "Jake McGuinness"
+        ],
+        "notes": "R12."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-12-review-stags-down-gunners-relegation-six-pointer",
+        "date": "2026-06-22",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Max Brideson"
+        ],
+        "notes": "R12."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-12-review-stags-down-gunners-relegation-six-pointer",
+        "date": "2026-06-22",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Carter Smith",
+          "Sam Walker",
+          "Josh Frazer Whitten"
+        ],
+        "notes": "R12; Sam/Samuel likely same but not merged."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-13-review-lakes-stun-dudley-seven-while-hornets-ease",
+        "date": "2026-06-29",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Josh Frazer Whitten",
+          "Carter Smith",
+          "Mason Rae",
+          "Cade Thomson",
+          "Markus Wolscher"
+        ],
+        "notes": "R13, Wolscher new signing at that date."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-13-review-lakes-stun-dudley-seven-while-hornets-ease",
+        "date": "2026-06-29",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Josh Williams",
+          "Jonah Reed"
+        ],
+        "notes": "R13."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-13-review-lakes-stun-dudley-seven-while-hornets-ease",
+        "date": "2026-06-29",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jake McGuinness"
+        ],
+        "notes": "R13."
+      },
+      {
+        "club": "Port Darwin",
+        "source": "https://www.sofascore.com/football/match/port-darwin-fc-darwin-hearts-fc/lwpdsqwpd",
+        "date": "2026-07-31",
+        "scope": "POST_CUTOFF_DATED_SCORERS",
+        "names": [
+          "Matthew Davies",
+          "Bright Macida",
+          "Harry Dixon"
+        ],
+        "notes": "Late evidence only; cannot establish July1 membership."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden",
+        "date": "2026-04-13",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jake Hamilton",
+          "Max Cavanagh",
+          "Joshua Williams"
+        ],
+        "notes": "Jake Hamilton GK; Joshua Williams variant of Josh Williams, not counted as new conservative identity. Heading score reversed vs body; no score imported."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden",
+        "date": "2026-04-13",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Ethan Gilmore"
+        ],
+        "notes": "Sub appearance."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden",
+        "date": "2026-04-13",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Isaac Perez"
+        ],
+        "notes": "Defender."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-6-review-roosters-shutout-singleton-while-gunners-stun",
+        "date": "2026-04-28",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Jackson Pereira",
+          "Josh Winiarczyk"
+        ],
+        "notes": "Named attacking action."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-seven-review-bluebells-put-five-past-stags-while-dudley",
+        "date": "2026-05-11",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Bailey Stoimenoff"
+        ],
+        "notes": "Defender."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-eight-review-golden-eagles-outclass-dudley-red-devils-claim",
+        "date": "2026-05-18",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Joel Caldwell"
+        ],
+        "notes": "Sub appearance; corroborates name quarantined from old roster."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-eight-review-golden-eagles-outclass-dudley-red-devils-claim",
+        "date": "2026-05-18",
+        "scope": "OFFICIAL_2026_MATCH_REPORT_DATED_PUBLICATION",
+        "names": [
+          "Ethan Gilmore"
+        ],
+        "notes": "Second dated observation."
+      }
+    ],
+    "quarantine": [
+      {
+        "club": "New Lambton",
+        "source": "https://newlambtonfc.com/football-programs/national-premier-league-men/",
+        "scope": "UNDATED_OLD_NPL_CLUB_PAGE",
+        "names": [
+          "Shayne Van As",
+          "Ryan Fuller",
+          "Kilian McCarthy",
+          "Riley Taylor",
+          "Kent Harrison",
+          "Joel Caldwell",
+          "Chase Lattimore",
+          "Joshua Piddington",
+          "Sam Maxwell",
+          "Jackson O'Sullivan",
+          "Oscar Ward",
+          "Fletcher Davis",
+          "Giles Harrison",
+          "Daniel Martinelli",
+          "Sam Brain",
+          "Cameron Howard",
+          "Hugh Browne",
+          "Ethan Crotty",
+          "Tom Siderovski",
+          "Corey nicholas",
+          "Nat Davis",
+          "Tyler Neilsen",
+          "Callum Fear",
+          "Byron Waddell",
+          "Liam Cooper",
+          "Caleb reed",
+          "Reinhard Lloyd",
+          "Dylan Christoffersen",
+          "Max Brideson",
+          "Seth Anderson",
+          "Charlie Kelly",
+          "Jackson McClymont",
+          "Matt Goswell"
+        ],
+        "notes": "Official club page still NPL and coach Shane Pryce; 2026 NNSW reports coach John Bennis. Old roster not certified, staff/goalkeeping coach Brendon McGuinness excluded. Do not use uncorroborated names as 2026 membership."
+      },
+      {
+        "club": "South Cardiff",
+        "source": "https://footlab.ai/club/11194",
+        "scope": "STALE_SNAPSHOT_QUARANTINE",
+        "names": [
+          "Mick Stafford",
+          "Thomas Pullin",
+          "Cameron Herring",
+          "Cameron Treweek",
+          "Mathew Darr",
+          "Mathew Grey",
+          "Nathan Stevens",
+          "Nick Russell",
+          "Ashley Balcombe",
+          "Chris Gazzard",
+          "Daniel Johnson",
+          "Jarryd Johnson",
+          "Luke Cook",
+          "Mathew Wilesmith",
+          "Samuel Parker",
+          "Dean Kelley",
+          "Drew Chapman",
+          "Guy Wahlstedt",
+          "Lee Ashton",
+          "Mitchell Wallace",
+          "Nicholas Friend",
+          "Sean Clarke"
+        ],
+        "notes": "Same list on Golmetric (update literal 8/12/2026, age conflicts with Soccer365) and Soccer365. None overlaps official 2026 named rows obtained; likely historic, not counted as current. Sources https://golmetric.com/en/takim/5597 and https://soccer365.net/clubs/27737/%26tab%3Dsquads."
+      },
+      {
+        "club": "West Wallsend",
+        "source": "https://fmtransferupdate.com/clubs/15023073",
+        "scope": "OTHER_GAME_DB_FM27_CANDIDATES_ONLY",
+        "names": [
+          "Jake Hamilton",
+          "Blake Redman",
+          "Jeremy King",
+          "Bryson Cox",
+          "Jackson Rush",
+          "Cooper Griffiths",
+          "Samuel Marshall",
+          "James Armstrong",
+          "Kaleb Cox",
+          "Joey Licata",
+          "Tyla Cook",
+          "Rhys Feeney",
+          "Callum Eardley",
+          "Dain Greentree",
+          "Jett White",
+          "Sam Robson",
+          "James Lowe",
+          "Jed Conway",
+          "Wade Ciappara",
+          "Mitchell Kramer",
+          "Daniel Melmeth",
+          "Spencer Clarke",
+          "Bailey Jensen",
+          "Jake Millsteed",
+          "Luke Willard",
+          "Matt Paul",
+          "Josh Carroll",
+          "Jarrod Purcell",
+          "Sam Marr",
+          "Mitch Maxton",
+          "Josh Knight"
+        ],
+        "notes": "FM27 database not direct football evidence; names only, no attributes/wages/contracts; no count uplift except independently corroborated names."
+      },
+      {
+        "club": "Lake Macquarie City",
+        "source": "https://efem.club/clubs/15007727-Lake-Macquarie-City",
+        "scope": "OTHER_GAME_DB_FM27_CANDIDATES_ONLY",
+        "names": [
+          "Cobe Preston",
+          "Josh Deaves",
+          "Benjamin Rumianek",
+          "Matthew Langton",
+          "Michael Bru",
+          "Daniel Minors",
+          "Campbell Ross",
+          "Nick Charlesworth",
+          "Tom Walker",
+          "Jacob Field",
+          "Sam Walker",
+          "Isaac Nyman",
+          "Xander Oxford"
+        ],
+        "notes": "FM27 tactical squad names only, no ratings, no date certification."
+      },
+      {
+        "club": "Newcastle Croatia",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions/15042155-nnsw-northern-league-one",
+        "scope": "OTHER_GAME_DB_FM27_CANDIDATES_ONLY",
+        "names": [
+          "Nick Cowburn",
+          "Michael Sessions",
+          "John Majurovski",
+          "Jake McGuinness",
+          "Beau McDonald",
+          "César Serpa"
+        ],
+        "notes": "FM27 only; five already official variants, César Serpa unverified."
+      },
+      {
+        "club": "New Lambton",
+        "source": "https://fmtransferupdate.com/clubs/2000009433?players_page=3",
+        "scope": "OTHER_GAME_DB_FM26_CANDIDATES_ONLY",
+        "names": [
+          "Shayne Van As",
+          "Ryan Fuller",
+          "Kilian McCarthy",
+          "Josh Piddington",
+          "Tom Siderovski",
+          "Corey Nicholas",
+          "Fletcher Davis",
+          "Valentin Brandis",
+          "Jagger Wholert",
+          "Jackson O'Sullivan",
+          "Luke Caldwell",
+          "Brad Andrews",
+          "Jake Brain",
+          "Kai Herd",
+          "Jackson McClymont",
+          "Matthew Allen",
+          "Oliver Barry",
+          "Michael Yalung",
+          "Hugo Vyslysel",
+          "Kent Harrison",
+          "Morgan Okeno",
+          "Joel Caldwell",
+          "Chase Lattimore",
+          "Kanata Furutani",
+          "Cameron Howard",
+          "Oscar Ward",
+          "Tap Goora"
+        ],
+        "notes": "Other game old/mixed squad, Jagger Wholert observed for Singleton in R3; no automatic join."
+      }
+    ],
+    "summary": {
+      "North Geelong Warriors": {
+        "prior": 15,
+        "distinctSourceNames": 18,
+        "conservativeCount": 18,
+        "datedPreCutoffNames": 18,
+        "quarantinedDistinct": 0
+      },
+      "Broadbeach United": {
+        "prior": 11,
+        "distinctSourceNames": 17,
+        "conservativeCount": 16,
+        "datedPreCutoffNames": 0,
+        "quarantinedDistinct": 0
+      },
+      "New Lambton": {
+        "prior": 0,
+        "distinctSourceNames": 15,
+        "conservativeCount": 15,
+        "datedPreCutoffNames": 15,
+        "quarantinedDistinct": 48,
+        "screenshotNominalConservativeCount": 22,
+        "screenshotAdditionalConservativeNames": 7,
+        "nominalMinimumMetWithScreenshot": true
+      },
+      "Lake Macquarie City": {
+        "prior": 0,
+        "distinctSourceNames": 12,
+        "conservativeCount": 11,
+        "datedPreCutoffNames": 12,
+        "quarantinedDistinct": 13
+      },
+      "South Cardiff": {
+        "prior": 0,
+        "distinctSourceNames": 13,
+        "conservativeCount": 13,
+        "datedPreCutoffNames": 13,
+        "quarantinedDistinct": 22
+      },
+      "West Wallsend": {
+        "prior": 0,
+        "distinctSourceNames": 12,
+        "conservativeCount": 11,
+        "datedPreCutoffNames": 12,
+        "quarantinedDistinct": 31
+      },
+      "Newcastle Croatia": {
+        "prior": 0,
+        "distinctSourceNames": 10,
+        "conservativeCount": 8,
+        "datedPreCutoffNames": 10,
+        "quarantinedDistinct": 6
+      },
+      "Port Darwin": {
+        "prior": 1,
+        "distinctSourceNames": 3,
+        "conservativeCount": 3,
+        "datedPreCutoffNames": 1,
+        "quarantinedDistinct": 0
+      }
+    },
+    "limitations": [
+      "All official news dates are publication dates, no precise match date inferred. Names only, no future match scores imported. Exact aliases retained; conservative counts subtract Nathan Lowe/Patrick Lowe, Sam/Samuel Walker, Nick/Nicholas Cowburn and Jake McGuinness/McGuiness as potential duplicates, no identity merge.",
+      "NNSWF resources page has PDFs for men's NPL and women's NPL, but Northern League One section only kit/licensing; no men's NL1 roster PDFs. Team Sheets Dropbox URL https://www.dropbox.com/sh/lfdmyiuyxz5h3ls/AACxClEDTYz7Phku6WvYYbPRa?dl=0 inaccessible. Do not use women's rosters. https://northernnswfootball.com.au/premier-competitions-club-resources",
+      "Port Darwin official men's page no roster, Transfermarkt 0, RedScores lineups not published, Tribuna generic widget description without names; 2 new names after cutoff not proof of July1. https://portdarwinfc.com/npl/ https://www.transfermarkt.com/port-darwin-fc/startseite/verein/39359 https://redscores.com/match/port-darwin-palmerston-rovers/EUbAxhUbA",
+      "New Lambton source old NPL club page, South Cardiff stale list and FM-derived candidates quarantined from count; no silent selection or import. No changes to approved pool composition.",
+      "Block 2: R4/5/6/7/8 checked; R10 2026 target fixtures postponed, no names. R4 headline score conflict with body: no score imported. Josh/Joshua Williams counted once conservatively; Joel Caldwell now independently corroborated. Port Darwin and Newcastle Croatia social mirrors inaccessible. No complete team sheets; no cutoff membership certification.",
+      "Block 3 user screenshot: two First Grade groups 19 each, 20 unique transcribed names, seven additional conservative names over 15 dated prior; 22 nominal total, only 15 independently dated. Do not equate undated screenshot count with certified cutoff."
+    ],
+    "userScreenshot20261203": {
+      "club": "New Lambton",
+      "source": "User attachment image(20261203-165505).png",
+      "fileId": "file_000000006cf8820aa2b3c0ec2e9cceee",
+      "sha256": "17ee432e154a08e13e312ba21d9e2bed487a609ba1e4e62db22c7178cdb23f8e",
+      "scope": "FIRST_GRADE_SQUAD_GRAPHICS_TWO_UNDATED_USER_IMAGES_IN_ONE_SCREENSHOT",
+      "venueLiteral": "TORRA PARK (ALDER)",
+      "lineups": [
+        {
+          "opponent": "Singleton Strikers",
+          "date": null,
+          "possibleFixtureDate": "2026-03-21",
+          "names": [
+            "Jack Pandel",
+            "Zane Wilkinson",
+            "Kobe Park",
+            "Giles Harrison",
+            "Jordi Surjan",
+            "Joel Caldwell",
+            "Jordan Clark",
+            "Callum Priestley",
+            "Joey Seo",
+            "Tom O'Connor",
+            "Haku Saito",
+            "Dylan Christoffersen",
+            "Gus McLeod",
+            "Paul Sichalwe",
+            "Max Brideson",
+            "JB Kim",
+            "Shota Sagara",
+            "Jackson McClymont",
+            "Kamon Bol"
+          ]
+        },
+        {
+          "opponent": "Red crest, identity uncertain at image resolution",
+          "date": null,
+          "names": [
+            "Jack Pandel",
+            "Zane Wilkinson",
+            "Kobe Park",
+            "Giles Harrison",
+            "Jordi Surjan",
+            "Joel Caldwell",
+            "Jordan Clark",
+            "Callum Priestley",
+            "Joey Seo",
+            "Tom O'Connor",
+            "Haku Saito",
+            "Dylan Christoffersen",
+            "Gus McLeod",
+            "Paul Sichalwe",
+            "Max Brideson",
+            "JB Kim",
+            "Shota Sagara",
+            "Jackson McClymont",
+            "Chienglet Chienglet"
+          ]
+        }
+      ],
+      "goalkeepers": [
+        "Jack Pandel",
+        "Zane Wilkinson"
+      ],
+      "transcriptionNotes": "Read directly from 264x473 image. Some lettering/prefixes small or clipped, names including Jordi Surjan, Paul Sichalwe, Kamon Bol and Chienglet Chienglet remain provisional; possible Joel/Joe Caldwell and Callum Priestley/Prestley spelling variants normalized to existing exact source name for count only. No shirt numbers inferred or corrected. Preserve source attachment. No player merge. Two sheets of 19 share 18 names.",
+      "aliasReview": [
+        [
+          "Tom O'Connor",
+          "Thomas O'Connor"
+        ],
+        [
+          "Dylan Christoffersen",
+          "Dylan Christofferson"
+        ],
+        [
+          "Gus McLeod",
+          "Angus McLeod"
+        ],
+        [
+          "JB Kim",
+          "Jeongbin Kim"
+        ],
+        [
+          "Kamon Bol",
+          "Kaman Bol"
+        ],
+        [
+          "Chienglet Chienglet",
+          "Chienglet Gum Chienglet"
+        ]
+      ],
+      "priorDatedNames": [
+        "Kaman Bol",
+        "Thomas O'Connor",
+        "Callum Priestley",
+        "Chienglet Gum Chienglet",
+        "Shota Sagara",
+        "Dylan Christofferson",
+        "Joey Seo",
+        "Jackson McClymont",
+        "Josh Benson",
+        "Angus McLeod",
+        "Raima Itabashi",
+        "Max Brideson",
+        "Jeongbin Kim",
+        "Haku Saito",
+        "Joel Caldwell"
+      ],
+      "newConservativeNominalNames": [
+        "Jack Pandel",
+        "Zane Wilkinson",
+        "Kobe Park",
+        "Giles Harrison",
+        "Jordi Surjan",
+        "Jordan Clark",
+        "Paul Sichalwe"
+      ],
+      "nominalConservativeCount": 22,
+      "datedPreCutoffNamesStill": 15,
+      "sourceCrosscheck": [
+        "https://northernnswfootball.com.au/news/fixtures-announced-2026-hit1069-northern-league-one-competition",
+        "https://www.footballfixtures.org/team/new-lambton",
+        "https://footynomad.com/team/24593-new-lambton"
+      ],
+      "limits": "2026 home Singleton match dated March21 by two secondary fixture listings; official opening confirms 2026 NL1 membership but screenshot date not visible and second opponent uncertain. Treat date association as candidate, do not certify new names at cutoff. No FM list added; no future scores imported."
+    },
+    "portDarwinWrittenSourceAudit20261203": {
+      "date": "2026-12-03",
+      "club": "Port Darwin",
+      "scope": "Written-source access audit only; user excludes video.",
+      "officialPortal": "https://footballnt.com.au/",
+      "officialFixtureLink": "https://registration.squadi.com/competitions?competitionUniqueKey=ca09acce-2569-41cd-8537-4a1131bb3c3b&divisionId=All&organisationKey=fa77dd2d-ff15-43b1-bc29-798054ffe00f&yearId=8",
+      "portalAccess": "Official homepage FNT FIXTURES link followed; Squadi requires JS, Loading only in web reader; no roster extracted.",
+      "checked": [
+        {
+          "url": "https://portdarwinfc.com/npl/",
+          "result": "Men's page no roster, coaches TBA; separates first team/reserves/division one."
+        },
+        {
+          "url": "https://footystats.org/australia/northern-territory-premier-league",
+          "result": "Player stats sections empty."
+        },
+        {
+          "url": "https://www.footballtransfers.com/en/leagues-cups/national/au/northern-territory-premier-league",
+          "result": "Only Darwin Hearts scorer visible."
+        },
+        {
+          "url": "https://sportscore.com/football/match/port-darwin-fc-vs-darwin-hearts/pxwrxlhywd8lryk/",
+          "result": "No names and incomplete conflicting 25 June result; reject for score."
+        },
+        {
+          "url": "https://www.sofascore.com/football/match/port-darwin-fc-darwin-hearts-fc/lwpdsqwpd",
+          "result": "31 July after cutoff, not new pre-cutoff evidence."
+        },
+        {
+          "url": "https://footballnt.com.au/massive-congratulations-to-port-darwin-fc-our-club-changer-of-the-month-for-july/",
+          "result": "Club development article no squad."
+        }
+      ],
+      "fixtureLeads": [
+        {
+          "date": "2026-06-20",
+          "opponent": "Palmerston Rovers"
+        },
+        {
+          "date": "2026-06-25",
+          "opponent": "Darwin Hearts"
+        },
+        {
+          "date": "2026-06-13",
+          "opponent": "Mindil Aces"
+        }
+      ],
+      "fixtureLeadSource": "https://www.besoccer.com/team/matches/port-darwin",
+      "contacts": [
+        "info@portdarwinfc.com",
+        "portdarwinfc@gmail.com",
+        "hello@footballnt.com.au"
+      ],
+      "contactSources": [
+        "https://portdarwinfc.com/npl/",
+        "https://mail.footballnt.com.au/clubs.html",
+        "https://footballnt.com.au/"
+      ],
+      "newNames": 0,
+      "limits": "No new names; prior count unchanged 3 nominal/1 dated. No contact sent. No video, no reserve or AFL mixing."
+    },
+    "fmSupplement20261203": {
+      "status": "CANDIDATES_ONLY_NOT_IMPORTED",
+      "groups": [
+        {
+          "club": "South Cardiff",
+          "source": "https://sortitoutsi.net/football-manager-2026/team/15023008/south-cardiff-fc",
+          "clubId": "15023008",
+          "scope": "FM26_STALE_CONTRACT_CANDIDATES_ONLY",
+          "names": [
+            "Corey Fletcher",
+            "Tom Walker",
+            "Kaman Bol",
+            "Jamie Subat",
+            "Jackson Pereira",
+            "Riley Holohan",
+            "Jock Thompson",
+            "Ethan Spiers",
+            "Jack Harrison",
+            "Anthony Carter",
+            "Jordan Clark",
+            "Izaac Terry",
+            "Daniel Martinelli",
+            "Riley Tydd",
+            "Harrison Lambley",
+            "Regan Black",
+            "Sam Modderno",
+            "Caleb Low",
+            "Lachlan Wright",
+            "Zayne Morphew-Watson",
+            "Lucas Egge",
+            "Elijah Nyman",
+            "Brendon King",
+            "Vincent Asembo",
+            "Tim Razmovski",
+            "Isaac Modderno",
+            "Eli Gibson",
+            "Noah Hughes",
+            "Justin Banek",
+            "Bailey Rae",
+            "Rush Wislang",
+            "Lincoln Davies",
+            "Jay Troyer",
+            "Liam Michels",
+            "Thomas McIntyre"
+          ],
+          "notes": "35 rows, contract dates 2023–25, not 2026 roster. Tom Walker listed for Lake Macquarie in FM27, Kaman Bol and Jordan Clark in New Lambton evidence; hold conflicts."
+        },
+        {
+          "club": "South Cardiff",
+          "source": "https://efem.club/clubs/15023008-South-Cardiff",
+          "clubId": "15023008",
+          "scope": "FM27_PARTIAL_TACTICAL_SNAPSHOT",
+          "names": [
+            "Mitchell Metcalfe",
+            "Jordan Clark",
+            "Anthony Carter",
+            "Lachlan Wright",
+            "Jock Thompson",
+            "Jemila Oko",
+            "Oliver Fallon",
+            "Jackson Pereira",
+            "Josh Winiarczyk",
+            "Daniel Martinelli",
+            "Charlie Gibson",
+            "Izaac Terry",
+            "Isaac Parkinson",
+            "Liam Michels"
+          ],
+          "notes": "42 headline, 14 distinct visible, no cutoff. Jordan Clark conflict New Lambton; Daniel Martinelli old New Lambton list not certified."
+        },
+        {
+          "club": "Lake Macquarie City",
+          "source": "https://www.footballmanagerblog.org/database/fm27/competitions/15042155-nnsw-northern-league-one?playerPage=9",
+          "clubId": "15007727",
+          "scope": "FM27_EXPLICIT_CLUB_ROWS",
+          "names": [
+            "Benjamin Rumianek",
+            "Kooper Robson"
+          ],
+          "notes": "24 headline only; EFEM 13 prior candidates preserved, no complete list."
+        },
+        {
+          "club": "Newcastle Croatia",
+          "source": "https://www.footballmanagerblog.org/database/fm27/competitions/15042155-nnsw-northern-league-one?playerPage=2",
+          "scope": "FM27_EXPLICIT_CLUB_ROWS",
+          "names": [
+            "Guilherme Evangelista"
+          ],
+          "notes": "17 headline; prior six candidates retained."
+        },
+        {
+          "club": "Port Darwin",
+          "source": "https://sortitoutsi.net/football-manager-2026/team/15041748/port-darwin-fc",
+          "clubId": "15041748",
+          "scope": "FM26_FM27_CANDIDATES_ONLY",
+          "names": [
+            "Jacob Gittens",
+            "Alexander Cleanthous"
+          ],
+          "notes": "Two players corroborated by FMPlayer and FM27, not independent real membership. Position for Cleanthous contradictory (FM26 search AM L, opened D/WB/M L, FM24 ST, FM27 DC), no import."
+        },
+        {
+          "club": "Newcastle Croatia",
+          "source": "https://www.findglocal.com/AU/Newcastle/101777955388854/Newcastle-Croatia-FC",
+          "scope": "POST_CUTOFF_CLUB_SOCIAL_MIRROR",
+          "names": [
+            "Michael Sessions",
+            "Cesar Serpa",
+            "Yuhei Sato",
+            "Luke Jovcevski",
+            "Beau McDonald",
+            "Ricky Franks"
+          ],
+          "notes": "23 September–2 October 2026 renewals for 2027, not pre-cutoff; Serpa/Sato corroborated as 2026 later season only. Yuhei Sato in official playoff report https://northernnswfootball.com.au/news/nnswf-promotionrelegation-play-final-review-croatia-fall-just-short-promotion-kahibah-hold."
+        }
+      ],
+      "results": {
+        "Lake Macquarie City": {
+          "priorConservative": 11,
+          "priorDatedLiteral": 12,
+          "distinctFMNames": 14,
+          "newLiteralCandidates": 1,
+          "additionalNames": [
+            "Kooper Robson"
+          ],
+          "nominalUnionExactAccentFolded": 24,
+          "remainingTo16Conservative": 5
+        },
+        "South Cardiff": {
+          "priorConservative": 13,
+          "priorDatedLiteral": 13,
+          "distinctFMNames": 41,
+          "newLiteralCandidates": 32,
+          "additionalNames": [
+            "Corey Fletcher",
+            "Tom Walker",
+            "Kaman Bol",
+            "Jamie Subat",
+            "Ethan Spiers",
+            "Jack Harrison",
+            "Anthony Carter",
+            "Jordan Clark",
+            "Izaac Terry",
+            "Daniel Martinelli",
+            "Riley Tydd",
+            "Harrison Lambley",
+            "Regan Black",
+            "Sam Modderno",
+            "Caleb Low",
+            "Lachlan Wright",
+            "Lucas Egge",
+            "Elijah Nyman",
+            "Brendon King",
+            "Vincent Asembo",
+            "Tim Razmovski",
+            "Isaac Modderno",
+            "Eli Gibson",
+            "Noah Hughes",
+            "Justin Banek",
+            "Bailey Rae",
+            "Rush Wislang",
+            "Lincoln Davies",
+            "Jay Troyer",
+            "Liam Michels",
+            "Thomas McIntyre",
+            "Charlie Gibson"
+          ],
+          "nominalUnionExactAccentFolded": 45,
+          "remainingTo16Conservative": 3
+        },
+        "West Wallsend": {
+          "priorConservative": 11,
+          "priorDatedLiteral": 12,
+          "distinctFMNames": 31,
+          "newLiteralCandidates": 0,
+          "additionalNames": [],
+          "nominalUnionExactAccentFolded": 38,
+          "remainingTo16Conservative": 5
+        },
+        "Newcastle Croatia": {
+          "priorConservative": 8,
+          "priorDatedLiteral": 10,
+          "distinctFMNames": 7,
+          "newLiteralCandidates": 4,
+          "additionalNames": [
+            "Guilherme Evangelista",
+            "Yuhei Sato",
+            "Luke Jovcevski",
+            "Ricky Franks"
+          ],
+          "nominalUnionExactAccentFolded": 15,
+          "remainingTo16Conservative": 8
+        },
+        "Port Darwin": {
+          "priorConservative": 3,
+          "priorDatedLiteral": 1,
+          "distinctFMNames": 2,
+          "newLiteralCandidates": 2,
+          "additionalNames": [
+            "Jacob Gittens",
+            "Alexander Cleanthous"
+          ],
+          "nominalUnionExactAccentFolded": 5,
+          "remainingTo16Conservative": 13
+        }
+      },
+      "verifiedHead": "cee4964e15a1724498f6c04770e83f01c1ca8763",
+      "limits": [
+        "Preserve previous dated evidence and quarantine; no automatic join or new confirmed cutoff count. Exact accent-folded names only, not person identity; variants and interclub conflicts not merged.",
+        "FM Blog full league open failed; search indexed counts 24/26/30/17 are not extracted names. FM26 counts 23/25/33 not certified; EFEM headline 45/42 not fully extracted.",
+        "West Wallsend FMTransferUpdate 37 headline, 31 names already stored; no additional name this block. Distinct from Wallsend FC ID 2000013894.",
+        "Official March 2026 preview https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-preview-croatia-eye-statement-win-against-gunners-while confirms South Cardiff 15 new players, old FM26 unreliable. No skills, salary, age or nationalities used.",
+        "No runtime, TEAM/EXTRA, CE or CAR changes. No change to competition matrix."
+      ]
+    }
   }
 }

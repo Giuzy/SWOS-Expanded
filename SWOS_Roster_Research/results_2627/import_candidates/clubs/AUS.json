@@ -29911,6 +29911,86 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/2"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/427226-Bayswater-City-FC",
+          "efemClubId": "427226",
+          "identityEvidence": {
+            "clubName": "Bayswater City FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "52",
+            "trainingFacilitiesRaw": "57",
+            "totalFacilitiesRaw": "54",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£13.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£530k",
+            "overviewPlayerRatingRaw": "56",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Matt Sparrow",
+            "managerRatingRaw": "64"
+          },
+          "overviewNames": [
+            "Lewis Italiano",
+            "Luke Palmateer",
+            "Jackson Stephens",
+            "Sam Mitchinson",
+            "Pat Loughrey",
+            "Ethan O'Sullivan",
+            "Anthony Bafobusha",
+            "Jonathan Corness",
+            "Borbor Sam",
+            "Sean McManus",
+            "Jahce Novello",
+            "Jason Saldaris",
+            "Ryan Barker",
+            "Daniel Stynes"
+          ],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 14,
+            "literalMatches": [
+              "Lewis Italiano",
+              "Luke Palmateer",
+              "Jackson Stephens",
+              "Sam Mitchinson",
+              "Anthony Bafobusha",
+              "Jonathan Corness",
+              "Jason Saldaris",
+              "Daniel Stynes"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -32216,6 +32296,89 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/6"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/130266-Perth-SC",
+          "efemClubId": "130266",
+          "identityEvidence": {
+            "clubName": "Perth SC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding",
+            "aliasEvidence": "https://www.perthsc.com.au/"
+          },
+          "fields": {
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "70",
+            "totalFacilitiesRaw": "75",
+            "youthIntakesRaw": "39",
+            "totalPlayerValueRaw": "£20.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£955k",
+            "overviewPlayerRatingRaw": "56",
+            "overviewStaffRatingRaw": "0",
+            "assistantManagerRaw": "Robbie Puca",
+            "assistantManagerRatingRaw": "48",
+            "secondAssistantManagerRaw": "Ellis Healing",
+            "secondAssistantManagerRatingRaw": "45"
+          },
+          "overviewNames": [
+            "Liam Driscoll",
+            "Sam Pollard",
+            "Aiden Formston",
+            "Kurtis Mogg",
+            "Charlie Fleming",
+            "Samuel Riak",
+            "Elmar Džamastagić",
+            "Michael Scafetta",
+            "Pieter Jacobsz",
+            "David Ninković",
+            "Seān O'Connor",
+            "Marino Gojak",
+            "Jamie McNelis"
+          ],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Liam Driscoll",
+              "Kurtis Mogg",
+              "Charlie Fleming",
+              "Samuel Riak",
+              "Michael Scafetta",
+              "Pieter Jacobsz",
+              "Marino Gojak",
+              "Jamie McNelis"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -33854,6 +34017,88 @@
           "scope": "2026_PRESEASON_NOT_JULY1_APPOINTMENT",
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/0"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/1302339-Armadale-SC",
+          "efemClubId": "1302339",
+          "identityEvidence": {
+            "clubName": "Armadale SC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "46",
+            "trainingFacilitiesRaw": "51",
+            "totalFacilitiesRaw": "52",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£15.0M",
+            "transferBudgetRaw": "£530",
+            "averageAttendanceRaw": "300",
+            "averagePlayerValueRaw": "£637k",
+            "overviewPlayerRatingRaw": "54",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "John Baird",
+            "managerRatingRaw": "56",
+            "assistantManagerRaw": "Igor Čolić",
+            "assistantManagerRatingRaw": "51"
+          },
+          "overviewNames": [
+            "David Keenan",
+            "Cameron Murray",
+            "Yannick Dao",
+            "Ali Mohamed",
+            "Lucas Cook",
+            "William Formston",
+            "Cherno Bah",
+            "Scotlan Morrison",
+            "Abraham Mathet",
+            "Kyle Murray",
+            "Leigh Griffiths",
+            "Rocco Matovina",
+            "Alfie Brincat"
+          ],
+          "nominalComparison": {
+            "candidateCount": 21,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "David Keenan",
+              "Cameron Murray",
+              "Ali Mohamed",
+              "Cherno Bah",
+              "Scotlan Morrison",
+              "Abraham Mathet",
+              "Kyle Murray",
+              "Leigh Griffiths",
+              "Alfie Brincat"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },

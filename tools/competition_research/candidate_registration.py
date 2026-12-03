@@ -13,12 +13,54 @@ from pathlib import Path
 
 from matrix_storage import raw, read_matrix, plan_matrix, encode
 from research_checkpoint import writer_lock, recover, publish
+import evidence_links
 
 FIELDS = ('name', 'identity', 'participants', 'format', 'regulation', 'movement',
           'qualification', 'july1', 'roundDates', 'competitionDays', 'evolution', 'seasonChange')
 CATEGORIES = {'LEAGUE_DIVISION', 'NATIONAL_CUP', 'LEAGUE_CUP', 'SUPERCUP_OR_INTERCONTINENTAL',
               'PROMOTION_PLAYOFF', 'REGIONAL_STATE_LEAGUE'}
 STATES = {'V', 'P', 'I', 'NA', '?'}
+# a research audit says it is evidence, not an operational closure, in one of these two ways
+RESEARCH_SCOPES = ('RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP',)
+EDITIONS_2627 = ('2026/27', '2026')      # split-year and calendar-year editions of World 2026-27
+
+
+def research_scope(scope):
+    scope = str(scope or '')
+    return scope in RESEARCH_SCOPES or scope.endswith('NOT_CANONICAL_OPERATIONAL_CLOSURE')
+
+
+def rejection(a, cc):
+    """Why a competition audit is not a reviewed identity (None: it is)."""
+    st = a.get('fields')
+    if a.get('world') != '2627' or a.get('country') != cc:
+        return 'mondo/paese non coerenti con il file'
+    if a.get('season') not in EDITIONS_2627:
+        return 'edizione assente o diversa da 2026/27 e 2026: %s' % a.get('season')
+    if not isinstance(a.get('name'), str) or not norm(a['name']):
+        return 'nome mancante'
+    if not isinstance(st, dict) or any(st.get(k, '?') not in STATES for k in FIELDS):
+        return 'stati dei campi mancanti o non validi'
+    if st.get('name') != 'V' or st.get('identity') != 'V':
+        return 'nome=%s identita=%s: servono entrambi V' % (st.get('name', '?'), st.get('identity', '?'))
+    if not research_scope(a.get('scope')):
+        return 'ambito dell\'audit non riconosciuto: %s' % a.get('scope')
+    return None
+
+
+def unrecognized(root, country=None):
+    """[(country, name, category, reason)] of competition audits that are NOT reviewed identities: never silent."""
+    base = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates'
+    out = []
+    for path in ([base / (country + '.json')] if country else sorted(base.glob('*.json'))):
+        if not path.is_file():
+            continue
+        for a in raw(path).get('pilotResearchAudits', []):
+            if a.get('category') in CATEGORIES:
+                why = rejection(a, path.stem)
+                if why:
+                    out.append((path.stem, a.get('name'), a.get('category'), why))
+    return out
 
 
 def norm(name):
@@ -97,11 +139,7 @@ def reviewed(root, match, country=None):
         eligible = {}
         for a in d.get('pilotResearchAudits', []):
             name, cat, st = a.get('name'), a.get('category'), a.get('fields')
-            if (a.get('world') != '2627' or a.get('country') != cc or a.get('season') != '2026/27' or
-                    cat not in CATEGORIES or not isinstance(name, str) or not norm(name) or
-                    not isinstance(st, dict) or st.get('name') != 'V' or st.get('identity') != 'V' or
-                    not str(a.get('scope', '')).endswith('NOT_CANONICAL_OPERATIONAL_CLOSURE') or
-                    any(st.get(k, '?') not in STATES for k in FIELDS)):
+            if cat not in CATEGORIES or rejection(a, cc):
                 continue
             key = identity_key(cc, cat, name)
             meta = (cat, a['season'])
@@ -158,7 +196,7 @@ def reviewed(root, match, country=None):
         for alias in source_aliases:
             alias['observationIndexes'] = sorted(alias['observationIndexes'])
         summary = summarize_fields(st)
-        result.append({'key': key, 'country': cc, 'category': cat, 'name': name,
+        result.append({'key': key, 'season': first['season'], 'evidence': {}, 'history': [], 'country': cc, 'category': cat, 'name': name,
                        'fields': st, 'sourcePath': path.relative_to(root).as_posix(),
                        'auditSha256': refs,
                        'sources': sorted({u for _, _, urls in items for u in urls}),
@@ -167,7 +205,56 @@ def reviewed(root, match, country=None):
                        'evidenceState': summary['state'],
                        'evidenceStatus': summary['label'],
                        'operationalStatus': summary['operationalStatus']})
-    return result
+    return _link(root, match, paths, result)
+
+
+def _link(root, match, paths, result):
+    """Join the cross-competition dossiers to the identities, only through the explicit link files."""
+    by_key = {e['key']: e for e in result}
+    for path in paths:
+        cc = path.stem
+        if not path.is_file() or not re.fullmatch('[A-Z]{3}', cc):
+            continue
+        links = evidence_links.load(root, cc)
+        if not links:
+            continue
+        audits = raw(path).get('pilotResearchAudits', [])
+        resolved = evidence_links.resolve(cc, audits, links)
+        known = {identity_key(cc, a['category'], a['name']) for a in audits
+                 if a.get('category') in CATEGORIES and not rejection(a, cc)}
+        defined = {}
+        for _, link, _, _ in resolved:
+            d = link.get('define')
+            if d:
+                if d.get('category') not in CATEGORIES or identity_key(cc, d['category'], d.get('name') or '') != link['target']:
+                    raise ValueError('invalid identity definition in evidence links: ' + link['target'])
+                defined[link['target']] = (d, link['season'])
+        for _, link, _, _ in resolved:
+            if link['target'] not in known and link['target'] not in defined:
+                raise ValueError('evidence link to an unknown identity: ' + link['target'])
+        rel = path.relative_to(root).as_posix()
+        for key, (d, season) in defined.items():
+            if key in known or not match(world='2627', country=cc, confederation='NATIONAL', key=key, name=d['name']):
+                continue
+            fields, _, _ = evidence_links.apply(key, {k: '?' for k in FIELDS}, resolved, path.name)
+            if fields['name'] != 'V' or fields['identity'] != 'V':
+                continue
+            sections = [v for _, l, _, v in resolved if l['target'] == key]
+            by_key[key] = {'key': key, 'season': season, 'country': cc, 'category': d['category'], 'name': d['name'],
+                           'fields': {k: '?' for k in FIELDS}, 'sourcePath': rel,
+                           'auditSha256': sorted({digest(v) for v in sections}),
+                           'sources': sorted(set(source_urls(sections))), 'auditPayloads': [], 'sourceAliases': [],
+                           'evidence': {}, 'history': []}
+        for key, e in by_key.items():
+            if e['country'] != cc:
+                continue
+            if any(l['target'] == key and l['season'].replace('-', '/') != e['season'] for _, l, _, _ in resolved):
+                raise ValueError('evidence link crosses editions: ' + key)
+            e['fields'], e['evidence'], e['history'] = evidence_links.apply(key, e['fields'], resolved, path.name)
+            summary = summarize_fields(e['fields'])
+            e.update(evidenceState=summary['state'], evidenceStatus=summary['label'],
+                     operationalStatus=summary['operationalStatus'])
+    return [by_key[k] for k in sorted(by_key)]
 
 
 def classify(entries, matrix):
@@ -249,7 +336,18 @@ def register(root, match, apply=False):
         matrix, index, coverage = read_matrix(mp), raw(ip), raw(cp)
         plan = classify(reviewed(root, match), matrix)
         additions = [e for e in plan if e['status'] == 'REGISTERABLE']
-        if not additions:
+        # a registered identity whose evidence moved on (new assessments, new links) is refreshed in place: same row id
+        stale = []
+        for e in plan:
+            if e['status'] != 'ALREADY_REGISTERED':
+                continue
+            row = next(x for x in matrix['rows'] if x['row'] == e['row'])
+            fresh = new_row(e, row['row'])
+            if any(row.get(k) != v for k, v in fresh.items()):
+                row.update(fresh)
+                e['status'] = 'UPDATED_RESEARCH'
+                stale.append(row['row'])
+        if not additions and not stale:
             return plan, 0
         old_index, old_coverage = ip.read_bytes(), cp.read_bytes()
         used = {int(x) for x in index['rowPath']} | {r['row'] for r in matrix['rows'] + matrix.get('excludedRows', [])}
@@ -379,4 +477,16 @@ def selftest():
         assert raw(docs/'INDEX.json')['rowCount'] == 1
         before = mp.read_bytes()
         assert register(root, matches, True)[1] == 0 and mp.read_bytes() == before
+        # new evidence for a registered identity refreshes its row (same id); a research-only scope and a calendar-year
+        # edition are recognised too; an audit whose identity is not V is listed with its reason, never silent
+        more = dict(a, fields=dict(a['fields'], participants='V'))
+        other = dict(a, name='Calendar Cup', category='NATIONAL_CUP', season='2026',
+                     scope='RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP')
+        weak = dict(a, name='Weak', fields={'name': 'P', 'identity': 'V'})
+        (base / 'AAA.json').write_bytes(encode({'country': 'AAA', 'observations': [], 'pilotResearchAudits': [more, other, weak]}))
+        plan, n = register(root, matches, True)
+        rows = {x['name']: x for x in read_matrix(mp)['rows']}
+        assert n == 1 and rows['Premier League']['operationalFields']['participants'] == 'V' and 'Calendar Cup' in rows
+        assert [e['status'] for e in plan if e['name'] == 'Premier League'] == ['UPDATED_RESEARCH']
+        assert [(u[1], u[3][:6]) for u in unrecognized(root, 'AAA')] == [('Weak', 'nome=P')]
     print('PASS reviewed candidate intake / edition / no alias guessing / additive checkpoint / idempotence')

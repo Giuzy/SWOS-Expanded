@@ -43,6 +43,7 @@ from operator_ui import ui, heading, ask, choose_country, choose_fields, progres
 import operator_session
 import operator_blockers
 import candidate_registration
+import bindings
 
 PACKETS = ROOT / 'docs/competition_research/packets'
 
@@ -267,17 +268,38 @@ def classify(p, r):
     return 'DATI MANCANTI'
 
 
+def evidence_report(e):
+    """One reviewed identity: state of every field, what is missing and where the evidence already is."""
+    gaps = [(k, e['fields'].get(k, '?')) for k in candidate_registration.FIELDS if e['fields'].get(k, '?') not in ('V', 'NA')]
+    lines = ['    %s | %s | %s | %s | EVIDENZA=%s | CE=NON REGISTRATA | campi chiusi %d/%d' % (
+        e['country'], e['name'], e.get('season', '?'), e['status'], e.get('evidenceStatus', 'NON CLASSIFICATA'),
+        len(candidate_registration.FIELDS) - len(gaps), len(candidate_registration.FIELDS))]
+    for field, state in gaps:
+        refs = e.get('evidence', {}).get(field, [])
+        where = ('; '.join(refs[-2:]) + (' (+%d)' % (len(refs) - 2) if len(refs) > 2 else '')) if refs else (
+            e.get('sourcePath', '?') + ' (solo scheda della competizione: nessun dossier collegato per questo campo)')
+        lines.append('        MANCA %s [%s] -> prove: %s' % (field, state, where))
+    for h in e.get('history', []):
+        lines.append('        STATO AGGIORNATO %s: %s -> %s (valutazione successiva in %s)' % (h['field'], h['from'], h['to'], h['ref']))
+    return lines
+
+
 def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None):
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
     plan, registered = candidate_registration.register(ROOT, match, apply=apply)
     out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
                (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
+    clubs_index = bindings.team_index(root=ROOT)
     for e in plan:
-        gaps = ', '.join('%s=%s' % (k,v) for k,v in e['fields'].items() if v not in ('V','NA'))
-        out.append('    %s | %s | %s | EVIDENZA=%s | CE=NON PRONTA | %s' %
-                   (e['country'], e['name'], e['status'], e.get('evidenceStatus','NON CLASSIFICATA'),
-                    gaps or 'nessuna lacuna nei 12 campi'))
+        out.extend(evidence_report(e))
+        out.append('        ' + bindings.status(e, ROOT, clubs_index))
+    countries = {e['country'] for e in plan}
+    for cc, name, cat, why in candidate_registration.unrecognized(ROOT):
+        if match(world='2627', country=cc, confederation='NATIONAL',
+                 key=candidate_registration.identity_key(cc, cat, name or '?'), name=name):
+            out.append('    NON RICONOSCIUTA %s | %s | %s' % (cc, name, why))
+            countries.add(cc)
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -681,6 +703,9 @@ def main():
     operator_session.selftest()
     operator_blockers.selftest()
     candidate_registration.selftest()
+    import evidence_links
+    evidence_links.selftest()
+    bindings.selftest()
     league_target_selftest()
     roster_dependencies.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate

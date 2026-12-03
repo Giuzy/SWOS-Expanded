@@ -1,0 +1,163 @@
+{
+ "schema": "SWOS_EVIDENCE_LINKS_1",
+ "world": "2627",
+ "country": "CAM",
+ "links": [
+  {
+   "dossier": {
+    "name": "CPL / CL2 / Hun Sen Cup",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "league2",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "CPL / CL2 / Hun Sen Cup",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "hunSenCup",
+   "target": "2627:CAM:NATIONAL_CUP:hun sen cup",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "CPL split and CL2 match-sheet evidence",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "premierLeague",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "CPL split and CL2 match-sheet evidence",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "league2",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Existing club reuse, CL2 calendar and Super Cup qualification",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "league2",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Existing club reuse, CL2 calendar and Super Cup qualification",
+    "head": "53731df743bbf86d87c847d4843d2f379658e654"
+   },
+   "section": "superCup",
+   "target": "2627:CAM:SUPERCUP_OR_INTERCONTINENTAL:cambodian super cup",
+   "season": "2026",
+   "define": {
+    "category": "SUPERCUP_OR_INTERCONTINENTAL",
+    "name": "Cambodian Super Cup"
+   }
+  },
+  {
+   "dossier": {
+    "name": "Official uploaded CPL amended / CL2 / CSC regulations and user decisions",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "premierLeague",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official uploaded CPL amended / CL2 / CSC regulations and user decisions",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "league2",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official uploaded CPL amended / CL2 / CSC regulations and user decisions",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "movement",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official uploaded CPL amended / CL2 / CSC regulations and user decisions",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "superCup",
+   "target": "2627:CAM:SUPERCUP_OR_INTERCONTINENTAL:cambodian super cup",
+   "season": "2026",
+   "define": {
+    "category": "SUPERCUP_OR_INTERCONTINENTAL",
+    "name": "Cambodian Super Cup"
+   }
+  },
+  {
+   "dossier": {
+    "name": "Historical League Cup 2023 and CL2/CSC regulation supplements",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "league2Supplement",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Historical League Cup 2023 and CL2/CSC regulation supplements",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "superCupSupplement",
+   "target": "2627:CAM:SUPERCUP_OR_INTERCONTINENTAL:cambodian super cup",
+   "season": "2026",
+   "define": {
+    "category": "SUPERCUP_OR_INTERCONTINENTAL",
+    "name": "Cambodian Super Cup"
+   }
+  },
+  {
+   "dossier": {
+    "name": "Hun Sen qualification confirmed, AFC entry criteria 2027/28, remaining club evidence",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "hunSenCup",
+   "target": "2627:CAM:NATIONAL_CUP:hun sen cup",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official CPL and CL2 complete regular calendar day-slot evidence",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "premierLeague",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official CPL and CL2 complete regular calendar day-slot evidence",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "league2",
+   "target": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "season": "2026/27"
+  },
+  {
+   "dossier": {
+    "name": "Official CPL and CL2 complete regular calendar day-slot evidence",
+    "head": "28d8021691bc21aeaa3e3d553ae0b0936ac0824b"
+   },
+   "section": "hunSenCup",
+   "target": "2627:CAM:NATIONAL_CUP:hun sen cup",
+   "season": "2026/27"
+  }
+ ]
+}

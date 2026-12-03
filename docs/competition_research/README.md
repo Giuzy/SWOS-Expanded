@@ -1,3 +1,7 @@
+## 03/12/2026 — Collegamenti espliciti fra dossier e competizioni
+
+Vedi `docs/DATA_COMPILER.md`, sezione del 03/12/2026: sidecar `evidence_links/<CC>.json`, ambiti di ricerca riconosciuti, edizioni 2026/27 e 2026, valutazioni successive con storia. Le evidenze senza valutazione non cambiano stato.
+
 ## 02/12/2026 — Crosswalk interno delle identità revisionate
 
 Le observations restano singole evidenze di fonte e non sono automaticamente competizioni. Quando una source observation è stata ricondotta a un'identità di pilotResearchAudits, può avere reviewedIdentityKey (chiave esatta generata da candidate_registration.identity_key) e reviewedIdentityScope. EDITION richiede la stessa stagione dell'audit; COMPETITION_IDENTITY identifica soltanto la competizione e non attribuisce una stagione. La chiave deve puntare a un audit eleggibile del medesimo paese e categoria. Nessun matching per nome, fuzzy alias o fusione automatica; i lead senza chiave restano separati.

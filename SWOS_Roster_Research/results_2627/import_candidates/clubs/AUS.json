@@ -6098,7 +6098,86 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15090890-Charlestown-Azzurri",
+          "efemClubId": "15090890",
+          "identityEvidence": {
+            "clubName": "Charlestown Azzurri FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "48",
+            "trainingFacilitiesRaw": "45",
+            "totalFacilitiesRaw": "40",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£6.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "51",
+            "overviewStaffRatingRaw": "53",
+            "averagePlayerValueRaw": "£162k",
+            "managerRaw": "James Pascoe",
+            "managerRatingRaw": "53"
+          },
+          "overviewNames": [
+            "Pat Ferrara",
+            "Jordan Jackson",
+            "Reece Papadimitrios",
+            "Taylor Regan",
+            "Max Apostolidis",
+            "Matt Hoole",
+            "Nathan Verity",
+            "Harrison Frendo",
+            "Jarryd Sutherland",
+            "Chang-hee Lee",
+            "Pharrell Trainor",
+            "Sam Esquilant",
+            "Ben McNamara",
+            "Sam Caldwell",
+            "Max Hampton"
+          ],
+          "nominalComparison": {
+            "candidateCount": 20,
+            "overviewNameCount": 15,
+            "literalMatches": [
+              "Pat Ferrara",
+              "Jordan Jackson",
+              "Reece Papadimitrios",
+              "Taylor Regan",
+              "Harrison Frendo",
+              "Sam Esquilant"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; direct open inaccessible; no canonical activation",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "yesterday"
+          }
+        }
+      ]
     },
     {
       "name": "Cooks Hill United",
@@ -8481,7 +8560,96 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15007724-Edgeworth",
+          "efemClubId": "15007724",
+          "identityEvidence": {
+            "clubName": "Edgeworth Eagles FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "52",
+            "trainingFacilitiesRaw": "53",
+            "totalFacilitiesRaw": "49",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£6.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "47",
+            "overviewStaffRatingRaw": "52",
+            "averagePlayerValueRaw": "£142k",
+            "managerRaw": "Peter McGuinness",
+            "managerRatingRaw": "53",
+            "assistantManagerRaw": "Michael Bridges",
+            "assistantManagerRatingRaw": "50"
+          },
+          "overviewNames": [
+            "Nate Cavaliere",
+            "Blake Robinson",
+            "Pat Wheeler",
+            "Tyler Harrison",
+            "Jarrod McKechnie",
+            "Jackson Brady",
+            "Jose Atayde",
+            "Sam Ford",
+            "Sascha Montefiore",
+            "Tyson Jackson",
+            "Joe Melmeth",
+            "Ben Conway",
+            "Jaxan Cambridge"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Tyler Harrison",
+              "Jarrod McKechnie",
+              "Tyson Jackson",
+              "Ben Conway"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; direct open inaccessible; no canonical activation",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "yesterday"
+          },
+          "conflictingIndexedObservation": {
+            "sourceUrl": "https://efem.club/clubs/15007724-Edgeworth-Eagles-FC",
+            "databaseEdition": "FM27",
+            "databaseVersion": null,
+            "crawl": "2 weeks ago",
+            "fields": {
+              "totalFacilitiesRaw": "51",
+              "trainingFacilitiesRaw": "55",
+              "overviewStaffRatingRaw": "0"
+            },
+            "status": "UNRESOLVED_VERSION_OR_SNAPSHOT_CONFLICT"
+          }
+        }
+      ]
     },
     {
       "name": "Kahibah",
@@ -9779,7 +9947,81 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15063422-Kahibah-FC",
+          "efemClubId": "15063422",
+          "identityEvidence": {
+            "clubName": "Kahibah FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "35",
+            "trainingFacilitiesRaw": "22",
+            "totalFacilitiesRaw": "17",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£2.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "45",
+            "overviewStaffRatingRaw": "0",
+            "averagePlayerValueRaw": "£48k"
+          },
+          "overviewNames": [
+            "Scott Carter",
+            "Liam Whitehead",
+            "Jacob Kepreotes",
+            "Heath Kepreotes",
+            "Ben Higgins",
+            "Luke Jones",
+            "Robbie Turnbull",
+            "Jasper Sambrook",
+            "Rhys Tippett",
+            "Lewis Hextell",
+            "Jamie Hadlow",
+            "Cooper Bowden",
+            "Jacob Zissis"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Liam Whitehead",
+              "Robbie Turnbull",
+              "Lewis Hextell",
+              "Jacob Zissis"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; direct open inaccessible; no canonical activation",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "yesterday"
+          }
+        }
+      ]
     },
     {
       "name": "Lambton Jaffas",
@@ -12277,7 +12519,84 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15059685-Maitland-FC",
+          "efemClubId": "15059685",
+          "identityEvidence": {
+            "clubName": "Maitland FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "48",
+            "trainingFacilitiesRaw": "43",
+            "totalFacilitiesRaw": "40",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£7.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "51",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Michael Bolch",
+            "managerRatingRaw": "45"
+          },
+          "overviewNames": [
+            "Paul Bitz",
+            "Matthew Smale",
+            "Jordan Lennon",
+            "Will McFarlane",
+            "Charles Cox",
+            "James Thompson",
+            "Yuhei Sato",
+            "Sean Pratt",
+            "Jackson Burston",
+            "Tatenda Goora",
+            "Braedyn Crowley",
+            "Matthew Trott",
+            "Ryan Reid",
+            "Jayden Borgia",
+            "Tyler Peel"
+          ],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 15,
+            "literalMatches": [
+              "Matthew Smale",
+              "James Thompson",
+              "Tatenda Goora",
+              "Braedyn Crowley",
+              "Tyler Peel"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; direct open inaccessible; no canonical activation",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "2 weeks ago"
+          }
+        }
+      ]
     },
     {
       "name": "Newcastle Olympic",
@@ -14758,7 +15077,83 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15021644-Valentine-Phoenix-FC",
+          "efemClubId": "15021644",
+          "identityEvidence": {
+            "clubName": "Valentine Phoenix FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "41",
+            "trainingFacilitiesRaw": "33",
+            "totalFacilitiesRaw": "29",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£5.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "50",
+            "overviewStaffRatingRaw": "0",
+            "averagePlayerValueRaw": "£132k",
+            "managerRaw": "Adam Hughes",
+            "managerRatingRaw": "42",
+            "managerRoleRaw": "Player / Manager"
+          },
+          "overviewNames": [
+            "Brodie Volkiene",
+            "Liam Thornton",
+            "Adam Mlinaric",
+            "Jackson Fowler",
+            "Max Middleby",
+            "Adam Hughes",
+            "Liam Ryan",
+            "Shukurani Sunzu",
+            "Ryan Clarke",
+            "Sakeel Balfour-Brown",
+            "Scott McGinley",
+            "Mitch Vico",
+            "Scott Pettit",
+            "Carl Thornton"
+          ],
+          "nominalComparison": {
+            "candidateCount": 20,
+            "overviewNameCount": 14,
+            "literalMatches": [
+              "Brodie Volkiene",
+              "Jackson Fowler",
+              "Max Middleby"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; direct open inaccessible; no canonical activation",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "2 weeks ago"
+          }
+        }
+      ]
     },
     {
       "name": "Weston Bears",

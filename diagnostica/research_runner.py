@@ -205,7 +205,7 @@ class Run:
                     executable = vpython
         else:
             defaults = []
-        if not args:
+        if not args or (mode == "GIOCATORI" and "--fm-only" in args):
             self.write("Verifica automatica ricerca " + ("giocatori" if mode == "GIOCATORI" else "statistiche EA") + "...\n")
             rc = self.python(executable, script, "--self-test")
             if rc:

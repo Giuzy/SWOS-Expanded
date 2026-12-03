@@ -1,3 +1,6 @@
+## 03/12/2026 — Menu ricerca giocatori: SOLO FM
+Doppio clic su AVVIA_RICERCA_GIOCATORI.bat: 1 ricerca completa (percorso precedente), 2 SOLO FM (club e giocatori, tutti i paesi, ripresa cache/SQLite), 0 esce senza avviare ricerca. Le opzioni interne da CLI restano per sviluppatori. Anche SOLO FM esegue il self-test automatico del runner prima del download; se fallisce non avvia la raccolta. Conserva lock/log esistenti, database restart e nessun passaggio successivo locations/club_drafts. Nessun nuovo BAT, nessuna modifica runtime. Windows/online non provati.
+
 ## 03/12/2026 — Ricerca FM27 club/giocatori (preparato; verificare self-test prima dell'uso)
 Stesso BAT GIOCATORI: --fm-only --country CAM per pilota, --fm-report --country CAM per matrice pubblicata senza rete, --fm-max-pages N (150 nuove richieste pagina per run; cache non contata), --fm-refresh, --skip-fm. Senza argomenti FM prima delle fonti nominali; no nuovo BAT. Segue link paese/club/sottopagina stesso UID/player quando mancano campi, 16 club/10 player, raw source values, niente conversioni. Stato missing/review per fonte e per target, target duplicati non persone certificate. Accesso pubblico consentito soltanto, nessun bypass; JS-only, copertura effettiva e CSV Work ancora da verificare. Test Python/Windows/online NP. Vedi guide ROSE_REALI e RG-FM-ROSTER-DETAILS.
 

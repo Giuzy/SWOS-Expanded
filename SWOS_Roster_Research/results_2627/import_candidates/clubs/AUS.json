@@ -21953,6 +21953,72 @@
             "crawl": "2 weeks ago"
           }
         }
+      ],
+      "historicalEfemObservations": [
+        {
+          "source": "EFEM",
+          "status": "HISTORICAL_EFEM_PROVISIONAL_USER_ALLOWED",
+          "observedOn": "2026-12-04",
+          "scope": "fallback only for missing FM27 field; never proof of current membership, contract or financial data; do not overwrite current evidence or activate native data",
+          "databaseEdition": "FM26",
+          "databaseVersion": "26.0.0",
+          "sourceUrl": "https://efem.club/players/26.0.0/2000016213-Bol-Mapor",
+          "efemPlayerId": "2000016213",
+          "identityEvidence": {
+            "name": "Bol Mapor",
+            "clubName": "Croydon FC",
+            "nationalityRaw": "Australia",
+            "genderRaw": "Male",
+            "candidateNameMatch": "SA:Croydon Football Club:bol mapor",
+            "scope": "same club and literal name candidate; no native identity binding"
+          },
+          "fields": {
+            "nameRaw": "Bol Mapor",
+            "ageRaw": "26",
+            "nationalityRaw": "Australia",
+            "positionRaw": "CB",
+            "currentAbilityRaw": "44",
+            "predictedPotentialRaw": "45",
+            "efemScoreRaw": "46",
+            "wagePerWeekRaw": "£266",
+            "contractExpiresOn": "2025-09-30",
+            "estimatedBuyPriceRaw": "N/A",
+            "recommendedBuyPriceRaw": "£50k"
+          },
+          "limits": "source snapshot age and contract only; expired dates not extended; predicted potential not max PA; buy prices not market value"
+        },
+        {
+          "source": "EFEM",
+          "status": "HISTORICAL_EFEM_PROVISIONAL_USER_ALLOWED",
+          "observedOn": "2026-12-04",
+          "scope": "fallback only for missing FM27 field; never proof of current membership, contract or financial data; do not overwrite current evidence or activate native data",
+          "databaseEdition": "FM26",
+          "databaseVersion": "26.3.0",
+          "sourceUrl": "https://efem.club/players/26.3.0/2000364751-Seth-Leo-Rocca",
+          "efemPlayerId": "2000364751",
+          "identityEvidence": {
+            "name": "Seth-Leo Rocca",
+            "clubName": "Croydon FC",
+            "nationalityRaw": "Australia",
+            "genderRaw": "Male",
+            "candidateNameMatch": null,
+            "scope": "historical provider-only player, NOT added to 2627 roster"
+          },
+          "fields": {
+            "nameRaw": "Seth-Leo Rocca",
+            "ageRaw": "19",
+            "nationalityRaw": "Australia",
+            "positionRaw": "CM",
+            "currentAbilityRaw": "33",
+            "predictedPotentialRaw": "48",
+            "efemScoreRaw": "46",
+            "wagePerWeekRaw": "£13",
+            "contractExpiresOn": "2027-06-30",
+            "estimatedBuyPriceRaw": "N/A",
+            "recommendedBuyPriceRaw": "£14k"
+          },
+          "limits": "source snapshot age and contract only; expired dates not extended; predicted potential not max PA; buy prices not market value"
+        }
       ]
     },
     {
@@ -22797,6 +22863,110 @@
           "scope": "PUBLISHED_VISUAL_NOT_NATIVE_COLOUR_TUPLE",
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/5/kitVisual"
+        }
+      ],
+      "historicalEfemObservations": [
+        {
+          "source": "EFEM",
+          "status": "HISTORICAL_EFEM_PROVISIONAL_USER_ALLOWED",
+          "observedOn": "2026-12-04",
+          "scope": "fallback only for missing FM27 field; never proof of current membership, contract or financial data; do not overwrite current evidence or activate native data",
+          "databaseEdition": "FM24",
+          "databaseVersion": "24.3.0",
+          "sourceUrl": "https://efem.club/clubs/24.3.0/426842-FK-Beograd",
+          "efemClubId": "426842",
+          "identityEvidence": {
+            "clubName": "FK Beograd Adelaide",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia"
+          },
+          "fields": {
+            "totalFacilitiesRaw": "33",
+            "youthIntakesRaw": "33",
+            "trainingFacilitiesRaw": "45",
+            "averageAttendanceRaw": "0",
+            "transferBudgetRaw": "£0",
+            "overviewPlayerRatingRaw": "52",
+            "overviewStaffRatingRaw": "54",
+            "reputationRaw": "48",
+            "totalPlayerValueRaw": "£10.0M",
+            "averagePlayerValueRaw": "£510k",
+            "youthManagerRaw": "Nikola Marković",
+            "assistantManagerRaw": "Jonas Salley"
+          },
+          "overviewNameComparison": {
+            "nameCount": 14,
+            "literalMatches": [
+              "Massimo Falco",
+              "Ninko Beric"
+            ],
+            "scope": "exact names only, no identity binding or historic roster import"
+          },
+          "limits": "overview ratings not club CA/PA; youth intakes not youth facilities; suggested formations not actual tactics; no current snapshot"
+        },
+        {
+          "source": "EFEM",
+          "status": "HISTORICAL_EFEM_PROVISIONAL_USER_ALLOWED",
+          "observedOn": "2026-12-04",
+          "scope": "fallback only for missing FM27 field; never proof of current membership, contract or financial data; do not overwrite current evidence or activate native data",
+          "databaseEdition": "FM26",
+          "databaseVersion": "26.3.0",
+          "sourceUrl": "https://efem.club/players/26.3.0/2000369025-Alex-Rusmir",
+          "efemPlayerId": "2000369025",
+          "identityEvidence": {
+            "name": "Alex Rusmir",
+            "clubName": "FK Beograd",
+            "nationalityRaw": "Australia",
+            "genderRaw": "Male",
+            "candidateNameMatch": "SA:FK Beograd:alex rusmir",
+            "scope": "same club and literal name candidate; no native identity binding"
+          },
+          "fields": {
+            "nameRaw": "Alex Rusmir",
+            "ageRaw": "17",
+            "nationalityRaw": "Australia",
+            "positionRaw": "GK",
+            "currentAbilityRaw": "55",
+            "predictedPotentialRaw": "73",
+            "efemScoreRaw": "70",
+            "wagePerWeekRaw": "£287",
+            "contractExpiresOn": "2026-06-30",
+            "estimatedBuyPriceRaw": "£2k",
+            "recommendedBuyPriceRaw": "£2.8M"
+          },
+          "limits": "source snapshot age and contract only; expired dates not extended; predicted potential not max PA; buy prices not market value"
+        },
+        {
+          "source": "EFEM",
+          "status": "HISTORICAL_EFEM_PROVISIONAL_USER_ALLOWED",
+          "observedOn": "2026-12-04",
+          "scope": "fallback only for missing FM27 field; never proof of current membership, contract or financial data; do not overwrite current evidence or activate native data",
+          "databaseEdition": "FM26",
+          "databaseVersion": "26.3.0",
+          "sourceUrl": "https://efem.club/players/26.3.0/2000364939-Zahir-Najafi",
+          "efemPlayerId": "2000364939",
+          "identityEvidence": {
+            "name": "Zahir Najafi",
+            "clubName": "FK Beograd",
+            "nationalityRaw": "Australia",
+            "genderRaw": "Male",
+            "candidateNameMatch": null,
+            "scope": "historical provider-only player, NOT added to 2627 roster"
+          },
+          "fields": {
+            "nameRaw": "Zahir Najafi",
+            "ageRaw": "20",
+            "nationalityRaw": "Australia",
+            "positionRaw": "RB",
+            "currentAbilityRaw": "35",
+            "predictedPotentialRaw": "47",
+            "efemScoreRaw": "46",
+            "wagePerWeekRaw": "£27",
+            "contractExpiresOn": "2026-06-30",
+            "estimatedBuyPriceRaw": "N/A",
+            "recommendedBuyPriceRaw": "£27k"
+          },
+          "limits": "source snapshot age and contract only; expired dates not extended; predicted potential not max PA; buy prices not market value"
         }
       ]
     },
@@ -25311,6 +25481,85 @@
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/8/kitVisual"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15001458-Playford-City",
+          "efemClubId": "15001458",
+          "identityEvidence": {
+            "clubName": "Playford City",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "43",
+            "trainingFacilitiesRaw": "43",
+            "totalFacilitiesRaw": "32",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£10.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£250k",
+            "overviewPlayerRatingRaw": "52",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Ben Moore",
+            "managerRatingRaw": "42"
+          },
+          "overviewNames": [
+            "Luke Ostbye",
+            "Cameron Harris",
+            "Mason Waldon",
+            "Tyson Herraman",
+            "Shaun Harvey",
+            "Xavier Pratt",
+            "Melad Ahmad",
+            "Sam Voigt",
+            "Christos Pounendis",
+            "Issa Sindaharaye",
+            "Santiago Tabares",
+            "Alexander Moungos",
+            "Brayden Andermahr"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Luke Ostbye",
+              "Cameron Harris",
+              "Tyson Herraman",
+              "Shaun Harvey",
+              "Xavier Pratt",
+              "Melad Ahmad",
+              "Christos Pounendis",
+              "Santiago Tabares"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -27010,6 +27259,85 @@
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/10/kitVisual"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/425110-West-Adelaide",
+          "efemClubId": "425110",
+          "identityEvidence": {
+            "clubName": "West Adelaide",
+            "country": "Australia",
+            "competition": "South Australia - State League 1",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "54",
+            "trainingFacilitiesRaw": "57",
+            "totalFacilitiesRaw": "45",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£9.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£219k",
+            "overviewPlayerRatingRaw": "50",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Jim Tsekinis",
+            "managerRatingRaw": "38"
+          },
+          "overviewNames": [
+            "Jackson O'Donnell",
+            "Jacob Butler-Bowdon",
+            "Marco Grelli",
+            "Kucha Guut",
+            "Jacob Athanasiadis",
+            "Amir Ibrahim",
+            "Dion Kirk",
+            "Dimitri Toumazos",
+            "Luka Chikwuba",
+            "Joe Gatting",
+            "Maksim Ivanic",
+            "Christian Aoukar",
+            "Alex Josipovic",
+            "Lewis Cleland",
+            "James Tsaconas"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 15,
+            "literalMatches": [
+              "Jackson O'Donnell",
+              "Marco Grelli",
+              "Dion Kirk",
+              "Maksim Ivanic",
+              "Christian Aoukar"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago",
+            "competition": "Provider State League 1 differs from 2026 NPL dossier; retain only raw label, no sporting promotion/relegation"
+          }
+        }
       ]
     },
     {
@@ -27818,6 +28146,87 @@
           "scope": "PUBLISHED_VISUAL_NOT_NATIVE_COLOUR_TUPLE",
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/11/kitVisual"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15040093-West-Torrens-Birkalla",
+          "efemClubId": "15040093",
+          "identityEvidence": {
+            "clubName": "West Torrens Birkalla",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "50",
+            "totalFacilitiesRaw": "38",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£8.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "130",
+            "averagePlayerValueRaw": "£195k",
+            "overviewPlayerRatingRaw": "56",
+            "overviewStaffRatingRaw": "0",
+            "assistantManagerRaw": "Carmine Lauriello",
+            "assistantManagerRatingRaw": "45",
+            "technicalDirectorRaw": "Jonas Salley",
+            "technicalDirectorRatingRaw": "41"
+          },
+          "overviewNames": [
+            "Nicholas Harpas",
+            "Chris Christofilos",
+            "John-Paul Cirillo",
+            "Adam Le Cornu",
+            "Sam Cook",
+            "Allan Welsh",
+            "John Karatzas",
+            "Tyreece Conway",
+            "Jack Bladen",
+            "Yohei Matsumoto",
+            "Anthony Ture",
+            "Hayden Mettner",
+            "Nicholas Woolley"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Nicholas Harpas",
+              "Chris Christofilos",
+              "Adam Le Cornu",
+              "Allan Welsh",
+              "Tyreece Conway",
+              "Yohei Matsumoto",
+              "Nicholas Woolley"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },

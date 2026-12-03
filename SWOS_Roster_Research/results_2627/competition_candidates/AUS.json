@@ -1,0 +1,398 @@
+{
+  "country": "AUS",
+  "observations": [],
+  "pilotResearchAudits": [
+    {
+      "date": "2026-12-03",
+      "head": "50aa41046e2efea6ce99ae949418c7051f52ecf4",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "AUS",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "RAA NPL South Australia",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "sources": {
+        "regulation": "https://footballsa.com.au/sites/ffsa/files/2026-04/2026%20Football%20SA%20Competition%20Operating%20Regulations%20-%20CLEAN%20v2.pdf",
+        "participants": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists"
+      },
+      "sourceRef": {
+        "path": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json",
+        "section": "regions.SA"
+      },
+      "participants": {
+        "officialClubCount": 12,
+        "clubs": [
+          "Adelaide City Football Club",
+          "Adelaide Comets Football Club",
+          "Adelaide United Football Club (Youth)",
+          "Campbelltown City Soccer Club",
+          "Croydon Football Club",
+          "FK Beograd",
+          "MetroStars Soccer Club",
+          "Para Hills Knights Soccer Club",
+          "Playford City Soccer Club",
+          "Sturt Lions Football Club",
+          "West Adelaide Soccer Club",
+          "WT Birkalla Soccer Club"
+        ],
+        "nativeRegistrationVerified": false
+      },
+      "format": {
+        "teams": 12,
+        "meetings": 2,
+        "rounds": 22,
+        "matches": 132,
+        "finals": {
+          "source": "https://footballsa.com.au/sites/ffsa/files/2026-03/FSA%20-%202026%20A5%20Year%20Book.pdf",
+          "page": "PDF 105 / printed 103",
+          "teams": 6,
+          "pattern": "3v6 and 4v5 elimination, top two enter two-leg semifinals, highest vs lowest surviving, single final",
+          "status": "VERIFIED_ORIGINAL_YEARBOOK_VISUAL_AND_REGULATION_APPENDIX_E_TEXT",
+          "matches": 7,
+          "legs": [
+            1,
+            2,
+            1
+          ],
+          "semifinalReseed": "1st vs lowest surviving original seed, 2nd vs highest surviving original seed",
+          "homeOrder": "1st and 2nd may nominate first leg home or away subject to approval/availability; do not infer both legs home from table",
+          "awayGoals": false,
+          "extraTimeMinutes": 30,
+          "penalties": true
+        }
+      },
+      "regulation": {
+        "match": {
+          "ordinarySubs": 5,
+          "ordinaryWindows": 3,
+          "ordinaryBench": 6,
+          "extraTimeBench": 7,
+          "extraTimeAdditionalSub": 1,
+          "extraTimeAdditionalWindow": 1
+        },
+        "limits": "Original v2 and yearbook inspected; authentic ordinary sporting core confirmed. Licensing exceptions, discretionary venue selection and actual postponed dates need mapping; do not invent. No actual 2026 scores imported."
+      },
+      "movement": {
+        "authentic": "4.18: ordinary 2 up / 2 down based on table, subject to licensing and federation variation"
+      },
+      "qualification": {
+        "authentic": "4.17: regular premier qualifies for Australian Championship subject to eligibility; next eligible non-foundation club if required"
+      },
+      "roundDates": {
+        "status": "P_COMPLETE_SECONDARY_SCORE_SET_OFFICIAL_RECONCILIATION_PENDING",
+        "preStartRows": 96,
+        "sourceRef": "regions.SA.cutoffResultEvidence"
+      },
+      "competitionDays": {
+        "sourceRef": "regions.SA.calendarEvidence2026 / calendarLead2026"
+      },
+      "limits": "Research adapter: source dossier preserves raw records and evidence. No native registration, exact cutoff, license or regulation closure inferred."
+    },
+    {
+      "date": "2026-12-03",
+      "head": "50aa41046e2efea6ce99ae949418c7051f52ecf4",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "AUS",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "New Balance NPL WA Men",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "sources": {
+        "regulation": "https://footballwest.com.au/sites/fw/files/2026-03/26-03.11%20-%20FW%20Competition%20Regulations%20v1.4.pdf",
+        "participants": "https://footballwest.com.au/news/2026-new-balance-npl-wa-mens-fixtures/"
+      },
+      "sourceRef": {
+        "path": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json",
+        "section": "regions.WA"
+      },
+      "participants": {
+        "officialClubCount": 12,
+        "clubs": [
+          "Bayswater City",
+          "Balcatta Etna",
+          "Perth Azzurri",
+          "Olympic Kingsway",
+          "Armadale",
+          "Western Knights",
+          "Fremantle City",
+          "Stirling Macedonia",
+          "Perth RedStar",
+          "Dianella White Eagles",
+          "Sorrento FC",
+          "Perth Glory"
+        ],
+        "nativeRegistrationVerified": false
+      },
+      "format": {
+        "teams": 12,
+        "meetings": 2,
+        "rounds": 22,
+        "matches": 132,
+        "finals": {
+          "article": "57.1 (not 55.8)",
+          "pattern": "A 1v2, B 3v4, C loser A vs winner B, final winner A vs winner C",
+          "games": 4,
+          "legs": 1,
+          "home": "higher table seed in A/B/C, winner A in final; federation sets venues/times",
+          "extraTime": 30,
+          "penalties": true,
+          "extraSub": 1,
+          "rosterMin": 16,
+          "rosterMax": 25,
+          "status": "V indexed full text, separate Top Four Cup; no runtime activation or assumption that winner replaces regular champion",
+          "calendarEvidence": {
+            "grandFinal": "2026-09-12",
+            "majorSemiFinal": "2026-09-04",
+            "sources": [
+              "https://footballwest.com.au/news/new-balance-npl-wa-top-four-cup-finals-day-schedule/",
+              "https://footballwest.com.au/news/mens-state-cup-final-late-penalty-drama-sees-freo-win-five-goal-thriller/"
+            ],
+            "status": "Official indexed articles confirm Friday major semifinal and Saturday grand final; other two game dates still pending"
+          }
+        }
+      },
+      "regulation": {
+        "match": {
+          "benchMaximum": 7,
+          "ordinarySubs": 5,
+          "ordinaryWindows": 3,
+          "topFourExtraSub": 1
+        },
+        "limits": "Full indexed text verified; original screenshot unavailable; literal 18.5 inconsistencies preserved and corroborated; no inferred future rules. Exact match dates, cutoff results, licensing, native mapping and CE tests pending."
+      },
+      "movement": {
+        "article": "55.8 and 18.5",
+        "source": "https://footballwest.com.au/competition/senior-leagues/new-balance-npl-wa-men/",
+        "ordinary": "1st lower up and last upper down; upper penultimate plus lower ranks 2,3,4 in playoff",
+        "semis": [
+          [
+            "upper11",
+            "lower4"
+          ],
+          [
+            "lower2",
+            "lower3"
+          ]
+        ],
+        "semifinalLegs": 2,
+        "finalLegs": 1,
+        "awayGoals": "18.5.5.2 applies after regulation of second semifinal leg, not after ET; if aggregate and away goals tied, ET then penalties",
+        "conflicts": [
+          "18.5.3.2 says upper second and third despite 18.5.2 identifying lower second/third; official league page corroborates lower entrants.",
+          "18.5.4.1 says two matches for semi or final, contradicts 18.5.3.4 single final and 18.5.7; 2026 federation news corroborates two-leg semifinal and single final."
+        ],
+        "corroboration": "https://footballwest.com.au/news/champions-floreats-eight-goal-thriller-as-joondalup-mandurah-head-to-play-offs/",
+        "status": "Core participants verified; contradictory literal provisions preserved; pairing/legs interpretation corroborated, no sport outcomes imported. Licensing/implementation mapping pending."
+      },
+      "qualification": "Indexed art55.7: regular premier Championship subject to eligibility; next eligible club if foundation/A-League reserve/ineligible",
+      "roundDates": {
+        "status": "PARTIAL_SECONDARY_SOURCE_CANDIDATE_NOT_NATIVE_START",
+        "preStartRows": 95,
+        "sourceRef": "regions.WA.cutoffResultEvidence"
+      },
+      "competitionDays": {
+        "sourceRef": "regions.WA.calendarEvidence2026 / calendarLead2026"
+      },
+      "limits": "Research adapter: source dossier preserves raw records and evidence. No native registration, exact cutoff, license or regulation closure inferred."
+    },
+    {
+      "date": "2026-12-03",
+      "head": "50aa41046e2efea6ce99ae949418c7051f52ecf4",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "world": "2627",
+      "country": "AUS",
+      "season": "2026",
+      "category": "LEAGUE_DIVISION",
+      "name": "NPL Men's Northern NSW",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "sources": {
+        "regulation": "https://northernnswfootball.com.au/sites/nnswf/files/2026-03/2026_national_premier_leagues_mens_nnsw_-_competition_rules.pdf",
+        "participants": "https://northernnswfootball.com.au/premier-competitions-club-resources"
+      },
+      "sourceRef": {
+        "path": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json",
+        "section": "regions.NNSW"
+      },
+      "participants": {
+        "officialClubCount": 12,
+        "clubs": [
+          "Adamstown Rosebud",
+          "Belmont Swansea United",
+          "Broadmeadow Magic",
+          "Charlestown Azzurri",
+          "Cooks Hill United",
+          "Edgeworth Eagles",
+          "Kahibah",
+          "Lambton Jaffas",
+          "Maitland",
+          "Newcastle Olympic",
+          "Valentine",
+          "Weston Bears"
+        ],
+        "nativeRegistrationVerified": false
+      },
+      "format": {
+        "teams": 12,
+        "meetings": 2,
+        "rounds": 22,
+        "matches": 132,
+        "finals": {
+          "entrants": 5,
+          "matches": 6,
+          "legs": 1,
+          "rounds": [
+            [
+              {
+                "id": "QF",
+                "home": "rank2",
+                "away": "rank3"
+              },
+              {
+                "id": "EF",
+                "home": "rank4",
+                "away": "rank5"
+              }
+            ],
+            [
+              {
+                "id": "MSF1",
+                "home": "rank1",
+                "away": "winner_QF"
+              },
+              {
+                "id": "MSF2",
+                "home": "loser_QF",
+                "away": "winner_EF"
+              }
+            ],
+            [
+              {
+                "id": "PF",
+                "home": "loser_MSF1",
+                "away": "winner_MSF2"
+              }
+            ],
+            [
+              {
+                "id": "GF",
+                "home": "winner_MSF1",
+                "away": "winner_PF"
+              }
+            ]
+          ],
+          "firstNamedHostsWeeks1to3": true,
+          "finalVenue": "Federation selected",
+          "extraTimeMinutes": 30,
+          "penalties": true,
+          "calendarEvidence": {
+            "grandFinal": "2026-09-13",
+            "promotionRelegationFinal": "2026-09-05",
+            "source": "https://northernnswfootball.com.au/news/grand-final-venues-locked-2026",
+            "status": "Official pre-START venue announcement; other phase dates pending exact confirmation"
+          }
+        }
+      },
+      "regulation": {
+        "match": {
+          "benchMaximum": 7,
+          "ordinarySubs": 5,
+          "ordinaryWindows": 3,
+          "extraTimeAdditionalWindow": 1
+        },
+        "limits": "Rule 5.2(a) erroneously names season 2025, 5.3 refers to 2027; contemporaneous federation announcement corroborates 2026 movement. General Premier Competition Regulations referenced for points/ties; exact dates and 1 July state pending. Preserve authentic phase and approval for any simplification."
+      },
+      "movement": {
+        "downDirect": [
+          12
+        ],
+        "upDirect": [
+          1
+        ],
+        "playoff": {
+          "upperRank": 11,
+          "lowerRanks": [
+            2,
+            3,
+            4
+          ],
+          "semis": [
+            [
+              "lower4",
+              "upper11"
+            ],
+            [
+              "lower3",
+              "lower2"
+            ]
+          ],
+          "legs": 2,
+          "returnReverseHome": true,
+          "finalLegs": 1,
+          "awayGoals": false,
+          "extraTimeMinutes": 30,
+          "penalties": true
+        },
+        "licensingExceptions": "Rules 5.3–5.8: if lower first ineligible, upper 11 stays and upper 12 plays; ineligible challengers shrink playoff and move ranks; no extra lower participants. All top-four ineligible: no movement. Not automatically model licensing events."
+      },
+      "qualification": {
+        "article": "18.1(a)",
+        "source": "https://northernnswfootball.com.au/sites/nnswf/files/2026-03/2026_national_premier_leagues_mens_nnsw_-_competition_rules.pdf#page=13",
+        "corroboration": "https://northernnswfootball.com.au/australian-championship",
+        "selection": "REGULAR_TABLE_RANK_ASCENDING_FIRST_ELIGIBLE",
+        "slots": 1,
+        "status": "V text + federation HTML; PDF screenshot unavailable this turn; original archived rules already identified",
+        "limits": "Subject to compliance and acceptance; not grand-final winner. No post-START real team used to seed future qualification."
+      },
+      "roundDates": {
+        "status": "P_STRUCTURALLY_COMPLETE_SECONDARY_SCORE_SET_OFFICIAL_RECONCILIATION_PENDING",
+        "preStartRows": 97,
+        "sourceRef": "regions.NNSW.cutoffResultEvidence"
+      },
+      "competitionDays": {
+        "sourceRef": "regions.NNSW.calendarEvidence2026 / calendarLead2026"
+      },
+      "limits": "Research adapter: source dossier preserves raw records and evidence. No native registration, exact cutoff, license or regulation closure inferred."
+    }
+  ]
+}

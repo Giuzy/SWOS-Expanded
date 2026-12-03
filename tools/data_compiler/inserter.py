@@ -315,6 +315,8 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
         out.append('        ' + bindings.status(e, ROOT, clubs_index))
         if e['category'] == 'LEAGUE_DIVISION':
             out.extend(conversion_report(e, approved_partial))
+    import promotion_modules
+    out.extend(promotion_modules.report(ROOT, match))
     countries = {e['country'] for e in plan}
     for cc, name, cat, why in candidate_registration.unrecognized(ROOT):
         if match(world='2627', country=cc, confederation='NATIONAL',
@@ -752,6 +754,8 @@ def main():
     evidence_ce.selftest()
     evidence_ask.selftest()
     bindings.selftest()
+    import promotion_modules
+    promotion_modules.selftest()
     league_target_selftest()
     roster_dependencies.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate

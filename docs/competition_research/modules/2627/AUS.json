@@ -1,0 +1,818 @@
+{
+  "schema": "swos-promotion-paths-1",
+  "world": "2627",
+  "country": "AUS",
+  "key": "2627:AUS:MODULE:REGIONAL_PROMOTION",
+  "name": "NPL - A-LEAGUE PROMOTION",
+  "approval": {
+    "path": "OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json",
+    "section": [
+      "decision",
+      "finalPromotionApproval20261203"
+    ]
+  },
+  "regions": [
+    {
+      "region": "NSW",
+      "teams": 16,
+      "nativeDivision": 1,
+      "poolCandidates": 3
+    },
+    {
+      "region": "VIC",
+      "teams": 14,
+      "nativeDivision": 2,
+      "poolCandidates": 6
+    },
+    {
+      "region": "QLD",
+      "teams": 12,
+      "nativeDivision": 3,
+      "poolCandidates": 4
+    },
+    {
+      "region": "NNSW",
+      "teams": 12,
+      "nativeDivision": null,
+      "poolCandidates": 5
+    },
+    {
+      "region": "SA",
+      "teams": 12,
+      "nativeDivision": null,
+      "poolCandidates": 3
+    },
+    {
+      "region": "WA",
+      "teams": 12,
+      "nativeDivision": null,
+      "poolCandidates": 5
+    }
+  ],
+  "selection": {
+    "perRegion": 1,
+    "additional": 2,
+    "additionalRank": 2,
+    "ranking": [
+      "FINAL_REGULAR_LEAGUE_POSITION",
+      "HEAD_TO_HEAD_IF_APPLICABLE",
+      "GOAL_DIFFERENCE",
+      "GOALS_FOR"
+    ],
+    "normalizePerGame": false
+  },
+  "paths": {
+    "count": 2,
+    "size": 4,
+    "legs": 1,
+    "playoffLegs": 1,
+    "pathSeeds": null,
+    "pathPlayoffRanks": null
+  },
+  "upper": {
+    "countryNumber": 44,
+    "competitionId": 88,
+    "division": 0,
+    "teams": 12,
+    "playoffRanks": [
+      9,
+      10
+    ],
+    "directRelegations": 2,
+    "historicalRankWitness": {
+      "season": "2025/26",
+      "status": "RESEARCH_WITNESS_NOT_RUNTIME_SEED",
+      "rows": [
+        {
+          "rank": 9,
+          "club": "Central Coast Mariners",
+          "points": 32,
+          "key": "44:9",
+          "uuid": "9a9b9376-1e17-5104-a446-bf95088f456d",
+          "nativeName": "CENTRAL COAST"
+        },
+        {
+          "rank": 10,
+          "club": "Perth Glory",
+          "points": 31,
+          "key": "44:10",
+          "uuid": "a895e1b4-367a-57be-ae1a-1e246c03802a",
+          "nativeName": "PERTH GLORY"
+        },
+        {
+          "rank": 11,
+          "club": "Brisbane Roar",
+          "points": 26,
+          "key": "44:11",
+          "uuid": "1e530bc3-bb45-52b2-8c40-4c2a317a9bf3",
+          "nativeName": "BRISBANE ROAR"
+        },
+        {
+          "rank": 12,
+          "club": "Western Sydney Wanderers",
+          "points": 21,
+          "key": "44:12",
+          "uuid": "eb48c010-8b29-5377-afaf-1986d9458f18",
+          "nativeName": "WESTERN SYDNEY"
+        }
+      ],
+      "sources": [
+        "https://www.rsssf.org/tablesa/aus2026.html",
+        "https://www.friendsoffootballnz.com/2026/10/15/template-a-league-download-show-2/",
+        "https://aleagues.com.au/news/isuzu-ute-a-league-2026-finals-series-fixtures-locked-in/",
+        "https://fixturedownload.azurewebsites.net/results/aleague-men-2025"
+      ],
+      "limits": "Only ranks 9–12 mapped; full historical seed not certified, no prior matches replayed."
+    }
+  },
+  "calendar": {
+    "dates": [
+      "2026-09-23",
+      "2026-09-27",
+      "2026-09-30"
+    ],
+    "minimumRestDays": 3,
+    "upperOpening": "2026-10-16",
+    "scope": "USER_APPROVED_GAME_TEMPLATE_2026; minimumRestDays from current A-League calendar, check all competing fixtures"
+  },
+  "balance": {
+    "policy": "LOCAL_POOL_FIRST_EXCEPTIONAL_DONOR",
+    "nzRouting": "GREATEST_NET_VACANCY",
+    "preserveFederation": true,
+    "source": "decision.finalPromotionApproval20261203.nzRouting"
+  },
+  "unresolved": [
+    "native slots and TEAM/EXTRA for new regions and pools",
+    "historical upper rank seed with stable club keys",
+    "head-to-head scope and residual ranking ties",
+    "exact seed allocation and interdivision pairing",
+    "host, extra time and penalties",
+    "atomic multiple movements, capacity and persisted regional routing",
+    "Cup/Championship and AFC qualifications, calendar collision and gate"
+  ],
+  "catalogue": {
+    "status": "REVIEWED_CANDIDATES_NOT_NATIVE_PUBLICATION",
+    "nativeFile": "teams/AUSTRALIA.json",
+    "reserveFile": "competitions/bottom_pools.json",
+    "sourceRef": "OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json",
+    "preserveExistingLeagueDivisions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rows": [
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Adamstown Rosebud",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Belmont Swansea United",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Broadmeadow Magic",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:90",
+          "reservedName": "Broadmeadow Magic"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Charlestown Azzurri",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Cooks Hill United",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Edgeworth Eagles",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Kahibah",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Lambton Jaffas",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Maitland",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:56",
+          "uuid": "0bfb7ad3-f277-56a1-88be-559231f151d8",
+          "nativeName": "MAITLAND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Newcastle Olympic",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Valentine",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "NNSW",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Weston Bears",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:57",
+          "uuid": "47792541-7ec9-553c-8bdb-8377b57dadc3",
+          "nativeName": "WESTON BEARS"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Adelaide City Football Club",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:91",
+          "reservedName": "Adelaide City"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Adelaide Comets Football Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Adelaide United Football Club (Youth)",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "identityGuard": "Separate senior NPL reserve identity from A-League first team; no name-only matching."
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Campbelltown City Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Croydon Football Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "FK Beograd",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:61",
+          "uuid": "2942ebc1-bf6e-5ae9-84e0-06128bed04d4",
+          "nativeName": "FK BEOGRAD"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "MetroStars Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Para Hills Knights Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Playford City Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Sturt Lions Football Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "West Adelaide Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "SA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "WT Birkalla Soccer Club",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Bayswater City",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:65",
+          "uuid": "564322ba-9e45-5b33-8b85-ff5a122d1714",
+          "nativeName": "BAYSWATER CITY"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Balcatta Etna",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Perth Azzurri",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Olympic Kingsway",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Armadale",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Western Knights",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Fremantle City",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:66",
+          "uuid": "2c52525a-b746-5ab4-8ac7-6b8b73c9e5b3",
+          "nativeName": "FREMANTLE CITY"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Stirling Macedonia",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Perth RedStar",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Dianella White Eagles",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Sorrento FC",
+        "binding": {
+          "kind": "UNBOUND"
+        }
+      },
+      {
+        "region": "WA",
+        "role": "NEW_LEAGUE_MEMBER",
+        "name": "Perth Glory",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "identityGuard": "Separate senior NPL reserve identity from A-League first team; no name-only matching."
+      },
+      {
+        "region": "NSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Blacktown Spartans",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:80",
+          "reservedName": "Blacktown Spartans"
+        },
+        "nominalCandidates": 24
+      },
+      {
+        "region": "NSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Northern Tigers",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:81",
+          "reservedName": "Northern Tigers"
+        },
+        "nominalCandidates": 42
+      },
+      {
+        "region": "NSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Canterbury Bankstown",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:87",
+          "reservedName": "Canterbury Bankstown FC"
+        },
+        "nominalCandidates": 16
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "North Geelong Warriors",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:82",
+          "reservedName": "North Geelong Warriors"
+        },
+        "nominalCandidates": 18
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Melbourne Knights",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:83",
+          "reservedName": "Melbourne Knights"
+        },
+        "nominalCandidates": 17
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Port Melbourne",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:84",
+          "reservedName": "Port Melbourne"
+        },
+        "nominalCandidates": 19
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Northcote City",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:88",
+          "reservedName": "Northcote City"
+        },
+        "nominalCandidates": 16
+      },
+      {
+        "region": "QLD",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Brisbane Strikers",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:85",
+          "reservedName": "Brisbane Strikers"
+        },
+        "nominalCandidates": 16
+      },
+      {
+        "region": "QLD",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Broadbeach United",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:86",
+          "reservedName": "Broadbeach United"
+        },
+        "nominalCandidates": 16
+      },
+      {
+        "region": "QLD",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "St George Willawong",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:89",
+          "reservedName": "St George Willawong FC"
+        },
+        "nominalCandidates": 28
+      },
+      {
+        "region": "NNSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "New Lambton",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 22
+      },
+      {
+        "region": "NNSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Lake Macquarie City",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 24
+      },
+      {
+        "region": "NNSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "South Cardiff",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 45
+      },
+      {
+        "region": "NNSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "West Wallsend",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 38
+      },
+      {
+        "region": "NNSW",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Singleton Strikers",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 38
+      },
+      {
+        "region": "SA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Cumberland United",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:60",
+          "uuid": "bd2d221a-76a9-537e-8dd4-2336be4a69c3",
+          "nativeName": "CUMBERLAND UNITED"
+        },
+        "nominalCandidates": 24
+      },
+      {
+        "region": "SA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Modbury Jets",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 17
+      },
+      {
+        "region": "SA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Adelaide Croatia Raiders",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 25
+      },
+      {
+        "region": "WA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Floreat Athena",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 25
+      },
+      {
+        "region": "WA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "UWA Nedlands",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 22
+      },
+      {
+        "region": "WA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Joondalup City",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 20
+      },
+      {
+        "region": "WA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Gwelup Croatia",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 24
+      },
+      {
+        "region": "WA",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Inglewood United",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 26
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Brunswick Juventus",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:64",
+          "uuid": "c5d6f8ef-76d8-5d01-8ace-5fb126edaa0f",
+          "nativeName": "BRUNSWICK JUVENT."
+        },
+        "nominalCandidates": 22
+      },
+      {
+        "region": "VIC",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "North Sunshine Eagles",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:63",
+          "uuid": "66b7ad2d-55e3-5e76-8c02-76be72668faa",
+          "nativeName": "N SUNSHINE EAGLES"
+        },
+        "nominalCandidates": 20
+      },
+      {
+        "region": "QLD",
+        "role": "REGIONAL_POOL_CANDIDATE",
+        "name": "Marlin Coast Rangers",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:59",
+          "uuid": "f5df36d0-079e-591d-8090-f4c093ebc075",
+          "nativeName": "MARLIN COAST RGR"
+        },
+        "eligibilityGuard": "Far North & Gulf; no automatic Metro promotion eligibility.",
+        "nominalCandidates": 20
+      },
+      {
+        "region": "ACT",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "Tigers FC",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:55",
+          "uuid": "281ba866-7cac-5b41-827a-ce7fe3b21309",
+          "nativeName": "TIGERS FC"
+        },
+        "nominalCandidates": 17
+      },
+      {
+        "region": "ACT",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "Canberra Croatia",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:92",
+          "reservedName": "Canberra Croatia"
+        },
+        "nominalCandidates": 19
+      },
+      {
+        "region": "TAS",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "Kingborough Lions United",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:62",
+          "uuid": "11057b7a-8dc1-5ad3-865e-060787b2b5f2",
+          "nativeName": "KINGBOROUGH LIONS"
+        },
+        "nominalCandidates": 35
+      },
+      {
+        "region": "TAS",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "South Hobart",
+        "binding": {
+          "kind": "RESERVED",
+          "key": "44:93",
+          "reservedName": "South Hobart"
+        },
+        "nominalCandidates": 32
+      },
+      {
+        "region": "NT",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "Azzurri United",
+        "binding": {
+          "kind": "NATIVE",
+          "key": "44:58",
+          "uuid": "e5c0606d-9c3b-50b9-8f90-322cdd3b0f63",
+          "nativeName": "AZZURRI UNITED"
+        },
+        "nominalCandidates": 18
+      },
+      {
+        "region": "NT",
+        "role": "CUP_ONLY_POOL_CANDIDATE",
+        "name": "Casuarina FC",
+        "binding": {
+          "kind": "UNBOUND"
+        },
+        "nominalCandidates": 29
+      }
+    ],
+    "expected": {
+      "newLeagueMembers": 36,
+      "poolCandidates": 32,
+      "nativeBindings": 12,
+      "reservedBindings": 14,
+      "unbound": 42
+    },
+    "limits": "Stable keys and UUIDs are checked before staging. Reserved is not registered. Unbound requires K/R identity resolution across all files, not automatic new identity. No TEST generation, no new slot assigned. Pool candidates are not all eligible for ordinary promotion."
+  }
+}

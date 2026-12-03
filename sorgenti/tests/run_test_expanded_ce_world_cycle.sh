@@ -22,4 +22,6 @@ done
   src/expanded_ce_definitions.c src/expanded_universal_json_leagues.c \
   src/expanded_universal_date_planner.c src/expanded_universal_world_catalog.c src/world_manifest.c src/expanded_universal_live.c src/expanded_ce_viewer.c -DEXP_CE_VIEWER_PURE=1 \
   tests/test_expanded_ce_world_cycle.c "$DIR/mjson.o" -lm -o "$DIR/it_cycle"
+"$CC" -std=c11 -Wall -Wextra -Werror -Iinclude tests/test_ce_pool_multi.c -o "$DIR/pool_multi"
+"$DIR/pool_multi"
 "$DIR/it_cycle"

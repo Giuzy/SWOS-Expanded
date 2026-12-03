@@ -255,4 +255,167 @@ done:
     free(all);free(stage);free(sizes);return rc;
 }
 
+
+/* Multi-region extension: the CE supplies resolved promotion/relegation pairs
+ * and explicit standby assignments. No choice of a winner, donor or destination
+ * is made here. All normal bottom movements are planned exactly once.
+ * Output buffers must be disjoint; WAIT/INVALID preserve all caller outputs. */
+typedef struct ExpCePoolRegionalMove {
+    uint32_t promoted,relegated,from,to;
+} ExpCePoolRegionalMove;
+typedef struct ExpCePoolRegionalReserve {
+    uint32_t club,from,to;
+} ExpCePoolRegionalReserve;
+typedef struct ExpCePoolRegionWork {
+    ExpCePoolSwap *swaps;
+    uint32_t *drops;
+    uint32_t ordinary,in,out,need,drop,received,used,np;
+} ExpCePoolRegionWork;
+
+static inline int ExpCePool_MovedUp(const ExpCePoolRegionalMove *moves,uint32_t n,uint32_t club)
+{
+    uint32_t i;
+    for(i=0;i<n;++i)if(moves[i].promoted==club)return 1;
+    return 0;
+}
+static inline int ExpCePool_CrossRegionN(const uint32_t *upper,uint32_t nu,
+    const ExpCePoolRegionalMove *moves,uint32_t nmoves,
+    const ExpCePoolRegionalReserve *reserves,uint32_t nreserves,
+    ExpCePoolRegion *regions,uint32_t nr,const uint32_t *const *winners,
+    uint32_t *next_upper)
+{
+    uint32_t i,j,k,total=nu,pos=0u;
+    uint32_t *all=NULL,*stage=NULL;
+    ExpCePoolRegionWork *work=NULL;
+    int rc=EXP_CE_POOL_INVALID;
+    if(!upper || !nu || !regions || !nr || !next_upper || nmoves>nu ||
+       nreserves>nmoves || (nmoves && !moves) || (nreserves && !reserves))return rc;
+    for(i=0;i<nr;++i) {
+        const ExpCePoolRegion *p=&regions[i];
+        if(!p->complete)return EXP_CE_POOL_WAIT;
+        if(!p->members || !p->ranked || !p->nm || !p->next_members ||
+           (p->np && !p->pool) || (p->pool_cap && !p->next_pool) ||
+           p->direct>=p->nm || p->playoff>EXP_CE_POOL_MAX_PLAYOFF ||
+           p->playoff>=p->nm-p->direct || p->np<p->direct+p->playoff ||
+           (p->playoff>1u && (!winners || !winners[i])) ||
+           p->nm>UINT32_MAX-total || p->np>UINT32_MAX-total-p->nm)return rc;
+        total+=p->nm+p->np;
+    }
+#if SIZE_MAX <= UINT32_MAX
+    if(total>SIZE_MAX/sizeof *all || nr>SIZE_MAX/sizeof *work)return rc;
+#endif
+    all=malloc((size_t)total*sizeof *all);
+    stage=malloc((size_t)total*sizeof *stage);
+    work=calloc(nr,sizeof *work);
+    if(!all || !stage || !work)goto done;
+    for(i=0;i<nu;++i)all[pos++]=upper[i];
+    for(i=0;i<nr;++i) {
+        const ExpCePoolRegion *p=&regions[i];
+        ExpCePoolRegionWork *w=&work[i];
+        const uint32_t *win=winners && winners[i]?winners[i]:&p->winner;
+        int q;
+        for(j=0;j<p->nm;++j) {
+            all[pos++]=p->members[j];
+            if(!ExpCePool_Has(p->members,p->nm,p->ranked[j]))goto done;
+        }
+        for(j=0;j<p->np;++j)all[pos++]=p->pool[j];
+        if(p->direct+p->playoff) {
+            w->swaps=malloc((size_t)(p->direct+p->playoff)*sizeof *w->swaps);
+            if(!w->swaps)goto done;
+        }
+        q=ExpCePool_PlanN(p->ranked,p->nm,p->pool,p->np,p->direct,p->playoff,
+            win,w->swaps,p->direct+p->playoff,&w->ordinary);
+        if(q!=EXP_CE_POOL_READY){rc=q;goto done;}
+    }
+    for(i=0;i<total;++i)if(!all[i] || ExpCePool_Has(all,i,all[i]))goto done;
+    for(i=0;i<nmoves;++i) {
+        const ExpCePoolRegionalMove *m=&moves[i];
+        if(m->from>=nr || m->to>=nr || !ExpCePool_Has(upper,nu,m->relegated) ||
+           !ExpCePool_Has(regions[m->from].members,regions[m->from].nm,m->promoted))goto done;
+        for(j=0;j<i;++j)if(moves[j].promoted==m->promoted || moves[j].relegated==m->relegated)goto done;
+        for(j=0;j<work[m->from].ordinary;++j)if(work[m->from].swaps[j].relegated==m->promoted)goto done;
+        ++work[m->from].out;++work[m->to].in;
+    }
+    for(i=0;i<nr;++i) {
+        ExpCePoolRegionWork *w=&work[i];
+        uint32_t up,down;
+        if(ExpCePool_Balance(w->ordinary,w->in,w->out,&up,&down)!=EXP_CE_POOL_READY)goto done;
+        w->need=up-w->ordinary;w->drop=down-w->ordinary;
+        if(w->drop>regions[i].nm)goto done;
+    }
+    for(i=0;i<nreserves;++i) {
+        const ExpCePoolRegionalReserve *a=&reserves[i];
+        const ExpCePoolRegion *p;
+        if(a->from>=nr || a->to>=nr)goto done;
+        p=&regions[a->from];
+        for(j=p->direct+p->playoff;j<p->np && p->pool[j]!=a->club;++j){}
+        if(j==p->np)goto done; /* a reserved ordinary entrant/challenger is never a standby */
+        for(j=0;j<i;++j)if(reserves[j].club==a->club)goto done;
+        ++work[a->from].used;++work[a->to].received;
+    }
+    pos=0u;
+    for(i=0;i<nu;++i) {
+        uint32_t c=upper[i];
+        for(j=0;j<nmoves;++j)if(moves[j].relegated==c){c=moves[j].promoted;break;}
+        stage[pos++]=c;
+    }
+    for(i=0;i<nr;++i) {
+        const ExpCePoolRegion *p=&regions[i];
+        ExpCePoolRegionWork *w=&work[i];
+        uint32_t a=0u,b=0u,d=0u,*members,*pool;
+        if(w->received!=w->need || w->used>p->np || w->drop>UINT32_MAX-(p->np-w->used))goto done;
+        w->np=p->np-w->used+w->drop;
+        if(w->np>p->pool_cap || p->nm>total-pos || w->np>total-pos-p->nm)goto done;
+        if(w->drop) {
+            w->drops=malloc((size_t)w->drop*sizeof *w->drops);
+            if(!w->drops)goto done;
+        }
+        for(j=p->nm;j>0u && d<w->drop;--j) {
+            uint32_t c=p->ranked[j-1u];
+            if(ExpCePool_MovedUp(moves,nmoves,c))continue;
+            for(k=0;k<w->ordinary && w->swaps[k].relegated!=c;++k){}
+            if(k==w->ordinary)w->drops[d++]=c;
+        }
+        if(d!=w->drop)goto done;
+        members=stage+pos;pool=members+p->nm;
+        for(j=0;j<p->nm;++j) {
+            uint32_t c=p->members[j];
+            if(ExpCePool_MovedUp(moves,nmoves,c) || ExpCePool_Has(w->drops,w->drop,c))continue;
+            for(k=0;k<w->ordinary && w->swaps[k].relegated!=c;++k){}
+            if(k<w->ordinary)c=w->swaps[k].promoted;
+            if(a>=p->nm)goto done;
+            members[a++]=c;
+        }
+        for(j=0;j<nmoves;++j)if(moves[j].to==i){if(a>=p->nm)goto done;members[a++]=moves[j].relegated;}
+        for(j=0;j<nreserves;++j)if(reserves[j].to==i){if(a>=p->nm)goto done;members[a++]=reserves[j].club;}
+        for(j=0;j<p->np;++j) {
+            uint32_t c=p->pool[j];
+            for(k=0;k<nreserves && reserves[k].club!=c;++k){}
+            if(k<nreserves)continue;
+            for(k=0;k<w->ordinary && w->swaps[k].promoted!=c;++k){}
+            if(k<w->ordinary)c=w->swaps[k].relegated;
+            if(b>=w->np)goto done;
+            pool[b++]=c;
+        }
+        for(j=0;j<w->drop;++j){if(b>=w->np)goto done;pool[b++]=w->drops[j];}
+        if(a!=p->nm || b!=w->np)goto done;
+        pos+=a+b;
+    }
+    if(pos!=total)goto done;
+    for(i=0;i<total;++i)if(!stage[i] || ExpCePool_Has(stage,i,stage[i]) || !ExpCePool_Has(all,total,stage[i]))goto done;
+    for(i=0;i<nu;++i)next_upper[i]=stage[i];
+    pos=nu;
+    for(i=0;i<nr;++i) {
+        ExpCePoolRegion *p=&regions[i];
+        for(j=0;j<p->nm;++j)p->next_members[j]=stage[pos++];
+        for(j=0;j<work[i].np;++j)p->next_pool[j]=stage[pos++];
+        p->next_np=work[i].np;
+    }
+    rc=EXP_CE_POOL_READY;
+done:
+    if(work)for(i=0;i<nr;++i){free(work[i].swaps);free(work[i].drops);}
+    free(work);free(all);free(stage);
+    return rc;
+}
+
 #endif

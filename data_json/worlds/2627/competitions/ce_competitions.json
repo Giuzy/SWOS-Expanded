@@ -1000,6 +1000,316 @@
         }
       ],
       "viewer_button": true
+    },
+    {
+      "id": 6540034,
+      "packet_key": "2627:CAM:NATIONAL_CUP:hun sen cup",
+      "name": "HUN SEN CUP",
+      "country": 99,
+      "type": 1,
+      "source": "answers given to the inserter",
+      "match": {
+        "bench": 10,
+        "subs": 5,
+        "provenance": "GAME_TEMPLATE",
+        "discipline": 1
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-02",
+            "last": "12-02",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-09",
+            "last": "01-13",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "02-24",
+            "last": "03-10",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "04-14",
+            "last": "04-28",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "05-09",
+            "last": "05-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        }
+      ],
+      "expiry": {
+        "date": "12-01",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "99:12",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:13",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:14",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:15",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:16",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:18",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:19",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:20",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:1",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:2",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:3",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:4",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:5",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:6",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:7",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:8",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:9",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:10",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:11",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "99:17",
+            "source": "VERIFIED",
+            "join_phase": 1
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LISTED",
+          "count": 3,
+          "clubs": [
+            "99:18",
+            "99:19",
+            "99:20"
+          ]
+        },
+        {
+          "source": "LISTED",
+          "count": 1,
+          "clubs": [
+            "99:17"
+          ],
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "competition": 6539522,
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "competition": 6539266,
+          "skip_qualified": true,
+          "join_phase": 1
+        }
+      ],
+      "player_discipline": {
+        "red_matches": 1,
+        "resets": [],
+        "rules": [
+          {
+            "phases": [
+              1,
+              5
+            ],
+            "thresholds": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          }
+        ]
+      },
+      "viewer_button": true
+    },
+    {
+      "id": 6540290,
+      "packet_key": "2627:CAM:SUPERCUP_OR_INTERCONTINENTAL:cambodian super cup",
+      "name": "CAMBODIAN SUPER CUP",
+      "country": 99,
+      "type": 1,
+      "source": "answers given to the inserter",
+      "match": {
+        "bench": 10,
+        "subs": 5,
+        "provenance": "GAME_TEMPLATE",
+        "discipline": 0
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "LISTED",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-30",
+            "last": "08-30",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          }
+        }
+      ],
+      "expiry": {
+        "date": "08-29",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "99:10",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "99:9",
+            "source": "VERIFIED"
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 6539266,
+          "from": 1,
+          "to": 1
+        },
+        {
+          "source": "CUP_WINNER",
+          "competition": 6540034,
+          "else_next": true
+        }
+      ],
+      "viewer_button": true
     }
   ]
 }

@@ -314,12 +314,28 @@ class Session:
                 allowed += ['4']
             if out:
                 head[3] = ''
+            head += ['5 = alcune squadre FISSE, sempre le stesse']
+            allowed += ['5']
             if leagues:
                 head += ['', 'Consiglio: usa le POSIZIONI (3), anche per il campionato inferiore: cosi nessuna',
                          'squadra viene contata due volte, anche dopo promozioni e retrocessioni.']
             way = typed('Scegli il numero', lambda s: s if s in allowed else None, 'Un numero della lista.', *head)
             if way == '1':
                 return [{'type': 'same'}]
+            if way == '5':
+                def some(s):
+                    bits = s.replace(',', ' ').split()
+                    if not bits or len(bits) > left or len(set(bits)) != len(bits) or not all(
+                            b.isdigit() and 1 <= int(b) <= len(clubs) for b in bits):
+                        return None
+                    return [clubs[int(b) - 1] for b in bits]
+
+                fixed = typed('Quali squadre entrano SEMPRE? Numeri separati da spazio', some,
+                              'Numeri della lista, al massimo %d.' % left,
+                              *['%3d. %s' % (i, c) for i, c in enumerate(clubs, 1)])
+                out.append({'type': 'fixed', 'clubs': fixed})
+                left -= len(fixed)
+                continue
             options = cups if way == '4' else leagues
             names = ['%3d. %s' % (i, entries[k]['name'].upper()) for i, k in enumerate(options, 1)]
             key = options[0] if len(options) == 1 else options[
@@ -372,8 +388,24 @@ class Session:
         self.put(comp, 'playoffAsCup', True)
         return True
 
+    def test_clubs(self, name):
+        """Clubs that are not in the game and only play cups: created with TEST players."""
+        def names(s):
+            if s.upper() == 'N':
+                return []
+            out = [native_clubs.ascii_upper(x.strip(), 16) for x in s.split(',') if x.strip()]
+            return out if out and all(out) and len(set(out)) == len(out) and all(
+                not x.isdigit() for x in out) else None
+
+        added = typed('Squadre NON presenti nel gioco da creare con giocatori TEST? Nomi separati da VIRGOLA, '
+                      'N = nessuna', names, 'Scrivi i nomi separati da virgola (massimo 16 lettere), oppure N.',
+                      name + ': SQUADRE DI CATEGORIE INFERIORI.')
+        if added:
+            have = self.doc.setdefault('testClubs', [])
+            have += [x for x in added if x not in have]
+
     def game_clubs(self, planned):
-        names = list(evidence_publish.keys_by_name(self.root, self.country_name))
+        names = list(evidence_publish.keys_by_name(self.root, self.country_name)) + list(self.doc.get('testClubs') or [])
         known = {native_clubs.ascii_upper(n, 16) for n in names}
         for comp in planned.values():
             names += [c['name'] for c in comp.get('clubs') or [] if native_clubs.ascii_upper(c['name'], 16) not in known]
@@ -387,6 +419,8 @@ class Session:
         kind = 'supercup' if entry['category'] == 'SUPERCUP_OR_INTERCONTINENTAL' else 'cup'
         if not yes('Vuoi inserire questa competizione?', name + (' (supercoppa)' if kind == 'supercup' else ' (coppa)')):
             return
+        if kind == 'cup':
+            self.test_clubs(name)
         clubs = self.game_clubs(self.doc['competitions'])
         if not clubs:
             block(name + ': nel gioco non ci sono ancora squadre di questo paese. Inserisci prima i campionati.')
@@ -414,14 +448,21 @@ class Session:
         bench, subs = self.bench_and_subs(name)
         record['match'] = {'bench': bench, 'subs': subs}
         if kind == 'cup':
+            record['yellows'] = typed(
+                'Dopo quante AMMONIZIONI scatta la squalifica? Un numero, oppure N = nessuna regola',
+                lambda s: 0 if s.upper() == 'N' else number(1, 10)(s), 'Un numero da 1 a 10, oppure N.',
+                name + ': AMMONIZIONI nella coppa (una giornata di squalifica).')
             for i, rules in enumerate(record['rounds']):
                 if rules['enter']:
                     rules['next'] = self.qualification(name, i + 1, rules['enter'], entries)
         elif self.doc['competitions']:
             leagues = sorted(self.doc['competitions'])
             others = sorted(k for k, c in (self.doc.get('cups') or {}).items() if c['kind'] == 'cup')
-            if others and yes('Dal secondo anno partecipano campione e vincitrice della coppa?',
-                              name, 'Se la stessa squadra vince tutto, gioca la seconda del campionato.'):
+            if others and yes('Dal secondo anno partecipano campione e vincitrice della coppa?', name):
+                record['double'] = {'1': 'league', '2': 'cup'}[typed(
+                    'Scegli il numero', lambda s: s if s in ('1', '2') else None, 'Scrivi 1 oppure 2.',
+                    name + ': se la STESSA squadra vince campionato e coppa, chi e l altra finalista?', '',
+                    '1 = la seconda del CAMPIONATO', '2 = la seconda della COPPA')]
                 record['cup'] = others[0]
                 record['league'] = leagues[0] if len(leagues) == 1 or yes(
                     'Il campione e quello di %s?' % entries[leagues[0]]['name'].upper()) else leagues[1]

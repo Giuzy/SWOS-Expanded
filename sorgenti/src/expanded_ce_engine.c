@@ -245,6 +245,7 @@ static uint64_t def_hash(const ExpCeDef *d)
     uint32_t p;
     for(p=0;p<d->nsources;++p) {
         const ExpCeSourceSpec *sp=&d->sources[p];
+        if(sp->else_next){h^=0xE1u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->expected_count) {
             uint32_t i,j;
             const uint32_t values[]={p,sp->competition,sp->expected_count,sp->join_phase,sp->skip_qualified,sp->nmembers_of};
@@ -4338,6 +4339,8 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 if(el<0)return 0;
                 if(!el){++rank;if(sp->skip_qualified && want>taken)--want;continue;}
             }
+            if(sp->source==EXP_CE_SRC_CUP_WINNER && sp->else_next &&
+               entrant_has(e->entrants,k,c)){++rank;continue;} /* the runner-up takes the place */
             if(entrant_has(e->entrants,k,c) && sp->skip_qualified){++rank;if(want>taken)--want;continue;}
             if(entrant_has(e->entrants,k,c)) {
                 if(!sp->reallocate) {
@@ -7256,6 +7259,8 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                     const char *ma=NULL;
                     int mal=0,mo=0,mk,mkl,mv,mvl,mt;
                     if(mjson_get_bool(sj,svl,"$.skip_qualified",&b2)>0)sp->skip_qualified=(uint8_t)(b2!=0);
+                    b2=0;
+                    if(mjson_get_bool(sj,svl,"$.else_next",&b2)>0)sp->else_next=(uint8_t)(b2!=0);
                     if(mjson_find(sj,svl,"$.only_members_of",&ma,&mal)==MJSON_TOK_ARRAY)
                         while((mo=mjson_next(ma,mal,mo,&mk,&mkl,&mv,&mvl,&mt))>0 && sp->nmembers_of<4u) {
                             double mc=0,mid=0,mdv=0;

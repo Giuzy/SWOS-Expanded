@@ -40,7 +40,7 @@
     "44:78": "Generic regional placeholder 12 (Australia Cup regional slots of editions after the first) - OG name TEST REGIONAL 12",
     "44:79": "Coppa Italia winner placeholder (Supercoppa Italiana reserved slot) - OG name TEST COPPA ITALIA"
   },
-  "real_clubs_with_test_players": ["44:65"],
+  "real_clubs_with_test_players": ["44:65", "99:17", "99:18", "99:19", "99:20"],
   "clubs": [
     "44:55", "44:56", "44:57", "44:58", "44:59", "44:60",
     "44:61", "44:62", "44:63", "44:64", "44:66",

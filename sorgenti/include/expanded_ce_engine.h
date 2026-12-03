@@ -275,9 +275,12 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      *  - skip_qualified: a club already qualified by an earlier source, or not eligible, is skipped
      *    WITHOUT consuming or requiring a replacement slot;
      *  - only_members_of: a club qualifies only if it is a member of the same-season edition of one
-     *    of these competitions (e.g. still in the league the cup is open to). */
+     *    of these competitions (e.g. still in the league the cup is open to);
+     *  - else_next (CUP_WINNER): if that club is already in, the next of the same final order takes
+     *    the place (e.g. super cup: champion v cup runner-up after a double). */
     uint8_t join_phase;
     uint8_t skip_qualified;
+    uint8_t else_next;
     uint8_t nmembers_of;
     uint32_t members_of[4];
 } ExpCeSourceSpec;

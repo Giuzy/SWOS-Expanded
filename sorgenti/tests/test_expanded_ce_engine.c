@@ -405,6 +405,15 @@ static const char *k_json =
 "{\"id\":589826,\"name\":\"NO DATA\",\"country\":16,\"type\":1,"
 " \"missing\":\"interseries fixtures and knockout pairing rule not verified\","
 " \"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1}]},"
+/* super cup after a double: the same winner listed twice -> the cup runner-up takes the place */
+"{\"id\":1179650,\"name\":\"DOUBLE SUPER CUP\",\"country\":16,\"type\":1,"
+" \"match\":{\"bench\":5,\"subs\":3,\"discipline\":1,\"provenance\":\"GAME_TEMPLATE\"},"
+" \"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"LISTED\",\"match\":{\"legs\":1,\"penalties\":1},"
+"   \"window\":{\"first\":\"08-02\",\"last\":\"08-30\",\"weekdays\":\"SUN\",\"rest\":1}}],"
+" \"expiry\":{\"date\":\"08-01\",\"year_offset\":1},"
+" \"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"16:11\",\"source\":\"VERIFIED\"},{\"club\":\"16:12\",\"source\":\"VERIFIED\"}]},"
+" \"next_entrants\":[{\"source\":\"CUP_WINNER\",\"competition\":327682},"
+"  {\"source\":\"CUP_WINNER\",\"competition\":327682,\"else_next\":true}]},"
 /* invalid rules: knockout without penalties, bench over OG */
 "{\"id\":655362,\"name\":\"BAD RULES\",\"country\":16,\"type\":1,"
 " \"match\":{\"bench\":16,\"subs\":3,\"provenance\":\"GAME_TEMPLATE\"},"
@@ -463,7 +472,7 @@ static void setup_world(void)
         assert(ExpCeGeo_LoadJson(k_geo,(int)strlen(k_geo))==14);   /* the P row is not loaded */
         { int32_t a,b; assert(ExpCeGeo_Find((16u<<16)|21u,&a,&b) && a>44000000 && !ExpCeGeo_Find((16u<<16)|90u,&a,&b)); }
     }
-    assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"test.json")==12);
+    assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"test.json")==13);
     assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
 }
 
@@ -1025,6 +1034,13 @@ int main(void)
     e=edition_of(327682u,2026);
     assert(e && e->state==EXP_CE_ED_ARCHIVED && e->nfinal==8u);
     champ_cup26=e->final_order[0];
+    {
+        const ExpCeEdition *dbl=edition_of(1179650u,2027);
+        assert(dbl && dbl->nentrants==2u && !dbl->block);
+        assert(dbl->entrants[0].club.stable_club==champ_cup26 &&
+               dbl->entrants[1].club.stable_club==e->final_order[1]);
+        puts("DOUBLE_SUPER_CUP_CUP_RUNNER_UP=PASS");
+    }
     assert(ExpandedUniversal_ArchiveContains(e->key));
     assert(ExpandedUniversal_ArchiveAt(0)!=NULL);
     assert(s_et>0u && s_pens>0u); /* extra time and shoot-outs happened */
@@ -1213,7 +1229,7 @@ int main(void)
         add_league(16,0,3,0,1,3);add_league(16,1,3,1,1,3);add_league(16,2,3,1,0,3);
         add_league(17,0,3,0,2,3);add_league(17,1,3,1,0,3);add_league(17,2,3,1,0,3);
         add_league(18,0,1,0,0,3);add_league_window(19,&CW);
-        assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"t")==12);
+        assert(ExpCe_LoadJsonDefinitions(k_json,(int)strlen(k_json),WORLD_2627,"t")==13);
         assert(ExpandedUniversal_CarValidate(disk,len));
         assert(ExpandedUniversal_CarRestore(disk,len));
         {

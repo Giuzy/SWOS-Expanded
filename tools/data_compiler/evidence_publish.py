@@ -11,6 +11,7 @@ Everything is first built in a temporary copy of the world data, verified by the
 the repository. Nothing is published when the gate fails; a second run changes nothing.
 """
 import json
+import re
 import shutil
 import tempfile
 import unicodedata
@@ -170,6 +171,35 @@ def drop_unknown_nationalities(packet, table, notes):
         packet['fields']['roster']['value'] = {'players': keep}
 
 
+def register_test_clubs(work, approval, keys, notes):
+    """The approval's "testClubs": outside every league (division 4) and listed in test_clubs.json as real clubs with
+    TEST players, so the engine gives them a roster and their matches are really played."""
+    wanted = {keys.get(native_clubs.ascii_upper(n, 16)) for n in approval.get('testClubs') or []} - {None}
+    if not wanted:
+        return
+    for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        changed = False
+        for t in doc.get('teams', []):
+            if '%d:%d' % (t['team']['country_number'], t['team']['team_ordinal'] + 1) in wanted and t['team']['league'] != 4:
+                t['team']['league'] = 4
+                changed = True
+        if changed:
+            f.write_bytes(native_clubs.encode(doc))
+    path = work / 'data_json/worlds/2627/competitions/test_clubs.json'
+    raw = path.read_bytes().decode('utf-8')
+    have = json.loads(raw).get('real_clubs_with_test_players') or []
+    missing = sorted(wanted - set(have))
+    if missing:          # only that list changes: the rest of the hand-written file stays as it is
+        text, n = re.subn(r'("real_clubs_with_test_players"\s*:\s*)\[[^\]]*\]',
+                          lambda m: m.group(1) + json.dumps(have + missing), raw)
+        if n != 1:
+            notes.append('BLOCCATO test_clubs.json: elenco real_clubs_with_test_players non trovato')
+            return
+        path.write_bytes(text.encode('utf-8'))
+        notes.append('SQUADRE TEST: %d aggiunte a test_clubs.json (%s)' % (len(missing), ', '.join(missing)))
+
+
 def keys_by_name(root, country_name):
     out = {}
     for f in sorted((root / 'data_json/worlds/2627/teams').glob('*.json')):
@@ -205,6 +235,13 @@ def build(country, work, root=ROOT):
             p = club_packet(country, club, research, db, approval.get('provisionalValues', False), notes)
             if p:
                 packets[club['name']] = p
+    test_names = [n for n in approval.get('testClubs') or [] if native_clubs.ascii_upper(n, 16) not in present]
+    for name in test_names:      # real clubs outside every league that only have TEST players (cup entrants)
+        places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
+        roster = [{'no': None, 'pos': q, 'nat': country, 'name': 'TEST'} for q in places]
+        p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
+        if p:
+            packets[name] = p
     table = native_clubs.nationality_table()
     for p in packets.values():
         if not p.get('declaredNative'):
@@ -217,6 +254,7 @@ def build(country, work, root=ROOT):
     notes += [l for l in lines if l.startswith(('BLOCKED', 'SKIP', 'ADD', 'MIGRATE', 'NEW', 'MANIFEST'))]
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
+    register_test_clubs(work, approval, keys, notes)
     entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
     resolved = evidence_links.resolve(country, research.audits, evidence_links.load(root, country))
     ce_path = work / 'data_json/worlds/2627/competitions/ce_competitions.json'
@@ -445,7 +483,7 @@ def knockouts(doc, approval, entries, keys, actions, notes):
     by_key = {c.get('packet_key'): c for c in doc['competitions']}
     built = 0
 
-    def publish(key, name, country, source, phases, first, next_entrants, expiry, match):
+    def publish(key, name, country, source, phases, first, next_entrants, expiry, match, yellows=0):
         old = by_key.get(key)
         used = {c['id'] for c in doc['competitions']}
         ident = old['id'] if old else next(i for i in ((country << 16) | (n << 8) | 2 for n in range(200, 256)) if i not in used)
@@ -455,6 +493,10 @@ def knockouts(doc, approval, entries, keys, actions, notes):
         cup = {'id': ident, 'packet_key': key, 'name': name[:31], 'country': country, 'type': 1, 'source': source,
                'match': dict(match, provenance='GAME_TEMPLATE', discipline=0), 'phases': phases, 'expiry': expiry,
                'first_edition': first, 'next_entrants': next_entrants}
+        if yellows:                   # one match out every `yellows` cautions, for the whole competition
+            cup['match']['discipline'] = 1
+            cup['player_discipline'] = {'red_matches': 1, 'resets': [], 'rules': [
+                {'phases': [1, len(phases)], 'thresholds': [yellows * i for i in range(1, 7) if yellows * i <= 20]}]}
         if old and 'viewer_button' in old:
             cup['viewer_button'] = old['viewer_button']
         if old is None:
@@ -477,16 +519,19 @@ def knockouts(doc, approval, entries, keys, actions, notes):
         join = {n: i for i, r in enumerate(c['rounds']) for n in r.get('enter') or []}
         following, missing = [], []
         if c['kind'] == 'supercup' and league and cup:
-            # the cup winner first: a champion who also won the cup hands the other place to the runner-up
-            following = [{'source': 'CUP_WINNER', 'competition': cup['id']},
-                         {'source': 'LEAGUE_RANK', 'competition': league['id'], 'from': 1, 'to': 1, 'reallocate': True}]
+            champion = {'source': 'LEAGUE_RANK', 'competition': league['id'], 'from': 1, 'to': 1}
+            winner = {'source': 'CUP_WINNER', 'competition': cup['id']}
+            if c.get('double') == 'cup':      # champion v cup winner, or v the cup runner-up
+                following = [champion, dict(winner, else_next=True)]
+            else:                             # cup winner v champion, or v the league runner-up
+                following = [winner, dict(champion, reallocate=True)]
         elif c['kind'] == 'supercup':
             following = [{'source': 'LISTED', 'count': len(ids), 'clubs': ids}]
         else:
             for i, r in enumerate(c['rounds']):
                 for q in r.get('next') or []:
-                    if q['type'] == 'same':
-                        same = [keys[native_clubs.ascii_upper(n, 16)] for n in r['enter']]
+                    if q['type'] in ('same', 'fixed'):
+                        same = [keys[native_clubs.ascii_upper(n, 16)] for n in q.get('clubs') or r['enter']]
                         s = {'source': 'LISTED', 'count': len(same), 'clubs': same}
                     else:
                         source = by_key.get(q.get('league') or q.get('cup'))
@@ -519,7 +564,7 @@ def knockouts(doc, approval, entries, keys, actions, notes):
         publish(key, entry['name'].upper(), int(ids[0].split(':')[0]), 'answers given to the inserter',
                 knockout_phases(len(ids), c['rounds'], 'LISTED' if c['kind'] == 'supercup' else 'DRAW'),
                 {'year': year, 'entrants': entrants}, following,
-                {'date': '%02d-%02d' % (month, max(1, day - 1)), 'year_offset': 1}, c['match'])
+                {'date': '%02d-%02d' % (month, max(1, day - 1)), 'year_offset': 1}, c['match'], c.get('yellows') or 0)
         built += 1
     for key, p in (approval.get('playoffs') or {}).items():
         league = by_key.get(key)

@@ -454,3 +454,8 @@ Base 58aa638c26ee69c8270509e18645f65ed1dbe9dc v388. V native Italy row322 44 exa
 ## RG-INSERTER-CUPS-PLAYOFFS — coppe, supercoppe, playoff e correzioni a domande (03/12/2026)
 - Un turno KNOCKOUT `DRAW`/`BRACKET` senza `higher_home` 1 o 2 blocca l'edizione (DATA_MISSING); la verifica la riporta solo come NOT_EXERCISED. Il motivo si legge nel log del banco prova (`[world] BLOCKED comp=...`).
 - Dettagli, limiti e prove: `docs/DATA_COMPILER.md`, sezione "Coppe, supercoppe, playoff e correzioni a domande". Gameplay NON provato.
+
+## RG-INSERTER-TEST-CLUBS-HUNSEN (03/12/2026)
+- Inseritore: squadre TEST per le coppe (`testClubs`, serie 4, `test_clubs.json` real_clubs_with_test_players), qualificazione con squadre fisse. Inseriti Hun Sen Cup (4 spareggi, 5 turni, 2 gialli) e Supercoppa (doppietta: seconda di coppa).
+- Limite: gli spareggi del primo anno sono sorteggiati, le coppie reali non sono riprodotte. Date degli spareggi stimate.
+- Prove: verifica motore CE_PASS 2 anni; test ce_engine, ce_data, ce_admin, ce_world_cycle, universal_world_catalog, world_live rc=0. Build EXE, partita, SAVE/CONTINUE: NON PROVATI.

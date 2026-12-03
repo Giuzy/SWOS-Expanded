@@ -1436,7 +1436,7 @@ static const uint8_t kWorld2627SeasonCountries[] = { 0, 1, 76, 2, 3, 4, 5, 6, 7,
 static const uint8_t *const kWorld2627Regions[6] = { kWorld2627_region80, kWorld2627_region81, kWorld2627_region82, kWorld2627_region83, kWorld2627_region84, kWorld2627_region85 };
 #endif
 
-const uint8_t *World_ContinentCountries(uint8_t region)
+const uint8_t *World_BakedContinentCountries(uint8_t region)
 {
     switch (World_Current()) {
 #if SWOS_WORLDS

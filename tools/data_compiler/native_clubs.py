@@ -375,7 +375,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             # country with the same name is never migrated)
             want = nat_index(nat_table, cc)
             mine = sum(1 for pl in hit[2]['players'] if pl['nationality'] == want)
-            if want is None or mine * 4 < len(hit[2]['players']):
+            if not p.get('declaredNative') and (want is None or mine * 4 < len(hit[2]['players'])):   # declared by the user's approval file
                 lines.append('SKIP %s: a guest club of that name exists but only %d of its %d players carry the nationality of %s (homonym? review)' % (
                     name, mine, len(hit[2]['players']), cc))
                 continue
@@ -472,7 +472,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         d['count'] = len(d['teams'])
         if pth in new_paths or d['country'] in man_files:
             own = cn.docs[0][1]['country']
-            man_files[d['country']] = dict({'number': d['country'], 'name': d['country_name'], 'file': 'teams/' + pth.name,
+            man_files[d['country']] = dict(man_files.get(d['country'], {}), **{'number': d['country'], 'name': d['country_name'], 'file': 'teams/' + pth.name,
                                             'teams': d['count']}, **({'country': own} if d['country'] != own else {}))
     alias_list = list(manifest.get('aliases', []))
     have = {a['from'] for a in alias_list}
@@ -512,6 +512,22 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
 
 
 def selftest():
+    """Isolated: runs on a temporary world that holds only a real guest file, so published countries never affect it."""
+    global ROOT
+    import tempfile as _tf
+    real = ROOT
+    with _tf.TemporaryDirectory() as _td:
+        tdir = Path(_td) / 'data_json/worlds/2627/teams'
+        tdir.mkdir(parents=True)
+        shutil.copy2(real / 'data_json/worlds/2627/teams/GUESTS_AFC.json', tdir / 'GUESTS_AFC.json')
+        ROOT = Path(_td)
+        try:
+            _selftest_body()
+        finally:
+            ROOT = real
+
+
+def _selftest_body():
     import tempfile
     import wikipedia_seasons as wps
     text = '{{Football squad start}}\n' + '\n'.join(

@@ -84,6 +84,9 @@ typedef struct ExpCeTableRules {
     uint8_t tiebreak[EXP_CE_MAX_TIEBREAK];
     uint8_t ntb;
     uint8_t provenance;
+    /* second phase of a split league: results of this stage (phase<<8|group) are carried into the table, for the
+     * clubs of the table only (0: nothing carried). Head-to-head criteria stay on the current stage's matches. */
+    uint32_t carry_stage;
 } ExpCeTableRules;
 
 typedef struct ExpCeMatchRules {

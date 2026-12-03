@@ -364,6 +364,29 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++historical;
     }
     tb_rows_free(&tr);}
+    if(rules->carry_stage && rules->carry_stage!=stage && n) {   /* split league: earlier phase's results */
+        TbCtx cc=c;
+        TbRows tr;uint32_t z;
+        cc.stage=rules->carry_stage;
+        tb_rows(r,edition,cc.stage,&tr);
+        for(z=0;z<TB_COUNT(tr,r);++z) {
+            const ExpandedUniversalFixture *f;
+            ExpCeTableRow other[2];
+            ExpFixtureScoreLite s;
+            const ExpandedFixtureLedgerEntry *l;
+            int hi,ai;
+            i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
+            if(!fixture_in(&cc,f) || l->state!=EXP_FIXTURE_PLAYED)continue;
+            hi=row_find(rows,n,f->home);ai=row_find(rows,n,f->away);
+            if(hi<0 && ai<0)continue;
+            memset(other,0,sizeof other);          /* an opponent of the other half: counted for our club only */
+            s.home=l->score.home;s.away=l->score.away;
+            s.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
+            s.pen_home=l->score.penalties_home;s.pen_away=l->score.penalties_away;
+            row_apply(hi<0?&other[0]:&rows[hi],ai<0?&other[1]:&rows[ai],&s,rules);
+        }
+        tb_rows_free(&tr);
+    }
     if(historical){
         const HistoryRule *h=NULL;uint32_t j,k;
         for(j=0;j<s_history_n;++j)if(ExpandedEditionKey_Equal(s_history[j].edition,edition))h=&s_history[j];

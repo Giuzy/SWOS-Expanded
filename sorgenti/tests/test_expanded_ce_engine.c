@@ -868,8 +868,62 @@ static void test_pool_two_playout_pairs(void)
     ExpCe_Reset();
     puts("POOL_TWO_PLAYOUT_PAIRS_DIRECT_1=PASS");
 }
+/* split league (11 clubs: double round robin, then top 6 / bottom 5 play twice again, points carried) */
+static void test_split_league(void)
+{
+    static char js[4096];
+    static ExpCeTableRow first[EXP_CE_MAX_ENTRANTS],all[EXP_CE_MAX_ENTRANTS],half[EXP_CE_MAX_ENTRANTS];
+    const ExpCeEdition *e;
+    const ExpCeDef *d;
+    uint32_t i,g,n=0u,used=0u,nfx=0u,fixtures=0u,at=0u;
+    int len=0;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    s_ran_n=s_et=s_pens=s_dupes=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},1024u));
+    len+=snprintf(js+len,sizeof js-(size_t)len,"{\"schema\":1,\"competitions\":[{\"id\":899842,\"name\":\"SPLIT TEST\",\"country\":99,\"type\":0,"
+        "\"match\":{\"bench\":7,\"subs\":5,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},"
+        "\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},"
+        "\"phases\":[{\"kind\":\"TABLE\",\"meetings\":2,\"window\":{\"first\":\"09-05\",\"last\":\"03-28\",\"weekdays\":\"SAT,SUN\",\"rest\":3}},"
+        "{\"kind\":\"TABLE\",\"meetings\":2,\"split\":{\"sizes\":[6,5],\"carry\":true},\"window\":{\"first\":\"04-03\",\"last\":\"06-30\",\"weekdays\":\"WED,SAT,SUN\",\"rest\":2}}],"
+        "\"expiry\":{\"date\":\"08-01\",\"year_offset\":1},\"first_edition\":{\"year\":2026,\"entrants\":[");
+    for(i=1u;i<=11u;++i)len+=snprintf(js+len,sizeof js-(size_t)len,"%s{\"club\":\"99:%u\",\"source\":\"VERIFIED\"}",i>1u?",":"",(unsigned)i);
+    len+=snprintf(js+len,sizeof js-(size_t)len,"]}}]}");
+    assert(ExpCe_LoadJsonDefinitions(js,len,WORLD_2627,"split")==1);
+    d=ExpCe_Definition(899842u);
+    assert(d);if(d->missing[0])fprintf(stderr,"split definition: %s\n",d->missing);
+    assert(!d->missing[0] && d->nphases==2u && d->phases[1].groups==2u && d->phases[0].qualify==11u);
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2027,7,20));
+    e=edition_of(899842u,2026);
+    assert(e);if(e->state<EXP_CE_ED_COMPLETED)fprintf(stderr,"split edition state=%u block=%u phase=%u why=%s\n",(unsigned)e->state,(unsigned)e->block,(unsigned)e->phase,e->why);
+    assert(e->state>=EXP_CE_ED_COMPLETED && e->nfinal==11u && !s_dupes);
+    for(i=0;i<R()->fixture_count;++i)if(R()->fixtures[i].key.edition.competition.stable_competition==899842u)++nfx;
+    assert(nfx==110u+30u+20u);
+    assert(ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(0u,1u),&d->phases[0].table,NULL,NULL,first,EXP_CE_MAX_ENTRANTS,&n) && n==11u);
+    for(g=1u;g<=2u;++g) {
+        const uint32_t size=g==1u?6u:5u;
+        ExpCeTableRules plain=d->phases[1].table;
+        assert(ExpCeTable_StageComplete(R(),e->key,EXP_CE_STAGE(1u,g),&fixtures) && fixtures==(g==1u?30u:20u));
+        assert(ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(1u,g),&d->phases[1].table,NULL,NULL,all,EXP_CE_MAX_ENTRANTS,&used) && used==size);
+        plain.carry_stage=0u;
+        assert(ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(1u,g),&plain,NULL,NULL,half,EXP_CE_MAX_ENTRANTS,&used) && used==size);
+        for(i=0;i<size;++i,++at) {
+            uint32_t a,b,c;
+            for(a=0;a<n && first[a].club.stable_club!=all[i].club.stable_club;++a){}
+            for(b=0;b<size && half[b].club.stable_club!=all[i].club.stable_club;++b){}
+            assert(a<n && b<size);
+            assert(g==1u?a<6u:a>=6u);                                    /* the cut follows the first table */
+            assert(all[i].points==first[a].points+half[b].points);         /* points carried, once */
+            assert(all[i].goals_for==first[a].goals_for+half[b].goals_for);
+            for(c=0;c<11u && e->final_order[c]!=all[i].club.stable_club;++c){}
+            assert(c==at);                                                /* whole upper group above the lower one */
+        }
+    }
+    puts("SPLIT_LEAGUE_11_CLUBS_110_30_20_CARRY_AND_FINAL_ORDER=PASS");
+}
 int main(void)
 {
+    test_split_league();
     test_pool_caps();
     test_pool_two_playout_pairs();
     test_bottom_pool_plan();

@@ -7,6 +7,9 @@
  * the JSON definition (phases: table / groups / knockout, legs) and the CE
  * state (participants, dates, results, winners): no per-competition code. */
 #include "expanded_ce_viewer.h"
+#ifndef EXP_CE_VIEWER_PURE
+#include "world_manifest.h"
+#endif
 
 #ifdef SWOS_SDL_BUILD
 #include <stdio.h>
@@ -91,6 +94,12 @@ static void cv_upper(char *s)
         if(*s>='a' && *s<='z')*s=(char)(*s-'a'+'A');
 }
 /* Country catalogue visibility does not depend on sporting readiness. */
+/* A new country's league is already its own row (the division of the manifest): no second button. */
+#ifdef EXP_CE_VIEWER_PURE
+#define CV_HAS_ROW(id) 0
+#else
+#define CV_HAS_ROW(id) WorldManifest_IsDivisionCompetition(id)
+#endif
 static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
                                   char (*names)[40],uint32_t cap)
 {
@@ -98,7 +107,7 @@ static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
     if(!ids || !names || World_Current()!=WORLD_2627)return 0u;
     for(i=0u;i<ExpCe_DefinitionCount() && n<cap;++i) {
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
-        if(!d || !d->viewer_button || d->country!=country ||
+        if(!d || !d->viewer_button || d->country!=country || CV_HAS_ROW(d->id) ||
            d->world!=(uint16_t)World_Current())continue;
         ids[n]=d->id;
         snprintf(names[n],40u,"%s",d->name);
@@ -1115,7 +1124,8 @@ uint32_t ExpCeViewer_ClubButtons(uint32_t *ids,char (*names)[40],uint32_t cap)
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
         uint32_t k;
         int in=0;
-        if(!d || !d->viewer_button || d->world!=(uint16_t)World_Current())continue;
+        if(!d || !d->viewer_button || CV_HAS_ROW(d->id) ||
+           d->world!=(uint16_t)World_Current())continue;
         /* v342 (user 27/11/2026, every competition): listed when the club is an entrant of ANY
          * live (not archived) edition, or when the next edition's participants are not yet
          * determined but the data already name the club (a LISTED source with a fixed list,

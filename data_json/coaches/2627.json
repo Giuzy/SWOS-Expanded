@@ -1,7 +1,7 @@
 {
  "schema": "swos-coaches-1",
  "world": "2627",
- "nextId": 2563,
+ "nextId": 2572,
  "coaches": [
   {
    "id": "K2627-000001",
@@ -83270,15 +83270,13 @@
     "sources": []
    },
    "current": {
-    "club": "187:45",
+    "club": "99:10",
     "since": null,
     "status": "EMPLOYED",
     "state": "V",
     "sources": [
      {
-      "ref": "GUESTS_AFC.json#3c652801-43af-5805-9f36-1e7b93584c5c",
-      "url": null,
-      "note": "native team file (existing OG data)"
+      "ref": "approved by the user"
      }
     ]
    },
@@ -83294,6 +83292,18 @@
        "ref": "GUESTS_AFC.json#3c652801-43af-5805-9f36-1e7b93584c5c",
        "url": null,
        "note": "native team file (existing OG data)"
+      }
+     ]
+    },
+    {
+     "club": null,
+     "clubKey": "99:10",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
       }
      ]
     }
@@ -83854,15 +83864,13 @@
     "sources": []
    },
    "current": {
-    "club": "187:53",
+    "club": "99:11",
     "since": null,
     "status": "EMPLOYED",
     "state": "V",
     "sources": [
      {
-      "ref": "GUESTS_AFC.json#07a74783-d3c5-5f16-aaa7-d175903ebc71",
-      "url": null,
-      "note": "native team file (existing OG data)"
+      "ref": "approved by the user"
      }
     ]
    },
@@ -83878,6 +83886,18 @@
        "ref": "GUESTS_AFC.json#07a74783-d3c5-5f16-aaa7-d175903ebc71",
        "url": null,
        "note": "native team file (existing OG data)"
+      }
+     ]
+    },
+    {
+     "club": null,
+     "clubKey": "99:11",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
       }
      ]
     }
@@ -187334,7 +187354,7 @@
     "sources": []
    },
    "current": {
-    "club": "2627:CAM:CLUB:NAGAWORLD",
+    "club": "99:7",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -187348,7 +187368,7 @@
    "career": [
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:NAGAWORLD",
+     "clubKey": "99:7",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -187405,14 +187425,13 @@
     "sources": []
    },
    "current": {
-    "club": "2627:CAM:CLUB:MOI_KOMPONG_DE",
+    "club": "99:6",
     "since": null,
     "status": "EMPLOYED",
-    "state": "P",
+    "state": "V",
     "sources": [
      {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
-      "ref": "wikipedia revision 1388184106 (club infobox)"
+      "ref": "approved by the user"
      }
     ]
    },
@@ -187427,6 +187446,18 @@
       {
        "url": "https://en.wikipedia.org/w/index.php?oldid=1388184106",
        "ref": "wikipedia revision 1388184106 (club infobox)"
+      }
+     ]
+    },
+    {
+     "club": null,
+     "clubKey": "99:6",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
       }
      ]
     }
@@ -187451,8 +187482,10 @@
    },
    "identity": {
     "key": "alexdorado",
-    "status": "UNVERIFIED",
-    "homonyms": []
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-002564"
+    ]
    }
   },
   {
@@ -187488,7 +187521,7 @@
     ]
    },
    "current": {
-    "club": "2627:CAM:CLUB:ANGKOR_TIGER",
+    "club": "99:1",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -187528,7 +187561,7 @@
     },
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:ANGKOR_TIGER",
+     "clubKey": "99:1",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -187597,7 +187630,7 @@
     ]
    },
    "current": {
-    "club": "2627:CAM:CLUB:KIRIVONG_SOK_SEN",
+    "club": "99:4",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -187624,7 +187657,7 @@
     },
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:KIRIVONG_SOK_SEN",
+     "clubKey": "99:4",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -187686,7 +187719,7 @@
     "sources": []
    },
    "current": {
-    "club": "2627:CAM:CLUB:VISAKHA",
+    "club": "99:9",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -187804,7 +187837,7 @@
     },
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:VISAKHA",
+     "clubKey": "99:9",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -187873,7 +187906,7 @@
     ]
    },
    "current": {
-    "club": "2627:CAM:CLUB:ISI_DANGKOR_SENC",
+    "club": "99:3",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -187978,7 +188011,7 @@
     },
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:ISI_DANGKOR_SENC",
+     "clubKey": "99:3",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -188035,7 +188068,7 @@
     "sources": []
    },
    "current": {
-    "club": "2627:CAM:CLUB:LIFE",
+    "club": "99:5",
     "since": null,
     "status": "EMPLOYED",
     "state": "P",
@@ -188049,7 +188082,7 @@
    "career": [
     {
      "club": null,
-     "clubKey": "2627:CAM:CLUB:LIFE",
+     "clubKey": "99:5",
      "from": null,
      "to": null,
      "role": "head coach",
@@ -188158,6 +188191,595 @@
     "homonyms": [
      "K2627-002561"
     ]
+   }
+  },
+  {
+   "id": "K2627-002563",
+   "name": {
+    "full": "Carlos Inarejos",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:2",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:2",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "carlosinarejos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002564",
+   "name": {
+    "full": "Alex Dorado",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "alexdorado",
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-002556"
+    ]
+   }
+  },
+  {
+   "id": "K2627-002565",
+   "name": {
+    "full": "Khim Borey",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "khimborey",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002566",
+   "name": {
+    "full": "Phea Sopheaktra",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:8",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:8",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "pheasopheaktra",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002567",
+   "name": {
+    "full": "SOK VEASNA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:12",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:12",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdphnompenh",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002568",
+   "name": {
+    "full": "KEO SOPHAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:13",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:13",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlionking",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002569",
+   "name": {
+    "full": "Pyatetskiy Korneev Nikita",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:14",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:14",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "pyatetskiykorneevnikita",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002570",
+   "name": {
+    "full": "MEN PIPHUP",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:15",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:15",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdchheutom",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-002571",
+   "name": {
+    "full": "YUTO SHIMIZU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": "99:16",
+    "since": null,
+    "status": "EMPLOYED",
+    "state": "V",
+    "sources": [
+     {
+      "ref": "approved by the user"
+     }
+    ]
+   },
+   "career": [
+    {
+     "club": null,
+     "clubKey": "99:16",
+     "from": null,
+     "to": null,
+     "role": "head coach",
+     "sources": [
+      {
+       "ref": "approved by the user"
+      }
+     ]
+    }
+   ],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "yutoshimizu",
+    "status": "UNVERIFIED",
+    "homonyms": []
    }
   }
  ]

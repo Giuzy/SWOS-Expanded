@@ -8,6 +8,7 @@ uint16_t _teamsCountryNumbers[256]={[255]=2313u};
 void *_competitionsTable[256],*_countriesTable[256];
 uint8_t World_BakedSecondFile(uint8_t c){(void)c;return 0;}
 uint8_t World_BakedFileCountry(uint8_t f){return f;}
+const uint8_t *World_BakedContinentCountries(uint8_t r){(void)r;return 0;}
 int main(void)
 {
     WorldManifestReport r;

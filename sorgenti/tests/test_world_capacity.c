@@ -8,6 +8,7 @@ void *_competitionsTable[256],*_countriesTable[256];
 static uint8_t s_baked2[256];
 uint8_t World_BakedSecondFile(uint8_t c){return s_baked2[c];}
 uint8_t World_BakedFileCountry(uint8_t f){return f==197?20:f;}
+const uint8_t *World_BakedContinentCountries(uint8_t r){static const uint8_t l[]={1,2,255};return r==84?l:0;}
 int main(void)
 {
     uint32_t i;
@@ -59,6 +60,14 @@ int main(void)
     assert(World_GlobalBase(99)==_teamsCountryNumbers[99] && World_FileCountry(150)==150 && World_Segments(20)==1);
     World_Set("2627");
     assert(World_GlobalBase(99)==2629 && World_FileCountry(150)==20);
+    /* a manifest country joins its continent's list; 9697 sees the baked list only */
+    assert(World_RegionAdd(84,99) && World_RegionAdd(84,99) && !World_RegionAdd(79,99));
+    for(int c=0;c<200;++c) assert(World_RegionAdd(81,(uint8_t)c));   /* no small cap on new countries */
+    assert(World_ContinentCountries(84)[2]==99 && World_ContinentCountries(84)[3]==255);
+    World_Set("9697");
+    assert(World_ContinentCountries(84)[2]==255);
+    World_Set("2627");World_ExtReset();
+    assert(World_ContinentCountries(84)[2]==255);
     puts("WORLD_CAPACITY_EXT_AND_SEGMENTS=PASS");
     return 0;
 }

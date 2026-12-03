@@ -6,6 +6,55 @@
 #include <string.h>
 
 static char s_file[256][96];
+static WorldManifestCountry s_country[WORLD_MANIFEST_COUNTRIES];
+static uint32_t s_ncountry;
+
+uint32_t WorldManifest_CountryCount(void) { return World_Current() == WORLD_2627 ? s_ncountry : 0; }
+const WorldManifestCountry *WorldManifest_Country(uint32_t i)
+{
+    return i < WorldManifest_CountryCount() ? &s_country[i] : NULL;
+}
+int WorldManifest_HasFifa(const char *fifa)
+{
+    for (uint32_t i = 0; fifa && i < WorldManifest_CountryCount(); ++i)
+        if (!strcmp(s_country[i].fifa, fifa))
+            return 1;
+    return 0;
+}
+
+/* "display", "fifa", "region", "confed", "divisions":[{"name","clubs"}] of a country's own file; all or nothing */
+static void parse_country(const char *o, int len, uint8_t number)
+{
+    WorldManifestCountry c;
+    const char *a;
+    int al, pos, vo, vl, vt, ko, kl;
+    double region = 0, confed = -1, clubs;
+    memset(&c, 0, sizeof c);
+    c.number = number;
+    if (s_ncountry >= WORLD_MANIFEST_COUNTRIES ||
+        !mjson_get_string(o, len, "$.display", c.name, (int)sizeof c.name) || !c.name[0] ||
+        !mjson_get_string(o, len, "$.fifa", c.fifa, (int)sizeof c.fifa) ||
+        !mjson_get_number(o, len, "$.region", &region) || region < 80 || region > 85 ||
+        !mjson_get_number(o, len, "$.confed", &confed) || confed < 0 || confed > 5 ||
+        mjson_find(o, len, "$.divisions", &a, &al) != MJSON_TOK_ARRAY)
+        return;
+    c.region = (uint8_t)region;
+    c.confed = (uint8_t)confed;
+    for (pos = 0; (pos = mjson_next(a, al, pos, &ko, &kl, &vo, &vl, &vt)) != 0;) {
+        if (c.ndivisions >= WORLD_MANIFEST_DIVISIONS || vt != MJSON_TOK_OBJECT ||
+            !mjson_get_string(a + vo, vl, "$.name", c.division[c.ndivisions], (int)sizeof c.division[0]) ||
+            !mjson_get_number(a + vo, vl, "$.clubs", &clubs) || clubs < 2 || clubs > 64)
+            return;
+        {
+            double id = 0;
+            if (mjson_get_number(a + vo, vl, "$.competition", &id) && id > 0 && id < 4294967295.0)
+                c.competition[c.ndivisions] = (uint32_t)id;
+        }
+        c.clubs[c.ndivisions++] = (uint8_t)clubs;
+    }
+    if (c.ndivisions)
+        s_country[s_ncountry++] = c;
+}
 typedef struct { uint32_t from, to, seq; } Alias;
 static Alias *s_alias;
 static uint32_t s_nalias, s_calias;
@@ -13,6 +62,7 @@ static uint32_t s_nalias, s_calias;
 void WorldManifest_Reset(void)
 {
     memset(s_file, 0, sizeof s_file);
+    s_ncountry = 0;
     free(s_alias);
     s_alias = NULL;
     s_nalias = s_calias = 0;
@@ -24,6 +74,27 @@ const char *WorldManifest_TeamFile(uint8_t number)
 }
 
 uint32_t WorldManifest_AliasCount(void) { return s_nalias; }
+
+uint32_t WorldManifest_DivisionCompetition(uint8_t country, uint16_t division)
+{
+    if (World_Current() != WORLD_2627)
+        return 0;
+    for (uint32_t i = 0; i < s_ncountry; ++i)
+        if (s_country[i].number == country)
+            return division < s_country[i].ndivisions ? s_country[i].competition[division] : 0;
+    return 0;
+}
+
+int WorldManifest_IsDivisionCompetition(uint32_t def_id)
+{
+    if (!def_id || World_Current() != WORLD_2627)
+        return 0;
+    for (uint32_t i = 0; i < s_ncountry; ++i)
+        for (uint32_t d = 0; d < s_country[i].ndivisions; ++d)
+            if (s_country[i].competition[d] == def_id)
+                return 1;
+    return 0;
+}
 
 static int alias_cmp(const void *a, const void *b)
 {
@@ -88,6 +159,8 @@ int WorldManifest_Apply(const char *json, int len, WorldManifestReport *report)
             if ((int)country == (int)number ? World_ExtRegister((uint8_t)number, (uint16_t)teams)
                                             : World_SegRegister((uint8_t)country, (uint8_t)number, (uint16_t)teams)) {
                 snprintf(s_file[(int)number], sizeof s_file[0], "%s", file);
+                if ((int)country == (int)number)
+                    parse_country(o, vl, (uint8_t)number);
                 if ((int)country == (int)number) ++r.files; else ++r.segments;
             } else
                 ++r.refused;

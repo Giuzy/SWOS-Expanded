@@ -21,6 +21,7 @@ backups (rollback) and only in modes 1/2.
 """
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -44,6 +45,10 @@ import operator_session
 import operator_blockers
 import candidate_registration
 import bindings
+import evidence_ce
+import evidence_ask
+import evidence_publish
+import evidence_links
 
 PACKETS = ROOT / 'docs/competition_research/packets'
 
@@ -284,6 +289,20 @@ def evidence_report(e):
     return lines
 
 
+def conversion_report(e, approved=()):
+    """Dry conversion of a reviewed league to a CE definition: ready, or exactly what is missing. Publishes nothing."""
+    path = ROOT / e['sourcePath']
+    audits = json.loads(path.read_text(encoding='utf-8')).get('pilotResearchAudits', [])
+    resolved = evidence_links.resolve(e['country'], audits, evidence_links.load(ROOT, e['country']))
+    linked = [v for _, link, _, v in resolved if link['target'] == e['key']]
+    comp = bindings.load(e['country'], root=ROOT)['competitions'].get(e['key']) or {}
+    entrants = [c['stableClub'] for c in comp.get('clubs', [])] if comp.get('season') == e.get('season') else []
+    definition, missing = evidence_ce.convert(e, entrants, 0, linked, approved)
+    if definition:
+        return ['        CONVERSIONE CE: definizione costruibile (non pubblicata: manca la verifica nel motore)']
+    return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
+
+
 def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None):
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
     plan, registered = candidate_registration.register(ROOT, match, apply=apply)
@@ -294,12 +313,38 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     for e in plan:
         out.extend(evidence_report(e))
         out.append('        ' + bindings.status(e, ROOT, clubs_index))
+        if e['category'] == 'LEAGUE_DIVISION':
+            out.extend(conversion_report(e, approved_partial))
     countries = {e['country'] for e in plan}
     for cc, name, cat, why in candidate_registration.unrecognized(ROOT):
         if match(world='2627', country=cc, confederation='NATIONAL',
                  key=candidate_registration.identity_key(cc, cat, name or '?'), name=name):
             out.append('    NON RICONOSCIUTA %s | %s | %s' % (cc, name, why))
             countries.add(cc)
+    # countries the user approved (approvals/2627/<CC>.json): clubs, squads, participants and competitions from the
+    # research, built in a copy, verified by the CE gate, then written; unchanged data = nothing happens
+    # one country selected for insertion: whatever is missing is asked, one question at a time (evidence_ask)
+    asked = set()
+    if apply and mode == '2' and os.environ.get('SWOS_INSERT_UI') == '1':
+        named = sorted(c for c in countries if c and len(c) == 3)
+        if len(named) == 1:
+            if evidence_ask.run(named[0], match):
+                asked.add(named[0])
+        elif named:
+            ui('PER INSERIRE RISPONDENDO ALLE DOMANDE SCEGLI UN SOLO PAESE O UNA SOLA COMPETIZIONE.')
+    for path in sorted((ROOT / 'docs/competition_research/approvals/2627').glob('*.json')):
+        if path.stem in asked or match(world='2627', country=path.stem, confederation='NATIONAL',
+                                       key='2627:%s:APPROVED' % path.stem, name=path.stem):
+            ui()
+            ui('DATI APPROVATI %s: COSTRUZIONE E VERIFICA NEL MOTORE...' % path.stem)
+            lines = evidence_publish.run(path.stem, apply=apply, years=max(2, years))
+            out.extend('    ' + l for l in lines)
+            if path.stem in asked:                      # the outcome, readable on screen
+                ui()
+                for line in lines:
+                    if line.startswith(('COMPETIZIONE', 'BLOCCAT', 'BLOCKED', 'PROMOZIONE', 'ESITO', 'VERIFICA', 'NON GIOCATA', 'QUALIFICAZIONI')):
+                        ui('  ' + line[:200])
+                        ui()
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -703,8 +748,9 @@ def main():
     operator_session.selftest()
     operator_blockers.selftest()
     candidate_registration.selftest()
-    import evidence_links
     evidence_links.selftest()
+    evidence_ce.selftest()
+    evidence_ask.selftest()
     bindings.selftest()
     league_target_selftest()
     roster_dependencies.selftest()

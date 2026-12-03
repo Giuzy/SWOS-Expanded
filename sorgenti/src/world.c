@@ -170,8 +170,46 @@ uint16_t World_SlotTeam(uint8_t country, uint16_t slot)
 static uint16_t s_extBase[256], s_extCount[256];
 static uint32_t s_extNext = GLOBAL_TEAM_NUMBERS;
 
+/* countries a world's manifest adds to a continent's list (a country new to the game that has its own leagues) */
+extern const uint8_t *World_BakedContinentCountries(uint8_t region);
+static uint8_t s_regionAdd[6][256];
+static uint16_t s_regionN[6];
+static uint8_t s_regionList[6][256];
+
+int World_RegionAdd(uint8_t region, uint8_t country)
+{
+    if (region < 80 || region > 85 || country == 255 || s_regionN[region - 80] >= 255)
+        return 0;
+    for (int i = 0; i < s_regionN[region - 80]; i++)
+        if (s_regionAdd[region - 80][i] == country)
+            return 1;
+    s_regionAdd[region - 80][s_regionN[region - 80]++] = country;
+    return 1;
+}
+
+const uint8_t *World_ContinentCountries(uint8_t region)
+{
+    const uint8_t *baked = World_BakedContinentCountries(region);
+    if (!baked || region < 80 || region > 85 || !ext_active() || !s_regionN[region - 80])
+        return baked;
+    {
+        uint8_t *out = s_regionList[region - 80];
+        int n = 0;
+        while (n < 255 && baked[n] != 255) {
+            out[n] = baked[n];
+            n++;
+        }
+        for (int i = 0; i < s_regionN[region - 80] && n < 255; i++)
+            out[n++] = s_regionAdd[region - 80][i];
+        out[n] = 255;
+        return out;
+    }
+}
+
 void World_ExtReset(void)
 {
+    for (int i = 0; i < 6; i++)
+        s_regionN[i] = 0;
     for (int i = 0; i < 256; i++) {
         s_extBase[i] = s_extCount[i] = 0;
         s_segOwner[i] = 0;

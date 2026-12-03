@@ -1359,7 +1359,7 @@ WORLD_DATA_C = """/*
 %(countries)s
 #endif
 
-const uint8_t *World_ContinentCountries(uint8_t region)
+const uint8_t *World_BakedContinentCountries(uint8_t region)
 {
     switch (World_Current()) {
 #if SWOS_WORLDS

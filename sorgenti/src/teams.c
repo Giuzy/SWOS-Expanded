@@ -5,6 +5,7 @@
  */
 #include "teams.h"
 #include "world.h"
+#include "world_manifest.h"
 #include "team_source.h"
 #include "squad_extras.h"
 #include "career_teams.h"
@@ -3805,6 +3806,7 @@ loc_E2D0:
             const ExpandedNationalRow *r=&kExpandedNational2627[i];
             if(r->confederationRegion!=d7)continue;
             if(s_expNationalPickerMode==1u && !ExpandedNational_WorldInactiveClubRow(r,1))continue;
+            if(s_expNationalPickerMode==1u && WorldManifest_HasFifa(r->fifa))continue;   /* it has its own clubs now */
             if(cnCount>=64u){fprintf(stderr,"[national-2627] WORLD_MENU_CAPACITY file=%u\n",(unsigned)d7);break;}
             s_expNationalPickerRows[cnCount]=r;
             *countryNamesPtr++=(void *)r->name;

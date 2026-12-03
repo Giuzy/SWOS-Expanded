@@ -284,6 +284,12 @@ static uint64_t def_hash(const ExpCeDef *d)
             h^=ph->qualify_groups;h*=UINT64_C(1099511628211);
             for(z=0;z<ph->nhi;++z){h^=ph->hi[z];h*=UINT64_C(1099511628211);h^=ph->lo[z];h*=UINT64_C(1099511628211);}
         }
+        if(ph->split_n) {
+            unsigned z;
+            h^=0x59u;h*=UINT64_C(1099511628211);
+            h^=ph->split_carry;h*=UINT64_C(1099511628211);
+            for(z=0;z<ph->split_n;++z){h^=ph->split_size[z];h*=UINT64_C(1099511628211);}
+        }
         if(ph->fifa_importance || ph->fifa_protect || ph->fifa_seeding) {
             h^=0xF1u;h*=UINT64_C(1099511628211);
             h^=ph->fifa_importance;h*=UINT64_C(1099511628211);
@@ -581,7 +587,7 @@ static int def_check(ExpCeDef *d)
     }
     {
         const ExpCePhaseDef *last=&d->phases[d->nphases-1u];
-        if(last->kind==EXP_CE_PHASE_TABLE && last->groups!=1u) {
+        if(last->kind==EXP_CE_PHASE_TABLE && last->groups!=1u && !last->split_n) {
             snprintf(d->missing,sizeof d->missing,
                      "last phase has groups: no title decider");
             return 0;
@@ -2020,6 +2026,22 @@ static int phase_entrants(const ExpandedUniversalRegistry *r,
             ++k;
         }
         *n=k;
+        return 1;
+    }
+    if(d->phases[phase].split_n) {          /* split: the previous table, cut by rank into the phase's groups */
+        const ExpCePhaseDef *pp=&d->phases[phase],*prev=&d->phases[phase-1u];
+        ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+        uint32_t used=0u,g,j,at=0u,total=0u;
+        for(g=0;g<pp->split_n;++g)total+=pp->split_size[g];
+        if(phase_complete(r,d,e,phase-1u)!=1 ||
+           !ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(phase-1u,1u),&prev->table,
+               host?host->name_cmp:NULL,host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used) ||
+           used!=total)return 0;
+        for(g=0;g<pp->split_n;++g)
+            for(j=0;j<pp->split_size[g];++j,++at)
+                out[at]=(ExpCeEntrant){rows[at].club,EXP_CE_SRC_PHASE_RANK,(uint8_t)(at+1u),(uint8_t)(g+1u),
+                    (uint8_t)(at+1u),0u,e->key.competition.stable_competition,e->key.start_day};
+        *n=at;
         return 1;
     }
     if(phase>0u && !phase_qualifiers(r,d,e,host,
@@ -3899,6 +3921,15 @@ static int final_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                             e->final_order[k++]=rows[rank-1u].club.stable_club;
                         }
                     }
+            if(ph->split_n) {          /* split league: the whole upper group ranks above the whole next one */
+                for(g=1u;g<=ph->groups;++g) {
+                    if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(p,g),&ph->table,
+                           host?host->name_cmp:NULL,host?host->user:NULL,
+                           rows,EXP_CE_MAX_ENTRANTS,&used) || k+used>EXP_CE_MAX_ENTRANTS)return 0;
+                    for(rank=0u;rank<used;++rank)e->final_order[k++]=rows[rank].club.stable_club;
+                }
+                break;                  /* every club is placed: the earlier phase adds nothing */
+            }
             for(rank=from;rank<=EXP_CE_MAX_ENTRANTS;++rank) {
                 int any=0;
                 for(g=1u;g<=ph->groups;++g) {
@@ -5938,6 +5969,21 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
         ph->field=(uint8_t)v;} }while(0)
     ph->groups=1u;ph->meetings=1u;
     NUM("$.groups",groups,1,EXP_CE_MAX_GROUPS);
+    {   const char *so=NULL;int sl=0;     /* "split":{"sizes":[6,5],"carry":true} */
+        if(mjson_find(j,l,"$.split",&so,&sl)==MJSON_TOK_OBJECT) {
+            char key[24];
+            uint32_t z;
+            int b=0;
+            for(z=0;z<4u;++z) {
+                snprintf(key,sizeof key,"$.sizes[%lu]",(unsigned long)z);
+                if(mjson_get_number(so,sl,key,&v)<=0)break;
+                if(v<2||v>64){snprintf(ph->missing,sizeof ph->missing,"split.sizes range");return 0;}
+                ph->split_size[z]=(uint8_t)v;ph->split_n=(uint8_t)(z+1u);
+            }
+            if(ph->split_n<2u){snprintf(ph->missing,sizeof ph->missing,"split.sizes (2..4)");return 0;}
+            if(mjson_get_bool(so,sl,"$.carry",&b)>0)ph->split_carry=(uint8_t)(b!=0);
+        }
+    }
     NUM("$.meetings",meetings,1,4);
     NUM("$.qualify",qualify,0,64);
     NUM("$.qualify_groups",qualify_groups,0,EXP_CE_MAX_GROUPS);
@@ -6991,6 +7037,29 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                 ExpCePhaseDef *ph=&d->phases[d->nphases++];
                 (void)parse_phase(o+pv,plen,&tbase,&mbase,ph);
             }
+        {   /* split league: the phase takes its groups from the previous single table */
+            uint32_t q;
+            for(q=0;q<d->nphases;++q) {
+                ExpCePhaseDef *sp=&d->phases[q],*prev;
+                uint32_t z,total=0u;
+                if(!sp->split_n)continue;
+                if(!q || sp->kind!=EXP_CE_PHASE_TABLE || d->phases[q-1u].kind!=EXP_CE_PHASE_TABLE ||
+                   d->phases[q-1u].groups!=1u) {
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"split: needs a previous single TABLE phase");
+                    continue;
+                }
+                prev=&d->phases[q-1u];
+                for(z=0;z<sp->split_n;++z)total+=sp->split_size[z];
+                if(total>EXP_CE_MAX_ENTRANTS) {
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"split: too many clubs");
+                    continue;
+                }
+                sp->groups=sp->split_n;
+                sp->pairing=EXP_CE_PAIR_LISTED;
+                prev->qualify=(uint8_t)total;               /* every club goes on */
+                if(sp->split_carry)sp->table.carry_stage=EXP_CE_STAGE(q-1u,1u);
+            }
+        }
         if(!d->nphases && !d->missing[0])
             snprintf(d->missing,sizeof d->missing,"phases");
         {   /* v00.13.355 "interim":{"phase":0,"tiers":[4,4,4,2],"cross":[...],"exclude_last_unequal":true} */

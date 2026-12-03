@@ -106,6 +106,7 @@ static inline uint16_t World_NativeEnd(void) { return _teamsCountryNumbers[255];
 uint16_t World_Segments(uint8_t country);                   /* segments past the first file */
 uint8_t  World_SegFile(uint8_t country, uint16_t k);        /* segment k's file (0 = the country's own); 0: none */
 int      World_SegRegister(uint8_t country, uint8_t file, uint16_t teams);   /* 1 ok; 0: refused (taken, no room) */
+int      World_RegionAdd(uint8_t region, uint8_t country);   /* a new country in a continent's list (80..85) */
 void     World_ExtReset(void);                              /* world install / change: no extension ranges */
 int      World_ExtRegister(uint8_t file, uint16_t teams);   /* 1 ok (also when already registered, same size); 0 refused */
 uint16_t World_ExtBase(uint8_t file);                       /* its registered base, 0: none */

@@ -4378,6 +4378,10 @@ void DataJson_LoadWorldManifest(void)
                 (unsigned)r.alias_refused, (unsigned long)World_GlobalEnd(), ok ? "OK" : "PARTIAL_REFUSED");
     }
     free(j);
+    {
+        extern void WorldManifest_InstallCountries(void);
+        WorldManifest_InstallCountries();
+    }
 }
 
 void DataJson_InstallCompetitionGraph(void)

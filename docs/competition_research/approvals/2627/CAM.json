@@ -1,0 +1,350 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "CAM",
+ "approvedBy": "user, 03/12/2026: Cambodia P data, last match 29 May, provisional kit/coach where missing, LIFE = LIFE SIHANOUKVILLE and MOI KOMPONG DE = MOI KAMPONG DEWA | 03/12: game rule: Premier League stays at 11 (League 2 champion up, last down, play-off 10th v League 2 2nd, June); coach names given by the user | 03/12: older-season kits accepted; Siem Reap from the user image (Siem Reap FC 2023-24 home maroon, away black) | 03/12: Life uses its 2023-24 kits (white home, light blue away) | 03/12: the 2026-27 screenshot is final for Life, MOI, NagaWorld, Phnom Penh Crown, Svay Rieng (supersedes the 2023-24 Life kits and the OG kits; pink -> white, nearest palette colour) | 03/12: Armed Forces vertical stripes from the 2026-27 screenshot (home red/blue, away blue/red) | 03/12: pink -> purple; Angkor Tiger home orange with white sleeves | 03/12: reserves up to 30 for Svay Rieng and Phnom Penh Crown; League 2 kit colours from the user table (plain shirts; pink -> purple) | 03/12: ISI away orange (user note; white inserts are trim) | 03/12: Phnom Penh City home maroon/white horizontal stripes",
+ "provisionalValues": true,
+ "competitions": {
+  "2627:CAM:LEAGUE_DIVISION:cambodian premier league": {
+   "approved": [
+    "participants",
+    "format",
+    "regulation",
+    "roundDates",
+    "competitionDays"
+   ],
+   "set": {
+    "roundDates.lastMatch": "2027-05-29"
+   },
+   "clubs": [
+    {
+     "name": "ANGKOR TIGER",
+     "squad": {
+      "from": "import",
+      "club": "Angkor Tiger FC"
+     },
+     "kit": "Angkor Tiger FC",
+     "coach": "Angkor Tiger FC",
+     "kitOverride": {
+      "primary": [
+       3,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "name": "BOEUNG KET",
+     "squad": {
+      "from": "import",
+      "club": "Boeung Ket"
+     },
+     "kit": "Boeung Ket",
+     "coach": "Boeung Ket"
+    },
+    {
+     "name": "ISI DANGKOR SENC",
+     "squad": {
+      "from": "import",
+      "club": "ISI Dangkor Senchey FC"
+     },
+     "kit": "ISI Dangkor Senchey FC",
+     "coach": "ISI Dangkor Senchey FC",
+     "kitOverride": {
+      "secondary": [
+       3,
+       3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "KIRIVONG SOK SEN",
+     "squad": {
+      "from": "import",
+      "club": "Kirivong Sok Sen Chey FC"
+     },
+     "kit": "Kirivong Sok Sen Chey FC",
+     "coach": "Kirivong Sok Sen Chey FC"
+    },
+    {
+     "name": "LIFE",
+     "squad": {
+      "from": "import",
+      "club": "Life FC"
+     },
+     "kit": "Life FC",
+     "coach": "Life FC",
+     "kitOverride": {
+      "primary": [
+       1,
+       1,
+       0
+      ],
+      "secondary": [
+       5,
+       5,
+       0
+      ]
+     }
+    },
+    {
+     "name": "MOI KOMPONG DEWA",
+     "squad": {
+      "from": "import",
+      "club": "MOI - Kompong Dewa FC"
+     },
+     "kit": "MOI - Kompong Dewa FC",
+     "coach": "MOI - Kompong Dewa FC",
+     "kitOverride": {
+      "primary": [
+       5,
+       5,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "NAGAWORLD",
+     "squad": {
+      "from": "import",
+      "club": "Nagaworld FC"
+     },
+     "kit": "Nagaworld FC",
+     "coach": "Nagaworld FC",
+     "kitOverride": {
+      "primary": [
+       10,
+       10,
+       0
+      ],
+      "secondary": [
+       9,
+       9,
+       0
+      ]
+     }
+    },
+    {
+     "name": "ARMED FORCES",
+     "squad": {
+      "from": "import",
+      "club": "Royal Cambodian Armed Forces"
+     },
+     "kit": "Royal Cambodian Armed Forces",
+     "coach": "Royal Cambodian Armed Forces",
+     "kitOverride": {
+      "primary": [
+       4,
+       5,
+       2
+      ],
+      "secondary": [
+       5,
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "name": "VISAKHA",
+     "squad": {
+      "from": "import",
+      "club": "Visakha FC"
+     },
+     "kit": "Visakha FC",
+     "coach": "Visakha FC"
+    },
+    {
+     "name": "PKR SVAY RIENG",
+     "squad": {
+      "from": "import",
+      "club": "Svay Rieng"
+     },
+     "kit": null,
+     "coach": null,
+     "native": true,
+     "kitOverride": {
+      "primary": [
+       5,
+       5,
+       0
+      ],
+      "secondary": [
+       10,
+       10,
+       0
+      ]
+     },
+     "reserves": {
+      "from": "import",
+      "club": "Svay Rieng"
+     }
+    },
+    {
+     "name": "PHNOM PENH CROWN",
+     "squad": {
+      "from": "import",
+      "club": "Phnom Penh Crown"
+     },
+     "kit": null,
+     "coach": null,
+     "native": true,
+     "kitOverride": {
+      "primary": [
+       4,
+       4,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     },
+     "reserves": {
+      "from": "import",
+      "club": "Phnom Penh Crown"
+     }
+    }
+   ]
+  },
+  "2627:CAM:LEAGUE_DIVISION:cambodian league 2": {
+   "approved": [
+    "participants",
+    "format",
+    "regulation",
+    "roundDates",
+    "competitionDays"
+   ],
+   "clubs": [
+    {
+     "name": "PHNOM PENH CITY",
+     "squad": {
+      "from": "official",
+      "club": "Phnom Penh City FC"
+     },
+     "coach": "Phnom Penh City FC",
+     "coachName": "Sok Veasna",
+     "kitOverride": {
+      "primary": [
+       6,
+       1,
+       3
+      ],
+      "secondary": [
+       10,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "name": "LION KING",
+     "squad": {
+      "from": "official",
+      "club": "Lion King FC"
+     },
+     "coach": "Lion King FC",
+     "coachName": "Keo Sophal",
+     "kitOverride": {
+      "primary": [
+       9,
+       9,
+       0
+      ],
+      "secondary": [
+       5,
+       5,
+       0
+      ]
+     }
+    },
+    {
+     "name": "SIEM REAP UNITED",
+     "squad": {
+      "from": "official",
+      "club": "Siem Reap United"
+     },
+     "coach": "Siem Reap United",
+     "coachName": "Pyatetskiy Korneev Nikita",
+     "keepCase": true,
+     "kitOverride": {
+      "primary": [
+       6,
+       6,
+       0
+      ],
+      "secondary": [
+       2,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "name": "CHHEU TOM PURSAT",
+     "squad": {
+      "from": "official",
+      "club": "Chheu Tom Pursat FC"
+     },
+     "coach": "Chheu Tom Pursat FC",
+     "coachName": "Men Piphup",
+     "kitOverride": {
+      "primary": [
+       9,
+       9,
+       0
+      ],
+      "secondary": [
+       5,
+       5,
+       0
+      ]
+     }
+    },
+    {
+     "name": "KANDAL UNITED",
+     "squad": {
+      "from": "official",
+      "club": "Kandal United FC"
+     },
+     "coach": "Kandal United FC",
+     "coachName": "Yuto Shimizu",
+     "kitOverride": {
+      "primary": [
+       4,
+       4,
+       0
+      ],
+      "secondary": [
+       7,
+       7,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "movement": [
+  {
+   "upper": "2627:CAM:LEAGUE_DIVISION:cambodian premier league",
+   "lower": "2627:CAM:LEAGUE_DIVISION:cambodian league 2",
+   "direct": 1,
+   "playoff": {
+    "upperRank": 10,
+    "lowerRank": 2,
+    "window": [
+     "06-05",
+     "06-20"
+    ]
+   }
+  }
+ ]
+}

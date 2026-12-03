@@ -56,3 +56,7 @@ Riuso di `ranked_playoff`; tutto in JSON, nessun codice per l'Italia:
 | SAVE/CONTINUE | PASS: 36/36 su 3 anni, 840/840 su 70 anni (stesso harness) | codifica CAR UE04 in memoria, NON su file di gioco reali | NON eseguita |
 | Manager assunto / disoccupato | Il ciclo mondo è il caso CPU-only (disoccupato): nessun manager; i claim del manager sono coperti solo dal test isolato `test_expanded_universal_live` (fixture sintetiche) | — | **Da verificare in gioco** |
 **Conclusione:** l'integrazione CE + script + importatore è completa a livello strutturale; NON è dichiarata conclusa a livello sportivo/di gioco: mancano (1) regolamento e finestre del playoff nella ricerca, (2) le posizioni verificate dei club (ChatGPT), (3) la pubblicazione dei dati, (4) la verifica Windows/gameplay con manager assunto e disoccupato.
+
+- Split league (seconda fase per classifica con punti portati): SUPPORTATO, test isolato (03/12/2026); gioco/CAR non provati.
+
+- Competizioni di un paese nuovo: `viewer_button` e voci di menu generate dall'inseritore; vista in gioco NON provata (03/12/2026).

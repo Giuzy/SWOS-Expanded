@@ -244,6 +244,10 @@ typedef struct ExpCePhaseDef {
     uint8_t ntie_days;                 /* first edition: one day per tie */
     int32_t tie_days[EXP_CE_MAX_ENTRANTS];
     char missing[80];             /* non-empty: data missing for this phase */
+    /* split league (second phase): this TABLE phase's group g takes the next split_size[g-1] clubs of the previous
+     * single-group table, in rank order; split_carry: the previous results stay in the tables. 0 groups: no split. */
+    uint8_t split_n, split_carry;
+    uint8_t split_size[4];
 } ExpCePhaseDef;
 
 typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */

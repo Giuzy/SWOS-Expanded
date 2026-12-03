@@ -158,6 +158,8 @@ extern void DesignDIYTournamentOnSelect9(void);
 extern void DesignDIYTournamentOnSelect91(void);
 extern void DesignDIYTournamentReinit(void);
 extern void DesignDIYTournament_AdjustStageQualifiers(void);
+extern void DrawCareerReserveEntries(void);
+extern void OnCareerReserveSelected(void);
 extern void DrawPlayerEntries(void);
 extern void EditCustomTeamMenu(void);
 extern void EditTacicsMovePlayersOrBall(void);
@@ -829,6 +831,7 @@ const MenuSymbol _menuSymbols[] = {
     { "DesignDIYTournamentOnSelect91", (void*)DesignDIYTournamentOnSelect91, SYM_FUNC },
     { "DesignDIYTournamentReinit", (void*)DesignDIYTournamentReinit, SYM_FUNC },
     { "DesignDIYTournament_AdjustStageQualifiers", (void*)DesignDIYTournament_AdjustStageQualifiers, SYM_FUNC },
+    { "DrawCareerReserveEntries", (void*)DrawCareerReserveEntries, SYM_FUNC },
     { "DrawPlayerEntries", (void*)DrawPlayerEntries, SYM_FUNC },
     { "EditCustomTeamMenu", (void*)EditCustomTeamMenu, SYM_FUNC },
     { "EditTacicsMovePlayersOrBall", (void*)EditTacicsMovePlayersOrBall, SYM_FUNC },
@@ -921,6 +924,7 @@ const MenuSymbol _menuSymbols[] = {
     { "OffersCommon", (void*)OffersCommon, SYM_FUNC },
     { "OffersInit", (void*)OffersInit, SYM_FUNC },
     { "OldJobOffersCommon", (void*)OldJobOffersCommon, SYM_FUNC },
+    { "OnCareerReserveSelected", (void*)OnCareerReserveSelected, SYM_FUNC },
     { "OnSwapPlayer", (void*)OnSwapPlayer, SYM_FUNC },
     { "OpenDiyFromFile", (void*)OpenDiyFromFile, SYM_FUNC },
     { "OpenDiyPreset1", (void*)OpenDiyPreset1, SYM_FUNC },

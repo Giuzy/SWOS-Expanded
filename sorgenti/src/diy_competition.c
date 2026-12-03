@@ -10999,6 +10999,7 @@ static void ce_strength_publish(unsigned board,uint64_t event)
     }
     Platform_DebugStrengthPublish(board,x[0],y[0],valid[0],x[1],y[1],valid[1]);
 }
+#include "world_manifest.h"
 #include "expanded_ce_native_view_links.h"
 static int ce_native_cup_is_active(void){return s_ceNativeCup.active;}
 static int ce_native_cup_scroll(int direction)
@@ -11616,14 +11617,17 @@ int ExpandedUniversal_OGBoardViewLeague(uint8_t country,
     if(!r || r->recovery_required || !ExpandedUniversalLive_Active() ||
        _gameType!=4 || !comp || comp->type!=0 || division>255u ||
        !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
+    /* A new country's division (team-file manifest) is a CE definition: same board, so the same calendar,
+     * statistics and rules; its latest phase (a split second phase) wins. */
+    const uint32_t listed=WorldManifest_DivisionCompetition(country,division);
     for(uint32_t i=0u;i<r->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         if(f->competition_type!=0u || f->country!=country ||
-           EXP_CE_STAGE_PHASE(f->key.stage)!=0u ||
-           f->slot!=division ||
            f->key.edition.competition.world!=r->world ||
-           f->key.edition.competition.stable_competition!=
-                ExpCe_LeagueCompetitionId(country,comp->compId,(uint8_t)division))
+           (listed?f->key.edition.competition.stable_competition!=listed:
+             (EXP_CE_STAGE_PHASE(f->key.stage)!=0u || f->slot!=division ||
+              f->key.edition.competition.stable_competition!=
+                ExpCe_LeagueCompetitionId(country,comp->compId,(uint8_t)division))))
             continue;
         /* View known participants before kickoff, without selecting an
          * unrelated phase or an archived/pruned ledger. */
@@ -11631,7 +11635,10 @@ int ExpandedUniversal_OGBoardViewLeague(uint8_t country,
         if(!ed || !ed->nentrants || ed->state>=EXP_CE_ED_ARCHIVED)continue;
         if(!best || f->key.edition.start_day>best->key.edition.start_day ||
            (f->key.edition.start_day==best->key.edition.start_day &&
-            f->key.edition.sequence>best->key.edition.sequence))best=f;
+            (f->key.edition.sequence>best->key.edition.sequence ||
+             (listed && f->key.edition.sequence==best->key.edition.sequence &&
+              EXP_CE_STAGE_PHASE(f->key.stage)>EXP_CE_STAGE_PHASE(best->key.stage) &&
+              f->day_index<=r->scheduler.clock.day_index))))best=f;
     }
     if(!best) {
         fprintf(stderr,"[ce-world-view] UNAVAILABLE country=%u comp=%u "

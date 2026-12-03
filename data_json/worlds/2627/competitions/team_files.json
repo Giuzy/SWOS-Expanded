@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "number": 99,
+      "name": "CAMBODIA",
+      "file": "teams/CAMBODIA.json",
+      "teams": 16,
+      "display": "CAMBODIA",
+      "fifa": "CAM",
+      "region": 84,
+      "confed": 0,
+      "divisions": [
+        {
+          "name": "PREMIER LEAGUE",
+          "clubs": 11,
+          "competition": 6539266
+        },
+        {
+          "name": "LEAGUE 2",
+          "clubs": 5,
+          "competition": 6539522
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "from": "187:45",
+      "to": "99:10"
+    },
+    {
+      "from": "187:53",
+      "to": "99:11"
+    }
+  ]
+}

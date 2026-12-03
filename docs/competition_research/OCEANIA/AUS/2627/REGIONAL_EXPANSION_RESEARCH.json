@@ -605,6 +605,175 @@
         "Championship": "https://australianchampionship.com.au/faqs"
       },
       "limits": "Ordinary 23 club names approved; supplementary identities are a minimal proposal, Port Darwin senior identity/2026 participation corroborated but not roster verified. No native registration, no fixture or matrix change, no exact reduced qualification design or donor policy expansion."
+    },
+    "ntPoolReplacement20261203": {
+      "status": "USER_APPROVED_REPLACEMENT_NOT_RUNTIME",
+      "userText": "approvato prendi i nomi e scappa",
+      "supersedes": "decision.regionalPoolSelection20261203.supplementaryProposal.NT only",
+      "previous": [
+        "Azzurri United",
+        "Port Darwin"
+      ],
+      "current": [
+        "Azzurri United",
+        "Casuarina FC"
+      ],
+      "unchangedTotalUniquePoolCandidates": 32,
+      "limits": "Preserve Port Darwin evidence, no replacement of real historical cup entrants, no native registration or new league."
+    },
+    "nnswPoolReplacement20261203": {
+      "status": "USER_APPROVED_REPLACEMENT_NOT_RUNTIME",
+      "userText": "ok",
+      "current": [
+        "New Lambton",
+        "Lake Macquarie City",
+        "South Cardiff",
+        "West Wallsend",
+        "Singleton Strikers"
+      ],
+      "previous": [
+        "New Lambton",
+        "Lake Macquarie City",
+        "South Cardiff",
+        "West Wallsend",
+        "Newcastle Croatia"
+      ],
+      "unchangedOrdinaryCount": 23,
+      "unchangedTotalPoolCandidates": 32,
+      "limits": "Preserve Newcastle Croatia evidence and historical competition participants. User authorized replacement; agent selected Singleton."
+    },
+    "firstPromotionCycle20261203": {
+      "status": "USER_CONFIRMED_2026_NOT_RUNTIME",
+      "userText": "2026",
+      "firstExchange": "September 2026 before A-League 2026/27",
+      "upperRankSource": "Historical completed A-League 2025/26 regular standings required as seed; verify exact source, never replay prior season.",
+      "lowerRankSource": "NPL 2026 CE results from real pre-START seed plus simulated post-START fixtures",
+      "limits": "Exact seed and schedules, NZ relegation destination, eligibility and simultaneous membership transaction still open; do not use actual post-START results."
+    },
+    "nzRegionalRoutingResearch20261203": {
+      "status": "FACTS_VERIFIED_GAME_ROUTING_NOT_APPROVED",
+      "sources": [
+        "https://www.nzfootball.co.nz/newsarticle/162811?newsfeedId=1275538",
+        "https://aucklandfc.co.nz/about-us/",
+        "https://www.nzfootball.co.nz/newsarticle/168426?newsfeedId=2477010"
+      ],
+      "existingGameDefinitions": {
+        "source": "data_json/worlds/2627/competitions/leagues.json",
+        "sha": "d33ab7f6cfa2a8df23c198133312ba353f84b25d",
+        "country": 62,
+        "compId": 98,
+        "divisions": [
+          {
+            "division": 0,
+            "name": "NORTHERN LEAGUE",
+            "teams": 12
+          },
+          {
+            "division": 1,
+            "name": "CENTRAL LEAGUE",
+            "teams": 10
+          },
+          {
+            "division": 2,
+            "name": "SOUTHERN LEAGUE",
+            "teams": 10
+          }
+        ],
+        "calendarSha": "a2294663afb32895d2c8fe8923a23cd18af48c8c"
+      },
+      "naturalDestinations": [
+        [
+          "Auckland FC",
+          "Northern League"
+        ],
+        [
+          "Wellington Phoenix",
+          "Central League"
+        ]
+      ],
+      "limits": "Both reserve teams already play in the respective 2026 NZ league; first team relegation is fictional game policy, requires user approval and distinct stable identities/reserve eligibility, cross-country CE transaction, division cardinality and promotion scope; do not silently swap or merge reserves. Existing old routing to Queensland remains runtime data, not approved for new model."
+    },
+    "nzBalanceAndSeptemberCalendar20261203": {
+      "status": "USER_DELEGATED_TECHNICAL_BALANCE_PRINCIPLE; SPECIFIC_RULE_AND_DATES_PROPOSED_NOT_RUNTIME",
+      "userText": "allora mettiamo regola tecica quella che va meglio permantenere equilibrio\nnon so se abbia senso dimmi date\nma nella realta dove sono?",
+      "nz": {
+        "actual": "First teams play A-League, regional reserve teams in NZ; actual AL closed membership, no sporting relegation.",
+        "proposedGameRoute": "Use eligible Australian NPL with greatest net vacancy after ordinary and upper-level exchanges, recompute for each NZ club in same transaction; preserve NZ federation and identity, no NZ league/reserve mutation, no new AFC/cup eligibility. Tie and repeated relegation route persistence still to settle; do not activate unapproved sporting rule.",
+        "sources": [
+          "https://www.nzfootball.co.nz/newsarticle/163883?newsfeedId=1275538",
+          "https://aleagues.com.au/more/official-documents/"
+        ]
+      },
+      "firstCycle": {
+        "status": "2026 previously explicitly selected; user asks whether calendar makes sense",
+        "upperHistoricalRegularEnd": "2026-04-26",
+        "upperHistoricalFinal": "2026-05-23",
+        "upperRankWitness": [
+          {
+            "rank": 3,
+            "club": "Auckland FC",
+            "points": 42
+          },
+          {
+            "rank": 8,
+            "club": "Wellington Phoenix",
+            "points": 33
+          },
+          {
+            "rank": 9,
+            "club": "Central Coast Mariners",
+            "points": 32
+          },
+          {
+            "rank": 10,
+            "club": "Perth Glory",
+            "points": 31
+          },
+          {
+            "rank": 11,
+            "club": "Brisbane Roar",
+            "points": 26
+          },
+          {
+            "rank": 12,
+            "club": "Western Sydney Wanderers",
+            "points": 21
+          }
+        ],
+        "sources": [
+          "https://www.rsssf.org/tablesa/aus2026.html",
+          "https://www.friendsoffootballnz.com/2026/10/15/template-a-league-download-show-2/",
+          "https://aleagues.com.au/news/isuzu-ute-a-league-2026-finals-series-fixtures-locked-in/",
+          "https://fixturedownload.azurewebsites.net/results/aleague-men-2025"
+        ],
+        "limits": "Corroborated historical rank witness, still map stable keys and verify full official standings; neither NZ team exposed to September 2026 relegation. Do not copy future NPL results."
+      },
+      "calendar": {
+        "actualRegionalClosure": [
+          "2026-09-12",
+          "2026-09-20"
+        ],
+        "victoriaMenFinal": "2026-09-19",
+        "cupSemiWindow": [
+          "2026-09-08",
+          "2026-09-20"
+        ],
+        "upperStart": "2026-10-16",
+        "proposedPromotionDates": [
+          "2026-09-23",
+          "2026-09-27",
+          "2026-09-30"
+        ],
+        "provenance": "GAME_DESIGN_PROPOSAL_NOT_OFFICIAL_DATES",
+        "sources": [
+          "https://footballqueensland.com.au/2026/04/17/spencer-park-set-to-host-2026-npl-queensland-and-fqpl-1-grand-finals/",
+          "https://footballvictoria.com.au/news/football-victoria-2026-season-calendar",
+          "https://footballvictoria.com.au/news/tickets-blockbuster-senol-npl-grand-finals-sale-now",
+          "https://australiacup.com.au/about-competition",
+          "https://footballaustralia.com.au/news/football-australia-releases-domestic-match-calendar-202627?page=866"
+        ],
+        "limits": "3/4 day gaps after Sep20 and between proposed rounds; verify CE collision/rest constraints incl AFC and cup, annual variation, no future actual results."
+      }
     }
   },
   "relatedExistingDossiers": [
@@ -21648,6 +21817,406 @@
         "West Wallsend FMTransferUpdate 37 headline, 31 names already stored; no additional name this block. Distinct from Wallsend FC ID 2000013894.",
         "Official March 2026 preview https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-preview-croatia-eye-statement-win-against-gunners-while confirms South Cardiff 15 new players, old FM26 unreliable. No skills, salary, age or nationalities used.",
         "No runtime, TEAM/EXTRA, CE or CAR changes. No change to competition matrix."
+      ]
+    },
+    "casuarinaReplacement20261203": {
+      "club": "Casuarina FC",
+      "region": "NT",
+      "sourceClubId": 349723,
+      "competition": "NPL Northern Territory",
+      "source": "https://www.sofascore.com/it/football/team/casuarina-fc/349723",
+      "scope": "SECONDARY_SENIOR_MEN_ROSTER_SNAPSHOT_NEAR_CUTOFF",
+      "names": [
+        "Aidoo Charles Jr",
+        "Quinlan Tran",
+        "Imam Mukhlis",
+        "Jake Smith",
+        "Mark Casimiro",
+        "Phillip Pulman",
+        "Zelio Casimiro",
+        "Anwar Ababor",
+        "Bradley Douglas",
+        "Brayden Mclennan",
+        "Cory Davis",
+        "Davarone Da Costa Hill",
+        "Dylan Newall",
+        "Dylan Vong",
+        "Edson Dos Reis",
+        "Gordon Pereira",
+        "Jackson Dempster",
+        "Jacob Andrade",
+        "Jacob Leonard",
+        "James Vong",
+        "Jamie Keane",
+        "Jari Mcrae van Lingen",
+        "Kurtis Smith",
+        "Raoel Yakub",
+        "Reza Passmore",
+        "Ritchie Barreto",
+        "Timothy Eldridge",
+        "Ryan Newall",
+        "Sebastian Smith",
+        "Nelson Nheu",
+        "Dyan Newall"
+      ],
+      "rows": 31,
+      "sourceTemporalWitness": "Page next fixture 3 July 2026 vs University Azzurri; cached page date not an individual membership proof.",
+      "comparison": {
+        "source": "https://www.sofascore.com/football/team/casuarina-fc/349723",
+        "rows": 30,
+        "absentName": "Nelson Nheu",
+        "scope": "LATER_SNAPSHOT"
+      },
+      "roleCandidates": {
+        "goalkeepers": [
+          "Nelson Nheu",
+          "Dyan Newall"
+        ],
+        "defenders": [
+          "Sebastian Smith"
+        ]
+      },
+      "review": [
+        "Dyan Newall / Dylan Newall possible spelling duplicate, not merged",
+        "Zelio Casimiro listed also as coach; eligibility unclear",
+        "Most players labelled midfielders; do not infer positions or attributes"
+      ],
+      "conservativeNominalCount": 29,
+      "cutoffCertifiedCount": null,
+      "limits": "31 literal names, 29 conservative excluding possible duplicate and coach; no confirmed individual date. No selection of 30, no TEAM/EXTRA or CE import. Historical Port Darwin names retained."
+    },
+    "newcastleCroatiaFollowup20261203": {
+      "status": "PARTIAL_RESEARCH_ONLY",
+      "groups": [
+        {
+          "source": "https://vjesnik.com.au/2025/09/newcastle-croatia-crowned-champions-after-thrilling-grand-final-win/",
+          "date": "2025-09-29",
+          "scope": "HISTORICAL_MENS_FIRST_GRADE",
+          "names": [
+            "Adam Mlinarić",
+            "Michael Sessions",
+            "César Serpa",
+            "Luke Jovcevski"
+          ],
+          "notes": "Adam new name, centre-back in 2025 final, no 2026 confirmation. Serpa GK."
+        },
+        {
+          "source": "https://northernnswfootball.com.au/zone-football-league",
+          "season": 2025,
+          "scope": "OFFICIAL_HISTORICAL_FIRST_GRADE_AWARDS",
+          "names": [
+            "Cesar Serpa",
+            "Nicholas Cowburn"
+          ],
+          "notes": "2025 Golden Glove and Best and Fairest; not individual 1 July 2026 proof."
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-16-review-lakes-produce-dominant-display-over-new-lambton-while-stags-climb-off-bottom",
+          "date": "2026-07-25",
+          "scope": "POST_CUTOFF_MENS_MATCH",
+          "names": [
+            "Beau McDonald",
+            "Wesley Pryce",
+            "Luke Jovcevski",
+            "Nick Cowburn"
+          ],
+          "notes": "Luke corroborated, after cutoff."
+        },
+        {
+          "source": "https://archive.vn/2026.08.27-004031/https%3A/www.newcastleherald.com.au/story/9337030/john-majurovski-star-striker-eyes-npl-promotion-then-retirement/",
+          "date": "2026-08-27",
+          "scope": "POST_CUTOFF_TRANSFER_REPORT",
+          "names": [
+            "Yuhei Sato",
+            "John Majurovski",
+            "Nick Cowburn",
+            "Jake McGuinness",
+            "Michael Session",
+            "Beau McDonald",
+            "Cody Carroll"
+          ],
+          "notes": "Sato explicitly arrived in transfer window; exact date unknown, exclude from verified cutoff. Michael Session spelling variant."
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-11-review-red-devils-charge-top-while-croatia-edges-out",
+          "date": "2026-06-15",
+          "scope": "PRE_CUTOFF_FEDERATION_MATCH_REPORT",
+          "names": [
+            "Cody Carroll",
+            "John Majurovski",
+            "Wesley Pryce",
+            "Beau McDonald",
+            "Jake McGuinness"
+          ],
+          "notes": "R11 existing names corroborated, no new person."
+        },
+        {
+          "source": "https://www.footballmanagerblog.org/database/fm27/competitions/15042155-nnsw-northern-league-one?playerPage=2",
+          "scope": "FM27_CANDIDATES_ONLY",
+          "names": [
+            "Wes Pryce",
+            "Luke Jovcevski",
+            "Cody Carroll",
+            "Guilherme Evangelista"
+          ],
+          "notes": "Wes/Wesley variant; no separate person."
+        }
+      ],
+      "previousExactAccentFolded": 15,
+      "previousConservativeAllCandidates": 13,
+      "currentConservativeAllCandidates": 14,
+      "additionalDistinctCandidates": [
+        "Adam Mlinarić"
+      ],
+      "conservativeNames": [
+        "Nick Cowburn",
+        "Beau McDonald",
+        "Michael Session",
+        "Jake McGuinness",
+        "Cody Carroll",
+        "John Majurovski",
+        "Wes Pryce",
+        "Ethan Gilmore",
+        "Cesar Serpa",
+        "Guilherme Evangelista",
+        "Yuhei Sato",
+        "Luke Jovcevski",
+        "Ricky Franks",
+        "Adam Mlinarić"
+      ],
+      "remainingNominalTo16": 2,
+      "preCutoff2026ConservativeUnchanged": 8,
+      "limits": [
+        "Historical 2025 candidate Adam not confirmed in 2026; no reserve grade Terry Surjan from 2024 included.",
+        "Sato transfer window exact date unknown; do not assume before July 1. Wes/Wesley, Nick/Nicholas, Jake spelling, Michael Session(s) are conservative alias counts only, no person merge.",
+        "FM Blog pages 3–8 unavailable, Sofascore team 1087196 no listed players, BarTV written match centre no names, Tipnito no squad; no video used.",
+        "No runtime, no TEAM/EXTRA, CE/Windows/gameplay/CAR not tested."
+      ]
+    },
+    "singletonReplacement20261203": {
+      "club": "Singleton Strikers",
+      "region": "NNSW",
+      "sourceClubId": "15051548",
+      "leagueMembershipSource": "https://northernnswfootball.com.au/news/fixtures-announced-2026-hit1069-northern-league-one-competition",
+      "groups": [
+        {
+          "source": "https://sortitoutsi.net/football-manager-2026/team/15051548/singleton-strikers",
+          "scope": "FM26_CONTRACT_DATES_2023_25_CANDIDATES_ONLY",
+          "names": [
+            "Joseph Civello",
+            "Jake Barner",
+            "Hayden Nicol",
+            "Stuart Plant",
+            "Jackson Cox",
+            "Jackson Skinner",
+            "Joel Barner",
+            "Brad Cox",
+            "Corey Cleaver",
+            "Ben Henry",
+            "Lachlan Nicol",
+            "Ryan Bercli",
+            "Marlow Court-Kriesch",
+            "Dylan Bentley",
+            "Marcus Morris",
+            "Nick Claut",
+            "Ethan Garrington",
+            "Shawn Honeysett",
+            "Jack Clare",
+            "Ryan Claut",
+            "Kye Dann",
+            "Kadel Snaddon",
+            "Will Holz",
+            "Callan Hungerford",
+            "Luke Meyn",
+            "Jackson Bartlett",
+            "Patrick Tillemans",
+            "Brayden Boonstra",
+            "Wil Pannowitz",
+            "Braedon Messenger",
+            "Eligh Hetherington",
+            "Brock Hamson",
+            "Jessy Besford",
+            "Riley West",
+            "Brae Wissink"
+          ]
+        },
+        {
+          "source": "https://efem.club/clubs/15051548-Singleton-Strikers",
+          "scope": "FM27_INDEXED_TACTICAL_SNAPSHOT_PARTIAL",
+          "names": [
+            "Stuart Plant",
+            "Ben Henry",
+            "Kadel Snaddon",
+            "Jackson Skinner",
+            "Jagger Wholert",
+            "Brayden Boonstra",
+            "Jackson Cox",
+            "Hayden Nicol",
+            "Nick Claut",
+            "Jake Barner",
+            "Isaac Collins",
+            "Brae Wissink",
+            "Corey Cleaver"
+          ]
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-three-review-gunners-secure-first-points-while-new-lambton",
+          "scope": "2026_PRE_CUTOFF_FIRST_GRADE",
+          "names": [
+            "Jackson Cox",
+            "Jagger Wholert",
+            "Lachlan Nicol"
+          ]
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden",
+          "scope": "2026_PRE_CUTOFF_FIRST_GRADE",
+          "names": [
+            "Jagger Wholert"
+          ]
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-14-review-singleton-claim-vital-relegation-win-over-gunners",
+          "scope": "2026_POST_CUTOFF_FIRST_GRADE",
+          "names": [
+            "Isaac Collins"
+          ]
+        },
+        {
+          "source": "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-18-review-final-day-drama-lakes-snatch-promotion-wallsend",
+          "scope": "2026_POST_CUTOFF_FIRST_GRADE",
+          "names": [
+            "Jackson Cox",
+            "Hayden Nicol",
+            "Brodie Deacon"
+          ]
+        }
+      ],
+      "distinctLiteralCandidates": 38,
+      "preCutoffFirstGradeNames": [
+        "Jackson Cox",
+        "Jagger Wholert",
+        "Lachlan Nicol"
+      ],
+      "limits": "No July1 membership certification; FM26 expires 2023–25. Do not select or import from stale list automatically."
+    },
+    "externalClubSnapshotAudit20261203": [
+      {
+        "club": "Canberra Croatia",
+        "source": "https://www.sofascore.com/it/football/team/canberra-fc/91568",
+        "scope": "2026_JUNE_SNAPSHOT_NEXT_MATCH_10_JUNE",
+        "names": [
+          "Thomas James",
+          "Lukman Ahmed-Shaibu",
+          "Jason Ugrinic",
+          "Nikola Daniel Jadrić",
+          "Marko Domagoj Jadric",
+          "Daniel Colbertaldo",
+          "Michael Piccolo",
+          "Ryan Keir",
+          "Anthony Rakic",
+          "Ivica Majetic",
+          "Shandon Whitehead",
+          "Riley Zsuzsa",
+          "Mathew Grbesa",
+          "David Seselja",
+          "Harrison Palic",
+          "Nicholas Subasic",
+          "Lasse Olrik",
+          "Jampel Dorji",
+          "Andy Tsakalos"
+        ],
+        "distinctLiteralNames": 19
+      },
+      {
+        "club": "South Hobart",
+        "source": "https://www.sofascore.com/football/team/south-hobart/124524",
+        "scope": "2026_POST_CUTOFF_SNAPSHOT_NEXT_MATCH_8_AUGUST",
+        "names": [
+          "Kasper Hallam",
+          "Samson Juju",
+          "Austin Yost",
+          "Samuel Tooze",
+          "Ben Hamlett",
+          "Darcy Hall",
+          "Daniel Arnaiz",
+          "Nicholas Morton",
+          "Bradley Lakoseljac",
+          "Samuel Berezansky",
+          "Eli Wright",
+          "Alex Walter",
+          "Ewan Larby",
+          "Jacob Lancaster",
+          "Rex Maddock",
+          "Declan Foley",
+          "Jack Bowman",
+          "Loic Feral",
+          "Oscar Thomas",
+          "Harrison Oates",
+          "Brayton Allan",
+          "Oliver White",
+          "Kobe Kemp",
+          "Musashi Kokubo",
+          "Reilly Morton",
+          "Tae Evans",
+          "Hugh Ludford",
+          "Tobias Herweynen",
+          "Alfred Hess",
+          "Nicholas O'Connell",
+          "Kieran Brown",
+          "Adam Gorrie"
+        ],
+        "distinctLiteralNames": 32,
+        "conflicts": [
+          "Kasper Hallam and Kieran Brown also present in dated Northcote City squad; do not assign to South Hobart at July1 without transfer dates."
+        ]
+      }
+    ],
+    "finalNominalAudit20261203": {
+      "scope": "32 selected pool club records, candidate count only, not verified July1 membership",
+      "counts": {
+        "Blacktown Spartans": 24,
+        "Northern Tigers": 42,
+        "Canterbury Bankstown": 16,
+        "North Geelong Warriors": 18,
+        "Melbourne Knights": 17,
+        "Port Melbourne": 19,
+        "Northcote City": 16,
+        "Brisbane Strikers": 16,
+        "Broadbeach United": 16,
+        "St George Willawong": 28,
+        "New Lambton": 22,
+        "Lake Macquarie City": 24,
+        "South Cardiff": 45,
+        "West Wallsend": 38,
+        "Singleton Strikers": 38,
+        "Cumberland United": 24,
+        "Modbury Jets": 17,
+        "Adelaide Croatia Raiders": 25,
+        "Floreat Athena": 25,
+        "UWA Nedlands": 22,
+        "Joondalup City": 20,
+        "Gwelup Croatia": 24,
+        "Inglewood United": 26,
+        "Brunswick Juventus": 22,
+        "North Sunshine Eagles": 20,
+        "Marlin Coast Rangers": 20,
+        "Tigers FC": 17,
+        "Canberra Croatia": 19,
+        "Kingborough Lions United": 35,
+        "South Hobart": 32,
+        "Azzurri United": 18,
+        "Casuarina FC": 29
+      },
+      "uniqueClubCount": 32,
+      "minimum": 16,
+      "atLeast16": 32,
+      "sourceMap": "Prior dossier web evidence counts, user evidence, WA roster tables, Victoria lineups, FM supplement, replacement and external snapshot audits",
+      "limits": [
+        "Counts mix source quality; FM literal unions may contain aliases. No claim 32 certified rosters.",
+        "Existing AUS canonical roster shard 34ec14d4322112dab2945d77646d935b89b06868 still shows Canberra/South Hobart TEST_ZERO, not imported.",
+        "South Hobart snapshot post-cutoff, Northcote conflict. All WA roster table contract start not established. No arbitrary 30 selection or skill inference.",
+        "No runtime, TEAM/EXTRA, CE, Windows, GP, CAR verification."
       ]
     }
   }

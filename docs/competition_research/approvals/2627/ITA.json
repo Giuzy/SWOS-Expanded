@@ -1,0 +1,3026 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "ITA",
+ "approvedBy": "user, 03/12/2026: Coppa Italia, Coppa Italia Serie C (winner into Coppa Italia) and Supercoppa as in reality, holder is seed 1; teams, squads and clubs of the game kept; 'use the inserter'",
+ "competitions": {},
+ "bracketCups": {
+  "2627:ITA:NATIONAL_CUP:coppa italia serie c": {
+   "id": 1362178,
+   "name": "COPPA ITALIA SERIE C",
+   "source": "03/12/2026: real 2026/27 first and second round ties and bracket (it.wikipedia Coppa Italia Serie C 2026-2027; rules research row 323); semi-final pairing and later-edition draw order are game approximations; no real result imported.",
+   "leagueCompId": 61,
+   "match": {
+    "bench": 15,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "expiry": {
+    "date": "07-31",
+    "year_offset": 1
+   },
+   "firstYear": 2026,
+   "clubs": [
+    [
+     "UNION BRESCIA",
+     2
+    ],
+    [
+     "RAVENNA",
+     2
+    ],
+    [
+     "POTENZA",
+     2
+    ],
+    [
+     "CATANIA",
+     2
+    ],
+    [
+     "TRENTO",
+     1
+    ],
+    [
+     "OSPITALETTO F.",
+     1
+    ],
+    [
+     "CITTADELLA",
+     1
+    ],
+    [
+     "ATALANTA U23",
+     1
+    ],
+    [
+     "ARZIGNANO V.",
+     1
+    ],
+    [
+     "ALBINOLEFFE",
+     1
+    ],
+    [
+     "LUMEZZANE",
+     1
+    ],
+    [
+     "RENATE",
+     1
+    ],
+    [
+     "DOLOMITI BELL.",
+     1
+    ],
+    [
+     "TREVISO",
+     1
+    ],
+    [
+     "LECCO",
+     1
+    ],
+    [
+     "DESENZANO",
+     1
+    ],
+    [
+     "GIANA ERMINIO",
+     1
+    ],
+    [
+     "FOLGORE CARATESE",
+     1
+    ],
+    [
+     "VADO",
+     1
+    ],
+    [
+     "INTER U23",
+     1
+    ],
+    [
+     "PRO VERCELLI",
+     1
+    ],
+    [
+     "PERGOLETTESE",
+     1
+    ],
+    [
+     "SPEZIA",
+     1
+    ],
+    [
+     "TORRES",
+     1
+    ],
+    [
+     "CARPI",
+     1
+    ],
+    [
+     "PIANESE",
+     1
+    ],
+    [
+     "LIVORNO",
+     1
+    ],
+    [
+     "REGGIANA",
+     1
+    ],
+    [
+     "ALCIONE MILANO",
+     1
+    ],
+    [
+     "NOVARA",
+     1
+    ],
+    [
+     "JUVENTUS NG",
+     1
+    ],
+    [
+     "FORLI",
+     1
+    ],
+    [
+     "AUDACE CERIGNOLA",
+     1
+    ],
+    [
+     "MONOPOLI",
+     1
+    ],
+    [
+     "PICERNO",
+     1
+    ],
+    [
+     "BARLETTA",
+     1
+    ],
+    [
+     "PINETO",
+     1
+    ],
+    [
+     "GUBBIO",
+     1
+    ],
+    [
+     "PERUGIA",
+     1
+    ],
+    [
+     "VIS PESARO",
+     1
+    ],
+    [
+     "FOGGIA",
+     1
+    ],
+    [
+     "ALTAMURA",
+     1
+    ],
+    [
+     "BARI",
+     1
+    ],
+    [
+     "CASARANO",
+     1
+    ],
+    [
+     "PESCARA",
+     1
+    ],
+    [
+     "SAMBENEDETTESE",
+     1
+    ],
+    [
+     "CASERTANA",
+     1
+    ],
+    [
+     "SAVOIA",
+     1
+    ],
+    [
+     "GROSSETO",
+     1
+    ],
+    [
+     "GUIDONIA M.",
+     1
+    ],
+    [
+     "CROTONE",
+     1
+    ],
+    [
+     "COSENZA",
+     1
+    ],
+    [
+     "SALERNITANA",
+     1
+    ],
+    [
+     "SCAFATESE",
+     1
+    ],
+    [
+     "CAMPOBASSO",
+     1
+    ],
+    [
+     "CAVESE",
+     1
+    ],
+    [
+     "GIUGLIANO",
+     1
+    ],
+    [
+     "SORRENTO",
+     1
+    ],
+    [
+     "LATINA",
+     1
+    ],
+    [
+     "OSTIAMARE",
+     1
+    ]
+   ],
+   "rounds": [
+    {
+     "first": "08-14",
+     "last": "08-16",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "TRENTO",
+       "OSPITALETTO F."
+      ],
+      [
+       "CITTADELLA",
+       "ATALANTA U23"
+      ],
+      [
+       "ARZIGNANO V.",
+       "ALBINOLEFFE"
+      ],
+      [
+       "LUMEZZANE",
+       "RENATE"
+      ],
+      [
+       "DOLOMITI BELL.",
+       "TREVISO"
+      ],
+      [
+       "LECCO",
+       "DESENZANO"
+      ],
+      [
+       "GIANA ERMINIO",
+       "FOLGORE CARATESE"
+      ],
+      [
+       "VADO",
+       "INTER U23"
+      ],
+      [
+       "PRO VERCELLI",
+       "PERGOLETTESE"
+      ],
+      [
+       "SPEZIA",
+       "TORRES"
+      ],
+      [
+       "CARPI",
+       "PIANESE"
+      ],
+      [
+       "LIVORNO",
+       "REGGIANA"
+      ],
+      [
+       "ALCIONE MILANO",
+       "NOVARA"
+      ],
+      [
+       "JUVENTUS NG",
+       "FORLI"
+      ],
+      [
+       "AUDACE CERIGNOLA",
+       "MONOPOLI"
+      ],
+      [
+       "PICERNO",
+       "BARLETTA"
+      ],
+      [
+       "PINETO",
+       "GUBBIO"
+      ],
+      [
+       "PERUGIA",
+       "VIS PESARO"
+      ],
+      [
+       "FOGGIA",
+       "ALTAMURA"
+      ],
+      [
+       "BARI",
+       "CASARANO"
+      ],
+      [
+       "PESCARA",
+       "SAMBENEDETTESE"
+      ],
+      [
+       "CASERTANA",
+       "SAVOIA"
+      ],
+      [
+       "GROSSETO",
+       "GUIDONIA M."
+      ],
+      [
+       "CROTONE",
+       "COSENZA"
+      ],
+      [
+       "SALERNITANA",
+       "SCAFATESE"
+      ],
+      [
+       "CAMPOBASSO",
+       "CAVESE"
+      ],
+      [
+       "GIUGLIANO",
+       "SORRENTO"
+      ],
+      [
+       "LATINA",
+       "OSTIAMARE"
+      ]
+     ]
+    },
+    {
+     "first": "09-01",
+     "last": "09-09",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W1.3",
+       "W1.5"
+      ],
+      [
+       "UNION BRESCIA",
+       "W1.7"
+      ],
+      [
+       "W1.2",
+       "W1.4"
+      ],
+      [
+       "W1.1",
+       "W1.6"
+      ],
+      [
+       "W1.11",
+       "W1.9"
+      ],
+      [
+       "W1.13",
+       "W1.12"
+      ],
+      [
+       "W1.10",
+       "W1.8"
+      ],
+      [
+       "RAVENNA",
+       "W1.14"
+      ],
+      [
+       "W1.19",
+       "W1.21"
+      ],
+      [
+       "W1.20",
+       "W1.16"
+      ],
+      [
+       "W1.17",
+       "W1.18"
+      ],
+      [
+       "POTENZA",
+       "W1.15"
+      ],
+      [
+       "CATANIA",
+       "W1.22"
+      ],
+      [
+       "W1.26",
+       "W1.25"
+      ],
+      [
+       "W1.23",
+       "W1.28"
+      ],
+      [
+       "W1.27",
+       "W1.24"
+      ]
+     ]
+    },
+    {
+     "first": "10-27",
+     "last": "10-28",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W2.2",
+       "W2.3"
+      ],
+      [
+       "W2.1",
+       "W2.4"
+      ],
+      [
+       "W2.7",
+       "W2.6"
+      ],
+      [
+       "W2.5",
+       "W2.8"
+      ],
+      [
+       "W2.12",
+       "W2.10"
+      ],
+      [
+       "W2.9",
+       "W2.11"
+      ],
+      [
+       "W2.14",
+       "W2.15"
+      ],
+      [
+       "W2.13",
+       "W2.16"
+      ]
+     ]
+    },
+    {
+     "first": "12-08",
+     "last": "12-08",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W3.5",
+       "W3.8"
+      ],
+      [
+       "W3.4",
+       "W3.1"
+      ],
+      [
+       "W3.7",
+       "W3.3"
+      ],
+      [
+       "W3.6",
+       "W3.2"
+      ]
+     ]
+    },
+    {
+     "first": "01-13",
+     "last": "01-26",
+     "legs": 2,
+     "extraTime": 1,
+     "higherHome": 2,
+     "ties": [
+      [
+       "W4.1",
+       "W4.2"
+      ],
+      [
+       "W4.3",
+       "W4.4"
+      ]
+     ]
+    },
+    {
+     "first": "03-17",
+     "last": "03-31",
+     "legs": 2,
+     "extraTime": 1,
+     "higherHome": 2,
+     "ties": [
+      [
+       "W5.1",
+       "W5.2"
+      ]
+     ]
+    }
+   ],
+   "next": [
+    {
+     "rank": 2,
+     "from": 1,
+     "to": 2,
+     "onlyDivisions": [
+      2,
+      3,
+      4
+     ],
+     "join": 2
+    },
+    {
+     "rank": 3,
+     "from": 1,
+     "to": 1,
+     "onlyDivisions": [
+      2,
+      3,
+      4
+     ],
+     "join": 2
+    },
+    {
+     "rank": 4,
+     "from": 1,
+     "to": 1,
+     "onlyDivisions": [
+      2,
+      3,
+      4
+     ],
+     "join": 2
+    },
+    {
+     "members": 2
+    },
+    {
+     "members": 3
+    },
+    {
+     "members": 4
+    }
+   ]
+  },
+  "2627:ITA:NATIONAL_CUP:coppa italia": {
+   "id": 1361922,
+   "name": "COPPA ITALIA",
+   "source": "03/12/2026: real 2026/27 seeding and bracket (it.wikipedia Coppa Italia 2026-2027, rules research row 322); round windows from the published calendar; no real result imported. Later editions: seeds from final tables (game approximation of the real seeding; Coppa Italia C winner not yet connected).",
+   "leagueCompId": 61,
+   "match": {
+    "bench": 15,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "expiry": {
+    "date": "07-31",
+    "year_offset": 1
+   },
+   "firstYear": 2026,
+   "clubs": [
+    [
+     "INTER",
+     4
+    ],
+    [
+     "NAPOLI",
+     4
+    ],
+    [
+     "ROMA",
+     4
+    ],
+    [
+     "COMO",
+     4
+    ],
+    [
+     "MILAN",
+     4
+    ],
+    [
+     "JUVENTUS",
+     4
+    ],
+    [
+     "ATALANTA",
+     4
+    ],
+    [
+     "BOLOGNA",
+     4
+    ],
+    [
+     "LAZIO",
+     2
+    ],
+    [
+     "UDINESE",
+     2
+    ],
+    [
+     "SASSUOLO",
+     2
+    ],
+    [
+     "TORINO",
+     2
+    ],
+    [
+     "PARMA",
+     2
+    ],
+    [
+     "CAGLIARI",
+     2
+    ],
+    [
+     "FIORENTINA",
+     2
+    ],
+    [
+     "GENOA",
+     2
+    ],
+    [
+     "LECCE",
+     2
+    ],
+    [
+     "VENEZIA",
+     2
+    ],
+    [
+     "FROSINONE",
+     2
+    ],
+    [
+     "MONZA",
+     2
+    ],
+    [
+     "CREMONESE",
+     2
+    ],
+    [
+     "HELLAS VERONA",
+     2
+    ],
+    [
+     "PISA",
+     2
+    ],
+    [
+     "CATANZARO",
+     2
+    ],
+    [
+     "PALERMO",
+     2
+    ],
+    [
+     "MODENA",
+     2
+    ],
+    [
+     "JUVE STABIA",
+     2
+    ],
+    [
+     "AVELLINO",
+     2
+    ],
+    [
+     "MANTOVA",
+     2
+    ],
+    [
+     "PADOVA",
+     2
+    ],
+    [
+     "CESENA",
+     2
+    ],
+    [
+     "CARRARESE",
+     2
+    ],
+    [
+     "SAMPDORIA",
+     2
+    ],
+    [
+     "VIRTUS ENTELLA",
+     2
+    ],
+    [
+     "EMPOLI",
+     2
+    ],
+    [
+     "SUDTIROL",
+     2
+    ],
+    [
+     "VICENZA",
+     1
+    ],
+    [
+     "AREZZO",
+     1
+    ],
+    [
+     "BENEVENTO",
+     1
+    ],
+    [
+     "ASCOLI",
+     1
+    ],
+    [
+     "CATANIA",
+     1
+    ],
+    [
+     "UNION BRESCIA",
+     1
+    ],
+    [
+     "RAVENNA",
+     1
+    ],
+    [
+     "POTENZA",
+     1
+    ]
+   ],
+   "rounds": [
+    {
+     "first": "08-08",
+     "last": "08-09",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "VICENZA",
+       "CATANIA"
+      ],
+      [
+       "AREZZO",
+       "UNION BRESCIA"
+      ],
+      [
+       "BENEVENTO",
+       "RAVENNA"
+      ],
+      [
+       "ASCOLI",
+       "POTENZA"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "08-14",
+     "last": "08-17",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "LAZIO",
+       "MANTOVA"
+      ],
+      [
+       "UDINESE",
+       "PADOVA"
+      ],
+      [
+       "SASSUOLO",
+       "CESENA"
+      ],
+      [
+       "TORINO",
+       "CARRARESE"
+      ],
+      [
+       "PARMA",
+       "W1.1"
+      ],
+      [
+       "CAGLIARI",
+       "W1.2"
+      ],
+      [
+       "MONZA",
+       "AVELLINO"
+      ],
+      [
+       "FIORENTINA",
+       "W1.3"
+      ],
+      [
+       "GENOA",
+       "W1.4"
+      ],
+      [
+       "LECCE",
+       "PALERMO"
+      ],
+      [
+       "VENEZIA",
+       "MODENA"
+      ],
+      [
+       "FROSINONE",
+       "JUVE STABIA"
+      ],
+      [
+       "HELLAS VERONA",
+       "VIRTUS ENTELLA"
+      ],
+      [
+       "PISA",
+       "EMPOLI"
+      ],
+      [
+       "CATANZARO",
+       "SUDTIROL"
+      ],
+      [
+       "CREMONESE",
+       "SAMPDORIA"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "09-01",
+     "last": "09-15",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W2.5",
+       "W2.16"
+      ],
+      [
+       "W2.4",
+       "W2.7"
+      ],
+      [
+       "W2.3",
+       "W2.12"
+      ],
+      [
+       "W2.2",
+       "W2.11"
+      ],
+      [
+       "W2.10",
+       "W2.1"
+      ],
+      [
+       "W2.6",
+       "W2.13"
+      ],
+      [
+       "W2.9",
+       "W2.15"
+      ],
+      [
+       "W2.8",
+       "W2.14"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "12-01",
+     "last": "01-26",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "INTER",
+       "W3.7"
+      ],
+      [
+       "NAPOLI",
+       "W3.8"
+      ],
+      [
+       "ROMA",
+       "W3.6"
+      ],
+      [
+       "COMO",
+       "W3.1"
+      ],
+      [
+       "MILAN",
+       "W3.2"
+      ],
+      [
+       "JUVENTUS",
+       "W3.3"
+      ],
+      [
+       "ATALANTA",
+       "W3.4"
+      ],
+      [
+       "BOLOGNA",
+       "W3.5"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "02-03",
+     "last": "02-10",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W4.1",
+       "W4.8"
+      ],
+      [
+       "W4.5",
+       "W4.4"
+      ],
+      [
+       "W4.3",
+       "W4.6"
+      ],
+      [
+       "W4.7",
+       "W4.2"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "03-02",
+     "last": "04-21",
+     "legs": 2,
+     "extraTime": 1,
+     "higherHome": 2,
+     "ties": [
+      [
+       "W5.1",
+       "W5.2"
+      ],
+      [
+       "W5.3",
+       "W5.4"
+      ]
+     ],
+     "seedHosts": true
+    },
+    {
+     "first": "05-19",
+     "last": "05-19",
+     "legs": 1,
+     "extraTime": 1,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W6.1",
+       "W6.2"
+      ]
+     ],
+     "seedHosts": true
+    }
+   ],
+   "next": [
+    {
+     "winner": "SELF",
+     "join": 4
+    },
+    {
+     "rank": 0,
+     "from": 1,
+     "to": 7,
+     "reallocate": true,
+     "join": 4
+    },
+    {
+     "rank": 0,
+     "from": 8,
+     "to": 16,
+     "reallocate": true,
+     "join": 2
+    },
+    {
+     "rank": 1,
+     "from": 1,
+     "to": 3,
+     "reallocate": true,
+     "join": 2
+    },
+    {
+     "rank": 0,
+     "from": 18,
+     "to": 20,
+     "reallocate": true,
+     "join": 2
+    },
+    {
+     "rank": 1,
+     "from": 4,
+     "to": 16,
+     "reallocate": true,
+     "join": 2
+    },
+    {
+     "rank": 2,
+     "from": 1,
+     "to": 1,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 3,
+     "from": 1,
+     "to": 1,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 4,
+     "from": 1,
+     "to": 1,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "winner": "2627:ITA:NATIONAL_CUP:coppa italia serie c",
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 2,
+     "from": 2,
+     "to": 2,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 3,
+     "from": 2,
+     "to": 2,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 4,
+     "from": 2,
+     "to": 2,
+     "reallocate": true,
+     "join": 1
+    },
+    {
+     "rank": 2,
+     "from": 3,
+     "to": 3,
+     "reallocate": true,
+     "join": 1
+    }
+   ]
+  },
+  "2627:ITA:NATIONAL_CUP:coppa italia serie d": {
+   "id": 1362434,
+   "name": "COPPA ITALIA SERIE D",
+   "source": "03/12/2026: real 2026/27 preliminary and first round ties and bracket (it.wikipedia Coppa Italia Serie D 2026-2027, PDF given by the user); penalties without extra time, semi-finals and final over two legs; semi-final pairing 1v2 3v4 as published. Later editions: preliminary round of 68 (36 promoted, relegated from C, 18 play-out survivors, 1 worst card total, the rest drawn among the 10 best left out: user 03/12/2026 in place of the repechage), bracket places filled north to south (approximation of the real draw); no real result imported.",
+   "leagueCompId": 61,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "expiry": {
+    "date": "07-31",
+    "year_offset": 1
+   },
+   "firstYear": 2026,
+   "clubs": [
+    [
+     "TRITIUM",
+     1
+    ],
+    [
+     "PAVONESE",
+     1
+    ],
+    [
+     "MACERATESE",
+     1
+    ],
+    [
+     "RECANATESE",
+     1
+    ],
+    [
+     "OBERMAIS",
+     1
+    ],
+    [
+     "VIRTUS BOLZANO",
+     1
+    ],
+    [
+     "LME",
+     1
+    ],
+    [
+     "TRIESTINA",
+     1
+    ],
+    [
+     "SANDONA",
+     1
+    ],
+    [
+     "LUPARENSE",
+     1
+    ],
+    [
+     "VIRTUS VERONA",
+     1
+    ],
+    [
+     "SCHIO",
+     1
+    ],
+    [
+     "BORGOSESIA",
+     1
+    ],
+    [
+     "DERTHONA",
+     1
+    ],
+    [
+     "ALESSANDRIA",
+     1
+    ],
+    [
+     "ASTI",
+     1
+    ],
+    [
+     "BRA",
+     1
+    ],
+    [
+     "LASCARIS",
+     1
+    ],
+    [
+     "MILLESIMO",
+     1
+    ],
+    [
+     "FEZZANESE",
+     1
+    ],
+    [
+     "CASTELLANZESE",
+     1
+    ],
+    [
+     "GOZZANO",
+     1
+    ],
+    [
+     "PRO PATRIA",
+     1
+    ],
+    [
+     "VARESINA",
+     1
+    ],
+    [
+     "SOLBIATESE",
+     1
+    ],
+    [
+     "ARCONATESE",
+     1
+    ],
+    [
+     "CREMA",
+     1
+    ],
+    [
+     "PAVIA",
+     1
+    ],
+    [
+     "SASSO MARCONI",
+     1
+    ],
+    [
+     "MEZZOLARA",
+     1
+    ],
+    [
+     "FIORENZUOLA",
+     1
+    ],
+    [
+     "NIBBIANO VALT.",
+     1
+    ],
+    [
+     "TROPICAL CORIANO",
+     1
+    ],
+    [
+     "MONTECCHIO GALLO",
+     1
+    ],
+    [
+     "GRASSINA",
+     1
+    ],
+    [
+     "LUCCHESE",
+     1
+    ],
+    [
+     "FOLL. GAVORRANO",
+     1
+    ],
+    [
+     "PONTEDERA",
+     1
+    ],
+    [
+     "CITTA DI ANAGNI",
+     1
+    ],
+    [
+     "VENAFRO",
+     1
+    ],
+    [
+     "ARANOVA",
+     1
+    ],
+    [
+     "OSSESE",
+     1
+    ],
+    [
+     "CERTOSA CAMPAGN.",
+     1
+    ],
+    [
+     "ANZIO",
+     1
+    ],
+    [
+     "ANGELANA",
+     1
+    ],
+    [
+     "NUOVA TERNANA",
+     1
+    ],
+    [
+     "PIETRALUNGHESE",
+     1
+    ],
+    [
+     "RONDINELLA",
+     1
+    ],
+    [
+     "SANTEGIDIESE",
+     1
+    ],
+    [
+     "LANCIANO",
+     1
+    ],
+    [
+     "TURRIS",
+     1
+    ],
+    [
+     "REAL FORIO",
+     1
+    ],
+    [
+     "ISCHIA",
+     1
+    ],
+    [
+     "GLADIATOR",
+     1
+    ],
+    [
+     "SARNESE",
+     1
+    ],
+    [
+     "EBOLITANA",
+     1
+    ],
+    [
+     "BISCEGLIE",
+     1
+    ],
+    [
+     "MELFI",
+     1
+    ],
+    [
+     "DIGIESSE",
+     1
+    ],
+    [
+     "BRINDISI",
+     1
+    ],
+    [
+     "VIBONESE",
+     1
+    ],
+    [
+     "AVOLA",
+     1
+    ],
+    [
+     "SIRACUSA",
+     1
+    ],
+    [
+     "MODICA",
+     1
+    ],
+    [
+     "RAGUSA",
+     1
+    ],
+    [
+     "TRAPANI",
+     1
+    ],
+    [
+     "LICATA",
+     1
+    ],
+    [
+     "GELA",
+     1
+    ],
+    [
+     "LA ROCCA ALTAV.",
+     2
+    ],
+    [
+     "CAMPODARSEGO",
+     2
+    ],
+    [
+     "BASSANO",
+     2
+    ],
+    [
+     "CHIEVOVERONA",
+     2
+    ],
+    [
+     "CASATESE MERATE",
+     2
+    ],
+    [
+     "MILAN FUTURO",
+     2
+    ],
+    [
+     "SANT'ANGELO",
+     2
+    ],
+    [
+     "MONTEVARCHI",
+     2
+    ],
+    [
+     "TERRANUOVA T.",
+     2
+    ],
+    [
+     "SERAVEZZA",
+     2
+    ],
+    [
+     "TAU ALTOPASCIO",
+     2
+    ],
+    [
+     "BUDONI",
+     2
+    ],
+    [
+     "LATTE DOLCE",
+     2
+    ],
+    [
+     "TRESTINA",
+     2
+    ],
+    [
+     "MANFREDONIA",
+     2
+    ],
+    [
+     "FIDELIS ANDRIA",
+     2
+    ],
+    [
+     "BRIAN LIGNANO",
+     2
+    ],
+    [
+     "CJARLINS MUZANE",
+     2
+    ],
+    [
+     "CALDIERO TERME",
+     2
+    ],
+    [
+     "CALVI NOALE",
+     2
+    ],
+    [
+     "MESTRE",
+     2
+    ],
+    [
+     "ESTE",
+     2
+    ],
+    [
+     "CONEGLIANO",
+     2
+    ],
+    [
+     "LEGNAGO SALUS",
+     2
+    ],
+    [
+     "UNION CLODIENSE",
+     2
+    ],
+    [
+     "CHISOLA",
+     2
+    ],
+    [
+     "SALUZZO",
+     2
+    ],
+    [
+     "BIELLESE",
+     2
+    ],
+    [
+     "SANREMESE",
+     2
+    ],
+    [
+     "IMPERIA",
+     2
+    ],
+    [
+     "CELLE VARAZZE",
+     2
+    ],
+    [
+     "SESTRI LEVANTE",
+     2
+    ],
+    [
+     "LIGORNA",
+     2
+    ],
+    [
+     "VALENZANA MADO",
+     2
+    ],
+    [
+     "ROVATO",
+     2
+    ],
+    [
+     "VILLA VALLE",
+     2
+    ],
+    [
+     "BRUSAPORTO",
+     2
+    ],
+    [
+     "SCANZOROSCIATE",
+     2
+    ],
+    [
+     "LEON",
+     2
+    ],
+    [
+     "PRO SESTO",
+     2
+    ],
+    [
+     "CLUB MILANO",
+     2
+    ],
+    [
+     "PALAZZOLO",
+     2
+    ],
+    [
+     "VARESE",
+     2
+    ],
+    [
+     "OLTREPO",
+     2
+    ],
+    [
+     "VIRTUS CISERANO",
+     2
+    ],
+    [
+     "REAL CALEPINA",
+     2
+    ],
+    [
+     "LENTIGIONE",
+     2
+    ],
+    [
+     "CITTADELLA MOD.",
+     2
+    ],
+    [
+     "PROGRESSO",
+     2
+    ],
+    [
+     "PIACENZA",
+     2
+    ],
+    [
+     "CORREGGESE",
+     2
+    ],
+    [
+     "PRATO",
+     2
+    ],
+    [
+     "SAN DONATO TAV.",
+     2
+    ],
+    [
+     "PISTOIESE",
+     2
+    ],
+    [
+     "SCANDICCI",
+     2
+    ],
+    [
+     "SIENA",
+     2
+    ],
+    [
+     "GHIVIBORGO",
+     2
+    ],
+    [
+     "COS SARRABUS",
+     2
+    ],
+    [
+     "ASD MONASTIR",
+     2
+    ],
+    [
+     "TRASTEVERE",
+     2
+    ],
+    [
+     "UNIPOMEZIA",
+     2
+    ],
+    [
+     "ALBALONGA",
+     2
+    ],
+    [
+     "ATL. LODIGIANI",
+     2
+    ],
+    [
+     "FLAMINIA",
+     2
+    ],
+    [
+     "FOLIGNO",
+     2
+    ],
+    [
+     "FORSEMPRONESE",
+     2
+    ],
+    [
+     "VIGOR SENIGALLIA",
+     2
+    ],
+    [
+     "ANCONA",
+     2
+    ],
+    [
+     "TERMOLI",
+     2
+    ],
+    [
+     "ATLETICO ASCOLI",
+     2
+    ],
+    [
+     "GIULIANOVA",
+     2
+    ],
+    [
+     "L'AQUILA",
+     2
+    ],
+    [
+     "TERAMO",
+     2
+    ],
+    [
+     "NOTARESCO",
+     2
+    ],
+    [
+     "AFRAGOLESE",
+     2
+    ],
+    [
+     "NOCERINA",
+     2
+    ],
+    [
+     "PAGANESE",
+     2
+    ],
+    [
+     "PALMESE",
+     2
+    ],
+    [
+     "GELBISON",
+     2
+    ],
+    [
+     "PUTEOLI R.NORM.",
+     2
+    ],
+    [
+     "GRAVINA",
+     2
+    ],
+    [
+     "MARTINA",
+     2
+    ],
+    [
+     "V. FRANCAVILLA",
+     2
+    ],
+    [
+     "NARDO",
+     2
+    ],
+    [
+     "FRANCAVILLA",
+     2
+    ],
+    [
+     "SAMBIASE",
+     2
+    ],
+    [
+     "VIGOR LAMEZIA",
+     2
+    ],
+    [
+     "REGGINA",
+     2
+    ],
+    [
+     "MILAZZO",
+     2
+    ],
+    [
+     "NISSA",
+     2
+    ],
+    [
+     "IGEA VIRTUS",
+     2
+    ],
+    [
+     "ENNA",
+     2
+    ],
+    [
+     "ATHLETIC PALERMO",
+     2
+    ],
+    [
+     "CASTRUMFAVARA",
+     2
+    ]
+   ],
+   "rounds": [
+    {
+     "first": "08-22",
+     "last": "08-23",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "TRITIUM",
+       "PAVONESE"
+      ],
+      [
+       "MACERATESE",
+       "RECANATESE"
+      ],
+      [
+       "OBERMAIS",
+       "VIRTUS BOLZANO"
+      ],
+      [
+       "LME",
+       "TRIESTINA"
+      ],
+      [
+       "SANDONA",
+       "LUPARENSE"
+      ],
+      [
+       "VIRTUS VERONA",
+       "SCHIO"
+      ],
+      [
+       "BORGOSESIA",
+       "DERTHONA"
+      ],
+      [
+       "ALESSANDRIA",
+       "ASTI"
+      ],
+      [
+       "BRA",
+       "LASCARIS"
+      ],
+      [
+       "MILLESIMO",
+       "FEZZANESE"
+      ],
+      [
+       "CASTELLANZESE",
+       "GOZZANO"
+      ],
+      [
+       "PRO PATRIA",
+       "VARESINA"
+      ],
+      [
+       "SOLBIATESE",
+       "ARCONATESE"
+      ],
+      [
+       "CREMA",
+       "PAVIA"
+      ],
+      [
+       "SASSO MARCONI",
+       "MEZZOLARA"
+      ],
+      [
+       "FIORENZUOLA",
+       "NIBBIANO VALT."
+      ],
+      [
+       "TROPICAL CORIANO",
+       "MONTECCHIO GALLO"
+      ],
+      [
+       "GRASSINA",
+       "LUCCHESE"
+      ],
+      [
+       "FOLL. GAVORRANO",
+       "PONTEDERA"
+      ],
+      [
+       "CITTA DI ANAGNI",
+       "VENAFRO"
+      ],
+      [
+       "ARANOVA",
+       "OSSESE"
+      ],
+      [
+       "CERTOSA CAMPAGN.",
+       "ANZIO"
+      ],
+      [
+       "ANGELANA",
+       "NUOVA TERNANA"
+      ],
+      [
+       "PIETRALUNGHESE",
+       "RONDINELLA"
+      ],
+      [
+       "SANTEGIDIESE",
+       "LANCIANO"
+      ],
+      [
+       "TURRIS",
+       "REAL FORIO"
+      ],
+      [
+       "ISCHIA",
+       "GLADIATOR"
+      ],
+      [
+       "SARNESE",
+       "EBOLITANA"
+      ],
+      [
+       "BISCEGLIE",
+       "MELFI"
+      ],
+      [
+       "DIGIESSE",
+       "BRINDISI"
+      ],
+      [
+       "VIBONESE",
+       "AVOLA"
+      ],
+      [
+       "SIRACUSA",
+       "MODICA"
+      ],
+      [
+       "RAGUSA",
+       "TRAPANI"
+      ],
+      [
+       "LICATA",
+       "GELA"
+      ]
+     ]
+    },
+    {
+     "first": "08-29",
+     "last": "08-30",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W1.6",
+       "LA ROCCA ALTAV."
+      ],
+      [
+       "CAMPODARSEGO",
+       "BASSANO"
+      ],
+      [
+       "CHIEVOVERONA",
+       "CASATESE MERATE"
+      ],
+      [
+       "MILAN FUTURO",
+       "SANT'ANGELO"
+      ],
+      [
+       "MONTEVARCHI",
+       "TERRANUOVA T."
+      ],
+      [
+       "W1.15",
+       "W1.17"
+      ],
+      [
+       "SERAVEZZA",
+       "TAU ALTOPASCIO"
+      ],
+      [
+       "BUDONI",
+       "LATTE DOLCE"
+      ],
+      [
+       "W1.23",
+       "TRESTINA"
+      ],
+      [
+       "MANFREDONIA",
+       "FIDELIS ANDRIA"
+      ],
+      [
+       "BRIAN LIGNANO",
+       "W1.4"
+      ],
+      [
+       "W1.5",
+       "CJARLINS MUZANE"
+      ],
+      [
+       "W1.3",
+       "CALDIERO TERME"
+      ],
+      [
+       "CALVI NOALE",
+       "MESTRE"
+      ],
+      [
+       "ESTE",
+       "CONEGLIANO"
+      ],
+      [
+       "LEGNAGO SALUS",
+       "UNION CLODIENSE"
+      ],
+      [
+       "W1.8",
+       "CHISOLA"
+      ],
+      [
+       "W1.9",
+       "SALUZZO"
+      ],
+      [
+       "BIELLESE",
+       "W1.7"
+      ],
+      [
+       "SANREMESE",
+       "IMPERIA"
+      ],
+      [
+       "CELLE VARAZZE",
+       "W1.10"
+      ],
+      [
+       "SESTRI LEVANTE",
+       "LIGORNA"
+      ],
+      [
+       "W1.11",
+       "VALENZANA MADO"
+      ],
+      [
+       "ROVATO",
+       "VILLA VALLE"
+      ],
+      [
+       "BRUSAPORTO",
+       "SCANZOROSCIATE"
+      ],
+      [
+       "LEON",
+       "PRO SESTO"
+      ],
+      [
+       "W1.12",
+       "CLUB MILANO"
+      ],
+      [
+       "PALAZZOLO",
+       "W1.1"
+      ],
+      [
+       "W1.13",
+       "VARESE"
+      ],
+      [
+       "OLTREPO",
+       "W1.14"
+      ],
+      [
+       "VIRTUS CISERANO",
+       "REAL CALEPINA"
+      ],
+      [
+       "LENTIGIONE",
+       "W1.16"
+      ],
+      [
+       "CITTADELLA MOD.",
+       "PROGRESSO"
+      ],
+      [
+       "PIACENZA",
+       "CORREGGESE"
+      ],
+      [
+       "PRATO",
+       "SAN DONATO TAV."
+      ],
+      [
+       "PISTOIESE",
+       "SCANDICCI"
+      ],
+      [
+       "SIENA",
+       "W1.24"
+      ],
+      [
+       "W1.18",
+       "GHIVIBORGO"
+      ],
+      [
+       "COS SARRABUS",
+       "ASD MONASTIR"
+      ],
+      [
+       "TRASTEVERE",
+       "UNIPOMEZIA"
+      ],
+      [
+       "ALBALONGA",
+       "ATL. LODIGIANI"
+      ],
+      [
+       "W1.21",
+       "W1.22"
+      ],
+      [
+       "FLAMINIA",
+       "W1.19"
+      ],
+      [
+       "W1.2",
+       "FOLIGNO"
+      ],
+      [
+       "FORSEMPRONESE",
+       "W1.25"
+      ],
+      [
+       "VIGOR SENIGALLIA",
+       "ANCONA"
+      ],
+      [
+       "TERMOLI",
+       "ATLETICO ASCOLI"
+      ],
+      [
+       "GIULIANOVA",
+       "L'AQUILA"
+      ],
+      [
+       "TERAMO",
+       "NOTARESCO"
+      ],
+      [
+       "W1.26",
+       "AFRAGOLESE"
+      ],
+      [
+       "W1.28",
+       "NOCERINA"
+      ],
+      [
+       "PAGANESE",
+       "PALMESE"
+      ],
+      [
+       "GELBISON",
+       "W1.27"
+      ],
+      [
+       "PUTEOLI R.NORM.",
+       "W1.20"
+      ],
+      [
+       "GRAVINA",
+       "MARTINA"
+      ],
+      [
+       "V. FRANCAVILLA",
+       "NARDO"
+      ],
+      [
+       "FRANCAVILLA",
+       "W1.29"
+      ],
+      [
+       "SAMBIASE",
+       "VIGOR LAMEZIA"
+      ],
+      [
+       "REGGINA",
+       "W1.30"
+      ],
+      [
+       "MILAZZO",
+       "W1.31"
+      ],
+      [
+       "NISSA",
+       "IGEA VIRTUS"
+      ],
+      [
+       "W1.32",
+       "ENNA"
+      ],
+      [
+       "ATHLETIC PALERMO",
+       "W1.33"
+      ],
+      [
+       "W1.34",
+       "CASTRUMFAVARA"
+      ]
+     ]
+    },
+    {
+     "first": "10-07",
+     "last": "10-21",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W2.19",
+       "W2.17"
+      ],
+      [
+       "W2.23",
+       "W2.18"
+      ],
+      [
+       "W2.24",
+       "W2.28"
+      ],
+      [
+       "W2.25",
+       "W2.3"
+      ],
+      [
+       "W2.31",
+       "W2.26"
+      ],
+      [
+       "W2.29",
+       "W2.27"
+      ],
+      [
+       "W2.30",
+       "W2.4"
+      ],
+      [
+       "W2.20",
+       "W2.21"
+      ],
+      [
+       "W2.12",
+       "W2.11"
+      ],
+      [
+       "W2.15",
+       "W2.13"
+      ],
+      [
+       "W2.14",
+       "W2.1"
+      ],
+      [
+       "W2.16",
+       "W2.2"
+      ],
+      [
+       "W2.32",
+       "W2.34"
+      ],
+      [
+       "W2.6",
+       "W2.33"
+      ],
+      [
+       "W2.22",
+       "W2.36"
+      ],
+      [
+       "W2.7",
+       "W2.38"
+      ],
+      [
+       "W2.5",
+       "W2.35"
+      ],
+      [
+       "W2.46",
+       "W2.45"
+      ],
+      [
+       "W2.43",
+       "W2.37"
+      ],
+      [
+       "W2.40",
+       "W2.49"
+      ],
+      [
+       "W2.8",
+       "W2.39"
+      ],
+      [
+       "W2.48",
+       "W2.47"
+      ],
+      [
+       "W2.52",
+       "W2.54"
+      ],
+      [
+       "W2.42",
+       "W2.41"
+      ],
+      [
+       "W2.51",
+       "W2.50"
+      ],
+      [
+       "W2.10",
+       "W2.57"
+      ],
+      [
+       "W2.56",
+       "W2.55"
+      ],
+      [
+       "W2.58",
+       "W2.53"
+      ],
+      [
+       "W2.61",
+       "W2.59"
+      ],
+      [
+       "W2.60",
+       "W2.62"
+      ],
+      [
+       "W2.63",
+       "W2.64"
+      ],
+      [
+       "W2.9",
+       "W2.44"
+      ]
+     ]
+    },
+    {
+     "first": "10-28",
+     "last": "11-04",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W3.2",
+       "W3.1"
+      ],
+      [
+       "W3.3",
+       "W3.4"
+      ],
+      [
+       "W3.5",
+       "W3.6"
+      ],
+      [
+       "W3.7",
+       "W3.8"
+      ],
+      [
+       "W3.10",
+       "W3.9"
+      ],
+      [
+       "W3.11",
+       "W3.12"
+      ],
+      [
+       "W3.13",
+       "W3.14"
+      ],
+      [
+       "W3.17",
+       "W3.32"
+      ],
+      [
+       "W3.19",
+       "W3.18"
+      ],
+      [
+       "W3.20",
+       "W3.21"
+      ],
+      [
+       "W3.23",
+       "W3.22"
+      ],
+      [
+       "W3.25",
+       "W3.24"
+      ],
+      [
+       "W3.26",
+       "W3.27"
+      ],
+      [
+       "W3.28",
+       "W3.29"
+      ],
+      [
+       "W3.30",
+       "W3.31"
+      ],
+      [
+       "W3.16",
+       "W3.15"
+      ]
+     ]
+    },
+    {
+     "first": "11-18",
+     "last": "12-02",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W4.2",
+       "W4.1"
+      ],
+      [
+       "W4.6",
+       "W4.5"
+      ],
+      [
+       "W4.7",
+       "W4.16"
+      ],
+      [
+       "W4.9",
+       "W4.8"
+      ],
+      [
+       "W4.13",
+       "W4.12"
+      ],
+      [
+       "W4.14",
+       "W4.15"
+      ],
+      [
+       "W4.3",
+       "W4.4"
+      ],
+      [
+       "W4.10",
+       "W4.11"
+      ]
+     ]
+    },
+    {
+     "first": "12-09",
+     "last": "12-09",
+     "legs": 1,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W5.1",
+       "W5.7"
+      ],
+      [
+       "W5.2",
+       "W5.3"
+      ],
+      [
+       "W5.4",
+       "W5.8"
+      ],
+      [
+       "W5.5",
+       "W5.6"
+      ]
+     ]
+    },
+    {
+     "first": "01-20",
+     "last": "02-03",
+     "legs": 2,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W6.1",
+       "W6.2"
+      ],
+      [
+       "W6.3",
+       "W6.4"
+      ]
+     ],
+     "rest": 13
+    },
+    {
+     "first": "02-17",
+     "last": "03-03",
+     "legs": 2,
+     "extraTime": 0,
+     "higherHome": 1,
+     "ties": [
+      [
+       "W7.1",
+       "W7.2"
+      ]
+     ],
+     "rest": 13
+    }
+   ],
+   "next": [
+    {
+     "access": {
+      "members": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "upper": [
+       2,
+       3,
+       4
+      ],
+      "prelim": 68,
+      "playoutFrom": 13,
+      "playoutTo": 16,
+      "discipline": 1,
+      "drawFrom": 10
+     }
+    }
+   ]
+  }
+ },
+ "successors": [
+  {
+   "id": 1310978,
+   "leagueCompId": 61,
+   "next": [
+    {
+     "rank": 0,
+     "from": 1,
+     "to": 1
+    },
+    {
+     "winner": "2627:ITA:NATIONAL_CUP:coppa italia",
+     "elseNext": true
+    }
+   ]
+  }
+ ],
+ "postseason": {
+  "card": "closure/automatic_insertion/ITA/2627/188.json",
+  "field": "nationalPlayoff",
+  "upperDivision": 1,
+  "wildcardCup": "2627:ITA:NATIONAL_CUP:coppa italia serie c",
+  "match": {
+   "bench": 12,
+   "subs": 5,
+   "windows": 3,
+   "halftime_free": 1,
+   "et_extra_subs": 1,
+   "et_extra_windows": 1,
+   "provenance": "VERIFIED",
+   "source": "FIGC CU299/A permanent rule (5 substitutions in 3 windows + half-time, +1 in extra time) and AIA Regolamento 01/07/2025 Regola 3 (bench max 12); see docs/competition_research/EUROPE/ITA/2627/LEAGUE_DIVISION.json matchRulesAudit; art. 19 c.7 CGS: league cautions cleared, every second caution in play-off = one match ban",
+   "discipline": 1
+  },
+  "window": {
+   "first": "04-26",
+   "last": "06-15",
+   "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+   "rest": 1
+  },
+  "afterLeaguesEnd": [
+   7
+  ],
+  "afterFirstPhase": [
+   [
+    3
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    21,
+    24
+   ],
+   [
+    30,
+    35
+   ]
+  ],
+  "approvedBy": "user 01/12/2026 (2026 dates as game template) and 03/12/2026 (real B/C exchange)",
+  "discipline": {
+   "red_matches": 1,
+   "resets": [],
+   "rules": [
+    {
+     "phases": [
+      1,
+      6
+     ],
+     "thresholds": [
+      2,
+      4,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ "leagueFinals": {
+  "country": 20,
+  "compId": 61,
+  "divisions": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "match": {
+   "bench": 9,
+   "subs": 5,
+   "et_extra_subs": 1,
+   "provenance": "VERIFIED",
+   "source": "LND CU 1 2026/27 (9 reserves, 5 substitutions, one more in extra time; no limit on substitution stoppages is set, and the IFAB 2026 three-stoppage limit is for top divisions and national teams)"
+  },
+  "finals": {
+   "qualify": 5,
+   "qualify_from": 2,
+   "title_regular": true,
+   "provenance": "LND Dipartimento Interregionale CU 28 07/10/2026 (Play Off Serie D 2026/27); the play-off dates are not published: +7 and +14 days from the end of the regular season repeat the real 2026 dates (approved by the user 03/12/2026 until the 2027 dates are published)",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "RESEED_TABLE",
+     "higher_home": 1,
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 0,
+      "rank_tiebreak": 1,
+      "away_goals": 0
+     },
+     "after_phase_end": {
+      "phase": 0,
+      "days": [
+       7
+      ]
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "RESEED_TABLE",
+     "higher_home": 1,
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 0,
+      "rank_tiebreak": 1,
+      "away_goals": 0
+     },
+     "after_phase_end": {
+      "phase": 0,
+      "days": [
+       14
+      ]
+     }
+    }
+   ]
+  },
+  "calendar": {
+   "first_match": "09-06",
+   "last_match": "05-02",
+   "last_match_year_offset": 1,
+   "match_weekdays": "SUN",
+   "extra_weekdays": "WED",
+   "international_breaks": "",
+   "breaks": [
+    {
+     "from": "12-21",
+     "to": "01-05"
+    },
+    {
+     "from": "03-01",
+     "to": "03-13"
+    }
+   ],
+   "calendar_rules": {
+    "weekday_weights": {
+     "ordinary": [
+      {
+       "day": "SUN",
+       "weight": 100
+      }
+     ],
+     "midweek": [
+      {
+       "day": "WED",
+       "weight": 80
+      },
+      {
+       "day": "THU",
+       "weight": 20
+      }
+     ]
+    },
+    "round_template": {
+     "year": 2026,
+     "rounds": [
+      {
+       "date": "2026-09-06",
+       "midweek": false
+      },
+      {
+       "date": "2026-09-13",
+       "midweek": false
+      },
+      {
+       "date": "2026-09-16",
+       "midweek": true
+      },
+      {
+       "date": "2026-09-20",
+       "midweek": false
+      },
+      {
+       "date": "2026-09-27",
+       "midweek": false
+      },
+      {
+       "date": "2026-10-04",
+       "midweek": false
+      },
+      {
+       "date": "2026-10-11",
+       "midweek": false
+      },
+      {
+       "date": "2026-10-18",
+       "midweek": false
+      },
+      {
+       "date": "2026-10-25",
+       "midweek": false
+      },
+      {
+       "date": "2026-11-01",
+       "midweek": false
+      },
+      {
+       "date": "2026-11-08",
+       "midweek": false
+      },
+      {
+       "date": "2026-11-15",
+       "midweek": false
+      },
+      {
+       "date": "2026-11-22",
+       "midweek": false
+      },
+      {
+       "date": "2026-11-29",
+       "midweek": false
+      },
+      {
+       "date": "2026-12-06",
+       "midweek": false
+      },
+      {
+       "date": "2026-12-13",
+       "midweek": false
+      },
+      {
+       "date": "2026-12-20",
+       "midweek": false
+      },
+      {
+       "date": "2027-01-06",
+       "midweek": true
+      },
+      {
+       "date": "2027-01-10",
+       "midweek": false
+      },
+      {
+       "date": "2027-01-17",
+       "midweek": false
+      },
+      {
+       "date": "2027-01-24",
+       "midweek": false
+      },
+      {
+       "date": "2027-01-31",
+       "midweek": false
+      },
+      {
+       "date": "2027-02-07",
+       "midweek": false
+      },
+      {
+       "date": "2027-02-14",
+       "midweek": false
+      },
+      {
+       "date": "2027-02-21",
+       "midweek": false
+      },
+      {
+       "date": "2027-02-28",
+       "midweek": false
+      },
+      {
+       "date": "2027-03-14",
+       "midweek": false
+      },
+      {
+       "date": "2027-03-21",
+       "midweek": false
+      },
+      {
+       "date": "2027-03-25",
+       "midweek": true
+      },
+      {
+       "date": "2027-04-04",
+       "midweek": false
+      },
+      {
+       "date": "2027-04-11",
+       "midweek": false
+      },
+      {
+       "date": "2027-04-18",
+       "midweek": false
+      },
+      {
+       "date": "2027-04-25",
+       "midweek": false
+      },
+      {
+       "date": "2027-05-02",
+       "midweek": false
+      }
+     ]
+    }
+   }
+  },
+  "calendarSource": "Serie D 2026/27 calendar as published (season 06/09/2026 - 02/05/2027, breaks and midweek rounds): tuttomercatoweb / goalsicilia news"
+ },
+ "leagueClubs": [
+  {
+   "name": "LASCARIS",
+   "division": 5,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  },
+  {
+   "name": "PAVONESE",
+   "division": 6,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  },
+  {
+   "name": "VIRTUS BOLZANO",
+   "division": 7,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  },
+  {
+   "name": "GRASSINA",
+   "division": 9,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  },
+  {
+   "name": "CITTA DI ANAGNI",
+   "division": 11,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  },
+  {
+   "name": "MELFI",
+   "division": 12,
+   "source": "LND girone list 06/08/2026; the club and its squad are already in ITALY_POOL.json (user 03/12/2026: add the six)"
+  }
+ ],
+ "leaguePlayouts": {
+  "country": 20,
+  "compId": 61,
+  "divisions": [
+   2,
+   3,
+   4
+  ],
+  "playout": {
+   "rank_hi": 16,
+   "rank_lo": 19,
+   "additional_pairs": [
+    {
+     "rank_hi": 17,
+     "rank_lo": 18
+    }
+   ],
+   "relegated_total": 3,
+   "skip_if_gap_points_greater_than": 8,
+   "kind": "KNOCKOUT",
+   "pairing": "LISTED",
+   "higher_home": 2,
+   "match": {
+    "legs": 2,
+    "extra_time": 0,
+    "penalties": 0,
+    "rank_tiebreak": 1,
+    "away_goals": 0
+   },
+   "after_phase_end": {
+    "phase": 0,
+    "days": [
+     13,
+     20
+    ]
+   },
+   "provenance": "it.wikipedia Serie C 2026-2027 (official text not found): 16v19, 17v18, two legs, 20th direct, none if more than 8 points apart; 2027 dates not published: 2026 pattern (9 and 16 May after a 26 April end), user approved 03/12/2026"
+  }
+ },
+ "geographicExchange": {
+  "country": 20,
+  "compId": 61,
+  "locations": "club_locations.json",
+  "towns": "geo/2627/ITA.json",
+  "upperGroups": [
+   2,
+   3,
+   4
+  ],
+  "lowerGroups": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "lonWeight": 743,
+  "provenance": "user 03/12/2026: groups redrawn by geography like the 2026 ones (game method, not a federal rule): each group stays nearest to the centre of its 2026 members, sizes unchanged",
+  "bottomExchange": {
+   "relegated": 4,
+   "divisions": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "playout": {
+    "rank_hi": 13,
+    "rank_lo": 16,
+    "additional_pairs": [
+     {
+      "rank_hi": 14,
+      "rank_lo": 15
+     }
+    ],
+    "relegated_total": 4,
+    "skip_if_gap_points_greater_than": 7,
+    "kind": "KNOCKOUT",
+    "pairing": "LISTED",
+    "higher_home": 1,
+    "match": {
+     "legs": 1,
+     "extra_time": 1,
+     "penalties": 0,
+     "rank_tiebreak": 1,
+     "away_goals": 0
+    },
+    "after_phase_end": {
+     "phase": 0,
+     "days": [
+      7
+     ]
+    },
+    "provenance": "LND: 13v16, 14v15 single match, none with 8 or more points; 17th and 18th direct; 2027 date not published: 2026 pattern (10 May after a 3 May end); user 03/12/2026: a pool per girone"
+   }
+  }
+ }
+}

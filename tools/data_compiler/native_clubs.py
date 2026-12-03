@@ -370,7 +370,8 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         cc = p['identity']['country']
         cname = wps.country_name(cc)
         hit = idx.get(re.sub(r'[^a-z0-9]+', '', name.lower()))
-        if hit and hit[1].get('country') in GUEST_FILES and cname:
+        pool = bool(hit and p.get('declaredNative') and Path(hit[0]).stem.endswith('_POOL'))   # a reserve-pool club
+        if hit and (hit[1].get('country') in GUEST_FILES or pool) and cname:       # declared by the approval file
             # homonym guard: the guest club's own players must include the country's nationality (a club of another
             # country with the same name is never migrated)
             want = nat_index(nat_table, cc)

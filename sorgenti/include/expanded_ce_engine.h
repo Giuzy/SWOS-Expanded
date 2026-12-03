@@ -27,7 +27,7 @@
 #define EXP_CE_MAX_GROUPS 16u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
-#define EXP_CE_MAX_ENTRANTS 128u
+#define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
 #define EXP_CE_MAX_SOURCES 16u
 #define EXP_CE_MAX_POOL 40u
 #define EXP_CE_MAX_EXCLUDE 8u
@@ -120,6 +120,7 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_KEPT_NO_MOVEMENT = 14, /* previous edition was partial (began
                                         before START): same clubs, no
                                         promotion/relegation applied */
+    EXP_CE_SRC_CUP_ACCESS = 17,     /* every club of the member leagues, split into two joining rounds */
     EXP_CE_SRC_LEAGUE_MEMBERS = 16 /* v00.13.388 member of a competition's edition of the SAME season
                                       (after promotion/relegation), in that edition's order */
 } ExpCeSource;
@@ -264,6 +265,8 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      *    choice, no duplicate, an exhausted pool blocks the edition. */
     uint8_t count;                /* LISTED: clubs wanted */
     uint8_t expected_count;       /* LEAGUE_MEMBERS: exact accepted members, 0 = unspecified */
+    uint8_t season_back_p1;       /* "season_offset":N -> N+1: the source is the edition of year (this year - N),
+                                     waited for; 0 = default choice by end date */
     uint8_t nclubs;               /* LISTED: pool size */
     uint8_t nexclude;
     uint32_t clubs[EXP_CE_MAX_POOL];
@@ -310,6 +313,11 @@ typedef struct ExpCeDef {
     /* JSON postseason of completed regular tables from several league groups.
      * Entrants/ranks/seed/join phase already persist in the existing edition. */
     uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
+    /* CUP_ACCESS source: entrants = every club of the member leagues of the same season. `prelim` of them join
+     * phase 0, the others phase 1: promoted from outside, relegated from the upper leagues, survivors of the
+     * previous play-out ranks, the `disc` worst card totals and a draw among the `draw_from` best of the rest. */
+    uint32_t access_members[16], access_upper[4];
+    uint8_t access_n, access_nupper, access_prelim, access_from, access_to, access_disc, access_draw_from;
     uint8_t ranked_groups,ranked_first,ranked_last,ranked_start_offset;
     uint32_t ranked_leagues[EXP_CE_MAX_GROUPS],ranked_wildcard;
     uint8_t ranked_entry[EXP_CE_MAX_ENTRANTS];
@@ -347,6 +355,7 @@ typedef struct ExpCeDef {
     uint8_t playout_extra_count,playout_extra_hi[EXP_CE_MAX_PLAYOUT_PAIRS-1u],
             playout_extra_lo[EXP_CE_MAX_PLAYOUT_PAIRS-1u];
     ExpCePhaseDef playout;
+    uint8_t title_regular;        /* league finals that award nothing: the champion stays the regular leader */
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
                                      champion remains the regular-season leader */

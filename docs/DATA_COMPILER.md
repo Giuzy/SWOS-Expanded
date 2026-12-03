@@ -428,3 +428,30 @@ Limite paesi nuovi rimosso lato identificativi (03/12/2026); resta la capienza d
 - Le risposte restano in `docs/competition_research/approvals/2627/<CC>.json` (non richieste di nuovo; nuovi campi `research`, `coachName`, `addPlayers`, `kitOverride`, `squad.from=typed`). Poi `evidence_publish` costruisce e scrive solo se il gate CE passa.
 - Non coperti: coppe, supercoppe, fasi playoff dentro un campionato, divisioni oltre due per la promozione. Una risposta sbagliata si corregge oggi solo nel file di approvazione.
 - Prove: copia temporanea, risposte automatiche — THA (48 domande, Thai League 1, CE_PASS, scritta nella copia); CAM (0 domande, nessuna modifica); `inserter.py --self-test` PASS. NON provati: doppio clic sul BAT con tastiera, gioco con il paese così inserito.
+
+## Coppe con tabellone pubblicato (03/12/2026)
+
+Nel file approvals/2627/<PAESE>.json: `bracketCups` (squadre in ordine di testa di serie con il turno di ingresso, accoppiamenti di ogni turno, `W2.3` = vincitrice della sfida 3 del turno 2, fonti delle edizioni successive) e `successors` (cambia solo le fonti di una competizione gia presente, es. supercoppa). Esempio: approvals/2627/ITA.json. Menu e domande invariati.
+
+## `season_offset` nelle fonti (03/12/2026)
+
+`"season_offset": 1` in una fonte di `next_entrants` prende l'edizione della fonte dell'anno precedente a quello
+dell'edizione che si compone, invece dell'ultima scaduta prima del suo inizio. Serve quando la fonte scade dopo
+quell'inizio: spareggi giocati a giugno, campionato inferiore che riparte piu' tardi del superiore.
+L'inseritore lo mette da solo nelle promozioni e negli spareggi (`movement`, `from_season`).
+
+## 03/12/2026: chiavi di approvazione usate per l'Italia
+
+- `bracketCups.<chiave>.next` con `{"access": {"members": [divisioni], "upper": [divisioni superiori], "prelim": N,
+  "playoutFrom": a, "playoutTo": b, "discipline": n, "drawFrom": m}}`: la coppa prende tutti i club delle divisioni
+  `members`; N entrano al preliminare (neopromossi da fuori, retrocessi da `upper`, rimasti dopo il play-out
+  nei posti a..b, i `discipline` con piu' punti cartellino, il resto estratto tra gli `m` migliori rimasti), gli altri
+  al turno successivo. Posti del tabellone riempiti da nord a sud (coordinate di `club_locations.json`).
+- `rounds[].rest`: giorni minimi di riposo (andata e ritorno a date lontane).
+- `leagueClubs`: club del pool aggiunti a un girone. `leaguePlayouts`: play-out delle divisioni.
+  `geographicExchange` (con `bottomExchange`): gironi rifatti per posizione e scambio col pool.
+- I club oltre lo slot 255 di un paese (file segmento) hanno chiave `paese:slot+1`.
+- `geographicExchange.towns` (es. `geo/2627/ITA.json`): elenco `clubs` con `name`, `town`, `pool` per il pool,
+  `lat`/`lon`. L'importatore scrive `competitions/club_locations.json` con chiavi e divisioni prese dalle squadre.
+  Senza `lat`/`lon` le coordinate si leggono da `tools/data_compiler/.cache/geonames/<geonames>.txt` (dump GeoNames
+  del paese, scaricato a parte, CC BY 4.0, solo comuni); nome mancante o ambiguo: riga `BLOCCATE CITTA` e vanno scritte a mano.

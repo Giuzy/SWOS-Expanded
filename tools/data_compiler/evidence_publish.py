@@ -73,7 +73,8 @@ class Research:
 
     def __init__(self, country, root=ROOT):
         base = root / 'SWOS_Roster_Research/results_2627'
-        self.audits = json.loads((base / 'competition_candidates' / (country + '.json')).read_text(encoding='utf-8'))['pilotResearchAudits']
+        p = base / 'competition_candidates' / (country + '.json')    # an original country may have no research file
+        self.audits = json.loads(p.read_text(encoding='utf-8'))['pilotResearchAudits'] if p.is_file() else []
         p = base / 'import_candidates/clubs' / (country + '.json')
         self.imported = {c['name']: c for c in json.loads(p.read_text(encoding='utf-8'))['clubs']} if p.is_file() else {}
         self.official, self.kits, self.appointments = {}, {}, {}
@@ -202,13 +203,71 @@ def register_test_clubs(work, approval, keys, notes):
 
 def keys_by_name(root, country_name):
     out = {}
+    files = root / 'data_json/worlds/2627/competitions/team_files.json'
+    segments = {f['number']: f['country'] for f in json.loads(files.read_text(encoding='utf-8')).get('files', [])
+                if 'country' in f} if files.exists() else {}      # clubs past slot 255 of their country
     for f in sorted((root / 'data_json/worlds/2627/teams').glob('*.json')):
         d = json.loads(f.read_text(encoding='utf-8'))
         if native_clubs.norm_country(d.get('country_name')) != native_clubs.norm_country(country_name):
             continue
         for t in d['teams']:
-            out[t['team']['team_name']] = '%d:%d' % (t['team']['country_number'], t['team']['team_ordinal'] + 1)
+            number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+            if number in segments:
+                number, ordinal = segments[number], 256 + ordinal
+            out[t['team']['team_name']] = '%d:%d' % (number, ordinal + 1)
     return out
+
+
+def league_clubs(work, approval, keys, notes):
+    """The approval's "leagueClubs": real clubs of a league that are already in the game outside it (the country's
+    reserve pool file). They move to the country's files as they are (same uuid, players, kits, coach), the pool key
+    becomes an alias, and they get their league division."""
+    wanted = {}
+    for c in approval.get('leagueClubs') or []:
+        key = keys.get(native_clubs.ascii_upper(c['name'], 16))
+        if key:
+            wanted[key] = c['division']
+    if not wanted:
+        return
+    for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        changed = []
+        for t in doc.get('teams', []):
+            key = '%d:%d' % (t['team']['country_number'], t['team']['team_ordinal'] + 1)
+            if key in wanted and t['team']['league'] != wanted[key]:
+                t['team']['league'] = wanted[key]
+                changed.append(t['team']['team_name'])
+        if changed:
+            f.write_bytes(native_clubs.encode(doc))
+            notes.append('CAMPIONATO: %s assegnate alla loro divisione' % ', '.join(changed))
+    division_sizes(work, approval['leagueFinals']['country'], approval['leagueFinals']['compId'],
+                   {c['division'] for c in approval['leagueClubs']}, notes)
+
+
+def division_sizes(work, country, comp_id, divisions, notes):
+    """leagues.json declares every division's size and the game refuses a division whose members differ: make the
+    listed divisions say how many clubs the team files put in them."""
+    import definition_publish as dp
+    size = {d: 0 for d in divisions}
+    manifest = json.loads((work / 'data_json/worlds/2627/competitions/team_files.json').read_text(encoding='utf-8'))
+    doc_files = {country} | {e['number'] for e in manifest['files'] if e.get('country') == country}
+    for f in (work / 'data_json/worlds/2627/teams').glob('*.json'):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        if doc.get('teams'):
+            for t in doc['teams']:
+                if t['team']['country_number'] in doc_files and t['team']['league'] in size:
+                    size[t['team']['league']] += 1
+    path = work / 'data_json/worlds/2627/competitions/leagues.json'
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    def family(x):
+        return (x['comp']['team_number'], x['comp']['comp_id'])
+    row = next(x for x in data['leagues'] if family(x) == (country, comp_id))
+    new = dict(row, divisions=[dict(d, teams=size[i]) if i in size else d for i, d in enumerate(row['divisions'])])
+    if new != row:
+        path.write_bytes(dp.render_array_update(raw, data, {family(row): new}, family))
+        notes.append('CAMPIONATO: dimensioni delle divisioni aggiornate (%s)' % ', '.join(
+            '%d=%d' % kv for kv in sorted(size.items())))
 
 
 def build(country, work, root=ROOT):
@@ -242,6 +301,13 @@ def build(country, work, root=ROOT):
         p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
         if p:
             packets[name] = p
+    for club in approval.get('leagueClubs') or []:
+        name = club['name']
+        if native_clubs.ascii_upper(name, 16) not in present:
+            packets[name] = {'schema': 'swos-packet-1', 'domain': 'club', 'world': '2627', 'declaredNative': True,
+                             'identity': {'key': '2627:%s:CLUB:%s' % (country, native_clubs.file_stem(name)),
+                                          'country': country, 'name': name},
+                             'fields': {'name': {'state': 'V', 'value': name}}}
     table = native_clubs.nationality_table()
     for p in packets.values():
         if not p.get('declaredNative'):
@@ -255,6 +321,7 @@ def build(country, work, root=ROOT):
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
     register_test_clubs(work, approval, keys, notes)
+    league_clubs(work, approval, keys, notes)
     entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
     resolved = evidence_links.resolve(country, research.audits, evidence_links.load(root, country))
     ce_path = work / 'data_json/worlds/2627/competitions/ce_competitions.json'
@@ -311,6 +378,11 @@ def build(country, work, root=ROOT):
         notes.append('COMPETIZIONE %s: id %d, %d squadre, %d fasi' % (definition['name'], comp_id, len(entrants), len(definition['phases'])))
     movement(doc, approval, entries, actions, notes)
     built += knockouts(doc, approval, entries, keys, actions, notes)
+    count, _ = bracket_cups(doc, approval, keys, actions, notes)
+    built += count
+    built += postseason(work, approval, root, notes)[0]
+    built += league_exchange(work, approval, notes, root)
+    built += league_finals(work, approval, notes)
     # menu connection, automatic: a published club competition is listed in the game's menus (viewer_button)
     for c in doc['competitions']:
         if str(c.get('packet_key', '')).startswith('2627:%s:' % country) and not any(k in c for k in ('viewer_button', 'viewer_region')):
@@ -376,6 +448,14 @@ def apply_coaches(work, country_name, approval, db):
     return notes
 
 
+def from_season(source, other, league):
+    """A source that restarts later in the year than `league` has not expired when `league` begins again: name the
+    season (the year before) or the engine would take the one before that."""
+    if other['expiry']['date'] > league['expiry']['date']:
+        source['season_offset'] = 1
+    return source
+
+
 def movement(doc, approval, entries, actions, notes):
     """Promotion, relegation and play-off between two published leagues (the user's game rule, from the approval):
     {"upper": key, "lower": key, "direct": n, "playoff": {"upperRank", "lowerRank", "window": [MM-DD, MM-DD]}}.
@@ -390,9 +470,10 @@ def movement(doc, approval, entries, actions, notes):
         n_up, n_low = len(up['first_edition']['entrants']), len(low['first_edition']['entrants'])
         if not po:
             top = [{'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': 1, 'to': n_up - direct},
-                   {'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': 1, 'to': direct}]
+                   from_season({'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': 1, 'to': direct}, low, up)]
             bottom = [{'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': direct + 1, 'to': n_low},
-                      {'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': n_up - direct + 1, 'to': n_up}]
+                      from_season({'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': n_up - direct + 1,
+                                   'to': n_up}, up, low)]
             for before, after in ((up, dict(up, next_entrants=top)), (low, dict(low, next_entrants=bottom))):
                 if direct and before != after:
                     doc['competitions'][doc['competitions'].index(before)] = after
@@ -406,6 +487,8 @@ def movement(doc, approval, entries, actions, notes):
         pid = old['id'] if old else next(i for i in ((up['country'] << 16) | (n << 8) | 2 for n in range(200, 256)) if i not in used)
         sources = [{'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': po['upperRank'], 'to': po['upperRank']},
                    {'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': po['lowerRank'], 'to': po['lowerRank']}]
+        for s in sources:      # the season just played, not the last one expired before the play-off dates
+            s['season_offset'] = 1
         cup = {'id': pid, 'packet_key': key, 'name': (up['name'][:20] + ' PLAYOFF'), 'country': up['country'], 'type': 1,
                'source': 'game rule approved by the user: upper stays at %d clubs' % n_up,
                'match': dict(up['match']), 'phases': [{'kind': 'KNOCKOUT', 'pairing': 'LISTED',
@@ -415,10 +498,11 @@ def movement(doc, approval, entries, actions, notes):
                'expiry': {'date': '06-30', 'year_offset': 0},     # played after the leagues end, closed before they restart
                'first_edition': {'year': up['first_edition']['year'] + 1, 'from_sources': True}, 'next_entrants': sources}
         upper_next = [{'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': 1, 'to': n_up - direct - 1},
-                      {'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': 1, 'to': direct},
+                      from_season({'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': 1, 'to': direct}, low, up),
                       {'source': 'CUP_WINNER', 'competition': pid}]
         lower_next = [{'source': 'LEAGUE_RANK', 'competition': low['id'], 'from': direct + 2, 'to': n_low},
-                      {'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': n_up - direct + 1, 'to': n_up},
+                      from_season({'source': 'LEAGUE_RANK', 'competition': up['id'], 'from': n_up - direct + 1,
+                                   'to': n_up}, up, low),
                       {'source': 'CUP_RUNNER_UP', 'competition': pid}]
         if old and 'viewer_button' in old:
             cup['viewer_button'] = old['viewer_button']
@@ -575,10 +659,298 @@ def knockouts(doc, approval, entries, keys, actions, notes):
         publish(key + ':TITLE_PLAYOFF', league['name'][:23] + ' PLAYOFF', league['country'],
                 'play-off of the league, answers given to the inserter', knockout_phases(p['teams'], p['rounds'], 'DRAW'),
                 {'year': int(p['rounds'][0]['first'][:4]), 'from_sources': True},
-                [{'source': 'LEAGUE_RANK', 'competition': league['id'], 'from': 1, 'to': p['teams']}],
+                [{'source': 'LEAGUE_RANK', 'competition': league['id'], 'from': 1, 'to': p['teams'],
+                  'season_offset': int(p['rounds'][0]['first'][:4]) - league['first_edition']['year']}],
                 {'date': end.strftime('%m-%d'), 'year_offset': 0}, p['match'])
         built += 1
     return built
+
+
+def bracket_cups(doc, approval, keys, actions, notes):
+    """Cups with a published bracket (approval "bracketCups"): clubs in seeding order with the round they enter,
+    every tie of every round ("W2.3" = winner of tie 3 of round 2) and the sources of the following editions.
+    "successors" only rewrites those sources for a competition already in the game (a super cup). -> (built, ids)"""
+    cups = approval.get('bracketCups') or {}
+    by_id = {c['id']: c for c in doc['competitions']}
+    country, built, touched = None, 0, set()
+
+    def sources(rows, own, comp_id):
+        def league(division):
+            return {'country': country, 'comp_id': comp_id, 'division': division}
+        out = []
+        for q in rows:
+            if 'access' in q:      # every club of the member leagues, split into preliminary and first round
+                a = q['access']
+                out.append({'source': 'CUP_ACCESS', 'members': [league(d) for d in a['members']],
+                            'upper': [league(d) for d in a['upper']], 'prelim': a['prelim'],
+                            'playout_from': a['playoutFrom'], 'playout_to': a['playoutTo'],
+                            'discipline': a['discipline'], 'draw_from': a['drawFrom']})
+                continue
+            if 'winner' in q:
+                s = {'source': 'CUP_WINNER', 'competition': own if q['winner'] == 'SELF' else cups[q['winner']]['id']}
+            elif 'rank' in q:
+                s = {'source': 'LEAGUE_RANK', 'league': league(q['rank']), 'from': q['from'], 'to': q['to']}
+            else:
+                s = {'source': 'LEAGUE_MEMBERS', 'league': league(q['members']), 'skip_qualified': True}
+            if q.get('reallocate'):
+                s['reallocate'] = True
+            if q.get('elseNext'):
+                s['else_next'] = True
+            if q.get('onlyDivisions'):
+                s['only_members_of'] = [league(d) for d in q['onlyDivisions']]
+            if q.get('join'):
+                s['join_phase'] = q['join'] - 1
+            out.append(s)
+        return out
+
+    def put(old, new):
+        if old is None:
+            doc['competitions'].append(new)
+            actions[new['id']] = ('ADDED', new)
+        elif old != new:
+            doc['competitions'][doc['competitions'].index(old)] = new
+            actions[new['id']] = ('UPDATED', new)
+
+    for key, c in cups.items():
+        names = [n for n, _ in c.get('clubs') or []]      # none: the entrants come from the sources ("S1" = seed 1)
+        ids = [keys.get(native_clubs.ascii_upper(n, 16)) for n in names]
+        if None in ids or len(set(ids)) != len(ids):
+            notes.append('BLOCCATA %s: squadre mancanti o ripetute: %s' % (c['name'], ', '.join(
+                n for n, i in zip(names, ids) if not i)))
+            continue
+        country = int(ids[0].split(':')[0]) if ids else c['country']
+
+        def side(x):
+            s = re.fullmatch(r'S(\d+)', x)
+            if s:
+                return {'entry_seed': int(s.group(1))}
+            m = re.fullmatch(r'W(\d+)\.(\d+)', x)
+            return {'winner': [int(m.group(1)) - 1, int(m.group(2))]} if m else {'entry_seed': names.index(x) + 1}
+        phases = []
+        for r in c['rounds']:
+            phase = {'kind': 'KNOCKOUT', 'pairing': 'SOURCES', 'higher_home': r['higherHome'],
+                     'match': {'legs': r['legs'], 'extra_time': r['extraTime'], 'penalties': 1},
+                     'window': {'first': r['first'], 'last': r['last'], 'weekdays': 'MON,TUE,WED,THU,FRI,SAT,SUN',
+                                'rest': r.get('rest', 1)},
+                     'ties': [{'home': side(h), 'away': side(a)} for h, a in r['ties']]}
+            if r.get('drawRank'):       # level after extra time: the better placed (home) side goes on
+                phase['match'].update(penalties=0, rank_tiebreak=1)
+            if r.get('seedHosts'):
+                phase['host_rule'] = {'type': 'ENTRY_SEED_HOSTS'}
+            phases.append(phase)
+        entrants = []
+        for ident, (_, join) in zip(ids, c['clubs']):
+            e = {'club': ident, 'source': 'VERIFIED'}
+            if join > 1:
+                e['join_phase'] = join - 1
+            entrants.append(e)
+        old = by_id.get(c['id'])
+        cup = {'id': c['id'], 'packet_key': key, 'name': c['name'][:31], 'country': country,
+               'viewer_button': old.get('viewer_button', True) if old else True, 'type': 1, 'seeded_bracket': True,
+               'source': c['source'], 'match': c['match'], 'phases': phases, 'expiry': c['expiry'],
+               'first_edition': ({'year': c['firstYear'], 'entrants': entrants} if entrants
+                                 else {'year': c['firstYear'], 'from_sources': True}),
+               'next_entrants': sources(c['next'], c['id'], c['leagueCompId'])}
+        put(old, cup)
+        built += 1
+        touched.add(c['id'])
+        notes.append('COMPETIZIONE %s: id %d, %d squadre, %d turni' % (cup['name'], cup['id'], len(ids), len(phases)))
+    for u in approval.get('successors') or []:
+        old = by_id.get(u['id'])
+        if not old or country is None:
+            notes.append('BLOCCATA successione id %d: competizione non presente' % u['id'])
+            continue
+        put(old, dict(old, next_entrants=sources(u['next'], u['id'], u['leagueCompId'])))
+        built += 1
+        touched.add(u['id'])
+    return built, touched
+
+
+def postseason(work, approval, root, notes):
+    """A league's postseason (approval "postseason"): the definition kept in the research card, completed with the
+    rules and dates the user approved, written with its promotion link into league_calendar.json. -> (built, id)"""
+    p = approval.get('postseason')
+    if not p:
+        return 0, None
+    card = json.loads((root / 'docs/competition_research' / p['card']).read_text(encoding='utf-8'))
+    defn = card['familyCompilerInput']['fields'][p['field']]['definition']
+    cup = (approval.get('bracketCups') or {}).get(p['wildcardCup'])
+    if not cup:
+        notes.append('BLOCCATO playoff: coppa della wildcard non dichiarata')
+        return 0, None
+    defn['ranked_playoff']['wildcard']['competition'] = cup['id']
+    defn['ranked_playoff']['after_leagues_end'] = {'days': p['afterLeaguesEnd']}
+    for i, phase in enumerate(defn['phases']):
+        phase['match']['legs'] = int(phase['match']['legs'])
+        phase['window'] = p['window']
+        if i:
+            phase['after_phase_end'] = {'phase': 0, 'days': p['afterFirstPhase'][i - 1]}
+    defn['match'] = p['match']
+    if p.get('discipline'):
+        defn['player_discipline'] = p['discipline']
+    path = work / 'data_json/worlds/2627/competitions/league_calendar.json'
+    path.write_bytes(compile_ce.postseason_calendar(path.read_bytes(), defn, p['upperDivision']))
+    notes.append('PLAYOFF %s: id %d, %d turni, la vincitrice sale di divisione' % (
+        defn['name'], defn['id'], len(defn['phases'])))
+    return 1, defn['id']
+
+
+def league_finals(work, approval, notes):
+    """Play-off played inside a league (approval "leagueFinals"): the same finals block and match rules on every
+    listed division of league_calendar.json. The champion stays the winner of the regular table. -> divisions"""
+    f = approval.get('leagueFinals')
+    if not f:
+        return 0
+    import definition_publish as dp
+    path = work / 'data_json/worlds/2627/competitions/league_calendar.json'
+    raw = path.read_bytes()
+    cal = json.loads(raw)
+    staged = {}
+    for row in cal['leagues']:
+        if (row.get('team_number'), row.get('comp_id')) == (f['country'], f['compId']) and row.get('division') in f['divisions']:
+            new = dict(row, match_override=f['match'], finals=f['finals'], **(f.get('calendar') or {}))
+            if new != row:
+                staged[dp.selector(new)] = new
+    if staged:
+        path.write_bytes(dp.render_array_update(raw, cal, staged, dp.selector))
+        notes.append('PLAYOFF DI CAMPIONATO: %d gironi, %d turni' % (len(staged), len(f['finals']['phases'])))
+    return len(staged)
+
+
+def gazetteer(root, code):
+    """Comune records of a GeoNames country dump (tools/data_compiler/.cache/geonames/<CC>.txt) -> {name: [(lat, lon)]}"""
+    path = root / 'tools/data_compiler/.cache/geonames' / (code + '.txt')
+    out = {}
+    if path.exists():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            f = line.split(chr(9))
+            if len(f) > 7 and f[7] == 'ADM3':
+                for name in {_fold(f[1]), _fold(f[2])}:
+                    out.setdefault(name, []).append((round(float(f[4]), 4), round(float(f[5]), 4)))
+    return out
+
+
+def club_locations(work, approval, root, notes):
+    """Writes competitions/<locations> from the research list "towns" (club name, home town, "pool" for the shared
+    pool, coordinates; coordinates left out are read from the GeoNames dump). Keys and divisions come from the team
+    files. -> False if a club or a town cannot be resolved (nothing written)."""
+    geo = approval.get('geographicExchange') or {}
+    if not geo.get('towns'):
+        return True
+    research = json.loads((root / 'docs/competition_research' / geo['towns']).read_text(encoding='utf-8'))
+    teams = work / 'data_json/worlds/2627/teams'
+    name_of = approval['country']
+    country_name = next(json.loads(f.read_text(encoding='utf-8'))['country_name'] for f in sorted(teams.glob('*.json'))
+                        if json.loads(f.read_text(encoding='utf-8'))['teams'][0]['team']['country_number'] == geo['country'])
+    keys = keys_by_name(work, country_name)
+    divisions = {}
+    for f in sorted(teams.glob('*.json')):
+        for t in json.loads(f.read_text(encoding='utf-8'))['teams']:
+            divisions.setdefault((native_clubs.norm_country(country_name), t['team']['team_name']), t['team']['league'])
+    pool = {}
+    pool_file = teams / ('%s_POOL.json' % country_name.upper().replace(' ', '_'))
+    if pool_file.exists():
+        for t in json.loads(pool_file.read_text(encoding='utf-8'))['teams']:
+            pool[t['team']['team_name']] = '%d:%d' % (t['team']['country_number'], t['team']['team_ordinal'] + 1)
+    places = gazetteer(root, research.get('geonames', ''))
+    out, bad = [], []
+    for c in research['clubs']:
+        key = (pool if c.get('pool') else keys).get(c['name'])
+        point = (c['lat'], c['lon']) if 'lat' in c else None
+        if point is None:
+            found = places.get(_fold(c['town']), [])
+            point = found[0] if len(found) == 1 else None
+        if key is None or point is None:
+            bad.append(c['name'])
+            continue
+        row = {'club': key, 'name': c['name']}
+        if c.get('pool'):
+            row['pool'] = True
+        else:
+            row['division'] = divisions[(native_clubs.norm_country(country_name), c['name'])]
+        row.update(town=c['town'], lat=point[0], lon=point[1])
+        out.append(row)
+    if bad:
+        notes.append('BLOCCATE CITTA: %s' % ', '.join(bad))
+        return False
+    head = [('schema', 1), ('world', '2627'), ('country', geo['country']), ('provenance', research['provenance'])]
+    nl = chr(10)
+    lines = [' %s: %s,' % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in head]
+    clubs = (',' + nl).join('  ' + json.dumps(c, ensure_ascii=False) for c in out)
+    text = nl.join(['{'] + lines + [' "clubs": [', clubs, ' ]', '}', ''])
+    path = work / 'data_json/worlds/2627/competitions' / geo['locations']
+    if not path.exists() or json.loads(path.read_text(encoding='utf-8')) != json.loads(text):
+        path.write_bytes(text.encode('utf-8'))
+        notes.append('CITTA DEI CLUB: %d' % len(out))
+    return True
+
+
+def league_exchange(work, approval, notes, root=ROOT):
+    """Play-outs of listed divisions (approval "leaguePlayouts") and the exchange between two tiers of parallel
+    groups redrawn by geography every season (approval "geographicExchange", club places in "locations").
+    Group anchors = the mean position of the group's clubs in the starting season. -> rows changed"""
+    plays, geo = approval.get('leaguePlayouts'), approval.get('geographicExchange')
+    if not plays and not geo:
+        return 0
+    import definition_publish as dp
+    base = work / 'data_json/worlds/2627'
+    path = base / 'competitions/league_calendar.json'
+    raw = path.read_bytes()
+    cal = json.loads(raw)
+    places = {}
+    if geo and not club_locations(work, approval, root, notes):
+        return 0
+    if geo:
+        loc = json.loads((base / 'competitions' / geo['locations']).read_text(encoding='utf-8'))
+        places = {c['club']: c for c in loc['clubs']}
+    staged = {}
+    for row in cal['leagues']:
+        new = dict(row)
+        for rule in (plays, geo):
+            if not rule or (row.get('team_number'), row.get('comp_id')) != (rule['country'], rule['compId']):
+                continue
+            if rule is plays and row.get('division') in rule['divisions']:
+                new['playout'] = rule['playout']
+            if rule is geo and row.get('division') in (geo.get('bottomExchange') or {}).get('divisions', []):
+                new['playout'] = geo['bottomExchange']['playout']
+            if rule is geo and row.get('division') == 0:
+                def point(lat, lon):
+                    # integers: the game's JSON reader has no decimals
+                    return {'x': int(round(lon * 10 * geo['lonWeight'])), 'y': int(round(lat * 10000))}
+                anchors = []
+                for group in geo['upperGroups'] + geo['lowerGroups']:
+                    own = [c for c in places.values() if c.get('division') == group]
+                    anchors.append(dict(group=group, **point(sum(c['lat'] for c in own) / len(own),
+                                                             sum(c['lon'] for c in own) / len(own))))
+                new['regional_exchange'] = {
+                    'routing_policy': 'GEOGRAPHIC', 'upper_groups': geo['upperGroups'],
+                    'lower_groups': geo['lowerGroups'], 'provenance': geo['provenance'], 'anchors': anchors,
+                    'routing': [dict(club=k, **point(c['lat'], c['lon'])) for k, c in places.items()]}
+        if new != row:
+            staged[dp.selector(new)] = new
+    if geo and geo.get('bottomExchange'):
+        bottom_exchange(work, geo, notes)
+    if staged:
+        path.write_bytes(dp.render_array_update(raw, cal, staged, dp.selector))
+        notes.append('PLAYOUT E SCAMBIO: %d righe di calendario aggiornate' % len(staged))
+    return len(staged)
+
+
+def bottom_exchange(work, geo, notes):
+    """Clubs relegated out of every lower group (leagues.json): the same number comes up from the group's pool."""
+    import definition_publish as dp
+    path = work / 'data_json/worlds/2627/competitions/leagues.json'
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    def family(x):
+        return (x['comp']['team_number'], x['comp']['comp_id'])
+    row = next(x for x in data['leagues'] if family(x) == (geo['country'], geo['compId']))
+    down = geo['bottomExchange']['relegated']
+    new = dict(row, divisions=[dict(d, relegated=down) if i in geo['lowerGroups'] else d
+                               for i, d in enumerate(row['divisions'])])
+    if new != row:
+        path.write_bytes(dp.render_array_update(raw, data, {family(row): new}, family))
+        notes.append('RETROCESSIONI: %d per girone verso il pool' % down)
 
 
 def person(name):
@@ -704,6 +1076,11 @@ def run(country, apply=False, years=2, root=ROOT):
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
         ids = {c['id'] for c in json.loads(ce)['competitions']
                if str(c.get('packet_key', '')).startswith('2627:%s:' % country)}
+        approval = load_approval(country, root) or {}
+        ids |= {u['id'] for u in approval.get('successors') or []}
+        if approval.get('postseason'):
+            card = json.loads((root / 'docs/competition_research' / approval['postseason']['card']).read_text(encoding='utf-8'))
+            ids.add(card['familyCompilerInput']['fields'][approval['postseason']['field']]['definition']['id'])
         verdicts = {i: gate.verdict(report, i, years) for i in ids} if report.get('ok') else {}
         # a cup, supercup or play-off that never starts its second edition has qualifications that do not add up
         for c in json.loads(ce)['competitions']:

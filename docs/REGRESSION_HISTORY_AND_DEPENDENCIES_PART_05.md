@@ -556,6 +556,90 @@ MatchDaySync 2026 indexed archive (11 October backup, direct retrieval unavailab
 - Limite: gli spareggi del primo anno sono sorteggiati, le coppie reali non sono riprodotte. Date degli spareggi stimate.
 - Prove: verifica motore CE_PASS 2 anni; test ce_engine, ce_data, ce_admin, ce_world_cycle, universal_world_catalog, world_live rc=0. Build EXE, partita, SAVE/CONTINUE: NON PROVATI.
 
+## RG-ITA-COPPA-ITALIA (03/12/2026)
+- Inserita Coppa Italia (id 1361922, seeded_bracket, tabellone reale 2026/27, 44 squadre). Supercoppa: campione di Serie A contro vincitrice Coppa (doppietta: finalista di coppa); non piu la segnaposto 44:79.
+- Detentrice testa di serie n. 1 anche negli anni successivi (CUP_WINNER su se stessa, poi classifiche con reallocate). Le altre teste di serie sono approssimate dalle classifiche; nessun risultato reale importato.
+- Coppa Italia Serie C (id 1362178): 60 squadre, primo e secondo turno e tabellone reali 2026/27, 4 reduci dalla Coppa Italia al secondo turno, semifinali e finale a due gare. La vincitrice entra nella Coppa Italia (al posto della terza del girone C). Approssimati: accoppiamenti delle semifinali (non pubblicati) e, dagli anni dopo, ordine del tabellone e scelta delle 4 esentate (prime 2 del girone A, prima di B e di C, solo se ancora in C). La vincitrice entra nei playoff di C (vedi sotto).
+- Le due coppe e le successive della Supercoppa passano dall'inseritore: docs/competition_research/approvals/2627/ITA.json (bracketCups, successors). Ricostruite da HEAD risultano identiche; secondo passaggio senza modifiche; verifica motore CE_PASS 5 anni. Non provato dal BAT.
+- Prove: verifica motore CE_PASS 4 anni; test ce_data, ce_engine, ce_world_cycle, world_live, ce_admin. Build EXE, partita, SAVE/CONTINUE NON PROVATI.
+- Playoff nazionale di Serie C (356319490) collegato dall'inseritore (approvals/2627/ITA.json, postseason): la quarta promozione è la vincitrice, non più la migliore seconda. Date: modello 2026 approvato; regolamento di gara: modello di gioco (nei playoff le ammonizioni non portano squalifica).
+- Playoff di C: panchina 12 (regola permanente di C), ammonizioni di campionato azzerate e una giornata ogni seconda ammonizione (art. 19 c.7 CGS, letto da fonti giornalistiche).
+- Playoff di Serie D: dentro il campionato di ogni girone (leagueFinals dell'inseritore, CU 29 LND 06/10/2025). Approssimati: date, panchina 9, finestre cambi. Scartata la via a competizioni separate: leggevano la classifica della stagione precedente (stesso rischio da controllare sullo spareggio cambogiano e sui playoff di titolo dell'inseritore).
+- Motore: nuovo campo finals.title_regular (il titolo resta alla prima della stagione regolare). Test ce_data, ce_engine, ce_world_cycle, world_live, ce_admin, universal_world_catalog, ce_italy_cycle PASS; build EXE, partita, SAVE/CONTINUE NON PROVATI.
+- Serie D, calendario reale 2026/27 nei 9 gironi (06/09-02/05, soste 21/12-05/01 e 01-13/03, infrasettimanali 16/09, 06/01, 25/03, 34 giornate), da notizie di stampa sul calendario ufficiale. Playoff 2027 non ancora pubblicati: usate le date del 2026 (10 e 17 maggio). Date effettivamente generate dal pianificatore non controllate giornata per giornata.
 
-### 03/12/2026 — RG-ROSTER-EXTRA-NAME / AUS FM candidates
-AUS blocco 5/5 FM26/FM27: {"Lake Macquarie City":{"priorConservative":11,"priorDatedLiteral":12,"distinctFMNames":14,"newLiteralCandidates":1,"additionalNames":["Kooper Robson"],"nominalUnionExactAccentFolded":24,"remainingTo16Conservative":5},"South Cardiff":{"priorConservative":13,"priorDatedLiteral":13,"distinctFMNames":41,"newLiteralCandidates":32,"additionalNames":["Corey Fletcher","Tom Walker","Kaman Bol","Jamie Subat","Ethan Spiers","Jack Harrison","Anthony Carter","Jordan Clark","Izaac Terry","Daniel Martinelli","Riley Tydd","Harrison Lambley","Regan Black","Sam Modderno","Caleb Low","Lachlan Wright","Lucas Egge","Elijah Nyman","Brendon King","Vincent Asembo","Tim Razmovski","Isaac Modderno","Eli Gibson","Noah Hughes","Justin Banek","Bailey Rae","Rush Wislang","Lincoln Davies","Jay Troyer","Liam Michels","Thomas McIntyre","Charlie Gibson"],"nominalUnionExactAccentFolded":45,"remainingTo16Conservative":3},"West Wallsend":{"priorConservative":11,"priorDatedLiteral":12,"distinctFMNames":31,"newLiteralCandidates":0,"additionalNames":[],"nominalUnionExactAccentFolded":38,"remainingTo16Conservative":5},"Newcastle Croatia":{"priorConservative":8,"priorDatedLiteral":10,"distinctFMNames":7,"newLiteralCandidates":4,"additionalNames":["Guilherme Evangelista","Yuhei Sato","Luke Jovcevski","Ricky Franks"],"nominalUnionExactAccentFolded":15,"remainingTo16Conservative":8},"Port Darwin":{"priorConservative":3,"priorDatedLiteral":1,"distinctFMNames":2,"newLiteralCandidates":2,"additionalNames":["Jacob Gittens","Alexander Cleanthous"],"nominalUnionExactAccentFolded":5,"remainingTo16Conservative":13}}. Nomi candidati separati; FM26 South Cardiff contratti 2023–25, conflitti tra club; 2027 rinnovi Croatia post cutoff; Port Darwin 2 FM non certificati, ruoli discordanti; West Wallsend distinto da Wallsend FC. Nessuna promozione conteggio conservativo/cutoff, nessuna importazione. Dossier poolRosterFollowup20261203.fmSupplement20261203; ST JSON e conteggi SI, CE/K/Windows/GP/CAR NP. Precheck RG-ROSTER-EXTRA-NAME, RG-RESEARCH-SEMANTIC-DELTAS, RG-CE-SHARED-POOL-IMPORT, RG-T04/05/10/14/16/19/20; nessun writer/reader runtime modificato. HEAD cee4964e15a1724498f6c04770e83f01c1ca8763 v389.
+### RG-CE-SOURCE-STALE-SEASON (03/12/2026)
+
+- Errore verificato (dump delle edizioni CAM): `source_for` sceglie le edizioni gia' scadute all'inizio della
+  dipendente. Lo spareggio cambogiano di giugno dal 2028 rileggeva la stagione di due anni prima; anche la Premier
+  League dal 2028 prendeva il campione della League 2 di una stagione vecchia (la League 2 scade il 21/11).
+- Correzione: `season_offset` nel motore (`ExpCeSourceSpec.season_back_p1`, incluso in `def_hash` solo se presente)
+  e nell'inseritore. CAM reinserito con verifica motore a 5 anni CE_PASS; test CE rc=0.
+- Limite: build Windows, gameplay e SAVE/CONTINUE in gioco non provati. Nessun controllo analogo fatto sugli altri
+  paesi con fonti tra competizioni a calendario sfasato.
+
+### RG-ITA-D-REGOLE-UFFICIALI (03/12/2026)
+
+- Verificato sui comunicati 2026/27: CU 28 07/10/2026 (play-off: 2a-5a e 3a-4a gara unica, finale unica in casa della
+  meglio classificata, supplementari poi posizione, un cambio in piu' nei supplementari, nessun distacco punti);
+  CU 1 LND (9 in lista, 5 cambi); CU 9 (calendario D, coincide con quello inserito); CU 11 (play-out).
+- Corretto: Serie D senza limite di interruzioni per i cambi (`windows` 0). Il limite IFAB 2026 di tre riguarda
+  massime divisioni e nazionali; il CU LND non ne pone (deduzione dal testo, non dichiarazione esplicita).
+- Aperto: date dei play-off 2027 non pubblicate (restano +7/+14 giorni, domande all'utente); ammonizioni di D non
+  modellate; classifica avulsa di D non controllata.
+
+### RG-ITA-D-162 (03/12/2026, aperto)
+
+- Verificato: Serie D reale 2026/27 = 162 club (CU 9 "gironi a 18"; regolamento Coppa D 68 preliminare + 94). Il
+  gioco ne ha 156. La Coppa Italia Serie D reale non e' inseribile senza i 6 mancanti.
+- Scambio C/D: il motore ha `ranked_playoff` e `regional_exchange` (percorsi fissi per club); non riforma i gironi
+  per geografia e `club_locations.json` non esiste. Non implementato; nessuna modifica fatta.
+
+- 03/12/2026: l'utente approva le date dei play-off D sul modello 2026 (+7/+14 giorni; 9 e 16 maggio 2027).
+
+- 03/12/2026, CHIUSO (dati e test isolati): i 6 club mancanti erano gia' nel gioco in `ITALY_POOL.json` (194:0-5) con
+  rose a nomi reali. L'utente chiede di aggiungerli; spostati con l'inseritore (`leagueClubs`) in `ITALY_2.json`
+  (file 100), stessa identita', vecchia chiave come alias, nessun giocatore TEST creato. D = 9 gironi da 18 (162).
+  Girone: Lascaris A, Pavonese B, Virtus Bolzano C, Grassina E, Citta di Anagni G, Melfi H.
+- Limite: i record restano nel pool OG fisso (`world_data.c`, `team_pool.c`, solo vecchio percorso di carriera OG,
+  non il CE 2627); gameplay Windows e CAR NON PROVATI. Verificare duplicati se quel percorso viene riusato.
+
+### RG-ITA-CD-GEOGRAFIA (03/12/2026, dati e test isolati; Windows/gameplay/CAR NON PROVATI)
+
+- Play-out di C (16-19, 17-18, andata/ritorno, +13/+20 giorni, saltati oltre 8 punti; fonte it.wikipedia, testo ufficiale
+  non trovato) e scambio C/D 9<->9 con `regional_exchange.routing_policy=GEOGRAPHIC`: ogni stagione i 60 club di C e i
+  162 di D sono ridistribuiti minimizzando la distanza dal centro 2026 di ogni girone (metodo di gioco approvato
+  dall'utente, non regola federale). Squadre B nello stesso girone non vietate. Citta': it.wikipedia; coordinate:
+  GeoNames (CC BY 4.0), `competitions/club_locations.json`.
+- ERRORE CORRETTO: dopo i sei club aggiunti `leagues.json` dichiarava ancora 17 per sei gironi di D: il catalogo
+  avrebbe scartato quei campionati. I test non lo vedevano perche' i mock ignoravano il file squadre 100. Ora il
+  mock e' consapevole del segmento e l'inseritore aggiorna le dimensioni.
+- Il lettore JSON del progetto NON accetta numeri decimali: usare interi nei dati runtime.
+- APERTO: gli alias di `team_files.json` verso un file segmento sono scritti "file:ordinale+1" ("100:2") mentre la
+  chiave CE del club e' "paese:slot+1" ("20:258"); anche `keys_by_name` dell'inseritore ha lo stesso limite
+  (da correggere prima di nominare quei club in una coppa).
+- APERTO: Coppa Italia Serie D (motore max 128 squadre; preliminare dagli anni successivi: 9 retrocesse dalla C +
+  59 peggio classificate di D, approvato dall'utente).
+
+### RG-ITA-D-POOL (03/12/2026, dati e test isolati; Windows/gameplay/CAR NON PROVATI)
+
+- D: play-out 13-16 e 14-15 (gara unica, saltati con 8+ punti), 4 retrocessioni per girone verso il pool e 4 risalite.
+  Pool "per girone" senza stato salvato: club in nessuna divisione piu' vicini al centro del girone, estratti per
+  stagione; se mancano, i piu' vicini rimasti. 36 club di `ITALY_POOL.json` (file 194, rose reali), coordinate in
+  `club_locations.json` (aggiunte con script a parte: APERTO portarlo nell'importatore). San Marino collocato a
+  Verucchio. Con 36 club esatti salgono tutti quelli scesi l'anno prima.
+- APERTO: i club del pool non sono nel menu squadre di START finche' sono nel file 194 (non verificato in gioco);
+  data play-out 2027 sul modello 2026; Coppa Italia Serie D non inserita.
+
+## RG-ITA-COPPA-D (03/12/2026)
+
+- V: Coppa Italia Serie D (162 club, 8 turni) inserita con l'importatore; preliminare e primo turno 2026 veri.
+- V: motore: `EXP_CE_MAX_ENTRANTS` 128 -> 192; sorgente `CUP_ACCESS`; le partite di una divisione archiviata non si
+  potano finche' la coppa dell'anno dopo non ha i partecipanti (servono classifica e cartellini).
+- V (test isolato, 2027-2029): 68 al preliminare = 36 nuovi, 9 dalla C, 18 dal play-out, 1 disciplina, 4 estratti tra i 10 migliori rimasti (utente 03/12).
+- Il test deve ripristinare la tabella cartellini (nel gioco lo fa `expanded_universal_live.c`).
+- Approssimazioni: tabellone degli anni dopo il 2026 (nord-sud, non sorteggio vero); alternanza casa/trasferta e
+  azzeramento ammonizioni non modellati.
+- NP: build Windows, gioco, CAR reale.
+- V: `club_locations.json` ora scritto dall'importatore (rigenerato identico, 298 club).
+- Aperto: alias di `team_files.json` per il file 100 in formato `file:ordinale`.

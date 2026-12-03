@@ -23,9 +23,10 @@ WorldId World_Current(void){return WORLD_2627;}
 /* v311: definitions.c loads the shared pool (identity helpers of the native world) */
 /* v317 START regression: actual baked native end, not an all-zero mock. */
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f;}
-uint16_t World_Slot(uint8_t f,uint8_t o){(void)f;return o;}
-uint16_t World_SlotTeam(uint8_t c,uint16_t slot){return (uint16_t)(((uint16_t)c<<8)|slot);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f;}   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u?256u:0u)+o);}
+uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
+    return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
 {snprintf(buf,sz,"../%s",rel);return buf;}
@@ -169,7 +170,7 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==16u /* 11 + Cambodian leagues, play-off, Hun Sen Cup and Super Cup, published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
+    assert(json==20u /* 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
     assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;

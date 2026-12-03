@@ -250,12 +250,18 @@
       "type": 1,
       "source": "25/11/2026 approved brief: first edition single final Inter-Lazio, GAME_TEMPLATE date 22/12/2026, edition change 21/12; competition NOT in the original OG catalogue (first competition added entirely through the CE, no OG slot).",
       "authentic_regulation": {
-        "bench": 7, "substitutions": 5, "extra_time_minutes": 30, "penalties": true,
+        "bench": 7,
+        "substitutions": 5,
+        "extra_time_minutes": 30,
+        "penalties": true,
         "note": "research card EUROPE/ITA/2627/SUPERCUP.json: 5 substitutions, 3 windows, match list max 26 (= 11 + bench 15); applied by the engine since v333; the older bench-7 figure is superseded"
       },
       "og_reference": {
         "competition": "Serie A (leagues.json _italianLeague, division 0)",
-        "applied": { "bench": 5, "subs": 3 },
+        "applied": {
+          "bench": 5,
+          "subs": 3
+        },
         "reason": "same country, OG-native substitution limits; modern bench/substitution rules are not representable without changing the OG bench limit (not approved)"
       },
       "match": {
@@ -282,7 +288,8 @@
             "first": "12-22",
             "last": "12-22",
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
-            "rest": 0, "international_breaks": "FIFA"
+            "rest": 0,
+            "international_breaks": "FIFA"
           }
         }
       ],
@@ -291,14 +298,33 @@
         "year_offset": 1
       },
       "next_entrants": [
-        { "source": "LEAGUE_RANK", "league": { "country": 20, "comp_id": 61, "division": 0 }, "from": 1, "to": 1 },
-        { "source": "LISTED", "count": 1, "clubs": ["44:79"] }
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 0
+          },
+          "from": 1,
+          "to": 1
+        },
+        {
+          "source": "CUP_WINNER",
+          "competition": 1361922,
+          "else_next": true
+        }
       ],
       "first_edition": {
         "year": 2026,
         "entrants": [
-          { "club": "20:1", "source": "VERIFIED" },
-          { "club": "20:9", "source": "VERIFIED" }
+          {
+            "club": "20:1",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:9",
+            "source": "VERIFIED"
+          }
         ]
       }
     }
@@ -827,7 +853,8 @@
           "source": "LEAGUE_RANK",
           "competition": 6539522,
           "from": 1,
-          "to": 1
+          "to": 1,
+          "season_offset": 1
         },
         {
           "source": "CUP_WINNER",
@@ -990,13 +1017,15 @@
           "source": "LEAGUE_RANK",
           "competition": 6539266,
           "from": 10,
-          "to": 10
+          "to": 10,
+          "season_offset": 1
         },
         {
           "source": "LEAGUE_RANK",
           "competition": 6539522,
           "from": 2,
-          "to": 2
+          "to": 2,
+          "season_offset": 1
         }
       ],
       "viewer_button": true
@@ -1310,6 +1339,4920 @@
         }
       ],
       "viewer_button": true
+    },
+    {
+      "id": 1362178,
+      "packet_key": "2627:ITA:NATIONAL_CUP:coppa italia serie c",
+      "name": "COPPA ITALIA SERIE C",
+      "country": 20,
+      "viewer_button": true,
+      "type": 1,
+      "seeded_bracket": true,
+      "source": "03/12/2026: real 2026/27 first and second round ties and bracket (it.wikipedia Coppa Italia Serie C 2026-2027; rules research row 323); semi-final pairing and later-edition draw order are game approximations; no real result imported.",
+      "match": {
+        "bench": 15,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-14",
+            "last": "08-16",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "entry_seed": 5
+              },
+              "away": {
+                "entry_seed": 6
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 7
+              },
+              "away": {
+                "entry_seed": 8
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 9
+              },
+              "away": {
+                "entry_seed": 10
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 11
+              },
+              "away": {
+                "entry_seed": 12
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 13
+              },
+              "away": {
+                "entry_seed": 14
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 15
+              },
+              "away": {
+                "entry_seed": 16
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 17
+              },
+              "away": {
+                "entry_seed": 18
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 19
+              },
+              "away": {
+                "entry_seed": 20
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 21
+              },
+              "away": {
+                "entry_seed": 22
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 23
+              },
+              "away": {
+                "entry_seed": 24
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 25
+              },
+              "away": {
+                "entry_seed": 26
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 27
+              },
+              "away": {
+                "entry_seed": 28
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 29
+              },
+              "away": {
+                "entry_seed": 30
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 31
+              },
+              "away": {
+                "entry_seed": 32
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 33
+              },
+              "away": {
+                "entry_seed": 34
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 35
+              },
+              "away": {
+                "entry_seed": 36
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 37
+              },
+              "away": {
+                "entry_seed": 38
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 39
+              },
+              "away": {
+                "entry_seed": 40
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 41
+              },
+              "away": {
+                "entry_seed": 42
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 43
+              },
+              "away": {
+                "entry_seed": 44
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 45
+              },
+              "away": {
+                "entry_seed": 46
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 47
+              },
+              "away": {
+                "entry_seed": 48
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 49
+              },
+              "away": {
+                "entry_seed": 50
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 51
+              },
+              "away": {
+                "entry_seed": 52
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 53
+              },
+              "away": {
+                "entry_seed": 54
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 55
+              },
+              "away": {
+                "entry_seed": 56
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 57
+              },
+              "away": {
+                "entry_seed": 58
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 59
+              },
+              "away": {
+                "entry_seed": 60
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "09-01",
+            "last": "09-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  0,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 1
+              },
+              "away": {
+                "winner": [
+                  0,
+                  7
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  11
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  9
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  13
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  12
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  10
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 2
+              },
+              "away": {
+                "winner": [
+                  0,
+                  14
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  19
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  21
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  20
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  16
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  17
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  18
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 3
+              },
+              "away": {
+                "winner": [
+                  0,
+                  15
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 4
+              },
+              "away": {
+                "winner": [
+                  0,
+                  22
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  26
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  25
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  23
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  28
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  27
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "10-27",
+            "last": "10-28",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  12
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  10
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  9
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  11
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  14
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  15
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  13
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  16
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-08",
+            "last": "12-08",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  2,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  4
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  6
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 2,
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-13",
+            "last": "01-26",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  3,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 2,
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "03-17",
+            "last": "03-31",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  4,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "expiry": {
+        "date": "07-31",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "20:41",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:61",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:89",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:81",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:44",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:55",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:46",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:68",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:49",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:51",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:47",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:42",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:57",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:59",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:43",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:60",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:50",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:58",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:78",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:90",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:54",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:56",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:77",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:74",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:53",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:63",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:67",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:75",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:48",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:52",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:45",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:69",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:88",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:87",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:93",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:99",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:64",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:65",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:70",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:66",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:96",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:91",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:97",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:86",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:76",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:73",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:84",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:100",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:79",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:72",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:85",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:83",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:82",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:98",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:62",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:92",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:95",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:94",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:71",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:80",
+            "source": "VERIFIED"
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 2
+          },
+          "from": 1,
+          "to": 2,
+          "only_members_of": [
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 2
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 3
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 4
+            }
+          ],
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 3
+          },
+          "from": 1,
+          "to": 1,
+          "only_members_of": [
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 2
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 3
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 4
+            }
+          ],
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 4
+          },
+          "from": 1,
+          "to": 1,
+          "only_members_of": [
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 2
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 3
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 4
+            }
+          ],
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 2
+          },
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 3
+          },
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 4
+          },
+          "skip_qualified": true
+        }
+      ]
+    },
+    {
+      "id": 1361922,
+      "packet_key": "2627:ITA:NATIONAL_CUP:coppa italia",
+      "name": "COPPA ITALIA",
+      "country": 20,
+      "viewer_button": true,
+      "type": 1,
+      "seeded_bracket": true,
+      "source": "03/12/2026: real 2026/27 seeding and bracket (it.wikipedia Coppa Italia 2026-2027, rules research row 322); round windows from the published calendar; no real result imported. Later editions: seeds from final tables (game approximation of the real seeding; Coppa Italia C winner not yet connected).",
+      "match": {
+        "bench": 15,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-08",
+            "last": "08-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "entry_seed": 37
+              },
+              "away": {
+                "entry_seed": 41
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 38
+              },
+              "away": {
+                "entry_seed": 42
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 39
+              },
+              "away": {
+                "entry_seed": 43
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 40
+              },
+              "away": {
+                "entry_seed": 44
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-14",
+            "last": "08-17",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "entry_seed": 9
+              },
+              "away": {
+                "entry_seed": 29
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 10
+              },
+              "away": {
+                "entry_seed": 30
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 11
+              },
+              "away": {
+                "entry_seed": 31
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 12
+              },
+              "away": {
+                "entry_seed": 32
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 13
+              },
+              "away": {
+                "winner": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 14
+              },
+              "away": {
+                "winner": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 20
+              },
+              "away": {
+                "entry_seed": 28
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 15
+              },
+              "away": {
+                "winner": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 16
+              },
+              "away": {
+                "winner": [
+                  0,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 17
+              },
+              "away": {
+                "entry_seed": 25
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 18
+              },
+              "away": {
+                "entry_seed": 26
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 19
+              },
+              "away": {
+                "entry_seed": 27
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 22
+              },
+              "away": {
+                "entry_seed": 34
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 23
+              },
+              "away": {
+                "entry_seed": 35
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 24
+              },
+              "away": {
+                "entry_seed": 36
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 21
+              },
+              "away": {
+                "entry_seed": 33
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "09-01",
+            "last": "09-15",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  16
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  4
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  7
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  12
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  11
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  10
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  6
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  13
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  9
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  15
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  8
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  14
+                ]
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-01",
+            "last": "01-26",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "entry_seed": 1
+              },
+              "away": {
+                "winner": [
+                  2,
+                  7
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 2
+              },
+              "away": {
+                "winner": [
+                  2,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 3
+              },
+              "away": {
+                "winner": [
+                  2,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 4
+              },
+              "away": {
+                "winner": [
+                  2,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 5
+              },
+              "away": {
+                "winner": [
+                  2,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 6
+              },
+              "away": {
+                "winner": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 7
+              },
+              "away": {
+                "winner": [
+                  2,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 8
+              },
+              "away": {
+                "winner": [
+                  2,
+                  5
+                ]
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "02-03",
+            "last": "02-10",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  3,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  2
+                ]
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 2,
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "03-02",
+            "last": "04-21",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  4,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  4,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  4
+                ]
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "05-19",
+            "last": "05-19",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  5,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  5,
+                  2
+                ]
+              }
+            }
+          ],
+          "host_rule": {
+            "type": "ENTRY_SEED_HOSTS"
+          }
+        }
+      ],
+      "expiry": {
+        "date": "07-31",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "20:1",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:2",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:3",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:4",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:5",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:6",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:7",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:8",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "20:9",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:10",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:11",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:12",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:13",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:14",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:15",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:16",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:17",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:18",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:19",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:20",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:34",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:35",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:36",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:22",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:21",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:23",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:24",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:25",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:28",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:26",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:27",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:29",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:30",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:31",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:32",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:33",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:37",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:38",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:39",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:40",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:81",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:41",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:61",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:89",
+            "source": "VERIFIED"
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "CUP_WINNER",
+          "competition": 1361922,
+          "join_phase": 3
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 0
+          },
+          "from": 1,
+          "to": 7,
+          "reallocate": true,
+          "join_phase": 3
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 0
+          },
+          "from": 8,
+          "to": 16,
+          "reallocate": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 1
+          },
+          "from": 1,
+          "to": 3,
+          "reallocate": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 0
+          },
+          "from": 18,
+          "to": 20,
+          "reallocate": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 1
+          },
+          "from": 4,
+          "to": 16,
+          "reallocate": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 2
+          },
+          "from": 1,
+          "to": 1,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 3
+          },
+          "from": 1,
+          "to": 1,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 4
+          },
+          "from": 1,
+          "to": 1,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "CUP_WINNER",
+          "competition": 1362178,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 2
+          },
+          "from": 2,
+          "to": 2,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 3
+          },
+          "from": 2,
+          "to": 2,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 4
+          },
+          "from": 2,
+          "to": 2,
+          "reallocate": true,
+          "join_phase": 0
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 20,
+            "comp_id": 61,
+            "division": 2
+          },
+          "from": 3,
+          "to": 3,
+          "reallocate": true,
+          "join_phase": 0
+        }
+      ]
+    },
+    {
+      "id": 1362434,
+      "packet_key": "2627:ITA:NATIONAL_CUP:coppa italia serie d",
+      "name": "COPPA ITALIA SERIE D",
+      "country": 20,
+      "viewer_button": true,
+      "type": 1,
+      "seeded_bracket": true,
+      "source": "03/12/2026: real 2026/27 preliminary and first round ties and bracket (it.wikipedia Coppa Italia Serie D 2026-2027, PDF given by the user); penalties without extra time, semi-finals and final over two legs; semi-final pairing 1v2 3v4 as published. Later editions: preliminary round of 68 (36 promoted, relegated from C, 18 play-out survivors, 1 worst card total, the rest drawn among the 10 best left out: user 03/12/2026 in place of the repechage), bracket places filled north to south (approximation of the real draw); no real result imported.",
+      "match": {
+        "bench": 9,
+        "subs": 5,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-22",
+            "last": "08-23",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "entry_seed": 1
+              },
+              "away": {
+                "entry_seed": 2
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 3
+              },
+              "away": {
+                "entry_seed": 4
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 5
+              },
+              "away": {
+                "entry_seed": 6
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 7
+              },
+              "away": {
+                "entry_seed": 8
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 9
+              },
+              "away": {
+                "entry_seed": 10
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 11
+              },
+              "away": {
+                "entry_seed": 12
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 13
+              },
+              "away": {
+                "entry_seed": 14
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 15
+              },
+              "away": {
+                "entry_seed": 16
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 17
+              },
+              "away": {
+                "entry_seed": 18
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 19
+              },
+              "away": {
+                "entry_seed": 20
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 21
+              },
+              "away": {
+                "entry_seed": 22
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 23
+              },
+              "away": {
+                "entry_seed": 24
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 25
+              },
+              "away": {
+                "entry_seed": 26
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 27
+              },
+              "away": {
+                "entry_seed": 28
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 29
+              },
+              "away": {
+                "entry_seed": 30
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 31
+              },
+              "away": {
+                "entry_seed": 32
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 33
+              },
+              "away": {
+                "entry_seed": 34
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 35
+              },
+              "away": {
+                "entry_seed": 36
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 37
+              },
+              "away": {
+                "entry_seed": 38
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 39
+              },
+              "away": {
+                "entry_seed": 40
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 41
+              },
+              "away": {
+                "entry_seed": 42
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 43
+              },
+              "away": {
+                "entry_seed": 44
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 45
+              },
+              "away": {
+                "entry_seed": 46
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 47
+              },
+              "away": {
+                "entry_seed": 48
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 49
+              },
+              "away": {
+                "entry_seed": 50
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 51
+              },
+              "away": {
+                "entry_seed": 52
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 53
+              },
+              "away": {
+                "entry_seed": 54
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 55
+              },
+              "away": {
+                "entry_seed": 56
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 57
+              },
+              "away": {
+                "entry_seed": 58
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 59
+              },
+              "away": {
+                "entry_seed": 60
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 61
+              },
+              "away": {
+                "entry_seed": 62
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 63
+              },
+              "away": {
+                "entry_seed": 64
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 65
+              },
+              "away": {
+                "entry_seed": 66
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 67
+              },
+              "away": {
+                "entry_seed": 68
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-29",
+            "last": "08-30",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  0,
+                  6
+                ]
+              },
+              "away": {
+                "entry_seed": 69
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 70
+              },
+              "away": {
+                "entry_seed": 71
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 72
+              },
+              "away": {
+                "entry_seed": 73
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 74
+              },
+              "away": {
+                "entry_seed": 75
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 76
+              },
+              "away": {
+                "entry_seed": 77
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  15
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  17
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 78
+              },
+              "away": {
+                "entry_seed": 79
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 80
+              },
+              "away": {
+                "entry_seed": 81
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  23
+                ]
+              },
+              "away": {
+                "entry_seed": 82
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 83
+              },
+              "away": {
+                "entry_seed": 84
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 85
+              },
+              "away": {
+                "winner": [
+                  0,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  5
+                ]
+              },
+              "away": {
+                "entry_seed": 86
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  3
+                ]
+              },
+              "away": {
+                "entry_seed": 87
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 88
+              },
+              "away": {
+                "entry_seed": 89
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 90
+              },
+              "away": {
+                "entry_seed": 91
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 92
+              },
+              "away": {
+                "entry_seed": 93
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  8
+                ]
+              },
+              "away": {
+                "entry_seed": 94
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  9
+                ]
+              },
+              "away": {
+                "entry_seed": 95
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 96
+              },
+              "away": {
+                "winner": [
+                  0,
+                  7
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 97
+              },
+              "away": {
+                "entry_seed": 98
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 99
+              },
+              "away": {
+                "winner": [
+                  0,
+                  10
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 100
+              },
+              "away": {
+                "entry_seed": 101
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  11
+                ]
+              },
+              "away": {
+                "entry_seed": 102
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 103
+              },
+              "away": {
+                "entry_seed": 104
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 105
+              },
+              "away": {
+                "entry_seed": 106
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 107
+              },
+              "away": {
+                "entry_seed": 108
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  12
+                ]
+              },
+              "away": {
+                "entry_seed": 109
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 110
+              },
+              "away": {
+                "winner": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  13
+                ]
+              },
+              "away": {
+                "entry_seed": 111
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 112
+              },
+              "away": {
+                "winner": [
+                  0,
+                  14
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 113
+              },
+              "away": {
+                "entry_seed": 114
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 115
+              },
+              "away": {
+                "winner": [
+                  0,
+                  16
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 116
+              },
+              "away": {
+                "entry_seed": 117
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 118
+              },
+              "away": {
+                "entry_seed": 119
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 120
+              },
+              "away": {
+                "entry_seed": 121
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 122
+              },
+              "away": {
+                "entry_seed": 123
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 124
+              },
+              "away": {
+                "winner": [
+                  0,
+                  24
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  18
+                ]
+              },
+              "away": {
+                "entry_seed": 125
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 126
+              },
+              "away": {
+                "entry_seed": 127
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 128
+              },
+              "away": {
+                "entry_seed": 129
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 130
+              },
+              "away": {
+                "entry_seed": 131
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  21
+                ]
+              },
+              "away": {
+                "winner": [
+                  0,
+                  22
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 132
+              },
+              "away": {
+                "winner": [
+                  0,
+                  19
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  2
+                ]
+              },
+              "away": {
+                "entry_seed": 133
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 134
+              },
+              "away": {
+                "winner": [
+                  0,
+                  25
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 135
+              },
+              "away": {
+                "entry_seed": 136
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 137
+              },
+              "away": {
+                "entry_seed": 138
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 139
+              },
+              "away": {
+                "entry_seed": 140
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 141
+              },
+              "away": {
+                "entry_seed": 142
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  26
+                ]
+              },
+              "away": {
+                "entry_seed": 143
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  28
+                ]
+              },
+              "away": {
+                "entry_seed": 144
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 145
+              },
+              "away": {
+                "entry_seed": 146
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 147
+              },
+              "away": {
+                "winner": [
+                  0,
+                  27
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 148
+              },
+              "away": {
+                "winner": [
+                  0,
+                  20
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 149
+              },
+              "away": {
+                "entry_seed": 150
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 151
+              },
+              "away": {
+                "entry_seed": 152
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 153
+              },
+              "away": {
+                "winner": [
+                  0,
+                  29
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 154
+              },
+              "away": {
+                "entry_seed": 155
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 156
+              },
+              "away": {
+                "winner": [
+                  0,
+                  30
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 157
+              },
+              "away": {
+                "winner": [
+                  0,
+                  31
+                ]
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 158
+              },
+              "away": {
+                "entry_seed": 159
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  32
+                ]
+              },
+              "away": {
+                "entry_seed": 160
+              }
+            },
+            {
+              "home": {
+                "entry_seed": 161
+              },
+              "away": {
+                "winner": [
+                  0,
+                  33
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  0,
+                  34
+                ]
+              },
+              "away": {
+                "entry_seed": 162
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "10-07",
+            "last": "10-21",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  19
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  17
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  23
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  18
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  24
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  28
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  25
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  31
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  26
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  29
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  27
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  30
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  20
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  21
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  12
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  11
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  15
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  13
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  14
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  16
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  32
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  34
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  6
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  33
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  22
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  36
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  38
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  35
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  46
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  45
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  43
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  37
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  40
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  49
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  8
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  39
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  48
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  47
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  52
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  54
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  42
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  41
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  51
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  50
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  10
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  57
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  56
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  55
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  58
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  53
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  61
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  59
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  60
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  62
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  63
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  64
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  9
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  44
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "10-28",
+            "last": "11-04",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  2,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  6
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  10
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  9
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  11
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  12
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  13
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  14
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  17
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  32
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  19
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  18
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  20
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  21
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  23
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  22
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  25
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  24
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  26
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  27
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  28
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  29
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  30
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  31
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  2,
+                  16
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  15
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "11-18",
+            "last": "12-02",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  3,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  1
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  6
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  5
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  7
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  16
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  9
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  13
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  12
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  14
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  15
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  3,
+                  10
+                ]
+              },
+              "away": {
+                "winner": [
+                  3,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-09",
+            "last": "12-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  4,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  7
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  4,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  3
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  4,
+                  4
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  8
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  4,
+                  5
+                ]
+              },
+              "away": {
+                "winner": [
+                  4,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 2,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-20",
+            "last": "02-03",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 13
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  5,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  5,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  5,
+                  3
+                ]
+              },
+              "away": {
+                "winner": [
+                  5,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "match": {
+            "legs": 2,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "02-17",
+            "last": "03-03",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 13
+          },
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  6,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  6,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "expiry": {
+        "date": "07-31",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "20:134",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:258",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:198",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:199",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:147",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:259",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:150",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:148",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:149",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:146",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:131",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:151",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:115",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:110",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:114",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:112",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:113",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:257",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:117",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:116",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:161",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:111",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:166",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:164",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:168",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:169",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:162",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:163",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:182",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:185",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:132",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:133",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:165",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:202",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:260",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:184",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:181",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:167",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:261",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:221",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:219",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:220",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:218",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:217",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:200",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:183",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:204",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:186",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:201",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:203",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:233",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:238",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:232",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:236",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:216",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:237",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:235",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:262",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:254",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:234",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:249",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:255",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:251",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:253",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:250",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:252",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:256",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:246",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "20:144",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:143",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:141",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:118",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:152",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:119",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:160",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:177",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:175",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:174",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:170",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:214",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:210",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:196",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:231",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:226",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:139",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:140",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:129",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:145",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:138",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:137",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:142",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:135",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:136",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:103",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:108",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:102",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:105",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:109",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:107",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:104",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:101",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:106",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:125",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:126",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:123",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:124",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:121",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:157",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:128",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:122",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:155",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:156",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:127",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:130",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:153",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:158",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:178",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:120",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:159",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:171",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:180",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:154",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:176",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:172",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:179",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:212",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:206",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:205",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:213",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:208",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:215",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:173",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:191",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:195",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:194",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:187",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:197",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:189",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:193",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:192",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:188",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:190",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:211",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:225",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:207",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:229",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:209",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:230",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:224",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:222",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:227",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:223",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:228",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:243",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:245",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:240",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:244",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:239",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:242",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:248",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:241",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "20:247",
+            "source": "VERIFIED",
+            "join_phase": 1
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "CUP_ACCESS",
+          "members": [
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 5
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 6
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 7
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 8
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 9
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 10
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 11
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 12
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 13
+            }
+          ],
+          "upper": [
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 2
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 3
+            },
+            {
+              "country": 20,
+              "comp_id": 61,
+              "division": 4
+            }
+          ],
+          "prelim": 68,
+          "playout_from": 13,
+          "playout_to": 16,
+          "discipline": 1,
+          "draw_from": 10
+        }
+      ]
     }
   ]
 }

@@ -6,6 +6,7 @@
  * MOCKED: the OG match (deterministic scores), the disk, the first editions (synthetic seasons that
  * start after 1 July 2026: the real 2026 history is not replayed). NOT gameplay, NOT Windows. */
 #include <assert.h>
+#include "expanded_ce_discipline.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,9 +42,10 @@ void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f;}
-uint16_t World_Slot(uint8_t f,uint8_t o){(void)f;return o;}
-uint16_t World_SlotTeam(uint8_t c,uint16_t slot){return (uint16_t)(((uint16_t)c<<8)|slot);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f;}   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u?256u:0u)+o);}
+uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
+    return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
 {snprintf(buf,sz,"../%s",rel);return buf;}
@@ -107,6 +109,7 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
     if(s_ran_n<sizeof s_ran/sizeof *s_ran)s_ran[s_ran_n++]=f->event_id;
     memset(w,0,sizeof *w);
     w->key=f->key;w->home=f->home;w->away=f->away;w->day_index=f->day_index;
+    w->disc_home=(uint16_t)((v>>32)%5u);w->disc_away=(uint16_t)((v>>40)%5u);w->disc_known=1u;(void)ExpCeDisc_Record(f->event_id,w->disc_home,w->disc_away);
     if(ExpCeAdmin_Decide(f,&admin,&why)){++s_admin;w->score=admin;w->valid=1u;return 1;}
     assert(ExpCe_RulesForFixture(f,&mr,NULL));
     assert(ExpCeTie_MatchContext(R(),f,&mr,&decides,&h1,&a1));
@@ -166,7 +169,9 @@ static void run_until(int32_t until)
 }
 
 /* ---- first seasons of the 14 Italian divisions with the real club sets (ITALY.json: league = division) ---- */
-static uint32_t s_sz[14]={20,20,20,20,20,17,17,17,18,17,18,17,17,18};
+static uint32_t s_sz[14]={20,20,20,20,20,18,18,18,18,18,18,18,18,18};
+/* the six Serie D clubs of ITALY_2.json (slot 256 + ordinal, key = slot + 1): one more in their girone */
+static const uint32_t s_extra[14]={0,0,0,0,0,257,258,259,0,260,0,261,262,0};
 static uint32_t s_slot0[14]={1,21,41,61,81,101,118,135,152,170,187,205,222,239};
 typedef struct Em{ExpandedUniversalFixture *out;uint32_t n,clubs;uint32_t slot0;uint8_t div;
     uint32_t comp;int32_t start,day0,step;} Em;
@@ -176,6 +181,7 @@ static int em_rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t 
     ExpandedUniversalFixture *f=&x->out[x->n++];
     const uint32_t per=(x->clubs&1u)?x->clubs:x->clubs-1u;
     memset(f,0,sizeof *f);
+    if(s_extra[x->div]){h=h==x->clubs-1u?s_extra[x->div]-x->slot0:h;a=a==x->clubs-1u?s_extra[x->div]-x->slot0:a;}
     f->home=(ExpandedClubKey){WORLD_2627,(20u<<16)|(x->slot0+h),EXP_PARTICIPANT_CLUB};
     f->away=(ExpandedClubKey){WORLD_2627,(20u<<16)|(x->slot0+a),EXP_PARTICIPANT_CLUB};
     f->day_index=x->day0+x->step*(int32_t)(cycle*per+round);
@@ -261,11 +267,13 @@ static void save_restore(void)
     assert(Expanded_AutoCareer_SaveChecked("it-cycle"));
     assert(s_disk_len<(int)sizeof disk-1);
     memcpy(disk,s_disk,(size_t)s_disk_len);len=s_disk_len;disk[len]=0;
+    char *cards=ExpCeDisc_Encode(); /* the game restores this table in expanded_universal_live.c */
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
     assert(ExpandedUniversal_CarValidate(disk,len));
     assert(ExpandedUniversal_CarRestore(disk,len));
+    if(cards){assert(ExpCeDisc_Decode(cards));free(cards);}
     {   char *hex=ExpandedUniversal_CarTakeLifecycle();
         assert(hex && ExpCe_DecodeHex(hex,strlen(hex),WORLD_2627));free(hex);
     }
@@ -350,11 +358,11 @@ int main(void)
                 uint32_t q;
                 const uint32_t c=latest->entrants[k].club.stable_club;
                 for(q=0u;q<k;++q)assert(latest->entrants[q].club.stable_club!=c);
-                assert((c>>16)==20u);
+                assert((c>>16)==20u || (c>>16)==194u);   /* 194 = clubs that came up from a Serie D pool (they may keep climbing) */
             }
             seen+=latest->nentrants;
         }
-        assert(seen==256u);
+        assert(seen==262u);
         if(m==1u) {                                   /* settled date: nobody in two divisions */
             uint32_t a,b;
             for(a=0u;a<14u;++a)for(b=a+1u;b<14u;++b) {
@@ -384,6 +392,14 @@ int main(void)
             assert(!has_key(an,relA[j]) && has_key(bn,relA[j]));              /* relegated from A: in B next season */
             assert(has_key(an,upB[j]) && !has_key(bn,upB[j]));                /* promoted from B: in A, no longer in B */
         }
+        {   /* Serie C: the fourth club that goes up is the winner of the national play-off */
+            const ExpCeEdition *pf=edition_of(356319490u,(uint16_t)y);
+            uint32_t g;
+            assert(pf && pf->state>=EXP_CE_ED_COMPLETED && pf->nfinal>=2u);
+            assert(has_key(bn,pf->final_order[0]) && !has_key(b,pf->final_order[0]));
+            for(g=2u;g<5u;++g)assert(edition_of(it_comp(g),(uint16_t)y)->final_order[0]!=pf->final_order[0]);
+            printf("[cycle] year %u: Serie C play-off winner %u promoted to B\n",(unsigned)y,(unsigned)(pf->final_order[0]&0xffffu));
+        }
         /* Serie B relegates FOUR in total: the bottom three of the regular table + the play-out loser */
         for(j=0u;j<3u;++j)relB[nrelB++]=b->regular_order[b->nregular-3u+j];
         assert(ExpCe_PlayoutActive(bd));
@@ -411,6 +427,17 @@ int main(void)
                (unsigned)(upB[0]&0xffffu),(unsigned)(upB[1]&0xffffu),(unsigned)(upB[2]&0xffffu),
                (unsigned)(relB[0]&0xffffu),(unsigned)(relB[1]&0xffffu),(unsigned)(relB[2]&0xffffu),(unsigned)(relB[3]&0xffffu));
     }
+    /* Serie D play-offs inside the girone: ranks 2-5, champion unchanged */
+    {   uint32_t yy,d,done=0u;
+        for(yy=2026u;yy+2u<=end_y;++yy)for(d=5u;d<14u;++d) {
+            const ExpCeEdition *lg=edition_of(it_comp(d),(uint16_t)yy);
+            assert(lg && lg->state>=EXP_CE_ED_COMPLETED && ExpCe_Definition(it_comp(d))->nphases==3u);
+            assert(lg->nregular>=17u && ExpCe_Definition(it_comp(d))->title_regular);
+            ++done;
+        }
+        assert(done>=27u);
+        printf("[cycle] Serie D league play-offs checked=%u\n",(unsigned)done);
+    }
     /* every ended edition: trophies in the archive equal the final order */
     for(i=0;i<ExpCe_EditionCount();++i) {
         const ExpCeEdition *x=ExpCe_EditionAt(i);
@@ -430,6 +457,71 @@ int main(void)
     }
     printf("[cycle] checks=%u restores=%u year-transitions=%u dupes=%u seasons=%u max_fixtures=%u\n",
            s_checks,s_restores,s_moves,s_dupes,(unsigned)(end_y-2026u),(unsigned)max_fix);
+    /* C/D exchange with play-outs and geographic groups: every season 9 clubs swap each way */
+    for(y=2027u;y<2026u+4u;++y) {
+        uint32_t up=0u,down=0u,g,h,q,b=0u;
+        for(g=2u;g<5u;++g) {
+            const ExpCeEdition *now=edition_of(it_comp(g),(uint16_t)y);
+            assert(now && now->nentrants==20u);
+            for(q=0u;q<now->nentrants;++q)for(h=5u;h<14u;++h) {
+                const ExpCeEdition *was=edition_of(it_comp(h),(uint16_t)(y-1u));
+                assert(was);
+                if(has_key(was,now->entrants[q].club.stable_club))++up;
+            }
+        }
+        for(h=5u;h<14u;++h) {
+            const ExpCeEdition *now=edition_of(it_comp(h),(uint16_t)y);
+            assert(now && now->nentrants==18u);
+            for(q=0u;q<now->nentrants;++q)for(g=2u;g<5u;++g) {
+                const ExpCeEdition *was=edition_of(it_comp(g),(uint16_t)(y-1u));
+                assert(was);
+                if(has_key(was,now->entrants[q].club.stable_club))++down;
+            }
+            for(q=0u;q<now->nentrants;++q)b+=!has_key(edition_of(it_comp(h),(uint16_t)(y-1u)),now->entrants[q].club.stable_club);
+        }
+        printf("[exchange] year=%u D_to_C=%u C_to_D=%u D_new_in_group=%u\n",(unsigned)y,(unsigned)up,(unsigned)down,(unsigned)b);
+        assert(up==9u && down==9u);
+        {   /* bottom exchange: every girone takes 4 from its pool; in = clubs of D now that were nowhere before */
+            uint32_t in=0u,all;
+            for(h=5u;h<14u;++h) {
+                const ExpCeEdition *now=edition_of(it_comp(h),(uint16_t)y);
+                for(q=0u;q<now->nentrants;++q) {
+                    for(all=0u;all<14u;++all)if(has_key(edition_of(it_comp(all),(uint16_t)(y-1u)),now->entrants[q].club.stable_club))break;
+                    in+=all==14u;
+                }
+            }
+            printf("[pool] year=%u up_from_pool=%u\n",(unsigned)y,(unsigned)in);
+            assert(in==36u);
+        }
+    }
+    /* Coppa Italia Serie D: 162 clubs, 68 in the preliminary round; 36 new from the pools, 9 down from C */
+    for(y=2027u;y<2026u+4u;++y) {
+        const ExpCeEdition *c=edition_of(1362434u,(uint16_t)y);
+        uint32_t q,g,h,pre=0u,newp=0u,fromc=0u,surv=0u;
+        assert(c && !c->block && c->state>=EXP_CE_ED_COMPLETED && c->nentrants==162u);
+        for(q=0u;q<c->nentrants;++q) {
+            const uint32_t club=c->entrants[q].club.stable_club;
+            const ExpCeEdition *was=NULL;
+            int in_c=0;
+            if(c->entrants[q].join_phase)continue;
+            ++pre;
+            for(h=5u;h<14u;++h)if(has_key(edition_of(it_comp(h),(uint16_t)(y-1u)),club))was=edition_of(it_comp(h),(uint16_t)(y-1u));
+            for(g=2u;g<5u;++g)if(has_key(edition_of(it_comp(g),(uint16_t)(y-1u)),club))in_c=1;
+            if(in_c)++fromc;
+            else if(!was)++newp;
+            else for(h=12u;h<16u;++h)if(was->regular_order[h]==club)++surv;
+        }
+        printf("[coppa-d] year=%u prelim=%u promoted=%u from_C=%u playout_survivors=%u winner=%u\n",(unsigned)y,
+               (unsigned)pre,(unsigned)newp,(unsigned)fromc,(unsigned)surv,(unsigned)(c->final_order[0]&0xffffu));
+        assert(pre==68u && newp==36u && fromc==9u && surv>=18u && surv<=23u);
+    }
+    for(i=0u;i<14u;++i) {
+        const ExpCeEdition *e=edition_of(it_comp(i),2029u);
+        if(i<2u || !e)continue;
+        printf("[groups2029] div=%u",(unsigned)i);
+        for(k=0u;k<e->nentrants;++k)printf(" %u",(unsigned)(e->entrants[k].club.stable_club&0xffffu));
+        printf("\n");
+    }
     puts("ITALY_CYCLE_FIVE_YEARS_REAL_DEFINITIONS_A_B_C_MOVEMENTS_RESTORE_TROPHIES=PASS");
     return 0;
 }

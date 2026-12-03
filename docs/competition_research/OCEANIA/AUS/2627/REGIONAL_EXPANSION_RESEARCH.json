@@ -133,6 +133,69 @@
         "observation": "2026/27 A-League ends early June 2027 during NPL 2027, which ends September; NPL 2026 already started before 1 July START, A-League 2026/27 not started. A common exchange must never mutate in-progress NPL membership.",
         "bound": "Six regional firsts plus two best seconds implies at most two entrants from one region; at most two promoted NPL clubs from one region, not four. Up to four A-League relegations may be routed to one region if identities permit. Net deficit and surplus differ; no fixed pool size inferred.",
         "pending": "Timing of promotion playoff (after NPL season ends), which season's rank9–12 applies, first edition real participants, eligibility/Championship foundation, NZ routing, initial pool size and recurrence. No new scheduling/movement rule approved."
+      },
+      "userClarification20261203": {
+        "literal": "questo è sbagliato i due percorsi non son uguali...si fanno le due partite tra i due giorni le 2 vincitrici una per girone, le perderti agli spareggi",
+        "confirmed": "Separate decisive games: one winner per group directly promoted, respective losers go to separate playoffs with AL ranks 9 and 10; no merged final.",
+        "limits": "Exact intermediate group pairing/graph not further certified; previous diagram was misleading."
+      },
+      "synchronizationDecision20261203": {
+        "status": "USER_CONFIRMED_SEPTEMBER_WINDOW_NO_EXTRA_LOWER_SEASON_DESIGN_NOT_RUNTIME",
+        "userText": "si per ono vorrei dover fare ancora un anno in leagie 2 se songia stato promosso. non si verifica vero?",
+        "invariant": "After NPL competitions and promotion ties in September, winners become eligible for immediately following A-League edition in October of the SAME calendar year. Relegated clubs join their regional NPL for its next February edition. Never require promoted clubs to play another NPL season, never mutate an in-progress NPL, preserve old edition history and regular AL table for playoffs. Apply all exchanges once atomically before opening affected new editions; cup obligations retain stable IDs.",
+        "example": [
+          "2027-06 AL 2627 closes",
+          "2027-09 NPL closes and promotion/playoff ties",
+          "2027-10 promoted clubs in AL 2728",
+          "2028-02 relegated clubs in NPL 2028"
+        ],
+        "limits": "Exact tie dates, first exchange at 2026 START vs 2027, NZ routing, pool and cross-region compensation not settled. No retrospective results or fictional standings. Validate calendar collision, no extra-year delay, multi-season SAVE/CONTINUE. No runtime change."
+      },
+      "septemberAndRegionalPools20261203": {
+        "status": "USER_CONFIRMED_LOCALITY_CALENDAR_AND_PRIOR_FORMAT_NOT_RUNTIME",
+        "userText": "perfetto bast ache ci stiano, son 3 partite alal fine\n2 metti ogni pool con la sua lega, scambi solo in casi eccezionali",
+        "subsequentClarification": "questo in base alle regole che abbima deciso prima, forse non ci siamo capiti di cosa stai parlandio",
+        "rules": [
+          "Schedule the now confirmed two separate four-team single-elimination paths and two A-League playoffs in three rounds in September before October A-League; no extra lower season. Three matchdays is a consequence of the format, not a new game limit.",
+          "Exactly one home pool per NPL region NSW/VIC/QLD/NNSW/SA/WA. Normal lower movement and balance local. Exceptional cross-region movement only, prior approved donor policy, preserve federation identity and single primary membership. No cross-region cup qualification substitutions."
+        ],
+        "limits": [
+          "No new exact dates, capacity, NZ geographic routing or first-cycle rule invented. Conditional 23-club baseline not approved. No new external-source verification claimed in this block."
+        ]
+      },
+      "formatConfirmation20261203": {
+        "status": "USER_CONFIRMED_FORMAT_NOT_RUNTIME",
+        "userText": "perfetto cosi scusa. quindi cosa manca?",
+        "confirmedFormat": {
+          "entrants": 8,
+          "selection": "Six NPL first-placed clubs and two best runners-up",
+          "paths": 2,
+          "clubsPerPath": 4,
+          "legsPerTie": 1,
+          "elimination": true,
+          "pairing": "higher vs lower under agreed ranking",
+          "rounds": [
+            {
+              "name": "first round",
+              "matches": 4
+            },
+            {
+              "name": "two separate finals",
+              "matches": 2,
+              "directPromotion": "both winners"
+            },
+            {
+              "name": "A-League playoffs",
+              "matches": 2,
+              "entrants": "both losing finalists plus A-League ranks 9 and 10"
+            }
+          ],
+          "totalMatches": 8,
+          "minPromoted": 2,
+          "maxPromoted": 4
+        },
+        "calendar": "September; promotion takes effect in immediately following October A-League; no extra NPL season",
+        "limits": "Exact seed assignment across paths, playoff pairing/tiebreak implementation details as previously pending; do not infer new sporting rules or claim tested runtime."
       }
     },
     "consolidation20261203": {
@@ -402,6 +465,146 @@
         "rule": "2026 Australia Cup winner qualifies directly for 2027/28 ACL Two subject to AFC eligibility",
         "status": "V source text route; actual license, duplicate qualification and successor nomination remain unresolved"
       }
+    },
+    "promotionImplementationResearch20261203": {
+      "status": "CONDITIONAL_REPO_AUDIT_NOT_APPROVED_RUNTIME",
+      "source": "Existing dossier nationalCalendarEvidence20261203 and regions SA/WA/NNSW rules; current league_calendar.json comp88 and AUSTRALIA.json first 12 native keys",
+      "legacyRouting": {
+        "NSW": [
+          "44:5",
+          "44:12",
+          "44:7",
+          "44:9"
+        ],
+        "VIC": [
+          "44:4",
+          "44:6",
+          "44:2",
+          "44:10"
+        ],
+        "QLD": [
+          "44:11",
+          "44:1",
+          "44:3",
+          "44:8"
+        ]
+      },
+      "proposedRoutingCorrections": {
+        "44:1": "Newcastle NNSW",
+        "44:2": "Adelaide SA",
+        "44:10": "Perth WA"
+      },
+      "NZ": "Auckland/Wellington existing QLD game routing; confirm before applying six-region model; actual nationality remains NZ.",
+      "conditionalPoolMinimum": {
+        "NSW": 3,
+        "VIC": 4,
+        "QLD": 3,
+        "NNSW": 5,
+        "SA": 3,
+        "WA": 5,
+        "total": 23,
+        "assumptions": "ordinary roles and one standby per region; NNSW/WA one direct + three playoff lower candidates, SA two direct; old three regional game policies preserved",
+        "limits": "Not final selection; max two promoted per NPL region, up to four relegated to one region, one standby not guaranteed sufficient; existing donor borrowing only movement, not cup eligibility."
+      },
+      "cup": "2026 10 Australian AL + 1 previous Championship winner + 21 federation entrants; dynamic count and overlap after promotion still open.",
+      "championship": "16, four groups with two foundation and two qualifiers; no AL promotion; replacement after foundation club moves pending."
+    },
+    "regionalPoolSelection20261203": {
+      "status": "USER_APPROVED_23_ORDINARY_IDENTITIES_AND_ADDITIONAL_FEDERATION_POOLS; SUPPLEMENTARY_MEMBERSHIP_PROPOSAL_NOT_RUNTIME",
+      "userText": "va bene ma fai un pool tasmania e gli altri sche si qualificano alle coppe. son regionali I campionati? cerca di mettere un pool della regione se possibilei",
+      "ordinary": {
+        "NSW": [
+          "Blacktown Spartans",
+          "Northern Tigers",
+          "Canterbury Bankstown"
+        ],
+        "VIC": [
+          "North Geelong Warriors",
+          "Melbourne Knights",
+          "Port Melbourne",
+          "Northcote City"
+        ],
+        "QLD": [
+          "Brisbane Strikers",
+          "Broadbeach United",
+          "St George Willawong"
+        ],
+        "NNSW": [
+          "New Lambton",
+          "Lake Macquarie City",
+          "South Cardiff",
+          "West Wallsend",
+          "Newcastle Croatia"
+        ],
+        "SA": [
+          "Cumberland United",
+          "Modbury Jets",
+          "Adelaide Croatia Raiders"
+        ],
+        "WA": [
+          "Floreat Athena",
+          "UWA Nedlands",
+          "Joondalup City",
+          "Gwelup Croatia",
+          "Inglewood United"
+        ]
+      },
+      "ordinaryCount": 23,
+      "additionalFederations": [
+        "ACT",
+        "TAS",
+        "NT"
+      ],
+      "supplementaryProposal": {
+        "VIC": [
+          "Brunswick Juventus",
+          "North Sunshine Eagles"
+        ],
+        "QLD": [
+          "Marlin Coast Rangers"
+        ],
+        "ACT": [
+          "Tigers FC",
+          "Canberra Croatia"
+        ],
+        "TAS": [
+          "Kingborough Lions United",
+          "South Hobart"
+        ],
+        "NT": [
+          "Azzurri United",
+          "Port Darwin"
+        ]
+      },
+      "additionalUniqueCount": 9,
+      "totalUniquePoolCandidates": 32,
+      "worldClubTargetIfApproved": 122,
+      "notes": [
+        "All nine previously required external cup/Championship identities retained exactly once; Cumberland already in SA ordinary pool. Port Darwin is the only new identity in this proposal; its roster is still missing.",
+        "VIC extra clubs are VPL1 evidence candidates; do not silently change approved ordinary promotion roles. Marlin Coast in QLD Far North & Gulf, not automatically Metro promotion eligible. ACT/TAS/NT groups qualify only for cups, no playable new leagues, no automatic A-League promotion. Preserve actual federation identity even for exceptional movement.",
+        "NT gets Australia Cup slot only, not Championship. ACT and TAS each get one slot in both cups; qualifying fixtures must use OG results via CE and dates Jan–June (Cup), after regional season window (Championship); exact reduced-format eligibility/overlap not yet approved. First Australia Cup 2026 real qualifiers known before START; later Championship actual 2026 post-START outcomes research only.",
+        "Auckland/Wellington geographic routing remains a proposal, not accepted in this message. No New Zealand federation change or automatic cup eligibility."
+      ],
+      "sources": {
+        "ACT": [
+          "https://capitalfootball.com.au/capital-football-declaration-of-leagues-2026/",
+          "https://capitalfootball.com.au/competitions/premier-league/"
+        ],
+        "TAS": [
+          "https://footballtasmania.com.au/news/fixtures-released-2026-statewide-leagues",
+          "https://footballtasmania.com.au/news/football-tasmania-launches-season-2026"
+        ],
+        "NT": [
+          "https://portdarwinfc.com/npl/",
+          "https://mail.footballnt.com.au/clubs.html",
+          "https://www.sofascore.com/football/team/university-azzurri-fc/349722",
+          "https://gioscore.com/football/tournament/australia/nt-australia-cup-preliminary/1657"
+        ],
+        "Cup": "https://australiacup.com.au/news/refined-hahn-australia-cup-structure-announced-2026",
+        "actual2026Cup": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=21",
+        "Championship": "https://australianchampionship.com.au/faqs"
+      },
+      "limits": "Ordinary 23 club names approved; supplementary identities are a minimal proposal, Port Darwin senior identity/2026 participation corroborated but not roster verified. No native registration, no fixture or matrix change, no exact reduced qualification design or donor policy expansion."
     }
   },
   "relatedExistingDossiers": [
@@ -18688,5 +18891,1595 @@
       "Define recurring reduced-field preliminary eligibility, overlap/replacement, federation allocation, annual timing, NZ routing, cross-region net movement and pool capacity.",
       "Apply approved AFC qualification and test all transitions, single CE fixture writer, native match path, Windows build/gameplay/current CAR SAVE/CONTINUE."
     ]
+  },
+  "externalRosterUserEvidence20261203": {
+    "status": "USER_SUPPLIED_RESEARCH_ONLY",
+    "collectedOn": "2026-12-03",
+    "baseHead": "0efda0cd993c0e652e252e4cf8823e9a546a34eb",
+    "targetCutoff": "2026-07-01",
+    "sourceAttribution": "User supplied names, role groups and source labels in chat; explicit request to preserve all. No source URL, edition date or independent verification for these specific transcriptions.",
+    "clubs": [
+      {
+        "club": "Cumberland United FC",
+        "region": "SA",
+        "sources": [
+          "Transfermarkt - Cumberland United",
+          "BeSoccer"
+        ],
+        "groups": {
+          "Portieri": [
+            "Luke Schoen",
+            "Jayden Spruyt"
+          ],
+          "Difensori": [
+            "Tom Dittmar",
+            "Jakob Oliver",
+            "Lachlan Wiszniewski",
+            "Daniel LoBasso",
+            "Ellison Dunton",
+            "Tom Scott",
+            "Robin Lippett",
+            "Aristomenis Charalampopoulos"
+          ],
+          "Centrocampisti": [
+            "Hudson Wellington",
+            "Peter Mylidonis",
+            "Anik Warnakulasuriya",
+            "Sebastian Tuohy",
+            "Alex Redman",
+            "Jack Yull",
+            "Diamond Min",
+            "Jack Rudge",
+            "Matteo Polisi"
+          ],
+          "Attaccanti / Altri": [
+            "Marcus Ellul",
+            "Joshua Swan",
+            "A. Ekeland",
+            "C. Shearer",
+            "Hugo Rimington"
+          ]
+        },
+        "count": 24,
+        "status": "USER_TRANSCRIPTION_UNDATED_CANDIDATE"
+      },
+      {
+        "club": "Marlin Coast Rangers FC",
+        "region": "QLD",
+        "sources": [
+          "Sofascore - Marlin Coast Rangers",
+          "Forza Football"
+        ],
+        "groups": {
+          "Portieri": [
+            "Jayden Batt"
+          ],
+          "Difensori": [
+            "Harrison Morris",
+            "Jonnie Dempsey",
+            "Hayden Stevens",
+            "Sergio Ferrer",
+            "Sam Humphries",
+            "Hiroto Akiyoshi",
+            "Charlie Beverley"
+          ],
+          "Centrocampisti": [
+            "Darcy Fitzroy",
+            "Rhys Murphy",
+            "Fabrice Kouby",
+            "Jack Edwards",
+            "Lilian Marteaux",
+            "Jerson Olachica"
+          ],
+          "Attaccanti": [
+            "Joshua Pin",
+            "Joshua Taylor",
+            "Chris O'Hare",
+            "Cooper Kennedy",
+            "Terry Fannon",
+            "Lennox Fannon"
+          ]
+        },
+        "count": 20,
+        "status": "USER_TRANSCRIPTION_UNDATED_CANDIDATE"
+      },
+      {
+        "club": "Tigers FC",
+        "region": "ACT",
+        "sources": [
+          "Transfermarkt - Tigers FC",
+          "Capital Football"
+        ],
+        "groups": {
+          "Portieri": [
+            "Willem Lejeune"
+          ],
+          "Difensori": [
+            "Sam Whithear",
+            "Michael Southam"
+          ],
+          "Centrocampisti": [
+            "Elijah Howe",
+            "Sohei Matsumori",
+            "Joshua Milicevic",
+            "Angus Pitkin",
+            "Tanatswa Bvirakare",
+            "Aidan Milicevic",
+            "Tobias Peil",
+            "Andrew Pawiak"
+          ],
+          "Attaccanti": [
+            "Spencer Barber",
+            "David Owusu",
+            "Nikola Taneski",
+            "Eun-woo Choe",
+            "Tom Krklec",
+            "Augustine Bangura"
+          ]
+        },
+        "count": 17,
+        "status": "USER_TRANSCRIPTION_UNDATED_CANDIDATE"
+      },
+      {
+        "club": "Kingborough Lions United FC",
+        "region": "TAS",
+        "sources": [
+          "AiScore - Kingborough Lions",
+          "Forza Football"
+        ],
+        "groups": {
+          "Portieri": [
+            "Nicholas O'Connell",
+            "Mitchell Stalker",
+            "Eisa Azizi",
+            "Lochie Schofield"
+          ],
+          "Difensori": [
+            "Peter Ravai",
+            "Ilan Mastrocola-Simon",
+            "Jacob Huigsloot",
+            "Nicholas Cuthbertson",
+            "Eli Luttmer",
+            "Eli Wright",
+            "Hugo Schwarz",
+            "Joe McShane",
+            "Owen Verdouw",
+            "Sam Conway",
+            "Odaine Demar"
+          ],
+          "Centrocampisti": [
+            "Gregory (Greg) Downes",
+            "Kobe Kemp",
+            "Adam Harms",
+            "Keiron Dale",
+            "Jaeden Mercure",
+            "Bagat Beyong",
+            "Ryan Cook",
+            "Hyeon-min Kim"
+          ],
+          "Attaccanti": [
+            "Noah Mies",
+            "Joel Badger",
+            "Solomon Tebeje",
+            "Rowan Pitt",
+            "Esteban Miranda",
+            "Tristen Galt",
+            "Daniel Gofton",
+            "Bradley Lakoseljac",
+            "Ahmad Othman",
+            "Jack Turner",
+            "Alexander Brown",
+            "Emanuel Ponce"
+          ]
+        },
+        "userNote": "L'organico della squadra comprende numerosi elementi per i reparti di difesa, centrocampo e attacco. L'elenco completo dei giocatori è consultabile su AiScore.",
+        "count": 35,
+        "status": "USER_TRANSCRIPTION_UNDATED_CANDIDATE",
+        "transcriptionNote": "Follow-up user message 03/12/2026 ends literally with 'Altri giocatori in organico (Prim'. No further names received. Previously supplied source labels AiScore/Forza Football are retained as leads only; no source explicitly attached to follow-up. Possible first-team/reserve/youth mixing and date unknown; do not select 30 or remove any name automatically."
+      },
+      {
+        "club": "Azzurri United / University Azzurri FC",
+        "region": "NT",
+        "sources": [
+          "AiScore - University Azzurri FC",
+          "BeSoccer"
+        ],
+        "groups": {
+          "Portieri": [
+            "Luis Jaramillo",
+            "Nelson Nheu"
+          ],
+          "Difensori": [
+            "Wilfred Munn",
+            "Maki Ushindi",
+            "Humbleman Mbukana",
+            "Remo Merlo",
+            "Alex Turner"
+          ],
+          "Centrocampisti": [
+            "Reilly Minigutti",
+            "Justin Pablo",
+            "Samson Mashimango",
+            "Charles Aidoo Jr.",
+            "Cai Pritchard",
+            "Gabriel Pablo"
+          ],
+          "Attaccanti": [
+            "Safari Mukudju",
+            "Julian Smith",
+            "Andreas D'Arrigo"
+          ],
+          "Altri in rosa": [
+            "Citta Doughty",
+            "Christiano Batista"
+          ]
+        },
+        "count": 18,
+        "status": "USER_TRANSCRIPTION_UNDATED_CANDIDATE"
+      }
+    ],
+    "totals": {
+      "clubsWithNames": 5,
+      "clubsWithSourceLeadOnly": 0,
+      "nominalObservations": 114
+    },
+    "limits": [
+      "Preserve all original spellings and coarse user role labels including initials; do not infer missing names or split ambiguous groups.",
+      "No exact 1 July membership, sporting nationality, identity alias, positions, DOB, number, skills or registration certification. University Azzurri identity crosswalk is a lead, not automatic alias merge.",
+      "No automatic dedup across clubs or overwrite of prior evidence; no native TEAM/EXTRA, pool, competition, matrix or runtime change."
+    ]
+  },
+  "poolRosterWebEvidence20261203": {
+    "status": "SOURCE_SCOPED_PARTIAL_RESEARCH_ONLY",
+    "observations": [
+      {
+        "club": "Blacktown Spartans",
+        "region": "NSW",
+        "source": "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/",
+        "date": "2026-02-03",
+        "scope": "OFFICIAL_PRESEASON",
+        "rows": [
+          {
+            "name": "Anthony Bouzanis",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Paul Araullo",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Christian Gonzalez",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Alex Tajanovski",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Austen Booth",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Daniel Scally",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Aedon Kyra",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Peter Pelekanos",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Blake Ilitch",
+            "sourceRole": "returning"
+          }
+        ],
+        "notes": "Coach James Demetriou; departing names excluded.",
+        "count": 9
+      },
+      {
+        "club": "Canterbury Bankstown",
+        "region": "NSW",
+        "source": "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/",
+        "date": "2026-02-03",
+        "scope": "OFFICIAL_PRESEASON",
+        "rows": [
+          {
+            "name": "Stevan Savicic",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Luke Grenfell",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Gina Cerasoli",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "John Fotopoulos",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Patrick Savor",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Dennis Jang",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Finley Hayhurst",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Jake McLeod",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Dejan Bakrdanikoski",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Jake Riddington",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Nicholas Azzi",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Aleks Zecevic",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Peter Kostopoulos",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Fikret Berisha",
+            "sourceRole": "F"
+          },
+          {
+            "name": "William Kounnas",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Danil Romanov",
+            "sourceRole": "F"
+          }
+        ],
+        "notes": "Coach Wally Savor.",
+        "count": 16
+      },
+      {
+        "club": "Northern Tigers",
+        "region": "NSW",
+        "source": "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/",
+        "date": "2026-02-03",
+        "scope": "OFFICIAL_PRESEASON",
+        "rows": [
+          {
+            "name": "Alen Aganovic",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Jenson Vout",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "John Kassis",
+            "sourceRole": "incoming"
+          },
+          {
+            "name": "Austin Oates",
+            "sourceRole": "incoming"
+          }
+        ],
+        "notes": "Coach spelling Milad Popalzy here; Popalsky in Feb5 preview. No automatic alias.",
+        "count": 4
+      },
+      {
+        "club": "Northern Tigers",
+        "region": "NSW",
+        "source": "https://footballnsw.com.au/2026/02/05/round-1-preview-league-one-mens-4/",
+        "date": "2026-02-05",
+        "scope": "OFFICIAL_PRESEASON",
+        "rows": [
+          {
+            "name": "Lachie Lloyd",
+            "sourceRole": "returning"
+          },
+          {
+            "name": "Ally Brown",
+            "sourceRole": "returning"
+          }
+        ],
+        "notes": "Denton brothers unnamed here; excluded.",
+        "count": 2
+      },
+      {
+        "club": "Blacktown Spartans",
+        "region": "NSW",
+        "source": "https://orcascore.com/en/team/spartans-australia?tab=squad",
+        "date": null,
+        "scope": "LATE_SEASON_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Anthony Bouzanis",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Gene Marantos",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Ahmad Taleb",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Alexander Trajanoski",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Cristian Gonzalez",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Blake Ilitch",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Austen Booth",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Anthony Younis",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Dakota Askew",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Zac Sfiligoi",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Perikles Fotakopoulos",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Maksim Kasalovic",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Peter Kekeris",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Yosi Sawalha",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jayden Tran",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Daniel Scally",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Daniel Araujo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Matthew Martignago",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Aedon Kyra",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Suleyman Bangura",
+            "sourceRole": "F"
+          }
+        ],
+        "notes": "30 matches displayed; July transfers and different spellings retained separate. Peter Kekeris named Bankstown City preseason; no automatic join.",
+        "count": 20
+      },
+      {
+        "club": "Northern Tigers",
+        "region": "NSW",
+        "source": "https://www.sofascore.com/football/team/northern-tigers/286097",
+        "date": null,
+        "scope": "AUGUST_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Jesse Spang",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Marley Peterson",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Dominion Nasrabadi",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Connor Rose",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Olivier Beltran-Woodward",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Kai Denton",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Christian Tierney",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Guy Johnson",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Austin Oates",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jakub Prajza",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Aden Gardner",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Ryan Attard",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Alexander Brown",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Lachlan Lloyd",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Tom Parkes",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Lachlan Mills",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Alexander Brown",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jensen Vout",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Cole Mutton",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Nicholas Petrillo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Taliesin Dorigo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Charlie Parsa",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Daisuke Yamaguchi",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jake Da Silva",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Javier Struve Betancourt",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Lachlan Critchfield",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Nathan Miheli",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Daniel Kepot",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Alen Aganovic",
+            "sourceRole": "D"
+          },
+          {
+            "name": "George Kriezis",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Kyle Bennett",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Oliver Scott",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Oliver Franz",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Daniel Beretta",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Jonathan Green",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Bodie Denton",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Matteo Scali",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Elliot Carwardine",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Sean Collins",
+            "sourceRole": "GK"
+          }
+        ],
+        "notes": "Next fixture Aug8 shown; two Alexander Brown rows retained; Jenson/Jensen and Ally/Alexander are leads only.",
+        "count": 39
+      },
+      {
+        "club": "Melbourne Knights",
+        "region": "VIC",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-06-06",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "rows": [
+          {
+            "name": "Lucas Trenkovski",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Theodore Aresti",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Maurice Nugent",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Tomas Karlovic",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Joshua Divin",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Fraser Dunlop",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Mark Ochieng",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Aisen Ishak",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Nathan Flanagan",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Luka Kolic",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Leon Van Den Hoven",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Massimo D'Argenio",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Atticus Gonzalez",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Jake Ellenberger",
+            "sourceRole": "sub"
+          }
+        ],
+        "notes": "vs North Sunshine Eagles; coach Michael Calandrella.",
+        "count": 14
+      },
+      {
+        "club": "Melbourne Knights",
+        "region": "VIC",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-06-20",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "rows": [
+          {
+            "name": "Lucas Trenkovski",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Theodore Aresti",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Tomas Karlovic",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Adam Oddo",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Joshua Divin",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Fraser Dunlop",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Mark Ochieng",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Atticus Gonzalez",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Luka Kolic",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Jake Ellenberger",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Leon Van Den Hoven",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Nicholas Mori",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Massimo D'Argenio",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Marco Tavella",
+            "sourceRole": "sub"
+          }
+        ],
+        "notes": "vs Melbourne Srbija; coach Michael Calandrella.",
+        "count": 14
+      },
+      {
+        "club": "Port Melbourne",
+        "region": "VIC",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-06-06",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "rows": [
+          {
+            "name": "Thomas Avdoulos",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Luca Papalia",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Levi Tarbotton",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Jason Quinlan",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Michael Sdregas",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Olia Sholong",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Matias Contreras",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Daniel Serra",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Yehun Kim",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Ethan Aquilina",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Ross Polimenakos",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Andrew Alexiou",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Morgan Evans",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Aidan Croucher",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Jack Wardle",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Theodore Markelis",
+            "sourceRole": "sub"
+          }
+        ],
+        "notes": "vs Brunswick City; coach David Thomson.",
+        "count": 16
+      },
+      {
+        "club": "Port Melbourne",
+        "region": "VIC",
+        "source": "https://www.ozfootball.net/ark/States/VIC/2026VPL1R.html",
+        "date": "2026-06-19",
+        "scope": "DATED_SENIOR_MATCH_APPEARANCES",
+        "rows": [
+          {
+            "name": "Archie Spark",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Luca Papalia",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Levi Tarbotton",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Jack Wardle",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Michael Sdregas",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Jason Quinlan",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Theodore Markelis",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Andrew Alexiou",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Daniel Serra",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Yehun Kim",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Ross Polimenakos",
+            "sourceRole": "starter"
+          },
+          {
+            "name": "Aidan Croucher",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Jack Sparkes",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Yanni Barberoglou",
+            "sourceRole": "sub"
+          },
+          {
+            "name": "Morgan Evans",
+            "sourceRole": "sub"
+          }
+        ],
+        "notes": "vs Langwarrin; Archie Spark and Jack Sparkes distinct literals.",
+        "count": 15
+      },
+      {
+        "club": "Brisbane Strikers",
+        "region": "QLD",
+        "source": "https://www.sofascore.com/football/team/brisbane-strikers/2936",
+        "date": null,
+        "scope": "AUGUST_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Matthew Thurtell",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Jean Carlos Solorzano",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Addison Brader",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Ryder Sewell",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Oliver Thomas Duncan",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Rio Tommaso",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Daniel Champness",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Apollo Hickey",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Adam Sarota",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Seth Renjifo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Omoro Adoro",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Marcus Worthington",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Hwang Soon-yong",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Sean O'connor",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Ryan Mudaliar",
+            "sourceRole": "GK"
+          }
+        ],
+        "notes": "Next fixture Aug9 shown.",
+        "count": 15
+      },
+      {
+        "club": "Brisbane Strikers",
+        "region": "QLD",
+        "source": "https://orcascore.com/en/team/brisbane-strikers?tab=squad",
+        "date": null,
+        "scope": "LATE_SNAPSHOT_INDEX_PARTIAL",
+        "rows": [
+          {
+            "name": "Kai Flemington",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Jean Carlos Solorzano",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Matthew Thurtell",
+            "sourceRole": "F"
+          }
+        ],
+        "notes": "Only visible three names; direct open failed; no assertion full list.",
+        "count": 3
+      },
+      {
+        "club": "Broadbeach United",
+        "region": "QLD",
+        "source": "https://www.sofascore.com/football/team/broadbeach-united/253058",
+        "date": null,
+        "scope": "AUGUST_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Mirza Muratović",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Pasquale De Vita",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Connor Simpson",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Nathan Lowe",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Conor Smith",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Michael Moore",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Josh Riis",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Adam Powell",
+            "sourceRole": "M"
+          },
+          {
+            "name": "William Peck",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Kyle Borg",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Shane Viitakangas",
+            "sourceRole": "GK"
+          }
+        ],
+        "notes": "Senior FQPL1 confirmed, not metro/reserve/U23. Coach Leighton-James Speechley-Price.",
+        "count": 11
+      },
+      {
+        "club": "St George Willawong",
+        "region": "QLD",
+        "source": "https://www.sofascore.com/football/team/st-george-willawong-fc/256259",
+        "date": null,
+        "scope": "UNDATED_CURRENT_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Sazdo Gjorgiev",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Stefan Dmitrovic",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Alex Simmons",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Louis Thompson",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Haya Yoshizawa",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Arthur Gbayor",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Joshua Wilson",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Luka Mirkovic",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Dusko Vlaisavljevic",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Jarn Marjanovic",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Umaru Sheriff",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Felix Muzirwa",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "John Zervos",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Jayden Balarezo",
+            "sourceRole": "unknown"
+          }
+        ],
+        "notes": "Three Unknown Unknown placeholders excluded; coach Ronno Diniz Ferreira.",
+        "count": 14
+      },
+      {
+        "club": "St George Willawong",
+        "region": "QLD",
+        "source": "https://www.footballant.com/it/football-data/team/32754",
+        "date": null,
+        "scope": "UNDATED_SECONDARY_CANDIDATES",
+        "rows": [
+          {
+            "name": "Sharma Loughlin",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Mitchell Hermann",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Deng Deng",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Danilo Kovacevic",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Darcy Pearson",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Aleksandar Krsic",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jacob Fulluck",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Luka Jankovic",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Kyle Wieser",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Joshua Wilson",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Fiston Chungu",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Ben Barratt",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jordan Davie",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Harry Christie",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Louis Thompson",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jayden Balarezo",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Sazdo Gjorgiev",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Alex Simmons",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Admir Krsic",
+            "sourceRole": "unknown"
+          }
+        ],
+        "notes": "Mixed snapshot risk; no automatic join or role overrides.",
+        "count": 19
+      },
+      {
+        "club": "Modbury Jets",
+        "region": "SA",
+        "source": "https://www.sofascore.com/football/team/modbury-jets/187480",
+        "date": null,
+        "scope": "AUGUST_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Hamish McCabe",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Calvin Phillis",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Fred Sunday",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Jordan O'Doherty",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Zakariyah Nur",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Calum Campbell",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Liam McCabe",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jesse Francesca",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Nicholas Graves",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Hayden Hollinger",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Matthew Peter Mullen",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Paul Wilson",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Sam Nicholson",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Ryan Neild",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Barnaby Wood",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Angus Burdon",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Yusei Ogawa",
+            "sourceRole": "unknown"
+          }
+        ],
+        "notes": "Next fixture Aug15 shown; coach Maurice Natale.",
+        "count": 17
+      },
+      {
+        "club": "Adelaide Croatia Raiders",
+        "region": "SA",
+        "source": "https://orcascore.com/en/team/adelaide-croatia-raiders?tab=squad",
+        "date": null,
+        "scope": "UNDATED_CURRENT_SNAPSHOT_NOT_CUTOFF",
+        "rows": [
+          {
+            "name": "Vincent Barbaro",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "John Solari",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Marko Muhahaweninmana",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Noah Blazeka",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Jack Osterstock",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Onyelukachi Chikwuba",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Lochlan Czapla",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Joseph Costa",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Alessio Benvenuto",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jai King-Byrne",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Stefan Matteo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jacob Hewett",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jaakko Sopanen",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Paul Radice",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Salifu Jatta",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Anthony Costa",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Ethan Hughes",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Isaac Matikulas",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Lachlan Docherty",
+            "sourceRole": "unknown"
+          },
+          {
+            "name": "Georgy Stoyanov Shalmanov-Trenkova",
+            "sourceRole": "unknown"
+          }
+        ],
+        "notes": "Coach Phil Scardigno; no infer nationality from source flags.",
+        "count": 20
+      },
+      {
+        "club": "Adelaide Croatia Raiders",
+        "region": "SA",
+        "source": "https://sporradar.com/en/team/adelaide-raiders/squad",
+        "date": null,
+        "scope": "UNDATED_SECONDARY_CANDIDATES",
+        "rows": [
+          {
+            "name": "Musci Corrado",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Vincent Barbaro",
+            "sourceRole": "GK"
+          },
+          {
+            "name": "Marko Muhahaweninmana",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Noah Blazeka",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Marco Torriani",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Yuto Ikeda",
+            "sourceRole": "D"
+          },
+          {
+            "name": "Donatien Niyonkuru",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Paul Radice",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Ethan Hughes",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Alessio Benvenuto",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Isaac Matikulas",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jai King-Byrne",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Stefan Matteo",
+            "sourceRole": "M"
+          },
+          {
+            "name": "Jaakko Sopanen",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Rhys Thompson",
+            "sourceRole": "F"
+          },
+          {
+            "name": "Anthony Costa",
+            "sourceRole": "F"
+          }
+        ],
+        "notes": "Separate source; conflicting roles and duplicate shirt numbers not merged.",
+        "count": 16
+      },
+      {
+        "club": "Port Darwin",
+        "region": "NT",
+        "source": "https://zoropredict.com/match/port-darwin-fc-azzurri-united-fc",
+        "date": "2026-05-12",
+        "scope": "SECONDARY_DATED_SCORER",
+        "rows": [
+          {
+            "name": "Bright Macida",
+            "sourceRole": "scorer"
+          }
+        ],
+        "notes": "Only senior men's named scorer observed; club official page no roster. Women and Div3 excluded.",
+        "count": 1
+      }
+    ],
+    "counts": {
+      "Blacktown Spartans": {
+        "region": "NSW",
+        "distinctLiteralNames": 24,
+        "datedLiteralNames": 9,
+        "sourceRows": 29
+      },
+      "Canterbury Bankstown": {
+        "region": "NSW",
+        "distinctLiteralNames": 16,
+        "datedLiteralNames": 16,
+        "sourceRows": 16
+      },
+      "Northern Tigers": {
+        "region": "NSW",
+        "distinctLiteralNames": 42,
+        "datedLiteralNames": 6,
+        "sourceRows": 45
+      },
+      "Melbourne Knights": {
+        "region": "VIC",
+        "distinctLiteralNames": 17,
+        "datedLiteralNames": 17,
+        "sourceRows": 28
+      },
+      "Port Melbourne": {
+        "region": "VIC",
+        "distinctLiteralNames": 19,
+        "datedLiteralNames": 19,
+        "sourceRows": 31
+      },
+      "Brisbane Strikers": {
+        "region": "QLD",
+        "distinctLiteralNames": 16,
+        "datedLiteralNames": 0,
+        "sourceRows": 18
+      },
+      "Broadbeach United": {
+        "region": "QLD",
+        "distinctLiteralNames": 11,
+        "datedLiteralNames": 0,
+        "sourceRows": 11
+      },
+      "St George Willawong": {
+        "region": "QLD",
+        "distinctLiteralNames": 28,
+        "datedLiteralNames": 0,
+        "sourceRows": 33
+      },
+      "Modbury Jets": {
+        "region": "SA",
+        "distinctLiteralNames": 17,
+        "datedLiteralNames": 0,
+        "sourceRows": 17
+      },
+      "Adelaide Croatia Raiders": {
+        "region": "SA",
+        "distinctLiteralNames": 25,
+        "datedLiteralNames": 0,
+        "sourceRows": 36
+      },
+      "Port Darwin": {
+        "region": "NT",
+        "distinctLiteralNames": 1,
+        "datedLiteralNames": 1,
+        "sourceRows": 1
+      }
+    },
+    "limits": [
+      "Different source snapshots retained, counts of literal names are not verified unique player IDs or complete squads. No source-date assumptions or July1 certification. Exact duplicate Alexander Brown retained. No inferred role from lineup order. No post-cutoff score or ranking imported.",
+      "NNSW lower club identities confirmed by federation; five full rosters still not recovered. South Cardiff 22 claimed by Footlab/Golmetric but named rows inaccessible; no fabricated names. New Lambton FootProspects explicitly no current registered squad. Port Darwin club men's page confirms Premier League, reserve and Div1, no list. Broadbeach exclude U23/Metro/reserve.",
+      "WA existing source rows and Northcote16/North Geelong15 dated observations unchanged."
+    ],
+    "missingLeads": {
+      "NNSW": "https://northernnswfootball.com.au/news/fixtures-announced-2026-hit1069-northern-league-one-competition",
+      "NewLambton": "https://footprospects.com/en/club/23168/new-lambton",
+      "SouthCardiff": "https://footlab.ai/club/11194",
+      "PortDarwin": "https://portdarwinfc.com/npl/"
+    }
   }
 }

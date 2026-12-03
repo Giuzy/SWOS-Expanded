@@ -1,3 +1,15 @@
+## 03/12/2026 — RG-DATA-COMPILER: collegamento audit revisionati → normalizzatore universale
+
+Base HEAD `dev/0.10` `2a8c7804ba863478a63c5625d3afa3ead2fa404e`, v`00.13.389`. Precheck ripetuto: guide root/docs, indice e PART_05 RG, DATA_COMPILER, competition_research README; moduli candidate_registration, normalize, definition_preview, matrix_packets, inserter, operator_blockers, definition_publish, compile_ce, packets/blocks e CE contract. Dossier CAM SHA `bef910c2446744367c990557d47ae457fc6cba26`.
+
+Causa precisa: `normalize.LEAGUE_STRUCTURES` già includeva `pilotResearchAudit(s)`, ma `derive()` restituiva `values={}` e indicava solo la route league. `candidate_registration.reviewed()` leggeva gli audit, ma `new_row()` non conservava il payload. `definition_preview.run_target()` per i reviewed candidate mostrava gli stati e terminava senza chiamare `normalize.derive`. La frase «valori normalizzati mancanti» non rifletteva il fatto che il normalizzatore era presente ma scollegato da questa struttura.
+
+Fix universale: conservazione dei payload audit per la fase di normalizzazione; adapter `_reviewed_audits` in `normalize.py`; collegamento sia per reviewed-candidate non registrati sia per righe research-only già registrate (fallback alla sorgente audit originale); dettagli di blocco che mostrano i valori mappati, le strutture lette e i motivi non collegati; selftest aggiunto all'avvio dell'inseritore. Gli stati aggregati `operationalFields` prevalgono sui singoli audit. Audit multipli con dati discordanti non sono risolti automaticamente.
+
+Mappatura CE sicura attuale: solo valori numerici espliciti del match override: benchMaximum→bench, ordinarySubs→subs, ordinaryWindows→windows. CPL produce quindi un valore regulation parziale; lo stato P resta P. Formato a fasi/split, identità numerica/slot, partecipanti UUID, calendario completo, movimento con licenze/playoff e qualificazioni restano esplicitamente non collegati quando non dimostrati. I payload originali restano disponibili come ricerca strutturata con fonti; nessun valore inventato, nessun P→V, nessun CE/game JSON scritto.
+
+Limite: non è una definizione CE completa e non risolve automaticamente il dossier Cambogia. Il normalizzatore espone ora ciò che può convertire senza inferenze e identifica con precisione il resto. Test del selftest nuovo non eseguito in un runtime Python del repository; controlli statici e confronto sorgenti soltanto. BAT Windows, gate CE, build, gameplay e CAR NON PROVATI.
+
 ## 02/12/2026 — RG-DATA-COMPILER: identità revisionate e stato evidenze distinto dal CE (read-only)
 
 Base HEAD dev/0.10 0d0b9a0a847e6a9b51d760a17790b05ff2eeb0e3, v00.13.389; log utente diagnostica/log/INSERIMENTO_COMPETIZIONI.log SHA 7462ed72eec6b560211738c6a96c5fbeb5432b86. Causa: i blocchi C mostravano le raw observations invece dei pilotResearchAudits revisionati, perciò duplicavano alias e presentavano i campi delle observations (quasi tutti I) al posto dello stato aggregato. Inoltre candidate_registration.new_row forzava operationalStatus=INCOMPLETA_RESEARCH_ADVANCED anche con tutti i campi V/NA; matrix_query mostrava il valore hardcoded.

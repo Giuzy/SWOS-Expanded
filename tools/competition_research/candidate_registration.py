@@ -162,6 +162,7 @@ def reviewed(root, match, country=None):
                        'fields': st, 'sourcePath': path.relative_to(root).as_posix(),
                        'auditSha256': refs,
                        'sources': sorted({u for _, _, urls in items for u in urls}),
+                       'auditPayloads': [a for _, a, _ in items],
                        'sourceAliases': source_aliases,
                        'evidenceState': summary['state'],
                        'evidenceStatus': summary['label'],

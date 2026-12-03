@@ -7,9 +7,9 @@ adapter per STRUCTURE (never per country or competition):
 
   ceDefinitionCompilerInput   already normalized: passed through
   cupResearchInput            single cup / tournament research card (phases, rules, calendar, entrants)
-  calendarCompilerInput, sportCompilerInput, familyCompilerInput, pilotResearchAudit(s)
+  calendarCompilerInput, sportCompilerInput, familyCompilerInput
                               league route: consumed by definition_preview/definition_publish
-                              (reported here as such, never converted twice)
+  pilotResearchAudit(s)      reviewed audit adapter: safe CE subset + explicit unmapped fields
 
 Rules: nothing is invented; a value is only copied or computed by a fixed rule from
 the structure (weekday of a verified date, month-day of a verified date). Whatever the
@@ -436,21 +436,141 @@ def _seeded_cup(c):
     return out, unmapped, sources
 
 
+
+def _audit_urls(obj, out=None):
+    """Collect only literal source URLs from reviewed audit provenance."""
+    out = out if out is not None else set()
+    if isinstance(obj, dict):
+        for value in obj.values():
+            _audit_urls(value, out)
+    elif isinstance(obj, list):
+        for value in obj:
+            _audit_urls(value, out)
+    elif isinstance(obj, str) and obj.startswith(('https://', 'http://')) and not any(c.isspace() for c in obj):
+        out.add(obj)
+    return out
+
+
+def _reviewed_audits(audits, field_states=None):
+    """Normalize safe, directly supported facts from reviewed competition audits.
+
+    This is an evidence adapter, not a competition-definition publisher:
+    no numeric CE identity, native participant keys, inferred phase graph,
+    full calendar, movement route or qualification route is manufactured.
+    """
+    if isinstance(audits, dict):
+        audits = [audits]
+    if not isinstance(audits, list) or not audits or any(not isinstance(a, dict) for a in audits):
+        raise ValueError('reviewed audit payload missing or invalid')
+    identities = {(a.get('world'), a.get('country'), a.get('season'),
+                   a.get('category'), a.get('name')) for a in audits}
+    if len(identities) != 1 or None in next(iter(identities)):
+        raise ValueError('reviewed audit identity mismatch')
+    audit = audits[0]
+    values, unmapped, research = {}, {}, {}
+    sources = sorted(_audit_urls(audits))
+    source_refs = [{'url': u, 'ref': 'pilotResearchAudit:' + str(audit.get('name') or '')}
+                   for u in sources]
+    states = field_states or audit.get('fields') or {}
+
+    # Preserve the reviewed structures in a field-addressable research view.
+    # These are not CE values where native IDs or exact executable rules are absent.
+    for field in ('participants', 'format', 'regulation', 'movement', 'qualification',
+                  'roundDates', 'competitionDays', 'evolution', 'seasonChange'):
+        value = audit.get(field)
+        if isinstance(value, (dict, list, str, int, float, bool)):
+            research[field] = json.loads(json.dumps(value, ensure_ascii=False))
+        state = states.get(field, '?')
+        if state not in ('V', 'NA'):
+            unmapped.setdefault(field, []).append('evidenza revisionata ' + str(state) +
+                                                  ': non certificabile come valore CE completo')
+
+    # Exact direct mapping of match-sheet numeric rules to CE match override vocabulary.
+    match = (audit.get('regulation') or {}).get('match') or {}
+    match_map = (('benchMaximum', 'bench'), ('ordinarySubs', 'subs'),
+                 ('ordinaryWindows', 'windows'))
+    normalized_match = {}
+    for source_key, ce_key in match_map:
+        value = match.get(source_key)
+        if isinstance(value, int) and not isinstance(value, bool):
+            normalized_match[ce_key] = value
+    if normalized_match:
+        values['regulation'] = {'match': normalized_match}
+        if states.get('regulation') != 'V':
+            unmapped.setdefault('regulation', []).append(
+                'match override normalizzato solo parzialmente; stato sorgente ' +
+                str(states.get('regulation', '?')) + ' impedisce la pubblicazione automatica')
+        if any(k not in match for k, _ in match_map):
+            unmapped.setdefault('regulation', []).append(
+                'uno o più limiti numerici di panchina/sostituzioni/finestre non sono presenti')
+    elif audit.get('regulation'):
+        unmapped.setdefault('regulation', []).append(
+            'nessuna regola numerica di gara mappabile nel sottoinsieme CE match override')
+
+    if audit.get('country') and not isinstance(audit.get('ceCountry'), int):
+        unmapped.setdefault('identity', []).append(
+            'codice paese CE numerico e ID/slot nativo non derivabili dal codice ISO della ricerca')
+    participants = audit.get('participants') or {}
+    if participants and not participants.get('nativeRegistrationVerified', False):
+        unmapped.setdefault('participants', []).append(
+            'nomi e ID delle fonti non sono binding UUID/slot nativi CE')
+    fmt = audit.get('format') or {}
+    if fmt:
+        if fmt.get('stage2') or fmt.get('stages'):
+            unmapped.setdefault('format', []).append(
+                'fasi/split conservati come evidenza; grafo delle fasi, trasferimenti e passaggi non tutti normalizzati')
+        else:
+            unmapped.setdefault('format', []).append(
+                'formato conservato come evidenza; struttura di fase CE non dimostrata')
+    if audit.get('roundDates') or audit.get('competitionDays'):
+        unmapped.setdefault('calendar', []).append(
+            'date/campioni conservati; calendario completo di tutte le fasi e data di rinnovo non certificati')
+    if audit.get('movement'):
+        unmapped.setdefault('movement', []).append(
+            'condizioni/licenze/playoff non convertiti in un grafo di movimento CE verificato')
+    if audit.get('qualification'):
+        unmapped.setdefault('qualification', []).append(
+            'destinazioni e criteri di accesso non convertiti in collegamenti CE verificati')
+
+    # Multiple audit records for one identity are never silently resolved by choosing one.
+    if len(audits) > 1:
+        for field in ('participants', 'format', 'regulation', 'movement', 'qualification',
+                      'roundDates', 'competitionDays', 'evolution', 'seasonChange'):
+            vals = [a.get(field) for a in audits]
+            if any(v != vals[0] for v in vals[1:]):
+                values.pop(field, None)
+                unmapped.setdefault(field, []).append(
+                    'audit multipli con contenuti discordanti: riconciliazione esplicita necessaria')
+        regs = [a.get('regulation') for a in audits]
+        if any(x != regs[0] for x in regs[1:]):
+            values.pop('regulation', None)
+            unmapped.setdefault('regulation', []).append(
+                'regole di gara discordanti fra audit: nessuna scelta automatica')
+
+    return {'values': values, 'sources': source_refs, 'unmapped': unmapped,
+            'research': research, 'structures': ['pilotResearchAudits'],
+            'league': all(a.get('category') == 'LEAGUE_DIVISION' for a in audits)}
+
+
+
 def derive(row):
-    """-> {'values','sources','unmapped','structures','league'}; values empty when nothing usable."""
+    """-> values/sources/unmapped/research/structures/league; values only where safely mappable."""
     if row.get('ceDefinitionCompilerInput'):
         r = row['ceDefinitionCompilerInput']
         return {'values': {k: v for k, v in r.items() if k != 'sources'}, 'sources': r.get('sources') or [],
-                'unmapped': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
+                'unmapped': {}, 'research': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
+    if row.get('pilotResearchAudits') or row.get('pilotResearchAudit'):
+        return _reviewed_audits(row.get('pilotResearchAudits') or row.get('pilotResearchAudit'),
+                                row.get('operationalFields') or row.get('fields'))
     st = [k for k in LEAGUE_STRUCTURES if k in row]
     if row.get('seededCupResearchInput'):
         vals, un, src = _seeded_cup(row['seededCupResearchInput'])
-        return {'values': vals, 'sources': src, 'unmapped': un, 'structures': ['seededCupResearchInput'], 'league': False}
+        return {'values': vals, 'sources': src, 'unmapped': un, 'research': {}, 'structures': ['seededCupResearchInput'], 'league': False}
     if row.get('cupResearchInput'):
         vals, un, src = _cup(row['cupResearchInput'])
-        return {'values': vals, 'sources': src, 'unmapped': un, 'structures': ['cupResearchInput'] + st,
+        return {'values': vals, 'sources': src, 'unmapped': un, 'research': {}, 'structures': ['cupResearchInput'] + st,
                 'league': False}
-    return {'values': {}, 'sources': [], 'unmapped': {}, 'structures': st, 'league': bool(st)}
+    return {'values': {}, 'sources': [], 'unmapped': {}, 'research': {}, 'structures': st, 'league': bool(st)}
 
 
 def selftest():
@@ -484,7 +604,18 @@ def selftest():
     v, un, _ = _cup(c)
     ph0 = v['format']['phases'][0]
     assert 'format' not in un and ph0['draw_within_groups'] and ph0['host_rule'] == {'type': 'SECOND_DRAWN_HOSTS'}
-    print('PASS normalize: one generic adapter per structure, unmet mechanisms listed, nothing invented')
+    audit = {'world':'2627','country':'AAA','season':'2026/27','category':'LEAGUE_DIVISION','name':'Test League',
+             'fields':{'identity':'V','participants':'P','format':'P','regulation':'P','roundDates':'P','competitionDays':'P'},
+             'participants':{'officialClubCount':4,'sourceIds':['a','b','c','d'],'nativeRegistrationVerified':False},
+             'format':{'stage1':{'teams':4,'meetings':2},'stage2':{'teams':2}},
+             'regulation':{'match':{'benchMaximum':10,'ordinarySubs':5,'ordinaryWindows':3}},
+             'roundDates':{'firstMatch':'2026-08-01'},'sources':{'rules':'https://example.org/rules'}}
+    adapted = _reviewed_audits([audit])
+    assert adapted['values']['regulation'] == {'match':{'bench':10,'subs':5,'windows':3}}
+    assert adapted['unmapped']['participants'] and adapted['unmapped']['format'] and adapted['unmapped']['calendar']
+    assert adapted['unmapped']['regulation'] and adapted['sources'][0]['url']=='https://example.org/rules'
+    assert not any(k in adapted['values'] for k in ('identity','participants','format','calendar','movement','qualification'))
+    print('PASS normalize: one generic adapter per structure, reviewed audit mapped conservatively, unmet mechanisms listed')
 
 
 if __name__ == '__main__':

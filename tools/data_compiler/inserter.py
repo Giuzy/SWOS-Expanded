@@ -670,6 +670,8 @@ def main():
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     a = ap.parse_args()
     packets.selftest()
+    import normalize
+    normalize.selftest()
     packet_ref_selftest()
     compile_ce.selftest()
     gate.selftest()

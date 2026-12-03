@@ -310,12 +310,24 @@ def run_target(target, manifest):
         if row.get('candidateRegistration'):
             from candidate_registration import summarize_fields
             summary = summarize_fields(fields)
+            import normalize
+            audit_payloads = row.get('pilotResearchAudits')
+            if not audit_payloads:
+                from candidate_registration import reviewed
+                registration = row['candidateRegistration']
+                country = row['technicalIdentity']['country']
+                entry = unique(reviewed(ROOT, lambda **k: k.get('country') == country and
+                                        k.get('key') == registration.get('key'), country=country),
+                               lambda x: x['key'] == registration.get('key'), 'registered reviewed audit')
+                audit_payloads = entry.get('auditPayloads', [])
+            normalized = normalize.derive({'pilotResearchAudits': audit_payloads,
+                                           'operationalFields': fields})
             out.update(evidenceState=summary['state'], evidenceStatus=summary['label'],
-                       operationalStatus=summary['operationalStatus'],
-                       ceReadiness='NON REGISTRATA: valori normalizzati, binding partecipanti e gate CE richiesti',
+                       operationalStatus=summary['operationalStatus'], normalization=normalized,
+                       ceReadiness='NON REGISTRATA: normalizzazione parziale; binding partecipanti e gate CE richiesti',
                        sourceAliases=row['candidateRegistration'].get('sourceAliases', []),
                        sources=row['candidateRegistration'].get('sources', []),
-                       reason='CE NON PRONTA: registrazione nativa, valori normalizzati, binding partecipanti e gate CE richiesti')
+                       reason='CE NON PRONTA: identità/slot nativi, binding partecipanti e gate CE richiesti')
             return out
         if row.get('operationalStatus') != 'COMPLETA_VERIFICATA':
             out['reason'] = 'Operational evidence not verified'
@@ -338,11 +350,14 @@ def run_target(target, manifest):
         require(identity(reviewed_candidate_target(entry)) == identity(target),
                 'Reviewed research identity changed')
         summary = summarize_fields(entry['fields'])
-        out.update(field_report(entry['fields']),
+        import normalize
+        normalized = normalize.derive({'pilotResearchAudits': entry.get('auditPayloads', []),
+                                       'operationalFields': entry['fields']})
+        out.update(field_report(entry['fields']), normalization=normalized,
                    evidenceState=summary['state'], evidenceStatus=summary['label'],
                    operationalStatus=summary['operationalStatus'],
-                   ceReadiness='NON REGISTRATA: valori normalizzati, binding partecipanti e gate CE richiesti',
-                   reason='CE NON PRONTA: registrazione nativa, valori normalizzati, binding partecipanti e gate CE richiesti',
+                   ceReadiness='NON REGISTRATA: normalizzazione parziale; binding partecipanti e gate CE richiesti',
+                   reason='CE NON PRONTA: identità/slot nativi, binding partecipanti e gate CE richiesti',
                    sourceAliases=entry.get('sourceAliases', []), sources=entry.get('sources', []))
         return out
     if target['kind'] == 'ce-only':

@@ -83,6 +83,18 @@ def league_lines(r):
     if r.get('evidenceStatus'):
         lines.append('EVIDENZA REVISIONATA: '+str(r['evidenceStatus']))
         lines.append('CE: '+str(r.get('ceReadiness') or 'NON REGISTRATA / NON PRONTA'))
+    normalized = r.get('normalization') or {}
+    values = normalized.get('values') or {}
+    if values:
+        lines.append('VALORI NORMALIZZATI IN VOCABOLARIO CE (STATO SORGENTE CONSERVATO):')
+        for field, value in values.items():
+            lines.append('  %s: %s' % (LABELS.get(field, field.upper()), str(value)))
+    research = normalized.get('research') or {}
+    if research:
+        lines.append('STRUTTURE DI RICERCA LETTE DAL NORMALIZZATORE: ' + ', '.join(sorted(research)))
+    for field, reasons in (normalized.get('unmapped') or {}).items():
+        for why in reasons:
+            lines.append('%s NON COLLEGATO: %s' % (LABELS.get(field, field.upper()), why))
     lines.append('BLOCCO: '+str(c.get('reason') or r.get('reason') or status))
     if not c and r.get('fieldStatuses'):
         gaps = r.get('operationalMissingFields',{})

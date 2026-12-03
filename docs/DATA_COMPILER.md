@@ -1,3 +1,13 @@
+## 03/12/2026 — Normalizzazione generica degli audit revisionati
+
+Il percorso `pilotResearchAudit(s)` era già riconosciuto come struttura del ramo campionati da `normalize.derive`, ma veniva soltanto etichettato come struttura league e non trasformava i contenuti. Inoltre `candidate_registration.new_row` conservava stato, fonti e alias, non il payload audit; `definition_preview.run_target` terminava il candidato nel ramo read-only senza chiamare il normalizzatore. Di conseguenza il blocco dichiarava «valori normalizzati» mancanti senza mostrare quali sottoinsiemi fossero effettivamente convertibili.
+
+Correzione universale: l'intake revisionato conserva i payload audit in memoria per la normalizzazione; `normalize._reviewed_audits` legge le strutture indipendentemente dal paese/categoria, mantiene le strutture di ricerca per campo, raccoglie le fonti e mappa nel vocabolario CE soltanto i limiti numerici diretti del match override (`benchMaximum`→`bench`, `ordinarySubs`→`subs`, `ordinaryWindows`→`windows`). Gli stati aggregati della matrice prevalgono sugli stati di un singolo audit. Audit multipli discordanti non vengono scelti automaticamente.
+
+Non vengono generati ID/slot, binding UUID, grafi TABLE/KO, calendari completi, movimenti o qualificazioni da soli nomi, campioni o condizioni testuali. I valori parziali restano nello stato sorgente P/I/?; la normalizzazione non li promuove e non pubblica dati sportivi. Il dettaglio C ora mostra i valori CE effettivamente mappati, le strutture lette e le ragioni puntuali non collegate. Il gate CE resta separato.
+
+Selftest del normalizzatore esteso e agganciato all'avvio dell'inseritore. Test di esecuzione del repository, BAT Windows, gate CE, build, gameplay e CAR NON PROVATI in questa modifica.
+
 ## 02/12/2026 — Stato delle evidenze distinto dalla registrazione CE
 
 Il selettore C read-only usa le identità revisionate e i crosswalk espliciti del dossier, non le singole observations già collegate. Gli alias di una stessa identità restano fonti, non voci di competizione; un audit revisionato può essere mostrato anche senza observation autonoma (es. Cambodian League 2). Non si usa matching fuzzy e i lead non mappati restano separati.

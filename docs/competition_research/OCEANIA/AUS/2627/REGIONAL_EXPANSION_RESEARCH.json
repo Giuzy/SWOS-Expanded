@@ -774,6 +774,51 @@
         ],
         "limits": "3/4 day gaps after Sep20 and between proposed rounds; verify CE collision/rest constraints incl AFC and cup, annual variation, no future actual results."
       }
+    },
+    "finalPromotionApproval20261203": {
+      "status": "USER_APPROVED_DESIGN_NOT_RUNTIME",
+      "userText": "va bene\nsi restano in australia",
+      "closureRequest": "chiudi tutto",
+      "supersedes": "Pending approval of September dates and Australian NZ routing in decision.nzBalanceAndSeptemberCalendar20261203; no alteration to authentic historical facts or earlier evidence.",
+      "firstCycle": 2026,
+      "calendar": {
+        "provenance": "USER_APPROVED_SWOS_GAME_TEMPLATE_2026_NOT_OFFICIAL_DATES",
+        "rounds": [
+          {
+            "date": "2026-09-23",
+            "matches": 4,
+            "stage": "FIRST_ROUND"
+          },
+          {
+            "date": "2026-09-27",
+            "matches": 2,
+            "stage": "PATH_FINALS"
+          },
+          {
+            "date": "2026-09-30",
+            "matches": 2,
+            "stage": "INTERDIVISION_PLAYOFFS"
+          }
+        ],
+        "aLeagueStart": "2026-10-16",
+        "minPromoted": 2,
+        "maxPromoted": 4,
+        "limits": "Calendar collision and rest checks still required; no arbitrary date shifts if not feasible. Annual application uses CE lifecycle and approved template, not actual future results."
+      },
+      "nzRouting": {
+        "scope": "Auckland FC and Wellington Phoenix first teams",
+        "destination": "Eligible Australian NPL with greatest net vacancy, recalculated for each club in the same movement transaction.",
+        "identity": "Keep original NZ federation/nationality and stable club identity; no automatic change to cup/AFC eligibility. Preserve reserve teams and NZ competitions. Re-entry to A-League through common NPL route.",
+        "technicalLimits": "Tie resolution, routing persistence and actual multi-region capacity must be validated within generic CE, no separate country simulator or new sporting results."
+      },
+      "remainingIntegration": [
+        "Historical completed A-League 2025/26 regular ranks mapped to stable keys for first cycle; never replay before START.",
+        "Bind 36 NPL additions and 32 pool candidates to real identities and reviewed TEAM/EXTRA; preserve sources and handle cutoff/aliases/roles/limits explicitly.",
+        "Implement common CE ranked qualification and two-path KO plus playoffs, atomic membership updates and repeated local/exceptional cross-region balancing; replace old Championship exchange only when new route is ready.",
+        "Complete recurring Australia Cup and Championship qualification paths and AFC eligibility, resolve exact residual ranking and match rules without invented fallback.",
+        "Validate calendar conflicts, native OG CPU/manager results, multi-season lifecycle and CAR SAVE/CONTINUE; Windows build/gameplay not tested."
+      ],
+      "limits": "Design approved; no active definition/runtime/roster/save change, no game certification; no new sports decision beyond user approval."
     }
   },
   "relatedExistingDossiers": [

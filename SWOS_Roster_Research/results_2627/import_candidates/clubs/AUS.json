@@ -16454,7 +16454,92 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15007726-Weston-Workers-Bears-FC",
+          "efemClubId": "15007726",
+          "identityEvidence": {
+            "clubName": "Weston Workers Bears FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "45",
+            "trainingFacilitiesRaw": "40",
+            "totalFacilitiesRaw": "35",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£8.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£201k",
+            "overviewPlayerRatingRaw": "49",
+            "overviewStaffRatingRaw": "0",
+            "assistantManagerRaw": "Nathan Morris",
+            "assistantManagerRatingRaw": "44",
+            "managerRaw": "Kew Jaliens",
+            "managerRatingRaw": "56",
+            "directorOfFootballRaw": "Leo Bertos",
+            "directorOfFootballRatingRaw": "42"
+          },
+          "overviewNames": [
+            "Gerard Roebuck",
+            "Dylan Burston",
+            "James Stiffle",
+            "Mana Iwasaki",
+            "Blake Archbold",
+            "Zac Sneddon",
+            "Connor Evans",
+            "Chris Hatfield",
+            "Aaron Niyonkuru",
+            "Chris Hurley",
+            "Connor Heydon",
+            "George Stephens",
+            "Ethan Gunther",
+            "Tane Carpenter",
+            "Jack Butler"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 15,
+            "literalMatches": [
+              "Gerard Roebuck",
+              "Dylan Burston",
+              "Mana Iwasaki",
+              "Blake Archbold",
+              "Connor Evans",
+              "Chris Hatfield",
+              "Chris Hurley",
+              "Jack Butler"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 indexed title; exact 27.0.0 selector not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "2 weeks ago"
+          }
+        }
+      ]
     },
     {
       "name": "Adelaide City Football Club",
@@ -20954,6 +21039,84 @@
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/3/kitVisual"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/426826-Campbelltown-City",
+          "efemClubId": "426826",
+          "identityEvidence": {
+            "clubName": "Campbelltown City",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "52",
+            "trainingFacilitiesRaw": "62",
+            "totalFacilitiesRaw": "57",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£10.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "150",
+            "averagePlayerValueRaw": "£246k",
+            "overviewPlayerRatingRaw": "58",
+            "overviewStaffRatingRaw": "0",
+            "assistantManagerRaw": "Corey Artone",
+            "assistantManagerRatingRaw": "43"
+          },
+          "overviewNames": [
+            "Oliver Cullen",
+            "Jake Halliday",
+            "Jordan Maricic",
+            "Jordan Elsey",
+            "Joel Allwright",
+            "Adam Piscioneri",
+            "Joshua Barresi",
+            "Shogo Yoshikawa",
+            "Alex Mullen",
+            "Kwabena Appiah",
+            "Marc Marino",
+            "Noah Mathews",
+            "Angus Burdon",
+            "Matt Centofanti",
+            "Kostya Nilov"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 15,
+            "literalMatches": [
+              "Jordan Maricic",
+              "Jordan Elsey",
+              "Adam Piscioneri",
+              "Marc Marino"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 indexed title; exact 27.0.0 selector not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -21753,6 +21916,42 @@
           "scope": "PUBLISHED_VISUAL_NOT_NATIVE_COLOUR_TUPLE",
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/4/kitVisual"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/staff/428083-George-Tsonis",
+          "efemStaffId": "428083",
+          "identityEvidence": {
+            "clubName": "Croydon FC",
+            "country": "Australia",
+            "scope": "explicit staff club label and Australian country in indexed profile; club UID not established; no native binding"
+          },
+          "fields": {
+            "managerRaw": "George Tsonis"
+          },
+          "staffProfileRaw": {
+            "job": "Manager",
+            "age": "47",
+            "contractExpiresOn": "2027-06-30",
+            "fullTime": "Yes",
+            "wagePerWeek": "£407",
+            "jobRating": "62",
+            "ability": "44",
+            "potential": "58",
+            "reputation": "47"
+          },
+          "limits": {
+            "version": "FM27 indexed title only; exact version not observed",
+            "roster": "Staff profile only; no club rating or player profile inferred",
+            "club": "Australian Croydon only; English Croydon excluded; staff attributes not club attributes",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },
@@ -23431,6 +23630,86 @@
           "scope": "PUBLISHED_VISUAL_NOT_NATIVE_COLOUR_TUPLE",
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/6/kitVisual"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/426832-North-Eastern-MetroStars",
+          "efemClubId": "426832",
+          "identityEvidence": {
+            "clubName": "North-Eastern MetroStars",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "scope": "provider UID and compatible club label/region; no native binding"
+          },
+          "fields": {
+            "reputationRaw": "52",
+            "trainingFacilitiesRaw": "66",
+            "totalFacilitiesRaw": "63",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£21.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "130",
+            "averagePlayerValueRaw": "£525k",
+            "overviewPlayerRatingRaw": "58",
+            "overviewStaffRatingRaw": "0",
+            "assistantManagerRaw": "Adam Van Dommele",
+            "assistantManagerRatingRaw": "49",
+            "managerRaw": "Danny Graystone",
+            "managerRatingRaw": "53"
+          },
+          "overviewNames": [
+            "Cody Oestreich",
+            "Scott Nagel",
+            "Lachlan Barr",
+            "Christian D'Angelo",
+            "Jackson Walls",
+            "Arbi Mollas",
+            "Cameron Woodfin",
+            "Donatien Niyonkuru",
+            "Hamish Gow",
+            "Tom Visser",
+            "Jake Porter",
+            "Alessandro dos Santos",
+            "Yiorgos Coutsoumbes",
+            "Thomas Divin"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 14,
+            "literalMatches": [
+              "Cody Oestreich",
+              "Scott Nagel",
+              "Christian D'Angelo",
+              "Jackson Walls",
+              "Donatien Niyonkuru",
+              "Hamish Gow"
+            ],
+            "scope": "case-insensitive exact full name, not person identity or July 1 membership"
+          },
+          "limits": {
+            "version": "FM27 indexed title; exact 27.0.0 selector not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player profile values; ratings not CA; no roster completeness",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },

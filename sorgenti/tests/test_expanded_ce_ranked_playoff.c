@@ -11,8 +11,38 @@ static void count(const ExpCeRpSlot *out,uint32_t n)
 }
 static const ExpCeRpSlot *slot(const ExpCeRpSlot *s,unsigned n,unsigned club)
 {unsigned i;for(i=0;i<n;++i)if(s[i].club==club)return &s[i];return 0;}
+static void regional_rank_test(void)
+{
+    ExpCeRegionalRankRow rows[12],out[8],saved[8];
+    unsigned i;
+    for(i=0;i<6;++i){
+        rows[2*i]=(ExpCeRegionalRankRow){i+1,60-i,10,(uint8_t)(i+1),1};
+        rows[2*i+1]=(ExpCeRegionalRankRow){i+7,40+i,20,(uint8_t)(i+1),2};
+    }
+    assert(ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
+    for(i=0;i<6;++i)assert(out[i].club==i+1);
+    assert(out[6].club==12 && out[7].club==11);
+    memcpy(saved,out,sizeof out);
+    rows[9].goals_for=rows[11].goals_for;
+    assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
+    assert(!memcmp(saved,out,sizeof out));
+    rows[9].goals_for=44;
+    rows[7].goals_for=44;
+    assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
+    rows[7].goals_for=43;
+    rows[1].club=rows[0].club;
+    assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
+    rows[1].club=7;
+    assert(!ExpCeRegionalRank_Select(rows,11,6,1,2,out,8));
+    assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,7));
+    rows[0].goals_against=UINT32_MAX;
+    assert(ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
+    assert(out[5].club==1 && out[6].club==12);
+    puts("PASS regional rank quota, raw GD/GF, residual tie, duplicate, capacity, overflow");
+}
 int main(void)
 {
+    regional_rank_test();
     ExpCeRpRow rows[60];ExpCeRpSlot out[128];ExpCeRpSpec s={0};
     uint32_t n=0,i;
     s.groups=3;s.first=2;s.last=10;s.entry[2]=3;s.entry[3]=2;s.entry[4]=1;

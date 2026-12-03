@@ -3,6 +3,7 @@
 #include "expanded_ce_pool.h"
 #include <stdlib.h>
 #include <stddef.h>
+#include <string.h>
 
 /* Caller supplies the immutable population of ONE bottom division and its
  * initial reserve clubs. Recover the inactive set from durable CE membership;
@@ -416,6 +417,143 @@ done:
     if(work)for(i=0;i<nr;++i){free(work[i].swaps);free(work[i].drops);}
     free(work);free(all);free(stage);
     return rc;
+}
+
+
+/* Resolve destinations and standby assignments for a batch of already decided
+ * exchanges. The caller supplies eligible regions in persistent priority order,
+ * fixed routes (or UINT32_MAX for a flexible club) and donor eligibility.
+ * First count ALL departures and fixed arrivals, then assign flexible arrivals
+ * in the caller's durable order to the largest net vacancy. Equal vacancies
+ * retain the supplied region order (administrative, never a sporting tie).
+ * Local standby is exhausted before a different eligible donor is considered.
+ * No result, roster or persistent state is written here. */
+static inline int ExpCePool_ResolveRoutes(const ExpCePoolRegionalMove *input,
+    uint32_t nmoves,const ExpCePoolRegion *regions,uint32_t nr,
+    const uint8_t *flex_eligible,const uint8_t *donor_eligible,
+    ExpCePoolRegionalMove *moves,ExpCePoolRegionalReserve *reserves,
+    uint32_t reserve_cap,uint32_t *nreserves)
+{
+    uint32_t i,j,k,n=0u;
+    int rc=EXP_CE_POOL_INVALID;
+    int64_t *vac=NULL;
+    uint32_t *used=NULL;
+    ExpCePoolRegionalMove *m=NULL;
+    ExpCePoolRegionalReserve *rs=NULL;
+    if(!regions || !nr || !nreserves || (nmoves && (!input || !moves)) ||
+       (reserve_cap && !reserves))return rc;
+#if SIZE_MAX <= UINT32_MAX
+    if(nr>SIZE_MAX/sizeof *vac || nr>SIZE_MAX/sizeof *used ||
+       nmoves>SIZE_MAX/sizeof *m || nmoves>SIZE_MAX/sizeof *rs)return rc;
+#endif
+    vac=calloc(nr,sizeof *vac);used=calloc(nr,sizeof *used);
+    if(nmoves){m=malloc((size_t)nmoves*sizeof *m);rs=malloc((size_t)nmoves*sizeof *rs);}
+    if(!vac || !used || (nmoves && (!m || !rs)))goto done;
+    for(i=0;i<nr;++i){
+        const ExpCePoolRegion *p=&regions[i];
+        if(!p->complete){rc=EXP_CE_POOL_WAIT;goto done;}
+        if(!p->members || !p->ranked || !p->nm || (p->np && !p->pool) ||
+           p->direct>=p->nm || p->playoff>=p->nm-p->direct ||
+           p->np<p->direct+p->playoff)goto done;
+        used[i]=p->direct+p->playoff;
+    }
+    for(i=0;i<nmoves;++i){
+        m[i]=input[i];
+        if(!m[i].promoted || !m[i].relegated || m[i].from>=nr ||
+           !ExpCePool_Has(regions[m[i].from].members,regions[m[i].from].nm,m[i].promoted) ||
+           (m[i].to!=UINT32_MAX && m[i].to>=nr))goto done;
+        for(j=0;j<i;++j)if(m[j].promoted==m[i].promoted || m[j].relegated==m[i].relegated)goto done;
+        ++vac[m[i].from];
+        if(m[i].to!=UINT32_MAX)--vac[m[i].to];
+    }
+    for(i=0;i<nmoves;++i)if(m[i].to==UINT32_MAX){
+        uint32_t best=UINT32_MAX;
+        if(!flex_eligible)goto done;
+        for(j=0;j<nr;++j)if(flex_eligible[j] && (best==UINT32_MAX || vac[j]>vac[best]))best=j;
+        if(best==UINT32_MAX)goto done;
+        m[i].to=best;--vac[best];
+    }
+    /* Allocate every local requirement first so borrowing cannot steal a
+     * later region's own standby. Ordinary entrants/challengers stay reserved. */
+    for(i=0;i<nr;++i)while(vac[i]>0 && used[i]<regions[i].np){
+        if(n>=nmoves || n>=reserve_cap)goto done;
+        rs[n++]=(ExpCePoolRegionalReserve){regions[i].pool[used[i]++],i,i};--vac[i];
+    }
+    for(i=0;i<nr;++i)while(vac[i]>0){
+        if(!donor_eligible)goto done;
+        for(j=0;j<nr;++j)if(j!=i && donor_eligible[j] && used[j]<regions[j].np)break;
+        if(j==nr || n>=nmoves || n>=reserve_cap)goto done;
+        rs[n++]=(ExpCePoolRegionalReserve){regions[j].pool[used[j]++],j,i};--vac[i];
+    }
+    for(i=0;i<n;++i){
+        if(!rs[i].club)goto done;
+        for(k=0;k<i;++k)if(rs[k].club==rs[i].club)goto done;
+    }
+    if(nmoves)memcpy(moves,m,(size_t)nmoves*sizeof *m);
+    if(n)memcpy(reserves,rs,(size_t)n*sizeof *rs);
+    *nreserves=n;rc=EXP_CE_POOL_READY;
+done:
+    free(vac);free(used);free(m);free(rs);return rc;
+}
+
+/* One independent path supplies its final winner/loser and the already
+ * decided upper-v-lower playoff. direct_drop and opponent are supplied from
+ * the certified upper regular table. Route values are indexed by upper
+ * membership, not by national affiliation or display name. A flexible
+ * destination is UINT32_MAX. Never turn an unresolved playoff into a result. */
+typedef struct ExpCePoolPromotionPath {
+    uint32_t winner,runner,direct_drop,opponent,playoff_winner;
+} ExpCePoolPromotionPath;
+static inline int ExpCePool_PromotionMoves(const uint32_t *upper,const uint32_t *routes,uint32_t nu,
+    const ExpCePoolRegion *regions,uint32_t nr,const ExpCePoolPromotionPath *paths,uint32_t np,
+    ExpCePoolRegionalMove *out,uint32_t cap,uint32_t *count)
+{
+    uint32_t i,j,k,n=0u;
+    int rc=EXP_CE_POOL_INVALID;
+    ExpCePoolRegionalMove *work=NULL;
+    if(!upper || !routes || !nu || !regions || !nr || !paths || !np || !out || !count || np>nu/2u)return rc;
+#if SIZE_MAX <= UINT32_MAX
+    if(np>SIZE_MAX/2u/sizeof *work)return rc;
+#endif
+    work=malloc((size_t)np*2u*sizeof *work);if(!work)return rc;
+    for(i=0;i<nu;++i){
+        if(!upper[i] || (routes[i]!=UINT32_MAX && routes[i]>=nr))goto done;
+        for(j=0;j<i;++j)if(upper[i]==upper[j])goto done;
+    }
+    for(i=0;i<nr;++i)if(!regions[i].complete){rc=EXP_CE_POOL_WAIT;goto done;}
+    for(i=0;i<np;++i){
+        const ExpCePoolPromotionPath *p=&paths[i];
+        uint32_t lower[2]={p->winner,p->runner},old[2]={p->direct_drop,p->opponent};
+        if(!lower[0] || !lower[1] || lower[0]==lower[1] || !old[0] || !old[1] || old[0]==old[1])goto done;
+        for(j=0;j<i;++j){
+            const ExpCePoolPromotionPath *q=&paths[j];
+            if(lower[0]==q->winner || lower[0]==q->runner || lower[1]==q->winner || lower[1]==q->runner ||
+               old[0]==q->direct_drop || old[0]==q->opponent || old[1]==q->direct_drop || old[1]==q->opponent)goto done;
+        }
+        if(!p->playoff_winner){rc=EXP_CE_POOL_WAIT;goto done;}
+        if(p->playoff_winner!=p->runner && p->playoff_winner!=p->opponent)goto done;
+        for(j=0;j<2u;++j){
+            uint32_t from=UINT32_MAX,to;
+            if(ExpCePool_Has(upper,nu,lower[j]))goto done;
+            for(k=0;k<nr;++k){
+                if(!regions[k].members || !regions[k].nm)goto done;
+                if(ExpCePool_Has(regions[k].members,regions[k].nm,lower[j])){
+                    if(from!=UINT32_MAX)goto done;
+                    from=k;
+                }
+            }
+            if(from==UINT32_MAX)goto done;
+            for(k=0;k<nu && upper[k]!=old[j];++k){}
+            if(k==nu)goto done;
+            to=routes[k];
+            if(j==1u && p->playoff_winner==p->opponent)continue;
+            if(n>=cap)goto done;
+            work[n++]=(ExpCePoolRegionalMove){lower[j],old[j],from,to};
+        }
+    }
+    memcpy(out,work,(size_t)n*sizeof *out);*count=n;rc=EXP_CE_POOL_READY;
+done:
+    free(work);return rc;
 }
 
 #endif

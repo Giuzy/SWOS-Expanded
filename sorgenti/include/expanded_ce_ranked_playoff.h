@@ -87,4 +87,52 @@ static int ExpCeRp_Select(const ExpCeRpSpec *s,const ExpCeRpRow *rows,uint32_t n
     }
     memcpy(out,work,k*sizeof *out);*used=k;return 1;
 }
+
+/* Cross-region regular-table selection. Different group sizes are permitted.
+ * These are disjoint leagues, so there is no applicable interregional H2H.
+ * Compare rank, raw goal difference, raw goals scored. A residual tie is
+ * unresolved, not broken by input order, club ID, points or a random draw.
+ * Input rows contain ranks 1..per_group+1 from each complete source table.
+ * Output is the selected global seed list; no writes on failure. */
+typedef struct ExpCeRegionalRankRow {
+    uint32_t club,goals_for,goals_against;
+    uint8_t group,rank;
+} ExpCeRegionalRankRow;
+static inline int ExpCeRegionalRank_Cmp(const ExpCeRegionalRankRow *a,const ExpCeRegionalRankRow *b)
+{
+    const int64_t ad=(int64_t)a->goals_for-a->goals_against;
+    const int64_t bd=(int64_t)b->goals_for-b->goals_against;
+    if(a->rank!=b->rank)return a->rank<b->rank?-1:1;
+    if(ad!=bd)return ad>bd?-1:1;
+    if(a->goals_for!=b->goals_for)return a->goals_for>b->goals_for?-1:1;
+    return 0;
+}
+static inline int ExpCeRegionalRank_Select(const ExpCeRegionalRankRow *rows,uint32_t n,
+    uint32_t groups,uint32_t per_group,uint32_t extra,ExpCeRegionalRankRow *out,uint32_t cap)
+{
+    ExpCeRegionalRankRow work[EXP_CE_RP_ENTRANTS];
+    uint32_t i,j,k,want,ranks;
+    if(!rows || !out || !groups || groups>EXP_CE_RP_GROUPS || !per_group ||
+       per_group>=EXP_CE_RP_ENTRANTS || extra>groups)return 0;
+    ranks=per_group+(extra!=0u);want=groups*per_group+extra;
+    if(want>cap || n!=groups*ranks || n>EXP_CE_RP_ENTRANTS)return 0;
+    for(i=0;i<n;++i){
+        if(!rows[i].club || !rows[i].group || rows[i].group>groups ||
+           !rows[i].rank || rows[i].rank>ranks)return 0;
+        for(j=0;j<i;++j)if(rows[j].club==rows[i].club ||
+           (rows[j].group==rows[i].group && rows[j].rank==rows[i].rank))return 0;
+        work[i]=rows[i];
+    }
+    for(i=1;i<n;++i){
+        const ExpCeRegionalRankRow x=work[i];
+        j=i;
+        while(j && ExpCeRegionalRank_Cmp(&x,&work[j-1u])<0){work[j]=work[j-1u];--j;}
+        work[j]=x;
+    }
+    /* Even a tie between the last entrant and first excluded is significant.
+     * Ties solely among excluded clubs cannot change the selection. */
+    for(k=1;k<n && k<=want;++k)if(!ExpCeRegionalRank_Cmp(&work[k-1u],&work[k]))return 0;
+    memcpy(out,work,want*sizeof *out);
+    return 1;
+}
 #endif

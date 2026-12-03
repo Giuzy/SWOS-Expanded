@@ -1,0 +1,2759 @@
+{
+  "schema": "AUS_REGIONAL_EXPANSION_RESEARCH_V1",
+  "world": "2627",
+  "scope": "research evidence only; not CE definitions, matrix rows or runtime data",
+  "head": "ff3f57b2f0c61121845bc228e7ed9a5d67ae81b4",
+  "decision": {
+    "date": "2026-12-03",
+    "playableLeaguesTarget": 7,
+    "addedRegionalNPL": [
+      "NNSW",
+      "SA",
+      "WA"
+    ],
+    "sixRegionPools": [
+      "NSW",
+      "VIC",
+      "QLD",
+      "NNSW",
+      "SA",
+      "WA"
+    ],
+    "futurePoolSelection": "regional/random direction accepted in principle; detailed rule deferred, no implementation",
+    "commit": "deferred for joint consolidation by user",
+    "initialPoolSizing20261203": {
+      "status": "REJECTED_SUPERSEDED_NO_ACTIVE_TARGET",
+      "userConstraint": "Minimum necessary plus one reserve per region; even 36 considered too many. 31 proposed, not accepted. Recalculate after revised movement policy; no sizing approved.",
+      "limits": "Initial 71 proposal rejected; no runtime activation or fixed pool count."
+    },
+    "nplPromotion20261203": {
+      "status": "USER_APPROVED_CORE_FORMAT_DETAILS_PENDING_NOT_RUNTIME",
+      "userText": "voglio che si salga da NPL. 2 gironi da 4 con le prime 2 migliori seconde accoppiate secondo punteggi alto basso prima ottava, le vincitrici accesono direttamente le perdenti in finale fanno spareggio con 9 e 10 di a-league sempre piu forte con piu scarca come piazzamenti per dcidere ci gioca contri e ci vince sta su e le altre giu.",
+      "supersedes": "Earlier Championship-to-A-League promotion path; do not activate that path.",
+      "confirmedDirection": {
+        "source": "NPL",
+        "entrantCount": 8,
+        "paths": 2,
+        "entrantsPerPath": 4,
+        "directWinners": 2,
+        "losingFinalistsPlayAgainstALeagueRanks": [
+          9,
+          10
+        ],
+        "pairing": "high vs low by ranking",
+        "winnersRemainOrEnterUpper": true,
+        "entrants": "six first-placed clubs and two best runners-up",
+        "format": "two independent four-club single-elimination paths",
+        "legsPerTie": 1,
+        "interdivisionLegsPerTie": 1,
+        "championshipIndependent": true,
+        "ranking": {
+          "priority": [
+            "FINAL_REGULAR_LEAGUE_POSITION",
+            "HEAD_TO_HEAD_IF_APPLICABLE",
+            "GOAL_DIFFERENCE",
+            "GOALS_FOR"
+          ],
+          "normalizePerGame": false,
+          "pointsPerGame": false,
+          "scope": "User explicitly removed points per game; use domestic table position, applicable direct encounters, raw goal difference and goals scored. Exact H2H scope, multi-team and residual ties remain unresolved."
+        }
+      },
+      "interpretationPending": {
+        "pairings": [
+          [
+            1,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "directRelegationRanks": [
+          11,
+          12
+        ],
+        "interdivisionPairing": "better ranked NPL finalist vs A-League 10th; other vs 9th",
+        "NZRegionalRouting": "unresolved; authentic NZ club national affiliation retained",
+        "poolCompensation": "up to 4 exchanges; previous ±1 handling insufficient; validate simultaneous regional net movements, donor eligibility, CAR atomicity and recurrence; no artificial entrant",
+        "tiebreaks": "H2H applicability, multiway and residual ties",
+        "datesHosting": "Dates, venues, ET/penalties, synchronisation of regional and A-League seasons",
+        "foundationEligibility": "Championship foundation teams promoted to A-League and replacement eligibility unresolved"
+      },
+      "cupEvidence": {
+        "australiaCup2026": {
+          "round32": 32,
+          "aLeagueAustralian": 10,
+          "priorChampionshipWinner": 1,
+          "federationQuotas": {
+            "NSW": 4,
+            "VIC": 4,
+            "QLD": 4,
+            "NNSW": 2,
+            "SA": 2,
+            "WA": 2,
+            "ACT": 1,
+            "TAS": 1,
+            "NT": 1
+          },
+          "source": "https://australiacup.com.au/about-competition",
+          "limits": "Official clubs page lists VIC5 while separately listing championship winner; official announced 32 arithmetic 4 VIC plus championship route. Future changed AL membership, double qualification, NZ affiliation and replacement rules need decisions."
+        },
+        "afc202728": {
+          "eliteDirect": 1,
+          "elitePreliminary": 1,
+          "twoDirect": 1,
+          "source": "https://assets.the-afc.com/downloads/tournament-regulations/AFC-Club-Comps-2027-28-Slot-Allocation.pdf",
+          "cupWinnerTwo": "https://australiacup.com.au/about-competition",
+          "fallback202627": "https://footballaustralia.com.au/news/asian-football-confederation-afc-provides-update-australias-acl-two-slot",
+          "limits": "Eligibility and domestic nomination order must be verified; no future entrants imported."
+        }
+      },
+      "invariants": [
+        "One stable club identity, one primary league/pool membership at a time; cup participation is not a second primary membership; can qualify while moving divisions.",
+        "Cup quotas use real federation identity, not current pool placement; never substitute another federation.",
+        "Regional bottom pools are dynamic, swaps move real clubs, no duplicate registrations; preflight count of eligible identities and reserve capacity before edition transition; failure remains explicit and atomic.",
+        "Prior approved movement-only donor policy is distinct from cup federation eligibility; no change to donor rule in this design.",
+        "First edition uses verified actual participants; future selection rule and eligibility/replacement procedure not finalized. Do not equate pool size with real qualifiers or guarantee perpetual sufficiency under repeated regional imbalance or changes of regulations."
+      ],
+      "limits": "Design only; no active data or runtime changes; no commit.",
+      "confirmation20261203": "User approved single matches, knockout and independent Championship; explicitly rejects points per game, ranking order position, H2H, GD, GF. No normalized statistics."
+    },
+    "consolidation20261203": {
+      "status": "USER_AUTHORIZED_RESEARCH_CONSOLIDATION",
+      "scope": "Finish Australian data, including bottom pools, prior to implementation. Exclude regional cups for now. Commit research and design already prepared; no runtime activation. Pool size and unfinished data remain open.",
+      "version": "00.13.389"
+    }
+  },
+  "relatedExistingDossiers": [
+    "LEAGUE_DIVISION.json",
+    "AUSTRALIAN_CHAMPIONSHIP.json",
+    "POOL_CANDIDATES.json",
+    "NATIONAL_CUP.json"
+  ],
+  "regions": {
+    "SA": {
+      "name": "RAA NPL South Australia",
+      "edition": 2026,
+      "source": {
+        "title": "Football South Australia 2026 RAA NPL Squad lists",
+        "url": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
+        "published": "2026-02-26",
+        "sha256": "580743ab059665c43c519b7a8aa922a611230c1420d1b6e59b505103b0dd1760",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "extraction": "visual transcription of embedded high-resolution artwork; names as published; not OCR"
+      },
+      "clubs": [
+        {
+          "club": "Adelaide City Football Club",
+          "page": 2,
+          "players": [
+            "YARED ABETEW",
+            "DANIELE BRESSAN",
+            "NICHOLAS BUCCO",
+            "PATRICK CARACCIA",
+            "DEJAN CAFUTA",
+            "BRADLEY CORBO",
+            "DOMENIC COSTANZO",
+            "MATTHEW DAWBER",
+            "NICHOLAS FRANCESE",
+            "COSMO GROFF",
+            "JOHN HALL",
+            "ASAD KASUMOVIC",
+            "LEWIS KILLOH",
+            "YUKI KITANO",
+            "VIANNE KURIKWIMANA",
+            "LUIS LAWRIE-LATTANZIO",
+            "TERENCE LYNCH",
+            "GIORGIO PARHAS",
+            "DION PETROPOULOS",
+            "NOAH PETROPOULOS",
+            "FRANCESCO SCHIMIZZI",
+            "NOAH SMITH",
+            "RYLAN WEBB",
+            "OLIVER WESTERN"
+          ],
+          "kitVisual": "black/white vertical stripes",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Adelaide Comets Football Club",
+          "page": 2,
+          "players": [
+            "CAMERON CARLTON",
+            "MATTHEW CHANDLER",
+            "NATHAN DIMOU",
+            "YANNI DELENGAS",
+            "JAKE DORSI",
+            "SEBASTIAN GOODE",
+            "GILDAS-DEVANT GOMWIKEZWA",
+            "CAMERON HAYES",
+            "NIKOLAS IKONOMOPOULOS",
+            "DIEUSEUL KANDUNDAHO",
+            "ATHAN KARKAFIRIS",
+            "DAMIAN LJUJIC",
+            "ANTHONY MAVROLAMBADOS",
+            "MINSUNG PARK",
+            "PANAGIOTIS POLITIS",
+            "JAKE PORTER",
+            "PHILLIP SPADAVECCHIA",
+            "HARRY THOMAS",
+            "GIANNI TRAMONTIN",
+            "NICHOLAS VATENOS",
+            "STELIOS ZACHARAKIS"
+          ],
+          "kitVisual": "black/dark blue with blue accents",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Adelaide United Football Club (Youth)",
+          "page": 2,
+          "players": [
+            "KALAN ALAGICH",
+            "SAJJAD ALI NASIRI",
+            "ALEX BATTISTELLA",
+            "LUKA BLAZEVIC",
+            "DEKLAN COOPER-NDAMBUKI",
+            "LARIS CESKO",
+            "FABIAN GRELLI",
+            "LUKE HURST",
+            "CHRIS IRAKOZE",
+            "DAVID KABAZO",
+            "EMERSON KOENIG",
+            "MITCHELL KNIGHT",
+            "KASPAR KUZMAN",
+            "KERON LONGHE",
+            "HENRY LYNCH",
+            "ALI MOHTASHAMI",
+            "MUTSA MUPANDAWANA",
+            "HUGO NG",
+            "JOEL OCHIENG",
+            "RIAD RARHIDI",
+            "JEROME SCARFO",
+            "LIAM STAM",
+            "AMARA TOURE",
+            "BAE VERSACE",
+            "DANIEL WOJCIK",
+            "ILUKA WOOTTON"
+          ],
+          "kitVisual": "red with yellow accents",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Campbelltown City Soccer Club",
+          "page": 2,
+          "players": [
+            "JOSHUA BRACCHI",
+            "JAMES BOFFA",
+            "MATTHEW CENTOFANTI",
+            "HARRISON CONANT",
+            "LIAM DE CORSO",
+            "ALEXANDER DE SIATO",
+            "JORDAN ELSEY",
+            "KENYA FUJINAMI",
+            "JULIAN IALEGGIO",
+            "MAX KOCH",
+            "JAYDEN LOBASSO",
+            "ADAM LEOMBRUNO",
+            "JORDAN MARICIC",
+            "MARC MARINO",
+            "ALESSIO MELISI",
+            "VINNIE MILANESE",
+            "JOSHUA MORI",
+            "ALEXANDER MULLEN",
+            "JORDAN O'DOHERTY GAVROS",
+            "ADAM PISCIONERI",
+            "JACK RAWSON",
+            "SEBASTIAN RATCLIFFE",
+            "DANIEL VAUGHAN"
+          ],
+          "kitVisual": "red with white trim",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Croydon Football Club",
+          "page": 3,
+          "players": [
+            "ANGUS BAKER",
+            "SANTANA BARTKOWSKI",
+            "ELIJAH BOJCEVSKI",
+            "CHRISTIAN BRAZZALE",
+            "ALEXANDER GOODE",
+            "TOMAS GRECO",
+            "PASIA JOHN",
+            "YUYA KATO",
+            "LUKE KLIMEK",
+            "DANIEL MARGUSH",
+            "ADAM MARTINELLO",
+            "JESSE MARTIRE",
+            "THOMAS MASTRANTUONE",
+            "BOL MAPOR",
+            "FREDDIE MULLER",
+            "CAMERON O'DOHERTY GAVROS",
+            "JAMES POLLI",
+            "OSCAR SLATTERY",
+            "EDWARD STYLES",
+            "LUCA TRIMBOLI",
+            "OLIVER TRIMBOLI",
+            "CHRISTOPHER VIVIAN",
+            "MATTHEW WOITHE"
+          ],
+          "kitVisual": "white/red; yellow alternate pictured",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "FK Beograd",
+          "page": 3,
+          "players": [
+            "FELIPE ARRUA",
+            "DANIEL ATKINSON",
+            "ALEXANDER BANDJAK",
+            "NINKO BERIC",
+            "LORENZO BOSELLI",
+            "BRANDON CENTOFANTI",
+            "ZAK COSIC",
+            "MASSIMO FALCO",
+            "ETHAN HARRINGTON",
+            "ABU-BAKARI HUSSEIN",
+            "JASON KONSTANDOPOULOS",
+            "KRISTIN KONSTANDOPOULOS",
+            "JORDAN LEANE",
+            "DION LOMBARDI",
+            "ANTONIOS NATSIOPOULOS",
+            "FRORIBERT NIYONKURU",
+            "COOPER NUNN",
+            "MARKUS ORCHARD",
+            "PETER PALASIS",
+            "ALEX RUSMIR",
+            "DRITON SALI",
+            "MARCO TORRIANI",
+            "ANTONI TRIMBOLI",
+            "ALEXANDER WOODLANDS"
+          ],
+          "kitVisual": "red, blue trim and shorts",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "MetroStars Soccer Club",
+          "page": 3,
+          "players": [
+            "YEL AKOT",
+            "VINCENT BARBARO",
+            "NOAH BLAZEKA",
+            "ANDRE CARLE",
+            "MICHAEL CITTADINI",
+            "CHRISTIAN D'ANGELO",
+            "JESSE FRANCESCA",
+            "JACKSON FORTUNATOW",
+            "HAMISH GOW",
+            "BINYAM KEBEDE",
+            "RICCARDO LIPPIELLO",
+            "NOAH MCNAMARA",
+            "RENTARO MIYAKAWA",
+            "LIONNEL MUHITIRA",
+            "SCOTT NAGEL",
+            "DONATIEN NIYONKURU",
+            "CODY OESTREICH",
+            "ANTONY RAPUANO",
+            "CHRISTIAN SOTIRA",
+            "JOSEPH TERMINELLO",
+            "THOMAS VISSER",
+            "SAMUEL VIZY",
+            "JACKSON WALLS"
+          ],
+          "kitVisual": "red with narrow yellow stripes",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Para Hills Knights Soccer Club",
+          "page": 3,
+          "players": [
+            "SAMUEL ADEJO",
+            "TEGA ADJEKE",
+            "CHRIST AKAKPO",
+            "KAI BLOMELEY",
+            "DANIEL BRADSHAW-SCOTT",
+            "JORDAN CARUSO",
+            "MASASHI CHIKAZAWA",
+            "JOEL DE DONATIS",
+            "BLAKE ENNET",
+            "THEO FERNANDEZ",
+            "LACHLAN FUSCO",
+            "MARCO GUERRERA",
+            "KELVIN KAMBURU",
+            "JOSH KOUMITZIS",
+            "KYLE MARLEY-MCFALL",
+            "CHAN MAYOL",
+            "JAXSON MERRITT",
+            "CALEB ROBINSON",
+            "ISSA SINDAHALAYE",
+            "SHKO SIYANI",
+            "LANSANA SMITH",
+            "MARK ULAJ",
+            "EMMANUEL WARY"
+          ],
+          "kitVisual": "white/black",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Playford City Soccer Club",
+          "page": 4,
+          "players": [
+            "MELAD AHMAD",
+            "ETHAN ALGATE",
+            "SHOTA BABASAKI",
+            "COHEN CAMERON",
+            "BRAYDEN FRENCH",
+            "CALEB GOSS",
+            "CAMERON HARRIS",
+            "SHAUN HARVEY",
+            "TYSON HERRAMAN",
+            "REECE JURJEVIC",
+            "JACKSON KURTZ",
+            "LUCA MEGGETTO",
+            "PATRICK MCGREGOR",
+            "ISAAC MULLEN",
+            "LUKE OSTBYE",
+            "ANTONY PISCIONERI",
+            "CHRISTOS POUNENDIS",
+            "XAVIER PRATT",
+            "DANIEL RYAN",
+            "SANTIAGO TABARES",
+            "BAILEY TRUSCOTT",
+            "ETHAN VIANT",
+            "BEN WOOLLARD"
+          ],
+          "kitVisual": "white with maroon collar/cuffs and shorts",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "Sturt Lions Football Club",
+          "page": 4,
+          "players": [
+            "FILIMON ASEFA",
+            "JACOB ATKINSON",
+            "MANLEY BARNETT",
+            "TYLER CUMBERLIDGE",
+            "ADAM D'AGOSTINO",
+            "DYLAN D'AGOSTINO",
+            "JACK DUNSTALL",
+            "EDWARD ELTON",
+            "SEAN GARRETT",
+            "MOHAMMED HASSAN",
+            "NATHAN HUMPHRIES",
+            "JOSHUA KAVENAGH",
+            "THANASIS LESI",
+            "MICHAEL MARRONE",
+            "ZALAN MELEGH",
+            "MOHAMMAD MOHTASHAMI",
+            "NATHAN MUNRO",
+            "RILEY PAICE",
+            "ETHAN RACHER",
+            "BRODIE RALPH",
+            "GONZALO RODRIGUEZ",
+            "HARRISON ROGERS",
+            "LUCAS RUTH",
+            "HARRY SILVESTRI",
+            "ALEXANDER SORTINI",
+            "JAKE WATSON"
+          ],
+          "kitVisual": "orange with narrow blue stripes",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "West Adelaide Soccer Club",
+          "page": 4,
+          "players": [
+            "CHRISTIAN AOUKAR",
+            "OLIVER BURKIN",
+            "EDUARDO CASTANEDA",
+            "DIEGO DE OLIVEIRA",
+            "SIDIKI DUKULY",
+            "KAIRO FELIX",
+            "OMALI FELIX",
+            "LUCA FABRIZIO",
+            "JADEN GASKING",
+            "CONNOR GOLLAN",
+            "MARCO GRELLI",
+            "BENJAMIN HUGHES",
+            "MAKSIM IVANIC",
+            "DION KIRK",
+            "KRISTIAN KULAS",
+            "ALI RAYEZ MURADI",
+            "JAMES ODENWALDER",
+            "JACKSON O'DONNELL",
+            "INAKI RODRIGUEZ",
+            "KESHAV KONSTANTINOS SHRESTHA",
+            "RILEY STAM",
+            "ALEX TSIMOPOULOS",
+            "SOCRATES TSANGARI"
+          ],
+          "kitVisual": "white/blue; black alternate pictured",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        },
+        {
+          "club": "WT Birkalla Soccer Club",
+          "page": 4,
+          "players": [
+            "ZAKARIA ABDULLAHI",
+            "NATHAN ANDIJANTO",
+            "GEORGE BLACKWOOD",
+            "JEREMY CAPPELLO",
+            "TYREECE CONWAY",
+            "CHRIS CHRISTOFILOS",
+            "JARED CLARK",
+            "PETER DIAKOMICHALIS",
+            "BRODIE EVERETT",
+            "LACHLANN HEARN",
+            "NICHOLAS HARPAS",
+            "AMIR IBRAHIM",
+            "DYLAN KLAASSEN-THOMAS",
+            "ADAM LE CORNU",
+            "YOHEI MATSUMOTO",
+            "JULIAN TORRESAN",
+            "ALEX TSACONAS",
+            "TZOI TSARKANI",
+            "KANE VIDMAR",
+            "ALLAN WELSH",
+            "RYAN YATES",
+            "NICHOLAS WOOLLEY",
+            "SEBASTIAN SMITH"
+          ],
+          "kitVisual": "yellow/black vertical stripes",
+          "scope": "2026_PRE_START_PUBLISHED_SQUAD_NAME_ONLY"
+        }
+      ],
+      "sourceRosterCount": 282,
+      "firstRoundOpening": "2026-02-27",
+      "openingFixture": {
+        "home": "Croydon Football Club",
+        "away": "Para Hills Knights Soccer Club",
+        "date": "2026-02-27",
+        "localTime": "19:30"
+      },
+      "matrix": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "I",
+        "regulation": "I",
+        "movement": "I",
+        "qualification": "P",
+        "july1": "I",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "limitations": [
+        "No roster numbers, positions, nationality, birth dates, coaches, skills or prices in graphics; pictured shirts only, away/full kits not verified.",
+        "Pre-START source date does not establish July 1 exact membership; do not merge with Championship later in year. Adelaide United Youth separate from A-League senior team. Same names may appear in other snapshots; no automatic transfer or dedup across clubs."
+      ]
+    },
+    "WA": {
+      "name": "New Balance NPL WA Men",
+      "edition": 2026,
+      "source": {
+        "title": "2026 New Balance NPL WA Men’s fixtures released",
+        "url": "https://footballwest.com.au/news/2026-new-balance-npl-wa-mens-fixtures/",
+        "published": "2026-02-06",
+        "sha256": "147634e2c479484402b2407bdcebadde55463bda01b583c56aba8442c93373bc",
+        "page": 2,
+        "fullFixtureLink": "https://registration.squadi.com/competitions?organisationKey=27a1f3ab-90c1-4412-853f-d85c9b27967c&yearId=8&competitionUniqueKey=41d0e2de-c7db-4839-a9a3-6a00c61352d6&divisionId=All"
+      },
+      "clubs": [
+        "Bayswater City",
+        "Balcatta Etna",
+        "Perth Azzurri",
+        "Olympic Kingsway",
+        "Armadale",
+        "Western Knights",
+        "Fremantle City",
+        "Stirling Macedonia",
+        "Perth RedStar",
+        "Dianella White Eagles",
+        "Sorrento FC",
+        "Perth Glory"
+      ],
+      "regularRounds": 22,
+      "firstRound": "2026-02-27",
+      "lastRound": "2026-08-22",
+      "byeDates": [
+        "2026-04-11",
+        "2026-07-17",
+        "2026-08-01"
+      ],
+      "firstRoundFixtures": [
+        [
+          "2026-02-27",
+          "19:00",
+          "Bayswater City",
+          "Balcatta Etna"
+        ],
+        [
+          "2026-02-27",
+          "19:00",
+          "Perth Azzurri",
+          "Olympic Kingsway"
+        ],
+        [
+          "2026-02-28",
+          "15:00",
+          "Armadale",
+          "Western Knights"
+        ],
+        [
+          "2026-02-28",
+          "15:00",
+          "Fremantle City",
+          "Stirling Macedonia"
+        ],
+        [
+          "2026-02-28",
+          "15:00",
+          "Perth RedStar",
+          "Dianella White Eagles"
+        ],
+        [
+          "2026-02-28",
+          "15:00",
+          "Sorrento FC",
+          "Perth Glory"
+        ]
+      ],
+      "historicalMovementEvidence": "Dianella promoted as 2025 State League Division One champion; Fremantle City retained NPL status via playoffs in 2025. No 2026 movement rule inferred.",
+      "matrix": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "P",
+        "regulation": "I",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "I",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "I",
+        "seasonChange": "I"
+      },
+      "limitations": [
+        "All 12 club names from opening fixtures; Perth Glory NPL/reserve identity distinct from senior requires native resolution.",
+        "Fixture announcement contains no squads; separate roster evidence now supplied. Bayswater Championship later snapshot kept in separate dossier. No post-START results copied from recommendations on pages 3-4."
+      ],
+      "rosterEvidence": {
+        "scope": "2026 NPL Men club submissions; snapshot date unknown; not certified at 2026-07-01",
+        "sources": {
+          "armadalePdf": {
+            "title": "Player Rosters | Football West",
+            "file": "Player Rosters _ Football West.pdf",
+            "sha256": "e61dffcef0845aeed9be7a01478e45b9b228868f3626a148bfea1f27bf40f18e",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "extraction": "PDF text, manually transcribed; 21 rows on pp2-6"
+          },
+          "userTranscription": {
+            "title": "Player Rosters | Football West, NPL Men",
+            "provided": "2026-12-03",
+            "extraction": "user pasted roster text for 11 clubs; not independently verified against original website"
+          }
+        },
+        "fields": [
+          "firstName",
+          "lastName",
+          "age",
+          "contractStatus",
+          "contractEndDate"
+        ],
+        "clubs": [
+          {
+            "club": "Armadale SC",
+            "competition": "NPL Men",
+            "source": "armadalePdf",
+            "players": [
+              {
+                "firstName": "Corey",
+                "lastName": "Sutherland",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "28/08/2026"
+              },
+              {
+                "firstName": "Emerson",
+                "lastName": "Alexis",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "21/09/2026"
+              },
+              {
+                "firstName": "Cherno",
+                "lastName": "Bah",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "David",
+                "lastName": "Keenan",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Yannick",
+                "lastName": "Junior",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Ali",
+                "lastName": "Mohamed",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Zachary",
+                "lastName": "Pentony",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Cameron",
+                "lastName": "Murray",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Alex",
+                "lastName": "Da Rocha",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/01/2027"
+              },
+              {
+                "firstName": "Charlie",
+                "lastName": "Garnham",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "08/01/2027"
+              },
+              {
+                "firstName": "Scotlan",
+                "lastName": "Morrison",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "08/01/2027"
+              },
+              {
+                "firstName": "Kyle",
+                "lastName": "Murray",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "08/01/2027"
+              },
+              {
+                "firstName": "Martin",
+                "lastName": "Dickerson",
+                "age": 17,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Alfie",
+                "lastName": "Brincat",
+                "age": 37,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/11/2027"
+              },
+              {
+                "firstName": "Leigh",
+                "lastName": "Griffiths",
+                "age": 36,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "William",
+                "lastName": "Formaston",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Abraham",
+                "lastName": "Mathet",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "29/08/2028"
+              },
+              {
+                "firstName": "William",
+                "lastName": "Hayes",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2028"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Desmond",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2028"
+              },
+              {
+                "firstName": "Fletcher",
+                "lastName": "Morrison",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Jermaine",
+                "lastName": "Kerr",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Balcatta Etna FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Jared",
+                "lastName": "Flavel",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Darius",
+                "lastName": "Ghinea",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Christopher",
+                "lastName": "Tilson",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Joshua",
+                "lastName": "Cala",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Jack",
+                "lastName": "Allen",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Tarek",
+                "lastName": "Atta",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Teppei",
+                "lastName": "Iida",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Phillip",
+                "lastName": "Radeski",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Charlie",
+                "lastName": "Betts",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Jonathan",
+                "lastName": "Stynes",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Sebastian",
+                "lastName": "Medica",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "Tomassone",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Ben",
+                "lastName": "Ognenis",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Phoenix",
+                "lastName": "Lee",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Godwill",
+                "lastName": "Kara",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Jesse",
+                "lastName": "Fuller",
+                "age": 35,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Riley",
+                "lastName": "Stephenson",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Nicolas",
+                "lastName": "Falco",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Edward",
+                "lastName": "Wilcock",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "Lenzo",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Alessandrino",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "James",
+                "lastName": "Fanelli",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2027"
+              }
+            ]
+          },
+          {
+            "club": "Bayswater City SC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Oliver",
+                "lastName": "LaGalia",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Patrick",
+                "lastName": "Loughrey",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Jonathan",
+                "lastName": "Corness",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Palmateer",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Sam",
+                "lastName": "Mitchinson",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Declan",
+                "lastName": "Hughes",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Lewis",
+                "lastName": "Italiano",
+                "age": 35,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Alex",
+                "lastName": "Ishida - Livings",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Anthony",
+                "lastName": "Bafobusha",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "Stynes",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Coby",
+                "lastName": "Sutton",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/01/2027"
+              },
+              {
+                "firstName": "Jackson",
+                "lastName": "Stephens",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Brent",
+                "lastName": "Quick",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Chris",
+                "lastName": "Jackson",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Bor Bor",
+                "lastName": "Sambindi",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Jason",
+                "lastName": "Saldaris",
+                "age": 36,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Alex",
+                "lastName": "Patrascu",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Cameron",
+                "lastName": "Teece",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2028"
+              },
+              {
+                "firstName": "Barnaby",
+                "lastName": "Davies",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2028"
+              },
+              {
+                "firstName": "Ryan",
+                "lastName": "Njirich",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "George",
+                "lastName": "Pibworth",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Malachi",
+                "lastName": "Marriott",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": ""
+              }
+            ]
+          },
+          {
+            "club": "Dianella White Eagles",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Alessio",
+                "lastName": "Meschi",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/09/2026"
+              },
+              {
+                "firstName": "Peter",
+                "lastName": "Pilkadaris",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "Zivkovic (LTIR)",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Asher",
+                "lastName": "Nelson",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Cory",
+                "lastName": "McNelis",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Franc",
+                "lastName": "Gamiz Quer",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Ben",
+                "lastName": "Hinshelwood",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2026"
+              },
+              {
+                "firstName": "Joel",
+                "lastName": "Driscoll",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Lachlan",
+                "lastName": "Collins",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "George",
+                "lastName": "Ballah",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/11/2026"
+              },
+              {
+                "firstName": "Kieran",
+                "lastName": "Colwell",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/11/2026"
+              },
+              {
+                "firstName": "Event",
+                "lastName": "Kadenge",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "20/11/2026"
+              },
+              {
+                "firstName": "Nikola",
+                "lastName": "Kordic",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Milos",
+                "lastName": "Ergic",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Albert",
+                "lastName": "Luwi",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Kristian",
+                "lastName": "Despotovski",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Igor",
+                "lastName": "Cvijanovic",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Jack",
+                "lastName": "Heffernan",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/10/2027"
+              },
+              {
+                "firstName": "Sasa",
+                "lastName": "Njegic",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "10/10/2027"
+              },
+              {
+                "firstName": "Michael",
+                "lastName": "Mcdougall",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/11/2027"
+              },
+              {
+                "firstName": "Christopher",
+                "lastName": "Saldaris",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/11/2027"
+              },
+              {
+                "firstName": "Miguel",
+                "lastName": "Restrepo",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "03/12/2027"
+              },
+              {
+                "firstName": "Bala",
+                "lastName": "Shamaki",
+                "age": 35,
+                "contractStatus": "Professional TBC",
+                "contractEndDate": "Unverified Contract"
+              }
+            ]
+          },
+          {
+            "club": "Fremantle City FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Thomas",
+                "lastName": "Allan",
+                "age": 37,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Cameron",
+                "lastName": "Edwards",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Takumi",
+                "lastName": "Kambai",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Riley",
+                "lastName": "Woodcock",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Chad",
+                "lastName": "Nilson",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Isaiah",
+                "lastName": "Wingell",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Nicholas",
+                "lastName": "Ambrogio",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Taj",
+                "lastName": "Bingwa",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Charlie",
+                "lastName": "Chechlacz",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Radonich",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Lucas",
+                "lastName": "Rossi",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "John",
+                "lastName": "Chalmers",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "George",
+                "lastName": "Festa",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Bill",
+                "lastName": "Orr",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Ben",
+                "lastName": "Steele",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Paul",
+                "lastName": "Zimarino",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Shubham",
+                "lastName": "Mokala",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Iljas",
+                "lastName": "Ahmedov",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Michael",
+                "lastName": "Domfeh",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Josh",
+                "lastName": "Risdon",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "McGarvie",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Felix",
+                "lastName": "Leonard-Moran",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Felton",
+                "lastName": "Arthur",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Olympic Kingsway SC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Kaelan",
+                "lastName": "Majekodunmi",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/09/2026"
+              },
+              {
+                "firstName": "Adrian",
+                "lastName": "Sinagra",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Aryn",
+                "lastName": "Williams",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Mitchell",
+                "lastName": "Oxborrow",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "Boland",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Harley",
+                "lastName": "Orr",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Jack",
+                "lastName": "Clisby",
+                "age": 34,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Mark",
+                "lastName": "Birighitti",
+                "age": 35,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Jawad",
+                "lastName": "Rezai",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Sam",
+                "lastName": "Kampur",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Tyler",
+                "lastName": "Garner",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Noah",
+                "lastName": "Ieraci",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Will",
+                "lastName": "Ferson",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Oliver",
+                "lastName": "Annis",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Joseph",
+                "lastName": "Hobson",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Bryce",
+                "lastName": "Bafford",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Robert",
+                "lastName": "Harker",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "De Silva",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Thomas",
+                "lastName": "Sallis",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Reegan",
+                "lastName": "Mimnaugh",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Oliver",
+                "lastName": "Stickells",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Kristian",
+                "lastName": "Rasano",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Perth Azzurri",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "David",
+                "lastName": "Ninkovic",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/09/2026"
+              },
+              {
+                "firstName": "Samuel",
+                "lastName": "Riak",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Julian",
+                "lastName": "Kelly",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Federico",
+                "lastName": "Achilli",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Michael",
+                "lastName": "Scafetta",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Marino",
+                "lastName": "Gojak",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Sean",
+                "lastName": "O’Connor",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Joshua",
+                "lastName": "Cala",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Gordon",
+                "lastName": "Perkins",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Joshua",
+                "lastName": "Cala",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Pieter",
+                "lastName": "Jacobsz",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Zayd",
+                "lastName": "Farah",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Kurtis",
+                "lastName": "Mogg",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Ethan",
+                "lastName": "Banks",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "Driscoll",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Jackson",
+                "lastName": "Morgan",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Abdul",
+                "lastName": "Osman",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2026"
+              },
+              {
+                "firstName": "Alex",
+                "lastName": "Silla",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Jamie",
+                "lastName": "McNelis",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Charlie",
+                "lastName": "Fleming",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Samuel",
+                "lastName": "Pollard",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/12/2027"
+              },
+              {
+                "firstName": "Sebastian",
+                "lastName": "Faraone",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Anthony",
+                "lastName": "Donatelli",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": ""
+              }
+            ]
+          },
+          {
+            "club": "Perth Glory FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Giovanni",
+                "lastName": "De Abreu",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Andriano",
+                "lastName": "Lebib",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Charbel",
+                "lastName": "Shamoon",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Will",
+                "lastName": "Freney",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Arion",
+                "lastName": "Sulemani",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Tadiwanashe",
+                "lastName": "Kuzamba",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Sebastian",
+                "lastName": "Despotovski",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Riley",
+                "lastName": "Foxe",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2027"
+              },
+              {
+                "firstName": "Anthony",
+                "lastName": "Didulica",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2028"
+              },
+              {
+                "firstName": "Oliver",
+                "lastName": "Evans",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2028"
+              },
+              {
+                "firstName": "Ryan",
+                "lastName": "Warner",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/06/2028"
+              },
+              {
+                "firstName": "Malise",
+                "lastName": "Mpunga",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "Jankulovski",
+                "age": 20,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Hayden",
+                "lastName": "Thomas",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Henri",
+                "lastName": "Knight",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Alfie",
+                "lastName": "Knight",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Lewis",
+                "lastName": "Donnelly",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Cristiano",
+                "lastName": "Farfan",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Tomislav",
+                "lastName": "Petkovic",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Tadiswa",
+                "lastName": "Mutyavaviri",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Jack",
+                "lastName": "Lennon",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Louis",
+                "lastName": "Sollitt",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Perth RedStar FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Brandon",
+                "lastName": "O'Neill",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "14/09/2026"
+              },
+              {
+                "firstName": "Riley",
+                "lastName": "Warland",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Gordon",
+                "lastName": "Smith",
+                "age": 35,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "Ntoumenopoulos",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Bodnar",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Blair",
+                "lastName": "Govan",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Thomas",
+                "lastName": "Hough",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Sonny",
+                "lastName": "O’Shea",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "Murray",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "George",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Benson",
+                "lastName": "Nsegetse",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Nicholas",
+                "lastName": "Walsh",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "Reddy",
+                "age": 45,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Dennis",
+                "lastName": "Galan",
+                "age": 38,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Aaron",
+                "lastName": "Black",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Ryan",
+                "lastName": "Finnie",
+                "age": 31,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Luca",
+                "lastName": "Iovene",
+                "age": 20,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Jacob",
+                "lastName": "Evans",
+                "age": 21,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Seth",
+                "lastName": "Mcgillivray",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Finn",
+                "lastName": "Wensley",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Teddie",
+                "lastName": "Curran",
+                "age": 17,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Will",
+                "lastName": "Carter",
+                "age": 18,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "George",
+                "lastName": "Losondo",
+                "age": 20,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Sorrento FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Sonny",
+                "lastName": "Inzalaco",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2026"
+              },
+              {
+                "firstName": "Kyunghwan",
+                "lastName": "Kim",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Jakub",
+                "lastName": "Prajza",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Dean",
+                "lastName": "Cummings",
+                "age": 33,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Shay",
+                "lastName": "Natalotto",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Andrew",
+                "lastName": "Maranta",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Henry",
+                "lastName": "Durr",
+                "age": 31,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Ryan",
+                "lastName": "McLaughlin",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Tim",
+                "lastName": "Hill",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Scott",
+                "lastName": "Robertson",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Ben",
+                "lastName": "Ratajczak",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "David",
+                "lastName": "Stokoe",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Rene",
+                "lastName": "Kisesa",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Will",
+                "lastName": "Richards",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Manase",
+                "lastName": "Abandelwa",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Ryan",
+                "lastName": "Inman",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Clay",
+                "lastName": "Gibbs",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2027"
+              },
+              {
+                "firstName": "Keegan",
+                "lastName": "Chambers",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/12/2027"
+              },
+              {
+                "firstName": "Ronan",
+                "lastName": "Dowling",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/12/2027"
+              },
+              {
+                "firstName": "Manolo",
+                "lastName": "Venarcion",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2027"
+              },
+              {
+                "firstName": "Jude",
+                "lastName": "Gauntlett",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2028"
+              },
+              {
+                "firstName": "Santiago",
+                "lastName": "Henao",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              },
+              {
+                "firstName": "Zach",
+                "lastName": "Garcia",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Stirling Macedonia FC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Daniel",
+                "lastName": "Faichney",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "22/10/2026"
+              },
+              {
+                "firstName": "Sam",
+                "lastName": "Dweh",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "firstName": "Bayley",
+                "lastName": "Brown - Montgomery",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Joshua",
+                "lastName": "Bilaloski",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Dejan",
+                "lastName": "Spaseski",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Kade",
+                "lastName": "Fearnall",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Shade",
+                "lastName": "Stewart",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Nicholas",
+                "lastName": "Speca",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Tommy",
+                "lastName": "Sputore",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Alex",
+                "lastName": "Tanevski",
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Callum",
+                "lastName": "McKenzie",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Marcus",
+                "lastName": "Johnston",
+                "age": 18,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Jamie",
+                "lastName": "Bilaloski",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Euan",
+                "lastName": "Cameron",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Kai",
+                "lastName": "Mathews",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Calvin",
+                "lastName": "Whitney",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Liam",
+                "lastName": "Hattersley",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2026"
+              },
+              {
+                "firstName": "Joshua",
+                "lastName": "Anasmo",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Pacifique",
+                "lastName": "Dufitmukiza",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Danny",
+                "lastName": "Douglas",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2027"
+              },
+              {
+                "firstName": "Hristijan",
+                "lastName": "Jankuloski",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "01/12/2027"
+              },
+              {
+                "firstName": "Aston",
+                "lastName": "Montgomery",
+                "age": 21,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2028"
+              },
+              {
+                "firstName": "Nikola",
+                "lastName": "Tasevski",
+                "age": 16,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          },
+          {
+            "club": "Western Knights SC",
+            "competition": "NPL Men",
+            "source": "userTranscription",
+            "players": [
+              {
+                "firstName": "Sim",
+                "lastName": "Woon-Sub",
+                "age": 36,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2026"
+              },
+              {
+                "firstName": "Sam",
+                "lastName": "Reilly",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Regan",
+                "lastName": "Hutchinson",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Kristian",
+                "lastName": "Santich",
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/10/2026"
+              },
+              {
+                "firstName": "Noah",
+                "lastName": "Lummert",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/11/2026"
+              },
+              {
+                "firstName": "Max",
+                "lastName": "Blackshaw",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/11/2026"
+              },
+              {
+                "firstName": "Harry",
+                "lastName": "O’Brien",
+                "age": 32,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/11/2026"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "Walsh",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "20/11/2026"
+              },
+              {
+                "firstName": "Tomas",
+                "lastName": "Gaspar",
+                "age": 17,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2026"
+              },
+              {
+                "firstName": "Santiago",
+                "lastName": "Flores",
+                "age": 19,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Samuel",
+                "lastName": "Barry",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "7 Days after Final Match in 2026"
+              },
+              {
+                "firstName": "Callum",
+                "lastName": "Mellowship",
+                "age": 28,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Justin",
+                "lastName": "Tang",
+                "age": 24,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Jack",
+                "lastName": "Sprigg",
+                "age": 20,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Aaron",
+                "lastName": "Pike",
+                "age": 25,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Kosta",
+                "lastName": "Sparta",
+                "age": 27,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Dylan",
+                "lastName": "White",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Asher",
+                "lastName": "Hwight",
+                "age": 23,
+                "contractStatus": "Professional",
+                "contractEndDate": "1/10/2027"
+              },
+              {
+                "firstName": "Luke",
+                "lastName": "Hewings",
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "firstName": "Jesse",
+                "lastName": "Lazzaro",
+                "age": 30,
+                "contractStatus": "Professional",
+                "contractEndDate": "30/11/2027"
+              },
+              {
+                "firstName": "Daniel",
+                "lastName": "De Silva",
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "rows": 268,
+          "professional": 232,
+          "amateur": 35,
+          "professionalTbc": 1,
+          "relativeExpiry": 64,
+          "fixedExpiry": 168,
+          "unknownExpiry": 36
+        },
+        "identityReview": [
+          {
+            "name": "Joshua Cala",
+            "observations": [
+              {
+                "club": "Balcatta Etna FC",
+                "row": 4,
+                "age": 26,
+                "contractStatus": "Professional",
+                "contractEndDate": "30 Days after Final Match in 2026"
+              },
+              {
+                "club": "Perth Azzurri",
+                "row": 8,
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              },
+              {
+                "club": "Perth Azzurri",
+                "row": 10,
+                "age": 22,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2026"
+              }
+            ],
+            "disposition": "preserve all source rows; no automatic identity merge or transfer"
+          },
+          {
+            "name": "Daniel De Silva",
+            "observations": [
+              {
+                "club": "Olympic Kingsway SC",
+                "row": 18,
+                "age": 29,
+                "contractStatus": "Professional",
+                "contractEndDate": "31/10/2027"
+              },
+              {
+                "club": "Western Knights SC",
+                "row": 21,
+                "age": 19,
+                "contractStatus": "Amateur",
+                "contractEndDate": "—"
+              }
+            ],
+            "disposition": "preserve all source rows; no automatic identity merge or transfer"
+          }
+        ],
+        "limitations": [
+          "Age as reported; date of birth and age as of July 1 unknown.",
+          "Relative contractual expiry remains literal; no assumed last-match date or computed expiry.",
+          "Perth Glory NPL must be distinguished from A-League; Bayswater Championship snapshot separate.",
+          "Daniel Zivkovic (LTIR) literal annotation; Bala Shamaki Professional TBC / Unverified Contract; no invented injury or contractual state.",
+          "No position, shirt number, sporting nationality, skills, coach, or kit in roster list. No source snapshot date; no automatic native or July 1 roster publication."
+        ]
+      }
+    },
+    "NNSW": {
+      "name": "NPL Men's Northern NSW",
+      "edition": 2026,
+      "clubs": [
+        "Adamstown Rosebud",
+        "Belmont Swansea United",
+        "Broadmeadow Magic",
+        "Charlestown Azzurri",
+        "Cooks Hill United",
+        "Edgeworth Eagles",
+        "Kahibah",
+        "Lambton Jaffas",
+        "Maitland",
+        "Newcastle Olympic",
+        "Valentine",
+        "Weston Bears"
+      ],
+      "sourceLead": "https://northernnswfootball.com.au/premier-competitions-club-resources",
+      "rosterBaseApproved": "user approved May 14/15 official first-team snapshots; PDFs accessible in browser, extraction still pending in prepared tree",
+      "matrix": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "I",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "I"
+      }
+    }
+  },
+  "limits": [
+    "No new CE IDs/slots, actual sporting outcomes, runtime data, UI or qualification RNG introduced. All 12 operational field values here are candidate audit only, not writes to canonical matrix. Need source-specific cutoff results and exact fixture dates, season rollover, rules, coaches, player identity and roster publication gates."
+  ],
+  "regionalCupResearch20261203": {
+    "status": "EXCLUDED_BY_USER_FROM_CURRENT_GAME_SCOPE",
+    "proposal": "Reuse NPL and lower pool clubs in regional cups and shared Australia Cup qualifying fixtures, no dedicated extra pool. Reduced grassroots field, exact stage graphs and actual cutoff entrants still need verification. ACT/TAS/NT separate. No extra competition activation authorized.",
+    "scopeDecision": "03/12/2026 user explicitly excludes regional cups for now. Preserve source evidence; no regional cup competition, trophy or separate pool activation. Australia Cup qualifying paths remain necessary; do not silently replace actual participants or invent future qualifying rules."
+  }
+}

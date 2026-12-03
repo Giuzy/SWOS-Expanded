@@ -18,6 +18,12 @@ typedef struct ExpPdRules {
     uint8_t thr[6];
     uint8_t each_after;           /* > 0: every further yellow after this count */
     uint8_t red_matches;          /* matches missed for a dismissal (>= 1) */
+    uint8_t ban[6];               /* matches missed at thr[i]; 0 = 1 */
+    uint8_t cut[6];               /* thr[i] counts up to this team match of the edition; 0 = always */
+    uint8_t match;                /* the team's match number being recorded (see ExpPd_Tick) */
+    uint8_t red_direct;           /* matches for a direct red; 0 = red_matches */
+    uint32_t pool;                /* != 0: dismissals are kept and served under this shared key,
+                                     by every competition that names it (league and cups) */
 } ExpPdRules;
 
 typedef struct ExpPdCard {
@@ -25,7 +31,7 @@ typedef struct ExpPdCard {
     uint32_t player;              /* v00.13.360 player key: 0x80000000|person id (shared
                                      identity) or the index in the team file */
     uint8_t yellow;               /* yellow cards in the match not leading to a dismissal */
-    uint8_t red;                  /* dismissal (straight red or second yellow) */
+    uint8_t red;                  /* dismissal: 1 second yellow (or unknown), 2 direct red */
 } ExpPdCard;
 
 typedef struct ExpPdKey {         /* edition identity + team + player */
@@ -41,11 +47,18 @@ uint32_t ExpPd_Count(void);
 /* cards of one team in one match (idempotent per event+team); 1 ok, 0 duplicate/error */
 int ExpPd_RecordCards(uint32_t competition,int32_t start_day,uint16_t sequence,uint64_t event_id,
                       uint32_t team,const ExpPdCard *cards,uint32_t n,uint8_t side,const ExpPdRules *rules);
+/* counts a played match of the team in the edition (idempotent per event): its match number, 0 on error.
+ * Only needed by rules with cut-offs; kept as a record of player 0xFFFFFFFF. */
+uint8_t ExpPd_Tick(uint32_t competition,int32_t start_day,uint16_t sequence,uint64_t event_id,uint32_t team);
 /* players of `team` suspended for its next match of the edition (indices) */
 uint32_t ExpPd_Suspended(uint32_t competition,int32_t start_day,uint16_t sequence,uint32_t team,
                          uint32_t *players,uint32_t cap);
 /* the team played event_id: each suspended player served one match (idempotent) */
 int ExpPd_Serve(uint32_t competition,int32_t start_day,uint16_t sequence,uint64_t event_id,uint32_t team);
+/* edition and shared dismissal key: one match served; while a shared dismissal is pending the player's
+ * edition yellow suspension waits */
+int ExpPd_ServePooled(uint32_t competition,int32_t start_day,uint16_t sequence,uint32_t pool,
+                      uint64_t event_id,uint32_t team);
 /* phase boundary resets of an edition */
 void ExpPd_Boundary(uint32_t competition,int32_t start_day,uint16_t sequence,
                     int clear_yellows,int clear_yellow_suspensions);

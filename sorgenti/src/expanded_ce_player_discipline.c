@@ -116,11 +116,23 @@ static uint8_t crossed(const ExpPdRules *r,uint8_t a,uint8_t b)
     uint8_t n=0,v,t;
     for(v=(uint8_t)(a+1u);v<=b && v;++v) {
         int hit=0;
-        for(t=0;t<r->nthr;++t)if(r->thr[t]==v)hit=1;
-        if(r->each_after && v>r->each_after)hit=1;
-        if(hit)++n;
+        for(t=0;t<r->nthr;++t)
+            if(r->thr[t]==v && (!r->cut[t] || r->match<=r->cut[t]))hit=r->ban[t]?r->ban[t]:1;
+        if(!hit && r->each_after && v>r->each_after)hit=1;
+        n=(uint8_t)(n+hit);
     }
     return n;
+}
+uint8_t ExpPd_Tick(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team)
+{
+    int ix=find(c,s,q,team,UINT32_C(0xFFFFFFFF));
+    PdRec before;
+    if(ix<0 && (ix=add(c,s,q,team,UINT32_C(0xFFFFFFFF)))<0)return 0u;
+    if(done(ev,team,3u))return s_rec[ix].yellows;
+    before=s_rec[ix];journal(ev,team,3u,ix,&before);
+    if(s_rec[ix].yellows<255u)++s_rec[ix].yellows;
+    mark(ev,team,3u);
+    return s_rec[ix].yellows;
 }
 int ExpPd_RecordCards(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team,
                       const ExpPdCard *cards,uint32_t n,uint8_t side,const ExpPdRules *rules)
@@ -131,12 +143,18 @@ int ExpPd_RecordCards(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team,
         int ix;
         PdRec before;
         if(cards[i].side!=side || (!cards[i].yellow && !cards[i].red))continue;
-        ix=find(c,s,q,team,cards[i].player);
-        if(ix<0){if((ix=add(c,s,q,team,cards[i].player))<0)return 0;journal(ev,team,1u,ix,NULL);}
+        const int shared=cards[i].red && rules->pool;
+        const uint32_t rc=shared?rules->pool:c;
+        const int32_t rs=shared?0:s;
+        const uint16_t rq=shared?0u:q;
+        ix=find(rc,rs,rq,team,cards[i].player);
+        if(ix<0){if((ix=add(rc,rs,rq,team,cards[i].player))<0)return 0;journal(ev,team,1u,ix,NULL);}
         else {before=s_rec[ix];journal(ev,team,1u,ix,&before);}
         if(cards[i].red) {
             /* a dismissal: red suspension; the yellow(s) of the dismissal are not counted */
-            s_rec[ix].susp_r=(uint8_t)(s_rec[ix].susp_r+(rules->red_matches?rules->red_matches:1u));
+            uint8_t m=rules->red_matches?rules->red_matches:1u;
+            if(cards[i].red==2u && rules->red_direct)m=rules->red_direct;
+            s_rec[ix].susp_r=(uint8_t)(s_rec[ix].susp_r+m);
         } else {
             const uint8_t a=s_rec[ix].yellows,b=(uint8_t)(a+cards[i].yellow);
             s_rec[ix].yellows=b;
@@ -169,22 +187,37 @@ uint32_t ExpPd_Suspended(uint32_t c,int32_t s,uint16_t q,uint32_t team,uint32_t 
         if(s_rec[rec[i]].susp_y || s_rec[rec[i]].susp_r)players[n++]=s_rec[rec[i]].k.player;
     return n;
 }
-int ExpPd_Serve(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team)
+static int serve(uint32_t c,int32_t s,uint16_t q,uint32_t pool,uint64_t ev,uint32_t team,uint8_t kind)
 {
     uint32_t i;
     uint32_t rec[256],m,z;
-    if(done(ev,team,2u))return 0;
+    if(done(ev,team,kind))return 0;
     m=team_records(c,s,q,team,rec,256u);
     for(z=0;z<m;++z) {
         PdRec before;
         i=rec[z];
         if(!same_ed(&s_rec[i].k,c,s,q) || s_rec[i].k.team!=team || (!s_rec[i].susp_y && !s_rec[i].susp_r))continue;
-        before=s_rec[i];journal(ev,team,2u,(int32_t)i,&before);
+        if(pool) {
+            const int p=find(pool,0,0u,team,s_rec[i].k.player);
+            if(p>=0 && s_rec[p].susp_r)continue;
+        }
+        before=s_rec[i];journal(ev,team,kind,(int32_t)i,&before);
         if(s_rec[i].susp_r)--s_rec[i].susp_r;   /* the dismissal suspension first */
         else --s_rec[i].susp_y;
     }
-    mark(ev,team,2u);
+    mark(ev,team,kind);
     return 1;
+}
+int ExpPd_Serve(uint32_t c,int32_t s,uint16_t q,uint64_t ev,uint32_t team)
+{
+    return serve(c,s,q,0u,ev,team,2u);
+}
+int ExpPd_ServePooled(uint32_t c,int32_t s,uint16_t q,uint32_t pool,uint64_t ev,uint32_t team)
+{
+    /* the edition first: it must see the shared dismissals still pending */
+    const int a=serve(c,s,q,pool,ev,team,2u);
+    if(pool)(void)serve(pool,0,0u,0u,ev,team,4u);
+    return a;
 }
 void ExpPd_Boundary(uint32_t c,int32_t s,uint16_t q,int clear_y,int clear_sy)
 {

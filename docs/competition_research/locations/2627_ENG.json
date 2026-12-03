@@ -1,0 +1,1021 @@
+{
+ "note": "Wikidata entity of the club's English Wikipedia page; club, home venue or headquarters coordinates",
+ "clubs": [
+  {
+   "club": "ARSENAL",
+   "page": "Arsenal F.C.",
+   "lat_e6": 51555000,
+   "lon_e6": -108333,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q9617"
+  },
+  {
+   "club": "MANCHESTER CITY",
+   "page": "Manchester City F.C.",
+   "lat_e6": 53483056,
+   "lon_e6": -2200278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q50602"
+  },
+  {
+   "club": "MAN UTD",
+   "page": "Manchester United F.C.",
+   "lat_e6": 53463056,
+   "lon_e6": -2291389,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18656"
+  },
+  {
+   "club": "ASTON VILLA",
+   "page": "Aston Villa F.C.",
+   "lat_e6": 52509167,
+   "lon_e6": -1884722,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18711"
+  },
+  {
+   "club": "LIVERPOOL",
+   "page": "Liverpool F.C.",
+   "lat_e6": 53430833,
+   "lon_e6": -2960833,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q1130849"
+  },
+  {
+   "club": "BOURNEMOUTH",
+   "page": "AFC Bournemouth",
+   "lat_e6": 50735278,
+   "lon_e6": -1838333,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19568"
+  },
+  {
+   "club": "SUNDERLAND",
+   "page": "Sunderland A.F.C.",
+   "lat_e6": 54914429,
+   "lon_e6": -1388173,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18739"
+  },
+  {
+   "club": "BRIGHTON",
+   "page": "Brighton & Hove Albion F.C.",
+   "lat_e6": 50861822,
+   "lon_e6": -83278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19453"
+  },
+  {
+   "club": "BRENTFORD",
+   "page": "Brentford F.C.",
+   "lat_e6": 51488167,
+   "lon_e6": -302639,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19571"
+  },
+  {
+   "club": "CHELSEA",
+   "page": "Chelsea F.C.",
+   "lat_e6": 51481667,
+   "lon_e6": -190833,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q9616"
+  },
+  {
+   "club": "FULHAM",
+   "page": "Fulham F.C.",
+   "lat_e6": 51475000,
+   "lon_e6": -221667,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18708"
+  },
+  {
+   "club": "NEWCASTLE UNITED",
+   "page": "Newcastle United F.C.",
+   "lat_e6": 54975556,
+   "lon_e6": -1621667,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18716"
+  },
+  {
+   "club": "EVERTON",
+   "page": "Everton F.C.",
+   "lat_e6": 53425000,
+   "lon_e6": -3002778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q5794"
+  },
+  {
+   "club": "LEEDS UNITED",
+   "page": "Leeds United F.C.",
+   "lat_e6": 53777778,
+   "lon_e6": -1572222,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q1128631"
+  },
+  {
+   "club": "CRYSTAL PALACE",
+   "page": "Crystal Palace F.C.",
+   "lat_e6": 51398333,
+   "lon_e6": -85556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19467"
+  },
+  {
+   "club": "NOTT'M FOREST",
+   "page": "Nottingham Forest F.C.",
+   "lat_e6": 52940000,
+   "lon_e6": -1132778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19490"
+  },
+  {
+   "club": "TOTTENHAM",
+   "page": "Tottenham Hotspur F.C.",
+   "lat_e6": 51604444,
+   "lon_e6": -66389,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18741"
+  },
+  {
+   "club": "COVENTRY CITY",
+   "page": "Coventry City F.C.",
+   "lat_e6": 52448056,
+   "lon_e6": -1495556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19580"
+  },
+  {
+   "club": "IPSWICH TOWN",
+   "page": "Ipswich Town F.C.",
+   "lat_e6": 52055000,
+   "lon_e6": 1145278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q9653"
+  },
+  {
+   "club": "HULL CITY",
+   "page": "Hull City A.F.C.",
+   "lat_e6": 53746111,
+   "lon_e6": -367778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19477"
+  },
+  {
+   "club": "MILLWALL",
+   "page": "Millwall F.C.",
+   "lat_e6": 51485833,
+   "lon_e6": -50833,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19487"
+  },
+  {
+   "club": "SOUTHAMPTON",
+   "page": "Southampton F.C.",
+   "lat_e6": 50905833,
+   "lon_e6": -1391111,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18732"
+  },
+  {
+   "club": "MIDDLESBROUGH",
+   "page": "Middlesbrough F.C.",
+   "lat_e6": 54578333,
+   "lon_e6": -1216944,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18661"
+  },
+  {
+   "club": "WREXHAM",
+   "page": "Wrexham A.F.C.",
+   "lat_e6": 53051944,
+   "lon_e6": -3003611,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18529"
+  },
+  {
+   "club": "DERBY COUNTY",
+   "page": "Derby County F.C.",
+   "lat_e6": 52915000,
+   "lon_e6": -1447222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19470"
+  },
+  {
+   "club": "NORWICH CITY",
+   "page": "Norwich City F.C.",
+   "lat_e6": 52622222,
+   "lon_e6": 1309167,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18721"
+  },
+  {
+   "club": "BIRMINGHAM CITY",
+   "page": "Birmingham City F.C.",
+   "lat_e6": 52475703,
+   "lon_e6": -1868189,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19444"
+  },
+  {
+   "club": "SWANSEA CITY",
+   "page": "Swansea City A.F.C.",
+   "lat_e6": 51642200,
+   "lon_e6": -3935100,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18659"
+  },
+  {
+   "club": "BRISTOL CITY",
+   "page": "Bristol City F.C.",
+   "lat_e6": 51440000,
+   "lon_e6": -2620278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19456"
+  },
+  {
+   "club": "SHEFFIELD UNITED",
+   "page": "Sheffield United F.C.",
+   "lat_e6": 53370278,
+   "lon_e6": -1470833,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19607"
+  },
+  {
+   "club": "PRESTON",
+   "page": "Preston North End F.C.",
+   "lat_e6": 53772222,
+   "lon_e6": -2688056,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19612"
+  },
+  {
+   "club": "QPR",
+   "page": "Queens Park Rangers F.C.",
+   "lat_e6": 51509167,
+   "lon_e6": -232222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18723"
+  },
+  {
+   "club": "WATFORD",
+   "page": "Watford F.C.",
+   "lat_e6": 51649928,
+   "lon_e6": -401606,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q2714"
+  },
+  {
+   "club": "STOKE CITY",
+   "page": "Stoke City F.C.",
+   "lat_e6": 52988333,
+   "lon_e6": -2175556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18736"
+  },
+  {
+   "club": "PORTSMOUTH",
+   "page": "Portsmouth F.C.",
+   "lat_e6": 50796389,
+   "lon_e6": -1063889,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q19604"
+  },
+  {
+   "club": "CHARLTON",
+   "page": "Charlton Athletic F.C.",
+   "lat_e6": 51487489,
+   "lon_e6": 35632,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19462"
+  },
+  {
+   "club": "BLACKBURN ROVERS",
+   "page": "Blackburn Rovers F.C.",
+   "lat_e6": 53728611,
+   "lon_e6": -2489167,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19446"
+  },
+  {
+   "club": "WEST BROM",
+   "page": "West Bromwich Albion F.C.",
+   "lat_e6": 52509167,
+   "lon_e6": -1963889,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18744"
+  },
+  {
+   "club": "WEST HAM UNITED",
+   "page": "West Ham United F.C.",
+   "lat_e6": 51538611,
+   "lon_e6": -16389,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18747"
+  },
+  {
+   "club": "BURNLEY",
+   "page": "Burnley F.C.",
+   "lat_e6": 53789064,
+   "lon_e6": -2230225,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19458"
+  },
+  {
+   "club": "WOLVES",
+   "page": "Wolverhampton Wanderers F.C.",
+   "lat_e6": 52590278,
+   "lon_e6": -2130278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19500"
+  },
+  {
+   "club": "LINCOLN CITY",
+   "page": "Lincoln City F.C.",
+   "lat_e6": 53218289,
+   "lon_e6": -540811,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18519"
+  },
+  {
+   "club": "CARDIFF CITY",
+   "page": "Cardiff City F.C.",
+   "lat_e6": 51472778,
+   "lon_e6": -3203056,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18662"
+  },
+  {
+   "club": "BOLTON WANDERERS",
+   "page": "Bolton Wanderers F.C.",
+   "lat_e6": 53580556,
+   "lon_e6": -2535556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19451"
+  },
+  {
+   "club": "STOCKPORT COUNTY",
+   "page": "Stockport County F.C.",
+   "lat_e6": 53399722,
+   "lon_e6": -2166389,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18526"
+  },
+  {
+   "club": "BRADFORD CITY",
+   "page": "Bradford City A.F.C.",
+   "lat_e6": 53804167,
+   "lon_e6": -1758889,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q48879"
+  },
+  {
+   "club": "STEVENAGE",
+   "page": "Stevenage F.C.",
+   "lat_e6": 51889839,
+   "lon_e6": -193608,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q9426"
+  },
+  {
+   "club": "LUTON TOWN",
+   "page": "Luton Town F.C.",
+   "lat_e6": 51884167,
+   "lon_e6": -431667,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18520"
+  },
+  {
+   "club": "PLYMOUTH ARGYLE",
+   "page": "Plymouth Argyle F.C.",
+   "lat_e6": 50388056,
+   "lon_e6": -4150833,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48947"
+  },
+  {
+   "club": "HUDDERSFIELD",
+   "page": "Huddersfield Town A.F.C.",
+   "lat_e6": 53654167,
+   "lon_e6": -1768333,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q19473"
+  },
+  {
+   "club": "MANSFIELD TOWN",
+   "page": "Mansfield Town F.C.",
+   "lat_e6": 53138056,
+   "lon_e6": -1200556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18522"
+  },
+  {
+   "club": "WYCOMBE",
+   "page": "Wycombe Wanderers F.C.",
+   "lat_e6": 51630556,
+   "lon_e6": -800278,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48953"
+  },
+  {
+   "club": "READING",
+   "page": "Reading F.C.",
+   "lat_e6": 51422222,
+   "lon_e6": -982778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18729"
+  },
+  {
+   "club": "BLACKPOOL",
+   "page": "Blackpool F.C.",
+   "lat_e6": 53804722,
+   "lon_e6": -3048056,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q19449"
+  },
+  {
+   "club": "DONCASTER ROVERS",
+   "page": "Doncaster Rovers F.C.",
+   "lat_e6": 53509722,
+   "lon_e6": -1113889,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19589"
+  },
+  {
+   "club": "BARNSLEY",
+   "page": "Barnsley F.C.",
+   "lat_e6": 53552222,
+   "lon_e6": -1467500,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19442"
+  },
+  {
+   "club": "WIGAN",
+   "page": "Wigan Athletic F.C.",
+   "lat_e6": 53547778,
+   "lon_e6": -2653889,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18750"
+  },
+  {
+   "club": "BURTON ALBION",
+   "page": "Burton Albion F.C.",
+   "lat_e6": 52821906,
+   "lon_e6": -1626958,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48929"
+  },
+  {
+   "club": "PETERBOROUGH",
+   "page": "Peterborough United F.C.",
+   "lat_e6": 52564694,
+   "lon_e6": -240389,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19495"
+  },
+  {
+   "club": "WIMBLEDON",
+   "page": "AFC Wimbledon",
+   "lat_e6": 51405083,
+   "lon_e6": -281944,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48851"
+  },
+  {
+   "club": "LEYTON ORIENT",
+   "page": "Leyton Orient F.C.",
+   "lat_e6": 51560139,
+   "lon_e6": -12639,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19595"
+  },
+  {
+   "club": "OXFORD UNITED",
+   "page": "Oxford United F.C.",
+   "lat_e6": 51716419,
+   "lon_e6": -1208067,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48946"
+  },
+  {
+   "club": "LEICESTER CITY",
+   "page": "Leicester City F.C.",
+   "lat_e6": 52620278,
+   "lon_e6": -1142222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19481"
+  },
+  {
+   "club": "SHEFF WED",
+   "page": "Sheffield Wednesday F.C.",
+   "lat_e6": 53411389,
+   "lon_e6": -1500556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19498"
+  },
+  {
+   "club": "BROMLEY",
+   "page": "Bromley F.C.",
+   "lat_e6": 51390103,
+   "lon_e6": 21083,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q1584552"
+  },
+  {
+   "club": "MK DONS",
+   "page": "Milton Keynes Dons F.C.",
+   "lat_e6": 52009444,
+   "lon_e6": -733333,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q248188"
+  },
+  {
+   "club": "CAMBRIDGE UNITED",
+   "page": "Cambridge United F.C.",
+   "lat_e6": 52211400,
+   "lon_e6": 153000,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18509"
+  },
+  {
+   "club": "NOTTS COUNTY",
+   "page": "Notts County F.C.",
+   "lat_e6": 52942500,
+   "lon_e6": -1137222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19598"
+  },
+  {
+   "club": "SALFORD CITY",
+   "page": "Salford City F.C.",
+   "lat_e6": 53513639,
+   "lon_e6": -2276778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18460"
+  },
+  {
+   "club": "CHESTERFIELD",
+   "page": "Chesterfield F.C.",
+   "lat_e6": 53253611,
+   "lon_e6": -1425833,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q48935"
+  },
+  {
+   "club": "GRIMSBY TOWN",
+   "page": "Grimsby Town F.C.",
+   "lat_e6": 53570225,
+   "lon_e6": -46497,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18515"
+  },
+  {
+   "club": "BARNET",
+   "page": "Barnet F.C.",
+   "lat_e6": 51602600,
+   "lon_e6": -291785,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q9408"
+  },
+  {
+   "club": "SWINDON TOWN",
+   "page": "Swindon Town F.C.",
+   "lat_e6": 51564444,
+   "lon_e6": -1770556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19634"
+  },
+  {
+   "club": "OLDHAM",
+   "page": "Oldham Athletic A.F.C.",
+   "lat_e6": 53555278,
+   "lon_e6": -2128611,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q19601"
+  },
+  {
+   "club": "CREWE ALEXANDRA",
+   "page": "Crewe Alexandra F.C.",
+   "lat_e6": 53087419,
+   "lon_e6": -2435747,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19587"
+  },
+  {
+   "club": "COLCHESTER UTD.",
+   "page": "Colchester United F.C.",
+   "lat_e6": 51923400,
+   "lon_e6": 897703,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19578"
+  },
+  {
+   "club": "WALSALL",
+   "page": "Walsall F.C.",
+   "lat_e6": 52565433,
+   "lon_e6": -1990706,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19644"
+  },
+  {
+   "club": "BRISTOL ROVERS",
+   "page": "Bristol Rovers F.C.",
+   "lat_e6": 51486200,
+   "lon_e6": -2583130,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48925"
+  },
+  {
+   "club": "FLEETWOOD TOWN",
+   "page": "Fleetwood Town F.C.",
+   "lat_e6": 53916508,
+   "lon_e6": -3024728,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48941"
+  },
+  {
+   "club": "ACCRINGTON",
+   "page": "Accrington Stanley F.C.",
+   "lat_e6": 53765000,
+   "lon_e6": -2371000,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q48843"
+  },
+  {
+   "club": "GILLINGHAM",
+   "page": "Gillingham F.C.",
+   "lat_e6": 51384167,
+   "lon_e6": 560833,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48943"
+  },
+  {
+   "club": "CHELTENHAM TOWN",
+   "page": "Cheltenham Town F.C.",
+   "lat_e6": 51906158,
+   "lon_e6": -2060211,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48932"
+  },
+  {
+   "club": "SHREWSBURY TOWN",
+   "page": "Shrewsbury Town F.C.",
+   "lat_e6": 52688630,
+   "lon_e6": -2749330,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19626"
+  },
+  {
+   "club": "NEWPORT COUNTY",
+   "page": "Newport County A.F.C.",
+   "lat_e6": 51588333,
+   "lon_e6": -2987778,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18523"
+  },
+  {
+   "club": "TRANMERE ROVERS",
+   "page": "Tranmere Rovers F.C.",
+   "lat_e6": 53373722,
+   "lon_e6": -3032500,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19637"
+  },
+  {
+   "club": "CRAWLEY TOWN",
+   "page": "Crawley Town F.C.",
+   "lat_e6": 51099700,
+   "lon_e6": -194800,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q19584"
+  },
+  {
+   "club": "EXETER CITY",
+   "page": "Exeter City F.C.",
+   "lat_e6": 50730714,
+   "lon_e6": -3521150,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48939"
+  },
+  {
+   "club": "PORT VALE",
+   "page": "Port Vale F.C.",
+   "lat_e6": 53049722,
+   "lon_e6": -2192500,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48948"
+  },
+  {
+   "club": "ROTHERHAM UNITED",
+   "page": "Rotherham United F.C.",
+   "lat_e6": 53427900,
+   "lon_e6": -1362000,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48950"
+  },
+  {
+   "club": "NORTHAMPTON TOWN",
+   "page": "Northampton Town F.C.",
+   "lat_e6": 52235197,
+   "lon_e6": -933450,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48945"
+  },
+  {
+   "club": "YORK CITY",
+   "page": "York City F.C.",
+   "lat_e6": 53984348,
+   "lon_e6": -1052935,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48954"
+  },
+  {
+   "club": "ROCHDALE",
+   "page": "Rochdale A.F.C.",
+   "lat_e6": 53620833,
+   "lon_e6": -2180000,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48949"
+  },
+  {
+   "club": "Oxford City",
+   "page": "Oxford City F.C.",
+   "lat_e6": 51773914,
+   "lon_e6": -1227753,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q5213276"
+  },
+  {
+   "club": "Dover Athletic",
+   "page": "Dover Athletic F.C.",
+   "lat_e6": 51137814,
+   "lon_e6": 1284883,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q2658370"
+  },
+  {
+   "club": "Wealdstone",
+   "page": "Wealdstone F.C.",
+   "lat_e6": 51569403,
+   "lon_e6": -416639,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q9437"
+  },
+  {
+   "club": "Macclesfield",
+   "page": "Macclesfield F.C.",
+   "lat_e6": 53242778,
+   "lon_e6": -2127222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q106945813"
+  },
+  {
+   "club": "Harborough Town",
+   "page": "Harborough Town F.C.",
+   "lat_e6": 52465420,
+   "lon_e6": -917960,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q5330628"
+  },
+  {
+   "club": "AFC Rushden",
+   "page": "AFC Rushden & Diamonds",
+   "lat_e6": 52293164,
+   "lon_e6": -682225,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q4651460"
+  },
+  {
+   "club": "Worcester City",
+   "page": "Worcester City F.C.",
+   "lat_e6": 52191111,
+   "lon_e6": -2220556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q1882874"
+  },
+  {
+   "club": "Eastleigh",
+   "page": "Eastleigh F.C.",
+   "lat_e6": 50952294,
+   "lon_e6": -1371769,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q2303493"
+  },
+  {
+   "club": "Alvechurch",
+   "page": "Alvechurch F.C.",
+   "lat_e6": 52344800,
+   "lon_e6": -1956310,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q4737928"
+  },
+  {
+   "club": "Hornchurch",
+   "page": "Hornchurch F.C.",
+   "lat_e6": 51556547,
+   "lon_e6": 238317,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q4500008"
+  },
+  {
+   "club": "Guiseley",
+   "page": "Guiseley A.F.C.",
+   "lat_e6": 53877178,
+   "lon_e6": -1719431,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q4132020"
+  },
+  {
+   "club": "Marine",
+   "page": "Marine A.F.C.",
+   "lat_e6": 53485157,
+   "lon_e6": -3033630,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q18297"
+  },
+  {
+   "club": "Salisbury",
+   "page": "Salisbury F.C.",
+   "lat_e6": 51104339,
+   "lon_e6": -1785758,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q20712693"
+  },
+  {
+   "club": "Sholing",
+   "page": "Sholing F.C.",
+   "lat_e6": 50893264,
+   "lon_e6": -1338122,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q6416556"
+  },
+  {
+   "club": "Stafford Rangers",
+   "page": "Stafford Rangers F.C.",
+   "lat_e6": 52818542,
+   "lon_e6": -2116858,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18304"
+  },
+  {
+   "club": "Cray Wanderers",
+   "page": "Cray Wanderers F.C.",
+   "lat_e6": 51390103,
+   "lon_e6": 21083,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q3696729"
+  },
+  {
+   "club": "Wimborne Town",
+   "page": "Wimborne Town F.C.",
+   "lat_e6": 50801600,
+   "lon_e6": -1996680,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q6417834"
+  },
+  {
+   "club": "Plymouth Parkway",
+   "page": "Plymouth Parkway F.C.",
+   "lat_e6": 50407847,
+   "lon_e6": -4147356,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q6418023"
+  },
+  {
+   "club": "Berkhamsted",
+   "page": "Berkhamsted F.C.",
+   "lat_e6": 51763200,
+   "lon_e6": -564744,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q4892151"
+  },
+  {
+   "club": "Barrow",
+   "page": "Barrow A.F.C.",
+   "lat_e6": 54123333,
+   "lon_e6": -3235000,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18507"
+  },
+  {
+   "club": "Harrogate Town",
+   "page": "Harrogate Town A.F.C.",
+   "lat_e6": 53991667,
+   "lon_e6": -1514444,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q2219286"
+  },
+  {
+   "club": "Carlisle United",
+   "page": "Carlisle United F.C.",
+   "lat_e6": 54895560,
+   "lon_e6": -2913650,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19575"
+  },
+  {
+   "club": "Hartlepool United",
+   "page": "Hartlepool United F.C.",
+   "lat_e6": 54689139,
+   "lon_e6": -1212722,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19592"
+  },
+  {
+   "club": "Scunthorpe United",
+   "page": "Scunthorpe United F.C.",
+   "lat_e6": 53586722,
+   "lon_e6": -695250,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19615"
+  },
+  {
+   "club": "Southend United",
+   "page": "Southend United F.C.",
+   "lat_e6": 51549000,
+   "lon_e6": 701556,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48951"
+  },
+  {
+   "club": "Sutton United",
+   "page": "Sutton United F.C.",
+   "lat_e6": 51367500,
+   "lon_e6": -204444,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q2454929"
+  },
+  {
+   "club": "Yeovil Town",
+   "page": "Yeovil Town F.C.",
+   "lat_e6": 50950278,
+   "lon_e6": -2674881,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q19651"
+  },
+  {
+   "club": "Aldershot Town",
+   "page": "Aldershot Town F.C.",
+   "lat_e6": 51248386,
+   "lon_e6": -754789,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q48862"
+  },
+  {
+   "club": "Kidderminster H.",
+   "page": "Kidderminster Harriers F.C.",
+   "lat_e6": 52380472,
+   "lon_e6": -2242653,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18518"
+  },
+  {
+   "club": "FC Halifax Town",
+   "page": "FC Halifax Town",
+   "lat_e6": 53716111,
+   "lon_e6": -1859167,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q5214935"
+  },
+  {
+   "club": "Forest Green",
+   "page": "Forest Green Rovers F.C.",
+   "lat_e6": 51698400,
+   "lon_e6": -2233233,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18512"
+  },
+  {
+   "club": "Boston United",
+   "page": "Boston United F.C.",
+   "lat_e6": 52956306,
+   "lon_e6": -28556,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q894605"
+  },
+  {
+   "club": "AFC Fylde",
+   "page": "AFC Fylde",
+   "lat_e6": 53758140,
+   "lon_e6": -2901700,
+   "basis": "club",
+   "source": "https://www.wikidata.org/wiki/Q18280"
+  },
+  {
+   "club": "Altrincham",
+   "page": "Altrincham F.C.",
+   "lat_e6": 53383436,
+   "lon_e6": -2335158,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q18660"
+  },
+  {
+   "club": "Boreham Wood",
+   "page": "Boreham Wood F.C.",
+   "lat_e6": 51661944,
+   "lon_e6": -272222,
+   "basis": "venue-or-headquarters",
+   "source": "https://www.wikidata.org/wiki/Q4094837"
+  }
+ ]
+}

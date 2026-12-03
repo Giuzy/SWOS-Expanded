@@ -75,9 +75,10 @@ void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 const char *World_Tag(void){return "2627";}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f;}   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f;}   /* 101 = England */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
+    if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 /* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a

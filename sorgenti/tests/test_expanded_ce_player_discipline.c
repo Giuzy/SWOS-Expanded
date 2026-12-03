@@ -7,7 +7,7 @@
 #define ED 13180930u,46470,0
 int main(void)
 {
-    const ExpPdRules q={2,{3,5},5,1}, f={2,{2,4},0,1};
+    const ExpPdRules q={.nthr=2,.thr={3,5},.each_after=5,.red_matches=1}, f={.nthr=2,.thr={2,4},.red_matches=1};
     ExpPdCard y={0,7,1,0},rd={0,9,0,1},yb={1,7,1,0};
     uint32_t sp[8];uint8_t a,b,c;uint64_t ev=100;
     unsigned i;char *t;
@@ -38,6 +38,37 @@ int main(void)
     t=ExpPd_Encode();assert(t && ExpPd_Validate(t));
     ExpPd_Reset();assert(ExpPd_Decode(t) && ExpPd_Get(ED,55u,7,&a,&b,&c) && a==2 && b==1);
     t[0]='X';assert(!ExpPd_Validate(t));free(t);
+    /* league: 2nd yellow = 1 match up to team match 3, 4th = 2 matches up to match 6; later nothing */
+    {   const ExpPdRules l={.nthr=2,.thr={2,4},.red_matches=1,.ban={1,2},.cut={3,6}};
+        ExpPdRules r=l;
+        ExpPd_Reset();
+        for(i=1;i<=4;++i){r.match=ExpPd_Tick(ED,900+i,88u);assert(r.match==i);
+            assert(ExpPd_Tick(ED,900+i,88u)==i);                      /* same event counted once */
+            assert(ExpPd_RecordCards(ED,900+i,88u,&y,1,0,&r));}
+        assert(ExpPd_Get(ED,88u,7,&a,&b,&c) && a==4 && b==3);
+        ExpPd_UndoEvent(904);assert(ExpPd_Tick(ED,905,88u)==4);       /* undone event frees its number */
+        ExpPd_Reset();                                               /* 2nd yellow after the cut-off */
+        r.match=4;assert(ExpPd_RecordCards(ED,950,88u,&y,1,0,&r) && ExpPd_RecordCards(ED,951,88u,&y,1,0,&r));
+        assert(ExpPd_Get(ED,88u,7,&a,&b,&c) && a==2 && b==0);
+    }
+    /* direct red 2 matches in the shared key: served in the league and in the cup; second yellow 1 */
+    {   ExpPdRules l={.nthr=1,.thr={1},.red_matches=1,.red_direct=2,.pool=0x7F000008u};
+        ExpPdCard direct={0,5,0,2},second={0,6,0,1},yel={0,5,1,0};
+        ExpPd_Reset();
+        assert(ExpPd_RecordCards(111u,1,0,2000,99u,&yel,1,0,&l));          /* league yellow ban pending */
+        assert(ExpPd_RecordCards(222u,1,0,2001,99u,&direct,1,0,&l));       /* direct red in the cup */
+        assert(ExpPd_RecordCards(222u,1,0,2002,99u,&second,1,0,&l));
+        assert(ExpPd_Suspended(l.pool,0,0,99u,sp,8)==2u);
+        assert(ExpPd_Get(l.pool,0,0,99u,5,&a,&b,&c) && c==2);
+        assert(ExpPd_Get(l.pool,0,0,99u,6,&a,&b,&c) && c==1);
+        ExpPd_ServePooled(111u,1,0,l.pool,2003,99u);                       /* league match */
+        assert(ExpPd_Get(l.pool,0,0,99u,5,&a,&b,&c) && c==1);
+        assert(ExpPd_Get(111u,1,0,99u,5,&a,&b,&c) && b==1);                /* yellow ban waits */
+        ExpPd_ServePooled(222u,1,0,l.pool,2004,99u);                       /* cup match */
+        assert(ExpPd_Get(l.pool,0,0,99u,5,&a,&b,&c) && c==0);
+        ExpPd_ServePooled(111u,1,0,l.pool,2005,99u);
+        assert(ExpPd_Get(111u,1,0,99u,5,&a,&b,&c) && b==0);
+    }
     puts("CE_PLAYER_DISCIPLINE_ART64_THRESHOLDS_RESETS_RED_CARRY_SERVE_UNDO_PD01=PASS");
     return 0;
 }

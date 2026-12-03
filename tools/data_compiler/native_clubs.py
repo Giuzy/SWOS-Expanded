@@ -382,7 +382,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                 continue
             by_cc.setdefault(cc, []).append(('MIGRATE', name, hit, cname))    # a guest club of a real country
             continue
-        if club_drafts.is_native(name, natives):      # same test as the drafts: exact or contained (sponsor prefixes)
+        if (hit if p.get('distinctName') else club_drafts.is_native(name, natives)):      # same test as the drafts: exact or contained (sponsor prefixes)
             lines.append('SKIP %s: already native' % name)
             continue
         st = pk.field_status(p)

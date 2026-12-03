@@ -120,6 +120,7 @@ typedef enum ExpCeSource {
     EXP_CE_SRC_KEPT_NO_MOVEMENT = 14, /* previous edition was partial (began
                                         before START): same clubs, no
                                         promotion/relegation applied */
+    EXP_CE_SRC_LEAGUE_POOL = 18,  /* clubs of a league's reserve pool that are in no division this season */
     EXP_CE_SRC_CUP_ACCESS = 17,     /* every club of the member leagues, split into two joining rounds */
     EXP_CE_SRC_LEAGUE_MEMBERS = 16 /* v00.13.388 member of a competition's edition of the SAME season
                                       (after promotion/relegation), in that edition's order */
@@ -421,6 +422,8 @@ typedef struct ExpCeDef {
     uint8_t npd_rules, npd_bounds, pd_red_matches;
     uint8_t pd_from[4], pd_to[4], pd_nthr[4], pd_thr[4][6], pd_each_after[4];
     uint8_t pdb_phase[6], pdb_clear_y[6], pdb_clear_sy[6];
+    uint8_t pd_red_direct, pd_red_pool;   /* straight red length; shared dismissal pool (0 none) */
+    uint8_t pd_ban[4][6], pd_cut[4][6];   /* per threshold: matches missed, last team match that counts */
 } ExpCeDef;
 
 typedef struct ExpCeEdition {
@@ -556,6 +559,7 @@ int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueExchanges(const char *json,int len,uint16_t world);
 /* v331: real substitution regulation per league row ("match_override" in league_calendar.json). */
 int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world);
+int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);
 /* the shared pool clubs of (country, division): stable keys, replaces the list. */
 int ExpCe_SetPoolClubs(uint8_t country,uint8_t comp_id,uint8_t division,const uint32_t *keys,uint32_t n);

@@ -6253,6 +6253,1594 @@
           "draw_from": 10
         }
       ]
+    },
+    {
+      "id": 575490,
+      "packet_key": "2627:ENG:NATIONAL_CUP:_englishCup",
+      "name": "FA CUP",
+      "country": 8,
+      "type": 1,
+      "source": "answers given to the inserter",
+      "match": {
+        "bench": 9,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "discipline": 1
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "11-06",
+            "last": "11-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-04",
+            "last": "12-07",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-08",
+            "last": "01-11",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "02-12",
+            "last": "02-15",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "03-05",
+            "last": "03-08",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "04-02",
+            "last": "04-05",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "04-24",
+            "last": "04-25",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "05-22",
+            "last": "05-22",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        }
+      ],
+      "expiry": {
+        "date": "11-05",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "8:93",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:94",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:95",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:97",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:99",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:100",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:101",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:102",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:103",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:104",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:106",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:107",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:108",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:257",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:258",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:259",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:260",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:261",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:262",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:263",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:264",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:265",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:266",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:267",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:268",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:269",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:270",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:271",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:272",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:273",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:274",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:275",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:56",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:54",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:46",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:65",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:58",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:67",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:55",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:50",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:63",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:61",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:48",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:51",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:66",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:68",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:62",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:59",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:49",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:53",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:64",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:47",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:45",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:57",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:60",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:52",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:80",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:72",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:78",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:82",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:70",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:76",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:86",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:75",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:87",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:79",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:81",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:71",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:84",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:90",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:74",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:88",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:92",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:89",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:69",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:83",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:73",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:85",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:77",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:91",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:1",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:4",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:6",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:9",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:8",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:10",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:18",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:15",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:13",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:11",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:20",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:19",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:14",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:5",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:3",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:2",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:12",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:16",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:7",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:17",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:27",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:37",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:44",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:29",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:40",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:43",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:36",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:25",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:42",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:23",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:21",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:26",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:35",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:31",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:32",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:30",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:22",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:34",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:28",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:33",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:38",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:39",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:41",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:24",
+            "source": "VERIFIED",
+            "join_phase": 2
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LISTED",
+          "count": 16,
+          "clubs": [
+            "8:257",
+            "8:258",
+            "8:259",
+            "8:260",
+            "8:261",
+            "8:262",
+            "8:263",
+            "8:264",
+            "8:265",
+            "8:266",
+            "8:267",
+            "8:268",
+            "8:269",
+            "8:270",
+            "8:271",
+            "8:272"
+          ]
+        },
+        {
+          "source": "LEAGUE_POOL",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 3
+          },
+          "count": 16
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 2
+          },
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 3
+          },
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 0
+          },
+          "skip_qualified": true,
+          "join_phase": 2
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 1
+          },
+          "skip_qualified": true,
+          "join_phase": 2
+        }
+      ],
+      "player_discipline": {
+        "red_matches": 1,
+        "red_direct": 2,
+        "red_pool": 8,
+        "rules": [
+          {
+            "phases": [
+              1,
+              6
+            ],
+            "thresholds": [
+              2,
+              4,
+              6
+            ]
+          },
+          {
+            "phases": [
+              7,
+              8
+            ],
+            "thresholds": []
+          }
+        ],
+        "resets": []
+      },
+      "viewer_button": true
+    },
+    {
+      "id": 575746,
+      "packet_key": "2627:ENG:LEAGUE_CUP:_englishLeagueCup",
+      "name": "EFL CUP",
+      "country": 8,
+      "type": 1,
+      "source": "answers given to the inserter",
+      "match": {
+        "bench": 9,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "discipline": 1
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-01",
+            "last": "08-03",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-07",
+            "last": "08-10",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-25",
+            "last": "08-26",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "DRAW",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "09-08",
+            "last": "09-17",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "10-27",
+            "last": "10-29",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-15",
+            "last": "12-17",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 2,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-12",
+            "last": "02-04",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 14
+          },
+          "higher_home": 1
+        },
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "BRACKET",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "03-21",
+            "last": "03-21",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          },
+          "higher_home": 1
+        }
+      ],
+      "expiry": {
+        "date": "08-01",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "8:91",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:92",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:85",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:86",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:27",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:37",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:44",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:29",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:40",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:43",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:36",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:25",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:42",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:23",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:21",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:26",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:35",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:31",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:32",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:30",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:22",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:34",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:28",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:33",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:38",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:39",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:41",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:24",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:56",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:54",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:46",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:65",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:58",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:67",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:55",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:50",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:63",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:61",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:48",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:51",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:66",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:68",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:62",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:59",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:49",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:53",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:64",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:47",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:45",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:57",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:60",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:52",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:80",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:72",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:78",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:82",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:70",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:76",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:75",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:87",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:79",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:81",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:71",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:84",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:90",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:74",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:88",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:89",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:69",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:83",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:73",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:77",
+            "source": "VERIFIED",
+            "join_phase": 1
+          },
+          {
+            "club": "8:9",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:10",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:18",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:13",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:11",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:20",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:19",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:14",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:12",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:16",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:17",
+            "source": "VERIFIED",
+            "join_phase": 2
+          },
+          {
+            "club": "8:1",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:2",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:3",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:4",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:5",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:6",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:7",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:15",
+            "source": "VERIFIED",
+            "join_phase": 3
+          },
+          {
+            "club": "8:8",
+            "source": "VERIFIED",
+            "join_phase": 3
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 3
+          },
+          "from": 19,
+          "to": 22,
+          "reallocate": true
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 0
+          },
+          "from": 1,
+          "to": 9,
+          "reallocate": true,
+          "join_phase": 3
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 3
+          },
+          "skip_qualified": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 2
+          },
+          "skip_qualified": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 1
+          },
+          "skip_qualified": true,
+          "join_phase": 1
+        },
+        {
+          "source": "LEAGUE_MEMBERS",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 0
+          },
+          "skip_qualified": true,
+          "join_phase": 2
+        }
+      ],
+      "player_discipline": {
+        "red_matches": 1,
+        "red_direct": 2,
+        "red_pool": 8,
+        "rules": [
+          {
+            "phases": [
+              1,
+              6
+            ],
+            "thresholds": [
+              2,
+              4
+            ],
+            "bans": [
+              1,
+              2
+            ]
+          },
+          {
+            "phases": [
+              7,
+              8
+            ],
+            "thresholds": []
+          }
+        ],
+        "resets": []
+      },
+      "viewer_button": true
+    },
+    {
+      "id": 576002,
+      "packet_key": "2627:ENG:SUPER_CUP:_englishCommunityShield",
+      "name": "COMMUNITY SHIELD",
+      "country": 8,
+      "type": 1,
+      "source": "answers given to the inserter",
+      "match": {
+        "bench": 9,
+        "subs": 6,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 0,
+        "et_extra_windows": 0,
+        "provenance": "VERIFIED",
+        "discipline": 1
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "LISTED",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "08-16",
+            "last": "08-16",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 1
+          }
+        }
+      ],
+      "expiry": {
+        "date": "08-15",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "entrants": [
+          {
+            "club": "8:1",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "8:2",
+            "source": "VERIFIED"
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "CUP_WINNER",
+          "competition": 575490
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "league": {
+            "country": 8,
+            "comp_id": 46,
+            "division": 0
+          },
+          "from": 1,
+          "to": 1,
+          "reallocate": true
+        }
+      ],
+      "player_discipline": {
+        "red_matches": 1,
+        "red_direct": 2,
+        "red_pool": 8,
+        "rules": [
+          {
+            "phases": [
+              1,
+              1
+            ],
+            "thresholds": []
+          }
+        ],
+        "resets": []
+      },
+      "viewer_button": true
     }
   ]
 }

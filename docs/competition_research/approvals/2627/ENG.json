@@ -1,0 +1,1789 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "ENG",
+ "approvedBy": "user, 03/12/2026: add the three play-offs and the usual pool; play-off dates like 2026 (user: metti come 2026); level ties: extra time and penalties, no away goals (web search: semi-finals and finals stated; eliminators from secondary sources) | 03/12: real match days, substitutions, table order and suspensions like in reality (user: tutto come nella realta) | 03/12: Community Shield, EFL Cup, FA Cup (user: ok queste 3); direct red 2 matches, served in cups too; extra substitute in extra time | 03/12: 20 yellows = 3 matches (user) | 03/12: real squads, coaches and kits replace TEST in the non-league cup clubs (user), clubSquads | 03/12: club positions from Wikidata, through the inserter (user)",
+ "competitions": {},
+ "extraSquads": "squads/2627/ENG_extras.json",
+ "leagueFinals": [
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    1
+   ],
+   "finals": {
+    "promotion_playoff": true,
+    "qualify": 8,
+    "qualify_from": 3,
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "RESEED_TABLE",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        4
+       ]
+      },
+      "byes": 2
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "RESEED_TABLE",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        8,
+        11
+       ]
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "SEEDED",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        21
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    2
+   ],
+   "finals": {
+    "promotion_playoff": true,
+    "qualify": 6,
+    "qualify_from": 3,
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "RESEED_TABLE",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        7,
+        11
+       ]
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "SEEDED",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        22
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    3
+   ],
+   "finals": {
+    "promotion_playoff": true,
+    "qualify": 7,
+    "qualify_from": 4,
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "RESEED_TABLE",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        7,
+        11
+       ]
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "SEEDED",
+      "higher_home": 1,
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1,
+       "rank_tiebreak": 0,
+       "away_goals": 0
+      },
+      "after_phase_end": {
+       "phase": 0,
+       "days": [
+        23
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "bottomPool": {
+  "country": 8,
+  "compId": 46,
+  "division": 3,
+  "direct": 2,
+  "provenance": "user 03/12/2026: League Two relegates 2 like in reality; pool of real National League 2026/27 names with TEST players (game policy for pool clubs: CE result)",
+  "clubs": [
+   "Barrow",
+   "Harrogate Town",
+   "Carlisle United",
+   "Hartlepool United",
+   "Scunthorpe United",
+   "Southend United",
+   "Sutton United",
+   "Yeovil Town",
+   "Aldershot Town",
+   "Kidderminster H.",
+   "FC Halifax Town",
+   "Forest Green",
+   "Boston United",
+   "AFC Fylde",
+   "Altrincham",
+   "Boreham Wood"
+  ]
+ },
+ "leagueRules": [
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    0
+   ],
+   "fields": {
+    "international_breaks": "FIFA,UEFA",
+    "first_match": "08-21",
+    "last_match": "05-30",
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 6
+       },
+       {
+        "day": "SAT",
+        "weight": 265
+       },
+       {
+        "day": "SUN",
+        "weight": 53
+       },
+       {
+        "day": "MON",
+        "weight": 6
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 8
+       },
+       {
+        "day": "WED",
+        "weight": 41
+       },
+       {
+        "day": "THU",
+        "weight": 1
+       }
+      ]
+     },
+     "round_template": {
+      "year": 2026,
+      "rounds": [
+       {
+        "date": "2026-08-22",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-29",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-10",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-17",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-25",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-07",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-21",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-02",
+        "midweek": true
+       },
+       {
+        "date": "2026-12-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-30",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-02",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-05",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-16",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-30",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-10",
+        "midweek": true
+       },
+       {
+        "date": "2027-02-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-03",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-10",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-17",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-24",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-01",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-08",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-15",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-30",
+        "midweek": false
+       }
+      ]
+     },
+     "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+    },
+    "match_override": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 0,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_AWAY_GOALS",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        1
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        32,
+        38,
+        38
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   }
+  },
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    1
+   ],
+   "fields": {
+    "international_breaks": "FIFA,UEFA",
+    "first_match": "08-14",
+    "last_match": "05-01",
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 25
+       },
+       {
+        "day": "SAT",
+        "weight": 359
+       },
+       {
+        "day": "SUN",
+        "weight": 11
+       },
+       {
+        "day": "MON",
+        "weight": 1
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 110
+       },
+       {
+        "day": "WED",
+        "weight": 46
+       }
+      ]
+     },
+     "round_template": {
+      "year": 2026,
+      "rounds": [
+       {
+        "date": "2026-08-15",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-22",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-29",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-01",
+        "midweek": true
+       },
+       {
+        "date": "2026-09-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-08",
+        "midweek": true
+       },
+       {
+        "date": "2026-09-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-10",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-13",
+        "midweek": true
+       },
+       {
+        "date": "2026-10-17",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-24",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-03",
+        "midweek": true
+       },
+       {
+        "date": "2026-11-07",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-21",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-24",
+        "midweek": true
+       },
+       {
+        "date": "2026-11-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-08",
+        "midweek": true
+       },
+       {
+        "date": "2026-12-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-29",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-01",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-16",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-26",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-30",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-16",
+        "midweek": true
+       },
+       {
+        "date": "2027-02-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-02",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-16",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-03",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-06",
+        "midweek": true
+       },
+       {
+        "date": "2027-04-10",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-17",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-20",
+        "midweek": true
+       },
+       {
+        "date": "2027-04-24",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-01",
+        "midweek": false
+       }
+      ]
+     },
+     "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+    },
+    "match_override": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        4
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   }
+  },
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    2
+   ],
+   "fields": {
+    "international_breaks": "",
+    "first_match": "08-15",
+    "last_match": "05-08",
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 2
+       },
+       {
+        "day": "SAT",
+        "weight": 279
+       },
+       {
+        "day": "SUN",
+        "weight": 6
+       },
+       {
+        "day": "MON",
+        "weight": 2
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 58
+       },
+       {
+        "day": "WED",
+        "weight": 14
+       },
+       {
+        "day": "THU",
+        "weight": 9
+       }
+      ]
+     },
+     "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+    },
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   }
+  },
+  {
+   "country": 8,
+   "compId": 46,
+   "divisions": [
+    3
+   ],
+   "fields": {
+    "international_breaks": "",
+    "first_match": "08-15",
+    "last_match": "05-08",
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 2
+       },
+       {
+        "day": "SAT",
+        "weight": 328
+       },
+       {
+        "day": "MON",
+        "weight": 2
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 56
+       }
+      ]
+     },
+     "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+    },
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   }
+  }
+ ],
+ "testClubs": [
+  "Oxford City",
+  "Dover Athletic",
+  "Wealdstone",
+  "Macclesfield",
+  "Harborough Town",
+  "AFC Rushden",
+  "Worcester City",
+  "Eastleigh",
+  "Alvechurch",
+  "Hornchurch",
+  "Guiseley",
+  "Marine",
+  "Salisbury",
+  "Sholing",
+  "Stafford Rangers",
+  "Cray Wanderers",
+  "Wimborne Town",
+  "Plymouth Parkway",
+  "Berkhamsted"
+ ],
+ "cups": {
+  "2627:ENG:NATIONAL_CUP:_englishCup": {
+   "kind": "cup",
+   "name": "FA CUP",
+   "leagueCompId": 46,
+   "clubs": [
+    "Barrow",
+    "Harrogate Town",
+    "Carlisle United",
+    "Scunthorpe United",
+    "Sutton United",
+    "Yeovil Town",
+    "Aldershot Town",
+    "Kidderminster H.",
+    "FC Halifax Town",
+    "Forest Green",
+    "AFC Fylde",
+    "Altrincham",
+    "Boreham Wood",
+    "Oxford City",
+    "Dover Athletic",
+    "Wealdstone",
+    "Macclesfield",
+    "Harborough Town",
+    "AFC Rushden",
+    "Worcester City",
+    "Eastleigh",
+    "Alvechurch",
+    "Hornchurch",
+    "Guiseley",
+    "Marine",
+    "Salisbury",
+    "Sholing",
+    "Stafford Rangers",
+    "Cray Wanderers",
+    "Wimborne Town",
+    "Plymouth Parkway",
+    "Berkhamsted",
+    "BARNSLEY",
+    "BLACKPOOL",
+    "BRADFORD CITY",
+    "BROMLEY",
+    "BURTON ALBION",
+    "CAMBRIDGE UNITED",
+    "DONCASTER ROVERS",
+    "HUDDERSFIELD",
+    "LEICESTER CITY",
+    "LEYTON ORIENT",
+    "LUTON TOWN",
+    "MANSFIELD TOWN",
+    "MK DONS",
+    "NOTTS COUNTY",
+    "OXFORD UNITED",
+    "PETERBOROUGH",
+    "PLYMOUTH ARGYLE",
+    "READING",
+    "SHEFF WED",
+    "STEVENAGE",
+    "STOCKPORT COUNTY",
+    "WIGAN",
+    "WIMBLEDON",
+    "WYCOMBE",
+    "ACCRINGTON",
+    "BARNET",
+    "BRISTOL ROVERS",
+    "CHELTENHAM TOWN",
+    "CHESTERFIELD",
+    "COLCHESTER UTD.",
+    "CRAWLEY TOWN",
+    "CREWE ALEXANDRA",
+    "EXETER CITY",
+    "FLEETWOOD TOWN",
+    "GILLINGHAM",
+    "GRIMSBY TOWN",
+    "NEWPORT COUNTY",
+    "NORTHAMPTON TOWN",
+    "OLDHAM",
+    "PORT VALE",
+    "ROCHDALE",
+    "ROTHERHAM UNITED",
+    "SALFORD CITY",
+    "SHREWSBURY TOWN",
+    "SWINDON TOWN",
+    "TRANMERE ROVERS",
+    "WALSALL",
+    "YORK CITY",
+    "ARSENAL",
+    "ASTON VILLA",
+    "BOURNEMOUTH",
+    "BRENTFORD",
+    "BRIGHTON",
+    "CHELSEA",
+    "COVENTRY CITY",
+    "CRYSTAL PALACE",
+    "EVERTON",
+    "FULHAM",
+    "HULL CITY",
+    "IPSWICH TOWN",
+    "LEEDS UNITED",
+    "LIVERPOOL",
+    "MAN UTD",
+    "MANCHESTER CITY",
+    "NEWCASTLE UNITED",
+    "NOTT'M FOREST",
+    "SUNDERLAND",
+    "TOTTENHAM",
+    "BIRMINGHAM CITY",
+    "BLACKBURN ROVERS",
+    "BOLTON WANDERERS",
+    "BRISTOL CITY",
+    "BURNLEY",
+    "CARDIFF CITY",
+    "CHARLTON",
+    "DERBY COUNTY",
+    "LINCOLN CITY",
+    "MIDDLESBROUGH",
+    "MILLWALL",
+    "NORWICH CITY",
+    "PORTSMOUTH",
+    "PRESTON",
+    "QPR",
+    "SHEFFIELD UNITED",
+    "SOUTHAMPTON",
+    "STOKE CITY",
+    "SWANSEA CITY",
+    "WATFORD",
+    "WEST BROM",
+    "WEST HAM UNITED",
+    "WOLVES",
+    "WREXHAM"
+   ],
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "provenance": "VERIFIED"
+   },
+   "discipline": {
+    "red_matches": 1,
+    "red_direct": 2,
+    "red_pool": 8,
+    "rules": [
+     {
+      "phases": [
+       1,
+       6
+      ],
+      "thresholds": [
+       2,
+       4,
+       6
+      ]
+     },
+     {
+      "phases": [
+       7,
+       8
+      ],
+      "thresholds": []
+     }
+    ],
+    "resets": []
+   },
+   "rounds": [
+    {
+     "first": "2026-11-06",
+     "last": "2026-11-09",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1,
+     "enter": [
+      "Barrow",
+      "Harrogate Town",
+      "Carlisle United",
+      "Scunthorpe United",
+      "Sutton United",
+      "Yeovil Town",
+      "Aldershot Town",
+      "Kidderminster H.",
+      "FC Halifax Town",
+      "Forest Green",
+      "AFC Fylde",
+      "Altrincham",
+      "Boreham Wood",
+      "Oxford City",
+      "Dover Athletic",
+      "Wealdstone",
+      "Macclesfield",
+      "Harborough Town",
+      "AFC Rushden",
+      "Worcester City",
+      "Eastleigh",
+      "Alvechurch",
+      "Hornchurch",
+      "Guiseley",
+      "Marine",
+      "Salisbury",
+      "Sholing",
+      "Stafford Rangers",
+      "Cray Wanderers",
+      "Wimborne Town",
+      "Plymouth Parkway",
+      "Berkhamsted",
+      "BARNSLEY",
+      "BLACKPOOL",
+      "BRADFORD CITY",
+      "BROMLEY",
+      "BURTON ALBION",
+      "CAMBRIDGE UNITED",
+      "DONCASTER ROVERS",
+      "HUDDERSFIELD",
+      "LEICESTER CITY",
+      "LEYTON ORIENT",
+      "LUTON TOWN",
+      "MANSFIELD TOWN",
+      "MK DONS",
+      "NOTTS COUNTY",
+      "OXFORD UNITED",
+      "PETERBOROUGH",
+      "PLYMOUTH ARGYLE",
+      "READING",
+      "SHEFF WED",
+      "STEVENAGE",
+      "STOCKPORT COUNTY",
+      "WIGAN",
+      "WIMBLEDON",
+      "WYCOMBE",
+      "ACCRINGTON",
+      "BARNET",
+      "BRISTOL ROVERS",
+      "CHELTENHAM TOWN",
+      "CHESTERFIELD",
+      "COLCHESTER UTD.",
+      "CRAWLEY TOWN",
+      "CREWE ALEXANDRA",
+      "EXETER CITY",
+      "FLEETWOOD TOWN",
+      "GILLINGHAM",
+      "GRIMSBY TOWN",
+      "NEWPORT COUNTY",
+      "NORTHAMPTON TOWN",
+      "OLDHAM",
+      "PORT VALE",
+      "ROCHDALE",
+      "ROTHERHAM UNITED",
+      "SALFORD CITY",
+      "SHREWSBURY TOWN",
+      "SWINDON TOWN",
+      "TRANMERE ROVERS",
+      "WALSALL",
+      "YORK CITY"
+     ],
+     "next": [
+      {
+       "type": "same",
+       "clubs": [
+        "Oxford City",
+        "Dover Athletic",
+        "Wealdstone",
+        "Macclesfield",
+        "Harborough Town",
+        "AFC Rushden",
+        "Worcester City",
+        "Eastleigh",
+        "Alvechurch",
+        "Hornchurch",
+        "Guiseley",
+        "Marine",
+        "Salisbury",
+        "Sholing",
+        "Stafford Rangers",
+        "Cray Wanderers"
+       ]
+      },
+      {
+       "type": "pool",
+       "division": 3,
+       "count": 16
+      },
+      {
+       "type": "division",
+       "division": 2
+      },
+      {
+       "type": "division",
+       "division": 3
+      }
+     ]
+    },
+    {
+     "first": "2026-12-04",
+     "last": "2026-12-07",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    },
+    {
+     "first": "2027-01-08",
+     "last": "2027-01-11",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1,
+     "enter": [
+      "ARSENAL",
+      "ASTON VILLA",
+      "BOURNEMOUTH",
+      "BRENTFORD",
+      "BRIGHTON",
+      "CHELSEA",
+      "COVENTRY CITY",
+      "CRYSTAL PALACE",
+      "EVERTON",
+      "FULHAM",
+      "HULL CITY",
+      "IPSWICH TOWN",
+      "LEEDS UNITED",
+      "LIVERPOOL",
+      "MAN UTD",
+      "MANCHESTER CITY",
+      "NEWCASTLE UNITED",
+      "NOTT'M FOREST",
+      "SUNDERLAND",
+      "TOTTENHAM",
+      "BIRMINGHAM CITY",
+      "BLACKBURN ROVERS",
+      "BOLTON WANDERERS",
+      "BRISTOL CITY",
+      "BURNLEY",
+      "CARDIFF CITY",
+      "CHARLTON",
+      "DERBY COUNTY",
+      "LINCOLN CITY",
+      "MIDDLESBROUGH",
+      "MILLWALL",
+      "NORWICH CITY",
+      "PORTSMOUTH",
+      "PRESTON",
+      "QPR",
+      "SHEFFIELD UNITED",
+      "SOUTHAMPTON",
+      "STOKE CITY",
+      "SWANSEA CITY",
+      "WATFORD",
+      "WEST BROM",
+      "WEST HAM UNITED",
+      "WOLVES",
+      "WREXHAM"
+     ],
+     "next": [
+      {
+       "type": "division",
+       "division": 0
+      },
+      {
+       "type": "division",
+       "division": 1
+      }
+     ]
+    },
+    {
+     "first": "2027-02-12",
+     "last": "2027-02-15",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    },
+    {
+     "first": "2027-03-05",
+     "last": "2027-03-08",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    },
+    {
+     "first": "2027-04-02",
+     "last": "2027-04-05",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    },
+    {
+     "first": "2027-04-24",
+     "last": "2027-04-25",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    },
+    {
+     "first": "2027-05-22",
+     "last": "2027-05-22",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    }
+   ]
+  },
+  "2627:ENG:LEAGUE_CUP:_englishLeagueCup": {
+   "kind": "cup",
+   "name": "EFL CUP",
+   "leagueCompId": 46,
+   "rankFirst": true,
+   "clubs": [
+    "YORK CITY",
+    "ROCHDALE",
+    "TRANMERE ROVERS",
+    "CRAWLEY TOWN",
+    "BIRMINGHAM CITY",
+    "BLACKBURN ROVERS",
+    "BOLTON WANDERERS",
+    "BRISTOL CITY",
+    "BURNLEY",
+    "CARDIFF CITY",
+    "CHARLTON",
+    "DERBY COUNTY",
+    "LINCOLN CITY",
+    "MIDDLESBROUGH",
+    "MILLWALL",
+    "NORWICH CITY",
+    "PORTSMOUTH",
+    "PRESTON",
+    "QPR",
+    "SHEFFIELD UNITED",
+    "SOUTHAMPTON",
+    "STOKE CITY",
+    "SWANSEA CITY",
+    "WATFORD",
+    "WEST BROM",
+    "WEST HAM UNITED",
+    "WOLVES",
+    "WREXHAM",
+    "BARNSLEY",
+    "BLACKPOOL",
+    "BRADFORD CITY",
+    "BROMLEY",
+    "BURTON ALBION",
+    "CAMBRIDGE UNITED",
+    "DONCASTER ROVERS",
+    "HUDDERSFIELD",
+    "LEICESTER CITY",
+    "LEYTON ORIENT",
+    "LUTON TOWN",
+    "MANSFIELD TOWN",
+    "MK DONS",
+    "NOTTS COUNTY",
+    "OXFORD UNITED",
+    "PETERBOROUGH",
+    "PLYMOUTH ARGYLE",
+    "READING",
+    "SHEFF WED",
+    "STEVENAGE",
+    "STOCKPORT COUNTY",
+    "WIGAN",
+    "WIMBLEDON",
+    "WYCOMBE",
+    "ACCRINGTON",
+    "BARNET",
+    "BRISTOL ROVERS",
+    "CHELTENHAM TOWN",
+    "CHESTERFIELD",
+    "COLCHESTER UTD.",
+    "CREWE ALEXANDRA",
+    "EXETER CITY",
+    "FLEETWOOD TOWN",
+    "GILLINGHAM",
+    "GRIMSBY TOWN",
+    "NEWPORT COUNTY",
+    "NORTHAMPTON TOWN",
+    "OLDHAM",
+    "PORT VALE",
+    "ROTHERHAM UNITED",
+    "SALFORD CITY",
+    "SHREWSBURY TOWN",
+    "SWINDON TOWN",
+    "WALSALL",
+    "BRENTFORD",
+    "CHELSEA",
+    "COVENTRY CITY",
+    "EVERTON",
+    "FULHAM",
+    "HULL CITY",
+    "IPSWICH TOWN",
+    "LEEDS UNITED",
+    "NEWCASTLE UNITED",
+    "NOTT'M FOREST",
+    "TOTTENHAM",
+    "ARSENAL",
+    "MANCHESTER CITY",
+    "MAN UTD",
+    "ASTON VILLA",
+    "LIVERPOOL",
+    "BOURNEMOUTH",
+    "SUNDERLAND",
+    "CRYSTAL PALACE",
+    "BRIGHTON"
+   ],
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "provenance": "VERIFIED"
+   },
+   "discipline": {
+    "red_matches": 1,
+    "red_direct": 2,
+    "red_pool": 8,
+    "rules": [
+     {
+      "phases": [
+       1,
+       6
+      ],
+      "thresholds": [
+       2,
+       4
+      ],
+      "bans": [
+       1,
+       2
+      ]
+     },
+     {
+      "phases": [
+       7,
+       8
+      ],
+      "thresholds": []
+     }
+    ],
+    "resets": []
+   },
+   "rounds": [
+    {
+     "first": "2026-08-01",
+     "last": "2026-08-03",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1,
+     "enter": [
+      "YORK CITY",
+      "ROCHDALE",
+      "TRANMERE ROVERS",
+      "CRAWLEY TOWN"
+     ],
+     "next": [
+      {
+       "type": "divisionRank",
+       "division": 3,
+       "from": 19,
+       "to": 22
+      }
+     ]
+    },
+    {
+     "first": "2026-08-07",
+     "last": "2026-08-10",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1,
+     "enter": [
+      "BIRMINGHAM CITY",
+      "BLACKBURN ROVERS",
+      "BOLTON WANDERERS",
+      "BRISTOL CITY",
+      "BURNLEY",
+      "CARDIFF CITY",
+      "CHARLTON",
+      "DERBY COUNTY",
+      "LINCOLN CITY",
+      "MIDDLESBROUGH",
+      "MILLWALL",
+      "NORWICH CITY",
+      "PORTSMOUTH",
+      "PRESTON",
+      "QPR",
+      "SHEFFIELD UNITED",
+      "SOUTHAMPTON",
+      "STOKE CITY",
+      "SWANSEA CITY",
+      "WATFORD",
+      "WEST BROM",
+      "WEST HAM UNITED",
+      "WOLVES",
+      "WREXHAM",
+      "BARNSLEY",
+      "BLACKPOOL",
+      "BRADFORD CITY",
+      "BROMLEY",
+      "BURTON ALBION",
+      "CAMBRIDGE UNITED",
+      "DONCASTER ROVERS",
+      "HUDDERSFIELD",
+      "LEICESTER CITY",
+      "LEYTON ORIENT",
+      "LUTON TOWN",
+      "MANSFIELD TOWN",
+      "MK DONS",
+      "NOTTS COUNTY",
+      "OXFORD UNITED",
+      "PETERBOROUGH",
+      "PLYMOUTH ARGYLE",
+      "READING",
+      "SHEFF WED",
+      "STEVENAGE",
+      "STOCKPORT COUNTY",
+      "WIGAN",
+      "WIMBLEDON",
+      "WYCOMBE",
+      "ACCRINGTON",
+      "BARNET",
+      "BRISTOL ROVERS",
+      "CHELTENHAM TOWN",
+      "CHESTERFIELD",
+      "COLCHESTER UTD.",
+      "CREWE ALEXANDRA",
+      "EXETER CITY",
+      "FLEETWOOD TOWN",
+      "GILLINGHAM",
+      "GRIMSBY TOWN",
+      "NEWPORT COUNTY",
+      "NORTHAMPTON TOWN",
+      "OLDHAM",
+      "PORT VALE",
+      "ROTHERHAM UNITED",
+      "SALFORD CITY",
+      "SHREWSBURY TOWN",
+      "SWINDON TOWN",
+      "WALSALL"
+     ],
+     "next": [
+      {
+       "type": "division",
+       "division": 3
+      },
+      {
+       "type": "division",
+       "division": 2
+      },
+      {
+       "type": "division",
+       "division": 1
+      }
+     ]
+    },
+    {
+     "first": "2026-08-25",
+     "last": "2026-08-26",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1,
+     "enter": [
+      "BRENTFORD",
+      "CHELSEA",
+      "COVENTRY CITY",
+      "EVERTON",
+      "FULHAM",
+      "HULL CITY",
+      "IPSWICH TOWN",
+      "LEEDS UNITED",
+      "NEWCASTLE UNITED",
+      "NOTT'M FOREST",
+      "TOTTENHAM"
+     ],
+     "next": [
+      {
+       "type": "division",
+       "division": 0
+      }
+     ]
+    },
+    {
+     "first": "2026-09-08",
+     "last": "2026-09-17",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1,
+     "enter": [
+      "ARSENAL",
+      "MANCHESTER CITY",
+      "MAN UTD",
+      "ASTON VILLA",
+      "LIVERPOOL",
+      "BOURNEMOUTH",
+      "SUNDERLAND",
+      "CRYSTAL PALACE",
+      "BRIGHTON"
+     ],
+     "next": [
+      {
+       "type": "divisionRank",
+       "division": 0,
+       "from": 1,
+       "to": 9
+      }
+     ]
+    },
+    {
+     "first": "2026-10-27",
+     "last": "2026-10-29",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1
+    },
+    {
+     "first": "2026-12-15",
+     "last": "2026-12-17",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1
+    },
+    {
+     "first": "2027-01-12",
+     "last": "2027-02-04",
+     "legs": 2,
+     "extra_time": 1,
+     "rest": 14
+    },
+    {
+     "first": "2027-03-21",
+     "last": "2027-03-21",
+     "legs": 1,
+     "extra_time": 1,
+     "rest": 1
+    }
+   ]
+  },
+  "2627:ENG:SUPER_CUP:_englishCommunityShield": {
+   "kind": "supercup",
+   "name": "COMMUNITY SHIELD",
+   "leagueCompId": 46,
+   "clubs": [
+    "ARSENAL",
+    "MANCHESTER CITY"
+   ],
+   "match": {
+    "bench": 9,
+    "subs": 6,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 0,
+    "et_extra_windows": 0,
+    "provenance": "VERIFIED"
+   },
+   "discipline": {
+    "red_matches": 1,
+    "red_direct": 2,
+    "red_pool": 8,
+    "rules": [
+     {
+      "phases": [
+       1,
+       1
+      ],
+      "thresholds": []
+     }
+    ],
+    "resets": []
+   },
+   "rounds": [
+    {
+     "first": "2026-08-16",
+     "last": "2026-08-16",
+     "legs": 1,
+     "extra_time": 0,
+     "rest": 1,
+     "next": [
+      {
+       "type": "cup",
+       "cup": "2627:ENG:NATIONAL_CUP:_englishCup"
+      },
+      {
+       "type": "divisionRank",
+       "division": 0,
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "clubSquads": "squads/2627/ENG_nonleague.json",
+ "clubLocations": "locations/2627_ENG.json"
+}

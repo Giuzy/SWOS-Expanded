@@ -377,6 +377,18 @@ TryBookingThePlayer(Sprite *player, TeamGeneralInfo *team)
     return 0;
 }
 
+/* read-only witness of the straight reds of the current match (suspension length) */
+static struct { const void *team; uint8_t index; } s_directRed[8];
+static unsigned s_directRedCount;
+void ExpCards_ResetDirectRed(void){s_directRedCount=0u;}
+int ExpCards_WasDirectRed(const void *teamGame,uint8_t playerIndex)
+{
+    unsigned i;
+    for(i=0;i<s_directRedCount;++i)
+        if(s_directRed[i].team==teamGame && s_directRed[i].index==playerIndex)return 1;
+    return 0;
+}
+
 /* ========================================================================
  * TrySendingOffThePlayer
  * Straight red card. Returns 0 if card given, 1 if not eligible.
@@ -429,6 +441,11 @@ TrySendingOffThePlayer(Sprite *player, TeamGeneralInfo *team)
         pi->numYellowCards = 3;
     }
 
+    if(s_directRedCount<8u) {
+        s_directRed[s_directRedCount].team=team->inGameTeamPtr;
+        s_directRed[s_directRedCount].index=(uint8_t)pi->playerIndex;
+        ++s_directRedCount;
+    }
     /* Finalize straight red */
     _lastTeamBooked = team;
     _bookedPlayer = player;

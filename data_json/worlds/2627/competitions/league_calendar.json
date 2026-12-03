@@ -15,7 +15,7 @@
     "Research-backed windows for row186 and rows207–210 are not complete rules, round-by-round profiles or a historical import.",
     "A league with no row here, or impossible data, is fail-closed: no invented dates."
   ],
-  "count": 107,
+  "count": 110,
   "leagues": [
     {
       "id": "_italianLeague",
@@ -5990,14 +5990,924 @@
       "id": "_englishLeague",
       "team_number": 8,
       "comp_id": 46,
-      "first_match": "08-01",
-      "last_match": "05-03",
+      "first_match": "08-21",
+      "last_match": "05-30",
       "last_match_year_offset": 1,
-      "match_weekdays": "SUN",
-      "extra_weekdays": "WED",
-      "min_rest_days": 3,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "TUE",
+      "min_rest_days": 2,
       "international_breaks": "FIFA,UEFA",
-      "breaks": []
+      "breaks": [],
+      "division": 0,
+      "calendar_rules": {
+        "return_order": "ASYMMETRIC",
+        "calendar_draw": "EDITION",
+        "provenance": "VERIFIED",
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "FRI",
+              "weight": 6
+            },
+            {
+              "day": "SAT",
+              "weight": 265
+            },
+            {
+              "day": "SUN",
+              "weight": 53
+            },
+            {
+              "day": "MON",
+              "weight": 6
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 8
+            },
+            {
+              "day": "WED",
+              "weight": 41
+            },
+            {
+              "day": "THU",
+              "weight": 1
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-10",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-17",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-25",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-31",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-07",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-21",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-28",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-02",
+              "midweek": true
+            },
+            {
+              "date": "2026-12-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-26",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-30",
+              "midweek": true
+            },
+            {
+              "date": "2027-01-02",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-05",
+              "midweek": true
+            },
+            {
+              "date": "2027-01-16",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-23",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-30",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-06",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-10",
+              "midweek": true
+            },
+            {
+              "date": "2027-02-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-03",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-13",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-01",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-08",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-15",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-23",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-30",
+              "midweek": false
+            }
+          ]
+        },
+        "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+      },
+      "match_override": {
+        "bench": 9,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 0,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7"
+      },
+      "table_override": {
+        "tiebreak": [
+          "POINTS",
+          "GOAL_DIFF",
+          "GOALS_FOR",
+          "H2H_POINTS",
+          "H2H_AWAY_GOALS",
+          "LOT"
+        ],
+        "provenance": "VERIFIED",
+        "source": "en.wikipedia 2026-27 season pages, rules for classification"
+      },
+      "player_discipline": {
+        "red_matches": 1,
+        "rules": [
+          {
+            "phases": [
+              1,
+              1
+            ],
+            "thresholds": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "bans": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "cutoffs": [
+              19,
+              32,
+              38,
+              38
+            ]
+          }
+        ],
+        "red_direct": 2,
+        "red_pool": 8
+      }
+    },
+    {
+      "id": "_englishLeague",
+      "team_number": 8,
+      "comp_id": 46,
+      "first_match": "08-14",
+      "last_match": "05-01",
+      "last_match_year_offset": 1,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "TUE",
+      "min_rest_days": 2,
+      "international_breaks": "FIFA,UEFA",
+      "breaks": [],
+      "division": 1,
+      "finals": {
+        "promotion_playoff": true,
+        "qualify": 8,
+        "qualify_from": 3,
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                4
+              ]
+            },
+            "byes": 2
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                8,
+                11
+              ]
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SEEDED",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                21
+              ]
+            }
+          }
+        ]
+      },
+      "calendar_rules": {
+        "return_order": "ASYMMETRIC",
+        "calendar_draw": "EDITION",
+        "provenance": "VERIFIED",
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "FRI",
+              "weight": 25
+            },
+            {
+              "day": "SAT",
+              "weight": 359
+            },
+            {
+              "day": "SUN",
+              "weight": 11
+            },
+            {
+              "day": "MON",
+              "weight": 1
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 110
+            },
+            {
+              "day": "WED",
+              "weight": 46
+            }
+          ]
+        },
+        "round_template": {
+          "year": 2026,
+          "rounds": [
+            {
+              "date": "2026-08-15",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-22",
+              "midweek": false
+            },
+            {
+              "date": "2026-08-29",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-01",
+              "midweek": true
+            },
+            {
+              "date": "2026-09-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-08",
+              "midweek": true
+            },
+            {
+              "date": "2026-09-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-09-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-10",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-13",
+              "midweek": true
+            },
+            {
+              "date": "2026-10-17",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-24",
+              "midweek": false
+            },
+            {
+              "date": "2026-10-31",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-03",
+              "midweek": true
+            },
+            {
+              "date": "2026-11-07",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-21",
+              "midweek": false
+            },
+            {
+              "date": "2026-11-24",
+              "midweek": true
+            },
+            {
+              "date": "2026-11-28",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-05",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-08",
+              "midweek": true
+            },
+            {
+              "date": "2026-12-12",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-19",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-26",
+              "midweek": false
+            },
+            {
+              "date": "2026-12-29",
+              "midweek": true
+            },
+            {
+              "date": "2027-01-01",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-16",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-23",
+              "midweek": false
+            },
+            {
+              "date": "2027-01-26",
+              "midweek": true
+            },
+            {
+              "date": "2027-01-30",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-06",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-13",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-16",
+              "midweek": true
+            },
+            {
+              "date": "2027-02-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-02-27",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-02",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-06",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-13",
+              "midweek": false
+            },
+            {
+              "date": "2027-03-16",
+              "midweek": true
+            },
+            {
+              "date": "2027-03-20",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-03",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-06",
+              "midweek": true
+            },
+            {
+              "date": "2027-04-10",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-17",
+              "midweek": false
+            },
+            {
+              "date": "2027-04-20",
+              "midweek": true
+            },
+            {
+              "date": "2027-04-24",
+              "midweek": false
+            },
+            {
+              "date": "2027-05-01",
+              "midweek": false
+            }
+          ]
+        },
+        "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+      },
+      "match_override": {
+        "bench": 9,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+      },
+      "table_override": {
+        "tiebreak": [
+          "POINTS",
+          "GOAL_DIFF",
+          "GOALS_FOR",
+          "H2H_POINTS",
+          "H2H_GOAL_DIFF",
+          "WINS",
+          "AWAY_GOALS_FOR",
+          "DISCIPLINE",
+          "LOT"
+        ],
+        "provenance": "VERIFIED",
+        "source": "en.wikipedia 2026-27 season pages, rules for classification"
+      },
+      "player_discipline": {
+        "red_matches": 1,
+        "rules": [
+          {
+            "phases": [
+              1,
+              4
+            ],
+            "thresholds": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "bans": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "cutoffs": [
+              19,
+              37,
+              46,
+              46
+            ]
+          }
+        ],
+        "red_direct": 2,
+        "red_pool": 8
+      }
+    },
+    {
+      "id": "_englishLeague",
+      "team_number": 8,
+      "comp_id": 46,
+      "first_match": "08-15",
+      "last_match": "05-08",
+      "last_match_year_offset": 1,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "TUE",
+      "min_rest_days": 2,
+      "international_breaks": "",
+      "breaks": [],
+      "division": 2,
+      "finals": {
+        "promotion_playoff": true,
+        "qualify": 6,
+        "qualify_from": 3,
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                7,
+                11
+              ]
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SEEDED",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                22
+              ]
+            }
+          }
+        ]
+      },
+      "calendar_rules": {
+        "return_order": "ASYMMETRIC",
+        "calendar_draw": "EDITION",
+        "provenance": "VERIFIED",
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "FRI",
+              "weight": 2
+            },
+            {
+              "day": "SAT",
+              "weight": 279
+            },
+            {
+              "day": "SUN",
+              "weight": 6
+            },
+            {
+              "day": "MON",
+              "weight": 2
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 58
+            },
+            {
+              "day": "WED",
+              "weight": 14
+            },
+            {
+              "day": "THU",
+              "weight": 9
+            }
+          ]
+        },
+        "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+      },
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+      },
+      "table_override": {
+        "tiebreak": [
+          "POINTS",
+          "GOAL_DIFF",
+          "GOALS_FOR",
+          "H2H_POINTS",
+          "H2H_GOAL_DIFF",
+          "WINS",
+          "AWAY_GOALS_FOR",
+          "DISCIPLINE",
+          "LOT"
+        ],
+        "provenance": "VERIFIED",
+        "source": "en.wikipedia 2026-27 season pages, rules for classification"
+      },
+      "player_discipline": {
+        "red_matches": 1,
+        "rules": [
+          {
+            "phases": [
+              1,
+              3
+            ],
+            "thresholds": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "bans": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "cutoffs": [
+              19,
+              37,
+              46,
+              46
+            ]
+          }
+        ],
+        "red_direct": 2,
+        "red_pool": 8
+      }
+    },
+    {
+      "id": "_englishLeague",
+      "team_number": 8,
+      "comp_id": 46,
+      "first_match": "08-15",
+      "last_match": "05-08",
+      "last_match_year_offset": 1,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "TUE",
+      "min_rest_days": 2,
+      "international_breaks": "",
+      "breaks": [],
+      "division": 3,
+      "finals": {
+        "promotion_playoff": true,
+        "qualify": 7,
+        "qualify_from": 4,
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                7,
+                11
+              ]
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SEEDED",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "rank_tiebreak": 0,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                23
+              ]
+            }
+          }
+        ]
+      },
+      "pool": {
+        "direct": 2,
+        "playoff": 0,
+        "provenance": "user 03/12/2026: League Two relegates 2 like in reality; pool of real National League 2026/27 names with TEST players (game policy for pool clubs: CE result)"
+      },
+      "calendar_rules": {
+        "return_order": "ASYMMETRIC",
+        "calendar_draw": "EDITION",
+        "provenance": "VERIFIED",
+        "weekday_weights": {
+          "ordinary": [
+            {
+              "day": "FRI",
+              "weight": 2
+            },
+            {
+              "day": "SAT",
+              "weight": 328
+            },
+            {
+              "day": "MON",
+              "weight": 2
+            }
+          ],
+          "midweek": [
+            {
+              "day": "TUE",
+              "weight": 56
+            }
+          ]
+        },
+        "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+      },
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "VERIFIED",
+        "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+      },
+      "table_override": {
+        "tiebreak": [
+          "POINTS",
+          "GOAL_DIFF",
+          "GOALS_FOR",
+          "H2H_POINTS",
+          "H2H_GOAL_DIFF",
+          "WINS",
+          "AWAY_GOALS_FOR",
+          "DISCIPLINE",
+          "LOT"
+        ],
+        "provenance": "VERIFIED",
+        "source": "en.wikipedia 2026-27 season pages, rules for classification"
+      },
+      "player_discipline": {
+        "red_matches": 1,
+        "rules": [
+          {
+            "phases": [
+              1,
+              3
+            ],
+            "thresholds": [
+              5,
+              10,
+              15,
+              20
+            ],
+            "bans": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "cutoffs": [
+              19,
+              37,
+              46,
+              46
+            ]
+          }
+        ],
+        "red_direct": 2,
+        "red_pool": 8
+      }
     },
     {
       "id": "_spanishLeague",

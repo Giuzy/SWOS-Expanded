@@ -1,0 +1,1207 @@
+{
+ "source": "English Wikipedia first-team squad of each club (page title and date per club); loans out excluded",
+ "clubs": [
+  {
+   "club": "MANCHESTER CITY",
+   "page": "Manchester City F.C.",
+   "pageDate": "2026-11-27",
+   "players": [
+    {
+     "name": "Kaden Braithwaite",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 61
+    },
+    {
+     "name": "Floyd Samba",
+     "pos": "MF",
+     "nat": "GER",
+     "no": 75
+    }
+   ]
+  },
+  {
+   "club": "MAN UTD",
+   "page": "Manchester United F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Jack Fletcher",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 38
+    }
+   ]
+  },
+  {
+   "club": "SUNDERLAND",
+   "page": "Sunderland A.F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Juan Riquelme Angulo",
+     "pos": "FW",
+     "nat": "ECU",
+     "no": 50
+    },
+    {
+     "name": "Timur Tutyerov",
+     "pos": "FW",
+     "nat": "UKR",
+     "no": 57
+    }
+   ]
+  },
+  {
+   "club": "CHELSEA",
+   "page": "Chelsea F.C.",
+   "pageDate": "2026-12-03",
+   "players": [
+    {
+     "name": "Reggie Watson",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 31
+    },
+    {
+     "name": "Olutayo Subuloye",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 37
+    }
+   ]
+  },
+  {
+   "club": "NEWCASTLE UNITED",
+   "page": "Newcastle United F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Aidan Harris",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 31
+    }
+   ]
+  },
+  {
+   "club": "LEEDS UNITED",
+   "page": "Leeds United F.C.",
+   "pageDate": "2026-11-28",
+   "players": [
+    {
+     "name": "Jayden Lienou",
+     "pos": "DF",
+     "nat": "WAL",
+     "no": 65
+    }
+   ]
+  },
+  {
+   "club": "NOTT'M FOREST",
+   "page": "Nottingham Forest F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Aaron Bott",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Luke Campbell",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "George Murray-Jones",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Keehan Willows",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ethan Broomes",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "David Modupe",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "TOTTENHAM",
+   "page": "Tottenham Hotspur F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Luca Williams-Barnett",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 68
+    },
+    {
+     "name": "Yang Min-hyeok",
+     "pos": "FW",
+     "nat": "KOR",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "MIDDLESBROUGH",
+   "page": "Middlesbrough F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Cruz Ibeh",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 44
+    }
+   ]
+  },
+  {
+   "club": "WREXHAM",
+   "page": "Wrexham A.F.C.",
+   "pageDate": "2026-12-03",
+   "players": [
+    {
+     "name": "Samuel Chesworth",
+     "pos": "FW",
+     "nat": "PHI",
+     "no": 50
+    }
+   ]
+  },
+  {
+   "club": "DERBY COUNTY",
+   "page": "Derby County F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Jack Robinson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 14
+    }
+   ]
+  },
+  {
+   "club": "BIRMINGHAM CITY",
+   "page": "Birmingham City F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Cobi Maddox",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 41
+    }
+   ]
+  },
+  {
+   "club": "BRISTOL CITY",
+   "page": "Bristol City F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Leo Pecover",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 29
+    },
+    {
+     "name": "Daniel Ezendu",
+     "pos": "MF",
+     "nat": "ITA",
+     "no": 42
+    }
+   ]
+  },
+  {
+   "club": "SHEFFIELD UNITED",
+   "page": "Sheffield United F.C.",
+   "pageDate": "2026-12-03",
+   "players": [
+    {
+     "name": "Tommy Betts",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 31
+    },
+    {
+     "name": "Billy Blacker",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Benjamin Grainger",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dovydas Sasnauskas",
+     "pos": "DF",
+     "nat": "LTU",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "PRESTON",
+   "page": "Preston North End F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Greg Docherty",
+     "pos": "MF",
+     "nat": "SCO",
+     "no": 5
+    },
+    {
+     "name": "George Gryba",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 30
+    },
+    {
+     "name": "Ed Nolan",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 32
+    }
+   ]
+  },
+  {
+   "club": "QPR",
+   "page": "Queens Park Rangers F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Dennis Cirkin",
+     "pos": "DF",
+     "nat": "LVA",
+     "no": 19
+    }
+   ]
+  },
+  {
+   "club": "STOKE CITY",
+   "page": "Stoke City F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Maksym Talovierov",
+     "pos": "DF",
+     "nat": "UKR",
+     "no": 40
+    }
+   ]
+  },
+  {
+   "club": "BLACKBURN ROVERS",
+   "page": "Blackburn Rovers F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Andri Guðjohnsen",
+     "pos": "FW",
+     "nat": "ISL",
+     "no": 9
+    },
+    {
+     "name": "Jack Barrett",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 34
+    },
+    {
+     "name": "Matty Litherland",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 40
+    },
+    {
+     "name": "Harvey Higgins",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 45
+    }
+   ]
+  },
+  {
+   "club": "WOLVES",
+   "page": "Wolverhampton Wanderers F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Tom Edozie",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 74
+    }
+   ]
+  },
+  {
+   "club": "CARDIFF CITY",
+   "page": "Cardiff City F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Noah Anyadike",
+     "pos": "DF",
+     "nat": "WAL",
+     "no": 40
+    },
+    {
+     "name": "Paul Moreno",
+     "pos": "MF",
+     "nat": "WAL",
+     "no": 43
+    },
+    {
+     "name": "Troy Perrett",
+     "pos": "MF",
+     "nat": "WAL",
+     "no": 52
+    },
+    {
+     "name": "Jake Davies",
+     "pos": "MF",
+     "nat": "WAL",
+     "no": 53
+    }
+   ]
+  },
+  {
+   "club": "BOLTON WANDERERS",
+   "page": "Bolton Wanderers F.C.",
+   "pageDate": "2026-11-28",
+   "players": [
+    {
+     "name": "Conor Lewis",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "STOCKPORT COUNTY",
+   "page": "Stockport County F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Bruno Cina",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 41
+    },
+    {
+     "name": "James Bailey",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 42
+    }
+   ]
+  },
+  {
+   "club": "BRADFORD CITY",
+   "page": "Bradford City A.F.C.",
+   "pageDate": "2026-11-28",
+   "players": [
+    {
+     "name": "Colin Doyle",
+     "pos": "GK",
+     "nat": "IRL",
+     "no": 13
+    },
+    {
+     "name": "Oliver Hewitt",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 42
+    },
+    {
+     "name": "Leroy Gomes",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 43
+    }
+   ]
+  },
+  {
+   "club": "STEVENAGE",
+   "page": "Stevenage F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Samuel Ayolie",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 38
+    },
+    {
+     "name": "Alfie Thornett",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 39
+    }
+   ]
+  },
+  {
+   "club": "LUTON TOWN",
+   "page": "Luton Town F.C.",
+   "pageDate": "2026-11-27",
+   "players": [
+    {
+     "name": "Jayden Luker",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 19
+    },
+    {
+     "name": "Harry Fox",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 22
+    },
+    {
+     "name": "Benny Benagr",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 31
+    },
+    {
+     "name": "Christian Chigozie",
+     "pos": "DF",
+     "nat": "ESP",
+     "no": 42
+    }
+   ]
+  },
+  {
+   "club": "BLACKPOOL",
+   "page": "Blackpool F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Shay Mannix",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 39
+    },
+    {
+     "name": "Billy Whaite",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 41
+    },
+    {
+     "name": "Charlie Brier",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 43
+    },
+    {
+     "name": "Oli Hunter",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 46
+    },
+    {
+     "name": "Kai Crowe",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 48
+    }
+   ]
+  },
+  {
+   "club": "DONCASTER ROVERS",
+   "page": "Doncaster Rovers F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Sam Straughan-Brown",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 37
+    },
+    {
+     "name": "Kasper Williams",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 40
+    }
+   ]
+  },
+  {
+   "club": "BARNSLEY",
+   "page": "Barnsley F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Tobi Adeyemo",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 7
+    }
+   ]
+  },
+  {
+   "club": "WIGAN",
+   "page": "Wigan Athletic F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Adam Moseley",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 24
+    }
+   ]
+  },
+  {
+   "club": "BURTON ALBION",
+   "page": "Burton Albion F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Millar Matthews-Lewis",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 28
+    }
+   ]
+  },
+  {
+   "club": "PETERBOROUGH",
+   "page": "Peterborough United F.C.",
+   "pageDate": "2026-12-03",
+   "players": [
+    {
+     "name": "Ejiro Abbey",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 34
+    }
+   ]
+  },
+  {
+   "club": "WIMBLEDON",
+   "page": "AFC Wimbledon",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Ed Leach",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 27
+    },
+    {
+     "name": "Harry Hedges",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 34
+    },
+    {
+     "name": "Robin Ashamu",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 37
+    }
+   ]
+  },
+  {
+   "club": "OXFORD UNITED",
+   "page": "Oxford United F.C.",
+   "pageDate": "2026-12-03",
+   "players": [
+    {
+     "name": "Aidan Elliott-Wheeler",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 37
+    }
+   ]
+  },
+  {
+   "club": "LEICESTER CITY",
+   "page": "Leicester City F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Stevie Bausor",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 61
+    }
+   ]
+  },
+  {
+   "club": "SHEFF WED",
+   "page": "Sheffield Wednesday F.C.",
+   "pageDate": "2026-11-27",
+   "players": [
+    {
+     "name": "George Brown",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 29
+    }
+   ]
+  },
+  {
+   "club": "BROMLEY",
+   "page": "Bromley F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Nathan Paul-Lavaly",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 33
+    }
+   ]
+  },
+  {
+   "club": "MK DONS",
+   "page": "Milton Keynes Dons F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Damerai Singh-Hurditt",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 33
+    },
+    {
+     "name": "Keon Lewis-Burgess",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 38
+    },
+    {
+     "name": "Jack Perniskie",
+     "pos": "FW",
+     "nat": "NZL",
+     "no": 39
+    },
+    {
+     "name": "Rian Silver",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 40
+    },
+    {
+     "name": "Elisha Boateng",
+     "pos": "MF",
+     "nat": "GHA",
+     "no": 42
+    }
+   ]
+  },
+  {
+   "club": "CAMBRIDGE UNITED",
+   "page": "Cambridge United F.C.",
+   "pageDate": "2026-12-01",
+   "players": [
+    {
+     "name": "Lohan McDougald",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 30
+    },
+    {
+     "name": "Daniel Efobi",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 32
+    },
+    {
+     "name": "Daniel Herd",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 33
+    },
+    {
+     "name": "Jamie Murefu",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 41
+    }
+   ]
+  },
+  {
+   "club": "SALFORD CITY",
+   "page": "Salford City F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Jay Bird",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 11
+    },
+    {
+     "name": "Bruno Padovani",
+     "pos": "MF",
+     "nat": "ESP",
+     "no": 31
+    },
+    {
+     "name": "Hayden Carson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 33
+    }
+   ]
+  },
+  {
+   "club": "CHESTERFIELD",
+   "page": "Chesterfield F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Luke Butterfield",
+     "pos": "MF",
+     "nat": "SCO",
+     "no": 16
+    }
+   ]
+  },
+  {
+   "club": "GRIMSBY TOWN",
+   "page": "Grimsby Town F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Charlie Elliott",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 37
+    }
+   ]
+  },
+  {
+   "club": "BARNET",
+   "page": "Barnet F.C.",
+   "pageDate": "2026-11-28",
+   "players": [
+    {
+     "name": "Noye Richard",
+     "pos": "DF",
+     "nat": "NED",
+     "no": 31
+    },
+    {
+     "name": "Anthony Haralambous",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 36
+    },
+    {
+     "name": "Aaron Liwala",
+     "pos": "DF",
+     "nat": "COD",
+     "no": 37
+    },
+    {
+     "name": "Mitchell Issott",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 39
+    },
+    {
+     "name": "Rohat Matyar",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 40
+    },
+    {
+     "name": "Kavarni Brissett-Levy",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 41
+    },
+    {
+     "name": "Leo Rix",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 44
+    }
+   ]
+  },
+  {
+   "club": "OLDHAM",
+   "page": "Oldham Athletic A.F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Ryan Woods",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 18
+    },
+    {
+     "name": "Alfie Hughes",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 32
+    },
+    {
+     "name": "Isaac Anderson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 33
+    },
+    {
+     "name": "Harry Johnson",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 34
+    }
+   ]
+  },
+  {
+   "club": "CREWE ALEXANDRA",
+   "page": "Crewe Alexandra F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Luke Unsworth",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 31
+    },
+    {
+     "name": "Noah Bell",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 35
+    },
+    {
+     "name": "Joel Ewusi",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 36
+    }
+   ]
+  },
+  {
+   "club": "COLCHESTER UTD.",
+   "page": "Colchester United F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Max Jolliffe",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 41
+    },
+    {
+     "name": "Milton Oni",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 42
+    },
+    {
+     "name": "Ronnie Harvey",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 47
+    }
+   ]
+  },
+  {
+   "club": "WALSALL",
+   "page": "Walsall F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Stan Straw",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 30
+    },
+    {
+     "name": "Will Etheridge",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 33
+    },
+    {
+     "name": "Ellis Harris",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 45
+    },
+    {
+     "name": "Archie Bunn",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 48
+    },
+    {
+     "name": "Jaden Kandemiri",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 56
+    },
+    {
+     "name": "Ryan Sjoerdsma",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 57
+    }
+   ]
+  },
+  {
+   "club": "FLEETWOOD TOWN",
+   "page": "Fleetwood Town F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Will Johnson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 25
+    }
+   ]
+  },
+  {
+   "club": "ACCRINGTON",
+   "page": "Accrington Stanley F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "Ronan Darcy",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 49
+    }
+   ]
+  },
+  {
+   "club": "CHELTENHAM TOWN",
+   "page": "Cheltenham Town F.C.",
+   "pageDate": "2026-11-29",
+   "players": [
+    {
+     "name": "George Mcnamme",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 36
+    },
+    {
+     "name": "Archie Hill",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 37
+    },
+    {
+     "name": "Jack Robinson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 38
+    },
+    {
+     "name": "Noah Carter",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 39
+    },
+    {
+     "name": "Ryan Todd",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 40
+    },
+    {
+     "name": "Ethan Hardy",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 41
+    }
+   ]
+  },
+  {
+   "club": "SHREWSBURY TOWN",
+   "page": "Shrewsbury Town F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Isaac England",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 4
+    },
+    {
+     "name": "Byron Pendleton",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 22
+    },
+    {
+     "name": "Tom Anderson",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 26
+    },
+    {
+     "name": "Jeval Thompson-McKenzie",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 30
+    },
+    {
+     "name": "Oliver Hall",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 33
+    },
+    {
+     "name": "Harry Fallon",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 35
+    },
+    {
+     "name": "Jayden Rattray",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 36
+    },
+    {
+     "name": "Fin Tait",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 37
+    },
+    {
+     "name": "Kameni Ngomsi",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": 38
+    }
+   ]
+  },
+  {
+   "club": "CRAWLEY TOWN",
+   "page": "Crawley Town F.C.",
+   "pageDate": "2026-12-01",
+   "players": [
+    {
+     "name": "Josh Flint",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 3
+    },
+    {
+     "name": "Ayman Benarous",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 26
+    }
+   ]
+  },
+  {
+   "club": "EXETER CITY",
+   "page": "Exeter City F.C.",
+   "pageDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Tom Dean",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 17
+    },
+    {
+     "name": "Pedro Elawar",
+     "pos": "MF",
+     "nat": "POR",
+     "no": 41
+    }
+   ]
+  },
+  {
+   "club": "PORT VALE",
+   "page": "Port Vale F.C.",
+   "pageDate": "2026-11-26",
+   "players": [
+    {
+     "name": "Theo Morgan",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": 47
+    }
+   ]
+  },
+  {
+   "club": "ROTHERHAM UNITED",
+   "page": "Rotherham United F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Brandon Williams",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 33
+    }
+   ]
+  },
+  {
+   "club": "YORK CITY",
+   "page": "York City F.C.",
+   "pageDate": "2026-11-30",
+   "players": [
+    {
+     "name": "Ben Brookes",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 14
+    },
+    {
+     "name": "Isaac Swansbury",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 35
+    },
+    {
+     "name": "Lewis Beadle",
+     "pos": "DF",
+     "nat": "ENG",
+     "no": 36
+    }
+   ]
+  },
+  {
+   "club": "ROCHDALE",
+   "page": "Rochdale A.F.C.",
+   "pageDate": "2026-12-01",
+   "players": [
+    {
+     "name": "Jamie Allen",
+     "pos": "MF",
+     "nat": "ENG",
+     "no": 24
+    }
+   ]
+  }
+ ]
+}

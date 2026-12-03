@@ -28,6 +28,13 @@
       "file": "teams/ITALY_2.json",
       "teams": 6,
       "country": 20
+    },
+    {
+      "number": 101,
+      "name": "ENGLAND",
+      "file": "teams/ENGLAND_2.json",
+      "teams": 19,
+      "country": 8
     }
   ],
   "aliases": [

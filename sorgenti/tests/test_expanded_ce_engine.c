@@ -943,7 +943,7 @@ static void test_regional_rank_sources(void)
     char j[4096];
     const uint32_t l0=ExpCe_LeagueCompetitionId(28u,1u,0u);
     const uint32_t l1=ExpCe_LeagueCompetitionId(28u,1u,1u);
-    const uint32_t a=2800001u,b=2800002u;
+    const uint32_t a=(28u<<16)|(200u<<8)|2u,b=(28u<<16)|(201u<<8)|2u;   /* cup ids end in 2 */
     const ExpCeEdition *e;
     const ExpCeDef *def;
     unsigned n;

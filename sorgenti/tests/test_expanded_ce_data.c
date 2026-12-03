@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "expanded_ce_engine.h"
+#include "expanded_ce_player_discipline.h"
 #include "expanded_universal_json_leagues.h"
 #include "world.h"
 #include "expanded_ce_shared_pool_data.h"
@@ -23,9 +24,10 @@ WorldId World_Current(void){return WORLD_2627;}
 /* v311: definitions.c loads the shared pool (identity helpers of the native world) */
 /* v317 START regression: actual baked native end, not an all-zero mock. */
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f;}   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f;}   /* 101 = England */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
+    if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
@@ -59,7 +61,7 @@ int main(void)
     }
     {
         ExpCeSharedPoolData sp={0};
-        assert(ExpCeSharedPool_Load(&sp) && sp.n==17u);  /* 17 since a1ff6232 (MOD 4.2 shared-pool rosters) */
+        assert(ExpCeSharedPool_Load(&sp) && sp.n==33u);  /* 17 from a1ff6232 + 16 English pool clubs (03/12) */
         for(uint32_t k=0;k<sp.n;++k) {
             TeamFileEx roster;
             ExpCeSharedPool_Materialize(&sp.rows[k],&roster);
@@ -78,6 +80,14 @@ int main(void)
     assert(ExpandedUniversalJsonLeagues_Load());
     n=ExpCe_BuildWorldDefinitions(WORLD_2627);
     assert(n>0);
+    {   struct ExpPdRules pl;memset(&pl,0,sizeof pl);   /* English league suspensions reach the engine */
+        assert(ExpCe_PlayerDisciplineRules(154009857u,0u,&pl) && pl.nthr==4u && pl.thr[1]==10u &&
+               pl.ban[1]==2u && pl.cut[1]==32u && pl.red_matches==1u);
+        assert(ExpCe_PlayerDisciplineRules(154010625u,2u,&pl) && pl.cut[2]==46u);   /* League Two play-off */
+        assert(pl.red_direct==2u && pl.pool==0x7F000008u);
+        assert(ExpCe_PlayerDisciplineRules(575490u,0u,&pl) && pl.nthr==3u && pl.pool==0x7F000008u);  /* FA Cup */
+        assert(ExpCe_PlayerDisciplineRules(575746u,6u,&pl) && !pl.nthr && pl.red_direct==2u);        /* EFL Cup SF */
+    }
     printf("| id | origin | type | name | phases | table | match (bench/subs/win/disc) | rollover | status |\n");
     printf("|---|---|---|---|---|---|---|---|---|\n");
     for(i=0;i<ExpCe_DefinitionCount();++i) {
@@ -170,7 +180,7 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==20u /* 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
+    assert(json==23u /* FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
     assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;

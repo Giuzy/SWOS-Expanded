@@ -22,4 +22,7 @@ void    PlayerTackledTheBallStrong(Sprite *player, TeamGeneralInfo *team);
 void    TestFoulForPenaltyAndFreeKick(Sprite *victim, TeamGeneralInfo *team);
 void    PlayerBeginTackling(int16_t pressedDir, Sprite *player, TeamGeneralInfo *team);
 
+void ExpCards_ResetDirectRed(void);
+int ExpCards_WasDirectRed(const void *teamGame,uint8_t playerIndex);
+
 #endif

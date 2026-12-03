@@ -5,6 +5,7 @@
  */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_native_match.h"
+#include "tackle_foul.h"
 #include "expanded_universal_live.h" /* v00.13.376 exclusive profile */
 #include "expanded_ce_admin.h"
 #include "expanded_ce_engine.h"
@@ -533,8 +534,9 @@ static uint32_t pd_suspended_mask(const ExpandedUniversalFixture *f,TeamFileEx *
     uint32_t pl[32],mask=0u;
     if(!f || !t || !ExpCe_PlayerDisciplineRules(f->key.edition.competition.stable_competition,
                     EXP_CE_STAGE_PHASE(f->key.stage),&rules))return 0u;
-    const uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,
+    uint32_t n=ExpPd_Suspended(f->key.edition.competition.stable_competition,
         f->key.edition.start_day,f->key.edition.sequence,key.stable_club,pl,32u);
+    if(rules.pool && n<32u)n+=ExpPd_Suspended(rules.pool,0,0u,key.stable_club,pl+n,32u-n);
     for(uint32_t i=0;i<n && i<32u;++i) {
         uint32_t k=pl[i];
         if(k&UINT32_C(0x80000000)) {
@@ -574,6 +576,7 @@ int ExpandedUniversal_NativePreviewStrength(const ExpandedUniversalFixture *f,
 static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away)
 {
     pd_restore();
+    ExpCards_ResetDirectRed();
     s_pid_home=home;s_pid_away=away;
     pid_sync(home,away,0);
     if(!f)return;
@@ -600,7 +603,10 @@ static void pd_witness_quick(ExpandedUniversalMatchWitness *w)
     uint16_t pl[EXP_WITNESS_MAX_PCARDS];
     unsigned i;
     w->npcards=(uint8_t)MatchSim_QuickPlayerCards(w->pc_side,pl,w->pc_yellow,w->pc_red,EXP_WITNESS_MAX_PCARDS);
-    for(i=0;i<w->npcards;++i)w->pc_player[i]=pl[i];
+    for(i=0;i<w->npcards;++i) {
+        w->pc_player[i]=pl[i];
+        if(w->pc_red[i])w->pc_red[i]=2u;   /* the OG quick dismissal has no type: a red card */
+    }
 }
 static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
 {
@@ -617,7 +623,9 @@ static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
             const int red=pi->numYellowCards>=3,yel=!red && pi->numYellowCards>pi->previousCards;
             if(!red && !yel)continue;
             w->pc_side[w->npcards]=(uint8_t)side;w->pc_player[w->npcards]=(uint16_t)(uint8_t)pi->playerIndex;
-            w->pc_yellow[w->npcards]=(uint8_t)yel;w->pc_red[w->npcards]=(uint8_t)red;++w->npcards;
+            w->pc_yellow[w->npcards]=(uint8_t)yel;
+            w->pc_red[w->npcards]=(uint8_t)(red?(ExpCards_WasDirectRed(tg,(uint8_t)pi->playerIndex)?2:1):0);
+            ++w->npcards;
         }
     }
 }

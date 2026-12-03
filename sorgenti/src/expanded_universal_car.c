@@ -1679,12 +1679,20 @@ int ExpandedUniversal_PlayerDisciplineRecord(const ExpandedUniversalFixture *f,
     if(!f || !w)return 0;
     k=&f->key.edition;
     if(!ExpCe_PlayerDisciplineRules(k->competition.stable_competition,EXP_CE_STAGE_PHASE(f->key.stage),&rules))return 0;
-    (void)ExpPd_Serve(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,f->home.stable_club);
-    (void)ExpPd_Serve(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,f->away.stable_club);
+    (void)ExpPd_ServePooled(k->competition.stable_competition,k->start_day,k->sequence,rules.pool,f->event_id,
+                            f->home.stable_club);
+    (void)ExpPd_ServePooled(k->competition.stable_competition,k->start_day,k->sequence,rules.pool,f->event_id,
+                            f->away.stable_club);
     for(i=0;i<w->npcards && i<EXP_WITNESS_MAX_PCARDS;++i)
         cards[n++]=(ExpPdCard){w->pc_side[i],w->pc_player[i],w->pc_yellow[i],w->pc_red[i]};
+    uint32_t cuts=0u;
+    for(i=0;i<6u;++i)cuts|=rules.cut[i];
+    if(cuts)rules.match=ExpPd_Tick(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
+                                   f->home.stable_club);
     (void)ExpPd_RecordCards(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
                             f->home.stable_club,cards,n,0u,&rules);
+    if(cuts)rules.match=ExpPd_Tick(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
+                                   f->away.stable_club);
     (void)ExpPd_RecordCards(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
                             f->away.stable_club,cards,n,1u,&rules);
     ExpandedUniversal_PlayerIdentityRecord(f,w);

@@ -166,6 +166,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         fprintf(stderr,"[ce-engine] LEAGUE_TABLE_OVERRIDES definitions=%d\n",tb);
                         if(tb<0)po=-1;
                     }
+                    if(po>=0 && ExpCe_LoadLeagueDisciplines(bytes,(int)size,world)<0)po=-1;
                     if(po>=0) {
                         const int regional=ExpCe_LoadRegionalExchanges(bytes,(int)size,world);
                         fprintf(stderr,"[ce-engine] REGIONAL_EXCHANGES definitions=%d\n",regional);

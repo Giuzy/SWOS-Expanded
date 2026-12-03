@@ -1592,6 +1592,48 @@
               "ageAt20261231": 34,
               "sourceRow": 6
             }
+          ],
+          "efemObservations": [
+            {
+              "source": "EFEM",
+              "databaseVersion": "27.0.0",
+              "sourceUrl": "https://efem.club/players/2000009194-Tom-Smart",
+              "efemPlayerId": "2000009194",
+              "efemClubId": "15048110",
+              "status": "EFEM_VERIFIED",
+              "identityEvidence": {
+                "name": "Tom Smart",
+                "club": "Adamstown Rosebud",
+                "age": 34,
+                "nationality": "Australia",
+                "positions": [
+                  "LB",
+                  "RB"
+                ],
+                "compatiblePriorDob": "1992-05-23",
+                "dobDirectlyObserved": false
+              },
+              "fields": {
+                "name": "Tom Smart",
+                "currentClub": "Adamstown Rosebud",
+                "nationality": "Australia",
+                "positions": [
+                  "LB",
+                  "RB"
+                ],
+                "ageRaw": "34",
+                "currentAbilityRaw": "44",
+                "maxPotential": {
+                  "status": "UNAVAILABLE_EFEM"
+                },
+                "predictedPotentialRaw": "44",
+                "efemScoreRaw": "45",
+                "valueRaw": "£69k",
+                "wagePerWeekRaw": "£191",
+                "contractExpiryRaw": "30-09-2026",
+                "estimatedBuyPriceRaw": "N/A"
+              }
+            }
           ]
         },
         {
@@ -1672,7 +1714,72 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseVersion": "27.0.0",
+          "sourceUrl": "https://efem.club/clubs/15048110-Adamstown-Rosebud",
+          "efemClubId": "15048110",
+          "status": "EFEM_VERIFIED",
+          "identityEvidence": {
+            "clubName": "Adamstown Rosebud FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "playerLinkIds": [
+              "2000009194"
+            ]
+          },
+          "fields": {
+            "manager": {
+              "status": "NOT_EXPOSED_ON_PROFILE"
+            },
+            "president": {
+              "status": "NOT_EXPOSED_ON_PROFILE"
+            },
+            "crest": {
+              "status": "PRESENT_ON_PROFILE",
+              "altRaw": "Adamstown Rosebud FC",
+              "assetUrlStatus": "NOT_CAPTURED"
+            },
+            "kitColors": {
+              "status": "NOT_EXPOSED_ON_PROFILE"
+            },
+            "kitPattern": {
+              "status": "NOT_EXPOSED_ON_PROFILE"
+            },
+            "tactic": {
+              "status": "NOT_EXPOSED_AS_CURRENT_TACTIC"
+            },
+            "currentAbility": {
+              "status": "NOT_EXPOSED_WITH_THIS_LABEL"
+            },
+            "potentialAbility": {
+              "status": "NOT_EXPOSED_WITH_THIS_LABEL"
+            },
+            "reputationRaw": "43",
+            "trainingFacilitiesRaw": "33",
+            "youthFacilitiesRaw": "27",
+            "youthIntakesRaw": "33",
+            "youthCoachingRaw": "28",
+            "youthRecruitmentRaw": "32",
+            "totalPlayerValueRaw": "£5.0M",
+            "squadValue": {
+              "status": "NOT_EXPOSED_WITH_THIS_LABEL"
+            },
+            "transferBudgetRaw": "£0",
+            "wageBudget": {
+              "status": "NOT_EXPOSED_ON_PROFILE"
+            },
+            "averageWagePerWeekRaw": "£214",
+            "staffTabRatings": {
+              "abilityRaw": "61",
+              "potentialRaw": "68",
+              "mappedToClubCAorPA": false
+            }
+          }
+        }
+      ]
     },
     {
       "name": "Belmont Swansea United",
@@ -4808,7 +4915,57 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15007721-Broadmeadow-Magic",
+          "efemClubId": "15007721",
+          "identityEvidence": {
+            "clubName": "Broadmeadow Magic FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "priorFmClubId": "15007721",
+            "scope": "same source UID and compatible club label; no native binding"
+          },
+          "fields": {
+            "managerRaw": "Anthony Richards",
+            "reputationRaw": "54",
+            "trainingFacilitiesRaw": "59",
+            "totalFacilitiesRaw": "52",
+            "youthIntakesRaw": "37",
+            "totalPlayerValueRaw": "£14.0M",
+            "averagePlayerValueRaw": "£354k",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "51",
+            "overviewStaffRatingRaw": "60",
+            "managerRatingRaw": "46"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; do not activate or replace any canonical fields",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only, not complete roster; role ratings not CA; no player profile values acquired",
+            "crawl": "yesterday"
+          }
+        }
+      ]
     },
     {
       "name": "Charlestown Azzurri",
@@ -13418,7 +13575,57 @@
       ],
       "wikiCurrentCount": 0,
       "wikiCurrentRoster": [],
-      "wikidataUndatedRoster": []
+      "wikidataUndatedRoster": [],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15090959-Newcastle-Olympic-FC",
+          "efemClubId": "15090959",
+          "identityEvidence": {
+            "clubName": "Newcastle Olympic FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Northern NSW",
+            "priorFmClubId": "15090959",
+            "scope": "same source UID and compatible club label; no native binding"
+          },
+          "fields": {
+            "managerRaw": "Joel Griffiths",
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "49",
+            "totalFacilitiesRaw": "46",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£7.0M",
+            "averagePlayerValueRaw": "£165k",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "55",
+            "overviewStaffRatingRaw": "0",
+            "managerRatingRaw": "48"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; do not activate or replace any canonical fields",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only, not complete roster; role ratings not CA; no player profile values acquired",
+            "crawl": "2 weeks ago"
+          }
+        }
+      ]
     },
     {
       "name": "Valentine",
@@ -17179,6 +17386,56 @@
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/0/kitVisual"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/122985-Adelaide-City",
+          "efemClubId": "122985",
+          "identityEvidence": {
+            "clubName": "Adelaide City",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "priorFmClubId": "122985",
+            "scope": "same source UID and compatible club label; no native binding"
+          },
+          "fields": {
+            "managerRaw": "Vas Parhas",
+            "reputationRaw": "55",
+            "trainingFacilitiesRaw": "63",
+            "totalFacilitiesRaw": "60",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£29.0M",
+            "averagePlayerValueRaw": "£717k",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "58",
+            "overviewStaffRatingRaw": "0",
+            "managerRatingRaw": "55"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; do not activate or replace any canonical fields",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only, not complete roster; role ratings not CA; no player profile values acquired",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -18552,6 +18809,56 @@
           "scope": "PUBLISHED_VISUAL_NOT_NATIVE_COLOUR_TUPLE",
           "source": "https://footballsa.com.au/news/football-south-australia-2026-raa-npl-squad-lists",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/SA/clubs/1/kitVisual"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15021584-Adelaide-Comets",
+          "efemClubId": "15021584",
+          "identityEvidence": {
+            "clubName": "Adelaide Comets",
+            "country": "Australia",
+            "competition": "National Premier Leagues - South Australia",
+            "priorFmClubId": "15021584",
+            "scope": "same source UID and compatible club label; no native binding"
+          },
+          "fields": {
+            "managerRaw": "Barney Smith",
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "54",
+            "totalFacilitiesRaw": "47",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£10.0M",
+            "averagePlayerValueRaw": "£249k",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "overviewPlayerRatingRaw": "51",
+            "overviewStaffRatingRaw": "0",
+            "managerRatingRaw": "52"
+          },
+          "limits": {
+            "version": "FM27 page title only; 27.0.0 selector not observed; do not activate or replace any canonical fields",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only, not complete roster; role ratings not CA; no player profile values acquired",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },

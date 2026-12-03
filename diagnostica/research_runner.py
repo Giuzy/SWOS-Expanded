@@ -183,11 +183,11 @@ class Run:
             roster = ROOT / "SWOS_Roster_Research"
             first = args[0].lower() if args else ""
             defaults = []
-            if not args or "--fm-only" in args or (len(args) == 1 and first in ("--export-only", "--recover-snapshot")):
+            if not args or any(a in args for a in ("--fm-only","--efem-first")) or (len(args) == 1 and first in ("--export-only", "--recover-snapshot")):
                 defaults.append("--restart-from-json")
             if not args and not (roster / "results_2627/research.sqlite3.restart").exists():
                 defaults.append("--refresh-wiki")
-            if first not in ("--self-test", "--export-only", "--recover-snapshot", "--prepare-import", "--fm-report"):
+            if first not in ("--self-test", "--export-only", "--recover-snapshot", "--prepare-import", "--fm-report", "--efem-report"):
                 venv = roster / ".venv"
                 vpython = venv / "Scripts/python.exe" if os.name == "nt" else venv / "bin/python"
                 if not vpython.exists():
@@ -202,23 +202,22 @@ class Run:
                     if check.returncode and not self.cancelled:
                         self.write("Installazione dipendenza duckdb...\n")
                         self.python(vpython, "-m", "pip", "install", "duckdb>=1.1,<2")
+                    if not self.cancelled and ("--year" not in args or args[args.index("--year")+1]=="2026"):
+                        check = subprocess.run([str(vpython), "-c", "import playwright"], cwd=ROOT, env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        if check.returncode:
+                            self.write("Installazione dipendenza Playwright (usa Edge/Chrome gia installato)...\n")
+                            rc = self.python(vpython, "-m", "pip", "install", "playwright>=1.51,<2")
+                            if rc:return rc
                     executable = vpython
         else:
             defaults = []
-        if not args or (mode == "GIOCATORI" and "--fm-only" in args):
+        if not args or (mode == "GIOCATORI" and any(a in args for a in ("--fm-only","--efem-first"))):
             self.write("Verifica automatica ricerca " + ("giocatori" if mode == "GIOCATORI" else "statistiche EA") + "...\n")
             rc = self.python(executable, script, "--self-test")
             if rc:
                 self.write("Verifica non superata. Dati esistenti preservati. Controllare il log.\n")
                 return rc
         rc = self.python(executable, script, *defaults, *args)
-        if mode == "GIOCATORI" and not args and not rc and not self.cancelled:
-            # v00.13.388: verified club positions (Wikidata) for the geographic groups of the CE;
-            # resumable, only clubs still without a verified position, limited per run
-            self.write("Posizioni dei club (gruppi geografici del CE)...\n")
-            self.python(sys.executable, ROOT / "tools/data_compiler/locations.py", "--run")
-            self.write("Bozze dei club dei paesi nuovi (divise, allenatore)..."+chr(10))
-            self.python(sys.executable, ROOT / "tools/data_compiler/club_drafts.py", "--run")
         return rc
 
 

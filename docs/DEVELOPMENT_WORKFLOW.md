@@ -1,3 +1,7 @@
+## 03/12/2026 — EFEM prima scelta; FM soltanto per lacune autorizzate (2627)
+
+Nuovo BAT GIOCATORI EFEM-first, report offline; policy/dipendenze/limiti nella guida roster e RG-EFEM-PRIORITY-DELTA. Non avviare vecchio SOLO FM per raccolta numerica. Self-test automatico; Windows/live NP.
+
 ## 30/11/2026 — RG-RESEARCH-NOOP-PUBLICATION / FM-LEADS (preparato)
 Latest user: no GitKraken changes when no new information. Live logs fixed under diagnostica/LOG/local (ignored); previous tracked log snapshots not removed. Preserve SQLite/WAL, journal, old evidence and all sporting states. Matrix/coverage only change for substantive observations/leads (final completion after actual writes); domestic error-only status remains in local log, roster root errors/query attempts remain durable in SQLite until substantive publication; EA unchanged except log path. FM structured mentions and Reep identity bridge, never certified real rules or memberships. Run all three --self-test then controlled repeated online/cached runs on unchanged clone and check GitKraken; genuine additions/conflicts still publish. Helper selftest and copied isolated FM/domestic functions PASS; full Windows/live/repeat not proven. See RG-RESEARCH-NOOP-PUBLICATION.
 

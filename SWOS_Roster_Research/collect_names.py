@@ -325,8 +325,8 @@ def main(baseline=None):
     ap.add_argument("--prepare-import",action="store_true",help="Read published JSON only, generate country candidate lists; no downloads")
     ap.add_argument("--country",help="FIFA code for --prepare-import, --fm-only or --fm-report")
     fm_mode=ap.add_mutually_exclusive_group()
-    fm_mode.add_argument("--fm-only",action="store_true",help="FM club and player research only")
-    fm_mode.add_argument("--fm-report",action="store_true",help="Report published FM country/field gaps without HTTP")
+    fm_mode.add_argument("--fm-only","--efem-first",dest="fm_only",action="store_true",help="2627: EFEM first, FM only approved missing facts (legacy --fm-only alias)")
+    fm_mode.add_argument("--fm-report","--efem-report",dest="fm_report",action="store_true",help="Report published EFEM country/field gaps without HTTP")
     fm_mode.add_argument("--skip-fm",action="store_true",help="Preserve the previous nominal research path")
     ap.add_argument("--fm-refresh",action="store_true",help="Refresh successful FM page cache")
     ap.add_argument("--fm-max-pages",type=int,default=150,help="New HTTP pages per run; cached pages do not count")
@@ -335,6 +335,9 @@ def main(baseline=None):
     ap.add_argument("--alternative-only",action="store_true")
     ap.add_argument("--skip-transfermarkt",action="store_true")
     args=ap.parse_args()
+    if args.year==2026 and not (args.self_test or args.export_only or args.recover_snapshot or args.prepare_import or args.fm_report):
+        if args.skip_fm or args.alternative_only:ap.error("2627 source policy: EFEM first, FM only permitted field gaps")
+        args.fm_only=True
     if args.fm_max_pages<1:ap.error("--fm-max-pages must be positive")
     if (args.fm_only or args.fm_report) and (args.prepare_import or args.export_only or args.recover_snapshot):ap.error("Choose one research mode")
     if (args.fm_only or args.fm_report) and args.year!=2026:ap.error("FM27 research belongs to 2627 only")
@@ -473,6 +476,8 @@ def main(baseline=None):
         import_selftest()
         from fm_roster_source import selftest as fm_selftest
         fm_selftest()
+        from efem_roster_source import selftest as efem_selftest
+        efem_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -493,8 +498,8 @@ def main(baseline=None):
     index=existing_index(root);path=OUT/"candidates.json"
     if args.fm_report:
         from roster_storage import load_snapshot
-        from fm_roster_source import acquire as acquire_fm
-        acquire_fm(root,OUT,national,index,Checkpoint(None,load_snapshot(path),None),only=args.country,report_only=True)
+        from efem_roster_source import acquire
+        acquire(root,OUT,national,index,Checkpoint(None,load_snapshot(path),None),only=args.country,report_only=True)
         return
     CACHE.mkdir(parents=True,exist_ok=True)
     if not path.exists() and YEAR!=2026:
@@ -529,16 +534,14 @@ def main(baseline=None):
     for t in targets:cp.ensure(bycode,t["fifa"],dict(t,leagues=[],status="NO DATA"))
     cp.update(results,targets=list(bycode.values()))
     save=cp.save
-    if YEAR==2026 and not args.skip_fm:
+    if YEAR==2026:
         try:
-            from fm_roster_source import acquire as acquire_fm
-            print("\nPHASE FM27: club and player source fields / country coverage",flush=True)
-            acquire_fm(root,OUT,national,index,cp,only=args.country,budget=args.fm_max_pages,refresh=args.fm_refresh,seeds=args.fm_seeds)
+            from efem_roster_source import acquire
+            print("\nPHASE EFEM 27.0.0 FIRST / FM approved missing facts only",flush=True)
+            acquire(root,OUT,national,index,cp,only=args.country,budget=args.fm_max_pages,refresh=args.fm_refresh)
             save(force=True)
-        except BaseException:
-            store.close();raise
-        if args.fm_only:
-            store.close();return
+        finally:store.close()
+        return
     query_failed=False
     query_status=dict(results.get("wikidataQueryStatus",{}))
     query_errors=[]

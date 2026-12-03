@@ -1,3 +1,7 @@
+## 03/12/2026 — EFEM prima scelta; FM soltanto per lacune autorizzate (2627)
+
+Stato sorgente v00.13.390: adattatore ricerca EFEM-first e fallback FM limitato incluso Wage Budget; nessuna conversione né import o build. Vedi guida roster e RG-EFEM-PRIORITY-DELTA; test integrati Windows/HTTP NP.
+
 ## 01/12/2026 — Inseritore offline: tre piloti concordati (tool, v382)
 AVVIA_INSERIMENTO_COMPETIZIONI.bat opens the reusable catalogue menu or the exact pilot set B187/C188-190/CAM KHM1. One publishable diagnostic log, no config or runtime writes. B verified data/calendar preview only; C native divisions, missing verified sporting evidence; CAM 11 nominal clubs/328 observations and all 11 participant source IDs match, not native playable registration. Isolated Python tests SI; actual Windows/CE/GP/CAR NP. RG-CE-DEFINITION-IMPORT.
 

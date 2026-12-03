@@ -1,3 +1,5 @@
+03/12/2026 — EFEM 27.0.0 prima scelta, FM solo lacune autorizzate (anche Wage Budget). Doppio clic sul BAT root, scelta 1 ricerca, scelta 2 report offline. Le vecchie istruzioni multi-fonte/solo FM sottostanti sono storiche per il 2627; --fm-only è alias della nuova raccolta. Edge/Chrome installato + Playwright nel venv; nessun browser scaricato, nessun bypass. Dati EFEM separati in efemResearch country shards, stesso SQLite. Accesso live e Windows da provare; nessuna conversione o import runtime.
+
 ## 03/12/2026 — Menu ricerca giocatori: SOLO FM
 Doppio clic su AVVIA_RICERCA_GIOCATORI.bat: 1 ricerca completa (percorso precedente), 2 SOLO FM (club e giocatori, tutti i paesi, ripresa cache/SQLite), 0 esce senza avviare ricerca. Le opzioni interne da CLI restano per sviluppatori. Anche SOLO FM esegue il self-test automatico del runner prima del download; se fallisce non avvia la raccolta. Conserva lock/log esistenti, database restart e nessun passaggio successivo locations/club_drafts. Nessun nuovo BAT, nessuna modifica runtime. Windows/online non provati.
 

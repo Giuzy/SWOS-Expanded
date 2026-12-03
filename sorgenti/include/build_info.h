@@ -364,7 +364,9 @@
  * data compiler (tools/data_compiler) and a faster CE gate harness. No CAR format change. Windows gameplay NOT PROVEN. */
 /* v388 candidate: ranked postseason parser reports phase and link failures; no sporting rules relaxed. */
 /* v389 candidate: opt-in exact same-season membership qualification count; Italy research, no cup activation. */
-#define SWOS_EXPANDED_VERSION "00.13.389"
+/* v390: opt-in CE regional rank sources and strict adopted-cup source compiler.
+ * No Australian roster/competition activation; full build and GP NP. */
+#define SWOS_EXPANDED_VERSION "00.13.390"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -92,6 +92,7 @@ static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry()
 #define MAXRUN 8192u
 static uint64_t s_ran_id[MAXRUN];
 static uint32_t s_ran_n,s_et,s_pens,s_dupes;
+static int s_regional_rank_mock; /* only the dedicated synthetic regional-rank regression */
 static uint64_t mix(uint64_t x){x^=x>>33;x*=UINT64_C(0xff51afd7ed558ccd);x^=x>>33;return x;}
 static int og_mock(void *user,const ExpandedUniversalFixture *f,
                    ExpandedUniversalMatchWitness *w)
@@ -109,6 +110,11 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,
     if(s_ran_n<MAXRUN)s_ran_id[s_ran_n++]=f->event_id;
     assert(ExpCe_RulesForFixture(f,&mr,NULL));
     assert(ExpCeTie_MatchContext(R(),f,&mr,&decides,&h1,&a1));
+    if(s_regional_rank_mock && f->country==28u && f->competition_type==0u) {
+        const uint32_t hs=f->home.stable_club&65535u,as=f->away.stable_club&65535u;
+        const uint16_t margin=(uint16_t)(hs>=5u?2u:1u);
+        home=hs<as?margin:0u;away=hs<as?0u:margin;
+    }
     if(decides && (v>>16)%2u==0u) {
         /* force a level tie: home+h1 == away+a1 */
         if(a1>=h1){home=(uint16_t)(1u+a1-h1);away=1u;}
@@ -930,8 +936,83 @@ static void test_split_league(void)
     }
     puts("SPLIT_LEAGUE_11_CLUBS_110_30_20_CARRY_AND_FINAL_ORDER=PASS");
 }
+/* Synthetic two-path test: authoritative CE league tables, mocked OG scores.
+ * No Australian dates, club identity or sporting rules are inferred here. */
+static void test_regional_rank_sources(void)
+{
+    char j[4096];
+    const uint32_t l0=ExpCe_LeagueCompetitionId(28u,1u,0u);
+    const uint32_t l1=ExpCe_LeagueCompetitionId(28u,1u,1u);
+    const uint32_t a=2800001u,b=2800002u;
+    const ExpCeEdition *e;
+    const ExpCeDef *def;
+    unsigned n;
+    for(n=0u;n<5u;++n) {
+        int len;
+        const uint32_t other=n==1u?l0:n==2u?l1+65536u:l1;
+        const char *policy=n==3u?"INVALID":"RANK_GD_GF";
+        const unsigned last=n==4u?5u:4u;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        add_league(28u,0u,2u,0u,0u,3u);
+        add_league(28u,1u,2u,0u,0u,3u);
+        len=snprintf(j,sizeof j,
+            "{\"schema\":1,\"competitions\":["
+            "{\"id\":%u,\"name\":\"REGIONAL PATH A\",\"country\":28,\"type\":1,"
+            "\"seeded_bracket\":true,\"match\":{\"bench\":5,\"subs\":3,\"provenance\":\"GAME_TEMPLATE\"},"
+            "\"first_edition\":{\"year\":2026,\"from_sources\":true},"
+            "\"regional_rank\":{\"policy\":\"%s\",\"leagues\":[%u,%u],\"per_group\":1,\"additional\":2,\"slots\":[1,%u]},"
+            "\"expiry\":{\"date\":\"12-31\",\"year_offset\":0},\"phases\":["
+            "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,"
+            "\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1},"
+            "\"window\":{\"first\":\"09-20\",\"last\":\"09-30\",\"weekdays\":\"SUN,WED\",\"rest\":3},"
+            "\"ties\":[{\"home\":{\"entry_seed\":1},\"away\":{\"entry_seed\":2}}]}]},"
+            "{\"id\":%u,\"name\":\"REGIONAL PATH B\",\"country\":28,\"type\":1,"
+            "\"seeded_bracket\":true,\"match\":{\"bench\":5,\"subs\":3,\"provenance\":\"GAME_TEMPLATE\"},"
+            "\"first_edition\":{\"year\":2026,\"from_sources\":true},"
+            "\"regional_rank\":{\"policy\":\"RANK_GD_GF\",\"leagues\":[%u,%u],\"per_group\":1,\"additional\":2,\"slots\":[2,3]},"
+            "\"expiry\":{\"date\":\"12-31\",\"year_offset\":0},\"phases\":["
+            "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,"
+            "\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1},"
+            "\"window\":{\"first\":\"09-20\",\"last\":\"09-30\",\"weekdays\":\"SUN,WED\",\"rest\":3},"
+            "\"ties\":[{\"home\":{\"entry_seed\":1},\"away\":{\"entry_seed\":2}}]}]}]}",
+            (unsigned)a,policy,(unsigned)l0,(unsigned)other,last,(unsigned)b,(unsigned)l0,(unsigned)l1);
+        assert(len>0 && (size_t)len<sizeof j);
+        assert(ExpCe_LoadJsonDefinitions(j,len,WORLD_2627,"regional-rank")==2);
+        def=ExpCe_Definition(a);assert(def);
+        if(n) {
+            assert(!ExpCe_ValidatePostseasonLinks(WORLD_2627));
+            if(n!=2u)assert(def->missing[0]);
+            continue;
+        }
+        assert(!def->missing[0] && ExpCe_ValidatePostseasonLinks(WORLD_2627));
+        s_ran_n=s_et=s_pens=s_dupes=0u;s_skip_first=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
+        first_league_edition(28u,0u,1u);first_league_edition(28u,1u,5u);
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+        s_regional_rank_mock=1;
+        run_until(D(2026,8,15));
+        e=edition_of(a,2026);assert(e && !e->nentrants && !e->block);
+        run_until(D(2026,9,15));
+        /* Seeds by domestic rank, then raw GD/GF: [5,1,6,2]. */
+        e=edition_of(a,2026);assert(e && !e->block && e->nentrants==2u);
+        assert(e->entrants[0].club.stable_club==C(28u,5u).stable_club);
+        assert(e->entrants[1].club.stable_club==C(28u,2u).stable_club);
+        assert(e->entrants[0].source==EXP_CE_SRC_LEAGUE_RANK);
+        e=edition_of(b,2026);assert(e && !e->block && e->nentrants==2u);
+        assert(e->entrants[0].club.stable_club==C(28u,1u).stable_club);
+        assert(e->entrants[1].club.stable_club==C(28u,6u).stable_club);
+        run_until(D(2026,9,30));
+        e=edition_of(a,2026);assert(e && e->state>=EXP_CE_ED_COMPLETED && !e->block);
+        e=edition_of(b,2026);assert(e && e->state>=EXP_CE_ED_COMPLETED && !e->block && !s_dupes);
+        s_regional_rank_mock=0;
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("REGIONAL_RANK_TWO_DISJOINT_PATHS_WAIT_FOR_TABLES_AND_INVALID_LINKS=PASS");
+}
+
 int main(void)
 {
+    test_regional_rank_sources();
     test_split_league();
     test_pool_caps();
     test_pool_two_playout_pairs();

@@ -270,6 +270,55 @@ def division_sizes(work, country, comp_id, divisions, notes):
             '%d=%d' % kv for kv in sorted(size.items())))
 
 
+def activation_ids(approval, before, after):
+    """Exact approval keys and actual changed definitions, including the newer bracket route."""
+    wanted = set(approval.get('competitions') or {}) | set(approval.get('cups') or {})
+    wanted |= set(approval.get('bracketCups') or {})
+    wanted |= {key + ':TITLE_PLAYOFF' for key in approval.get('playoffs') or {}}
+    for m in approval.get('movement') or []:
+        wanted.update((m['upper'], m['lower']))
+        if m.get('playoff'):
+            wanted.add(m['upper'] + ':PLAYOFF')
+    old = {d['id']: d for d in before['competitions']}
+    new = {d['id']: d for d in after['competitions']}
+    if len(old) != len(before['competitions']) or len(new) != len(after['competitions']):
+        raise ValueError('duplicate CE id')
+    if old.keys() - new.keys():
+        raise ValueError('unexpected CE deletion')
+    by_key = {}
+    for d in new.values():
+        key = d.get('packet_key')
+        if key in wanted:
+            if key in by_key:
+                raise ValueError('duplicate approval binding: ' + key)
+            by_key[key] = d['id']
+    if wanted - by_key.keys():
+        raise ValueError('missing approval binding: ' + ', '.join(sorted(wanted - by_key.keys())))
+    for key, cup in (approval.get('bracketCups') or {}).items():
+        if by_key[key] != cup['id']:
+            raise ValueError('bracket id mismatch: ' + key)
+    selected = set(by_key.values()) | {u['id'] for u in approval.get('successors') or []}
+    if not selected <= new.keys():
+        raise ValueError('missing successor definition')
+    changed = {i for i, d in new.items() if old.get(i) != d}
+    for i in selected | changed:
+        d = new[i]
+        if not (d.get('viewer_button') or d.get('viewer_region') in range(80, 86)):
+            raise ValueError('missing declared menu route: %d' % i)
+    return selected, changed
+
+
+def activation_blocker(notes, counts):
+    """Counts are per requested conversion, not the number of changed native rows."""
+    for name, actual, expected in counts:
+        if actual != expected:
+            return 'BLOCCATO lotto %s: %d/%d costruiti' % (name, actual, expected)
+    if any(n.strip().startswith(('BLOCCAT', 'BLOCKED')) for n in notes):
+        return 'BLOCCATO lotto: dipendenza non costruita'
+    return None
+
+
+
 def build(country, work, root=ROOT):
     """Everything into the temporary tree `work`. -> (report lines, competitions built)."""
     import wikipedia_seasons as wps
@@ -376,11 +425,24 @@ def build(country, work, root=ROOT):
             actions[comp_id] = ('UPDATED', definition)
         built += 1
         notes.append('COMPETIZIONE %s: id %d, %d squadre, %d fasi' % (definition['name'], comp_id, len(entrants), len(definition['phases'])))
+    counts = [('competitions', built, len(approval['competitions']))]
     movement(doc, approval, entries, actions, notes)
-    built += knockouts(doc, approval, entries, keys, actions, notes)
-    count, _ = bracket_cups(doc, approval, keys, actions, notes)
+    n = knockouts(doc, approval, entries, keys, actions, notes)
+    counts.append(('knockouts', n, len(approval.get('cups') or {}) + len(approval.get('playoffs') or {})))
+    built += n
+    league_types = {}
+    if strict_source_batch(approval):
+        native = json.loads((work / 'data_json/worlds/2627/competitions/leagues.json').read_text(encoding='utf-8'))
+        for family in native['leagues']:
+            cc, comp = family['comp']['team_number'], family['comp']['comp_id']
+            for dv in range(len(family['divisions'])):
+                league_types[((cc+1)<<24)|(comp<<16)|((dv+1)<<8)|1] = 0
+    count, _ = bracket_cups(doc, approval, keys, actions, notes, league_types)
+    counts.append(('bracketCups/successors', count, len(approval.get('bracketCups') or {}) + len(approval.get('successors') or [])))
     built += count
-    built += postseason(work, approval, root, notes)[0]
+    n, _ = postseason(work, approval, root, notes)
+    counts.append(('postseason', n, int(bool(approval.get('postseason')))))
+    built += n
     built += league_exchange(work, approval, notes, root)
     built += league_finals(work, approval, notes)
     # menu connection, automatic: a published club competition is listed in the game's menus (viewer_button)
@@ -393,6 +455,10 @@ def build(country, work, root=ROOT):
     notes += apply_reserves(work, wps.country_name(country), approval, research, table)
     notes += apply_country_menu(work, country, wps.country_name(country), approval, entries, doc['competitions'])
     coaches.save(db, work / 'data_json/coaches/2627.json')
+    if strict_source_batch(approval):
+        blocker = activation_blocker(notes, counts)
+        if blocker:
+            return notes + [blocker], 0
     if actions:
         ce_path.write_bytes(compile_ce.patch_text(raw_ce, doc, actions))
     return notes, built
@@ -666,7 +732,127 @@ def knockouts(doc, approval, entries, keys, actions, notes):
     return built
 
 
-def bracket_cups(doc, approval, keys, actions, notes):
+def validate_regional_rank(rr, league_types, country):
+    """The CE consumes explicit global seeds from disjoint same-country leagues."""
+    if not isinstance(rr, dict) or set(rr) != {'policy','leagues','per_group','additional','slots'}:
+        raise ValueError('invalid regionalRank fields')
+    leagues, each, extra, slots = rr['leagues'], rr['per_group'], rr['additional'], rr['slots']
+    if (rr['policy'] != 'RANK_GD_GF' or not isinstance(leagues, list)
+            or not 2 <= len(leagues) <= 16
+            or any(type(i) is not int or not 0 < i <= 0xffffffff
+                   or league_types.get(i) != 0 or i >> 24 != country + 1 for i in leagues)
+            or len(set(leagues)) != len(leagues)
+            or type(each) is not int or not 1 <= each < 128
+            or type(extra) is not int or not 0 <= extra <= len(leagues)
+            or len(leagues) * (each + bool(extra)) > 128
+            or not isinstance(slots, list) or not slots
+            or any(type(i) is not int or not 1 <= i <= len(leagues)*each+extra for i in slots)
+            or slots != sorted(set(slots))):
+        raise ValueError('invalid regionalRank leagues/quota/slots')
+    return dict(rr, leagues=list(leagues), slots=list(slots))
+
+
+def strict_source_batch(approval):
+    return (any('regionalRank' in c for c in (approval.get('bracketCups') or {}).values())
+            or any('nextSources' in u for u in approval.get('successors') or []))
+
+
+def exact_successor_sources(rows, definitions, club_keys):
+    """Validated CE source rows for an existing competition, not new results.
+
+    Fixed entitlements require explicit provenance and an exact list, not a
+    ranked pool disguised as a LISTED source. Return fresh rows, no mutation.
+    """
+    from copy import deepcopy
+    def integer(x, lo, hi):
+        return type(x) is int and lo <= x <= hi
+    def need(ok, msg):
+        if not ok:
+            raise ValueError(msg)
+    def league_id(q):
+        need(isinstance(q, dict) and set(q) == {'country','comp_id','division'}, 'invalid league selector')
+        cc, co, dv = q['country'], q['comp_id'], q['division']
+        need(integer(cc,0,254) and integer(co,0,255) and integer(dv,0,15), 'invalid league selector')
+        return ((cc+1)<<24)|(co<<16)|((dv+1)<<8)|1
+    def reference(q):
+        need(('competition' in q) != ('league' in q), 'source must have exactly one reference')
+        i = q['competition'] if 'competition' in q else league_id(q['league'])
+        need(integer(i,1,0xffffffff) and i in definitions, 'unknown source competition')
+        return definitions[i]
+    need(isinstance(rows,list) and 1<=len(rows)<=16, 'invalid successor source count')
+    out = []
+    common = {'source','season_offset','join_phase','reallocate','skip_qualified','exclude','only_members_of'}
+    for q in rows:
+        need(isinstance(q,dict), 'invalid source row')
+        kind = q.get('source')
+        fields = {'LISTED':{'clubs','count','fixed_entitlement'},
+                  'LEAGUE_RANK':{'league','competition','from','to'},
+                  'LEAGUE_MEMBERS':{'league','competition','expected_count'},
+                  'CUP_WINNER':{'competition','else_next'},
+                  'CUP_RUNNER_UP':{'competition'}}
+        need(kind in fields and set(q)<=common|fields[kind], 'unsupported successor source field')
+        if 'season_offset' in q:
+            need(kind not in ('LISTED','LEAGUE_MEMBERS') and integer(q['season_offset'],0,3), 'invalid exact source season')
+        if 'join_phase' in q:
+            need(integer(q['join_phase'],0,7), 'invalid join phase')
+        for k in ('reallocate','skip_qualified','else_next'):
+            need(k not in q or type(q[k]) is bool, 'invalid source flag')
+        if kind == 'LISTED':
+            clubs = q.get('clubs')
+            why = q.get('fixed_entitlement')
+            need(isinstance(why,str) and why.strip(), 'LISTED is not a documented fixed entitlement')
+            need(isinstance(clubs,list) and 1<=len(clubs)<=40 and len(set(clubs))==len(clubs)
+                 and all(isinstance(c,str) and c in club_keys for c in clubs) and integer(q.get('count'),len(clubs),len(clubs)), 'invalid fixed entitlement clubs')
+            need(not any(k in q for k in ('reallocate','skip_qualified','exclude','only_members_of')), 'fixed entitlement cannot have fallback')
+        else:
+            typ = reference(q)
+            if kind.startswith('LEAGUE_'):
+                need(typ==0, 'not a league source')
+            else:
+                need(typ in (1,2), 'not a cup source')
+            if kind=='LEAGUE_RANK':
+                need(integer(q.get('from'),1,192) and integer(q.get('to'),q['from'],192), 'invalid rank range')
+            if kind=='LEAGUE_MEMBERS':
+                need(integer(q.get('expected_count'),1,192), 'membership count required')
+                need(not any(k in q for k in ('exclude','reallocate')), 'unsupported membership flag')
+            if 'exclude' in q:
+                xs=q['exclude']
+                need(isinstance(xs,list) and len(xs)<=8 and len(set(xs))==len(xs) and all(isinstance(c,str) and c in club_keys for c in xs), 'unknown/duplicate exclusion')
+            if 'only_members_of' in q:
+                ms=q['only_members_of']
+                need(isinstance(ms,list) and 1<=len(ms)<=4 and all(definitions.get(league_id(m))==0 for m in ms), 'unknown eligibility league')
+        out.append({k:deepcopy(v) for k,v in q.items() if k!='fixed_entitlement'})
+    return out
+
+
+def exact_successor_selftest():
+    from copy import deepcopy
+    league={'country':44,'comp_id':88,'division':1}
+    lid=((44+1)<<24)|(88<<16)|(2<<8)|1
+    defs={lid:0,100:1,101:2}
+    keys={'44:1','44:2','44:3'}
+    rows=[{'source':'LISTED','clubs':['44:1'],'count':1,'fixed_entitlement':'reviewed foundation entitlement'},
+          {'source':'LEAGUE_RANK','league':league,'from':1,'to':2,'exclude':['44:1'],'reallocate':True},
+          {'source':'CUP_WINNER','competition':101,'season_offset':1}]
+    original=deepcopy(rows)
+    result=exact_successor_sources(rows,defs,keys)
+    assert rows==original and 'fixed_entitlement' not in result[0] and result[1:]==rows[1:]
+    result[0]['clubs'].append('44:3')
+    assert rows==original
+    for bad in ([dict(rows[0],count=2)], [dict(rows[0],fixed_entitlement='')],
+                [dict(rows[0],clubs=['44:9'])], [dict(rows[1],competition=100)],
+                [dict(rows[1],league=dict(league,division=2))], [dict(rows[2],competition=lid)],
+                [dict(rows[2],season_offset=4)], [{'source':'LEAGUE_MEMBERS','league':league}],
+                [dict(rows[1],exclude=['44:9'])], [dict(rows[0],reallocate=True)]):
+        try:
+            exact_successor_sources(bad,defs,keys)
+        except ValueError:
+            continue
+        raise AssertionError('unsafe successor source accepted')
+    print('PASS exact successor sources / fixed entitlement / references / no mutation')
+
+
+def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
     """Cups with a published bracket (approval "bracketCups"): clubs in seeding order with the round they enter,
     every tie of every round ("W2.3" = winner of tie 3 of round 2) and the sources of the following editions.
     "successors" only rewrites those sources for a competition already in the game (a super cup). -> (built, ids)"""
@@ -686,8 +872,12 @@ def bracket_cups(doc, approval, keys, actions, notes):
                             'playout_from': a['playoutFrom'], 'playout_to': a['playoutTo'],
                             'discipline': a['discipline'], 'draw_from': a['drawFrom']})
                 continue
-            if 'winner' in q:
-                s = {'source': 'CUP_WINNER', 'competition': own if q['winner'] == 'SELF' else cups[q['winner']]['id']}
+            if 'winner' in q or 'runnerUp' in q:
+                if 'winner' in q and 'runnerUp' in q:
+                    raise ValueError('conflicting cup result sources')
+                target = q.get('winner', q.get('runnerUp'))
+                s = {'source': 'CUP_WINNER' if 'winner' in q else 'CUP_RUNNER_UP',
+                     'competition': own if target == 'SELF' else cups[target]['id']}
             elif 'rank' in q:
                 s = {'source': 'LEAGUE_RANK', 'league': league(q['rank']), 'from': q['from'], 'to': q['to']}
             else:
@@ -698,6 +888,10 @@ def bracket_cups(doc, approval, keys, actions, notes):
                 s['else_next'] = True
             if q.get('onlyDivisions'):
                 s['only_members_of'] = [league(d) for d in q['onlyDivisions']]
+            if 'seasonOffset' in q:
+                if type(q['seasonOffset']) is not int or not 0 <= q['seasonOffset'] <= 3:
+                    raise ValueError('invalid season offset')
+                s['season_offset'] = q['seasonOffset']
             if q.get('join'):
                 s['join_phase'] = q['join'] - 1
             out.append(s)
@@ -751,16 +945,44 @@ def bracket_cups(doc, approval, keys, actions, notes):
                'first_edition': ({'year': c['firstYear'], 'entrants': entrants} if entrants
                                  else {'year': c['firstYear'], 'from_sources': True}),
                'next_entrants': sources(c['next'], c['id'], c['leagueCompId'])}
+        if 'regionalRank' in c:
+            rr = c['regionalRank']
+            try:
+                if names or c['next']:
+                    raise ValueError('regionalRank conflicts with listed entrants or next sources')
+                cup['regional_rank'] = validate_regional_rank(rr, league_types or {}, country)
+            except (TypeError, KeyError, ValueError) as exc:
+                notes.append('BLOCCATA %s: %s' % (c['name'], exc))
+                continue
         put(old, cup)
         built += 1
         touched.add(c['id'])
         notes.append('COMPETIZIONE %s: id %d, %d squadre, %d turni' % (cup['name'], cup['id'], len(ids), len(phases)))
     for u in approval.get('successors') or []:
-        old = by_id.get(u['id'])
-        if not old or country is None:
+        old = next((x for x in doc['competitions'] if x['id']==u['id']), None)
+        if not old:
             notes.append('BLOCCATA successione id %d: competizione non presente' % u['id'])
             continue
-        put(old, dict(old, next_entrants=sources(u['next'], u['id'], u['leagueCompId'])))
+        if 'nextSources' in u:
+            # Update an adopted competition in place; no need to create a new bracket first.
+            # An explicitly listed first edition remains byte-equivalent as a JSON object.
+            try:
+                if ('next' in u or not isinstance(u.get('packetKey'), str) or not u['packetKey']
+                        or u['packetKey'] != old.get('packet_key')):
+                    raise ValueError('missing/mismatched adopted competition identity')
+                definitions = dict(league_types or {})
+                definitions.update({x['id']:x['type'] for x in doc['competitions']})
+                following = exact_successor_sources(u['nextSources'], definitions, set(keys.values()))
+            except (TypeError, KeyError, ValueError) as exc:
+                notes.append('BLOCCATA successione id %d: %s' % (u['id'], exc))
+                continue
+        else:
+            # Existing approval format (Italy etc.), preserve same compiler.
+            if country is None or country != old['country']:
+                notes.append('BLOCCATA successione id %d: paese incoerente' % u['id'])
+                continue
+            following = sources(u['next'], u['id'], u['leagueCompId'])
+        put(old, dict(old, next_entrants=following))
         built += 1
         touched.add(u['id'])
     return built, touched
@@ -1081,6 +1303,18 @@ def run(country, apply=False, years=2, root=ROOT):
         if approval.get('postseason'):
             card = json.loads((root / 'docs/competition_research' / approval['postseason']['card']).read_text(encoding='utf-8'))
             ids.add(card['familyCompilerInput']['fields'][approval['postseason']['field']]['definition']['id'])
+        strict = strict_source_batch(approval)
+        if strict:
+            try:
+                old_ce = json.loads((root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
+                selected, changed = activation_ids(approval, old_ce, json.loads(ce))
+                ids |= selected | changed
+                if set(world) & {'competitions/leagues.json', 'competitions/league_calendar.json'}:
+                    ids |= gate.league_changed_ids(root, world)
+                if not ids:
+                    raise ValueError('empty CE verification set')
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                return notes + ['ESITO %s: BINDING NON VALIDO (%s), nessuna scrittura' % (country, exc)]
         verdicts = {i: gate.verdict(report, i, years) for i in ids} if report.get('ok') else {}
         # a cup, supercup or play-off that never starts its second edition has qualifications that do not add up
         for c in json.loads(ce)['competitions']:
@@ -1092,6 +1326,27 @@ def run(country, apply=False, years=2, root=ROOT):
             notes += ['NON GIOCATA id %d: controlla le DATE (una squadra ha gia una altra partita quel giorno)' % i
                       for i, v in sorted(verdicts.items()) if v.startswith('NOT_')]
             return notes + ['ESITO %s: VERIFICA NON SUPERATA (%s), nessuna scrittura' % (country, report.get('error') or 'competizione non accettata')]
+        if strict:
+            import publish_files
+            if Path(root).resolve() != gate.ROOT.resolve() or Path(root).resolve() != publish_files.ROOT.resolve():
+                return notes + ['ESITO %s: root diverso da quello di gate/writer, nessuna scrittura' % country]
+            base = gate.baseline(years)
+            if not base.get('ok'):
+                return notes + ['ESITO %s: BASELINE NON VALIDA, nessuna scrittura' % country]
+            worse = gate.regressions(base, report, ids, years)
+            if worse:
+                return notes + ['REGRESSIONE id %d: %s' % pair for pair in worse] + ['ESITO %s: REGRESSIONI, nessuna scrittura' % country]
+            if not apply:
+                return notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))]
+            # The stronger live-dispatch/witness gate is still pending. Never publish
+            # this new source batch with the old synthetic gate alone.
+            if not callable(getattr(gate, 'valid_report', None)) or not gate.valid_report(base, years) or not gate.valid_report(report, years):
+                return notes + ['ESITO %s: gate live/witness non disponibile o incompleto, nessuna scrittura' % country]
+            try:
+                n = publish_files.publish(files)
+            except (OSError, ValueError) as exc:
+                return notes + ['ESITO %s: ERRORE PUBBLICAZIONE (%s), controllare rollback e log' % (country, exc)]
+            return notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)]
         if not apply:
             return notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))]
         for rel, data in files.items():
@@ -1101,3 +1356,40 @@ def run(country, apply=False, years=2, root=ROOT):
             tmp.write_bytes(data)
             tmp.replace(dst)
         return notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, len(files))]
+
+
+def selftest():
+    a = {'id': 1, 'packet_key': 'a', 'viewer_button': True}
+    b = {'id': 2, 'packet_key': 'b', 'viewer_button': True}
+    p = {'id': 3, 'packet_key': 'a:TITLE_PLAYOFF', 'viewer_button': True}
+    old = {'competitions': [a]}
+    new = {'competitions': [a,b,p]}
+    approval = {'competitions': {'a': {}}, 'bracketCups': {'b': {'id': 2}}, 'playoffs': {'a': {}},
+                'successors': [{'id': 1}]}
+    assert activation_ids(approval, old, new) == ({1,2,3}, {2,3})
+    assert activation_blocker([], [('brackets', 2, 2)]) is None
+    assert activation_blocker([], [('brackets', 1, 2)])
+    assert activation_blocker(['BLOCCATE CITTA: test'], [])
+    for bad in ({'competitions':[a,p]}, {'competitions':[a,b,dict(b,id=4),p]}, {'competitions':[b,p]}):
+        try:
+            activation_ids(approval, old, bad)
+        except ValueError:
+            continue
+        raise AssertionError('invalid binding accepted')
+    exact_successor_selftest()
+    country = 44
+    lids = [((country+1)<<24)|(88<<16)|(d<<8)|1 for d in (2,3)]
+    rr = {'policy':'RANK_GD_GF','leagues':lids,'per_group':1,'additional':2,'slots':[1,4]}
+    types = {i:0 for i in lids}
+    assert validate_regional_rank(rr, types, country)==rr
+    assert validate_regional_rank(rr, types, country)['slots'] is not rr['slots']
+    for bad in (dict(rr,slots=[4,1]), dict(rr,slots=[1,5]), dict(rr,leagues=[lids[0]]*2),
+                dict(rr,leagues=[lids[0],lids[1]+65536]), dict(rr,policy='PPG'), dict(rr,unexpected=True)):
+        try:
+            validate_regional_rank(bad, types, country)
+        except ValueError:
+            continue
+        raise AssertionError('unsafe regionalRank accepted')
+    assert not strict_source_batch({})
+    assert strict_source_batch({'successors':[{'nextSources':[]}]})
+    print('PASS approval batch / exact bracket and successor IDs / regional rank / no partial publication')

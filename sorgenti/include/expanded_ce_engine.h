@@ -313,6 +313,11 @@ typedef struct ExpCeDef {
     /* JSON postseason of completed regular tables from several league groups.
      * Entrants/ranks/seed/join phase already persist in the existing edition. */
     uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
+    /* Opt-in regional rank source for a seeded single-elimination path.
+     * Explicit globally ranked slots; each path stores normal entrant provenance. */
+    uint8_t regional_rank_n,regional_rank_each,regional_rank_extra,regional_rank_slots_n;
+    uint32_t regional_rank_leagues[EXP_CE_MAX_GROUPS];
+    uint8_t regional_rank_slots[EXP_CE_MAX_ENTRANTS];
     /* CUP_ACCESS source: entrants = every club of the member leagues of the same season. `prelim` of them join
      * phase 0, the others phase 1: promoted from outside, relegated from the upper leagues, survivors of the
      * previous play-out ranks, the `disc` worst card totals and a draw among the `draw_from` best of the rest. */

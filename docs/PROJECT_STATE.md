@@ -2978,3 +2978,7 @@ Indice per (edizione, fase) per classifiche/spareggi/completamento fasi, prova i
 
 ## 01/12/2026 — v00.13.383 candidato
 Matrice 186–190 con calendari regolari verificati, pubblicatore universale atomico e lettore CE comune per ancore/pesi. Coppa Italia Serie C e playoff nazionale pendenti; nessuna dichiarazione Windows/EXE/gameplay/CONTINUE PASS. Vedi RG-CE-DEFINITION-IMPORT / CE_CALENDAR_GENERATOR.md.
+
+
+### 03/12/2026 — v00.13.390, AUS partial source integration
+Regional rank reader/validation/provenance and strict adopted-cup source compiler connected, isolated source tests PASS with mocks; real seven-league membership, promotion transaction, recurring cup/AFC qualification and gate2 remain OPEN. No active data, build or gameplay certification. See COMPETITION_ENGINE_IMPLEMENTATION_GUIDE and RG PART_05 v390.

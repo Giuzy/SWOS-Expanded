@@ -753,6 +753,7 @@ def main():
     evidence_links.selftest()
     evidence_ce.selftest()
     evidence_ask.selftest()
+    evidence_publish.selftest()
     bindings.selftest()
     import promotion_modules
     promotion_modules.selftest()

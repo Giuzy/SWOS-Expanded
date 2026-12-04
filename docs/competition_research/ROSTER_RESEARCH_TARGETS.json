@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "world": "2627",
+  "scope": "RESEARCH_ONLY_NO_NATIVE_BINDING",
+  "nativeFiles": [
+    {
+      "country": "POR",
+      "number": 196,
+      "file": "PORTUGAL_POOL.json"
+    }
+  ],
+  "candidates": [
+    {
+      "country": "POR",
+      "name": "Fafe",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Paços de Ferreira",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "São João de Ver",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Trofense",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Varzim",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Vianense",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Vitória Guimarães B",
+      "group": "LIGA3_NORTH"
+    },
+    {
+      "country": "POR",
+      "name": "Caldas",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Mafra",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Louletano",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Lusitano Évora",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "União de Santarém",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Sporting Covilhã",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Oliveirense",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Vitória de Sernache",
+      "group": "LIGA3_SOUTH"
+    },
+    {
+      "country": "POR",
+      "name": "Beira-Mar",
+      "group": "LOWER_POOL"
+    },
+    {
+      "country": "POR",
+      "name": "Salgueiros",
+      "group": "LOWER_POOL"
+    },
+    {
+      "country": "POR",
+      "name": "Bragança",
+      "group": "LOWER_POOL"
+    },
+    {
+      "country": "POR",
+      "name": "Fátima",
+      "group": "LOWER_POOL"
+    },
+    {
+      "country": "POR",
+      "name": "Amora",
+      "group": "LOWER_POOL"
+    }
+  ]
+}

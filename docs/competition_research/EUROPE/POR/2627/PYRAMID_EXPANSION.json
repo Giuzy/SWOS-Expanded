@@ -1,0 +1,102 @@
+{
+  "world": "2627",
+  "country": "POR",
+  "status": "USER_APPROVED_SCOPE_RESEARCH_ONLY_NOT_RUNTIME",
+  "decisionDate": "2026-12-04",
+  "nativeMod": {
+    "clubs": 41,
+    "playersBase": 656,
+    "playersExtra": 451,
+    "retainExisting": true,
+    "sourceMembershipReauditNotRequired": true
+  },
+  "pyramid": {
+    "playable": 56,
+    "pool": 5,
+    "total": 61,
+    "levels": [
+      {
+        "level": 1,
+        "clubs": 18
+      },
+      {
+        "level": 2,
+        "clubs": 18
+      },
+      {
+        "level": 3,
+        "groups": [
+          {
+            "name": "North",
+            "clubs": 10,
+            "existing": [
+              "USC PAREDES",
+              "LECA",
+              "MARCO 09"
+            ],
+            "new": [
+              "Fafe",
+              "Paços de Ferreira",
+              "São João de Ver",
+              "Trofense",
+              "Varzim",
+              "Vianense",
+              "Vitória Guimarães B"
+            ]
+          },
+          {
+            "name": "South",
+            "clubs": 10,
+            "existing": [
+              "OS BELENENSES",
+              "ATLETICO"
+            ],
+            "new": [
+              "Caldas",
+              "Mafra",
+              "Louletano",
+              "Lusitano Évora",
+              "União de Santarém",
+              "Sporting Covilhã",
+              "Oliveirense",
+              "Vitória de Sernache"
+            ]
+          }
+        ]
+      }
+    ],
+    "lowerPool": {
+      "clubs": [
+        "Beira-Mar",
+        "Salgueiros",
+        "Bragança",
+        "Fátima",
+        "Amora"
+      ],
+      "directMovementSlots": 4,
+      "standby": 1,
+      "scope": "REDUCED_GAME_POLICY_APPROVED_SIZE_CANDIDATE_IDENTITIES_PENDING_FINAL_VALIDATION",
+      "selectionAndRanking": "PENDING"
+    }
+  },
+  "cup": {
+    "source": "NATIONAL_CUP.json#swosReducedFormat20261204",
+    "approved": true,
+    "byePolicy": "PREVIOUS_LEAGUE_PERFORMANCE",
+    "byesAdvanceWithoutFixture": true
+  },
+  "rosterResearch": {
+    "source": "docs/competition_research/ROSTER_RESEARCH_TARGETS.json",
+    "targetPlayers": 30,
+    "base": 16,
+    "maxExtra": 14,
+    "preserveNative": true
+  },
+  "unresolved": [
+    "global club identities and slots, new rosters, EXTRA bindings and source fields",
+    "official full competition rules, dates and historical seeds",
+    "league3 exact 10 points bonus boundary, B-team restrictions and shared access playoff",
+    "pool ranking and movement ordering, cross-series ties",
+    "CE integration, Windows/gameplay/CAR"
+  ]
+}

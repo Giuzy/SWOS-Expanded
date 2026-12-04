@@ -125,6 +125,16 @@ def player_query(pid,cid):return "player"+QUERY_REV+pid+":"+cid
 def attempt_order(cp,code,name):
     return query_record(cp,code,club_query(name)).get("lastAttempt",0)
 
+def ordered_target_names(cp,code,target):
+    priorities={}
+    for t in target["targets"].values():
+        name=t["name"]
+        priorities[name]=min(priorities.get(name,1),t.get("researchPriority",1))
+    return sorted(priorities,key=lambda n:(attempt_order(cp,code,n),priorities[n],str.casefold(n)))
+
+def initial_current_sweep(cp,code,names):
+    return any(not attempt_order(cp,code,n) for n in names)
+
 def fields_from_lines(text,labels):
     # Explicit labels only, not tactical recommendations, Youth Intakes != Youth Facilities.
     lines=[clean(v) for v in text.splitlines() if clean(v)]
@@ -1757,8 +1767,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
         unique,gap=roster_gap(own,cid)
         return not gap and all(not missing(own["players:"+pid],PLAYER_REQUIRED) for pid in unique)
     try:
-        names_by_country={c:sorted({t["name"] for t in countries[c]["targets"].values()},
-                         key=lambda n:(attempt_order(cp,c,n),str.casefold(n))) for c in chosen}
+        names_by_country={c:ordered_target_names(cp,c,countries[c]) for c in chosen}
         # Incomplete clubs remain pending, but never starve later countries.
         chosen.sort(key=lambda c:(min((attempt_order(cp,c,n) for n in names_by_country[c]
                                       if refresh or not complete(c,n)),default=2**63-1),c))
@@ -1766,9 +1775,14 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
             target=countries[c]
             prior=old_fm_facts(out,cp,c)
             attempted={}
+            first_sweep=initial_current_sweep(cp,c,names_by_country[c])
+            if first_sweep:
+                report("EFEM current-first "+c,"READY","Unvisited clubs first; historical fallback resumes after initial country coverage")
             for name in names_by_country[c]:
                 key=club_query(name)
                 if not refresh and complete(c,name):continue
+                if browser.budget<=0:
+                    show(cp,c,target,out);cp.save(force=True);return
                 alias=target_alias_for(aliases,c,name,target)
                 lookup_name=alias[0] if alias else name
                 alias_key=club_name_key(lookup_name)
@@ -1868,12 +1882,12 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         if browser.budget<=0:break
                         collect_player(cp,c,cid,lookup_name,pid,href,playername,browser,refresh)
                     # Already saved historical leads are checked against the current profile.
-                    checked_history=set()
-                    if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
-                    historical_fallback(cp,c,lookup_name,browser,cid,refresh)
-                    # New archive leads can also be checked this run; share the
-                    # same eight-page cap and never retry a failed UID here.
-                    if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
+                    if not first_sweep:
+                        checked_history=set()
+                        if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
+                        historical_fallback(cp,c,lookup_name,browser,cid,refresh)
+                        # Share the eight-page cap, never retry a failed UID here.
+                        if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     unique,gap=roster_gap(own,cid)
                     cg=club_missing(own.get("clubs:"+cid,{}),out)|set(failed_assets)
@@ -1910,7 +1924,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     status(cp,c,key,"DEFERRED",e);report("EFEM "+c+" "+name,"DEFERRED",str(e))
                     # An ordinary missing-data outcome can still yield historical evidence.
                     # Never use this path to bypass source denial, storage failure or code errors.
-                    if isinstance(e,Deferred) and not efem_verified:
+                    if isinstance(e,Deferred) and not efem_verified and not first_sweep:
                         try:historical_fallback(cp,c,lookup_name,browser,None,refresh)
                         except StorageFailure:raise
                         except CatalogueUnavailable as fatal:
@@ -1932,6 +1946,48 @@ def selftest():
     class TestCP(Checkpoint):
         def save(self,force=False):return self.dirty
     cp=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    schedule_cp=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    schedule={"targets":{"native:a":{"name":"A"},"native:b":{"name":"B"},
+                         "research:z":{"name":"Z","researchPriority":0}}}
+    assert ordered_target_names(schedule_cp,"POR",schedule)==["Z","A","B"]
+    assert initial_current_sweep(schedule_cp,"POR",["A","B","Z"])
+    status(schedule_cp,"POR",club_query("Z"),"DEFERRED","Test")
+    assert ordered_target_names(schedule_cp,"POR",schedule)==["A","B","Z"]
+    status(schedule_cp,"POR",club_query("A"),"DEFERRED","Test")
+    status(schedule_cp,"POR",club_query("B"),"COMPLETED",clubid="1")
+    assert not initial_current_sweep(schedule_cp,"POR",["A","B","Z"])
+    # Research-only catalog is additive; native file/country mismatches fail closed.
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp);out=root/"out"
+        target_path=root/"docs/competition_research/ROSTER_RESEARCH_TARGETS.json"
+        target_path.parent.mkdir(parents=True)
+        config={"schema":1,"world":"2627","scope":"RESEARCH_ONLY_NO_NATIVE_BINDING",
+                "nativeFiles":[{"country":"POR","number":196,"file":"PORTUGAL_POOL.json"}],
+                "candidates":[{"country":"POR","name":"Fafe","group":"LIGA3_NORTH"}]}
+        atomic(target_path,config)
+        national=[{"fifa":"POR","source":{"name":"Portugal","team_file":29}}]
+        pool_entry={"name":"Paredes","file":"PORTUGAL_POOL.json","country":196,"uuid":"pool","players":{"a"}}
+        index={"porto":{1:{"name":"Porto","file":"PORTUGAL.json","country":29,"uuid":"native","players":{"b"}}},
+               "paredes":{2:pool_entry}}
+        targets=plan(root,out,national,index)["POR"]["targets"]
+        assert set(targets)=={"native:native","native:pool","research:fafe"}
+        assert targets["native:pool"]["players"]==["a"] and targets["native:pool"]["researchPriority"]==0
+        assert targets["research:fafe"]["players"]==[] and targets["research:fafe"]["researchPriority"]==0
+        candidate_path=out/"import_candidates/clubs/POR.json"
+        candidate_path.parent.mkdir(parents=True)
+        atomic(candidate_path,{"country":"POR","clubs":[{"source":"test","sourceId":"42","name":"Fafe","players":[{"name":"Existing"}]}]})
+        targets=plan(root,out,national,index)["POR"]["targets"]
+        assert len(targets)==3 and targets["candidate:test:42"]["players"]==["existing"]
+        pool_entry["file"]="OTHER.json"
+        try:plan(root,out,national,index)
+        except ValueError:pass
+        else:raise AssertionError("Conflicting pool file accepted")
+        pool_entry["file"]="PORTUGAL_POOL.json"
+        config["candidates"].append(config["candidates"][0])
+        atomic(target_path,config)
+        try:plan(root,out,national,index)
+        except ValueError:pass
+        else:raise AssertionError("Duplicate research candidate accepted")
     url=SITE+"/players/2000009194-Tom-Smart"
     assert uid(url,"players")=="2000009194"
     assert uid(SITE+"/players/26.3.0/2000009194-Tom-Smart","players") is None

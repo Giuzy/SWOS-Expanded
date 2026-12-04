@@ -414,6 +414,27 @@ def checked_page(pages,cp,code,url,phase):
     cp.update(status,**{key:query_status_record(row,status.get(key))});cp.save()
     return dom
 
+def approved_research_targets(root):
+    path=root/"docs/competition_research/ROSTER_RESEARCH_TARGETS.json"
+    if not path.exists():return {},[]
+    doc=json.loads(path.read_text(encoding="utf-8-sig"))
+    if doc.get("schema")!=1 or doc.get("world")!="2627" or doc.get("scope")!="RESEARCH_ONLY_NO_NATIVE_BINDING":
+        raise ValueError("Invalid research-only target catalogue")
+    files={}
+    for row in doc["nativeFiles"]:
+        number=row["number"]
+        if not isinstance(number,int) or not re.fullmatch(r"[A-Z]{3}",row["country"]) or not re.fullmatch(r"[A-Z0-9_]+[.]json",row["file"]) or number in files:
+            raise ValueError("Invalid research native file mapping")
+        files[number]=row
+    candidates=doc["candidates"]
+    keys=set()
+    for row in candidates:
+        key=(row["country"],norm(row["name"]))
+        if not re.fullmatch(r"[A-Z]{3}",key[0]) or not key[1] or key in keys or not known(row.get("group")):
+            raise ValueError("Invalid or duplicate research candidate")
+        keys.add(key)
+    return files,candidates
+
 def plan(root,out,national,index):
     byfile=defaultdict(set)
     for n in national:
@@ -424,14 +445,22 @@ def plan(root,out,national,index):
         for r in json.loads(manifest.read_text(encoding="utf-8-sig")).get("files",[]):
             if r.get("fifa"):byfile[r["number"]].add(r["fifa"])
             elif "country" in r:byfile[r["number"]].update(byfile[r["country"]])
+    research_files,research_candidates=approved_research_targets(root)
     countries={n["fifa"]:{"name":n["source"]["name"],"targets":{}} for n in national}
     for matches in index.values():
         for v in matches.values():
             if not v.get("uuid") or v["file"].startswith("GUESTS_"):continue
             codes=byfile[v["country"]]
+            research_file=research_files.get(v["country"])
+            if research_file:
+                if v["file"]!=research_file["file"] or (codes and codes!={research_file["country"]}):
+                    raise ValueError("Conflicting research native file identity")
+                codes={research_file["country"]}
             if len(codes)!=1:continue
             code=next(iter(codes))
-            if code in countries:countries[code]["targets"]["native:"+v["uuid"]]={"name":v["name"],"players":sorted(v["players"]),"testSlots":v.get("test_slots",0)}
+            if code in countries:
+                countries[code]["targets"]["native:"+v["uuid"]]={"name":v["name"],"players":sorted(v["players"]),"testSlots":v.get("test_slots",0)}
+                if research_file:countries[code]["targets"]["native:"+v["uuid"]]["researchPriority"]=0
     pool=root/"data_json/worlds/2627/competitions/bottom_pools.json"
     if pool.exists():
         for r in json.loads(pool.read_text(encoding="utf-8-sig")).get("clubs",[]):
@@ -447,6 +476,17 @@ def plan(root,out,national,index):
             if not c.get("name") or not c.get("sourceId"):continue
             key="candidate:"+str(c.get("source",""))+":"+str(c["sourceId"])
             countries[code]["targets"][key]={"name":c["name"],"players":sorted(norm(p["name"]) for p in c.get("players",[]) if p.get("name")),"testSlots":0}
+    for row in research_candidates:
+        code=row["country"]
+        if code not in countries:raise ValueError("Unknown approved research country "+code)
+        targets=countries[code]["targets"]
+        key=norm(row["name"])
+        matches=[t for t in targets.values() if norm(t["name"])==key]
+        if matches:
+            for t in matches:t["researchPriority"]=0
+            continue
+        targets["research:"+key]={"name":row["name"],"players":[],"testSlots":0,
+                                 "researchPriority":0,"researchGroup":row["group"]}
     return countries
 
 def matrix(code,target,observed):

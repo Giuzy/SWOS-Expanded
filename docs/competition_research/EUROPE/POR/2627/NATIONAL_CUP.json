@@ -904,6 +904,69 @@
           }
         }
       }
+    },
+    "swosReducedFormat20261204": {
+      "status": "USER_APPROVED_DESIGN_NOT_RUNTIME",
+      "world": "2627",
+      "clubs": 57,
+      "totalMatches": 56,
+      "excludeReserveTeams": true,
+      "initialEntry": [
+        24,
+        14,
+        14,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rounds": [
+        24,
+        30,
+        30,
+        21,
+        16,
+        8,
+        4,
+        2
+      ],
+      "matches": [
+        8,
+        14,
+        14,
+        5,
+        8,
+        4,
+        2,
+        1
+      ],
+      "byes": [
+        8,
+        2,
+        2,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "newcomersPlayOnEntry": true,
+      "tier2Tier1NonUEFAAwayOnEntry": true,
+      "uefaClubsEnterRound": 4,
+      "uefaClubsSeparateAtEntry": true,
+      "byePolicy": "PREVIOUS_LEAGUE_PERFORMANCE",
+      "byeSemantics": "ADVANCE_WITHOUT_FIXTURE_OR_RESULT",
+      "initialSeeds": "VERIFIED_2025_26_FINAL_TABLES_REQUIRED",
+      "laterSeeds": "CE_COMPLETED_LEAGUE_TABLES",
+      "calendar": "REUSE_VERIFIED_REAL_ROUND_WINDOWS_AS_GAME_TEMPLATE_2026",
+      "unresolved": [
+        "cross-tier/group ties and missing pool ranks",
+        "future participant-count feasibility",
+        "full match regulations and exact dates",
+        "pool eligibility and membership",
+        "CE/OG integration"
+      ]
     }
   }
 ]

@@ -57,6 +57,30 @@
       "sourceName": "Svay Rieng",
       "url": "https://efem.club/clubs/23084469-Svay-Rieng",
       "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 23084469 name Preah Khan Reach Svay Rieng FC and 04/12/2026 live log positive short label. Lookup only; reverify structured identity."
+    },
+    {
+      "country": "POR",
+      "targetName": "ACADEMICO VISEU",
+      "nativeUuid": "4d3ef16c-22b0-554b-ac92-133c12d552af",
+      "sourceName": "Ac. Viseu",
+      "url": "https://efem.club/clubs/2388-Ac.-Viseu",
+      "evidence": "04/12/2026 POR log: structured/historical name and UID candidate; exact native UUID; current Male/POR/version/UID/name verification required; no membership binding."
+    },
+    {
+      "country": "POR",
+      "targetName": "ALVERCA",
+      "nativeUuid": "556f5fe0-2e24-5ed4-85b0-7ae3e42f3551",
+      "sourceName": "Alverca SAD",
+      "url": "https://efem.club/clubs/2391-Alverca-SAD",
+      "evidence": "04/12/2026 POR log: structured/historical name and UID candidate; exact native UUID; current Male/POR/version/UID/name verification required; no membership binding."
+    },
+    {
+      "country": "POR",
+      "targetName": "AVS",
+      "nativeUuid": "8b20e2a0-0a6e-551d-aaf6-f89c8caf702d",
+      "sourceName": "AVS SAD",
+      "url": "https://efem.club/clubs/2000263090-AVS-SAD",
+      "evidence": "04/12/2026 POR log: structured/historical name and UID candidate; exact native UUID; current Male/POR/version/UID/name verification required; no membership binding."
     }
   ]
 }

@@ -1,3 +1,7 @@
+## 04/12/2026 — Portugal 2627: approved pyramid and reduced national cup
+
+User-approved option C: 18+18+20 playable (Liga3 2x10) and5 bottom-pool clubs, total61. Preserve existing MOD 41 clubs/1107 records; 20 new club candidates require actual rosters. Real cup access retained, reduced to57 eligible clubs excluding4 B teams,56 games in8 rounds, byes8/2/2/11 before last16; earlier season league performance determines exemptions and exempt clubs advance without a fixture or fictitious result. UEFA qualifiers enter R4 irrespective of division; dynamic later-year membership/results only. Exact cross-tier/group ties and missing previous pool ranks pending, no invented rules. Approved design NOT implemented. Details and limits: docs/competition_research/EUROPE/POR/2627/PYRAMID_EXPANSION.json, NATIONAL_CUP.json#swosReducedFormat20261204, RG-EFEM-COUNTRY-COVERAGE. 
+
 ## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
 
 Decisione nel root AGENTS.md: per giocatori dello stesso club confermato da fonti correnti, le lacune ammesse possono usare una stima EFEM storica compatibile, con versione e URL originali. Dati correnti prevalgono; età, stipendio, contratti e appartenenze vecchi non diventano fatti correnti. Nessuna attivazione nativa. Vedi RG-EFEM-SAME-CLUB-FALLBACK e ROSE_REALI_2627_IMPORT_20261117.md.

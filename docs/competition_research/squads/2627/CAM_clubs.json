@@ -1,0 +1,230 @@
+{
+ "source": "squad lists supplied by the user on 2026-12-04; missing places TEST",
+ "clubs": [
+  {
+   "club": "KOH KONG",
+   "page": "user list",
+   "pageDate": "2026-12-04",
+   "coach": "Hok Sochivorn",
+   "players": [
+    {
+     "name": "Touch Samnang",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Touch Pancharong",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Kim Chhaya",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Titeng Morkot",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Men Sopheak Vannaknisai",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Pov Phearith",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "En Vichay",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Alex Acheampong",
+     "pos": "AM",
+     "nat": "GHA",
+     "no": null
+    },
+    {
+     "name": "Kanta Asami",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Sary Matnorotin",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Pur Mengchhay",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Him Rossaly",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Gbenga Ajayi",
+     "pos": "FW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Richard Abiodun",
+     "pos": "FW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Um David",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Mat Sakrovy",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "San Bora",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Meak Daveth",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "TEST",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "TBONG KHMUM",
+   "page": "user list",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Samath Ravy",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Man Sleh",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Slayman Pu Sror",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Slehfa Yilin",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Sar Ary",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Yusof Sma El",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Meut Setsen",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Ker Fin",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Yusof Fa",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Santigie Koroma",
+     "pos": "FW",
+     "nat": "SLE",
+     "no": null
+    },
+    {
+     "name": "Hak Nory",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Bruno Krenkel",
+     "pos": "FW",
+     "nat": "BRA",
+     "no": null
+    },
+    {
+     "name": "Tola Wut",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Taimou Sary",
+     "pos": "FW",
+     "nat": "CAM",
+     "no": null
+    },
+    {
+     "name": "Osa Orobasa",
+     "pos": "LW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "TEST",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null
+    }
+   ]
+  }
+ ]
+}

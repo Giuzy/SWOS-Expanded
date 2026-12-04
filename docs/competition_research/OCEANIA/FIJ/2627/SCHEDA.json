@@ -1,0 +1,18 @@
+{
+ "schema": "SWOS_NEW_COUNTRY_SHEET_1",
+ "world": "2627",
+ "country": "FIJ",
+ "note": "Research only, not certified, not inserted in the game.",
+ "status": "NAMES_ONLY (one search, to confirm)",
+ "competitions": [
+  {
+   "name": "Fiji Premier League"
+  },
+  {
+   "name": "Inter-District Championship"
+  },
+  {
+   "name": "FACT"
+  }
+ ]
+}

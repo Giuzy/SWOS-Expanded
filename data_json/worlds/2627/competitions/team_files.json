@@ -42,6 +42,33 @@
       "file": "teams/AUSTRALIA_2.json",
       "teams": 31,
       "country": 44
+    },
+    {
+      "number": 103,
+      "name": "JORDAN",
+      "file": "teams/JORDAN.json",
+      "teams": 40,
+      "display": "JORDAN",
+      "fifa": "JOR",
+      "region": 84,
+      "confed": 0,
+      "divisions": [
+        {
+          "name": "PRO LEAGUE",
+          "clubs": 10,
+          "competition": 6801410
+        },
+        {
+          "name": "FIRST DIVISION",
+          "clubs": 12,
+          "competition": 6801666
+        },
+        {
+          "name": "SECOND DIVISION",
+          "clubs": 14,
+          "competition": 6801922
+        }
+      ]
     }
   ],
   "aliases": [
@@ -76,6 +103,10 @@
     {
       "from": "194:6",
       "to": "100:6"
+    },
+    {
+      "from": "187:29",
+      "to": "103:1"
     }
   ]
 }

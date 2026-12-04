@@ -1,0 +1,15 @@
+{
+ "schema": "SWOS_NEW_COUNTRY_SHEET_1",
+ "world": "2627",
+ "country": "BRU",
+ "note": "Research only, not certified, not inserted in the game.",
+ "status": "NAMES_ONLY (one search, to confirm)",
+ "competitions": [
+  {
+   "name": "Brunei Super League (13)"
+  },
+  {
+   "name": "FA Cup / Super Cup / second division (to confirm)"
+  }
+ ]
+}

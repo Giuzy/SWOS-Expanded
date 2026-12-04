@@ -287,6 +287,18 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint8_t else_next;
     uint8_t nmembers_of;
     uint32_t members_of[4];
+    /* "rotate":{"step":s,"offset":o} on LISTED / LEAGUE_POOL: the candidates are walked from
+     * (edition year - first year) * s + o, so the places move every season; 0 step = no rotation */
+    uint8_t rotate_step;
+    uint8_t rotate_offset;
+    uint8_t rotate_random;   /* "random":1: the start is drawn every season instead of walking */
+    /* "successor":"FIRST" / "LATER": the source holds only for the edition that follows the first one, or only for
+     * the ones after it (a regulation that changes the number of relegations once); 0 = every edition */
+    uint8_t successor_only;
+    /* LISTED "not_members_of":[competition id,..]: a listed club that already plays in the same-season edition of one
+     * of these is not taken (a reserve list never fields a club twice in one pyramid) */
+    uint8_t nnot_members;
+    uint32_t not_members[3];
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {
@@ -359,6 +371,15 @@ typedef struct ExpCeDef {
     uint32_t xch_champ;
     uint32_t xch_route_club[16];
     uint8_t xch_route_div[16];
+    /* 04/12/2026 PROMOTION PLAY-OFFS (row `exchange` with `brackets`): at the rollover of season Y-1 the
+     * ranks xch_rel_from.. go down, the winners of the two brackets of year Y go up, and the winners of
+     * `xch_po` (year Y: two single ties, bracket runners-up v two members) swap with the member they beat.
+     * `xch_prev` = final table of the season before START (best first): the first edition is composed from
+     * it once the play-offs of the first year are played. Clubs without a routing go to the region with
+     * the most vacancies. */
+    uint8_t xch_nbr,xch_rel_from,xch_nprev;
+    uint32_t xch_br[2],xch_po,xch_prev[16];
+    uint8_t order_by_regional_rank; /* last two entrants (bracket runners-up) best regional rank first */
     uint8_t has_playout,playout_hi,playout_lo,playout_relegated_total;
     uint8_t playout_extra_count,playout_extra_hi[EXP_CE_MAX_PLAYOUT_PAIRS-1u],
             playout_extra_lo[EXP_CE_MAX_PLAYOUT_PAIRS-1u];
@@ -529,6 +550,7 @@ uint32_t ExpCe_LeagueCompetitionId(uint8_t country,uint8_t comp_id,
  * JSON file exists but is malformed (leagues still added). */
 int ExpCe_BuildWorldDefinitions(uint16_t world);
 int ExpCe_LeagueFamilyChainOk(uint8_t country,uint8_t comp_id);
+int ExpCe_FirstMatchDay(const ExpCeDef *d,uint16_t year,int32_t *day);
 int ExpCe_PlanPhaseDays(const ExpCeDef *d,uint16_t year,uint32_t phase,
                         int32_t earliest,uint32_t rounds,int32_t *days);
 

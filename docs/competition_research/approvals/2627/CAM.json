@@ -2,8 +2,10 @@
  "schema": "SWOS_USER_APPROVALS_1",
  "world": "2627",
  "country": "CAM",
- "approvedBy": "user, 03/12/2026: Cambodia P data, last match 29 May, provisional kit/coach where missing, LIFE = LIFE SIHANOUKVILLE and MOI KOMPONG DE = MOI KAMPONG DEWA | 03/12: game rule: Premier League stays at 11 (League 2 champion up, last down, play-off 10th v League 2 2nd, June); coach names given by the user | 03/12: older-season kits accepted; Siem Reap from the user image (Siem Reap FC 2023-24 home maroon, away black) | 03/12: Life uses its 2023-24 kits (white home, light blue away) | 03/12: the 2026-27 screenshot is final for Life, MOI, NagaWorld, Phnom Penh Crown, Svay Rieng (supersedes the 2023-24 Life kits and the OG kits; pink -> white, nearest palette colour) | 03/12: Armed Forces vertical stripes from the 2026-27 screenshot (home red/blue, away blue/red) | 03/12: pink -> purple; Angkor Tiger home orange with white sleeves | 03/12: reserves up to 30 for Svay Rieng and Phnom Penh Crown; League 2 kit colours from the user table (plain shirts; pink -> purple) | 03/12: ISI away orange (user note; white inserts are trim) | 03/12: Phnom Penh City home maroon/white horizontal stripes | 03/12: Hun Sen Cup (4 play-off ties single match, Tbong Khmum direct, 4 TEST clubs, 2 yellows = ban) and Super Cup (double: cup runner-up); play-off dates are an estimate",
+ "approvedBy": "user, 03/12/2026: Cambodia P data, last match 29 May, provisional kit/coach where missing, LIFE = LIFE SIHANOUKVILLE and MOI KOMPONG DE = MOI KAMPONG DEWA | 03/12: game rule: Premier League stays at 11 (League 2 champion up, last down, play-off 10th v League 2 2nd, June); coach names given by the user | 03/12: older-season kits accepted; Siem Reap from the user image (Siem Reap FC 2023-24 home maroon, away black) | 03/12: Life uses its 2023-24 kits (white home, light blue away) | 03/12: the 2026-27 screenshot is final for Life, MOI, NagaWorld, Phnom Penh Crown, Svay Rieng (supersedes the 2023-24 Life kits and the OG kits; pink -> white, nearest palette colour) | 03/12: Armed Forces vertical stripes from the 2026-27 screenshot (home red/blue, away blue/red) | 03/12: pink -> purple; Angkor Tiger home orange with white sleeves | 03/12: reserves up to 30 for Svay Rieng and Phnom Penh Crown; League 2 kit colours from the user table (plain shirts; pink -> purple) | 03/12: ISI away orange (user note; white inserts are trim) | 03/12: Phnom Penh City home maroon/white horizontal stripes | 03/12: Hun Sen Cup (4 play-off ties single match, Tbong Khmum direct, 4 TEST clubs, 2 yellows = ban) and Super Cup (double: cup runner-up); play-off dates are an estimate | 04/12: Hun Sen play-off two legs (18-19/11 and 2-3/12, research note); the four provincial TEST clubs rotate every season (one direct, three in the play-off); the direct one is drawn at random every season",
  "provisionalValues": true,
+ "extraSquads": "squads/2627/CAM_extras.json",
+ "clubSquads": "squads/2627/CAM_clubs.json",
  "competitions": {
   "2627:CAM:LEAGUE_DIVISION:cambodian premier league": {
    "approved": [
@@ -374,9 +376,9 @@
    ],
    "rounds": [
     {
-     "first": "2026-12-02",
-     "last": "2026-12-02",
-     "legs": 1,
+     "first": "2026-11-18",
+     "last": "2026-12-03",
+     "legs": 2,
      "extra_time": 1,
      "away_goals": 0,
      "enter": [
@@ -398,10 +400,17 @@
       {
        "type": "fixed",
        "clubs": [
+        "TBONG KHMUM",
         "BATTAMBANG UTD",
         "PREAH SIHANOUK",
         "KOH KONG"
-       ]
+       ],
+       "count": 3,
+       "rotate": {
+        "step": 1,
+        "random": 1,
+        "offset": 1
+       }
       }
      ]
     },
@@ -434,8 +443,17 @@
       {
        "type": "fixed",
        "clubs": [
-        "TBONG KHMUM"
-       ]
+        "TBONG KHMUM",
+        "BATTAMBANG UTD",
+        "PREAH SIHANOUK",
+        "KOH KONG"
+       ],
+       "count": 1,
+       "rotate": {
+        "step": 1,
+        "random": 1,
+        "offset": 0
+       }
       }
      ]
     },

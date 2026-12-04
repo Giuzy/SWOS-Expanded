@@ -125,6 +125,12 @@ def convert(entry, entrants, comp_id, linked=(), approved=()):
     missing += why
     if _pick(sections, ('format.stages', 'format.playoff')) and not _pick(sections, ('playoffAsCup',)):
         missing.append('format: fase ulteriore (playoff) presente, non ancora convertibile (nessuna fase viene tagliata)')
+    # groups then a knockout between the best of each group (format.groups + format.knockout)
+    groups = _pick(sections, ('format.groups',))
+    knockout = _pick(sections, ('format.knockout',))
+    if bool(groups) != bool(knockout) or (knockout and (groups != 2 or not isinstance(knockout, dict)
+                                                        or not knockout.get('rounds'))):
+        missing.append('format: gironi e fase finale non convertibili (servono due gironi e i turni della fase finale)')
     entrants = list(entrants)
     if isinstance(teams, int) and len(entrants) != teams:
         missing.append('participants: squadre collegate ai record del gioco %d su %d' % (len(entrants), teams))
@@ -163,6 +169,18 @@ def convert(entry, entrants, comp_id, linked=(), approved=()):
                                      'split': {'sizes': split['sizes'], 'carry': split['carry']},
                                      'window': {'first': date.fromordinal(end1.toordinal() + 1).strftime('%m-%d'),
                                                 'last': last.strftime('%m-%d'), 'weekdays': ','.join(days), 'rest': 3}})
+    if knockout:
+        definition['type'] = 2
+        definition['phases'] = [{'kind': 'TABLE', 'groups': groups, 'meetings': meetings, 'qualify': 2, 'pairing': 'POTS',
+                                 'window': {'first': first.strftime('%m-%d'), 'last': knockout['groupsLast'],
+                                            'weekdays': ','.join(days), 'rest': 3}}]
+        for index, r in enumerate(knockout['rounds']):
+            phase = {'kind': 'KNOCKOUT', 'pairing': 'BRACKET', 'higher_home': 1,
+                     'match': {'legs': r['legs'], 'extra_time': 1, 'penalties': 1},
+                     'window': {'first': r['first'], 'last': r['last'], 'weekdays': r['weekdays'], 'rest': 3}}
+            if not index:           # A1 v B2 and B1 v A2, the group winner at home last
+                phase.update(pairing='GROUP_TABLE', pairs=[[1, 1, 2, 2], [2, 1, 1, 2]])
+            definition['phases'].append(phase)
     points = _pick(sections, ('format.points', 'table.points'))
     if isinstance(points, list) and len(points) == 3 and all(isinstance(x, int) for x in points):
         definition['table'] = {'points': points, 'provenance': 'VERIFIED' if entry['fields'].get('format') == 'V' else 'USER_APPROVED'}

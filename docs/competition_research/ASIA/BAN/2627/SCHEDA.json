@@ -1,0 +1,94 @@
+{
+ "schema": "SWOS_NEW_COUNTRY_SHEET_1",
+ "world": "2627",
+ "country": "BAN",
+ "note": "Research only, not certified, not inserted in the game.",
+ "status": "SHEET",
+ "competitions": [
+  {
+   "name": "Bangladesh Football League",
+   "identity": "BAN, senior men, level 1, 2026-27",
+   "participants": [
+    "Dhaka Abahani",
+    "Arambagh KS",
+    "Bangladesh Police",
+    "Bashundhara Kings",
+    "Brothers Union",
+    "Chattogram City",
+    "City Club",
+    "Dhaka Wanderers",
+    "Fakirerpool YMC",
+    "Fortis",
+    "Mohammedan SC",
+    "PWD SC",
+    "Rahmatganj MFS"
+   ],
+   "format": "double round robin (inferred: 24 games each, 156 total); not stated on the season page",
+   "regulation": "3/1/0; title and bottom places: H2H points, H2H GD, H2H goals, GD, discipline, coin (conflict: season page gives points, GD, goals)",
+   "movement": "promoted for 2026-27: Chattogram City, City Club, Dhaka Wanderers; no relegation from 2025-26; count for 2027 MISSING (general rule 2 up 2 down, 10-club era)",
+   "qualification": "champion: AFC Challenge League qualifying 2027-28 (to confirm)",
+   "july1": "NOT_STARTED",
+   "roundDatesBeforeJuly1": "NA",
+   "competitionDays": [
+    "2026-09-18 start",
+    "2026-10-03 Sat",
+    "2026-10-09 Fri",
+    "2026-10-10 Sat",
+    "rest MISSING; end MISSING"
+   ],
+   "evolution": "2007 start (B.League); 9 to 13 clubs; home-and-away restored 2022; 1996-2006 MISSING",
+   "seasonChange": "2026-09-17",
+   "fmCurrentAbility": "MISSING",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bangladesh_Football_League",
+    "https://en.wikipedia.org/wiki/Bangladesh_Football_League"
+   ]
+  },
+  {
+   "name": "Federation Cup",
+   "identity": "BAN, senior men, national cup 2026-27 (38th)",
+   "participants": {
+    "A": [
+     "Dhaka Abahani",
+     "Brothers Union",
+     "Chattogram City",
+     "Fortis",
+     "Fakirerpool YMC",
+     "Rahmatganj MFS"
+    ],
+    "B": [
+     "Arambagh KS",
+     "Bashundhara Kings",
+     "Bangladesh Police",
+     "City Club",
+     "Dhaka Wanderers",
+     "Mohammedan SC",
+     "PWD SC"
+    ]
+   },
+   "format": "two groups (6 and 7); winners to QRF1, runners-up to QRF2, then QRF3 and final; neutral venues, single matches",
+   "regulation": "3/1/0; ties: head-to-head, GD, goals",
+   "movement": "NA",
+   "qualification": "MISSING",
+   "july1": "NOT_STARTED",
+   "roundDatesBeforeJuly1": "NA",
+   "competitionDays": "Tuesdays mostly (midweek): 2026-09-22 to 2027-01-12/19; also 09-23 Wed, 09-25 Fri; knockout dates TBA 2027",
+   "evolution": "founded 1980; 13 clubs in 4 groups before 2024-25; two groups since; not held 1996,1998,2004,2006,2014",
+   "seasonChange": "2026-09-21",
+   "fmCurrentAbility": "NA",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Federation_Cup_(Bangladesh)",
+    "https://en.wikipedia.org/wiki/Federation_Cup_(Bangladesh)"
+   ]
+  },
+  {
+   "name": "Bangladesh Championship League",
+   "identity": "BAN, level 2",
+   "status": "MISSING for 2026-27 (participants, format, dates); generally 10 clubs, 2 promoted, 2 relegated"
+  },
+  {
+   "name": "Challenge Cup / Super Cup / Independence Cup",
+   "status": "Challenge Cup match of 2026-08-21 cancelled; others without any 2026-27 data"
+  }
+ ]
+}

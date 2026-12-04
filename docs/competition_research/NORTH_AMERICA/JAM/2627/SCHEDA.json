@@ -1,0 +1,18 @@
+{
+ "schema": "SWOS_NEW_COUNTRY_SHEET_1",
+ "world": "2627",
+ "country": "JAM",
+ "note": "Research only, not certified, not inserted in the game.",
+ "status": "NAMES_ONLY (one search, to confirm)",
+ "competitions": [
+  {
+   "name": "Jamaica Premier League (14, 2 relegated)"
+  },
+  {
+   "name": "JFF Championship"
+  },
+  {
+   "name": "JFF Champions Cup"
+  }
+ ]
+}

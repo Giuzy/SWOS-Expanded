@@ -38,6 +38,7 @@ typedef struct ExpandedUniversalJsonLeague {
      * (UNKNOWN); every UEFA league declares "FIFA" in league_calendar.json
      * (user 27/11/2026), the other confederations are still to verify. */
     uint8_t intl_breaks;
+    uint8_t deferred_first; /* "deferred_first_edition": no START fixtures, the CE composes the season */
 } ExpandedUniversalJsonLeague;
 /* i-th division row (Fase 2 definitions builder). */
 int ExpandedUniversalJsonLeagues_At(uint32_t i, ExpandedUniversalJsonLeague *out);

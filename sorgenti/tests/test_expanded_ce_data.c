@@ -161,9 +161,9 @@ int main(void)
         {   uint32_t z;
             for(z=0u;z<nsw->pool_n;++z)assert((nsw->pool_clubs[z]>>16)==44u && (nsw->pool_clubs[z]&0xffffu)>=80u);
         }
-        {   /* user 04/12: no promotion to the A-League through the Championship */
+        {   /* user 04/12: no promotion through the Championship; the NPL play-offs move clubs */
             const ExpCeDef *al=ExpCe_Definition(ExpCe_LeagueCompetitionId(44u,88u,0u));
-            assert(al && !al->xch_on);
+            assert(al && al->xch_nbr==2u && al->xch_rel_from==11u && al->xch_nprev==12u && !al->xch_champ);
             puts("AUSTRALIAN_LEAGUE_NO_CUP_EXCHANGE=PASS");
         }
         puts("AUSTRALIAN_REGIONAL_FINALS_FROM_REAL_JSON_NSW_VIC_SIX_TEAMS_QLD_PAGE_BRACKET=PASS");
@@ -174,7 +174,7 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==32u /* + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
+    assert(json==40u /* + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
     assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;

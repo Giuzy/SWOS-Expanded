@@ -1,0 +1,18 @@
+{
+ "schema": "SWOS_NEW_COUNTRY_SHEET_1",
+ "world": "2627",
+ "country": "DOM",
+ "note": "Research only, not certified, not inserted in the game.",
+ "status": "NAMES_ONLY (one search, to confirm)",
+ "competitions": [
+  {
+   "name": "LDF Apertura/Clausura (8)"
+  },
+  {
+   "name": "LDF Expansion"
+  },
+  {
+   "name": "Copa LDF (last seen 2025)"
+  }
+ ]
+}

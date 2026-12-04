@@ -466,6 +466,8 @@ def build(country, work, root=ROOT):
                 continue
             p = club_packet(country, club, research, db, approval.get('provisionalValues', False), notes)
             if p:
+                if club.get('distinctName'):   # a club of this country that shares words with one of another country
+                    p['distinctName'] = True
                 packets[club['name']] = p
     test_names = [n for n in approval.get('testClubs') or [] if native_clubs.ascii_upper(n, 16) not in present]
     for name in test_names:      # real clubs outside every league that only have TEST players (cup entrants)
@@ -566,12 +568,14 @@ def build(country, work, root=ROOT):
     built += retire_test_clubs(work, approval, notes)
     built += region_qualifiers(work, approval, notes)
     built += retire_exchange(work, approval, notes)
+    built += promotion_playoff(work, approval, notes)
     built += winner_slot(work, approval, notes)
     built += federation_cups(work, approval, notes)
     for rule in approval.get('bottomPools') or [approval.get('bottomPool')]:      # before the cups: entrants can be pool clubs
         built += bottom_pool(work, dict(approval, bottomPool=rule), notes)
     built += apply_club_locations(work, country, wps.country_name(country), approval, root, notes)
     movement(doc, approval, entries, actions, notes)
+    explicit_successors(doc, approval, actions, notes, keys)
     n = knockouts(doc, approval, entries, keys, actions, notes, work)
     counts.append(('knockouts', n, len(approval.get('cups') or {}) + len(approval.get('playoffs') or {})))
     built += n
@@ -664,6 +668,34 @@ def apply_coaches(work, country_name, approval, db):
         if changed:
             f.write_bytes(native_clubs.encode(doc))
     return notes
+
+
+def explicit_successors(doc, approval, actions, notes, keys):
+    """"nextEntrants": {competition key: [sources]} -- the participants of the later editions written one by one, for
+    pyramids that movement cannot express; "competition" in a source is a competition key. Applied after movement."""
+    by_key = {c.get('packet_key'): c for c in doc['competitions']}
+    for key, sources in (approval.get('nextEntrants') or {}).items():
+        comp = by_key.get(key)
+        wanted = [s.get('competition') for s in sources if s.get('competition')]
+        if not comp or any(k not in by_key for k in wanted):
+            notes.append('BLOCCATE le squadre successive di %s: competizioni non costruite' % key)
+            continue
+        absent = [n for s in sources for n in s.get('clubs') or [] if native_clubs.ascii_upper(n, 16) not in keys and n not in keys]
+        if absent:
+            notes.append('BLOCCATE le squadre successive di %s: squadre non inserite: %s' % (key, ', '.join(absent)))
+            continue
+        sources = [dict(s, clubs=[keys.get(native_clubs.ascii_upper(n, 16)) or keys[n] for n in s['clubs']])
+                   if s.get('clubs') else s for s in sources]
+        sources = [dict(s, not_members_of=[by_key[k]['id'] for k in s['not_members_of']])
+                   if s.get('not_members_of') else s for s in sources]
+        rows = [from_season(dict(s, competition=by_key[s['competition']]['id']), by_key[s['competition']], comp)
+                if s.get('competition') else dict(s) for s in sources]
+        after = dict(comp, next_entrants=rows)
+        if after != comp:
+            doc['competitions'][doc['competitions'].index(comp)] = after
+            by_key[key] = after
+            prev = actions.get(after['id'])
+            actions[after['id']] = (prev[0] if prev else 'UPDATED', after)
 
 
 def from_season(source, other, league):
@@ -847,12 +879,14 @@ def knockouts(doc, approval, entries, keys, actions, notes, work=None):
                             s = {'source': 'LEAGUE_MEMBERS', 'league': ref, 'skip_qualified': True}
                         elif q['type'] == 'pool':
                             s = {'source': 'LEAGUE_POOL', 'league': ref, 'count': q['count']}
+                            if q.get('also'):
+                                s['clubs'] = [keys[native_clubs.ascii_upper(n, 16)] for n in q['also']]
                         else:
                             s = {'source': 'LEAGUE_RANK', 'league': ref, 'from': q['from'], 'to': q['to'],
                                  'reallocate': True}
                     elif q['type'] in ('same', 'fixed'):
                         same = [keys[native_clubs.ascii_upper(n, 16)] for n in q.get('clubs') or r['enter']]
-                        s = {'source': 'LISTED', 'count': len(same), 'clubs': same}
+                        s = {'source': 'LISTED', 'count': q.get('count') or len(same), 'clubs': same}
                     else:
                         source = by_key.get(q.get('league') or q.get('cup'))
                         if not source:
@@ -863,15 +897,21 @@ def knockouts(doc, approval, entries, keys, actions, notes, work=None):
                         elif q['type'] == 'rank':
                             s = {'source': 'LEAGUE_RANK', 'competition': source['id'], 'from': q['from'],
                                  'to': q['to'], 'reallocate': True}
+                        elif q['type'] == 'runnerup':
+                            s = {'source': 'CUP_RUNNER_UP', 'competition': source['id']}
                         else:
                             s = {'source': 'CUP_WINNER', 'competition': source['id']}
+                    if q.get('rotate'):
+                        s['rotate'] = q['rotate']
+                    if q.get('season_offset'):      # a league that ends after the cup starts: name its season
+                        s['season_offset'] = q['season_offset']
                     if i:
                         s['join_phase'] = i
                     following.append(s)
         if c['kind'] == 'cup':      # fixed places first: a table position then moves down past them
-            order = ('LISTED', 'LEAGUE_POOL', 'LEAGUE_MEMBERS', 'CUP_WINNER', 'LEAGUE_RANK')
+            order = ('LISTED', 'LEAGUE_POOL', 'LEAGUE_MEMBERS', 'CUP_WINNER', 'CUP_RUNNER_UP', 'LEAGUE_RANK')
             if c.get('rankFirst'):      # the positions decide the entry round, the other members follow
-                order = ('LISTED', 'CUP_WINNER', 'LEAGUE_RANK', 'LEAGUE_POOL', 'LEAGUE_MEMBERS')
+                order = ('LISTED', 'CUP_WINNER', 'CUP_RUNNER_UP', 'LEAGUE_RANK', 'LEAGUE_POOL', 'LEAGUE_MEMBERS')
             following.sort(key=lambda s: order.index(s['source']))
         if missing:
             notes.append('BLOCCATA %s: le qualificazioni usano competizioni non costruite: %s' % (key, ', '.join(missing)))
@@ -1127,6 +1167,8 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
                'first_edition': ({'year': c['firstYear'], 'entrants': entrants} if entrants
                                  else {'year': c['firstYear'], 'from_sources': True}),
                'next_entrants': sources(c['next'], c['id'], c['leagueCompId'])}
+        if c.get('orderByRegionalRank'):
+            cup['order_by_regional_rank'] = True
         if 'regionalRank' in c:
             rr = c['regionalRank']
             try:
@@ -1864,11 +1906,38 @@ def retire_exchange(work, approval, notes):
     cal = json.loads(raw)
     row = next(x for x in cal['leagues'] if (x.get('team_number'), x.get('comp_id'), x.get('division'))
                == (spec['country'], spec['compId'], spec['division']))
-    if 'exchange' not in row:
+    if 'exchange' not in row or 'playoff_competition' in row['exchange']:
         return 0
     new = {k: v for k, v in row.items() if k != 'exchange'}
     path.write_bytes(dp.render_array_update(raw, cal, {dp.selector(new): new}, dp.selector))
     notes.append('SCAMBIO CON LA COPPA TOLTO')
+    return 1
+
+
+def promotion_playoff(work, approval, notes):
+    """approval "promotionPlayoff": the top league goes down by rank and by play-off, the brackets and the
+    play-off decide who goes up; its first season is composed after the play-offs (previous final table)."""
+    spec = approval.get('promotionPlayoff')
+    if not spec:
+        return 0
+    import definition_publish as dp
+    path = work / 'data_json/worlds/2627/competitions/league_calendar.json'
+    raw = path.read_bytes()
+    cal = json.loads(raw)
+    row = next(x for x in cal['leagues'] if (x.get('team_number'), x.get('comp_id'), x.get('division'))
+               == (spec['country'], spec['compId'], spec['division']))
+    cups = approval.get('bracketCups') or {}
+    ids = [cups[k]['id'] for k in spec['brackets'] + [spec['playoff']]]
+    exchange = {'bracket_a': ids[0], 'bracket_b': ids[1], 'playoff_competition': ids[2],
+                'relegate_from': spec['relegateFrom'], 'previous': list(spec['previous']),
+                'routing': [{'division': int(d), 'clubs': spec['routing'][d]} for d in sorted(spec['routing'])],
+                'provenance': spec['provenance']}
+    new = dict(row, exchange=exchange, deferred_first_edition=True)
+    if new == row:
+        return 0
+    path.write_bytes(dp.render_array_update(raw, cal, {dp.selector(new): new}, dp.selector))
+    notes.append('SPAREGGI PROMOZIONE: retrocessioni dal %do posto, prima stagione composta dopo gli spareggi'
+                 % spec['relegateFrom'])
     return 1
 
 
@@ -2011,7 +2080,7 @@ def apply_country_menu(work, country, country_name, approval, entries, ce_defs=(
         words = native_clubs.ascii_upper(entries[key]['name'], 60).split()      # "CAMBODIAN LEAGUE 2" -> "LEAGUE 2"
         if len(words) > 1 and words[0].startswith(native_clubs.ascii_upper(country_name, 6)):
             words = words[1:]
-        division_row = {'name': ' '.join(words)[:23], 'clubs': len(comp['clubs'])}
+        division_row = {'name': (comp.get('menuName') or ' '.join(words))[:23], 'clubs': len(comp['clubs'])}
         defined = next((d['id'] for d in ce_defs if d.get('packet_key') == key), None)
         if defined:                      # the row opens this CE competition: calendar, scorers, rules
             division_row['competition'] = defined

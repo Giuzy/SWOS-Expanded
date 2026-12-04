@@ -179,6 +179,7 @@ static int json_load_calendar(void)
                div_number!=(double)(int)div_number)goto failure;
             division=(int)div_number;
         }
+        {int df=0;if(mjson_get_bool(entry,vl,"$.deferred_first_edition",&df)>0)cal.deferred_first=(uint8_t)(df!=0);}
         if(mjson_get_string(entry,vl,"$.extra_weekdays",text,sizeof text)<0 ||
            !ExpandedUniversalJsonLeagues_ParseWeekdays(
                text,&cal.extra_weekdays))
@@ -257,6 +258,7 @@ static int json_load_calendar(void)
             if(r->has_calendar)goto failure; /* duplicate calendar row */
             if(!ExpPair_ValidExtras(r->declared_clubs,r->meetings,&cal.extras))goto failure;
             r->extras=cal.extras;
+            r->deferred_first=cal.deferred_first;
             r->cal=cal.cal;
             r->intl_breaks=cal.intl_breaks;
             memcpy(r->cal_invalid,cal.cal_invalid,sizeof r->cal_invalid);

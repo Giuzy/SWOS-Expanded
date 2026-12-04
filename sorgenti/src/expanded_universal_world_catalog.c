@@ -882,6 +882,7 @@ int ExpandedUniversalCatalog_Seal(void)
         if(!ExpCeHistory_Load(&history))return 0;
         for(i=0;i<s_catalog.nleagues;++i){
             const CatalogLeague *l=&s_catalog.leagues[i];
+            if(l->rule.deferred_first)continue;
             const ExpCeHistorySeed *s=ExpCeHistory_Find(&history,l->country,l->comp_id,l->division,World_FirstYear());
             if(s)++matched;
             if(!cat_make_league(l,s)){

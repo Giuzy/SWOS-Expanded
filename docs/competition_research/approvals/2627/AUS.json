@@ -541,7 +541,10 @@
     "Modbury Jets",
     "Adelaide Croatia Raiders"
    ],
-   "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+   "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203); user 04/12/2026 'aggiungi squadre': Cumberland United (existing record, SA cup club) joins the pool",
+   "nativeClubs": [
+    "44:60"
+   ]
   },
   {
    "country": 44,
@@ -565,20 +568,7 @@
   "CUMBERLAND UNITED",
   "KINGBOROUGH LIONS",
   "N SUNSHINE EAGLES",
-  "BRUNSWICK JUVENT.",
-  "TEST REGIONAL 01",
-  "TEST REGIONAL 02",
-  "TEST REGIONAL 03",
-  "TEST REGIONAL 04",
-  "TEST REGIONAL 05",
-  "TEST REGIONAL 06",
-  "TEST REGIONAL 07",
-  "TEST REGIONAL 08",
-  "TEST REGIONAL 09",
-  "TEST REGIONAL 10",
-  "TEST REGIONAL 11",
-  "TEST REGIONAL 12",
-  "TEST COPPA ITALIA"
+  "BRUNSWICK JUVENT."
  ],
  "startHistory": "history/2627/AUS.json",
  "regionQualifiers": {
@@ -609,17 +599,6 @@
    }
   ],
   "provenance": "2026 rule (AUSTRALIAN_CHAMPIONSHIP.json authentic.qualification): one NPL regular premier per federation, next eligible if foundation or ineligible; reserve sides excluded as in NSW/VIC/QLD; user 04/12 'guarda la matrice'"
- },
- "exchangeRoutingPending": {
-  "country": 44,
-  "compId": 88,
-  "division": 0,
-  "clubs": {
-   "44:1": 4,
-   "44:2": 5,
-   "44:10": 6
-  },
-  "provenance": "user 04/12/2026 ('finisci tutto' after the proposal): Newcastle to Northern NSW, Adelaide to South Australia, Perth to Western Australia"
  },
  "retireExchange": {
   "country": 44,
@@ -922,7 +901,7 @@
    "firstYear": 2026,
    "leagueCompId": 88,
    "expiry": {
-    "date": "10-01",
+    "date": "09-29",
     "year_offset": 0
    },
    "match": {
@@ -998,7 +977,7 @@
    "firstYear": 2026,
    "leagueCompId": 88,
    "expiry": {
-    "date": "10-01",
+    "date": "09-29",
     "year_offset": 0
    },
    "match": {
@@ -1066,6 +1045,61 @@
      ]
     }
    ]
+  },
+  "2627:AUS:NATIONAL_CUP:a-league playoff": {
+   "id": 2887938,
+   "name": "A-LEAGUE PLAYOFF",
+   "country": 44,
+   "firstYear": 2026,
+   "leagueCompId": 88,
+   "expiry": {
+    "date": "10-02",
+    "year_offset": 0
+   },
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "provenance": "GAME_TEMPLATE",
+    "source": "A-League Men match card (user 04/12: extra time and penalties)"
+   },
+   "next": [
+    {
+     "rank": 0,
+     "from": 9,
+     "to": 10
+    },
+    {
+     "runnerUp": "2627:AUS:NATIONAL_CUP:npl promotion a"
+    },
+    {
+     "runnerUp": "2627:AUS:NATIONAL_CUP:npl promotion b"
+    }
+   ],
+   "orderByRegionalRank": true,
+   "source": "user 04/12/2026: losing finalists v A-League 9th and 10th (better ranked loser v 10th), single match at the A-League side, 30 September",
+   "rounds": [
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "09-30",
+     "last": "09-30",
+     "ties": [
+      [
+       "S2",
+       "S3"
+      ],
+      [
+       "S1",
+       "S4"
+      ]
+     ]
+    }
+   ]
   }
  },
  "syntheticGateAccepted": {
@@ -1074,5 +1108,55 @@
    2885122,
    2885378
   ]
+ },
+ "promotionPlayoff": {
+  "country": 44,
+  "compId": 88,
+  "division": 0,
+  "brackets": [
+   "2627:AUS:NATIONAL_CUP:npl promotion a",
+   "2627:AUS:NATIONAL_CUP:npl promotion b"
+  ],
+  "playoff": "2627:AUS:NATIONAL_CUP:a-league playoff",
+  "relegateFrom": 11,
+  "previous": [
+   "44:1",
+   "44:2",
+   "44:3",
+   "44:4",
+   "44:5",
+   "44:6",
+   "44:7",
+   "44:8",
+   "44:9",
+   "44:10",
+   "44:11",
+   "44:12"
+  ],
+  "routing": {
+   "1": [
+    "44:5",
+    "44:7",
+    "44:9",
+    "44:12"
+   ],
+   "2": [
+    "44:4",
+    "44:6"
+   ],
+   "3": [
+    "44:11"
+   ],
+   "4": [
+    "44:1"
+   ],
+   "5": [
+    "44:2"
+   ],
+   "6": [
+    "44:10"
+   ]
+  },
+  "provenance": "user 04/12/2026 (approved rules, 'finisci'); 2025/26 final table from en.wikipedia 2025-26 A-League Men read 2026-12-04; New Zealand clubs go to the Australian NPL with most vacancies"
  }
 }

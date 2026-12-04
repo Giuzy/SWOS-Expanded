@@ -1,5 +1,7 @@
-[START] 2026-12-04T01:14:21+01:00 | INSERIMENTO
+[START] 2026-12-04T15:54:19+01:00 | INSERIMENTO
 [LOG] diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log
+[LOG COMPLETO] C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\log\INSERIMENTO_COMPETIZIONI.log
+[ARGOMENTI] []
 RIPRESA: l'esecuzione precedente era stata interrotta (nessun [END]); ultima riga: ERRORE: ESITO 3221225786. CONSULTARE IL LOG TECNICO.
 INSERITORE UNIVERSALE | SOLO DATI VERIFICATI | LOG TECNICO SU DISCO
 PASS packets schema / states kept / dependencies / P not published without approval
@@ -9,7 +11,7 @@ PASS compile_ce ready / P blocked / NOT CONNECTED / idempotent merge / hand-writ
 PASS gate verdicts / changed league IDs / complete changed editions / baseline regressions
 PASS review: P becomes V only on an explicit yes, atomic with backup
 PASS operator UI field scope and July applicability
-PASS persistent inserter menu / same-scope apply / repeat / cancel / explicit exit
+PASS persistent inserter menu / same-scope apply / repeat / cancel / explicit exit / bookmark workflow
 PASS blocker-only required fields / pre-gate, candidate, evidence status and reviewed-alias labels
 PASS reviewed candidate intake / edition / no alias guessing / additive checkpoint / idempotence
 PASS evidence_links: exact dossier/section, edition guard, ordered assessments with history, no spill
@@ -34,5 +36,171 @@ PASS native_clubs: country files, segments past 256, manifest, guest migration w
 @@SWOS_UI@@ 3 - VERIFICA DATI E LACUNE (SOLA LETTURA)
 @@SWOS_UI@@ 4 - RICERCA MIRATA PER CAMPO
 @@SWOS_UI@@ 5 - VISUALIZZA SOLTANTO I BLOCCHI
+@@SWOS_UI@@ 6 - IMPORTA FILE PREFERITI / CREA LACUNE PER PAESE
 @@SWOS_UI@@ 0 - ESCI
-ERRORE: ESITO 3221225786. CONSULTARE IL LOG TECNICO.
+@@SWOS_UI@@ 
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ PAESI DISPONIBILI
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@   1. AFG AFGHANISTAN            2. ALB ALBANIA            
+@@SWOS_UI@@   3. ALG ALGERIA                4. ASA AMERICAN SAMOA     
+@@SWOS_UI@@   5. AND ANDORRA                6. ANG ANGOLA             
+@@SWOS_UI@@   7. AIA ANGUILLA               8. ATG ANTIGUA-BARBUDA    
+@@SWOS_UI@@   9. ARG ARGENTINA             10. ARM ARMENIA            
+@@SWOS_UI@@  11. ARU ARUBA                 12. AUS AUSTRALIA          
+@@SWOS_UI@@  13. AUT AUSTRIA               14. AZE AZERBAIJAN         
+@@SWOS_UI@@  15. BAH BAHAMAS               16. BHR BAHRAIN            
+@@SWOS_UI@@  17. BAN BANGLADESH            18. BRB BARBADOS           
+@@SWOS_UI@@  19. BLR BELARUS               20. BEL BELGIUM            
+@@SWOS_UI@@  21. BLZ BELIZE                22. BEN BENIN              
+@@SWOS_UI@@  23. BER BERMUDA               24. BHU BHUTAN             
+@@SWOS_UI@@  25. BOL BOLIVIA               26. BIH BOSNIA-HERZ.       
+@@SWOS_UI@@  27. BOT BOTSWANA              28. BRA BRAZIL             
+@@SWOS_UI@@  29. VGB BRIT. VIRGIN IS.      30. BRU BRUNEI             
+@@SWOS_UI@@  31. BUL BULGARIA              32. BFA BURKINA FASO       
+@@SWOS_UI@@  33. BDI BURUNDI               34. CAM CAMBODIA           
+@@SWOS_UI@@  35. CMR CAMEROON              36. CAN CANADA             
+@@SWOS_UI@@  37. CPV CAPE VERDE            38. CAY CAYMAN ISLANDS     
+@@SWOS_UI@@  39. CTA CENTRAL AFRICA        40. CHA CHAD               
+@@SWOS_UI@@  41. CHI CHILE                 42. CHN CHINA              
+@@SWOS_UI@@  43. COL COLOMBIA              44. COM COMOROS            
+@@SWOS_UI@@  45. CGO CONGO                 46. COK COOK ISLANDS       
+@@SWOS_UI@@  47. CRC COSTA RICA            48. CRO CROATIA            
+@@SWOS_UI@@  49. CUB CUBA                  50. CUW CURACAO            
+@@SWOS_UI@@  51. CYP CYPRUS                52. CZE CZECHIA            
+@@SWOS_UI@@  53. DEN DENMARK               54. DJI DJIBOUTI           
+@@SWOS_UI@@  55. DMA DOMINICA              56. DOM DOMINICAN REP.     
+@@SWOS_UI@@  57. COD DR CONGO              58. ECU ECUADOR            
+@@SWOS_UI@@  59. EGY EGYPT                 60. SLV EL SALVADOR        
+@@SWOS_UI@@  61. ENG ENGLAND               62. EQG EQUAT. GUINEA      
+@@SWOS_UI@@  63. ERI ERITREA               64. EST ESTONIA            
+@@SWOS_UI@@  65. SWZ ESWATINI              66. ETH ETHIOPIA           
+@@SWOS_UI@@  67. FRO FAROE ISLES           68. FIJ FIJI               
+@@SWOS_UI@@  69. FIN FINLAND               70. FRA FRANCE             
+@@SWOS_UI@@  71. GAB GABON                 72. GAM GAMBIA             
+@@SWOS_UI@@  73. GEO GEORGIA               74. GER GERMANY            
+@@SWOS_UI@@  75. GHA GHANA                 76. GIB GIBRALTAR          
+@@SWOS_UI@@  77. GRE GREECE                78. GRN GRENADA            
+@@SWOS_UI@@  79. GUM GUAM                  80. GUA GUATEMALA          
+@@SWOS_UI@@  81. GUI GUINEA                82. GNB GUINEA-BISSAU      
+@@SWOS_UI@@  83. GUY GUYANA                84. HAI HAITI              
+@@SWOS_UI@@  85. NED HOLLAND               86. HON HONDURAS           
+@@SWOS_UI@@  87. HKG HONG KONG             88. HUN HUNGARY            
+@@SWOS_UI@@  89. ISL ICELAND               90. IND INDIA              
+@@SWOS_UI@@  91. IDN INDONESIA             92. GLOBAL_2627 INTERNAZIONALI 2627
+@@SWOS_UI@@  93. GLOBAL_9697 INTERNAZIONALI 9697   94. IRN IRAN               
+@@SWOS_UI@@  95. IRQ IRAQ                  96. ISR ISRAEL             
+@@SWOS_UI@@  97. ITA ITALY                 98. CIV IVORY COAST        
+@@SWOS_UI@@  99. JAM JAMAICA              100. JPN JAPAN              
+@@SWOS_UI@@ 101. JOR JORDAN               102. KAZ KAZAKHSTAN         
+@@SWOS_UI@@ 103. KEN KENYA                104. KOS KOSOVO             
+@@SWOS_UI@@ 105. KUW KUWAIT               106. KGZ KYRGYZSTAN         
+@@SWOS_UI@@ 107. LAO LAOS                 108. LVA LATVIA             
+@@SWOS_UI@@ 109. LBN LEBANON              110. LES LESOTHO            
+@@SWOS_UI@@ 111. LBR LIBERIA              112. LBY LIBYA              
+@@SWOS_UI@@ 113. LIE LIECHTENSTEIN        114. LTU LITHUANIA          
+@@SWOS_UI@@ 115. LUX LUXEMBOURG           116. MAC MACAU              
+@@SWOS_UI@@ 117. MAD MADAGASCAR           118. MWI MALAWI             
+@@SWOS_UI@@ 119. MAS MALAYSIA             120. MDV MALDIVES           
+@@SWOS_UI@@ 121. MLI MALI                 122. MLT MALTA              
+@@SWOS_UI@@ 123. MTN MAURITANIA           124. MRI MAURITIUS          
+@@SWOS_UI@@ 125. MEX MEXICO               126. MDA MOLDOVA            
+@@SWOS_UI@@ 127. MNG MONGOLIA             128. MNE MONTENEGRO         
+@@SWOS_UI@@ 129. MSR MONTSERRAT           130. MAR MOROCCO            
+@@SWOS_UI@@ 131. MOZ MOZAMBIQUE           132. MYA MYANMAR            
+@@SWOS_UI@@ 133. NAM NAMIBIA              134. NEP NEPAL              
+@@SWOS_UI@@ 135. NCL NEW CALEDONIA        136. NZL NEW ZEALAND        
+@@SWOS_UI@@ 137. NCA NICARAGUA            138. NIG NIGER              
+@@SWOS_UI@@ 139. NGA NIGERIA              140. PRK NORTH KOREA        
+@@SWOS_UI@@ 141. MKD NORTH MACEDONIA      142. NIR NORTHERN IRELAND   
+@@SWOS_UI@@ 143. NOR NORWAY               144. OMA OMAN               
+@@SWOS_UI@@ 145. PAK PAKISTAN             146. PLE PALESTINE          
+@@SWOS_UI@@ 147. PAN PANAMA               148. PNG PAPUA NEW GUINEA   
+@@SWOS_UI@@ 149. PAR PARAGUAY             150. PER PERU               
+@@SWOS_UI@@ 151. PHI PHILIPPINES          152. POL POLAND             
+@@SWOS_UI@@ 153. POR PORTUGAL             154. PUR PUERTO RICO        
+@@SWOS_UI@@ 155. QAT QATAR                156. IRL REPUBLIC IRELAND   
+@@SWOS_UI@@ 157. ROU ROMANIA              158. RUS RUSSIA             
+@@SWOS_UI@@ 159. RWA RWANDA               160. SAM SAMOA              
+@@SWOS_UI@@ 161. SMR SAN MARINO           162. STP SAO TOME           
+@@SWOS_UI@@ 163. KSA SAUDI ARABIA         164. SCO SCOTLAND           
+@@SWOS_UI@@ 165. SEN SENEGAL              166. SRB SERBIA             
+@@SWOS_UI@@ 167. SEY SEYCHELLES           168. SLE SIERRA LEONE       
+@@SWOS_UI@@ 169. SGP SINGAPORE            170. SVK SLOVAKIA           
+@@SWOS_UI@@ 171. SVN SLOVENIA             172. SOL SOLOMON ISLANDS    
+@@SWOS_UI@@ 173. SOM SOMALIA              174. RSA SOUTH AFRICA       
+@@SWOS_UI@@ 175. KOR SOUTH KOREA          176. SSD SOUTH SUDAN        
+@@SWOS_UI@@ 177. ESP SPAIN                178. SRI SRI LANKA          
+@@SWOS_UI@@ 179. SKN ST. KITTS-NEVIS      180. LCA ST. LUCIA          
+@@SWOS_UI@@ 181. VIN ST. VINCENT          182. SDN SUDAN              
+@@SWOS_UI@@ 183. SUR SURINAM              184. SWE SWEDEN             
+@@SWOS_UI@@ 185. SUI SWITZERLAND          186. SYR SYRIA              
+@@SWOS_UI@@ 187. TAH TAHITI               188. TPE TAIWAN             
+@@SWOS_UI@@ 189. TJK TAJIKISTAN           190. TAN TANZANIA           
+@@SWOS_UI@@ 191. THA THAILAND             192. TLS TIMOR-LESTE        
+@@SWOS_UI@@ 193. TOG TOGO                 194. TGA TONGA              
+@@SWOS_UI@@ 195. TRI TRINIDAD-TOBAGO      196. TUN TUNISIA            
+@@SWOS_UI@@ 197. TUR TURKEY               198. TKM TURKMENISTAN       
+@@SWOS_UI@@ 199. TCA TURKS-CAICOS         200. UGA UGANDA             
+@@SWOS_UI@@ 201. UKR UKRAINE              202. UAE UNITED ARAB EMIS   
+@@SWOS_UI@@ 203. USA UNITED STATES        204. URU URUGUAY            
+@@SWOS_UI@@ 205. VIR US VIRGIN IS.        206. UZB UZBEKISTAN         
+@@SWOS_UI@@ 207. VAN VANUATU              208. VEN VENEZUELA          
+@@SWOS_UI@@ 209. VIE VIETNAM              210. WAL WALES              
+@@SWOS_UI@@ 211. YEM YEMEN                212. ZAM ZAMBIA             
+@@SWOS_UI@@ 213. ZIM ZIMBABWE           
+@@SWOS_UI@@ NUMERO O SIGLA DEL PAESE (0 = INDIETRO):
+@@SWOS_UI@@ 
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ PREFERITI / LACUNE - ENG
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ Solo club del catalogo selezionato. Originali JSON/GZIP conservati.
+@@SWOS_UI@@ Ricerca automatica degli archivi JSON/GZIP dei preferiti nel repository.
+@@SWOS_UI@@ 
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ IMPORTAZIONE OFFLINE E LACUNE ENG
+@@SWOS_UI@@ ================================================================
+Roster work database: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\results_2627\research.sqlite3.restart
+Traceback (most recent call last):
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\collect_names.py", line 1000, in <module>
+    if __name__=="__main__":launch()
+                            ^^^^^^^^
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\collect_names.py", line 979, in launch
+    main(baseline)
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\collect_names.py", line 525, in main
+    store=Store(path,dbpath)
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\roster_storage.py", line 206, in __init__
+    seed=load_snapshot(path)
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\roster_storage.py", line 41, in load_snapshot
+    shard=read(path.parent/"countries"/(c+".json"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\SWOS_Roster_Research\roster_storage.py", line 16, in read
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xgiuz\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+@@SWOS_UI@@ ESITO 1. Dati validi conservati; dettagli nel log.
+@@SWOS_UI@@ 
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ SWOS EXPANDED - INSERIMENTO DATI
+@@SWOS_UI@@ ================================================================
+@@SWOS_UI@@ 1 - INSERISCI TUTTO IL VERIFICATO
+@@SWOS_UI@@ 2 - INSERISCI PER PAESE / CONFEDERAZIONE / COMPETIZIONE
+@@SWOS_UI@@ 3 - VERIFICA DATI E LACUNE (SOLA LETTURA)
+@@SWOS_UI@@ 4 - RICERCA MIRATA PER CAMPO
+@@SWOS_UI@@ 5 - VISUALIZZA SOLTANTO I BLOCCHI
+@@SWOS_UI@@ 6 - IMPORTA FILE PREFERITI / CREA LACUNE PER PAESE
+@@SWOS_UI@@ 0 - ESCI
+
+LOG COMPLETO: C:\Users\xgiuz\Downloads\Repo SWOS expanded\SWOS-Expanded\diagnostica\log\INSERIMENTO_COMPETIZIONI.log
+
+[END] 2026-12-04T15:56:42+01:00 | EXIT=0 | TOTAL TIME=00:02:22

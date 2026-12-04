@@ -10629,6 +10629,787 @@
      "nat": "AUS",
      "no": null,
      "edition": "24.3.0"
+    },
+    {
+     "name": "Alfie Knight",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Cristiano Farfan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Henri Knight",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Louis Sollitt",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Malise Mpunga",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Tadiswa Mutyavaviri",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Tadiwanashe Kuzamba",
+     "pos": "RB",
+     "nat": "ZIM",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Will Freney",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "TEST",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "test keeper approved by the user"
+    }
+   ]
+  },
+  {
+   "club": "MARLIN COAST RGR",
+   "page": "user list",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jayden Batt",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Kevin Ward",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Hiroto Akiyoshi",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Charlie Beverley",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Sam Humphries",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Rhys Murphy",
+     "pos": "LB",
+     "nat": "IRL",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Sergio Sendra",
+     "pos": "RB",
+     "nat": "ESP",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Hayden Stevens",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Jack Edwards",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Darcy Fitzroy",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Fabrice Kouby",
+     "pos": "LW",
+     "nat": "CIV",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Lilian Marteaux",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Jerson Olachica",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Lennox Fannon",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Cooper Kennedy",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Chris O'Hare",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Oscar Rodriguez",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Joshua Taylor",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Harrison Morris",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Jonnie Dempsey",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Joshua Pin",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Sergio Ferrer",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Terry Fannon",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "Josh De Nittis",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null,
+     "from": "efem"
+    }
+   ],
+   "coach": "Chris O'Hare"
+  },
+  {
+   "club": "AZZURRI UNITED",
+   "page": "user list",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Luis Jaramillo",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Nelson Nheu",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Maki Ushindi",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Wilfred Munn",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Humbleman Mbukana",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Alex Turner",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Remo Merlo",
+     "pos": "CB",
+     "nat": "USA",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Samson Mashimango",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Gabriel Pablo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Cai Pritchard",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Reilly Minigutti",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Justin Pablo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Charles Aidoo Jr.",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Marco Vlahos",
+     "pos": "AM",
+     "nat": "USA",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Safari Mukudju",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Andreas D'Arrigo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Julian Smith",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Citta Doughty",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Christiano Batista",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Nathaniel Paredes",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "efem"
+    },
+    {
+     "name": "Peter Roditis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "efem"
+    }
+   ]
+  },
+  {
+   "club": "ADELAIDE UTD II",
+   "page": "Adelaide United Football Club (Youth)",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "ALI MOHTASHAMI",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "AMARA TOURE",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "BAE VERSACE",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "CHRIS IRAKOZE",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "DANIEL WOJCIK",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "DAVID KABAZO",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "DEKLAN COOPER-NDAMBUKI",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "EMERSON KOENIG",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "FABIAN GRELLI",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "HENRY LYNCH",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "HUGO NG",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "ILUKA WOOTTON",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "JEROME SCARFO",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "JOEL OCHIENG",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "KALAN ALAGICH",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "KASPAR KUZMAN",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "KERON LONGHE",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "LARIS CESKO",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "LIAM STAM",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "LUKA BLAZEVIC",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "LUKE HURST",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "MITCHELL KNIGHT",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "MUTSA MUPANDAWANA",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "RIAD RARHIDI",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    },
+    {
+     "name": "SAJJAD ALI NASIRI",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "dossier"
+    }
+   ]
+  },
+  {
+   "club": "CASUARINA",
+   "page": "user list",
+   "pageDate": "2026-12-04",
+   "coach": "Zelio Casimiro",
+   "players": [
+    {
+     "name": "Nelson Nheu",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": 1,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "TEST",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Andrade",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": 3,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Ryan Newall",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": 2,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Gordon Pereira",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 4,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Aidan Pereira",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 5,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Reza Passmore",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 6,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Mark Casimiro",
+     "pos": "CM",
+     "nat": "TLS",
+     "no": 7,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Jacob Leonard",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 8,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Imam Mukhlis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 10,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Dylan Newall",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 11,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Raoel Yakub",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 12,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Quinlan Tran",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 13,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Jari McRae van Lingen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": 14,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Dylan Vong",
+     "pos": "CM",
+     "nat": "TLS",
+     "no": 15,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Robert Kilmartin",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": 9,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Connor Gallacher",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Marley Austin",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Sebastian Smith",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "user list 2026-12-04"
+    },
+    {
+     "name": "Anwar Ababor",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bradley Douglas",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brayden Mclennan",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cory Davis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Davarone Da Costa Hill",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Edson Dos Reis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Dempster",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Smith",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Vong",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jamie Keane",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kurtis Smith",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
     }
    ]
   }

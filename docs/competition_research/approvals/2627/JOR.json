@@ -1,0 +1,5019 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "JOR",
+ "approvedBy": "user, 04/12/2026: implement the decided Jordan leagues and cups; skills zero, EFEM attributes kept in research; TEST up to 16; pool for the third division; provisional kit/coach where not found; First Division relegates 4 this season and 2 from 2027-28, every other movement 2 from 2027-28 (no official source for later seasons) | 04/12 (later): First Division stays at 12 (2 up, 2 down every season); Second Division relegates 4 and takes 4 from the Third this season, 2 and 2 from 2027-28",
+ "provisionalValues": true,
+ "extraSquads": "squads/2627/JOR_extras.json",
+ "competitions": {
+  "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league": {
+   "approved": [
+    "competitionDays",
+    "format",
+    "participants",
+    "regulation",
+    "roundDates"
+   ],
+   "clubs": [
+    {
+     "name": "AL-HUSSEIN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Yazid Abulaila",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Murad Al-Faluji",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Al-Kawamleh",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Brayan Riascos",
+       "pos": "ST",
+       "nat": "COL",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Al-Mardi",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Nasib",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohamed Rayhi",
+       "pos": "LW",
+       "nat": "MAR",
+       "no": null
+      },
+      {
+       "name": "Pedro Henrique",
+       "pos": "CB",
+       "nat": "BRA",
+       "no": null
+      },
+      {
+       "name": "Yousef Abu Al-Jazar",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Assaf",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Shawkat",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Masoud Juma",
+       "pos": "ST",
+       "nat": "KEN",
+       "no": null
+      },
+      {
+       "name": "Ahmed Bani",
+       "pos": "RW",
+       "nat": "ROU",
+       "no": null
+      },
+      {
+       "name": "Aref Al-Haj",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Al-Attar",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yousef Qashi",
+       "pos": "CM",
+       "nat": "GER",
+       "no": null
+      },
+      {
+       "name": "Hashem Al-Mubaidin",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Salman",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Adham Al-Quraishi",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saleem Obaid",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Seif Darwish",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ali Hajabi",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Tha'er",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Ayman",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Asem Abu Al-Teen",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Obieda Al-Namarneh",
+       "pos": "LM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Muhammad Abu Al-Sukkar",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qusai Al-Battat",
+       "pos": "LB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Yousef Hassan",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Salahaldeen Farash",
+       "pos": "AM",
+       "nat": "LUX",
+       "no": null
+      }
+     ],
+     "coachName": "Ahmed Hayel Arshidat",
+     "kitOverride": {
+      "primary": [
+       9,
+       9,
+       0
+      ],
+      "secondary": [
+       2,
+       2,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL FAISALY AMMAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Abdallah Al-Fakhouri",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Nour Bani Attiah",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdel Rahman Al-Talalga",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Ersan",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ehsan Haddad",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Noor Al-Rawabdeh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Jean Charles Ahoua",
+       "pos": "AM",
+       "nat": "CIV",
+       "no": null
+      },
+      {
+       "name": "Hossam Abu Al-Dahab",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Salaah Al-Yahyaei",
+       "pos": "CM",
+       "nat": "OMA",
+       "no": null
+      },
+      {
+       "name": "Cláudio Maradona",
+       "pos": "LW",
+       "nat": "BRA",
+       "no": null
+      },
+      {
+       "name": "Saïdou Simporé",
+       "pos": "DM",
+       "nat": "BFA",
+       "no": null
+      },
+      {
+       "name": "Amin Al-Shanaineh",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Reziq Bani Hani",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ghaith Al-Madadha",
+       "pos": "LM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Wilfried Eza",
+       "pos": "ST",
+       "nat": "CIV",
+       "no": null
+      },
+      {
+       "name": "Majdi Al-Attar",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Al-Awadat",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Hani",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Waseem Al-Riyalat",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Camilo Saldaña",
+       "pos": "LB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Fadel Haikel",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Badawi",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Muhannad Khairallah",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qutaiba Al-Ajalin",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Haddad",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qusai Al-Mansoori",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Malek Allan",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Aon Al-Maharmeh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Al-Khob",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hammadi",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Tarek Mostafa",
+     "kitOverride": {
+      "primary": [
+       7,
+       7,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL WEHDAT",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Mohammed Al-Emwase",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Erbash",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Tarayreh",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Thatayaone Ditlhokwe",
+       "pos": "CB",
+       "nat": "BOT",
+       "no": null
+      },
+      {
+       "name": "Bouly Sambou",
+       "pos": "ST",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Amer Jamous",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mustafa Kamal",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Rateb",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Feras Shelbaieh",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Abu Warda",
+       "pos": "RW",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Mohammad Abu Hazeem",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Arafat Al-Haj",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Daniel Afaneh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Bashar Al-Diabat",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Faouzi Abdoul Mutalib",
+       "pos": "DM",
+       "nat": "MAR",
+       "no": null
+      },
+      {
+       "name": "Baffa Diop",
+       "pos": "AM",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Harahsheh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Shoqi Al-Quz'a",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Muhaisen Abu Jablah",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Fadi Mahmoud Awad",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ayham Al-Samamreh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yaseen Al-Kakouri",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Al-Azazmeh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamza Al-Naeem",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Sabreh",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Mawaly",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Jaime Siaj",
+       "pos": "ST",
+       "nat": "ESP",
+       "no": null
+      },
+      {
+       "name": "Abdel-Halim Al-Zugheir",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Karam Abu Shaban",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Nouraldain Yaseen",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Waseem Al-Bzour",
+     "kitOverride": {
+      "primary": [
+       8,
+       8,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL RAMTHA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Antoine Awad",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Ali",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Al-Shogran",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mussab Al-Laham",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Serge Badjo",
+       "pos": "CB",
+       "nat": "CIV",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Salman",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alfusainey Gassama",
+       "pos": "ST",
+       "nat": "GAM",
+       "no": null
+      },
+      {
+       "name": "Majd Al-Zoubi",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Khalil",
+       "pos": "CB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Hayel Al-Diabat",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ja'far Samarah",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Moghrabi",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yousef Hassan",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Majd Al-Zayed",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Azeez Oseni",
+       "pos": "AM",
+       "nat": "NGA",
+       "no": null
+      },
+      {
+       "name": "Abdallah Al-Mnayyes",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hussein Al-Rushdan",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohamad Bani Domi",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdulrahman Al-Drayseh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moamen Al-Saket",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Al-Diabat",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abd Al-Razzaq Al-Refaei",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hussein Al-Diabat",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Izz Alden Abu Aqawlah",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Al-Awaqlah",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Baytar",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Rodion Gacanin"
+    },
+    {
+     "name": "AL SALT",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Ahmad Juaidi",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ammar Tohan",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ebedebiri Endurance",
+       "pos": "CB",
+       "nat": "NGA",
+       "no": null
+      },
+      {
+       "name": "Omar Hani",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Abdelaal",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Essam Al-Smeri",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Faisal Abu Shanab",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Maher Al-Shuhri",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Aburiziq",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Assam",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hossam Abu Saada",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saleh Fraij",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Yasin",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Abu Aqoleh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamza Zeyad",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Daniel Kalu",
+       "pos": "ST",
+       "nat": "NGA",
+       "no": null
+      },
+      {
+       "name": "Ibrahim Al-Jedi",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Hasanain",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdelrahman Al-Khdour",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ali Abu Qadoom",
+       "pos": "LB",
+       "nat": "OMA",
+       "no": null
+      },
+      {
+       "name": "Suhaib Al-Qadi",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qais Al-Shwashri",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Jafar Al-Dahleh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamza Al-Ghobish",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Sulaimon Babatunde",
+       "pos": "LW",
+       "nat": "NGA",
+       "no": null
+      },
+      {
+       "name": "Ibrahim Al-Rajbi",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Adnan Al-Khateeb",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ammar Al-Zboun",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Raed Assaf"
+    },
+    {
+     "name": "AL JAZEERA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Qais Abassi",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saif Nseerat",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saif Abu Hazeem",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Salem Al-Ajalin",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Thalji",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Bakary N'Diaye",
+       "pos": "CB",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Yaseen Al-Bakhit",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Sanad Jaarah",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alaa Dayyeh",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Iyad Tommalieh",
+       "pos": "CB",
+       "nat": "UKR",
+       "no": null
+      },
+      {
+       "name": "Rawad Abu Khizran",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yahya Al-Bakheet",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamad Al-Balawneh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Masheh",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Rashid Shawahna",
+       "pos": "AM",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Ibrahim Al-Jwabri",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdulrahman Al-Zaghaiba",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saif Al-Taher",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Karam Abu Shaban",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alaa Waraq",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Faraj Al-Muzaini",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Shabana",
+       "pos": "LB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Abdeldjalil Mancer",
+       "pos": "CB",
+       "nat": "ALG",
+       "no": null
+      },
+      {
+       "name": "Qusai Khaled",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Eyad",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Tannous",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Momen Qazaqza",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hasan Al-Sobany",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yasser Adnan",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Saleh Al-Jawhari",
+     "kitOverride": {
+      "primary": [
+       4,
+       4,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "SHABAB ORDON",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Salameh Salman",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Waleed Essam",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Noureddine Al-Torman",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Taha",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohamed Iyed Belgacem",
+       "pos": "AM",
+       "nat": "TUN",
+       "no": null
+      },
+      {
+       "name": "Maikel Caicedo",
+       "pos": "CM",
+       "nat": "ECU",
+       "no": null
+      },
+      {
+       "name": "Ali Rabaei",
+       "pos": "CB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Adham Al-Refaei",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saif Suleiman",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ayham Hisham",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Shaher Shelbieh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Abu Seylik",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ismail Freihat",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaldoon Sabra",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Saúl Castro",
+       "pos": "CB",
+       "nat": "ECU",
+       "no": null
+      },
+      {
+       "name": "Qusai Tannous",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamza Al-Shamali",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Fayez Draghmeh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hassan Holwah",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Amer Al-Majdoubah",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Rashid Al-Shroqi",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moaz Al-Alaimat",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Zara",
+       "pos": "AM",
+       "nat": "NZL",
+       "no": null
+      },
+      {
+       "name": "Mohamad Al-Absi",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mostafa Al-Saifi",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Dabout",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Carlos Echeverry",
+     "kitOverride": {
+      "primary": [
+       4,
+       1,
+       2
+      ],
+      "secondary": [
+       2,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "name": "AL BAQAA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Malek Shalabiya",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Obidah Al-Zoubi",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Eikish",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Abu Shaireh",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Odai Kharoub",
+       "pos": "DM",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Caio Rocha",
+       "pos": "LW",
+       "nat": "ESP",
+       "no": null
+      },
+      {
+       "name": "Saif Al-Bashabsheh",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Zaid Abu Abed",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moatasem Al-Zoubi",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Obaida Al-Samarneh",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abed Jarwan",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Thaer Al-Dirabany",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Al-Mahdi Issa",
+       "pos": "CB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Kloub",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Marar",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Odeh Al-Khza'leh",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Obeidat",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Daldoom",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ali Al-Diabat",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mo'men Al-Turkman",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Augustine Ameworlorna",
+       "pos": "LB",
+       "nat": "GHA",
+       "no": null
+      },
+      {
+       "name": "Saddam Al-Dqis",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Ayman",
+       "pos": "LM",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Amjad Abu Tuaimeh",
+     "kitOverride": {
+      "primary": [
+       2,
+       2,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL ARABI IRBID",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Rasheed Rafeed",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Muhammad Al-Hayek",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Rafat Al-Rabie",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yousef Al-Rawashdeh",
+       "pos": "RM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Sekou Matar Sagna",
+       "pos": "DM",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Baker Kalbouneh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Razem",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Al-Gharabala",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Shdeifat",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Nestor Ndamy",
+       "pos": "CB",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Mohammad Bani Yaseen",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ibrahim Al-Akhras",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Zaid Abu Al-Rish",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Suhaib Abu Al-Hija",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Nour Al-Deen Al-Khazaleh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yanal Al-Mahmoud",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moataz Obeidat",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hatem Ali",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "COACH TBD AL ARABI"
+    },
+    {
+     "name": "DOQARAH",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Aseel Sayaheen",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Sghair",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Breno",
+       "pos": "CM",
+       "nat": "BRA",
+       "no": null
+      },
+      {
+       "name": "Ward Al-Barri",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Bani Attieh",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mateus Amaral",
+       "pos": "AM",
+       "nat": "BRA",
+       "no": null
+      },
+      {
+       "name": "Muhammed Diame Pape",
+       "pos": "DM",
+       "nat": "SEN",
+       "no": null
+      },
+      {
+       "name": "Mohammad Mustafa",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Tannous",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Za'tara",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Sohaib Abu Hashhash",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khalil Bani Attiah",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Qatmish",
+       "pos": "LB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Adnan Nofal",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Bassam Daldoom",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud El Hacen",
+       "pos": "ST",
+       "nat": "MTN",
+       "no": null
+      },
+      {
+       "name": "Saeed Murjan",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alaa' Al-Shaqran",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Zaid Jaber",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Qandeel",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Bilal Al-Dawoud",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Fares Ghatasheh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdallah Al-Manasrah",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamza Al-Saifi",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hashem Bani Khalid",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Muhammad Hani",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdulrahman Marie",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Osama Al-Omari",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Amleh",
+       "pos": "LM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ali Abu Abtah",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Ahmed Abu Ismaeel"
+    }
+   ],
+   "menuName": "PRO LEAGUE"
+  },
+  "2627:JOR:LEAGUE_DIVISION:jordan first division": {
+   "approved": [
+    "competitionDays",
+    "format",
+    "participants",
+    "regulation",
+    "roundDates"
+   ],
+   "clubs": [
+    {
+     "name": "AL AHLI AMMAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Mahmoud Al-Maharmeh",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Gabriel Abu Sokhon",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Odai Al-Qarra",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Haddad",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Ghannam",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Bahaa Shamalty",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Asaad Azzam",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Dahshan",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Talal Al-Hawary",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Ghanajoq",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohamed Dahshan",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Ezzeldeen",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Abu Kaber",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Al-Abdullah",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Izzeldin Abu Al-Saud",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Al-Jabarat",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Wael Hemo",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahdi Al-Barri",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Shatti",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qais Al-Khulaifat",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Azazmeh",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      }
+     ],
+     "coachName": "Raad Al-Dawood",
+     "kitOverride": {
+      "primary": [
+       1,
+       1,
+       0
+      ],
+      "secondary": [
+       8,
+       8,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL HASHEMIYA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Wesam Al-Khatib",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Al-Awaqlah",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Sharif Al-Nawaisheh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hathal Al-Sarhan",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Oday Zahran",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mojahed Al-Zawahra",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaldoun Al-Khuzami",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Mohamed Abdelraouf"
+    },
+    {
+     "name": "AL SAREEH",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Khalid Al-Yaseen",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Meshaal",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Tariq Saleem",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Laith Al-Hessa",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Azzam",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Shatnawi",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alaa Baker",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moath Al-Ajlouni",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Zidane Bani Domi",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Odai Rqaibat",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yousef Draghmeh",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Nouraldin Al-Hamid",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Mzawda",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ibrahim Al-Khawaldeh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ali Mostafa",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Malek Al Shatanawi",
+     "kitOverride": {
+      "primary": [
+       7,
+       7,
+       0
+      ],
+      "secondary": [
+       4,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "name": "AL SARHAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Osama Al-Kawamleh",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Sarhan",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ehab Al-Khawaldeh",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Suliman Al-Khateeb",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Husam Al-Qudah",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Abdulaziz",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdulilah Al-Khasawneh",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Sultan",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Al-Byaa",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moatasem Alya",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Zain Obiedat",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Jamal Hijazi",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Mohammed Al-Maharmeh"
+    },
+    {
+     "name": "AL YARMOUK",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Qais Abu Ghosh",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Fretekh",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Munther Raja",
+       "pos": "LB",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Khalaileh",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AL YARMOUK"
+    },
+    {
+     "name": "AMMAN FC",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Monther Al-Zoubi",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ayser Sabah",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Hisham",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Iba'a Al-Ramahi",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Domi Bani Domi",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Al-Radaideh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Sa'adeh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Johary",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AMMAN FC"
+    },
+    {
+     "name": "HAY AL AMIR HASAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Mohammed Abu Nabhan",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Anas Abu Tuaimeh",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Jaber Khattab",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hussein Obeidat",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Harbi Abdullah",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohamad Abu Al-Dahab",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ghaith Al-Mherat",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD HAY AL AMI"
+    },
+    {
+     "name": "ITTIHAD RAMTHA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Ibrahim Al-Daraiseh",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Jamal",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Basheer",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mahmoud Al-Hourani",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Hasanat",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mutasim Al-Jabare",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Abu Al-Elghanam",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Haitham Al-Battha",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Qarallah",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Bilal Hafnawi"
+    },
+    {
+     "name": "JERASH",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Rabie Ezzeldeen",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yaser Al-Rawashdeh",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Karim Lafi",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Omar Israiwah",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Qusai Nemer",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Osama Israiwah",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Salama",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazan Shawkat",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hatym Mansour",
+       "pos": "DM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ashraf Al-Msaeed",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Noor Aldean Mowafi",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ammar Al-Husari",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Suleiman Ghazal",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ammar Abu Asia",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Nayef Al-Zawahra"
+    },
+    {
+     "name": "MAAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Qutaiba Da'asan",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hamad Al-Asmar",
+       "pos": "GK",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Abd Al-Fattah Azzam",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Suleiman Abu Zema",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Hisham",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Abu Taha",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Laith Hbowal",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Shamil Soqar",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmed Al-Hourani",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Al-Nawafleh",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Mustafa",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Ameen Phillip"
+    },
+    {
+     "name": "SHABAB AL AQABA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Khalid Al-Assoli",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Amro Al-Jamal",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "Raed Al Dawood",
+     "kitOverride": {
+      "primary": [
+       5,
+       5,
+       0
+      ],
+      "secondary": [
+       1,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "name": "SAHL HORAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Omar Al-Zoubi",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Al-Zoubi",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Amer Abu Hudieab",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Khaled Al-Dardour",
+       "pos": "ST",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Ahmad Al-Essawi",
+       "pos": "RW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdulrahman Abu Al-Kass",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Hassan Zahrawi",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammad Darabseh",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SAHL HORAN"
+    }
+   ]
+  },
+  "2627:JOR:LEAGUE_DIVISION:jordan second division": {
+   "approved": [
+    "competitionDays",
+    "format",
+    "participants",
+    "regulation",
+    "roundDates"
+   ],
+   "clubs": [
+    {
+     "name": "AJLOUN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AJLOUN"
+    },
+    {
+     "name": "AL HUSN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Omar Al-Shatarat",
+       "pos": "GK",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Abdullah Abu Zaitoun",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AL HUSN"
+    },
+    {
+     "name": "AL TURA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AL TURA"
+    },
+    {
+     "name": "MOAB",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD MOAB"
+    },
+    {
+     "name": "MOGHAYER SARHAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Rajab Al-Jabari",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Mohammed Abu Ali",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Moayyad Al-Shahadah",
+       "pos": "RB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yazeed Al-Masaed",
+       "pos": "CM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD MOGHAYER S"
+    },
+    {
+     "name": "SHABAB SARROUT",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SHABAB SAR"
+    },
+    {
+     "name": "SHABAB TALBIEH",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SHABAB TAL"
+    },
+    {
+     "name": "AL JALIL",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Nabil Kharchahe",
+       "pos": "AM",
+       "nat": "MAR",
+       "no": null
+      },
+      {
+       "name": "Laith Al-Bashtawi",
+       "pos": "LW",
+       "nat": "PLE",
+       "no": null
+      },
+      {
+       "name": "Oday Shdeifat",
+       "pos": "AM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Loai Al-Dardour",
+       "pos": "LM",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Yassen Tahiri",
+       "pos": "CM",
+       "nat": "MAR",
+       "no": null
+      },
+      {
+       "name": "Mousa Al-Zoubi",
+       "pos": "LW",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AL JALIL"
+    },
+    {
+     "name": "AL KARMEL",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD AL KARMEL"
+    },
+    {
+     "name": "KUFRSOUM",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD KUFRSOUM"
+    },
+    {
+     "name": "SAMMA",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SAMMA"
+    },
+    {
+     "name": "SHABAB HUSSEIN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "name": "Yousef Khirfan",
+       "pos": "CB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "name": "Alaa' Matalqa",
+       "pos": "LB",
+       "nat": "JOR",
+       "no": null
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SHABAB HUS"
+    },
+    {
+     "name": "SHABAB HWARAH",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD SHABAB HWA"
+    },
+    {
+     "name": "WADI AL RAYYAN",
+     "distinctName": true,
+     "squad": {
+      "from": "typed"
+     },
+     "addPlayers": [
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "GK",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CB",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "RW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "LW",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "CM",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      },
+      {
+       "no": null,
+       "pos": "ST",
+       "nat": "JOR",
+       "name": "TEST"
+      }
+     ],
+     "coachName": "COACH TBD WADI AL RA"
+    }
+   ]
+  }
+ },
+ "testClubs": [
+  "SAHAB",
+  "ETIHAD",
+  "ITTIHAD JARASH",
+  "RUA AL MUSTAQBAL"
+ ],
+ "nextEntrants": {
+  "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league": [
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+    "from": 1,
+    "to": 8
+   },
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan first division",
+    "from": 1,
+    "to": 2
+   }
+  ],
+  "2627:JOR:LEAGUE_DIVISION:jordan first division": [
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan first division",
+    "from": 3,
+    "to": 10
+   },
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+    "from": 9,
+    "to": 10
+   },
+   {
+    "source": "CUP_WINNER",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan second division"
+   },
+   {
+    "source": "CUP_RUNNER_UP",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan second division"
+   }
+  ],
+  "2627:JOR:LEAGUE_DIVISION:jordan second division": [
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan second division",
+    "from": 3,
+    "to": 10,
+    "successor": "FIRST"
+   },
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan second division",
+    "from": 3,
+    "to": 12,
+    "successor": "LATER"
+   },
+   {
+    "source": "LEAGUE_RANK",
+    "competition": "2627:JOR:LEAGUE_DIVISION:jordan first division",
+    "from": 11,
+    "to": 12
+   },
+   {
+    "source": "LISTED",
+    "count": 4,
+    "clubs": [
+     "ITTIHAD JARASH",
+     "RUA AL MUSTAQBAL",
+     "SAHAB",
+     "ETIHAD",
+     "AJLOUN",
+     "AL HUSN",
+     "AL TURA",
+     "MOAB",
+     "MOGHAYER SARHAN",
+     "SHABAB SARROUT",
+     "SHABAB TALBIEH",
+     "AL JALIL",
+     "AL KARMEL",
+     "KUFRSOUM",
+     "SAMMA",
+     "SHABAB HUSSEIN",
+     "SHABAB HWARAH",
+     "WADI AL RAYYAN"
+    ],
+    "rotate": {
+     "step": 2
+    },
+    "not_members_of": [
+     "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+     "2627:JOR:LEAGUE_DIVISION:jordan first division"
+    ],
+    "successor": "FIRST"
+   },
+   {
+    "source": "LISTED",
+    "count": 2,
+    "clubs": [
+     "ITTIHAD JARASH",
+     "RUA AL MUSTAQBAL",
+     "SAHAB",
+     "ETIHAD",
+     "AJLOUN",
+     "AL HUSN",
+     "AL TURA",
+     "MOAB",
+     "MOGHAYER SARHAN",
+     "SHABAB SARROUT",
+     "SHABAB TALBIEH",
+     "AL JALIL",
+     "AL KARMEL",
+     "KUFRSOUM",
+     "SAMMA",
+     "SHABAB HUSSEIN",
+     "SHABAB HWARAH",
+     "WADI AL RAYYAN"
+    ],
+    "rotate": {
+     "step": 2
+    },
+    "not_members_of": [
+     "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+     "2627:JOR:LEAGUE_DIVISION:jordan first division"
+    ],
+    "successor": "LATER"
+   }
+  ]
+ },
+ "cups": {
+  "2627:JOR:NATIONAL_CUP:jordan fa cup": {
+   "kind": "cup",
+   "rankFirst": true,
+   "clubs": [
+    "AL-HUSSEIN",
+    "AL FAISALY AMMAN",
+    "AL WEHDAT",
+    "AL RAMTHA",
+    "AL SALT",
+    "AL JAZEERA",
+    "SHABAB ORDON",
+    "AL BAQAA",
+    "AL ARABI IRBID",
+    "DOQARAH",
+    "AL AHLI AMMAN",
+    "AL HASHEMIYA",
+    "AL SAREEH",
+    "AL SARHAN",
+    "AL YARMOUK",
+    "AMMAN FC",
+    "HAY AL AMIR HASAN",
+    "ITTIHAD RAMTHA",
+    "JERASH",
+    "MAAN",
+    "SHABAB AL AQABA",
+    "SAHL HORAN",
+    "AJLOUN",
+    "AL HUSN",
+    "AL TURA",
+    "MOAB",
+    "MOGHAYER SARHAN",
+    "SHABAB SARROUT",
+    "SHABAB TALBIEH",
+    "AL JALIL",
+    "AL KARMEL",
+    "KUFRSOUM",
+    "SAMMA",
+    "SHABAB HUSSEIN",
+    "SHABAB HWARAH",
+    "WADI AL RAYYAN"
+   ],
+   "match": {
+    "bench": 7,
+    "subs": 5
+   },
+   "rounds": [
+    {
+     "first": "2026-08-28",
+     "last": "2026-08-29",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": [
+      "AL HUSN",
+      "SHABAB SARROUT",
+      "SHABAB HWARAH",
+      "WADI AL RAYYAN"
+     ],
+     "next": [
+      {
+       "type": "rank",
+       "league": "2627:JOR:LEAGUE_DIVISION:jordan second division",
+       "from": 3,
+       "to": 6,
+       "season_offset": 1
+      }
+     ]
+    },
+    {
+     "first": "2026-09-02",
+     "last": "2026-09-08",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": [
+      "AL AHLI AMMAN",
+      "AL HASHEMIYA",
+      "AL SAREEH",
+      "AL SARHAN",
+      "AL YARMOUK",
+      "AMMAN FC",
+      "HAY AL AMIR HASAN",
+      "ITTIHAD RAMTHA",
+      "JERASH",
+      "MAAN",
+      "SHABAB AL AQABA",
+      "SAHL HORAN",
+      "AJLOUN",
+      "AL TURA",
+      "MOAB",
+      "MOGHAYER SARHAN",
+      "SHABAB TALBIEH",
+      "AL JALIL",
+      "AL KARMEL",
+      "KUFRSOUM",
+      "SAMMA",
+      "SHABAB HUSSEIN"
+     ],
+     "next": [
+      {
+       "type": "members",
+       "league": "2627:JOR:LEAGUE_DIVISION:jordan first division",
+       "count": 12
+      },
+      {
+       "type": "members",
+       "league": "2627:JOR:LEAGUE_DIVISION:jordan second division",
+       "count": 10
+      }
+     ]
+    },
+    {
+     "first": "2026-10-07",
+     "last": "2026-10-10",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": []
+    },
+    {
+     "first": "2026-11-18",
+     "last": "2026-11-22",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": [
+      "AL-HUSSEIN",
+      "AL FAISALY AMMAN",
+      "AL WEHDAT",
+      "AL RAMTHA",
+      "AL SALT",
+      "AL JAZEERA",
+      "SHABAB ORDON",
+      "AL BAQAA",
+      "AL ARABI IRBID",
+      "DOQARAH"
+     ],
+     "next": [
+      {
+       "type": "members",
+       "league": "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+       "count": 10
+      }
+     ]
+    },
+    {
+     "first": "2026-12-18",
+     "last": "2026-12-19",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": []
+    },
+    {
+     "first": "2027-04-09",
+     "last": "2027-04-17",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": []
+    },
+    {
+     "first": "2027-05-28",
+     "last": "2027-05-29",
+     "legs": 1,
+     "extra_time": 1,
+     "away_goals": 0,
+     "enter": []
+    }
+   ]
+  },
+  "2627:JOR:SUPERCUP_OR_INTERCONTINENTAL:jordan super cup": {
+   "kind": "cup",
+   "clubs": [
+    "AL-HUSSEIN",
+    "AL FAISALY AMMAN",
+    "AL WEHDAT",
+    "AL RAMTHA"
+   ],
+   "match": {
+    "bench": 7,
+    "subs": 5
+   },
+   "rounds": [
+    {
+     "first": "2026-08-21",
+     "last": "2026-08-22",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": [
+      "AL-HUSSEIN",
+      "AL FAISALY AMMAN",
+      "AL WEHDAT",
+      "AL RAMTHA"
+     ],
+     "next": [
+      {
+       "type": "winner",
+       "cup": "2627:JOR:NATIONAL_CUP:jordan fa cup"
+      },
+      {
+       "type": "runnerup",
+       "cup": "2627:JOR:NATIONAL_CUP:jordan fa cup"
+      },
+      {
+       "type": "rank",
+       "league": "2627:JOR:LEAGUE_DIVISION:cfi jordan pro league",
+       "from": 1,
+       "to": 2
+      }
+     ]
+    },
+    {
+     "first": "2026-08-28",
+     "last": "2026-08-28",
+     "legs": 1,
+     "extra_time": 0,
+     "away_goals": 0,
+     "enter": []
+    }
+   ]
+  }
+ }
+}

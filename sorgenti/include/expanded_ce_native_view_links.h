@@ -196,7 +196,8 @@ static void ce_native_cup_draw(void)
     _menuEntries[10].upEntry=s_ceNativeCup.n>6u?17:-1;
     if(ExpCeViewer_HasQualifiers(s_ceNativeCup.edition.competition.stable_competition)) {
         MenuEntry *q=&_menuEntries[8];             /* left of RULES, same row */
-        q->content=ENTRY_STRING;q->fg=(uintptr_t)"QUALIFYING";q->stringFlags=_menuEntries[9].stringFlags;
+        const ExpCeDef *qd=ExpCe_Definition(s_ceNativeCup.edition.competition.stable_competition);
+        q->content=ENTRY_STRING;q->fg=(uintptr_t)(qd && qd->origin==EXP_CE_ORIGIN_LEAGUE?"PLAY-OFFS":"QUALIFYING");q->stringFlags=_menuEntries[9].stringFlags;
         q->background=_menuEntries[9].background;q->bgColor=_menuEntries[9].bgColor;
         q->dwWidth=90;q->x=(int16_t)(_menuEntries[9].x-96);q->y=_menuEntries[9].y;
         q->onSelect=ce_native_cup_qualifiers;q->beforeDraw=NULL;q->afterDrawCb=NULL;
@@ -301,6 +302,13 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint8_t mask,
     snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,"%s",
         !mask || ed->block || ed->state>=EXP_CE_ED_COMPLETED?
         "FIXTURE DATA UNAVAILABLE":"COMPETITION NOT STARTED - START DATE UNAVAILABLE");
+    if(!n && mask && !ed->block && ed->state<EXP_CE_ED_COMPLETED) {   /* 04/12/2026: not drawn yet */
+        int32_t first=0;
+        ExpandedWorldDate x={0};
+        if(ExpCe_FirstMatchDay(d,ed->year,&first) && ExpandedWorld_IndexToDate(first,&x))
+            snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,"FIRST MATCH ON %02u/%02u/%04u",
+                     (unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
+    }
     s_ceNativeCup.active=1;
     ShowMenu(_diyCupMenu);
     s_ceNativeCup.active=0;

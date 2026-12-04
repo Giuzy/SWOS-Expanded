@@ -2,7 +2,7 @@
  "schema": "SWOS_USER_APPROVALS_1",
  "world": "2627",
  "country": "ENG",
- "approvedBy": "user, 03/12/2026: add the three play-offs and the usual pool; play-off dates like 2026 (user: metti come 2026); level ties: extra time and penalties, no away goals (web search: semi-finals and finals stated; eliminators from secondary sources) | 03/12: real match days, substitutions, table order and suspensions like in reality (user: tutto come nella realta) | 03/12: Community Shield, EFL Cup, FA Cup (user: ok queste 3); direct red 2 matches, served in cups too; extra substitute in extra time | 03/12: 20 yellows = 3 matches (user) | 03/12: real squads, coaches and kits replace TEST in the non-league cup clubs (user), clubSquads | 03/12: club positions from Wikidata, through the inserter (user) | 03/12: National League played with pool below and FA Cup 4th qualifying round (user: si fa la lista) | 04/12: pool split north/south (user: separati regionalmente)",
+ "approvedBy": "user, 03/12/2026: add the three play-offs and the usual pool; play-off dates like 2026 (user: metti come 2026); level ties: extra time and penalties, no away goals (web search: semi-finals and finals stated; eliminators from secondary sources) | 03/12: real match days, substitutions, table order and suspensions like in reality (user: tutto come nella realta) | 03/12: Community Shield, EFL Cup, FA Cup (user: ok queste 3); direct red 2 matches, served in cups too; extra substitute in extra time | 03/12: 20 yellows = 3 matches (user) | 03/12: real squads, coaches and kits replace TEST in the non-league cup clubs (user), clubSquads | 03/12: club positions from Wikidata, through the inserter (user) | 03/12: National League played with pool below and FA Cup 4th qualifying round (user: si fa la lista) | 04/12: pool split north/south (user: separati regionalmente) | 04/12: FA Cup non-league places rotate over the clubs already in the game (no new teams)",
  "competitions": {},
  "extraSquads": "squads/2627/ENG_extras.json",
  "leagueFinals": [
@@ -1595,8 +1595,10 @@
      ],
      "next": [
       {
-       "type": "same",
-       "clubs": [
+       "type": "pool",
+       "division": 4,
+       "count": 40,
+       "also": [
         "Oxford City",
         "Dover Athletic",
         "Macclesfield",
@@ -1626,12 +1628,11 @@
         "Brentwood Town",
         "SE Dons",
         "Chertsey Town"
-       ]
-      },
-      {
-       "type": "pool",
-       "division": 4,
-       "count": 11
+       ],
+       "rotate": {
+        "step": 5,
+        "offset": 0
+       }
       },
       {
        "type": "division",

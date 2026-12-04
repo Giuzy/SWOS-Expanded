@@ -1,0 +1,222 @@
+{
+ "source": "efem.club CAM club pages collected 2026-12-04, FM27 first then older editions (edition marked)",
+ "clubs": [
+  {
+   "club": "ANGKOR TIGER",
+   "page": "Angkor-Tiger",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ruben Hoogenhout",
+     "pos": "CB",
+     "nat": "NED",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Alessandro Riggi",
+     "pos": "LW",
+     "nat": "CAN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Shodai Nishikawa",
+     "pos": "RW",
+     "nat": "JPN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Pocholo Bugas",
+     "pos": "RB",
+     "nat": "PHI",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Moshtaq Ahmadi",
+     "pos": "LB",
+     "nat": "AFG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Nat Non",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Kheur Mannjing",
+     "pos": "GK",
+     "nat": "CAM",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "BOEUNG KET",
+   "page": "Boeung",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Yusuke Muta",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "ISI DANGKOR SENC",
+   "page": "ISI-Dangkor",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Privat M'barga",
+     "pos": "RW",
+     "nat": "CAM",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Sovannara Vorn",
+     "pos": "CM",
+     "nat": "CAM",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Abdoul Kader Coulibaly",
+     "pos": "CM",
+     "nat": "CIV",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Jhon Frith",
+     "pos": "DM",
+     "nat": "TLS",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "KIRIVONG SOK SEN",
+   "page": "Kirivong",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Julião Mendonça",
+     "pos": "LB",
+     "nat": "TLS",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Neville",
+     "pos": "LW",
+     "nat": "CMR",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Zenivio Mota",
+     "pos": "FW",
+     "nat": "TLS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Anto Okamura",
+     "pos": "RW",
+     "nat": "JPN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Sann Som",
+     "pos": "CB",
+     "nat": "CAM",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Dylan Nobiraki",
+     "pos": "LB",
+     "nat": "JPN",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "NAGAWORLD",
+   "page": "Nagaworld",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Hugo Kametani",
+     "pos": "FW",
+     "nat": "JPN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Rafli Mursalim",
+     "pos": "FW",
+     "nat": "IDN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Bektur Amangeldiev",
+     "pos": "DM",
+     "nat": "KGZ",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "VISAKHA",
+   "page": "Visakha",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Vitālijs Jagodinskis",
+     "pos": "CB",
+     "nat": "LVA",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Pavle Ivelja",
+     "pos": "FW",
+     "nat": "SRB",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Sherwin Seedorf",
+     "pos": "LW",
+     "nat": "NED",
+     "no": null,
+     "edition": "27.0.0"
+    },
+    {
+     "name": "Virak Rath",
+     "pos": "LW",
+     "nat": "CAM",
+     "no": null,
+     "edition": "27.0.0"
+    }
+   ]
+  }
+ ]
+}

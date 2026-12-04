@@ -5730,7 +5730,71 @@
             }
           }
         ]
-      }
+      },
+      "exchange": {
+        "bracket_a": 2885122,
+        "bracket_b": 2885378,
+        "playoff_competition": 2887938,
+        "relegate_from": 11,
+        "previous": [
+          "44:1",
+          "44:2",
+          "44:3",
+          "44:4",
+          "44:5",
+          "44:6",
+          "44:7",
+          "44:8",
+          "44:9",
+          "44:10",
+          "44:11",
+          "44:12"
+        ],
+        "routing": [
+          {
+            "division": 1,
+            "clubs": [
+              "44:5",
+              "44:7",
+              "44:9",
+              "44:12"
+            ]
+          },
+          {
+            "division": 2,
+            "clubs": [
+              "44:4",
+              "44:6"
+            ]
+          },
+          {
+            "division": 3,
+            "clubs": [
+              "44:11"
+            ]
+          },
+          {
+            "division": 4,
+            "clubs": [
+              "44:1"
+            ]
+          },
+          {
+            "division": 5,
+            "clubs": [
+              "44:2"
+            ]
+          },
+          {
+            "division": 6,
+            "clubs": [
+              "44:10"
+            ]
+          }
+        ],
+        "provenance": "user 04/12/2026 (approved rules, 'finisci'); 2025/26 final table from en.wikipedia 2025-26 A-League Men read 2026-12-04; New Zealand clubs go to the Australian NPL with most vacancies"
+      },
+      "deferred_first_edition": true
     },
     {
       "id": "_australianLeague",
@@ -6117,7 +6181,7 @@
       "pool": {
         "direct": 2,
         "playoff": 0,
-        "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+        "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203); user 04/12/2026 'aggiungi squadre': Cumberland United (existing record, SA cup club) joins the pool"
       }
     },
     {

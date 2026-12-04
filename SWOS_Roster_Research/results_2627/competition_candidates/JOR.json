@@ -1,1 +1,1159 @@
-{"archiveSourceLeads":[{"label":"Jordan","scope":"COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED","url":"https://www.rsssf.org/tablesj/jord2026.html"}],"country":"JOR","externalSportsSourceLeads":[{"adaptationMentioned":false,"competitions":[{"name":"Jordanian Professional League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Jordanian First Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Jordan Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Jordan Shield Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"JOR","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["evolution"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"JOR","label":"Falsobohemio FM26 research reference","pageSha256":"a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"UNVERIFIED_DIRECTORY_ADDRESS","country":"JOR","directory":"https://www.rsssf.org/miscellaneous/fas-urls.html","label":"Historical federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"RSSSF association directory","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"http://www.jfa.com.jo"},{"authority":"FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED","country":"JOR","directory":"https://inside.fifa.com/en/about-fifa/associations/JOR","label":"FIFA-listed federation address","reviewTopics":[],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"FIFA Member Associations","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"اللوائح والتعليمات","parent":"https://www.jfa.jo","reviewTopics":["format","regulation"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/regulations.php?title=اللوائح-والتعليمات"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"الأندية والأكاديميات","parent":"https://www.jfa.jo","reviewTopics":["participants"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/clubs.php?title=الأندية-والأكاديميات"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"عملاً بأحكام المادة 13 من النظام الانتخابي القياسي والمادة (38/6)","parent":"https://www.jfa.jo","reviewTopics":["format"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31584&title=قائمة-المرشحين-النهائية-لانتخابات-الاتحاد-الأردني-لكرة-القدم"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"يفتتح المنتخب الوطني النسوي ت20 مشواره في بطولة غرب آسيا","parent":"https://www.jfa.jo","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31579&title=‎المنتخب-النسوي-ت20-يفتتح-مشواره-بـ-\"غرب-آسيا\"-بمواجهة-نظيره-الإماراتي"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JOR","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JOR","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"competitions":[{"name":"Jordanian Professional League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Jordanian First Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Jordan Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Jordan Shield Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"modStatementLeads":[{"adaptationMentioned":false,"mentions":{"teamsMentioned":4},"noteSha256":"7eed15143beb2de3d67c8c4d4bd7838633ba26928555b51740b4cd654230911f","yearsMentioned":[2026]}],"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"JOR","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["evolution"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"adaptationMentioned":false,"claimedTierCount":2,"country":"JOR","label":"Falsobohemio FM26 research reference","pageSha256":"2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876","region":"AFC","reviewTopics":[],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Falsobohemio","sourceScope":"MEN_DOMESTIC_MOD_STRUCTURE_ONLY","url":"https://www.fmscout.com/c-fm26-leagues.html?id=13088"},{"label":"Daveincid FM26 research reference","pageSha256":"556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3","reviewTopics":["evolution","finance","regulation","roundDates"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"Daveincid","sourceScope":"GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE","url":"https://fmdaveincid.com/"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"إصدار جدول مباريات الأسبوع الحادي عشر والأخير من دوري الدرجة الأولى","parent":"https://www.jfa.jo","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31587&title=إصدار-جدول-مباريات-الأسبوع-الحادي-عشر-والأخير-من-دوري-الدرجة-الأولى"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"اختُتمت مساء اليوم الأحد،، منافسات الجولة التاسعة من بطولة درع","parent":"https://www.jfa.jo","reviewTopics":["identity","name"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31586&title=اختتام-الجولة-التاسعة-من-درع-الاتحاد-ت21"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JOR","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50","source":"FIFA Professional Football Landscape","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://inside.fifa.com/advancing-football/professional-landscape"},{"authority":"GLOBAL_REFERENCE_ONLY","country":"JOR","label":"Global methodology/reference; no country data extracted","reviewTopics":["competitionDays","evolution","format","identity","movement","name","participants","qualification","regulation","roundDates","seasonChange"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","sha256":"1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5","source":"Footy Contacts","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.footycontacts.com/football-league-systems"},{"adaptationMentioned":false,"competitions":[{"name":"Jordanian Professional League","sourceCategory":"LEAGUE_TIER","sourceTier":"1"},{"name":"Jordanian First Division","sourceCategory":"LEAGUE_TIER","sourceTier":"2"},{"name":"Jordan Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"name":"Jordan Shield Cup","sourceCategory":"CUP_UNCLASSIFIED"},{"modStatementLeads":[{"adaptationMentioned":false,"mentions":{"teamsMentioned":4},"noteSha256":"7eed15143beb2de3d67c8c4d4bd7838633ba26928555b51740b4cd654230911f","teamCountsMentioned":[4],"yearsMentioned":[2026]}],"name":"Super Cup","sourceCategory":"CUP_UNCLASSIFIED"}],"country":"JOR","label":"MasterIgor FM26 research reference","pageSha256":"2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b","region":"AFC","reviewTopics":["evolution"],"scope":"FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE","source":"MasterIgor","sourceSeasonClaim":"2025/26","sourceVersion":"v26.3","url":"https://master1gor.github.io/FMSites/FM26/AFC/readme.html"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"إصدار جدول مباريات الدور ربع النهائي لكأس الأردن CFI","parent":"https://www.jfa.jo","reviewTopics":["competitionDays","roundDates"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31590&title=إصدار-جدول-مباريات-الدور-ربع-النهائي-لكأس-الأردن-CFI"},{"authority":"LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED","country":"JOR","documentKind":"HTML_LINK","label":"المنتخب النسوي ت20 يتفوق على نظيره العراقي ويتأهل إلى نصف نهائي غرب آسيا","parent":"https://www.jfa.jo","reviewTopics":["qualification"],"scope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","source":"Federation/league","sourceScope":"OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE","url":"https://www.jfa.jo/news.php?id=31588&title=المنتخب-النسوي-ت20-يتفوق-على-نظيره-العراقي-ويتأهل-إلى-نصف-نهائي-غرب-آسيا"}],"lastSearch":{"complete":false,"errors":[["BetExplorer","BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"]],"status":{"LEAGUE_DIVISION":"FOUND","NATIONAL_CUP":"UNKNOWN"}},"observations":[{"country":"JOR","countryEvidence":"https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/78/saison_id/2026","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"P","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"kind":"LEAGUE_DIVISION","name":"Jordanian Pro League","participants":[{"name":"Duqara Club","sourceId":"113156"},{"name":"Al-Faisaly SC","sourceId":"13592"},{"name":"Al-Hussein SC (Irbid)","sourceId":"15795"},{"name":"Al-Wehdat SC","sourceId":"15796"},{"name":"Shabab Al-Ordon Club","sourceId":"15832"},{"name":"Al-Arabi Irbid","sourceId":"22721"},{"name":"Al-Baqaa","sourceId":"22797"},{"name":"Al-Ramtha SC","sourceId":"31180"},{"name":"Al-Jazeera Club (Jordan)","sourceId":"34471"},{"name":"Al-Salt SC","sourceId":"69471"}],"scope":"SEASON_CANDIDATE_NOT_JULY1","season":"2026/27","source":"Transfermarkt","sourceId":"JO1L","sourceUrl":"https://www.transfermarkt.com/-/startseite/wettbewerb/JO1L/saison_id/2026"},{"country":"JOR","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Jordanian Pro League","officialSourceLeads":["http://www.jfa.com.jo/arabic"],"pageUrl":"https://en.wikipedia.org/wiki/Jordanian_Pro_League","researchSectionLeads":[{"field":"format","heading":"Competition format","revision":1385411123,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1385411123#Competition_format"},{"field":"movement","heading":"Promotion and relegation","revision":1385411123,"scope":"SECTION_LEAD_EDITION_UNVERIFIED","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1385411123#Promotion_and_relegation"}],"scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Jordanian Pro League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan","wikidataId":"Q247767"},{"country":"JOR","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"I","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":false,"kind":"NATIONAL_CUP","name":"FA Cup","pageUrl":"https://en.wikipedia.org/wiki/Jordan_FA_Cup","scope":"DIRECTORY_IDENTITY_REVIEW","source":"WikipediaDirectory","sourceId":"Jordan FA Cup","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan"},{"country":"JOR","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidenceSource":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan","kind":"LEAGUE_DIVISION","name":"Jordanian Pro League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"Wikidata","sourceId":"Q247767","sourceUrl":"https://www.wikidata.org/wiki/Q247767"},{"country":"JOR","fields":{"competitionDays":"I","evolution":"I","format":"I","identity":"P","july1":"I","movement":"I","name":"P","participants":"I","qualification":"I","regulation":"I","roundDates":"I","seasonChange":"I"},"identityEvidence":true,"kind":"LEAGUE_DIVISION","name":"Jordanian Pro League","officialSourceLeads":["http://www.jfa.com.jo/arabic"],"pageUrl":"https://en.wikipedia.org/wiki/Jordanian_Pro_League","scope":"COMPETITION_IDENTITY_NOT_EDITION","source":"WikipediaDirectory","sourceId":"Jordanian Pro League","sourceUrl":"https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan","wikidataId":"Q247767"}],"pilotResearchAudits":[{"category":"LEAGUE_DIVISION","country":"JOR","date":"2026-12-02","fields":{"competitionDays":"I","evolution":"P","format":"V","identity":"V","july1":"NA","movement":"V","name":"V","participants":"P","qualification":"I","regulation":"P","roundDates":"P","seasonChange":"P"},"format":{"clubs":10,"cycles":3,"firstTwo":"same pairing sequence reversed venues","matches":135,"pointsCarryAcrossPhases":true,"rounds":27,"third":"separate draw; first named hosts; gate split equally"},"head":"cf55060fb750adc9e05519f8f0800126966a3a19","limits":"Exact published league fixtures not extracted; competition rules, promotion and AFC allocations unknown. No future seed winners or results copied.","movement":{"downRanks":[9,10],"up":"UNVERIFIED"},"name":"CFI Jordan Pro League","participantNames":["Al Hussein","Al Jazira","Al Wehdat","Al Faisaly","Al Arabi","Al Salt","Shabab Al Ordon","Al Ramtha","Al Baqa'a","Al Duqra"],"relatedCups":[{"final":"2026-08-28","format":"single semifinal and final","name":"Jordan Super Cup","participants":4,"seedRule":"2026 draw identified entrants; future duplicate-title fallback not verified","semifinals":["2026-08-21","2026-08-22"]},{"end":"2027-05-28","name":"Jordan Cup","preliminaryLevels":[2,3],"preliminaryWindow":["2026-08-27","2026-10-11"],"start":"2026-08-27"}],"roundDates":{"end":"2027-05-15","opening":"2026-09-03"},"scope":"RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP","season":"2026/27","sources":[{"scope":"OFFICIAL_FULL_TEXT_2026_08_08_DRAW","url":"https://jfa.jo/news.php?id=31275"},{"scope":"OFFICIAL_INDEX_CUP_CALENDAR","url":"https://www.jfa.jo/news.php?id=31160"}],"world":"2627"}],"schema":"SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"}
+{
+  "archiveSourceLeads": [
+    {
+      "label": "Jordan",
+      "scope": "COUNTRY_ARCHIVE_LEAD_EDITION_AND_SECTION_NOT_VERIFIED",
+      "url": "https://www.rsssf.org/tablesj/jord2026.html"
+    }
+  ],
+  "country": "JOR",
+  "externalSportsSourceLeads": [
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Jordanian Professional League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Jordanian First Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Jordan Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Jordan Shield Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "JOR",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "JOR",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "a1830f7824bec6a5f4e3db9d4a6500950e4524f48bba5e2c61a6f0b1edbcb9e4",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "3394618505c9cc3fd5cac55b0ed988a621410022e8fa414ec29c6b53118569df",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "UNVERIFIED_DIRECTORY_ADDRESS",
+      "country": "JOR",
+      "directory": "https://www.rsssf.org/miscellaneous/fas-urls.html",
+      "label": "Historical federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "RSSSF association directory",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "http://www.jfa.com.jo"
+    },
+    {
+      "authority": "FIFA_LISTED_DOMAIN_NOT_CURRENT_CONTENT_VERIFIED",
+      "country": "JOR",
+      "directory": "https://inside.fifa.com/en/about-fifa/associations/JOR",
+      "label": "FIFA-listed federation address",
+      "reviewTopics": [],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "FIFA Member Associations",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "اللوائح والتعليمات",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "format",
+        "regulation"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/regulations.php?title=اللوائح-والتعليمات"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "الأندية والأكاديميات",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "participants"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/clubs.php?title=الأندية-والأكاديميات"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "عملاً بأحكام المادة 13 من النظام الانتخابي القياسي والمادة (38/6)",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "format"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31584&title=قائمة-المرشحين-النهائية-لانتخابات-الاتحاد-الأردني-لكرة-القدم"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "يفتتح المنتخب الوطني النسوي ت20 مشواره في بطولة غرب آسيا",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31579&title=‎المنتخب-النسوي-ت20-يفتتح-مشواره-بـ-\"غرب-آسيا\"-بمواجهة-نظيره-الإماراتي"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JOR",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "62bedd7cac35b88c4bea4a8baa8e73d12b819a3864093291c0f42aab103b1e1c",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JOR",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "262d859c2accb2aa483e86c465c859045382e004fcf5caa6dc2e042c32da361b",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Jordanian Professional League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Jordanian First Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Jordan Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Jordan Shield Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "modStatementLeads": [
+            {
+              "adaptationMentioned": false,
+              "mentions": {
+                "teamsMentioned": 4
+              },
+              "noteSha256": "7eed15143beb2de3d67c8c4d4bd7838633ba26928555b51740b4cd654230911f",
+              "yearsMentioned": [
+                2026
+              ]
+            }
+          ],
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "JOR",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "adaptationMentioned": false,
+      "claimedTierCount": 2,
+      "country": "JOR",
+      "label": "Falsobohemio FM26 research reference",
+      "pageSha256": "2de07d4e41e37df6d2350227fe65187baa7ca869d6369235ea0bc039d0f8f876",
+      "region": "AFC",
+      "reviewTopics": [],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Falsobohemio",
+      "sourceScope": "MEN_DOMESTIC_MOD_STRUCTURE_ONLY",
+      "url": "https://www.fmscout.com/c-fm26-leagues.html?id=13088"
+    },
+    {
+      "label": "Daveincid FM26 research reference",
+      "pageSha256": "556cd930e6e2228be8c73c9207dfa03d93f9230a36b4e1d7f64793d40d4ac7b3",
+      "reviewTopics": [
+        "evolution",
+        "finance",
+        "regulation",
+        "roundDates"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "Daveincid",
+      "sourceScope": "GLOBAL_MOD_DESCRIPTION_NOT_COUNTRY_OR_CLUB_EVIDENCE",
+      "url": "https://fmdaveincid.com/"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "إصدار جدول مباريات الأسبوع الحادي عشر والأخير من دوري الدرجة الأولى",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31587&title=إصدار-جدول-مباريات-الأسبوع-الحادي-عشر-والأخير-من-دوري-الدرجة-الأولى"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "اختُتمت مساء اليوم الأحد،، منافسات الجولة التاسعة من بطولة درع",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "identity",
+        "name"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31586&title=اختتام-الجولة-التاسعة-من-درع-الاتحاد-ت21"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JOR",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "7b82a3fb37aa42b2e254103aed0b407622f5bd58c44baf7f5e51d1f836e72b50",
+      "source": "FIFA Professional Football Landscape",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://inside.fifa.com/advancing-football/professional-landscape"
+    },
+    {
+      "authority": "GLOBAL_REFERENCE_ONLY",
+      "country": "JOR",
+      "label": "Global methodology/reference; no country data extracted",
+      "reviewTopics": [
+        "competitionDays",
+        "evolution",
+        "format",
+        "identity",
+        "movement",
+        "name",
+        "participants",
+        "qualification",
+        "regulation",
+        "roundDates",
+        "seasonChange"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "sha256": "1facce796860525275fabb72589a234f012cff018423c3b9b6e65d9a638d0cd5",
+      "source": "Footy Contacts",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.footycontacts.com/football-league-systems"
+    },
+    {
+      "adaptationMentioned": false,
+      "competitions": [
+        {
+          "name": "Jordanian Professional League",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "1"
+        },
+        {
+          "name": "Jordanian First Division",
+          "sourceCategory": "LEAGUE_TIER",
+          "sourceTier": "2"
+        },
+        {
+          "name": "Jordan Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "name": "Jordan Shield Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        },
+        {
+          "modStatementLeads": [
+            {
+              "adaptationMentioned": false,
+              "mentions": {
+                "teamsMentioned": 4
+              },
+              "noteSha256": "7eed15143beb2de3d67c8c4d4bd7838633ba26928555b51740b4cd654230911f",
+              "teamCountsMentioned": [
+                4
+              ],
+              "yearsMentioned": [
+                2026
+              ]
+            }
+          ],
+          "name": "Super Cup",
+          "sourceCategory": "CUP_UNCLASSIFIED"
+        }
+      ],
+      "country": "JOR",
+      "label": "MasterIgor FM26 research reference",
+      "pageSha256": "2b47dd54c7112b1bd097dd93c0a751832c62741d898e7914a5fd91a3d9228c3b",
+      "region": "AFC",
+      "reviewTopics": [
+        "evolution"
+      ],
+      "scope": "FM_MOD_LEAD_NOT_REAL_EDITION_OR_RULE",
+      "source": "MasterIgor",
+      "sourceSeasonClaim": "2025/26",
+      "sourceVersion": "v26.3",
+      "url": "https://master1gor.github.io/FMSites/FM26/AFC/readme.html"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "إصدار جدول مباريات الدور ربع النهائي لكأس الأردن CFI",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "competitionDays",
+        "roundDates"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31590&title=إصدار-جدول-مباريات-الدور-ربع-النهائي-لكأس-الأردن-CFI"
+    },
+    {
+      "authority": "LINK_ONLY_EDITION_AND_SECTION_UNVERIFIED",
+      "country": "JOR",
+      "documentKind": "HTML_LINK",
+      "label": "المنتخب النسوي ت20 يتفوق على نظيره العراقي ويتأهل إلى نصف نهائي غرب آسيا",
+      "parent": "https://www.jfa.jo",
+      "reviewTopics": [
+        "qualification"
+      ],
+      "scope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "source": "Federation/league",
+      "sourceScope": "OFFICIAL_DOMAIN_CANDIDATE_NOT_FIELD_EVIDENCE",
+      "url": "https://www.jfa.jo/news.php?id=31588&title=المنتخب-النسوي-ت20-يتفوق-على-نظيره-العراقي-ويتأهل-إلى-نصف-نهائي-غرب-آسيا"
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      [
+        "BetExplorer",
+        "BetExplorer verified edition; standings absent from delivered HTML or unsupported schema (not NO DATA)"
+      ]
+    ],
+    "status": {
+      "LEAGUE_DIVISION": "FOUND",
+      "NATIONAL_CUP": "UNKNOWN"
+    }
+  },
+  "observations": [
+    {
+      "country": "JOR",
+      "countryEvidence": "https://www.transfermarkt.com/wettbewerbe/national/wettbewerbe/78/saison_id/2026",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "kind": "LEAGUE_DIVISION",
+      "name": "Jordanian Pro League",
+      "participants": [
+        {
+          "name": "Duqara Club",
+          "sourceId": "113156"
+        },
+        {
+          "name": "Al-Faisaly SC",
+          "sourceId": "13592"
+        },
+        {
+          "name": "Al-Hussein SC (Irbid)",
+          "sourceId": "15795"
+        },
+        {
+          "name": "Al-Wehdat SC",
+          "sourceId": "15796"
+        },
+        {
+          "name": "Shabab Al-Ordon Club",
+          "sourceId": "15832"
+        },
+        {
+          "name": "Al-Arabi Irbid",
+          "sourceId": "22721"
+        },
+        {
+          "name": "Al-Baqaa",
+          "sourceId": "22797"
+        },
+        {
+          "name": "Al-Ramtha SC",
+          "sourceId": "31180"
+        },
+        {
+          "name": "Al-Jazeera Club (Jordan)",
+          "sourceId": "34471"
+        },
+        {
+          "name": "Al-Salt SC",
+          "sourceId": "69471"
+        }
+      ],
+      "scope": "SEASON_CANDIDATE_NOT_JULY1",
+      "season": "2026/27",
+      "source": "Transfermarkt",
+      "sourceId": "JO1L",
+      "sourceUrl": "https://www.transfermarkt.com/-/startseite/wettbewerb/JO1L/saison_id/2026"
+    },
+    {
+      "country": "JOR",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Jordanian Pro League",
+      "officialSourceLeads": [
+        "http://www.jfa.com.jo/arabic"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Jordanian_Pro_League",
+      "researchSectionLeads": [
+        {
+          "field": "format",
+          "heading": "Competition format",
+          "revision": 1385411123,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1385411123#Competition_format"
+        },
+        {
+          "field": "movement",
+          "heading": "Promotion and relegation",
+          "revision": 1385411123,
+          "scope": "SECTION_LEAD_EDITION_UNVERIFIED",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1385411123#Promotion_and_relegation"
+        }
+      ],
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Jordanian Pro League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan",
+      "wikidataId": "Q247767"
+    },
+    {
+      "country": "JOR",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "I",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": false,
+      "kind": "NATIONAL_CUP",
+      "name": "FA Cup",
+      "pageUrl": "https://en.wikipedia.org/wiki/Jordan_FA_Cup",
+      "scope": "DIRECTORY_IDENTITY_REVIEW",
+      "source": "WikipediaDirectory",
+      "sourceId": "Jordan FA Cup",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan"
+    },
+    {
+      "country": "JOR",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidenceSource": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan",
+      "kind": "LEAGUE_DIVISION",
+      "name": "Jordanian Pro League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "Wikidata",
+      "sourceId": "Q247767",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q247767"
+    },
+    {
+      "country": "JOR",
+      "fields": {
+        "competitionDays": "I",
+        "evolution": "I",
+        "format": "I",
+        "identity": "P",
+        "july1": "I",
+        "movement": "I",
+        "name": "P",
+        "participants": "I",
+        "qualification": "I",
+        "regulation": "I",
+        "roundDates": "I",
+        "seasonChange": "I"
+      },
+      "identityEvidence": true,
+      "kind": "LEAGUE_DIVISION",
+      "name": "Jordanian Pro League",
+      "officialSourceLeads": [
+        "http://www.jfa.com.jo/arabic"
+      ],
+      "pageUrl": "https://en.wikipedia.org/wiki/Jordanian_Pro_League",
+      "scope": "COMPETITION_IDENTITY_NOT_EDITION",
+      "source": "WikipediaDirectory",
+      "sourceId": "Jordanian Pro League",
+      "sourceUrl": "https://en.wikipedia.org/w/index.php?oldid=1378993442#Jordan",
+      "wikidataId": "Q247767"
+    }
+  ],
+  "pilotResearchAudits": [
+    {
+      "category": "LEAGUE_DIVISION",
+      "country": "JOR",
+      "date": "2026-12-02",
+      "fields": {
+        "competitionDays": "P",
+        "evolution": "P",
+        "format": "V",
+        "identity": "V",
+        "july1": "NA",
+        "movement": "V",
+        "name": "V",
+        "participants": "P",
+        "qualification": "I",
+        "regulation": "P",
+        "roundDates": "P",
+        "seasonChange": "P"
+      },
+      "format": {
+        "clubs": 10,
+        "cycles": 3,
+        "firstTwo": "same pairing sequence reversed venues",
+        "matches": 135,
+        "pointsCarryAcrossPhases": true,
+        "rounds": 27,
+        "third": "separate draw; first named hosts; gate split equally"
+      },
+      "head": "cf55060fb750adc9e05519f8f0800126966a3a19",
+      "limits": "Exact published league fixtures not extracted; competition rules, promotion and AFC allocations unknown. No future seed winners or results copied.",
+      "movement": {
+        "downRanks": [
+          9,
+          10
+        ],
+        "up": "UNVERIFIED"
+      },
+      "name": "CFI Jordan Pro League",
+      "participantNames": [
+        "Al Hussein",
+        "Al Jazira",
+        "Al Wehdat",
+        "Al Faisaly",
+        "Al Arabi",
+        "Al Salt",
+        "Shabab Al Ordon",
+        "Al Ramtha",
+        "Al Baqa'a",
+        "Al Duqra"
+      ],
+      "relatedCups": [
+        {
+          "final": "2026-08-28",
+          "format": "single semifinal and final",
+          "name": "Jordan Super Cup",
+          "participants": 4,
+          "seedRule": "2026 draw identified entrants; future duplicate-title fallback not verified",
+          "semifinals": [
+            "2026-08-21",
+            "2026-08-22"
+          ]
+        },
+        {
+          "end": "2027-05-28",
+          "name": "Jordan Cup",
+          "preliminaryLevels": [
+            2,
+            3
+          ],
+          "preliminaryWindow": [
+            "2026-08-27",
+            "2026-10-11"
+          ],
+          "start": "2026-08-27"
+        }
+      ],
+      "roundDates": {
+        "end": "2027-05-15",
+        "opening": "2026-09-03"
+      },
+      "scope": "RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP",
+      "season": "2026/27",
+      "sources": [
+        {
+          "scope": "OFFICIAL_FULL_TEXT_2026_08_08_DRAW",
+          "url": "https://jfa.jo/news.php?id=31275"
+        },
+        {
+          "scope": "OFFICIAL_INDEX_CUP_CALENDAR",
+          "url": "https://www.jfa.jo/news.php?id=31160"
+        }
+      ],
+      "world": "2627",
+      "competitionDaysUpdate": "04/12/2026: giorni di gara dei turni 1-13 raccolti nell'audit del 04/12"
+    },
+    {
+      "date": "2026-12-04",
+      "world": "2627",
+      "country": "JOR",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jordanian_Second_Division_League",
+        "https://www.petra.gov.jo/en/news/new-era-new-rules-jordanian-football-kicks-off-2026-2027-season-with-expanded-super-cup-and-high-stakes-format"
+      ],
+      "limits": "official JFA Championship Regulations 2026-27 read; later rounds undated; no results imported",
+      "category": "LEAGUE_DIVISION",
+      "name": "CFI Jordan Pro League",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "AL HUSSEIN",
+          "AL FAISALY",
+          "AL WEHDAT",
+          "AL RAMTHA",
+          "AL SALT",
+          "AL JAZEERA",
+          "SHABAB ORDON",
+          "AL BAQAA",
+          "AL ARABI",
+          "DOQARAH"
+        ]
+      },
+      "format": {
+        "teams": 10,
+        "meetings": 3,
+        "points": [
+          3,
+          1,
+          0
+        ]
+      },
+      "roundDates": {
+        "firstMatch": "2026-09-03",
+        "lastMatch": "2027-05-15"
+      },
+      "competitionDays": {
+        "rounds": [
+          {
+            "round": 1,
+            "dates": [
+              [
+                "2026-09-03",
+                1
+              ],
+              [
+                "2026-09-04",
+                1
+              ],
+              [
+                "2026-09-05",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 2,
+            "dates": [
+              [
+                "2026-09-10",
+                1
+              ],
+              [
+                "2026-09-11",
+                1
+              ],
+              [
+                "2026-09-12",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 3,
+            "dates": [
+              [
+                "2026-09-17",
+                1
+              ],
+              [
+                "2026-09-18",
+                1
+              ],
+              [
+                "2026-09-19",
+                1
+              ],
+              [
+                "2026-09-20",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 4,
+            "dates": [
+              [
+                "2026-10-29",
+                1
+              ],
+              [
+                "2026-10-30",
+                1
+              ],
+              [
+                "2026-10-31",
+                1
+              ],
+              [
+                "2026-11-01",
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "world": "2627",
+      "country": "JOR",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jordanian_Second_Division_League",
+        "https://www.petra.gov.jo/en/news/new-era-new-rules-jordanian-football-kicks-off-2026-2027-season-with-expanded-super-cup-and-high-stakes-format"
+      ],
+      "limits": "official JFA Championship Regulations 2026-27 read; later rounds undated; no results imported",
+      "category": "LEAGUE_DIVISION",
+      "name": "Jordan First Division",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "AL AHLI",
+          "AL HASHEMIYA",
+          "AL SAREEH",
+          "AL SARHAN",
+          "AL YARMOUK",
+          "AMMAN FC",
+          "HAY AL AMIR HASAN",
+          "ITTIHAD RAMTHA",
+          "JERASH",
+          "MAAN",
+          "SHABAB AL AQABA",
+          "SAHL HORAN"
+        ]
+      },
+      "format": {
+        "teams": 12,
+        "meetings": 1,
+        "points": [
+          3,
+          1,
+          0
+        ]
+      },
+      "roundDates": {
+        "firstMatch": "2026-09-10",
+        "lastMatch": "2026-12-03"
+      },
+      "competitionDays": {
+        "rounds": [
+          {
+            "round": 1,
+            "dates": [
+              [
+                "2026-09-10",
+                1
+              ],
+              [
+                "2026-09-11",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 2,
+            "dates": [
+              [
+                "2026-09-24",
+                1
+              ],
+              [
+                "2026-09-25",
+                1
+              ],
+              [
+                "2026-09-26",
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "world": "2627",
+      "country": "JOR",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jordanian_Second_Division_League",
+        "https://www.petra.gov.jo/en/news/new-era-new-rules-jordanian-football-kicks-off-2026-2027-season-with-expanded-super-cup-and-high-stakes-format"
+      ],
+      "limits": "official JFA Championship Regulations 2026-27 read; later rounds undated; no results imported",
+      "category": "LEAGUE_DIVISION",
+      "name": "Jordan Second Division",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "participants": {
+        "names": [
+          "AJLOUN",
+          "AL HUSN",
+          "AL TURA",
+          "MOAB",
+          "MOGHAYER SARHAN",
+          "SHABAB SARROUT",
+          "SHABAB TALBIEH",
+          "AL JALIL",
+          "AL KARMEL",
+          "KUFRSOUM",
+          "SAMMA",
+          "SHABAB HUSSEIN",
+          "SHABAB HWARAH",
+          "WADI AL RAYYAN"
+        ]
+      },
+      "format": {
+        "teams": 14,
+        "meetings": 1,
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "groups": 2,
+        "knockout": {
+          "groupsLast": "10-31",
+          "rounds": [
+            {
+              "legs": 2,
+              "first": "11-02",
+              "last": "11-18",
+              "weekdays": "MON,TUE,WED"
+            },
+            {
+              "legs": 1,
+              "first": "11-20",
+              "last": "11-27",
+              "weekdays": "FRI"
+            }
+          ]
+        }
+      },
+      "roundDates": {
+        "firstMatch": "2026-09-14",
+        "lastMatch": "2026-11-20"
+      },
+      "competitionDays": {
+        "rounds": [
+          {
+            "round": 1,
+            "dates": [
+              [
+                "2026-09-14",
+                1
+              ],
+              [
+                "2026-09-15",
+                1
+              ],
+              [
+                "2026-09-16",
+                1
+              ],
+              [
+                "2026-09-17",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 2,
+            "dates": [
+              [
+                "2026-09-22",
+                1
+              ],
+              [
+                "2026-09-23",
+                1
+              ]
+            ]
+          },
+          {
+            "round": 3,
+            "dates": [
+              [
+                "2026-10-05",
+                1
+              ],
+              [
+                "2026-10-06",
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "world": "2627",
+      "country": "JOR",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jordanian_Second_Division_League",
+        "https://www.petra.gov.jo/en/news/new-era-new-rules-jordanian-football-kicks-off-2026-2027-season-with-expanded-super-cup-and-high-stakes-format"
+      ],
+      "limits": "official JFA Championship Regulations 2026-27 read; later rounds undated; no results imported",
+      "category": "NATIONAL_CUP",
+      "name": "Jordan FA Cup",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "format": {
+        "teams": 36
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "world": "2627",
+      "country": "JOR",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jordanian_Second_Division_League",
+        "https://www.petra.gov.jo/en/news/new-era-new-rules-jordanian-football-kicks-off-2026-2027-season-with-expanded-super-cup-and-high-stakes-format"
+      ],
+      "limits": "official JFA Championship Regulations 2026-27 read; later rounds undated; no results imported",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Jordan Super Cup",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "V",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "NA",
+        "roundDates": "P",
+        "competitionDays": "P",
+        "evolution": "P",
+        "seasonChange": "P"
+      },
+      "format": {
+        "teams": 4
+      }
+    }
+  ],
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1"
+}

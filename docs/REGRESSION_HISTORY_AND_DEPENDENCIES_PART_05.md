@@ -951,3 +951,54 @@ Richiesta utente: le preliminari devono apparire nella pagina della Coppa, con u
 Base a8212c0d1980c98339f52a00882ae7af1954651a, v00.13.390. Utente autorizza dati mancanti e un commit, esplicita League 2 e pool. Archivio utente EFEM_V6_NATION_118-Cambodia_27.0.0.json.gz SHA256 fc170d963fe88ea47c16f11db4d0e29649c1839462771e4f9593b84a8a94c91c, exportedAt 2026-12-04T14:08:17.018Z, v6.7. 39 club listing, 15 dettagli, 24 PAGE failures; 229 player e 33 staff profiles distinti. Catalogo CAMBODIA.json file99: 11 PL, 5 L2, 4 pool; nessun ulteriore pool CAM in bottom_pools.json. L2 confermata https://cpl-cambodia.com/post/315. 18/20 identificati: PL11/11 dettagli, L2 5/5 solo listing, pool2/4 dettagli (Tbong Khmum, Koh Kong); Battambang Utd e Preah Sihanouk senza identità certa, non unire a Province/Life. Esclusi 2 club fuori catalogo, 4 relativi player, 10 UID in due rose e 2 loan irrisolti. Tiffy Army UID23084464 = Royal Cambodian Armed Forces FC (https://cpl-cambodia.com/club/tiffy-army-fc); vecchio lead5623377 separato. Life2000269676; alias UUID lookup per Life/Armed Forces/Boeung Ket e full label Svay Rieng stesso UID. Non nuovo binding nativo.
 Shard CAM canonico baseline d13d4faadfd82ace81193d53368b924f31bb199f → b999ca8eef313c45159491e858544d915aa1d73f: 11→18 club,184→213 player (+14 Life,+15 Tiffy), +2090 campi mancanti, +32 staff separati/287 staff fields, 3483 campi correnti preservati; dati storici/targets/gaps conservati. PL211 player, pool2, L2 zero. CA/PA/wage/contract/height/foot/reputation e quattro gruppi attributi 213/213 (prima height/foot/attributi 0); DOB184/213, peso non acquisito; manager 4→5 (Arthur Paulino Ferreira, Life); 13 URL crest, file raster restano nell'archivio locale, nessun crestFile o managerRecordId inventato. Valori EFEM originali e basis preservati; Full Time non è scadenza, scartata. 30 player solo PKR; nessuna rosa completa reale certificata. Snapshot ricerca, non luglio1, non TEAM/EXTRA/CAR. Evidence estratta CAM_EFEM_evidenze_verificate.jsonl SHA256 2b4059490463e12c2fef6f624a5693e0ecb97ea9fccd4682600a9ba9dc1ed0d6, 232 righe, allegata in chat; sorgenti GZIP originali preservate, non committate per policy sources.
 V parser tabella esatto efem_bookmark.py e helper copiati + controllo esplicito UID/nome/club link maschile/patch, merge additivo manuale sullo shard esistente; SHA evidence, parse JSON, same identity, recursive additive, nessuna modifica targets/gaps, replay no-op, readback blob PASS. Non prova Store integrato/Windows/build/gameplay; cross-country collision audit completo NP. Reader automatico ancora da correggere per short/full stesso UID, Strength/Workrate e altri sinonimi attributi, Strong Foot, maxPotential→pa, loan header esplicito e precisione Financial; includere player reputation nella whitelist/worklist. Nessuna modifica codice in questo blocco. Reader nuovo/Store reale da provare separatamente; acquisire file crest con writer locale, manager record con writer esistente, completare L2/pool e lacune con fonti ammesse, non stimare campi. RG-EFEM-BOOKMARK-COUNTRY-SCOPE / RG-EFEM-PRIORITY-DELTA / RG-RESEARCH-SEMANTIC-DELTAS; RG-T04/05/10/14/16/19/20 invariati. Runtime/versione invariati.
+
+
+## 04/12/2026 — RG-CE-PROMOTION-PLAYOFF (Australia, NPL <-> A-League)
+
+Regole approvate dall'utente: 6 premier NPL + 2 migliori seconde in due tabelloni (2885122, 2885378; 23 e 27/09), le due vincitrici salgono; finaliste perdenti contro A-League 10a (la meglio classificata) e 9a (2887938, 30/09); 11a e 12a scendono; la A-League 2026/27 si compone dopo gli spareggi con la classifica 2025/26 (edizione 2025 chiusa senza partite, riga calendario `deferred_first_edition` + `exchange`). Neozelandesi retrocesse nella NPL con piu posti vacanti. Gate live/witness NON eseguito: l'utente ha accettato il controllo motore 5 stagioni + test australiano (`syntheticGateAccepted`).
+
+Motore: `ExpCeDef.xch_nbr/xch_br/xch_po/xch_rel_from/xch_prev`, `order_by_regional_rank`, `xch_moves`, `xch_region_dyn`; seeded_bracket ammette piu sfide nell ultimo turno. Writer successore A-League: solo `league_independent_rollover`; le leghe coinvolte non si archiviano prima del successore.
+
+Bug trovati nelle prove: pool South Australia di soli 2 club -> edizione bloccata al 3o/4o anno. Correzione (SCELTA NON ANCORA APPROVATA): se mancano club liberi si salta lo scambio col pool di quella stagione, e se serve resta la retrocessa meglio classificata.
+
+Dipendenze: catalogo START (niente fixture per leghe differite), BeginWorld, rollover leghe indipendenti, pool regionali, CUP_RUNNER_UP/LEAGUE_RANK, publisher `promotionPlayoff`, `retire_exchange`.
+
+Viewer: tasto PLAY-OFFS (leghe) / QUALIFYING (coppe) generico; date dei turni non ancora sorteggiati da `ExpCe_PlanPhaseDays` (possono spostarsi per collisioni). NP: schermata, partita, SAVE/CONTINUE nel gioco, controllo degli spareggi delle altre nazioni.
+
+04/12/2026 (utente): competizioni non ancora sorteggiate -> solo la data della prima partita (`ExpCe_FirstMatchDay`; riga FIRST MATCH nella pagina competizione, nel tasto PLAY-OFFS/QUALIFYING e "FIRST MATCH ON" nel tabellone coppa). Sostituisce l elenco dei turni. Test motore e build ok; schermate NP.
+
+04/12/2026 (utente): lo scambio pool deve esserci sempre. Se i club liberi sono meno dei posti si scambiano quelli che ci sono (sostituisce lo scambio saltato). Cumberland United (44:60) aggiunto al pool SA (3 club). Prova 5 anni: nessuno scambio saltato. La memoria e' una regola per tutte le leghe; controllata solo l'Australia.
+
+## 04/12/2026 — Rotazione dei posti di coppa (RG-CE-CUP-ROTATE)
+- Utente: i club fuori dai campionati che entrano in coppa devono girare, solo tra loro o nella stessa divisione, senza aggiungere squadre.
+- Motore: `"rotate":{"step","offset"}` su sorgenti LISTED e LEAGUE_POOL (inizio = (anno - primo anno)*step + offset, incluso in def_hash); LEAGUE_POOL accetta `clubs` aggiuntivi. Inseritore: `rotate`, `count`, `also`.
+- Hun Sen: spareggio andata e ritorno 18/11 e 3/12 (nota di ricerca 01/12, articolo non piu raggiungibile); le 4 provinciali TEST ruotano (1 diretta, 3 allo spareggio). FA Cup: i 40 posti non-league del quarto preliminare ruotano su 45 club (29 + 16 del pool), 5 cambi per anno.
+- Il FA Trophy non esiste nel gioco: la mancanza segnata in RG-ENG-CUPS non riguarda una competizione presente.
+- Prove: gate CE 5 stagioni PASS per CAM ed ENG; rotazione controllata 2026-2029 nel ciclo mondo. NP: partita, schermate, SAVE/CONTINUE nel gioco.
+
+## 04/12/2026 — Rose AUS/CAM e sorteggio provinciale a caso (RG-ROSTER-EXTRA-NAME, RG-CE-CUP-ROTATE)
+- Utente: inserire le rose gia scaricate, cercare il resto; posto provinciale diretto a caso.
+- Motore: `rotate.random` (estrazione deterministica per edizione, uguale per le sorgenti, quindi offset disgiunti). Hun Sen aggiornata.
+- AUS: Marlin Coast, Azzurri United (secondo portiere TEST), Adelaide Utd II (ruoli dal sito del club, pagina non datata), Perth Glory II (13 da edizioni precedenti piu nomi giovanili con ruolo noto). Ruoli ignoti: CM solo per Marlin/Azzurri; nazionalita AUS se non nota. Wynnum +8 (sito club), Fremantle +11 (lista Wikipedia del 03/12/2024, dato vecchio).
+- CAM: +25 da pagine efem.club, FM27 e edizioni precedenti. Tbong Khmum (1 nome) e Koh Kong (max 6) insufficienti; Battambang e Preah Sihanouk senza pagina trovata: restano TEST.
+- NP: gioco, schermate, SAVE/CONTINUE.
+
+## 04/12/2026 — Rimosso il segnaposto 44:79 TEST COPPA ITALIA
+- Utente: togli pure. Era il posto riservato della Supercoppa italiana, non piu usato da nessuna competizione. Tolto da teams/AUSTRALIA.json (ultimo record), test_clubs.json, approvals AUS; il record allenatore senza nome collegato passa a UNEMPLOYED.
+
+- 04/12: dopo l inserimento delle rose, test_clubs.json teneva ancora 44:58/44:59 (risultati TEST automatici): tolti a mano come da secondo passaggio. Inseritore non idempotente sui record allenatore "COACH TBD" dei segnaposto (duplicati a ogni passaggio, APERTO). Koh Kong: rosa e allenatore forniti dall utente, secondo portiere TEST.
+
+- 04/12: rosa Azzurri United fornita dall utente (19) inserita; riserve precedenti conservate (2), portiere TEST rimosso. L inseritore AUS rimette 44:58/59 in test_clubs al primo passaggio: ritolti a mano (APERTO). Tbong Khmum e Koh Kong: rose utente.
+
+- 04/12: rosa Marlin Coast fornita dall utente (18) e allenatore Chris O Hare; riserve precedenti conservate salvo i doppioni Josh Taylor e Crios O Hare.
+
+- 04/12/2026 (RG-CE-CUP-ROTATE, segue; approvato dall utente): TEST REGIONAL 01 (44:67) sostituito da CASUARINA (rosa dalla ricerca Sofascore NPL NT, ruoli noti Dyan Newall GK e Sebastian Smith CB, altri centrocampisti, secondo portiere TEST, allenatore Zelio Casimiro); rimossi i segnaposto 44:68..44:78 (AUSTRALIA 67 squadre). Esclusi Nelson Nheu e Aidoo Charles Jr (rosa utente di Azzurri). Prove: ce_data, ce_australia_cycle, universal_world_catalog, world_live, ce_world_cycle, inserter self-test PASS. Non provato in gioco.
+- 04/12/2026: CASUARINA rosa sostituita con la lista utente (18 giocatori + secondo portiere TEST; Timor Est per Mark Casimiro e Dylan Vong; vecchi nomi non presenti come riserve, esclusi Dyan Newall e Aidoo). APERTO: Nelson Nheu risulta sia in Casuarina sia in Azzurri United (due liste utente). Prove dati/ciclo/inseritore PASS, non provato in gioco.
+
+## 04/12/2026 RG-JOR-INSERT: Giordania (paese nuovo 103) e funzioni generiche collegate
+- Inseriti: Pro League (10, 3 giri), First Division (12), Second Division (14, due gironi + semifinali andata/ritorno + finale), FA Cup, Super Cup; pool Third Division SAHAB/ETIHAD; ITTIHAD JARASH e RUA AL MUSTAQBAL solo coppa. AL-HUSSEIN migrato dall'ospite 187:28.
+- Motore (`expanded_ce_engine.c/.h`): sorgenti `successor` FIRST/LATER (numero di retrocessioni diverso il primo anno) e `not_members_of` su LISTED (la lista di riserva non schiera due volte un club nella piramide). Entrano nell'hash delle regole solo se usate.
+- Inseritore: gironi + fase finale (`format.groups`/`knockout`), approvazione `nextEntrants`, `distinctName` per omonimi di altri paesi, `season_offset` sui turni di coppa.
+- Regole dal 2027-28 (scelta utente, nessuna fonte ufficiale): 2 promosse e 2 retrocesse; First a 10, Second a 14.
+- Provvisori: divise non trovate, allenatori "COACH TBD", date non pubblicate dei turni; abilita a zero (attributi EFEM in squads/2627/JOR_clubs.json); posti mancanti TEST.
+- Prove: gate CE 5 stagioni PASS per le 5 competizioni; test ce_data, ce_engine, universal_world_catalog, world_live, ce_world_cycle, ce_australia_cycle, self-test inseritore; build Windows. NON provato in gioco, ne SAVE/CONTINUE manuale. ce_australia_cycle ha fallito una volta (asserzione riga 272) e poi e passato: causa NON NOTA.

@@ -382,6 +382,17 @@ static uint32_t cv_expected_slots(const ExpCeDef *d,int list,uint32_t *known)
     if(known)*known=nk;
     return total;
 }
+/* an edition not drawn yet: the day of its first match */
+static void cv_first_match(const ExpCeDef *d,uint16_t year)
+{
+    int32_t day=0;
+    ExpandedWorldDate x={0};
+    char t[16];
+    if(ExpCe_FirstMatchDay(d,year,&day) && ExpandedWorld_IndexToDate(day,&x))
+        snprintf(t,sizeof t,"%02u/%02u/%04u",(unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
+    else snprintf(t,sizeof t,"NOT AVAILABLE");
+    cv_add("FIRST MATCH",t,CV_COLOR_NORMAL);
+}
 static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
 {
     char nm[48],lab[16],t[64],nb[24];
@@ -421,7 +432,7 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
             snprintf(s,sizeof s,"%s - %s",cv_date(first,a,sizeof a),
                      cv_date(last,b,sizeof b));
             cv_add("MATCH DATES",s,CV_COLOR_NORMAL);
-        }
+        } else if(!ed->block && ed->state<EXP_CE_ED_COMPLETED)cv_first_match(d,ed->year);
     }
     if(ed->nfinal>=1u) {
         ExpandedClubKey k=ed->entrants[0].club;
@@ -526,17 +537,39 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
 }
 
 #ifndef EXP_CE_VIEWER_PURE
-/* 04/12/2026 (user): qualifying cups of a national cup, on the cup's own page. A qualifier is a cup without
- * a menu button of its own whose winners the cup takes (CUP_WINNER with from/to). Read-only. */
+/* 04/12/2026 (user rule, every competition): the competition's own page has a button for whatever else
+ * decides it: qualifying cups of a cup, promotion play-offs of a league. Read-only. */
+static uint32_t cv_add_related(const ExpCeDef **out,uint32_t n,uint32_t cap,uint32_t id)
+{
+    const ExpCeDef *q=ExpCe_Definition(id);
+    uint32_t i;
+    if(!q || n>=cap)return n;
+    for(i=0u;i<n;++i)if(out[i]==q)return n;
+    out[n]=q;
+    return n+1u;
+}
 static uint32_t cv_qualifiers(const ExpCeDef *d,const ExpCeDef **out,uint32_t cap)
 {
-    uint32_t i,n=0u;
-    for(i=0u;d && i<d->nsources && n<cap;++i) {
+    uint32_t i,j,n=0u;
+    if(!d)return 0u;
+    if(d->origin==EXP_CE_ORIGIN_LEAGUE) {
+        const ExpCeDef *top=ExpCe_Definition(ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u));
+        if(!top || !top->xch_nbr)return 0u;
+        for(i=0u;i<2u;++i) {
+            const ExpCeDef *b=ExpCe_Definition(top->xch_br[i]);
+            int mine=d==top;
+            for(j=0u;b && j<b->regional_rank_n;++j)if(b->regional_rank_leagues[j]==d->id)mine=1;
+            if(mine)n=cv_add_related(out,n,cap,top->xch_br[i]);
+        }
+        if(n)n=cv_add_related(out,n,cap,top->xch_po);
+        return n;
+    }
+    for(i=0u;i<d->nsources;++i) {
         const ExpCeSourceSpec *sp=&d->sources[i];
         const ExpCeDef *q;
         if(sp->source!=EXP_CE_SRC_CUP_WINNER || !sp->rank_from)continue;
         q=ExpCe_Definition(sp->competition);
-        if(q && q->type==1u && !q->viewer_button)out[n++]=q;
+        if(q && q->type==1u && !q->viewer_button)n=cv_add_related(out,n,cap,sp->competition);
     }
     return n;
 }
@@ -552,7 +585,7 @@ static void cv_build_qualifiers(const ExpCeDef *d)
     char t[64],nm[48];
     uint32_t i,j,p;
     cv_def_name(d,nm,sizeof nm);
-    snprintf(t,sizeof t,"%.40s QUALIFYING",nm);
+    snprintf(t,sizeof t,"%.40s %s",nm,d->origin==EXP_CE_ORIGIN_LEAGUE?"PLAY-OFFS":"QUALIFYING");
     cv_begin(t);
     for(i=0u;i<n;++i) {
         const ExpCeEdition *played=NULL,*next=NULL;
@@ -568,16 +601,15 @@ static void cv_build_qualifiers(const ExpCeDef *d)
         }
         cv_def_name(q[i],nm,sizeof nm);
         cv_add(nm,"",CV_COLOR_HEAD);
-        if(played)
-            for(p=0u;p<q[i]->nphases;++p)cv_knockout(q[i],played,p);
-        if(next && (!played || next->year>played->year)) {
-            ExpandedWorldDate day={0};
-            if(next->key.start_day && ExpandedWorld_IndexToDate(next->key.start_day,&day))
-                snprintf(t,sizeof t,"TO BE PLAYED FROM %02u/%02u/%u",(unsigned)day.day,
-                         (unsigned)day.month,(unsigned)day.year);
-            else snprintf(t,sizeof t,"TO BE PLAYED IN %u",(unsigned)next->year);
+        if(played) {
+            snprintf(t,sizeof t,"%u",(unsigned)played->year);
             cv_add(t,"",CV_COLOR_NORMAL);
-        } else if(!played)cv_add("DATE NOT AVAILABLE","",CV_COLOR_NORMAL);
+            for(p=0u;p<q[i]->nphases;++p)cv_knockout(q[i],played,p);
+        }
+        if(next && (!played || next->year>played->year))cv_first_match(q[i],next->year);
+        else if(played && played->state>=EXP_CE_ED_COMPLETED)
+            cv_first_match(q[i],(uint16_t)(played->year+1u));
+        else if(!played)cv_first_match(q[i],q[i]->first_year);
     }
 }
 
@@ -1079,7 +1111,7 @@ int ExpCeViewer_OpenDefinition(uint32_t def_id)
         if(s_lines && s_n<CV_MAX_LINES && ExpCeViewer_HasQualifiers(def_id)) {
             memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
             ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
-            snprintf(line->left,sizeof line->left,"QUALIFYING");
+            snprintf(line->left,sizeof line->left,"%s",d->origin==EXP_CE_ORIGIN_LEAGUE?"PLAY-OFFS":"QUALIFYING");
             line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=2u;
         }
         if(s_lines && s_n<CV_MAX_LINES) {

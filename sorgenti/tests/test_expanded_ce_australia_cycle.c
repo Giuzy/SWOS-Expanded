@@ -217,7 +217,7 @@ static void setup(void)
     assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},8192u));
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
-    first_season(0u,1u,12u,D(2026,10,16),D(2026,10,17),7);     /* A-League: Saturdays from the real start */
+    /* A-League: no START fixtures, the CE composes 2026/27 after the September play-offs (04/12) */
     first_season(1u,13u,16u,D(2026,7,2),D(2026,7,3),2);        /* NPL NSW 30 rounds, ends 30 Aug  */
     first_season(2u,29u,14u,D(2026,7,2),D(2026,7,3),2);        /* NPL Victoria 26 rounds          */
     first_season(3u,43u,12u,D(2026,7,2),D(2026,7,3),2);        /* NPL Queensland 22 rounds        */
@@ -313,7 +313,7 @@ int main(void)
     uint32_t i,k,y,m;
     uint32_t seen_clubs[256],nseen=0u;
     setup();
-    assert(ExpCe_Definition(AL) && !ExpCe_Definition(AL)->xch_on && ExpCe_Definition(CH) && ExpCe_Definition(AC));
+    assert(ExpCe_Definition(AL) && ExpCe_Definition(AL)->xch_nbr==2u && ExpCe_Definition(CH) && ExpCe_Definition(AC));
     /* a ceased historical competition is never regenerated: no NSL Cup definition exists */
     for(i=0;i<ExpCe_DefinitionCount();++i) {
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
@@ -380,13 +380,14 @@ int main(void)
     {   uint32_t q;
         for(q=0;q<nseen;++q) {
             const uint32_t s=seen_clubs[q]&0xffffu;
-            assert(s<=54u || s==56u || s==57u || s==61u || s==65u || s==66u || (s>=80u && s<=105u) || (s>=257u && s<=287u));
+            assert(s<=54u || s==56u || s==57u || s==60u || s==61u || s==65u || s==66u || (s>=80u && s<=105u) || (s>=257u && s<=287u));
         }
     }
     /* every Australian edition that ended: champion in the archive = final order, trophies kept */
     for(i=0;i<ExpCe_EditionCount();++i) {
         const ExpCeEdition *x=ExpCe_EditionAt(i);
         if(!au_comp(x->key.competition.stable_competition,AL,NSW,VIC,QLD,CH,AC) || x->state<EXP_CE_ED_COMPLETED)continue;
+        if(x->key.competition.stable_competition==AL && x->year==2025u)continue; /* season before START */
         assert(!x->block && x->nfinal>=2u);
         if(x->state==EXP_CE_ED_ARCHIVED) {
             const ExpandedEditionSummary *sm=NULL;
@@ -399,12 +400,32 @@ int main(void)
             ++s_exchanges;
         }
     }
-    /* ===== the A-League membership never changes through the Championship ===== */
-    for(y=2026u;y<=2029u;++y) {
+    /* ===== A-League: bottom two and beaten play-off members down, bracket and play-off winners up ===== */
+    for(y=2025u;y<=2029u;++y) {
         const ExpCeEdition *a=edition_of(AL,(uint16_t)y),*an=edition_of(AL,(uint16_t)(y+1u));
-        uint32_t j;
-        assert(a && an && an->nentrants==12u);
-        for(j=0u;j<12u;++j)assert(an->entrants[j].club.stable_club==a->entrants[j].club.stable_club);
+        const ExpCeEdition *ba=edition_of(2885122u,(uint16_t)(y+1u)),*bb=edition_of(2885378u,(uint16_t)(y+1u));
+        const ExpCeEdition *po=edition_of(2887938u,(uint16_t)(y+1u));
+        uint32_t j,q,down=0u,up=0u;
+        assert(a && an && an->nentrants==12u && ba && bb && po && po->nentrants==4u && po->nfinal==4u);
+        assert(has(an,ba->final_order[0]&0xffffu) && has(an,bb->final_order[0]&0xffffu));
+        assert(!has(an,(y==2025u?11u:a->regular_order[10]&0xffffu)) &&
+               !has(an,(y==2025u?12u:a->regular_order[11]&0xffffu)));
+        for(j=0u;j<12u;++j) {
+            for(q=j+1u;q<12u;++q)assert(an->entrants[j].club.stable_club!=an->entrants[q].club.stable_club);
+            if(!has(an,a->entrants[j].club.stable_club&0xffffu)) {   /* relegated: in one NPL two seasons on */
+                const ExpandedClubKey c=a->entrants[j].club;
+                uint32_t li,found=0u,seen=0u;
+                ++down;
+                for(li=1u;li<7u;++li) {
+                    const ExpCeEdition *l=edition_of(lg[li],(uint16_t)(y+2u));
+                    if(l && l->nentrants){++seen;found+=(uint32_t)has(l,c.stable_club&0xffffu);}
+                }
+                if(seen==6u)assert(found==1u);
+            }
+            if(!has(a,an->entrants[j].club.stable_club&0xffffu))++up;
+        }
+        assert(down==up && down>=2u && down<=4u);
+        printf("[cycle] A-League %u/%u: %u up, %u down\n",(unsigned)(y+1u),(unsigned)((y+2u)%100u),(unsigned)up,(unsigned)down);
     }
     /* ===== Championship: 16 distinct entrants, the dynamic ones are the premiers of the SAME season ===== */
     for(y=2026u;y<=2030u;++y) {

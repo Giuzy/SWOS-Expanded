@@ -1468,6 +1468,153 @@
      "edition": "24.3.0"
     }
    ]
+  },
+  {
+   "club": "WYNNUM WOLVES",
+   "page": "https://wynnumwolvesfc.com.au/npl-men/",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Zac Galea",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Josh Tanner",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Jack Meredith",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Russell Parker",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Kai Partridge",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Dylan Leggett",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Jack Hingert",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    },
+    {
+     "name": "Jacob Krayem",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://wynnumwolvesfc.com.au/npl-men/"
+    }
+   ]
+  },
+  {
+   "club": "FREMANTLE CITY",
+   "page": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Luke Radonich",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Matthew Brandt",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Ben Steele",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "George Festa",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Riley Woodcock",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Josh Risdon",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Nicholas Ambrogio",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Shubham Mokala",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Ali Gholami",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "John Chalmers",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    },
+    {
+     "name": "Cameron Edwards",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null,
+     "from": "https://en.wikipedia.org/wiki/Fremantle_City_FC (squad as of 2024-12-03)"
+    }
+   ]
   }
  ]
 }

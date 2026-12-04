@@ -125,7 +125,18 @@ def efem_effective(raw,out,coach_ids=None):
                     fields.pop("crestFile",None)
                 if coach_ids is not None and "managerRecordId" in fields and fields["managerRecordId"][1] not in coach_ids:
                     fields.pop("managerRecordId",None)
-            rows[key]={"kind":kind,"id":ident,"fields":fields}
+            item={"kind":kind,"id":ident,"fields":fields}
+            historical={}
+            for edition,packet in row.get("historical",{}).items():
+                if not re.fullmatch(r"\d+\.\d+\.\d+",edition) or tuple(map(int,edition.split(".")))>=(27,0,0):
+                    raise ValueError("Invalid historical EFEM version")
+                if packet.get("source")!="EFEM_HISTORICAL" or packet.get("scope")!="HISTORICAL_FALLBACK_NOT_CURRENT_MEMBERSHIP_OR_NATIVE_BINDING":
+                    raise ValueError("Invalid historical EFEM scope")
+                vals={k:o["value"] for k,o in packet.get("fields",{}).items()
+                      if isinstance(o.get("value"),str) and o["value"].strip().casefold() not in UNKNOWN}
+                if vals:historical[edition]=vals
+            if historical:item["historical"]=historical
+            if fields or historical:rows[key]=item
         if rows:result[code]=rows
     return result
 
@@ -146,13 +157,13 @@ def efem_report(before,after):
         sizes=defaultdict(int)
         for (cid,_),ids in groups.items():
             if len(ids)==1:sizes[cid]+=1
-        clubs=[r for r in new.values() if r["kind"]=="clubs"]
+        clubs=[r for r in new.values() if r["kind"]=="clubs" and r["fields"]]
         full=sum(sizes[r["id"]]>=30 for r in clubs)
         deficit=sum(max(0,30-sizes[r["id"]]) for r in clubs)
         lines.append("  EFEM %s | rose fonte >=30: %d/%d | giocatori mancanti alla quota: %d"%(code,full,len(clubs),deficit))
         for kind,required in (("clubs",CLUB_FIELDS),("players",PLAYER_FIELDS)):
-            o={k:r["fields"] for k,r in old.items() if r["kind"]==kind}
-            n={k:r["fields"] for k,r in new.items() if r["kind"]==kind}
+            o={k:r["fields"] for k,r in old.items() if r["kind"]==kind and r["fields"]}
+            n={k:r["fields"] for k,r in new.items() if r["kind"]==kind and r["fields"]}
             oldfields={(rid,k):v for rid,f in o.items() for k,v in f.items()}
             newfields={(rid,k):v for rid,f in n.items() for k,v in f.items()}
             plus=set(newfields)-set(oldfields);minus=set(oldfields)-set(newfields)
@@ -170,6 +181,30 @@ def efem_report(before,after):
                 parts.append(part+")")
             label="club" if kind=="clubs" else "giocatori"
             lines.append("    %s %d (+%d, -%d): %s"%(label,len(n),len(set(n)-set(o)),len(set(o)-set(n)),"; ".join(parts)))
+    return lines,added,changed,removed
+
+
+def historical_report(before,after):
+    # Historical observations are counted independently; they cannot add to
+    # current player/club counts, current membership or EFEM/FM effective slots.
+    def flatten(rows):
+        return {(rid,version,k):v for rid,row in rows.items()
+                for version,fields in row.get("historical",{}).items() for k,v in fields.items()}
+    lines=[];added=changed=removed=0
+    for code in sorted(set(before)|set(after)):
+        old=flatten(before.get(code,{}));new=flatten(after.get(code,{}))
+        plus=set(new)-set(old);minus=set(old)-set(new)
+        upd={k for k in set(new)&set(old) if new[k]!=old[k]}
+        added+=len(plus);changed+=len(upd);removed+=len(minus)
+        rows=after.get(code,{})
+        editions=sorted({version for _,version,_ in set(new)|set(old)},key=lambda v:tuple(map(int,v.split("."))),reverse=True)
+        for version in editions:
+            fields=sum(v==version for _,v,_ in new)
+            clubs=sum(r["kind"]=="clubs" and version in r.get("historical",{}) for r in rows.values())
+            players=sum(r["kind"]=="players" and version in r.get("historical",{}) for r in rows.values())
+            lines.append("  EFEM STORICO %s %s | club candidati %d | giocatori candidati %d | campi %d (+%d ~%d -%d); NON rose/campi correnti"%
+                         (code,version,clubs,players,fields,sum(v==version for _,v,_ in plus),
+                          sum(v==version for _,v,_ in upd),sum(v==version for _,v,_ in minus)))
     return lines,added,changed,removed
 
 
@@ -252,10 +287,15 @@ def report(before, after, counters, mode):
             lines.extend(detail or ["  Nessuna osservazione EFEM/FM salvata"])
             lines.append("  DATI NUOVI IN QUESTA ESECUZIONE: %d (campi EFEM/FM; altri contatori separati sopra)"%add)
             lines.append("  VALORI AGGIORNATI EFEM/FM: %d | campi non piu presenti: %d"%(upd,lost))
-            new_total+=add+upd
+            history,hadd,hupd,hlost=historical_report(before["__efem"],after["__efem"])
+            lines.extend(history)
+            lines.append("  CAMPI STORICI SEPARATI: +%d ~%d -%d (non correnti)"%(hadd,hupd,hlost))
+            new_total+=add+upd+hadd+hupd
         else:
             lines.append("  DELTA EFEM NON DISPONIBILE: "+str(before.get("__efem_error") or after.get("__efem_error") or "baseline non disponibile"))
-            if "__efem" in after:lines.extend(efem_report(after["__efem"],after["__efem"])[0])
+            if "__efem" in after:
+                lines.extend(efem_report(after["__efem"],after["__efem"])[0])
+                lines.extend(historical_report(after["__efem"],after["__efem"])[0])
             lines.append("  DATI NUOVI EFEM/FM: NON MISURABILI")
     else:lines.append('  DATI NUOVI IN QUESTA ESECUZIONE: %d' % new_total)
     lines.append('  esiti: trovati=%d | nessun dato=%d | errori=%d | timeout=%d | limiti 429=%d | fonte saltata=%d | interruzioni=%d' % (
@@ -324,6 +364,19 @@ def efem_delta_selftest():
         assert add==4 and upd==0 and lost==0 and any("EFEM ALB" in x and "29" in x for x in lines)
         assert any("ca 1/1 (E:1 F:0" in x for x in lines)
         assert efem_report(after,after)[1:]==(0,0,0)
+        history={"source":"EFEM_HISTORICAL","scope":"HISTORICAL_FALLBACK_NOT_CURRENT_MEMBERSHIP_OR_NATIVE_BINDING",
+                 "name":"Old Player","clubSourceId":"42","fields":{"name":{"value":"Old Player"},"ca":{"value":"33"}}}
+        oldplayer=observation("players","8",{})
+        oldplayer["historical"]={"26.2.0":history}
+        oldclub=dict(club,historical={"26.0.0":dict(history,name="Palm",fields={"pa":{"value":"60"}})})
+        mixed=efem_effective({"ALB":{"clubs:42":oldclub,"players:7":player,"players:8":oldplayer}},out)
+        assert efem_report(after,mixed)[1:]==(0,0,0)
+        assert historical_report(after,mixed)[1:]==(3,0,0)
+        assert historical_report(mixed,mixed)[1:]==(0,0,0)
+        assert any("giocatori 1" in x for x in efem_report(after,mixed)[0])
+        lines=report({"__efem":after},{"__efem":mixed},{},"GIOCATORI")
+        assert any("CAMPI STORICI SEPARATI: +3" in x for x in lines)
+        assert not any("nessun dato nuovo:" in x for x in lines)
         other=efem_effective({"ENG":{"clubs:42":club}},out)
         assert len([x for x in efem_report({},dict(after,**other))[0] if "rose fonte" in x])==2
         assert country_scope(["--efem-first","--country","alb"])=="ALB"

@@ -1,3 +1,7 @@
+## 04/12/2026 — EFEM: priorità corrente, poi archivi storici
+
+La decisione del 04/12 nel root AGENTS.md estende la ricerca delle lacune agli archivi EFEM in ordine decrescente DOPO le fonti correnti. Dati storici e appartenenze attuali rimangono separati; nessun valore corrente valido viene sostituito. Contratto dati e limiti in ROSE_REALI_2627_IMPORT_20261117.md, RG-EFEM-HISTORICAL-FALLBACK.
+
 ## 03/12/2026 — EFEM prima scelta; FM soltanto per lacune autorizzate (2627)
 
 Decisione utente definitiva: EFEM https://efem.club/players e sezioni correlate, database 27.0.0, prima scelta per tutti gli agenti (Claude, ChatGPT Work, script). FM/FMInside/FMBlog solo per fatti mancanti: nome, club, nazionalità, ruolo, età/DOB, allenatore, presidente, stemma, colori/schema maglie, tattica effettiva, salario, contratto e **Wage Budget** (eccezione esplicita, distinto da Wage Bill). CA/PA/Max Potential/Predicted Potential, EFEM Score, reputazione, strutture, valutazioni e altri budget dipendenti dal provider: esclusivi EFEM, niente sostituzione FM. Dati fattuali preesistenti validi restano validi; solo delta diversi verificati e campi mancanti, niente riscrittura identici, zero distinto da UNKNOWN; nessuna cancellazione, merge per solo nome, conversione SWOS o attivazione. Prevale sulle precedenti policy FM-only, multi-fonte e EFEM senza fallback; non riguarda competizioni o 9697. Vedi ROSE_REALI_2627_IMPORT_20261117.md e RG-EFEM-PRIORITY-DELTA.

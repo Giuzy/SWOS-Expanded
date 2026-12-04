@@ -1,3 +1,7 @@
+## 04/12/2026 — EFEM: priorità corrente, poi archivi storici
+
+Stato sorgente v00.13.390: estensione ricerca alle edizioni EFEM storiche come fallback per lacune; nessuna attivazione di dati nel gioco. ISO e limiti in RG-EFEM-HISTORICAL-FALLBACK; Windows/live NP.
+
 ## 03/12/2026 — EFEM prima scelta; FM soltanto per lacune autorizzate (2627)
 
 Stato sorgente v00.13.390: adattatore ricerca EFEM-first e fallback FM limitato incluso Wage Budget; nessuna conversione né import o build. Vedi guida roster e RG-EFEM-PRIORITY-DELTA; test integrati Windows/HTTP NP.

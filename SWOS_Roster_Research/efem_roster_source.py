@@ -21,6 +21,8 @@ from roster_storage import query_status_record, StorageFailure
 from research_status import report
 
 VERSION="27.0.0"
+# Only explicitly advertised older editions, newest first; never alias to VERSION.
+HISTORICAL_SCOPE="HISTORICAL_FALLBACK_NOT_CURRENT_MEMBERSHIP_OR_NATIVE_BINDING"
 SITE="https://efem.club"
 CLUB_FIELDS=CLUB+("name","playerRating","playerPotentialRating","fmPotential","efemScore","staffRating",
     "totalFacilities","youthIntake","averagePlayerValue","coachAbility","tacticRatings","recommendedTactic",
@@ -104,7 +106,7 @@ def status(cp,code,key,state,reason="",clubid=None):
     prior=statuses.get(digest)
     if prior:prior={k:v for k,v in prior.items() if k!="lastAttempt"}
     result=query_status_record(value,prior)
-    if key.startswith("club"+QUERY_REV):result["lastAttempt"]=time.time_ns()
+    if key.startswith("club"+QUERY_REV) or key.startswith("history:"):result["lastAttempt"]=time.time_ns()
     cp.update(statuses,**{digest:result})
     cp.save()
 
@@ -176,11 +178,40 @@ def club_sitemap_route(url):
                 bool(re.fullmatch(r'/(?:sitemap(?:_index)?\.xml|clubs/sitemap(?:/[0-9]+)?\.xml)',p.path)))
     except ValueError:return False
 
+def sitemap_club_version(url):
+    # Classification only: never relax uid()'s current-edition gate.
+    try:
+        p=u.urlsplit(url)
+        if (p.scheme!="https" or p.hostname not in ("efem.club","www.efem.club") or
+                p.username or p.password or p.port not in (None,443) or p.query or p.fragment):return None
+        m=re.fullmatch(r"/clubs/(?:(\d+\.\d+\.\d+)/)?(\d+)(?:-[^/]+)?/?",p.path)
+        if m:return m.group(1) or "unversioned"
+    except ValueError:pass
+    return None
+
+def older_edition(version):
+    return bool(isinstance(version,str) and re.fullmatch(r'\d+\.\d+\.\d+',version)
+                and tuple(map(int,version.split('.')))<tuple(map(int,VERSION.split('.'))))
+
+def edition_order(versions):
+    return sorted((v for v in versions if older_edition(v)),key=lambda v:tuple(map(int,v.split('.'))),reverse=True)
+
+def historical_uid(url,kind,version):
+    if not older_edition(version):return None
+    try:
+        p=u.urlsplit(url)
+        if (p.scheme!='https' or p.hostname not in ('efem.club','www.efem.club') or
+                p.username or p.password or p.port not in (None,443) or p.query or p.fragment):return None
+        m=re.fullmatch(r'/'+kind+r'/'+re.escape(version)+r'/(\d+)(?:-[^/]+)?/?',p.path)
+        return m.group(1) if m else None
+    except ValueError:return None
+
 def sitemap_clubs(xml):
     kind,urls=sitemap_document(xml)
     if kind!='urlset':raise ValueError('Not a club urlset')
     result={}
     for href in urls:
+        if sitemap_club_version(href) not in ('unversioned',VERSION):continue
         ident=uid(href,"clubs")
         if not ident:continue
         slug=u.unquote(u.urlsplit(href).path.rstrip('/').rsplit('/',1)[-1])
@@ -196,21 +227,21 @@ def public_primary(rows):
     return None
 
 
-def public_club_identity(parser,html,ident,code):
+def public_club_identity(parser,html,ident,code,version=VERSION):
     rows=[o for o in parser.values(parser.payload(html),'club')
           if isinstance(o,dict) and str(o.get('clubId'))==ident]
     positive=[]
     for o in rows:
         nation=o.get('nation') if isinstance(o.get('nation'),dict) else {}
-        version,gender,country=o.get('gameVersion'),o.get('gender'),nation.get('nationCode')
-        if version not in (None,VERSION) or gender not in (None,'Male') or country not in (None,code):return None
-        if (version,gender,country)==(VERSION,'Male',code):positive.append(o)
+        observed_version,gender,country=o.get('gameVersion'),o.get('gender'),nation.get('nationCode')
+        if observed_version not in (None,version) or gender not in (None,'Male') or country not in (None,code):return None
+        if (observed_version,gender,country)==(version,'Male',code):positive.append(o)
     return public_primary(positive)
 
-def load_public_sitemaps(get,emit,advertised=()):
+def load_public_sitemaps(get,emit,advertised=(),history=None):
     # Inspect all eight historical probes; follow advertised club sitemap indexes.
     # Empty/unavailable shards are not evidence of absence.
-    index={};missing=[];ready=0;seen=set()
+    index={};missing=[];ready=0;valid=0;historical=0;seen=set();versions=defaultdict(int)
     probes=[SITE+'/clubs/sitemap/'+str(i)+'.xml' for i in range(8)]
     queue=list(probes)+[v for v in (advertised or ()) if club_sitemap_route(v)]
     while queue and len(seen)<64:
@@ -226,11 +257,33 @@ def load_public_sitemaps(get,emit,advertised=()):
                 children=[v for v in locs if club_sitemap_route(v)]
                 queue.extend(v for v in children if v not in seen and v not in queue)
                 emit(phase,'INDEX',str(len(locs))+' locations; '+str(len(children))+' eligible child routes')
-                if slot is not None:missing.append(slot)
+                if slot is not None:
+                    valid+=1
+                    if not children:missing.append(slot)
                 continue
             entries=sitemap_clubs(xml)
-            reason=(str(len(locs))+' XML locations; '+str(len(entries))+' usable club routes; '+
-                    str(len(locs)-len(entries))+' other/unsupported routes; '+str(len(xml.encode('utf-8')))+' bytes')
+            editions=defaultdict(int)
+            for loc in locs:
+                edition=sitemap_club_version(loc)
+                editions[edition or 'unsupported']+=1
+                if history is not None and older_edition(edition):
+                    ident=historical_uid(loc,"clubs",edition)
+                    if ident:
+                        slug=u.unquote(u.urlsplit(loc).path.rstrip('/').rsplit('/',1)[-1])
+                        history.setdefault(edition,{})[loc]=norm(slug[len(ident)+1:]) if slug.startswith(ident+'-') else ''
+            if slot is not None:
+                for edition,count in editions.items():versions[edition]+=count
+            older=sum(count for edition,count in editions.items() if older_edition(edition))
+            unsupported=sum(count for edition,count in editions.items() if edition not in ('unversioned',VERSION) and not older_edition(edition))
+            reason=(str(len(locs))+' XML locations; '+str(len(entries))+' current-edition URL leads; '+
+                    str(older)+' historical-edition URLs; '+str(unsupported)+' unsupported; versions '+
+                    ', '.join(k+'='+str(v) for k,v in sorted(editions.items()))+
+                    '; '+str(len(xml.encode('utf-8')))+' bytes')
+            if slot is not None:valid+=1
+            if locs and not entries and older==len(locs):
+                if slot is not None:historical+=1
+                emit(phase,'HISTORICAL',reason+'; separate historical fallback catalogue')
+                continue
             if locs and not entries:
                 reason+='; first location path '+u.urlsplit(locs[0]).path[:180]
         except urllib.error.HTTPError as e:
@@ -245,9 +298,12 @@ def load_public_sitemaps(get,emit,advertised=()):
         else:
             if slot is not None:missing.append(slot)
             emit(phase,'DEFERRED',reason+'; no usable club URLs (not proof of absence)')
-    emit('EFEM numbered sitemap coverage','READY' if ready==8 else 'PARTIAL',
-         str(ready)+'/8 usable; '+str(len(seen))+' distinct routes checked; '+str(len(index))+' club URL leads; '+
-         str(len(queue))+' index routes not checked')
+    emit('EFEM numbered sitemap coverage','READY' if valid==8 and index and not missing and not queue else 'PARTIAL',
+         str(valid)+'/8 valid XML; '+str(ready)+' current-edition numbered shards; '+
+         str(historical)+' historical-only numbered shards; '+str(len(missing))+' unresolved numbered shards; '+
+         str(len(seen))+' distinct routes checked; '+str(len(index))+' current club URL leads; '+
+         str(len(queue))+' index routes not checked; numbered edition counts '+
+         ', '.join(k+'='+str(v) for k,v in sorted(versions.items())))
     if not index:raise CatalogueUnavailable('No usable public club sitemap')
     return index,sorted(missing)
 
@@ -438,13 +494,13 @@ def public_player_id(row):
     return next(iter(ids)) if len(ids)==1 and next(iter(ids)).isdigit() else None
 
 
-def public_roster_rows(rows,cid,clubrow=None):
+def public_roster_rows(rows,cid,clubrow=None,version=VERSION):
     """The actual 27.0.0 roster schema has id/clubName, not row gender/clubId.
     A positively identified club page scopes its own unique list. Explicit
     contradictions, duplicate identities and unresolved loans never count."""
     aliases={norm(n) for n in public_names(clubrow or {})}
     scoped=bool(aliases and str(clubrow.get("clubId"))==cid
-                and clubrow.get("gameVersion")==VERSION and clubrow.get("gender")=="Male")
+                and clubrow.get("gameVersion")==version and clubrow.get("gender")=="Male")
     roster={};records={};seen={};conflicts=set()
     for row in rows:
         pid=public_player_id(row)
@@ -458,7 +514,7 @@ def public_roster_rows(rows,cid,clubrow=None):
         ids={str(v) for v in (row.get("clubId"),club.get("clubId")) if v is not None}
         genders={v for v in (row.get("gender"),club.get("gender")) if v is not None}
         versions={v for v in (row.get("gameVersion"),club.get("gameVersion")) if v is not None}
-        if (genders and genders!={"Male"}) or (versions and versions!={VERSION}):continue
+        if (genders and genders!={"Male"}) or (versions and versions!={version}):continue
         label=row.get("clubName")
         label_match=present(label) and norm(label) in aliases
         loan=row.get("loanClub")
@@ -467,9 +523,9 @@ def public_roster_rows(rows,cid,clubrow=None):
         if scoped and present(label) and not label_match and loan_id!=cid:continue
         if ids and ids!={cid} and not (scoped and loan_id==cid):continue
         if scoped and not label_match and not ids and loan_id!=cid:continue
-        href=SITE+"/players/"+pid+"-"+u.quote(names[0].replace(" ","-"),safe="-")
+        href=SITE+"/players/"+(version+"/" if version!=VERSION else "")+pid+"-"+u.quote(names[0].replace(" ","-"),safe="-")
         roster[pid]=(href,names[0])
-        strict=ids=={cid} and row.get("gender")=="Male" and row.get("gameVersion")==VERSION
+        strict=ids=={cid} and row.get("gender")=="Male" and row.get("gameVersion")==version
         contextual=scoped and label_match and (not ids or ids=={cid})
         if (strict or contextual) and not loan_unresolved:records[pid]=row
     for pid in conflicts:
@@ -477,14 +533,14 @@ def public_roster_rows(rows,cid,clubrow=None):
     return roster,records
 
 
-def public_roster(parser,html,cid,clubrow=None):
+def public_roster(parser,html,cid,clubrow=None,version=VERSION):
     lists=[v for v in parser.values(parser.payload(html),"players") if isinstance(v,list) and v
            and all(isinstance(r,dict) and "dateOfBirth" in r and public_player_id(r) for r in v)]
     if not lists or any(v!=lists[0] for v in lists[1:]):return {},{}
-    return public_roster_rows(lists[0],cid,clubrow)
+    return public_roster_rows(lists[0],cid,clubrow,version)
 
 
-def public_player_identity(parser,html,pid,cid):
+def public_player_identity(parser,html,pid,cid,version=VERSION):
     rows=[r for r in parser.values(parser.payload(html),"player") if isinstance(r,dict) and public_player_id(r)==pid]
     positive=[]
     for row in rows:
@@ -494,9 +550,9 @@ def public_player_identity(parser,html,pid,cid):
         ids=current_ids or {str(v) for v in (row.get("clubId"),club.get("clubId")) if v is not None}
         versions={v for v in (row.get("gameVersion"),club.get("gameVersion")) if v is not None}
         genders={v for v in (row.get("gender"),club.get("gender")) if v is not None}
-        if (ids and ids!={cid}) or (versions and versions!={VERSION}) or (genders and genders!={"Male"}):return None
+        if (ids and ids!={cid}) or (versions and versions!={version}) or (genders and genders!={"Male"}):return None
         if (row.get("loanClub") or row.get("loanFrom")) and current_ids!={cid}:continue
-        if row.get("gameVersion")==VERSION and row.get("gender")=="Male" and ids=={cid}:positive.append(row)
+        if row.get("gameVersion")==version and row.get("gender")=="Male" and ids=={cid}:positive.append(row)
     return public_primary(positive)
 
 
@@ -568,6 +624,8 @@ class Browser:
         self.catalogue_disabled=False
         self.sitemap_index=None
         self.sitemap_missing=[]
+        self.historical_index={}
+        self.historical_ids={}
         self.route_leads={}
         self.public_packets={}
         self.public_players={}
@@ -673,14 +731,23 @@ class Browser:
                 raise CatalogueUnavailable('EFEM access challenge; not bypassed')
             return html
 
-    def public_club_search(self,name,code):
+    def ensure_catalogue(self):
         if self.sitemap_index is None:
             try:
-                self.sitemap_index,self.sitemap_missing=load_public_sitemaps(self.public_get,report,self.robot.site_maps() or ())
+                self.sitemap_index,self.sitemap_missing=load_public_sitemaps(self.public_get,report,self.robot.site_maps() or (),self.historical_index)
                 self.parser=public_parser()
+                for version,index in self.historical_index.items():
+                    ids=defaultdict(list)
+                    for url in index:ids[historical_uid(url,"clubs",version)].append(url)
+                    self.historical_ids[version]=ids
             except Exception as e:raise CatalogueUnavailable('Public club catalogue unavailable: '+str(e)[:250]) from e
             report('EFEM public club catalogue','PARTIAL' if self.sitemap_missing else 'READY',
-                   str(len(self.sitemap_index))+' public routes; missing shards '+str(self.sitemap_missing))
+                   str(len(self.sitemap_index))+' current-edition public URL leads; unresolved numbered shards '+str(self.sitemap_missing)+'; profile version/gender/nation/UID/name verification still required')
+            report('EFEM historical catalogues','READY' if self.historical_index else 'DEFERRED',
+                   '; '.join(v+': '+str(len(self.historical_index[v]))+' URL leads' for v in edition_order(self.historical_index)))
+
+    def public_club_search(self,name,code):
+        self.ensure_catalogue()
         self.public_packets.clear()
         leads=[url for label,url in self.route_leads.get(code,[]) if verified_club_name(label,name)]
         matches=list(dict.fromkeys(leads+sitemap_candidates(self.sitemap_index,name)))
@@ -1139,14 +1206,269 @@ def club_assets(root,out,cp,code,cid,name,values,browser,known_club_keys):
     return failed
 
 
+def historical_selected(row,k):
+    """Research fallback view only. Current selected()/membership stay strict."""
+    if present(selected(row,k)):return {}
+    packets=row.get("historical",{})
+    for edition in edition_order(packets):
+        packet=packets[edition]
+        matcher=verified_club_name if row.get("kind")=="clubs" else same_name
+        current_name=selected(row,"name")
+        birth=selected(row,"dateOfBirth")
+        if present(current_name) and not matcher(current_name,packet.get("name")):continue
+        if present(birth) and present(packet.get("dateOfBirth")) and birth!=packet["dateOfBirth"]:continue
+        o=packet.get("fields",{}).get(k,{})
+        if present(o.get("value")):return dict(o,version=edition,scope=HISTORICAL_SCOPE)
+    return {}
+
+def historical_missing(row,keys,version=None):
+    gaps=set()
+    for k in keys:
+        if present(selected(row,k)):continue
+        old=historical_selected(row,k)
+        if not old or (version and tuple(map(int,old["version"].split('.')))<tuple(map(int,version.split('.')))):
+            gaps.add(k)
+    return gaps
+
+def put_historical(cp,code,kind,ident,url,values,version,identity_url):
+    """Same country Store, separate per-edition packets; never write current fields.
+    The caller has verified the club/profile packet, its version, UID and Male scope.
+    A player summary may use the corroborated historical club URL as evidence."""
+    if not older_edition(version) or not str(ident).isdigit():raise ValueError("Invalid historical identity")
+    ident=str(ident)
+    if kind not in ("clubs","players"):raise ValueError("Invalid historical kind")
+    cid=ident if kind=="clubs" else values.get("clubSourceId")
+    own=cp.data.get("efemResearch",{}).get(code,{})
+    old=own.get(kind+":"+ident,{})
+    direct=kind=="players" and url==identity_url and historical_uid(url,"players",version)==ident
+    if direct:
+        # Direct old profile is a person lookup for an already-current source
+        # identity; the old club may be different or unknown.
+        if not present(selected(old,"name")) or not present(selected(old,"clubSourceId")):
+            raise Deferred("Direct historical player requires current source identity")
+        if cid is not None and (not isinstance(cid,str) or not cid.isdigit()):
+            raise ValueError("Invalid historical player club UID")
+    elif not isinstance(cid,str) or not cid.isdigit() or historical_uid(identity_url,"clubs",version)!=cid:
+        raise ValueError("Historical association URL mismatch")
+    if historical_uid(url,kind,version)!=ident and not (kind=="players" and url==identity_url):
+        raise ValueError("Historical evidence URL mismatch")
+    name=values.get("name")
+    if not present(name):raise Deferred("Historical name not corroborated")
+    matcher=verified_club_name if kind=="clubs" else same_name
+    names=[selected(old,"name")]+[p.get("name") for p in old.get("historical",{}).values()]
+    if any(present(n) and not matcher(n,name) for n in names):raise Deferred("Historical UID/name conflict")
+    birth=values.get("dateOfBirth")
+    births=[selected(old,"dateOfBirth")]+[p.get("dateOfBirth") for p in old.get("historical",{}).values()]
+    if present(birth) and any(present(b) and b!=birth for b in births):raise Deferred("Historical UID/DOB conflict")
+    prior=old.get("historical",{}).get(version,{})
+    if prior and cid is not None and prior.get("clubSourceId") not in (None,cid):raise Deferred("Historical edition association conflict")
+    allowed=set(CLUB_FIELDS if kind=="clubs" else PLAYER_FIELDS)-{"crestFile","crestSha256","managerRecordId"}
+    additions={}
+    for k,v in values.items():
+        if k not in allowed or not present(v) or present(selected(old,k)):continue
+        old_value=historical_selected(old,k)
+        # Preserve earlier evidence; a newly found newer edition outranks it.
+        if old_value and tuple(map(int,old_value["version"].split('.')))>=tuple(map(int,version.split('.'))):continue
+        additions[k]={"value":clean(v),"url":url}
+    if not additions:return 0
+    owners=cp.ensure(cp.data,"efemResearch",{})
+    own=cp.ensure(owners,code,{})
+    row=cp.ensure(own,kind+":"+ident,{"kind":kind,"id":ident,"version":VERSION,
+                                     "scope":"SOURCE_ID_CANDIDATE_NOT_JULY1_OR_NATIVE_BINDING","fields":{}})
+    if row["version"]!=VERSION:raise ValueError("EFEM version mismatch in stored evidence")
+    packet=cp.ensure(cp.ensure(row,"historical",{}),version,{"source":"EFEM_HISTORICAL","scope":HISTORICAL_SCOPE,
+                           "name":name,"clubSourceId":cid,"identityUrl":identity_url,"fields":{}})
+    if present(birth) and not present(packet.get("dateOfBirth")):cp.update(packet,dateOfBirth=birth)
+    if cid is not None and packet.get("clubSourceId") is None:cp.update(packet,clubSourceId=cid)
+    cp.update(packet["fields"],**additions)
+    # Historical companion labels/units belong to this edition, not the current record.
+    context={k:clean(values[k]) for k in ("club","manager","moneyBasis","valueBasis") if present(values.get(k))}
+    if context:
+        ctx=cp.ensure(packet,"context",{})
+        cp.update(ctx,**{k:v for k,v in context.items() if k not in ctx})
+    cp.save()
+    return len(additions)
+
+def historical_get(browser,url):
+    try:return browser.public_get(url)
+    except urllib.error.HTTPError as e:
+        if e.code in (401,403,429):raise CatalogueUnavailable("EFEM historical access refused: HTTP "+str(e.code)) from e
+        if e.code in (404,410):raise Deferred("Historical profile HTTP "+str(e.code)) from e
+        raise
+
+def direct_historical_player(parser,html,pid,current,version):
+    """Match the person, not their current team. Old club data stays historical."""
+    names=selected(current,"name");birth=selected(current,"dateOfBirth")
+    if not present(names) or not present(selected(current,"clubSourceId")):return None
+    rows=[r for r in parser.values(parser.payload(html),"player") if isinstance(r,dict) and public_player_id(r)==pid]
+    positive=[]
+    for row in rows:
+        club=row.get("club") if isinstance(row.get("club"),dict) else {}
+        observed=row.get("gameVersion");gender=row.get("gender")
+        if observed not in (None,version) or gender not in (None,"Male"):return None
+        if club.get("gameVersion") not in (None,version) or club.get("gender") not in (None,"Male"):return None
+        if observed!=version or gender!="Male":continue
+        row_names=[row[k] for k in ("name","fullName","playerName") if present(row.get(k))]
+        if not row_names or not any(same_name(n,names) for n in row_names):return None
+        if present(birth) and present(row.get("dateOfBirth")) and birth!=row["dateOfBirth"]:return None
+        positive.append(row)
+    row=public_primary(positive)
+    if row is None:return None
+    # Keep explicit old association only when internally consistent; never
+    # invent it from the current club or use it to create current membership.
+    oldclub=row.get("club") if isinstance(row.get("club"),dict) else {}
+    ids={str(v) for v in (row.get("clubId"),oldclub.get("clubId")) if v is not None}
+    labels=[v for v in (row.get("clubName"),oldclub.get("name"),oldclub.get("shortName")) if present(v)]
+    old_id=next(iter(ids)) if len(ids)==1 and next(iter(ids)).isdigit() else None
+    old_name=labels[0] if labels and all(verified_club_name(labels[0],v) for v in labels) else ""
+    if row.get("loanClub") or row.get("loanFrom") or not old_id or not old_name:
+        old_id=None;old_name=""
+    return public_player_values(row,names,old_name,old_id)
+
+def historical_direct_players(cp,code,cid,version,browser,refresh):
+    if not cid or browser.budget<=0:return
+    own=cp.data.get("efemResearch",{}).get(code,{})
+    current=membership(own,cid)
+    pending=[]
+    for pid,row in current.items():
+        key="history:"+version+":direct:"+pid
+        same_club_key="history:"+version+":player:"+pid+":"+cid
+        if not refresh and done(cp,code,same_club_key):continue
+        if historical_missing(row,PLAYER_REQUIRED,version) and (refresh or not done(cp,code,key)):
+            pending.append((query_record(cp,code,key).get("lastAttempt",0),pid,key))
+    for _,pid,key in sorted(pending)[:8]:
+        if browser.budget<=0:break
+        row=current[pid];name=selected(row,"name")
+        href=SITE+"/players/"+version+"/"+pid+"-"+u.quote(name.replace(" ","-"),safe="-")
+        try:
+            html=historical_get(browser,href)
+            fields=direct_historical_player(browser.parser,html,pid,row,version)
+            if fields is None:raise Deferred("Direct historical player UID/name/version/gender/DOB not corroborated")
+            added=put_historical(cp,code,"players",pid,href,fields,version,href)
+            status(cp,code,key,"COMPLETED")
+            report("EFEM historical direct "+version+" "+pid,"FOUND",str(added)+" historical fields; current membership unchanged")
+        except (StorageFailure,CatalogueUnavailable):raise
+        except (Deferred,OSError) as e:
+            status(cp,code,key,"DEFERRED",e)
+            report("EFEM historical direct "+version+" "+pid,"DEFERRED",str(e))
+
+def historical_fallback(cp,code,name,browser,cid=None,refresh=False):
+    """After current EFEM and FM. All historical fields are explicitly dated
+    source candidates, not current facts, even if they fill a research gap."""
+    own=cp.data.get("efemResearch",{}).get(code,{})
+    if cid:
+        current=membership(own,cid)
+        if (len(roster_gap(own,cid)[0])>=ROSTER_GOAL and
+                not missing(own.get("clubs:"+cid,{}),CLUB_REQUIRED-{"crestFile","managerRecordId"}) and
+                not any(missing(r,PLAYER_REQUIRED) for r in current.values())):return
+    if browser.budget<=0:
+        report("EFEM historical "+code+" "+name,"DEFERRED","Page budget; resume next run")
+        return
+    browser.ensure_catalogue()
+    bound=cid
+    for version in edition_order(browser.historical_index):
+        if browser.budget<=0:return
+        key="history:"+version+":club:"+name
+        previous=query_record(cp,code,key)
+        if not refresh and previous.get("status")=="COMPLETED" and (bound is None or previous.get("clubSourceId")==bound):
+            if bound is None:bound=previous.get("clubSourceId")
+            historical_direct_players(cp,code,cid,version,browser,refresh)
+            continue
+        row=own.get("clubs:"+str(bound),{})
+        current_players=membership(own,bound) if bound else {}
+        hist_players={r["id"] for r in own.values() if r.get("kind")=="players" and
+                      any(p.get("clubSourceId")==bound for p in r.get("historical",{}).values())}
+        needs_club=historical_missing(row,CLUB_REQUIRED-{"crestFile","managerRecordId"},version)
+        needs_players={pid for pid,r in current_players.items() if historical_missing(r,PLAYER_REQUIRED,version)}
+        # Existing current quota remains distinct. Older-only names are useful
+        # only for a roster gap; they never close the current quota.
+        roster_gap_current=len(roster_gap(own,bound)[0])<ROSTER_GOAL if bound else True
+        pending_history={pid for pid in hist_players if historical_missing(own.get("players:"+pid,{}),PLAYER_REQUIRED,version)} if roster_gap_current else set()
+        if bound and not needs_club and not needs_players and not pending_history and (not roster_gap_current or len(set(current_players)|hist_players)>=ROSTER_GOAL):break
+        try:
+            routes=(browser.historical_ids[version].get(bound,[]) if bound else
+                    sitemap_candidates(browser.historical_index[version],name))
+            if not routes:raise Deferred("No historical club route")
+            if len(routes)>12 or len(routes)>browser.budget:raise Deferred("Historical route ambiguity or page budget")
+            verified={}
+            for url in routes:
+                ident=historical_uid(url,"clubs",version)
+                try:
+                    html=historical_get(browser,url)
+                    club=public_club_identity(browser.parser,html,ident,code,version)
+                    if club is not None and public_name_matches(club,name):
+                        if ident in verified and verified[ident][1]!=club:raise Deferred("Conflicting historical club packets")
+                        verified[ident]=(url,club,html)
+                except (StorageFailure,CatalogueUnavailable):raise
+                except Deferred as e:
+                    # Missing explicit route is not a verified alternative; ambiguity stays closed.
+                    if str(e).startswith("Conflicting"):raise
+            if len(verified)!=1:raise Deferred("No unique historical club version/gender/nation/name/UID")
+            hid,(url,club,html)=next(iter(verified.items()))
+            if bound is not None and hid!=bound:raise Deferred("Historical club UID conflict")
+            bound=hid
+            values=public_club_values(club,html)
+            staff=public_manager(browser.parser,html)
+            if staff and ("manager" not in values or same_name(values["manager"],staff["manager"])):values.update(staff)
+            elif staff:values.pop("manager",None)
+            added=put_historical(cp,code,"clubs",hid,url,values,version,url)
+            own=cp.data.get("efemResearch",{}).get(code,{})
+            roster,records=public_roster(browser.parser,html,hid,club,version)
+            clubname=values["name"]
+            # The old roster is never added to current membership or to current player routes.
+            for pid,record in sorted(records.items()):
+                if not roster_gap_current and pid not in current_players:continue
+                pname=roster[pid][1]
+                try:added+=put_historical(cp,code,"players",pid,url,
+                        public_player_values(record,pname,clubname,hid),version,url)
+                except Deferred as e:report("EFEM historical player "+pid,"DEFERRED",str(e))
+            # Prioritize incomplete already-current players, then historical-only leads.
+            # Checkpoint detail progress; do not retry already checked packets each run.
+            pending=0;detail_pages=0
+            def detail_order(item):
+                pid=item[0]
+                rec=query_record(cp,code,"history:"+version+":player:"+pid+":"+hid)
+                return (pid not in needs_players,rec.get("lastAttempt",0),pid)
+            for pid,(href,pname) in sorted(roster.items(),key=detail_order):
+                if not roster_gap_current and pid not in current_players:continue
+                row=own.get("players:"+pid,{})
+                if not historical_missing(row,PLAYER_REQUIRED,version):continue
+                detail_key="history:"+version+":player:"+pid+":"+hid
+                if not refresh and done(cp,code,detail_key):continue
+                if browser.budget<=0 or detail_pages>=8:
+                    pending+=1;continue
+                detail_pages+=1
+                try:
+                    detail=historical_get(browser,href)
+                    player=public_player_identity(browser.parser,detail,pid,hid,version)
+                    if player is None or not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
+                        raise Deferred("Historical player identity not corroborated")
+                    added+=put_historical(cp,code,"players",pid,href,public_player_values(player,pname,clubname,hid),version,url)
+                    status(cp,code,detail_key,"COMPLETED")
+                except (StorageFailure,CatalogueUnavailable):raise
+                except Deferred as e:
+                    status(cp,code,detail_key,"DEFERRED",e);report("EFEM historical player "+pid,"DEFERRED",str(e))
+                    pending+=1
+                except OSError as e:
+                    status(cp,code,detail_key,"DEFERRED",e);pending+=1
+            status(cp,code,key,"DEFERRED" if pending else "COMPLETED",
+                   "Historical source checked; not current roster; pending detail routes "+str(pending),hid)
+            report("EFEM historical "+version+" "+code+" "+name,"FOUND",
+                   str(added)+" new historical fields; "+str(len(records))+" scoped old roster rows; "+str(pending)+" detail routes pending")
+        except (StorageFailure,CatalogueUnavailable):raise
+        except (Deferred,OSError) as e:
+            status(cp,code,key,"DEFERRED",e)
+            report("EFEM historical "+version+" "+code+" "+name,"DEFERRED",str(e))
+        historical_direct_players(cp,code,cid,version,browser,refresh)
+
 def show(cp,code,target,out):
     own=cp.data.get("efemResearch",{}).get(code,{})
-    clubs=[r for r in own.values() if r.get("kind")=="clubs"]
+    clubs=[r for r in own.values() if r.get("kind")=="clubs" and present(selected(r,"name"))]
     names=sorted({t["name"] for t in target["targets"].values()},key=str.casefold)
     identified=defaultdict(list);unresolved=[];unsearched=[]
     for name in names:
         rec=query_record(cp,code,club_query(name));cid=rec.get("clubSourceId")
-        if cid and "clubs:"+cid in own:identified[cid].append(name)
+        if cid and present(selected(own.get("clubs:"+cid,{}),"name")):identified[cid].append(name)
         elif rec:unresolved.append((name,rec.get("reason","unknown reason")))
         else:unsearched.append(name)
     print("EFEM",code,"catalogue target records",len(target["targets"]),"distinct labels",len(names),
@@ -1162,7 +1484,7 @@ def show(cp,code,target,out):
     gaps=sum(roster_gap(own,r["id"])[1] for r in clubs)
     print("EFEM",code,"rosters >=30",str(full)+"/"+str(len(clubs)),"verified source-player gaps",gaps,flush=True)
     for kind,keys in (("clubs",CLUB_FIELDS),("players",PLAYER_FIELDS)):
-        rows=[r for r in own.values() if r.get("kind")==kind]
+        rows=[r for r in own.values() if r.get("kind")==kind and r.get("fields")]
         parts=[]
         for k in keys:
             counts=defaultdict(int)
@@ -1173,6 +1495,15 @@ def show(cp,code,target,out):
             parts.append(k+"="+str(counts["EFEM"]+counts["FM"])+"/"+str(len(rows))+
                          " [EFEM "+str(counts["EFEM"])+", FM "+str(counts["FM"])+"]")
         print("EFEM",code,kind,len(rows),", ".join(parts),flush=True)
+        historical_rows=[r for r in own.values() if r.get("kind")==kind and r.get("historical")]
+        versions=defaultdict(int)
+        for row in historical_rows:
+            for field in keys:
+                o=historical_selected(row,field)
+                if o:versions[o["version"]]+=1
+        print("EFEM HISTORICAL",code,kind,len(historical_rows),"candidate rows; gap fallback fields",
+              ", ".join(v+"="+str(versions[v]) for v in edition_order(versions)) or "0",
+              "(not current fields or membership)",flush=True)
 
 
 def collect_player(cp,code,cid,name,pid,href,playername,browser,refresh):
@@ -1259,7 +1590,11 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         continue
                 values={};roster={};cid=None;efem_verified=False
                 try:
-                    hints=prior[2].get(norm(lookup_name),set())
+                    hints=set(prior[2].get(norm(lookup_name),set()))
+                    # Previously verified historical names/UIDs are current lookup leads only.
+                    hints.update(r["id"] for r in cp.data.get("efemResearch",{}).get(c,{}).values()
+                                 if r.get("kind")=="clubs" and any(verified_club_name(p.get("name"),lookup_name)
+                                 for p in r.get("historical",{}).values()))
                     # Only one old UID is a lookup hint, not a binding.
                     try:
                         if alias:
@@ -1279,7 +1614,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         put(cp,c,"clubs",cid,url,values,"EFEM")
                     except (StorageFailure,CatalogueUnavailable):raise
                     except Exception as e:
-                        if alias:raise Deferred("Mapped alias not positively verified: "+str(e)) from e
+                        if alias:hints={alias[2]}  # fixed UID lookup lead, still verify every provider
                         report("EFEM "+c+" "+name,"DEFERRED",str(e))
                         browser.public_players={};browser.public_mode=False
                         if len(hints)!=1:
@@ -1293,14 +1628,14 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         candidates=[u0 for u0 in (browser.sitemap_index or {}) if uid(u0,"clubs")==cid]
                         for route in candidates[:4]+[SITE+"/clubs/"+cid]:
                             try:
-                                values,roster=browser.club(route,cid,name,target["name"],c)
+                                values,roster=browser.club(route,cid,lookup_name,target["name"],c)
                                 put(cp,c,"clubs",cid,route,values,"EFEM")
                                 efem_verified=True
                                 break
                             except (StorageFailure,CatalogueUnavailable):raise
                             except Exception:continue
                         if not efem_verified:
-                            roster.update(fm_fallback(cp,c,cid,name,target["name"],fm,roster,prior,False,leads))
+                            roster.update(fm_fallback(cp,c,cid,lookup_name,target["name"],fm,roster,prior,False,leads))
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     if efem_verified:
                         for (clubid,pid),(source_url,fields) in browser.public_players.items():
@@ -1339,6 +1674,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     for pid,(href,playername) in sorted(roster.items()):
                         if browser.budget<=0:break
                         collect_player(cp,c,cid,lookup_name,pid,href,playername,browser,refresh)
+                    historical_fallback(cp,c,lookup_name,browser,cid,refresh)
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     unique,gap=roster_gap(own,cid)
                     cg=club_missing(own.get("clubs:"+cid,{}),out)|set(failed_assets)
@@ -1371,6 +1707,14 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     raise RuntimeError("EFEM source unavailable; research stopped, existing data preserved") from e
                 except Exception as e:
                     status(cp,c,key,"DEFERRED",e);report("EFEM "+c+" "+name,"DEFERRED",str(e))
+                    # An ordinary missing-data outcome can still yield historical evidence.
+                    # Never use this path to bypass source denial, storage failure or code errors.
+                    if isinstance(e,Deferred) and not efem_verified:
+                        try:historical_fallback(cp,c,lookup_name,browser,None,refresh)
+                        except StorageFailure:raise
+                        except CatalogueUnavailable as fatal:
+                            cp.save(force=True)
+                            raise RuntimeError("EFEM historical source unavailable; existing data preserved") from fatal
                 if browser.budget<=0:
                     show(cp,c,target,out);cp.save(force=True);return
             show(cp,c,target,out)
@@ -1417,6 +1761,9 @@ def selftest():
         return 'self.__next_f.push([1,'+json.dumps(payload)+'])'
     assert public_club_identity(parser,sample(),'42','ALB') is not None
     assert public_club_identity(parser,sample(gender='Female'),'42','ALB') is None
+    assert public_club_identity(parser,sample(version='26.2.0'),'42','ALB','26.2.0') is not None
+    assert public_club_identity(parser,sample(version='26.2.0'),'42','ALB','26.0.0') is None
+    assert public_club_identity(parser,sample(gender='Female',version='26.2.0'),'42','ALB','26.2.0') is None
     assert public_club_identity(parser,sample(version='26.3.0'),'42','ALB') is None
     assert public_club_identity(parser,sample(code='ALG'),'42','ALB') is None
     assert public_club_identity(parser,sample(ident=43),'42','ALB') is None
@@ -1444,10 +1791,28 @@ def selftest():
     logs=[]
     idx,gaps=load_public_sitemaps(indexed,lambda *a:logs.append(a),[root_index])
     assert len(idx)==3 and gaps==[1,2,3,5,6,7]
-    assert any(a[0]=='EFEM numbered sitemap coverage' and a[1]=='PARTIAL' and a[2].startswith('2/8') for a in logs)
+    assert any(a[0]=='EFEM numbered sitemap coverage' and a[1]=='PARTIAL' and a[2].startswith('3/8 valid XML') for a in logs)
     assert not club_sitemap_route('https://other.example/clubs/sitemap/9.xml')
     idx,gaps=load_public_sitemaps(lambda url:one.replace('42-Test-FC',url.rsplit('/',1)[1][0]+'42-Test-FC'),lambda *a:None)
     assert len(idx)==8 and not gaps
+    def edition_shard(url):
+        slot=int(url.rsplit('/',1)[1].split('.')[0])
+        if slot<2:return one.replace('42-Test-FC',str(slot+42)+'-Test-FC')
+        edition=('26.2.0','26.0.0','24.3.0')[(slot-2)//2]
+        return one.replace('/clubs/42-', '/clubs/'+edition+'/42-')
+    logs=[]
+    idx,gaps=load_public_sitemaps(edition_shard,lambda *a:logs.append(a))
+    assert len(idx)==2 and not gaps
+    assert sum(a[1]=='HISTORICAL' for a in logs)==6
+    assert any(a[0]=='EFEM numbered sitemap coverage' and a[1]=='READY' and a[2].startswith('8/8 valid XML; 2 current-edition numbered shards; 6 historical-only') for a in logs)
+    history={}
+    idx,gaps=load_public_sitemaps(edition_shard,lambda *a:None,history=history)
+    assert edition_order(history)==["26.2.0","26.0.0","24.3.0"] and len(idx)==2 and not gaps
+    assert all(len(v)==1 for v in history.values())
+    assert older_edition("26.3.0") and not older_edition("27.0.0") and not older_edition("28.0.0")
+    assert sitemap_club_version(SITE+'/clubs/26.2.0/42-Test-FC')=='26.2.0'
+    assert uid(SITE+'/clubs/26.2.0/42-Test-FC','clubs') is None
+    assert sitemap_club_version('https://other.example/clubs/26.2.0/42-Test-FC') is None
     assert sitemap_clubs(one.replace("42-Test-FC","42"))=={SITE+"/clubs/42":""}
     assert not club_sitemap_route(SITE+"/api/clubs/sitemap/2.xml")
     try:
@@ -1552,4 +1917,81 @@ def selftest():
         assert a==b
         coaches=json.loads((tmp/"data_json/coaches/2627.json").read_text(encoding="utf-8"))
         assert len(coaches["coaches"])==1 and coaches["coaches"][0]["current"]["club"] is None
-    print("EFEM policy, delta, public identity, real FM27 schema, crest, coach and country storage self-test PASS")
+    hc=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    current=SITE+"/clubs/42-Test"
+    old26=SITE+"/clubs/26.2.0/42-Test"
+    old24=SITE+"/clubs/24.3.0/42-Test"
+    assert put(hc,"ALB","clubs","42",current,{"name":"Test","ca":"50"},"EFEM")
+    assert put_historical(hc,"ALB","clubs","42",old24,{"name":"Test","ca":"10","pa":"20","training":"0"},"24.3.0",old24)==2
+    assert put_historical(hc,"ALB","clubs","42",old26,{"name":"Test","pa":"30"},"26.2.0",old26)==1
+    hrow=hc.data["efemResearch"]["ALB"]["clubs:42"]
+    assert selected(hrow,"ca")=="50" and selected(hrow,"pa") is None
+    assert historical_selected(hrow,"pa")["value"]=="30" and historical_selected(hrow,"training")["value"]=="0"
+    assert historical_missing(hrow,{"pa","training"},"26.2.0")=={"training"}
+    assert not historical_missing(hrow,{"pa","training"},"24.3.0")
+    assert not put_historical(hc,"ALB","clubs","42",old24,{"name":"Test","pa":"99"},"24.3.0",old24)
+    assert put(hc,"ALB","clubs","42",current,{"pa":"60"},"EFEM")
+    assert not historical_selected(hrow,"pa") and hrow["historical"]["26.2.0"]["fields"]["pa"]["value"]=="30"
+    assert not historical_selected(dict(hrow,fields={"name":[{"source":"EFEM","value":"Other Club"}]}),"training")
+    assert put_historical(hc,"ALB","players","7",old26,{"name":"Old Player","club":"Test","clubSourceId":"42","ca":"30"},"26.2.0",old26)==4
+    assert roster_gap(hc.data["efemResearch"]["ALB"],"42")== (set(),30)
+    assert public_player_identity(parser,detail(dict(good,gameVersion="26.2.0")),"7","42","26.2.0") is not None
+    assert public_player_identity(parser,detail(dict(good,gameVersion="26.2.0")),"7","42") is None
+    # Transferred current player: independently match exact old person, never
+    # require the old club to equal their current club or overwrite membership.
+    current_row={"kind":"players","id":"7","fields":{"name":[{"source":"EFEM","value":"Test Player"}],
+        "clubSourceId":[{"source":"EFEM","value":"99"}],"club":[{"source":"EFEM","value":"New Club"}],
+        "dateOfBirth":[{"source":"EFEM","value":"2000-01-01"}]}}
+    moved=dict(good,gameVersion="26.2.0",clubId=42,clubName="Old Club")
+    mv=direct_historical_player(parser,detail(moved),"7",current_row,"26.2.0")
+    assert mv["ca"]=="55" and mv["clubSourceId"]=="42" and mv["club"]=="Old Club"
+    assert direct_historical_player(parser,detail(dict(moved,dateOfBirth="2001-01-01")),"7",current_row,"26.2.0") is None
+    assert direct_historical_player(parser,detail(dict(moved,gender="Female")),"7",current_row,"26.2.0") is None
+    assert direct_historical_player(parser,detail(dict(moved,gameVersion="26.0.0")),"7",current_row,"26.2.0") is None
+    dc=TestCP(None,{"efemResearch":{"ALB":{"players:7":dict(current_row,version=VERSION)}}},None)
+    oldplayer=SITE+"/players/26.2.0/7-Test-Player"
+    assert put_historical(dc,"ALB","players","7",oldplayer,mv,"26.2.0",oldplayer)>0
+    drow=dc.data["efemResearch"]["ALB"]["players:7"]
+    assert historical_selected(drow,"ca")["value"]=="55" and selected(drow,"clubSourceId")=="99"
+    assert not historical_selected(drow,"clubSourceId")
+    hr,hrrows=public_roster_rows([dict(good,gameVersion="26.2.0")],"42",version="26.2.0")
+    assert "7" in hrrows and "/players/26.2.0/7-" in hr["7"][0]
+    class FakeHistory:
+        def __init__(self):
+            self.budget=100;self.calls=[];self.parser=parser
+            self.historical_index={v:{SITE+"/clubs/"+v+"/42-Test":"test"} for v in ("24.3.0","26.0.0","26.2.0")}
+            self.historical_ids={v:{"42":list(idx)} for v,idx in self.historical_index.items()}
+        def ensure_catalogue(self):pass
+        def public_get(self,url):
+            self.calls.append(url);self.budget-=1
+            edition=url.split("/")[4]
+            values={"26.2.0":{"potentialAbility":33},"26.0.0":{"potentialAbility":22,"stadiumCapacity":500},
+                    "24.3.0":{"potentialAbility":11,"wageBudget":0}}[edition]
+            cl=dict({"clubId":42,"gameVersion":edition,"gender":"Male","nation":{"nationCode":"ALB"},"name":"Test"},**values)
+            player=dict(good,gameVersion=edition,clubId=42,clubName="Test")
+            data={"club":cl,"players":[player]} if "/clubs/" in url else {"player":player}
+            return 'self.__next_f.push([1,'+json.dumps(json.dumps(data,separators=(',',':')))+'])'
+    fake=FakeHistory()
+    history_cp=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    assert put(history_cp,"ALB","clubs","42",current,{"name":"Test","ca":"50"},"EFEM")
+    historical_fallback(history_cp,"ALB","Test",fake,"42")
+    own_history=history_cp.data["efemResearch"]["ALB"]
+    assert historical_selected(own_history["clubs:42"],"pa")["value"]=="33"
+    assert historical_selected(own_history["clubs:42"],"stadiumCapacity")["value"]=="500"
+    assert historical_selected(own_history["clubs:42"],"wageBudget")["value"]=="0"
+    assert [u.split("/")[4] for u in fake.calls if "/clubs/" in u]==["26.2.0","26.0.0","24.3.0"]
+    assert not membership(own_history,"42") and selected(own_history["players:7"],"ca") is None
+    before=json.dumps(history_cp.data,sort_keys=True);calls=len(fake.calls)
+    historical_fallback(history_cp,"ALB","Test",fake,"42")
+    assert len(fake.calls)==calls and json.dumps(history_cp.data,sort_keys=True)==before
+    with TemporaryDirectory() as tmp:
+        path=Path(tmp)/"candidates.json"
+        atomic(path,{"targets":[],"existing_club_gaps":{}})
+        store=Store(path,Path(tmp)/"research.sqlite3")
+        try:
+            assert store.save(history_cp.data)
+            assert store.publish(semantic_only=True)
+            assert load_snapshot(path)==history_cp.data
+            assert not store.save(history_cp.data)
+        finally:store.close()
+    print("EFEM policy, delta, public identity, historical fallback, real FM27 schema, crest, coach and country storage self-test PASS")

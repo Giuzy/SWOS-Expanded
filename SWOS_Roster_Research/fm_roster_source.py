@@ -38,8 +38,10 @@ ALIASES = {
     "age":"age","value":"value","value i":"value","wage":"wage","salary":"wage","contract":"contract",
     "contract expiry":"contract","contract expires":"contract","contract end":"contract","contract until":"contract","potential rating":"pa","current rating":"ca"
 }
-HOSTS={"www.footballmanagerblog.org","footballmanagerblog.org","fminside.net","www.fminside.net"}
-INDEXES=("https://www.footballmanagerblog.org/database/fm27/nations","https://fminside.net/nations")
+SORT="https://sortitoutsi.net"
+SORT_PREFIX="/football-manager-2027/"
+HOSTS={"www.footballmanagerblog.org","footballmanagerblog.org","fminside.net","www.fminside.net","sortitoutsi.net","www.sortitoutsi.net"}
+INDEXES=("https://www.footballmanagerblog.org/database/fm27/nations","https://fminside.net/nations",SORT+"/football-manager-2027-guide")
 UA="SWOS-Expanded-Roster-Research/1.1"
 VOID={"img","input","br","hr","meta","link","source","area","base","embed","param","wbr","col"}
 UNKNOWN={"","unknown","n/a","na","-","–","—","?","not available","unavailable","not listed"}
@@ -98,11 +100,17 @@ def safe(base,href):
     except ValueError:return None
 def entity(url,kind):
     if not url:return None
-    path=u.urlsplit(url).path
+    x=u.urlsplit(url);path=x.path
+    if x.hostname in ("sortitoutsi.net","www.sortitoutsi.net"):
+        route={"clubs":"team","players":"person","nations":"nation","competitions":"competition"}.get(kind)
+        if route is None:return None
+        m=re.fullmatch(SORT_PREFIX+route+r"/(\d+)(?:/[^/]+)?/?",path)
+        return m.group(1) if m else None
     m=re.match(r"^/database/fm27/"+kind+r"/(\d+)(?:[-/].*)?$",path)
     if not m:m=re.match(r"^/"+kind+r"/9-fm-27/(\d+)(?:[-/].*)?$",path)
     return m.group(1) if m else None
 def provider(url):
+    if u.urlsplit(url).hostname in ("sortitoutsi.net","www.sortitoutsi.net"):return "Sortitoutsi"
     return "FMInside" if "fminside.net" in u.urlsplit(url).hostname else "FMBlog"
 def links(root,url,kind):
     for a in root.walk("a"):
@@ -148,6 +156,9 @@ def catalog(root,url,kind):
     # Nation pages can expose club links outside tables. Retain them only as leads.
     for href,ident,name,_ in links(root,url,kind):
         if name:result.setdefault(href,{"id":ident,"name":name,"fields":{},"catalogUrl":url})
+    if provider(url)=="Sortitoutsi" and kind=="nations":
+        for row in result.values():
+            row["name"]=re.sub(r"\s+FM27 Guide\s*$","",row["name"],flags=re.I).strip()
     return result
 
 def page_next(root,url):
@@ -167,6 +178,13 @@ def page_next(root,url):
 def country_subpages(root,url):
     uid=entity(url,"nations")
     if not uid:return
+    if provider(url)=="Sortitoutsi":
+        for h,c in tables(root):
+            refs={v[0] for cell in c for v in links(cell,url,"competitions")}
+            text=" ".join(cell.value() for cell in c)
+            if len(refs)==1 and re.search(r"\b(?:mens|men's|male)\b",text,re.I) and not re.search(r"\b(?:womens|women's|female)\b",text,re.I):
+                yield next(iter(refs))
+        return
     for a in root.walk("a"):
         href=safe(url,a.attrs.get("href",""))
         if not href or provider(href)!=provider(url):continue
@@ -190,7 +208,10 @@ def page_identity(root,url,kind):
     expected=entity(url,kind)
     for n in root.walk("link"):
         if "canonical" in n.attrs.get("rel","").split():
-            actual=entity(safe(url,n.attrs.get("href","")),kind)
+            canonical=safe(url,n.attrs.get("href",""))
+            actual=entity(canonical,kind)
+            if provider(url)=="Sortitoutsi" and (not canonical or provider(canonical)!="Sortitoutsi" or actual!=expected):
+                raise ValueError("Sortitoutsi canonical edition/UID mismatch")
             if actual and actual!=expected:raise ValueError("FM canonical UID mismatch")
     return expected
 
@@ -222,7 +243,85 @@ def roster(root,url,club):
             break
     return result
 
+def sort_club(root,url,lead):
+    """Visible FM27 guide facts. No assumption of exact patch or senior squad."""
+    cid=page_identity(root,url,"clubs")
+    details=defaultdict(set)
+    wanted={"name","short name","nation","capacity","colours","colors","kit pattern",
+            "wage budget","chairman","preferred formation","preferred tactic","manager"}
+    for dl in root.walk("dl"):
+        label=None
+        for n in dl.walk():
+            if n.tag=="dt":label=clean(n.txt()).casefold().rstrip(":")
+            elif n.tag=="dd" and label:
+                val=n.value()
+                if label in wanted and known(val):details[label].add(val)
+                label=None
+    for h,c in tables(root):
+        if len(h)==2:
+            label=clean(c[0].txt()).casefold().rstrip(":")
+            value=c[1].value()
+            if label in wanted and known(value):details[label].add(value)
+    def val(k):
+        v=details[k]
+        return next(iter(v)) if len(v)==1 else None
+    names={n for n in (val("name"),val("short name")) if n}
+    f=fields(CLUB)
+    for dst,keys in (("stadiumCapacity",("capacity",)),("kitColors",("colours","colors")),
+                    ("kitPattern",("kit pattern",)),("wageBudget",("wage budget",)),
+                    ("chairman",("chairman",)),("tactic",("preferred formation","preferred tactic")),
+                    ("manager",("manager",))):
+        values={v for key in keys for v in details[key]}
+        if len(values)==1:
+            v=next(iter(values))
+            if dst!="stadiumCapacity" or re.fullmatch(r"[0-9][0-9, .]*",v):f[dst]=v
+    rows={};staff=set();conflicts=set()
+    for h,c in tables(root):
+        headers=[clean(k).casefold() for k in h]
+        if len(set(headers))!=len(headers) or not {"name","nation","team","age"}.issubset(headers):continue
+        cells=dict(zip(headers,c))
+        people={}
+        for href,pid,pname,a in links(cells["name"],url,"players"):
+            if known(pname):people[(pid,pname)]=(href,pid,pname,a)
+        teams={ident for _,ident,_,_ in links(cells["team"],url,"clubs")}
+        if len(people)!=1 or teams!={cid}:continue
+        href,pid,pname,a=next(iter(people.values()))
+        if not known(pname):continue
+        if "job" in cells:
+            if clean(cells["job"].txt()).casefold() in ("manager (first team)","head coach (first team)"):staff.add(pname)
+            continue
+        if not {"position","expires","loan expires"}.issubset(cells):continue
+        if known(cells["loan expires"].value()) or re.search(r"\bloan\b",cells["team"].value(),re.I):continue
+        p=fields(PLAYER);p.update(name=pname,club=lead["name"])
+        for src,dst in (("nation","nationality"),("age","age"),("position","position"),("wage","wage"),("expires","contract")):
+            if src not in cells:continue
+            v=clean(cells[src].txt())
+            if known(v):p[dst]=v
+        assignment=cells.get("squad") or cells.get("assignment")
+        if assignment and known(assignment.txt()):p["squadAssignment"]=clean(assignment.txt())
+        p["verifiedTeamLink"]="yes"
+        if pid in rows and rows[pid]["fields"]!=p:conflicts.add(pid)
+        rows[pid]={"id":pid,"url":href,"fields":p}
+    if len(staff)==1 and (not f["manager"] or f["manager"] in staff):f["manager"]=next(iter(staff))
+    elif staff:f["manager"]=None
+    images=set()
+    for n in root.walk("img"):
+        alt=norm(n.attrs.get("alt",""))
+        if alt not in {norm(name)+suffix for name in names for suffix in ("","logo","logoicon","crest")}:continue
+        for k in ("src","data-src"):
+            raw=n.attrs.get(k,"")
+            if not raw:continue
+            href=u.urljoin(url,raw)
+            if cid and re.search(r"(?<!\d)"+re.escape(cid)+r"(?!\d)",u.urlsplit(href).path):images.add(href)
+    if len(images)==1:f["crest"]=next(iter(images))
+    return {"id":cid,"name":lead["name"],"fields":f,
+            "players":{r["url"]:r for pid,r in rows.items() if pid not in conflicts},
+            "sourceNation":val("nation"),"sourceNames":sorted(names),
+            "rosterScope":"VISIBLE_TEAM_LINKS_NOT_CERTIFIED_FIRST_TEAM"}
+
+
 def club_page(root,url,lead):
+    if provider(url)=="Sortitoutsi":return sort_club(root,url,lead)
     f=labels(root,CLUB)
     for k,v in lead.get("fields",{}).items():
         if k in f and not known(f[k]) and known(v):f[k]=v
@@ -248,7 +347,7 @@ def player_page(root,url):
 class Deferred(RuntimeError):pass
 class Pages:
     def __init__(self,cache,budget,refresh=False):
-        self.cache=Path(cache);self.budget=budget;self.refresh=refresh;self.robot={};self.seen={}
+        self.cache=Path(cache);self.budget=budget;self.refresh=refresh;self.robot={};self.seen={};self.unavailable={}
     def get(self,url):
         if url in self.seen:return self.seen[url]
         if not safe(url,url):raise ValueError("Unapproved FM URL")
@@ -259,22 +358,38 @@ class Pages:
             dom=DOM(raw["html"]).root;self.seen[url]=dom;return dom
         if self.budget<=0:raise Deferred("FM page budget; resume next run")
         host=u.urlsplit(url).netloc
+        if host in self.unavailable:raise Deferred(self.unavailable[host])
         if host not in self.robot:
             rp=urllib.robotparser.RobotFileParser()
             try:
                 raw=fetch(request.Request("https://"+host+"/robots.txt",headers={"User-Agent":UA}),timeout=10,attempts=1,total=15)
                 rp.parse(raw.decode("utf-8","replace").splitlines())
+            except HostCooldown as e:
+                if "known dead host:" in str(e):self.unavailable[host]=str(e)
+                raise
             except urllib.error.HTTPError as e:
-                if e.code!=404:raise
+                if e.code!=404:
+                    if e.code in (401,403,429):self.unavailable[host]=str(e)
+                    raise
                 rp.parse([])
             self.robot[host]=rp
         if not self.robot[host].can_fetch(UA,url):raise Deferred("robots.txt disallows automated access")
         self.budget-=1
-        raw=fetch(request.Request(url,headers={"User-Agent":UA,"Accept":"text/html"}),timeout=15,attempts=1,interval=3,total=25).decode("utf-8","replace")
+        try:
+            raw=fetch(request.Request(url,headers={"User-Agent":UA,"Accept":"text/html"}),timeout=15,attempts=1,interval=3,total=25).decode("utf-8","replace")
+        except HostCooldown as e:
+            if "known dead host:" in str(e):self.unavailable[host]=str(e)
+            raise
+        except urllib.error.HTTPError as e:
+            if e.code in (401,403,429):self.unavailable[host]=str(e)
+            raise
         dom=DOM(raw).root
         title=" ".join(n.txt() for n in dom.walk("title")).casefold()
         if any(x in title for x in ("just a moment","access denied","verify you are human","attention required")):
-            raise Deferred("Access challenge; not bypassed")
+            self.unavailable[host]="Access challenge; not bypassed"
+            raise Deferred(self.unavailable[host])
+        if provider(url)=="Sortitoutsi" and not re.search(r"\b(?:FM\s*27|FM2027|Football Manager\s*(?:20)?27)\b",title,re.I):
+            raise ValueError("Sortitoutsi FM27 edition not evidenced")
         if not title or not any(x in title for x in ("fm27","fm 27","football manager","fminside","fm blog")):
             raise ValueError("Unexpected FM page identity")
         atomic(dest,{"url":url,"html":raw});self.seen[url]=dom;return dom
@@ -484,6 +599,21 @@ def selftest():
     assert list(club_subpages(more,url))==[url+"?tab=squad"]
     cat=DOM('<a href="?page=2">2</a><a href="?page=2&amp;nationUid=12">Other</a>').root
     assert list(page_next(cat,"https://www.footballmanagerblog.org/database/fm27/nations/106"))==["https://www.footballmanagerblog.org/database/fm27/nations/106?page=2"]
+    su=SORT+SORT_PREFIX+"team/123/palm"
+    assert entity(su,"clubs")=="123" and provider(su)=="Sortitoutsi"
+    assert entity(su.replace("2027","2026"),"clubs") is None
+    team='<a href="'+su+'">Palm</a>'
+    person=lambda pid:'<a href="'+SORT_PREFIX+'person/'+str(pid)+'/person">Player '+str(pid)+'</a>'
+    html='<dl><dt>Name</dt><dd>Palm</dd><dt>Nation</dt><dd>Cambodia</dd><dt>Capacity</dt><dd>5,000</dd><dt>Wage budget</dt><dd>£0</dd></dl>'
+    html+='<table><tr><th>Name</th><th>Nation</th><th>Team</th><th>Age</th><th>Position</th><th>Expires</th><th>Loan Expires</th><th>CA</th></tr>'
+    for pid,club,loan in ((456,team,""),(457,team,"2027"),(458,team.replace("/123/","/999/"),"")):
+        html+='<tr><td>'+person(pid)+'</td><td>Cambodia</td><td>'+club+'</td><td>25</td><td>ST</td><td>2027</td><td>'+loan+'</td><td>99</td></tr>'
+    html+='</table>'
+    sr=sort_club(DOM(html).root,su,{"name":"Palm"})
+    assert sr["fields"]["stadiumCapacity"]=="5,000" and sr["fields"]["wageBudget"]=="£0"
+    assert sr["sourceNation"]=="Cambodia" and {p["id"] for p in sr["players"].values()}=={"456"}
+    sp=next(iter(sr["players"].values()))["fields"]
+    assert sp["ca"] is None and sp["verifiedTeamLink"]=="yes" and not sp.get("squadAssignment")
     record=dict(r,url=url,provider="FMInside")
     m=matrix("CAM",{"targets":{"x":{"name":"Palm","players":["brendanlow"],"testSlots":0}}},{url:{"hash":record}})
     assert m["sourceClubs"]==1 and m["sourcePlayers"]==1 and m["targetPlayerNameLeads"]==1

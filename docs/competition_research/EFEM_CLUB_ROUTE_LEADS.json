@@ -1,0 +1,31 @@
+{
+  "version": "27.0.0",
+  "scope": "PUBLIC_ROUTE_LOOKUP_LEADS_ONLY_NOT_VERIFIED_MEMBERSHIP",
+  "leads": [
+    {
+      "country": "CAM",
+      "name": "Kirivong Sok Sen Chey",
+      "url": "https://efem.club/clubs/23084466-Kirivong"
+    },
+    {
+      "country": "CAM",
+      "name": "ISI Dangkor Senchey",
+      "url": "https://efem.club/clubs/2000019274-ISI-Dangkor-Senchey"
+    },
+    {
+      "country": "CAM",
+      "name": "MOI Kompong Dewa FC",
+      "url": "https://efem.club/clubs/2000483789-MOI-Kompong-Dewa-FC"
+    },
+    {
+      "country": "CAM",
+      "name": "Koh Kong FC",
+      "url": "https://efem.club/clubs/23014193-Koh-Kong-FC"
+    },
+    {
+      "country": "CAM",
+      "name": "Armed Forces FC",
+      "url": "https://efem.club/clubs/5623377-Armed-Forces"
+    }
+  ]
+}

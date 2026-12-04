@@ -28,7 +28,8 @@ def image_url(url,base="https://efem.club"):
         host=x.hostname or ""
         if x.scheme!="https" or x.username or x.password or x.port not in (None,443):return None
         if host not in ("efem.club","www.efem.club","fminside.net","www.fminside.net","img.fminside.net",
-                        "footballmanagerblog.org","www.footballmanagerblog.org") and not host.endswith(".efem.club"):return None
+                        "footballmanagerblog.org","www.footballmanagerblog.org",
+                        "sortitoutsi.net","www.sortitoutsi.net","sortitoutsi.b-cdn.net") and not host.endswith(".efem.club"):return None
         if re.search(r"(?:^|/)api(?:/|$)",u.unquote(x.path),re.I) or x.path=="/_next/image":return None
         if re.search(r"(?:^|[/_.-])(?:placeholder|default|no[-_]?logo|generic)(?:[/_.-]|$)",u.unquote(x.path),re.I):return None
         return u.urlunsplit((x.scheme,x.netloc,x.path,x.query,""))

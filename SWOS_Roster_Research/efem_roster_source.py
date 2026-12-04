@@ -15,7 +15,7 @@ from pathlib import Path
 from collections import defaultdict
 from fm_roster_source import (CLUB, PLAYER, clean, norm, known, plan, Pages,
                               club_page, player_page, entity, page_identity, DOM, club_subpages, page_next,
-                              INDEXES, catalog, country_subpages)
+                              INDEXES, catalog, country_subpages, provider, SORT, SORT_PREFIX)
 from efem_assets import CrestDownloader, image_url, stored_crest, save_coach
 from roster_storage import query_status_record, StorageFailure
 from research_status import report
@@ -221,9 +221,53 @@ def public_names(row):
     return [clean(row[k]) for k in ('name','shortName','fullName','clubName','longName') if present(row.get(k))]
 
 
+def club_name_key(name):
+    words=re.findall(r"\w+",str(name).casefold())
+    words=["united" if w=="utd" else w for w in words]
+    if words[-2:]==["football","club"]:words=words[:-2]
+    elif words[-1:] in (["fc"],["fclub"]):words=words[:-1]
+    return norm(" ".join(words))
+
+
+def verified_club_name(a,b):
+    # Only conventional suffix/abbreviation equivalence. No fuzzy identity.
+    return bool(a and b and norm(a) and (norm(a)==norm(b) or (club_name_key(a) and club_name_key(a)==club_name_key(b))))
+
+
 def public_name_matches(row,name):
-    wanted=norm(name)
-    return bool(wanted) and any(norm(n)==wanted for n in public_names(row))
+    return any(verified_club_name(n,name) for n in public_names(row))
+
+
+def sitemap_candidates(index,name):
+    wanted={norm(name),club_name_key(name)}-{""}
+    first=norm(str(name).split()[0]) if str(name).split() else ""
+    tail=norm(str(name).split()[-1]) if len(str(name).split())>1 else ""
+    tokens=[norm(w) for w in str(name).split() if len(norm(w))>=4]
+    exact=[];near=[]
+    for url,slug in index.items():
+        if slug in wanted or (slug.endswith("fc") and slug[:-2] in wanted):exact.append(url)
+        elif (len(slug)>=5 and any(w.startswith(slug) or slug.startswith(w) for w in wanted)
+              or len(first)>=4 and slug==first
+              or len(tail)>=5 and slug.endswith(tail)
+              or len(slug)>=5 and any(slug==t for t in tokens)):near.append(url)
+    # A bounded broader discovery only: every candidate still needs explicit
+    # male/version/nation and exact provider name equivalence.
+    if len(exact)>12:raise Deferred("Ambiguous exact public club routes")
+    return exact+near[:max(0,12-len(exact))] if len(near)<=24 else exact
+
+
+def route_leads(root):
+    path=Path(root)/"docs/competition_research/EFEM_CLUB_ROUTE_LEADS.json"
+    if not path.exists():return {}
+    doc=json.loads(path.read_text(encoding="utf-8-sig"))
+    if doc.get("version")!=VERSION:raise ValueError("EFEM route leads version mismatch")
+    out=defaultdict(list)
+    for row in doc["leads"]:
+        code=row["country"];name=row["name"];url=row["url"]
+        if not re.fullmatch(r"[A-Z]{3}",code) or not present(name) or not uid(url,"clubs"):
+            raise ValueError("Invalid EFEM public route lead")
+        out[code].append((name,url))
+    return out
 
 
 def public_scalar(value):
@@ -464,6 +508,7 @@ class Browser:
         self.catalogue_disabled=False
         self.sitemap_index=None
         self.sitemap_missing=[]
+        self.route_leads={}
         self.public_packets={}
         self.public_players={}
         self.public_mode=False
@@ -555,16 +600,12 @@ class Browser:
             report('EFEM public club catalogue','PARTIAL' if self.sitemap_missing else 'READY',
                    str(len(self.sitemap_index))+' public routes; missing shards '+str(self.sitemap_missing))
         self.public_packets.clear()
-        wanted={norm(name),norm(re.sub(r'(?i)\s+FC$','',name).strip())}
-        matches=[url for url,slug in self.sitemap_index.items() if slug in wanted]
-        # Surname-like final token is a discovery hint only: the structured
-        # provider short/full name must still match exactly before use.
-        tail=norm(name.split()[-1]) if name.split() else ''
-        if not matches and len(name.split())>1 and len(tail)>=5:
-            matches=[url for url,slug in self.sitemap_index.items() if slug.endswith(tail)]
+        leads=[url for label,url in self.route_leads.get(code,[]) if verified_club_name(label,name)]
+        matches=list(dict.fromkeys(leads+sitemap_candidates(self.sitemap_index,name)))
+        if len(matches)>16:raise Deferred("Ambiguous combined public club routes")
         if not matches:raise Deferred('No public club route in available shards; not proof of absence')
         if len(matches)>12:raise Deferred('Ambiguous public club routes')
-        verified={}
+        verified={};rejected=[]
         for url in matches:
             ident=uid(url,'clubs')
             try:html=self.public_get(url)
@@ -576,7 +617,11 @@ class Browser:
             if row is not None and public_name_matches(row,name):
                 verified[ident]=url
                 self.public_packets[url]=(row,html)
-        if len(verified)!=1:raise Deferred('Public club version/gender/nation/UID/name not uniquely verified in available routes')
+            else:
+                rejected.append(ident+(" structured identity unavailable" if row is None else " name="+"/".join(public_names(row))))
+        if len(verified)!=1:
+            raise Deferred("Public club identity unresolved; verified IDs="+",".join(sorted(verified))+
+                           "; rejected "+ "; ".join(rejected)[:240])
         return next(iter(verified.items()))
 
     def read_public_player(self,href,pid,cid,name,clubname):
@@ -769,7 +814,7 @@ class Browser:
         clubs=self.links("clubs")
         if clubid not in clubs or norm(name) not in norm(text[:2500]):raise Deferred("Player club UID/name not corroborated")
         values=fields_from_lines(text,PLAYER_LABELS)
-        if not same_name(values.get("club"),name):raise Deferred("Explicit current club label not corroborated")
+        if not verified_club_name(values.get("club"),name):raise Deferred("Explicit current club label not corroborated")
         values["name"]=full;values["club"]=name;values["clubSourceId"]=clubid
         if present(values.get("maxPotential")):values["pa"]=values["maxPotential"]
         age=re.search(r"\b(\d{1,2}) yrs old\b",text)
@@ -862,13 +907,18 @@ def fm_club_leads(pages,country,name):
             seen.add(url)
             try:
                 dom=pages.get(url)
-                for href,row in catalog(dom,url,"clubs").items():leads[norm(row["name"])].add(href)
+                for href,row in catalog(dom,url,"clubs").items():
+                    leads[norm(row["name"])].add(href)
+                    leads[club_name_key(row["name"])].add(href)
                 queue.extend(v for v in country_subpages(dom,url) if v not in seen)
                 queue.extend(v for v in page_next(dom,url) if v not in seen)
             except StorageFailure:raise
             except Exception as e:report("FM nation "+country,"DEFERRED",str(e))
         pages.nation_leads[country]=leads
-    return pages.nation_leads[country].get(norm(name),set())
+    result=set()
+    for label,urls in pages.nation_leads[country].items():
+        if label in (norm(name),club_name_key(name)):result.update(urls)
+    return result
 
 
 def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=True,extra_urls=()):
@@ -882,8 +932,9 @@ def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=Tru
             missing(own.get("players:"+pid,{}),factual_player) for pid in roster):return {}
     urls=list(extra_urls)+[url for oldname,url,_ in prior[0].get(clubid,[]) if same_name(oldname,name)]
     urls.extend(("https://fminside.net/clubs/9-fm-27/"+clubid+"-"+fm_slug(name),
-                 "https://www.footballmanagerblog.org/database/fm27/clubs/"+clubid))
-    verified=False;reason="FM club not reachable";found={};conflicts=set()
+                 "https://www.footballmanagerblog.org/database/fm27/clubs/"+clubid,
+                 SORT+SORT_PREFIX+"team/"+clubid+"/"+fm_slug(name)))
+    verified=False;reason="FM club not reachable";found=defaultdict(list)
     for url in dict.fromkeys(urls):
         if entity(url,"clubs")!=clubid:continue
         queue=[url];visited=set();parent_verified=False
@@ -893,38 +944,44 @@ def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=Tru
             visited.add(page)
             try:
                 dom=pages.get(page)
+                record=club_page(dom,page,{"name":name,"fields":{}})
                 headings=[clean(n.txt()) for n in dom.walk("h1")]
-                if not any(same_name(x,name) for x in headings):
+                is_sort=provider(page)=="Sortitoutsi"
+                if is_sort:
+                    headings=record.get("sourceNames",[])
+                    if not same_name(record.get("sourceNation"),country):raise Deferred("Sortitoutsi nation not corroborated")
+                    if not efem_verified:raise Deferred("Sortitoutsi-only identity: verify EFEM male club first")
+                if not any(verified_club_name(x,name) for x in headings):
                     raise Deferred("FM club name not corroborated")
-                if not parent_verified and norm(country) not in norm(dom.txt()[:4000]):
+                if not is_sort and not parent_verified and norm(country) not in norm(dom.txt()[:4000]):
                     raise Deferred("FM club association not corroborated")
                 if page_identity(dom,page,"clubs")!=clubid:raise Deferred("FM club UID mismatch")
                 if not efem_verified and not parent_verified and not re.search(r"(?mi)^\s*Male\s*$",dom.txt("\n")):
                     raise Deferred("FM-only club Male identity not corroborated")
                 parent_verified=True;verified=True
-                record=club_page(dom,page,{"name":name,"fields":{}})
-                club_values=dict(record["fields"],name=next(x for x in headings if same_name(x,name)))
+                club_values=dict(record["fields"],name=next(x for x in headings if verified_club_name(x,name)))
                 put(cp,code,"clubs",clubid,page,club_values,"FM")
                 for href,r in record["players"].items():
                     pid=str(r["id"]);f=r["fields"]
                     if not pid.isdigit() or not present(f.get("name")) or not same_name(f.get("club"),name):continue
-                    if pid in found:
-                        old=found[pid][1]
-                        if not same_name(old.get("name"),f.get("name")) or (present(old.get("age")) and present(f.get("age")) and old["age"]!=f["age"]):
-                            conflicts.add(pid);continue
-                        if senior_assignment(f.get("squadAssignment")) and not senior_assignment(old.get("squadAssignment")):
-                            found[pid]=(href,f)
-                    else:found[pid]=(href,f)
+                    if (href,f) not in found[pid]:found[pid].append((href,f))
                 queue.extend(v for v in club_subpages(dom,page) if v not in visited)
                 queue.extend(v for v in page_next(dom,page) if v not in visited and entity(v,"clubs")==clubid)
             except StorageFailure:raise
             except Exception as e:reason=str(e)
-        if verified and (found or not missing(own.get("clubs:"+clubid,{}),allowed_club)):break
+        # Consult further permitted providers; one partial roster is not closure.
     if not verified:raise Deferred(reason)
     own=cp.data.get("efemResearch",{}).get(code,{})
     extra={}
-    for pid,(href,f) in sorted(found.items()):
-        if pid in conflicts:continue
+    conflicts=set()
+    for pid,observations in sorted(found.items()):
+        names={norm(f["name"]) for _,f in observations}
+        ages={f["age"] for _,f in observations if present(f.get("age"))}
+        if len(names)!=1 or len(ages)>1:
+            conflicts.add(pid);continue
+        # Senior evidence first; other providers fill only uncontested holes.
+        observations.sort(key=lambda pair:not senior_assignment(pair[1].get("squadAssignment")))
+        href,f=observations[0]
         row=own.get("players:"+pid,{})
         if present(selected(row,"name")) and not same_name(selected(row,"name"),f.get("name")):continue
         current=selected(row,"clubSourceId")
@@ -936,10 +993,15 @@ def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=Tru
         if present(assignment) and not senior_assignment(assignment):continue
         # A first-team row is new FM evidence, not an EFEM numeric observation.
         if current==clubid or senior_assignment(assignment):
-            values=dict(f,clubSourceId=clubid)
-            put(cp,code,"players",pid,href,values,"FM")
+            for source_url,fields0 in observations:
+                assign=fields0.get("squadAssignment")
+                if present(assign) and not senior_assignment(assign):continue
+                values={k:v for k,v in fields0.items() if not present(v) or
+                        len({other[k] for _,other in observations if present(other.get(k))})==1}
+                values["clubSourceId"]=clubid
+                put(cp,code,"players",pid,source_url,values,"FM")
         pname=f["name"]
-        if pid not in roster and senior_assignment(assignment):
+        if pid not in roster and (senior_assignment(assignment) or any(v.get("verifiedTeamLink")=="yes" for _,v in observations)):
             extra[pid]=(SITE+"/players/"+pid+"-"+u.quote(pname.replace(" ","-"),safe="-"),pname)
         row=own.get("players:"+pid,{})
         if selected(row,"clubSourceId")!=clubid or not missing(row,factual_player):continue
@@ -987,7 +1049,22 @@ def club_assets(root,out,cp,code,cid,name,values,browser,known_club_keys):
 def show(cp,code,target,out):
     own=cp.data.get("efemResearch",{}).get(code,{})
     clubs=[r for r in own.values() if r.get("kind")=="clubs"]
-    print("EFEM",code,"catalogue targets",len(target["targets"]),"source records",len(own),flush=True)
+    names=sorted({t["name"] for t in target["targets"].values()},key=str.casefold)
+    identified=defaultdict(list);unresolved=[];unsearched=[]
+    for name in names:
+        rec=query_record(cp,code,club_query(name));cid=rec.get("clubSourceId")
+        if cid and "clubs:"+cid in own:identified[cid].append(name)
+        elif rec:unresolved.append((name,rec.get("reason","unknown reason")))
+        else:unsearched.append(name)
+    print("EFEM",code,"catalogue target records",len(target["targets"]),"distinct labels",len(names),
+          "identified source IDs",len(identified),"identified labels",sum(map(len,identified.values())),
+          "unidentified labels",len(unresolved),"not searched labels",len(unsearched),flush=True)
+    for name,reason in unresolved:print("EFEM",code,"UNIDENTIFIED",name,"—",reason,flush=True)
+    for name in unsearched:print("EFEM",code,"NOT SEARCHED",name,flush=True)
+    for cid,aliases in sorted(identified.items()):
+        row=own["clubs:"+cid];unique,gap=roster_gap(own,cid)
+        print("EFEM",code,"IDENTIFIED",cid," / ".join(aliases),"players",len(unique),"gap",gap,
+              "missing club fields",",".join(sorted(club_missing(row,out))),flush=True)
     full=sum(roster_gap(own,r["id"])[1]==0 for r in clubs)
     gaps=sum(roster_gap(own,r["id"])[1] for r in clubs)
     print("EFEM",code,"rosters >=30",str(full)+"/"+str(len(clubs)),"verified source-player gaps",gaps,flush=True)
@@ -1044,7 +1121,9 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
     if report_only:
         for c in chosen:show(cp,c,countries[c],out)
         return
+    leads_by_country=route_leads(root)
     browser=Browser(budget)
+    browser.route_leads=leads_by_country
     fm=Pages(out/"sources/fm27",budget,refresh)
     native_by_uuid={str(t["uuid"]):t for m in index.values() for t in m.values() if t.get("uuid")}
     coach_path=Path(root)/"data_json/coaches/2627.json"
@@ -1068,9 +1147,19 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
         for c in chosen:
             target=countries[c]
             prior=old_fm_facts(out,cp,c)
+            attempted={}
             for name in names_by_country[c]:
                 key=club_query(name)
                 if not refresh and complete(c,name):continue
+                alias_key=club_name_key(name)
+                if alias_key and alias_key in attempted:
+                    other=attempted[alias_key];rec=query_record(cp,c,club_query(other))
+                    cid=rec.get("clubSourceId")
+                    if cid and "clubs:"+cid in cp.data.get("efemResearch",{}).get(c,{}):
+                        status(cp,c,key,rec["status"],rec.get("reason",""),cid)
+                        report("EFEM "+c+" "+name,"ALIAS",other+"; same verified source ID "+cid)
+                        continue
+                if alias_key:attempted[alias_key]=name
                 values={};roster={};cid=None;efem_verified=False
                 try:
                     hints=prior[2].get(norm(name),set())
@@ -1098,7 +1187,19 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                             if len(fm_ids)!=1:raise Deferred("No unique EFEM or scoped FM club identity") from e
                             cid=next(iter(fm_ids))
                         else:cid=next(iter(hints));leads=()
-                        roster.update(fm_fallback(cp,c,cid,name,target["name"],fm,roster,prior,False,leads))
+                        # A source UID is a lead only. Recover EFEM via the
+                        # indexed canonical route even when its slug is short.
+                        candidates=[u0 for u0 in (browser.sitemap_index or {}) if uid(u0,"clubs")==cid]
+                        for route in candidates[:4]+[SITE+"/clubs/"+cid]:
+                            try:
+                                values,roster=browser.club(route,cid,name,target["name"],c)
+                                put(cp,c,"clubs",cid,route,values,"EFEM")
+                                efem_verified=True
+                                break
+                            except (StorageFailure,CatalogueUnavailable):raise
+                            except Exception:continue
+                        if not efem_verified:
+                            roster.update(fm_fallback(cp,c,cid,name,target["name"],fm,roster,prior,False,leads))
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     if efem_verified:
                         for (clubid,pid),(source_url,fields) in browser.public_players.items():
@@ -1238,6 +1339,14 @@ def selftest():
     except urllib.error.HTTPError as e:assert e.code==429
     club={'name':'Akademia e Futbollit Elbasani','shortName':'AF Elbasani','reputation':0,'trainingFacilities':40}
     assert public_name_matches(club,'AF ELBASANI') and not public_name_matches(club,'ELBASANI WOMEN')
+    assert verified_club_name("Test United FC","Test Utd")
+    assert verified_club_name("Test F.C.","Test FC")
+    assert sitemap_candidates({SITE+"/clubs/44-Long-Palm-Beach":"longpalmbeach"},"Palm Beach")==[SITE+"/clubs/44-Long-Palm-Beach"]
+    assert not verified_club_name("Test United Women","Test Utd")
+    idx={SITE+"/clubs/42-Kirivong":"kirivong",SITE+"/clubs/43-Other":"other"}
+    assert sitemap_candidates(idx,"Kirivong Sok Sen Chey FC")==[SITE+"/clubs/42-Kirivong"]
+    assert public_name_matches({"name":"Kirivong Sok Sen Chey"},"Kirivong Sok Sen Chey FC")
+    assert not public_name_matches({"name":"Kirivong Other"},"Kirivong Sok Sen Chey FC")
     assert public_club_values(club)=={'name':'Akademia e Futbollit Elbasani','reputation':'0','training':'40'}
     good={'playerId':7,'name':'Test Player','dateOfBirth':'2000-01-01','clubId':42,'gender':'Male','gameVersion':VERSION,'currentAbility':55}
     def packet(rows):return 'self.__next_f.push([1,'+json.dumps(json.dumps({'players':rows},separators=(',',':')))+'])'

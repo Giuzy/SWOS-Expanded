@@ -24,6 +24,10 @@ typedef struct ExpCeSharedPoolRow {
     char name[18];
     uint16_t real_mask;
     PlayerFile real_players[16];
+    char coach[23];         /* optional real coach (empty = none) */
+    uint8_t has_kit,kit[2][5]; /* optional: shirt type, stripes, basic, shorts, socks */
+    uint8_t n_extra;        /* places 17..30, like the squad_extras of a file club */
+    PlayerFile extra[14];
 } ExpCeSharedPoolRow;
 typedef struct ExpCeSharedPoolData {
     ExpCeSharedPoolRow *rows;
@@ -70,7 +74,7 @@ static inline int ExpCeSharedPool_ReadReal(const char *j,int n,ExpCeSharedPoolRo
            mjson_get_string(arr+vo,vl,"$.record",hex,sizeof hex)!=(int)SQX_MATCH_HEX_LEN ||
            !SqxMatch_Decode(hex,strlen(hex),&p) ||
            strcmp((const char *)p.playerName,"TEST")==0 ||
-           (uint8_t)p.nationality>=214u ||
+           (uint8_t)p.nationality>=224u ||   /* national table: 0..223 */
            (uint8_t)p.shirtNumber<1u || (uint8_t)p.shirtNumber>99u)
             return 0;
         if(slot==0u && (p.positionAndFace&PF_POSITION_MASK)!=0u)return 0;
@@ -82,6 +86,41 @@ static inline int ExpCeSharedPool_ReadReal(const char *j,int n,ExpCeSharedPoolRo
         x->real_mask|=(uint16_t)(1u<<slot);
     }
     return off==0;
+}
+/* Optional places 17..30: one packed PlayerFile per string, read by squad_extras. */
+static inline int ExpCeSharedPool_ReadExtra(const char *j,int n,ExpCeSharedPoolRow *x)
+{
+    const char *arr=NULL;
+    int alen=0,off=0,ko,kl,vo,vl,vt;
+    int tok=mjson_find(j,n,"$.roster.extra_players",&arr,&alen);
+    if(tok==MJSON_TOK_INVALID)return 1;
+    if(tok!=MJSON_TOK_ARRAY)return 0;
+    while((off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
+        PlayerFile p;
+        if(vt!=MJSON_TOK_STRING || x->n_extra>=14u || vl!=(int)SQX_MATCH_HEX_LEN+2 ||
+           !SqxMatch_Decode(arr+vo+1,SQX_MATCH_HEX_LEN,&p) ||
+           (uint8_t)p.nationality>=224u)return 0;
+        x->extra[x->n_extra++]=p;
+    }
+    return off==0;
+}
+/* Optional real coach and kits of a pool club; absent keeps the template. */
+static inline int ExpCeSharedPool_ReadLook(const char *j,int n,ExpCeSharedPoolRow *x)
+{
+    const char *at=NULL;
+    int len=0;
+    if(mjson_find(j,n,"$.roster.coach",&at,&len)!=MJSON_TOK_INVALID &&
+       mjson_get_string(j,n,"$.roster.coach",x->coach,sizeof x->coach)<=0)return 0;
+    if(mjson_find(j,n,"$.roster.kit",&at,&len)==MJSON_TOK_INVALID)return 1;
+    for(unsigned k=0;k<2u;++k)for(unsigned i=0;i<5u;++i) {
+        char q[40];
+        uint32_t v;
+        snprintf(q,sizeof q,"$.roster.kit[%u][%u]",k,i);
+        if(!ExpCeSharedPool_Number(j,n,q,i?10u:3u,&v))return 0;
+        x->kit[k][i]=(uint8_t)v;
+    }
+    x->has_kit=1;
+    return 1;
 }
 static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
 {
@@ -154,7 +193,8 @@ static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
            !ExpCePool_GlobalSlot(EXP_CE_POOL_SAVED_CAPACITY,World_NativeEnd(),id,&x.global))
             goto done;
         x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=(flen==4);
-        if(!ExpCeSharedPool_ReadReal(j,vl,&x))goto done;
+        if(!ExpCeSharedPool_ReadReal(j,vl,&x) || !ExpCeSharedPool_ReadLook(j,vl,&x) ||
+           !ExpCeSharedPool_ReadExtra(j,vl,&x))goto done;
         for(i=0;i<p.n;++i)
             if(p.rows[i].id==id || p.rows[i].raw==x.raw || p.rows[i].key==x.key)goto done;
         if(p.n==cap) {
@@ -205,6 +245,15 @@ static inline int ExpCeSharedPool_SavedRosterOK(const ExpCeSharedPoolData *p,
 static inline void ExpCeSharedPool_Materialize(const ExpCeSharedPoolRow *x,TeamFileEx *t)
 {
     ExpCeTestZero_Materialize(x->raw,x->global,x->name,t);
+    if(x->coach[0])memcpy(t->team.coachName,x->coach,strlen(x->coach));
+    if(x->has_kit) {
+        t->team.prShirtType=x->kit[0][0];t->team.prStripesColor=x->kit[0][1];
+        t->team.prBasicColor=x->kit[0][2];t->team.prShortsColor=x->kit[0][3];
+        t->team.prSocksColor=x->kit[0][4];
+        t->team.secShirtType=x->kit[1][0];t->team.secStripesColor=x->kit[1][1];
+        t->team.secBasicColor=x->kit[1][2];t->team.secShortsColor=x->kit[1][3];
+        t->team.secSocksColor=x->kit[1][4];
+    }
     if(!x->real_mask)return;
     uint8_t shirts[100]={0};
     for(unsigned i=0;i<16u;++i)if(x->real_mask&(1u<<i)) {

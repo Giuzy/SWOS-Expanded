@@ -1213,7 +1213,7 @@
         "team_list_offset": 0,
         "seed_reorder_flag": 0
       },
-      "divisions_count": 4,
+      "divisions_count": 5,
       "rounds": 2,
       "points_for_win": 3,
       "substitutes": 3,
@@ -1247,6 +1247,14 @@
           "teams": 24,
           "promoted": 4,
           "promoted_po": 0,
+          "relegated": 2,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
+        },
+        {
+          "teams": 24,
+          "promoted": 2,
+          "promoted_po": 0,
           "relegated": 0,
           "relegated_po": 0,
           "qualifier_link_offset": 0
@@ -1261,7 +1269,9 @@
         "EFL LEAGUE ONE",
         "LEAGUE ONE",
         "EFL LEAGUE TWO",
-        "LEAGUE TWO"
+        "LEAGUE TWO",
+        "NATIONAL LEAGUE",
+        "NATIONAL LEAGUE"
       ],
       "season_start_date": null,
       "season_expiry_date": null,

@@ -3698,6 +3698,18 @@ static int djx_extra_load(const char *path)
     }
     return 1;
 }
+/* A reserve pool club has no team file: its places 17..30 are in bottom_pools.json. */
+static int32_t dj_pool_extras(int32_t file, int32_t ordinal, PlayerFile *out, int32_t max)
+{
+    static ExpCeSharedPoolData pool;
+    static int loaded;
+    if (!loaded) loaded = ExpCeSharedPool_Load(&pool) && pool.n;
+    if (!loaded) return 0;
+    const ExpCeSharedPoolRow *row = ExpCeSharedPool_Find(&pool, (uint16_t)((file << 8) | ordinal));
+    int32_t count = 0;
+    while (row && count < row->n_extra && count < max) { out[count] = row->extra[count]; ++count; }
+    return count;
+}
 int32_t DataJson_LoadTeamExtras(int32_t file, int32_t ordinal, PlayerFile *out, int32_t max)
 {
     if (World_Current() != WORLD_2627 || !out || max <= 0 || max > 14 ||
@@ -3722,7 +3734,7 @@ int32_t DataJson_LoadTeamExtras(int32_t file, int32_t ordinal, PlayerFile *out, 
             club_uuid = source->id[k].uuid; club_checksum = source->id[k].checksum; break;
         }
     if (!club_uuid || !club_uuid[0] || !club_checksum[0])
-        return 0;
+        return dj_pool_extras(file, ordinal, out, max);
 
     const char *leaf = strrchr(source->team_file, '/');
     leaf = leaf ? leaf + 1 : source->team_file;

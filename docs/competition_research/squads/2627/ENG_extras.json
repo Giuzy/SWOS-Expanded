@@ -1,5 +1,5 @@
 {
- "source": "English Wikipedia first-team squad of each club (page title and date per club); loans out excluded",
+ "source": "English Wikipedia first-team squad of each club (page title and date per club); loans out excluded; topUp: efem.club FM27 27.0.0, players on loan elsewhere or already in another club excluded",
  "clubs": [
   {
    "club": "MANCHESTER CITY",
@@ -17,8 +17,33 @@
      "pos": "MF",
      "nat": "GER",
      "no": 75
+    },
+    {
+     "name": "Josh Wilson-Esbrand",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Xavier Parker",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Luke Mbete",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Caelan Cadamarteri",
+     "pos": "FW",
+     "nat": "SCO",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
   },
   {
    "club": "MAN UTD",
@@ -81,8 +106,33 @@
      "pos": "GK",
      "nat": "ENG",
      "no": 31
+    },
+    {
+     "name": "Park Seung-Soo",
+     "pos": "LW",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Trevan Sanusi",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Miodrag Pivaš",
+     "pos": "DM",
+     "nat": "SRB",
+     "no": null
+    },
+    {
+     "name": "Mason Miley",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
   },
   {
    "club": "LEEDS UNITED",
@@ -94,8 +144,39 @@
      "pos": "DF",
      "nat": "WAL",
      "no": 65
+    },
+    {
+     "name": "Jonny Howson",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Rhys Chadwick",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Alfie Cresswell",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Leonard Ngenge",
+     "pos": "CB",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Carrick Njinko",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
   },
   {
    "club": "NOTT'M FOREST",
@@ -169,8 +250,15 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 44
+    },
+    {
+     "name": "George McCormick",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "WREXHAM",
@@ -182,8 +270,15 @@
      "pos": "FW",
      "nat": "PHI",
      "no": 50
+    },
+    {
+     "name": "Dan O'Keefe",
+     "pos": "GK",
+     "nat": "NIR",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "DERBY COUNTY",
@@ -208,8 +303,27 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 41
+    },
+    {
+     "name": "Menzi Mazwi",
+     "pos": "CM",
+     "nat": "ZIM",
+     "no": null
+    },
+    {
+     "name": "Tyrese Warmington",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Alezandro Da Silva",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
   },
   {
    "club": "BRISTOL CITY",
@@ -227,8 +341,15 @@
      "pos": "MF",
      "nat": "ITA",
      "no": 42
+    },
+    {
+     "name": "Rhys Knight",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "SHEFFIELD UNITED",
@@ -283,8 +404,21 @@
      "pos": "DF",
      "nat": "ENG",
      "no": 32
+    },
+    {
+     "name": "Cathal O'Sullivan",
+     "pos": "RW",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Kaedyn Kamara",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "QPR",
@@ -296,8 +430,27 @@
      "pos": "DF",
      "nat": "LVA",
      "no": 19
+    },
+    {
+     "name": "Isak Alemayehu",
+     "pos": "CM",
+     "nat": "SWE",
+     "no": null
+    },
+    {
+     "name": "Emmerson Sutton",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Leon Scarlett",
+     "pos": "LW",
+     "nat": "WAL",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
   },
   {
    "club": "STOKE CITY",
@@ -309,8 +462,21 @@
      "pos": "DF",
      "nat": "UKR",
      "no": 40
+    },
+    {
+     "name": "Jaden Mears",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Erik Pieters",
+     "pos": "CB",
+     "nat": "NED",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "BLACKBURN ROVERS",
@@ -340,8 +506,15 @@
      "pos": "FW",
      "nat": "ENG",
      "no": 45
+    },
+    {
+     "name": "Mathias Jørgensen",
+     "pos": "FW",
+     "nat": "DEN",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "WOLVES",
@@ -353,8 +526,15 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 74
+    },
+    {
+     "name": "Wesley Okoduwa",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "CARDIFF CITY",
@@ -384,8 +564,21 @@
      "pos": "MF",
      "nat": "WAL",
      "no": 53
+    },
+    {
+     "name": "Caden Voice",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "T-Jay Parfitt",
+     "pos": "CB",
+     "nat": "WAL",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "BOLTON WANDERERS",
@@ -397,8 +590,27 @@
      "pos": "FW",
      "nat": "ENG",
      "no": null
+    },
+    {
+     "name": "Charlie Paye",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daeshon Lawrence",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Toby Ritchie",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
   },
   {
    "club": "STOCKPORT COUNTY",
@@ -460,8 +672,27 @@
      "pos": "DF",
      "nat": "ENG",
      "no": 39
+    },
+    {
+     "name": "Frank Norris",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Divine Okwara",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Teddy Walsh",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
   },
   {
    "club": "LUTON TOWN",
@@ -560,8 +791,39 @@
      "pos": "FW",
      "nat": "ENG",
      "no": 7
+    },
+    {
+     "name": "Georgie Gent",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Rylan Brownlie",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Leo Farrell",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Nathan Willis",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Robson Woodcock",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
   },
   {
    "club": "WIGAN",
@@ -586,8 +848,39 @@
      "pos": "FW",
      "nat": "ENG",
      "no": 28
+    },
+    {
+     "name": "William Earley",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Jones",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Miles Henry",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Lucas Joubert",
+     "pos": "GK",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Kairo Piper",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
   },
   {
    "club": "PETERBOROUGH",
@@ -637,8 +930,21 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 37
+    },
+    {
+     "name": "Kasway Burton",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Cameron Frederick",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "LEICESTER CITY",
@@ -650,8 +956,15 @@
      "pos": "GK",
      "nat": "ENG",
      "no": 61
+    },
+    {
+     "name": "Bade Aluko",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "SHEFF WED",
@@ -744,8 +1057,21 @@
      "pos": "DF",
      "nat": "ENG",
      "no": 41
+    },
+    {
+     "name": "Zak Massoud",
+     "pos": "GK",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Kit Mulligan",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "SALFORD CITY",
@@ -875,8 +1201,21 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 34
+    },
+    {
+     "name": "David Amos",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Charlie Kershaw",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "CREWE ALEXANDRA",
@@ -900,8 +1239,33 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 36
+    },
+    {
+     "name": "Patrick Młynarski",
+     "pos": "LW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Lucas Swann",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Mazin Khalil",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Zlatan Etuhu",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
   },
   {
    "club": "COLCHESTER UTD.",
@@ -925,8 +1289,27 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 47
+    },
+    {
+     "name": "Sam Kuffour",
+     "pos": "CB",
+     "nat": "GHA",
+     "no": null
+    },
+    {
+     "name": "Kien Connolly",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Kaion Lisbie",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
   },
   {
    "club": "WALSALL",
@@ -981,8 +1364,15 @@
      "pos": "DF",
      "nat": "ENG",
      "no": 25
+    },
+    {
+     "name": "Mo Oladiti",
+     "pos": "DM",
+     "nat": "IRL",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "ACCRINGTON",
@@ -1037,8 +1427,21 @@
      "pos": "MF",
      "nat": "ENG",
      "no": 41
+    },
+    {
+     "name": "Sopuruchukwu Obieri",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Charlie Croose",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
   },
   {
    "club": "SHREWSBURY TOWN",
@@ -1136,8 +1539,15 @@
      "pos": "MF",
      "nat": "POR",
      "no": 41
+    },
+    {
+     "name": "Harry Revell",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "PORT VALE",
@@ -1149,8 +1559,15 @@
      "pos": "GK",
      "nat": "ENG",
      "no": 47
+    },
+    {
+     "name": "Karl Agnero",
+     "pos": "CM",
+     "nat": "CAN",
+     "no": null
     }
-   ]
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
   },
   {
    "club": "ROTHERHAM UNITED",
@@ -1202,6 +1619,1752 @@
      "no": 24
     }
    ]
+  },
+  {
+   "club": "ARSENAL",
+   "page": "Arsenal F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Martin Ødegaard",
+     "pos": "CM",
+     "nat": "NOR",
+     "no": null
+    },
+    {
+     "name": "Ceadach O'Neill",
+     "pos": "FW",
+     "nat": "NIR",
+     "no": null
+    },
+    {
+     "name": "Marli Salmon",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Andre Harriman-Annous",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "JAMES SCANLON",
+     "pos": "LW",
+     "nat": "GIB",
+     "no": null
+    },
+    {
+     "name": "Brando Bailey-Joseph",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "ASTON VILLA",
+   "page": "Aston Villa F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jamal Jimoh-Aloba",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Rory Wilson",
+     "pos": "FW",
+     "nat": "SCO",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "BOURNEMOUTH",
+   "page": "AFC Bournemouth",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Đorđe Petrović",
+     "pos": "GK",
+     "nat": "SRB",
+     "no": null
+    },
+    {
+     "name": "Ben Winterburn",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "BRENTFORD",
+   "page": "Brentford F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Yehor Yarmoliuk",
+     "pos": "CM",
+     "nat": "UKR",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "FULHAM",
+   "page": "Fulham F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Macaulay Zepa",
+     "pos": "RW",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Chibby Nwoko",
+     "pos": "CM",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Jayden Quashie",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Seth Ridgeon",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "EVERTON",
+   "page": "Everton F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Christian Nørgaard",
+     "pos": "DM",
+     "nat": "DEN",
+     "no": null
+    },
+    {
+     "name": "Francis Gomez",
+     "pos": "DM",
+     "nat": "GAM",
+     "no": null
+    },
+    {
+     "name": "Martin Sherif",
+     "pos": "FW",
+     "nat": "NED",
+     "no": null
+    },
+    {
+     "name": "Jack Patterson",
+     "pos": "DM",
+     "nat": "NIR",
+     "no": null
+    },
+    {
+     "name": "Justin Clarke",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Omari Benjamin",
+     "pos": "FW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Jonathan Nsangou",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "George Finney",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+8)"
+  },
+  {
+   "club": "CRYSTAL PALACE",
+   "page": "Crystal Palace F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Joél Drakes-Thomas",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dean Benamar",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "COVENTRY CITY",
+   "page": "Coventry City F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Aidan Dausch",
+     "pos": "FW",
+     "nat": "USA",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "IPSWICH TOWN",
+   "page": "Ipswich Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Frankie Runham",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Charlie Compton",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "SOUTHAMPTON",
+   "page": "Southampton F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Dylan Moody",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Baylee Dipepa",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Barnaby Williams",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Princewill Ehibhatiomhan",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "SWANSEA CITY",
+   "page": "Swansea City A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Aimar Govea",
+     "pos": "LW",
+     "nat": "ECU",
+     "no": null
+    },
+    {
+     "name": "Evan Watts",
+     "pos": "GK",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Arthur Parker",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "WEST BROM",
+   "page": "West Bromwich Albion F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Aune Heggebø",
+     "pos": "FW",
+     "nat": "NOR",
+     "no": null
+    },
+    {
+     "name": "Nathan Dlamini",
+     "pos": "LW",
+     "nat": "ZIM",
+     "no": null
+    },
+    {
+     "name": "Ben Cisse",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dauda Iddrisa",
+     "pos": "CM",
+     "nat": "ITA",
+     "no": null
+    },
+    {
+     "name": "Matthew Crowther",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Alfie Maughan",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jack Bray",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jamal Mohammed",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+8)"
+  },
+  {
+   "club": "WEST HAM UNITED",
+   "page": "West Ham United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Edvin Austbø",
+     "pos": "LW",
+     "nat": "NOR",
+     "no": null
+    },
+    {
+     "name": "Preston Fearon",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "LINCOLN CITY",
+   "page": "Lincoln City F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Josh Kennealey",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Donald Inyama",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "PLYMOUTH ARGYLE",
+   "page": "Plymouth Argyle F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Freddie Issaka",
+     "pos": "LW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Caleb Roberts",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joe Mwaro",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "James Sharpe",
+     "pos": "FW",
+     "nat": "MLT",
+     "no": null
+    },
+    {
+     "name": "Leo McCormick",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jovan Wamani",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jared Rendle",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+7)"
+  },
+  {
+   "club": "HUDDERSFIELD",
+   "page": "Huddersfield Town A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Lasse Sørensen",
+     "pos": "RB",
+     "nat": "DEN",
+     "no": null
+    },
+    {
+     "name": "Jonathan Hogg",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jay Sway",
+     "pos": "DM",
+     "nat": "IRL",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "MANSFIELD TOWN",
+   "page": "Mansfield Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Elliot Hartmann",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Leon Renwick",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Cormac Maher",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jack Goodman",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Taylor Anderson",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "WYCOMBE",
+   "page": "Wycombe Wanderers F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Anders Hagelskjær",
+     "pos": "CB",
+     "nat": "DEN",
+     "no": null
+    },
+    {
+     "name": "Junior Quitirna",
+     "pos": "AM",
+     "nat": "GNB",
+     "no": null
+    },
+    {
+     "name": "Micah Olabiyi",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "READING",
+   "page": "Reading F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "John Ryan",
+     "pos": "LB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Kevin Mfuamba",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Shay Spencer",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Emmanuel Osho",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "BRISTOL ROVERS",
+   "page": "Bristol Rovers F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Mees Rijks",
+     "pos": "FW",
+     "nat": "NED",
+     "no": null
+    },
+    {
+     "name": "Ollie Dewsbury",
+     "pos": "FW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Kian Hill",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Quincy Dixon",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Will Wilson",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jay Horgan",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "NEWPORT COUNTY",
+   "page": "Newport County A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cole Jarvis",
+     "pos": "CM",
+     "nat": "WAL",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "NORTHAMPTON TOWN",
+   "page": "Northampton Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Taila Chonya",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Bobby Ashton",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "DOVER ATHLETIC",
+   "page": "Dover Athletic F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Sak Hassan",
+     "pos": "LW",
+     "nat": "SOM",
+     "no": null
+    },
+    {
+     "name": "Corie Andrews",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dequane Wilson-Braithwaite",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Essa Jadama",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jake McCarthy",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Babalola",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "WEALDSTONE",
+   "page": "Wealdstone F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jack Cook",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Wilson Waweru",
+     "pos": "FW",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Carmicheal Uchenna",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Tanil Salik",
+     "pos": "AM",
+     "nat": "BAN",
+     "no": null
+    },
+    {
+     "name": "Callum Lee",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Seamus Atem",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "MACCLESFIELD",
+   "page": "Macclesfield F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cameron Borthwick-Jackson",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "John Rooney",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Carlos dos Santos",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jamie Walker",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "HARBOROUGH TOWN",
+   "page": "Harborough Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Britt Assombalonga",
+     "pos": "FW",
+     "nat": "COD",
+     "no": null
+    },
+    {
+     "name": "Michael Jacobs",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "AFC RUSHDEN",
+   "page": "AFC Rushden & Diamonds",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Elliot Sandy",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "WORCESTER CITY",
+   "page": "Worcester City F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Tré Mitford",
+     "pos": "FW",
+     "nat": "GUY",
+     "no": null
+    },
+    {
+     "name": "Jez Abbey",
+     "pos": "RW",
+     "nat": "NED",
+     "no": null
+    },
+    {
+     "name": "Will Glennon",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Logan Stoddart",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "EASTLEIGH",
+   "page": "Eastleigh F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jamie Searle",
+     "pos": "GK",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Jack Topley",
+     "pos": "FW",
+     "nat": "TAN",
+     "no": null
+    },
+    {
+     "name": "Jayvon Colwill",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Lewis Olajide",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "HORNCHURCH",
+   "page": "Hornchurch F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Asher Yearwood",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Bobby Kelman",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "GUISELEY",
+   "page": "Guiseley A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Noah Wadsworth",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Marvelous Ataga",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ewan McKay",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Will Temple",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "MARINE",
+   "page": "Marine A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Sonny Hilton",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "SHOLING",
+   "page": "Sholing F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Vinnie Tume",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jamar Smith",
+     "pos": "LB",
+     "nat": "JAM",
+     "no": null
+    },
+    {
+     "name": "Dan Jones",
+     "pos": "RW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Kristian Shevchenko",
+     "pos": "RW",
+     "nat": "UKR",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "STAFFORD RANGERS",
+   "page": "Stafford Rangers F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Luca Navarro",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Remi Efunnuga",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Wealth Da Silva",
+     "pos": "FW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Todd Ferrier",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Darrhyl Mason",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "CRAY WANDERERS",
+   "page": "Cray Wanderers F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Henry Molyneux",
+     "pos": "GK",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Rob Strachan",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Sammie McLeod",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Tobi Tinubu",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Mitchell Chapman",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "WIMBORNE TOWN",
+   "page": "Wimborne Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Harry Whitworth",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "LEISTON",
+   "page": "Leiston F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Kyle Callan-McFadden",
+     "pos": "CB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Noel Aitkens",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "João Rangel",
+     "pos": "AM",
+     "nat": "TLS",
+     "no": null
+    },
+    {
+     "name": "Liam Pearce",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Tade Ibrahim",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Callum Robinson",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "GLOUCESTER CITY",
+   "page": "Gloucester City A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Evander Grubb",
+     "pos": "LW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Ethan Dunbar",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "ANSTEY NOMADS",
+   "page": "Anstey Nomads F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Luke Redfern",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ben Humphreys",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jude Kinch",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "FC UNITED",
+   "page": "F.C. United of Manchester",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Charlie Finney",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jay Harris",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Aaron Atkinson",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Muhamed Jatta",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Victor Dielunvuidi",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "EASTBOURNE BORO",
+   "page": "Eastbourne Borough F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Yannis Drais",
+     "pos": "FW",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Owen Bellamy",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Lucas Foden",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Tarik Kadric",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Michael Ivakhnik",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "TOBY WHITESIDE",
+     "pos": "GK",
+     "nat": "VGB",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
+  },
+  {
+   "club": "LEATHERHEAD",
+   "page": "Leatherhead F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Noah Sapsford",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Anas Igozouln",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "UXBRIDGE",
+   "page": "Uxbridge F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Gio Clarke",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "TADLEY CALLEVA",
+   "page": "Tadley Calleva F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Argjend Ahmetaj",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Sonny Haynes",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Rhoades-Walkley",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Adam Everiss",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Emanuel Osei",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Brett Denham",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "FiFi Carter",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Aimé Kamdem",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Aaron Parfit",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+9)"
+  },
+  {
+   "club": "BRENTWOOD TOWN",
+   "page": "Brentwood Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Aiden Prall",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "SE DONS",
+   "page": "SE Dons F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Dominic Morgan-Griffiths",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "CHERTSEY TOWN",
+   "page": "Chertsey Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Lachlan Byrd",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Seb Bowerman",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Nathan Minhas",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Bradley Wilson",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joe Grant",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jaheim Kamara",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Leo Farruch",
+     "pos": "CM",
+     "nat": "FRA",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+7)"
+  },
+  {
+   "club": "BARROW",
+   "page": "Barrow A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Thierry Latty-Fairweather",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jack Earing",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Corey Edwards",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dan Mooney",
+     "pos": "LW",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Killian Barrett",
+     "pos": "GK",
+     "nat": "IRL",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "BOREHAM WOOD",
+   "page": "Boreham Wood F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Marley Miranda",
+     "pos": "DM",
+     "nat": "ESP",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "BOSTON UNITED",
+   "page": "Boston United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ben Grist",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Vanderpuye",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jason Okunnu",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jesse Omoregbee",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Liam Clayton",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "CARLISLE UNITED",
+   "page": "Carlisle United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Hayden Atkinson",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Casey Sillitoe",
+     "pos": "GK",
+     "nat": "WAL",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "FC HALIFAX TOWN",
+   "page": "FC Halifax Town",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Sam Johnson",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Harvey Coates",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "HARROGATE TOWN",
+   "page": "Harrogate Town A.F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Sam Dreyer",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Albie Jaruga",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "HARTLEPOOL UNITE",
+   "page": "Hartlepool United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Andrii Khrystenko",
+     "pos": "CB",
+     "nat": "UKR",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+1)"
+  },
+  {
+   "club": "KIDDERMINSTER H.",
+   "page": "Kidderminster Harriers F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ethan Moore",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Zach Willis",
+     "pos": "CB",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Samson Hewett",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Hayden Baker",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+4)"
+  },
+  {
+   "club": "SOUTHEND UNITED",
+   "page": "Southend United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jack Stone",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Roman Chapps",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joe Poxon",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Brandon Dadson",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Mitchell Ward",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+5)"
+  },
+  {
+   "club": "SUTTON UNITED",
+   "page": "Sutton United F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Toby Byron",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Klevis Muca",
+     "pos": "GK",
+     "nat": "ALB",
+     "no": null
+    },
+    {
+     "name": "Adam Reeves",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "TAMWORTH",
+   "page": "Tamworth F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jordan Cullinane-Liburd",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joshua Bailey",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Adam Jasper",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+3)"
+  },
+  {
+   "club": "WORTHING",
+   "page": "Worthing F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Dominic Hutchinson",
+     "pos": "RW",
+     "nat": "TCA",
+     "no": null
+    },
+    {
+     "name": "Razzaq Coleman De-Graft",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "YEOVIL TOWN",
+   "page": "Yeovil Town F.C.",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jordan Norville-Williams",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ste Walker",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Liam Nardiello",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Oliver Crittenden",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Archie Bryce",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Seb Woods",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "topUp": "efem.club FM27 27.0.0 (+6)"
   }
  ]
 }

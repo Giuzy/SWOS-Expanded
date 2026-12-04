@@ -117,7 +117,7 @@ int main(void)
            (unsigned long)ExpCe_DefinitionCount(),(unsigned long)leagues,
            (unsigned long)json,(unsigned long)ready,(unsigned long)missing,
            (unsigned long)chain_ok,(unsigned long)chain_bad);
-    assert(leagues==134u);      /* every division of leagues.json */
+    assert(leagues==135u);      /* every division of leagues.json (National League added 04/12) */
     {   /* v309: the REAL Serie B definition: play-off for the 3rd promotion from the data */
         const ExpCeDef *sb=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,1u));
         const ExpCeDef *sa=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,0u));

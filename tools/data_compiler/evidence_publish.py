@@ -175,7 +175,10 @@ def drop_unknown_nationalities(packet, table, notes):
 def register_test_clubs(work, approval, keys, notes):
     """The approval's "testClubs": outside every league (division 4) and listed in test_clubs.json as real clubs with
     TEST players, so the engine gives them a roster and their matches are really played."""
-    wanted = {keys.get(native_clubs.ascii_upper(n, 16)) for n in approval.get('testClubs') or []} - {None}
+    nd = approval.get('newDivision') or {}
+    members = {keys.get(native_clubs.ascii_upper(n, 16)) for n in nd.get('clubs') or []}
+    outside = nd['division'] + 1 if nd else 4
+    wanted = {keys.get(native_clubs.ascii_upper(n, 16)) for n in approval.get('testClubs') or []} - {None} - members
     if not wanted:
         return
     manifest = json.loads((work / 'data_json/worlds/2627/competitions/team_files.json').read_text(encoding='utf-8'))
@@ -187,8 +190,8 @@ def register_test_clubs(work, approval, keys, notes):
             number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
             if number in segments:                     # clubs past slot 255 of their country
                 number, ordinal = segments[number], 256 + ordinal
-            if '%d:%d' % (number, ordinal + 1) in wanted and t['team']['league'] != 4:
-                t['team']['league'] = 4
+            if '%d:%d' % (number, ordinal + 1) in wanted and t['team']['league'] != outside:
+                t['team']['league'] = outside
                 changed = True
         if changed:
             f.write_bytes(native_clubs.encode(doc))
@@ -204,6 +207,102 @@ def register_test_clubs(work, approval, keys, notes):
             return
         path.write_bytes(text.encode('utf-8'))
         notes.append('SQUADRE TEST: %d aggiunte a test_clubs.json (%s)' % (len(missing), ', '.join(missing)))
+
+
+def new_division(work, approval, keys, notes):
+    """One more played division under the league's last one (approval "newDivision": {country, compId, division,
+    clubs, promoted, upperRelegated, name, from_row_fields{calendar fields of the new row}}). Clubs that were in the
+    reserve pool of the division above leave the pool (their records are written like every new club), and the
+    division above relegates "upperRelegated" clubs into the new one. Repeatable. -> changes"""
+    nd = approval.get('newDivision')
+    if not nd:
+        return 0
+    import definition_publish as dp
+    import publish_files
+    country, comp_id, division = nd['country'], nd['compId'], nd['division']
+    base = work / 'data_json/worlds/2627'
+    members = {keys.get(native_clubs.ascii_upper(n, 16)) for n in nd['clubs']}
+    if None in members or len(members) != len(nd['clubs']):
+        raise ValueError('newDivision: squadre mancanti ' + ', '.join(
+            n for n in nd['clubs'] if not keys.get(native_clubs.ascii_upper(n, 16))))
+    changed = 0
+    manifest = json.loads((base / 'competitions/team_files.json').read_text(encoding='utf-8'))
+    segments = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+    for f in sorted((base / 'teams').glob('*.json')):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        dirty = False
+        for t in doc.get('teams', []):
+            number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+            key = '%d:%d' % ((segments[number], 257 + ordinal) if number in segments else (number, ordinal + 1))
+            if key in members and t['team']['league'] != division:
+                t['team']['league'] = division
+                dirty, changed = True, changed + 1
+        if dirty:
+            f.write_bytes(native_clubs.encode(doc))
+    # the reserve pool of the division above
+    path = base / 'competitions/bottom_pools.json'
+    pools = json.loads(path.read_text(encoding='utf-8'))
+    names = {native_clubs.ascii_upper(n, 16) for n in nd['clubs']}
+    gone = {c['key'] for c in pools['clubs'] if c['country'] == country and c['home_pyramid_division'] == division - 1
+            and native_clubs.ascii_upper(c['name'], 16) in names}
+    if gone:
+        pools['clubs'] = [c for c in pools['clubs'] if c['key'] not in gone]
+        for entry in pools['countries']:
+            if entry['country'] == country:
+                entry['pyramids'] = [y for y in entry['pyramids']
+                                     if (y.get('comp_id'), y.get('division')) != (comp_id, division - 1)]
+        path.write_bytes(publish_files.encode(pools))
+        changed += len(gone)
+    # leagues.json
+    path = base / 'competitions/leagues.json'
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    def family(x):
+        return (x['comp']['team_number'], x['comp']['comp_id'])
+    row = next(x for x in data['leagues'] if family(x) == (country, comp_id))
+    if row['divisions_count'] == division:
+        divisions = [dict(d) for d in row['divisions']]
+        divisions[division - 1]['relegated'] = nd['upperRelegated']
+        divisions.append({'teams': len(members), 'promoted': nd['promoted'], 'promoted_po': 0, 'relegated': 0,
+                          'relegated_po': 0, 'qualifier_link_offset': 0})
+        new = dict(row, divisions_count=division + 1, divisions=divisions, name=list(row['name']) + list(nd['name']))
+        path.write_bytes(dp.render_array_update(raw, data, {family(row): new}, family))
+        changed += 1
+    # league_calendar.json: no pool under the division above, one row for the new division
+    division_rows(work, country, comp_id, notes)
+    path = base / 'competitions/league_calendar.json'
+    raw = path.read_bytes()
+    cal = json.loads(raw)
+    rows = {x.get('division'): x for x in cal['leagues'] if (x.get('team_number'), x.get('comp_id')) == (country, comp_id)}
+    above = rows[division - 1]
+    if 'pool' in above and gone:
+        new = {k: v for k, v in above.items() if k != 'pool'}
+        path.write_bytes(dp.render_array_update(raw, cal, {dp.selector(new): new}, dp.selector))
+        changed += 1
+    if division not in rows:
+        new = {k: v for k, v in above.items() if k not in ('pool', 'finals', 'calendar_rules', 'playout')}
+        new.update(division=division, **nd['row'])
+        text = path.read_bytes().decode('utf-8')
+        decoder = json.JSONDecoder()
+        for i, ch in enumerate(text):
+            if ch == '{':
+                try:
+                    obj, end = decoder.raw_decode(text, i)
+                except ValueError:
+                    continue
+                if (obj.get('team_number'), obj.get('comp_id'), obj.get('division')) == (country, comp_id, division - 1):
+                    break
+        indent = ' ' * (i - (text.rfind(chr(10), 0, i) + 1))
+        eol = chr(13) + chr(10) if chr(13) in text else chr(10)
+        block = json.dumps(new, ensure_ascii=False, indent=2).replace(chr(10), eol + indent)
+        text = text[:end] + ',' + eol + indent + block + text[end:]
+        total = cal['count']
+        text = text.replace('"count": %d' % total, '"count": %d' % (total + 1), 1)
+        path.write_bytes(text.encode('utf-8'))
+        changed += 1
+    if changed:
+        notes.append('NUOVA DIVISIONE %d: %d squadre (%d tolte dal pool)' % (division + 1, len(members), len(gone)))
+    return changed
 
 
 def keys_by_name(root, country_name):
@@ -356,6 +455,14 @@ def build(country, work, root=ROOT):
         if p:      # the user's list of real clubs: only the exact name is the same club ("Cray Wanderers" is not
             p['distinctName'] = True        # the "Wanderers" already in the game)
             packets[name] = p
+    for name in (approval.get('newDivision') or {}).get('clubs') or []:
+        if native_clubs.ascii_upper(name, 16) not in present and name not in packets:
+            places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
+            roster = [{'no': None, 'pos': q, 'nat': country, 'name': 'TEST'} for q in places]
+            p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
+            if p:      # TEST until the "clubSquads" step writes the real squad, coach and kit
+                p['distinctName'] = True
+                packets[name] = p
     for club in approval.get('leagueClubs') or []:
         name = club['name']
         if native_clubs.ascii_upper(name, 16) not in present:
@@ -376,6 +483,7 @@ def build(country, work, root=ROOT):
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
     register_test_clubs(work, approval, keys, notes)
+    divided = new_division(work, approval, keys, notes)
     league_clubs(work, approval, keys, notes)
     entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
     resolved = evidence_links.resolve(country, research.audits, evidence_links.load(root, country))
@@ -432,6 +540,7 @@ def build(country, work, root=ROOT):
         built += 1
         notes.append('COMPETIZIONE %s: id %d, %d squadre, %d fasi' % (definition['name'], comp_id, len(entrants), len(definition['phases'])))
     counts = [('competitions', built, len(approval['competitions']))]
+    built += divided
     built += bottom_pool(work, approval, notes)      # before the cups: their entrants can be pool clubs
     built += apply_club_locations(work, country, wps.country_name(country), approval, root, notes)
     movement(doc, approval, entries, actions, notes)
@@ -1189,7 +1298,8 @@ def bottom_pool(work, approval, notes):
         import publish_files
         path.write_bytes(publish_files.encode(doc))
     rows = set_rows(work, country, comp_id, [division],
-                    {'pool': {'direct': rule['direct'], 'playoff': 0, 'provenance': rule['provenance']}})
+                    {'pool': dict({'direct': rule['direct'], 'playoff': 0, 'provenance': rule['provenance']},
+                                  **({'regions': rule['regions']} if rule.get('regions') else {}))})
     if added or rows:
         notes.append('POOL: %d squadre aggiunte, %d retrocessioni nel pool' % (added, rule['direct']))
     return added + rows
@@ -1438,6 +1548,9 @@ def apply_extra_squads(work, country_name, approval, root, table):
     keys = keys_by_name(work, country_name)
     wanted = {keys[k]: c['players'] for c in research['clubs']
               for k in [native_clubs.ascii_upper(c['club'], 16)] if k in keys}
+    manifest = work / 'data_json/worlds/2627/competitions/team_files.json'      # clubs past slot 255 of their country
+    segments = {e['number']: e['country'] for e in json.loads(manifest.read_text(encoding='utf-8')).get('files', [])
+                if 'country' in e} if manifest.is_file() else {}
     notes, total = [], 0
     for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
         doc = json.loads(f.read_text(encoding='utf-8'))
@@ -1445,7 +1558,8 @@ def apply_extra_squads(work, country_name, approval, root, table):
         have = {e['uuid']: e for e in json.loads(xp.read_text(encoding='utf-8'))['teams']} if xp.exists() else {}
         entries = []
         for t in doc.get('teams', []):
-            players = wanted.get('%d:%d' % (t['team']['country_number'], t['team']['team_ordinal'] + 1))
+            number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+            players = wanted.get('%d:%d' % ((segments[number], 257 + ordinal) if number in segments else (number, ordinal + 1)))
             if not players:
                 continue
             old = have.get(t['uuid'], {}).get('extra_players', [])
@@ -1521,9 +1635,78 @@ def apply_club_squads(work, country_name, approval, root, db, table):
             path, xdoc = native_clubs.upsert_extras('2627', f, doc, entries, work / 'data_json/worlds/2627/squad_extras')
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(native_clubs.encode(xdoc))
+    filled += pool_squads(work, research, db, table, notes)
     if filled:
         notes.append('ROSE REALI: %d squadre TEST completate' % filled)
     return notes, filled
+
+
+def pool_extras(row, club, table):
+    """Places 17..30 of a pool club: the research players its 16 do not use (same rules as build_extras).
+    Written once, only when the base 16 come from this research. -> 1 when written"""
+    roster = row['roster']
+    base = [bytes.fromhex(p['record']) for p in roster['real_players']]
+    names = {r[3:26].split(bytes(1))[0].decode('ascii') for r in base}
+    rest = [p for p in club['players'] if native_clubs.ascii_upper(p['name'], 22) not in names]
+    if roster.get('extra_players') or len(club['players']) - len(rest) != len(names):
+        return 0
+    extra, _ = native_clubs.build_extras(uuid.UUID(int=0), rest, {r[2] for r in base}, table)
+    if not extra:
+        return 0
+    roster['extra_players'] = [(bytes([p['nationality'], 0, p['shirt_number']])
+                                + p['player_name'].encode('ascii').ljust(23, bytes(1))
+                                + bytes([p['position'] << 5])).ljust(38, bytes(1)).hex() for p in extra]
+    return 1
+
+
+def pool_squads(work, research, db, table, notes):
+    """The same research for reserve pool clubs (no team file): 16 players, coach and kits go into the club's
+    "roster" in bottom_pools.json. A club that already has real players is never touched. -> clubs filled"""
+    path = work / 'data_json/worlds/2627/competitions/bottom_pools.json'
+    if not path.is_file():
+        return 0
+    doc = json.loads(path.read_text(encoding='utf-8'))
+    wanted = {native_clubs.ascii_upper(c['club'], 17): c for c in research['clubs']}
+    filled = 0
+    for row in doc['clubs']:
+        club = wanted.get(row['native_name'])
+        if not club:
+            continue
+        if row['roster'].get('real_players'):
+            filled += pool_extras(row, club, table)
+            continue
+        slots, why = native_clubs.assign_slots(
+            [p for p in club['players'] if native_clubs.nat_index(table, p['nat']) is not None])
+        if not slots:
+            notes.append('POOL TEST %s: rosa non completa (%s)' % (club['club'], why))
+            continue
+        used, records = set(), []
+        for index, s in enumerate(slots):
+            p = s['player']
+            number = p['no'] if p['no'] and 1 <= p['no'] <= 99 and p['no'] not in used else None
+            if number is None:
+                number = next(n for n in range(1, 100) if n not in used)
+            used.add(number)
+            name = native_clubs.ascii_upper(p['name'], 22).encode('ascii')
+            record = bytes([native_clubs.nat_index(table, p['nat']), 0, number]) + name.ljust(23, bytes(1))
+            records.append({'slot': index, 'record': (record + bytes([s['position'] << 5])).ljust(38, bytes(1)).hex()})
+        row['roster']['real_players'] = records
+        row['identity_status'] = 'REAL_NAME_REAL_PLAYERS'
+        kit = club.get('kit')
+        if kit:
+            row['roster']['kit'] = [[kit[k][f] for f in ('shirt_type', 'stripes', 'basic', 'shorts', 'socks')]
+                                    for k in ('primary', 'secondary')]
+        if club.get('coach'):
+            row['roster']['coach'] = native_clubs.ascii_upper(club['coach'], 22)
+            rec, _ = coaches.ensure(db, club['coach'], None, club_key=row['key'])
+            if (rec.get('current') or {}).get('club') != row['key']:
+                coaches.set_current(rec, row['key'], None, [{'ref': 'approved by the user'}], 'EMPLOYED', 'V')
+        pool_extras(row, club, table)
+        filled += 1
+    if filled:
+        import publish_files
+        path.write_bytes(publish_files.encode(doc))
+    return filled
 
 
 def apply_country_menu(work, country, country_name, approval, entries, ce_defs=()):
@@ -1614,6 +1797,8 @@ def run(country, apply=False, years=2, root=ROOT):
             card = json.loads((root / 'docs/competition_research' / approval['postseason']['card']).read_text(encoding='utf-8'))
             ids.add(card['familyCompilerInput']['fields'][approval['postseason']['field']]['definition']['id'])
         strict = strict_source_batch(approval)
+        if not strict and set(world) & {'competitions/leagues.json', 'competitions/league_calendar.json'}:
+            ids |= gate.league_changed_ids(root, world)      # a changed league must be played too, not only the cups
         if strict:
             try:
                 old_ce = json.loads((root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())

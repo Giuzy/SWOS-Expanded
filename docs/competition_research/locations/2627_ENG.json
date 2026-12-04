@@ -1016,6 +1016,174 @@
    "lon_e6": -272222,
    "basis": "venue-or-headquarters",
    "source": "https://www.wikidata.org/wiki/Q4094837"
+  },
+  {
+   "club": "Gateshead",
+   "page": "Gateshead F.C.",
+   "lat_e6": 54961100,
+   "lon_e6": -1579600,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Solihull Moors",
+   "page": "Solihull Moors F.C.",
+   "lat_e6": 52438900,
+   "lon_e6": -1757200,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Tamworth",
+   "page": "Tamworth F.C.",
+   "lat_e6": 52628400,
+   "lon_e6": -1688900,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Woking",
+   "page": "Woking F.C.",
+   "lat_e6": 51306300,
+   "lon_e6": -558800,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Worthing",
+   "page": "Worthing F.C.",
+   "lat_e6": 50820400,
+   "lon_e6": -384800,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Spennymoor Town",
+   "page": "Spennymoor Town F.C.",
+   "lat_e6": 54704525,
+   "lon_e6": -1599131,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Chorley",
+   "page": "Chorley F.C.",
+   "lat_e6": 53645600,
+   "lon_e6": -2629200,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "South Shields",
+   "page": "South Shields F.C.",
+   "lat_e6": 54974500,
+   "lon_e6": -1470000,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Spalding United",
+   "page": "Spalding United F.C.",
+   "lat_e6": 52790000,
+   "lon_e6": -152500,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Morecambe",
+   "page": "Morecambe F.C.",
+   "lat_e6": 54061500,
+   "lon_e6": -2867200,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Truro City",
+   "page": "Truro City F.C.",
+   "lat_e6": 50259200,
+   "lon_e6": -5065900,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Chesham United",
+   "page": "Chesham United F.C.",
+   "lat_e6": 51698900,
+   "lon_e6": -614000,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Bedford Town",
+   "page": "Bedford Town F.C.",
+   "lat_e6": 52128800,
+   "lon_e6": -413900,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Torquay United",
+   "page": "Torquay United F.C.",
+   "lat_e6": 50476400,
+   "lon_e6": -3523800,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Chelmsford City",
+   "page": "Chelmsford City F.C.",
+   "lat_e6": 51753222,
+   "lon_e6": 451447,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Dorking Wanderers",
+   "page": "Dorking Wanderers F.C.",
+   "lat_e6": 51234400,
+   "lon_e6": -333500,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Brackley Town",
+   "page": "Brackley Town F.C.",
+   "lat_e6": 52024594,
+   "lon_e6": -1144067,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Braintree Town",
+   "page": "Braintree Town F.C.",
+   "lat_e6": 51875300,
+   "lon_e6": 572900,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Maidstone United",
+   "page": "Maidstone United F.C.",
+   "lat_e6": 51280000,
+   "lon_e6": 515800,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Ebbsfleet United",
+   "page": "Ebbsfleet United F.C.",
+   "lat_e6": 51449500,
+   "lon_e6": 322300,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
+  },
+  {
+   "club": "Darlington",
+   "page": "Darlington F.C.",
+   "lat_e6": 54509444,
+   "lon_e6": -1564167,
+   "basis": "season page location map",
+   "source": "https://en.wikipedia.org/wiki/2026–27_National_League"
   }
  ]
 }

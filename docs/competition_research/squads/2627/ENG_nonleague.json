@@ -1992,7 +1992,7 @@
    "page": "Alvechurch F.C.",
    "pageDate": "2026-11-26",
    "coach": "Kyle Storer",
-   "playersSource": "efem.club (FM27)",
+   "playersSource": "efem.club (FM27); second goalkeeper Charlie Emery: footballcritic.com Alvechurch squad 2026/27 (nationality ENG assumed from the league)",
    "kit": {
     "primary": {
      "basic": 9,
@@ -2135,6 +2135,12 @@
      "pos": "CM",
      "nat": "ENG",
      "name": "Dieter Schwarm"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Charlie Emery"
     }
    ]
   },
@@ -2566,7 +2572,7 @@
    "page": "Plymouth Parkway F.C.",
    "pageDate": "2026-11-27",
    "coach": "Karl Curtis",
-   "playersSource": "Wikipedia squad completed from efem.club",
+   "playersSource": "Wikipedia squad completed from efem.club; second goalkeeper Jamie Dudley: footballdatabase.eu and Flashscore Plymouth Parkway 2026/27 (nationality ENG assumed from the league)",
    "kit": {
     "primary": {
      "basic": 9,
@@ -2703,6 +2709,12 @@
      "pos": "FW",
      "nat": "ENG",
      "name": "Andrew Neal"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jamie Dudley"
     }
    ]
   },
@@ -2711,7 +2723,7 @@
    "page": "Sholing F.C.",
    "pageDate": "2026-12-02",
    "coach": "Ross White",
-   "playersSource": "Wikipedia squad completed from efem.club",
+   "playersSource": "Wikipedia squad completed from efem.club; one TEST backup goalkeeper (none found, approved by the user)",
    "kit": {
     "primary": {
      "basic": 1,
@@ -2848,6 +2860,12 @@
      "pos": "AM",
      "nat": "ENG",
      "name": "Jake Hesketh"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "TEST"
     }
    ]
   },
@@ -2983,6 +3001,9419 @@
      "name": "James Gurteen"
     }
    ]
+  },
+  {
+   "club": "AFC Fylde",
+   "page": "AFC Fylde",
+   "pageDate": "2026-11-26",
+   "coach": "Craig Mahon",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "NZL",
+     "name": "Zac Jones"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Alex Healy-Byrne"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harvey Broad"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ethan Mitchell"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Taylor"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Chris Merrie"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Luca Thomas"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Whelan"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Danny Mayor"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dylan Allen-Hadley"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Greg Olley"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Lancaster"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Jackson"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Corey Whelan"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Theo Upton"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "NED",
+     "name": "Cedric Main"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Max Fisher"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Faris Mo"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Morris"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Luke McCormick"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cullen Meadowcroft"
+    },
+    {
+     "no": 25,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Pat Boyes"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "SCO",
+     "name": "Luke Butterfield"
+    },
+    {
+     "no": 27,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "George Pickford"
+    },
+    {
+     "no": 28,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Millar Matthews-Lewis"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Aaron Drewe"
+    },
+    {
+     "no": 30,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kyrell Malcolm"
+    },
+    {
+     "no": 31,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Adam Lewis"
+    },
+    {
+     "no": 32,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Archie Lang"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ayden Wainwright"
+    }
+   ]
+  },
+  {
+   "club": "Aldershot Town",
+   "page": "Aldershot Town F.C.",
+   "pageDate": "2026-11-28",
+   "coach": "Scott Davies",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 5,
+     "shirt_type": 2,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Nick Hayes"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "COD",
+     "name": "Michee Efete"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ollie Harfield"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "NZL",
+     "name": "Jacob Borgnis"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kiki Oshilaja"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dominic Odusanya"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tristan Abrahams"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "John Gilbert"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Marcus Dinanga"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "MLT",
+     "name": "Basil Tuma"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Hakeem Sandah"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Michael Stickland"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Charlie Patmore"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Scott Davies"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Kwaku Frimpong"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Matton"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "JAM",
+     "name": "Tyrese Dyce"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Nino Adom-Malaki"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfonso Tenconi"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Brody Peart"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Conor Lawless"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jacob Chrismas"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Joe Lewis-Evans"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "SCO",
+     "name": "Daniel Cummings"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tyler Sackey"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Anisius Lewis"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Robinson"
+    },
+    {
+     "no": 31,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Wesley Otieno"
+    },
+    {
+     "no": 32,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harry Clayton"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Malakai Gamblin-Green"
+    },
+    {
+     "no": 34,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Elijah-Rockson Obeng"
+    },
+    {
+     "no": 35,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joel Johnson-Cole"
+    },
+    {
+     "no": 36,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lloyd Pryce-Jones"
+    }
+   ]
+  },
+  {
+   "club": "Altrincham",
+   "page": "Altrincham F.C.",
+   "pageDate": "2026-11-29",
+   "coach": "Neil Gibson",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "WAL",
+     "name": "Owen Evans"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Banks"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Eddy Jones"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Hinchy"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jake Cooper"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Olson"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "PAK",
+     "name": "Otis Khan"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "USA",
+     "name": "Liam Humbles"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kristian Dennis"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Aidan Barlow"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jimmy Knowles"
+    },
+    {
+     "no": 12,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kian Breckin"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Andy Firth"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Matty Kosylo"
+    },
+    {
+     "no": 15,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sam Taylor"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Remi Raymond"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lucas Weaver"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Owen German"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Pharrell Brown"
+    },
+    {
+     "no": 20,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kahrel Reddin"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Reuben Lopata-White (on loan from Leeds United)"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Crawford"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charlie Kirk"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sam Barnes"
+    },
+    {
+     "no": 25,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joel Bailey"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Anthony Forde"
+    },
+    {
+     "no": 28,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kane Hemmings"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Courtney Baker-Richardson (on loan from  Tranmere)"
+    },
+    {
+     "no": 32,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Michael Acquah"
+    },
+    {
+     "no": 34,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harry Isted"
+    },
+    {
+     "no": 39,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Leo Farrell (on loan from  Barnsley)"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Declan Howe"
+    }
+   ]
+  },
+  {
+   "club": "Barrow",
+   "page": "Barrow A.F.C.",
+   "pageDate": "2026-11-30",
+   "coach": "Adam Murray",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Ben Winterbottom"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Marcel Oakley"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Adam Alimi-Adetoro"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "MJ Williams"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Raglan"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kennedy Digie"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ollie Crankshaw"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Scott Smith"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alex Reid"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Keaton Ward"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "George Walker"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Katia Kouyaté"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "SCO",
+     "name": "Innes Cameron"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "NIR",
+     "name": "Danny Amos"
+    },
+    {
+     "no": 25,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Paul Kalambayi"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rekeem Harper"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Isaac Marriott"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Hamish Douglas"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tom Barkhuizen"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Jackson"
+    },
+    {
+     "no": 32,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Danny Rose"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Xavier Benjamin"
+    },
+    {
+     "no": 34,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Whitfield"
+    },
+    {
+     "no": 36,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Thierry Latty-Fairweather"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Noah Cooper"
+    }
+   ]
+  },
+  {
+   "club": "Boreham Wood",
+   "page": "Boreham Wood F.C.",
+   "pageDate": "2026-11-29",
+   "coach": "Luke Garrard",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 7,
+     "socks": 7
+    }
+   },
+   "players": [
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "James Clarke"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oliver Bainbridge"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom White"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Chris Bush"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie O'Connell"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lewis Richardson"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Zak Brunt"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Danny Cashman"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "TAN",
+     "name": "Tarryn Allarakhia"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Conor Wilkinson"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Callum Reynolds"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tylor Golden"
+    },
+    {
+     "no": 20,
+     "pos": "FW",
+     "nat": "BAN",
+     "name": "Farhaan Ali Wahid"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Marley Marshall-Miranda"
+    },
+    {
+     "no": 22,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Ted Curd"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Regan Booty"
+    },
+    {
+     "no": 25,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ollie Kensdale"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Hayden Stapelberg"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jay Bird"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Wright"
+    },
+    {
+     "no": 32,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Matt Rush"
+    },
+    {
+     "no": 34,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Whitfield"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luca Gunter"
+    }
+   ],
+   "playersSource": "Wikipedia; goalkeeper added from efem.club (FM27 27.0.0): Luca Gunter"
+  },
+  {
+   "club": "Boston United",
+   "page": "Boston United F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Paul Hurst",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 7,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luke Faxon"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sai Sachdev"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Shipley"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Teale"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "George Ward"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Niall Canavan"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Holmes"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Gavan Holohan"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tom Cursons"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "SCO",
+     "name": "Connor McBride"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ken Aboh"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jacob Scott"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Louis Chadwick"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lenell John-Lewis"
+    },
+    {
+     "no": 15,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Ollie Bostock"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Levi Sutton"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lennon Wheeldon"
+    },
+    {
+     "no": 20,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jake Rooney"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Arjan Raikhy"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Ben Hammond"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jamie Grimes"
+    },
+    {
+     "no": 27,
+     "pos": "DF",
+     "nat": "GIB",
+     "name": "Kai Mauro"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Terrell Agyemang"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "GIB",
+     "name": "Nicholas Pozo"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dylan Hill"
+    }
+   ]
+  },
+  {
+   "club": "Carlisle United",
+   "page": "Carlisle United F.C.",
+   "pageDate": "2026-11-30",
+   "coach": "Rob Elliot",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 8,
+     "stripes": 8,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Adam Desbois"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kenton Richardson"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Cameron Harper"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harvey Bunker"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Morgan Feeney"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Miguel Azeez"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "David Ajiboye"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Callum Whelan"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Georgie Kelly"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Regan Linney"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "COD",
+     "name": "Junior Luamba"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Galvin"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Elliot Embleton"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Brad Nicholson"
+    },
+    {
+     "no": 16,
+     "pos": "GK",
+     "nat": "SCO",
+     "name": "Archie Mair"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "USA",
+     "name": "Leo Duru"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Ellis"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "KEN",
+     "name": "Micah Obiero"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Stephen Wearne"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Williams"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jonah Lowes"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "UGA",
+     "name": "Bevis Mugabi"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Luke Armstrong"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Teddy Jenks"
+    },
+    {
+     "no": 31,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Anderson"
+    },
+    {
+     "no": 32,
+     "pos": "MF",
+     "nat": "NIR",
+     "name": "Callum Camps"
+    },
+    {
+     "no": 37,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harvey Macadam"
+    },
+    {
+     "no": 40,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Toby Mullarkey"
+    }
+   ]
+  },
+  {
+   "club": "FC Halifax Town",
+   "page": "FC Halifax Town",
+   "pageDate": "2026-11-26",
+   "coach": "John McGrath",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Bardell"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Raheem Conte"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will Hugill"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Shaun Hobson"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Mackenzie Maltby"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Owen Bray"
+    },
+    {
+     "no": 8,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Flint"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Conor Carty"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Zak Gilsenan"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Connor Douglas"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Kobe Mathers"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Amari Morgan-Smith"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Luke Brooks"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "BER",
+     "name": "Deniche Hill"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Tollitt"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "AJ Warburton"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tayt Trusty"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Theo Wainman"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "David Kawa"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dylan Crowe"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tommy McDermott"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Cruz Allen"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cody Johnson"
+    },
+    {
+     "no": 31,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lucas Houghton"
+    },
+    {
+     "no": 33,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "True Grant"
+    }
+   ]
+  },
+  {
+   "club": "Forest Green",
+   "page": "Forest Green Rovers F.C.",
+   "pageDate": "2026-12-01",
+   "coach": "Jonathan Gould",
+   "kit": {
+    "primary": {
+     "basic": 8,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "basic": 10,
+     "stripes": 10,
+     "shirt_type": 0,
+     "shorts": 10,
+     "socks": 10
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Ethan Ross"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tre Pemberton"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jayden Clarke"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kyle Ajayi"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tate Campbell"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "SCO",
+     "name": "Kyle McAllister"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Nick Haughton"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "YEM",
+     "name": "D'Mani Mellor"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Ricardo Rees"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "James Berry"
+    },
+    {
+     "no": 12,
+     "pos": "GK",
+     "nat": "IRL",
+     "name": "Luke McNicholas"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "IRL",
+     "name": "Fiachra Pagel"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Gabe Kircough"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joshua Osude"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Oli Ewing"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Bryan Ifeanyi"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jose Marquez"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sean Etaluku"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "GRN",
+     "name": "Kairo Mitchell"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Robson"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "NGA",
+     "name": "Emeka Obi"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Tom McIntyre"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "SKN",
+     "name": "Kyle Kelly"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "COD",
+     "name": "Filozofe Mabete"
+    },
+    {
+     "no": 27,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Freddie Sass"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "GHA",
+     "name": "Kelvin Abrefa"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Adeteye Gbadehan"
+    },
+    {
+     "no": 31,
+     "pos": "FW",
+     "nat": "NIR",
+     "name": "Will Grigg"
+    },
+    {
+     "no": 32,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Rydel"
+    },
+    {
+     "no": 38,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Akai Bonnick"
+    },
+    {
+     "no": 45,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jesse Aldridge"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Sean Patton"
+    }
+   ]
+  },
+  {
+   "club": "Gateshead",
+   "page": "Gateshead F.C.",
+   "pageDate": "2026-11-28",
+   "coach": "Alun Armstrong",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Max Thompson"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tommy Lavery"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Home"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alex Lankshear"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Robinson"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jordy Hiwula"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Sam Bowen"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Anifowose"
+    },
+    {
+     "no": 12,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Peter Jameson"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Preston Leech"
+    },
+    {
+     "no": 16,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lucas Lowery"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rocco Coyle"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Williams"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "NZL",
+     "name": "Luke Supyk"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Fenton John"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Michael Spellman"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Billy Chadwick"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Kyle Ferguson"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alfie McCalmont"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Niall Huggins"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harrison Holgate"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Freddie Issaka (on loan from Plymouth Argyle)"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Robert Leach"
+    },
+    {
+     "no": 32,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harry Chapman"
+    },
+    {
+     "no": 33,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Logan Douglas"
+    },
+    {
+     "no": 34,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Caleb Roberts (on loan from Plymouth Argyle)"
+    },
+    {
+     "no": 35,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Callum Bone"
+    },
+    {
+     "no": 36,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Isaac Gordon (on loan from Derby County)"
+    },
+    {
+     "no": 37,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kevon Gray (on loan from Leicester City)"
+    },
+    {
+     "no": 39,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ussuf Dore"
+    }
+   ]
+  },
+  {
+   "club": "Harrogate Town",
+   "page": "Harrogate Town A.F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Simon Weaver",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Mark Oxley"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Payne"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "SKN",
+     "name": "Ethan Bristow"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Archie Baptiste"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Bradbury"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Warren Burrell"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "George Thomson"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Bryn Morris"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Shawn McCoulsky"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Mason Bennett"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will McGowan"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Lees"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Morgan Williams"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Bailey Hobson"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Hmami"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Muldoon"
+    },
+    {
+     "no": 19,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Michael Craig"
+    },
+    {
+     "no": 20,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Rohan Vaughan"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ellis Taylor"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Brad Dolaghan"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lewis Cass"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Grant Horton"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Fox"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Marcus Etherington"
+    },
+    {
+     "no": 29,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lucas Barnes"
+    },
+    {
+     "no": 30,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Rory Watson"
+    },
+    {
+     "no": 34,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luke Hutchinson"
+    },
+    {
+     "no": 35,
+     "pos": "FW",
+     "nat": "NIR",
+     "name": "Ciaran McGuckin"
+    }
+   ]
+  },
+  {
+   "club": "Hartlepool United",
+   "page": "Hartlepool United F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Pete Wild",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Max Merrick"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jay Benn"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cameron John"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Hunter"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "CMR",
+     "name": "Maxim Kouogun"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Reiss McNally"
+    },
+    {
+     "no": 7,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Brooklyn Ilunga"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jamie Miley"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jordan Hugill"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Will Harris"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Luke Charman"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Neo Eccleston"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Nathan Sheron"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Penman"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Nolan"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Owen Hampson"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Chris Popov"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Charlie Thornton"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Noah Gilbraith"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jacob Penprase"
+    },
+    {
+     "no": 26,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harry Conyard"
+    },
+    {
+     "no": 27,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Liam Gibson"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Corey McKeown"
+    },
+    {
+     "no": 30,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Terry Bondo"
+    },
+    {
+     "no": 32,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Nathan Fisher"
+    },
+    {
+     "no": 40,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Adam Smith"
+    },
+    {
+     "no": 42,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cole Deeming"
+    },
+    {
+     "no": 52,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Clark"
+    },
+    {
+     "no": 55,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sam Lavelle"
+    }
+   ]
+  },
+  {
+   "club": "Kidderminster H.",
+   "page": "Kidderminster Harriers F.C.",
+   "pageDate": "2026-11-29",
+   "coach": "Paul Wotton",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jack Wint"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Reece Hall"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Luey Giles"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Cian Harries"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Angus MacDonald"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Richard Faakye"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Max Brogan"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Crompton"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lewis Walker"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Callum Dolan"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Connor Mahoney"
+    },
+    {
+     "no": 12,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Levi Amantchi"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Josh Bishop"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Zak Brown"
+    },
+    {
+     "no": 15,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Michael Reindorf"
+    },
+    {
+     "no": 16,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Bruce Minaker"
+    },
+    {
+     "no": 19,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Louis Francis"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cameron Hargreaves"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Layton Love"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oliver Tipton"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Owen Evans"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "David Davis"
+    },
+    {
+     "no": 28,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Callum Stewart"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sam Austin"
+    },
+    {
+     "no": 32,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Layton Campbell"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Reece Devine"
+    }
+   ]
+  },
+  {
+   "club": "Scunthorpe United",
+   "page": "Scunthorpe United F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Andy Preece",
+   "kit": {
+    "primary": {
+     "basic": 6,
+     "stripes": 7,
+     "shirt_type": 1,
+     "shorts": 7,
+     "socks": 7
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Louis Jones"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oli Rose"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Branden Horton"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "CIV",
+     "name": "Jéan Belehouan"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Evans"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Callum Howe"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dec Howe"
+    },
+    {
+     "no": 8,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfie Beestin"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "James Norwood"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Luke Brennan"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joe Rowley"
+    },
+    {
+     "no": 12,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Hugh Parker"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Pat Jones"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Stan Ashbee"
+    },
+    {
+     "no": 16,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tyrell Sellars-Fleming"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Batty"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kyle Hurst"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jordan Richards"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Starbuck"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "AUS",
+     "name": "Reagan Ogle"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jacob Butterfield"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Shipstone"
+    },
+    {
+     "no": 25,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Maison Campbell"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Regan Clayton"
+    },
+    {
+     "no": 31,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "James Gale"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tyler Denton"
+    },
+    {
+     "no": 44,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ross Barrows"
+    }
+   ]
+  },
+  {
+   "club": "Solihull Moors",
+   "page": "Solihull Moors F.C.",
+   "pageDate": "2026-11-27",
+   "coach": "Chris Millington",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 4
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "SCO",
+     "name": "Max Metcalfe"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Justin Hanks"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jamie Andrews"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Jevon Mills"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alex Whitmore"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joe Sbarra"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "SCO",
+     "name": "Scott High"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jacob Wakeling"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Worman"
+    },
+    {
+     "no": 12,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Nathaniel Ford"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Henry Rylah"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Matty Carson"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charlie Footes"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Woods"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rio Shipston"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oscar Rutherford"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ben Wodskou"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tyrell Warren"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Carter Pinnington"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "KVX",
+     "name": "Florent Hoti"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tyler French"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Callum McFarlane"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Watts"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Junior Tiensia"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Flynn Coffey"
+    },
+    {
+     "no": 31,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ashton Lance-Pencheon"
+    },
+    {
+     "no": 32,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Luca Hancock"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Chey Dunkley"
+    },
+    {
+     "no": 34,
+     "pos": "FW",
+     "nat": "COD",
+     "name": "Elias Kachunga"
+    },
+    {
+     "no": 35,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Marvin Johnson"
+    },
+    {
+     "no": 38,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sam Johnson"
+    },
+    {
+     "no": 40,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Elijah Hyde-Moore"
+    }
+   ]
+  },
+  {
+   "club": "Southend United",
+   "page": "Southend United F.C.",
+   "pageDate": "2026-11-28",
+   "coach": "Kieron Dyer",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "WAL",
+     "name": "Joe Duncan"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Vontae Daley-Campbell"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kyle McAdam"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Anthony Hartigan"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "GRE",
+     "name": "Rayan Oyebade"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Goodliffe"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "NED",
+     "name": "Sahid Kamara"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Darren Oldaker"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "SCO",
+     "name": "Harry Cardwell"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Lewys Twamley"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jack Sims"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Promise Omochere"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ashley Palmer"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Zavier Massiah-Edwards"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Leon Chambers-Parillon"
+    },
+    {
+     "no": 20,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Dan Cox"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rico Richards"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tommy Backwell"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Josh Popoola"
+    },
+    {
+     "no": 24,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Omari Patrick"
+    },
+    {
+     "no": 25,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Maxwell McKnight"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ryan Colclough"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Oli Coker"
+    },
+    {
+     "no": 30,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Joshua Barrett"
+    },
+    {
+     "no": 45,
+     "pos": "FW",
+     "nat": "SKN",
+     "name": "Tyreece Simpson"
+    }
+   ]
+  },
+  {
+   "club": "Sutton United",
+   "page": "Sutton United F.C.",
+   "pageDate": "2026-12-01",
+   "coach": "Chris Agutter",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 8,
+     "stripes": 8,
+     "shirt_type": 0,
+     "shorts": 8,
+     "socks": 8
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Spike Brits"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kwaku Donkor"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "KOS",
+     "name": "Besart Topalloj"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alex Kirk"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Nightingale"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Charlie Bell"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Emmanuel Osadebe"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Jake Taylor"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Temi Babalola"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Charlie Carter"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sam Folarin"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dan Urpens"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Chris Haigh"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "BDI",
+     "name": "Omar Mussa"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Moore-Taylor"
+    },
+    {
+     "no": 16,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Brandon Njoku"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "David Ogbonna"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joe Knight"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "GRN",
+     "name": "Jermaine Francis"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ronny Ruiz"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Noah Nzuzi"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Omotolani Bello"
+    },
+    {
+     "no": 27,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Brookes"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Archie Stevens"
+    },
+    {
+     "no": 32,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Muwana"
+    },
+    {
+     "no": 33,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Frankie Humphries"
+    },
+    {
+     "no": 34,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Blake San-Norton"
+    }
+   ]
+  },
+  {
+   "club": "Tamworth",
+   "page": "Tamworth F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Andy Peaks",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jas Singh"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tyler Lyttle"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Handley"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Teo Kurtaran"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Parkes"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ATG",
+     "name": "TJ Bramble"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Acquaye"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Milnes"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dan Creaney"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kieren Donnelly"
+    },
+    {
+     "no": 11,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Luke Fairlamb"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Rye"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Daniel Rachel"
+    },
+    {
+     "no": 14,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oliver Dyson"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Riccardo Calder"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Cullinane-Liburd"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom McGlinchey"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Nathan Tshikuna"
+    },
+    {
+     "no": 21,
+     "pos": "GK",
+     "nat": "SWE",
+     "name": "Jonathan Macaulay"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jake Hutchinson"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "KEN",
+     "name": "Sydney Agina"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Ryan Howley"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Haydn Hollis"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Gabriel Kelly"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Hayden Carson"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Morgan Roberts"
+    },
+    {
+     "no": 39,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Rhys Lovett"
+    }
+   ]
+  },
+  {
+   "club": "Woking",
+   "page": "Woking F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Craig Ross",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "CHI",
+     "name": "Vicente Reyes"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Zico Asare"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Caleb Richards"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Chinwike Okoli"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Timi Odusina"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Shadrach Ogie"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harrison Sohna"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ALB",
+     "name": "Roy Syla"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Josh Kelly"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Aiden O'Brien"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Matt Ward"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Charlie McArthur"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Craig Ross"
+    },
+    {
+     "no": 14,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tariq Hinds"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tunji Akinola"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Liam Dulson"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tom Dryer"
+    },
+    {
+     "no": 20,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Taylan Harris"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jaiden Putman"
+    },
+    {
+     "no": 22,
+     "pos": "GK",
+     "nat": "FIN",
+     "name": "Will Jääskeläinen"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "NGA",
+     "name": "Timmy Akinola"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jake Forster-Caskey"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Steven Turner"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sean Adarkwa"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Grant"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "CYP",
+     "name": "Anthony Georgiou"
+    },
+    {
+     "no": 32,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "John Marquis"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "SKN",
+     "name": "Rico Browne"
+    },
+    {
+     "no": 38,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Tricker"
+    },
+    {
+     "no": 39,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will Ledbury"
+    },
+    {
+     "no": 40,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Mikey Verga"
+    },
+    {
+     "no": 41,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Will Richards"
+    },
+    {
+     "no": 42,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Edward Scott"
+    },
+    {
+     "no": 43,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dillon Davies"
+    },
+    {
+     "no": 44,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jalil Page"
+    }
+   ]
+  },
+  {
+   "club": "Worthing",
+   "page": "Worthing F.C.",
+   "pageDate": "2026-11-30",
+   "coach": "Adam Hinshelwood",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harrison Foulkes"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joel Colbran"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "GHA",
+     "name": "Cory Adjetey-Brew"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Wadham"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Cook"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jayden Moore"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Razzaq Coleman De-Graft"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "AFG",
+     "name": "Noor Husin"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dominic Johnson-Fisher"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ATG",
+     "name": "Ashley Nathaniel-George"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Ransom"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Taylor Seymour"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harvey Griffiths"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ricky Aguiar"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sam Packham"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Bailey Smith"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matt Burgess"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tyrique Clarke"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Daniel Isichei"
+    },
+    {
+     "no": 24,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charley Kendall"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Harvey Boddy"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sam Clucas"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "SCO",
+     "name": "Jordan Young"
+    },
+    {
+     "no": 28,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Waller"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Freddie Kokot"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Callum Beck"
+    },
+    {
+     "no": 31,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Fin Smith"
+    },
+    {
+     "no": 32,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Guillermo De La Cruz"
+    }
+   ]
+  },
+  {
+   "club": "Yeovil Town",
+   "page": "Yeovil Town F.C.",
+   "pageDate": "2026-12-03",
+   "coach": "Billy Rowley",
+   "kit": {
+    "primary": {
+     "basic": 8,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "basic": 6,
+     "stripes": 6,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 6
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jos Barker"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joy Mukena"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Norville-Williams"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Hayden Muller"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Jack Kingdon"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "CGO",
+     "name": "Loick Ayina"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Mason Obeng"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryan Jones"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "James Daly"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Archie Davies"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Brett McGavin"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Gubbins"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Radcliffe"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joe Haigh"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Owen Dean"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "BUL",
+     "name": "Slavi Spasov"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Johl Powell"
+    },
+    {
+     "no": 22,
+     "pos": "GK",
+     "nat": "NZL",
+     "name": "Matthew Gould"
+    },
+    {
+     "no": 24,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Seb Naylor"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Zain Westbrooke"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charlie Lennon"
+    },
+    {
+     "no": 28,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Mason Terry"
+    },
+    {
+     "no": 35,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dan Ellison"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Bradley Slade"
+    }
+   ]
+  },
+  {
+   "club": "Bury",
+   "page": "Bury F.C.",
+   "pageDate": "2026-12-02",
+   "coach": "Anthony Johnson",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Mitchell Allen"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harvey Hampson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Bradley Sullivan"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "John Clarke"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ollie Younger"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Cox"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Louis Isherwood"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Calum Hudson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "James Melhado"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "James Nield"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Pye"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Bailey Sloane"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Bobby Carroll"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Leo Graham"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryley Smith"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Freddie Machell"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Owen Robinson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Brad Mundy"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Murat Aydogan"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Oscar Threlkeld"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Louis White"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Anthony Dudley"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Kai Evans"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Oliver Hodgson"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Djavan Pedro"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "LAT",
+     "name": "Rustam Stepans"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tyler Martin"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dom Telford"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Momodou Touray"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Max McCarthy"
+    }
+   ],
+   "playersSource": "Wikipedia (30), completed from efem.club FM27 27.0.0 (0)"
+  },
+  {
+   "club": "Leiston",
+   "page": "Leiston F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Chris Wigger",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 7,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Oliver Dawson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Billy Johnson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Marcus Mehew"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Batho"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Seb Dunbar"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "CAN",
+     "name": "Wyatt Hill"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Eddie Jackson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Billy Jordan"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ethan Oldman"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Fraser Alexander"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "BER",
+     "name": "Willie Clemons"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jude Frostick"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ollie Griggs"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Mitchell Jackson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryan Jarvis"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Manly"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Adam Mills"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cameron Rayworth"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harvey Sayer"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Billy Walsh"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charlie Atkin"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ronnie Blois"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ben Fowkes"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Joe McNeill"
+    }
+   ],
+   "playersSource": "Wikipedia (24), completed from efem.club FM27 27.0.0 (0)"
+  },
+  {
+   "club": "Gloucester City",
+   "page": "Gloucester City A.F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Dafydd Williams",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 9,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 7
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "NIR",
+     "name": "Jared Thompson"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Daniel Leadbitter"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Ben Morgan"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Michael O'Regan"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ed Williams"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kieran Phillips"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Elis Watts"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Keiran Thomas"
+    },
+    {
+     "no": 13,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Joe Hanks"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "James Waite"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Liam Cross"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Emmett"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "King Baidoo"
+    },
+    {
+     "no": 21,
+     "pos": "GK",
+     "nat": "NIR",
+     "name": "Conor Thompson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Morgan Lewis"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Nugent"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jake Evans"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Owen-Evans"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Ashley Hemmings"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "IRL",
+     "name": "Jack Clarke"
+    }
+   ],
+   "playersSource": "Wikipedia (18), completed from efem.club FM27 27.0.0 (2)"
+  },
+  {
+   "club": "Anstey Nomads",
+   "page": "Anstey Nomads F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Conrad Logan",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Brad Clarkson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Darien Wauchope"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Annable"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jonty Bouch"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kyle Tomlin"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Gibbens"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ATG",
+     "name": "Oscar Tonge"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tristen Thomas"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Callum Feeney"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Henry Bestwick"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rubyn Gill"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tobias Liversidge"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfie Jack Wright Smith"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Courey Grantham"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ZIM",
+     "name": "Tendai Chitiza"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Harvey Kirby-Moore"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Luis Rose"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Martyn Waghorn"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Jack Colback"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "David Nugent"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "IRL",
+     "name": "Conrad Logan"
+    }
+   ],
+   "playersSource": "Wikipedia (18), completed from efem.club FM27 27.0.0 (3)"
+  },
+  {
+   "club": "FC United",
+   "page": "F.C. United of Manchester",
+   "pageDate": "2026-12-02",
+   "coach": "Mark Beesley",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Dan Atherton"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Matty Devine"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Declan Evans"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Hayes-Green"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "CZE",
+     "name": "Jan Palinkas"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Nathan Snowball"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Matty Thomson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Michael Donohue"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Charlie Ennis"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matthew Fearnley"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ruben Grewal"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matthew Grivosti"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Hamed Sidibe"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Adam Sudworth"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Andre Wisdom"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jordan Buckley"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ZAM",
+     "name": "Donald Chimalilo"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Adam Le Fondre"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Gerald Sithole"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Niall Watson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Anthony Page"
+    }
+   ],
+   "playersSource": "Wikipedia (20), completed from efem.club FM27 27.0.0 (1)"
+  },
+  {
+   "club": "Atherton Coll.",
+   "page": "Atherton Collieries A.F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Daniel Lafferty",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 7
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harvey Bardsley"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "WAL",
+     "name": "Aaron Bennett"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "SOM",
+     "name": "Mo Ali"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Louis Potts"
+    },
+    {
+     "no": null,
+     "pos": "RB",
+     "nat": "ENG",
+     "name": "Ben Rydel"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Calen Gallagher"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kielen Adams"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Javid Swaby-Neavin"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Essa Janneh"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Luke Nock"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Rodney Ajayi"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Sam Olawumi"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Chinedu Uche"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "IRL",
+     "name": "Sam Sheridan"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Will Decandia"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Liam Sheppard"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Freddie Gordon"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Fenton Davies"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Jack Sloan"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Harry Forshaw"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Danny Lafferty"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tom Bentham"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Matthew Corran"
+    }
+   ],
+   "playersSource": "Wikipedia (0), completed from efem.club FM27 27.0.0 (22); second goalkeeper Matthew Corran: Sofascore squad page (nationality ENG assumed)"
+  },
+  {
+   "club": "Eastbourne Boro",
+   "page": "Eastbourne Borough F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Steve King",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 4,
+     "shirt_type": 3,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Lewis Carey"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Matthew Hayden"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Elliott Johnson"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Rees"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "USA",
+     "name": "Giles Phillips"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Phipps"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kai Corbett"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Max Sheaf"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "SUI",
+     "name": "Gold Omotayo"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Liam Nash"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Darren McQueen"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Sam Oguntayo"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Alex Hobden"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Zack Tarrant"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Craig Eastmond"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Freddie Carter"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Terrell Egbri"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tyano Wilson"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Arthur Grout"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Owen Bellemy"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Shayon Harrison"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Nathan Laleye"
+    },
+    {
+     "no": 26,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Paul McCallum"
+    },
+    {
+     "no": 30,
+     "pos": "GK",
+     "nat": "AUS",
+     "name": "Jack West-Astuti"
+    }
+   ],
+   "playersSource": "Wikipedia (24), completed from efem.club FM27 27.0.0 (0)"
+  },
+  {
+   "club": "Leatherhead",
+   "page": "Leatherhead F.C.",
+   "pageDate": "2026-12-01",
+   "coach": "Ian Selley",
+   "kit": {
+    "primary": {
+     "basic": 8,
+     "stripes": 1,
+     "shirt_type": 1,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "basic": 0,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 0,
+     "socks": 0
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sonny Wheeler"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cameron Black"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Niran Butler"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Kennett"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Louie Paget"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Bobby Price"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kemall Wilson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "James Dickson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Matt Everitt"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Connor Harris"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Mark Waters"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jordan Alves"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kofi Anokye-Boadi"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "GUY",
+     "name": "Marcel Barrington"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jacob Breckon"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Deondre Date"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jamal Sharpe"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Harry Murphy"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Nathan Hogan"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kane Fitzgerald"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Rileigh Hebditch"
+    }
+   ],
+   "playersSource": "Wikipedia (17), completed from efem.club FM27 27.0.0 (3); second goalkeeper Rileigh Hebditch: Sofascore squad page (nationality ENG assumed)"
+  },
+  {
+   "club": "Uxbridge",
+   "page": "Uxbridge F.C.",
+   "pageDate": "2026-11-29",
+   "coach": "Danny Edwards",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Kacper Orlowski"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sam Morris"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Gidaree"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Olumide Akinode"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Burchall"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Stallard"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ciaran Martin"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alan Massey"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Calum Duffy"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Elijah Anthony"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cole Brown"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Eddie Allsop"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Brian Nelson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Owen James"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Liam Prior-Tack"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ollie McCoy"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sam Deadfield"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Troy Perez-Duah"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Massimo Giamattei"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "FRA",
+     "name": "Luis Le Palh"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Toby Nnadozie"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Gabe George"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Trevan Robinson"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "George Moore"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Francis Amartey"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Joseph Lawal"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jake Coomes"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Micah Anthony"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "George Winser"
+    }
+   ],
+   "playersSource": "Wikipedia (29), completed from efem.club FM27 27.0.0 (0)"
+  },
+  {
+   "club": "Tadley Calleva",
+   "page": "Tadley Calleva F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Joe Lawler",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 6,
+     "stripes": 6,
+     "shirt_type": 0,
+     "shorts": 6,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "IRL",
+     "name": "Donnie Burke"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Nathan Smart"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Goater"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Cummuskey"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Brad Neal"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Brad Passfield"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Scott Costello"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alex Miller"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack French"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kieran Rodgers"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Connor Thorne"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfie Burton"
+    },
+    {
+     "no": 12,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Logan Lowes"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Craig Atkinson"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tommy Nelson"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lamin Sankoh"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Andrew Charsley"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Ewing"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lors Nicholas"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Charlie Barlow"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Mal Thomas"
+    }
+   ],
+   "playersSource": "Wikipedia (21), completed from efem.club FM27 27.0.0 (0)"
+  },
+  {
+   "club": "Brentwood Town",
+   "page": "Brentwood Town F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Brett Munyard",
+   "kit": {
+    "primary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 7,
+     "socks": 7
+    },
+    "secondary": {
+     "basic": 3,
+     "stripes": 3,
+     "shirt_type": 0,
+     "shorts": 3,
+     "socks": 3
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Melvin Minter"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Freddie Sears"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Charlee Adams"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Harry Gibbs"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Malachi Linton"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Benas Vaivada"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "George Saunders"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Matt Cripps"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Tommy Davis"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Ryan Henshaw"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Jamie Bennett"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Max Hudson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jack Giddens"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Nat Mardell"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Luke Read"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Wyan Reid"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Ollie Peters"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Bradley Sach"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Charlie Edwards"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Andy Freeman"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Sidney Walker"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Sam Adeyeye"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Jayden Robinson"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Suley Zuhdu"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Ben Steward"
+    }
+   ],
+   "playersSource": "Wikipedia (0), completed from efem.club FM27 27.0.0 (25)"
+  },
+  {
+   "club": "Chertsey Town",
+   "page": "Chertsey Town F.C.",
+   "pageDate": "2026-11-26",
+   "coach": "Toby Little",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luke Wynne Roberts"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Isaac Olorunfemi"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alex Fisher"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Darryl Harrison"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Eoin Casey"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jermaine Green"
+    },
+    {
+     "no": 25,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Aaron Williams Fernandez"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Louis Birch"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ashley Lodge"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Conor Lee"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Toby Little"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Wayne Ridgley"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Mazzone"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Daniel Hector"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Oliver McCoy"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Gary Abisogun"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Daniel Berry"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Karl Oliyide"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Luke Robertson"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Saunders"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "William Montague"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luke Wynne-Roberts"
+    }
+   ],
+   "playersSource": "Wikipedia (21), completed from efem.club FM27 27.0.0 (1)"
+  },
+  {
+   "club": "Spennymoor Town",
+   "page": "Spennymoor Town F.C.",
+   "pageDate": "2026-11-28",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 3,
+     "shirt_type": 1,
+     "shorts": 5,
+     "socks": 3
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Brad James"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Louis Stephenson"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dan Jones"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "George Cantrill"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Frankie Whelan"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Beals"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Aiden Marsh"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Jenkins"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Glen Taylor"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Rob Ramshaw"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Junior Mondal"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Lyle Robson"
+    },
+    {
+     "no": 14,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Campbell Darcy"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Pollock"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harley Dawson"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Miller"
+    },
+    {
+     "no": 21,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Zac Hadi"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cameron Salkeld"
+    },
+    {
+     "no": 26,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Richie Bennett"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Young"
+    },
+    {
+     "no": 29,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matthew Dolan"
+    },
+    {
+     "no": 30,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Cole Raine"
+    },
+    {
+     "no": 39,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Danny Johnson"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Sam Murray"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Matt Urwin"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Darren Palmer"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Kristos Cofinas"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ethan Docherty"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Lennon Knox"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Henry Smith"
+    }
+   ],
+   "playersSource": "Wikipedia (23), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+7)",
+   "coach": "Peter Hartley"
+  },
+  {
+   "club": "Chorley",
+   "page": "Chorley F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Li-Bau Stowell"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Adam Henley"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Mark Ellis"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Scott Wilson"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harvey Smith"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Hunt"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Billy Whitehouse"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Mike Calveley"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Sampson"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lewis Salmon"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Warren Clarke"
+    },
+    {
+     "no": 12,
+     "pos": "MF",
+     "nat": "NIR",
+     "name": "Max Wilson"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "George Horbury"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Adam Blakeman"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Callum Rowe"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sam Bird"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Hazlehurst"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ALB",
+     "name": "Steven Bala"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "BER",
+     "name": "Kole Hall"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Elliot Taylor"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Sam Fielding"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Moore"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "NGA",
+     "name": "Anjola Popoola"
+    },
+    {
+     "no": 28,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Owen Devonport"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jacob Cummins"
+    },
+    {
+     "no": 31,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jake Dennett"
+    },
+    {
+     "no": 32,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jayden Kay"
+    },
+    {
+     "no": 33,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Kier Barry"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Noel Brindle"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Fin Denning"
+    }
+   ],
+   "playersSource": "Wikipedia (28), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+2)"
+  },
+  {
+   "club": "South Shields",
+   "page": "South Shields F.C.",
+   "pageDate": "2026-11-27",
+   "kit": {
+    "primary": {
+     "basic": 6,
+     "stripes": 6,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 3,
+     "stripes": 3,
+     "shirt_type": 0,
+     "shorts": 3,
+     "socks": 7
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Jasper Sheik"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Robbie Tinkler"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Marshall"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cain Sykes"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dillon Morse"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "RSA",
+     "name": "Khanya Leshabela"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Toby Onanaye"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Paul Blackett"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "CYP",
+     "name": "Jack Roles"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sean McGurk"
+    },
+    {
+     "no": 14,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ethan Mann"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kyle Crossley"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Cedwyn Scott"
+    },
+    {
+     "no": 20,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sam Ashford"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Caden Kelly"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Chinonso Chibueze"
+    },
+    {
+     "no": 23,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Evan Blaney"
+    },
+    {
+     "no": 24,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Will Anderson"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Savage"
+    },
+    {
+     "no": 29,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Daniel Dodds"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "David Carson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Owen Jordan"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "NIR",
+     "name": "Jordan Jones"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Rio Clegg"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Adam Campbell"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Maddox Evitt"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jonah Flewers"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Ollie Walker"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Joe Harrison-Hogarth"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Saul Judson"
+    }
+   ],
+   "playersSource": "Wikipedia (22), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+8)",
+   "coach": "Mike Williamson"
+  },
+  {
+   "club": "Spalding United",
+   "page": "Spalding United F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 1,
+     "shirt_type": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 5,
+     "shirt_type": 1,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Peter Crook"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Dan Wilks"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Brad Grant"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Blythe"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Matthew Bondswell"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Hart"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Nathan Fox"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Johnson"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Liam Moore"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Tosin Olopade"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis White"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alfie Bendle"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "GAM",
+     "name": "Yusifu Ceesay"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Lawlor"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jordan Nicholson"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Curtis Thompson"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "POL",
+     "name": "Bartosz Cybulski"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Alex Roberts"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Roberts"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "GNB",
+     "name": "Maniche Sano-Sani"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dion Sembie-Ferris"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ben Fowkes"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Salem Akanbi"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dan Barton"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "IRL",
+     "name": "Shane Byrne"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "WAL",
+     "name": "Tom Pugh"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Daniel Jarvis"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "SCO",
+     "name": "Michael Kelly"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Sam Straughan-Brown"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Ashton Fox"
+    }
+   ],
+   "playersSource": "Wikipedia (24), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+6)",
+   "coach": "Jimmy Dean"
+  },
+  {
+   "club": "Morecambe",
+   "page": "Morecambe F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 1,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Joe Young"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Cameron Coxe"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Ben Williams"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Liam Hogan"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Smith"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Baines"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Teddy Collis"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lewis Leigh"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Joe Garner"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matty Daly"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Elliot Newby"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Myles Boney"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Isaac Buckley-Ricketts"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Paul Lewis"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Taelor O'Kane"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ronnie Blois"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jake Cain"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ZIM",
+     "name": "Alex Cherera"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ruben Curley"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lennon Dobson"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Adam Fairclough"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Elijah Vilchez"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Oscar Wright"
+    },
+    {
+     "no": 30,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Corey Goodyear"
+    },
+    {
+     "no": 31,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Alfie Scales"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Harley Illingworth"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "SCO",
+     "name": "Conan Newall"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Rayhaan Mohamed"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Kyran Tonge"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Ziad Hassan"
+    }
+   ],
+   "playersSource": "Wikipedia (25), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+5)",
+   "coach": "Adam Lakeland"
+  },
+  {
+   "club": "Truro City",
+   "page": "Truro City F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 2,
+     "shirt_type": 1,
+     "shorts": 2,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Dan Lavercombe"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Zac Bell"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Riley-Lowe"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will Dean"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tom Harrison"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "IRL",
+     "name": "Shaun Donnellan"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Yassine En-Neyah"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Rooney"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tyler Harvey"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Omar Bogle"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Zyan Blake"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Christian Oxlade-Chamberlain"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Lirak Hasani"
+    },
+    {
+     "no": 15,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Luke Jephcott"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tylor Love-Holmes"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Colwell"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jack Matthews"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Nunn"
+    },
+    {
+     "no": 20,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Law"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Harvey Greenslade"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Stretton"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "TAN",
+     "name": "Ben Starkie"
+    },
+    {
+     "no": 24,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Aidan Stone"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Kinsey"
+    },
+    {
+     "no": 33,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Dean"
+    },
+    {
+     "no": 37,
+     "pos": "FW",
+     "nat": "WAL",
+     "name": "Tom Tweedy"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Billy Palfrey"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Louis Dennis"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Maxwell Kinsey-Wellings"
+    }
+   ],
+   "playersSource": "Wikipedia (28), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+1)",
+   "coach": "John Askey"
+  },
+  {
+   "club": "Chesham United",
+   "page": "Chesham United F.C.",
+   "pageDate": "2026-12-01",
+   "kit": {
+    "primary": {
+     "basic": 6,
+     "stripes": 6,
+     "shirt_type": 0,
+     "shorts": 6,
+     "socks": 6
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Ben Goode"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alex Lafleur"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Alfie Young"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Steve Brown"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Stevens"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Karl Oliyide"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Giorgio Rasulo"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "FRA",
+     "name": "Hisham Kasimu"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jayden Bennetts"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Craig Fasanmade"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Kai Mussilhy"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Mitchell Weiss"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Hoath"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Joe Andrews"
+    },
+    {
+     "no": 17,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Callum Adebiyi"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alex Babos"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryan Upward"
+    },
+    {
+     "no": 20,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Connor Roberts"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joseph Adewunmi"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will St Clair-Burton"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lordon Akolbire"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matt Lench"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Samson Esan"
+    },
+    {
+     "no": 31,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alfie Williams"
+    },
+    {
+     "no": 33,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Morris"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Dubem Eze"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Aaron Lacey"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kojo Quartey"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Jobe Gorst"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Ben Burt"
+    }
+   ],
+   "playersSource": "Wikipedia (25), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+5)",
+   "coach": "James Duncan"
+  },
+  {
+   "club": "Bedford Town",
+   "page": "Bedford Town F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 5,
+     "stripes": 7,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "basic": 2,
+     "stripes": 2,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Laurie Walker"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sonnie Davis"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Payne"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Doherty"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Greg Taylor"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "GER",
+     "name": "Festus Arthur"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Castiglione"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "GER",
+     "name": "Edward Gyamfi"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Michael Gyasi"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "George Moncur"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Finley Wilkinson"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Lewis Franklin"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Aaron Flahavan"
+    },
+    {
+     "no": 14,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Peter Abimbola"
+    },
+    {
+     "no": 15,
+     "pos": "FW",
+     "nat": "NIR",
+     "name": "Reece Evans"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Weyman"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "TCA",
+     "name": "Anthony Stewart"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryan Cole"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Declan Phillips"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jonny Edwards"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Noah Mosanya"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Eno Nto"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Calum Doyle"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Troy Perez-Duah"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "David Hicks"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "NED",
+     "name": "Manny Duku"
+    },
+    {
+     "no": null,
+     "pos": "RB",
+     "nat": "ENG",
+     "name": "Tarik Gidaree"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "GER",
+     "name": "Junior Gyamfi"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Louie Kudiabor"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "VGB",
+     "name": "T'Sharne Gallimore"
+    }
+   ],
+   "playersSource": "Wikipedia (25), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+5)",
+   "coach": "Harry Smart"
+  },
+  {
+   "club": "Torquay United",
+   "page": "Torquay United F.C.",
+   "pageDate": "2026-11-28",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 9
+    },
+    "secondary": {
+     "basic": 5,
+     "stripes": 5,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Toby Savin"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dom Bernard"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Tyler Hill"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jordan Dyer"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "VGB",
+     "name": "Taylor Scarff"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Cody Cooke"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "SCO",
+     "name": "Sonny Blu Lo-Everton"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jacob Beaumont-Clark"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Shield"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Zak Baker"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "GUY",
+     "name": "Deon Moore"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Kian Jenkins"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jake Wannell"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "BLZ",
+     "name": "Angelo Cappello"
+    },
+    {
+     "no": 18,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matt Worthington"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Hayfield"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Oludare Olufunwa"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tegan Finn"
+    },
+    {
+     "no": 23,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Sean Robertson"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cole McGhee"
+    },
+    {
+     "no": 27,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Matt Jay"
+    },
+    {
+     "no": 39,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Callum Morton"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Louis Dennis"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ZIM",
+     "name": "Munashe Sundire"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Isaac Westendorf"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Jonah Shaw"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Toby Hard"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Fin Herbert"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Coby White"
+    }
+   ],
+   "playersSource": "Wikipedia (22), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+7)",
+   "coach": "Jimmy Ball"
+  },
+  {
+   "club": "Chelmsford City",
+   "page": "Chelmsford City F.C.",
+   "pageDate": "2026-12-01",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 6,
+     "shirt_type": 3,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 10,
+     "stripes": 10,
+     "shirt_type": 0,
+     "shorts": 10,
+     "socks": 10
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Adam Hayton"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "GIB",
+     "name": "Kian Ronan"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Harry Barbrook"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Tompkins"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Joe Grimwood"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Nathan Ralph"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Leo Sery"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Chay Cooper"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kamani McFarlane"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Barham"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ricky Holmes"
+    },
+    {
+     "no": 12,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Alfie Marriott"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Billy Eastwood"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ATG",
+     "name": "Rhys Browne"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Cam Green"
+    },
+    {
+     "no": 16,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Adam Crowther"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Cav Miley"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Mandela Egbo"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "CYP",
+     "name": "Jack Roles"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Louis Dunne"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Bridge"
+    },
+    {
+     "no": 24,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Denzelle Olopade"
+    },
+    {
+     "no": 25,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jamie Odegah"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Worman"
+    },
+    {
+     "no": 27,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ashley Clarke"
+    },
+    {
+     "no": 33,
+     "pos": "FW",
+     "nat": "MSR",
+     "name": "Lyle Taylor"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Adam May"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Alex Protsenko"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Suliaman Barrie"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Sam Black"
+    }
+   ],
+   "playersSource": "Wikipedia (26), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+4)",
+   "coach": "Mark Cooper"
+  },
+  {
+   "club": "Dorking Wanderers",
+   "page": "Dorking Wanderers F.C.",
+   "pageDate": "2026-11-30",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 1,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Glenn Morris"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "SCO",
+     "name": "Brennan Camp"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Isaac Philpot"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Harry Pinchard"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jimmy Muitt"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "George Nikaj"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfie Rutherford"
+    },
+    {
+     "no": 11,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "James McShane"
+    },
+    {
+     "no": 12,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Seb Tauta-Caballero"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Josh Taylor"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jack Wood"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Harry Forster"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dan Gallagher"
+    },
+    {
+     "no": 21,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Femi Ilesanmi"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Dillon Grass"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Theo Widdrington"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Fin McIntyre"
+    },
+    {
+     "no": 30,
+     "pos": "FW",
+     "nat": "POL",
+     "name": "Dawid Rogalski"
+    },
+    {
+     "no": 34,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Stevie Bausor"
+    },
+    {
+     "no": 35,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kai Enslin"
+    },
+    {
+     "no": 37,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "George Francomb"
+    },
+    {
+     "no": 39,
+     "pos": "MF",
+     "nat": "IRL",
+     "name": "Josh Barrett"
+    },
+    {
+     "no": 40,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jack Powell"
+    },
+    {
+     "no": 42,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Sam Hart"
+    },
+    {
+     "no": 46,
+     "pos": "DF",
+     "nat": "GIB",
+     "name": "Louie Annesley"
+    },
+    {
+     "no": 47,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ronnie Harvey"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Aaron Williams Fernández"
+    },
+    {
+     "no": null,
+     "pos": "MF",
+     "nat": "NIR",
+     "name": "Dylan Stitt"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Frank Vincent"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Dennon Lewis"
+    }
+   ],
+   "playersSource": "Wikipedia (28), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+2)",
+   "coach": "Marc White"
+  },
+  {
+   "club": "Brackley Town",
+   "page": "Brackley Town F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 1,
+     "shirt_type": 2,
+     "shorts": 1,
+     "socks": 4
+    },
+    "secondary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Harrison Rhone"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kieran Coates"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "George Harmon"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Charlie Cooper"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Kyle Morrison"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Armitage"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kian Pennant"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ewan Williams"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tahvon Campbell"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kai Yearn"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Matt Lowe"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Tomlinson"
+    },
+    {
+     "no": 14,
+     "pos": "DF",
+     "nat": "NIR",
+     "name": "Tommy Fogarty"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Kai Lissimore"
+    },
+    {
+     "no": 17,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "O'Shea Ellis"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "DJ Campton-Sturridge"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "I-Lani Edwards"
+    },
+    {
+     "no": 20,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Alastair Worby"
+    },
+    {
+     "no": 21,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Fin Roberts"
+    },
+    {
+     "no": 22,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Joshua Toluwaloju"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Kieron Morris"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Alex Whittle"
+    }
+   ],
+   "playersSource": "Wikipedia (20), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+2)",
+   "coach": "Gareth Dean"
+  },
+  {
+   "club": "Braintree Town",
+   "page": "Braintree Town F.C.",
+   "pageDate": "2026-12-01",
+   "kit": {
+    "primary": {
+     "basic": 3,
+     "stripes": 3,
+     "shirt_type": 0,
+     "shorts": 5,
+     "socks": 3
+    },
+    "secondary": {
+     "basic": 0,
+     "stripes": 0,
+     "shirt_type": 0,
+     "shorts": 0,
+     "socks": 0
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sam Howes"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Idreess Namisi"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ryan Clampin"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Reuben Swann"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jacob Mensah"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Michael Olarewaju"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Courtney Senior"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Louie Johnson"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Saleem Akanbi"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alfie Matthews"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Fletcher Hubbard"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jacob Goredema"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ROU",
+     "name": "Alex Bolovan"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alfie Lewis"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "FRA",
+     "name": "Amine Sassi"
+    },
+    {
+     "no": 18,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Luis Brown"
+    },
+    {
+     "no": 19,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Ben Isaacson"
+    },
+    {
+     "no": 20,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jet Dyer"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "IRL",
+     "name": "Afi Adebayo"
+    },
+    {
+     "no": 39,
+     "pos": "MF",
+     "nat": "WAL",
+     "name": "Elliot Thorpe"
+    },
+    {
+     "no": null,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Fin Adams"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "George Barrett"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Ange Djadja"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ITA",
+     "name": "Vladimir Paternoster"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Josh Blunkell"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "George Okoye"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Joe Harding"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Charlie Kent"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ESP",
+     "name": "Nicolas Cespedes Palacios"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Louie Mansfield"
+    }
+   ],
+   "playersSource": "Wikipedia (21), completed from efem.club FM27 27.0.0 (1); up to 30 from efem.club FM27 27.0.0 (+8)",
+   "coach": "Steve Pitt"
+  },
+  {
+   "club": "Maidstone United",
+   "page": "Maidstone United F.C.",
+   "pageDate": "2026-11-30",
+   "kit": {
+    "primary": {
+     "basic": 9,
+     "stripes": 9,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 7,
+     "shirt_type": 2,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "players": [
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dermi Lusala"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Leo Hamblin"
+    },
+    {
+     "no": 4,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Taylor Foran"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "George Fowler"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jayden Davis"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tariq Uwakwe"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Ken Charles"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Riley Court"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Tom Leahy"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Frankie Hvid"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Lenny Holden"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Mark Boruk"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Alex Stepien-Iwumene"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Nana Boateng"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Stan Leech"
+    },
+    {
+     "no": 20,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Lucas Brookman"
+    },
+    {
+     "no": 21,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Leone Gravata"
+    },
+    {
+     "no": 23,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Frank Vincent"
+    },
+    {
+     "no": 25,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ryan Hanson"
+    },
+    {
+     "no": 26,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Farron Chime"
+    },
+    {
+     "no": 27,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Timi Olagbemi"
+    },
+    {
+     "no": 28,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Juan Sanchez Manrique"
+    },
+    {
+     "no": 29,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Rowan Gravenell"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "WAL",
+     "name": "Alfie Tuck"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Rowan Gravenell-James"
+    },
+    {
+     "no": null,
+     "pos": "AM",
+     "nat": "ENG",
+     "name": "Ryan Lovejoy"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Rodney Botuli"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Logan Wilkinson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sam Rees"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Cellan Wenham"
+    }
+   ],
+   "playersSource": "Wikipedia (23), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+7)",
+   "coach": "Craig Fagan"
+  },
+  {
+   "club": "Ebbsfleet United",
+   "page": "Ebbsfleet United F.C.",
+   "pageDate": "2026-11-26",
+   "kit": {
+    "primary": {
+     "basic": 4,
+     "stripes": 4,
+     "shirt_type": 0,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 1,
+     "stripes": 5,
+     "shirt_type": 2,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Will Buse"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Josh Passley"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Jake Vokins"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jake Hessenthaler"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Camron Gbadebo"
+    },
+    {
+     "no": 6,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "James Vennings"
+    },
+    {
+     "no": 7,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Daniel Ogunleye"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Toby Edser"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Aramide Oteh"
+    },
+    {
+     "no": 10,
+     "pos": "FW",
+     "nat": "GHA",
+     "name": "Kwesi Appiah"
+    },
+    {
+     "no": 11,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Charlie Seaman"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ronny Nelson"
+    },
+    {
+     "no": 14,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dominic Samuel"
+    },
+    {
+     "no": 15,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Will Tizzard"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Gene Kennedy"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Lennon Peake"
+    },
+    {
+     "no": 18,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Olly Box"
+    },
+    {
+     "no": 19,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Finlay Barnes"
+    },
+    {
+     "no": 20,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Maxx Manktelow"
+    },
+    {
+     "no": 22,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ben Chapman"
+    },
+    {
+     "no": 24,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Matt Hall"
+    },
+    {
+     "no": 25,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Harvey Walker"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Frankie Baughen"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Jason Cook"
+    },
+    {
+     "no": null,
+     "pos": "LB",
+     "nat": "ENG",
+     "name": "Hayden Emanuel"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Zane Rayfield"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Luke Bowyer"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "TAN",
+     "name": "Christopher Junior Mwaisango"
+    }
+   ],
+   "playersSource": "Wikipedia (22), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+6)",
+   "coach": "Josh Wright"
+  },
+  {
+   "club": "Darlington",
+   "page": "Darlington F.C.",
+   "pageDate": "2026-11-28",
+   "kit": {
+    "primary": {
+     "basic": 1,
+     "stripes": 2,
+     "shirt_type": 2,
+     "shorts": 2,
+     "socks": 1
+    },
+    "secondary": {
+     "basic": 7,
+     "stripes": 7,
+     "shirt_type": 0,
+     "shorts": 7,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": 1,
+     "pos": "GK",
+     "nat": "IRL",
+     "name": "Bobby Jones"
+    },
+    {
+     "no": 2,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ben Hedley"
+    },
+    {
+     "no": 3,
+     "pos": "DF",
+     "nat": "WAL",
+     "name": "Scott Barrow"
+    },
+    {
+     "no": 4,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Tom Platt"
+    },
+    {
+     "no": 5,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Toby Lees"
+    },
+    {
+     "no": 6,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Max Kilsby"
+    },
+    {
+     "no": 7,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Max Howells"
+    },
+    {
+     "no": 8,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Will Hatfield"
+    },
+    {
+     "no": 9,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Mark Beck"
+    },
+    {
+     "no": 10,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Ellis Stanton"
+    },
+    {
+     "no": 11,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Dylan Stephenson"
+    },
+    {
+     "no": 12,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Luke Bell"
+    },
+    {
+     "no": 13,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Liam Mason"
+    },
+    {
+     "no": 15,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Brad Walker"
+    },
+    {
+     "no": 16,
+     "pos": "MF",
+     "nat": "ENG",
+     "name": "Jacob Render"
+    },
+    {
+     "no": 17,
+     "pos": "FW",
+     "nat": "NIG",
+     "name": "Jesurun Uchegbulam"
+    },
+    {
+     "no": 19,
+     "pos": "MF",
+     "nat": "ZIM",
+     "name": "Joey Phuthi"
+    },
+    {
+     "no": 22,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Ciaran Thompson"
+    },
+    {
+     "no": 25,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Aidan Rutledge"
+    },
+    {
+     "no": 26,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Haydn Hollis"
+    },
+    {
+     "no": 29,
+     "pos": "MF",
+     "nat": "NOR",
+     "name": "Paddy McLaughlin"
+    },
+    {
+     "no": 30,
+     "pos": "DF",
+     "nat": "ENG",
+     "name": "Dan Jones"
+    },
+    {
+     "no": 45,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Shea Connor"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "IRL",
+     "name": "Ethan Fitzhugh"
+    },
+    {
+     "no": null,
+     "pos": "DM",
+     "nat": "ENG",
+     "name": "Sam Hetherington"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "WAL",
+     "name": "Tom Henson"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Jesse Nelson"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Dom Flood"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Dylan Wilkinson"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Jake Wilkinson"
+    }
+   ],
+   "playersSource": "Wikipedia (23), completed from efem.club FM27 27.0.0 (0); up to 30 from efem.club FM27 27.0.0 (+7)",
+   "coach": "Craig Elliott"
+  },
+  {
+   "club": "SE Dons",
+   "page": "SE Dons F.C.",
+   "pageDate": "2026-12-04",
+   "coach": "Antonio Gonnella",
+   "kit": {
+    "primary": {
+     "basic": 8,
+     "stripes": 8,
+     "shirt_type": 0,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "basic": 3,
+     "stripes": 2,
+     "shirt_type": 1,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "players": [
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Zak Ansah"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Femi Akinwande"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Ryan Palmer"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Josh Bohui"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Dominic Morgan-Griffiths"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Walter Figueira"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Alex Teniola"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Billy Crook"
+    },
+    {
+     "no": null,
+     "pos": "RW",
+     "nat": "ENG",
+     "name": "Siao Levi Blackwood"
+    },
+    {
+     "no": null,
+     "pos": "LW",
+     "nat": "ENG",
+     "name": "Aaron Watson"
+    },
+    {
+     "no": null,
+     "pos": "RB",
+     "nat": "SLE",
+     "name": "Michael Kamara"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "UGA",
+     "name": "George Kamurasi"
+    },
+    {
+     "no": null,
+     "pos": "GK",
+     "nat": "ENG",
+     "name": "Sam Hughes-Penny"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Reece Barrett"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Pat McKay"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Antone Douglas"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Samuel Naiwo"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Joe Denny"
+    },
+    {
+     "no": null,
+     "pos": "CB",
+     "nat": "ENG",
+     "name": "Rodney Euroter"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Liam Nelson"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Jake Rose"
+    },
+    {
+     "no": null,
+     "pos": "CM",
+     "nat": "ENG",
+     "name": "Joedon Cowin"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Andre Coker"
+    },
+    {
+     "no": null,
+     "pos": "FW",
+     "nat": "ENG",
+     "name": "Kameiko Campbell"
+    }
+   ],
+   "playersSource": "efem.club FM27 27.0.0 (12), sofascore.com and sedons.com (12, nationality ENG assumed, approved by the user); shirts from sedons.com, shorts and socks dark by user approval"
   }
  ]
 }

@@ -369,6 +369,7 @@ static uint64_t def_hash(const ExpCeDef *d)
         h^=d->xch_rank;h*=UINT64_C(1099511628211);h^=d->xch_champ;h*=UINT64_C(1099511628211);
         for(i=0u;i<d->xch_nroute && i<16u;++i){h^=d->xch_route_club[i];h*=UINT64_C(1099511628211);
             h^=d->xch_route_div[i];h*=UINT64_C(1099511628211);}}
+    if(d->pool_regions){h^=0x72u;h*=UINT64_C(1099511628211);}
     if(d->pool_direct||d->pool_playoff){unsigned i;h^=0x6Du;h*=UINT64_C(1099511628211);
         h^=d->pool_direct;h*=UINT64_C(1099511628211);h^=d->pool_playoff;h*=UINT64_C(1099511628211);
         for(i=0u;i<d->pool_n && i<16u;++i){h^=(uint8_t)d->pool_clubs[i];h*=UINT64_C(1099511628211);
@@ -3495,6 +3496,37 @@ int ExpCe_PlayoutSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,co
         if(!playout_pair_skipped(r,d,e,i))return 0;
     return 1;
 }
+/* "regions": 2 -- the free clubs split by latitude into a northern and a southern half; the draw order is kept
+ * but the first `direct` entries take half from each. A club without a verified position leaves the order as it
+ * is (no guessed region). */
+static void pool_regional_order(const ExpCeDef *d,uint32_t *pool,uint32_t np)
+{
+    int32_t lat[256],sorted[256],cut;
+    uint32_t out[256],half,i,j,n=0u,need[2];
+    uint8_t used[256];
+    if(d->pool_regions!=2u || np<2u || np>256u || d->pool_direct<2u)return;
+    for(i=0u;i<np;++i) {
+        int32_t lon=0;
+        if(!ExpCeGeo_Find(pool[i],&lat[i],&lon)) {
+            fprintf(stderr,"[ce-engine] POOL_REGIONS id=%lu club=%lu has no position: draw order kept\n",
+                (unsigned long)d->id,(unsigned long)pool[i]);
+            return;
+        }
+    }
+    for(i=0u;i<np;++i) {                       /* north first */
+        for(j=i;j>0u && sorted[j-1u]<lat[i];--j)sorted[j]=sorted[j-1u];
+        sorted[j]=lat[i];
+    }
+    half=np/2u;cut=sorted[half-1u];            /* northern half: latitude >= cut */
+    need[0]=(d->pool_direct+1u)/2u;need[1]=d->pool_direct/2u;
+    memset(used,0,sizeof used);
+    for(i=0u;i<np;++i) {
+        const uint32_t region=lat[i]>=cut?0u:1u;
+        if(need[region]){--need[region];used[i]=1u;out[n++]=pool[i];}
+    }
+    for(i=0u;i<np;++i)if(!used[i])out[n++]=pool[i];
+    memcpy(pool,out,np*sizeof *pool);
+}
 /* ---- v311 bottom pool: universe, current pool, deterministic role order ---- */
 static int up_has(const uint32_t *a,uint32_t n,uint32_t v);
 static int cmp_u32_local(const void *a,const void *b)
@@ -3676,6 +3708,7 @@ static uint32_t pool_roles(const ExpCeDef *d,const ExpCeEdition *e,uint32_t *poo
         j=(uint32_t)((seed>>33)%i);
         t=pool[i-1u];pool[i-1u]=pool[j];pool[j]=t;
     }
+    pool_regional_order(d,pool,np);
     return np;
 }
 /* 1 generated and fully played with a decided tie (loser set), 0 otherwise */
@@ -5157,6 +5190,7 @@ static uint32_t chain_pool(const ExpCeDef *d,const ExpCeEdition *const *cur,uint
         j=(uint32_t)((seed>>33)%i);
         t=pool[i-1u];pool[i-1u]=pool[j];pool[j]=t;
     }
+    pool_regional_order(d,pool,np);
     return np;
 }
 static int league_family_rollover(ExpandedUniversalRegistry *r,
@@ -7109,6 +7143,12 @@ int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world)
         if(d->world!=world || d->origin!=EXP_CE_ORIGIN_LEAGUE || d->missing[0] || d->nphases<1u ||
            (po && (!d->has_playout || ExpCe_PlayoutPairCount(d)!=(uint32_t)po)))return -1;
         d->pool_direct=(uint8_t)dir;d->pool_playoff=(uint8_t)po;
+        {   double reg=0;
+            if(mjson_get_number(o,ol,"$.regions",&reg)>0) {
+                if(reg!=2.0 || po!=0.0)return -1;
+                d->pool_regions=2u;
+            }
+        }
         d->rules_hash=def_hash(d);
         ++added;
     }

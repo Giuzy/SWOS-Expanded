@@ -213,6 +213,9 @@ class Run:
             defaults = []
         if not args or (mode == "GIOCATORI" and any(a in args for a in ("--fm-only","--efem-first"))):
             self.write("Verifica automatica ricerca " + ("giocatori" if mode == "GIOCATORI" else "statistiche EA") + "...\n")
+            if mode=="GIOCATORI":
+                research_delta.efem_delta_selftest()
+                self.write("PASS riepilogo EFEM: database attivo e delta per paese\n")
             rc = self.python(executable, script, "--self-test")
             if rc:
                 self.write("Verifica non superata. Dati esistenti preservati. Controllare il log.\n")
@@ -264,10 +267,10 @@ def main(argv):
             run.write(f"[START] {stamp()} | {mode}\n[LOG] {path.relative_to(ROOT).as_posix()}\n")
             if interrupted_note:
                 run.write(interrupted_note + chr(10))
-            before = research_delta.snapshot() if mode != "INSERIMENTO" and "--self-test" not in args else None
+            before = research_delta.snapshot(mode,args) if mode != "INSERIMENTO" and "--self-test" not in args else None
             rc = run.run(mode, args)
             if before is not None:
-                for line in research_delta.report(before, research_delta.snapshot(), run.counters, mode):
+                for line in research_delta.report(before, research_delta.snapshot(mode,args), run.counters, mode):
                     run.write(line + chr(10))
         except Exception:
             run.write(traceback.format_exc())

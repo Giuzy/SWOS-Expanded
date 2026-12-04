@@ -16,9 +16,9 @@ from http_retry import fetch, HostCooldown
 from research_status import report
 
 CLUB = ("manager","crest","kitColors","kitPattern","tactic","chairman","ca","pa",
-        "reputation","training","youth","coaching","recruit","squadValue","transferBudget","wageBudget")
+        "reputation","training","youth","coaching","recruit","squadValue","transferBudget","wageBudget","stadiumCapacity")
 PLAYER = ("name","club","nationality","position","age","ca","pa","value","wage","contract")
-# 16 literal items: colors and pattern are independent (prior 15-field count was off by one).
+# 17 club items including stadium capacity; colors and pattern are independent.
 ALIASES = {
     "manager":"manager","head coach":"manager","first team manager":"manager",
     "chairman":"chairman","chairperson":"chairman","club colors":"kitColors","club colours":"kitColors",
@@ -32,6 +32,7 @@ ALIASES = {
     "coaching":"coaching","junior coaching":"coaching","youth coaching":"coaching",
     "recruit":"recruit","youth recruitment":"recruit","recruitment":"recruit",
     "squad value":"squadValue","transfer budget":"transferBudget","wage budget":"wageBudget",
+    "stadium capacity":"stadiumCapacity","ground capacity":"stadiumCapacity","stadium seats":"stadiumCapacity",
     "name":"name","player":"name","club":"club","current club":"club","nationality":"nationality",
     "nation":"nationality","nat":"nationality","position":"position","positions":"position","pos":"position",
     "age":"age","value":"value","value i":"value","wage":"wage","salary":"wage","contract":"contract",
@@ -211,7 +212,7 @@ def roster(root,url,club):
             for key,other in zip(keys,c):
                 if key in p and key not in ("name","club"):p[key]=other.value() or None
             if len(lines)>1 and " · " in lines[-1]:
-                p["nationality"]=lines[-1].split(" · ",1)[0]
+                p["nationality"],p["squadAssignment"]=map(clean,lines[-1].split(" · ",1))
             for label,other in zip(h,c):
                 if clean(label)=="ca / pa":
                     vals=re.findall(r"(?<!\d)\d{1,3}(?!\d)",other.txt())
@@ -476,7 +477,9 @@ def selftest():
     assert known(p["wage"]) and not known(p["value"])
     assert entity("https://fminside.net/clubs/7-fm-26/123-palm","clubs") is None
     assert safe(url,"https://other.invalid/clubs/123") is None
-    assert len(CLUB)==16 and len(PLAYER)==10
+    assert len(CLUB)==17 and len(PLAYER)==10
+    assert p["squadAssignment"]=="First team"
+    assert labels(DOM("<dl><dt>Stadium capacity</dt><dd>12,500</dd></dl>").root,CLUB)["stadiumCapacity"]=="12,500"
     more=DOM('<a href="?tab=squad">Squad</a><a href="/clubs/9-fm-27/999-other">Other club</a>').root
     assert list(club_subpages(more,url))==[url+"?tab=squad"]
     cat=DOM('<a href="?page=2">2</a><a href="?page=2&amp;nationUid=12">Other</a>').root

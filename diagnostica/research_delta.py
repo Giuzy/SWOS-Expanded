@@ -6,6 +6,9 @@ the new items per kind, the totals, and, when nothing new came, the most frequen
 import json
 import re
 import sqlite3
+import hashlib
+import unicodedata
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,8 +32,163 @@ def _sqlite_counts(path, sql):
         return {}
 
 
-def snapshot():
+CLUB_FIELDS=("name","manager","managerRecordId","crest","crestFile","kitColors","kitPattern",
+    "tactic","recommendedTactic","chairman","ca","pa","reputation","training","youth","coaching",
+    "recruit","squadValue","transferBudget","wageBudget","stadiumCapacity")
+PLAYER_FIELDS=("name","club","clubSourceId","nationality","position","age","ca","pa","value","wage",
+    "contract","maxPotential","predictedPotential")
+UNKNOWN={"","unknown","n/a","na","-","–","—","?","not available","unavailable","not listed",
+         "loading","data could not be loaded","not disclosed","unavailable efem"}
+
+
+def roster_database(out,args=()):
+    args=tuple(args)
+    restart=("--restart-from-json" in args or not args or
+             any(a in args for a in ("--fm-only","--efem-first")) or
+             args in (("--export-only",),("--recover-snapshot",)))
+    return Path(out)/("research.sqlite3.restart" if restart else "research.sqlite3")
+
+
+def is_efem_run(mode,args):
+    if mode!="GIOCATORI":return False
+    args=tuple(args)
+    if "--year" in args:
+        i=args.index("--year")
+        if i+1>=len(args) or args[i+1]!="2026":return False
+    return True
+
+
+def published_efem(out):
+    manifest=Path(out)/"candidates.json"
+    if not manifest.exists():return {}
+    obj=json.loads(manifest.read_text(encoding="utf-8-sig"))
+    if "storage" not in obj:return obj.get("efemResearch",{})
+    if obj["storage"]!="COUNTRY_SHARDS_V1":raise ValueError("Unknown roster snapshot schema")
+    result={}
+    for code in obj["countries"]:
+        if code!="UNMAPPED" and not re.fullmatch(r"[A-Z]{3}",code):raise ValueError("Invalid country shard")
+        shard=json.loads((manifest.parent/"countries"/(code+".json")).read_text(encoding="utf-8-sig"))
+        if "efemResearch" in shard:
+            if code in result or not isinstance(shard["efemResearch"],dict):raise ValueError("Invalid EFEM country shard")
+            result[code]=shard["efemResearch"]
+    return result
+
+
+def active_efem(out,db):
+    # Before the first execution, the published shards are the work DB's seed.
+    if not db.exists():return published_efem(out),"published seed (work DB not created)"
+    con=sqlite3.connect(db.resolve().as_uri()+"?mode=ro",uri=True,timeout=2)
+    try:
+        rows={}
+        for ident,code,payload in con.execute("SELECT id,country,payload FROM records WHERE kind='efem'"):
+            if ident!=code or not re.fullmatch(r"[A-Z]{3}",code) or code in rows:raise ValueError("Invalid EFEM database country")
+            own=json.loads(payload)
+            if not isinstance(own,dict):raise ValueError("Invalid EFEM database payload")
+            rows[code]=own
+        return rows,db.name
+    finally:con.close()
+
+
+def effective(row,key):
+    history=row.get("fields",{}).get(key,[])
+    for source in ("EFEM","FM"):
+        for o in reversed(history):
+            v=o.get("value")
+            if o.get("source")==source and isinstance(v,str) and v.strip().casefold() not in UNKNOWN:
+                return source,v
+    return None
+
+
+def crest_exists(out,relative,digest):
+    if not isinstance(relative,str) or not isinstance(digest,str):return False
+    if not re.fullmatch(r"crests/[A-Z0-9]{3}/[0-9]+/[a-f0-9]{64}\.(png|jpg|webp)",relative):return False
+    if Path(relative).stem!=digest:return False
+    try:
+        p=(Path(out)/relative).resolve()
+        return p.is_relative_to(Path(out).resolve()) and p.stat().st_size<=4*1024*1024 and hashlib.sha256(p.read_bytes()).hexdigest()==digest
+    except OSError:return False
+
+
+def efem_effective(raw,out,coach_ids=None):
+    if not isinstance(raw,dict):raise ValueError("Invalid EFEM country inventory")
+    result={}
+    for code,own in raw.items():
+        if not re.fullmatch(r"[A-Z]{3}",code) or not isinstance(own,dict):raise ValueError("Invalid EFEM country")
+        rows={}
+        for key,row in own.items():
+            kind=row.get("kind");ident=str(row.get("id",""))
+            if kind not in ("clubs","players") or key!=kind+":"+ident or not ident.isdigit():
+                raise ValueError("Invalid EFEM record key")
+            fields={k:o for k in row.get("fields",{}) if (o:=effective(row,k)) is not None}
+            if kind=="clubs":
+                if "crestFile" in fields and not crest_exists(out,fields["crestFile"][1],fields.get("crestSha256",("",None))[1]):
+                    fields.pop("crestFile",None)
+                if coach_ids is not None and "managerRecordId" in fields and fields["managerRecordId"][1] not in coach_ids:
+                    fields.pop("managerRecordId",None)
+            rows[key]={"kind":kind,"id":ident,"fields":fields}
+        if rows:result[code]=rows
+    return result
+
+
+def efem_report(before,after):
+    """Effective slots, not country SQLite blobs, and never count both sources twice."""
+    lines=[];added=changed=removed=0
+    for code in sorted(set(before)|set(after)):
+        old=before.get(code,{});new=after.get(code,{})
+        groups=defaultdict(list)
+        for row in new.values():
+            if row["kind"]!="players":continue
+            f=row["fields"]
+            cid=f.get("clubSourceId",("",None))[1];name=f.get("name",("",None))[1]
+            if cid and name and f.get("club"):
+                nn="".join(c for c in unicodedata.normalize("NFKD",name).casefold() if c.isalnum())
+                if nn:groups[cid,nn].append(row["id"])
+        sizes=defaultdict(int)
+        for (cid,_),ids in groups.items():
+            if len(ids)==1:sizes[cid]+=1
+        clubs=[r for r in new.values() if r["kind"]=="clubs"]
+        full=sum(sizes[r["id"]]>=30 for r in clubs)
+        deficit=sum(max(0,30-sizes[r["id"]]) for r in clubs)
+        lines.append("  EFEM %s | rose fonte >=30: %d/%d | giocatori mancanti alla quota: %d"%(code,full,len(clubs),deficit))
+        for kind,required in (("clubs",CLUB_FIELDS),("players",PLAYER_FIELDS)):
+            o={k:r["fields"] for k,r in old.items() if r["kind"]==kind}
+            n={k:r["fields"] for k,r in new.items() if r["kind"]==kind}
+            oldfields={(rid,k):v for rid,f in o.items() for k,v in f.items()}
+            newfields={(rid,k):v for rid,f in n.items() for k,v in f.items()}
+            plus=set(newfields)-set(oldfields);minus=set(oldfields)-set(newfields)
+            upd={k for k in set(newfields)&set(oldfields) if newfields[k]!=oldfields[k]}
+            added+=len(plus);changed+=len(upd);removed+=len(minus)
+            keys=list(required)+sorted(({k for _,k in oldfields}|{k for _,k in newfields})-set(required))
+            parts=[]
+            for field in keys:
+                sources=defaultdict(int)
+                for f in n.values():
+                    if field in f:sources[f[field][0]]+=1
+                inc=sum(k==field for _,k in plus);up=sum(k==field for _,k in upd);lost=sum(k==field for _,k in minus)
+                part="%s %d/%d (E:%d F:%d"%(field,sources["EFEM"]+sources["FM"],len(n),sources["EFEM"],sources["FM"])
+                if inc or up or lost:part+="; +%d ~%d -%d"%(inc,up,lost)
+                parts.append(part+")")
+            label="club" if kind=="clubs" else "giocatori"
+            lines.append("    %s %d (+%d, -%d): %s"%(label,len(n),len(set(n)-set(o)),len(set(o)-set(n)),"; ".join(parts)))
+    return lines,added,changed,removed
+
+
+def snapshot(mode=None,args=()):
     s = {}
+    out=ROOT/"SWOS_Roster_Research/results_2627"
+    efem=is_efem_run(mode,args)
+    workdb=roster_database(out,args) if efem else out/"research.sqlite3"
+    if efem:
+        try:
+            if any(a in args for a in ("--fm-report","--efem-report")):
+                raw,origin=published_efem(out),"published shards (offline report)"
+            else:raw,origin=active_efem(out,workdb)
+            coaches=_json(ROOT/"data_json/coaches/2627.json")
+            coach_ids={r["id"] for r in coaches["coaches"]} if coaches is not None else set()
+            s["__efem"]=efem_effective(raw,out,coach_ids)
+            s["__efem_origin"]=origin
+        except (OSError,ValueError,TypeError,KeyError,sqlite3.Error) as e:
+            s["__efem_error"]=str(e)
     obs = parts = files = 0
     for f in (ROOT / 'SWOS_Roster_Research/results_2627/competition_candidates').glob('*.json'):
         d = _json(f) or {}
@@ -40,7 +198,7 @@ def snapshot():
             parts += len(o.get('participants') or [])
     s['competizioni: osservazioni di campionato/coppa'] = obs
     s['competizioni: partecipanti osservati'] = parts
-    for k, v in _sqlite_counts(ROOT / 'SWOS_Roster_Research/results_2627/research.sqlite3',
+    for k, v in _sqlite_counts(workdb,
                                'select kind,count(*) from records group by kind').items():
         s['giocatori/club: record "%s"' % k] = v
     for k, v in _sqlite_counts(ROOT / 'SWOS_Roster_Research/ea_local/stats.sqlite3',
@@ -60,15 +218,30 @@ def report(before, after, counters, mode):
     lines = ['', 'RIEPILOGO RICERCA %s' % mode]
     new_total = 0
     for k in sorted(after):
+        if k.startswith('__'):continue
+        if mode=='GIOCATORI' and ('__efem' in after or '__efem_error' in after) and k.startswith('giocatori/club: record '):continue
         n = after[k] - before.get(k, 0)
         if n:
             lines.append('  NUOVI  %+6d  %s (%d -> %d)' % (n, k, before.get(k, 0), after[k]))
             new_total += max(n, 0)
-    lines.append('  DATI NUOVI IN QUESTA ESECUZIONE: %d' % new_total)
+    if mode=="GIOCATORI" and ("__efem" in after or "__efem_error" in after):
+        lines.append("  COPERTURA EFEM/FM PER NAZIONE (E=EFEM, F=FM; +nuovo, ~aggiornato, -non piu presente)")
+        if "__efem" in after and "__efem" in before:
+            lines.append("  Database: %s -> %s"%(before.get("__efem_origin","?"),after.get("__efem_origin","?")))
+            detail,add,upd,lost=efem_report(before["__efem"],after["__efem"])
+            lines.extend(detail or ["  Nessuna osservazione EFEM/FM salvata"])
+            lines.append("  DATI NUOVI IN QUESTA ESECUZIONE: %d (campi EFEM/FM; altri contatori separati sopra)"%add)
+            lines.append("  VALORI AGGIORNATI EFEM/FM: %d | campi non piu presenti: %d"%(upd,lost))
+            new_total+=add+upd
+        else:
+            lines.append("  DELTA EFEM NON DISPONIBILE: "+str(before.get("__efem_error") or after.get("__efem_error") or "baseline non disponibile"))
+            if "__efem" in after:lines.extend(efem_report(after["__efem"],after["__efem"])[0])
+            lines.append("  DATI NUOVI EFEM/FM: NON MISURABILI")
+    else:lines.append('  DATI NUOVI IN QUESTA ESECUZIONE: %d' % new_total)
     lines.append('  esiti: trovati=%d | nessun dato=%d | errori=%d | timeout=%d | limiti 429=%d | fonte saltata=%d | interruzioni=%d' % (
         counters.get('found', 0), counters.get('nodata', 0), counters.get('error', 0), counters.get('timeout', 0),
         counters.get('429', 0), counters.get('skipped', 0), counters.get('interrupted', 0)))
-    if not new_total:
+    if not new_total and not (mode=='GIOCATORI' and ('__efem_error' in before or '__efem_error' in after)):
         why = counters.get('why', {})
         top = sorted(why.items(), key=lambda kv: -kv[1])[:5]
         lines.append('  nessun dato nuovo: ' + ('; '.join('%s x%d' % kv for kv in top) if top else 'ricerca già completa o interrotta subito'))
@@ -96,7 +269,35 @@ def count_line(counters, line):
         counters['why'][r] = counters['why'].get(r, 0) + 1
 
 
+def efem_delta_selftest():
+    from tempfile import TemporaryDirectory
+    def observation(kind,ident,fields):
+        return {"kind":kind,"id":ident,"fields":{k:[{"source":src,"value":v} for src,v in values] for k,values in fields.items()}}
+    club=observation("clubs","42",{"name":[("EFEM","Palm")],"ca":[("FM","99"),("EFEM","44")]})
+    player=observation("players","7",{"name":[("EFEM","Player")],"club":[("FM","Palm")],
+                                     "clubSourceId":[("FM","42")],"ca":[("EFEM","30")]})
+    assert effective(club,"ca")==("EFEM","44")
+    with TemporaryDirectory() as td:
+        out=Path(td);db=roster_database(out,("--efem-first",))
+        assert db.name=="research.sqlite3.restart"
+        assert roster_database(out,("--country","ALB")).name=="research.sqlite3"
+        assert active_efem(out,db)[0]=={}
+        with sqlite3.connect(db) as con:
+            con.execute("CREATE TABLE records(kind TEXT,id TEXT,country TEXT,payload TEXT)")
+            con.execute("INSERT INTO records VALUES (?,?,?,?)",("efem","ALB","ALB",json.dumps({"clubs:42":club,"players:7":player})))
+        raw,origin=active_efem(out,db)
+        assert origin=="research.sqlite3.restart" and set(raw)=={"ALB"}
+        after=efem_effective(raw,out);before=efem_effective({"ALB":{"clubs:42":club}},out)
+        lines,add,upd,lost=efem_report(before,after)
+        assert add==4 and upd==0 and lost==0 and any("EFEM ALB" in x and "29" in x for x in lines)
+        assert any("ca 1/1 (E:1 F:0" in x for x in lines)
+        assert efem_report(after,after)[1:]==(0,0,0)
+        other=efem_effective({"ENG":{"clubs:42":club}},out)
+        assert len([x for x in efem_report({},dict(after,**other))[0] if "rose fonte" in x])==2
+
+
 def selftest():
+    efem_delta_selftest()
     c = {}
     for l in ('Transfermarkt clubs PLE — NO DATA (no eligible records from this source)',
               'X — ERROR (The read operation timed out)', 'Y — FOUND (9 eligible club candidates)'):

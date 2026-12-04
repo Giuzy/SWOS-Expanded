@@ -173,6 +173,22 @@ def efem_report(before,after):
     return lines,added,changed,removed
 
 
+def country_scope(args):
+    if "--country" not in args:return None
+    i=args.index("--country")
+    if i+1>=len(args) or not re.fullmatch(r"[A-Z]{3}",args[i+1].upper()):
+        raise ValueError("Invalid EFEM country scope")
+    return args[i+1].upper()
+
+
+def scoped_efem(raw,out,coach_ids,code):
+    if code is None:return efem_effective(raw,out,coach_ids)
+    # Include the selected country even when it has no observations.
+    result=efem_effective({code:raw.get(code,{})},out,coach_ids)
+    result.setdefault(code,{})
+    return result
+
+
 def snapshot(mode=None,args=()):
     s = {}
     out=ROOT/"SWOS_Roster_Research/results_2627"
@@ -185,8 +201,10 @@ def snapshot(mode=None,args=()):
             else:raw,origin=active_efem(out,workdb)
             coaches=_json(ROOT/"data_json/coaches/2627.json")
             coach_ids={r["id"] for r in coaches["coaches"]} if coaches is not None else set()
-            s["__efem"]=efem_effective(raw,out,coach_ids)
+            code=country_scope(args)
+            s["__efem"]=scoped_efem(raw,out,coach_ids,code)
             s["__efem_origin"]=origin
+            if code:s["__efem_country"]=code
         except (OSError,ValueError,TypeError,KeyError,sqlite3.Error) as e:
             s["__efem_error"]=str(e)
     obs = parts = files = 0
@@ -217,6 +235,8 @@ def snapshot(mode=None,args=()):
 def report(before, after, counters, mode):
     lines = ['', 'RIEPILOGO RICERCA %s' % mode]
     new_total = 0
+    if after.get('__efem_country'):
+        lines.append('  Stato selezionato: '+after['__efem_country']+' | altri contatori generali separati')
     for k in sorted(after):
         if k.startswith('__'):continue
         if mode=='GIOCATORI' and ('__efem' in after or '__efem_error' in after) and k.startswith('giocatori/club: record '):continue
@@ -241,7 +261,9 @@ def report(before, after, counters, mode):
     lines.append('  esiti: trovati=%d | nessun dato=%d | errori=%d | timeout=%d | limiti 429=%d | fonte saltata=%d | interruzioni=%d' % (
         counters.get('found', 0), counters.get('nodata', 0), counters.get('error', 0), counters.get('timeout', 0),
         counters.get('429', 0), counters.get('skipped', 0), counters.get('interrupted', 0)))
-    if not new_total and not (mode=='GIOCATORI' and ('__efem_error' in before or '__efem_error' in after)):
+    if counters.get('preflight_failed'):
+        lines.append('  Verifica automatica non superata: ricerca online non avviata.')
+    elif not new_total and not (mode=='GIOCATORI' and ('__efem_error' in before or '__efem_error' in after)):
         why = counters.get('why', {})
         top = sorted(why.items(), key=lambda kv: -kv[1])[:5]
         lines.append('  nessun dato nuovo: ' + ('; '.join('%s x%d' % kv for kv in top) if top else 'ricerca già completa o interrotta subito'))
@@ -304,6 +326,15 @@ def efem_delta_selftest():
         assert efem_report(after,after)[1:]==(0,0,0)
         other=efem_effective({"ENG":{"clubs:42":club}},out)
         assert len([x for x in efem_report({},dict(after,**other))[0] if "rose fonte" in x])==2
+        assert country_scope(["--efem-first","--country","alb"])=="ALB"
+        assert country_scope(["--efem-report"]) is None
+        scoped=scoped_efem(dict(raw,ENG=raw["ALB"]),out,None,"ALB")
+        assert set(scoped)=={"ALB"}
+        assert scoped_efem(raw,out,None,"ITA")=={"ITA":{}}
+        lines=report({"__efem":scoped},{"__efem":scoped,"__efem_country":"ALB"},{"preflight_failed":1},"GIOCATORI")
+        assert any("Stato selezionato: ALB" in x for x in lines)
+        assert any("ricerca online non avviata" in x for x in lines)
+        assert not any("suggerimento:" in x for x in lines)
         # Exercise removal explicitly, before TemporaryDirectory cleanup.
         db.unlink()
         assert not db.exists()

@@ -1243,7 +1243,8 @@ def selftest():
     def packet(rows):return 'self.__next_f.push([1,'+json.dumps(json.dumps({'players':rows},separators=(',',':')))+'])'
     roster,rows=public_roster(parser,packet([good,dict(good,playerId=8,gender='Female'),dict(good,playerId=9,clubId=43),dict(good,playerId=10,gameVersion='26.3.0')]),'42')
     assert set(roster)==set(rows)=={'7'}
-    assert public_player_values(rows['7'],'Test Player','Test FC')=={'ca':'55','name':'Test Player','club':'Test FC'}
+    assert public_player_values(rows['7'],'Test Player','Test FC')=={'ca':'55','dateOfBirth':'2000-01-01','name':'Test Player','club':'Test FC'}
+    assert public_player_values(rows['7'],'Test Player','Test FC','42')['clubSourceId']=='42'
     lead,unverified=public_roster(parser,packet([dict(good,gender=None)]),'42')
     assert set(lead)=={'7'} and not unverified
     lead,unverified=public_roster(parser,packet([dict(good,gender=None,club={'clubId':42,'gender':'Male'})]),'42')

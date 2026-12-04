@@ -1,5 +1,6 @@
 """Run the three research launchers with a single replace-on-start UTF-8 log each."""
 import datetime
+import json
 from collections import deque
 import os
 import re
@@ -20,6 +21,75 @@ MODES = {
     "GIOCATORI": "SWOS_Roster_Research/collect_names.py",
     "STATS_EA": "SWOS_Roster_Research/collect_ea.py",
 }
+
+
+def country_choices(records):
+    """Use exactly the canonical association domain used by the EFEM planner."""
+    seen=set();choices=[]
+    for row in records:
+        code=row["fifa"];name=row["source"]["name"]
+        if not isinstance(code,str) or not re.fullmatch(r"[A-Z]{3}",code) or code in seen:
+            raise ValueError("Codice FIFA non valido o duplicato")
+        if not isinstance(name,str) or not name.strip() or any(ord(c)<32 for c in name):
+            raise ValueError("Nome Stato non valido")
+        seen.add(code);choices.append((code,name))
+    if not choices:raise ValueError("Catalogo Stati vuoto")
+    return sorted(choices,key=lambda item:(item[1].casefold(),item[0]))
+
+
+def country_pick(choices,answer):
+    answer=answer.strip().upper()
+    if answer=="0":return None
+    if re.fullmatch(r"[0-9]{1,3}",answer):
+        n=int(answer)
+        if 1<=n<=len(choices):return choices[n-1][0]
+    elif any(code==answer for code,_ in choices):return answer
+    raise ValueError("Selezione non valida")
+
+
+def select_country(root,read=input,write=print):
+    records=json.loads((root/"docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json").read_text(encoding="utf-8-sig"))["records"]
+    choices=country_choices(records)
+    write("\nSTATI / ASSOCIAZIONI DEL CATALOGO 2026/27")
+    write("Ordine alfabetico (nomi del catalogo del gioco).")
+    labels=[f"{i:3d} - {name} [{code}]" for i,(code,name) in enumerate(choices,1)]
+    width=max(len(label) for label in labels)+3
+    for i in range(0,len(labels),2):
+        write(labels[i].ljust(width)+(labels[i+1] if i+1<len(labels) else ""))
+    write("0 - Annulla")
+    while True:
+        try:
+            code=country_pick(choices,read("Numero oppure codice FIFA: "))
+        except (EOFError,KeyboardInterrupt):return None
+        except ValueError:
+            write("Selezione non valida. Riprova.");continue
+        if code is not None:
+            write("Stato selezionato: "+next(name for key,name in choices if key==code)+" ["+code+"]")
+        return code
+
+
+def resolve_country_menu(mode,args,choose):
+    if "--country-menu" not in args:return list(args)
+    if mode!="GIOCATORI" or args not in (["--efem-first","--country-menu"],["--efem-report","--country-menu"]):
+        raise ValueError("Menu Stati disponibile solo per ricerca/report EFEM 2026/27")
+    code=choose()
+    return None if code is None else [args[0],"--country",code]
+
+
+def country_menu_selftest():
+    rows=[{"fifa":"ZIM","source":{"name":"Zimbabwe"}},{"fifa":"ALB","source":{"name":"Albania"}}]
+    options=country_choices(rows)
+    assert options==[("ALB","Albania"),("ZIM","Zimbabwe")]
+    assert country_pick(options,"1")=="ALB" and country_pick(options," zim ")=="ZIM"
+    assert country_pick(options,"0") is None
+    for invalid in ("","3","-1","1 & echo","ZZZ"):
+        try:country_pick(options,invalid)
+        except ValueError:pass
+        else:raise AssertionError("Invalid country choice accepted")
+    assert resolve_country_menu("GIOCATORI",["--efem-first","--country-menu"],lambda:"ALB")==["--efem-first","--country","ALB"]
+    assert resolve_country_menu("GIOCATORI",["--efem-report","--country-menu"],lambda:"ZIM")==["--efem-report","--country","ZIM"]
+    assert resolve_country_menu("GIOCATORI",["--efem-report","--country-menu"],lambda:None) is None
+    assert resolve_country_menu("GIOCATORI",["--efem-first"],lambda:None)==["--efem-first"]
 
 
 def lock_log(log):
@@ -215,8 +285,13 @@ class Run:
             self.write("Verifica automatica ricerca " + ("giocatori" if mode == "GIOCATORI" else "statistiche EA") + "...\n")
             if mode=="GIOCATORI":
                 research_delta.efem_delta_selftest()
-                self.write("PASS riepilogo EFEM: database attivo e delta per paese\n")
+                country_menu_selftest()
+                self.write("PASS riepilogo EFEM: database attivo e delta per paese; menu Stati\n")
             rc = self.python(executable, script, "--self-test")
+            # Synthetic roster source failures are not online acquisition outcomes.
+            if mode=="GIOCATORI":
+                self.counters.clear()
+                if rc:self.counters["preflight_failed"]=1
             if rc:
                 self.write("Verifica non superata. Dati esistenti preservati. Controllare il log.\n")
                 return rc
@@ -233,6 +308,12 @@ def main(argv):
         print("Invalid research launcher", file=sys.stderr)
         return 2
     mode, *args = argv
+    try:
+        args=resolve_country_menu(mode,args,lambda:select_country(ROOT))
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        print("Menu Stati: "+str(exc),file=sys.stderr)
+        return 2
+    if args is None:return 0
     log_dir = ROOT / "diagnostica" / "LOG"
     path = (log_dir / "INSERIMENTO_COMPETIZIONI.log" if mode == "INSERIMENTO"
             else log_dir / "local" / ("RICERCA_" + mode + ".log"))

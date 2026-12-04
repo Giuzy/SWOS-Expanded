@@ -1,5 +1,8 @@
 """EFEM 27.0.0 first; FM facts only. Research evidence, not native roster binding."""
 import hashlib
+import importlib.util
+import time
+import xml.etree.ElementTree as ET
 import csv
 import re
 import urllib.parse as u
@@ -118,10 +121,41 @@ def fields_from_lines(text,labels):
     return {k:v for k,v in result.items() if present(v)}
 
 class Deferred(RuntimeError):pass
+class CatalogueUnavailable(Deferred):pass
+
+
+def public_parser():
+    path=Path(__file__).resolve().parents[1]/"tools/data_compiler/efem_collect.py"
+    spec=importlib.util.spec_from_file_location("swos_efem_public_parser",path)
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    return mod
+
+
+def sitemap_clubs(xml):
+    result={}
+    for node in ET.fromstring(xml).iter():
+        if node.tag.rsplit('}',1)[-1]!='loc' or not node.text:continue
+        href=node.text.strip();ident=uid(href,"clubs")
+        if not ident:continue
+        slug=u.unquote(u.urlsplit(href).path.rstrip('/').rsplit('/',1)[-1])
+        if slug.startswith(ident+'-'):result[href]=norm(slug[len(ident)+1:])
+    return result
+
+
+def public_club_identity(parser,html,ident,code):
+    rows=[o for o in parser.values(parser.payload(html),'club')
+          if isinstance(o,dict) and str(o.get('clubId'))==ident]
+    if not rows:return None
+    if any(not isinstance(o.get('nation'),dict) for o in rows):return None
+    signatures={(o.get('gameVersion'),o.get('gender'),o['nation'].get('nationCode')) for o in rows}
+    return rows[0] if signatures=={(VERSION,'Male',code)} else None
 
 class Browser:
     def __init__(self,budget):
         self.budget=budget
+        self.catalogue_disabled=False
+        self.sitemap_index=None
+        self.parser=None
         self.robot=urllib.robotparser.RobotFileParser()
         req=urllib.request.Request(SITE+"/robots.txt",headers={"User-Agent":"SWOS-Expanded-Roster-Research"})
         try:
@@ -177,18 +211,66 @@ class Browser:
             ident=uid(href,kind)
             if ident:found.setdefault(ident,(href,clean(a.inner_text())))
         return found
-    def club_search(self,name,country):
-        # Prefer the user-specified Players catalogue and its Club filter.
-        try:return self.player_catalogue_club(name)
-        except Exception as e:
-            report("EFEM Players catalogue","DEFERRED",str(e))
+    def male_filter(self):
+        p=self.page
+        male=p.get_by_role('button',name=re.compile(r'^Male$',re.I)).or_(p.get_by_role('radio',name=re.compile(r'^Male$',re.I))).or_(p.get_by_role('tab',name=re.compile(r'^Male$',re.I))).filter(visible=True)
+        try:
+            male.wait_for(state='visible',timeout=12000)
+            if male.count()!=1:raise CatalogueUnavailable('Male filter ambiguous')
+            male.click(timeout=12000)
+        except Exception as e:raise CatalogueUnavailable('Male filter unavailable after hydration: '+str(e)[:250]) from e
+
+    def public_get(self,url):
+        if not self.robot.can_fetch('SWOS-Expanded-Roster-Research',url):raise CatalogueUnavailable('robots.txt disallows public route')
+        self.spend();time.sleep(1.0)
+        req=urllib.request.Request(url,headers={'User-Agent':'SWOS-Expanded-Roster-Research'})
+        with urllib.request.urlopen(req,timeout=20) as res:
+            if u.urlsplit(res.geturl()).hostname not in ('efem.club','www.efem.club'):raise CatalogueUnavailable('Unexpected public redirect')
+            if not self.robot.can_fetch('SWOS-Expanded-Roster-Research',res.geturl()):raise CatalogueUnavailable('Redirect route disallowed')
+            return res.read().decode('utf-8','replace')
+
+    def public_club_search(self,name,code):
+        if self.sitemap_index is None:
+            index={}
+            try:
+                for i in range(8):
+                    entries=sitemap_clubs(self.public_get(SITE+'/clubs/sitemap/'+str(i)+'.xml'))
+                    if not entries:raise CatalogueUnavailable('Empty or invalid club sitemap '+str(i))
+                    index.update(entries)
+                self.parser=public_parser()
+            except Exception as e:raise CatalogueUnavailable('Public club catalogue unavailable: '+str(e)[:250]) from e
+            self.sitemap_index=index
+            report('EFEM public club catalogue','READY',str(len(index))+' public routes')
+        wanted={norm(name),norm(re.sub(r'(?i)\s+FC$','',name).strip())}
+        matches=[url for url,slug in self.sitemap_index.items() if slug in wanted]
+        if not matches:raise Deferred('No exact public club route; not proof of absence')
+        if len(matches)>12:raise Deferred('Ambiguous public club routes')
+        verified={}
+        for url in matches:
+            ident=uid(url,'clubs')
+            try:html=self.public_get(url)
+            except (urllib.error.URLError,TimeoutError) as e:raise CatalogueUnavailable('Public club page unavailable: '+str(e)[:250]) from e
+            if public_club_identity(self.parser,html,ident,code) is not None:verified[ident]=url
+        if len(verified)!=1:raise Deferred('Public club version/gender/nation/UID not uniquely verified')
+        return next(iter(verified.items()))
+
+    def club_search(self,name,country,code):
+        if not self.catalogue_disabled:
+            try:return self.player_catalogue_club(name)
+            except Exception as e:
+                report('EFEM Players catalogue','DEFERRED',str(e))
+            try:return self.club_table_search(name,country)
+            except CatalogueUnavailable as e:
+                self.catalogue_disabled=True
+                report('EFEM browser catalogue','DEFERRED',str(e))
+            except Exception as e:
+                report('EFEM Clubs catalogue','DEFERRED',str(e))
+        return self.public_club_search(name,code)
+
+    def club_table_search(self,name,country):
         self.go(SITE+"/clubs")
         p=self.page
-        male=p.get_by_role("button",name="Male",exact=True)
-        if male.count()==1:
-            male.click()
-            p.wait_for_timeout(500)
-        else:raise Deferred("Male filter not visible")
+        self.male_filter()
         table=None;idx=None
         for t in p.locator("table").all():
             headers=t.locator("tr").first.locator("th,td").all_inner_texts()
@@ -229,10 +311,9 @@ class Browser:
     def player_catalogue_club(self,name):
         self.go(SITE+"/players")
         p=self.page
-        male=p.get_by_role("button",name="Male",exact=True)
-        if male.count()!=1:raise Deferred("Players Male filter unavailable")
-        male.click();p.wait_for_timeout(500)
+        self.male_filter()
         inp=p.get_by_placeholder("Club",exact=True)
+        inp.wait_for(state='visible',timeout=12000)
         if inp.count()!=1:raise Deferred("Players Club filter unavailable")
         inp.fill(name);p.wait_for_timeout(1600)
         result={};playerlinks={};matched=[]
@@ -264,10 +345,13 @@ class Browser:
                 if len(clubs)==1:
                     ident,(href,_)=next(iter(clubs.items()));return ident,href
         raise Deferred("Players catalogue did not expose a unique club UID")
-    def club(self,href,ident,name,country):
+    def club(self,href,ident,name,country,code):
         self.go(href)
         p=self.page
         if uid(p.url,"clubs")!=ident:raise Deferred("Club UID mismatch")
+        if self.parser is None:self.parser=public_parser()
+        if public_club_identity(self.parser,p.content(),ident,code) is None:
+            raise Deferred('Club structured version/gender/nation not corroborated')
         h=p.locator("h1")
         if h.count()!=1:raise Deferred("Club profile heading missing")
         body=p.locator("body").inner_text()
@@ -440,14 +524,14 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     hints=prior[2].get(norm(name),set())
                     if len(hints)==1:
                         cid=next(iter(hints));url=SITE+"/clubs/"+cid
-                        try:values,roster=browser.club(url,cid,name,target["name"])
+                        try:values,roster=browser.club(url,cid,name,target["name"],c)
                         except StorageFailure:raise
                         except Exception:
-                            cid,url=browser.club_search(name,target["name"])
-                            values,roster=browser.club(url,cid,name,target["name"])
+                            cid,url=browser.club_search(name,target["name"],c)
+                            values,roster=browser.club(url,cid,name,target["name"],c)
                     else:
-                        cid,url=browser.club_search(name,target["name"])
-                        values,roster=browser.club(url,cid,name,target["name"])
+                        cid,url=browser.club_search(name,target["name"],c)
+                        values,roster=browser.club(url,cid,name,target["name"],c)
                     put(cp,c,"clubs",cid,url,values,"EFEM")
                     visible_roster=bool(roster)
                     # Existing source UIDs are lookup leads, never native bindings.
@@ -478,6 +562,11 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     status(cp,c,key,"DEFERRED" if incomplete else "COMPLETED",
                            "Visible roster/profile or FM fact gap" if incomplete else "")
                 except StorageFailure:raise
+                except CatalogueUnavailable as e:
+                    status(cp,c,key,'DEFERRED',e)
+                    report('EFEM source','ERROR',str(e))
+                    cp.save(force=True)
+                    raise RuntimeError('EFEM source unavailable; research stopped, existing data preserved') from e
                 except Exception as e:
                     status(cp,c,key,"DEFERRED",e)
                     report("EFEM "+c+" "+name,"DEFERRED",str(e))
@@ -519,4 +608,17 @@ def selftest():
             assert load_snapshot(path)==cp.data
             assert not store.save(cp.data)
         finally:store.close()
-    print("EFEM policy, delta and country storage self-test PASS")
+    parser=public_parser()
+    import json
+    def sample(gender='Male',version=VERSION,code='ALB',ident=42):
+        payload=json.dumps({'club':{'clubId':ident,'gameVersion':version,'gender':gender,'nation':{'nationCode':code}}},separators=(',',':'))
+        return 'self.__next_f.push([1,'+json.dumps(payload)+'])'
+    assert public_club_identity(parser,sample(),'42','ALB') is not None
+    assert public_club_identity(parser,sample(gender='Female'),'42','ALB') is None
+    assert public_club_identity(parser,sample(version='26.3.0'),'42','ALB') is None
+    assert public_club_identity(parser,sample(code='ALG'),'42','ALB') is None
+    assert public_club_identity(parser,sample(ident=43),'42','ALB') is None
+    assert public_club_identity(parser,'challenge','42','ALB') is None
+    assert public_club_identity(parser,sample()+sample(gender='Female'),'42','ALB') is None
+    assert sitemap_clubs('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://efem.club/clubs/42-Test-FC</loc></url><url><loc>https://other.example/clubs/42-Test-FC</loc></url></urlset>')=={SITE+'/clubs/42-Test-FC':'testfc'}
+    print("EFEM policy, delta, public identity and country storage self-test PASS")

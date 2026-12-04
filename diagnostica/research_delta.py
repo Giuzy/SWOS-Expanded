@@ -282,9 +282,19 @@ def efem_delta_selftest():
         assert db.name=="research.sqlite3.restart"
         assert roster_database(out,("--country","ALB")).name=="research.sqlite3"
         assert active_efem(out,db)[0]=={}
-        with sqlite3.connect(db) as con:
-            con.execute("CREATE TABLE records(kind TEXT,id TEXT,country TEXT,payload TEXT)")
-            con.execute("INSERT INTO records VALUES (?,?,?,?)",("efem","ALB","ALB",json.dumps({"clubs:42":club,"players:7":player})))
+        # sqlite3.Connection's context manager commits/rolls back but does not close.
+        # Close before reading or removing the temporary DB (Windows locks open files).
+        from contextlib import closing
+        with closing(sqlite3.connect(db)) as con:
+            with con:
+                con.execute("CREATE TABLE records(kind TEXT,id TEXT,country TEXT,payload TEXT)")
+                con.execute("INSERT INTO records VALUES (?,?,?,?)",("efem","ALB","ALB",json.dumps({"clubs:42":club,"players:7":player})))
+        try:
+            con.execute("SELECT 1")
+        except sqlite3.ProgrammingError:
+            pass
+        else:
+            raise AssertionError("Temporary SQLite writer is still open")
         raw,origin=active_efem(out,db)
         assert origin=="research.sqlite3.restart" and set(raw)=={"ALB"}
         after=efem_effective(raw,out);before=efem_effective({"ALB":{"clubs:42":club}},out)
@@ -294,6 +304,9 @@ def efem_delta_selftest():
         assert efem_report(after,after)[1:]==(0,0,0)
         other=efem_effective({"ENG":{"clubs:42":club}},out)
         assert len([x for x in efem_report({},dict(after,**other))[0] if "rose fonte" in x])==2
+        # Exercise removal explicitly, before TemporaryDirectory cleanup.
+        db.unlink()
+        assert not db.exists()
 
 
 def selftest():

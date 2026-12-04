@@ -20,7 +20,7 @@ from efem_assets import CrestDownloader, image_url, stored_crest, save_coach
 from roster_storage import query_status_record, StorageFailure
 from research_status import report
 from efem_fallback_policy import (usable_historical, current_or_fallback, valid_birth,
-                                  PLAYER_ESTIMATES, matching_current_identity, current_identity_value)
+                                  PLAYER_ESTIMATES, matching_current_identity, current_identity_value, same_uid_person_name)
 
 VERSION="27.0.0"
 # Only explicitly advertised older editions, newest first; never alias to VERSION.
@@ -332,7 +332,16 @@ def verified_club_name(a,b):
 
 
 def public_name_matches(row,name):
-    return any(verified_club_name(n,name) for n in public_names(row))
+    if any(verified_club_name(n,name) for n in public_names(row)):return True
+    # Provider's explicit short name can carry its own three-letter country
+    # disambiguator, e.g. Life FC (CAM). Only strip a terminal qualifier
+    # confirmed by the SAME structured male club's nation, not free text.
+    nation=row.get("nation") if isinstance(row.get("nation"),dict) else {}
+    code=nation.get("nationCode")
+    short=row.get("shortName")
+    if row.get("gender")!="Male" or not isinstance(code,str) or not re.fullmatch(r"[A-Z]{3}",code) or not isinstance(short,str):return False
+    m=re.fullmatch(r"(.+?)\s*\("+re.escape(code)+r"\)",short)
+    return bool(m and verified_club_name(m.group(1),name))
 
 
 def sitemap_candidates(index,name):
@@ -561,10 +570,47 @@ def historical_player_links(html,version):
     return {pid:next(iter(urls)) for pid,urls in matches.items() if len(urls)==1}
 
 
+def player_page_edition(html,pid):
+    """Independent page evidence, not the requested URL. Fail closed on ambiguity.
+    A canonical URL explicitly naming the patch and same UID or a selected
+    patch option plus same-UID canonical URL can establish edition; title
+    must corroborate the Football Manager major. No inferred patch from FM26."""
+    dom=DOM(html).root
+    versions=set()
+    canonical=[]
+    for link in dom.walk("link"):
+        if "canonical" not in link.attrs.get("rel","").casefold().split():continue
+        href=u.urljoin(SITE+"/",link.attrs.get("href",""))
+        try:
+            p=u.urlsplit(href)
+            if (p.scheme!="https" or p.hostname not in ("efem.club","www.efem.club") or
+                    p.username or p.password or p.port not in (None,443) or p.query or p.fragment):return None
+            m=re.fullmatch(r"/players/(?:(\d+\.\d+\.\d+)/)?(\d+)(?:-[^/]+)?/?",p.path)
+            if not m or m.group(2)!=pid:return None
+            canonical.append(href)
+            if m.group(1):versions.add(m.group(1))
+        except ValueError:return None
+    if not canonical or len(set(canonical))!=1:return None
+    for select in dom.walk("select"):
+        options=list(select.walk("option"))
+        patches=[o for o in options if re.fullmatch(r"\d+\.\d+\.\d+",o.attrs.get("value",""))]
+        if len(patches)<2:continue
+        chosen=[o for o in options if "selected" in o.attrs]
+        if len(chosen)!=1 or chosen[0] not in patches:return None
+        versions.add(chosen[0].attrs["value"])
+    if len(versions)!=1:return None
+    version=next(iter(versions))
+    title=" ".join(t.txt() for t in dom.walk("title"))
+    major=version.split(".")[0]
+    if not re.search(r"\b(?:FM\s*|Football Manager\s+)"+re.escape(major)+r"\b",title,re.I):return None
+    return version
+
+
 def public_player_identity(parser,html,pid,cid,version=VERSION,diagnostics=None):
     rows=[r for r in parser.values(parser.payload(html),"player") if isinstance(r,dict) and public_player_id(r)==pid]
     positive=[]
     if diagnostics is not None and not rows:diagnostics.append("no structured player object for UID "+str(pid))
+    page_version=player_page_edition(html,pid) if any(r.get("gameVersion") is None for r in rows) else None
     for row in rows:
         club=row.get("club") if isinstance(row.get("club"),dict) else {}
         current=row.get("currentClub") if isinstance(row.get("currentClub"),dict) else {}
@@ -580,7 +626,11 @@ def public_player_identity(parser,html,pid,cid,version=VERSION,diagnostics=None)
         if (row.get("loanClub") or row.get("loanFrom")) and current_ids!={cid}:
             if diagnostics is not None:diagnostics.append("loan unresolved")
             continue
-        if row.get("gameVersion")==version and row.get("gender")=="Male" and ids=={cid}:positive.append(row)
+        observed=row.get("gameVersion")
+        if observed is None:
+            if diagnostics is not None:diagnostics.append("independent page edition="+str(page_version))
+            if page_version==version:observed=page_version
+        if observed==version and row.get("gender")=="Male" and ids=={cid}:positive.append(row)
     result=public_primary(positive)
     if diagnostics is not None and positive and result is None:diagnostics.append("conflicting primary objects")
     return result
@@ -1256,7 +1306,7 @@ def historical_selected(row,k):
         matcher=verified_club_name if row.get("kind")=="clubs" else same_name
         current_name=selected(row,"name")
         birth=selected(row,"dateOfBirth")
-        if present(current_name) and not matcher(current_name,packet.get("name")):continue
+        if present(current_name) and not (matcher(current_name,packet.get("name")) or (row.get("kind")=="players" and same_uid_person_name(current_name,packet.get("name"),birth,packet.get("dateOfBirth")))):continue
         if present(birth) and present(packet.get("dateOfBirth")) and birth!=packet["dateOfBirth"]:continue
         o=packet.get("fields",{}).get(k,{})
         if present(o.get("value")):return dict(o,version=edition,scope=HISTORICAL_SCOPE)
@@ -1298,10 +1348,10 @@ def put_historical(cp,code,kind,ident,url,values,version,identity_url):
     name=values.get("name")
     if not present(name):raise Deferred("Historical name not corroborated")
     matcher=verified_club_name if kind=="clubs" else same_name
-    names=[selected(old,"name")]+[p.get("name") for p in old.get("historical",{}).values()]
-    conflicts=[n for n in names if present(n) and not matcher(n,name)]
-    if conflicts:raise Deferred("Historical UID/name conflict: observed "+name+"; stored "+" / ".join(dict.fromkeys(conflicts)))
     birth=values.get("dateOfBirth")
+    names=[(selected(old,"name"),selected(old,"dateOfBirth"))]+[(p.get("name"),p.get("dateOfBirth")) for p in old.get("historical",{}).values()]
+    conflicts=[n for n,dob in names if present(n) and not (matcher(n,name) or (kind=="players" and same_uid_person_name(n,name,dob,birth)))]
+    if conflicts:raise Deferred("Historical UID/name conflict: observed "+name+"; stored "+" / ".join(dict.fromkeys(conflicts)))
     births=[selected(old,"dateOfBirth")]+[p.get("dateOfBirth") for p in old.get("historical",{}).values()]
     if present(birth) and any(present(b) and b!=birth for b in births):raise Deferred("Historical UID/DOB conflict: observed "+str(birth)+"; stored "+" / ".join(dict.fromkeys(b for b in births if present(b) and b!=birth)))
     prior=old.get("historical",{}).get(version,{})
@@ -1362,9 +1412,12 @@ def direct_historical_player(parser,html,pid,current,version,diagnostics=None):
             diagnostics.append("version="+str(observed)+" gender="+str(gender)+" names="+"/".join(public_names(row))+" DOB="+str(row.get("dateOfBirth"))+" club="+str(row.get("clubId",club.get("clubId"))))
         if observed not in (None,version) or gender not in (None,"Male"):return None
         if club.get("gameVersion") not in (None,version) or club.get("gender") not in (None,"Male"):return None
+        if observed is None:
+            observed=player_page_edition(html,pid)
+            if diagnostics is not None:diagnostics.append("independent page edition="+str(observed))
         if observed!=version or gender!="Male":continue
         row_names=[row[k] for k in ("name","fullName","playerName") if present(row.get(k))]
-        if not row_names or not any(same_name(n,names) for n in row_names):return None
+        if not row_names or not any(same_uid_person_name(n,names,row.get("dateOfBirth"),birth) for n in row_names):return None
         if present(birth) and present(row.get("dateOfBirth")) and birth!=row["dateOfBirth"]:return None
         positive.append(row)
     row=public_primary(positive)
@@ -1378,7 +1431,8 @@ def direct_historical_player(parser,html,pid,current,version,diagnostics=None):
     old_name=labels[0] if labels and all(verified_club_name(labels[0],v) for v in labels) else ""
     if row.get("loanClub") or row.get("loanFrom") or not old_id or not old_name:
         old_id=None;old_name=""
-    return public_player_values(row,names,old_name,old_id)
+    observed_name=next((row[k] for k in ("name","fullName","playerName") if present(row.get(k)) and same_uid_person_name(row[k],names,row.get("dateOfBirth"),birth)),names)
+    return public_player_values(row,observed_name,old_name,old_id)
 
 def historical_direct_players(cp,code,cid,version,browser,refresh):
     if not cid or browser.budget<=0:return
@@ -1505,7 +1559,8 @@ def historical_fallback(cp,code,name,browser,cid=None,refresh=False):
                     player=public_player_identity(browser.parser,detail,pid,hid,version,diagnostics)
                     if player is None:
                         raise Deferred("Historical player identity not corroborated: expected "+version+"/Male/club "+hid+"; "+"; ".join(diagnostics)[:300]+"; URL "+href)
-                    if not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
+                    roster_birth=records.get(pid,{}).get("dateOfBirth")
+                    if not any(same_uid_person_name(player.get(k),pname,player.get("dateOfBirth"),roster_birth) for k in ("name","fullName","playerName")):
                         raise Deferred("Historical player name not corroborated: expected "+pname+"; observed "+" / ".join(public_names(player))+"; URL "+href)
                     added+=put_historical(cp,code,"players",pid,href,public_player_values(player,pname,clubname,hid),version,url)
                     status(cp,code,detail_key,"COMPLETED")
@@ -1560,18 +1615,18 @@ def confirm_historical_members(cp,code,cid,name,browser,refresh,attempted=None):
             diagnostics=[]
             player=public_player_identity(browser.parser,html,pid,cid,diagnostics=diagnostics)
             if player is None:raise Deferred("Current membership not corroborated: "+"; ".join(diagnostics)[:250])
-            if not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
-                raise Deferred("Current name differs from historical name "+pname)
+            observed_name=next((player[k] for k in ("name","fullName","playerName") if same_uid_person_name(player.get(k),pname,player.get("dateOfBirth"),packet["dateOfBirth"])),None)
+            if not observed_name:raise Deferred("Current name differs from historical name "+pname)
             if player.get("dateOfBirth")!=packet["dateOfBirth"]:
                 raise Deferred("Current DOB differs or missing; historical DOB "+packet["dateOfBirth"])
             old=own.get("players:"+pid,{})
-            if present(selected(old,"name")) and not same_name(selected(old,"name"),pname):
+            if present(selected(old,"name")) and not same_uid_person_name(selected(old,"name"),observed_name,selected(old,"dateOfBirth"),player.get("dateOfBirth")):
                 raise Deferred("Existing current UID/name conflict")
             if present(selected(old,"dateOfBirth")) and selected(old,"dateOfBirth")!=packet["dateOfBirth"]:
                 raise Deferred("Existing current UID/DOB conflict")
             assignment=player.get("squadAssignment") or player.get("teamAssignment")
             if present(assignment) and not senior_assignment(assignment):raise Deferred("Current profile not senior squad")
-            fields=public_player_values(player,pname,name,cid)
+            fields=public_player_values(player,observed_name,name,cid)
             additions={k:v for k,v in fields.items() if selected_observation(old,k).get("source")!="EFEM"}
             changed=put(cp,code,"players",pid,href,additions,"EFEM")
             status(cp,code,key,"COMPLETED")
@@ -1998,6 +2053,12 @@ def selftest():
     assert target_alias_for(mapping,"AUS","Short Label",target) is None
     assert target_alias_for(mapping,"CAM","Short Label",{"targets":{}}) is None
     assert not public_name_matches({"name":"Other Club"},"Long Name")
+    life={"clubId":2000269676,"name":"Life FC Sihanoukville","shortName":"Life FC (CAM)","nation":{"nationCode":"CAM"},"gender":"Male","gameVersion":VERSION}
+    assert public_name_matches(life,"LIFE") and public_name_matches(life,"Life FC")
+    assert not public_name_matches(dict(life,nation={"nationCode":"AUS"}),"LIFE")
+    assert not public_name_matches(dict(life,gender="Female"),"LIFE")
+    assert not public_name_matches(dict(life,shortName="Life FC (CAM) Women"),"LIFE")
+    assert not public_name_matches(life,"Life United")
     assert verified_club_name("Test United FC","Test Utd")
     assert verified_club_name("Test F.C.","Test FC")
     assert sitemap_candidates({SITE+"/clubs/44-Long-Palm-Beach":"longpalmbeach"},"Palm Beach")==[SITE+"/clubs/44-Long-Palm-Beach"]
@@ -2021,6 +2082,18 @@ def selftest():
     assert set(lead)=={'7'} and not unverified
     def detail(row):return 'self.__next_f.push([1,'+json.dumps(json.dumps({'player':row},separators=(',',':')))+'])'
     assert public_player_identity(parser,detail(good),'7','42')==good
+    versionless=dict(good,gameVersion=None)
+    page26='<title>Player - Football Manager 26</title><link rel="canonical" href="https://efem.club/players/26.0.0/7-Test-Player">'
+    assert public_player_identity(parser,detail(versionless),"7","42","26.0.0") is None
+    assert public_player_identity(parser,page26+detail(versionless),"7","42","26.0.0")==versionless
+    assert public_player_identity(parser,page26+detail(versionless),"7","42","26.2.0") is None
+    assert public_player_identity(parser,page26.replace("/7-","/8-")+detail(versionless),"7","42","26.0.0") is None
+    assert public_player_identity(parser,page26+detail(dict(versionless,gameVersion="27.0.0")),"7","42","26.0.0") is None
+    assert public_player_identity(parser,page26+detail(dict(versionless,clubId=99)),"7","42","26.0.0") is None
+    assert public_player_identity(parser,page26+detail(dict(versionless,loanFrom="other")),"7","42","26.0.0") is None
+    page27='<title>Player - FM27</title><link rel="canonical" href="https://efem.club/players/7-Test-Player"><select><option value="26.0.0">26</option><option value="27.0.0" selected>27</option></select>'
+    assert public_player_identity(parser,page27+detail(versionless),"7","42")==versionless
+    assert public_player_identity(parser,page27.replace('27.0.0" selected','27.0.0"')+detail(versionless),"7","42") is None
     assert public_player_identity(parser,detail(dict(good,gender='Female')),'7','42') is None
     assert public_player_identity(parser,detail(dict(good,gameVersion='26.3.0')),'7','42') is None
     assert public_player_identity(parser,detail(dict(good,clubId=43)),'7','42') is None

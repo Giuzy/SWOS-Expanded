@@ -24,6 +24,17 @@ def name_key(value):
     if not present(value):return ""
     return "".join(c for c in unicodedata.normalize("NFKD",value).casefold() if c.isalnum())
 
+def same_uid_person_name(a,b,birth_a,birth_b):
+    """Call only within an independently matched numeric source UID.
+    Permit word-order variants with identical valid DOB, never fuzzy matching."""
+    if not name_key(a) or not name_key(b):return False
+    if name_key(a)==name_key(b):return True
+    if not valid_birth(birth_a) or birth_a!=birth_b:return False
+    def tokens(value):
+        return sorted(name_key(w) for w in re.findall(r"\w+",value,flags=re.UNICODE) if name_key(w))
+    left,right=tokens(a),tokens(b)
+    return len(left)>=2 and left==right
+
 def edition_key(version):
     if not isinstance(version,str) or not re.fullmatch(r"\d+\.\d+\.\d+",version):return ()
     return tuple(map(int,version.split(".")))
@@ -53,7 +64,7 @@ def matching_current_identity(row,packet):
     club_id=current_identity_value(row,"clubSourceId")
     club=current_identity_value(row,"club")
     birth=current_identity_value(row,"dateOfBirth")
-    return bool(name_key(name) and name_key(name)==name_key(packet.get("name"))
+    return bool(same_uid_person_name(name,packet.get("name"),birth,packet.get("dateOfBirth"))
                 and isinstance(club_id,str) and club_id.isdigit() and club_id==packet.get("clubSourceId")
                 and present(club) and valid_birth(birth) and birth==packet.get("dateOfBirth"))
 
@@ -97,6 +108,14 @@ def selftest():
     assert usable_historical(row,"pa")["value"]=="0"
     for field in ("age","wage","contract","clubSourceId","name"):assert not usable_historical(row,field)
     assert row==original
+    reversed_name=deepcopy(original)
+    reversed_name["historical"]["26.2.0"]["name"]="Player Test"
+    assert usable_historical(reversed_name,"ca")["version"]=="26.2.0"
+    assert same_uid_person_name("Sri Piseth","Piseth Sri","2000-01-01","2000-01-01")
+    assert not same_uid_person_name("Sri Piseth","Piseth Sri",None,None)
+    assert not same_uid_person_name("Sri Piseth","Piseth Sri","2000-01-01","2001-01-01")
+    assert not same_uid_person_name("Barbosa","Mateus Barbosa","2000-01-01","2000-01-01")
+    assert not same_uid_person_name("Anderson Zogbé","Vireak Zogbe","2000-01-01","2000-01-01")
     row["fields"]["ca"]=obs("50")
     assert current_or_fallback(row,"ca")["value"]=="50" and not usable_historical(row,"ca")
     row["fields"]["ca"]=obs("55","FM","FM27")

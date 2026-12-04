@@ -4026,12 +4026,18 @@ static int final_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
             const uint32_t ties=ko_ties(r,e->key,(uint32_t)p);
             uint32_t t;
             if((uint32_t)p+1u==d->nphases) {
+                /* 04/12/2026 a qualifying cup may close with several ties (not a league):
+                 * every winner first, in tie order, then the beaten clubs */
                 ExpandedClubKey w,l;
-                if(ties!=1u || ExpCeTie_Resolve(r,e->key,
-                       EXP_CE_STAGE(p,EXP_CE_KO_GROUP),1u,&ph->match,&w,&l)!=
-                   EXP_CE_TIE_DECIDED)return 0;
-                fo_push(e,&k,w.stable_club);
-                fo_push(e,&k,l.stable_club);
+                uint32_t side;
+                if(!ties || (ties!=1u && d->origin==EXP_CE_ORIGIN_LEAGUE))return 0;
+                for(side=0u;side<2u;++side)
+                    for(t=1u;t<=ties;++t) {
+                        if(ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(p,EXP_CE_KO_GROUP),t,
+                               &ph->match,&w,&l)!=EXP_CE_TIE_DECIDED ||
+                           k>=EXP_CE_MAX_ENTRANTS)return 0;
+                        fo_push(e,&k,side?l.stable_club:w.stable_club);
+                    }
             } else
                 for(t=1u;t<=ties;++t) {
                     ExpandedClubKey w,l;
@@ -4583,6 +4589,22 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             }
             continue;
         }
+        if(sp->source==EXP_CE_SRC_CUP_WINNER && sp->nclubs) {
+            /* 04/12/2026 the qualifying cup cannot have been played before its first year:
+             * the listed founders hold the place in that edition only */
+            const ExpCeDef *qd=def_find(sp->competition);
+            if(qd && qd->first_year>e->year) {
+                uint32_t q;
+                for(q=0;q<sp->nclubs;++q) {
+                    const ExpandedClubKey c={e->key.competition.world,sp->clubs[q],EXP_PARTICIPANT_CLUB};
+                    if(entrant_has(e->entrants,k,c))continue;
+                    if(k>=EXP_CE_MAX_ENTRANTS)return -1;
+                    e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LISTED,0u,0u,(uint8_t)(k+1u),sp->join_phase,0u,0};
+                    ++k;
+                }
+                continue;
+            }
+        }
         if(sp->season_back_p1) {   /* the exact season: a play-off played before the league's expiry day */
             uint32_t q3;
             src=NULL;
@@ -4629,6 +4651,10 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             rank=sp->rank_from;
             want=(uint32_t)sp->rank_to-sp->rank_from+1u;
             if(sp->reallocate){want+=deficit;deficit=0u;}
+        } else if(sp->source==EXP_CE_SRC_CUP_WINNER && sp->rank_from &&
+                  sp->rank_to>=sp->rank_from) {   /* 04/12/2026 several qualifiers of one cup */
+            rank=sp->rank_from;
+            want=(uint32_t)sp->rank_to-sp->rank_from+1u;
         } else {
             rank=sp->source==EXP_CE_SRC_CUP_WINNER?1u:2u;
             want=1u;
@@ -4666,7 +4692,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                              (unsigned long)c.stable_club);
                     return -1;
                 }
-                if(!league){++deficit;break;} /* slot passes on */
+                if(!league && !sp->rank_from){++deficit;break;} /* slot passes on */
                 ++rank;continue;
             }
             if(k>=EXP_CE_MAX_ENTRANTS)return -1;

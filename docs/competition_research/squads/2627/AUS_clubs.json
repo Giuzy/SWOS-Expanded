@@ -1,0 +1,10636 @@
+{
+ "source": "efem.club FM27 27.0.0 club pages collected 2026-12-04; players on loan elsewhere or already in another club excluded; no kit published by EFEM, existing kit kept; olderEditions: players marked \"edition\" come from that earlier EFEM database (user rule 04/12), only when not in any collected FM27 club",
+ "clubs": [
+  {
+   "club": "TIGERS FC",
+   "page": "Tigers FC",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nikola Taneski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrew Pawiak",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Willem Lejeune",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Whithear",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Spencer Barber",
+     "pos": "FW",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Aidan Milicevic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marko Milutinović",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tobias Peil",
+     "pos": "LW",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Noah Steinacker",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "David Owusu",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Augustine Bangura",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Choi Eun-Woo",
+     "pos": "LW",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Michael Southam",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Elijah Howe",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Milicevic",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Angus Pitkin",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Bitani",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hamish Wales",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Amoah",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Angus Wales",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Fattore",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac Chadwick",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tanatswa Bvirakare",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cassidy Schlesinger",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Ilijoski",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Rawlinson",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kye Cossettini",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Colson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Rawlinson",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Rowley",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "MAITLAND",
+   "page": "Maitland",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Braedyn Crowley",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Thompson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Read",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Will McFarlane",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Burston",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Paul Bitz",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yuhei Sato",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Sean Pratt",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Davies",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel McFarlane",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Lennon",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charles Cox",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Trott",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Duggan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Webb",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jerome Abrahams",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joseph McFadyen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Smale",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden Demir",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Yates",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Maynard",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Rutherford",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Butchard",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dylan Walker",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Samuel Harper",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Penglaze",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taylor Pate",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Vidler",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taye Power-O’Toole",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tatenda Goora",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Michael Bolch"
+  },
+  {
+   "club": "WESTON BEARS",
+   "page": "Weston Bears",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Chris Hatfield",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Archbold",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Evans",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Chris Hurley",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac Sneddon",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Buswell",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aaron Niyonkuru",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Heydon",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mana Iwasaki",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Joey O'Connor",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brock Beveridge",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Clouten",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Musa Kamara",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dylan Burston",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gerard Roebuck",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dogen Gyoja",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Lukas Straker",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oli Calculli",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Seamus Corcoran",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ethan Gunther",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Turkington",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Murphy",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dominic Archbold",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nelson King",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Stephens",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Cochrane-Smith",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac Walters",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jye King",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tane Carpenter",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Andrew",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Kew Jaliens"
+  },
+  {
+   "club": "CUMBERLAND UNITED",
+   "page": "Cumberland United",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Thomas Briscoe",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rocky Visconte",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matteo Polisi",
+     "pos": "AM",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Tom Dittmar",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Wright",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Schoen",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Schoen",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Robin Lippett",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harley Gepp",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Harvey",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Rudge",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Angus Miller",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Diamond Min",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stavros Bakopanos",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brayden Micallef",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yousef Yousef",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel LoBasso",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Swan",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anik Warnakulasuriya",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Ince",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ellis Dunton",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Alex Redman",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hugo Rimington",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Tuohy",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Visser",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Maiorana",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Gifford",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adrian Duffy",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden Spruyt",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oscar Russo",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Neil Young"
+  },
+  {
+   "club": "FK BEOGRAD",
+   "page": "FK Beograd",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nikola Mileusnic",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yudai Koike",
+     "pos": "RW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Michael Jakobsen",
+     "pos": "CB",
+     "nat": "DEN",
+     "no": null
+    },
+    {
+     "name": "Alex Woodlands",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Rusmir",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Atkinson",
+     "pos": "LW",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Lorenzo Boselli",
+     "pos": "RW",
+     "nat": "ITA",
+     "no": null
+    },
+    {
+     "name": "Kristin Konstandopoulos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Antoni Trimboli",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alec Solomons",
+     "pos": "CB",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Marco Torriani",
+     "pos": "CB",
+     "nat": "ITA",
+     "no": null
+    },
+    {
+     "name": "JARED CLARK",
+     "pos": "CB",
+     "nat": "VAN",
+     "no": null
+    },
+    {
+     "name": "Jason Konstandopoulos",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Nunn",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ninko Beric",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Stam",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Markus Orchard",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Froribert Niyonkuru",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jamie Signorello",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Antonios Natsiopoulos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Massimo Falco",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brandon Centofanti",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cristian Borghetto",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Atkinson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Abu Hussein",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nikola Jokic",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Simo Jokic",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Stolinski",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dion Lombardi",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fletcher Thompson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "KINGBOROUGH LIONS",
+   "page": "Kingborough Lions United",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Eli Luttmer",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Mies",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Emanuel Ponce",
+     "pos": "FW",
+     "nat": "CHI",
+     "no": null
+    },
+    {
+     "name": "Tom Prince",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Greg Downes",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Masatoshi Kawano",
+     "pos": "GK",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Ryan Cook",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Roan Gillam",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jean Oyanedel",
+     "pos": "GK",
+     "nat": "CHI",
+     "no": null
+    },
+    {
+     "name": "Peter Ravai",
+     "pos": "RB",
+     "nat": "FIJ",
+     "no": null
+    },
+    {
+     "name": "Jesse Hammond",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Rowan Pitt",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Otto Schwarz",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lee Mackie",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Brown",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Maximus Pollara",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Hayers",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Deans Bloomfield",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Feisal Baddiley",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callum Ellis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Hocking-Cousins",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Toby Moss",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Ojwiya",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ziggy Gow-Webb",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Huon Carius",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe McShane",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hugo Schwarz",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Lewis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Emraan Codabaccus",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Benjamin Legg",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "N SUNSHINE EAGLES",
+   "page": "North Sunshine Eagles",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Julien Barras",
+     "pos": "CB",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Kevin Larsson",
+     "pos": "RW",
+     "nat": "FIN",
+     "no": null
+    },
+    {
+     "name": "Nick Epifano",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Corentin Chauve",
+     "pos": "CM",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Shifa Ahmed",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rory Brian",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Brian",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Tennant",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaan Elibol",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dion Sadiku",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brandon Fumić",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Coumailleau",
+     "pos": "GK",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Mohammed El-Hawli",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sanih Zijai",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kim Min-Chan",
+     "pos": "CM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Ruben Da Silva",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Obiora Eze",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ahmed Iedom",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adem Adovic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Nguyen",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aidan Olds",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dion Muhtari",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tito Biar",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Cross",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Paul Briskovic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Levent Oxha",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison McDonald",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ibrahim Kaddour",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matios Michael",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Leon Jeka",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "BRUNSWICK JUVENT.",
+   "page": "Brunswick Juventus",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Joey Katebian",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Francis",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Callum Richardson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fraser Chalmers",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nic Feely",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Symeoy",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Lovic",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Nathan Tidmarsh",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Katsuyoshi Kimishima",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Dominic Falla",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "James Xydias",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sean Ellis",
+     "pos": "AM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Alex Castiello",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Pullen",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Price",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kogoro Kubo",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Jack Morton",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sallu Kamara",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Duzel",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Austin Ganino",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Robert Tkatchenko",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nuh Sehavdic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nenad Nikolić",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marko Bašic",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Reef Murfet",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Pisani",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jamie Gazelle",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vasilije Lekic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Inglese",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Giordano Giacomantonio",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Anthony Barbieri"
+  },
+  {
+   "club": "BAYSWATER CITY",
+   "page": "Bayswater City",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cameron Teece",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Stynes",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jahce Novello",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Italiano",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Ishida-Livings",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oli La Galia",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Bafobusha",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Pat Loughrey",
+     "pos": "LB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Jonathan Corness",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jason Saldaris",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Chris Jackson",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Brent Quick",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Declan Hughes",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Palmateer",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Mitchinson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Borbor Sam",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Stephens",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Coby Sutton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sean McManus",
+     "pos": "RW",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Alex Patrascu",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Njirich",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan O'Sullivan",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Barker",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Novak Senić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gabriele Colli",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Matt Sparrow"
+  },
+  {
+   "club": "Blacktown Spartans",
+   "page": "Blacktown Spartans",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Maksim Kasalovic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Bouzanis",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Peter Pelekanos",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dakota Askew",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cristian González",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Suleyman Bangura",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Peter Kekeris",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aedon Kyra",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Darcy Ellem",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Scally",
+     "pos": "RW",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Lucas Brandow Vidal",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yosi Sawalha",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Angus Chance",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Chapple",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Paul Araullo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Emmanuel Dolo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Bartolotto",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Nascimben",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Austen Booth",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Blake Ilitch",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kai Kamikura",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Franco Scarcella",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Martignago",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Casella",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden Tran",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gene Marantos",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Buterin",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joseph Hatem",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shoma Nakagawa",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Rašić",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "James Demetriou"
+  },
+  {
+   "club": "Northern Tigers",
+   "page": "Northern Tigers",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Daniel Kepot",
+     "pos": "RB",
+     "nat": "FIN",
+     "no": null
+    },
+    {
+     "name": "Connor Rose",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nic Petrillo",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ally Brown",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Elliot Carwardine",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alen Aganovic",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Lloyd",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daichi Sugawara",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Oliver Scott",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cole Mutton",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Spang",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Mills",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Attard",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Da Silva",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Franz",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matteo Scali",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Kassis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jensen Vout",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Javier Struve",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bodie Denton",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Beretta",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taliesin Dorigo",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Cerecedo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Austin Oates",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sean Collins",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Critchfield",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Adam Hett"
+  },
+  {
+   "club": "North Geelong Warriors",
+   "page": "North Geelong Warriors",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Gevaro Nepomuceno",
+     "pos": "LW",
+     "nat": "CUW",
+     "no": null
+    },
+    {
+     "name": "Ryan Oppermann",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Elliss",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Banovac",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Stosic",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lochie McGrath",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hamish Flavell",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sonny Brimmer",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shun Nakamura",
+     "pos": "RB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Luke Zivcic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Scerri",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Volarević",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Casian Anghel",
+     "pos": "RW",
+     "nat": "ROU",
+     "no": null
+    },
+    {
+     "name": "Angus Chapman",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Nekic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oscar Ćosić",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rocker Ramage",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Schorback",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Eisay Adhanom",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Taylor",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kingsley Eshun",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Spencer Hand",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Mazzaferro",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Ilijevski",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaman Mayuom",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Stosic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Vidovic",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyson Cauchi",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Melbourne Knights",
+   "page": "Melbourne Knights",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Chris Oldfield",
+     "pos": "GK",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Maurice Nugent",
+     "pos": "CB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Leon van den Hoven",
+     "pos": "CM",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Mark Ochieng",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Duzel",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Kolić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Darcy Anastovski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joseph Franjic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aisen Ishak",
+     "pos": "LB",
+     "nat": "IRQ",
+     "no": null
+    },
+    {
+     "name": "Lucas Trenkovski",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gabriel Matti",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Flanagan",
+     "pos": "LW",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Stephen Lawless",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Fraser Dunlop",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ismail Haji",
+     "pos": "CB",
+     "nat": "SOM",
+     "no": null
+    },
+    {
+     "name": "Jayson Ziro",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Karantz",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Divin",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tomas Karlovic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Atticus Gonzalez",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adrian Valenti",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Oddo",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Ellenberger",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stjepan Bilić",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Mori",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marco Tavella",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Gilboy",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Theodore Aresti",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Pervan",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Massimo D’Argenio",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Port Melbourne",
+   "page": "Port Melbourne",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Chris Duggan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kamal Ibrahim",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jay Davies",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Yanni Barberoglou",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Diego Miranda",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Morgan Evans",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Serra",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Robinson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Theo Markelis",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Scott",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Arman Hasikic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jonathan Gourlias",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden Norman",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aidan Croucher",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Curtis Wong",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jason Quinlan",
+     "pos": "RB",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Niki Kitabatake",
+     "pos": "GK",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Angelo Rigogiannis",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yoon Jeong-Min",
+     "pos": "CB",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Andrew Alexiou",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Zadel",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Wardle",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Barber",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Avdoulos",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Olia Sholong",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Di Francesco",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Henri Scott",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Paterakis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kristian Vranek",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Sdregas",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Brisbane Strikers",
+   "page": "Brisbane Strikers",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Matt Thurtell",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Duncan",
+     "pos": "CM",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Ryan Mudaliar",
+     "pos": "GK",
+     "nat": "FIJ",
+     "no": null
+    },
+    {
+     "name": "Jheison Macuacé",
+     "pos": "FW",
+     "nat": "COL",
+     "no": null
+    },
+    {
+     "name": "Wil Edmiston",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marcus Worthington",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Champness",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dyce Robertson",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Seth Renjifo",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kirito Higuchi",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tommaso Rio",
+     "pos": "CM",
+     "nat": "ITA",
+     "no": null
+    },
+    {
+     "name": "Kai Flemington",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Hooper",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitchell Bird",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Harrison",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sean O'Connor",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kieran A'herne-Evans",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oscar Irankeje",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Omoro Adoro",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Grana",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nadir Naouri",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Poore",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Pickett",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joaquin Okech",
+     "pos": "CB",
+     "nat": "NED",
+     "no": null
+    }
+   ],
+   "coach": "Kevin A'herne-Evans"
+  },
+  {
+   "club": "Canterbury Bankstown FC",
+   "page": "Canterbury Bankstown",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Taketo Ochiai",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Patrick Savor",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Demitrius Kigeya",
+     "pos": "FW",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Seo Yeo-Jun",
+     "pos": "AM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Stevan Savicic",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Mamone",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Finley Hayhurst",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fikret Berisha",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Mbakwe",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gino Cerasoli",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dejan Bakrdanikoski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Slater",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jang Ye-Ju",
+     "pos": "CM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Joel Beattie",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lorenzo Mirashaj",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Carlo Imola",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Ralston",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Fotopoulos",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Metcalfe",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Azzi",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cian McNamara",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callum Powell",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Grenfell",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aleks Zecevic",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "RYAN JOM",
+     "pos": "LB",
+     "nat": "TLS",
+     "no": null
+    },
+    {
+     "name": "Peter Kostopoulos",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Abboud Malas",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Katakis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dennis Jang",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Nelson",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Wally Savor"
+  },
+  {
+   "club": "Northcote City",
+   "page": "Northcote City",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nick Morton",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mohammed Sumaoro",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dean Larson",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Spaseski",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kasper Hallam",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Calamatta",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Warde",
+     "pos": "DM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Lachlan Grundy",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Giorgio Serdenes",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thierry Swaby",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Maceo Jones",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Greg Zacharias",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Martin Palinić",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Austin Yost",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kieran Brown",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dante Siccita",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kazuki Hashimoto",
+     "pos": "LB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Trent Manicas",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Casci",
+     "pos": "CM",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Liam Nolan",
+     "pos": "DM",
+     "nat": "NIR",
+     "no": null
+    },
+    {
+     "name": "Greg Allouche",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jae Ciarma",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aston Monteleone",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Emilio Datario",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zack Appleton",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Toby Simeoni",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Crompton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Theodore Kassimiotis",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anand Reddy",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Athan Nalpantidis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Jeff Olver"
+  },
+  {
+   "club": "Broadmeadow Magic",
+   "page": "Broadmeadow Magic",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "HARIS ZEB",
+     "pos": "LW",
+     "nat": "PAK",
+     "no": null
+    },
+    {
+     "name": "Joel Badger",
+     "pos": "LW",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Luis Lara",
+     "pos": "FW",
+     "nat": "MEX",
+     "no": null
+    },
+    {
+     "name": "Keanu Moore",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Ensor",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Smith",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Diamond",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Axford",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aaron Oppedisano",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jeremy Wilson",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jakob Cresnar",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Will Ingram",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ezra Palombini",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Simmons",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bailey Wells",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Rose",
+     "pos": "FW",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Jayden Stewardson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Beecham",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jarred Baker",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Sherratt",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Corcoran",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac Waddell",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jeremiah Cleur",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Simpson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zekiel Mearns",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Callen",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xavier Browne",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Homer",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Seth Anderson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Regan Jose",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Anthony Richards"
+  },
+  {
+   "club": "Adelaide City",
+   "page": "Adelaide City Football Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Asad Kasumović",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dom Costanzo",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Bucco",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luis Lawrie-Lattanzio",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Halliday",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Smith",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Francesco Schimizzi",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Hall",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yared Abetew",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kerrin Stokes",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zak Waters",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Patrick Caraccia",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Dawber",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yuki Kitano",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Bradley Corbo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Bressan",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jean Paul Mbembe",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Binyam Kebede",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Juan Gutiérrez",
+     "pos": "RB",
+     "nat": "ARG",
+     "no": null
+    },
+    {
+     "name": "Nick Francese",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fergus Lynch",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Battistella",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Giorgio Parhas",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kosta Styliadis",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vianne Kurikwimana",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Benjamin Hughes",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cosmo Groff",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Peter Akot",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marcus Ellul",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sekou Kamara",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Vas Parhas"
+  },
+  {
+   "club": "Canberra Croatia",
+   "page": "Canberra Croatia",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nikola Ujdur",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas James",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Mathew Grbeša",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Colbertaldo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jason Ugrinic",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lasse Olrik",
+     "pos": "CB",
+     "nat": "DEN",
+     "no": null
+    },
+    {
+     "name": "Sam Brown",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nikola Jadrić",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Keir",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tony Spaseski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brian Sutomo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marko Jadrić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jay McGowan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Piccolo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jampel Dorji",
+     "pos": "GK",
+     "nat": "BHU",
+     "no": null
+    },
+    {
+     "name": "Shandon Whitehead",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Palić",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Zsuzsa",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "David Šešelja",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kade Lyons",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andy Tsakalos",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Owen Learmonth",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adrian-Jamie Bazina",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xavier Cussen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrija Rakić",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Nguyen",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Radić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Young",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gurshan Rajal",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nico Buljan",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Dean Ugrinic"
+  },
+  {
+   "club": "South Hobart",
+   "page": "South Hobart",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Musashi Kokubo",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Adam Gorrie",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Walter",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kobe Kemp",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fred Hess",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tobias Herweynen",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick O'Connell",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bradley Lakoseljac",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Dent",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Berezansky",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Oh",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Morton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Lancaster",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Simon Stankovich",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Eliasson Nordbotn",
+     "pos": "AM",
+     "nat": "SWE",
+     "no": null
+    },
+    {
+     "name": "Reilly Morton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mark Moncur",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Schofield",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Etherington",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jarrah Moore",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Arnaiz",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Oates",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Dean",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Hurd",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oh Hyeon-Seo",
+     "pos": "AM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Yianni Skalkos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rex Maddock",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver White",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tarkyn Squibb",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yuri Ware",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Max Clarke"
+  },
+  {
+   "club": "Adamstown",
+   "page": "Adamstown Rosebud",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Tom Jenkin",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hunter Kemenade",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Scorer",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dino Fajkovic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kayden Soper",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Naylor",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac Jokinen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Smart",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Brown",
+     "pos": "FW",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Kyle Munns",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Aunger",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Narveen Richardson",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brendan Knowles",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dane Lawther",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Byrnes",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taj Buck",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Chris Reay",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Hilton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Hartge",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicolás Gismero",
+     "pos": "RW",
+     "nat": "URU",
+     "no": null
+    },
+    {
+     "name": "Kaleb Smith",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Haines",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Owen Carney",
+     "pos": "CB",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Ryan Rooke",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Griffin",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Rooke",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Pettiford",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "William De Vitis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hugo Kidd-Matthews",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joel Hogan",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Belmont Swansea",
+   "page": "Belmont Swansea United",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nathan Archbold",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Bartley",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joel Perrin",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Clayton",
+     "pos": "RB",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Sho Goto",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Jed Hornery",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Blunden",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrew McGee",
+     "pos": "AM",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Drew Patterson",
+     "pos": "FW",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Reece Newton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dean Pettit",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Woodbine",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Chris Fayers",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Lodge",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ian Matthews",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Quinton Phillips-Tapsell",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Kirk",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Hall",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cy Goodwin",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Hall",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Barney Irvine-Rundle",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "London Thompson",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Lavis",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Kable",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Travis Reynolds",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Finn Herivel",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Steel",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Lethbridge",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nate Walkerden",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Ivers",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Charlestown Azz.",
+   "page": "Charlestown Azzurri",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Pat Ferrara",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Esquilant",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Hampton",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taylor Regan",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reece Papadimitrios",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Hoole",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jarryd Sutherland",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "PHARRELL TRAINOR",
+     "pos": "FW",
+     "nat": "SAM",
+     "no": null
+    },
+    {
+     "name": "Cameron Joice",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rene Ferguson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Verity",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Frendo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Regan Lundy",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Cahill",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kieran Hayes",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Jackson",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Frendo",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "June Han",
+     "pos": "CM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Finn Todhunter",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyran Cousins",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nic Kacev",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Martinelli",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Bourne",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reece McManus",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Vimpani",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben McNamara",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Apostolidis",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Caleb Reed",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kai Krainer",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Bryde",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "James Pascoe"
+  },
+  {
+   "club": "Cooks Hill Utd",
+   "page": "Cooks Hill United",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Daniel Eisenhauer",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Patrick Innes",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Seidel",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kent Harrison",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Wilson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitch Dobson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joel Clissold",
+     "pos": "LB",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Daniel Yaxley",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kane Woolston",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Vallone",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ashley Balcomb",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Spurway",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zaik Luck",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Curran",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Gillespie",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Clements",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Berrigan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Hilton",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kai Bradley",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Howard",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Buffon",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xavier Williams",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jye Bailey",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Saul",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitchell Ross",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Ingham",
+     "pos": "RB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Hayden Farley",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Louis Siderovski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stanley Manning-Lourey",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Saša Savić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Edgeworth Eagles",
+   "page": "Edgeworth Eagles",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nate Cavaliere",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Conway",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jaxan Cambridge",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Brady",
+     "pos": "RB",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Pat Wheeler",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyson Jackson",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jarrod McKechnie",
+     "pos": "CM",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Stefan Cordwell",
+     "pos": "LW",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Jose Atayde",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sascha Montefiore",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Flynn Goodman",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Harrison",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Dwyer",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Curran",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Ford",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joe Melmeth",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Jones",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley van Haren",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xander Woweries",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joseph Smith",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Beric",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Robinson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Baden Mehrton",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Gallard",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Neilsen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan McAlister",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dylan Currie",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Clarke",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Jones",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zach Wilson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Peter McGuinness"
+  },
+  {
+   "club": "Kahibah",
+   "page": "Kahibah",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Scott Carter",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Zissis",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Bowden",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rhys Tippett",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Higgins",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Robbie Turnbull",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Kepreotes",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Heath Kepreotes",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Lane",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Ferguson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jaidyn Kianou",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jamie Hadlow",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Justin Houtzager",
+     "pos": "CM",
+     "nat": "NED",
+     "no": null
+    },
+    {
+     "name": "Jasper Sambrook",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Hextell",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jensen Hunt",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brendon Robertson",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Jones",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jason Cowburn",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Curtis Baggs",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Whitehead",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Hodgetts",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyson Masters",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac True",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Byrne",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jonathon Middleby",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ewan Kelly",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Braith Pellew",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden Aitchison",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jaxon Abdilla",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Lambton Jaffas",
+   "page": "Lambton Jaffas",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ben Kennedy",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Bozinovski",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Butler",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Kantarovski",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jon Griffiths",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jimmy Oates",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Waller",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Langlois",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley McNaughton",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Patrick Bond",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Webb",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Taylor",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shusuke Kurihara",
+     "pos": "FW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Archie Finn",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Buettner",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Donnellan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bailey Newton",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Parkes",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Eames",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Preston Ridd",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac McGready",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Gu",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Graham",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Lodge",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Lewis",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zac McShane",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oscar Cathcart",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Sutton",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Craig",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Myles Gaffney",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Newcastle Olymp.",
+   "page": "Newcastle Olympic",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Adam Pearce",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Issac Quinn",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bowen Stubbs",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jason Hoffman",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Roy O'Donovan",
+     "pos": "FW",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Jacob Pepper",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kale Bradbery",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marcus Duncan",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Hay",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cody Nancarrow",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hamza Moosvi",
+     "pos": "CM",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Zac Thomas",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Green",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rhys Cooper",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Rutledge",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Read-Jones",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jared Muller",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Louis Townsend",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan West",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kane Treble",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jye Rodway",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Toby",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Cotton",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Steven Theacos",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kyle Theacos",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrew Paksec",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Walshe",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Steinerts",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Halls",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callum Hewitt",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Joel Griffiths"
+  },
+  {
+   "club": "Valentine",
+   "page": "Valentine",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Brodie Volkiene",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitch Vico",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Middleby",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Scott Pettit",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Carl Thornton",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Clarke",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Thornton",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Scott McGinley",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Ryan",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Hughes",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Lane",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shukurani Sunzu",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyrone Mulder",
+     "pos": "FW",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Cooper Verstegen",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Mlinaric",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Dobson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Harmon",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cale Graham",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Arthur",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sakeel Balfour-Brown",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Fowler",
+     "pos": "CB",
+     "nat": "TLS",
+     "no": null
+    },
+    {
+     "name": "Zac McDougall",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cale Flannery",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matteo Mazzantini",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Wilmott",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Hunton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Bailey",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cory Larson",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Conor Wilkins",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kade Godbee",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Adelaide Comets",
+   "page": "Adelaide Comets Football Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Julian Torresan",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Vaughan",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gianni Tramontin",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aladin Irabona",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nikola Stojanović",
+     "pos": "CM",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Anthony Mavrolambados",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Niko Ikonomopoulos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Goode",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayden LoBasso",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Damian Ljujić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Dimou",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Thomas",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Athan Karkafiris",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stelios Zacharakis",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Min-sung Park",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Wian Soontiens",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Vatenos",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Carlton",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jay Jung",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ivan Bezbradica",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tomas Maru Desta",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Peter Palasis",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gerald Howard",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ruben Lawrie",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Kuna",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Robinson",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake D'Orsi",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dominic Perre",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Osmera Smart",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Stavrianos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Barney Smith"
+  },
+  {
+   "club": "Campbelltown",
+   "page": "Campbelltown City Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Oliver Cullen",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Centofanti",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Mathews",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Elsey",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kwabena Appiah",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Mullen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shogo Yoshikawa",
+     "pos": "LW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Joshua Mori",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marc Marino",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joel Allwright",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Barresi",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Maricic",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Piscioneri",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Halliday",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alessio Melisi",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Leombruno",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Boffa",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Centofanti",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Barnaby Wood",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Julian Ialeggio",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Bracchi",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vinnie Milanese",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Graves",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Rawson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Calvin Phillis",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Antonio Borrelli",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Malatesta",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander De Siato",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harvey Steele",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luca Desciscio",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Croydon FC",
+   "page": "Croydon Football Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Daniel Margush",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Woithe",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tumbika Kalua",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Klimek",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Meiya Hisamoto",
+     "pos": "FW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Tomas Greco",
+     "pos": "CM",
+     "nat": "ARG",
+     "no": null
+    },
+    {
+     "name": "Jarrod Brazzale",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Martinello",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andre Carle",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Panagaris",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Polli",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Chris Vivian",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Bailey",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Santana Bartkowski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luca Trimboli",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Inthavanh Thongsisavat",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ned Styles",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Pasia John",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Brazzale",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Goode",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Elijah Bojcevski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shaun Nelson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oscar Slattery",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicola Marino",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Bradshaw-Scott",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachariah Anderson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Schokman",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Seth-Leo Rocca",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Martire",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Angus Baker",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "George Tsonis"
+  },
+  {
+   "club": "MetroStars",
+   "page": "MetroStars Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cody Oestreich",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yiorgos Coutsoumbes",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alessandro dos Santos",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hamish Gow",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Woodfin",
+     "pos": "CM",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Tom Visser",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Cittadini",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Barr",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Walls",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Scott Nagel",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Donatien Niyonkuru",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian D'Angelo",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Solagna",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Porter",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Arbi Mollas",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stefan Tantari",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah McNamara",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Sotira",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Jordaan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lochlan Czapla",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Pedicini",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Fortunatow",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lionnel Muhitira",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Milan Cristiano",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mohamed Kamara",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yel Akot",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kristian D'Angelo",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vegas Stefano",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alessio Barone",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Cavuoto",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Danny Graystone"
+  },
+  {
+   "club": "Para Hills",
+   "page": "Para Hills Knights Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Yanni Delengas",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Fusco",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Declan Burchell",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luiz Lobo",
+     "pos": "AM",
+     "nat": "BRA",
+     "no": null
+    },
+    {
+     "name": "Stefan Simić",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lawand Hasan",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mark Ulaj",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Conant",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Keshav Shrestha",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Logan Marley-McFall",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Katsigiannis",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kelvin Kamburu",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yanagi Rikuto",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Sayeed Hussaini",
+     "pos": "FW",
+     "nat": "AFG",
+     "no": null
+    },
+    {
+     "name": "ALI RAYEZ MURADI",
+     "pos": "RW",
+     "nat": "AFG",
+     "no": null
+    },
+    {
+     "name": "Chol Wel",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Savetta",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lansana Smith",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Pedro Almeida",
+     "pos": "CM",
+     "nat": "BRA",
+     "no": null
+    },
+    {
+     "name": "Abou Keita",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ibrahim Bigirimana",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony De Ruvo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrew Anderson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marcus Grbevski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jaxson Merritt",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Bledee",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taylor Foster",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ali Afzalie",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Conant",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Damien Conte",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Playford City",
+   "page": "Playford City Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Luke Ostbye",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brayden Andermahr",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Moungos",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christos Pounendis",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shaun Harvey",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xavier Pratt",
+     "pos": "CM",
+     "nat": "NZL",
+     "no": null
+    },
+    {
+     "name": "Issa Sindaharaye",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Santiago Tabares",
+     "pos": "FW",
+     "nat": "COL",
+     "no": null
+    },
+    {
+     "name": "Isaac Mullen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Voigt",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Ryan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jayce Dotson",
+     "pos": "FW",
+     "nat": "USA",
+     "no": null
+    },
+    {
+     "name": "Andrew Butler",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Harris",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shota Babasaki",
+     "pos": "AM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Melad Ahmad",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Woollard",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brayden French",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyson Herraman",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rhys Townsend",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jiela Ajak",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Kurtz",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt McCormack",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Viant",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Amri Bizimana",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Roger Sánchez",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Yuel",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fraser Nisbet",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Pa Siang Thluasut",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Willem Hall",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Ben Moore"
+  },
+  {
+   "club": "Sturt Lions",
+   "page": "Sturt Lions Football Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Michael Giorgines",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Kavenagh",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mirza Sljivo",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Marrone",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Munro",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Fusco",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thanasis Lesi",
+     "pos": "CM",
+     "nat": "GRE",
+     "no": null
+    },
+    {
+     "name": "Samed Altundağ",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Manley Barnett",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Sortini",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zack Gomez",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Guastella",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Duffy",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Atkinson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mohammed Hassan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mohammad Mohtashami",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Silvestri",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Maughan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Rogers",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sean Garrett",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Watson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zalán Melegh",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taine Muscroft",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luca Schiava",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James O'Toole",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Edward Elton",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Dawson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Ruth",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Julian Franze",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "West Adelaide",
+   "page": "West Adelaide Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jackson O'Donnell",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Aoukar",
+     "pos": "GK",
+     "nat": "LBN",
+     "no": null
+    },
+    {
+     "name": "Alex Josipovic",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dion Kirk",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Maksim Ivanic",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dimitri Toumazos",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Butler-Bowdon",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tito Bontor",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Eduardo Castaneda",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Chikwuba",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Gatting",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "James Odenwalder",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kairo Felix",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper O'Donnell",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kucha Guut",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Tsimopoulos",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Darcy Dawber",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yuya Kato",
+     "pos": "LW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Yiannis Nestoras",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Amir Ibrahim",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Athanasiadis",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Gollan",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Cardinale",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shalin Nanayakkara",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Nassau",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marco Grelli",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luka Dobrovolski",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jun Ota",
+     "pos": "RB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Nguet Deng",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Cleland",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Jim Tsekinis"
+  },
+  {
+   "club": "WT Birkalla",
+   "page": "WT Birkalla Soccer Club",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nicholas Harpas",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nicholas Woolley",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Mettner",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Allan Welsh",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Blackwood",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yohei Matsumoto",
+     "pos": "RW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Adam Le Cornu",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Andijanto",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John Karatzas",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Ture",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Devereux",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kosta Mantis",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Bladen",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "John-Paul Cirillo",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Calvin Mbarga",
+     "pos": "FW",
+     "nat": "CMR",
+     "no": null
+    },
+    {
+     "name": "Chris Christofilos",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Yates",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyreece Conway",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cohan Morris",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jonny D'Arrigo",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Benouzekri",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Donk",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reece Jurjevic",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Cook",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Smith",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Abdul Balamba",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alessandro Mazzucotelli",
+     "pos": "LW",
+     "nat": "ITA",
+     "no": null
+    },
+    {
+     "name": "Zac Becker",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dillon Paech",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Ashworth",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Balcatta Etna",
+   "page": "Balcatta Etna",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Sebastian Medica",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Stephenson",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stefan Sotirovski",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thiak Kuel",
+     "pos": "CM",
+     "nat": "SSD",
+     "no": null
+    },
+    {
+     "name": "Jon Stynes",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Tomassone",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christopher Tilson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tarek Atta",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adrian Pini",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Cala",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Fuller",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Mclean",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Fanelli",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Teppei Iida",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Benjamin Ognenis",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Allen",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Betts",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Darus Flomo",
+     "pos": "LW",
+     "nat": "LBR",
+     "no": null
+    },
+    {
+     "name": "Edward Wilcock",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Noah Shamaki",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Baiardo",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Lowe",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Phoenix Borg",
+     "pos": "RB",
+     "nat": "MLT",
+     "no": null
+    },
+    {
+     "name": "Jared Flavel",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Silva Pizza",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Alessandrino",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Phillip Radeski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Papas",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Justin Alessandrino",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Phoenix Lee",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Perth SC",
+   "page": "Perth Azzurri",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Liam Driscoll",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marino Gojak",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "David Ninković",
+     "pos": "RW",
+     "nat": "SRB",
+     "no": null
+    },
+    {
+     "name": "Samuel Riak",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Pollard",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Kurtis Mogg",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Federico Achilli",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Fleming",
+     "pos": "RB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Jamie McNelis",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Julian Kelly",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gordon Perkins",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Morgan",
+     "pos": "DM",
+     "nat": "SSD",
+     "no": null
+    },
+    {
+     "name": "Michael Scafetta",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Silla",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zayd Farah",
+     "pos": "RB",
+     "nat": "SOM",
+     "no": null
+    },
+    {
+     "name": "Ethan Banks",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Abdul Osman",
+     "pos": "RW",
+     "nat": "SOM",
+     "no": null
+    },
+    {
+     "name": "Aiden Formston",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Elmar Džamastagić",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Olympic Kingsway",
+   "page": "Olympic Kingsway",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Mark Birighitti",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adrian Sinagra",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kristian Rasano",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Clisby",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel De Silva",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Boland",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitch Oxborrow",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Annis",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bryce Bafford",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Hobson",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Tyler Garner",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harley Orr",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aryn Williams",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reegan Mimnaugh",
+     "pos": "CM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Jawad Rezai",
+     "pos": "RW",
+     "nat": "AFG",
+     "no": null
+    },
+    {
+     "name": "Sam Kamper",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rob Harker",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "William Ferson",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Sallis",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Filip Atanasov",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aiden Rawlins",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Ieraci",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Brace",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Roberto Salas",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Younous Sow",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Armadale",
+   "page": "Armadale",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "David Keenan",
+     "pos": "GK",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Rocco Matovina",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alfie Brincat",
+     "pos": "GK",
+     "nat": "NIR",
+     "no": null
+    },
+    {
+     "name": "Hamish van Dieken",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yannick Dao",
+     "pos": "CB",
+     "nat": "BFA",
+     "no": null
+    },
+    {
+     "name": "Leigh Griffiths",
+     "pos": "FW",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Charlie Garnham",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Da Rocha",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Scotlan Morrison",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "William Formston",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kyle Murray",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cherno Bah",
+     "pos": "CM",
+     "nat": "GUI",
+     "no": null
+    },
+    {
+     "name": "Luke Desmond",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Corey Sutherland",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Emerson Alexis",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Miki Imre",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron Murray",
+     "pos": "CB",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Abraham Mathet",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jai Rawling",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Craig Barker",
+     "pos": "AM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Lachlan Pugh",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Cook",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Lydon Hodgkiss",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    }
+   ],
+   "coach": "John Baird"
+  },
+  {
+   "club": "Western Knights",
+   "page": "Western Knights",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Samuel Reilly",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Travis Cook",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Lance",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Samuel Barry",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Walsh",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Lazzaro",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kristian Santich",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kosta Sparta",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Santi Flores",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Justin Tang",
+     "pos": "RW",
+     "nat": "MRI",
+     "no": null
+    },
+    {
+     "name": "Luke Hewings",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry O'Brien",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sim Woon-Sub",
+     "pos": "CM",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Ángel",
+     "pos": "FW",
+     "nat": "ESP",
+     "no": null
+    },
+    {
+     "name": "Luka Beretovac",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Asher Hwight",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Pomeroy",
+     "pos": "FW",
+     "nat": "NIR",
+     "no": null
+    },
+    {
+     "name": "Noah Lummert",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Orhan Borić",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Max Blackshaw",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Sprigg",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Leo Stolikas",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cody Heslop",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dylan White",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Šeparović",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Christie",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Henley",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Fionn O'Tighearnaigh",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Jesse Madziva",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Stirling Maced.",
+   "page": "Stirling Macedonia",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Nic Speca",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Hattersley",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cal Whitney",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Anasmo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dejan Spaseski",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Tanevski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kade Fearnall",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bayley Brown-Montgomery",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Faichney",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kai Matthews",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aston Montgomery",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hristijan Jankuloski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shade Stewart",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Bilaloski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Euan Cameron",
+     "pos": "CM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Danny Douglas",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Parker Johnson",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Pacifique Dufitimukiza",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kayden Harman",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Fuller",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Perth RedStar",
+   "page": "Perth RedStar",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Liam Reddy",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luca Iovene",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blair Govan",
+     "pos": "CB",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Nick Walsh",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Warland",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Bodnar",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gordon Smith",
+     "pos": "FW",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Matthew Ntoumenopoulos",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Benson Nsegetse",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas Hough",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sonny O'Shea",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew George",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Murray",
+     "pos": "CM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Jack Connolly",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Finnie",
+     "pos": "RB",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Dennis Galán",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Losondo",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Finn Wensley",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oskar Patterson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Taj Filipe",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aaron Black",
+     "pos": "FW",
+     "nat": "SCO",
+     "no": null
+    }
+   ],
+   "coach": "Callum Salmon"
+  },
+  {
+   "club": "Dianella Eagles",
+   "page": "Dianella White Eagles",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Joel Driscoll",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nikola Ergić",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Peter Pilkadaris",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Franc Gamiz Quer",
+     "pos": "CB",
+     "nat": "ESP",
+     "no": null
+    },
+    {
+     "name": "Ben Hinshelwood",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Purvishna Appadoo",
+     "pos": "CM",
+     "nat": "MRI",
+     "no": null
+    },
+    {
+     "name": "Chris Saldaris",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Saša Njegić",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Asher Nelson",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Collins",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alexander Christodoulakis",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Andrew Palmer",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Daniel Živković",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kristian Despotovski",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "George Ballah",
+     "pos": "LB",
+     "nat": "LBR",
+     "no": null
+    },
+    {
+     "name": "Miguel Restrepo",
+     "pos": "CM",
+     "nat": "COL",
+     "no": null
+    },
+    {
+     "name": "Kieran Colwell",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Albert Luwi",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael McDougall",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oluwatomiwa Arannilewa",
+     "pos": "LW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Naum Kovačeski",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaleb Scott-Healey",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Igor Cvijanović",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alessio Meschi",
+     "pos": "CB",
+     "nat": "FRA",
+     "no": null
+    },
+    {
+     "name": "Jim Oranje",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Cronin",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Bates",
+     "pos": "DM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Antonio Panetta",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Sorrento FC",
+   "page": "Sorrento FC",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ben Ratajczak",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sonny Inzalaco",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Santiago Henao",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jakub Prajza",
+     "pos": "RB",
+     "nat": "CZE",
+     "no": null
+    },
+    {
+     "name": "Mark Barnett",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Scott Robertson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan McLaughlin",
+     "pos": "CB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Manolo Veneracion",
+     "pos": "CB",
+     "nat": "PHI",
+     "no": null
+    },
+    {
+     "name": "Dean Cummings",
+     "pos": "CM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Clay Gibbs",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Manase Abandelwa",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kim Kyung-Hwan",
+     "pos": "RW",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "David Stokoe",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Rene Kisesa",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Henry Durr",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Tim Hill",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rhys Thompson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Keegan Chambers",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Benjamin Hocking",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Inman",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Zachary Garcia",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ronan Dowling",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie McLeod",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jude Gauntlett",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ollie Howard",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Andreas Oliveira"
+  },
+  {
+   "club": "New Lambton",
+   "page": "New Lambton",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ryan Fuller",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Pandel",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zane WIlkinson",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Piddington",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joey Seo",
+     "pos": "RB",
+     "nat": "CAN",
+     "no": null
+    },
+    {
+     "name": "Shota Sagara",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Paul Sichalwe",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Benson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Valentin Brandis",
+     "pos": "CB",
+     "nat": "GER",
+     "no": null
+    },
+    {
+     "name": "Joel Caldwell",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Angus McLeod",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kanata Furutani",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Tap Goora",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Haku Saito",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Giles Harrison",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kim Jeong-Bin",
+     "pos": "FW",
+     "nat": "KOR",
+     "no": null
+    },
+    {
+     "name": "Max Brideson",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hugh Browne",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kai Herd",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reinhard Lloyd",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Donohoe",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ethan Crotty",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Raimu Itabashi",
+     "pos": "CM",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Mitchell Brown",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Minehan",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dylan Christofferson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Parker",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Thomas O'Connor",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson McClymont",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callum Priestley",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Lake Macquarie City",
+   "page": "Lake Macquarie City",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cobe Preston",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Nyman",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Xander Oxford",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Minors",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Walker",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Carter Smith",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Campbell Ross",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Bru",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tom Walker",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Charlesworth",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tomasz Kowalski",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Whitten",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Field",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Langton",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Callum Stalling",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cade Thomson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cody Peluso",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Preston",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Baden Rees",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Deaves",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Timothy Witchard",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marcus Field",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Claut",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jakobi Jupp",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Connor Halpin",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tate Bennellick",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Flynn Cosgrove",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Benjamin Rumianek",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Markus Wolscher",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jay Troyer",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "South Cardiff",
+   "page": "South Cardiff",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Izaac Terry",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitchell Metcalfe",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Parkinson",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaman Bol",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Winiarczyk",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Pereira",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jock Thompson",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Holohan",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Harrison",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Martinelli",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harrison Lambley",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley Tydd",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Wright",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Elijah Nyman",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zayne Morphew-Watson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Reece Holz",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lucas Egge",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Keelan",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vincent Asembo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Charlie Gibson",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Modderno",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Hughes",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Fallon",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rush Wislang",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Morgan",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jemila Oko",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bailey Rae",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lincoln Davies",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Aswin Gurung",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Michels",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "West Wallsend",
+   "page": "West Wallsend",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jake Hamilton",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Blake Redman",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jeremy King",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaleb Cox",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matt Paul",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Willard",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Dain Greentree",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Carroll",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "James Lowe",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Millsteed",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jett White",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jed Conway",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bailey Jensen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jarrod Purcell",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callum Eardley",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joey Licata",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Rush",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bryson Cox",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Spencer Clarke",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Marr",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mitch Maxton",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Knight",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyler Rankmore",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tyla Cook",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Wade Ciappara",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Levi White",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Melmeth",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Bower",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Samuel Marshall",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cooper Griffiths",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Singleton Strikers",
+   "page": "Singleton Strikers",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Stuart Plant",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Corey Cleaver",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brae Wissink",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Nicol",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Barner",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Cox",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jagger Wholert",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jackson Skinner",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Collins",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Nicol",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Henry",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Bercli",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nick Claut",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Shawn Honeysett",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Lambert",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kadel Snaddon",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kye Dann",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Will Holz",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Meyn",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Callan Hungerford",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Patrick Tillemans",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Wil Pannowitz",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brayden Boonstra",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Haggarty",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Braedon Messenger",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Alex Daniels",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Regan Fitzpatrick",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Eligh Hetherington",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Brock Hamson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Riley West",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Modbury Jets",
+   "page": "Modbury Jets",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Ryan Neild",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Thomas Hughes",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hamish McCabe",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan O'Doherty",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Paul Wilson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Matthew Mullen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jesse Francesca",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam McCabe",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Michael Doyle",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Tim Henderson",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joseph Macheda",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Hernandez",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Patrick McGregor",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yusei Ogawa",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Zakaria Abdullahi",
+     "pos": "LW",
+     "nat": "SOM",
+     "no": null
+    },
+    {
+     "name": "Daniel Di Troia",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lachlan Wilson",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sam Nicholson",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jokew Wuol",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cameron O'Doherty",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Darsem Shaksi",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Bruno Regatuso",
+     "pos": "CM",
+     "nat": "ARG",
+     "no": null
+    },
+    {
+     "name": "Chikondi Nyirenda",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fred Sunday",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luca De Sciscio",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Fabian D'Alessio",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Will Mitev",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Christian Tassotti",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jimmy Platt",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marco Totani",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Maurice Natale"
+  },
+  {
+   "club": "Adelaide Croatia Raiders",
+   "page": "Adelaide Croatia Raiders",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "John Solari",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Cory Musci",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Vincent Barbaro",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joe Costa",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Zafiridis",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Costa",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jai King-Byrne",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Paul Radice",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Yuto Ikeda",
+     "pos": "CB",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Alessio Benvenuto",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Marko Muhahaweninmana",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stefan Matteo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryo Kawasaki",
+     "pos": "RW",
+     "nat": "JPN",
+     "no": null
+    },
+    {
+     "name": "Calum Campbell",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jah Arnold",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zachary Kvasniuk",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Osterstock",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Matikulas",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oli Trimboli",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jaakko Sopanen",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josh Tassone",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Steven Bukuru",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Krivicic",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Kaelan Laird",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Isaac Martin",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Žganec",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Awan Kardo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Philimen Uwineza",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Zake Scardigno",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Cruz",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Floreat Athena",
+   "page": "Floreat Athena",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Joshua Hunter",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Devon Lindemann",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Schofield",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ajang Yuot",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jacob Young",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Declan Hargreaves",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Linus Persson",
+     "pos": "CB",
+     "nat": "SWE",
+     "no": null
+    },
+    {
+     "name": "Mohammed Al-Zaidy",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Moustafa Mohamed",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Francisco Caballero",
+     "pos": "CB",
+     "nat": "CHI",
+     "no": null
+    },
+    {
+     "name": "John Lardis",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Joshua Willis",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Callum Dobbs",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Raul Pereira",
+     "pos": "FW",
+     "nat": "BRA",
+     "no": null
+    },
+    {
+     "name": "Lewis Tucker",
+     "pos": "CM",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Tom Wassholm",
+     "pos": "FW",
+     "nat": "SWE",
+     "no": null
+    },
+    {
+     "name": "Rowan Steed",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Khan",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Samuel Pensabene",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Nathan Ng",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ben Falama",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Josiah Adeyemo",
+     "pos": "LW",
+     "nat": "NGA",
+     "no": null
+    },
+    {
+     "name": "Jesse Roberts",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Jarvis",
+     "pos": "CB",
+     "nat": "PHI",
+     "no": null
+    },
+    {
+     "name": "Theo Sarris",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Noah Kanzi",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "UWA Nedlands",
+   "page": "UWA Nedlands",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jim Collins",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Samuel Assumption",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jake Sardelić",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Roberto Soares",
+     "pos": "FW",
+     "nat": "BRA",
+     "no": null
+    },
+    {
+     "name": "Mark Bauersachs",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jay Sheridan",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jacob Turner",
+     "pos": "CB",
+     "nat": "WAL",
+     "no": null
+    },
+    {
+     "name": "Jordan Pokler",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Sebastian Hooshangian",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Luke Salas",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Joseph Roscoe",
+     "pos": "DM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Lewis Robinson",
+     "pos": "CM",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "David Molinari",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jack Frew",
+     "pos": "RB",
+     "nat": "SCO",
+     "no": null
+    },
+    {
+     "name": "Salem López",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Anthony Dolan",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Dean Hurley",
+     "pos": "RW",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Nicolás Falco",
+     "pos": "CM",
+     "nat": "ESP",
+     "no": null
+    },
+    {
+     "name": "Jay Patel",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Dominic Manno",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Broden Brown",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gregory John",
+     "pos": "CM",
+     "nat": "AUS",
+     "no": null
+    }
+   ]
+  },
+  {
+   "club": "Inglewood United",
+   "page": "Inglewood United",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Jordan Barbas",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Gianluca De Felice",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Phillip Klimoski",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Rostyn Griffiths",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Owen Goodliffe",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Ciaran Byrne",
+     "pos": "FW",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Ciarán Salinger",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Jordan Brown",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Filip Minić",
+     "pos": "LB",
+     "nat": "SRB",
+     "no": null
+    },
+    {
+     "name": "Kian McGuigan",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Harry Evans",
+     "pos": "FW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Shane McMonagle",
+     "pos": "CB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Martin Coughlan",
+     "pos": "CM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Carl Dias",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Galana Eba",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Ryan Hogan",
+     "pos": "DM",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Billy Baker",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Oliver Niyobuhugiro",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Mou Marial",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Hayden Palazzo",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Declan Hudson",
+     "pos": "LW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Jason Dunphy",
+     "pos": "RB",
+     "nat": "IRL",
+     "no": null
+    },
+    {
+     "name": "Luke Sprigg",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Levi Naumovski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Daniel Radeski",
+     "pos": "CB",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Liam Hudson",
+     "pos": "RW",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Spasoja Zestić",
+     "pos": "AM",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Stefan Poposki",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null
+    },
+    {
+     "name": "Adam Tong",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null
+    },
+    {
+     "name": "Raphael Kanzi",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null
+    }
+   ],
+   "coach": "Glen Grostate"
+  },
+  {
+   "club": "FREMANTLE CITY",
+   "page": "Fremantle City",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Charlie Bayliss",
+     "pos": "GK",
+     "nat": "ENG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Morgan Richards",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Robert Petkov",
+     "pos": "FW",
+     "nat": "MKD",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Giovanni Kachan",
+     "pos": "CM",
+     "nat": "BRA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Anthony Topini",
+     "pos": "CM",
+     "nat": "ITA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Elijah Haas",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Adam Carlino",
+     "pos": "FW",
+     "nat": "ITA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Dimitrij Blažeski",
+     "pos": "LB",
+     "nat": "MKD",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Todd Howarth",
+     "pos": "LW",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Riley van Dieken",
+     "pos": "LW",
+     "nat": "NED",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Harry Hall",
+     "pos": "RB",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Oliver Parry",
+     "pos": "LB",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Anton Guarino",
+     "pos": "CB",
+     "nat": "ITA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Joshua Macri",
+     "pos": "LB",
+     "nat": "ITA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Ayouba Kanneh",
+     "pos": "LB",
+     "nat": "GUI",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Damon Brun",
+     "pos": "LB",
+     "nat": "ENG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Nicolas Santalucia",
+     "pos": "LB",
+     "nat": "ITA",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Elias Leonidas",
+     "pos": "LB",
+     "nat": "BDI",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Darsi Mukunzi",
+     "pos": "LB",
+     "nat": "BDI",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  },
+  {
+   "club": "PERTH GLORY II",
+   "page": "Perth Glory",
+   "pageDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Cameron Cook",
+     "pos": "GK",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Adam Taggart",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Mustafa Amini",
+     "pos": "CM",
+     "nat": "AFG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Darryl Lachman",
+     "pos": "CB",
+     "nat": "CUW",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Aleksandar Šušnjar",
+     "pos": "CB",
+     "nat": "SRB",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Joshua Rawlins",
+     "pos": "CB",
+     "nat": "MAS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Mark Beevers",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Bruce Kamau",
+     "pos": "RW",
+     "nat": "KEN",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Johnny Koutroumbis",
+     "pos": "DM",
+     "nat": "GRE",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "David Williams",
+     "pos": "FW",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Antonis Martis",
+     "pos": "CM",
+     "nat": "CYP",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Kaelan Majekodunmi",
+     "pos": "CB",
+     "nat": "ENG",
+     "no": null,
+     "edition": "24.3.0"
+    },
+    {
+     "name": "Giordano Colli",
+     "pos": "RW",
+     "nat": "AUS",
+     "no": null,
+     "edition": "24.3.0"
+    }
+   ]
+  }
+ ]
+}

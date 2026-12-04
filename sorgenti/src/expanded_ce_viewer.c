@@ -526,6 +526,61 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
 }
 
 #ifndef EXP_CE_VIEWER_PURE
+/* 04/12/2026 (user): qualifying cups of a national cup, on the cup's own page. A qualifier is a cup without
+ * a menu button of its own whose winners the cup takes (CUP_WINNER with from/to). Read-only. */
+static uint32_t cv_qualifiers(const ExpCeDef *d,const ExpCeDef **out,uint32_t cap)
+{
+    uint32_t i,n=0u;
+    for(i=0u;d && i<d->nsources && n<cap;++i) {
+        const ExpCeSourceSpec *sp=&d->sources[i];
+        const ExpCeDef *q;
+        if(sp->source!=EXP_CE_SRC_CUP_WINNER || !sp->rank_from)continue;
+        q=ExpCe_Definition(sp->competition);
+        if(q && q->type==1u && !q->viewer_button)out[n++]=q;
+    }
+    return n;
+}
+int ExpCeViewer_HasQualifiers(uint32_t def_id)
+{
+    const ExpCeDef *q[1];
+    return cv_qualifiers(ExpCe_Definition(def_id),q,1u)!=0u;
+}
+static void cv_build_qualifiers(const ExpCeDef *d)
+{
+    const ExpCeDef *q[EXP_CE_MAX_SOURCES];
+    const uint32_t n=cv_qualifiers(d,q,EXP_CE_MAX_SOURCES);
+    char t[64],nm[48];
+    uint32_t i,j,p;
+    cv_def_name(d,nm,sizeof nm);
+    snprintf(t,sizeof t,"%.40s QUALIFYING",nm);
+    cv_begin(t);
+    for(i=0u;i<n;++i) {
+        const ExpCeEdition *played=NULL,*next=NULL;
+        for(j=0u;j<ExpCe_EditionCount();++j) {
+            const ExpCeEdition *e=ExpCe_EditionAt(j);
+            uint32_t f;
+            if(!e || e->def_id!=q[i]->id)continue;
+            for(f=0u;f<s_reg->fixture_count;++f)
+                if(ExpandedEditionKey_Equal(s_reg->fixtures[f].key.edition,e->key))break;
+            if(f<s_reg->fixture_count) {
+                if(!played || e->year>played->year)played=e;
+            } else if(e->state<EXP_CE_ED_COMPLETED && (!next || e->year<next->year))next=e;
+        }
+        cv_def_name(q[i],nm,sizeof nm);
+        cv_add(nm,"",CV_COLOR_HEAD);
+        if(played)
+            for(p=0u;p<q[i]->nphases;++p)cv_knockout(q[i],played,p);
+        if(next && (!played || next->year>played->year)) {
+            ExpandedWorldDate day={0};
+            if(next->key.start_day && ExpandedWorld_IndexToDate(next->key.start_day,&day))
+                snprintf(t,sizeof t,"TO BE PLAYED FROM %02u/%02u/%u",(unsigned)day.day,
+                         (unsigned)day.month,(unsigned)day.year);
+            else snprintf(t,sizeof t,"TO BE PLAYED IN %u",(unsigned)next->year);
+            cv_add(t,"",CV_COLOR_NORMAL);
+        } else if(!played)cv_add("DATE NOT AVAILABLE","",CV_COLOR_NORMAL);
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* menu                                                                 */
 /* ------------------------------------------------------------------ */
@@ -678,6 +733,17 @@ static int cv_show(void)
     ShowMenu(menu);
     s_cvMenu=saved;
     return 1;
+}
+
+int ExpCeViewer_OpenQualifiers(uint32_t def_id)
+{
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    if(!d || !ExpCeViewer_Active() || !ExpCeViewer_HasQualifiers(def_id))return 0;
+    s_reg=ExpandedUniversal_CarRegistry();
+    if(!s_reg)return 0;
+    cv_build_qualifiers(d);
+    s_listMode=0;s_pick=-1;
+    return cv_show();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1010,6 +1076,12 @@ int ExpCeViewer_OpenDefinition(uint32_t def_id)
         CvLine *line;
         if(e)key=e->key;
         cv_build_view(d,e);
+        if(s_lines && s_n<CV_MAX_LINES && ExpCeViewer_HasQualifiers(def_id)) {
+            memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
+            ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
+            snprintf(line->left,sizeof line->left,"QUALIFYING");
+            line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=2u;
+        }
         if(s_lines && s_n<CV_MAX_LINES) {
             memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
             ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
@@ -1018,6 +1090,7 @@ int ExpCeViewer_OpenDefinition(uint32_t def_id)
         }
         s_listMode=1;s_pick=-1;
         if(!cv_show())return 0;
+        if(s_pick==2){(void)ExpCeViewer_OpenQualifiers(def_id);continue;}
         if(s_pick!=1)return 1;
         (void)ExpCeViewer_OpenBasicRules(key);
     }

@@ -35,6 +35,13 @@
       "file": "teams/ENGLAND_2.json",
       "teams": 53,
       "country": 8
+    },
+    {
+      "number": 102,
+      "name": "AUSTRALIA",
+      "file": "teams/AUSTRALIA_2.json",
+      "teams": 31,
+      "country": 44
     }
   ],
   "aliases": [

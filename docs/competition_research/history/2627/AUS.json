@@ -1,0 +1,2417 @@
+{
+ "source": "REGIONAL_EXPANSION_RESEARCH.json regions.*.cutoffResultEvidence (secondary score sets, official reconciliation pending); results before 2026-07-01 only; NNSW round numbers derived from match order",
+ "leagues": [
+  {
+   "country": 44,
+   "comp_id": 88,
+   "division": 4,
+   "clubs": 12,
+   "year": 2026,
+   "edition_start": "2026-02-19",
+   "round_dates": [
+    "2026-02-21",
+    "2026-02-28",
+    "2026-03-07",
+    "2026-03-22",
+    "2026-03-28",
+    "2026-03-29",
+    "2026-04-18",
+    "2026-04-25",
+    "2026-05-02",
+    "2026-05-03",
+    "2026-05-04",
+    "2026-05-16",
+    "2026-06-05",
+    "2026-06-14",
+    "2026-07-01",
+    "2026-07-11",
+    "2026-07-12",
+    "2026-07-26",
+    "2026-07-27",
+    "2026-08-09",
+    "2026-08-10",
+    "2026-08-16"
+   ],
+   "played": [
+    {
+     "round": 1,
+     "home": "Kahibah",
+     "away": "Lambton Jaffas",
+     "hg": 0,
+     "ag": 5,
+     "date": "2026-02-19"
+    },
+    {
+     "round": 1,
+     "home": "Edgeworth Eagles",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-02-20"
+    },
+    {
+     "round": 1,
+     "home": "Valentine",
+     "away": "Belmont Swansea",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-02-21"
+    },
+    {
+     "round": 1,
+     "home": "WESTON BEARS",
+     "away": "Newcastle Olymp.",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-02-21"
+    },
+    {
+     "round": 1,
+     "home": "Cooks Hill Utd",
+     "away": "MAITLAND",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-02-22"
+    },
+    {
+     "round": 1,
+     "home": "Charlestown Azz.",
+     "away": "Adamstown",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-02-22"
+    },
+    {
+     "round": 2,
+     "home": "Broadmeadow Magic",
+     "away": "Valentine",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-02-27"
+    },
+    {
+     "round": 2,
+     "home": "Adamstown",
+     "away": "Kahibah",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-02-27"
+    },
+    {
+     "round": 2,
+     "home": "Lambton Jaffas",
+     "away": "Edgeworth Eagles",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 2,
+     "home": "MAITLAND",
+     "away": "WESTON BEARS",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 2,
+     "home": "Charlestown Azz.",
+     "away": "Newcastle Olymp.",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-03-01"
+    },
+    {
+     "round": 2,
+     "home": "Belmont Swansea",
+     "away": "Cooks Hill Utd",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-01"
+    },
+    {
+     "round": 3,
+     "home": "Kahibah",
+     "away": "Edgeworth Eagles",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-06"
+    },
+    {
+     "round": 3,
+     "home": "Valentine",
+     "away": "Cooks Hill Utd",
+     "hg": 0,
+     "ag": 6,
+     "date": "2026-03-06"
+    },
+    {
+     "round": 3,
+     "home": "Belmont Swansea",
+     "away": "MAITLAND",
+     "hg": 3,
+     "ag": 4,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 3,
+     "home": "WESTON BEARS",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 3,
+     "home": "Broadmeadow Magic",
+     "away": "Adamstown",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-13"
+    },
+    {
+     "round": 3,
+     "home": "Newcastle Olymp.",
+     "away": "Lambton Jaffas",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-05-10"
+    },
+    {
+     "round": 4,
+     "home": "Lambton Jaffas",
+     "away": "Broadmeadow Magic",
+     "hg": 2,
+     "ag": 5,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 4,
+     "home": "Belmont Swansea",
+     "away": "WESTON BEARS",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-03-13"
+    },
+    {
+     "round": 4,
+     "home": "Valentine",
+     "away": "MAITLAND",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 4,
+     "home": "Charlestown Azz.",
+     "away": "Kahibah",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-03-22"
+    },
+    {
+     "round": 4,
+     "home": "Adamstown",
+     "away": "Edgeworth Eagles",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-03-27"
+    },
+    {
+     "round": 4,
+     "home": "Cooks Hill Utd",
+     "away": "Newcastle Olymp.",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Lambton Jaffas",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 5,
+     "home": "Cooks Hill Utd",
+     "away": "Edgeworth Eagles",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 5,
+     "home": "Broadmeadow Magic",
+     "away": "Belmont Swansea",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 5,
+     "home": "MAITLAND",
+     "away": "Kahibah",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Newcastle Olymp.",
+     "away": "Adamstown",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-04-01"
+    },
+    {
+     "round": 5,
+     "home": "WESTON BEARS",
+     "away": "Valentine",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 6,
+     "home": "Kahibah",
+     "away": "Newcastle Olymp.",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-03-15"
+    },
+    {
+     "round": 6,
+     "home": "Edgeworth Eagles",
+     "away": "Valentine",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-20"
+    },
+    {
+     "round": 6,
+     "home": "Belmont Swansea",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-27"
+    },
+    {
+     "round": 6,
+     "home": "WESTON BEARS",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-03-29"
+    },
+    {
+     "round": 6,
+     "home": "Adamstown",
+     "away": "MAITLAND",
+     "hg": 2,
+     "ag": 5,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 6,
+     "home": "Lambton Jaffas",
+     "away": "Cooks Hill Utd",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-04-24"
+    },
+    {
+     "round": 7,
+     "home": "WESTON BEARS",
+     "away": "Cooks Hill Utd",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 7,
+     "home": "Edgeworth Eagles",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "MAITLAND",
+     "away": "Lambton Jaffas",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "Valentine",
+     "away": "Adamstown",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "Belmont Swansea",
+     "away": "Newcastle Olymp.",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-04-19"
+    },
+    {
+     "round": 7,
+     "home": "Kahibah",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-05-03"
+    },
+    {
+     "round": 8,
+     "home": "Newcastle Olymp.",
+     "away": "MAITLAND",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 8,
+     "home": "Lambton Jaffas",
+     "away": "Valentine",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 8,
+     "home": "Belmont Swansea",
+     "away": "Edgeworth Eagles",
+     "hg": 4,
+     "ag": 3,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 8,
+     "home": "Adamstown",
+     "away": "WESTON BEARS",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 8,
+     "home": "Cooks Hill Utd",
+     "away": "Kahibah",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 8,
+     "home": "Charlestown Azz.",
+     "away": "Broadmeadow Magic",
+     "hg": 3,
+     "ag": 5,
+     "date": "2026-05-10"
+    },
+    {
+     "round": 9,
+     "home": "Newcastle Olymp.",
+     "away": "Broadmeadow Magic",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 9,
+     "home": "Kahibah",
+     "away": "WESTON BEARS",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-19"
+    },
+    {
+     "round": 9,
+     "home": "Charlestown Azz.",
+     "away": "Valentine",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-26"
+    },
+    {
+     "round": 9,
+     "home": "Lambton Jaffas",
+     "away": "Belmont Swansea",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 9,
+     "home": "Cooks Hill Utd",
+     "away": "Adamstown",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 9,
+     "home": "Edgeworth Eagles",
+     "away": "MAITLAND",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 10,
+     "home": "Lambton Jaffas",
+     "away": "WESTON BEARS",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 10,
+     "home": "Kahibah",
+     "away": "Valentine",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-04-12"
+    },
+    {
+     "round": 10,
+     "home": "Broadmeadow Magic",
+     "away": "Cooks Hill Utd",
+     "hg": 6,
+     "ag": 0,
+     "date": "2026-04-17"
+    },
+    {
+     "round": 10,
+     "home": "Newcastle Olymp.",
+     "away": "Edgeworth Eagles",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 10,
+     "home": "MAITLAND",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 10,
+     "home": "Adamstown",
+     "away": "Belmont Swansea",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 11,
+     "home": "Broadmeadow Magic",
+     "away": "MAITLAND",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-04-24"
+    },
+    {
+     "round": 11,
+     "home": "Belmont Swansea",
+     "away": "Kahibah",
+     "hg": 6,
+     "ag": 3,
+     "date": "2026-04-26"
+    },
+    {
+     "round": 11,
+     "home": "Adamstown",
+     "away": "Lambton Jaffas",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-29"
+    },
+    {
+     "round": 11,
+     "home": "Valentine",
+     "away": "Newcastle Olymp.",
+     "hg": 1,
+     "ag": 6,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 11,
+     "home": "WESTON BEARS",
+     "away": "Edgeworth Eagles",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-03"
+    },
+    {
+     "round": 11,
+     "home": "Charlestown Azz.",
+     "away": "Cooks Hill Utd",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-06-24"
+    },
+    {
+     "round": 12,
+     "home": "MAITLAND",
+     "away": "Cooks Hill Utd",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-05-15"
+    },
+    {
+     "round": 12,
+     "home": "Lambton Jaffas",
+     "away": "Kahibah",
+     "hg": 4,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 12,
+     "home": "Adamstown",
+     "away": "Charlestown Azz.",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 12,
+     "home": "Belmont Swansea",
+     "away": "Valentine",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 12,
+     "home": "Broadmeadow Magic",
+     "away": "Edgeworth Eagles",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-05-17"
+    },
+    {
+     "round": 12,
+     "home": "Newcastle Olymp.",
+     "away": "WESTON BEARS",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-17"
+    },
+    {
+     "round": 13,
+     "home": "WESTON BEARS",
+     "away": "MAITLAND",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 13,
+     "home": "Cooks Hill Utd",
+     "away": "Belmont Swansea",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-06-05"
+    },
+    {
+     "round": 13,
+     "home": "Valentine",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "Edgeworth Eagles",
+     "away": "Lambton Jaffas",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-06-23"
+    },
+    {
+     "round": 13,
+     "home": "Kahibah",
+     "away": "Adamstown",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-06-24"
+    },
+    {
+     "round": 14,
+     "home": "MAITLAND",
+     "away": "Belmont Swansea",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 14,
+     "home": "Adamstown",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 5,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 15,
+     "home": "Adamstown",
+     "away": "Newcastle Olymp.",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 15,
+     "home": "Edgeworth Eagles",
+     "away": "Cooks Hill Utd",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 15,
+     "home": "Charlestown Azz.",
+     "away": "Lambton Jaffas",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-06-14"
+    },
+    {
+     "round": 15,
+     "home": "Belmont Swansea",
+     "away": "Broadmeadow Magic",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 16,
+     "home": "Cooks Hill Utd",
+     "away": "WESTON BEARS",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 17,
+     "home": "Lambton Jaffas",
+     "away": "Adamstown",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 18,
+     "home": "Broadmeadow Magic",
+     "away": "Lambton Jaffas",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-31"
+    },
+    {
+     "round": 18,
+     "home": "WESTON BEARS",
+     "away": "Belmont Swansea",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 18,
+     "home": "MAITLAND",
+     "away": "Valentine",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 18,
+     "home": "Kahibah",
+     "away": "Charlestown Azz.",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-06-21"
+    },
+    {
+     "round": 18,
+     "home": "Edgeworth Eagles",
+     "away": "Adamstown",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 18,
+     "home": "Newcastle Olymp.",
+     "away": "Cooks Hill Utd",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 19,
+     "home": "Newcastle Olymp.",
+     "away": "Kahibah",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-06-14"
+    },
+    {
+     "round": 19,
+     "home": "Valentine",
+     "away": "Edgeworth Eagles",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 19,
+     "home": "Charlestown Azz.",
+     "away": "Belmont Swansea",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 19,
+     "home": "Broadmeadow Magic",
+     "away": "WESTON BEARS",
+     "hg": 5,
+     "ag": 1,
+     "date": "2026-06-28"
+    },
+    {
+     "round": 20,
+     "home": "MAITLAND",
+     "away": "Newcastle Olymp.",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-21"
+    },
+    {
+     "round": 20,
+     "home": "Valentine",
+     "away": "Lambton Jaffas",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-27"
+    }
+   ],
+   "missing_first": [],
+   "deductions": []
+  },
+  {
+   "country": 44,
+   "comp_id": 88,
+   "division": 5,
+   "clubs": 12,
+   "year": 2026,
+   "edition_start": "2026-02-27",
+   "round_dates": [
+    "2026-03-01",
+    "2026-03-08",
+    "2026-03-15",
+    "2026-03-22",
+    "2026-03-29",
+    "2026-04-12",
+    "2026-04-19",
+    "2026-05-03",
+    "2026-05-10",
+    "2026-05-17",
+    "2026-05-24",
+    "2026-05-31",
+    "2026-06-07",
+    "2026-06-14",
+    "2026-06-21",
+    "2026-06-28",
+    "2026-07-05",
+    "2026-07-19",
+    "2026-07-26",
+    "2026-08-02",
+    "2026-08-09",
+    "2026-08-16"
+   ],
+   "played": [
+    {
+     "round": 1,
+     "home": "Croydon FC",
+     "away": "Para Hills",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-02-27"
+    },
+    {
+     "round": 1,
+     "home": "Playford City",
+     "away": "Adelaide Utd II",
+     "hg": 4,
+     "ag": 2,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "Campbelltown",
+     "away": "MetroStars",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "Adelaide Comets",
+     "away": "WT Birkalla",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "Adelaide City",
+     "away": "West Adelaide",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "FK BEOGRAD",
+     "away": "Sturt Lions",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 2,
+     "home": "Adelaide Utd II",
+     "away": "FK BEOGRAD",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-06"
+    },
+    {
+     "round": 2,
+     "home": "Sturt Lions",
+     "away": "West Adelaide",
+     "hg": 4,
+     "ag": 3,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Para Hills",
+     "away": "WT Birkalla",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Adelaide Comets",
+     "away": "Campbelltown",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "MetroStars",
+     "away": "Playford City",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Croydon FC",
+     "away": "Adelaide City",
+     "hg": 0,
+     "ag": 4,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 3,
+     "home": "WT Birkalla",
+     "away": "Campbelltown",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-03-13"
+    },
+    {
+     "round": 3,
+     "home": "FK BEOGRAD",
+     "away": "Para Hills",
+     "hg": 5,
+     "ag": 0,
+     "date": "2026-03-13"
+    },
+    {
+     "round": 3,
+     "home": "West Adelaide",
+     "away": "Adelaide Comets",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-03-13"
+    },
+    {
+     "round": 3,
+     "home": "Adelaide City",
+     "away": "Adelaide Utd II",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Sturt Lions",
+     "away": "MetroStars",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Playford City",
+     "away": "Croydon FC",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 4,
+     "home": "Adelaide Comets",
+     "away": "Adelaide Utd II",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-20"
+    },
+    {
+     "round": 4,
+     "home": "WT Birkalla",
+     "away": "FK BEOGRAD",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-20"
+    },
+    {
+     "round": 4,
+     "home": "MetroStars",
+     "away": "Adelaide City",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Para Hills",
+     "away": "Sturt Lions",
+     "hg": 0,
+     "ag": 5,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Croydon FC",
+     "away": "West Adelaide",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Campbelltown",
+     "away": "Playford City",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 5,
+     "home": "FK BEOGRAD",
+     "away": "Playford City",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-27"
+    },
+    {
+     "round": 5,
+     "home": "Adelaide City",
+     "away": "Adelaide Comets",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Sturt Lions",
+     "away": "WT Birkalla",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "MetroStars",
+     "away": "Para Hills",
+     "hg": 7,
+     "ag": 0,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "West Adelaide",
+     "away": "Campbelltown",
+     "hg": 4,
+     "ag": 4,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Adelaide Utd II",
+     "away": "Croydon FC",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-29"
+    },
+    {
+     "round": 6,
+     "home": "WT Birkalla",
+     "away": "MetroStars",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-04-10"
+    },
+    {
+     "round": 6,
+     "home": "Croydon FC",
+     "away": "Adelaide Comets",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 6,
+     "home": "Para Hills",
+     "away": "Adelaide City",
+     "hg": 1,
+     "ag": 3,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 6,
+     "home": "Campbelltown",
+     "away": "Adelaide Utd II",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 6,
+     "home": "Playford City",
+     "away": "Sturt Lions",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 6,
+     "home": "West Adelaide",
+     "away": "FK BEOGRAD",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-04-11"
+    },
+    {
+     "round": 7,
+     "home": "Croydon FC",
+     "away": "WT Birkalla",
+     "hg": 4,
+     "ag": 2,
+     "date": "2026-04-17"
+    },
+    {
+     "round": 7,
+     "home": "Adelaide Comets",
+     "away": "Playford City",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-17"
+    },
+    {
+     "round": 7,
+     "home": "Sturt Lions",
+     "away": "Adelaide City",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "Para Hills",
+     "away": "Campbelltown",
+     "hg": 0,
+     "ag": 5,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "MetroStars",
+     "away": "FK BEOGRAD",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 7,
+     "home": "Adelaide Utd II",
+     "away": "West Adelaide",
+     "hg": 4,
+     "ag": 0,
+     "date": "2026-04-19"
+    },
+    {
+     "round": 8,
+     "home": "Campbelltown",
+     "away": "Croydon FC",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-01"
+    },
+    {
+     "round": 8,
+     "home": "WT Birkalla",
+     "away": "Adelaide City",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-05-01"
+    },
+    {
+     "round": 8,
+     "home": "Sturt Lions",
+     "away": "Adelaide Utd II",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 8,
+     "home": "Playford City",
+     "away": "Para Hills",
+     "hg": 8,
+     "ag": 1,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 8,
+     "home": "FK BEOGRAD",
+     "away": "Adelaide Comets",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 8,
+     "home": "West Adelaide",
+     "away": "MetroStars",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-05-02"
+    },
+    {
+     "round": 9,
+     "home": "WT Birkalla",
+     "away": "Playford City",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 9,
+     "home": "Adelaide Comets",
+     "away": "Sturt Lions",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 9,
+     "home": "Croydon FC",
+     "away": "FK BEOGRAD",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 9,
+     "home": "Para Hills",
+     "away": "West Adelaide",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 9,
+     "home": "Adelaide City",
+     "away": "Campbelltown",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 9,
+     "home": "Adelaide Utd II",
+     "away": "MetroStars",
+     "hg": 1,
+     "ag": 6,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 10,
+     "home": "Sturt Lions",
+     "away": "Croydon FC",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Playford City",
+     "away": "Adelaide City",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "West Adelaide",
+     "away": "WT Birkalla",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Para Hills",
+     "away": "Adelaide Utd II",
+     "hg": 0,
+     "ag": 2,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "MetroStars",
+     "away": "Adelaide Comets",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "FK BEOGRAD",
+     "away": "Campbelltown",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 11,
+     "home": "Croydon FC",
+     "away": "MetroStars",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Adelaide City",
+     "away": "FK BEOGRAD",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Playford City",
+     "away": "West Adelaide",
+     "hg": 1,
+     "ag": 4,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Campbelltown",
+     "away": "Sturt Lions",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Adelaide Utd II",
+     "away": "WT Birkalla",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Adelaide Comets",
+     "away": "Para Hills",
+     "hg": 4,
+     "ag": 0,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 12,
+     "home": "WT Birkalla",
+     "away": "Adelaide Comets",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-05-29"
+    },
+    {
+     "round": 12,
+     "home": "Para Hills",
+     "away": "Croydon FC",
+     "hg": 1,
+     "ag": 5,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 12,
+     "home": "Sturt Lions",
+     "away": "FK BEOGRAD",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 12,
+     "home": "Adelaide Utd II",
+     "away": "Playford City",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 12,
+     "home": "MetroStars",
+     "away": "Campbelltown",
+     "hg": 4,
+     "ag": 0,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 12,
+     "home": "West Adelaide",
+     "away": "Adelaide City",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-31"
+    },
+    {
+     "round": 13,
+     "home": "Adelaide City",
+     "away": "Sturt Lions",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-06-05"
+    },
+    {
+     "round": 13,
+     "home": "WT Birkalla",
+     "away": "Croydon FC",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-05"
+    },
+    {
+     "round": 13,
+     "home": "Playford City",
+     "away": "Adelaide Comets",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "Campbelltown",
+     "away": "Para Hills",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "FK BEOGRAD",
+     "away": "MetroStars",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "West Adelaide",
+     "away": "Adelaide Utd II",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-06-07"
+    },
+    {
+     "round": 14,
+     "home": "Campbelltown",
+     "away": "WT Birkalla",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-06-12"
+    },
+    {
+     "round": 14,
+     "home": "Adelaide Comets",
+     "away": "West Adelaide",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-06-12"
+    },
+    {
+     "round": 14,
+     "home": "Croydon FC",
+     "away": "Playford City",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "Adelaide Utd II",
+     "away": "Adelaide City",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "Para Hills",
+     "away": "FK BEOGRAD",
+     "hg": 1,
+     "ag": 5,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "MetroStars",
+     "away": "Sturt Lions",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 15,
+     "home": "Sturt Lions",
+     "away": "Para Hills",
+     "hg": 6,
+     "ag": 0,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Adelaide Utd II",
+     "away": "Adelaide Comets",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Playford City",
+     "away": "Campbelltown",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "West Adelaide",
+     "away": "Croydon FC",
+     "hg": 5,
+     "ag": 5,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "FK BEOGRAD",
+     "away": "WT Birkalla",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Adelaide City",
+     "away": "MetroStars",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 16,
+     "home": "Croydon FC",
+     "away": "Adelaide Utd II",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-06-26"
+    },
+    {
+     "round": 16,
+     "home": "WT Birkalla",
+     "away": "Sturt Lions",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-06-26"
+    },
+    {
+     "round": 16,
+     "home": "Adelaide Comets",
+     "away": "Adelaide City",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-06-26"
+    },
+    {
+     "round": 16,
+     "home": "Para Hills",
+     "away": "MetroStars",
+     "hg": 0,
+     "ag": 9,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "Campbelltown",
+     "away": "West Adelaide",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "Playford City",
+     "away": "FK BEOGRAD",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-06-27"
+    }
+   ],
+   "missing_first": [],
+   "deductions": []
+  },
+  {
+   "country": 44,
+   "comp_id": 88,
+   "division": 6,
+   "clubs": 12,
+   "year": 2026,
+   "edition_start": "2026-02-27",
+   "round_dates": [
+    "2026-02-28",
+    "2026-03-07",
+    "2026-03-14",
+    "2026-03-21",
+    "2026-03-28",
+    "2026-04-04",
+    "2026-04-18",
+    "2026-04-25",
+    "2026-05-09",
+    "2026-05-16",
+    "2026-05-23",
+    "2026-05-30",
+    "2026-06-06",
+    "2026-06-13",
+    "2026-06-20",
+    "2026-06-27",
+    "2026-07-04",
+    "2026-07-18",
+    "2026-07-25",
+    "2026-08-01",
+    "2026-08-15",
+    "2026-08-22"
+   ],
+   "played": [
+    {
+     "round": 1,
+     "home": "BAYSWATER CITY",
+     "away": "Balcatta Etna",
+     "hg": 7,
+     "ag": 0,
+     "date": "2026-02-27"
+    },
+    {
+     "round": 1,
+     "home": "Perth SC",
+     "away": "Olympic Kingsway",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-02-27"
+    },
+    {
+     "round": 1,
+     "home": "Armadale",
+     "away": "Western Knights",
+     "hg": 1,
+     "ag": 4,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "Perth RedStar",
+     "away": "Dianella Eagles",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "Sorrento FC",
+     "away": "Perth Glory II",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 1,
+     "home": "FREMANTLE CITY",
+     "away": "Stirling Maced.",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-02-28"
+    },
+    {
+     "round": 2,
+     "home": "Perth SC",
+     "away": "Perth Glory II",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-03-06"
+    },
+    {
+     "round": 2,
+     "home": "BAYSWATER CITY",
+     "away": "Armadale",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-06"
+    },
+    {
+     "round": 2,
+     "home": "Western Knights",
+     "away": "Dianella Eagles",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Perth RedStar",
+     "away": "Olympic Kingsway",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Balcatta Etna",
+     "away": "FREMANTLE CITY",
+     "hg": 3,
+     "ag": 4,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 2,
+     "home": "Sorrento FC",
+     "away": "Stirling Maced.",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-03-07"
+    },
+    {
+     "round": 3,
+     "home": "Perth RedStar",
+     "away": "BAYSWATER CITY",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Stirling Maced.",
+     "away": "Perth Glory II",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Western Knights",
+     "away": "FREMANTLE CITY",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Balcatta Etna",
+     "away": "Olympic Kingsway",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Sorrento FC",
+     "away": "Dianella Eagles",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 3,
+     "home": "Perth SC",
+     "away": "Armadale",
+     "hg": 6,
+     "ag": 5,
+     "date": "2026-03-14"
+    },
+    {
+     "round": 4,
+     "home": "BAYSWATER CITY",
+     "away": "Western Knights",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-03-20"
+    },
+    {
+     "round": 4,
+     "home": "Perth RedStar",
+     "away": "Perth Glory II",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Perth SC",
+     "away": "Balcatta Etna",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Dianella Eagles",
+     "away": "FREMANTLE CITY",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Stirling Maced.",
+     "away": "Olympic Kingsway",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 4,
+     "home": "Armadale",
+     "away": "Sorrento FC",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-03-21"
+    },
+    {
+     "round": 5,
+     "home": "Western Knights",
+     "away": "Perth RedStar",
+     "hg": 4,
+     "ag": 2,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "FREMANTLE CITY",
+     "away": "Armadale",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Stirling Maced.",
+     "away": "Perth SC",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Olympic Kingsway",
+     "away": "Perth Glory II",
+     "hg": 4,
+     "ag": 2,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Dianella Eagles",
+     "away": "BAYSWATER CITY",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-03-28"
+    },
+    {
+     "round": 5,
+     "home": "Sorrento FC",
+     "away": "Balcatta Etna",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-08"
+    },
+    {
+     "round": 6,
+     "home": "Perth SC",
+     "away": "Dianella Eagles",
+     "hg": 2,
+     "ag": 0,
+     "date": "2026-04-02"
+    },
+    {
+     "round": 6,
+     "home": "BAYSWATER CITY",
+     "away": "FREMANTLE CITY",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-04-02"
+    },
+    {
+     "round": 6,
+     "home": "Perth RedStar",
+     "away": "Stirling Maced.",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-02"
+    },
+    {
+     "round": 6,
+     "home": "Olympic Kingsway",
+     "away": "Armadale",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-04-04"
+    },
+    {
+     "round": 6,
+     "home": "Sorrento FC",
+     "away": "Western Knights",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-04-04"
+    },
+    {
+     "round": 6,
+     "home": "Balcatta Etna",
+     "away": "Perth Glory II",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-04"
+    },
+    {
+     "round": 7,
+     "home": "Olympic Kingsway",
+     "away": "Dianella Eagles",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-29"
+    },
+    {
+     "round": 7,
+     "home": "FREMANTLE CITY",
+     "away": "Perth RedStar",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 7,
+     "home": "Stirling Maced.",
+     "away": "Balcatta Etna",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 7,
+     "home": "Sorrento FC",
+     "away": "BAYSWATER CITY",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 7,
+     "home": "Armadale",
+     "away": "Perth Glory II",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 7,
+     "home": "Western Knights",
+     "away": "Perth SC",
+     "hg": 3,
+     "ag": 4,
+     "date": "2026-05-30"
+    },
+    {
+     "round": 8,
+     "home": "BAYSWATER CITY",
+     "away": "Perth SC",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-04-24"
+    },
+    {
+     "round": 8,
+     "home": "Balcatta Etna",
+     "away": "Perth RedStar",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 8,
+     "home": "Olympic Kingsway",
+     "away": "Western Knights",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 8,
+     "home": "Dianella Eagles",
+     "away": "Perth Glory II",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 8,
+     "home": "Armadale",
+     "away": "Stirling Maced.",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 8,
+     "home": "FREMANTLE CITY",
+     "away": "Sorrento FC",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-04-25"
+    },
+    {
+     "round": 9,
+     "home": "BAYSWATER CITY",
+     "away": "Olympic Kingsway",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 9,
+     "home": "Perth SC",
+     "away": "FREMANTLE CITY",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 9,
+     "home": "Perth RedStar",
+     "away": "Sorrento FC",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-05-08"
+    },
+    {
+     "round": 9,
+     "home": "Perth Glory II",
+     "away": "Western Knights",
+     "hg": 3,
+     "ag": 1,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 9,
+     "home": "Armadale",
+     "away": "Balcatta Etna",
+     "hg": 5,
+     "ag": 0,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 9,
+     "home": "Stirling Maced.",
+     "away": "Dianella Eagles",
+     "hg": 3,
+     "ag": 4,
+     "date": "2026-05-09"
+    },
+    {
+     "round": 10,
+     "home": "Perth RedStar",
+     "away": "Armadale",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Sorrento FC",
+     "away": "Perth SC",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Dianella Eagles",
+     "away": "Balcatta Etna",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Western Knights",
+     "away": "Stirling Maced.",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "Perth Glory II",
+     "away": "BAYSWATER CITY",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 10,
+     "home": "FREMANTLE CITY",
+     "away": "Olympic Kingsway",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-16"
+    },
+    {
+     "round": 11,
+     "home": "Perth RedStar",
+     "away": "Perth SC",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-05-22"
+    },
+    {
+     "round": 11,
+     "home": "Dianella Eagles",
+     "away": "Armadale",
+     "hg": 2,
+     "ag": 2,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Sorrento FC",
+     "away": "Olympic Kingsway",
+     "hg": 1,
+     "ag": 4,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Balcatta Etna",
+     "away": "Western Knights",
+     "hg": 0,
+     "ag": 0,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "FREMANTLE CITY",
+     "away": "Perth Glory II",
+     "hg": 4,
+     "ag": 3,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 11,
+     "home": "Stirling Maced.",
+     "away": "BAYSWATER CITY",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-05-23"
+    },
+    {
+     "round": 12,
+     "home": "Balcatta Etna",
+     "away": "BAYSWATER CITY",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 12,
+     "home": "Olympic Kingsway",
+     "away": "Perth SC",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 12,
+     "home": "Western Knights",
+     "away": "Armadale",
+     "hg": 5,
+     "ag": 4,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 12,
+     "home": "Perth Glory II",
+     "away": "Sorrento FC",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 12,
+     "home": "Stirling Maced.",
+     "away": "FREMANTLE CITY",
+     "hg": 3,
+     "ag": 2,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 12,
+     "home": "Dianella Eagles",
+     "away": "Perth RedStar",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-04-18"
+    },
+    {
+     "round": 13,
+     "home": "Perth SC",
+     "away": "Stirling Maced.",
+     "hg": 3,
+     "ag": 3,
+     "date": "2026-06-05"
+    },
+    {
+     "round": 13,
+     "home": "BAYSWATER CITY",
+     "away": "Dianella Eagles",
+     "hg": 4,
+     "ag": 3,
+     "date": "2026-06-05"
+    },
+    {
+     "round": 13,
+     "home": "Perth RedStar",
+     "away": "Western Knights",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "Balcatta Etna",
+     "away": "Sorrento FC",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "Armadale",
+     "away": "FREMANTLE CITY",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 13,
+     "home": "Perth Glory II",
+     "away": "Olympic Kingsway",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-06-06"
+    },
+    {
+     "round": 14,
+     "home": "Perth Glory II",
+     "away": "Perth SC",
+     "hg": 2,
+     "ag": 4,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "Armadale",
+     "away": "BAYSWATER CITY",
+     "hg": 0,
+     "ag": 5,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "FREMANTLE CITY",
+     "away": "Balcatta Etna",
+     "hg": 5,
+     "ag": 2,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "Dianella Eagles",
+     "away": "Western Knights",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 14,
+     "home": "Stirling Maced.",
+     "away": "Sorrento FC",
+     "hg": 0,
+     "ag": 1,
+     "date": "2026-06-13"
+    },
+    {
+     "round": 15,
+     "home": "Western Knights",
+     "away": "BAYSWATER CITY",
+     "hg": 4,
+     "ag": 4,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Perth Glory II",
+     "away": "Perth RedStar",
+     "hg": 1,
+     "ag": 2,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Sorrento FC",
+     "away": "Armadale",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Balcatta Etna",
+     "away": "Perth SC",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "FREMANTLE CITY",
+     "away": "Dianella Eagles",
+     "hg": 1,
+     "ag": 0,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 15,
+     "home": "Olympic Kingsway",
+     "away": "Stirling Maced.",
+     "hg": 0,
+     "ag": 3,
+     "date": "2026-06-20"
+    },
+    {
+     "round": 16,
+     "home": "BAYSWATER CITY",
+     "away": "Perth RedStar",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-06-26"
+    },
+    {
+     "round": 16,
+     "home": "Perth Glory II",
+     "away": "Stirling Maced.",
+     "hg": 1,
+     "ag": 1,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "FREMANTLE CITY",
+     "away": "Western Knights",
+     "hg": 3,
+     "ag": 0,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "Olympic Kingsway",
+     "away": "Balcatta Etna",
+     "hg": 5,
+     "ag": 4,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "Armadale",
+     "away": "Perth SC",
+     "hg": 1,
+     "ag": 4,
+     "date": "2026-06-27"
+    },
+    {
+     "round": 16,
+     "home": "Dianella Eagles",
+     "away": "Sorrento FC",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-06-27"
+    }
+   ],
+   "missing_first": [],
+   "deductions": []
+  }
+ ]
+}

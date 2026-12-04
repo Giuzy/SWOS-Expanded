@@ -9,6 +9,7 @@ Sostituisce ogni indicazione precedente sulla fonte dei numeri.
 - Valori originali EFEM, senza conversioni in raccolta.
 - Valori FM ed EFEM mai mescolati. I dati FM già raccolti (`SWOS_Roster_Research/results_2627/fminside/`) si conservano con la loro provenienza.
 - Altre fonti solo per completare rose, allenatori, presidenti, stemmi e maglie.
+- Se un club o un dato manca in FM27, si guarda l'edizione precedente più recente (regola utente, 04/12/2026): si segna l'edizione di provenienza e non si sovrascrive un dato FM27.
 - Dato non disponibile = mancante, mai inventato.
 - La conversione nella scala di SWOS sarà un algoritmo universale, da definire.
 

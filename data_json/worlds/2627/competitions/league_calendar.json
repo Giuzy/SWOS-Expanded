@@ -15,7 +15,7 @@
     "Research-backed windows for row186 and rows207–210 are not complete rules, round-by-round profiles or a historical import.",
     "A league with no row here, or impossible data, is fail-closed: no invented dates."
   ],
-  "count": 111,
+  "count": 114,
   "leagues": [
     {
       "id": "_italianLeague",
@@ -5578,8 +5578,16 @@
     {
       "id": "_australianLeague",
       "team_number": 44,
-      "exchange": {"champion_competition": 2884098, "relegate_rank": 12, "routing": [{"division": 1, "clubs": ["44:5", "44:12", "44:7", "44:9"]}, {"division": 2, "clubs": ["44:4", "44:6", "44:2", "44:10"]}, {"division": 3, "clubs": ["44:11", "44:1", "44:3", "44:8"]}], "provenance": "USER_APPROVED_DESIGN 25/11/2026 (docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json row207 gameRuleExtension20261125): the Australian Championship winner, when not already an A-League club, replaces the club ranked 12th of the regular season; the relegated club returns to its assigned region (routing = initialRegionalRouting; keys are stable world-pack club keys); region sizes are kept through each pyramid bottom pool; a winner that is already in the A-League causes no movement"},
-      "match_override": {"bench": 7, "subs": 5, "windows": 3, "halftime_free": 1, "et_extra_subs": 1, "et_extra_windows": 1, "provenance": "GAME_TEMPLATE", "source": "A-League Men 2026/27 (docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json row207 ruleEvidence): 5 substitutions, +1 in extra time, bench minimum 5 and 6/7 with 2/3 eligible young players; the maximum 7 is used because the youth condition is not modelled; 3 windows with a free half-time is the Australian pattern of the other cards"},
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "GAME_TEMPLATE",
+        "source": "A-League Men 2026/27 (docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json row207 ruleEvidence): 5 substitutions, +1 in extra time, bench minimum 5 and 6/7 with 2/3 eligible young players; the maximum 7 is used because the youth condition is not modelled; 3 windows with a free half-time is the Australian pattern of the other cards"
+      },
       "comp_id": 88,
       "first_match": "10-16",
       "last_match": "05-09",
@@ -5599,7 +5607,44 @@
       ],
       "division": 0,
       "template_scope": "row207 GAME_TEMPLATE_2026; 26 equivalent rounds, six documented rivalry pairs; finals attached to same edition; split matchweeks pending",
-      "authentic_regulation": {"status":"RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE","research":"docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row207","bench":{"minimum":5,"maximum":7,"thresholds":[{"eligiblePlayers":2,"bench":6},{"eligiblePlayers":3,"bench":7}],"eligibleBornOnOrAfter":"2003-01-01","eligibleNationality":"AUS; NZL for New Zealand clubs","countIn":"STARTING_LIST","notOnlyStartingXI":true,"perClub":true},"goalkeeper_required":true,"subs":5,"windows":3,"halftime_free":true,"et_extra_subs":1,"et_extra_windows":1,"before_et_free":true,"et_halftime_free":true,"carry_unused_subs":true,"carry_unused_windows":true,"add_bench_at_et":false,"extra_time_minutes":30,"scope":"A-League Men 2026/27; extra allowances only when ET is played in finals, second leg for two-leg ties","provenance":"V/P","concussion_additional":1},
+      "authentic_regulation": {
+        "status": "RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE",
+        "research": "docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row207",
+        "bench": {
+          "minimum": 5,
+          "maximum": 7,
+          "thresholds": [
+            {
+              "eligiblePlayers": 2,
+              "bench": 6
+            },
+            {
+              "eligiblePlayers": 3,
+              "bench": 7
+            }
+          ],
+          "eligibleBornOnOrAfter": "2003-01-01",
+          "eligibleNationality": "AUS; NZL for New Zealand clubs",
+          "countIn": "STARTING_LIST",
+          "notOnlyStartingXI": true,
+          "perClub": true
+        },
+        "goalkeeper_required": true,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": true,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "before_et_free": true,
+        "et_halftime_free": true,
+        "carry_unused_subs": true,
+        "carry_unused_windows": true,
+        "add_bench_at_et": false,
+        "extra_time_minutes": 30,
+        "scope": "A-League Men 2026/27; extra allowances only when ET is played in finals, second leg for two-leg ties",
+        "provenance": "V/P",
+        "concussion_additional": 1
+      },
       "extra_rounds": 4,
       "rivalries": [
         {
@@ -5747,6 +5792,509 @@
       "authentic_regulation": {"status":"RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE","research":"docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row210","bench":6,"goalkeeper_required":false,"subs":5,"windows":3,"halftime_free":true,"et_extra_subs":1,"et_extra_windows":1,"before_et_free":true,"et_halftime_free":true,"carry_unused_subs":true,"carry_unused_windows":true,"add_bench_at_et":false,"extra_time_minutes":30,"scope":"NPL Queensland senior; ET only finals","provenance":"V_TEXT"},
       "pool": {"direct": 2, "playoff": 0, "provenance": "USER_APPROVED_GAME_POLICY (bottom_pools.json): two direct exchanges with the reserve pool; roles by deterministic CE draw"},
       "finals": {"qualify":4,"provenance":"GAME_TEMPLATE_2026; row210 finals: QF 1v2, EF 3v4, PF loser(QF) v winner(EF), GF winner(QF) v winner(PF); extra time 30 and penalties; days relative to the end of the regular season are a game template","phases":[{"kind":"KNOCKOUT","pairing":"SOURCES","higher_home":1,"ties":[{"home":{"rank":1},"away":{"rank":2}},{"home":{"rank":3},"away":{"rank":4}}],"match":{"legs":1,"extra_time":1,"penalties":1,"away_goals":0},"after_phase_end":{"phase":0,"days":[7]}},{"kind":"KNOCKOUT","pairing":"SOURCES","higher_home":1,"ties":[{"home":{"loser":[1,1]},"away":{"winner":[1,2]}}],"match":{"legs":1,"extra_time":1,"penalties":1,"away_goals":0},"after_phase_end":{"phase":0,"days":[14]}},{"kind":"KNOCKOUT","pairing":"SOURCES","higher_home":1,"ties":[{"home":{"winner":[1,1]},"away":{"winner":[2,1]}}],"match":{"legs":1,"extra_time":1,"penalties":1,"away_goals":0},"after_phase_end":{"phase":0,"days":[21]}}]}
+    },
+    {
+      "id": "_australianLeague",
+      "team_number": 44,
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 0,
+        "et_extra_windows": 1,
+        "provenance": "GAME_TEMPLATE",
+        "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+      },
+      "comp_id": 88,
+      "first_match": "02-19",
+      "last_match": "08-16",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 4,
+      "template_scope": "NPL Northern NSW 2026",
+      "authentic_regulation": {
+        "status": "RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE",
+        "research": "docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row210",
+        "bench": 6,
+        "goalkeeper_required": false,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": true,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "before_et_free": true,
+        "et_halftime_free": true,
+        "carry_unused_subs": true,
+        "carry_unused_windows": true,
+        "add_bench_at_et": false,
+        "extra_time_minutes": 30,
+        "scope": "NPL Queensland senior; ET only finals",
+        "provenance": "V_TEXT"
+      },
+      "finals": {
+        "qualify": 5,
+        "provenance": "VERIFIED rules 2026 NNSW: top five, double chance, six single matches; game days from the end of the regular season",
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                7
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "rank": 2
+                },
+                "away": {
+                  "rank": 3
+                }
+              },
+              {
+                "home": {
+                  "rank": 4
+                },
+                "away": {
+                  "rank": 5
+                }
+              }
+            ]
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                14
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "rank": 1
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    1
+                  ]
+                }
+              },
+              {
+                "home": {
+                  "loser": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                21
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "loser": [
+                    2,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    2,
+                    2
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                28
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "winner": [
+                    2,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    3,
+                    1
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pool": {
+        "direct": 1,
+        "playoff": 0,
+        "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+      },
+      "playout": {
+        "rank_hi": 11,
+        "rank_lo": 12,
+        "relegated_total": 1,
+        "provenance": "rules 2026: 12th down directly, 11th plays off against a lower-tier challenger (one match in game)",
+        "kind": "KNOCKOUT",
+        "pairing": "LISTED",
+        "higher_home": 1,
+        "match": {
+          "legs": 1,
+          "extra_time": 1,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "after_phase_end": {
+          "phase": 0,
+          "days": [
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "_australianLeague",
+      "team_number": 44,
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "GAME_TEMPLATE",
+        "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+      },
+      "comp_id": 88,
+      "first_match": "02-27",
+      "last_match": "08-16",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 5,
+      "template_scope": "NPL South Australia 2026",
+      "authentic_regulation": {
+        "status": "RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE",
+        "research": "docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row210",
+        "bench": 6,
+        "goalkeeper_required": false,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": true,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "before_et_free": true,
+        "et_halftime_free": true,
+        "carry_unused_subs": true,
+        "carry_unused_windows": true,
+        "add_bench_at_et": false,
+        "extra_time_minutes": 30,
+        "scope": "NPL Queensland senior; ET only finals",
+        "provenance": "V_TEXT"
+      },
+      "finals": {
+        "qualify": 6,
+        "provenance": "Football SA 2026 year book (indexed, partial): 3v6, 4v5, two-leg semi-finals, final; game days",
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                6
+              ]
+            },
+            "byes": 2
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 2,
+            "match": {
+              "legs": 2,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                13,
+                20
+              ]
+            }
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "RESEED_TABLE",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                27
+              ]
+            }
+          }
+        ]
+      },
+      "pool": {
+        "direct": 2,
+        "playoff": 0,
+        "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+      }
+    },
+    {
+      "id": "_australianLeague",
+      "team_number": 44,
+      "match_override": {
+        "bench": 7,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "provenance": "GAME_TEMPLATE",
+        "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+      },
+      "comp_id": 88,
+      "first_match": "02-27",
+      "last_match": "08-22",
+      "last_match_year_offset": 0,
+      "match_weekdays": "SAT",
+      "extra_weekdays": "WED",
+      "min_rest_days": 3,
+      "breaks": [],
+      "division": 6,
+      "template_scope": "NPL Western Australia 2026",
+      "authentic_regulation": {
+        "status": "RESEARCH_HANDOFF_NOT_CONSUMED_BY_CE",
+        "research": "docs/competition_research/OCEANIA/AUS/2627/LEAGUE_DIVISION.json#row210",
+        "bench": 6,
+        "goalkeeper_required": false,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": true,
+        "et_extra_subs": 1,
+        "et_extra_windows": 1,
+        "before_et_free": true,
+        "et_halftime_free": true,
+        "carry_unused_subs": true,
+        "carry_unused_windows": true,
+        "add_bench_at_et": false,
+        "extra_time_minutes": 30,
+        "scope": "NPL Queensland senior; ET only finals",
+        "provenance": "V_TEXT"
+      },
+      "finals": {
+        "qualify": 4,
+        "provenance": "Football West 2026 art.57.1: 1v2, 3v4, loser v winner, final; game days",
+        "phases": [
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                7
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "rank": 1
+                },
+                "away": {
+                  "rank": 2
+                }
+              },
+              {
+                "home": {
+                  "rank": 3
+                },
+                "away": {
+                  "rank": 4
+                }
+              }
+            ]
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                14
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "loser": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "KNOCKOUT",
+            "pairing": "SOURCES",
+            "higher_home": 1,
+            "match": {
+              "legs": 1,
+              "extra_time": 1,
+              "penalties": 1,
+              "away_goals": 0
+            },
+            "after_phase_end": {
+              "phase": 0,
+              "days": [
+                21
+              ]
+            },
+            "ties": [
+              {
+                "home": {
+                  "winner": [
+                    1,
+                    1
+                  ]
+                },
+                "away": {
+                  "winner": [
+                    2,
+                    1
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pool": {
+        "direct": 1,
+        "playoff": 0,
+        "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+      },
+      "playout": {
+        "rank_hi": 11,
+        "rank_lo": 12,
+        "relegated_total": 1,
+        "provenance": "rules 2026: 12th down directly, 11th plays off against a lower-tier challenger (one match in game)",
+        "kind": "KNOCKOUT",
+        "pairing": "LISTED",
+        "higher_home": 1,
+        "match": {
+          "legs": 1,
+          "extra_time": 1,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "after_phase_end": {
+          "phase": 0,
+          "days": [
+            5
+          ]
+        }
+      }
     },
     {
       "id": "_austrianLeague",

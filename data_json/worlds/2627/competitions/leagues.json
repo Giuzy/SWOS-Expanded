@@ -397,7 +397,7 @@
         "team_list_offset": 0,
         "seed_reorder_flag": 0
       },
-      "divisions_count": 4,
+      "divisions_count": 7,
       "rounds": 2,
       "points_for_win": 3,
       "substitutes": 3,
@@ -434,6 +434,30 @@
           "relegated": 0,
           "relegated_po": 0,
           "qualifier_link_offset": 0
+        },
+        {
+          "teams": 12,
+          "promoted": 0,
+          "promoted_po": 0,
+          "relegated": 0,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
+        },
+        {
+          "teams": 12,
+          "promoted": 0,
+          "promoted_po": 0,
+          "relegated": 0,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
+        },
+        {
+          "teams": 12,
+          "promoted": 0,
+          "promoted_po": 0,
+          "relegated": 0,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
         }
       ],
       "reserved1": 0,
@@ -445,7 +469,13 @@
         "NPL VICTORIA",
         "NPL VICTORIA",
         "NPL QUEENSLAND",
-        "NPL QUEENSLAND"
+        "NPL QUEENSLAND",
+        "NPL NORTHERN NSW",
+        "NPL NNSW",
+        "NPL SOUTH AUSTRALIA",
+        "NPL SA",
+        "NPL WESTERN AUSTRALIA",
+        "NPL WA"
       ],
       "season_start_date": null,
       "season_expiry_date": null,

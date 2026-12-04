@@ -167,8 +167,17 @@ static void ce_native_cup_rules(MenuEntry *entry)
     if(s_ceNativeCup.active)(void)ExpCeViewer_OpenBasicRules(s_ceNativeCup.edition);
     DrawMenu();
 }
+static void ce_native_cup_qualifiers(MenuEntry *entry)
+{
+    extern int ExpCeViewer_OpenQualifiers(uint32_t);
+    (void)entry;
+    if(s_ceNativeCup.active)
+        (void)ExpCeViewer_OpenQualifiers(s_ceNativeCup.edition.competition.stable_competition);
+    DrawMenu();
+}
 static void ce_native_cup_draw(void)
 {
+    extern int ExpCeViewer_HasQualifiers(uint32_t);
     unsigned i,k;
     _menuEntries[0].fg=(uintptr_t)s_ceNativeCup.title;
     for(i=1u;i<=15u;++i)_menuEntries[i].isInvisible=1;
@@ -185,6 +194,17 @@ static void ce_native_cup_draw(void)
     _menuEntries[9].skipLeftEntry=_menuEntries[9].skipRightEntry=-1;
     _menuEntries[10].leftEntry=9;
     _menuEntries[10].upEntry=s_ceNativeCup.n>6u?17:-1;
+    if(ExpCeViewer_HasQualifiers(s_ceNativeCup.edition.competition.stable_competition)) {
+        MenuEntry *q=&_menuEntries[8];             /* left of RULES, same row */
+        q->content=ENTRY_STRING;q->fg=(uintptr_t)"QUALIFYING";q->stringFlags=_menuEntries[9].stringFlags;
+        q->background=_menuEntries[9].background;q->bgColor=_menuEntries[9].bgColor;
+        q->dwWidth=90;q->x=(int16_t)(_menuEntries[9].x-96);q->y=_menuEntries[9].y;
+        q->onSelect=ce_native_cup_qualifiers;q->beforeDraw=NULL;q->afterDrawCb=NULL;
+        q->isInvisible=q->isDisabled=0;
+        q->leftEntry=s_ceNativeCup.n>6u?17:-1;q->rightEntry=9;
+        q->upEntry=q->downEntry=-1;q->skipLeftEntry=q->skipRightEntry=-1;
+        _menuEntries[9].leftEntry=8;
+    }
     for(i=0;i<6u;++i) {
         MenuEntry *e=&_menuEntries[18u+i*8u];
         const uint32_t at=s_ceNativeCup.scroll+i;
@@ -359,6 +379,7 @@ static void ce_cup_board_draw(void)
 {
     unsigned i;
     ce_native_cup_draw();                       /* rows, title, scroll, EXIT */
+    _menuEntries[8].isInvisible=_menuEntries[8].isDisabled=1;   /* no extra button on the match board */
     for(i=0;i<6u;++i)_menuEntries[18u+i*8u+7u].isInvisible=1; /* OG rows: no detail line */
     /* OG STATS: original competition stats menu on the clubs of the CE edition */
     _menuEntries[9].fg=(uintptr_t)_aStats;

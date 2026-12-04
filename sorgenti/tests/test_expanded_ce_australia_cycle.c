@@ -41,9 +41,10 @@ void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f;}
-uint16_t World_Slot(uint8_t f,uint8_t o){(void)f;return o;}
-uint16_t World_SlotTeam(uint8_t c,uint16_t slot){return (uint16_t)(((uint16_t)c<<8)|slot);}
+uint8_t World_FileCountry(uint8_t f){return f==102u?44u:f;}   /* 102 = Australia segment */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==102u?256u:0u)+o);}
+uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
+    return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
 {snprintf(buf,sz,"../%s",rel);return buf;}
@@ -154,6 +155,7 @@ static void run_until(int32_t until)
 }
 
 /* ---- first (synthetic) seasons of the four Australian leagues with the real club sets ---- */
+static const uint32_t *s_list;   /* first season of a league whose clubs are not consecutive */
 typedef struct Em{ExpandedUniversalFixture *out;uint32_t n,clubs;uint32_t slot0;uint8_t div;
     uint32_t comp;int32_t start,day0,step;} Em;
 static int em_rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t h,uint32_t a)
@@ -162,8 +164,8 @@ static int em_rr(void *u,uint32_t cycle,uint32_t round,uint32_t serial,uint32_t 
     ExpandedUniversalFixture *f=&x->out[x->n++];
     const uint32_t per=(x->clubs&1u)?x->clubs:x->clubs-1u;
     memset(f,0,sizeof *f);
-    f->home=(ExpandedClubKey){WORLD_2627,(44u<<16)|(x->slot0+h),EXP_PARTICIPANT_CLUB};
-    f->away=(ExpandedClubKey){WORLD_2627,(44u<<16)|(x->slot0+a),EXP_PARTICIPANT_CLUB};
+    f->home=(ExpandedClubKey){WORLD_2627,(44u<<16)|(s_list?s_list[h]:x->slot0+h),EXP_PARTICIPANT_CLUB};
+    f->away=(ExpandedClubKey){WORLD_2627,(44u<<16)|(s_list?s_list[a]:x->slot0+a),EXP_PARTICIPANT_CLUB};
     f->day_index=x->day0+x->step*(int32_t)(cycle*per+round);
     /* the synthetic NPL rounds never share a day with the Australia Cup rounds of 2026 (12 and 18 August) */
     if(x->step==2 && (f->day_index==D(2026,8,12) || f->day_index==D(2026,8,18)))++f->day_index;
@@ -186,7 +188,7 @@ static void first_season(uint8_t div,uint32_t slot0,uint32_t clubs,int32_t start
         uint32_t keys[EXP_PAIR_MAX_CLUBS],j;
         assert(d && clubs<=EXP_PAIR_MAX_CLUBS);
         ex=d->phases[0].extras;
-        for(j=0u;j<clubs;++j)keys[j]=(44u<<16)|(slot0+j);
+        for(j=0u;j<clubs;++j)keys[j]=(44u<<16)|(s_list?s_list[j]:slot0+j);
         assert(ExpandedUniversal_GenerateLeague(clubs,d->phases[0].meetings,ex.rounds?keys:NULL,&ex,
                                                 ExpPair_Seed(d->id,start),em_rr,&e));
         assert(e.n==clubs*(clubs-1u)/2u*d->phases[0].meetings+clubs*ex.rounds/2u);
@@ -219,6 +221,13 @@ static void setup(void)
     first_season(1u,13u,16u,D(2026,7,2),D(2026,7,3),2);        /* NPL NSW 30 rounds, ends 30 Aug  */
     first_season(2u,29u,14u,D(2026,7,2),D(2026,7,3),2);        /* NPL Victoria 26 rounds          */
     first_season(3u,43u,12u,D(2026,7,2),D(2026,7,3),2);        /* NPL Queensland 22 rounds        */
+    {   /* NPL Northern NSW, South Australia, Western Australia (04/12): members of teams/AUSTRALIA_2.json + native records */
+        static const uint32_t nnsw[12]={257,258,259,260,261,262,263,264,265,266,56,57},
+            sa[12]={267,268,269,270,271,272,273,274,275,276,277,61},wa[12]={278,279,280,281,282,283,284,285,286,287,65,66};
+        s_list=nnsw;first_season(4u,0u,12u,D(2026,7,2),D(2026,7,3),2);
+        s_list=sa;first_season(5u,0u,12u,D(2026,7,2),D(2026,7,3),2);
+        s_list=wa;first_season(6u,0u,12u,D(2026,7,2),D(2026,7,3),2);s_list=NULL;
+    }
     assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
 }
 
@@ -262,7 +271,7 @@ static void save_restore(uint32_t AL,uint32_t NSW,uint32_t VIC,uint32_t QLD,uint
     assert(R()->scheduler.clock.day_index==today);
     assert(sig(AL,NSW,VIC,QLD,CH,AC)==before);
 }
-static unsigned s_checks,s_restores,s_exchanges,s_dyn,s_champ_blocked;
+static unsigned s_checks,s_restores,s_exchanges;
 /* v00.13.342: the extra rounds keep 26 games per club (156 in total) and 13 home / 13 away even when some
  * rivalry clubs are absent from the edition (relegated / exchanged). Pure pairing kernel, 3000 club sets. */
 typedef struct PairCount { uint32_t games[12],home[12],total; } PairCount;
@@ -299,11 +308,12 @@ int main(void)
     const uint32_t AL=ExpCe_LeagueCompetitionId(44u,88u,0u),NSW=ExpCe_LeagueCompetitionId(44u,88u,1u),
                    VIC=ExpCe_LeagueCompetitionId(44u,88u,2u),QLD=ExpCe_LeagueCompetitionId(44u,88u,3u),
                    CH=2884098u,AC=2884866u;
-    const uint32_t lg[4]={AL,NSW,VIC,QLD},want[4]={12u,16u,14u,12u};
+    const uint32_t lg[7]={AL,NSW,VIC,QLD,ExpCe_LeagueCompetitionId(44u,88u,4u),ExpCe_LeagueCompetitionId(44u,88u,5u),
+                          ExpCe_LeagueCompetitionId(44u,88u,6u)},want[7]={12u,16u,14u,12u,12u,12u,12u};
     uint32_t i,k,y,m;
     uint32_t seen_clubs[256],nseen=0u;
     setup();
-    assert(ExpCe_Definition(AL) && ExpCe_Definition(AL)->xch_on && ExpCe_Definition(CH) && ExpCe_Definition(AC));
+    assert(ExpCe_Definition(AL) && !ExpCe_Definition(AL)->xch_on && ExpCe_Definition(CH) && ExpCe_Definition(AC));
     /* a ceased historical competition is never regenerated: no NSL Cup definition exists */
     for(i=0;i<ExpCe_DefinitionCount();++i) {
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
@@ -315,7 +325,7 @@ int main(void)
         uint32_t li;
         run_until(D((int)y,(int)m,1));
         /* ---- integrity of every Australian league at this date ---- */
-        for(li=0;li<4u;++li) {
+        for(li=0;li<7u;++li) {
             const ExpCeEdition *latest=NULL;
             for(i=0;i<ExpCe_EditionCount();++i) {
                 const ExpCeEdition *x=ExpCe_EditionAt(i);
@@ -346,7 +356,7 @@ int main(void)
         }
         if(m==1u) {       /* settled date (January): no club in two leagues; in July a promoted club may still finish its region season */
             uint32_t a,b;
-            for(a=0;a<4u;++a)for(b=a+1u;b<4u;++b) {
+            for(a=0;a<7u;++a)for(b=a+1u;b<7u;++b) {
                 const ExpCeEdition *ea=NULL,*eb=NULL;
                 for(i=0;i<ExpCe_EditionCount();++i) {
                     const ExpCeEdition *x=ExpCe_EditionAt(i);
@@ -365,13 +375,14 @@ int main(void)
         ++s_checks;
         save_restore(AL,NSW,VIC,QLD,CH,AC);++s_restores;
     }
-    /* the universe of club identities never grows: 54 league clubs + the 10 free clubs of the pools */
+    /* the universe of club identities never grows: the league records (native and segment) and the pools */
     printf("[cycle] distinct league clubs seen over 5 years: %u\n",(unsigned)nseen);
-    {   uint32_t q,out=0u;
-        for(q=0;q<nseen;++q)if((seen_clubs[q]&0xffffu)>54u){assert((seen_clubs[q]&0xffffu)>=80u && (seen_clubs[q]&0xffffu)<=93u);++out;printf("[cycle] club outside the 54 league clubs: slot %u\n",(unsigned)(seen_clubs[q]&0xffffu));}
-        printf("[cycle] slots 55+ seen in league editions: %u\n",(unsigned)out);
+    {   uint32_t q;
+        for(q=0;q<nseen;++q) {
+            const uint32_t s=seen_clubs[q]&0xffffu;
+            assert(s<=54u || s==56u || s==57u || s==61u || s==65u || s==66u || (s>=80u && s<=105u) || (s>=257u && s<=287u));
+        }
     }
-    assert(nseen<=68u);     /* 54 league clubs + the 14 standby clubs of bottom_pools.json (slots 80..93): nothing invented */
     /* every Australian edition that ended: champion in the archive = final order, trophies kept */
     for(i=0;i<ExpCe_EditionCount();++i) {
         const ExpCeEdition *x=ExpCe_EditionAt(i);
@@ -388,36 +399,12 @@ int main(void)
             ++s_exchanges;
         }
     }
-    /* ===== league exchange year by year: Championship winner <-> last of the A-League =====
-     * A Championship edition that is BLOCKED (the documented collision of a club that plays both the
-     * A-League and the Championship) gives no winner: the A-League must then stay as it was. */
+    /* ===== the A-League membership never changes through the Championship ===== */
     for(y=2026u;y<=2029u;++y) {
-        const ExpCeEdition *a=edition_of(AL,(uint16_t)y),*an=edition_of(AL,(uint16_t)(y+1u)),*c=edition_of(CH,(uint16_t)y);
-        uint32_t w,x,j;
+        const ExpCeEdition *a=edition_of(AL,(uint16_t)y),*an=edition_of(AL,(uint16_t)(y+1u));
+        uint32_t j;
         assert(a && an && an->nentrants==12u);
-        if(!c || c->state<EXP_CE_ED_COMPLETED) {
-            assert(!c || c->block==EXP_CE_BLOCK_COLLISION || c->block==EXP_CE_BLOCK_DATE_PLAN);   /* no free day for a club in both leagues */
-            for(j=0u;j<12u;++j)assert(an->entrants[j].club.stable_club==a->entrants[j].club.stable_club);
-            ++s_champ_blocked;
-            printf("[cycle] year %u: Championship %s, A-League unchanged\n",(unsigned)y,c?"BLOCKED by a calendar collision":"not played");
-            continue;
-        }
-        assert(c->nfinal>=1u);
-        w=c->final_order[0];
-        {   int win_in=0;
-            for(j=0u;j<a->nentrants;++j)if(a->entrants[j].club.stable_club==w)win_in=1;
-            if(win_in) {                                   /* winner already in the A-League: nothing moves */
-                for(j=0u;j<12u;++j)assert(an->entrants[j].club.stable_club==a->entrants[j].club.stable_club);
-                printf("[cycle] year %u: Championship winner %u already in the A-League, no movement\n",(unsigned)y,(unsigned)(w&0xffffu));
-            } else {
-                int w_in=0,x_in=0;
-                x=a->nregular?a->regular_order[11]:a->final_order[11];
-                for(j=0u;j<12u;++j){if(an->entrants[j].club.stable_club==w)w_in=1;if(an->entrants[j].club.stable_club==x)x_in=1;}
-                assert(w_in && !x_in);
-                ++s_dyn;
-                printf("[cycle] year %u: promoted %u (Championship winner), relegated %u (12th)\n",(unsigned)y,(unsigned)(w&0xffffu),(unsigned)(x&0xffffu));
-            }
-        }
+        for(j=0u;j<12u;++j)assert(an->entrants[j].club.stable_club==a->entrants[j].club.stable_club);
     }
     /* ===== Championship: 16 distinct entrants, the dynamic ones are the premiers of the SAME season ===== */
     for(y=2026u;y<=2030u;++y) {
@@ -440,10 +427,10 @@ int main(void)
         for(j=0u;j<c->nentrants;++j) {
             const ExpCeEntrant *en=&c->entrants[j];
             if(en->source==EXP_CE_SRC_LEAGUE_RANK || en->source==EXP_CE_SRC_REALLOCATED) {
-                const uint32_t lgs[3]={NSW,VIC,QLD};
+                const uint32_t lgs[6]={NSW,VIC,QLD,lg[4],lg[5],lg[6]};
                 int from_same_season=0;
                 uint32_t li;
-                for(li=0u;li<3u;++li) {
+                for(li=0u;li<6u;++li) {
                     const ExpCeEdition *l=edition_of(lgs[li],(uint16_t)y);
                     uint32_t r;
                     if(!l)continue;
@@ -462,11 +449,10 @@ int main(void)
         for(j=0u;j<32u;++j) {
             assert(c->entrants[j].club.stable_club!=((44u<<16)|3u) && c->entrants[j].club.stable_club!=((44u<<16)|8u));
             for(q=j+1u;q<32u;++q)assert(c->entrants[j].club.stable_club!=c->entrants[q].club.stable_club);
-            if(c->entrants[j].source==EXP_CE_SRC_CUP_WINNER)++champ;
+            if(c->entrants[j].source==EXP_CE_SRC_CUP_WINNER && c->entrants[j].from_competition==CH)++champ;
         }
         assert(y==2026u || champ==1u);
     }
-    printf("[cycle] exchange years with a promotion/relegation: %u, years with the Championship blocked by a collision: %u\n",(unsigned)s_dyn,(unsigned)s_champ_blocked);
     printf("[cycle] checks=%u restores=%u archived_with_trophy=%u dupes=%u admin_results=%u\n",
            s_checks,s_restores,s_exchanges,s_dupes,s_admin);
     test_extra_rounds_keep_26_games();

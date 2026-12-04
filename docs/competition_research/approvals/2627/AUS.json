@@ -1,0 +1,1078 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "AUS",
+ "approvedBy": "user, 04/12/2026: finish Australia, positions and nationalities, more players from EFEM, squads of 30 | 04/12: 'ci sono 3 nuove leghe e nuove regole'; regional pools approved 03/12 | 04/12: 'ci sono 3 nuove leghe e nuove regole'; regional pools approved 03/12",
+ "competitions": {},
+ "extraSquads": "squads/2627/AUS_extras.json",
+ "clubSquads": "squads/2627/AUS_clubs.json",
+ "newDivisions": [
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 4,
+   "clubs": [
+    "Adamstown",
+    "Belmont Swansea",
+    "Broadmeadow Magic",
+    "Charlestown Azz.",
+    "Cooks Hill Utd",
+    "Edgeworth Eagles",
+    "Kahibah",
+    "Lambton Jaffas",
+    "MAITLAND",
+    "Newcastle Olymp.",
+    "Valentine",
+    "WESTON BEARS"
+   ],
+   "promoted": 0,
+   "upperRelegated": 0,
+   "name": [
+    "NPL NORTHERN NSW",
+    "NPL NNSW"
+   ],
+   "row": {
+    "first_match": "02-19",
+    "last_match": "08-16",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "WED",
+    "min_rest_days": 3,
+    "breaks": [],
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 0,
+     "et_extra_windows": 1,
+     "provenance": "GAME_TEMPLATE",
+     "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+    },
+    "finals": {
+     "qualify": 5,
+     "provenance": "VERIFIED rules 2026 NNSW: top five, double chance, six single matches; game days from the end of the regular season",
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         7
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "rank": 2
+         },
+         "away": {
+          "rank": 3
+         }
+        },
+        {
+         "home": {
+          "rank": 4
+         },
+         "away": {
+          "rank": 5
+         }
+        }
+       ]
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         14
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "rank": 1
+         },
+         "away": {
+          "winner": [
+           1,
+           1
+          ]
+         }
+        },
+        {
+         "home": {
+          "loser": [
+           1,
+           1
+          ]
+         },
+         "away": {
+          "winner": [
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         21
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "loser": [
+           2,
+           1
+          ]
+         },
+         "away": {
+          "winner": [
+           2,
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         28
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "winner": [
+           2,
+           1
+          ]
+         },
+         "away": {
+          "winner": [
+           3,
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "pool": {
+     "direct": 1,
+     "playoff": 1,
+     "provenance": "NNSW 2026: one direct, one play-off, pool of real League One clubs"
+    },
+    "template_scope": "NPL Northern NSW 2026",
+    "playout": {
+     "rank_hi": 11,
+     "rank_lo": 12,
+     "relegated_total": 1,
+     "provenance": "rules 2026: 12th down directly, 11th plays off against a lower-tier challenger (one match in game)",
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "higher_home": 1,
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "after_phase_end": {
+      "phase": 0,
+      "days": [
+       5
+      ]
+     }
+    }
+   }
+  },
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 5,
+   "clubs": [
+    "Adelaide City",
+    "Adelaide Comets",
+    "Adelaide Utd II",
+    "Campbelltown",
+    "Croydon FC",
+    "FK BEOGRAD",
+    "MetroStars",
+    "Para Hills",
+    "Playford City",
+    "Sturt Lions",
+    "West Adelaide",
+    "WT Birkalla"
+   ],
+   "promoted": 0,
+   "upperRelegated": 0,
+   "name": [
+    "NPL SOUTH AUSTRALIA",
+    "NPL SA"
+   ],
+   "row": {
+    "first_match": "02-27",
+    "last_match": "08-16",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "WED",
+    "min_rest_days": 3,
+    "breaks": [],
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "GAME_TEMPLATE",
+     "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+    },
+    "finals": {
+     "qualify": 6,
+     "provenance": "Football SA 2026 year book (indexed, partial): 3v6, 4v5, two-leg semi-finals, final; game days",
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         6
+        ]
+       },
+       "byes": 2
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 2,
+       "match": {
+        "legs": 2,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         13,
+         20
+        ]
+       }
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         27
+        ]
+       }
+      }
+     ]
+    },
+    "pool": {
+     "direct": 2,
+     "playoff": 0,
+     "provenance": "SA 2026: two up two down, pool of real State League clubs"
+    },
+    "template_scope": "NPL South Australia 2026"
+   }
+  },
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 6,
+   "clubs": [
+    "BAYSWATER CITY",
+    "Balcatta Etna",
+    "Perth SC",
+    "Olympic Kingsway",
+    "Armadale",
+    "Western Knights",
+    "FREMANTLE CITY",
+    "Stirling Maced.",
+    "Perth RedStar",
+    "Dianella Eagles",
+    "Sorrento FC",
+    "Perth Glory II"
+   ],
+   "promoted": 0,
+   "upperRelegated": 0,
+   "name": [
+    "NPL WESTERN AUSTRALIA",
+    "NPL WA"
+   ],
+   "row": {
+    "first_match": "02-27",
+    "last_match": "08-22",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "WED",
+    "min_rest_days": 3,
+    "breaks": [],
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "GAME_TEMPLATE",
+     "source": "2026 competition rules (REGIONAL_EXPANSION_RESEARCH.json); bench 7 as every Australian league in the game (user 27/11)"
+    },
+    "finals": {
+     "qualify": 4,
+     "provenance": "Football West 2026 art.57.1: 1v2, 3v4, loser v winner, final; game days",
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         7
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "rank": 1
+         },
+         "away": {
+          "rank": 2
+         }
+        },
+        {
+         "home": {
+          "rank": 3
+         },
+         "away": {
+          "rank": 4
+         }
+        }
+       ]
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         14
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "loser": [
+           1,
+           1
+          ]
+         },
+         "away": {
+          "winner": [
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SOURCES",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         21
+        ]
+       },
+       "ties": [
+        {
+         "home": {
+          "winner": [
+           1,
+           1
+          ]
+         },
+         "away": {
+          "winner": [
+           2,
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "pool": {
+     "direct": 1,
+     "playoff": 1,
+     "provenance": "WA 2026: one direct, one play-off, pool of real State League clubs"
+    },
+    "template_scope": "NPL Western Australia 2026",
+    "playout": {
+     "rank_hi": 11,
+     "rank_lo": 12,
+     "relegated_total": 1,
+     "provenance": "rules 2026: 12th down directly, 11th plays off against a lower-tier challenger (one match in game)",
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "higher_home": 1,
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "after_phase_end": {
+      "phase": 0,
+      "days": [
+       5
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "bottomPools": [
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 4,
+   "direct": 1,
+   "clubs": [
+    "New Lambton",
+    "Lake Macquarie City",
+    "South Cardiff",
+    "West Wallsend",
+    "Singleton Strikers"
+   ],
+   "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+  },
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 5,
+   "direct": 2,
+   "clubs": [
+    "Modbury Jets",
+    "Adelaide Croatia Raiders"
+   ],
+   "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+  },
+  {
+   "country": 44,
+   "compId": 88,
+   "division": 6,
+   "direct": 1,
+   "clubs": [
+    "Floreat Athena",
+    "UWA Nedlands",
+    "Joondalup City",
+    "Gwelup Croatia",
+    "Inglewood United"
+   ],
+   "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+  }
+ ],
+ "testClubs": [
+  "TIGERS FC",
+  "AZZURRI UNITED",
+  "MARLIN COAST RGR",
+  "CUMBERLAND UNITED",
+  "KINGBOROUGH LIONS",
+  "N SUNSHINE EAGLES",
+  "BRUNSWICK JUVENT.",
+  "TEST REGIONAL 01",
+  "TEST REGIONAL 02",
+  "TEST REGIONAL 03",
+  "TEST REGIONAL 04",
+  "TEST REGIONAL 05",
+  "TEST REGIONAL 06",
+  "TEST REGIONAL 07",
+  "TEST REGIONAL 08",
+  "TEST REGIONAL 09",
+  "TEST REGIONAL 10",
+  "TEST REGIONAL 11",
+  "TEST REGIONAL 12",
+  "TEST COPPA ITALIA"
+ ],
+ "startHistory": "history/2627/AUS.json",
+ "regionQualifiers": {
+  "competition": 2884098,
+  "country": 44,
+  "compId": 88,
+  "replaced": [
+   "44:65",
+   "44:259",
+   "44:267"
+  ],
+  "leagues": [
+   {
+    "division": 4,
+    "exclude": []
+   },
+   {
+    "division": 5,
+    "exclude": [
+     "44:269"
+    ]
+   },
+   {
+    "division": 6,
+    "exclude": [
+     "44:287"
+    ]
+   }
+  ],
+  "provenance": "2026 rule (AUSTRALIAN_CHAMPIONSHIP.json authentic.qualification): one NPL regular premier per federation, next eligible if foundation or ineligible; reserve sides excluded as in NSW/VIC/QLD; user 04/12 'guarda la matrice'"
+ },
+ "exchangeRoutingPending": {
+  "country": 44,
+  "compId": 88,
+  "division": 0,
+  "clubs": {
+   "44:1": 4,
+   "44:2": 5,
+   "44:10": 6
+  },
+  "provenance": "user 04/12/2026 ('finisci tutto' after the proposal): Newcastle to Northern NSW, Adelaide to South Australia, Perth to Western Australia"
+ },
+ "retireExchange": {
+  "country": 44,
+  "compId": 88,
+  "division": 0,
+  "provenance": "user 04/12: 'champions promozione da togliere e mettere regole vere'"
+ },
+ "winnerSlot": {
+  "competition": 2884866,
+  "from": 2884866,
+  "to": 2884098,
+  "provenance": "Australia Cup 2026 entry: previous Australian Championship winner"
+ },
+ "federationCups": {
+  "code": "AUS",
+  "country": 44,
+  "firstYear": 2027,
+  "expiry": {
+   "date": "06-30",
+   "year_offset": 0
+  },
+  "provenance": "user 25/11/2026: federation places played as real preliminaries between reduced pools, 30 January to June, quotas NSW/VIC/QLD 4, SA/WA/NNSW 2, ACT/TAS/NT 1; user 04/12/2026 ok to the knockout format (GAME_TEMPLATE windows)",
+  "match": {
+   "bench": 7,
+   "subs": 5,
+   "windows": 3,
+   "halftime_free": 1,
+   "et_extra_subs": 1,
+   "et_extra_windows": 1,
+   "discipline": 1,
+   "provenance": "GAME_TEMPLATE"
+  },
+  "phaseMatch": {
+   "legs": 1,
+   "extra_time": 1,
+   "penalties": 1
+  },
+  "windows": [
+   {
+    "first": "01-30",
+    "last": "02-28",
+    "weekdays": "TUE,WED,THU",
+    "rest": 3
+   },
+   {
+    "first": "03-01",
+    "last": "03-31",
+    "weekdays": "TUE,WED,THU",
+    "rest": 3
+   },
+   {
+    "first": "04-01",
+    "last": "05-10",
+    "weekdays": "TUE,WED,THU",
+    "rest": 3
+   },
+   {
+    "first": "05-11",
+    "last": "06-20",
+    "weekdays": "TUE,WED,THU",
+    "rest": 3
+   }
+  ],
+  "cups": [
+   {
+    "id": 2885634,
+    "name": "CUP QUALIF. NSW",
+    "places": 4,
+    "clubs": [
+     "44:13",
+     "44:14",
+     "44:15",
+     "44:16",
+     "44:17",
+     "44:18",
+     "44:19",
+     "44:20",
+     "44:21",
+     "44:23",
+     "44:24",
+     "44:25",
+     "44:27",
+     "44:28",
+     "44:80",
+     "44:81",
+     "44:87"
+    ]
+   },
+   {
+    "id": 2885890,
+    "name": "CUP QUALIF. VIC",
+    "places": 4,
+    "clubs": [
+     "44:29",
+     "44:30",
+     "44:31",
+     "44:32",
+     "44:33",
+     "44:34",
+     "44:35",
+     "44:36",
+     "44:37",
+     "44:38",
+     "44:39",
+     "44:41",
+     "44:42",
+     "44:82",
+     "44:83",
+     "44:84",
+     "44:88",
+     "44:63",
+     "44:64"
+    ]
+   },
+   {
+    "id": 2886146,
+    "name": "CUP QUALIF. QLD",
+    "places": 4,
+    "clubs": [
+     "44:43",
+     "44:44",
+     "44:45",
+     "44:47",
+     "44:48",
+     "44:49",
+     "44:50",
+     "44:51",
+     "44:52",
+     "44:53",
+     "44:85",
+     "44:86",
+     "44:89",
+     "44:59"
+    ]
+   },
+   {
+    "id": 2886402,
+    "name": "CUP QUALIF. NNSW",
+    "places": 2,
+    "clubs": [
+     "44:56",
+     "44:57",
+     "44:257",
+     "44:258",
+     "44:259",
+     "44:260",
+     "44:261",
+     "44:262",
+     "44:263",
+     "44:264",
+     "44:265",
+     "44:266",
+     "44:94",
+     "44:95",
+     "44:96",
+     "44:97",
+     "44:98"
+    ]
+   },
+   {
+    "id": 2886658,
+    "name": "CUP QUALIF. SA",
+    "places": 2,
+    "clubs": [
+     "44:61",
+     "44:267",
+     "44:268",
+     "44:270",
+     "44:271",
+     "44:272",
+     "44:273",
+     "44:274",
+     "44:275",
+     "44:276",
+     "44:277",
+     "44:60",
+     "44:99",
+     "44:100"
+    ]
+   },
+   {
+    "id": 2886914,
+    "name": "CUP QUALIF. WA",
+    "places": 2,
+    "clubs": [
+     "44:65",
+     "44:66",
+     "44:278",
+     "44:279",
+     "44:280",
+     "44:281",
+     "44:282",
+     "44:283",
+     "44:284",
+     "44:285",
+     "44:286",
+     "44:101",
+     "44:102",
+     "44:103",
+     "44:104",
+     "44:105"
+    ]
+   },
+   {
+    "id": 2887170,
+    "name": "CUP QUALIF. ACT",
+    "places": 1,
+    "clubs": [
+     "44:55",
+     "44:92"
+    ]
+   },
+   {
+    "id": 2887426,
+    "name": "CUP QUALIF. TAS",
+    "places": 1,
+    "clubs": [
+     "44:62",
+     "44:93"
+    ]
+   },
+   {
+    "id": 2887682,
+    "name": "CUP QUALIF. NT",
+    "places": 1,
+    "clubs": [
+     "44:58",
+     "44:67"
+    ]
+   }
+  ],
+  "targets": [
+   {
+    "competition": 2884866,
+    "from": [
+     [
+      2885634,
+      4
+     ],
+     [
+      2885890,
+      4
+     ],
+     [
+      2886146,
+      4
+     ],
+     [
+      2886402,
+      2
+     ],
+     [
+      2886658,
+      2
+     ],
+     [
+      2886914,
+      2
+     ],
+     [
+      2887170,
+      1
+     ],
+     [
+      2887426,
+      1
+     ],
+     [
+      2887682,
+      1
+     ]
+    ]
+   },
+   {
+    "competition": 2884098,
+    "from": [
+     [
+      2887170,
+      1,
+      [
+       "44:92"
+      ]
+     ],
+     [
+      2887426,
+      1,
+      [
+       "44:93"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "bracketCups": {
+  "2627:AUS:NATIONAL_CUP:npl promotion a": {
+   "id": 2885122,
+   "name": "NPL PROMOTION A",
+   "country": 44,
+   "firstYear": 2026,
+   "leagueCompId": 88,
+   "expiry": {
+    "date": "10-01",
+    "year_offset": 0
+   },
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "provenance": "GAME_TEMPLATE",
+    "source": "A-League Men match card (user 04/12: extra time and penalties)"
+   },
+   "next": [],
+   "regionalRank": {
+    "policy": "RANK_GD_GF",
+    "leagues": [
+     760742401,
+     760742657,
+     760742913,
+     760743169,
+     760743425,
+     760743681
+    ],
+    "per_group": 1,
+    "additional": 2,
+    "slots": [
+     1,
+     4,
+     5,
+     8
+    ]
+   },
+   "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
+   "rounds": [
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "09-23",
+     "last": "09-23",
+     "seedHosts": true,
+     "ties": [
+      [
+       "S1",
+       "S4"
+      ],
+      [
+       "S2",
+       "S3"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "09-27",
+     "last": "09-27",
+     "seedHosts": true,
+     "ties": [
+      [
+       "W1.1",
+       "W1.2"
+      ]
+     ]
+    }
+   ]
+  },
+  "2627:AUS:NATIONAL_CUP:npl promotion b": {
+   "id": 2885378,
+   "name": "NPL PROMOTION B",
+   "country": 44,
+   "firstYear": 2026,
+   "leagueCompId": 88,
+   "expiry": {
+    "date": "10-01",
+    "year_offset": 0
+   },
+   "match": {
+    "bench": 7,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "et_extra_subs": 1,
+    "et_extra_windows": 1,
+    "provenance": "GAME_TEMPLATE",
+    "source": "A-League Men match card (user 04/12: extra time and penalties)"
+   },
+   "next": [],
+   "regionalRank": {
+    "policy": "RANK_GD_GF",
+    "leagues": [
+     760742401,
+     760742657,
+     760742913,
+     760743169,
+     760743425,
+     760743681
+    ],
+    "per_group": 1,
+    "additional": 2,
+    "slots": [
+     2,
+     3,
+     6,
+     7
+    ]
+   },
+   "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
+   "rounds": [
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "09-23",
+     "last": "09-23",
+     "seedHosts": true,
+     "ties": [
+      [
+       "S1",
+       "S4"
+      ],
+      [
+       "S2",
+       "S3"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "09-27",
+     "last": "09-27",
+     "seedHosts": true,
+     "ties": [
+      [
+       "W1.1",
+       "W1.2"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "syntheticGateAccepted": {
+  "by": "user 04/12/2026 'ok': synthetic 5-season CE gate plus Australian test; live check left to the user's play test",
+  "competitions": [
+   2885122,
+   2885378
+  ]
+ }
+}

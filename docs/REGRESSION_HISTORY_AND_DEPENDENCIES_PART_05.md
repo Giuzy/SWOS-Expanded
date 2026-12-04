@@ -827,3 +827,27 @@ Stesso giorno, utente "rosa da 30 come per tutti i team. scarica i mancanti": i 
 Stesso giorno, utente "completa tutto ma guarda che non siano gia extra se si collegali": club inglesi completati verso 30 da efem.club FM27 27.0.0 (research ENG_extras.json, passo extraSquads), +269 giocatori; esclusi prestati altrove e nomi gia in un altro club (22 casi); nomi gia in una nazionale scritti uguali (2). Bug corretto: extraSquads non trovava i club del secondo file (ENGLAND_2). Esito: 113 club su 145 a 30, minimo 18. Notati 8 overlay extra non collegati in CAMBODIA.json e ITALY_2.json (non toccati). Windows/gameplay NP.
 
 Correzione: gli 8 overlay extra indicati come scollegati in CAMBODIA.json e ITALY_2.json sono collegati (controllo errato: lo stesso uuid compare anche nel file pool/ospiti). Ricontrollo per file: uuid, checksum e paese coincidono. Nessun dato modificato.
+
+## 04/12/2026 — Australia 2627: tre leghe NPL (NNSW, SA, WA), scambio A-League e squadre TEST
+
+- Inserite con `tools/data_compiler` (approvals/2627/AUS.json): divisioni 4..6, segmento `teams/AUSTRALIA_2.json` (file 102), pool regionali, risultati pre 01/07 da fonti secondarie (history/2627/AUS.json).
+- Bug (prova isolata 5 anni): un club NNSW vincitore dell'Australian Championship saliva in A-League e restava anche in NNSW, perché `exchange.routing` conosceva solo le divisioni 1..3. Correzione approvata dall'utente: 44:1 -> 4, 44:2 -> 5, 44:10 -> 6 (`exchangeRouting`).
+- Bug: `register_test_clubs` aggiungeva a `real_clubs_with_test_players` club presenti anche in `clubs`; il motore rifiutava l'intero `test_clubs.json` (clubs=-1, nessun risultato amministrativo). Ora gli elenchi sono disgiunti (`retire_test_clubs`). Controllare sempre il log `TEST_CLUBS world=2627 clubs=` (atteso >0).
+- Test isolati PASS: ce_data, ce_engine, universal_world_catalog, world_live, ce_player_discipline, universal_car, universal_live, ce_italy_cycle, ce_australia_cycle. Build Windows, gameplay, SAVE/CONTINUE reali: NON PROVATI.
+- Aperto: 15 rose sotto 30, 3 club solo TEST (Fremantle City, Adelaide Utd II, Perth Glory II), allenatori/maglie/stemmi mancanti, edizioni EFEM precedenti non leggibili dalle pagine pubbliche provate, regole NPL -> A-League.
+
+- 04/12 (dopo): le edizioni precedenti di EFEM si leggono a `https://efem.club/clubs/<versione>/<slug>` (26.2.0, 26.0.0, 24.3.0). Usate solo per le rose sotto 30 e mai per giocatori presenti in un club FM27 raccolto; i giocatori sono marcati `edition` nei file di ricerca. Restano sotto 30: Auckland 26, Wynnum Wolves 22 (nessuna pagina EFEM), Fremantle City 19; Adelaide Utd II e Perth Glory II solo TEST.
+
+- 04/12 (regole vere, utente): tolta la `exchange` Championship -> A-League; Championship con premier NNSW/SA/WA per classifica; Australia Cup: posto del campione dal Championship. APERTO: salita da NPL (tabelloni in `bracketCupsPending`, bloccati da `gate.valid_report` mancante; spareggi 9/10, retrocessioni 11/12, instradamento in `exchangeRoutingPending`): fino ad allora la A-League non ha promozioni ne retrocessioni. Qualificazioni federali Cup ancora elenco fisso; posti AFC non controllati.
+
+- 04/12, decisione utente ("facciamola aspettare"): la composizione della A-League 2026/27 NON si fissa all inizio carriera; si conferma dopo il playoff NPL di settembre 2026 (spareggi con 9a/10a 2025/26, discesa 11a/12a). Da implementare insieme alla salita da NPL.
+
+## 04/12/2026 — AUS preliminari federali (RG-CE-CUP-MULTI-QUALIFIER)
+- Motore (`expanded_ce_engine.c`): una coppa non di lega puo chiudersi con piu finali (final_order: vincitori, poi battuti); CUP_WINNER con from/to passa piu qualificati (duplicato -> il successivo in ordine); CUP_WINNER con `clubs` usa i fondatori elencati nelle edizioni precedenti al primo anno della coppa di qualificazione.
+- Dati via inserter (approval `federationCups`): 9 coppe `CUP QUALIF. <federazione>` (id 2885634..2887682), prima edizione 2027, 30/01-20/06 (finestre GAME_TEMPLATE), quote 4/4/4/2/2/2/1/1/1; i 21 posti di Australia Cup e i 2 ACT/TAS di Championship vengono da li.
+- Limiti: elenco club per federazione statico (rivedere quando una squadra cambia federazione o si aggiunge); NT = Azzurri United + segnaposto TEST (44:67) finche Casuarina non ha rosa; nessun pulsante di visualizzazione.
+- Prove: gate CE 5 stagioni PASS per le 11 competizioni; 9 test isolati exit 0. Build Windows, gameplay, SAVE/CONTINUE e schermate NON PROVATI.
+- Errore trovato e corretto: il primo inserimento aveva tolto gli 8 fondatori di Championship; il gate dava comunque PASS (non controlla il numero di iscritti), il test Australia lo ha rilevato.
+
+## 04/12/2026 — Tasto QUALIFYING nella pagina della coppa (RG-CE-CUP-QUALIFYING-VIEW)
+Richiesta utente: le preliminari devono apparire nella pagina della Coppa, con un tasto: data prevista, poi risultati. `ExpCeViewer_OpenQualifiers` (sola lettura, expanded_ce_viewer.c); tasto sul tabellone OG nativo (entry 8, a sinistra di RULES; nascosto sul tabellone della partita) e riga nella vista CE. Compare per ogni coppa che prende CUP_WINNER con from/to da coppe senza pulsante (Australia Cup, Australian Championship). Build Windows (no audio) e test australia/data/engine/euro/universal_car PASS; posizione del tasto e schermata NON PROVATE in gioco.

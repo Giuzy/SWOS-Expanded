@@ -1,5 +1,10 @@
 ## 04/12/2026 — EFEM: uso del fallback storico con appartenenza corrente confermata
 
+## 04/12/2026 — Individuazione automatica archivi preferiti
+
+Decisione utente 04/12/2026: opzione 6 dell'importatore richiede solo lo Stato, nessun percorso. Ricerca automaticamente nel repository locale gli archivi dei preferiti con nomi standard EFEM_*, SWOS_LACUNE_* o SWOS_GAP_WORKLIST_* e suffisso JSON/GZIP. Verifica Stato dal contenuto, non dal filename, esclusi symlink/junction (se rilevabili), directory tecniche e worklist generati. EFEM prima dei complementi, SHA256 identici deduplicati per esecuzione. Nessun file originale modificato; filtri catalogo e Store invariati. In assenza di file pertinenti genera lacune dallo Store esistente. Override CLI --bookmark-archive solo diagnostico, non richiesto dal menu.
+
+
 ## 04/12/2026 — Import preferiti: Stato e soli club del catalogo
 
 Decisione utente: l'importatore esistente genera il file delle lacune per Stato e accetta archivi dei preferiti; non un secondo DB o un secondo calcolo delle lacune. Importare i record utili al catalogo (native/pool/espansioni già approvate, catalogo nominale esistente dove non ci sono target nativi), non tutte le società dell'archivio. UID EFEM, nome e rosa del club maschile della patch corrente sono evidenza sorgente sufficiente; isolare solo conflitti reali (UID/club, prestiti ambigui, patch), continuare sugli altri dati, preservare valori validi, originali e altri Stati. Nessuna inferenza di luglio1 o pubblicazione nativa senza i gate esistenti. Vedi guida roster e RG-EFEM-BOOKMARK-COUNTRY-SCOPE.

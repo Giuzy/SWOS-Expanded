@@ -792,25 +792,9 @@ def bookmark_workflow():
         return 0
     heading('PREFERITI / LACUNE - '+country)
     ui('Solo club del catalogo selezionato. Originali JSON/GZIP conservati.')
-    ui('Trascina un file nella console oppure incolla il percorso. INVIO vuoto genera le lacune; 0 annulla.')
-    archives=[]
-    while True:
-        raw=prompt('ARCHIVIO JSON / GZIP (INVIO = ESEGUI, 0 = INDIETRO):')
-        if raw=='0':
-            return 0
-        if not raw:
-            break
-        path=Path(raw.strip().strip('"')).expanduser()
-        if not path.is_file() or path.suffix.casefold() not in ('.json','.gz'):
-            ui('FILE NON VALIDO, RIPROVA.')
-            continue
-        path=path.resolve()
-        if path not in archives:
-            archives.append(path)
+    ui('Ricerca automatica degli archivi JSON/GZIP dei preferiti nel repository.')
     cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
          '--bookmark-gaps','--country',country,'--restart-from-json']
-    for path in archives:
-        cmd.extend(('--bookmark-archive',str(path)))
     heading('IMPORTAZIONE OFFLINE E LACUNE '+country)
     rc=subprocess.call(cmd,cwd=ROOT)
     path=ROOT/'SWOS_Roster_Research/results_2627/sources/bookmark_gaps'/(country+'.json')

@@ -1,5 +1,10 @@
 ## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
 
+## 04/12/2026 — Opzione 6 senza percorso (SOURCE v00.13.390)
+
+Decisione utente 04/12/2026: opzione 6 dell'importatore richiede solo lo Stato, nessun percorso. Ricerca automaticamente nel repository locale gli archivi dei preferiti con nomi standard EFEM_*, SWOS_LACUNE_* o SWOS_GAP_WORKLIST_* e suffisso JSON/GZIP. Verifica Stato dal contenuto, non dal filename, esclusi symlink/junction (se rilevabili), directory tecniche e worklist generati. EFEM prima dei complementi, SHA256 identici deduplicati per esecuzione. Nessun file originale modificato; filtri catalogo e Store invariati. In assenza di file pertinenti genera lacune dallo Store esistente. Override CLI --bookmark-archive solo diagnostico, non richiesto dal menu. Helper discovery ISO PASS; esecuzione Windows con cartella locale e Store completo NP.
+
+
 ## 04/12/2026 — Import preferiti per Stato (solo ricerca, v00.13.390 SOURCE)
 
 Menu inserter 6, JSON/GZIP offline nello Store esistente, scope club del catalogo e sole lacune per campo. ISO su Fafe/Jordan e sintetici PASS; Windows/Store integrato non provato, nessuna modifica runtime. Vedi RG-EFEM-BOOKMARK-COUNTRY-SCOPE e guida roster.

@@ -1,0 +1,91 @@
+"""Locate browser exports inside the existing local repository, never outside it."""
+import os
+from pathlib import Path
+
+from efem_bookmark import club_header, country_matches, title, uid, norm
+
+# Browser-generated names (including Edge's numbered duplicate downloads).
+PREFIXES = ('efem_', 'swos_lacune_', 'swos_gap_worklist_')
+SKIP_DIRS = {'.git', '.venv', 'venv', 'node_modules', '__pycache__', '.cache',
+             '.vs', '.idea', '.compiler_backups', 'build', 'bookmark_gaps'}
+
+
+def archive_paths(root):
+    root = Path(root).resolve()
+    junction = getattr(os.path, 'isjunction', lambda path: False)
+    found = []
+
+    def inside(path):
+        try:
+            return not path.is_symlink() and not junction(path) and path.resolve(strict=True).is_relative_to(root)
+        except (OSError, RuntimeError):
+            return False
+
+    def unreadable(error):
+        print('BOOKMARK DISCOVERY SKIPPED DIRECTORY', str(error), flush=True)
+
+    for folder, dirs, files in os.walk(root, followlinks=False, onerror=unreadable):
+        folder = Path(folder)
+        dirs[:] = sorted(d for d in dirs if d.casefold() not in SKIP_DIRS and inside(folder / d))
+        for name in files:
+            low = name.casefold()
+            path = folder / name
+            if low.startswith(PREFIXES) and low.endswith(('.json', '.gz')) and inside(path) and path.is_file():
+                found.append(path)
+    # Standard EFEM exports must precede complementary worklists, independent of folders.
+    return sorted(found, key=lambda p: (not p.name.casefold().startswith('efem_'), str(p.relative_to(root)).casefold(), str(p)))
+
+
+def archive_for_country(obj, code, country):
+    """Use validated payload country context, never a filename or folder as proof."""
+    if obj.get('schema') == 'SWOS_GAP_WORKLIST_V1':
+        return bool(obj.get('observations')) and norm(obj.get('country')) in (norm(code), norm(country))
+    nation = uid(obj.get('source', ''), 'nations')
+    if 'clubs' in obj and nation:
+        return norm(title(obj)) == norm(country)
+    records = obj.get('clubs', []) if 'clubs' in obj else [obj]
+    return any(isinstance(c, dict) and country_matches(club_header(c), country) for c in records)
+
+
+def selftest():
+    from tempfile import TemporaryDirectory
+    from efem_bookmark import VERSION, read_archive
+    import gzip
+    import json
+
+    nation = {'schema': 'EFEM_NATION_CLUBS_V1', 'edition': VERSION,
+              'source': 'https://efem.club/nations/117-Jordan', 'title': 'Jordan - Football Manager 27', 'clubs': []}
+    complement = {'schema': 'SWOS_GAP_WORKLIST_V1', 'edition': VERSION,
+                  'country': 'JOR', 'observations': [{'key': 'club:42'}]}
+    club = {'source': 'https://efem.club/clubs/2410-Fafe', 'edition': VERSION,
+            'title': 'Fafe - Football Manager 27', 'sections': {},
+            'clubHeader': {'html': '<a href="/nations/132-Portugal">Portugal</a>'}}
+    assert archive_for_country(nation, 'JOR', 'Jordan')
+    assert not archive_for_country(nation, 'POR', 'Portugal')
+    assert archive_for_country(club, 'POR', 'Portugal')
+    assert not archive_for_country(club, 'JOR', 'Jordan')
+    assert archive_for_country(complement, 'JOR', 'Jordan')
+    assert not archive_for_country(dict(complement, observations=[]), 'JOR', 'Jordan')
+    with TemporaryDirectory() as td:
+        root = Path(td)
+        a = root / 'a' / 'SWOS_LACUNE_117_27.0.0.json.gz'
+        b = root / 'z' / 'EFEM_V6_NATION_Jordan_27.0.0 (1).json.gz'
+        c = root / 'EFEM_2410-Fafe_27.0.0.json'
+        for p, obj in ((a, complement), (b, nation), (c, club)):
+            p.parent.mkdir(parents=True, exist_ok=True)
+            raw = json.dumps(obj).encode()
+            p.write_bytes(gzip.compress(raw) if p.suffix == '.gz' else raw)
+        for folder in ('.git', 'bookmark_gaps', 'build'):
+            p = root / folder / b.name
+            p.parent.mkdir()
+            p.write_bytes(b.read_bytes())
+        (root / 'unrelated.json').write_text('{}')
+        try:
+            (root / 'EFEM_link.json').symlink_to(c)
+        except (OSError, NotImplementedError):
+            pass
+        paths = archive_paths(root)
+        assert set(paths) == {a, b, c} and paths[-1] == a
+        assert [p for p in paths if archive_for_country(read_archive(p)[0], 'JOR', 'Jordan')] == [b, a]
+        assert [p for p in paths if archive_for_country(read_archive(p)[0], 'POR', 'Portugal')] == [c]
+    print('PASS bookmark discovery: repository only, country, EFEM-first, excluded paths, no generated worklist')

@@ -329,7 +329,7 @@ def main(baseline=None):
     fm_mode.add_argument("--fm-report","--efem-report",dest="fm_report",action="store_true",help="Report published EFEM country/field gaps without HTTP")
     fm_mode.add_argument("--skip-fm",action="store_true",help="Preserve the previous nominal research path")
     fm_mode.add_argument("--bookmark-gaps",action="store_true",help="2627: offline bookmark import and residual catalogue gap file for one country")
-    ap.add_argument("--bookmark-archive",type=Path,action="append",default=[],help="EFEM or complementary JSON/GZIP; repeat for multiple files")
+    ap.add_argument("--bookmark-archive",type=Path,action="append",default=[],help="Diagnostic override: explicit JSON/GZIP files; by default discover browser exports in the repository")
     ap.add_argument("--fm-refresh",action="store_true",help="Refresh successful FM page cache")
     ap.add_argument("--fm-max-pages",type=int,default=150,help="New HTTP pages per run; cached pages do not count")
     ap.add_argument("--fm-seeds",type=Path,help="Optional JSON: FIFA code to explicit FM27 nation page URLs")
@@ -488,6 +488,8 @@ def main(baseline=None):
         efem_selftest()
         from efem_bookmark import selftest as bookmark_selftest
         bookmark_selftest()
+        from bookmark_discovery import selftest as discovery_selftest
+        discovery_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -540,27 +542,45 @@ def main(baseline=None):
     if args.bookmark_gaps:
         try:
             from efem_bookmark import read_archive, merge_archive, merge_complement, worklist, scoped_target
+            from bookmark_discovery import archive_paths, archive_for_country
             from efem_roster_source import plan, target_aliases
+            import zlib
             countries=plan(root,OUT,national,index)
             if args.country not in countries:raise ValueError("Unknown country "+args.country)
             target=scoped_target(countries[args.country]);country=target["name"]
             aliases=target_aliases(root)
             print("BOOKMARK IMPORT",args.country,"catalogue targets",len(target["targets"]),flush=True)
-            failed=0
-            for archive in args.bookmark_archive:
+            archives=args.bookmark_archive or archive_paths(root)
+            automatic=not args.bookmark_archive
+            print("BOOKMARK DISCOVERY",args.country,"files",len(archives),"repository" if automatic else "explicit diagnostic files",flush=True)
+            failed=matched=duplicates=outside=0
+            seen=set()
+            for archive in archives:
                 try:
                     obj,sha=read_archive(archive)
+                    if automatic and not archive_for_country(obj,args.country,country):
+                        outside+=1
+                        continue
+                    if sha in seen:
+                        duplicates+=1
+                        continue
+                    print("BOOKMARK ARCHIVE",archive,flush=True)
                     if obj.get("schema")=="SWOS_GAP_WORKLIST_V1":
                         merge_complement(cp,args.country,country,obj,sha,OUT,target,aliases)
                     else:
                         merge_archive(cp,args.country,country,obj,sha,OUT,target,root,aliases)
+                    seen.add(sha)
+                    matched+=1
                 except StorageFailure:raise
-                except (OSError,ValueError,TypeError,KeyError,AttributeError,EOFError) as exc:
+                except (OSError,ValueError,TypeError,KeyError,AttributeError,EOFError,zlib.error) as exc:
                     failed+=1
                     print("BOOKMARK ARCHIVE SKIPPED",archive,str(exc),flush=True)
+            if not matched:
+                print("BOOKMARK NO MATCHING ARCHIVES",args.country,"gap file uses existing Store",flush=True)
             worklist(cp,args.country,country,target,OUT,aliases)
             cp.save(force=True)
-            print("RESULT BOOKMARK IMPORT",args.country,"archives",len(args.bookmark_archive),"failed",failed,flush=True)
+            print("RESULT BOOKMARK IMPORT",args.country,"archives",len(archives),"processed",matched,
+                  "duplicates",duplicates,"other country or empty",outside,"failed",failed,flush=True)
         finally:store.close()
         if failed:raise SystemExit(2)
         return

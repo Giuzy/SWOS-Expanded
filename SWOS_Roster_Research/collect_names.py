@@ -328,6 +328,8 @@ def main(baseline=None):
     fm_mode.add_argument("--fm-only","--efem-first",dest="fm_only",action="store_true",help="2627: EFEM first, FM only approved missing facts (legacy --fm-only alias)")
     fm_mode.add_argument("--fm-report","--efem-report",dest="fm_report",action="store_true",help="Report published EFEM country/field gaps without HTTP")
     fm_mode.add_argument("--skip-fm",action="store_true",help="Preserve the previous nominal research path")
+    fm_mode.add_argument("--bookmark-gaps",action="store_true",help="2627: offline bookmark import and residual catalogue gap file for one country")
+    ap.add_argument("--bookmark-archive",type=Path,action="append",default=[],help="EFEM or complementary JSON/GZIP; repeat for multiple files")
     ap.add_argument("--fm-refresh",action="store_true",help="Refresh successful FM page cache")
     ap.add_argument("--fm-max-pages",type=int,default=150,help="New HTTP pages per run; cached pages do not count")
     ap.add_argument("--fm-seeds",type=Path,help="Optional JSON: FIFA code to explicit FM27 nation page URLs")
@@ -335,7 +337,13 @@ def main(baseline=None):
     ap.add_argument("--alternative-only",action="store_true")
     ap.add_argument("--skip-transfermarkt",action="store_true")
     args=ap.parse_args()
-    if args.year==2026 and not (args.self_test or args.export_only or args.recover_snapshot or args.prepare_import or args.fm_report):
+    if args.bookmark_archive and not args.bookmark_gaps:ap.error("--bookmark-archive requires --bookmark-gaps")
+    if args.bookmark_gaps:
+        if args.year!=2026 or not args.country or args.self_test or args.prepare_import or args.export_only or args.recover_snapshot:
+            ap.error("--bookmark-gaps requires one --country in 2627, without another mode")
+        # The existing 2627 launcher uses this same active Store, not a second bookmark DB.
+        args.restart_from_json=True
+    if args.year==2026 and not (args.self_test or args.export_only or args.recover_snapshot or args.prepare_import or args.fm_report or args.bookmark_gaps):
         if args.skip_fm or args.alternative_only:ap.error("2627 source policy: EFEM first, FM only permitted field gaps")
         args.fm_only=True
     if args.fm_max_pages<1:ap.error("--fm-max-pages must be positive")
@@ -478,6 +486,8 @@ def main(baseline=None):
         fm_selftest()
         from efem_roster_source import selftest as efem_selftest
         efem_selftest()
+        from efem_bookmark import selftest as bookmark_selftest
+        bookmark_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -494,7 +504,7 @@ def main(baseline=None):
         return
     targets=[dict(fifa=r["fifa"],name=r["source"]["name"],new=r["expanded"]["globalNumber"]>=2560) for r in national if YEAR!=2026 or r["source"]["team_file"]==255]
     targets.sort(key=lambda r:(not r["new"],r["fifa"]))
-    if args.country and not (args.fm_only or args.fm_report):ap.error("--country requires --prepare-import, --fm-only or --fm-report")
+    if args.country and not (args.fm_only or args.fm_report or args.bookmark_gaps):ap.error("--country requires --prepare-import, --fm-only, --fm-report or --bookmark-gaps")
     index=existing_index(root);path=OUT/"candidates.json"
     if args.fm_report:
         from roster_storage import load_snapshot
@@ -527,6 +537,33 @@ def main(baseline=None):
     cp=SQLiteCheckpoint(path,results,store,publish_every=20,publish_seconds=30)
     if results.get("researchYear",2026)!=YEAR:
         store.close();raise RuntimeError("Research year mismatch")
+    if args.bookmark_gaps:
+        try:
+            from efem_bookmark import read_archive, merge_archive, merge_complement, worklist, scoped_target
+            from efem_roster_source import plan, target_aliases
+            countries=plan(root,OUT,national,index)
+            if args.country not in countries:raise ValueError("Unknown country "+args.country)
+            target=scoped_target(countries[args.country]);country=target["name"]
+            aliases=target_aliases(root)
+            print("BOOKMARK IMPORT",args.country,"catalogue targets",len(target["targets"]),flush=True)
+            failed=0
+            for archive in args.bookmark_archive:
+                try:
+                    obj,sha=read_archive(archive)
+                    if obj.get("schema")=="SWOS_GAP_WORKLIST_V1":
+                        merge_complement(cp,args.country,country,obj,sha,OUT,target,aliases)
+                    else:
+                        merge_archive(cp,args.country,country,obj,sha,OUT,target,root,aliases)
+                except StorageFailure:raise
+                except (OSError,ValueError,TypeError,KeyError,AttributeError,EOFError) as exc:
+                    failed+=1
+                    print("BOOKMARK ARCHIVE SKIPPED",archive,str(exc),flush=True)
+            worklist(cp,args.country,country,target,OUT,aliases)
+            cp.save(force=True)
+            print("RESULT BOOKMARK IMPORT",args.country,"archives",len(args.bookmark_archive),"failed",failed,flush=True)
+        finally:store.close()
+        if failed:raise SystemExit(2)
+        return
     cp.update(results,status="CANONICAL_NOMINAL_RESEARCH_NOT_RUNTIME",map_sha256=hashlib.sha256(raw).hexdigest(),researchYear=YEAR)
     cp.ensure(results,"existing_club_gaps",{})
     cp.ensure(results,"errors",[])

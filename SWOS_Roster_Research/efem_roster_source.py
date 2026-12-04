@@ -30,7 +30,8 @@ CLUB_FIELDS=CLUB+("name","playerRating","playerPotentialRating","fmPotential","e
     "totalFacilities","youthIntake","averagePlayerValue","coachAbility","tacticRatings","recommendedTactic",
     "crestFile","crestSha256","managerStaffId","managerBirth","managerRecordId","moneyBasis","providerRosterCount")
 PLAYER_FIELDS=PLAYER+("maxPotential","predictedPotential","efemScore","estimatedBuyPrice","recommendedBuyPrice",
-    "dateOfBirth","positionProficiency","valueBasis","moneyBasis","contractRaw","clubSourceId","squadAssignment")
+    "dateOfBirth","positionProficiency","valueBasis","moneyBasis","contractRaw","clubSourceId","squadAssignment",
+    "height","weight","foot","physicalAttributes","technicalAttributes","mentalAttributes","goalkeepingAttributes")
 FM_CLUB={"name","manager","crest","kitColors","kitPattern","tactic","chairman","wageBudget","stadiumCapacity",
     "crestFile","crestSha256","managerRecordId"}
 FM_PLAYER={"name","club","nationality","position","age","wage","contract","clubSourceId","squadAssignment"}

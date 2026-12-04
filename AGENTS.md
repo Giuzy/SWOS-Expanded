@@ -1,5 +1,10 @@
 ## 04/12/2026 — EFEM: uso del fallback storico con appartenenza corrente confermata
 
+## 04/12/2026 — Import preferiti: Stato e soli club del catalogo
+
+Decisione utente: l'importatore esistente genera il file delle lacune per Stato e accetta archivi dei preferiti; non un secondo DB o un secondo calcolo delle lacune. Importare i record utili al catalogo (native/pool/espansioni già approvate, catalogo nominale esistente dove non ci sono target nativi), non tutte le società dell'archivio. UID EFEM, nome e rosa del club maschile della patch corrente sono evidenza sorgente sufficiente; isolare solo conflitti reali (UID/club, prestiti ambigui, patch), continuare sugli altri dati, preservare valori validi, originali e altri Stati. Nessuna inferenza di luglio1 o pubblicazione nativa senza i gate esistenti. Vedi guida roster e RG-EFEM-BOOKMARK-COUNTRY-SCOPE.
+
+
 Decisione utente: usare i campi storici dei giocatori se ancora nello stesso club. Il record sorgente corrente (EFEM 27.0.0 o FM27 autorizzato) deve confermare UID, nome, club UID e DOB coerenti con il pacchetto storico, non solo il nome o la precedente rosa. Un profilo di altro club, sesso/edizione errati, DOB mancante/conflittuale o identità dubbia non abilita la stima. Il dato corrente prevale; per campo mancante scegliere il più recente archivio compatibile. Le stime storiche (CA/PA/valutazioni, ruolo/nazionalità e prezzi/valore del provider) mantengono patch, URL e contesto, scope HISTORICAL_ESTIMATE_SAME_CURRENT_CLUB; età, stipendio, scadenza contrattuale e appartenenza vecchi restano solo evidenza, non fatti correnti. Nessuna promozione di rose storiche senza conferma corrente, nessun overwrite di fonti valide, nessuna attivazione TEAM/EXTRA/CAR. Vedi RG-EFEM-SAME-CLUB-FALLBACK e guida roster. Questa precisazione estende il precedente uso solo archivistico, non cambia le priorità o le regole del motore.
 
 ## 04/12/2026 — EFEM: priorità corrente, poi archivi storici

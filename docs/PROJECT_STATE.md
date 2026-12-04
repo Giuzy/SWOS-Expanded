@@ -1,5 +1,10 @@
 ## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
 
+## 04/12/2026 — Import preferiti per Stato (solo ricerca, v00.13.390 SOURCE)
+
+Menu inserter 6, JSON/GZIP offline nello Store esistente, scope club del catalogo e sole lacune per campo. ISO su Fafe/Jordan e sintetici PASS; Windows/Store integrato non provato, nessuna modifica runtime. Vedi RG-EFEM-BOOKMARK-COUNTRY-SCOPE e guida roster.
+
+
 v00.13.390 SOURCE: log Windows precedente conferma 8/8 sitemap, +823 campi storici, 184 giocatori correnti invariati. Nuova regola same-club e diagnostica nel collector; nessun runtime, save o build. Test policy esatto PASS; nuova acquisizione live NP. Vedi RG-EFEM-SAME-CLUB-FALLBACK.
 
 ## 04/12/2026 — EFEM: priorità corrente, poi archivi storici

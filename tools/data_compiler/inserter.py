@@ -777,7 +777,54 @@ def main():
                                     lambda mode, choice: execute_operation(mode, choice, a),
                                     targeted_research,
                                     lambda choice=None: operator_blockers.show(
-                                        ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs))
+                                        ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs),
+                                    bookmark_workflow)
+
+
+def bookmark_workflow():
+    """Offline data intake, one selected association; no native publication."""
+    import subprocess
+    country=choose_country(ROOT)
+    if country is None:
+        return 0
+    if not re.fullmatch(r'[A-Z]{3}',country):
+        ui('SCEGLI UNO STATO DEL CATALOGO 2627, NON INTERNAZIONALI.')
+        return 0
+    heading('PREFERITI / LACUNE - '+country)
+    ui('Solo club del catalogo selezionato. Originali JSON/GZIP conservati.')
+    ui('Trascina un file nella console oppure incolla il percorso. INVIO vuoto genera le lacune; 0 annulla.')
+    archives=[]
+    while True:
+        raw=prompt('ARCHIVIO JSON / GZIP (INVIO = ESEGUI, 0 = INDIETRO):')
+        if raw=='0':
+            return 0
+        if not raw:
+            break
+        path=Path(raw.strip().strip('"')).expanduser()
+        if not path.is_file() or path.suffix.casefold() not in ('.json','.gz'):
+            ui('FILE NON VALIDO, RIPROVA.')
+            continue
+        path=path.resolve()
+        if path not in archives:
+            archives.append(path)
+    cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
+         '--bookmark-gaps','--country',country,'--restart-from-json']
+    for path in archives:
+        cmd.extend(('--bookmark-archive',str(path)))
+    heading('IMPORTAZIONE OFFLINE E LACUNE '+country)
+    rc=subprocess.call(cmd,cwd=ROOT)
+    path=ROOT/'SWOS_Roster_Research/results_2627/sources/bookmark_gaps'/(country+'.json')
+    if path.is_file():
+        try:
+            report=json.loads(path.read_text(encoding='utf-8-sig'))
+            entities=report.get('entities',[])
+            ui('FILE LACUNE: '+str(path))
+            ui('CLUB CATALOGO: %d | RECORD CON LACUNE: %d | CAMPI: %d' %
+               (len(report.get('catalogueTargets',[])),len(entities),sum(len(e.get('gaps',[])) for e in entities)))
+        except (OSError,ValueError,TypeError):
+            ui('FILE LACUNE NON LEGGIBILE: '+str(path))
+    ui('ESITO %d. Dati validi conservati; dettagli nel log.' % rc)
+    return rc
 
 
 def targeted_research():

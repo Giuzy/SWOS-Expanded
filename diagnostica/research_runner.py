@@ -1,4 +1,4 @@
-"""Run the three research launchers with a single replace-on-start UTF-8 log each."""
+"""Run data launchers with one complete replace-on-start UTF-8 log each."""
 import datetime
 import json
 from collections import deque
@@ -219,9 +219,13 @@ class Run:
                 if self.mode in ("COMPETIZIONI","GIOCATORI") and "--self-test" not in args and (routine or progress_line):
                     omitted+=1
                     complete=bool(re.search(r"\b(\d+)/\1 (?:done|handled)\b",clean))
-                    if not progress_line or (omitted%20 and not complete):continue
+                    if not progress_line or (omitted%20 and not complete):
+                        # Sample only console output. Every technical line is
+                        # written once, flushed and counted in the fixed log.
+                        self.write(self.display_line(line), display=False)
+                        continue
                 self.write(self.display_line(line))
-            if omitted:self.write(f"[LOG] {omitted} routine lines sampled/suppressed; errors and RESULT retained.\n")
+            if omitted:self.write(f"[LOG] {omitted} routine/progress lines considered for console sampling; full output saved to log.\n")
             rc = child.wait()
         if self.mode == "INSERIMENTO" and rc and not self.cancelled:
             if compact and error_tail:
@@ -346,6 +350,8 @@ def main(argv):
         rc = 1
         try:
             run.write(f"[START] {stamp()} | {mode}\n[LOG] {path.relative_to(ROOT).as_posix()}\n")
+            run.write("[LOG COMPLETO] " + str(path.resolve()) + chr(10))
+            run.write("[ARGOMENTI] " + json.dumps(args, ensure_ascii=False) + chr(10))
             if interrupted_note:
                 run.write(interrupted_note + chr(10))
             before = research_delta.snapshot(mode,args) if mode != "INSERIMENTO" and "--self-test" not in args else None
@@ -354,10 +360,12 @@ def main(argv):
                 for line in research_delta.report(before, research_delta.snapshot(mode,args), run.counters, mode):
                     run.write(line + chr(10))
         except Exception:
+            rc = 1
             run.write(traceback.format_exc())
         finally:
             signal.signal(signal.SIGINT, previous)
             run.stop_timer()
+            run.write("\nLOG COMPLETO: " + str(path.resolve()) + chr(10))
             run.write(f"\n[END] {stamp()} | EXIT={rc} | TOTAL TIME={run.elapsed()}\n")
             run.set_title(mode+f" | EXIT={rc}")
         return rc

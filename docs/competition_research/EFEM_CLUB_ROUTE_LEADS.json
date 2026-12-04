@@ -54,9 +54,9 @@
       "country": "CAM",
       "targetName": "PKR SVAY RIENG",
       "nativeUuid": "3c652801-43af-5805-9f36-1e7b93584c5c",
-      "sourceName": "Svay Rieng",
+      "sourceName": "Preah Khan Reach Svay Rieng FC",
       "url": "https://efem.club/clubs/23084469-Svay-Rieng",
-      "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 23084469 name Preah Khan Reach Svay Rieng FC and 04/12/2026 live log positive short label. Lookup only; reverify structured identity."
+      "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 23084469 name Preah Khan Reach Svay Rieng FC and 04/12/2026 live log positive short label. Lookup only; reverify structured identity. Archive v6.7 04/12/2026 confirms full label at same UID; retain short Svay Rieng as observed route label."
     },
     {
       "country": "POR",
@@ -81,6 +81,30 @@
       "sourceName": "AVS SAD",
       "url": "https://efem.club/clubs/2000263090-AVS-SAD",
       "evidence": "04/12/2026 POR log: structured/historical name and UID candidate; exact native UUID; current Male/POR/version/UID/name verification required; no membership binding."
+    },
+    {
+      "country": "CAM",
+      "targetName": "LIFE",
+      "nativeUuid": "6b272396-e1ce-5998-9c5d-0e7c529a9a96",
+      "sourceName": "Life FC Sihanoukville",
+      "url": "https://efem.club/clubs/2000269676-Life-FC-(CAM)",
+      "evidence": "Current CAM Male archive 27.0.0, same Life FC (CAM) UID and full Sihanoukville label; native exact UUID and existing CAM competition evidence. Lookup only; reverify structured identity."
+    },
+    {
+      "country": "CAM",
+      "targetName": "ARMED FORCES",
+      "nativeUuid": "806550d9-c0e3-54ec-b87c-30db71e3e627",
+      "sourceName": "Tiffy Army FC",
+      "url": "https://efem.club/clubs/23084464-Tiffy-Army",
+      "evidence": "Current CAM Male archive 27.0.0 Tiffy Army; official https://cpl-cambodia.com/club/tiffy-army-fc identifies Royal Cambodian Armed Forces FC. Old lead UID5623377 remains separate, not merged. Lookup only; reverify structured identity."
+    },
+    {
+      "country": "CAM",
+      "targetName": "BOEUNG KET",
+      "nativeUuid": "3b7d3ac7-488e-5bbd-9d6f-03ab6b803952",
+      "sourceName": "Boeung Ket Angkor FC",
+      "url": "https://efem.club/clubs/23184326-Boeung-Ket",
+      "evidence": "Existing CAM UID and current Male archive 27.0.0 corroborate full and short names; exact native UUID. Lookup only; reverify structured identity."
     }
   ]
 }

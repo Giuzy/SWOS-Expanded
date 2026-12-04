@@ -31443,6 +31443,74 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/1"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": null,
+          "databaseVersion": null,
+          "status": "EFEM_USER_TRANSCRIBED_OVERVIEW_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": null,
+          "efemClubId": null,
+          "identityEvidence": {
+            "clubName": "Balcatta Etna",
+            "shortName": "Balcatta",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "User-supplied overview labels match dossier club and region; no direct URL, UID or cutoff membership verification",
+            "externalFmClubIdHint": "15006532"
+          },
+          "fields": {
+            "totalFacilitiesRaw": "51",
+            "youthIntakesRaw": "35",
+            "trainingFacilitiesRaw": "45",
+            "averageAttendanceRaw": "0",
+            "transferBudgetRaw": "£0",
+            "overviewPlayerRatingRaw": "52",
+            "overviewStaffRatingRaw": "0",
+            "reputationRaw": "50",
+            "totalPlayerValueRaw": "£17.0M",
+            "averagePlayerValueRaw": "£452k"
+          },
+          "overviewProsRaw": [
+            "Very Young Squad",
+            "Good Defending"
+          ],
+          "overviewConsRaw": [
+            "Bad Youth Intakes",
+            "Bad Club Facilities",
+            "Very Bad Attackers",
+            "Bad Goalkeepers",
+            "Bad Defenders"
+          ],
+          "overviewNames": [],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 0,
+            "literalMatches": [],
+            "scope": "No player names supplied; not a failed player match"
+          },
+          "limits": {
+            "version": "User supplied overview in FM27 research context; neither edition nor exact patch displayed",
+            "source": "User transcription in chat; direct EFEM page remains unverified",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Players and Staff under Ability & Finances are overview ratings, not headcounts; no individual profiles or roster names supplied"
+          }
+        }
       ]
     },
     {
@@ -33220,6 +33288,76 @@
           "scope": "2026_PRESEASON_NOT_JULY1_APPOINTMENT",
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/5"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": null,
+          "databaseVersion": null,
+          "status": "EFEM_USER_TRANSCRIBED_OVERVIEW_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": null,
+          "efemClubId": null,
+          "identityEvidence": {
+            "clubName": "Olympic Kingsway",
+            "shortName": "Olympic Kingsway",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "User-supplied overview labels match dossier club and region; no direct URL, UID or cutoff membership verification",
+            "externalFmClubIdHint": "15000934"
+          },
+          "fields": {
+            "totalFacilitiesRaw": "48",
+            "youthIntakesRaw": "34",
+            "trainingFacilitiesRaw": "37",
+            "averageAttendanceRaw": "85",
+            "transferBudgetRaw": "£0",
+            "overviewPlayerRatingRaw": "58",
+            "overviewStaffRatingRaw": "0",
+            "reputationRaw": "48",
+            "totalPlayerValueRaw": "£23.0M",
+            "averagePlayerValueRaw": "£885k"
+          },
+          "overviewProsRaw": [
+            "Young Squad",
+            "Good Defending",
+            "Good Mental",
+            "Good Physical Capabilities"
+          ],
+          "overviewConsRaw": [
+            "Terrible Club Facilities",
+            "Bad Youth Intakes",
+            "Below Average Goalkeepers",
+            "Below Average Defenders",
+            "Below Average Midfielders"
+          ],
+          "overviewNames": [],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 0,
+            "literalMatches": [],
+            "scope": "No player names supplied; not a failed player match"
+          },
+          "limits": {
+            "version": "User supplied overview in FM27 research context; neither edition nor exact patch displayed",
+            "source": "User transcription in chat; direct EFEM page remains unverified",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Players and Staff under Ability & Finances are overview ratings, not headcounts; no individual profiles or roster names supplied"
+          }
         }
       ]
     },
@@ -35778,6 +35916,90 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/4"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15025103-Fremantle-City-FC",
+          "efemClubId": "15025103",
+          "identityEvidence": {
+            "clubName": "Fremantle City FC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "46",
+            "trainingFacilitiesRaw": "55",
+            "totalFacilitiesRaw": "66",
+            "youthIntakesRaw": "37",
+            "totalPlayerValueRaw": "£12.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£484k",
+            "overviewPlayerRatingRaw": "56",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Scott Miller",
+            "managerRatingRaw": "50",
+            "playerCoachRaw": "Cameron Edwards",
+            "playerCoachRatingRaw": "57",
+            "assistantManagerRaw": "Dale Wingell",
+            "assistantManagerRatingRaw": "45"
+          },
+          "overviewNames": [
+            "Luke Radonich",
+            "Riley Woodcock",
+            "George Festa",
+            "Ben Steele",
+            "Joshua Risdon",
+            "Cameron Edwards",
+            "John Chalmers",
+            "Shub Mokala",
+            "Paul Zimarino",
+            "Tom Steele",
+            "Samuel Cook",
+            "Charlie Chechlacz",
+            "Chad Nilson"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 13,
+            "literalMatches": [
+              "Luke Radonich",
+              "Riley Woodcock",
+              "George Festa",
+              "Ben Steele",
+              "Cameron Edwards",
+              "John Chalmers",
+              "Paul Zimarino",
+              "Charlie Chechlacz",
+              "Chad Nilson"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -37516,6 +37738,90 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/8"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/2000185375-Perth-RedStar",
+          "efemClubId": "2000185375",
+          "identityEvidence": {
+            "clubName": "Perth RedStar",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "61",
+            "totalFacilitiesRaw": "73",
+            "youthIntakesRaw": "39",
+            "totalPlayerValueRaw": "£13.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£627k",
+            "overviewPlayerRatingRaw": "55",
+            "overviewStaffRatingRaw": "0",
+            "managerRaw": "Callum Salmon",
+            "managerRatingRaw": "50",
+            "technicalDirectorRaw": "Andrew Ord",
+            "technicalDirectorRatingRaw": "54",
+            "scoutRaw": "Danny O'Shea",
+            "scoutRatingRaw": "46"
+          },
+          "overviewNames": [
+            "Liam Reddy",
+            "Riley Warland",
+            "Blair Govan",
+            "Nick Walsh",
+            "Luke Bodnar",
+            "Brandon O'Neill",
+            "Thomas Hough",
+            "Matthew George",
+            "Benson Nsegetse",
+            "Sonny O'Shea",
+            "Gordon Smith",
+            "Luca Iovene"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 12,
+            "literalMatches": [
+              "Liam Reddy",
+              "Riley Warland",
+              "Blair Govan",
+              "Luke Bodnar",
+              "Brandon O'Neill",
+              "Thomas Hough",
+              "Matthew George",
+              "Benson Nsegetse",
+              "Gordon Smith",
+              "Luca Iovene"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
+        }
       ]
     },
     {
@@ -38384,6 +38690,86 @@
           "scope": "2026_PRESEASON_NOT_JULY1_APPOINTMENT",
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/3"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15001604-Dianella-White-Eagles-SC",
+          "efemClubId": "15001604",
+          "identityEvidence": {
+            "clubName": "Dianella White Eagles SC",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "33",
+            "trainingFacilitiesRaw": "39",
+            "totalFacilitiesRaw": "38",
+            "youthIntakesRaw": "34",
+            "totalPlayerValueRaw": "£15.0M",
+            "transferBudgetRaw": "£1",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£537k",
+            "overviewPlayerRatingRaw": "55",
+            "overviewStaffRatingRaw": "0",
+            "technicalDirectorRaw": "Bobby Despotovski",
+            "technicalDirectorRatingRaw": "48"
+          },
+          "overviewNames": [
+            "Joel Driscoll",
+            "Lachlan Collins",
+            "Chris Saldaris",
+            "Franc Gamiz Quer",
+            "George Ballah",
+            "Isaac Cronin",
+            "Purvishna Appadoo",
+            "Miguel Restrepo",
+            "Oluwatomiwa Arannilewa",
+            "Saša Njegić",
+            "Ben Hinshelwood",
+            "Nikola Ergić",
+            "Peter Pilkadaris",
+            "Antonio Panetta"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 14,
+            "literalMatches": [
+              "Joel Driscoll",
+              "Lachlan Collins",
+              "Franc Gamiz Quer",
+              "George Ballah",
+              "Miguel Restrepo",
+              "Ben Hinshelwood",
+              "Peter Pilkadaris"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "2 weeks ago"
+          }
         }
       ]
     },

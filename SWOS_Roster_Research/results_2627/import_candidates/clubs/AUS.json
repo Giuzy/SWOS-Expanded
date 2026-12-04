@@ -39649,6 +39649,125 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/9"
         }
+      ],
+      "historicalEfemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM26",
+          "databaseVersion": null,
+          "status": "EFEM_HISTORICAL_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/130270-Sorrento-Football-Club",
+          "efemClubId": "130270",
+          "identityEvidence": {
+            "clubName": "Sorrento Football Club",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "50",
+            "trainingFacilitiesRaw": "53",
+            "totalFacilitiesRaw": "53",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£13.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£448k",
+            "overviewPlayerRatingRaw": "52",
+            "overviewStaffRatingRaw": "59",
+            "managerRaw": "Andreas Oliveira",
+            "managerRatingRaw": "54",
+            "assistantManagerRaw": "Shaun Kilkelly",
+            "assistantManagerRatingRaw": "54",
+            "coachRaw": "Matthew Giudicatti",
+            "coachRatingRaw": "42"
+          },
+          "overviewNames": [
+            "Santiago Henao",
+            "Samuel Belcher",
+            "Ryan McLaughlin",
+            "Scott Robertson",
+            "Jakub Prajza",
+            "Manolo Veneracion",
+            "Luke Christie",
+            "Clay Gibbs",
+            "Dean Cummings",
+            "Kim Kyung-Hwan",
+            "Shay Natalotto",
+            "Ben Ratajczak"
+          ],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 12,
+            "literalMatches": [
+              "Santiago Henao",
+              "Ryan McLaughlin",
+              "Scott Robertson",
+              "Jakub Prajza",
+              "Clay Gibbs",
+              "Dean Cummings",
+              "Shay Natalotto",
+              "Ben Ratajczak"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM26 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "last month",
+            "historical": "fallback only; no current-season membership, wage or budget promotion"
+          }
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_STAFF_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/staff/15091281-Andreas-Oliveira",
+          "efemClubId": null,
+          "identityEvidence": {
+            "clubName": "Sorrento FC",
+            "country": "Australia",
+            "competition": null,
+            "scope": "Staff profile club label; Perth Glory (NPL) distinct from senior A-League and women's side; no native bind or July1 appointment verification"
+          },
+          "fields": {
+            "managerRaw": "Andreas Oliveira"
+          },
+          "staffIdentity": {
+            "name": "Andreas Oliveira",
+            "efemStaffId": "15091281",
+            "job": "Manager"
+          },
+          "overviewNames": [],
+          "nominalComparison": {
+            "candidateCount": 23,
+            "overviewNameCount": 0,
+            "literalMatches": [],
+            "scope": "staff page only"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "roster": "no club overview or player profiles; staff ability/finances not club ratings"
+          }
+        }
       ]
     },
     {
@@ -40481,6 +40600,76 @@
           "scope": "2026_PRESEASON_NOT_JULY1_APPOINTMENT",
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/7"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_STAFF_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/staff/5133476-Joe-Heath",
+          "efemClubId": null,
+          "identityEvidence": {
+            "clubName": "Perth Glory (NPL)",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "Staff profile club label; Perth Glory (NPL) distinct from senior A-League and women's side; no native bind or July1 appointment verification"
+          },
+          "fields": {
+            "managerRaw": "Joe Heath"
+          },
+          "staffIdentity": {
+            "name": "Joe Heath",
+            "efemStaffId": "5133476",
+            "job": "Manager"
+          },
+          "overviewNames": [],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 0,
+            "literalMatches": [],
+            "scope": "staff page only"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "roster": "no club overview or player profiles; staff ability/finances not club ratings"
+          }
+        },
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_STAFF_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/staff/425741-Jason-Petkovic",
+          "efemClubId": null,
+          "identityEvidence": {
+            "clubName": "Perth Glory (NPL)",
+            "country": "Australia",
+            "competition": "National Premier Leagues - Western Australia",
+            "scope": "Staff profile club label; Perth Glory (NPL) distinct from senior A-League and women's side; no native bind or July1 appointment verification"
+          },
+          "fields": {
+            "goalkeepingCoachRaw": "Jason Petkovic"
+          },
+          "staffIdentity": {
+            "name": "Jason Petkovic",
+            "efemStaffId": "425741",
+            "job": "Goalkeeping Coach"
+          },
+          "overviewNames": [],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 0,
+            "literalMatches": [],
+            "scope": "staff page only"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "roster": "no club overview or player profiles; staff ability/finances not club ratings"
+          }
         }
       ]
     },
@@ -58427,6 +58616,86 @@
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/23"
         }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15025107-UWA-Nedlands-FC",
+          "efemClubId": "15025107",
+          "identityEvidence": {
+            "clubName": "UWA-Nedlands FC",
+            "country": "Australia",
+            "competition": "Western Australia State League Division 1",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "30",
+            "trainingFacilitiesRaw": "37",
+            "totalFacilitiesRaw": "56",
+            "youthIntakesRaw": "35",
+            "totalPlayerValueRaw": "£7.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£325k",
+            "overviewPlayerRatingRaw": "51",
+            "overviewStaffRatingRaw": "33",
+            "coachRaw": "Salv Todaro",
+            "coachRatingRaw": "31"
+          },
+          "overviewNames": [
+            "Samuel Assumption",
+            "Jay Sheridan",
+            "Jay Patel",
+            "Jacob Turner",
+            "Jordan Pokler",
+            "Joseph Roscoe",
+            "Sebastian Hooshangian",
+            "Nicolás Falco",
+            "Luke Salas",
+            "Dominic Manno",
+            "Roberto Soares",
+            "Jim Collins",
+            "Jake Sardelić",
+            "Mark Bauersachs"
+          ],
+          "nominalComparison": {
+            "candidateCount": 22,
+            "overviewNameCount": 14,
+            "literalMatches": [
+              "Jay Sheridan",
+              "Jay Patel",
+              "Jacob Turner",
+              "Jordan Pokler",
+              "Luke Salas",
+              "Jim Collins",
+              "Mark Bauersachs"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "yesterday"
+          }
+        }
       ]
     },
     {
@@ -59180,6 +59449,86 @@
           "scope": "2026_PRESEASON_NOT_JULY1_APPOINTMENT",
           "source": "footballwa.net 2026 Season Preview",
           "evidence": "docs/competition_research/OCEANIA/AUS/2627/REGIONAL_EXPANSION_RESEARCH.json@d01a0eeee2ca6852ad1660a042fece990629ba06#/regions/WA/preseasonPreviewEvidence/clubs/17"
+        }
+      ],
+      "efemObservations": [
+        {
+          "source": "EFEM",
+          "databaseEdition": "FM27",
+          "databaseVersion": null,
+          "status": "EFEM_FM27_INDEXED_LEAD_VERSION_UNCONFIRMED",
+          "observedOn": "2026-12-04",
+          "sourceUrl": "https://efem.club/clubs/15025117-Joondalup-City",
+          "efemClubId": "15025117",
+          "identityEvidence": {
+            "clubName": "Joondalup City",
+            "country": "Australia",
+            "competition": "Western Australia State League Division 1",
+            "scope": "compatible club and region; provider league label is snapshot only, not July1 membership or native binding"
+          },
+          "fields": {
+            "reputationRaw": "30",
+            "trainingFacilitiesRaw": "39",
+            "totalFacilitiesRaw": "34",
+            "youthIntakesRaw": "33",
+            "totalPlayerValueRaw": "£9.0M",
+            "transferBudgetRaw": "£0",
+            "averageAttendanceRaw": "0",
+            "averagePlayerValueRaw": "£469k",
+            "overviewPlayerRatingRaw": "50",
+            "overviewStaffRatingRaw": "51",
+            "assistantManagerRaw": "Richard Howles",
+            "assistantManagerRatingRaw": "46"
+          },
+          "overviewNames": [
+            "Brad McDonald",
+            "Samuel McCracken",
+            "Liam Peacock",
+            "Theo Gilsenan",
+            "Jaxon Temata",
+            "Reece Kral",
+            "James Veness",
+            "Sam McKearnen",
+            "Phillip O'Callaghan",
+            "Louis Hadfield",
+            "Hugo Snowden",
+            "Harry Edwards"
+          ],
+          "nominalComparison": {
+            "candidateCount": 20,
+            "overviewNameCount": 12,
+            "literalMatches": [
+              "Brad McDonald",
+              "Samuel McCracken",
+              "Liam Peacock",
+              "Theo Gilsenan",
+              "Jaxon Temata",
+              "Reece Kral",
+              "Louis Hadfield",
+              "Hugo Snowden",
+              "Harry Edwards"
+            ],
+            "scope": "case-insensitive exact full name, not identity or July1 registration"
+          },
+          "limits": {
+            "version": "FM27 title only; exact patch not observed",
+            "unobserved": [
+              "clubCA",
+              "clubPA",
+              "youthFacilities",
+              "youthCoaching",
+              "youthRecruitment",
+              "wageBudget",
+              "chairman",
+              "kitColors",
+              "kitPattern",
+              "actualTactic",
+              "crestAssetUrl",
+              "manager"
+            ],
+            "roster": "Overview only; no player CA/PA from position ratings",
+            "crawl": "yesterday"
+          }
         }
       ]
     },

@@ -158,18 +158,35 @@ def public_parser():
     return mod
 
 
-def sitemap_clubs(xml):
+def sitemap_document(xml):
     root=ET.fromstring(xml)
-    if root.tag.rsplit('}',1)[-1]!='urlset':raise ValueError('Not a club urlset')
+    kind=root.tag.rsplit('}',1)[-1]
+    if kind not in ('urlset','sitemapindex'):raise ValueError('Unexpected sitemap root: '+kind)
+    tag='url' if kind=='urlset' else 'sitemap'
+    urls=[node.text.strip() for entry in root if entry.tag.rsplit('}',1)[-1]==tag
+          for node in entry if node.tag.rsplit('}',1)[-1]=='loc' and node.text and node.text.strip()]
+    return kind,urls
+
+def club_sitemap_route(url):
+    try:
+        p=u.urlsplit(url)
+        return (p.scheme=='https' and p.hostname in ('efem.club','www.efem.club') and
+                not p.username and not p.password and p.port in (None,443) and
+                not p.query and not p.fragment and
+                bool(re.fullmatch(r'/(?:sitemap(?:_index)?\.xml|clubs/sitemap(?:/[0-9]+)?\.xml)',p.path)))
+    except ValueError:return False
+
+def sitemap_clubs(xml):
+    kind,urls=sitemap_document(xml)
+    if kind!='urlset':raise ValueError('Not a club urlset')
     result={}
-    for node in root.iter():
-        if node.tag.rsplit('}',1)[-1]!='loc' or not node.text:continue
-        href=node.text.strip();ident=uid(href,"clubs")
+    for href in urls:
+        ident=uid(href,"clubs")
         if not ident:continue
         slug=u.unquote(u.urlsplit(href).path.rstrip('/').rsplit('/',1)[-1])
         if slug.startswith(ident+'-'):result[href]=norm(slug[len(ident)+1:])
+        elif slug==ident:result[href]=''
     return result
-
 
 def public_primary(rows):
     # Identical/subset summaries are not conflicting primary records.
@@ -190,31 +207,49 @@ def public_club_identity(parser,html,ident,code):
         if (version,gender,country)==(VERSION,'Male',code):positive.append(o)
     return public_primary(positive)
 
-def load_public_sitemaps(get,emit):
-    # Empty/unavailable shards are not evidence of absence and must not erase
-    # already parsed routes. HTTP denial/throttling and other network errors
-    # still propagate: this is not an access-control bypass.
-    index={}
-    missing=[]
-    for i in range(8):
-        url=SITE+'/clubs/sitemap/'+str(i)+'.xml'
+def load_public_sitemaps(get,emit,advertised=()):
+    # Inspect all eight historical probes; follow advertised club sitemap indexes.
+    # Empty/unavailable shards are not evidence of absence.
+    index={};missing=[];ready=0;seen=set()
+    probes=[SITE+'/clubs/sitemap/'+str(i)+'.xml' for i in range(8)]
+    queue=list(probes)+[v for v in (advertised or ()) if club_sitemap_route(v)]
+    while queue and len(seen)<64:
+        url=queue.pop(0)
+        if url in seen:continue
+        seen.add(url)
+        slot=probes.index(url) if url in probes else None
+        phase='EFEM sitemap '+(str(slot) if slot is not None else url)
         try:
-            entries=sitemap_clubs(get(url))
+            xml=get(url)
+            kind,locs=sitemap_document(xml)
+            if kind=='sitemapindex':
+                children=[v for v in locs if club_sitemap_route(v)]
+                queue.extend(v for v in children if v not in seen and v not in queue)
+                emit(phase,'INDEX',str(len(locs))+' locations; '+str(len(children))+' eligible child routes')
+                if slot is not None:missing.append(slot)
+                continue
+            entries=sitemap_clubs(xml)
+            reason=(str(len(locs))+' XML locations; '+str(len(entries))+' usable club routes; '+
+                    str(len(locs)-len(entries))+' other/unsupported routes; '+str(len(xml.encode('utf-8')))+' bytes')
+            if locs and not entries:
+                reason+='; first location path '+u.urlsplit(locs[0]).path[:180]
         except urllib.error.HTTPError as e:
             if e.code not in (404,410):raise
-            entries={}
-            emit('EFEM sitemap '+str(i),'DEFERRED','HTTP '+str(e.code))
+            entries={};reason='HTTP '+str(e.code)
         except (ET.ParseError,ValueError) as e:
-            entries={}
-            emit('EFEM sitemap '+str(i),'DEFERRED',str(e)[:160])
+            entries={};reason='invalid sitemap: '+str(e)[:160]
         if entries:
             index.update(entries)
-            emit('EFEM sitemap '+str(i),'READY',str(len(entries))+' routes')
+            if slot is not None:ready+=1
+            emit(phase,'READY',reason)
         else:
-            missing.append(i)
-            emit('EFEM sitemap '+str(i),'DEFERRED','No usable club URLs in shard')
+            if slot is not None:missing.append(slot)
+            emit(phase,'DEFERRED',reason+'; no usable club URLs (not proof of absence)')
+    emit('EFEM numbered sitemap coverage','READY' if ready==8 else 'PARTIAL',
+         str(ready)+'/8 usable; '+str(len(seen))+' distinct routes checked; '+str(len(index))+' club URL leads; '+
+         str(len(queue))+' index routes not checked')
     if not index:raise CatalogueUnavailable('No usable public club sitemap')
-    return index,missing
+    return index,sorted(missing)
 
 
 def public_names(row):
@@ -269,6 +304,31 @@ def route_leads(root):
         out[code].append((name,url))
     return out
 
+
+def target_aliases(root):
+    path=Path(root)/"docs/competition_research/EFEM_CLUB_ROUTE_LEADS.json"
+    if not path.exists():return {}
+    doc=json.loads(path.read_text(encoding="utf-8-sig"))
+    if doc.get("version")!=VERSION:raise ValueError("EFEM target aliases version mismatch")
+    out=defaultdict(dict)
+    for row in doc.get("targetAliases",[]):
+        code,label,source,url,native=(row[k] for k in ("country","targetName","sourceName","url","nativeUuid"))
+        ident=uid(url,"clubs")
+        if (not re.fullmatch(r"[A-Z]{3}",code) or not present(label) or not present(source) or not ident
+                or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",native)
+                or not present(row.get("evidence"))):
+            raise ValueError("Invalid EFEM target alias")
+        key=norm(label)
+        if key in out[code]:raise ValueError("Duplicate EFEM target alias")
+        out[code][key]=(source,url,ident,native)
+    return out
+
+def target_alias_for(aliases,code,name,target):
+    # The explicit mapping is a lookup hint scoped to the existing native UUID.
+    # No generic truncated-name matching and no alias-based player membership.
+    row=aliases.get(code,{}).get(norm(name))
+    if row and same_name(target["targets"].get("native:"+row[3],{}).get("name"),name):return row
+    return None
 
 def public_scalar(value):
     # Keep provider numbers unscaled; never coerce booleans or structures.
@@ -571,12 +631,34 @@ class Browser:
         return found
     def male_filter(self):
         p=self.page
-        male=p.get_by_role('button',name=re.compile(r'^Male$',re.I)).or_(p.get_by_role('radio',name=re.compile(r'^Male$',re.I))).or_(p.get_by_role('tab',name=re.compile(r'^Male$',re.I))).filter(visible=True)
+        pattern=re.compile(r'^Male$',re.I)
+        male=p.get_by_role('button',name=pattern).or_(p.get_by_role('radio',name=pattern)).or_(p.get_by_role('tab',name=pattern)).filter(visible=True)
+        deadline=time.monotonic()+12
         try:
-            male.wait_for(state='visible',timeout=12000)
-            if male.count()!=1:raise CatalogueUnavailable('Male filter ambiguous')
-            male.click(timeout=12000)
+            while time.monotonic()<deadline:
+                options=[x for x in p.locator('select').all() if x.is_visible() and
+                         x.get_by_role('option',name=pattern).count()==1 and
+                         x.get_by_role('option',name=re.compile(r'^Female$',re.I)).count()==1]
+                if male.count()==1 and not options:
+                    male.click(timeout=12000);return
+                if len(options)==1 and male.count()==0:
+                    option=options[0].get_by_role('option',name=pattern)
+                    value=option.get_attribute('value')
+                    if value is None:raise CatalogueUnavailable('Male option has no explicit value')
+                    options[0].select_option(value=value)
+                    if options[0].input_value()!=value:raise CatalogueUnavailable('Male option not selected')
+                    return
+                p.wait_for_timeout(250)
+            raise CatalogueUnavailable('No unique Male control after hydration')
         except Exception as e:raise CatalogueUnavailable('Male filter unavailable after hydration: '+str(e)[:250]) from e
+
+    def catalogue_male_rows(self):
+        # Explicit Gender columns can be used as lookup leads, never as
+        # substitutes for the positive profile identity check.
+        for table in self.page.locator('table').all():
+            headers=table.locator('tr').first.locator('th,td').all_inner_texts()
+            if 'gender' in [clean(x).casefold() for x in headers]:return True
+        return False
 
     def public_get(self,url):
         if not self.robot.can_fetch('SWOS-Expanded-Roster-Research',url):raise CatalogueUnavailable('robots.txt disallows public route')
@@ -594,7 +676,7 @@ class Browser:
     def public_club_search(self,name,code):
         if self.sitemap_index is None:
             try:
-                self.sitemap_index,self.sitemap_missing=load_public_sitemaps(self.public_get,report)
+                self.sitemap_index,self.sitemap_missing=load_public_sitemaps(self.public_get,report,self.robot.site_maps() or ())
                 self.parser=public_parser()
             except Exception as e:raise CatalogueUnavailable('Public club catalogue unavailable: '+str(e)[:250]) from e
             report('EFEM public club catalogue','PARTIAL' if self.sitemap_missing else 'READY',
@@ -670,14 +752,19 @@ class Browser:
     def club_table_search(self,name,country):
         self.go(SITE+"/clubs")
         p=self.page
-        self.male_filter()
-        table=None;idx=None
+        row_gender=False
+        try:self.male_filter()
+        except CatalogueUnavailable:
+            if not self.catalogue_male_rows():raise
+            row_gender=True
+        table=None;idx=None;gender_idx=None
         for t in p.locator("table").all():
             headers=t.locator("tr").first.locator("th,td").all_inner_texts()
             keys=[re.sub(r"[^a-z ]","",x.casefold()).strip() for x in headers]
             for k in ("name","club"):
                 if k in keys and ("reputation" in keys or "country" in keys or "nation" in keys):
-                    table=t;idx=keys.index(k);break
+                    if row_gender and 'gender' not in keys:continue
+                    table=t;idx=keys.index(k);gender_idx=keys.index('gender') if 'gender' in keys else None;break
             if table is not None:break
         if table is None:raise Deferred("EFEM club table not available")
         filt=None
@@ -694,6 +781,7 @@ class Browser:
         for tr in table.locator("tr").all():
             cells=tr.locator("th,td")
             if cells.count()<=idx:continue
+            if gender_idx is not None and (cells.count()<=gender_idx or clean(cells.nth(gender_idx).inner_text()).casefold()!='male'):continue
             val=clean(cells.nth(idx).inner_text())
             if norm(val)!=norm(name):continue
             matched.append(tr)
@@ -711,7 +799,9 @@ class Browser:
     def player_catalogue_club(self,name):
         self.go(SITE+"/players")
         p=self.page
-        self.male_filter()
+        try:self.male_filter()
+        except CatalogueUnavailable:
+            if not self.catalogue_male_rows():raise
         inp=p.get_by_placeholder("Club",exact=True)
         inp.wait_for(state='visible',timeout=12000)
         if inp.count()!=1:raise Deferred("Players Club filter unavailable")
@@ -770,7 +860,8 @@ class Browser:
         h=p.locator("h1")
         if h.count()!=1:raise Deferred("Club profile heading missing")
         body=p.locator("body").inner_text()
-        # Stable link, selected catalogue name and exact association token required.
+        # Positive structured identity remains mandatory for the browser fallback.
+        if not public_name_matches(row,name):raise Deferred('Club structured name not corroborated')
         if norm(country) not in norm(body[:2500]):raise Deferred("Club association not corroborated")
         heading=clean(h.inner_text())
         if norm(name)!=norm(heading) and not any(norm(line)==norm(name) for line in body[:2500].splitlines()):
@@ -934,7 +1025,7 @@ def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=Tru
     urls.extend(("https://fminside.net/clubs/9-fm-27/"+clubid+"-"+fm_slug(name),
                  "https://www.footballmanagerblog.org/database/fm27/clubs/"+clubid,
                  SORT+SORT_PREFIX+"team/"+clubid+"/"+fm_slug(name)))
-    verified=False;reason="FM club not reachable";found=defaultdict(list)
+    verified=False;failures=defaultdict(set);found=defaultdict(list)
     for url in dict.fromkeys(urls):
         if entity(url,"clubs")!=clubid:continue
         queue=[url];visited=set();parent_verified=False
@@ -968,9 +1059,11 @@ def fm_fallback(cp,code,clubid,name,country,pages,roster,prior,efem_verified=Tru
                 queue.extend(v for v in club_subpages(dom,page) if v not in visited)
                 queue.extend(v for v in page_next(dom,page) if v not in visited and entity(v,"clubs")==clubid)
             except StorageFailure:raise
-            except Exception as e:reason=str(e)
+            except Exception as e:failures[provider(page)].add(str(e)[:160])
         # Consult further permitted providers; one partial roster is not closure.
-    if not verified:raise Deferred(reason)
+    if not verified:
+        reason='; '.join(str(host)+': '+', '.join(sorted(messages)) for host,messages in sorted(failures.items()))
+        raise Deferred(reason or 'FM club not reachable')
     own=cp.data.get("efemResearch",{}).get(code,{})
     extra={}
     conflicts=set()
@@ -1122,6 +1215,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
         for c in chosen:show(cp,c,countries[c],out)
         return
     leads_by_country=route_leads(root)
+    aliases=target_aliases(root)
     browser=Browser(budget)
     browser.route_leads=leads_by_country
     fm=Pages(out/"sources/fm27",budget,refresh)
@@ -1151,21 +1245,27 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
             for name in names_by_country[c]:
                 key=club_query(name)
                 if not refresh and complete(c,name):continue
-                alias_key=club_name_key(name)
+                alias=target_alias_for(aliases,c,name,target)
+                lookup_name=alias[0] if alias else name
+                alias_key=club_name_key(lookup_name)
                 if alias_key and alias_key in attempted:
                     other=attempted[alias_key];rec=query_record(cp,c,club_query(other))
                     cid=rec.get("clubSourceId")
-                    if cid and "clubs:"+cid in cp.data.get("efemResearch",{}).get(c,{}):
+                    existing=cp.data.get("efemResearch",{}).get(c,{}).get("clubs:"+str(cid),{})
+                    if (cid and existing and (not alias or cid==alias[2]) and
+                            selected_observation(existing,"name").get("source")=="EFEM"):
                         status(cp,c,key,rec["status"],rec.get("reason",""),cid)
                         report("EFEM "+c+" "+name,"ALIAS",other+"; same verified source ID "+cid)
                         continue
-                if alias_key:attempted[alias_key]=name
                 values={};roster={};cid=None;efem_verified=False
                 try:
-                    hints=prior[2].get(norm(name),set())
+                    hints=prior[2].get(norm(lookup_name),set())
                     # Only one old UID is a lookup hint, not a binding.
                     try:
-                        if len(hints)==1:
+                        if alias:
+                            cid,url=alias[2],alias[1]
+                            values,roster=browser.club(url,cid,lookup_name,target["name"],c)
+                        elif len(hints)==1:
                             cid=next(iter(hints));url=SITE+"/clubs/"+cid
                             try:values,roster=browser.club(url,cid,name,target["name"],c)
                             except (StorageFailure,CatalogueUnavailable):raise
@@ -1179,6 +1279,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         put(cp,c,"clubs",cid,url,values,"EFEM")
                     except (StorageFailure,CatalogueUnavailable):raise
                     except Exception as e:
+                        if alias:raise Deferred("Mapped alias not positively verified: "+str(e)) from e
                         report("EFEM "+c+" "+name,"DEFERRED",str(e))
                         browser.public_players={};browser.public_mode=False
                         if len(hints)!=1:
@@ -1219,7 +1320,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                             if len(labels)==1:
                                 oldname=next(iter(labels))
                                 roster[pid]=(SITE+"/players/"+pid+"-"+u.quote(oldname.replace(" ","-"),safe="-"),oldname)
-                        try:roster.update(fm_fallback(cp,c,cid,name,target["name"],fm,roster,prior))
+                        try:roster.update(fm_fallback(cp,c,cid,lookup_name,target["name"],fm,roster,prior))
                         except StorageFailure:raise
                         except Exception as e:
                             status(cp,c,"FM:"+cid,"DEFERRED",e)
@@ -1234,10 +1335,10 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                              if k.startswith("native:") and k[7:] in native_by_uuid and same_name(t["name"],name)]
                     if len(matches)==1 and isinstance(matches[0].get("country"),int) and isinstance(matches[0].get("ordinal"),int):
                         known_keys.add(str(matches[0]["country"])+":"+str(matches[0]["ordinal"]+1))
-                    failed_assets=club_assets(root,out,cp,c,cid,name,values,browser,known_keys)
+                    failed_assets=club_assets(root,out,cp,c,cid,lookup_name,values,browser,known_keys)
                     for pid,(href,playername) in sorted(roster.items()):
                         if browser.budget<=0:break
-                        collect_player(cp,c,cid,name,pid,href,playername,browser,refresh)
+                        collect_player(cp,c,cid,lookup_name,pid,href,playername,browser,refresh)
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     unique,gap=roster_gap(own,cid)
                     cg=club_missing(own.get("clubs:"+cid,{}),out)|set(failed_assets)
@@ -1248,7 +1349,10 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         pkey=player_query(pid,cid)
                         if not pg and not done(cp,c,pkey):status(cp,c,pkey,"COMPLETED")
                     unresolved=len(set(roster)-set(membership(own,cid)))
-                    native_names={p for t in target["targets"].values() if same_name(t["name"],name) for p in t["players"]}
+                    def same_target(t):
+                        other=target_alias_for(aliases,c,t["name"],target)
+                        return (other[2]==cid if other else verified_club_name(t["name"],lookup_name))
+                    native_names={p for t in target["targets"].values() if same_target(t) for p in t["players"]}
                     observed_names={norm(selected(own["players:"+pid],"name")) for pid in unique}
                     new_names=len(observed_names-native_names)
                     reason=("verified source players "+str(len(unique))+"/30; missing "+str(gap)+
@@ -1256,8 +1360,9 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                             "; club fields "+",".join(sorted(cg)))
                     incomplete=bool(gap or cg or pending_players or unresolved or not efem_verified)
                     status(cp,c,key,"DEFERRED" if incomplete else "COMPLETED",reason if incomplete else "",cid)
+                    if efem_verified and alias_key:attempted[alias_key]=name
                     report("EFEM roster "+c+" "+name,"DEFERRED" if incomplete else "COMPLETE",
-                           str(len(unique))+" verified unique source players; "+str(new_names)+" names not in existing target; "+
+                           str(len(unique))+" verified unique source players; "+str(new_names)+" source names absent from target roster (NOT new research records; see semantic delta); "+
                            reason)
                 except StorageFailure:raise
                 except CatalogueUnavailable as e:
@@ -1328,6 +1433,23 @@ def selftest():
         raise urllib.error.HTTPError(url,404,'missing',{},None)
     idx,gaps=load_public_sitemaps(shard,lambda *a:None)
     assert len(idx)==2 and gaps==[1,2,3,5,6,7]
+    assert sitemap_clubs(one.replace('/clubs/42-', '/clubs/27.0.0/42-'))=={SITE+'/clubs/27.0.0/42-Test-FC':'testfc'}
+    assert not sitemap_clubs(one.replace('/clubs/42-', '/clubs/26.0.0/42-'))
+    extra=SITE+'/clubs/sitemap/8.xml'
+    root_index=SITE+'/sitemap.xml'
+    def indexed(url):
+        if url==root_index:return '<sitemapindex><sitemap><loc>'+extra+'</loc></sitemap><sitemap><loc>https://other.example/clubs/sitemap/9.xml</loc></sitemap></sitemapindex>'
+        if url==extra:return one.replace('42-Test-FC','99-Indexed')
+        return shard(url)
+    logs=[]
+    idx,gaps=load_public_sitemaps(indexed,lambda *a:logs.append(a),[root_index])
+    assert len(idx)==3 and gaps==[1,2,3,5,6,7]
+    assert any(a[0]=='EFEM numbered sitemap coverage' and a[1]=='PARTIAL' and a[2].startswith('2/8') for a in logs)
+    assert not club_sitemap_route('https://other.example/clubs/sitemap/9.xml')
+    idx,gaps=load_public_sitemaps(lambda url:one.replace('42-Test-FC',url.rsplit('/',1)[1][0]+'42-Test-FC'),lambda *a:None)
+    assert len(idx)==8 and not gaps
+    assert sitemap_clubs(one.replace("42-Test-FC","42"))=={SITE+"/clubs/42":""}
+    assert not club_sitemap_route(SITE+"/api/clubs/sitemap/2.xml")
     try:
         load_public_sitemaps(lambda url:'<urlset/>',lambda *a:None)
         assert False
@@ -1339,6 +1461,15 @@ def selftest():
     except urllib.error.HTTPError as e:assert e.code==429
     club={'name':'Akademia e Futbollit Elbasani','shortName':'AF Elbasani','reputation':0,'trainingFacilities':40}
     assert public_name_matches(club,'AF ELBASANI') and not public_name_matches(club,'ELBASANI WOMEN')
+    # Explicit alias is bound to an exact target UUID, not a fuzzy name.
+    native="12345678-1234-1234-1234-123456789abc"
+    mapping={"CAM":{norm("Short Label"):("Long Name",SITE+"/clubs/42-Long-Name","42",native)}}
+    target={"targets":{"native:"+native:{"name":"Short Label","players":[]}}}
+    assert target_alias_for(mapping,"CAM","Short Label",target)==mapping["CAM"][norm("Short Label")]
+    assert target_alias_for(mapping,"CAM","Short",target) is None
+    assert target_alias_for(mapping,"AUS","Short Label",target) is None
+    assert target_alias_for(mapping,"CAM","Short Label",{"targets":{}}) is None
+    assert not public_name_matches({"name":"Other Club"},"Long Name")
     assert verified_club_name("Test United FC","Test Utd")
     assert verified_club_name("Test F.C.","Test FC")
     assert sitemap_candidates({SITE+"/clubs/44-Long-Palm-Beach":"longpalmbeach"},"Palm Beach")==[SITE+"/clubs/44-Long-Palm-Beach"]

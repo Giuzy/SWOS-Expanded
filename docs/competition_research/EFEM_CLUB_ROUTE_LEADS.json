@@ -27,5 +27,31 @@
       "name": "Armed Forces FC",
       "url": "https://efem.club/clubs/5623377-Armed-Forces"
     }
+  ],
+  "targetAliases": [
+    {
+      "country": "CAM",
+      "targetName": "ISI DANGKOR SENC",
+      "nativeUuid": "81a2c739-1826-5d91-a119-cb63a6020504",
+      "sourceName": "ISI Dangkor Senchey FC",
+      "url": "https://efem.club/clubs/2000019274-ISI-Dangkor-Senchey",
+      "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 2000019274 and 04/12/2026 live log positive full label. Lookup only; reverify structured identity."
+    },
+    {
+      "country": "CAM",
+      "targetName": "KIRIVONG SOK SEN",
+      "nativeUuid": "3a3f6a87-210f-5ced-bd0d-9b81295d9788",
+      "sourceName": "Kirivong Sok Sen Chey FC",
+      "url": "https://efem.club/clubs/23084466-Kirivong",
+      "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 23084466 and 04/12/2026 live log positive full label. Lookup only; reverify structured identity."
+    },
+    {
+      "country": "CAM",
+      "targetName": "PKR SVAY RIENG",
+      "nativeUuid": "3c652801-43af-5805-9f36-1e7b93584c5c",
+      "sourceName": "Svay Rieng",
+      "url": "https://efem.club/clubs/23084469-Svay-Rieng",
+      "evidence": "Native CAMBODIA.json exact UUID; CAM.json source ID 23084469 name Preah Khan Reach Svay Rieng FC and 04/12/2026 live log positive short label. Lookup only; reverify structured identity."
+    }
   ]
 }

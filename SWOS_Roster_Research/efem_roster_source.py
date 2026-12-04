@@ -19,6 +19,8 @@ from fm_roster_source import (CLUB, PLAYER, clean, norm, known, plan, Pages,
 from efem_assets import CrestDownloader, image_url, stored_crest, save_coach
 from roster_storage import query_status_record, StorageFailure
 from research_status import report
+from efem_fallback_policy import (usable_historical, current_or_fallback, valid_birth,
+                                  PLAYER_ESTIMATES, matching_current_identity, current_identity_value)
 
 VERSION="27.0.0"
 # Only explicitly advertised older editions, newest first; never alias to VERSION.
@@ -227,16 +229,20 @@ def public_primary(rows):
     return None
 
 
-def public_club_identity(parser,html,ident,code,version=VERSION):
+def public_club_identity(parser,html,ident,code,version=VERSION,diagnostics=None):
     rows=[o for o in parser.values(parser.payload(html),'club')
           if isinstance(o,dict) and str(o.get('clubId'))==ident]
     positive=[]
+    if diagnostics is not None and not rows:diagnostics.append("no structured club object for UID "+str(ident))
     for o in rows:
         nation=o.get('nation') if isinstance(o.get('nation'),dict) else {}
         observed_version,gender,country=o.get('gameVersion'),o.get('gender'),nation.get('nationCode')
+        if diagnostics is not None:diagnostics.append("version="+str(observed_version)+" gender="+str(gender)+" nation="+str(country))
         if observed_version not in (None,version) or gender not in (None,'Male') or country not in (None,code):return None
         if (observed_version,gender,country)==(version,'Male',code):positive.append(o)
-    return public_primary(positive)
+    result=public_primary(positive)
+    if diagnostics is not None and positive and result is None:diagnostics.append("conflicting primary objects")
+    return result
 
 def load_public_sitemaps(get,emit,advertised=(),history=None):
     # Inspect all eight historical probes; follow advertised club sitemap indexes.
@@ -537,12 +543,28 @@ def public_roster(parser,html,cid,clubrow=None,version=VERSION):
     lists=[v for v in parser.values(parser.payload(html),"players") if isinstance(v,list) and v
            and all(isinstance(r,dict) and "dateOfBirth" in r and public_player_id(r) for r in v)]
     if not lists or any(v!=lists[0] for v in lists[1:]):return {},{}
-    return public_roster_rows(lists[0],cid,clubrow,version)
+    roster,records=public_roster_rows(lists[0],cid,clubrow,version)
+    if older_edition(version):
+        links=historical_player_links(html,version)
+        for pid,(href,name) in list(roster.items()):
+            if pid in links:roster[pid]=(links[pid],name)
+    return roster,records
 
 
-def public_player_identity(parser,html,pid,cid,version=VERSION):
+def historical_player_links(html,version):
+    matches=defaultdict(set)
+    if not older_edition(version):return {}
+    for a in DOM(html).root.walk("a"):
+        url=u.urljoin(SITE+"/",a.attrs.get("href",""))
+        ident=historical_uid(url,"players",version)
+        if ident:matches[ident].add(url)
+    return {pid:next(iter(urls)) for pid,urls in matches.items() if len(urls)==1}
+
+
+def public_player_identity(parser,html,pid,cid,version=VERSION,diagnostics=None):
     rows=[r for r in parser.values(parser.payload(html),"player") if isinstance(r,dict) and public_player_id(r)==pid]
     positive=[]
+    if diagnostics is not None and not rows:diagnostics.append("no structured player object for UID "+str(pid))
     for row in rows:
         club=row.get("club") if isinstance(row.get("club"),dict) else {}
         current=row.get("currentClub") if isinstance(row.get("currentClub"),dict) else {}
@@ -550,10 +572,18 @@ def public_player_identity(parser,html,pid,cid,version=VERSION):
         ids=current_ids or {str(v) for v in (row.get("clubId"),club.get("clubId")) if v is not None}
         versions={v for v in (row.get("gameVersion"),club.get("gameVersion")) if v is not None}
         genders={v for v in (row.get("gender"),club.get("gender")) if v is not None}
+        if diagnostics is not None:
+            diagnostics.append("version="+str(row.get("gameVersion"))+" gender="+str(row.get("gender"))+
+                               " club IDs="+",".join(sorted(ids))+" nested versions="+",".join(sorted(map(str,versions)))+
+                               " nested genders="+",".join(sorted(map(str,genders))))
         if (ids and ids!={cid}) or (versions and versions!={version}) or (genders and genders!={"Male"}):return None
-        if (row.get("loanClub") or row.get("loanFrom")) and current_ids!={cid}:continue
+        if (row.get("loanClub") or row.get("loanFrom")) and current_ids!={cid}:
+            if diagnostics is not None:diagnostics.append("loan unresolved")
+            continue
         if row.get("gameVersion")==version and row.get("gender")=="Male" and ids=={cid}:positive.append(row)
-    return public_primary(positive)
+    result=public_primary(positive)
+    if diagnostics is not None and positive and result is None:diagnostics.append("conflicting primary objects")
+    return result
 
 
 def public_player_values(row,name,clubname,cid=None):
@@ -616,6 +646,18 @@ def club_missing(row,out):
     gaps=missing(row,CLUB_REQUIRED)
     if not stored_crest(out,selected(row,"crestFile"),selected(row,"crestSha256")):gaps.add("crestFile")
     return gaps
+
+
+def player_club_filter(page):
+    # Observed Windows DOM: two Club inputs, only one inside Player filters.
+    scoped=page.get_by_label("Player filters",exact=True).get_by_placeholder("Club",exact=True).filter(visible=True)
+    broad=page.get_by_placeholder("Club",exact=True).filter(visible=True)
+    deadline=time.monotonic()+12
+    while time.monotonic()<deadline:
+        if scoped.count()==1:return scoped
+        if scoped.count()==0 and broad.count()==1:return broad
+        page.wait_for_timeout(250)
+    raise Deferred("Players Club filter unresolved: scoped="+str(scoped.count())+" visible="+str(broad.count()))
 
 
 class Browser:
@@ -762,12 +804,13 @@ class Browser:
                 if e.code in (404,410):continue
                 raise CatalogueUnavailable('Public club page unavailable: '+str(e)[:250]) from e
             except (urllib.error.URLError,TimeoutError) as e:raise CatalogueUnavailable('Public club page unavailable: '+str(e)[:250]) from e
-            row=public_club_identity(self.parser,html,ident,code)
+            diagnostics=[]
+            row=public_club_identity(self.parser,html,ident,code,diagnostics=diagnostics)
             if row is not None and public_name_matches(row,name):
                 verified[ident]=url
                 self.public_packets[url]=(row,html)
             else:
-                rejected.append(ident+(" structured identity unavailable" if row is None else " name="+"/".join(public_names(row))))
+                rejected.append(ident+(" "+", ".join(diagnostics) if row is None else " name="+"/".join(public_names(row))))
         if len(verified)!=1:
             raise Deferred("Public club identity unresolved; verified IDs="+",".join(sorted(verified))+
                            "; rejected "+ "; ".join(rejected)[:240])
@@ -869,9 +912,7 @@ class Browser:
         try:self.male_filter()
         except CatalogueUnavailable:
             if not self.catalogue_male_rows():raise
-        inp=p.get_by_placeholder("Club",exact=True)
-        inp.wait_for(state='visible',timeout=12000)
-        if inp.count()!=1:raise Deferred("Players Club filter unavailable")
+        inp=player_club_filter(p)
         inp.fill(name);p.wait_for_timeout(1600)
         result={};playerlinks={};matched=[]
         for table in p.locator("table").all():
@@ -1225,7 +1266,9 @@ def historical_missing(row,keys,version=None):
     gaps=set()
     for k in keys:
         if present(selected(row,k)):continue
-        old=historical_selected(row,k)
+        # A newer archive from a different club cannot close a usable gap.
+        scoped=row.get("kind")=="players" and k in PLAYER_ESTIMATES and present(current_identity_value(row,"clubSourceId")) and valid_birth(current_identity_value(row,"dateOfBirth"))
+        old=usable_historical(row,k) if scoped else historical_selected(row,k)
         if not old or (version and tuple(map(int,old["version"].split('.')))<tuple(map(int,version.split('.')))):
             gaps.add(k)
     return gaps
@@ -1256,21 +1299,30 @@ def put_historical(cp,code,kind,ident,url,values,version,identity_url):
     if not present(name):raise Deferred("Historical name not corroborated")
     matcher=verified_club_name if kind=="clubs" else same_name
     names=[selected(old,"name")]+[p.get("name") for p in old.get("historical",{}).values()]
-    if any(present(n) and not matcher(n,name) for n in names):raise Deferred("Historical UID/name conflict")
+    conflicts=[n for n in names if present(n) and not matcher(n,name)]
+    if conflicts:raise Deferred("Historical UID/name conflict: observed "+name+"; stored "+" / ".join(dict.fromkeys(conflicts)))
     birth=values.get("dateOfBirth")
     births=[selected(old,"dateOfBirth")]+[p.get("dateOfBirth") for p in old.get("historical",{}).values()]
-    if present(birth) and any(present(b) and b!=birth for b in births):raise Deferred("Historical UID/DOB conflict")
+    if present(birth) and any(present(b) and b!=birth for b in births):raise Deferred("Historical UID/DOB conflict: observed "+str(birth)+"; stored "+" / ".join(dict.fromkeys(b for b in births if present(b) and b!=birth)))
     prior=old.get("historical",{}).get(version,{})
     if prior and cid is not None and prior.get("clubSourceId") not in (None,cid):raise Deferred("Historical edition association conflict")
     allowed=set(CLUB_FIELDS if kind=="clubs" else PLAYER_FIELDS)-{"crestFile","crestSha256","managerRecordId"}
     additions={}
     for k,v in values.items():
         if k not in allowed or not present(v) or present(selected(old,k)):continue
+        if present(prior.get("fields",{}).get(k,{}).get("value")):continue
         old_value=historical_selected(old,k)
-        # Preserve earlier evidence; a newly found newer edition outranks it.
+        # Retain a same-current-club candidate even if a newer raw archive
+        # belongs to another club; that newer observation is not usable.
+        if kind=="players" and k in PLAYER_ESTIMATES and matching_current_identity(old,{"name":name,"clubSourceId":cid,"dateOfBirth":birth or prior.get("dateOfBirth")}):
+            old_value=usable_historical(old,k)
         if old_value and tuple(map(int,old_value["version"].split('.')))>=tuple(map(int,version.split('.'))):continue
         additions[k]={"value":clean(v),"url":url}
-    if not additions:return 0
+    # A missing identity qualifier may be corroborated after all numerical
+    # fields were saved; retain the old observations and enrich metadata.
+    enrich=bool(prior and ((valid_birth(birth) and not present(prior.get("dateOfBirth"))) or
+                           (cid is not None and prior.get("clubSourceId") is None)))
+    if not additions and not enrich:return 0
     owners=cp.ensure(cp.data,"efemResearch",{})
     own=cp.ensure(owners,code,{})
     row=cp.ensure(own,kind+":"+ident,{"kind":kind,"id":ident,"version":VERSION,
@@ -1293,18 +1345,21 @@ def historical_get(browser,url):
     try:return browser.public_get(url)
     except urllib.error.HTTPError as e:
         if e.code in (401,403,429):raise CatalogueUnavailable("EFEM historical access refused: HTTP "+str(e.code)) from e
-        if e.code in (404,410):raise Deferred("Historical profile HTTP "+str(e.code)) from e
+        if e.code in (404,410):raise Deferred("Historical profile HTTP "+str(e.code)+"; URL "+url) from e
         raise
 
-def direct_historical_player(parser,html,pid,current,version):
+def direct_historical_player(parser,html,pid,current,version,diagnostics=None):
     """Match the person, not their current team. Old club data stays historical."""
     names=selected(current,"name");birth=selected(current,"dateOfBirth")
     if not present(names) or not present(selected(current,"clubSourceId")):return None
     rows=[r for r in parser.values(parser.payload(html),"player") if isinstance(r,dict) and public_player_id(r)==pid]
     positive=[]
+    if diagnostics is not None and not rows:diagnostics.append("no structured player object for UID "+str(pid))
     for row in rows:
         club=row.get("club") if isinstance(row.get("club"),dict) else {}
         observed=row.get("gameVersion");gender=row.get("gender")
+        if diagnostics is not None:
+            diagnostics.append("version="+str(observed)+" gender="+str(gender)+" names="+"/".join(public_names(row))+" DOB="+str(row.get("dateOfBirth"))+" club="+str(row.get("clubId",club.get("clubId"))))
         if observed not in (None,version) or gender not in (None,"Male"):return None
         if club.get("gameVersion") not in (None,version) or club.get("gender") not in (None,"Male"):return None
         if observed!=version or gender!="Male":continue
@@ -1342,11 +1397,12 @@ def historical_direct_players(cp,code,cid,version,browser,refresh):
         href=SITE+"/players/"+version+"/"+pid+"-"+u.quote(name.replace(" ","-"),safe="-")
         try:
             html=historical_get(browser,href)
-            fields=direct_historical_player(browser.parser,html,pid,row,version)
-            if fields is None:raise Deferred("Direct historical player UID/name/version/gender/DOB not corroborated")
+            diagnostics=[]
+            fields=direct_historical_player(browser.parser,html,pid,row,version,diagnostics)
+            if fields is None:raise Deferred("Direct historical player expected "+version+"/Male/"+name+"/DOB "+str(selected(row,"dateOfBirth"))+"; observed "+"; ".join(diagnostics)[:300]+"; URL "+href)
             added=put_historical(cp,code,"players",pid,href,fields,version,href)
             status(cp,code,key,"COMPLETED")
-            report("EFEM historical direct "+version+" "+pid,"FOUND",str(added)+" historical fields; current membership unchanged")
+            report("EFEM historical direct "+version+" "+pid,"FOUND" if added else "NO NEW DATA",str(added)+" historical fields; current membership unchanged")
         except (StorageFailure,CatalogueUnavailable):raise
         except (Deferred,OSError) as e:
             status(cp,code,key,"DEFERRED",e)
@@ -1395,7 +1451,12 @@ def historical_fallback(cp,code,name,browser,cid=None,refresh=False):
                 ident=historical_uid(url,"clubs",version)
                 try:
                     html=historical_get(browser,url)
-                    club=public_club_identity(browser.parser,html,ident,code,version)
+                    diagnostics=[]
+                    club=public_club_identity(browser.parser,html,ident,code,version,diagnostics)
+                    if club is None:
+                        report("EFEM historical club route "+version+" "+ident,"DEFERRED","; ".join(diagnostics)[:250]+"; URL "+url)
+                    elif not public_name_matches(club,name):
+                        report("EFEM historical club route "+version+" "+ident,"DEFERRED","expected "+name+"; observed "+" / ".join(public_names(club))+"; URL "+url)
                     if club is not None and public_name_matches(club,name):
                         if ident in verified and verified[ident][1]!=club:raise Deferred("Conflicting historical club packets")
                         verified[ident]=(url,club,html)
@@ -1440,9 +1501,12 @@ def historical_fallback(cp,code,name,browser,cid=None,refresh=False):
                 detail_pages+=1
                 try:
                     detail=historical_get(browser,href)
-                    player=public_player_identity(browser.parser,detail,pid,hid,version)
-                    if player is None or not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
-                        raise Deferred("Historical player identity not corroborated")
+                    diagnostics=[]
+                    player=public_player_identity(browser.parser,detail,pid,hid,version,diagnostics)
+                    if player is None:
+                        raise Deferred("Historical player identity not corroborated: expected "+version+"/Male/club "+hid+"; "+"; ".join(diagnostics)[:300]+"; URL "+href)
+                    if not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
+                        raise Deferred("Historical player name not corroborated: expected "+pname+"; observed "+" / ".join(public_names(player))+"; URL "+href)
                     added+=put_historical(cp,code,"players",pid,href,public_player_values(player,pname,clubname,hid),version,url)
                     status(cp,code,detail_key,"COMPLETED")
                 except (StorageFailure,CatalogueUnavailable):raise
@@ -1453,13 +1517,77 @@ def historical_fallback(cp,code,name,browser,cid=None,refresh=False):
                     status(cp,code,detail_key,"DEFERRED",e);pending+=1
             status(cp,code,key,"DEFERRED" if pending else "COMPLETED",
                    "Historical source checked; not current roster; pending detail routes "+str(pending),hid)
-            report("EFEM historical "+version+" "+code+" "+name,"FOUND",
+            report("EFEM historical "+version+" "+code+" "+name,
+                   "FOUND" if added else ("DEFERRED" if pending else "NO NEW DATA"),
                    str(added)+" new historical fields; "+str(len(records))+" scoped old roster rows; "+str(pending)+" detail routes pending")
         except (StorageFailure,CatalogueUnavailable):raise
         except (Deferred,OSError) as e:
             status(cp,code,key,"DEFERRED",e)
             report("EFEM historical "+version+" "+code+" "+name,"DEFERRED",str(e))
         historical_direct_players(cp,code,cid,version,browser,refresh)
+
+def confirm_historical_members(cp,code,cid,name,browser,refresh,attempted=None):
+    """Old rows are leads only; the current profile must establish same
+    UID/name/DOB/club and Male edition before writing any CURRENT evidence."""
+    own=cp.data.get("efemResearch",{}).get(code,{})
+    if attempted is None:attempted=set()
+    if not cid or browser.budget<=0 or len(attempted)>=8:return
+    pending=[]
+    for row in own.values():
+        if row.get("kind")!="players":continue
+        pid=row["id"]
+        if pid in attempted:continue
+        current=selected(row,"clubSourceId")
+        if present(current) and current!=cid:continue
+        if current==cid and valid_birth(selected(row,"dateOfBirth")) and present(selected(row,"name")):continue
+        packets=row.get("historical",{})
+        for edition in edition_order(packets):
+            packet=packets[edition]
+            if packet.get("clubSourceId")!=cid or not valid_birth(packet.get("dateOfBirth")) or not present(packet.get("name")):continue
+            key="history:verify-current:"+cid+":"+pid
+            if refresh or not done(cp,code,key):
+                pending.append((query_record(cp,code,key).get("lastAttempt",0),pid,key,packet))
+            break
+    if not pending:return
+    if browser.parser is None:browser.parser=public_parser()
+    for _,pid,key,packet in sorted(pending,key=lambda item:(item[0],item[1]))[:8-len(attempted)]:
+        if browser.budget<=0:break
+        attempted.add(pid)
+        pname=packet["name"]
+        href=SITE+"/players/"+pid+"-"+u.quote(pname.replace(" ","-"),safe="-")
+        try:
+            html=browser.public_get(href)
+            diagnostics=[]
+            player=public_player_identity(browser.parser,html,pid,cid,diagnostics=diagnostics)
+            if player is None:raise Deferred("Current membership not corroborated: "+"; ".join(diagnostics)[:250])
+            if not any(same_name(player.get(k),pname) for k in ("name","fullName","playerName")):
+                raise Deferred("Current name differs from historical name "+pname)
+            if player.get("dateOfBirth")!=packet["dateOfBirth"]:
+                raise Deferred("Current DOB differs or missing; historical DOB "+packet["dateOfBirth"])
+            old=own.get("players:"+pid,{})
+            if present(selected(old,"name")) and not same_name(selected(old,"name"),pname):
+                raise Deferred("Existing current UID/name conflict")
+            if present(selected(old,"dateOfBirth")) and selected(old,"dateOfBirth")!=packet["dateOfBirth"]:
+                raise Deferred("Existing current UID/DOB conflict")
+            assignment=player.get("squadAssignment") or player.get("teamAssignment")
+            if present(assignment) and not senior_assignment(assignment):raise Deferred("Current profile not senior squad")
+            fields=public_player_values(player,pname,name,cid)
+            additions={k:v for k,v in fields.items() if selected_observation(old,k).get("source")!="EFEM"}
+            changed=put(cp,code,"players",pid,href,additions,"EFEM")
+            status(cp,code,key,"COMPLETED")
+            report("EFEM historical current check "+code+" "+pid,"FOUND" if changed else "NO NEW DATA",
+                   "27.0.0 same club "+cid+"; UID/name/DOB confirmed; current fields only")
+        except (StorageFailure,CatalogueUnavailable):raise
+        except urllib.error.HTTPError as e:
+            if e.code in (401,403,429):raise CatalogueUnavailable("EFEM current membership check refused: HTTP "+str(e.code)) from e
+            reason="HTTP "+str(e.code)+"; URL "+href
+            status(cp,code,key,"DEFERRED",reason)
+            report("EFEM historical current check "+code+" "+pid,"DEFERRED",reason)
+        except (Deferred,OSError) as e:
+            reason=str(e)+"; URL "+href
+            status(cp,code,key,"DEFERRED",reason)
+            report("EFEM historical current check "+code+" "+pid,"DEFERRED",reason)
+
 
 def show(cp,code,target,out):
     own=cp.data.get("efemResearch",{}).get(code,{})
@@ -1504,6 +1632,16 @@ def show(cp,code,target,out):
         print("EFEM HISTORICAL",code,kind,len(historical_rows),"candidate rows; gap fallback fields",
               ", ".join(v+"="+str(versions[v]) for v in edition_order(versions)) or "0",
               "(not current fields or membership)",flush=True)
+        if kind=="players":
+            usable=defaultdict(int);players=0
+            for row in historical_rows:
+                estimates=[usable_historical(row,k) for k in keys]
+                estimates=[o for o in estimates if o]
+                if estimates:players+=1
+                for o in estimates:usable[o["version"]]+=1
+            print("EFEM HISTORICAL USABLE",code,players,"players with confirmed same current club; estimates",
+                  ", ".join(v+"="+str(usable[v]) for v in edition_order(usable)) or "0",
+                  "(not certified current values; old contracts/wages/age excluded)",flush=True)
 
 
 def collect_player(cp,code,cid,name,pid,href,playername,browser,refresh):
@@ -1674,11 +1812,19 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     for pid,(href,playername) in sorted(roster.items()):
                         if browser.budget<=0:break
                         collect_player(cp,c,cid,lookup_name,pid,href,playername,browser,refresh)
+                    # Already saved historical leads are checked against the current profile.
+                    checked_history=set()
+                    if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
                     historical_fallback(cp,c,lookup_name,browser,cid,refresh)
+                    # New archive leads can also be checked this run; share the
+                    # same eight-page cap and never retry a failed UID here.
+                    if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     unique,gap=roster_gap(own,cid)
                     cg=club_missing(own.get("clubs:"+cid,{}),out)|set(failed_assets)
                     pending_players=sum(bool(missing(own.get("players:"+pid,{}),PLAYER_REQUIRED)) for pid in unique)
+                    usable_pending=sum(any(not current_or_fallback(own.get("players:"+pid,{}),k) for k in PLAYER_REQUIRED) for pid in unique)
+                    usable_count=sum(bool(usable_historical(own.get("players:"+pid,{}),k)) for pid in unique for k in PLAYER_FIELDS)
                     for pid in unique:
                         row=own["players:"+pid]
                         pg=missing(row,PLAYER_REQUIRED)
@@ -1692,12 +1838,12 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                     observed_names={norm(selected(own["players:"+pid],"name")) for pid in unique}
                     new_names=len(observed_names-native_names)
                     reason=("verified source players "+str(len(unique))+"/30; missing "+str(gap)+
-                            "; detail gaps "+str(pending_players)+"; unresolved leads "+str(unresolved)+
+                            "; current detail gaps "+str(pending_players)+"; usable detail gaps "+str(usable_pending)+"; usable historical estimates "+str(usable_count)+"; unresolved leads "+str(unresolved)+
                             "; club fields "+",".join(sorted(cg)))
                     incomplete=bool(gap or cg or pending_players or unresolved or not efem_verified)
                     status(cp,c,key,"DEFERRED" if incomplete else "COMPLETED",reason if incomplete else "",cid)
                     if efem_verified and alias_key:attempted[alias_key]=name
-                    report("EFEM roster "+c+" "+name,"DEFERRED" if incomplete else "COMPLETE",
+                    report("EFEM roster "+c+" "+name,("PARTIAL" if unique else "DEFERRED") if incomplete else "COMPLETE",
                            str(len(unique))+" verified unique source players; "+str(new_names)+" source names absent from target roster (NOT new research records; see semantic delta); "+
                            reason)
                 except StorageFailure:raise
@@ -1723,6 +1869,8 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
 
 
 def selftest():
+    from efem_fallback_policy import selftest as fallback_selftest
+    fallback_selftest()
     from tempfile import TemporaryDirectory
     from collect_names import Checkpoint
     from roster_storage import Store, atomic, load_snapshot
@@ -1760,6 +1908,21 @@ def selftest():
         payload=json.dumps({'club':{'clubId':ident,'gameVersion':version,'gender':gender,'nation':{'nationCode':code}}},separators=(',',':'))
         return 'self.__next_f.push([1,'+json.dumps(payload)+'])'
     assert public_club_identity(parser,sample(),'42','ALB') is not None
+    reasons=[]
+    assert public_club_identity(parser,sample(version="26.2.0"),"42","ALB",diagnostics=reasons) is None
+    assert "version=26.2.0" in reasons[0]
+    assert historical_player_links('<a href="/players/26.2.0/7-Exact-Slug">Player</a><a href="/players/24.3.0/8-Other">Other</a>',"26.2.0")=={"7":SITE+"/players/26.2.0/7-Exact-Slug"}
+    class FilterLocator:
+        def __init__(self,n):self.n=n
+        def count(self):return self.n
+        def filter(self,**kwargs):return self
+        def get_by_placeholder(self,*args,**kwargs):return self
+    class FilterPage:
+        def __init__(self):self.scoped=FilterLocator(1);self.broad=FilterLocator(2)
+        def get_by_label(self,*args,**kwargs):return self.scoped
+        def get_by_placeholder(self,*args,**kwargs):return self.broad
+    fp=FilterPage()
+    assert player_club_filter(fp) is fp.scoped
     assert public_club_identity(parser,sample(gender='Female'),'42','ALB') is None
     assert public_club_identity(parser,sample(version='26.2.0'),'42','ALB','26.2.0') is not None
     assert public_club_identity(parser,sample(version='26.2.0'),'42','ALB','26.0.0') is None
@@ -1954,6 +2117,43 @@ def selftest():
     drow=dc.data["efemResearch"]["ALB"]["players:7"]
     assert historical_selected(drow,"ca")["value"]=="55" and selected(drow,"clubSourceId")=="99"
     assert not historical_selected(drow,"clubSourceId")
+    # Newer archive from another team is raw-only; a matching older archive
+    # may fill a missing estimate without deleting either packet.
+    cc=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    currenturl=SITE+"/players/7-Test-Player"
+    assert put(cc,"ALB","players","7",currenturl,{"name":"Test Player","club":"New Club","clubSourceId":"99","dateOfBirth":"2000-01-01"},"EFEM")
+    assert put_historical(cc,"ALB","players","7",oldplayer,mv,"26.2.0",oldplayer)>0
+    cr=cc.data["efemResearch"]["ALB"]["players:7"]
+    assert not usable_historical(cr,"ca") and historical_missing(cr,{"ca"},"26.0.0")=={"ca"}
+    oldsame=SITE+"/players/26.0.0/7-Test-Player"
+    assert put_historical(cc,"ALB","players","7",oldsame,dict(mv,club="New Club",clubSourceId="99",ca="44"),"26.0.0",oldsame)>0
+    assert usable_historical(cr,"ca")["value"]=="44" and selected(cr,"ca") is None
+    assert historical_selected(cr,"ca")["value"]=="55"
+    assert not historical_missing(cr,{"ca"},"26.0.0")
+    # Old-only candidates do not enter membership until a current profile
+    # confirms same UID, name, DOB and club; use the old CA only as an estimate.
+    confirm_cp=TestCP(None,{"targets":[],"existing_club_gaps":{}},None)
+    for p in ("7","8","9"):
+        assert put_historical(confirm_cp,"ALB","players",p,old26,
+            {"name":"Test Player "+p,"dateOfBirth":"2000-01-01","club":"Test","clubSourceId":"42","ca":"35"},"26.2.0",old26)>0
+    class FakeCurrent:
+        def __init__(self):self.parser=parser;self.budget=10
+        def public_get(self,url):
+            self.budget-=1
+            pid=uid(url,"players")
+            row=dict(good,playerId=int(pid),name="Test Player "+pid,clubId=99 if pid=="8" else 42,
+                     dateOfBirth="2001-01-01" if pid=="9" else "2000-01-01")
+            row.pop("currentAbility",None)
+            return detail(row)
+    current_browser=FakeCurrent()
+    checked=set()
+    confirm_historical_members(confirm_cp,"ALB","42","Test",current_browser,False,checked)
+    confirmed=confirm_cp.data["efemResearch"]["ALB"]
+    assert checked=={"7","8","9"} and set(membership(confirmed,"42"))=={"7"}
+    assert selected(confirmed["players:7"],"ca") is None and usable_historical(confirmed["players:7"],"ca")["value"]=="35"
+    assert not usable_historical(confirmed["players:8"],"ca") and not usable_historical(confirmed["players:9"],"ca")
+    confirm_historical_members(confirm_cp,"ALB","42","Test",current_browser,False,checked)
+    assert current_browser.budget==7
     hr,hrrows=public_roster_rows([dict(good,gameVersion="26.2.0")],"42",version="26.2.0")
     assert "7" in hrrows and "/players/26.2.0/7-" in hr["7"][0]
     class FakeHistory:

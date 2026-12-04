@@ -8,10 +8,13 @@ import re
 import sqlite3
 import hashlib
 import unicodedata
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+from efem_fallback_policy import usable_historical, PLAYER_ESTIMATES
 
 
 def _json(p):
@@ -136,6 +139,9 @@ def efem_effective(raw,out,coach_ids=None):
                       if isinstance(o.get("value"),str) and o["value"].strip().casefold() not in UNKNOWN}
                 if vals:historical[edition]=vals
             if historical:item["historical"]=historical
+            estimates={k:(o["version"],o["value"]) for k in sorted(PLAYER_ESTIMATES)
+                       if (o:=usable_historical(row,k))}
+            if estimates:item["usableHistorical"]=estimates
             if fields or historical:rows[key]=item
         if rows:result[code]=rows
     return result
@@ -206,6 +212,23 @@ def historical_report(before,after):
                          (code,version,clubs,players,fields,sum(v==version for _,v,_ in plus),
                           sum(v==version for _,v,_ in upd),sum(v==version for _,v,_ in minus)))
     return lines,added,changed,removed
+
+
+def usable_historical_report(before,after):
+    """Eligible estimates only, never count as current data or membership."""
+    def flatten(rows):
+        return {(rid,k):v for rid,row in rows.items() for k,v in row.get("usableHistorical",{}).items()}
+    lines=[]
+    for code in sorted(set(before)|set(after)):
+        old=flatten(before.get(code,{}));new=flatten(after.get(code,{}))
+        counts=defaultdict(int)
+        for version,_ in new.values():counts[version]+=1
+        editions=", ".join(v+"="+str(counts[v]) for v in sorted(counts,key=lambda v:tuple(map(int,v.split("."))),reverse=True)) or "0"
+        plus=len(set(new)-set(old));minus=len(set(old)-set(new))
+        upd=sum(new[k]!=old[k] for k in set(new)&set(old))
+        lines.append("  EFEM STORICO UTILIZZABILE %s | giocatori stesso club confermato %d | stime %d (+%d ~%d -%d) | %s; NON dati correnti certificati"%
+                     (code,len({rid for rid,_ in new}),len(new),plus,upd,minus,editions))
+    return lines
 
 
 def country_scope(args):
@@ -290,12 +313,14 @@ def report(before, after, counters, mode):
             history,hadd,hupd,hlost=historical_report(before["__efem"],after["__efem"])
             lines.extend(history)
             lines.append("  CAMPI STORICI SEPARATI: +%d ~%d -%d (non correnti)"%(hadd,hupd,hlost))
+            lines.extend(usable_historical_report(before["__efem"],after["__efem"]))
             new_total+=add+upd+hadd+hupd
         else:
             lines.append("  DELTA EFEM NON DISPONIBILE: "+str(before.get("__efem_error") or after.get("__efem_error") or "baseline non disponibile"))
             if "__efem" in after:
                 lines.extend(efem_report(after["__efem"],after["__efem"])[0])
                 lines.extend(historical_report(after["__efem"],after["__efem"])[0])
+                lines.extend(usable_historical_report(after["__efem"],after["__efem"]))
             lines.append("  DATI NUOVI EFEM/FM: NON MISURABILI")
     else:lines.append('  DATI NUOVI IN QUESTA ESECUZIONE: %d' % new_total)
     lines.append('  esiti: trovati=%d | nessun dato=%d | errori=%d | timeout=%d | limiti 429=%d | fonte saltata=%d | interruzioni=%d' % (
@@ -376,6 +401,21 @@ def efem_delta_selftest():
         assert any("giocatori 1" in x for x in efem_report(after,mixed)[0])
         lines=report({"__efem":after},{"__efem":mixed},{},"GIOCATORI")
         assert any("CAMPI STORICI SEPARATI: +3" in x for x in lines)
+        assert any("STORICO UTILIZZABILE ALB" in x and "stime 0" in x for x in lines)
+        url="https://efem.club/players/7-Player"
+        def cur(value):
+            return [{"source":"EFEM","version":"27.0.0","url":url,"value":value}]
+        player2={"kind":"players","id":"7","version":"27.0.0",
+            "fields":{"name":cur("Player"),"club":cur("Palm"),"clubSourceId":cur("42"),"dateOfBirth":cur("2000-01-01")},
+            "historical":{"26.2.0":dict(history,name="Player",dateOfBirth="2000-01-01",
+                         fields={"ca":{"value":"33","url":"https://efem.club/players/26.2.0/7-Player"}})}}
+        confirmed=efem_effective({"ALB":{"clubs:42":club,"players:7":player2}},out)
+        assert confirmed["ALB"]["players:7"]["usableHistorical"]=={"ca":("26.2.0","33")}
+        assert "ca" not in confirmed["ALB"]["players:7"]["fields"]
+        assert any("stime 1 (+1" in x for x in usable_historical_report({},confirmed))
+        player2["fields"]["clubSourceId"]=cur("99")
+        moved=efem_effective({"ALB":{"clubs:42":club,"players:7":player2}},out)
+        assert any("stime 0 (+0 ~0 -1)" in x for x in usable_historical_report(confirmed,moved))
         assert not any("nessun dato nuovo:" in x for x in lines)
         other=efem_effective({"ENG":{"clubs:42":club}},out)
         assert len([x for x in efem_report({},dict(after,**other))[0] if "rose fonte" in x])==2

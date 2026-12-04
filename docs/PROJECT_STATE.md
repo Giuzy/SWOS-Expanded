@@ -1,3 +1,7 @@
+## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
+
+v00.13.390 SOURCE: log Windows precedente conferma 8/8 sitemap, +823 campi storici, 184 giocatori correnti invariati. Nuova regola same-club e diagnostica nel collector; nessun runtime, save o build. Test policy esatto PASS; nuova acquisizione live NP. Vedi RG-EFEM-SAME-CLUB-FALLBACK.
+
 ## 04/12/2026 — EFEM: priorità corrente, poi archivi storici
 
 Stato sorgente v00.13.390: estensione ricerca alle edizioni EFEM storiche come fallback per lacune; nessuna attivazione di dati nel gioco. ISO e limiti in RG-EFEM-HISTORICAL-FALLBACK; Windows/live NP.

@@ -1,3 +1,7 @@
+## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
+
+Decisione nel root AGENTS.md: per giocatori dello stesso club confermato da fonti correnti, le lacune ammesse possono usare una stima EFEM storica compatibile, con versione e URL originali. Dati correnti prevalgono; età, stipendio, contratti e appartenenze vecchi non diventano fatti correnti. Nessuna attivazione nativa. Vedi RG-EFEM-SAME-CLUB-FALLBACK e ROSE_REALI_2627_IMPORT_20261117.md.
+
 ## 04/12/2026 — EFEM: priorità corrente, poi archivi storici
 
 La decisione del 04/12 nel root AGENTS.md estende la ricerca delle lacune agli archivi EFEM in ordine decrescente DOPO le fonti correnti. Dati storici e appartenenze attuali rimangono separati; nessun valore corrente valido viene sostituito. Contratto dati e limiti in ROSE_REALI_2627_IMPORT_20261117.md, RG-EFEM-HISTORICAL-FALLBACK.

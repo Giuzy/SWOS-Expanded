@@ -1,3 +1,7 @@
+## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
+
+Filtro Club limitato a Player filters; diagnostica atteso/osservato e URL, PARTIAL distinto da DEFERRED per club con dati, stime separate. Modulo policy esatto testato su Linux; self-test nuovo collector/Windows/live da verificare. Vedi RG-EFEM-SAME-CLUB-FALLBACK.
+
 ## 04/12/2026 — EFEM: priorità corrente, poi archivi storici
 
 BAT GIOCATORI invariato; la ricerca storica segue fonti correnti e riporta delta per patch separati. Test ISO pass, esecuzione integrale/Windows/live da verificare. Vedi RG-EFEM-HISTORICAL-FALLBACK e guida roster.

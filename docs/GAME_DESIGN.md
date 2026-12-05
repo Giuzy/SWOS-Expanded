@@ -1,3 +1,7 @@
+## 05/12/2026 — Latest competition menu and regulation tag decision
+
+Restore original OG VIEW COMPETITIONS layout, green buttons, original navigation. TOP GOAL SCORERS = manager's squad; STATS/HIGHEST SCORER LIST = selected competition edition and all its participants. CPU aggregate only, no match sheets persisted. CE/OG label indicates regulation provenance: unverified/native rules OG, not a second sporting engine. A mixed rule profile is OG until all applicable phase match/table and playout rule provenance is verified. This conservative label is not full competition certification. See RG-CE-VIEW-395; full edition scorer reader remains pending.
+
 ## 04/12/2026 — Portugal 2627: approved pyramid and reduced national cup
 
 User-approved option C: 18+18+20 playable (Liga3 2x10) and5 bottom-pool clubs, total61. Preserve existing MOD 41 clubs/1107 records; 20 new club candidates require actual rosters. Real cup access retained, reduced to57 eligible clubs excluding4 B teams,56 games in8 rounds, byes8/2/2/11 before last16; earlier season league performance determines exemptions and exempt clubs advance without a fixture or fictitious result. UEFA qualifiers enter R4 irrespective of division; dynamic later-year membership/results only. Exact cross-tier/group ties and missing previous pool ranks pending, no invented rules. Approved design NOT implemented. Details and limits: docs/competition_research/EUROPE/POR/2627/PYRAMID_EXPANSION.json, NATIONAL_CUP.json#swosReducedFormat20261204, RG-EFEM-COUNTRY-COVERAGE. 

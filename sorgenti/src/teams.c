@@ -3228,8 +3228,9 @@ const char *Expanded_CompetitionPickerEngine(unsigned ordinal)
         for(unsigned d=lg->level[level].first;d<lg->level[level].first+lg->level[level].groups;++d){
             const char *owner=ExpCeViewer_CompetitionEngine(country,_leaguesPtrTable[row],(uint16_t)d);
             if(!owner || owner[0]=='N')return "N/A";
+            if(owner[0]!='C')return "OG";
         }
-        division=lg->level[level].first;
+        return "CE";
     }
     return ExpCeViewer_CompetitionEngine(country,_leaguesPtrTable[row],division);
 }

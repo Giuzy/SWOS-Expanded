@@ -34,6 +34,7 @@ uint32_t ExpCeViewer_ResolveNative(uint8_t country,uint8_t type,uint8_t native_i
 int ExpCeViewer_OpenWorldSelection(uint8_t country,const void *rec,uint16_t division);
 int ExpCeViewer_OpenClubList(void);
 /* Read-only label of the actual selection route; NULL for non-competition rows. */
+const char *ExpCeViewer_DefinitionRulesTag(uint32_t def_id);
 const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division);
 void ExpCeViewer_PhaseName(uint32_t def_id,unsigned phase,unsigned ties,char *out,size_t n);
 void ExpCeViewer_CurrentRound(ExpandedEditionKey key,char *out,size_t n);

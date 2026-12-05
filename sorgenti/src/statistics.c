@@ -534,6 +534,7 @@ extern const TeamFileEx *Expanded_OGWorld_ScorerTeams(uint16_t *count);
 extern const TeamFileEx *Expanded_OGWorld_ScorerTeam(uint16_t teamId);
 /* This flag selects an original OG team image, not a second scoring path. */
 static int s_residentScorerSource;
+static int s_clubScorerScope;
 /* GetPlayer's native pointer is the team header plus index*0x26;
  * the player name is at +0x4f, goalStats at +0x6d. */
 static uint8_t *resident_scorer_player(uint16_t teamId,int16_t idx)
@@ -708,7 +709,7 @@ static void AddTeamScorersToHighestScorersTable(int16_t statIndex,
     {
         if ((_gameType == 3 || _gameType == 4)
 #ifdef SWOS_SDL_BUILD
-            && !s_residentScorerSource
+            && !s_residentScorerSource && !s_clubScorerScope
 #endif
            )
         {
@@ -1080,7 +1081,15 @@ void TopGoalScorersMenu_0(void)
     }
 #endif
     InitHighestScorersTable();
-    PopulateHighestScorersTableFromSelectedTeams(-1);
+#ifdef SWOS_SDL_BUILD
+    /* Career TOP GOAL SCORERS is the manager's own squad only. */
+    s_residentScorerSource=0;
+    s_clubScorerScope=(_gameType==4u);
+    if(s_clubScorerScope)
+        AddTeamScorersToHighestScorersTable(-1,(uint8_t *)&_careerTeam);
+    else
+#endif
+        PopulateHighestScorersTableFromSelectedTeams(-1);
     SortHighestScorerTable();
 #ifdef SWOS_DEBUG_AUTOSKIP
     {
@@ -1101,6 +1110,7 @@ void TopGoalScorersMenu_0(void)
     ShowMenu(_topGoalScorersMenu);
 #ifdef SWOS_SDL_BUILD
     s_residentScorerSource=0;
+    s_clubScorerScope=0;
 #endif
 }
 

@@ -4457,10 +4457,8 @@ void NextMatch(MenuEntry *callerEntry)
 __attribute__((used, externally_visible))
 void ViewCompetitionsMenu(void)
 {
-#ifdef SWOS_SDL_BUILD
-    if(!ExpCeViewer_OpenClubList())
-#endif
-        ShowMenu(_viewCompetitionsMenu);
+    /* Latest user decision: original OG VIEW COMPETITIONS layout. */
+    ShowMenu(_viewCompetitionsMenu);
     TeamSelectionKeyCache_GetCurrentListPtr();
     ContestSetButtons();
     CheckTransfers();
@@ -6119,8 +6117,11 @@ const char *Expanded_ClubCompetitionEngine(unsigned ordinal)
     if(_gameType!=GAME_TYPE_CAREER || ordinal<1u || ordinal>4u)return NULL;
     e=&_menuEntries[ordinal];
     if(e->isInvisible || !e->onSelect)return NULL;
-    if(e->onSelect==Expanded_ViewCeButton && s_ceBtnDefs[ordinal] && ExpCeViewer_Active())return "CE";
-    if(e->onSelect==Expanded_ViewClubCELeague && ExpCeViewer_Active())return "CE";
+    if(e->onSelect==Expanded_ViewCeButton && s_ceBtnDefs[ordinal] && ExpCeViewer_Active())
+        return ExpCeViewer_DefinitionRulesTag(s_ceBtnDefs[ordinal]);
+    if(e->onSelect==Expanded_ViewClubCELeague && ExpCeViewer_Active())
+        return ExpCeViewer_CompetitionEngine(World_FileCountry(_careerTeam.team.countryNumber),
+            (const void *)_currentCompetitionPtr,_currentDivisionIndex);
     return "OG";
 }
 /* v342 (user 27/11/2026): EVERY CE competition of the club gets its row (was ONE only:
@@ -6292,7 +6293,11 @@ void ViewCompetitionsOnReturn(void)
         }
 #endif
         if (_isNationalSelector != 0 ||
-            (_teamSelectionKeyCacheIndex == 0 && !residentScorers))
+            (_teamSelectionKeyCacheIndex == 0 && !residentScorers
+#ifdef SWOS_SDL_BUILD
+             && !(_gameType==GAME_TYPE_CAREER && ExpandedUniversalLive_Active())
+#endif
+            ))
             _menuEntries[5].isInvisible = 1;
     }
 

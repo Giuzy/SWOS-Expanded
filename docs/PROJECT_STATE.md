@@ -1,3 +1,7 @@
+## 05/12/2026 — v395 partial user correction
+
+Original VIEW COMPETITIONS entry restored, club scorer scope corrected, rule-provenance tags instead of definition existence. No sporting writer change. Full CE edition scorer kernel remains pending and is NOT activated; mixed-phase views and Windows verification remain open. See RG-CE-VIEW-395.
+
 ## 05/12/2026 — v00.13.394 PREPARED: v393 Windows compile repair
 User diagnostic v393 HEAD 7a98ad9c: Windows syntax precheck EXIT1 at menu_system.c:982, _viewCompetitionsMenu declared only in debug autoskip block. Add exact existing packed-object extern in SDL draw branch; no UI behavior or sporting/data/CAR change. ISO reconstructed guard/pointer harness before FAIL and after PASS all four configurations; actual full Windows build/link/GP/CONTINUE NP, all v393 runtime tests skipped. RG-CE-VIEW-394. Pending authorized commit; v393 remains branch HEAD.
 

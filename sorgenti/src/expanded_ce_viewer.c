@@ -1299,6 +1299,22 @@ int ExpCeViewer_OpenWorldSelection(uint8_t country,const void *rec,uint16_t divi
     }
     return ExpCeViewer_OpenDefinition(id);
 }
+/* CE/OG tags denote regulation provenance, not another sporting writer. */
+const char *ExpCeViewer_DefinitionRulesTag(uint32_t id)
+{
+    const ExpCeDef *d=ExpCe_Definition(id);
+    const ExpCeEdition *e=cv_pick_edition(id);
+    if(!ExpCeViewer_Active() || !d || d->missing[0] || !d->nphases ||
+       !e || e->block || e->state>=EXP_CE_ED_ARCHIVED)return "OG";
+    for(unsigned i=0u;i<d->nphases;++i) {
+        const ExpCePhaseDef *p=&d->phases[i];
+        if(p->match.provenance!=EXP_CE_PROV_JSON_VERIFIED ||
+           (p->kind==EXP_CE_PHASE_TABLE && p->table.provenance!=EXP_CE_PROV_JSON_VERIFIED))
+            return "OG";
+    }
+    if(d->has_playout && d->playout.match.provenance!=EXP_CE_PROV_JSON_VERIFIED)return "OG";
+    return "CE";
+}
 const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division)
 {
     const Competition *c=(const Competition *)rec;
@@ -1307,12 +1323,9 @@ const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16
        rec==(const void *)(uintptr_t)-2)return NULL;
     if(!ExpCeViewer_Active())return "OG";
     id=ExpCeViewer_RecordDefinition(rec);
-    if(id)return ExpCe_Definition(id)?"CE":"N/A";
+    if(id)return ExpCeViewer_DefinitionRulesTag(id);
     id=ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,division);
-    if(id)return "CE";
-    /* In a modern career an unconverted original row is not a second
-     * active sporting owner: the WORLD viewer refuses its native route. */
-    return "N/A";
+    return id?ExpCeViewer_DefinitionRulesTag(id):"OG";
 }
 int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec)
 {

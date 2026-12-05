@@ -1158,5 +1158,27 @@
    ]
   },
   "provenance": "user 04/12/2026 (approved rules, 'finisci'); 2025/26 final table from en.wikipedia 2025-26 A-League Men read 2026-12-04; New Zealand clubs go to the Australian NPL with most vacancies"
+ },
+ "viewerMetadata": {
+   "2627:AUS:NATIONAL_CUP:npl promotion a": {
+     "viewer_button": false,
+     "phase_names": [
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   },
+   "2627:AUS:NATIONAL_CUP:npl promotion b": {
+     "viewer_button": false,
+     "phase_names": [
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   },
+   "2627:AUS:NATIONAL_CUP:a-league playoff": {
+     "viewer_button": false,
+     "phase_names": [
+       "PLAY-OFF"
+     ]
+   }
  }
 }

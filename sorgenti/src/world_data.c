@@ -762,11 +762,17 @@ static CompetitionLeague kWorld2627_worldArmLeague = {
     { kWorld2627_name23, kWorld2627_name24 }
 };
 
+/* Regenerated Australian league fragment from the authoritative 2627
+ * leagues.json (seven divisions); retain the other generated symbols. */
+static char kWorld2627_ausNNSW[]="NPL NORTHERN NSW",kWorld2627_ausNNSWShort[]="NPL NNSW";
+static char kWorld2627_ausSA[]="NPL SOUTH AUSTRALIA",kWorld2627_ausSAShort[]="NPL SA";
+static char kWorld2627_ausWA[]="NPL WESTERN AUSTRALIA",kWorld2627_ausWAShort[]="NPL WA";
 static CompetitionLeague kWorld2627_australianLeague = {
-    { { 88, 0, 44, 16, 80, 33, 0, 0, 0 }, 4, 2, 3, 53 },
-    { { 12, 0, 0, 0, 0, 0 }, { 16, 0, 0, 0, 0, 0 }, { 14, 0, 0, 0, 0, 0 }, { 12, 0, 0, 0, 0, 0 } },
+    { { 88, 0, 44, 16, 80, 33, 0, 0, 0 }, 7, 2, 3, 53 },
+    { { 12, 0, 0, 0, 0, 0 }, { 16, 0, 0, 0, 0, 0 }, { 14, 0, 0, 0, 0, 0 }, { 12, 0, 0, 0, 0, 0 }, { 12, 0, 0, 0, 0, 0 }, { 12, 0, 0, 0, 0, 0 }, { 12, 0, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name25, kWorld2627_name25, kWorld2627_name26, kWorld2627_name27, kWorld2627_name28, kWorld2627_name28, kWorld2627_name29, kWorld2627_name29 }
+    { kWorld2627_name25, kWorld2627_name25, kWorld2627_name26, kWorld2627_name27, kWorld2627_name28, kWorld2627_name28, kWorld2627_name29, kWorld2627_name29,
+      kWorld2627_ausNNSW,kWorld2627_ausNNSWShort,kWorld2627_ausSA,kWorld2627_ausSAShort,kWorld2627_ausWA,kWorld2627_ausWAShort }
 };
 
 static CompetitionLeague kWorld2627_austrianLeague = {

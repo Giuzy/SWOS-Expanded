@@ -223,14 +223,53 @@ static int cv_fixture_cmp(const void *a,const void *b)
     if(x->key.leg!=y->key.leg)return x->key.leg<y->key.leg?-1:1;
     return x->event_id<y->event_id?-1:x->event_id>y->event_id;
 }
-static const char *cv_round_name(unsigned ties,char *b,size_t n)
+void ExpCeViewer_PhaseName(uint32_t def_id,unsigned phase,unsigned ties,char *b,size_t n)
 {
-    if(ties==1u)snprintf(b,n,"FINAL");
-    else if(ties==2u)snprintf(b,n,"SEMI-FINALS");
-    else if(ties==4u)snprintf(b,n,"QUARTER-FINALS");
-    else snprintf(b,n,"ROUND OF %u",ties*2u);
-    return b;
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    const ExpCePhaseDef *ph;
+    unsigned i;
+    int late=0;
+    if(!b || !n)return;
+    if(!d){snprintf(b,n,"ROUND %u",phase+1u);return;}
+    if(phase==EXP_CE_PLAYOUT_PHASE && ExpCe_PlayoutActive(d)){
+        snprintf(b,n,"PLAY-OUT");return;
+    }
+    if(phase>=d->nphases){snprintf(b,n,"ROUND %u",phase+1u);return;}
+    ph=&d->phases[phase];
+    if(ph->name[0]){snprintf(b,n,"%s",ph->name);return;}
+    if(ph->kind==EXP_CE_PHASE_TABLE){
+        snprintf(b,n,"%s",ph->groups>1u?"GROUP STAGE":"LEAGUE STAGE");return;
+    }
+    /* A small qualifying round with late entry is not a quarter-final. */
+    for(i=0u;i<d->nfirst;++i)if(d->first[i].join_phase>phase)late=1;
+    for(i=0u;i<d->nsources;++i)if(d->sources[i].join_phase>phase)late=1;
+    if(!ties || late || ph->parallel || d->ranked_groups ||
+       (phase+1u<d->nphases && d->phases[phase+1u].kind!=EXP_CE_PHASE_KNOCKOUT))
+        snprintf(b,n,"ROUND %u",phase+1u);
+    else if(ties==1u && phase+1u==d->nphases)snprintf(b,n,"FINAL");
+    else if(ties==2u && phase+2u==d->nphases)snprintf(b,n,"SEMI-FINALS");
+    else if(ties==4u && phase+3u==d->nphases)snprintf(b,n,"QUARTER-FINALS");
+    else if(ties>=2u)snprintf(b,n,"ROUND OF %u",ties*2u);
+    else snprintf(b,n,"ROUND %u",phase+1u);
 }
+static void cv_current_round(const ExpandedUniversalRegistry *r,const ExpCeEdition *ed,char *b,size_t n)
+{
+    unsigned ties=0u;
+    if(!b || !n)return;
+    b[0]=0;
+    if(!ed){snprintf(b,n,"NOT AVAILABLE");return;}
+    if(ed->block){snprintf(b,n,"BLOCKED");return;}
+    if(ed->state>=EXP_CE_ED_COMPLETED){snprintf(b,n,"COMPLETED");return;}
+    if(ed->state<EXP_CE_ED_SCHEDULED){snprintf(b,n,"NOT STARTED");return;}
+    if(r)for(uint32_t i=0u;i<r->fixture_count;++i){
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        if(ExpandedEditionKey_Equal(f->key.edition,ed->key) &&
+           EXP_CE_STAGE_PHASE(f->key.stage)==ed->phase && !f->key.leg && !f->key.replay)++ties;
+    }
+    ExpCeViewer_PhaseName(ed->def_id,ed->phase,ties,b,n);
+}
+void ExpCeViewer_CurrentRound(ExpandedEditionKey key,char *b,size_t n)
+{cv_current_round(ExpandedUniversal_CarRegistry(),ExpCe_Edition(key),b,n);}
 static void cv_result_text(const ExpandedFixtureLedgerEntry *e,
                            char *b,size_t n)
 {
@@ -301,8 +340,7 @@ static void cv_knockout(const ExpCeDef *d,const ExpCeEdition *ed,
     }
     if(!cnt){free(idx);return;}
     qsort(idx,cnt,sizeof *idx,cv_fixture_cmp);
-    if(d->phases[phase].name[0])snprintf(hb,sizeof hb,"%s",d->phases[phase].name);
-    else (void)cv_round_name(ties,hb,sizeof hb);
+    ExpCeViewer_PhaseName(d->id,phase,ties,hb,sizeof hb);
     cv_add(hb,"",CV_COLOR_HEAD);
     for(i=0u;i<cnt;++i) {
         const ExpandedUniversalFixture *f=&s_reg->fixtures[idx[i]];
@@ -420,6 +458,10 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
         char s[32];
         snprintf(s,sizeof s,"%s",ed->block?"BLOCKED":ExpCe_StateName(ed->state));
         cv_add("STATUS",s,CV_COLOR_NORMAL);
+        if(d->type!=0u || d->nphases>1u){
+            cv_current_round(s_reg,ed,s,sizeof s);
+            cv_add(ed->state==EXP_CE_ED_SCHEDULED?"NEXT ROUND":"CURRENT ROUND",s,CV_COLOR_NORMAL);
+        }
         if(!ed->nentrants && d->nsources)
         {   uint32_t nk=0u;
             const uint32_t tot=cv_expected_slots(d,0,&nk);
@@ -1130,32 +1172,57 @@ int ExpCeViewer_OpenDefinition(uint32_t def_id)
 /* The OG competition list stores a pointer per row. A button row points at
  * this small read-only record (type byte 0xCE, never an OG competition) that
  * carries the CE definition id; the OG callers hand it back here. */
-static uint8_t s_btnRec[8][32];
+typedef struct CvButtonRecord {
+    uint8_t bytes[32];
+    uint32_t id;
+    struct CvButtonRecord *next;
+} CvButtonRecord;
+/* The picker keeps record pointers across a child modal. Allocate one
+ * stable record per distinct definition, never a reallocating array or a
+ * lifetime limit of eight competitions. Reuse across menu entries. */
+static CvButtonRecord *s_btnRec;
+uint32_t ExpCeViewer_RecordDefinition(const void *rec)
+{
+    for(CvButtonRecord *b=s_btnRec;b;b=b->next)
+        if(rec==(const void *)b->bytes)return b->id;
+    return 0u;
+}
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id)
 {
-    unsigned k;
-    for(k=0u;k<8u;++k)
-        if(s_btnRec[k][1]==0xCEu &&
-           memcmp(&s_btnRec[k][4],&def_id,sizeof def_id)==0)return s_btnRec[k];
-    for(k=0u;k<8u;++k)
-        if(s_btnRec[k][1]!=0xCEu) {
-            s_btnRec[k][1]=0xCEu;
-            memcpy(&s_btnRec[k][4],&def_id,sizeof def_id);
-            return s_btnRec[k];
-        }
-    return NULL;
+    CvButtonRecord *b;
+    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id))return NULL;
+    for(b=s_btnRec;b;b=b->next)if(b->id==def_id)return b->bytes;
+    b=(CvButtonRecord *)calloc(1,sizeof *b);
+    if(!b)return NULL;
+    b->id=def_id;b->bytes[1]=0xCEu;
+    memcpy(&b->bytes[4],&def_id,sizeof def_id);
+    b->next=s_btnRec;s_btnRec=b;
+    return b->bytes;
 }
 int ExpCeViewer_OpenRecord(const void *rec)
 {
-    unsigned k;
-    for(k=0u;k<8u;++k)
-        if(rec==(const void *)s_btnRec[k] && s_btnRec[k][1]==0xCEu) {
-            uint32_t id;
-            memcpy(&id,&s_btnRec[k][4],sizeof id);
-            (void)ExpCeViewer_OpenDefinition(id);
-            return 1;
-        }
-    return 0;
+    const uint32_t id=ExpCeViewer_RecordDefinition(rec);
+    if(!id)return 0;
+    (void)ExpCeViewer_OpenDefinition(id);
+    return 1;
+}
+const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division)
+{
+    const Competition *c=(const Competition *)rec;
+    uint32_t id;
+    if(!rec || (uintptr_t)rec<256u || rec==(const void *)(uintptr_t)-1 ||
+       rec==(const void *)(uintptr_t)-2)return NULL;
+    if(!ExpCeViewer_Active())return "OG";
+    id=ExpCeViewer_RecordDefinition(rec);
+    if(id)return ExpCe_Definition(id)?"CE":"N/A";
+    if(c->type==0 && division<256u){
+        id=WorldManifest_DivisionCompetition(country,division);
+        if(!id)id=ExpCe_LeagueCompetitionId(country,c->compId,(uint8_t)division);
+        return ExpCe_Definition(id)?"CE":"N/A";
+    }
+    /* In a modern career an unconverted original row is not a second
+     * active sporting owner: the WORLD viewer refuses its native route. */
+    return "N/A";
 }
 int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec)
 {

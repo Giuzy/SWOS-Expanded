@@ -374,11 +374,12 @@ void ExpandedPlayerIdentity_EnsureBuilt(void)
         if(!r || pid_is_national(r))continue;
         for(k=0;k<16u;++k)
             ExpPid_AddClub(pid_team_no(r),(uint8_t)k,(const char *)r->players[k].playerName,r->players[k].nationality);
-        for(k=0;k<16u;++k) {
-            uint16_t id;
-            const PlayerFile *pf=SquadExtras_PeekBenchPlayer(pid_team_no(r),(int32_t)k,&id);
-            if(!pf)break;
-            if(id<32u)ExpPid_AddClub(pid_team_no(r),(uint8_t)id,(const char *)pf->playerName,pf->nationality);
+        {
+            const PlayerFile *extra[SQX_MAX];
+            uint16_t ids[SQX_MAX];
+            const unsigned n=SquadExtras_PeekBenchRoster(pid_team_no(r),extra,ids);
+            for(k=0;k<n;++k)if(ids[k]<32u)
+                ExpPid_AddClub(pid_team_no(r),(uint8_t)ids[k],(const char *)extra[k]->playerName,extra[k]->nationality);
         }
     }
     ExpPid_BuildEnd();

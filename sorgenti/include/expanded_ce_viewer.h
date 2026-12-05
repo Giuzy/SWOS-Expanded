@@ -28,6 +28,13 @@ uint32_t ExpCeViewer_ClubButtons(uint32_t *ids,char (*names)[40],uint32_t cap);
  * reverse (1 = it was a button record and the viewer has been shown). */
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id);
 int ExpCeViewer_OpenRecord(const void *rec);
+uint32_t ExpCeViewer_RecordDefinition(const void *rec);
+/* Read-only label of the actual selection route; NULL for non-competition rows. */
+const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division);
+void ExpCeViewer_PhaseName(uint32_t def_id,unsigned phase,unsigned ties,char *out,size_t n);
+void ExpCeViewer_CurrentRound(ExpandedEditionKey key,char *out,size_t n);
+int ExpCeViewer_HasQualifiers(uint32_t def_id);
+int ExpCeViewer_OpenQualifiers(uint32_t def_id);
 /* Does a visible original cup row identify this CE button? Readonly. */
 int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec);
 /* Opens the viewer of a competition definition (edition chosen by the CE). */

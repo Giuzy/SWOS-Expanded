@@ -32,6 +32,7 @@
 #include "expanded_national_2627.h"
 #include "expanded_world_map.h"
 #include "expanded_nominal_world_2627.h"
+#include "expanded_ce_viewer.h"
 #include "team_db.h"
 #endif
 
@@ -553,7 +554,13 @@ int16_t LoadTeamFile(uint16_t extNumber)
  * of a division's clubs (the team picker), whose records are pointed at, so never into
  * _teamFileBuffer: its records as LoadTeamFile makes them (global numbers, a career's pool
  * identities and divisions). 0: none, or it could not be read. */
+#ifdef SWOS_SDL_BUILD
+/* TEAM ordinal is one byte: a registered segment may contain up to all
+ * 256 slots, not the former Italy-only 16-record second-file assumption. */
+#define SECOND_FILE_MAX 256
+#else
 #define SECOND_FILE_MAX 16
+#endif
 static uint8_t *s_secondFile;
 
 static uint8_t *loadSecondFile(uint8_t file)
@@ -3204,6 +3211,29 @@ static int16_t s_groupLevel = -1;
 #define LEVEL_ROW 0x8000        /* _leagueNumbersTable: a level of groups, not a division */
 /* The depth of a country's league rows: 2, a level's groups one deeper. */
 #define COUNTRY_DEPTH (2 + (s_groupLevel >= 0))
+#ifdef SWOS_SDL_BUILD
+const char *Expanded_CompetitionPickerEngine(unsigned ordinal)
+{
+    extern uint16_t g_expSelectTeamsCountry;
+    const unsigned row=ordinal>=11u?ordinal-11u:UINT16_MAX;
+    uint8_t country=(uint8_t)g_expSelectTeamsCountry;
+    uint16_t division;
+    if(!_chooseCompetitionOnly || _gameType!=GAME_TYPE_CAREER ||
+       row>=_numLeaguesInCountry || row>=10u)return NULL;
+    division=_leagueNumbersTable[row];
+    if(division!=0xFFFFu && (division&LEVEL_ROW)){
+        const LeagueGroups *lg=LeagueGroups_ForCountry(country);
+        const unsigned level=division&0xffu;
+        if(!lg || level>=(unsigned)lg->levels)return NULL;
+        for(unsigned d=lg->level[level].first;d<lg->level[level].first+lg->level[level].groups;++d){
+            const char *owner=ExpCeViewer_CompetitionEngine(country,_leaguesPtrTable[row],(uint16_t)d);
+            if(!owner || owner[0]=='N')return "N/A";
+        }
+        division=lg->level[level].first;
+    }
+    return ExpCeViewer_CompetitionEngine(country,_leaguesPtrTable[row],division);
+}
+#endif
 
 /* The rows of a league with groups, written on through names, comps and nums; how many. */
 static uint16_t groupedLeagueRows(const LeagueGroups *lg, uint8_t *compEntry,
@@ -3726,11 +3756,11 @@ loc_E2D0:
         extern uint32_t ExpCeViewer_WorldButtons(uint8_t,uint32_t *,char (*)[40],uint32_t);
         extern const void *ExpCeViewer_ButtonRecord(uint32_t);
         extern int ExpCeViewer_MatchesNative(uint32_t,uint8_t,const void *);
-        static char ceBtnName[4][40];
-        uint32_t ceIds[4],ceN,k;
+        static char ceBtnName[10][40];
+        uint32_t ceIds[10],ceN,k;
         if(_chooseCompetitionOnly && _gameType==GAME_TYPE_CAREER &&
            s_groupLevel<0 && d7<80u && _isCountryNumber==0 &&
-           (ceN=ExpCeViewer_WorldButtons((uint8_t)d7,ceIds,ceBtnName,4u))>0u) {
+           (ceN=ExpCeViewer_WorldButtons((uint8_t)d7,ceIds,ceBtnName,10u))>0u) {
             for(k=0u;k<ceN;++k) {
                 uint32_t j;
                 const void *rec=ExpCeViewer_ButtonRecord(ceIds[k]);

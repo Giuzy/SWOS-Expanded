@@ -1,3 +1,6 @@
+## 05/12/2026 — v00.13.393 SOURCE: viewer CE/OG, turni, AUS picker, START
+Alias espliciti quattro coppe ENG/ITA, nome turno da metadata/stato CE, sigla a destra secondo route effettiva, NPL promotion A/B e A-League playoff dentro PROMOTION delle leghe. Frammento baked AUS 7 divisioni e lettore SDL segmento 256 ordinali; range globale AUS 54 vs 67 record resta aperto per compatibilità CAR, nessuna rimappatura. START scansione roster extras bulk e singolo probe identità. Regole/risultati/ID invariati; test aggiunto non eseguito, Windows/GP/CONTINUE/tempi v393 NP. Sessione v392 START 1440/770 ms, build SI, suite non tutta PASS (7 FAIL, 1 unclassified). RG-CE-VIEW-393 / RG-START-393 / RG-CE-CAPACITY.
+
 ## 05/12/2026 — v00.13.392 SOURCE: START manifest, EURO witness, diagnostica
 Sorgente: disambiguazione file100 ITALY_2/CUSTOMS.EDT in carriera moderna; errore manifest esplicito, traccia per file e skip solo riletture già complete; EURO tally filtra competizioni target, suite mostra test e durata, -O2 per tre cycle. Nessun cambio dati, ID, regole sportive o CAR. ISO C route helper PASS (shim world.h), causa START I, build/GP/CONTINUE/performance post-fix NP. RG-CE-START-392.
 

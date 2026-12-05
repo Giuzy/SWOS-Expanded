@@ -595,6 +595,30 @@ def build(country, work, root=ROOT):
     built += league_exchange(work, approval, notes, root)
     built += league_finals(work, approval, notes)
     built += league_rules(work, approval, notes)
+    # Explicit UI metadata travels with the approval, not with sporting rules.
+    for key, ui in (approval.get('viewerMetadata') or {}).items():
+        matches = [c for c in doc['competitions'] if c.get('packet_key') == key]
+        if len(matches) != 1:
+            notes.append('MENU %s: metadata target not unique/present' % key)
+            continue
+        c = matches[0]
+        names = ui.get('phase_names')
+        alias = ui.get('viewer_native_comp_id')
+        if ((names is not None and (len(names) != len(c.get('phases', [])) or
+                any(not isinstance(n, str) or not n or len(n.encode('utf-8')) > 23 for n in names))) or
+                (alias is not None and (type(alias) is not int or not 0 <= alias <= 255)) or
+                ('viewer_button' in ui and type(ui['viewer_button']) is not bool)):
+            notes.append('MENU %s: invalid viewer metadata' % key)
+            continue
+        before = json.dumps(c, sort_keys=True)
+        for k in ('viewer_native_comp_id', 'viewer_button'):
+            if k in ui:
+                c[k] = ui[k]
+        if names is not None:
+            for phase, name in zip(c['phases'], names):
+                phase['name'] = name
+        if json.dumps(c, sort_keys=True) != before:
+            actions[c['id']] = (actions.get(c['id'], ('UPDATED',))[0], c)
     # menu connection, automatic: a published club competition is listed in the game's menus (viewer_button)
     for c in doc['competitions']:
         if str(c.get('packet_key', '')).startswith('2627:%s:' % country) and not any(k in c for k in ('viewer_button', 'viewer_region')):

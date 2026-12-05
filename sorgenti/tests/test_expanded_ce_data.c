@@ -81,6 +81,29 @@ int main(void)
     assert(ExpandedUniversalJsonLeagues_Load());
     n=ExpCe_BuildWorldDefinitions(WORLD_2627);
     assert(n>0);
+    {   /* Viewer ownership is explicit metadata, not a second sports model. */
+        const unsigned ids[]={575490u,575746u,1361922u,1362178u};
+        const unsigned native_ids[]={118u,119u,132u,163u};
+        const unsigned phases[]={9u,8u,7u,6u};
+        for(unsigned k=0;k<4;k++){
+            const ExpCeDef *d=ExpCe_Definition(ids[k]);
+            assert(d && d->viewer_button && d->viewer_native_id_plus_one==native_ids[k]+1u);
+            assert(d->nphases==phases[k]);
+            assert(strcmp(d->phases[d->nphases-1u].name,"FINAL")==0);
+        }
+        assert(strcmp(ExpCe_Definition(575490u)->phases[0].name,"4TH QUALIFYING ROUND")==0);
+        assert(strcmp(ExpCe_Definition(575746u)->phases[0].name,"PRELIMINARY ROUND")==0);
+        const unsigned nested[]={2885122u,2885378u,2887938u};
+        for(unsigned k=0;k<3;k++){
+            const ExpCeDef *d=ExpCe_Definition(nested[k]);
+            assert(d && !d->viewer_button);
+        }
+        for(unsigned k=4;k<7;k++){
+            const ExpCeDef *d=ExpCe_Definition(ExpCe_LeagueCompetitionId(44u,88u,k));
+            assert(d && d->clubs==12u && d->division==k);
+        }
+        puts("CE_VIEWER_ALIASES_PHASES_AUS_PROMOTION_SCOPE=PASS");
+    }
     {   struct ExpPdRules pl;memset(&pl,0,sizeof pl);   /* English league suspensions reach the engine */
         assert(ExpCe_PlayerDisciplineRules(154009857u,0u,&pl) && pl.nthr==4u && pl.thr[1]==10u &&
                pl.ban[1]==2u && pl.cut[1]==32u && pl.red_matches==1u);

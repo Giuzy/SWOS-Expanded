@@ -90,10 +90,12 @@ int ExpPid_AddNational(uint16_t team,uint8_t idx,const char *name,int8_t nationa
 }
 void ExpPid_AddClub(uint16_t team,uint8_t idx,const char *name,int8_t nationality)
 {
-    uint32_t c=0u,h;
+    uint32_t h;
     if(!s.fh)fh_rebuild();
-    if(!name || !name[0] || (uint8_t)name[0]==0xFFu || fh_find(name,nationality,&c)<0)return;
-    /* every person with this fingerprint sees one more club candidate */
+    if(!name || !name[0] || (uint8_t)name[0]==0xFFu || !s.fhcap)return;
+    /* One probe sequence: the former preliminary fh_find traversed the
+     * same cluster before this loop. Each matching person still sees
+     * exactly one candidate, in the same order. */
     h=(uint32_t)fp_hash(name,nationality)&(s.fhcap-1u);
     while(s.fh[h]) {
         ExpPidPerson *x=&s.p[s.fh[h]-1u];

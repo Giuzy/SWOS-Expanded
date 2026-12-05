@@ -11,15 +11,16 @@
 #include <stdio.h>
 #include <limits.h>
 
-enum { CE_X_QUAL,CE_X_SPAREGGI,CE_X_PLAYOFF,CE_X_PLAYOUT,CE_X_POOL,CE_X_COUNT };
+enum { CE_X_QUAL,CE_X_SPAREGGI,CE_X_PLAYOFF,CE_X_PLAYOUT,CE_X_POOL,CE_X_RELATED,CE_X_COUNT };
 static const char *const ce_x_name[CE_X_COUNT]={
-    "QUAL","SPAREGGI","PLAYOFF","PLAYOUT","POOL"};
+    "QUAL","SPAREGGI","PLAYOFF","PLAYOUT","POOL","PROMOTION"};
 static const char *const ce_x_path[CE_X_POOL]={
     "$.qual","$.spareggi","$.playoff","$.playout"};
-static const unsigned ce_x_width[CE_X_COUNT]={30u,50u,44u,44u,30u};
+static const unsigned ce_x_width[CE_X_COUNT]={30u,50u,44u,44u,30u,58u};
 typedef struct CeExtraLinks {
     ExpandedEditionKey edition;
-    uint8_t visible[CE_X_COUNT],phases[CE_X_POOL];
+    uint8_t visible[CE_X_COUNT];
+    uint16_t phases[CE_X_POOL]; /* ten CE phases, including FA Cup final */
     uint32_t pool[64],npool;
     char title[40];
 } CeExtraLinks;
@@ -37,7 +38,7 @@ static struct {
     uint32_t n,scroll;
     int active;
     ExpandedEditionKey edition;
-    char title[64],status[80];
+    char title[64],status[80],current[48];
 } s_ceNativeCup;
 
 static char *ce_x_read(const char *rel,int *len)
@@ -95,7 +96,7 @@ static int ce_x_role_data(CeExtraLinks *x,const ExpCeDef *d)
                    ph==0u || ph>=d->nphases ||
                    d->phases[ph].kind!=EXP_CE_PHASE_KNOCKOUT ||
                    (x->phases[r]&(1u<<ph))){ok=0;break;}
-                x->phases[r]|=(uint8_t)(1u<<ph);
+                x->phases[r]|=(uint16_t)(1u<<ph);
             }
             if(po<0 || !ok){ok=0;break;}
         }
@@ -159,6 +160,7 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
         fprintf(stderr,"[ce-native-links] INVALID_UI_LINKS def=%u readonly=1\n",(unsigned)d->id);
         return;
     }
+    tmp.visible[CE_X_RELATED]=(uint8_t)ExpCeViewer_HasQualifiers(d->id);
     s_ceExtra=tmp;
 }
 static void ce_native_cup_rules(MenuEntry *entry)
@@ -175,11 +177,25 @@ static void ce_native_cup_qualifiers(MenuEntry *entry)
         (void)ExpCeViewer_OpenQualifiers(s_ceNativeCup.edition.competition.stable_competition);
     DrawMenu();
 }
+static void ce_native_round_caption(MenuEntry *entry)
+{
+    extern void *_charTables[];
+    uint8_t *ct=(uint8_t *)_charTables[0];
+    unsigned y,limit=256u;
+    if(!s_ceNativeCup.current[0] || !ct)return;
+    y=(unsigned)entry->y+entry->dwHeight+1u;
+    for(unsigned i=18u;i<26u;++i)if(!_menuEntries[i].isInvisible && _menuEntries[i].y<limit)
+        limit=_menuEntries[i].y;
+    if(y+8u<limit && GetTextWidth((uint8_t *)s_ceNativeCup.current,ct)<=entry->dwWidth)
+        DrawMenuTextCentered((uint16_t)(entry->x+entry->dwWidth/2u),(uint16_t)y,2,
+                             (uint8_t *)s_ceNativeCup.current,ct);
+}
 static void ce_native_cup_draw(void)
 {
     extern int ExpCeViewer_HasQualifiers(uint32_t);
     unsigned i,k;
     _menuEntries[0].fg=(uintptr_t)s_ceNativeCup.title;
+    if(s_ceNativeCup.current[0])_menuEntries[0].afterDrawCb=ce_native_round_caption;
     for(i=1u;i<=15u;++i)_menuEntries[i].isInvisible=1;
     for(i=16u;i<=17u;++i) {
         _menuEntries[i].isInvisible=(uint16_t)(s_ceNativeCup.n<=6u);
@@ -241,13 +257,13 @@ static void ce_x_error(const char *msg)
     snprintf((char *)text,sizeof text,"%s",msg);
     ShowErrorMenu(text);
 }
-static void ce_native_cup_open(ExpandedEditionKey key,uint8_t mask,
+static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
                               const char *label,const char *role)
 {
     const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
     const ExpCeEdition *ed=ExpCe_Edition(key);
-    uint32_t i,n=0;
+    uint32_t i,n=0,ties[EXP_CE_MAX_PHASES]={0};
     CeNativeMatchRow *rows=NULL;
     if(s_ceNativeCup.active || !r || r->recovery_required ||
        r->fixture_count!=r->ledger.count || !d || !ed)return;
@@ -256,7 +272,9 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint8_t mask,
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         unsigned p=EXP_CE_STAGE_PHASE(f->key.stage);
         if(ExpandedEditionKey_Equal(f->key.edition,key) &&
-           p<d->nphases && p<EXP_CE_MAX_PHASES && (mask&(1u<<p)))++n;
+           p<d->nphases && p<EXP_CE_MAX_PHASES && (mask&(1u<<p))){
+            ++n;if(!f->key.leg && !f->key.replay)++ties[p];
+        }
     }
     if(n) {
         rows=(CeNativeMatchRow *)calloc(n,sizeof *rows);
@@ -283,9 +301,17 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint8_t mask,
         m->leg=f->key.leg;m->replay=f->key.replay;
         m->played=(uint8_t)(e->state==EXP_FIXTURE_PLAYED);
         if(m->played){m->gh=e->score.home;m->ga=e->score.away;}
-        snprintf(m->detail,sizeof m->detail,"%02u/%02u/%04u R%u L%u",
-                 (unsigned)date.day,(unsigned)date.month,(unsigned)date.year,
-                 p+1u,(unsigned)f->key.leg+1u);
+        {
+            char round[32];
+            ExpCeViewer_PhaseName(d->id,p,ties[p],round,sizeof round);
+            snprintf(m->detail,sizeof m->detail,"%02u/%02u/%04u %.23s",
+                     (unsigned)date.day,(unsigned)date.month,(unsigned)date.year,round);
+            if(d->phases[p].match.legs==2u)
+                snprintf(m->detail+strlen(m->detail),sizeof m->detail-strlen(m->detail),
+                         "%s",f->key.leg?" 2ND LEG":" 1ST LEG");
+            if(f->key.replay)
+                snprintf(m->detail+strlen(m->detail),sizeof m->detail-strlen(m->detail)," REPLAY");
+        }
         if(m->played && (e->score.flags&EXP_CE_SCORE_EXTRA_TIME))
             snprintf(m->detail+strlen(m->detail),sizeof m->detail-strlen(m->detail)," ET");
         if(m->played && (e->score.flags&EXP_CE_SCORE_PENALTIES))
@@ -295,6 +321,12 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint8_t mask,
     if(n>1u)qsort(rows,n,sizeof *rows,ce_native_cup_cmp);
     s_ceNativeCup.rows=rows;
     s_ceNativeCup.edition=key;
+    {
+        char round[32];
+        ExpCeViewer_CurrentRound(key,round,sizeof round);
+        snprintf(s_ceNativeCup.current,sizeof s_ceNativeCup.current,"%s: %.23s",
+                 ed->state==EXP_CE_ED_SCHEDULED?"NEXT ROUND":"CURRENT ROUND",round);
+    }
     if(role && *role)
         snprintf(s_ceNativeCup.title,sizeof s_ceNativeCup.title,"%.26s %.9s %u",
                  label,role,(unsigned)ed->year);
@@ -561,11 +593,7 @@ int ExpandedUniversal_OGCupBoardPresent(void)
     /* v00.13.357: phase 7 is the play-out only for a league with one */
     legs=(phase==EXP_CE_PLAYOUT_PHASE && ExpCe_PlayoutActive(d))?d->playout.match.legs:
          (phase<d->nphases?d->phases[phase].match.legs:1u);
-    if(phase==EXP_CE_PLAYOUT_PHASE && ExpCe_PlayoutActive(d))snprintf(round,sizeof round,"PLAY-OUT");
-    else if(ties==1u)snprintf(round,sizeof round,"FINAL");
-    else if(ties==2u)snprintf(round,sizeof round,"SEMI-FINALS");
-    else if(ties==4u)snprintf(round,sizeof round,"QUARTER-FINALS");
-    else snprintf(round,sizeof round,"ROUND OF %u",(unsigned)(ties*2u));
+    ExpCeViewer_PhaseName(d->id,phase,ties,round,sizeof round);
     if(legs==2u)
         snprintf(round+strlen(round),sizeof round-strlen(round),"%s",f->key.leg?" 2ND LEG":" 1ST LEG");
     {   extern void ExpCeViewer_DefName(uint32_t,char *,size_t);
@@ -600,7 +628,7 @@ int ExpCeViewer_OpenNativeCup(ExpandedEditionKey key)
     const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
     const ExpCeEdition *ed=ExpCe_Edition(key);
-    uint8_t mask=0;
+    uint16_t mask=0;
     uint32_t i;
     char title[48];
     ExpandedWorldDate expiry={0};
@@ -611,7 +639,7 @@ int ExpCeViewer_OpenNativeCup(ExpandedEditionKey key)
        ed->state>=EXP_CE_ED_ARCHIVED)return 0;
     for(i=0;i<d->nphases;++i) {
         if(d->phases[i].kind!=EXP_CE_PHASE_KNOCKOUT)return 0;
-        mask|=(uint8_t)(1u<<i);
+        mask|=(uint16_t)(1u<<i);
     }
     for(i=0;i<r->fixture_count;++i)
         if(ExpandedEditionKey_Equal(r->fixtures[i].key.edition,key))break;
@@ -699,6 +727,7 @@ static void ce_board_extra_select(MenuEntry *entry)
         if(entry->fg==(uintptr_t)ce_x_name[role] && s_ceExtra.visible[role])break;
     if(role==CE_X_COUNT)return;
     if(role==CE_X_POOL)ce_x_pool_open();
+    else if(role==CE_X_RELATED)(void)ExpCeViewer_OpenQualifiers(s_ceExtra.edition.competition.stable_competition);
     else ce_native_cup_open(s_ceExtra.edition,s_ceExtra.phases[role],
                             s_ceExtra.title,ce_x_name[role]);
     _fireResetFlag=1;

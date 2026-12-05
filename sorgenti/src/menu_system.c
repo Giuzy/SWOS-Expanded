@@ -968,6 +968,29 @@ fg_text_common:
     }
 
 post_draw_callback:
+#ifdef SWOS_SDL_BUILD
+    /* User-approved read-only engine tags to the right of competition
+     * buttons. Use the actual callbacks/record identity, not display names;
+     * original hitboxes, text, navigation and font remain untouched. */
+    if(entry->content==ENTRY_STRING && !entry->isInvisible && !_deadVar03){
+        extern uint8_t _selectTeamsMenu[];
+        extern const char *Expanded_CompetitionPickerEngine(unsigned);
+        extern const char *Expanded_ClubCompetitionEngine(unsigned);
+        const char *owner=NULL;
+        if(_currentMenuPtr==(uintptr_t)_selectTeamsMenu)
+            owner=Expanded_CompetitionPickerEngine(entry->ordinal);
+        else if(_currentMenuPtr==(uintptr_t)_viewCompetitionsMenu)
+            owner=Expanded_ClubCompetitionEngine(entry->ordinal);
+        if(owner && _charTables[0]){
+            uint8_t *ct=(uint8_t *)_charTables[0];
+            const unsigned x=(unsigned)entry->x+entry->dwWidth+3u;
+            const unsigned h=*(uint16_t *)(ct+CHARTABLE_CHARHEIGHT);
+            const unsigned y=(unsigned)entry->y+(entry->dwHeight>=h?(entry->dwHeight-h)/2u:0u);
+            if(x+GetTextWidth((uint8_t *)owner,ct)<=319u)
+                DrawMenuText((uint16_t)x,(uint16_t)y,2,(uint8_t *)owner,ct);
+        }
+    }
+#endif
     if (entry->afterDrawCb != 0) {
         CallMenuOnSelect((void *)entry->afterDrawCb, entry);
     }

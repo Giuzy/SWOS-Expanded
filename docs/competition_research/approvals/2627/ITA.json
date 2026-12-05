@@ -3022,5 +3022,42 @@
     "provenance": "LND: 13v16, 14v15 single match, none with 8 or more points; 17th and 18th direct; 2027 date not published: 2026 pattern (10 May after a 3 May end); user 03/12/2026: a pool per girone"
    }
   }
+ },
+ "viewerMetadata": {
+   "2627:ITA:NATIONAL_CUP:coppa italia serie c": {
+     "viewer_native_comp_id": 163,
+     "phase_names": [
+       "FIRST ROUND",
+       "SECOND ROUND",
+       "ROUND OF 16",
+       "QUARTER-FINALS",
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   },
+   "2627:ITA:NATIONAL_CUP:coppa italia": {
+     "viewer_native_comp_id": 132,
+     "phase_names": [
+       "PRELIMINARY ROUND",
+       "FIRST ROUND",
+       "SECOND ROUND",
+       "ROUND OF 16",
+       "QUARTER-FINALS",
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   },
+   "2627:ITA:NATIONAL_CUP:coppa italia serie d": {
+     "phase_names": [
+       "PRELIMINARY ROUND",
+       "FIRST ROUND",
+       "ROUND OF 64",
+       "ROUND OF 32",
+       "ROUND OF 16",
+       "QUARTER-FINALS",
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   }
  }
 }

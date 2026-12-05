@@ -2528,5 +2528,34 @@
     "source": "football-data.co.uk EC.csv 2026/27: weekday counts and the 20 round dates played to 2026-11-28; later rounds derived (every Saturday to 04-24, Easter Monday, Tuesdays 12-29 01-26 02-16 03-09), not the official fixture list"
    }
   }
+ },
+ "viewerMetadata": {
+   "2627:ENG:NATIONAL_CUP:_englishCup": {
+     "viewer_native_comp_id": 118,
+     "phase_names": [
+       "4TH QUALIFYING ROUND",
+       "FIRST ROUND",
+       "SECOND ROUND",
+       "THIRD ROUND",
+       "FOURTH ROUND",
+       "FIFTH ROUND",
+       "QUARTER-FINALS",
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   },
+   "2627:ENG:LEAGUE_CUP:_englishLeagueCup": {
+     "viewer_native_comp_id": 119,
+     "phase_names": [
+       "PRELIMINARY ROUND",
+       "FIRST ROUND",
+       "SECOND ROUND",
+       "THIRD ROUND",
+       "FOURTH ROUND",
+       "QUARTER-FINALS",
+       "SEMI-FINALS",
+       "FINAL"
+     ]
+   }
  }
 }

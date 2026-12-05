@@ -339,6 +339,22 @@ PlayerFile *SquadExtras_BenchPlayer(uint16_t team,int32_t n,uint16_t *index)
 {return bench_player(team,n,index,1);}
 PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index)
 {return bench_player(team,n,index,0);}
+unsigned SquadExtras_PeekBenchRoster(uint16_t team,const PlayerFile *out[SQX_MAX],uint16_t ids[SQX_MAX])
+{
+    unsigned n=0u;
+    if(World_Current()==WORLD_9697 || !out || !ids)return 0u;
+    Block *b=block(team);
+    const int career=_gameType==GAME_TYPE_CAREER;
+    for(unsigned i=0u;i<b->n && i<SQX_MAX;++i){
+        const PlayerFile *p;
+        if(!b->p[i].playerName[0] || (career && ((b->gone>>i)&1u)))continue;
+        ids[n]=(uint16_t)(16u+i);
+        p=career && team!=_selTeamNumber?effective_player(b,ids[n],0):&b->p[i];
+        if(!p)break; /* old Nth loop stopped on the first invalid record */
+        out[n++]=p;
+    }
+    return n;
+}
 
 /* Netplay checksum not used by Expanded; no new netplay subsystem. */
 int32_t SquadExtras_Checksum(uint16_t team, uint8_t out[8])
@@ -576,6 +592,7 @@ PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index)
 }
 PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index) { (void)team; (void)index; return 0; }
 PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index){(void)team;(void)n;(void)index;return 0;}
+unsigned SquadExtras_PeekBenchRoster(uint16_t team,const PlayerFile *out[SQX_MAX],uint16_t ids[SQX_MAX]){(void)team;(void)out;(void)ids;return 0u;}
 PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
 const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index){(void)team;(void)index;return 0;}
 uint16_t SquadExtras_CopyCallupRoster(uint16_t team,PlayerFile out[SQX_MAX]){(void)team;(void)out;return 0;}

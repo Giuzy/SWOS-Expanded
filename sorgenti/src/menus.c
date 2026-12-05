@@ -21,6 +21,7 @@
 #include "swos_io.h"
 #include "save_format_json.h"
 #include "expanded_universal_live.h"
+#include "expanded_ce_viewer.h"
 #include "expanded_world_live.h"
 #include "expanded_world_time.h"
 #endif
@@ -6106,9 +6107,18 @@ static char s_ceBtnNames[5][40];
 static MenuEntryFn s_ceBtnRestore[5];
 static void Expanded_ViewCeButton(MenuEntry *entry)
 {
-    extern int ExpCeViewer_OpenManagerDefinition(uint32_t);
     const unsigned k=entry?(unsigned)(entry-_menuEntries):0u;
     if(k>=1u && k<=4u && s_ceBtnDefs[k])(void)ExpCeViewer_OpenManagerDefinition(s_ceBtnDefs[k]);
+}
+const char *Expanded_ClubCompetitionEngine(unsigned ordinal)
+{
+    const MenuEntry *e;
+    if(_gameType!=GAME_TYPE_CAREER || ordinal<1u || ordinal>4u)return NULL;
+    e=&_menuEntries[ordinal];
+    if(e->isInvisible || !e->onSelect)return NULL;
+    if(e->onSelect==Expanded_ViewCeButton && s_ceBtnDefs[ordinal] && ExpCeViewer_Active())return "CE";
+    if(e->onSelect==Expanded_ViewClubCELeague && ExpCeViewer_Active())return "CE";
+    return "OG";
 }
 /* v342 (user 27/11/2026): EVERY CE competition of the club gets its row (was ONE only:
  * the Australian Championship disappeared behind the Australia Cup). A competition
@@ -6193,6 +6203,7 @@ void ViewCompetitionsOnReturn(void)
             if(_menuEntries[k].onSelect==Expanded_ViewCeButton && s_ceBtnRestore[k])
                 _menuEntries[k].onSelect=s_ceBtnRestore[k];
             s_ceBtnRestore[k]=NULL;
+            s_ceBtnDefs[k]=0u;
         }
     }
     if(!s_viewCompFirstSlotCallback)

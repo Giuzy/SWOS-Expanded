@@ -1,3 +1,6 @@
+## 05/12/2026 — v00.13.393 competition owner and round (user-approved)
+Existing competition buttons retain original names, hitboxes, controls and focus; render CE/OG (N/A if CE route missing) at right using native char table 0 and width guard. Cup viewer shows named round/leg and current/next-round caption when it fits, no clipping claimed. PROMOTION reuses readonly league action slot and existing CE qualifier viewer. No new layout geometry. Windows visual verification NP. See RG-CE-VIEW-393.
+
 ## 30/11/2026 — Regional country numbers (user-approved candidate)
 Draw ordinal 1..N at far left in existing regional country button, original native font, geometry and hitbox. Preserve name/SELECT pointer; keep name centered where space permits, existing source alias only if width requires, log NUMBER_NO_FIT if still too long (no clipping/overlap; visual QA unresolved). CT START uses same existing club regional screen. See RG-START-CT-REGION-PICKER; Windows visual NP.
 

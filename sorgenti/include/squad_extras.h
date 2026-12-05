@@ -86,6 +86,8 @@ PlayerFile *SquadExtras_BenchPlayer(uint16_t team, int32_t n, uint16_t *index);
 PlayerFile *SquadExtras_BenchRecord(uint16_t team, uint16_t index);
 /* Same roster selection, no promotion into the persistent match-extra store. */
 PlayerFile *SquadExtras_PeekBenchPlayer(uint16_t team,int32_t n,uint16_t *index);
+/* Same ordered read-only prefix as repeated PeekBenchPlayer calls, one block lookup. */
+unsigned SquadExtras_PeekBenchRoster(uint16_t team,const PlayerFile *out[SQX_MAX],uint16_t ids[SQX_MAX]);
 PlayerFile *SquadExtras_PeekBenchRecord(uint16_t team,uint16_t index);
 const PlayerFile *SquadExtras_PeekCallupRecord(uint16_t team,uint16_t index);
 /* One lookup of the existing resident club block; mask uses source slots

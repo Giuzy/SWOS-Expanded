@@ -1742,7 +1742,8 @@
                 "entry_seed": 60
               }
             }
-          ]
+          ],
+          "name": "FIRST ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -1972,7 +1973,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "SECOND ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -2102,7 +2104,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "ROUND OF 16"
         },
         {
           "kind": "KNOCKOUT",
@@ -2176,7 +2179,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "QUARTER-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -2222,7 +2226,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -2254,7 +2259,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -2622,7 +2628,8 @@
           },
           "skip_qualified": true
         }
-      ]
+      ],
+      "viewer_native_comp_id": 163
     },
     {
       "id": 1361922,
@@ -2695,7 +2702,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "PRELIMINARY ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -2856,7 +2864,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "FIRST ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -2989,7 +2998,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "SECOND ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -3098,7 +3108,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "ROUND OF 16"
         },
         {
           "kind": "KNOCKOUT",
@@ -3175,7 +3186,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "QUARTER-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -3224,7 +3236,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -3259,7 +3272,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -3639,7 +3653,8 @@
           "reallocate": true,
           "join_phase": 0
         }
-      ]
+      ],
+      "viewer_native_comp_id": 132
     },
     {
       "id": 1362434,
@@ -3945,7 +3960,8 @@
                 "entry_seed": 68
               }
             }
-          ]
+          ],
+          "name": "PRELIMINARY ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -4577,7 +4593,8 @@
                 "entry_seed": 162
               }
             }
-          ]
+          ],
+          "name": "FIRST ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -5043,7 +5060,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "ROUND OF 64"
         },
         {
           "kind": "KNOCKOUT",
@@ -5285,7 +5303,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "ROUND OF 32"
         },
         {
           "kind": "KNOCKOUT",
@@ -5415,7 +5434,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "ROUND OF 16"
         },
         {
           "kind": "KNOCKOUT",
@@ -5489,7 +5509,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "QUARTER-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -5535,7 +5556,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -5567,7 +5589,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -6428,7 +6451,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "4TH QUALIFYING ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6444,7 +6468,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FIRST ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6460,7 +6485,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "SECOND ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6476,7 +6502,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "THIRD ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6492,7 +6519,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FOURTH ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6508,7 +6536,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FIFTH ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -6524,7 +6553,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "QUARTER-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -6540,7 +6570,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -6556,7 +6587,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -7405,7 +7437,8 @@
         ],
         "resets": []
       },
-      "viewer_button": true
+      "viewer_button": true,
+      "viewer_native_comp_id": 118
     },
     {
       "id": 575746,
@@ -7439,7 +7472,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "PRELIMINARY ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -7455,7 +7489,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FIRST ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -7471,7 +7506,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "SECOND ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -7487,7 +7523,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "THIRD ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -7503,7 +7540,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FOURTH ROUND"
         },
         {
           "kind": "KNOCKOUT",
@@ -7519,7 +7557,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "QUARTER-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -7535,7 +7574,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 14
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -7551,7 +7591,8 @@
             "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
-          "higher_home": 1
+          "higher_home": 1,
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -8113,7 +8154,8 @@
         ],
         "resets": []
       },
-      "viewer_button": true
+      "viewer_button": true,
+      "viewer_native_comp_id": 119
     },
     {
       "id": 576002,
@@ -8982,7 +9024,7 @@
       "packet_key": "2627:AUS:NATIONAL_CUP:npl promotion a",
       "name": "NPL PROMOTION A",
       "country": 44,
-      "viewer_button": true,
+      "viewer_button": false,
       "type": 1,
       "seeded_bracket": true,
       "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
@@ -9032,7 +9074,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -9067,7 +9110,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -9104,7 +9148,7 @@
       "packet_key": "2627:AUS:NATIONAL_CUP:npl promotion b",
       "name": "NPL PROMOTION B",
       "country": 44,
-      "viewer_button": true,
+      "viewer_button": false,
       "type": 1,
       "seeded_bracket": true,
       "source": "user 03-04/12/2026: 6 NPL premiers + 2 best runners-up (rank, goal difference, goals for), two paths of four, single matches, better ranked at home, extra time and penalties; dates 23 and 27 September (game template)",
@@ -9154,7 +9198,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "SEMI-FINALS"
         },
         {
           "kind": "KNOCKOUT",
@@ -9189,7 +9234,8 @@
           ],
           "host_rule": {
             "type": "ENTRY_SEED_HOSTS"
-          }
+          },
+          "name": "FINAL"
         }
       ],
       "expiry": {
@@ -9226,7 +9272,7 @@
       "packet_key": "2627:AUS:NATIONAL_CUP:a-league playoff",
       "name": "A-LEAGUE PLAYOFF",
       "country": 44,
-      "viewer_button": true,
+      "viewer_button": false,
       "type": 1,
       "seeded_bracket": true,
       "source": "user 04/12/2026: losing finalists v A-League 9th and 10th (better ranked loser v 10th), single match at the A-League side, 30 September",
@@ -9273,7 +9319,8 @@
                 "entry_seed": 4
               }
             }
-          ]
+          ],
+          "name": "PLAY-OFF"
         }
       ],
       "expiry": {

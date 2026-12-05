@@ -5,6 +5,20 @@
 #define SWOS_TEAM_SOURCE_H
 #include "world.h"
 
+/* File 100 is CUSTOMS.EDT in the OG modes, but can be a registered
+ * domestic segment in the modern career. The mode and manifest, not the
+ * numeric file ID alone, select the source. */
+static inline int TeamSource_ManifestCareer(WorldId world, uint16_t game_type,
+                                            const char *manifest_path)
+{
+    return world == WORLD_2627 && game_type == 4u &&
+           manifest_path && *manifest_path;
+}
+static inline int TeamSource_EditedCustom(uint8_t file, int manifest_career)
+{
+    return file == 100u && !manifest_career;
+}
+
 static inline int TeamSource_HistoricCareerPath(WorldId world,
                                                  uint16_t game_type,
                                                  uint8_t file,

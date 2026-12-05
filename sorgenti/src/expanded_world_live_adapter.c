@@ -110,11 +110,14 @@ int ExpandedWorldLive_ImportAudit(ExpandedLiveImportAudit *out) {
 }
 
 static unsigned import_file(uint8_t file, uint8_t country,
-                            unsigned divisions, unsigned points) {
-    unsigned imported=0;
+                            unsigned divisions, unsigned points,
+                            uint8_t *catalog_complete) {
+    unsigned imported=0,catalog_ok=0;
     _teamsLoaded=0;
     s_import_runtime.last_file=file;
     s_import_runtime.last_country=country;
+    fprintf(stderr,"[world-import-file] BEGIN file=%u country=%u scope=league\n",
+            (unsigned)file,(unsigned)country);
     if (LoadTeamFile(file)!=0) {
         ++s_import_runtime.failed_files;
         fprintf(stderr,"[world-import-error] stage=TEAM_FILE file=%u country=%u result=FAIL\n",
@@ -149,8 +152,9 @@ static unsigned import_file(uint8_t file, uint8_t country,
                 EXP_PARTICIPANT_CLUB};
             if(World_Current()==WORLD_2627 &&
                (ExpCeAdmin_IsTest(tk) || ExpCeAdmin_IsRealWithTestPlayers(tk))) {
-                if(ExpandedUniversalCatalog_AddClub(t))
-                    ++s_import_runtime.ce_only;
+                if(ExpandedUniversalCatalog_AddClub(t)) {
+                    ++s_import_runtime.ce_only;++catalog_ok;
+                }
                 else {
                     ++s_import_runtime.ce_only_rejected;
                     fprintf(stderr,"[universal-catalog] TEST_CLUB_ROSTER_REJECTED "
@@ -185,9 +189,15 @@ static unsigned import_file(uint8_t file, uint8_t country,
                 fprintf(stderr,"[universal-catalog] MISSING_ROSTER "
                                "file=%u ordinal=%u\n",(unsigned)file,
                         (unsigned)t->team.teamOrdinal);
-            }
+            } else ++catalog_ok;
         } else track_rejection(t,file,LIVE_IMPORT_LWE_REJECTED);
     }
+    /* Skip a manifest re-read only when every row is already accepted by
+     * the catalog. Otherwise the existing manifest pass is still needed. */
+    if(count && catalog_ok==count && WorldManifest_TeamFile(file))
+        catalog_complete[file]=1u;
+    fprintf(stderr,"[world-import-file] END file=%u rows=%u league=%u catalog=%u\n",
+            (unsigned)file,count,imported,catalog_ok);
     return imported;
 }
 /* The world owns all installed domestic leagues, not the five countries
@@ -232,6 +242,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
     uint16_t old_skip=_skipLeagueNumbers;
     _skipLeagueNumbers=1; /* raw divisions, not prior-season promotion offsets */
     unsigned imported_countries=0;
+    uint8_t catalog_complete[256]={0};
     for(unsigned k=0;k<256u && countries[k]!=0xFFu;++k) {
         uint8_t country=countries[k];
         ++s_import_audit.candidate_countries;
@@ -279,7 +290,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
         int points=league->header.pointsForWin;
         if (points!=2 && points!=3) points=3;
         ++s_import_audit.team_files_attempted;
-        unsigned clubs=import_file(country,country,(unsigned)divisions,(unsigned)points);
+        unsigned clubs=import_file(country,country,(unsigned)divisions,(unsigned)points,catalog_complete);
         if (clubs) {
             ++imported_countries;
             ++s_import_audit.team_files_with_clubs;
@@ -290,7 +301,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
             const uint8_t second=World_SegFile(country,seg);
             if (second && second!=country) {
                 ++s_import_audit.team_files_attempted;
-                unsigned extra=import_file(second,country,(unsigned)divisions,(unsigned)points);
+                unsigned extra=import_file(second,country,(unsigned)divisions,(unsigned)points,catalog_complete);
                 if (extra) {
                     ++s_import_audit.team_files_with_clubs;
                     s_import_audit.imported_clubs+=extra;
@@ -351,6 +362,7 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
         for(uint8_t file=80u;file<=85u;++file) {
             unsigned count,i;
             _teamsLoaded=0;
+            fprintf(stderr,"[world-import-file] BEGIN file=%u scope=national\n",(unsigned)file);
             if(LoadTeamFile(file)!=0){++natfail;continue;}
             count=*(const uint16_t*)_teamFileBuffer;
             if(count>TEAM_FILE_MAX_TEAMS){++natfail;continue;}
@@ -359,18 +371,21 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
                 if(t->team.countryNumber!=file)continue;
                 if(ExpandedUniversalCatalog_AddClub(t))++nat;else ++natfail;
             }
+            fprintf(stderr,"[world-import-file] END file=%u rows=%u scope=national\n",(unsigned)file,count);
         }
         fprintf(stderr,"[universal-catalog] NATIONAL_TEAMS added=%u failed=%u\n",nat,natfail);
         ExpStartPerf_Mark("national_teams_loaded");
         {   /* capacity plan phase 3: the clubs of the world's manifest files (a country or segment new to the game)
              * enter the catalogue through the SAME team-file loader, as CE participants with a roster and a stable
              * key; they have no OG league record, so none of them joins the OG league world. */
-            unsigned added=0,failed=0,dup=0,files=0;
+            unsigned added=0,failed=0,dup=0,files=0,reused=0;
             for(unsigned file=0;file<256u;++file) {
                 unsigned count,i;
                 if(!WorldManifest_TeamFile((uint8_t)file))continue;
                 ++files;
+                if(catalog_complete[file]){++reused;continue;}
                 _teamsLoaded=0;
+                fprintf(stderr,"[world-import-file] BEGIN file=%u scope=manifest path=%s\n",file,WorldManifest_TeamFile((uint8_t)file));
                 if(LoadTeamFile((uint8_t)file)!=0){++failed;continue;}
                 count=*(const uint16_t*)_teamFileBuffer;
                 if(count>TEAM_FILE_MAX_TEAMS){++failed;continue;}
@@ -380,9 +395,19 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
                     ExpandedUniversalCatalog_ObserveNativeTeam(t);
                     if(ExpandedUniversalCatalog_AddClub(t))++added;else ++dup;
                 }
+                fprintf(stderr,"[world-import-file] END file=%u rows=%u scope=manifest\n",file,count);
             }
-            if(files)fprintf(stderr,"[universal-catalog] MANIFEST_CLUBS files=%u added=%u rejected=%u wrong_file=%u\n",
-                files,added,dup,failed);
+            if(files)fprintf(stderr,"[universal-catalog] MANIFEST_CLUBS files=%u added=%u rejected=%u wrong_file=%u reused=%u\n",
+                files,added,dup,failed,reused);
+            if(failed) {
+                /* Do not begin a career with a missing registered file. */
+                fprintf(stderr,"[world-import-error] stage=MANIFEST failed=%u no-CAR-write=1\n",failed);
+                s_import_runtime.status=3;
+                _teamsLoaded=0;
+                ExpandedWorldLive_End();
+                ExpandedUniversalCatalog_Reset();
+                return;
+            }
         }
     }
     _teamsLoaded=0;

@@ -368,16 +368,24 @@ int16_t LoadTeamFile(uint16_t extNumber)
     uint8_t ext8 = (uint8_t)(extNumber & 0xFF);
     int16_t result;
     uint32_t fileSize;
+    int manifest_career = 0;
+    static int loaded_manifest_100;
+#ifdef SWOS_SDL_BUILD
+    manifest_career = TeamSource_ManifestCareer(World_Current(), _gameType,
+                                                WorldManifest_TeamFile(ext8));
+#endif
 
-    /* Check if already loaded with same extension */
+    /* File 100 can refer to two different sources: never reuse the other
+     * source's buffer even if the native extension number is unchanged. */
     if (_teamsLoaded != 0) {
-        if (_lastLoadedExtNumber == ext8)
+        if (_lastLoadedExtNumber == ext8 &&
+            (ext8 != 100u || loaded_manifest_100 == manifest_career))
             return 0;   /* already loaded */
     }
-
+    if (ext8 == 100u) loaded_manifest_100 = manifest_career;
     _teamsLoaded = 1;
 
-    if (ext8 == 100) {
+    if (TeamSource_EditedCustom(ext8, manifest_career)) {
         /* Custom teams file */
         _lastLoadedExtNumber = ext8;
         result = LoadFileEx(_aCustomsEdt, _teamFileBuffer, &fileSize);
@@ -424,6 +432,15 @@ int16_t LoadTeamFile(uint16_t extNumber)
 #ifdef SWOS_SDL_BUILD
         /* A modern national file is mandatory. A missing/invalid JSON must
          * not expose the historic database or a previous country's buffer. */
+        if(manifest_career && !json_loaded) {
+            /* A registered file has no interchangeable OG fallback. */
+            uint16_t empty=0;
+            fprintf(stderr,"[world-team-source] MANIFEST_REJECTED file=%u path=%s\n",
+                    (unsigned)ext8,WorldManifest_TeamFile(ext8));
+            memcpy(_teamFileBuffer,&empty,sizeof empty);
+            _teamFileTeamCount=0;_teamFileDataSize=2;_teamsLoaded=0;
+            return 1;
+        }
         if(ExpandedNational_IsModernFile(ext8) && !json_loaded) {
             fprintf(stderr,"[national-2627] ROSTER_SOURCE_REJECTED file=%u\n",(unsigned)ext8);
             uint16_t empty=0;memcpy(_teamFileBuffer,&empty,sizeof empty);

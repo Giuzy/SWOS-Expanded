@@ -14,7 +14,7 @@ mkdir -p "$out"
 : > "$out/RIEPILOGO_TEST.txt"
 current_total=0; current_failed=0; excluded=0; unknown=0
 run_one() {
-    local script="$1" name rc logfile
+    local script="$1" name rc logfile started elapsed
     name="${script##*/}"; name="${name%.sh}"
     logfile="$out/${name}.log"
     local scope="OG_CURRENT"
@@ -66,15 +66,19 @@ run_one() {
         run_test_expanded_f12_compare)
             scope="F12_READ_ONLY_ISOLATED" ;;
     esac
+    started=$SECONDS
     printf 'TEST=%s scope=%s action=RUN log=%s\n' "$name" "$scope" "$logfile" >> "$out/ELENCO_TEST.txt"
+    printf '[tests-og] START %s (log: %s)\n' "$name" "$logfile"
     if /usr/bin/bash "$script" > "$logfile" 2>&1; then
         rc=0
         printf 'TEST=%s scope=%s status=PASS_ISOLATED_ONLY log=%s\n' "$name" "$scope" "$logfile" >> "$out/RIEPILOGO_TEST.txt"
-        printf '[tests-og] PASS %s\n' "$name"
+        elapsed=$((SECONDS-started))
+        printf '[tests-og] PASS %s elapsed=%ss\n' "$name" "$elapsed"
     else
         rc=$?
         printf 'TEST=%s scope=%s status=FAIL exit=%d log=%s\n' "$name" "$scope" "$rc" "$logfile" >> "$out/RIEPILOGO_TEST.txt"
-        printf '[tests-og] FAIL %s exit=%d\n' "$name" "$rc"
+        elapsed=$((SECONDS-started))
+        printf '[tests-og] FAIL %s exit=%d elapsed=%ss\n' "$name" "$rc" "$elapsed"
         current_failed=$((current_failed+1))
     fi
     current_total=$((current_total+1))
@@ -85,6 +89,7 @@ exclude_one() {
     printf 'TEST=%s scope=HISTORICAL action=EXCLUDED reason=%s\n' "$name" "$reason" >> "$out/ELENCO_TEST.txt"
     printf 'TEST=%s scope=HISTORICAL status=NOT_RUN_OBSOLETE reason=%s\n' "$name" "$reason" >> "$out/RIEPILOGO_TEST.txt"
 }
+run_suite() {
 # Review a newly added runner explicitly before it becomes an authority:
 # unclassified scripts do not silently run or silently pass.
 shopt -s nullglob
@@ -145,7 +150,7 @@ for script in sorgenti/tests/run_test*.sh sorgenti/tests/run_audit_competition_f
         run_test_expanded_ce_player_discipline.sh|run_test_expanded_ce_table_criteria.sh|\
         run_test_expanded_fifa_ranking.sh|run_test_expanded_player_identity.sh|\
         run_test_expanded_universal_registry_scale.sh|run_test_expanded_ce_scale.sh|\
-        run_test_mjson_top_index.sh|run_test_save_fast_emit.sh)
+        run_test_mjson_top_index.sh|run_test_save_fast_emit.sh|run_test_team_source_route.sh)
             # v00.13.376 review 30/11: the CE runners above from australia_cycle
             # on were NOT_RUN_UNCLASSIFIED; all PASS locally (ce_scale ~1 min).
             run_one "$script" ;;
@@ -176,5 +181,13 @@ printf 'OG_CURRENT_TESTS=%s tested=%d failed=%d\n' \
     "$current_total" "$current_failed" | tee -a "$out/RIEPILOGO_TEST.txt"
 printf 'OBSOLETE_EXCLUDED=%d new-unclassified=%d\n' "$excluded" "$unknown" | tee -a "$out/RIEPILOGO_TEST.txt"
 echo 'OG_GAMEPLAY=NOT_TESTED_BY_ISOLATED_TESTS' | tee -a "$out/RIEPILOGO_TEST.txt"
-if ((current_failed || unknown || current_total==0)); then exit 1; fi
-exit 0
+if ((current_failed || unknown || current_total==0)); then return 1; fi
+return 0
+}
+# Keep driver progress visible and persistent; pipefail retains errors.
+if [[ -n "${SWOS_DIAGNOSTIC_DIR:-}" ]]; then
+    run_suite 2>&1 | tee "$out/../TEST_OG_WORLD_DRIVER.log"
+    exit $?
+fi
+run_suite
+exit $?

@@ -158,6 +158,11 @@ static uint32_t live_editions(void)
         if(getenv("EDLIST"))fprintf(stderr,"LIVE %lu %u %s block=%u\n",(unsigned long)ExpCe_EditionAt(i)->def_id,(unsigned)ExpCe_EditionAt(i)->year,ExpCe_StateName(ExpCe_EditionAt(i)->state),(unsigned)ExpCe_EditionAt(i)->block);}
     return n;
 }
+static const uint32_t NL26=13176834u,NL28=13177090u,EU28=13180930u,EU32=13181186u,WC26=13116930u,WCQ=13185026u;
+/* Count only the European-cycle competitions before applying the witness
+ * capacity: unrelated club competitions also run in the full JSON. */
+static int european_cycle_target(uint32_t c)
+{return c==NL26 || c==NL28 || c==EU28 || c==EU32 || c==WC26 || c==WCQ;}
 /* completed editions seen (archived ones leave the live list at CONTINUE) */
 static uint32_t s_done_c[64];static uint16_t s_done_y[64];static uint32_t s_ndone;
 static void tally(void)
@@ -165,9 +170,12 @@ static void tally(void)
     uint32_t i,k;
     for(i=0;i<ExpCe_EditionCount();++i) {
         const ExpCeEdition *e=ExpCe_EditionAt(i);
-        if(e->state<EXP_CE_ED_COMPLETED)continue;
+        if(e->state<EXP_CE_ED_COMPLETED || !european_cycle_target(e->key.competition.stable_competition))continue;
         for(k=0;k<s_ndone;++k)if(s_done_c[k]==e->key.competition.stable_competition && s_done_y[k]==e->year)break;
-        if(k==s_ndone && s_ndone<64u){s_done_c[s_ndone]=e->key.competition.stable_competition;s_done_y[s_ndone++]=e->year;}
+        if(k==s_ndone){
+            assert(s_ndone<sizeof s_done_c/sizeof s_done_c[0]);
+            s_done_c[s_ndone]=e->key.competition.stable_competition;s_done_y[s_ndone++]=e->year;
+        }
     }
 }
 static void save_restore(void)
@@ -203,7 +211,6 @@ static void save_restore(void)
     printf("SAVE_CONTINUE day=%ld fixtures=%u editions=%u player_discipline=%u OK\n",
            (long)today,(unsigned)nfix,(unsigned)ned,(unsigned)npd);
 }
-static const uint32_t NL26=13176834u,NL28=13177090u,EU28=13180930u,EU32=13181186u,WC26=13116930u,WCQ=13185026u;
 static const uint32_t ITA=(80u<<8)|24u,TUR=(80u<<8)|46u;   /* "80:23" / "80:45" -> file<<8 | ordinal+1 */
 static void check_euro32(uint16_t year,int hosts)
 {
@@ -371,7 +378,7 @@ int main(void)
     tally();
     for(i=0;i<s_ndone;++i) {
         const uint32_t c=s_done_c[i];
-        if(c!=NL26 && c!=NL28 && c!=EU28 && c!=EU32 && c!=WC26 && c!=WCQ)continue;
+        assert(european_cycle_target(c));
         printf("COMPLETED %lu %u\n",(unsigned long)c,(unsigned)s_done_y[i]);
         ++done;if(c==NL26||c==NL28)++nl;else if(c==EU28||c==EU32)++eu;
     }

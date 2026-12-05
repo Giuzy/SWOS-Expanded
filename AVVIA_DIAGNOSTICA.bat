@@ -258,7 +258,8 @@ if exist "%SESSION%\RUN2\SWOS.log" (
 )
 
 REM Suite C11/test indipendenti solo se la build EXE corrente e' stata compilata.
-call "%~dp0diagnostica\TEST_OG_WORLD.bat" > "%SESSION%\TEST_OG_WORLD_DRIVER.log" 2>&1
+REM The suite tees its own driver log while showing the active test.
+call "%~dp0diagnostica\TEST_OG_WORLD.bat"
 set "STATIC_EXIT=!ERRORLEVEL!"
 if exist "%SESSION%\TEST_ESEGUITI\RIEPILOGO_TEST.txt" type "%SESSION%\TEST_ESEGUITI\RIEPILOGO_TEST.txt"
 call "%~dp0diagnostica\TEST_OG_70.bat" > "%SESSION%\TEST_OG_70_DRIVER.log" 2>&1

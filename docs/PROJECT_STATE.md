@@ -1,3 +1,6 @@
+## 05/12/2026 — v00.13.392 SOURCE: START manifest, EURO witness, diagnostica
+Sorgente: disambiguazione file100 ITALY_2/CUSTOMS.EDT in carriera moderna; errore manifest esplicito, traccia per file e skip solo riletture già complete; EURO tally filtra competizioni target, suite mostra test e durata, -O2 per tre cycle. Nessun cambio dati, ID, regole sportive o CAR. ISO C route helper PASS (shim world.h), causa START I, build/GP/CONTINUE/performance post-fix NP. RG-CE-START-392.
+
 ## 05/12/2026 — v00.13.391 SOURCE: diagnostica START dopo arresto forzato
 Build Windows v390/e9b8bbf6 EXIT=0; START freeze segnalato, RUN1 vuoto, causa non certificata. Correzione acquisizione in RUN1/RUN2 live e marker fase START, nessun cambio sportivo o CAR. Nuova build/Windows/GP/CONTINUE NP. Vedi RG-CE-START-391; acquisire log v390 live se disponibile prima di riprovare.
 

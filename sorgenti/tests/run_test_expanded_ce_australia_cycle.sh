@@ -12,9 +12,9 @@ for d in "$(sdl2-config --prefix 2>/dev/null || true)/include/SDL2" \
          /mingw64/include/SDL2 /usr/include/SDL2 /c/msys64/mingw64/include/SDL2; do
   if [ -f "$d/SDL.h" ]; then SDL_INC="-I$d"; break; fi
 done
-"$CC" -std=c11 -Wall -Wextra -Werror -Wno-unused-but-set-variable \
+"$CC" -std=c11 -O2 -Wall -Wextra -Werror -Wno-unused-but-set-variable \
   -DSWOS_SDL_BUILD=1 -DSWOS_WORLDS=1 -Iinclude -c src/mjson.c -o "$DIR/mjson.o"
-"$CC" -std=c11 -Wall -Wextra -Werror -DSWOS_SDL_BUILD=1 -DSWOS_WORLDS=1 \
+"$CC" -std=c11 -O2 -Wall -Wextra -Werror -DSWOS_SDL_BUILD=1 -DSWOS_WORLDS=1 \
   -DSDL_MAIN_HANDLED -Iinclude $SDL_INC \
   src/expanded_world_time.c src/expanded_international_windows.c src/expanded_ce_admin.c src/expanded_car_compact.c \
   src/expanded_edition_archive.c src/expanded_universal_car.c \

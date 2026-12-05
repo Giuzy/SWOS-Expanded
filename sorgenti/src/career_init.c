@@ -326,6 +326,9 @@ static int career_is_national_team(uint16_t team)
 __attribute__((used, externally_visible))
 void ChooseTeamAndStartCareer(void)
 {
+#ifdef SWOS_SDL_BUILD
+    fprintf(stderr,"[start-phase] ENTER native_career_init world=%s\n",World_Tag());
+#endif
     Career_BeginNewCareer();
     /* OG world templates and resets are now initialized once above. */
     _teamsLoaded = 0;
@@ -338,6 +341,7 @@ void ChooseTeamAndStartCareer(void)
      * the adapter must briefly load TEAM files into the shared buffer. */
     {
         extern void ExpandedWorldLive_LoadOfferCountries(void);
+        fprintf(stderr,"[start-phase] ENTER world_import world=%s\n",World_Tag());
         ExpandedWorldLive_LoadOfferCountries();
         if (!ExpandedWorldLive_Clubs()) {
             extern uint16_t _fireResetFlag;
@@ -355,6 +359,7 @@ void ChooseTeamAndStartCareer(void)
                 (unsigned long)ExpandedWorldLive_Fixtures());
         /* Single START authority: 2627 never runs old OG season init.
          * Universal calendar is initialized once before manager selection. */
+        fprintf(stderr,"[start-phase] ENTER competition_coordinator world=%s\n",World_Tag());
         if(!Expanded_CompetitionCoordinator_Start()) {
             extern uint16_t _fireResetFlag;
             fprintf(stderr,"[competition-coordinator] START_BLOCKED "

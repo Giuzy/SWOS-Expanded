@@ -1191,7 +1191,14 @@ int main(int argc, char **argv)
 #else
     if (getenv("SWOS_NO_LOG") == NULL) {
         char log_path[1088];
+        const char *run_log = NULL;
         #ifdef _WIN32
+        /* AVVIA_DIAGNOSTICA owns a fresh path for each process. Write there
+         * immediately: the BAT may never resume after a forced shutdown. */
+        if (getenv("SWOS_DIAGNOSTIC_SESSION")) {
+            run_log = getenv("SWOS_DIAGNOSTIC_RUN_LOG");
+            if (run_log && !*run_log) run_log = NULL;
+        }
         /* Runtime log outside the root, including direct EXE launches. */
         _mkdir("diagnostica");
         _mkdir("diagnostica\\log");
@@ -1199,9 +1206,13 @@ int main(int argc, char **argv)
 #else
         snprintf(log_path, sizeof log_path, "%s/SWOS.log", swos_user_dir());
 #endif
-        FILE *log = freopen(log_path, "w", stderr);
+        FILE *log = freopen(run_log ? run_log : log_path, "w", stderr);
         if (log) {
             setvbuf(log, NULL, _IONBF, 0);
+        } else if (run_log) {
+            /* A diagnostic process without its assigned log must not be
+             * mistaken for a successful, observable game run. */
+            return 1;
         }
     }
 #endif

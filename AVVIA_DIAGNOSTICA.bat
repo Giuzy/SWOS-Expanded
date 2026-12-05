@@ -7,6 +7,9 @@ REM ONE CLICK, all historical and current tests, no save manipulation.
 REM No test executable is allowed to act as a second gameplay engine.
 set "SWOS_DIAGNOSTIC_SESSION=1"
 set "SWOS_DIAGNOSTIC_CAPTURE=1"
+REM Runtime log goes directly into the current RUN, even if CMD is killed.
+set "SWOS_DIAGNOSTIC_RUN_LOG="
+set "SWOS_NO_LOG="
 set "SWOS_DIAGNOSTIC_QUIET_MATCH="
 REM v00.13.376: optional clean FORWARD timing. Per-match log lines are
 REM skipped, MATCH_PROFILE / FORWARD / START timings and errors stay.
@@ -143,8 +146,11 @@ if not "!SAVE_SNAPSHOT_ERRORS!"=="0" (
 echo.
 echo 2/5 Primo avvio: prova il gioco e CHIUDI NORMALMENTE.
 set "SWOS_DIAGNOSTIC_RUN_ONLY=1"
+set "SWOS_DIAGNOSTIC_RUN_LOG=%SESSION%\RUN1\SWOS.log"
+>> "%SESSION%\LEGGIMI_RISULTATI.txt" echo RUN1_STARTED=1 LOG=RUN1\SWOS.log
 call "%~dp0AVVIA_SWOS.bat" > "%SESSION%\RUN1\AVVIO.log" 2>&1
 set "RUN1_EXIT=!ERRORLEVEL!"
+set "SWOS_DIAGNOSTIC_RUN_LOG="
 call :capture_log RUN1
 set "RUN1_LOG_EXIT=!ERRORLEVEL!"
 call :snapshot_cars AFTER_RUN1
@@ -187,8 +193,11 @@ if not "!CHOICE_EXIT!"=="1" (
 )
 
 set "RUN2_STATUS=STARTED"
+set "SWOS_DIAGNOSTIC_RUN_LOG=%SESSION%\RUN2\SWOS.log"
+>> "%SESSION%\LEGGIMI_RISULTATI.txt" echo RUN2_STARTED=1 LOG=RUN2\SWOS.log
 call "%~dp0AVVIA_SWOS.bat" > "%SESSION%\RUN2\AVVIO.log" 2>&1
 set "RUN2_EXIT=!ERRORLEVEL!"
+set "SWOS_DIAGNOSTIC_RUN_LOG="
 call :capture_log RUN2
 set "RUN2_LOG_EXIT=!ERRORLEVEL!"
 call :snapshot_cars AFTER_RUN2
@@ -367,6 +376,7 @@ echo.
 echo DIAGNOSTICA_CONCLUSA risultato=!RESULT!
 echo Cartella: %SESSION%
 echo ZIP: %ZIP_FILE%
+echo Se il gioco si blocca, SWOS.log e gia nella cartella RUN1 o RUN2.
 echo Se il gioco non e partito, invia lo ZIP e leggi AVVIO_COMPILAZIONE.log.
 pause
 exit /b !RESULT!
@@ -375,14 +385,14 @@ exit /b !RESULT!
 REM Below are read-only diagnostic subroutines: never write source CAR files.
 :capture_log
 set "CURRENT_RUN=%~1"
-if not exist "%SWOS_LIVE_LOG%" (
+REM The game wrote its own log directly into this fresh RUN directory.
+REM Never copy a different process or previous build from the live log.
+if not exist "%SESSION%\%CURRENT_RUN%\SWOS.log" (
  > "%SESSION%\%CURRENT_RUN%\LOG_MANCANTE.txt" echo SWOS.log nuovo non generato: GAMEPLAY_NOT_PROVEN.
  exit /b 2
 )
-move /Y "%SWOS_LIVE_LOG%" "%SESSION%\%CURRENT_RUN%\SWOS.log" >nul
+findstr /B /L /C:"[build] " "%SESSION%\%CURRENT_RUN%\SWOS.log" >nul 2>&1
 if errorlevel 1 exit /b 2
-if exist "%SWOS_LIVE_LOG%" exit /b 2
-if not exist "%SESSION%\%CURRENT_RUN%\SWOS.log" exit /b 2
 exit /b 0
 
 :snapshot_cars

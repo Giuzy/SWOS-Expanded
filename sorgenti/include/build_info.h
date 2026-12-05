@@ -366,7 +366,10 @@
 /* v389 candidate: opt-in exact same-season membership qualification count; Italy research, no cup activation. */
 /* v390: opt-in CE regional rank sources and strict adopted-cup source compiler.
  * No Australian roster/competition activation; full build and GP NP. */
-#define SWOS_EXPANDED_VERSION "00.13.390"
+/* v00.13.391: diagnostic RUN log written from process start, START phase
+ * entry markers; no sporting/save/UI change. START freeze cause still unknown,
+ * Windows runtime not proven. */
+#define SWOS_EXPANDED_VERSION "00.13.391"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

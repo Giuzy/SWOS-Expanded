@@ -329,8 +329,13 @@ static uint32_t exp_live_fifa_rebuild(const ExpandedUniversalRegistry *r)
 /* START: editions of the first season + JSON first editions. */
 static int exp_live_engine_start(ExpandedUniversalRegistry *r)
 {
+    int definitions_ok;
+    fprintf(stderr,"[start-phase] ENTER fifa_seed\n");
     (void)exp_live_fifa_seed(r->scheduler.clock.day_index);
-    if(!exp_live_engine_definitions() ||
+    fprintf(stderr,"[start-phase] ENTER ce_definitions\n");
+    definitions_ok=exp_live_engine_definitions();
+    if(definitions_ok)fprintf(stderr,"[start-phase] ENTER ce_begin_world\n");
+    if(!definitions_ok ||
        !ExpCe_BeginWorld(r,&s_ce_host,(uint16_t)World_Current(),World_FirstYear())) {
         fprintf(stderr,"[ce-engine] BEGIN_FAILED world=%s (leagues still "
             "play their first edition; lifecycle disabled)\n",World_Tag());
@@ -339,8 +344,10 @@ static int exp_live_engine_start(ExpandedUniversalRegistry *r)
     ExpStartPerf_Mark("ce_begin_world");
     fprintf(stderr,"[session] per-match-logs=%s diagnostic=%s\n",
         exp_live_quiet_match()?"OFF_CLEAN_FORWARD":"ON",exp_live_diagnostic()?"ON":"OFF");
+    fprintf(stderr,"[start-phase] ENTER player_identity\n");
     ExpandedPlayerIdentity_EnsureBuilt();   /* v00.13.360 shared identity club/national */
     ExpStartPerf_Mark("player_identity");
+    fprintf(stderr,"[start-phase] ENTER ce_first_tick\n");
     (void)ExpCe_Tick(r,&s_ce_host,r->scheduler.clock.day_index);
     ExpStartPerf_Mark("ce_first_tick");
     return 1;
@@ -509,6 +516,7 @@ int ExpandedUniversalLive_Start(void)
     r->pending_hint=0u;
     qsort(r->scheduler.events,(size_t)registered,
           sizeof *r->scheduler.events,exp_event_chrono_cmp);
+    fprintf(stderr,"[start-phase] ENTER registry_validate fixtures=%lu\n",(unsigned long)registered);
     if(!registered || !ExpandedUniversal_ValidateRestore(r)) {
         ExpandedUniversal_CarResetCurrent();
         fprintf(stderr,"[universal-live] REGISTRY_REJECTED no-CAR-write=1\n");

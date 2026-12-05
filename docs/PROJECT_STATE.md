@@ -1,3 +1,6 @@
+## 05/12/2026 — v00.13.391 SOURCE: diagnostica START dopo arresto forzato
+Build Windows v390/e9b8bbf6 EXIT=0; START freeze segnalato, RUN1 vuoto, causa non certificata. Correzione acquisizione in RUN1/RUN2 live e marker fase START, nessun cambio sportivo o CAR. Nuova build/Windows/GP/CONTINUE NP. Vedi RG-CE-START-391; acquisire log v390 live se disponibile prima di riprovare.
+
 ## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
 
 ## 04/12/2026 — Opzione 6 senza percorso (SOURCE v00.13.390)

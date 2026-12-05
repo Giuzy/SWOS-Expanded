@@ -30,6 +30,13 @@ void FillManagementRecordInfo(void);
 /* Top Goal Scorers — Chunk 134 */
 void TopGoalScorersMenu_0(void);
 void StatsHighestScorerList(void);
+#ifdef SWOS_SDL_BUILD
+#include "expanded_competition_identity.h"
+/* Pending caller: must establish complete witness coverage before use. */
+int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete);
+/* Reads the currently mounted native CE board/cup, never a global last-viewed id. */
+int ExpandedUniversal_StatsEdition(ExpandedEditionKey *out);
+#endif
 void CompetitionTopGoalScorersInit(void);
 void TopGoalScorersInit(void);
 void TopGoalScorersBeforeDrawCommon(MenuEntry *entry);

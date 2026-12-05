@@ -18,6 +18,10 @@
 #include "auto_skip_debug.h"
 #ifdef SWOS_SDL_BUILD
 #include <stdio.h>
+#include "expanded_player_identity.h"
+#include "expanded_ce_engine.h"
+#include "expanded_universal_world_catalog.h"
+#include "squad_extras.h"
 #endif
 
 /* ---- External globals ---- */
@@ -535,6 +539,76 @@ extern const TeamFileEx *Expanded_OGWorld_ScorerTeam(uint16_t teamId);
 /* This flag selects an original OG team image, not a second scoring path. */
 static int s_residentScorerSource;
 static int s_clubScorerScope;
+/* OG career buffer physically owns 32 packed PlayerFile records. Never
+ * let the temporary _currentTeam override the manager's own counters. */
+static uint16_t s_clubScorerTotals[32];
+static int s_clubSecond,s_clubThird;
+extern uint8_t _currentMatchPlayers[];
+extern uint16_t _youreSacked;
+static uint8_t *club_scorer_player(unsigned idx)
+{
+    return idx<32u?(uint8_t *)(uintptr_t)&_careerTeam+(size_t)idx*sizeof(PlayerFile):NULL;
+}
+static const char *club_scorer_surname(const PlayerFile *p)
+{
+    const char *name=(const char *)p->playerName;
+    const char *last=strrchr(name,' ');
+    return last?last+1:name;
+}
+static void PopulateOwnClubScorers(void)
+{
+    unsigned n=0u,slots[15],seen=0u;
+    const uint16_t raw=BE_READ_U16((const uint8_t *)&_careerTeam);
+    memset(s_clubScorerTotals,0,sizeof s_clubScorerTotals);
+    s_clubSecond=_secondaryCompetitionPtr!=NULL;
+    s_clubThird=_tertiaryCompetitionPtr!=NULL;
+    if(_youreSacked || _selTeamNumber==0xffffu || raw!=_selTeamNumber)return;
+    for(unsigned i=0u;i<_careerNumPlayers && i<32u;++i) {
+        const unsigned idx=_currentMatchPlayers[i];
+        if(idx>=32u || (seen&(UINT32_C(1)<<idx)))continue;
+        seen|=UINT32_C(1)<<idx;
+        const PlayerFile *p=(const PlayerFile *)(club_scorer_player(idx)+sizeof(TeamFile));
+        if(!p->playerName[0] || (uint8_t)p->playerName[0]==0xffu)continue;
+        const uint16_t total=(uint16_t)p->goalStats[0]+p->goalStats[1]+p->goalStats[2]+p->goalStats[3];
+        if(p->goalStats[1])s_clubSecond=1;
+        if(p->goalStats[2])s_clubThird=1;
+        if(!total)continue;
+        s_clubScorerTotals[idx]=total;
+        unsigned j;
+        for(j=0u;j<n;++j) {
+            const unsigned other=slots[j];
+            if(total>s_clubScorerTotals[other])break;
+            if(total==s_clubScorerTotals[other]) {
+                const PlayerFile *q=(const PlayerFile *)(club_scorer_player(other)+sizeof(TeamFile));
+                const int cmp=strcmp(club_scorer_surname(p),club_scorer_surname(q));
+                if(cmp<0 || (!cmp && idx<other))break;
+            }
+        }
+        if(j>=15u)continue;
+        if(n<15u)++n;
+        if(j+1u<n)memmove(slots+j+1u,slots+j,(size_t)(n-j-1u)*sizeof *slots);
+        slots[j]=idx;
+    }
+    /* Preserve OG's packed table and sort indices. The real total is the
+     * independent 16-bit read-only sum of its four existing byte counters. */
+    for(unsigned j=0u;j<n;++j) {
+        uint8_t *slot=_highestScorersTable+j*4u;
+        BE_WRITE_U16(slot+32,raw);
+        slot[34]=(uint8_t)slots[j];
+        const uint16_t total=s_clubScorerTotals[slots[j]];
+        slot[35]=(uint8_t)(total>255u?255u:total);
+    }
+    fprintf(stderr,"[og-scorers-view] source=CAREER_TEAM_ONLY players=%u rows=%u columns=4 readonly=1\n",
+            (unsigned)_careerNumPlayers,n);
+}
+/* Candidate CE reader: same packed OG menu, no legacy byte-score table.
+ * Not enabled by StatsHighestScorerList until identity and coverage are proven. */
+static struct {
+    int active;
+    uint32_t n;
+    ExpPidScorer row[15];
+    char name[15][EXP_PID_NAME],team[15][24],title[48];
+} s_ceScorer;
 /* GetPlayer's native pointer is the team header plus index*0x26;
  * the player name is at +0x4f, goalStats at +0x6d. */
 static uint8_t *resident_scorer_player(uint16_t teamId,int16_t idx)
@@ -1084,13 +1158,15 @@ void TopGoalScorersMenu_0(void)
 #ifdef SWOS_SDL_BUILD
     /* Career TOP GOAL SCORERS is the manager's own squad only. */
     s_residentScorerSource=0;
-    s_clubScorerScope=(_gameType==4u);
+    s_clubScorerScope=(_gameType==GAME_TYPE_CAREER);
     if(s_clubScorerScope)
-        AddTeamScorersToHighestScorersTable(-1,(uint8_t *)&_careerTeam);
+        PopulateOwnClubScorers();
     else
 #endif
+    {
         PopulateHighestScorersTableFromSelectedTeams(-1);
-    SortHighestScorerTable();
+        SortHighestScorerTable();
+    }
 #ifdef SWOS_DEBUG_AUTOSKIP
     {
         uint8_t *base = _highestScorersTable;
@@ -1130,6 +1206,49 @@ void StatsHighestScorerList(void)
 }
 
 
+#ifdef SWOS_SDL_BUILD
+/* Read-only native renderer entry point. The caller must have proved
+ * complete scorer coverage (not just one PI02 row or a matching score).
+ * A missing historical scorer list must never look like a real empty one. */
+int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete)
+{
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
+    uintptr_t oldTitle=_diyStatsName;
+    if(!coverage_complete || !ed || !d || s_ceScorer.active ||
+       key.competition.world!=(uint16_t)World_Current())return 0;
+    memset(&s_ceScorer,0,sizeof s_ceScorer);
+    const uint8_t kind=ed->participant_kind==EXP_PARTICIPANT_NATIONAL?
+        EXP_PID_KIND_NATIONAL:EXP_PID_KIND_CLUB;
+    s_ceScorer.n=ExpPid_EditionTopScorers(key,kind,s_ceScorer.row,15u);
+    for(uint32_t i=0u;i<s_ceScorer.n;++i) {
+        const ExpPidPerson *p=ExpPid_Get(s_ceScorer.row[i].pid);
+        const TeamFileEx *team=NULL;
+        const PlayerFile *pf=NULL;
+        if(!p || s_ceScorer.row[i].goals>UINT16_MAX)return 0;
+        const uint16_t raw=kind==EXP_PID_KIND_NATIONAL?p->nat_team:p->club_team;
+        const uint8_t idx=kind==EXP_PID_KIND_NATIONAL?p->nat_idx:p->club_idx;
+        if(raw!=0xffffu)team=ExpandedUniversalCatalog_RosterByRaw(raw);
+        if(team && idx<16u)pf=&team->players[idx];
+        else if(team && kind==EXP_PID_KIND_CLUB && idx<32u)
+            pf=SquadExtras_PeekBenchRecord(raw,idx);
+        /* Cached location is not proof after transfer; never print an unrelated club. */
+        if(!pf || pf->nationality!=p->nationality ||
+           strncmp((const char *)pf->playerName,p->name,EXP_PID_NAME-1u))team=NULL;
+        snprintf(s_ceScorer.name[i],sizeof s_ceScorer.name[i],"%.22s",p->name);
+        snprintf(s_ceScorer.team[i],sizeof s_ceScorer.team[i],"(%.17s)",
+                 team?(const char *)team->team.teamName:"TEAM UNKNOWN");
+    }
+    snprintf(s_ceScorer.title,sizeof s_ceScorer.title,"%.36s %u",d->name,(unsigned)ed->year);
+    s_ceScorer.active=1;
+    _diyStatsName=(uintptr_t)s_ceScorer.title;
+    ShowMenu(_competitionTopGoalScorersMenu);
+    _diyStatsName=oldTitle;
+    memset(&s_ceScorer,0,sizeof s_ceScorer);
+    return 1;
+}
+#endif
+
 /* ================================================================
  * CompetitionTopGoalScorersInit  (SWOS2.s line 52406)
  *
@@ -1146,6 +1265,19 @@ void CompetitionTopGoalScorersInit(void)
 
     /* First entry: set title text pointer from diyStatsName */
     a5->fg = _diyStatsName;
+#ifdef SWOS_SDL_BUILD
+    if(s_ceScorer.active) {
+        for(unsigned j=0u;j<15u;++j) {
+            MenuEntry *row=&_menuEntries[3u+j*4u];
+            for(unsigned k=0u;k<4u;++k)row[k].isInvisible=(uint16_t)(j>=s_ceScorer.n);
+            if(j>=s_ceScorer.n)continue;
+            row[1].fg=(uintptr_t)s_ceScorer.name[j];
+            row[2].fg=(uintptr_t)s_ceScorer.team[j];
+            row[3].fgWord=(uint16_t)s_ceScorer.row[j].goals;
+        }
+        return;
+    }
+#endif
 
     /* Skip to entry at offset 0xA8/56 = 3 */
     a5 = &_menuEntries[3];
@@ -1241,7 +1373,11 @@ __attribute__((used, externally_visible))
 void TopGoalScorersInit(void)
 {
     /* If no tertiary competition, shift entries down */
-    if (_tertiaryCompetitionPtr == 0)
+    if (_tertiaryCompetitionPtr == 0
+#ifdef SWOS_SDL_BUILD
+        && (!s_clubScorerScope || !s_clubThird)
+#endif
+       )
     {
         /* Shift column headers: move entry[23]→entry[22], entry[24]→entry[23] */
         MenuEntry *e22 = &_menuEntries[0x508 / 56];  /* entry 22 (at +$508) */
@@ -1266,7 +1402,11 @@ void TopGoalScorersInit(void)
     }
 
     /* If no secondary competition, shift further */
-    if (_secondaryCompetitionPtr == 0)
+    if (_secondaryCompetitionPtr == 0
+#ifdef SWOS_SDL_BUILD
+        && (!s_clubScorerScope || (!s_clubSecond && !s_clubThird))
+#endif
+       )
     {
         MenuEntry *e22 = &_menuEntries[0x508 / 56];
         MenuEntry *e23 = &_menuEntries[0x540 / 56];
@@ -1351,7 +1491,11 @@ void TopGoalScorersBeforeDrawCommon(MenuEntry *entry)
             Expanded_OGWorld_ScorerTeam(teamId) : NULL;
         uint8_t *nativePlayer=s_residentScorerSource ?
             resident_scorer_player(teamId,playerIdxSigned) : NULL;
-        if(native && nativePlayer) {
+        if(s_clubScorerScope) {
+            teamData=&_careerTeam;
+            playerPtr=club_scorer_player((unsigned)playerIdxSigned);
+            if(!playerPtr)return;
+        } else if(native && nativePlayer) {
             teamData=(TeamFileEx *)(uintptr_t)native;
             playerPtr=nativePlayer;
         } else
@@ -1387,7 +1531,11 @@ void TopGoalScorersBeforeDrawCommon(MenuEntry *entry)
         /* Entry 2: league goals (from secondaryCompetitionPtr) */
         d0val = 0;
         a4->isInvisible = 1;
-        if (_secondaryCompetitionPtr != 0)
+        if (_secondaryCompetitionPtr != 0
+#ifdef SWOS_SDL_BUILD
+            || (s_clubScorerScope && (s_clubSecond || s_clubThird))
+#endif
+           )
         {
             d0val = *(playerPtr + 0x6D);     /* goalStats[0] */
             a4->fgWord = d0val;  /* ENTRY_NUMBER: write high word */
@@ -1398,7 +1546,11 @@ void TopGoalScorersBeforeDrawCommon(MenuEntry *entry)
 
         /* Entry 3: cup goals (from secondaryCompetitionPtr) */
         a4->isInvisible = 1;
-        if (_secondaryCompetitionPtr != 0)
+        if (_secondaryCompetitionPtr != 0
+#ifdef SWOS_SDL_BUILD
+            || (s_clubScorerScope && (s_clubSecond || s_clubThird))
+#endif
+           )
         {
             d0val = *(playerPtr + 0x6E);     /* goalStats[1] */
             a4->fgWord = d0val;  /* ENTRY_NUMBER: write high word */
@@ -1409,7 +1561,11 @@ void TopGoalScorersBeforeDrawCommon(MenuEntry *entry)
 
         /* Entry 4: tertiary competition goals */
         a4->isInvisible = 1;
-        if (_tertiaryCompetitionPtr != 0)
+        if (_tertiaryCompetitionPtr != 0
+#ifdef SWOS_SDL_BUILD
+            || (s_clubScorerScope && s_clubThird)
+#endif
+           )
         {
             d0val = *(playerPtr + 0x6F);     /* goalStats[2] */
             a4->fgWord = d0val;  /* ENTRY_NUMBER: write high word */
@@ -1420,7 +1576,11 @@ void TopGoalScorersBeforeDrawCommon(MenuEntry *entry)
 
         /* Entry 5: total score from scorer table entry */
         {
-            uint8_t totalScore = *(scorerEntry + 35);
+            uint16_t totalScore = *(scorerEntry + 35);
+#ifdef SWOS_SDL_BUILD
+            if(s_clubScorerScope && playerIdxByte<32u)
+                totalScore=s_clubScorerTotals[playerIdxByte];
+#endif
             d0val = totalScore;
             a4->fgWord = d0val;  /* ENTRY_NUMBER: write high word */
             a4->y = yCoord;

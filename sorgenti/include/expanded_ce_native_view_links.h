@@ -660,8 +660,7 @@ int ExpCeViewer_OpenNativeCup(ExpandedEditionKey key)
     ExpandedWorldDate expiry={0};
     if(!ExpCeViewer_Active() || !r || !d || !ed ||
        d->world!=key.competition.world ||
-       (!d->viewer_button && !d->viewer_native_id_plus_one) ||
-       d->type!=1u || !d->nphases || d->nphases>EXP_CE_MAX_PHASES ||
+       (d->type!=1u && d->type!=2u) || !d->nphases || d->nphases>EXP_CE_MAX_PHASES ||
        ed->state>=EXP_CE_ED_ARCHIVED)return 0;
     for(i=0;i<d->nphases;++i) {
         if(d->phases[i].kind!=EXP_CE_PHASE_KNOCKOUT)return 0;

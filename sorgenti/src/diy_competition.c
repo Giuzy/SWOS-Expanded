@@ -11001,6 +11001,22 @@ static void ce_strength_publish(unsigned board,uint64_t event)
 }
 #include "world_manifest.h"
 #include "expanded_ce_native_view_links.h"
+/* Exact competition scope while its original native board is mounted.
+ * Do not consult stat columns, selected roster or the previous viewer. */
+int ExpandedUniversal_StatsEdition(ExpandedEditionKey *out)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const ExpandedUniversalFixture *f;
+    if(!out || !r || r->recovery_required || !ExpCeViewer_Active())return 0;
+    if(s_ceNativeCup.active) {
+        *out=s_ceNativeCup.edition;
+        return ExpCe_Edition(*out)!=NULL;
+    }
+    if(!s_ceBoardActive)return 0;
+    f=ExpandedUniversal_Find(r,s_ceBoardEventId);
+    if(!f || !ExpCe_Edition(f->key.edition))return 0;
+    *out=f->key.edition;return 1;
+}
 static int ce_native_cup_is_active(void){return s_ceNativeCup.active;}
 static int ce_native_cup_scroll(int direction)
 {
@@ -11503,6 +11519,104 @@ restore:
     fprintf(stderr,"[universal-og-board] OG_MENU_EXIT result=%d "
         "temp-restored=1 no-legacy-writer=1\n",result);
     return result;
+}
+
+/* Native group/phase selector: exact materialised CE stage keys.
+ * Reuses the existing OG list picker and the existing league/cup boards.
+ * No generated bracket, no extra clock, no simulation from a viewer. */
+int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key)
+{
+    ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    uint32_t stages[64],n=0u,i,j;
+    char names[64][18],title[48],label[48],defName[40];
+    extern uintptr_t _chooseTeamMenuName;
+    extern uint16_t _numTeamsCountryBuffer,_teamSelected;
+    extern uint16_t _selTeamsColumn1,_selTeamsColumn2,_selTeamsColumn3;
+    extern uint16_t _selTeamsListTopY,_selTeamsListBottomY;
+    extern void *_dwArrayCountries[];
+    extern uint8_t _indexCountries[],_selectTeamsForTacticsMenu[];
+    if(!ExpCeViewer_Active() || !r || r->recovery_required ||
+       !d || !ed || ed->state>=EXP_CE_ED_ARCHIVED || s_ceBoardActive ||
+       s_ceNativeCup.active || !r->fixtures || !r->ledger.entries ||
+       r->fixture_count!=r->ledger.count)return 0;
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        uint8_t kind=0u;
+        if(!ExpandedEditionKey_Equal(f->key.edition,key))continue;
+        if(!ExpandedFixtureKey_Equal(f->key,r->ledger.entries[i].key) ||
+           !ExpCe_FixturePhase(f,&kind,NULL) ||
+           (kind!=EXP_CE_PHASE_TABLE && kind!=EXP_CE_PHASE_KNOCKOUT))return 0;
+        for(j=0u;j<n;++j)if(stages[j]==f->key.stage)break;
+        if(j<n)continue;
+        if(n>=64u)return 0; /* OG picker has finite capacity: never silently truncate. */
+        stages[n++]=f->key.stage;
+    }
+    if(!n)return 0;
+    for(i=1u;i<n;++i) {
+        const uint32_t x=stages[i];j=i;
+        while(j && stages[j-1u]>x){stages[j]=stages[j-1u];--j;}stages[j]=x;
+    }
+    ExpCeViewer_DefName(d->id,defName,sizeof defName);
+    snprintf(title,sizeof title,"%.35s %u",defName,(unsigned)ed->year);
+    for(i=0u;i<n;++i) {
+        const unsigned phase=EXP_CE_STAGE_PHASE(stages[i]),group=stages[i]&0xffu;
+        const ExpCePhaseDef *p=ce_x_phase(d,phase);
+        if(!p)return 0;
+        if(p->kind==EXP_CE_PHASE_TABLE && p->groups>1u)
+            snprintf(names[i],sizeof names[i],"P%u GROUP %u",phase+1u,group);
+        else if(p->kind==EXP_CE_PHASE_TABLE)
+            snprintf(names[i],sizeof names[i],"PHASE %u TABLE",phase+1u);
+        else {
+            char round[32];unsigned ties=0u;
+            for(j=0u;j<r->fixture_count;++j) {
+                const ExpandedUniversalFixture *f=&r->fixtures[j];
+                if(ExpandedEditionKey_Equal(f->key.edition,key) &&
+                   f->key.stage==stages[i] && !f->key.leg && !f->key.replay)++ties;
+            }
+            ExpCeViewer_PhaseName(d->id,phase,ties,round,sizeof round);
+            snprintf(names[i],sizeof names[i],"P%u %.10s",phase+1u,round);
+        }
+    }
+    for(;;) {
+        uint16_t selected=0u;
+        if(n>1u) {
+            void *savedNames[64];uint8_t savedIndex[64];
+            const uintptr_t oldTitle=_chooseTeamMenuName;
+            const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
+            const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
+            const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
+            memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
+            memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
+            for(i=0u;i<n;++i){_dwArrayCountries[i]=names[i];_indexCountries[i]=(uint8_t)i;}
+            _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+            _teamSelected=0xffffu;
+            ShowMenu(_selectTeamsForTacticsMenu);
+            selected=_teamSelected;
+            memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
+            memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
+            _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
+            _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
+            _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
+            if(selected>=n)return 1;
+        }
+        const uint32_t stage=stages[selected];
+        const unsigned phase=EXP_CE_STAGE_PHASE(stage);
+        const ExpCePhaseDef *p=ce_x_phase(d,phase);
+        const ExpandedUniversalFixture *f=NULL;
+        for(i=0u;i<r->fixture_count;++i)
+            if(ExpandedEditionKey_Equal(r->fixtures[i].key.edition,key) &&
+               r->fixtures[i].key.stage==stage){f=&r->fixtures[i];break;}
+        snprintf(label,sizeof label,"%.20s %.17s",defName,names[selected]);
+        if(!p || !f)ce_x_error("FIXTURE DATA UNAVAILABLE");
+        else if(p->kind==EXP_CE_PHASE_TABLE) {
+            if(!ce_board_project(f,(ExpandedClubKey){0},1,label))
+                ce_x_error("TABLE DATA UNAVAILABLE");
+        } else if(phase<16u)ce_native_cup_open(key,(uint16_t)(1u<<phase),label,NULL);
+        else ce_x_error("PHASE DATA UNAVAILABLE");
+        if(n==1u)return 1;
+    }
 }
 
 /* The same read-only native table projection used by WORLD leagues and

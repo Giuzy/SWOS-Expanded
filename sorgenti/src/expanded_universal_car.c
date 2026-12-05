@@ -1585,10 +1585,12 @@ int ExpandedUniversal_CarSaveCompletion(void *user,
         const int fifa=ok?ExpandedUniversal_FifaRecord(f,&proposal->played.score,&fifa_undo):0;
         const int disc=ok?ExpandedUniversal_DisciplineRecord(f,&proposal->witness):0;
         const int pdisc=ok?ExpandedUniversal_PlayerDisciplineRecord(f,&proposal->witness):0;
+        const int identity=ok?ExpandedUniversal_PlayerIdentityRecord(f,&proposal->witness):0;
         if(ok)ok=Expanded_AutoCareer_SaveChecked("universal-fixture-complete");
         if(!ok && fifa==1)ExpFifa_Undo(&fifa_undo);
         if(!ok && disc==1)ExpCeDisc_Undo(f->event_id);
-        if(!ok && pdisc==1){ExpPd_UndoEvent(f->event_id);ExpPid_UndoEvent(f->event_id);}
+        if(!ok && pdisc==1)ExpPd_UndoEvent(f->event_id);
+        if(!ok && identity==1)ExpPid_UndoEvent(f->event_id);
     }
     saved_ms=Platform_NowMs();
     *entry=saved;*event=old_event;
@@ -1660,12 +1662,15 @@ int ExpandedUniversal_PlayerIdentityRecord(const ExpandedUniversalFixture *f,
 {
     uint8_t kind[EXP_WITNESS_MAX_PSTATS];
     uint32_t i;
-    if(!f || !w || !w->nps)return 0;
+    if(!f || !w || !w->nps || w->nps>EXP_WITNESS_MAX_PSTATS)return 0;
     for(i=0;i<w->nps && i<EXP_WITNESS_MAX_PSTATS;++i)
         kind[i]=(uint8_t)((w->ps_side[i]?f->away.kind:f->home.kind)==EXP_PARTICIPANT_NATIONAL?
                           EXP_PID_KIND_NATIONAL:EXP_PID_KIND_CLUB);
-    return ExpPid_RecordMatch(f->event_id,f->key.edition.competition.stable_competition,w->nps,
-                              w->ps_pid,kind,w->ps_app,w->ps_goals);
+    /* Until the full roster identity, witness coverage and archive pruning
+     * gates are satisfied, retain the existing cumulative identity counters.
+     * Do not activate partial PI02 edition rows as a complete scorer source. */
+    return ExpPid_RecordMatch(f->event_id,f->key.edition.competition.stable_competition,
+                              w->nps,w->ps_pid,kind,w->ps_app,w->ps_goals);
 }
 /* v00.13.359: player discipline of a completed fixture (competition rules of
  * its phase): suspended players served this match, then the new cards count */
@@ -1695,7 +1700,6 @@ int ExpandedUniversal_PlayerDisciplineRecord(const ExpandedUniversalFixture *f,
                                    f->away.stable_club);
     (void)ExpPd_RecordCards(k->competition.stable_competition,k->start_day,k->sequence,f->event_id,
                             f->away.stable_club,cards,n,1u,&rules);
-    ExpandedUniversal_PlayerIdentityRecord(f,w);
     return 1;
 }
 char *ExpandedUniversal_CarTakeDiscipline(void)

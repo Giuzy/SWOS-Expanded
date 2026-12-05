@@ -308,7 +308,7 @@ static int parse(const char *t,PdRec **out,uint32_t *n)
         r[i].yellows=(uint8_t)y;r[i].susp_y=(uint8_t)sy;r[i].susp_r=(uint8_t)sr;
         p+=used;
     }
-    if(*p && strncmp(p,"PI01;",5)){free(r);return 0;}   /* v00.13.360 identity tail */
+    if(*p && strncmp(p,"PI01;",5) && strncmp(p,"PI02;",5)){free(r);return 0;}   /* v00.13.360 identity tail */
     if(*p && !ExpPid_Validate(p)){free(r);return 0;}
     *out=r;*n=cnt;
     return 1;
@@ -321,6 +321,8 @@ int ExpPd_Decode(const char *t)
     if(!parse(t,&r,&n))return 0;
     ExpPd_Reset();
     s_rec=r;s_n=s_cap=n;   /* the index is rebuilt on the next read */
-    if((pi=strstr(t,"PI01;"))!=NULL)(void)ExpPid_Decode(pi);   /* validated by parse */
+    pi=strstr(t,"PI01;");
+    if(!pi)pi=strstr(t,"PI02;");
+    if(pi)(void)ExpPid_Decode(pi);   /* validated by parse */
     return 1;
 }

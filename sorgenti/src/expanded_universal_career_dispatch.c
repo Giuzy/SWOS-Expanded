@@ -40,6 +40,7 @@ static int exp_batch_completion(void *user,const ExpandedUniversalRegistry *r,
     if(ok)(void)ExpandedUniversal_FifaRecord(f,&proposal->played.score,NULL);
     if(ok)(void)ExpandedUniversal_DisciplineRecord(f,&proposal->witness);
     if(ok)(void)ExpandedUniversal_PlayerDisciplineRecord(f,&proposal->witness);
+    if(ok)(void)ExpandedUniversal_PlayerIdentityRecord(f,&proposal->witness);
     return ok;
 }
 

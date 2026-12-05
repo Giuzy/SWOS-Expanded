@@ -1,3 +1,23 @@
+## 05/12/2026 — v396 publication scope
+
+Own squad OG top scorers reads all four goal counters; unique explicit domestic aliases use the correct existing slot on QUICK/50Hz, unresolved aliases remain logged and unverified. Native phase route and PI02 foundation included, edition scorer runtime deliberately not enabled pending complete identity/witness/prune. Windows and gameplay not certified.
+
+## 05/12/2026 — v396 candidate own-squad TOP GOAL SCORERS
+
+OG career roster read directly, all four counters included in ranking/total, original three individual columns preserved. CE native writer column0 bug found; exact routing still to verify. Source only, Windows/GP/CONTINUE NP.
+
+## 05/12/2026 — v395 continuation: scorer writer/reader candidate
+
+Prepared independent CPU/durable completion writer, exact edition scope and original OG scorer renderer. Renderer is not called live; coverage/identity and archive/prune pending. ISO exact rank-function harness PASS (synthetic rows); no full repository C suite, commit or actual build.
+
+## 05/12/2026 — v395 continuation: native phase candidate
+
+Prepared exact-stage OG group/cup route and reused existing OG list picker. Not active on branch; remaining unmaterialised/archive views and cup statistics pending; Windows/CONTINUE NP.
+
+## 05/12/2026 — v395 continuation candidate (not active)
+
+Rebased PI02 scorer kernel; prepared exact-edition top-k and tests. Incomplete identities, coverage, archive, writer and UI integration remain open; no commit/Windows/CONTINUE certification. v395 remains branch HEAD.
+
 ## 05/12/2026 — v395 partial user correction
 
 Original VIEW COMPETITIONS entry restored, club scorer scope corrected, rule-provenance tags instead of definition existence. No sporting writer change. Full CE edition scorer kernel remains pending and is NOT activated; mixed-phase views and Windows verification remain open. See RG-CE-VIEW-395.

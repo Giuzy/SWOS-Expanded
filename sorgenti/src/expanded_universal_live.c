@@ -655,7 +655,34 @@ static ExpandedUniversalResult run_match(
     }
     /* existing type0 presentation keeps the OG "LEAGUE" game name */
     ctx.competition_name=f->competition_type==0u?"LEAGUE":"CUP";
+    /* The OG goalStats slot is presentation metadata, not CE phase/slot.
+     * Resolve only an explicit native competition alias in the manager's
+     * real OG competition pointers. Keep the existing default for cases
+     * without a unique binding; exact CE scorer identity remains separate. */
     ctx.match_postprocess=0;
+    if(ctx.home==&_careerTeam || ctx.away==&_careerTeam) {
+        const ExpCeDef *def=ExpCe_Definition(f->key.edition.competition.stable_competition);
+        extern uint8_t *_secondaryCompetitionPtr,*_tertiaryCompetitionPtr,*_quaternaryCompetitionPtr;
+        const uint8_t *slots[4]={NULL,_secondaryCompetitionPtr,_tertiaryCompetitionPtr,_quaternaryCompetitionPtr};
+        unsigned found=0u,matches=0u;
+        if(def && def->origin!=EXP_CE_ORIGIN_LEAGUE &&
+           def->viewer_native_id_plus_one &&
+           def->country==World_FileCountry(_careerTeam.team.countryNumber)) {
+            for(unsigned k=1u;k<4u;++k) {
+                const uintptr_t a=(uintptr_t)slots[k];
+                if(a<256u || a==UINTPTR_MAX || a==UINTPTR_MAX-1u)continue;
+                const Competition *rec=(const Competition *)slots[k];
+                if((rec->type==1 || rec->type==2) &&
+                   (uint16_t)(uint8_t)rec->compId+1u==def->viewer_native_id_plus_one) {
+                    found=k;++matches;
+                }
+            }
+        }
+        if(matches==1u)ctx.match_postprocess=(int16_t)found;
+        else if(def && def->origin!=EXP_CE_ORIGIN_LEAGUE)
+            fprintf(stderr,"[ce-og-goal-column] UNRESOLVED def=%u aliases=%u legacy-column=0\n",
+                    (unsigned)def->id,matches);
+    }
     ctx.interactive=(uint8_t)(interactive!=0);
     ExpPerf_Add(EXP_MPF_RULES,perf_t0);
     perf_t0=ExpPerf_NowUs();

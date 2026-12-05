@@ -78,6 +78,55 @@ int main(void)
         ExpPid_Stats(pa,7u,EXP_PID_KIND_ANY,&a,&g);assert(a==19999u);
         assert(!ExpPid_RecordMatch(500000u+19998u,7u,1,pid,kind,app,goals));   /* recent: no double update */
     }
+    {   /* PI01 cannot claim an edition; PI02 exact key and rollback. */
+        ExpandedEditionKey e={{WORLD_2627,7u},48000,0u},e2=e,e3=e,e4=e;
+        uint32_t pp=pa;uint8_t k=EXP_PID_KIND_CLUB,ap=0u,go=2u;
+        e2.start_day+=365;e3.sequence=1u;e4.competition.world=WORLD_9697;
+        assert(!ExpPid_EditionStats(pa,e,k,&a,&g) && a==0u && g==0u);
+        assert(ExpPid_RecordEditionMatch(900001u,e,1u,&pp,&k,&ap,&go));
+        assert(!ExpPid_RecordEditionMatch(900001u,e,1u,&pp,&k,&ap,&go));
+        assert(ExpPid_RecordEditionMatch(900002u,e2,1u,&pp,&k,&ap,&go));
+        assert(ExpPid_RecordEditionMatch(900003u,e3,1u,&pp,&k,&ap,&go));
+        assert(ExpPid_RecordEditionMatch(900004u,e4,1u,&pp,&k,&ap,&go));
+        assert(ExpPid_EditionStats(pa,e,k,&a,&g) && a==0u && g==2u);
+        assert(ExpPid_EditionStats(pa,e2,k,&a,&g) && g==2u);
+        assert(ExpPid_EditionStats(pa,e3,k,&a,&g) && g==2u);
+        assert(ExpPid_EditionStats(pa,e4,k,&a,&g) && g==2u);
+        ExpPid_UndoEvent(900004u);
+        assert(!ExpPid_EditionStats(pa,e4,k,&a,&g) && g==0u);
+        {
+            ExpPidScorer out[3];
+            uint32_t p2[3]={pb,pc,pd};
+            uint8_t ks[3]={k,k,k},gs[3]={2u,255u,0u},one=50u;
+            assert(ExpPid_RecordEditionMatch(900005u,e,3u,p2,ks,NULL,gs));
+            assert(ExpPid_RecordEditionMatch(900006u,e,1u,p2+1,ks,NULL,&one));
+            char *before=ExpPid_Encode();assert(before);
+            assert(ExpPid_EditionTopScorers(e,k,out,3u)==3u);
+            assert(out[0].pid==pc && out[0].goals==305u);
+            assert(out[1].pid==pa && out[1].goals==2u);
+            assert(out[2].pid==pb && out[2].goals==2u);
+            assert(ExpPid_EditionTopScorers(e,k,out,1u)==1u && out[0].pid==pc);
+            assert(ExpPid_EditionTopScorers(e2,k,out,3u)==1u && out[0].pid==pa);
+            assert(ExpPid_EditionTopScorers(e4,k,out,3u)==0u);
+            assert(ExpPid_EditionTopScorers(e,EXP_PID_KIND_NATIONAL,out,3u)==0u);
+            assert(!ExpPid_EditionTopScorers(e,k,NULL,3u));
+            assert(!ExpPid_EditionTopScorers(e,k,out,0u));
+            char *after=ExpPid_Encode();assert(after && !strcmp(before,after));
+            free(before);free(after);
+        }
+        t=ExpPd_Encode();assert(t && strstr(t,"PI02;") && ExpPd_Validate(t));
+        ExpPid_Reset();ExpPd_Reset();
+        assert(ExpPd_Decode(t));
+        assert(ExpPid_EditionStats(pa,e,k,&a,&g) && g==2u);
+        assert(ExpPid_EditionStats(pa,e2,k,&a,&g) && g==2u);
+        assert(ExpPid_EditionStats(pa,e3,k,&a,&g) && g==2u);
+        assert(!ExpPid_EditionStats(pa,e4,k,&a,&g));
+        {ExpPidScorer out[3];assert(ExpPid_EditionTopScorers(e,k,out,3u)==3u &&
+            out[0].pid==pc && out[0].goals==305u && out[1].pid==pa && out[2].pid==pb);}
+        t2=ExpPd_Encode();assert(t2 && !strcmp(t,t2));free(t);free(t2);
+        assert(!ExpPd_Validate("PD01;0;PI02;1;0;broken"));
+    }
+    puts("PLAYER_IDENTITY_EDITION_KEY_LEGACY_UNDO_PI02_ROUNDTRIP=PASS");
     puts("PLAYER_IDENTITY_LINK_HOMONYMS_TRANSFER_STATS_ONCE_UNDO_PD01_PI01_ROUNDTRIP=PASS");
     puts("OG_INJURY_SYNC_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

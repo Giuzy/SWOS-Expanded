@@ -1155,6 +1155,8 @@ int ExpCeViewer_OpenManagerDefinition(uint32_t def_id)
     const ExpCeEdition *e;
     if(!ExpCeViewer_Active())return 0;
     e=cv_pick_edition(def_id);
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    if(e && d && d->type==2u && ExpCeViewer_OpenNativePhases(e->key))return 1;
     if(e && ExpCeViewer_OpenNativeManagerTable(e->key))return 1;
     return ExpCeViewer_OpenDefinition(def_id);
 }
@@ -1168,6 +1170,7 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
      * Mixed tournaments and non-materialised/archive views retain the
      * existing CE reader; never fabricate a native bracket. */
     if(e && ExpCeViewer_OpenNativeCup(e->key))return 1;
+    if(e && ExpCeViewer_OpenNativePhases(e->key))return 1;
     /* The MORE RULES child shares the row buffer: close this view before
      * opening the same OG basic page, then rebuild on return. */
     for(;;) {

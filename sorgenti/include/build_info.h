@@ -374,7 +374,8 @@
 /* v00.13.393: viewer ownership/rounds, Australian picker and START identity scan. */
 /* v00.13.394 candidate: declare existing packed competition menu in SDL draw scope. */
 /* v395: original VIEW COMPETITIONS, club scorer scope, rules provenance tags. */
-#define SWOS_EXPANDED_VERSION "00.13.395"
+/* v396: own squad OG scorer counters, native phase routing, edition scorer foundation. */
+#define SWOS_EXPANDED_VERSION "00.13.396"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

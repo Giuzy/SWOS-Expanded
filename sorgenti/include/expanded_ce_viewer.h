@@ -46,6 +46,7 @@ int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec);
 int ExpCeViewer_OpenDefinition(uint32_t def_id);
 int ExpCeViewer_OpenManagerDefinition(uint32_t def_id);
 int ExpCeViewer_OpenNativeManagerTable(ExpandedEditionKey key);
+int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key);
 void ExpCeViewer_DefName(uint32_t def_id,char *out,size_t n);
 /* Extended rules for an exact CE edition; call from a native modal only. */
 int ExpCeViewer_OpenRules(ExpandedEditionKey key);

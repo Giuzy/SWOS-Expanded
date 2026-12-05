@@ -1,3 +1,15 @@
+## 05/12/2026 — TOP GOAL SCORERS (manager squad)
+
+The original OG career scorer menu reads only the currently managed squad, including EXTRA slots present in the career buffer; total includes all four existing PlayerFile.goalStats counters. Keep original OG geometry (three individual columns and total). Do not use competition-wide CPU aggregates for this menu. Exact CE competition writer routing must be verified; never redistribute historical totals by guess.
+
+## 05/12/2026 — Native phase view candidate
+
+Use original OG group/table and cup screens for materialised stages of the same CE edition, with no simulation on view. Candidate reuses original OG list picker for phase/group choice and restores picker context. Generic archive/missing-data views and cup STATS remain pending. See RG-CE-VIEW-395 native phase candidate.
+
+## 05/12/2026 — Edition scorer reader preparation
+
+All scorers belong to the selected edition; no cumulative PI01 fallback or incomplete ranking presented as complete. CPU only aggregates, no match sheets. TOP GOAL SCORERS remains own squad. Full identity, coverage, archive/prune and OG reader pending; see RG-CE-SCORERS-EDITION continuation.
+
 ## 05/12/2026 — Latest competition menu and regulation tag decision
 
 Restore original OG VIEW COMPETITIONS layout, green buttons, original navigation. TOP GOAL SCORERS = manager's squad; STATS/HIGHEST SCORER LIST = selected competition edition and all its participants. CPU aggregate only, no match sheets persisted. CE/OG label indicates regulation provenance: unverified/native rules OG, not a second sporting engine. A mixed rule profile is OG until all applicable phase match/table and playout rule provenance is verified. This conservative label is not full competition certification. See RG-CE-VIEW-395; full edition scorer reader remains pending.

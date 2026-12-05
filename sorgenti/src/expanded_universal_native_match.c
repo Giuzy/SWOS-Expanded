@@ -696,7 +696,8 @@ static int exp_universal_native_quick_result(
     {   const uint64_t perf_q=ExpPerf_NowUs();   /* v00.13.376 inner OG scorer only */
     CalculateViewResult(&scoring.base,(uint16_t)c->og_mode_flag,
         (uint16_t)(c->minimum_substitutes>5?5:c->minimum_substitutes),
-        (uint16_t)c->maximum_substitutes,0u,
+        (uint16_t)c->maximum_substitutes,
+        (uint16_t)(c->match_postprocess>=0 && c->match_postprocess<4?c->match_postprocess:0),
         c->home,c->away,&home,&away);
         ExpPerf_Add(EXP_MPF_QUICK_CALC,perf_q);
     }

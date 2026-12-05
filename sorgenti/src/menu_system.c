@@ -974,6 +974,7 @@ post_draw_callback:
      * original hitboxes, text, navigation and font remain untouched. */
     if(entry->content==ENTRY_STRING && !entry->isInvisible && !_deadVar03){
         extern uint8_t _selectTeamsMenu[];
+        extern uint8_t _viewCompetitionsMenu[];
         extern const char *Expanded_CompetitionPickerEngine(unsigned);
         extern const char *Expanded_ClubCompetitionEngine(unsigned);
         const char *owner=NULL;

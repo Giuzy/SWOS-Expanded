@@ -108,9 +108,8 @@ static int ce_x_role_data(CeExtraLinks *x,const ExpCeDef *d)
     }
     free(j);return ok && o>=0;
 }
-/* Read the canonical pool scope and keys, not the native TEAM league field.
- * Until CE exposes durable cross-pyramid reserve membership this adapter
- * can show only the initial pool, and must refuse any later edition. */
+/* The pool button exists for a CE pool; initial metadata can also identify
+ * a missing sporting binding, but may never be used as current membership. */
 static int ce_x_pool_data(CeExtraLinks *x,const ExpCeDef *d)
 {
     int n=0,an=0,o=0,k,kl,v,vl,t,found=0,ok=1;
@@ -159,6 +158,19 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
     if(!ce_x_role_data(&tmp,d) || !ce_x_pool_data(&tmp,d)) {
         fprintf(stderr,"[ce-native-links] INVALID_UI_LINKS def=%u readonly=1\n",(unsigned)d->id);
         return;
+    }
+    if(d->pool_n)tmp.visible[CE_X_POOL]=1u;
+    /* CE-declared play-out uses reserved stage 7, not a phase array index. */
+    if(ExpCe_PlayoutActive(d)) {
+        tmp.visible[CE_X_PLAYOUT]=1u;
+        tmp.phases[CE_X_PLAYOUT]|=(uint16_t)(1u<<EXP_CE_PLAYOUT_PHASE);
+    }
+    if(d->promotion_playoff) {
+        for(unsigned p=1u;p<d->nphases;++p)if(d->phases[p].kind==EXP_CE_PHASE_KNOCKOUT) {
+            uint16_t bit=(uint16_t)(1u<<p),used=0u;
+            for(unsigned r=0u;r<CE_X_POOL;++r)used|=tmp.phases[r];
+            if(!(used&bit)){tmp.visible[CE_X_PLAYOFF]=1u;tmp.phases[CE_X_PLAYOFF]|=bit;}
+        }
     }
     tmp.visible[CE_X_RELATED]=(uint8_t)ExpCeViewer_HasQualifiers(d->id);
     s_ceExtra=tmp;
@@ -242,6 +254,12 @@ static void ce_native_cup_draw(void)
         _menuEntries[25].isInvisible=0;
     }
 }
+static const ExpCePhaseDef *ce_x_phase(const ExpCeDef *d,unsigned p)
+{
+    if(p==EXP_CE_PLAYOUT_PHASE && d->origin==EXP_CE_ORIGIN_LEAGUE)
+        return ExpCe_PlayoutActive(d)?&d->playout:NULL;
+    return p<d->nphases?&d->phases[p]:NULL;
+}
 static int ce_native_cup_cmp(const void *a,const void *b)
 {
     const CeNativeMatchRow *x=(const CeNativeMatchRow *)a,*y=(const CeNativeMatchRow *)b;
@@ -272,7 +290,7 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         unsigned p=EXP_CE_STAGE_PHASE(f->key.stage);
         if(ExpandedEditionKey_Equal(f->key.edition,key) &&
-           p<d->nphases && p<EXP_CE_MAX_PHASES && (mask&(1u<<p))){
+           p<EXP_CE_MAX_PHASES && ce_x_phase(d,p) && (mask&(1u<<p))){
             ++n;if(!f->key.leg && !f->key.replay)++ties[p];
         }
     }
@@ -283,8 +301,9 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
     for(i=0;i<r->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         unsigned p=EXP_CE_STAGE_PHASE(f->key.stage);
+        const ExpCePhaseDef *ph=ce_x_phase(d,p);
         if(!ExpandedEditionKey_Equal(f->key.edition,key) ||
-           p>=d->nphases || p>=EXP_CE_MAX_PHASES || !(mask&(1u<<p)))continue;
+           !ph || p>=EXP_CE_MAX_PHASES || !(mask&(1u<<p)))continue;
         const ExpandedFixtureLedgerEntry *e=&r->ledger.entries[i];
         const TeamFileEx *h=ExpandedUniversalCatalog_Roster(f->home);
         const TeamFileEx *a=ExpandedUniversalCatalog_Roster(f->away);
@@ -306,7 +325,7 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
             ExpCeViewer_PhaseName(d->id,p,ties[p],round,sizeof round);
             snprintf(m->detail,sizeof m->detail,"%02u/%02u/%04u %.23s",
                      (unsigned)date.day,(unsigned)date.month,(unsigned)date.year,round);
-            if(d->phases[p].match.legs==2u)
+            if(ph->match.legs==2u)
                 snprintf(m->detail+strlen(m->detail),sizeof m->detail-strlen(m->detail),
                          "%s",f->key.leg?" 2ND LEG":" 1ST LEG");
             if(f->key.replay)
@@ -337,9 +356,16 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
     if(!n && mask && !ed->block && ed->state<EXP_CE_ED_COMPLETED) {   /* 04/12/2026: not drawn yet */
         int32_t first=0;
         ExpandedWorldDate x={0};
-        if(ExpCe_FirstMatchDay(d,ed->year,&first) && ExpandedWorld_IndexToDate(first,&x))
-            snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,"FIRST MATCH ON %02u/%02u/%04u",
-                     (unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
+        unsigned p;
+        for(p=0u;p<EXP_CE_MAX_PHASES;++p)if((mask&(1u<<p)) && ce_x_phase(d,p))break;
+        if(p<EXP_CE_MAX_PHASES) {
+            char round[32];
+            ExpCeViewer_PhaseName(d->id,p,0u,round,sizeof round);
+            snprintf(s_ceNativeCup.current,sizeof s_ceNativeCup.current,"NEXT ROUND: %.23s",round);
+            if(ExpCe_PhaseFirstMatchDay(r,key,p,&first) && ExpandedWorld_IndexToDate(first,&x))
+                snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,"FIRST MATCH ON %02u/%02u/%04u",
+                         (unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
+        }
     }
     s_ceNativeCup.active=1;
     ShowMenu(_diyCupMenu);
@@ -663,7 +689,7 @@ static void ce_x_pool_open(void)
 {
     const ExpCeEdition *ed=ExpCe_Edition(s_ceExtra.edition);
     const ExpCeDef *d=ExpCe_Definition(s_ceExtra.edition.competition.stable_competition);
-    uint32_t i,j,n=s_ceExtra.npool;
+    uint32_t i,j,n=0u,pool[64];
     char names[64][18],title[64];
     void *savedNames[64];uint8_t savedIndex[64];
     extern uintptr_t _chooseTeamMenuName;
@@ -676,18 +702,11 @@ static void ce_x_pool_open(void)
     const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
     const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
     const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
-    if(!ed || !d || !n || n>64u || ed->successor ||
-       !ed->nentrants || ed->state>=EXP_CE_ED_COMPLETED)goto unavailable;
-    /* No successor/transfer membership may be inferred from the initial list. */
-    for(i=0;i<ed->nentrants;++i)
-        if(ed->entrants[i].source!=EXP_CE_SRC_START_DIVISION)goto unavailable;
-    for(i=0;i<ExpCe_EditionCount();++i) {
-        const ExpCeEdition *e=ExpCe_EditionAt(i);
-        if(e && e->def_id==ed->def_id &&
-           e->key.start_day<ed->key.start_day)goto unavailable;
-    }
+    if(!ed || !d ||
+       !ExpCe_CurrentPool(s_ceExtra.edition,pool,64u,&n) || !n || n>64u)
+        goto unavailable;
     for(i=0;i<n;++i) {
-        ExpandedClubKey key={.world=ed->key.competition.world,.stable_club=s_ceExtra.pool[i]};
+        ExpandedClubKey key={.world=ed->key.competition.world,.stable_club=pool[i],.kind=EXP_PARTICIPANT_CLUB};
         const TeamFileEx *t=ExpandedUniversalCatalog_Roster(key);
         if(!t)goto unavailable;
         /* Check every live league edition, not only the displayed division. */
@@ -702,19 +721,29 @@ static void ce_x_pool_open(void)
         }
         snprintf(names[i],sizeof names[i],"%.17s",(const char *)t->team.teamName);
     }
-    /* OG team-list renderer, but no VerifyTeamLoaded / squad-edit callback.
-     * All names are immutable catalogue copies and selecting one only exits. */
+    /* OG team-list renderer. Selection opens the existing read-only squad
+     * on the exact CE club key, never VerifyTeamLoaded on a guessed raw ID. */
     memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
     memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
     for(i=0;i<n;++i){_dwArrayCountries[i]=names[i];_indexCountries[i]=(uint8_t)i;}
     snprintf(title,sizeof title,"%.30s POOL %u",s_ceExtra.title,(unsigned)ed->year);
+    uint16_t selected;
+    extern void Expanded_ShowOfferSquadReadOnly(TeamFileEx *);
     _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+    _teamSelected=0xffffu;
     ShowMenu(_selectTeamsForTacticsMenu);
+    selected=_teamSelected;
     memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
     memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
     _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
     _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
     _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
+    if(selected<n) {
+        ExpandedClubKey key={.world=ed->key.competition.world,.stable_club=pool[selected],.kind=EXP_PARTICIPANT_CLUB};
+        TeamFileEx *team=ExpandedUniversalCatalog_Roster(key);
+        if(team)Expanded_ShowOfferSquadReadOnly(team);
+        else ce_x_error("SQUAD DATA UNAVAILABLE");
+    }
     return;
 unavailable:
     ce_x_error("POOL MEMBERSHIP DATA UNAVAILABLE");

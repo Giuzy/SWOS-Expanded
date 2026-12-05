@@ -10503,11 +10503,9 @@ int Expanded_OGWorld_ViewLeague(const uint8_t *record,uint16_t division)
      * CE ledger table (in a restored scratch image), never old standings. */
     if(ExpandedUniversalLive_Active()) {
         extern uint8_t Expanded_OGPicker_LastCountry(void);
-        extern int ExpandedUniversal_OGBoardViewLeague(
-            uint8_t,const uint8_t *,uint16_t);
+        extern int ExpCeViewer_OpenWorldSelection(uint8_t,const void *,uint16_t);
         const uint8_t country=Expanded_OGPicker_LastCountry();
-        const int ok=wanted->type==0 &&
-            ExpandedUniversal_OGBoardViewLeague(country,record,division);
+        const int ok=ExpCeViewer_OpenWorldSelection(country,record,division);
         if(!ok) {
             static uint8_t unavailable[]=
                 "CE WORLD: COMPETITION FIXTURES UNAVAILABLE";

@@ -3759,7 +3759,8 @@ loc_E2D0:
         static char ceBtnName[10][40];
         uint32_t ceIds[10],ceN,k;
         if(_chooseCompetitionOnly && _gameType==GAME_TYPE_CAREER &&
-           s_groupLevel<0 && d7<80u && _isCountryNumber==0 &&
+           s_groupLevel<0 && (d7<80u || WorldManifest_DivisionCompetition((uint8_t)d7,0u)) &&
+           _isCountryNumber==0 &&
            (ceN=ExpCeViewer_WorldButtons((uint8_t)d7,ceIds,ceBtnName,10u))>0u) {
             for(k=0u;k<ceN;++k) {
                 uint32_t j;

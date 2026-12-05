@@ -62,7 +62,8 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
             tail = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
             return {'ok': False, 'error': 'CE gate failed (exit %d): %s' % (proc.returncode, ' | '.join(tail))}
         rep = json.loads(report.read_text(encoding='utf-8', errors='replace'))
-        rep['ok'] = rep.get('dupes') == 0 and rep.get('checks') == rep.get('restores')
+        rep['ok'] = (rep.get('dupes') == 0 and type(rep.get('checks')) is int
+                     and rep['checks'] > 0 and rep['checks'] == rep.get('restores'))
         rep['error'] = None if rep['ok'] else 'anti-replay or SAVE/CONTINUE mismatch'
         return rep
 
@@ -97,6 +98,13 @@ def baseline(years, timeout=3600):
                 h.update(p.name.encode() + p.read_bytes())
     for p in sorted((ROOT / 'sorgenti/src').glob('expanded_*.c')):
         h.update(p.read_bytes())
+    for rel in ('tools/data_compiler/gate.py',
+                'sorgenti/tests/test_expanded_ce_world_cycle.c',
+                'sorgenti/tests/run_test_expanded_ce_world_cycle.sh',
+                'sorgenti/src/world_manifest.c',
+                'sorgenti/include/world_manifest.h',
+                'sorgenti/include/expanded_ce_viewer.h'):
+        h.update((ROOT / rel).read_bytes())
     cache = Path(__file__).resolve().parent / '.cache' / ('baseline_' + h.hexdigest()[:20] + '.json')
     if cache.is_file():
         return json.loads(cache.read_text(encoding='utf-8'))
@@ -156,6 +164,25 @@ def league_changed_ids(root, files):
     return changed
 
 
+def viewer_failures(rep, ids):
+    """Proof of shared native resolver and content builder, not SDL callbacks."""
+    v = rep.get('viewer')
+    if not isinstance(v, dict) or type(v.get('definitions')) is not int or v['definitions'] <= 0 or (
+            v['definitions'] != rep.get('definitions')) or type(v.get('built')) is not int or (
+            not 0 <= v['built'] <= v['definitions']) or type(v.get('routes')) is not int or (
+            v['routes'] <= 0) or type(v.get('routeFailed')) is not int or (
+            not 0 <= v['routeFailed'] <= v['routes']):
+        return [(0, 'MENU_ROUTE_REPORT_MISSING_OR_INCOMPLETE')]
+    try:
+        failed = {int(x) for x in str(v.get('failed', '')).split(',') if x}
+    except ValueError:
+        return [(0, 'MENU_ROUTE_REPORT_INVALID')]
+    if len(failed) != v['definitions'] - v['built']:
+        return [(0, 'MENU_ROUTE_REPORT_COUNT_MISMATCH')]
+    return [(i, 'MENU_NOT_CONNECTED(shared route or viewer content failed)')
+            for i in sorted(failed & set(ids))]
+
+
 def regressions(base, cand, changed_ids, years):
     """Ids whose verdict got worse than the baseline, plus changed/new ids that
     are blocked or missing. The harness itself has known limits (synthetic
@@ -211,7 +238,13 @@ def selftest():
         assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(2<<8)|1}
         b={'leagues':[{'team_number':4,'comp_id':7,'first_match':'08-08'}]}
         assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(i<<8)|1 for i in (1,2)}
-    print('PASS gate verdicts / changed league IDs / complete changed editions / baseline regressions')
+    route = {'definitions': 2, 'viewer': {'definitions': 2, 'built': 1,
+             'routes': 2, 'routeFailed': 1, 'failed': '3'}}
+    assert viewer_failures(route, {3}) and not viewer_failures(route, {2})
+    assert viewer_failures({}, {3})
+    assert viewer_failures(dict(route, viewer=dict(route['viewer'], failed='')), {3})
+    assert viewer_failures(dict(route, viewer=dict(route['viewer'], routes=0)), {3})
+    print('PASS gate verdicts / changed league IDs / complete changed editions / baseline regressions / shared route report')
 
 
 if __name__ == '__main__':

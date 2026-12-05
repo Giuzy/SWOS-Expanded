@@ -4457,7 +4457,10 @@ void NextMatch(MenuEntry *callerEntry)
 __attribute__((used, externally_visible))
 void ViewCompetitionsMenu(void)
 {
-    ShowMenu(_viewCompetitionsMenu);
+#ifdef SWOS_SDL_BUILD
+    if(!ExpCeViewer_OpenClubList())
+#endif
+        ShowMenu(_viewCompetitionsMenu);
     TeamSelectionKeyCache_GetCurrentListPtr();
     ContestSetButtons();
     CheckTransfers();

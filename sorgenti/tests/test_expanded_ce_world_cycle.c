@@ -28,6 +28,8 @@
 #include "expanded_ce_shared_pool_data.h"
 #include "expanded_universal_career_dispatch.h"
 #include "expanded_world_live.h"
+#include "expanded_ce_viewer.h"
+#include "world_manifest.h"
 #include <dirent.h>
 /* v00.13.387 test stub: the 2627 off-file pools of src/world_data.c (kWorld2627Pools) */
 static const TeamPool s_test_pools[]={{20,194,"ITALY_POOL.json",42,0},{46,191,"BRAZIL_POOL.json",43,0},
@@ -470,6 +472,19 @@ static void setup(void)
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     free(s_ran);s_ran=NULL;s_ran_cap=0u;
     s_ran_n=s_dupes=s_admin=0u;
+    /* Load manifest before real definitions/catalog, as in the runtime. */
+    {
+        char path[1024];
+        FILE *f=fopen(swos_data_path("data_json/worlds/2627/competitions/team_files.json",path,sizeof path),"rb");
+        long size=0;
+        char *data;
+        WorldManifestReport report={0};
+        assert(f && !fseek(f,0,SEEK_END) && (size=ftell(f))>0 && size<INT32_MAX && !fseek(f,0,SEEK_SET));
+        data=(char *)malloc((size_t)size+1u);assert(data);
+        assert(fread(data,1,(size_t)size,f)==(size_t)size);fclose(f);
+        data[size]=0;WorldManifest_Reset();
+        assert(WorldManifest_Apply(data,(int)size,&report));free(data);
+    }
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
     first_seasons();
@@ -672,20 +687,42 @@ int main(void)
       }
     printf("[world] checks=%u restores=%u post_restore_revalidation_changes=%u dupes=%u seasons=%u max_fixtures=%u blocked_now=%u\n",
            s_checks,s_restores,s_post_restore_changes,s_dupes,(unsigned)(end_y-2026u),(unsigned)max_fix,(unsigned)blocked);
-    /* VIEW COMPETITIONS connection: every definition with a viewer entry must build its page
-     * (same builder as the game), and no two definitions may share a region button slot. */
-    uint32_t v_defs=0u,v_built=0u,v_region_conf=0u;
-    char v_failed[512]="";
+    /* Every CE definition builds the viewer, and actual native and
+     * manifest identities use the SAME resolver as both WORLD callbacks.
+     * SDL callbacks, layout and gameplay are not exercised here. */
+    uint32_t v_defs=0u,v_built=0u,v_region_conf=0u,v_routes=0u,v_route_failed=0u;
+    char v_failed[4096]="";
     {
         char title[96];
         for(i=0;i<ExpCe_DefinitionCount();++i) {
             const ExpCeDef *d=ExpCe_DefinitionAt(i);
             uint32_t k;
-            if(!d || (!d->viewer_button && !d->viewer_region))continue;
+            if(!d)continue;
             ++v_defs;
-            if(ExpCeViewer_TestBuild(d->id,title,sizeof title)>0u)++v_built;
-            else if(strlen(v_failed)+24u<sizeof v_failed)
+            int route=1,checked=0;
+            if(d->origin==EXP_CE_ORIGIN_LEAGUE){
+                checked=1;
+                route=ExpCeViewer_ResolveNative(d->country,0u,d->comp_id,d->division)==d->id;
+            }
+            if(d->viewer_native_id_plus_one){
+                checked=1;
+                route=route && ExpCeViewer_ResolveNative(d->country,1u,
+                          (uint8_t)(d->viewer_native_id_plus_one-1u),0xffffu)==d->id;
+            }
+            for(uint32_t c=0u;c<WorldManifest_CountryCount();++c) {
+                const WorldManifestCountry *mc=WorldManifest_Country(c);
+                for(unsigned div=0u;mc && div<mc->ndivisions;++div)
+                    if(mc->competition[div]==d->id) {
+                        checked=1;
+                        route=route && ExpCeViewer_ResolveNative(mc->number,0u,0u,(uint16_t)div)==d->id;
+                    }
+            }
+            if(checked){++v_routes;if(!route)++v_route_failed;}
+            if(ExpCeViewer_TestBuild(d->id,title,sizeof title)>0u && route)++v_built;
+            else {
+                assert(strlen(v_failed)+24u<sizeof v_failed);
                 snprintf(v_failed+strlen(v_failed),sizeof v_failed-strlen(v_failed),"%s%lu",v_failed[0]?",":"",(unsigned long)d->id);
+            }
             for(k=0;k<i;++k) {
                 const ExpCeDef *o=ExpCe_DefinitionAt(k);
                 if(o && d->viewer_region && o->viewer_region==d->viewer_region && o->viewer_region_slot==d->viewer_region_slot &&
@@ -701,10 +738,10 @@ int main(void)
             uint32_t k,done=0u;
             fprintf(o,"{\"schema\":\"ce-gate-1\",\"leagues\":%u,\"skipped\":%u,\"definitions\":%lu,\"seasons\":%u,"
                       "\"checks\":%u,\"restores\":%u,\"dupes\":%u,\"revalidationChanges\":%u,\"maxFixtures\":%u,"
-                      "\"archive\":%lu,\"viewer\":{\"definitions\":%u,\"built\":%u,\"regionConflicts\":%u,\"failed\":\"%s\"},\"competitions\":[",(unsigned)s_leagues,(unsigned)s_skipped,
+                      "\"archive\":%lu,\"viewer\":{\"definitions\":%u,\"built\":%u,\"regionConflicts\":%u,\"routes\":%u,\"routeFailed\":%u,\"failed\":\"%s\"},\"competitions\":[",(unsigned)s_leagues,(unsigned)s_skipped,
                     (unsigned long)ExpCe_DefinitionCount(),(unsigned)(end_y-2026u),s_checks,s_restores,s_dupes,
                     s_post_restore_changes,(unsigned)max_fix,(unsigned long)ExpandedUniversal_ArchiveCount(),
-                    (unsigned)v_defs,(unsigned)v_built,(unsigned)v_region_conf,v_failed);
+                    (unsigned)v_defs,(unsigned)v_built,(unsigned)v_region_conf,(unsigned)v_routes,(unsigned)v_route_failed,v_failed);
             for(i=0;i<ExpCe_DefinitionCount();++i) {
                 const ExpCeDef *d=ExpCe_DefinitionAt(i);
                 uint32_t eds=0u,comp=0u,arch=0u,blk=0u;

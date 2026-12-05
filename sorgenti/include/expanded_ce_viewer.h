@@ -29,6 +29,10 @@ uint32_t ExpCeViewer_ClubButtons(uint32_t *ids,char (*names)[40],uint32_t cap);
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id);
 int ExpCeViewer_OpenRecord(const void *rec);
 uint32_t ExpCeViewer_RecordDefinition(const void *rec);
+/* Same native identity resolver for all runtime WORLD paths and tests. */
+uint32_t ExpCeViewer_ResolveNative(uint8_t country,uint8_t type,uint8_t native_id,uint16_t division);
+int ExpCeViewer_OpenWorldSelection(uint8_t country,const void *rec,uint16_t division);
+int ExpCeViewer_OpenClubList(void);
 /* Read-only label of the actual selection route; NULL for non-competition rows. */
 const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division);
 void ExpCeViewer_PhaseName(uint32_t def_id,unsigned phase,unsigned ties,char *out,size_t n);

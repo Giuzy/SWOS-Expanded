@@ -570,6 +570,9 @@ int ExpCe_RulesForFixture(const ExpandedUniversalFixture *f,
                           ExpCeMatchRules *match,ExpCeTableRules *table);
 /* 1 = this league definition's play-out is active (see has_playout). */
 int ExpCe_PlayoutActive(const ExpCeDef *d);
+/* Read exact phase date (materialised ledger or canonical date template). */
+int ExpCe_PhaseFirstMatchDay(const ExpandedUniversalRegistry *r,ExpandedEditionKey key,
+                             uint32_t phase,int32_t *day);
 uint32_t ExpCe_PlayoutPairCount(const ExpCeDef *d);
 int ExpCe_PlayoutPairRanks(const ExpCeDef *d,uint32_t pair,uint8_t *hi,uint8_t *lo);
 /* 1 = the finals / play-out of this edition are skipped by their points-gap rule
@@ -577,6 +580,8 @@ int ExpCe_PlayoutPairRanks(const ExpCeDef *d,uint32_t pair,uint8_t *hi,uint8_t *
 int ExpCe_FinalsSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e);
 int ExpCe_PlayoutSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e);
 int ExpCe_LoadParallelLevels(const char *json,int len,uint16_t world);
+/* Read-only current pool membership from the existing rollover helpers. */
+int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t *used);
 /* v311: bottom-pool config rows ("pool": {"direct":N,"playoff":0|1}) of league_calendar.json. */
 int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world);
 /* v340: "exchange" config rows (see ExpCeDef::xch_*). */

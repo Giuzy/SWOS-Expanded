@@ -372,7 +372,8 @@
 /* v00.13.392: manifest TEAM source vs CUSTOMS.EDT, START import tracing,
  * European witness tally and diagnostic test progress/optimization. */
 /* v00.13.393: viewer ownership/rounds, Australian picker and START identity scan. */
-#define SWOS_EXPANDED_VERSION "00.13.393"
+/* v00.13.394 candidate: declare existing packed competition menu in SDL draw scope. */
+#define SWOS_EXPANDED_VERSION "00.13.394"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -2164,8 +2164,12 @@ def run(country, apply=False, years=2, root=ROOT):
             card = json.loads((root / 'docs/competition_research' / approval['postseason']['card']).read_text(encoding='utf-8'))
             ids.add(card['familyCompilerInput']['fields'][approval['postseason']['field']]['definition']['id'])
         strict = strict_source_batch(approval)
-        if not strict and set(world) & {'competitions/leagues.json', 'competitions/league_calendar.json'}:
-            ids |= gate.league_changed_ids(root, world)      # a changed league must be played too, not only the cups
+        if not strict:
+            before = {c['id']: c for c in json.loads((root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())['competitions']}
+            after = {c['id']: c for c in json.loads(ce)['competitions']}
+            ids |= {i for i in before.keys() | after.keys() if before.get(i) != after.get(i)}
+            if set(world) & {'competitions/leagues.json', 'competitions/league_calendar.json'}:
+                ids |= gate.league_changed_ids(root, world)
         if strict:
             try:
                 old_ce = json.loads((root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
@@ -2177,6 +2181,14 @@ def run(country, apply=False, years=2, root=ROOT):
                     raise ValueError('empty CE verification set')
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 return notes + ['ESITO %s: BINDING NON VALIDO (%s), nessuna scrittura' % (country, exc)]
+        if not ids:
+            return notes + ['ESITO %s: insieme CE da verificare vuoto, nessuna scrittura' % country]
+        if report.get('ok'):
+            failed_routes = gate.viewer_failures(report, ids)
+            if failed_routes:
+                return notes + ['COLLEGAMENTO id %d: %s' % item for item in failed_routes] + [
+                    'ESITO %s: collegamento CE non verificato, nessuna scrittura' % country]
+            notes.append('GATE menu: resolver e contenuto viewer verificati; callback SDL/gameplay NON PROVATI')
         verdicts = {i: gate.verdict(report, i, years) for i in ids} if report.get('ok') else {}
         # a cup, supercup or play-off that never starts its second edition has qualifications that do not add up
         for c in json.loads(ce)['competitions']:
@@ -2188,16 +2200,18 @@ def run(country, apply=False, years=2, root=ROOT):
             notes += ['NON GIOCATA id %d: controlla le DATE (una squadra ha gia una altra partita quel giorno)' % i
                       for i, v in sorted(verdicts.items()) if v.startswith('NOT_')]
             return notes + ['ESITO %s: VERIFICA NON SUPERATA (%s), nessuna scrittura' % (country, report.get('error') or 'competizione non accettata')]
+        if Path(root).resolve() != gate.ROOT.resolve():
+            return notes + ['ESITO %s: root diverso da quello di gate, nessuna scrittura' % country]
+        base = gate.baseline(years)
+        if not base.get('ok'):
+            return notes + ['ESITO %s: BASELINE NON VALIDA, nessuna scrittura' % country]
+        worse = gate.regressions(base, report, ids, years)
+        if worse:
+            return notes + ['REGRESSIONE id %d: %s' % pair for pair in worse] + ['ESITO %s: REGRESSIONI, nessuna scrittura' % country]
         if strict:
             import publish_files
-            if Path(root).resolve() != gate.ROOT.resolve() or Path(root).resolve() != publish_files.ROOT.resolve():
-                return notes + ['ESITO %s: root diverso da quello di gate/writer, nessuna scrittura' % country]
-            base = gate.baseline(years)
-            if not base.get('ok'):
-                return notes + ['ESITO %s: BASELINE NON VALIDA, nessuna scrittura' % country]
-            worse = gate.regressions(base, report, ids, years)
-            if worse:
-                return notes + ['REGRESSIONE id %d: %s' % pair for pair in worse] + ['ESITO %s: REGRESSIONI, nessuna scrittura' % country]
+            if Path(root).resolve() != publish_files.ROOT.resolve():
+                return notes + ['ESITO %s: root diverso da quello di writer, nessuna scrittura' % country]
             if not apply:
                 return notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))]
             # The stronger live-dispatch/witness gate is still pending. Never publish

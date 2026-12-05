@@ -1,3 +1,6 @@
+## 05/12/2026 — v00.13.394 PREPARED: v393 Windows compile repair
+User diagnostic v393 HEAD 7a98ad9c: Windows syntax precheck EXIT1 at menu_system.c:982, _viewCompetitionsMenu declared only in debug autoskip block. Add exact existing packed-object extern in SDL draw branch; no UI behavior or sporting/data/CAR change. ISO reconstructed guard/pointer harness before FAIL and after PASS all four configurations; actual full Windows build/link/GP/CONTINUE NP, all v393 runtime tests skipped. RG-CE-VIEW-394. Pending authorized commit; v393 remains branch HEAD.
+
 ## 05/12/2026 — v00.13.393 SOURCE: viewer CE/OG, turni, AUS picker, START
 Alias espliciti quattro coppe ENG/ITA, nome turno da metadata/stato CE, sigla a destra secondo route effettiva, NPL promotion A/B e A-League playoff dentro PROMOTION delle leghe. Frammento baked AUS 7 divisioni e lettore SDL segmento 256 ordinali; range globale AUS 54 vs 67 record resta aperto per compatibilità CAR, nessuna rimappatura. START scansione roster extras bulk e singolo probe identità. Regole/risultati/ID invariati; test aggiunto non eseguito, Windows/GP/CONTINUE/tempi v393 NP. Sessione v392 START 1440/770 ms, build SI, suite non tutta PASS (7 FAIL, 1 unclassified). RG-CE-VIEW-393 / RG-START-393 / RG-CE-CAPACITY.
 

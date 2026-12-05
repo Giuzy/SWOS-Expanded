@@ -5394,6 +5394,40 @@ static uint32_t chain_pool(const ExpCeDef *d,const ExpCeEdition *const *cur,uint
     pool_regional_order(d,pool,np);
     return np;
 }
+/* Read-only projection of the SAME pool membership used by the rollover.
+ * The current season must be identified, never reuse the initial JSON list
+ * as the membership of a successor. Refuse unknown/incomplete families. */
+int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t *used)
+{
+    const ExpCeDef *d=def_find(key.competition.stable_competition);
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    uint32_t pool[256],n=0u;
+    if(!used)return 0;
+    *used=0u;
+    if(!d || !ed || !out || !cap || d->world!=key.competition.world ||
+       d->origin!=EXP_CE_ORIGIN_LEAGUE || !d->pool_n || d->missing[0] ||
+       ed->block || ed->successor || !ed->nentrants ||
+       ed->state>=EXP_CE_ED_ARCHIVED || ed!=latest_edition_of(d->id))return 0;
+    if(league_family_independent(d) || d->divisions==1u) {
+        n=pool_roles(d,ed,pool,256u);
+        if(n==UINT32_MAX)return 0;
+    } else {
+        const ExpCeEdition *cur[16];
+        if(!d->divisions || d->divisions>16u ||
+           d->division>=d->divisions || !ExpCe_LeagueFamilyChainOk(d->country,d->comp_id) ||
+           d->division+1u!=d->divisions)return 0;
+        for(uint32_t i=0u;i<d->divisions;++i) {
+            cur[i]=latest_edition_of(ExpCe_LeagueCompetitionId(d->country,d->comp_id,(uint8_t)i));
+            if(!cur[i] || cur[i]->year!=ed->year || cur[i]->successor || cur[i]->block ||
+               !cur[i]->nentrants || cur[i]->state>=EXP_CE_ED_ARCHIVED)return 0;
+        }
+        n=chain_pool(d,cur,d->divisions,pool,256u,0u);
+        if(!n)return 0; /* an empty or over-capacity chain is not a certified list */
+    }
+    if(n>cap)return 0;
+    memcpy(out,pool,n*sizeof *out);
+    *used=n;return 1;
+}
 static int league_family_rollover(ExpandedUniversalRegistry *r,
                                   const ExpCeHost *host,const ExpCeDef *d0)
 {
@@ -6188,6 +6222,76 @@ int ExpCe_FirstMatchDay(const ExpCeDef *d,uint16_t year,int32_t *day)
     if(n>256u || !ExpCe_PlanPhaseDays(d,year,0u,0,n,days))return 0;
     *day=days[0];
     return 1;
+}
+/* First date of an exact phase. Prefer actual materialised fixtures. For
+ * relative phases require a real anchor, not the competition's first day.
+ * Only certified explicit dates or the same CE planning template are used. */
+int ExpCe_PhaseFirstMatchDay(const ExpandedUniversalRegistry *r,ExpandedEditionKey key,
+                             uint32_t phase,int32_t *day)
+{
+    const ExpCeDef *d=def_find(key.competition.stable_competition);
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    const ExpCePhaseDef *p;
+    int32_t first=INT32_MAX,earliest=key.start_day,days[256];
+    uint32_t n=1u;
+    if(!r || !d || !ed || !day || r->world!=key.competition.world ||
+       d->world!=key.competition.world || r->recovery_required)return 0;
+    if(phase==EXP_CE_PLAYOUT_PHASE && d->origin==EXP_CE_ORIGIN_LEAGUE) {
+        if(!ExpCe_PlayoutActive(d))return 0;
+        p=&d->playout;
+    } else {
+        if(phase>=d->nphases)return 0;
+        p=&d->phases[phase];
+    }
+    for(uint32_t i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        if(ExpandedEditionKey_Equal(f->key.edition,key) &&
+           EXP_CE_STAGE_PHASE(f->key.stage)==phase && f->day_index<first)first=f->day_index;
+    }
+    if(first!=INT32_MAX){*day=first;return 1;}
+    if(ed->block || ed->state>=EXP_CE_ED_COMPLETED || p->missing[0] || d->missing[0])return 0;
+    if(p==&d->playout) {
+        int32_t anchor=stage_last_day(r,key,0u);
+        if(ed->partial || ExpCe_PlayoutSkipped(r,d,ed) ||
+           anchor==INT32_MIN || !p->nrel || p->nrel!=p->match.legs)return 0;
+        *day=anchor+(int32_t)p->rel[0];return 1;
+    }
+    if(phase==0u && d->ranked_groups && d->ranked_rel_n) {
+        int32_t anchor=INT32_MIN;
+        for(uint32_t i=0u;i<d->ranked_groups;++i) {
+            const ExpCeEdition *src=NULL;
+            if(ranked_source(d,ed,d->ranked_leagues[i],&src)!=1)return 0;
+            int32_t a=stage_last_day(r,src->key,0u);
+            if(a==INT32_MIN)return 0;
+            if(a>anchor)anchor=a;
+        }
+        if(anchor==INT32_MIN)return 0;
+        *day=anchor+(int32_t)d->ranked_rel[0];return 1;
+    }
+    if(p->nrel) {
+        int32_t anchor;
+        if(p->rel_anchor>=phase || p->nrel!=p->match.legs)return 0;
+        anchor=stage_last_day(r,key,p->rel_anchor);
+        if(anchor==INT32_MIN)return 0;
+        *day=anchor+(int32_t)p->rel[0];return 1;
+    }
+    if(phase>0u) {
+        uint32_t prev=phase-1u;
+        if(p->parallel){while(prev>0u && d->phases[prev].parallel)--prev;if(prev>0u)--prev;}
+        const int32_t last=stage_last_day(r,key,prev);
+        if(last!=INT32_MIN && last+1+(int32_t)p->window.rest>earliest)
+            earliest=last+1+(int32_t)p->window.rest;
+    }
+    if(ed->year==d->first_year && p->ntie_days) {
+        for(uint32_t i=0u;i<p->ntie_days;++i)
+            if(p->tie_days[i]<first)first=p->tie_days[i];
+        if(first==INT32_MAX || first<earliest)return 0;
+        *day=first;return 1;
+    }
+    if(ed->year==d->first_year && p->ndays)n=p->ndays;
+    else if(p->kind==EXP_CE_PHASE_KNOCKOUT)n=p->match.legs;
+    if(!n || n>256u || !ExpCe_PlanPhaseDays(d,ed->year,phase,earliest,n,days))return 0;
+    *day=days[0];return 1;
 }
 int ExpCe_FixturePhase(const ExpandedUniversalFixture *f,uint8_t *kind,
                        uint8_t *meetings)

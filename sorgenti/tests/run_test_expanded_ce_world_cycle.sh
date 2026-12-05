@@ -20,7 +20,7 @@ done
   src/expanded_edition_archive.c src/expanded_universal_car.c \
   src/expanded_ce_rules.c src/expanded_ce_geo.c src/expanded_ce_table.c src/expanded_ce_discipline.c src/expanded_ce_engine.c src/expanded_ce_player_discipline.c src/expanded_player_identity.c src/expanded_ce_draw.c src/expanded_fifa_ranking.c src/expanded_ce_calendar_validator.c \
   src/expanded_ce_definitions.c src/expanded_universal_json_leagues.c \
-  src/expanded_universal_date_planner.c src/expanded_universal_world_catalog.c src/world_manifest.c src/expanded_universal_live.c src/expanded_ce_viewer.c -DEXP_CE_VIEWER_PURE=1 \
+  src/expanded_universal_date_planner.c src/expanded_universal_world_catalog.c src/world_manifest.c src/expanded_universal_live.c src/expanded_ce_viewer.c -DEXP_CE_VIEWER_PURE=1 -DEXP_CE_VIEWER_MANIFEST_TEST=1 \
   tests/test_expanded_ce_world_cycle.c "$DIR/mjson.o" -lm -o "$DIR/it_cycle"
 "$CC" -std=c11 -Wall -Wextra -Werror -Iinclude tests/test_ce_pool_multi.c -o "$DIR/pool_multi"
 "$DIR/pool_multi"

@@ -7,7 +7,7 @@
  * the JSON definition (phases: table / groups / knockout, legs) and the CE
  * state (participants, dates, results, winners): no per-competition code. */
 #include "expanded_ce_viewer.h"
-#ifndef EXP_CE_VIEWER_PURE
+#if !defined(EXP_CE_VIEWER_PURE) || defined(EXP_CE_VIEWER_MANIFEST_TEST)
 #include "world_manifest.h"
 #endif
 
@@ -95,11 +95,35 @@ static void cv_upper(char *s)
 }
 /* Country catalogue visibility does not depend on sporting readiness. */
 /* A new country's league is already its own row (the division of the manifest): no second button. */
-#ifdef EXP_CE_VIEWER_PURE
+#if defined(EXP_CE_VIEWER_PURE) && !defined(EXP_CE_VIEWER_MANIFEST_TEST)
 #define CV_HAS_ROW(id) 0
+#define CV_DIV_ID(country,division) 0u
 #else
 #define CV_HAS_ROW(id) WorldManifest_IsDivisionCompetition(id)
+#define CV_DIV_ID(country,division) WorldManifest_DivisionCompetition(country,division)
 #endif
+/* One resolver for native rows, manifest divisions and explicit aliases.
+ * No guess based on a country/name or the old career slot. */
+uint32_t ExpCeViewer_ResolveNative(uint8_t country,uint8_t type,uint8_t native_id,uint16_t division)
+{
+    uint32_t id=0u;
+    if(World_Current()!=WORLD_2627)return 0u;
+    if(type==0u && division<256u) {
+        id=CV_DIV_ID(country,division);
+        if(!id)id=ExpCe_LeagueCompetitionId(country,native_id,(uint8_t)division);
+        const ExpCeDef *d=ExpCe_Definition(id);
+        return d && d->world==WORLD_2627 && d->country==country?id:0u;
+    }
+    if(type!=1u && type!=2u)return 0u;
+    for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        if(!d || d->world!=WORLD_2627 || d->country!=country ||
+           d->viewer_native_id_plus_one!=(uint16_t)native_id+1u)continue;
+        if(id && id!=d->id)return 0u;
+        id=d->id;
+    }
+    return id;
+}
 static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
                                   char (*names)[40],uint32_t cap)
 {
@@ -442,9 +466,11 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
         cv_edition_label(ed,lab,sizeof lab);
         snprintf(t,sizeof t,"%s %s",nm,lab);
     } else snprintf(t,sizeof t,"%s",nm);
-    cv_begin(t);
+    if(!cv_begin(t)){s_n=0u;return;}
     if(!ed){
-        cv_add("NO EDITION IN THE COMPETITION ENGINE YET","",CV_COLOR_NORMAL);
+        cv_add("COMPETITION NOT STARTED","",CV_COLOR_NORMAL);
+        cv_add("START DATE UNAVAILABLE","",CV_COLOR_NORMAL);
+        if(d->missing[0])cv_add("DEFINITION DATA",d->missing,CV_COLOR_NORMAL);
         return;
     }
     for(i=0u;i<s_reg->fixture_count;++i) {
@@ -458,6 +484,7 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
         char s[32];
         snprintf(s,sizeof s,"%s",ed->block?"BLOCKED":ExpCe_StateName(ed->state));
         cv_add("STATUS",s,CV_COLOR_NORMAL);
+        if(ed->block && ed->why[0])cv_add("BLOCK REASON",ed->why,CV_COLOR_NORMAL);
         if(d->type!=0u || d->nphases>1u){
             cv_current_round(s_reg,ed,s,sizeof s);
             cv_add(ed->state==EXP_CE_ED_SCHEDULED?"NEXT ROUND":"CURRENT ROUND",s,CV_COLOR_NORMAL);
@@ -1131,14 +1158,12 @@ int ExpCeViewer_OpenManagerDefinition(uint32_t def_id)
     if(e && ExpCeViewer_OpenNativeManagerTable(e->key))return 1;
     return ExpCeViewer_OpenDefinition(def_id);
 }
-int ExpCeViewer_OpenDefinition(uint32_t def_id)
+static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
 {
-    const ExpCeDef *d=ExpCe_Definition(def_id);
-    const ExpCeEdition *e;
     if(!d || !ExpCeViewer_Active())return 0;
+    const uint32_t def_id=d->id;
     s_reg=ExpandedUniversal_CarRegistry();
-    if(!s_reg)return 0;
-    e=cv_pick_edition(def_id);
+    if(!s_reg || s_reg->recovery_required)return 0;
     /* CE cup buttons and native aliases with real fixtures use the original cup menu.
      * Mixed tournaments and non-materialised/archive views retain the
      * existing CE reader; never fabricate a native bracket. */
@@ -1167,6 +1192,56 @@ int ExpCeViewer_OpenDefinition(uint32_t def_id)
         if(s_pick==2){(void)ExpCeViewer_OpenQualifiers(def_id);continue;}
         if(s_pick!=1)return 1;
         (void)ExpCeViewer_OpenBasicRules(key);
+    }
+}
+int ExpCeViewer_OpenDefinition(uint32_t def_id)
+{
+    return cv_open_edition(ExpCe_Definition(def_id),cv_pick_edition(def_id));
+}
+static const ExpCeEdition *cv_club_edition(uint32_t def_id,ExpandedClubKey club)
+{
+    const ExpCeEdition *best=NULL;
+    for(uint32_t i=0u;i<ExpCe_EditionCount();++i) {
+        const ExpCeEdition *e=ExpCe_EditionAt(i);
+        if(!e || e->def_id!=def_id || e->successor || e->state>=EXP_CE_ED_ARCHIVED)continue;
+        for(uint32_t j=0u;j<e->nentrants;++j)
+            if(ExpandedClubKey_Equal(e->entrants[j].club,club)) {
+                if(!best || e->key.start_day>best->key.start_day ||
+                   (e->key.start_day==best->key.start_day && e->key.sequence>best->key.sequence))best=e;
+                break;
+            }
+    }
+    return best;
+}
+/* Use the existing paginated CE viewer, not a second set of career slots. */
+int ExpCeViewer_OpenClubList(void)
+{
+    ExpandedClubKey club={0};
+    extern void Expanded_ShowOfferSquadReadOnly(TeamFileEx *);
+    if(!ExpCeViewer_Active() || !ExpandedUniversalLive_ManagerBound() ||
+       !ExpandedUniversal_NativeTeamKey(&_careerTeam,&club))return 0;
+    for(;;) {
+        if(!cv_begin("COMPETITIONS"))return 0;
+        for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+            const ExpCeDef *d=ExpCe_DefinitionAt(i);
+            const ExpCeEdition *e=d?cv_club_edition(d->id,club):NULL;
+            if(!e)continue;
+            char nm[48],year[16];
+            cv_def_name(d,nm,sizeof nm);cv_edition_label(e,year,sizeof year);
+            CvLine *line=cv_add(nm,year,CV_COLOR_NORMAL);
+            if(!line)return 0;
+            line->sel=1u;line->arg=i+1u;
+        }
+        if(!s_n)cv_add("NO CONFIRMED CURRENT COMPETITIONS","",CV_COLOR_NORMAL);
+        { CvLine *line=cv_add("VIEW SQUAD","",CV_COLOR_HEAD);
+          if(line){line->sel=1u;line->arg=0u;} }
+        s_listMode=1;s_pick=-1;
+        if(!cv_show())return 0;
+        if(s_pick<0)return 1;
+        if(s_pick==0){Expanded_ShowOfferSquadReadOnly(&_careerTeam);continue;}
+        const ExpCeDef *d=ExpCe_DefinitionAt((uint32_t)s_pick-1u);
+        const ExpCeEdition *e=d?cv_club_edition(d->id,club):NULL;
+        if(e && !ExpCeViewer_OpenNativeManagerTable(e->key))(void)cv_open_edition(d,e);
     }
 }
 /* The OG competition list stores a pointer per row. A button row points at
@@ -1206,6 +1281,24 @@ int ExpCeViewer_OpenRecord(const void *rec)
     (void)ExpCeViewer_OpenDefinition(id);
     return 1;
 }
+/* Same read-only route for employed, CT, unemployed and offer picker. */
+int ExpCeViewer_OpenWorldSelection(uint8_t country,const void *rec,uint16_t division)
+{
+    const Competition *c=(const Competition *)rec;
+    uint32_t id;
+    if(!ExpCeViewer_Active() || !rec || (uintptr_t)rec<256u ||
+       rec==(const void *)(uintptr_t)-1 || rec==(const void *)(uintptr_t)-2)return 0;
+    id=ExpCeViewer_RecordDefinition(rec);
+    if(!id) {
+        id=ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,division);
+        if(!id)return 0;
+        const ExpCeDef *d=ExpCe_Definition(id);
+        extern int ExpandedUniversal_OGBoardViewLeague(uint8_t,const uint8_t *,uint16_t);
+        if(d && d->type==0u && c->type==0 &&
+           ExpandedUniversal_OGBoardViewLeague(country,(const uint8_t *)rec,division))return 1;
+    }
+    return ExpCeViewer_OpenDefinition(id);
+}
 const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16_t division)
 {
     const Competition *c=(const Competition *)rec;
@@ -1215,11 +1308,8 @@ const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16
     if(!ExpCeViewer_Active())return "OG";
     id=ExpCeViewer_RecordDefinition(rec);
     if(id)return ExpCe_Definition(id)?"CE":"N/A";
-    if(c->type==0 && division<256u){
-        id=WorldManifest_DivisionCompetition(country,division);
-        if(!id)id=ExpCe_LeagueCompetitionId(country,c->compId,(uint8_t)division);
-        return ExpCe_Definition(id)?"CE":"N/A";
-    }
+    id=ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,division);
+    if(id)return "CE";
     /* In a modern career an unconverted original row is not a second
      * active sporting owner: the WORLD viewer refuses its native route. */
     return "N/A";
@@ -1233,7 +1323,7 @@ int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec)
        !d->viewer_native_id_plus_one || !rec || (uintptr_t)rec<256u ||
        rec==(const void *)(uintptr_t)-1 || rec==(const void *)(uintptr_t)-2)return 0;
     return (c->type==1 || c->type==2) &&
-        (uint16_t)((uint8_t)c->compId+1u)==d->viewer_native_id_plus_one;
+        ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,0xffffu)==def_id;
 }
 /* Competitions of a country with a CE button; replace an original row if
  * the definition declares its explicit native menu alias, else append. */

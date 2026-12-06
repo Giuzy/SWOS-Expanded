@@ -175,10 +175,12 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
     tmp.visible[CE_X_RELATED]=(uint8_t)ExpCeViewer_HasQualifiers(d->id);
     s_ceExtra=tmp;
 }
-static void ce_native_cup_rules(MenuEntry *entry)
+extern char _aStats[];
+static int ce_stats_for_edition(ExpandedEditionKey key);
+static void ce_native_cup_stats(MenuEntry *entry)
 {
     (void)entry;
-    if(s_ceNativeCup.active)(void)ExpCeViewer_OpenBasicRules(s_ceNativeCup.edition);
+    if(s_ceNativeCup.active)(void)ce_stats_for_edition(s_ceNativeCup.edition);
     DrawMenu();
 }
 static void ce_native_cup_qualifiers(MenuEntry *entry)
@@ -214,8 +216,8 @@ static void ce_native_cup_draw(void)
         _menuEntries[i].rightEntry=10;
     }
     _menuEntries[10].isInvisible=0;
-    _menuEntries[9].fg=(uintptr_t)"RULES";
-    _menuEntries[9].onSelect=ce_native_cup_rules;
+    _menuEntries[9].fg=(uintptr_t)_aStats;
+    _menuEntries[9].onSelect=ce_native_cup_stats;
     _menuEntries[9].isInvisible=_menuEntries[9].isDisabled=0;
     _menuEntries[9].leftEntry=s_ceNativeCup.n>6u?17:-1;
     _menuEntries[9].rightEntry=10;
@@ -223,7 +225,7 @@ static void ce_native_cup_draw(void)
     _menuEntries[10].leftEntry=9;
     _menuEntries[10].upEntry=s_ceNativeCup.n>6u?17:-1;
     if(ExpCeViewer_HasQualifiers(s_ceNativeCup.edition.competition.stable_competition)) {
-        MenuEntry *q=&_menuEntries[8];             /* left of RULES, same row */
+        MenuEntry *q=&_menuEntries[8];             /* left of original STATS, same row */
         const ExpCeDef *qd=ExpCe_Definition(s_ceNativeCup.edition.competition.stable_competition);
         q->content=ENTRY_STRING;q->fg=(uintptr_t)(qd && qd->origin==EXP_CE_ORIGIN_LEAGUE?"PLAY-OFFS":"QUALIFYING");q->stringFlags=_menuEntries[9].stringFlags;
         q->background=_menuEntries[9].background;q->bgColor=_menuEntries[9].bgColor;
@@ -393,7 +395,6 @@ static struct {
     uint16_t s1,s2;
 } s_ceCupBoard;
 static int ce_cup_board_is_active(void){return s_ceCupBoard.active;}
-extern char _aStats[];
 static void ce_cup_board_stats_select(MenuEntry *e);
 static int ce_cup_board_rows(void)
 {
@@ -534,27 +535,45 @@ static void ce_cup_board_next(void)
  * clubs of the CE edition (same as the CE league board does with its table).
  * Only the DIY fields read by SetupDIYCompetitionStatsMenu are written, on the
  * copy that ExpandedUniversal_OGCupBoardPresent restores when the board closes. */
-static void ce_cup_board_stats(void)
+static int ce_stats_for_edition(ExpandedEditionKey key)
 {
-    const ExpCeEdition *ed=ExpCe_Edition(s_ceCupBoard.edition);
-    const ExpCeDef *d=ExpCe_Definition(s_ceCupBoard.edition.competition.stable_competition);
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
     DIYCompetitionEx *c=&_diyCompetitionStart;
+    static DIYCompetitionEx saved;
+    uint16_t ids[64];
     uint32_t i,n=0u;
-    if(!s_ceCupBoard.active || !ed || !d)return;
-    c->base.competitionType=DIY_CUP;
-    c->base.hasGroups=0;
-    snprintf((char *)c->base.competitionName,sizeof c->base.competitionName,"%.35s",d->name);
+    if(!ed || !d)return 0;
     for(i=0u;i<ed->nentrants && n<64u;++i) {
         const TeamFileEx *t=ExpandedUniversalCatalog_Roster(ed->entrants[i].club);
         if(!t)continue;
-        BE_WRITE_U16((uint8_t *)&c->cupTeamIds[n],PACK_BE_U16(t->team.countryNumber,t->team.teamOrdinal));
-        ++n;
+        ids[n++]=PACK_BE_U16(t->team.countryNumber,t->team.teamOrdinal);
     }
-    if(!n)return;
+    if(!n)return 0;
+    /* Existing OG VIEW SQUADS buffer is 64; the exact CE scorer list
+     * is independent of it and includes every actual scorer. */
+    if(n!=ed->nentrants)fprintf(stderr,"[ce-stats] OG_SQUAD_SCOPE_LIMIT edition=%u visible=%u entrants=%u\n",
+            (unsigned)key.competition.stable_competition,(unsigned)n,(unsigned)ed->nentrants);
+    const uint16_t oldSlot=_diyUnknownWord_2C,oldN=_diyNumberOfTeams,oldType=_diyCompetitionType;
+    uint8_t *const oldName=_diyNameOfCompetitionPtr,*const oldTeams=_diyTeamsBufferPtr;
+    memcpy(&saved,c,sizeof saved);
+    c->base.competitionType=d->type==0u?DIY_LEAGUE:DIY_CUP;
+    c->base.hasGroups=0;
+    snprintf((char *)c->base.competitionName,sizeof c->base.competitionName,"%.35s",d->name);
+    for(i=0u;i<n;++i) {
+        uint8_t *dst=c->base.competitionType==DIY_CUP?(uint8_t *)&c->cupTeamIds[i]:
+                        (uint8_t *)&c->matchData.league.leagueTeamIds[i];
+        BE_WRITE_U16(dst,ids[i]);
+    }
     c->base.numTeams=(int16_t)n;
     SetupDIYCompetitionStatsMenu();
+    memcpy(c,&saved,sizeof saved);
+    _diyUnknownWord_2C=oldSlot;_diyNumberOfTeams=oldN;_diyCompetitionType=oldType;
+    _diyNameOfCompetitionPtr=oldName;_diyTeamsBufferPtr=oldTeams;
+    return 1;
 }
-static void ce_cup_board_stats_select(MenuEntry *e){(void)e;ce_cup_board_stats();}
+static void ce_cup_board_stats_select(MenuEntry *e)
+{(void)e;if(s_ceCupBoard.active)(void)ce_stats_for_edition(s_ceCupBoard.edition);}
 static int ce_cup_seq_cmp(const void *a,const void *b)
 {
     const uint64_t x=*(const uint64_t *)a,y=*(const uint64_t *)b;

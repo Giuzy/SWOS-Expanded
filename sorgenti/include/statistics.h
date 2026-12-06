@@ -32,7 +32,7 @@ void TopGoalScorersMenu_0(void);
 void StatsHighestScorerList(void);
 #ifdef SWOS_SDL_BUILD
 #include "expanded_competition_identity.h"
-/* Pending caller: must establish complete witness coverage before use. */
+/* Original scorer menu; incomplete edition attribution explicitly marked TEST. */
 int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete);
 /* Reads the currently mounted native CE board/cup, never a global last-viewed id. */
 int ExpandedUniversal_StatsEdition(ExpandedEditionKey *out);

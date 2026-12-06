@@ -45,6 +45,8 @@ int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec);
 /* Opens the viewer of a competition definition (edition chosen by the CE). */
 int ExpCeViewer_OpenDefinition(uint32_t def_id);
 int ExpCeViewer_OpenManagerDefinition(uint32_t def_id);
+/* Native OG STATS for a materialised edition, including generic WORLD views. */
+int ExpCeViewer_OpenEditionStats(ExpandedEditionKey key);
 int ExpCeViewer_OpenNativeManagerTable(ExpandedEditionKey key);
 int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key);
 void ExpCeViewer_DefName(uint32_t def_id,char *out,size_t n);

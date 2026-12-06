@@ -375,7 +375,8 @@
 /* v00.13.394 candidate: declare existing packed competition menu in SDL draw scope. */
 /* v395: original VIEW COMPETITIONS, club scorer scope, rules provenance tags. */
 /* v396: own squad OG scorer counters, native phase routing, edition scorer foundation. */
-#define SWOS_EXPANDED_VERSION "00.13.396"
+/* v397: original OG scorer counters for all clubs, exact CE edition STATS. */
+#define SWOS_EXPANDED_VERSION "00.13.397"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

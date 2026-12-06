@@ -293,6 +293,8 @@ static int exp_native_prepare_inner(
 /* v342 (user 27/11/2026): F12+1 WIN / F12+2 LOSE ALWAYS act on the manager's CE result
  * record (same rule as the OG ExpandedDebug_ForceScore: the match itself is unchanged).
  * A forced result is decided in regulation: no extra time / shoot-out flags. */
+static unsigned s_pid_own_goals;
+static int s_pid_debug;
 static void exp_native_debug_result(const ExpandedUniversalNativeMatch *c,ExpandedFixtureScore *s)
 {
     extern int ExpandedDebug_ResultMode(void);
@@ -300,6 +302,7 @@ static void exp_native_debug_result(const ExpandedUniversalNativeMatch *c,Expand
     uint16_t h,a;
     if(!c || !s || !ExpandedDebug_ResultMode() ||
        (c->home!=&_careerTeam && c->away!=&_careerTeam))return;
+    s_pid_debug=1;
     h=s->home;a=s->away;
     ExpandedDebug_ForceScore(c->home==&_careerTeam,&h,&a);
     s->home=h;s->away=a;s->penalties_home=0;s->penalties_away=0;s->flags=0;
@@ -693,6 +696,7 @@ static int exp_universal_native_quick_result(
      * are not modified by this invalidation (RG-QUICK-STATUS-SYMMETRY). */
     c->home->team.playerValuesDirty=TEAM_VALUES_DIRTY;
     c->away->team.playerValuesDirty=TEAM_VALUES_DIRTY;
+    const uint8_t own_h=(uint8_t)c->home->team.writesZeroHere,own_a=(uint8_t)c->away->team.writesZeroHere;
     {   const uint64_t perf_q=ExpPerf_NowUs();   /* v00.13.376 inner OG scorer only */
     CalculateViewResult(&scoring.base,(uint16_t)c->og_mode_flag,
         (uint16_t)(c->minimum_substitutes>5?5:c->minimum_substitutes),
@@ -753,6 +757,8 @@ static int exp_universal_native_quick_result(
     witness->day_index=fixture->day_index;
     witness->score=(ExpandedFixtureScore){home,away,s_quick_pen_home,
                                           s_quick_pen_away,s_quick_flags};
+    s_pid_own_goals=(uint8_t)(c->home->team.writesZeroHere-own_h)+
+                    (uint8_t)(c->away->team.writesZeroHere-own_a);
     {   /* v00.13.355 cards of the ORIGINAL QUICK status pass, same routine for
          * both sides (no CPU advantage); unknown when a side was skipped */
         uint16_t dh=0u,da=0u;
@@ -779,6 +785,27 @@ static int exp_universal_native_quick_result(
     }
     return 1;
 }
+/* Only OG-authored goals; unknown identity is a coverage gap, not an
+ * invented player or a second score writer. Preserve national/PD linkage. */
+static void pid_witness_slot(ExpandedUniversalMatchWitness *w,TeamFileEx *t,
+                             unsigned side,unsigned idx,unsigned goals,
+                             uint32_t recorded[2],int *known)
+{
+    uint32_t pid=0u;
+    if(idx<32u)pid=pid_of_slot(t,idx);
+    if(!pid && goals && idx<32u && t && !pid_is_national(t)) {
+        const PlayerFile *p=pd_player(t,(uint16_t)idx);
+        if(p)pid=ExpPid_ForClubScorer(pid_team_no(t),(uint8_t)idx,
+                                      (const char *)p->playerName,p->nationality);
+    }
+    if(!pid || goals>UINT8_MAX || w->nps>=EXP_WITNESS_MAX_PSTATS) {
+        if(goals)*known=0;
+        return;
+    }
+    w->ps_pid[w->nps]=pid;w->ps_side[w->nps]=(uint8_t)side;
+    w->ps_app[w->nps]=1u;w->ps_goals[w->nps]=(uint8_t)goals;
+    ++w->nps;recorded[side]+=goals;
+}
 static int exp_native_run_inner(
     void *user,const ExpandedUniversalFixture *fixture,
     ExpandedUniversalMatchWitness *witness);
@@ -790,7 +817,7 @@ int ExpandedUniversal_NativeRunOriginal(
 {
     int r;
     uint64_t perf_t0=ExpPerf_NowUs();
-    s_pd_path=0u;
+    s_pd_path=0u;s_pid_own_goals=0u;s_pid_debug=0;
     r=exp_native_run_inner(user,fixture,witness);
     ExpPerf_Add(EXP_MPF_OG,perf_t0);
     perf_t0=ExpPerf_NowUs();
@@ -803,52 +830,46 @@ int ExpandedUniversal_NativeRunOriginal(
                 const uint32_t pid=pid_of_slot(witness->pc_side[i]?s_pid_away:s_pid_home,witness->pc_player[i]);
                 if(pid)witness->pc_player[i]=0x80000000u|pid;
             }
+            uint32_t recorded[2]={0u,0u};
+            int known=ExpPid_Ready() && !s_pid_debug;
             witness->nps=0u;
             if(s_pd_path==2u) {
                 extern TeamGame _topTeamInGame,_bottomTeamInGame;
+                s_pid_own_goals=(unsigned)(uint8_t)_topTeamInGame.numOwnGoals+
+                                (unsigned)(uint8_t)_bottomTeamInGame.numOwnGoals;
                 for(side=0;side<2u;++side) {
                     TeamGame *tg=side?&_bottomTeamInGame:&_topTeamInGame;
                     const unsigned n=ExpBench_RecordCount(tg);
-                    for(i=0;i<n && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {
+                    for(i=0;i<n;++i) {
                         const PlayerInfo *pi=ExpBench_RecordAt(tg,i);
-                        if((uint8_t)pi->playerIndex>=32u || (i>=11u && !pi->halfPlayed && !pi->goalsScored))continue;
-                        const uint32_t pid=pid_of_slot(side?s_pid_away:s_pid_home,(uint8_t)pi->playerIndex);
-                        if(!pid)continue;
-                        witness->ps_pid[witness->nps]=pid;witness->ps_side[witness->nps]=(uint8_t)side;
-                        witness->ps_app[witness->nps]=1u;witness->ps_goals[witness->nps]=(uint8_t)(pi->goalsScored>0?pi->goalsScored:0);
-                        ++witness->nps;
+                        if(!pi){known=0;continue;}
+                        if(pi->goalsScored<0){known=0;continue;}
+                        if(i>=11u && !pi->halfPlayed && !pi->goalsScored)continue;
+                        pid_witness_slot(witness,side?s_pid_away:s_pid_home,side,
+                                         (uint8_t)pi->playerIndex,(unsigned)pi->goalsScored,
+                                         recorded,&known);
                     }
                 }
             } else {
-                TeamFileEx *st[32];uint8_t si[32];
-                const int ns=MatchSim_QuickScorers(st,si,32u);
                 for(side=0;side<2u;++side) {
                     TeamFileEx *t=side?s_pid_away:s_pid_home;
                     const uint8_t *nums=MatchSim_MatchdayOrder(t);
+                    uint32_t played=0u;
                     if(!nums)nums=t==&_careerTeam?_currentMatchPlayers:t->team.playerNumbers;
-                    for(i=0;i<11u && witness->nps<EXP_WITNESS_MAX_PSTATS;++i) {   /* OG QUICK line-up: first 11 */
-                        const uint32_t pid=pid_of_slot(t,nums[i]);
-                        int g,goals=0;
-                        if(!pid)continue;
-                        for(g=0;g<ns;++g)if(st[g]==t && si[g]==nums[i])++goals;
-                        witness->ps_pid[witness->nps]=pid;witness->ps_side[witness->nps]=(uint8_t)side;
-                        witness->ps_app[witness->nps]=1u;witness->ps_goals[witness->nps]=(uint8_t)goals;
-                        ++witness->nps;
-                    }
-                    /* A scoring substitute has a proven appearance. No invented
-                     * appearance for other speculative OG remap candidates. */
-                    for(int g=0;g<ns && witness->nps<EXP_WITNESS_MAX_PSTATS;++g) {
-                        if(st[g]!=t || si[g]>=32u)continue;
-                        const uint32_t pid=pid_of_slot(t,si[g]);
-                        if(!pid)continue;
-                        unsigned k;for(k=0;k<witness->nps;++k)if(witness->ps_side[k]==side && witness->ps_pid[k]==pid)break;
-                        if(k<witness->nps)continue;
-                        unsigned goals=0;for(int j=0;j<ns;++j)if(st[j]==t && si[j]==si[g])++goals;
-                        witness->ps_pid[k]=pid;witness->ps_side[k]=(uint8_t)side;
-                        witness->ps_app[k]=1u;witness->ps_goals[k]=(uint8_t)goals;++witness->nps;
+                    for(i=0;i<11u;++i)if(nums[i]<32u)played|=UINT32_C(1)<<nums[i];
+                    for(i=0;i<32u;++i) {
+                        const unsigned goals=MatchSim_QuickGoalCount(side,i);
+                        if(!goals && !(played&(UINT32_C(1)<<i)))continue;
+                        /* OG's own per-slot counters include scoring substitutes
+                         * and extra time without the former 32-goal event cap. */
+                        pid_witness_slot(witness,t,side,i,goals,recorded,&known);
                     }
                 }
             }
+            witness->ps_complete=(uint8_t)(known &&
+                recorded[0]<=witness->score.home && recorded[1]<=witness->score.away &&
+                recorded[0]+recorded[1]+s_pid_own_goals==
+                    (uint32_t)witness->score.home+witness->score.away);
         }
         if(s_pid_home && s_pid_away)pid_sync(s_pid_home,s_pid_away,1);
     }
@@ -895,6 +916,7 @@ static int exp_native_run_inner(
             return 1;
         }
         if(ExpCeAdmin_Decide(fixture,&admin,&why)) {
+            witness->ps_complete=1u; /* no OG player scored an administrative goal */
             witness->key=fixture->key;witness->home=fixture->home;
             witness->away=fixture->away;witness->day_index=fixture->day_index;
             witness->score=admin;witness->valid=1u;

@@ -28,7 +28,7 @@
 #include "expanded_competition_identity.h"
 
 #define EXP_PID_NAME 23u
-enum { EXP_PID_LINKED = 1, EXP_PID_NATIONAL_ONLY = 2, EXP_PID_TO_VERIFY = 3 };
+enum { EXP_PID_LINKED = 1, EXP_PID_NATIONAL_ONLY = 2, EXP_PID_TO_VERIFY = 3, EXP_PID_CLUB_ONLY = 4 };
 enum { EXP_PID_KIND_CLUB = 0, EXP_PID_KIND_NATIONAL = 1, EXP_PID_KIND_ANY = 0xFF };
 
 typedef struct ExpPidPerson {
@@ -45,6 +45,7 @@ typedef struct ExpPidPerson {
 
 void ExpPid_Reset(void);
 uint32_t ExpPid_Count(void);
+int ExpPid_HasData(void); /* includes edition coverage even without persons */
 int ExpPid_Ready(void);
 /* build: every national player, then every club player of the world */
 void ExpPid_BuildBegin(void);
@@ -55,6 +56,9 @@ const ExpPidPerson *ExpPid_At(uint32_t i);
 const ExpPidPerson *ExpPid_Get(uint32_t pid);
 uint32_t ExpPid_ForNational(uint16_t team,uint8_t idx);
 uint32_t ExpPid_ForClub(uint16_t team,uint8_t idx,const char *name,int8_t nationality);
+/* Exact OG club scorer record, distinct from national/discipline linkage.
+ * Created only for a scorer without a verified shared-person identity. */
+uint32_t ExpPid_ForClubScorer(uint16_t team,uint8_t idx,const char *name,int8_t nationality);
 /* the club record moved (transfer/loan): new cached location */
 void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx);
 uint32_t ExpPid_CountStatus(uint8_t status);
@@ -65,6 +69,12 @@ int ExpPid_RecordMatch(uint64_t event_id,uint32_t competition,uint32_t n,const u
 int ExpPid_RecordEditionMatch(uint64_t event_id,ExpandedEditionKey edition,uint32_t n,
                               const uint32_t *pids,const uint8_t *kind,
                               const uint8_t *apps,const uint8_t *goals);
+/* Store complete OG witness counts with edition aggregates, in the same event transaction. */
+int ExpPid_RecordEditionWitness(uint64_t event_id,ExpandedEditionKey edition,uint32_t n,
+                                const uint32_t *pids,const uint8_t *kind,
+                                const uint8_t *apps,const uint8_t *goals,int complete);
+uint32_t ExpPid_EditionCoverage(ExpandedEditionKey edition);
+void ExpPid_PruneEdition(ExpandedEditionKey edition);
 int ExpPid_EditionStats(uint32_t pid,ExpandedEditionKey edition,uint8_t kind,
                        uint32_t *apps,uint32_t *goals);
 /* Read-only top-k, exact edition and participant kind. Does not certify coverage. */

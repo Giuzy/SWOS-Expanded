@@ -553,6 +553,11 @@ int MatchSim_QuickScorers(TeamFileEx **team,uint8_t *idx,unsigned cap)
     for(i=0;i<s_qgN && i<cap;++i){team[i]=s_qgTeam[i];idx[i]=s_qgIdx[i];}
     return (int)i;
 }
+uint8_t MatchSim_QuickGoalCount(unsigned side,unsigned file_slot)
+{
+    if(side>1u || file_slot>=32u)return 0u;
+    return (side?_team2GoalCounterByPlayer:_team1GoalCounterByPlayer)[file_slot];
+}
 static uint16_t s_qpcPlayer[24];
 int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap)
 {

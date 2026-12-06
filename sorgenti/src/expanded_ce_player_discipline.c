@@ -279,7 +279,7 @@ char *ExpPd_Encode(void)
             (unsigned)r->yellows,(unsigned)r->susp_y,(unsigned)r->susp_r);
     }
     if(o>=cap){free(t);return NULL;}
-    if(ExpPid_Count()) {   /* v00.13.360 shared identity in the same section */
+    if(ExpPid_HasData()) {   /* shared identity/edition coverage in the same section */
         char *pi=ExpPid_Encode();
         char *u;
         if(!pi){free(t);return NULL;}

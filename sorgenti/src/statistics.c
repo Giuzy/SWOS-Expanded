@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include "expanded_player_identity.h"
 #include "expanded_ce_engine.h"
+#include "expanded_universal_car.h"
 #include "expanded_universal_world_catalog.h"
 #include "squad_extras.h"
 #endif
@@ -601,8 +602,7 @@ static void PopulateOwnClubScorers(void)
     fprintf(stderr,"[og-scorers-view] source=CAREER_TEAM_ONLY players=%u rows=%u columns=4 readonly=1\n",
             (unsigned)_careerNumPlayers,n);
 }
-/* Candidate CE reader: same packed OG menu, no legacy byte-score table.
- * Not enabled by StatsHighestScorerList until identity and coverage are proven. */
+/* Exact CE reader: same packed OG menu, no legacy byte-score table. */
 static struct {
     int active;
     uint32_t n;
@@ -1200,6 +1200,31 @@ void TopGoalScorersMenu_0(void)
 __attribute__((used, externally_visible))
 void StatsHighestScorerList(void)
 {
+#ifdef SWOS_SDL_BUILD
+    ExpandedEditionKey key;
+    if(ExpandedUniversal_StatsEdition(&key)) {
+        const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+        const ExpCeEdition *ed=ExpCe_Edition(key);
+        uint32_t played=0u,materialised=0u;
+        int known=r && !r->recovery_required && r->fixture_count==r->ledger.count &&
+                  ed && ed->state<EXP_CE_ED_ARCHIVED;
+        if(known)for(uint32_t i=0u;i<r->fixture_count;++i) {
+            if(!ExpandedEditionKey_Equal(r->fixtures[i].key.edition,key))continue;
+            ++materialised;
+            if(!ExpandedFixtureKey_Equal(r->fixtures[i].key,r->ledger.entries[i].key)){
+                known=0;break;
+            }
+            if(r->ledger.entries[i].state==EXP_FIXTURE_PLAYED)++played;
+        }
+        const uint32_t witnessed=ExpPid_EditionCoverage(key);
+        known=known && materialised && witnessed==played;
+        fprintf(stderr,"[ce-scorers] edition=%u played=%u witnessed=%u coverage=%s\n",
+                (unsigned)key.competition.stable_competition,(unsigned)played,
+                (unsigned)witnessed,known?"COMPLETE":"TEST");
+        (void)Expanded_ShowCeEditionScorers(key,known);
+        return; /* Never fall back to another competition's OG byte column. */
+    }
+#endif
     uint8_t *namePtr = _diyNameOfCompetitionPtr;
     int16_t statIdx = (int16_t)_diyUnknownWord_2C;
     ShowCompetitionTopScorers(statIdx, namePtr);
@@ -1207,15 +1232,14 @@ void StatsHighestScorerList(void)
 
 
 #ifdef SWOS_SDL_BUILD
-/* Read-only native renderer entry point. The caller must have proved
- * complete scorer coverage (not just one PI02 row or a matching score).
- * A missing historical scorer list must never look like a real empty one. */
+/* Read-only native renderer; TEST marks incomplete attribution, including
+ * legacy/historical fixtures without individual scorer data. */
 int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete)
 {
     const ExpCeEdition *ed=ExpCe_Edition(key);
     const ExpCeDef *d=ExpCe_Definition(key.competition.stable_competition);
     uintptr_t oldTitle=_diyStatsName;
-    if(!coverage_complete || !ed || !d || s_ceScorer.active ||
+    if(!ed || !d || s_ceScorer.active ||
        key.competition.world!=(uint16_t)World_Current())return 0;
     memset(&s_ceScorer,0,sizeof s_ceScorer);
     const uint8_t kind=ed->participant_kind==EXP_PARTICIPANT_NATIONAL?
@@ -1229,17 +1253,25 @@ int Expanded_ShowCeEditionScorers(ExpandedEditionKey key,int coverage_complete)
         const uint16_t raw=kind==EXP_PID_KIND_NATIONAL?p->nat_team:p->club_team;
         const uint8_t idx=kind==EXP_PID_KIND_NATIONAL?p->nat_idx:p->club_idx;
         if(raw!=0xffffu)team=ExpandedUniversalCatalog_RosterByRaw(raw);
-        if(team && idx<16u)pf=&team->players[idx];
+        if(kind==EXP_PID_KIND_CLUB && raw==_selTeamNumber && !_youreSacked &&
+           raw==BE_READ_U16((const uint8_t *)&_careerTeam) && idx<32u) {
+            team=&_careerTeam;
+            pf=(const PlayerFile *)(club_scorer_player(idx)+sizeof(TeamFile));
+        } else if(team && idx<16u)pf=&team->players[idx];
         else if(team && kind==EXP_PID_KIND_CLUB && idx<32u)
             pf=SquadExtras_PeekBenchRecord(raw,idx);
-        /* Cached location is not proof after transfer; never print an unrelated club. */
-        if(!pf || pf->nationality!=p->nationality ||
-           strncmp((const char *)pf->playerName,p->name,EXP_PID_NAME-1u))team=NULL;
-        snprintf(s_ceScorer.name[i],sizeof s_ceScorer.name[i],"%.22s",p->name);
+        /* Club-only identity is explicitly the club at attribution. Linked
+         * persons have a mutable cached location, which needs validation. */
+        if(p->status!=EXP_PID_CLUB_ONLY &&
+           (!pf || pf->nationality!=p->nationality ||
+            strncmp((const char *)pf->playerName,p->name,EXP_PID_NAME-1u)))team=NULL;
+        const char *surname=strrchr(p->name,' ');
+        snprintf(s_ceScorer.name[i],sizeof s_ceScorer.name[i],"%.22s",surname?surname+1:p->name);
         snprintf(s_ceScorer.team[i],sizeof s_ceScorer.team[i],"(%.17s)",
                  team?(const char *)team->team.teamName:"TEAM UNKNOWN");
     }
-    snprintf(s_ceScorer.title,sizeof s_ceScorer.title,"%.36s %u",d->name,(unsigned)ed->year);
+    snprintf(s_ceScorer.title,sizeof s_ceScorer.title,
+             coverage_complete?"%.36s %u":"TEST %.31s %u",d->name,(unsigned)ed->year);
     s_ceScorer.active=1;
     _diyStatsName=(uintptr_t)s_ceScorer.title;
     ShowMenu(_competitionTopGoalScorersMenu);

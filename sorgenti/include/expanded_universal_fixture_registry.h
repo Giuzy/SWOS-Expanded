@@ -65,8 +65,8 @@ typedef struct ExpandedUniversalMatchWitness {
     uint8_t pc_side[EXP_WITNESS_MAX_PCARDS], pc_yellow[EXP_WITNESS_MAX_PCARDS], pc_red[EXP_WITNESS_MAX_PCARDS];
     uint32_t pc_player[EXP_WITNESS_MAX_PCARDS];   /* v00.13.360 0x80000000|person id, else team-file index */
     /* v00.13.360 shared identity: appearances and goals of the tracked persons */
-    uint8_t nps;
-#define EXP_WITNESS_MAX_PSTATS 40u
+    uint8_t nps,ps_complete; /* original scorer + own goals reconcile to result, or administrative result */
+#define EXP_WITNESS_MAX_PSTATS 64u /* both OG file rosters, not a cap on number of goals */
     uint32_t ps_pid[EXP_WITNESS_MAX_PSTATS];
     uint8_t ps_side[EXP_WITNESS_MAX_PSTATS], ps_app[EXP_WITNESS_MAX_PSTATS], ps_goals[EXP_WITNESS_MAX_PSTATS];
 } ExpandedUniversalMatchWitness;

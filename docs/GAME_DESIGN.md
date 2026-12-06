@@ -1,3 +1,6 @@
+## 06/12/2026 — Goal scorers (explicit user decision)
+Use original OG scorers in QUICK RESULT and PLAY/COACH for all teams. The manager's TOP GOAL SCORERS remains own squad only; the user estimates normally up to six competitions, not a hard data limit. For CPU, WORLD -> selected competition -> original STATS -> HIGHEST SCORER LIST is sufficient; no extra CPU club-wide scorer screen. TEST labels acceptable when attribution incomplete. CE stores exact edition aggregates from OG results; no invented goals or historical redistribution. v397 retains OG visible layout and existing four manager counters (extra visible columns not yet designed/approved). Native cup STATS restored, CE rules via COMPETITION INFO; generic active WORLD uses same OG stats modal. Historical/archived details are not invented. RG-CE-SCORERS-397; source implementation does not prove Windows gameplay.
+
 ## 05/12/2026 — TOP GOAL SCORERS (manager squad)
 
 The original OG career scorer menu reads only the currently managed squad, including EXTRA slots present in the career buffer; total includes all four existing PlayerFile.goalStats counters. Keep original OG geometry (three individual columns and total). Do not use competition-wide CPU aggregates for this menu. Exact CE competition writer routing must be verified; never redistribute historical totals by guess.

@@ -1190,8 +1190,17 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
             snprintf(line->left,sizeof line->left,"RULES");
             line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=1u;
         }
+        /* Generic views keep their existing layout. STATS opens the same
+         * OG menu as the native table/cup, with the exact selected edition. */
+        if(e && e->state<EXP_CE_ED_ARCHIVED && e->nentrants && s_lines && s_n<CV_MAX_LINES) {
+            memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
+            ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
+            snprintf(line->left,sizeof line->left,"STATS");
+            line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=3u;
+        }
         s_listMode=1;s_pick=-1;
         if(!cv_show())return 0;
+        if(s_pick==3){(void)ExpCeViewer_OpenEditionStats(key);continue;}
         if(s_pick==2){(void)ExpCeViewer_OpenQualifiers(def_id);continue;}
         if(s_pick!=1)return 1;
         (void)ExpCeViewer_OpenBasicRules(key);

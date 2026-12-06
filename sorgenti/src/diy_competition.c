@@ -11003,11 +11003,24 @@ static void ce_strength_publish(unsigned board,uint64_t event)
 #include "expanded_ce_native_view_links.h"
 /* Exact competition scope while its original native board is mounted.
  * Do not consult stat columns, selected roster or the previous viewer. */
+static int s_ceExplicitStats;
+static ExpandedEditionKey s_ceExplicitStatsKey;
+int ExpCeViewer_OpenEditionStats(ExpandedEditionKey key)
+{
+    int ok;
+    const ExpCeEdition *ed=ExpCe_Edition(key);
+    if(!ExpCeViewer_Active() || s_ceExplicitStats || !ed || ed->state>=EXP_CE_ED_ARCHIVED)return 0;
+    s_ceExplicitStats=1;s_ceExplicitStatsKey=key;
+    ok=ce_stats_for_edition(key);
+    s_ceExplicitStats=0;memset(&s_ceExplicitStatsKey,0,sizeof s_ceExplicitStatsKey);
+    return ok;
+}
 int ExpandedUniversal_StatsEdition(ExpandedEditionKey *out)
 {
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     const ExpandedUniversalFixture *f;
-    if(!out || !r || r->recovery_required || !ExpCeViewer_Active())return 0;
+    if(!out || !r || r->recovery_required || World_Current()!=WORLD_2627)return 0;
+    if(s_ceExplicitStats){*out=s_ceExplicitStatsKey;return ExpCe_Edition(*out)!=NULL;}
     if(s_ceNativeCup.active) {
         *out=s_ceNativeCup.edition;
         return ExpCe_Edition(*out)!=NULL;

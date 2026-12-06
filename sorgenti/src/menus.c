@@ -22,6 +22,7 @@
 #include "save_format_json.h"
 #include "expanded_universal_live.h"
 #include "expanded_ce_viewer.h"
+#include "statistics.h"
 #include "expanded_world_live.h"
 #include "expanded_world_time.h"
 #endif
@@ -5773,6 +5774,12 @@ void ExitCareerMenu(void)
 __attribute__((used, externally_visible))
 void CompetitionInfo(void)
 {
+#ifdef SWOS_SDL_BUILD
+    ExpandedEditionKey key;
+    /* Preserve the existing CE rules screen behind OG COMPETITION INFO. */
+    if(ExpCeViewer_Active() && ExpandedUniversal_StatsEdition(&key) &&
+       ExpCeViewer_OpenBasicRules(key))return;
+#endif
     if (_diyCompetitionType == 2)
         ShowTournamentInfo();
     else if (_diyCompetitionType != 0)

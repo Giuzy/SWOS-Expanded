@@ -24,6 +24,8 @@ int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uin
 /* v00.13.360 scorers of the last QUICK result (team record, player index) */
 struct TeamFileEx;
 int MatchSim_QuickScorers(struct TeamFileEx **team,uint8_t *idx,unsigned cap);
+/* Read original OG 32-slot goal counters, accumulated through extra time. */
+uint8_t MatchSim_QuickGoalCount(unsigned side,unsigned file_slot);
 void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
                           uint16_t team1GoalsIn, uint16_t team2GoalsIn,
                           uint16_t statColumnIndex,

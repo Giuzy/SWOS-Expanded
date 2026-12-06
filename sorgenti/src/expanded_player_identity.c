@@ -7,6 +7,8 @@
 
 /* Legacy PI01 rows have no verified edition. Never assign them to one. */
 #define PID_LEGACY_WORLD UINT16_MAX
+/* Structural bound: open-addressed uint32 index tables need >=2*n+2 slots. */
+#define PID_INDEX_MAX (UINT32_MAX/4u-1u)
 typedef struct PidRow {
     uint32_t pid,comp; uint8_t kind; uint32_t apps,goals;
     int32_t start_day; uint16_t sequence,world;
@@ -36,6 +38,7 @@ void ExpPid_Reset(void)
     memset(&s,0,sizeof s);s_jn=0u;s_jhead=0u;rs_reset(&s_done);
 }
 uint32_t ExpPid_Count(void){return s.n;}
+int ExpPid_HasData(void){return s.n!=0u || s.nrows!=0u;}
 int ExpPid_Ready(void){return s.ready;}
 static uint64_t fnv(const void *d,size_t n,uint64_t h)
 {const uint8_t *b=(const uint8_t *)d;size_t i;for(i=0;i<n;++i){h^=b[i];h*=UINT64_C(1099511628211);}return h;}
@@ -52,8 +55,9 @@ static void fh_rebuild(void)
 {
     uint32_t cap=64u,i;
     while(cap<s.n*2u+2u)cap*=2u;
-    free(s.fh);s.fh=(uint32_t *)calloc(cap,sizeof *s.fh);s.fhcap=s.fh?cap:0u;
-    if(!s.fh)return;
+    uint32_t *next=(uint32_t *)calloc(cap,sizeof *next);
+    if(!next)return;
+    free(s.fh);s.fh=next;s.fhcap=cap;
     for(i=0;i<s.n;++i) {
         uint32_t h=(uint32_t)fp_hash(s.p[i].name,s.p[i].nationality)&(cap-1u);
         while(s.fh[h])h=(h+1u)&(cap-1u);
@@ -69,7 +73,7 @@ static int fh_find(const char *name,int8_t nat,uint32_t *count)
     h=(uint32_t)fp_hash(name,nat)&(s.fhcap-1u);
     while(s.fh[h]) {
         const uint32_t i=s.fh[h]-1u;
-        if(fp_eq(&s.p[i],name,nat)){if(first<0 || i<(uint32_t)first)first=(int)i;++c;}
+        if(s.p[i].status!=EXP_PID_CLUB_ONLY && fp_eq(&s.p[i],name,nat)){if(first<0 || i<(uint32_t)first)first=(int)i;++c;}
         h=(h+1u)&(s.fhcap-1u);
     }
     if(count)*count=c;
@@ -171,6 +175,43 @@ uint32_t ExpPid_ForClub(uint16_t team,uint8_t idx,const char *name,int8_t nation
     s.p[i].club_team=team;s.p[i].club_idx=idx;     /* follows transfers and loans */
     return s.p[i].pid;
 }
+uint32_t ExpPid_ForClubScorer(uint16_t team,uint8_t idx,const char *name,int8_t nationality)
+{
+    uint32_t h;
+    ExpPidPerson *x;
+    if(!s.ready || team==UINT16_MAX || idx>=32u || !name || !name[0] ||
+       (uint8_t)name[0]==0xffu)return 0u;
+    if(!s.fhcap)fh_rebuild();
+    if(!s.fhcap)return 0u;
+    h=(uint32_t)fp_hash(name,nationality)&(s.fhcap-1u);
+    while(s.fh[h]) {
+        x=&s.p[s.fh[h]-1u];
+        if(x->status==EXP_PID_CLUB_ONLY && x->club_team==team && x->club_idx==idx &&
+           fp_eq(x,name,nationality))return x->pid;
+        h=(h+1u)&(s.fhcap-1u);
+    }
+    /* OG file location + fingerprint, never a speculative cross-club merge. */
+    if(s.n>=PID_INDEX_MAX)return 0u;
+    if(s.n==s.cap) {
+        const uint32_t nc=s.cap?s.cap*2u:1024u;
+        ExpPidPerson *np;
+        if(nc<=s.cap)return 0u;
+        np=(ExpPidPerson *)realloc(s.p,(size_t)nc*sizeof *np);
+        if(!np)return 0u;
+        s.p=np;s.cap=nc;
+    }
+    x=&s.p[s.n];memset(x,0,sizeof *x);
+    x->pid=s.n+1u;x->nat_team=UINT16_MAX;x->nat_idx=UINT8_MAX;
+    x->status=EXP_PID_CLUB_ONLY;x->nationality=nationality;
+    x->club_team=team;x->club_idx=idx;
+    strncpy(x->name,name,EXP_PID_NAME-1u);
+    ++s.n;
+    if(s.n*2u+2u>s.fhcap) {
+        fh_rebuild();
+        if(s.n*2u+2u>s.fhcap){--s.n;return 0u;}
+    } else s.fh[h]=s.n;
+    return s.n;
+}
 void ExpPid_SetClubLocation(uint32_t pid,uint16_t team,uint8_t idx)
 {
     if(pid && pid<=s.n){s.p[pid-1u].club_team=team;s.p[pid-1u].club_idx=idx;}
@@ -215,7 +256,7 @@ static int row_find(const PidRow *key,int create,int *created)
         if(row_equal(r,key))return (int)(s.rh[h]-1u);
         h=(h+1u)&(s.rhcap-1u);
     }
-    if(!create)return -1;
+    if(!create || s.nrows>=PID_INDEX_MAX)return -1;
     if(s.nrows==s.caprows) {
         const uint32_t nc=s.caprows?s.caprows*2u:1024u;
         PidRow *nr=(PidRow *)realloc(s.rows,nc*sizeof *nr);
@@ -237,17 +278,23 @@ static int row_find(const PidRow *key,int create,int *created)
 static int done(uint64_t ev){return rs_has(&s_done,ev,0u,0u);}
 static int record_match(uint64_t ev,uint32_t comp,uint16_t world,int32_t start_day,
                         uint16_t sequence,uint32_t n,const uint32_t *pids,
-                        const uint8_t *kind,const uint8_t *apps,const uint8_t *goals)
+                        const uint8_t *kind,const uint8_t *apps,const uint8_t *goals,int complete)
 {
     uint32_t i,any=0u;
-    if(!pids || !kind || n>PID_JCAP || done(ev))return 0;
-    for(i=0;i<n;++i) {
+    const uint32_t marker=complete?1u:0u;
+    if((n && (!pids || !kind)) || n>PID_JCAP-marker || done(ev))return 0;
+    for(i=0;i<n+marker;++i) {
         int created=0,r;
-        if(!pids[i] || pids[i]>s.n || (!(apps && apps[i]) && !(goals && goals[i])))continue;
+        const int coverage=i==n;
         PidRow key={0};
-        const uint32_t a=apps?apps[i]:0u,g=goals?goals[i]:0u;
-        if(kind[i]>EXP_PID_KIND_NATIONAL){ExpPid_UndoEvent(ev);return 0;}
-        key.pid=pids[i];key.comp=comp;key.kind=kind[i];key.world=world;
+        const uint32_t a=coverage?1u:(apps?apps[i]:0u),g=coverage?0u:(goals?goals[i]:0u);
+        if(!coverage && (!pids[i] || pids[i]>s.n || (!a && !g))) {
+            if(complete && g){ExpPid_UndoEvent(ev);return 0;}
+            continue;
+        }
+        if(!coverage && kind[i]>EXP_PID_KIND_NATIONAL){ExpPid_UndoEvent(ev);return 0;}
+        /* PID zero is edition witness coverage, never an actual player. */
+        key.pid=coverage?0u:pids[i];key.comp=comp;key.kind=coverage?0u:kind[i];key.world=world;
         key.start_day=start_day;key.sequence=sequence;
         r=row_find(&key,1,&created);
         if(r<0){ExpPid_UndoEvent(ev);return 0;}
@@ -255,8 +302,8 @@ static int record_match(uint64_t ev,uint32_t comp,uint16_t world,int32_t start_d
             ExpPid_UndoEvent(ev);return 0;
         }
         s.rows[r].apps+=a;s.rows[r].goals+=g;
-        s_j[s_jhead].ev=ev;s_j[s_jhead].row=(uint32_t)r;s_j[s_jhead].apps=apps?apps[i]:0u;
-        s_j[s_jhead].goals=goals?goals[i]:0u;s_j[s_jhead].created=(uint8_t)created;
+        s_j[s_jhead].ev=ev;s_j[s_jhead].row=(uint32_t)r;s_j[s_jhead].apps=a;
+        s_j[s_jhead].goals=g;s_j[s_jhead].created=(uint8_t)created;
         s_jhead=(s_jhead+1u)%PID_JCAP;
         if(s_jn<PID_JCAP)++s_jn;
         ++any;
@@ -267,15 +314,46 @@ static int record_match(uint64_t ev,uint32_t comp,uint16_t world,int32_t start_d
 int ExpPid_RecordMatch(uint64_t ev,uint32_t comp,uint32_t n,const uint32_t *pids,
                        const uint8_t *kind,const uint8_t *apps,const uint8_t *goals)
 {
-    return record_match(ev,comp,PID_LEGACY_WORLD,0,0u,n,pids,kind,apps,goals);
+    return record_match(ev,comp,PID_LEGACY_WORLD,0,0u,n,pids,kind,apps,goals,0);
 }
 int ExpPid_RecordEditionMatch(uint64_t ev,ExpandedEditionKey edition,uint32_t n,
                               const uint32_t *pids,const uint8_t *kind,
                               const uint8_t *apps,const uint8_t *goals)
 {
+    return ExpPid_RecordEditionWitness(ev,edition,n,pids,kind,apps,goals,0);
+}
+int ExpPid_RecordEditionWitness(uint64_t ev,ExpandedEditionKey edition,uint32_t n,
+                                const uint32_t *pids,const uint8_t *kind,
+                                const uint8_t *apps,const uint8_t *goals,int complete)
+{
     if(edition.competition.world>=WORLD_COUNT || !edition.competition.stable_competition)return 0;
     return record_match(ev,edition.competition.stable_competition,edition.competition.world,
-                        edition.start_day,edition.sequence,n,pids,kind,apps,goals);
+                        edition.start_day,edition.sequence,n,pids,kind,apps,goals,complete);
+}
+uint32_t ExpPid_EditionCoverage(ExpandedEditionKey edition)
+{
+    PidRow key={0};int r;
+    if(edition.competition.world>=WORLD_COUNT || !edition.competition.stable_competition)return 0u;
+    key.comp=edition.competition.stable_competition;key.world=edition.competition.world;
+    key.start_day=edition.start_day;key.sequence=edition.sequence;
+    r=row_find(&key,0,NULL);
+    return r<0?0u:s.rows[r].apps;
+}
+void ExpPid_PruneEdition(ExpandedEditionKey edition)
+{
+    uint32_t i,n=0u;
+    if(edition.competition.world>=WORLD_COUNT || !edition.competition.stable_competition)return;
+    for(i=0;i<s.nrows;++i) {
+        const PidRow *r=&s.rows[i];
+        if(r->world==edition.competition.world && r->comp==edition.competition.stable_competition &&
+           r->start_day==edition.start_day && r->sequence==edition.sequence)continue;
+        s.rows[n++]=*r;
+    }
+    if(n==s.nrows)return;
+    s.nrows=n;
+    /* CE archive follows completion, outside the durable undo window. */
+    s_jn=s_jhead=0u;
+    (void)rh_rebuild(s.nrows);
 }
 void ExpPid_UndoEvent(uint64_t ev)
 {
@@ -323,13 +401,26 @@ int ExpPid_EditionStats(uint32_t pid,ExpandedEditionKey edition,uint8_t kind,
     if(goals)*goals=g;
     return found;
 }
+/* Original OG highest-scorer ordering: descending goals, then surname. */
+static const char *pid_surname(uint32_t pid)
+{
+    const char *name=s.p[pid-1u].name,*last=strrchr(name,' ');
+    return last?last+1:name;
+}
+static int pid_scorer_before(const PidRow *r,const ExpPidScorer *other)
+{
+    int cmp;
+    if(r->goals!=other->goals)return r->goals>other->goals;
+    cmp=strcmp(pid_surname(r->pid),pid_surname(other->pid));
+    return cmp<0 || (!cmp && r->pid<other->pid);
+}
 uint32_t ExpPid_EditionTopScorers(ExpandedEditionKey edition,uint8_t kind,
                                 ExpPidScorer *out,uint32_t cap)
 {
     uint32_t n=0u,i,j;
     if(!out || !cap || kind>EXP_PID_KIND_NATIONAL ||
        edition.competition.world>=WORLD_COUNT || !edition.competition.stable_competition)return 0u;
-    /* Aggregate rows only; deterministic ties, no byte truncation. */
+    /* Aggregate rows only; OG surname ties, no byte truncation. */
     for(i=0u;i<s.nrows;++i) {
         const PidRow *r=&s.rows[i];
         if(!r->goals || !r->pid || r->pid>s.n || r->kind!=kind ||
@@ -337,7 +428,7 @@ uint32_t ExpPid_EditionTopScorers(ExpandedEditionKey edition,uint8_t kind,
            r->world!=edition.competition.world || r->start_day!=edition.start_day ||
            r->sequence!=edition.sequence)continue;
         for(j=0u;j<n;++j)
-            if(r->goals>out[j].goals || (r->goals==out[j].goals && r->pid<out[j].pid))break;
+            if(pid_scorer_before(r,&out[j]))break;
         if(j>=cap)continue;
         if(n<cap)++n;
         if(j+1u<n)memmove(out+j+1u,out+j,(size_t)(n-j-1u)*sizeof *out);
@@ -349,12 +440,19 @@ uint32_t ExpPid_EditionTopScorers(ExpandedEditionKey edition,uint8_t kind,
  * appended as world,start_day,sequence. No per-fixture record is serialized. */
 char *ExpPid_Encode(void)
 {
-    const size_t cap=32u+(size_t)s.n*96u+(size_t)s.nrows*88u;
+    size_t cap;
+#if SIZE_MAX <= UINT32_MAX
+    if((size_t)s.n>(SIZE_MAX-32u)/96u)return NULL;
+#endif
+    cap=32u+(size_t)s.n*96u;
+    if((size_t)s.nrows>(SIZE_MAX-cap)/88u)return NULL;
+    cap+=(size_t)s.nrows*88u;
     char *t=(char *)malloc(cap);
     size_t o;
     uint32_t i,k;int v2=0;
     if(!t)return NULL;
     for(i=0;i<s.nrows;++i)if(s.rows[i].world!=PID_LEGACY_WORLD){v2=1;break;}
+    for(i=0;!v2 && i<s.n;++i)if(s.p[i].status==EXP_PID_CLUB_ONLY)v2=1;
     o=(size_t)snprintf(t,cap,v2?"PI02;%lu;%lu;":"PI01;%lu;%lu;",(unsigned long)s.n,(unsigned long)s.nrows);
     for(i=0;i<s.n && o<cap;++i) {
         const ExpPidPerson *x=&s.p[i];
@@ -384,7 +482,15 @@ static int parse(const char *t,PidState *out)
     const char *p;int v2;
     memset(out,0,sizeof *out);
     if(!t || (strncmp(t,"PI01;",5) && strncmp(t,"PI02;",5)) ||
-       sscanf(t+5,"%lu;%lu;",&np,&nr)!=2 || np>200000ul || nr>5000000ul)return 0;
+       sscanf(t+5,"%lu;%lu;",&np,&nr)!=2 ||
+       np>PID_INDEX_MAX || nr>PID_INDEX_MAX)return 0;
+    /* Validate counts against actual serialized bytes and allocation size,
+     * rather than an arbitrary 200k-person/5M-row ceiling. */
+    const size_t bytes=strlen(t);
+    if(np>bytes/60u || nr>bytes/10u)return 0;
+#if SIZE_MAX <= UINT32_MAX
+    if(np>SIZE_MAX/sizeof *out->p || nr>SIZE_MAX/sizeof *out->rows)return 0;
+#endif
     v2=!strncmp(t,"PI02;",5);
     p=strchr(t+5,';');if(!p)return 0;p=strchr(p+1,';');if(!p)return 0;++p;
     if(np && !(out->p=(ExpPidPerson *)calloc(np,sizeof *out->p)))return 0;
@@ -394,7 +500,7 @@ static int parse(const char *t,PidState *out)
         unsigned long pid;unsigned tm,ix,st,cd,ct,ci;int nat;int used=0;unsigned k;
         ExpPidPerson *x=&out->p[i];
         if(sscanf(p,"%lu,%u,%u,%u,%u,%d,%u,%u,%n",&pid,&tm,&ix,&st,&cd,&nat,&ct,&ci,&used)!=8 || !used ||
-           pid!=i+1ul || tm>65535u || ix>255u || st<1u || st>3u || cd>255u || nat<-128 || nat>127 || ct>65535u || ci>255u)goto bad;
+           pid!=i+1ul || tm>65535u || ix>255u || st<1u || st>EXP_PID_CLUB_ONLY || (st==EXP_PID_CLUB_ONLY && (!v2 || tm!=UINT16_MAX || ix!=UINT8_MAX || ct==UINT16_MAX || ci>=32u || cd)) || cd>255u || nat<-128 || nat>127 || ct>65535u || ci>255u)goto bad;
         p+=used;
         x->pid=(uint32_t)pid;x->nat_team=(uint16_t)tm;x->nat_idx=(uint8_t)ix;x->status=(uint8_t)st;
         x->candidates=(uint8_t)cd;x->nationality=(int8_t)nat;x->club_team=(uint16_t)ct;x->club_idx=(uint8_t)ci;
@@ -407,7 +513,7 @@ static int parse(const char *t,PidState *out)
         if(v2) {
             if(sscanf(p,"%lu,%lu,%u,%lu,%lu,%u,%ld,%u;%n",&pid,&comp,&kd,&a,&g,&w,&day,&q,&used)!=8)goto bad;
         } else if(sscanf(p,"%lu,%lu,%u,%lu,%lu;%n",&pid,&comp,&kd,&a,&g,&used)!=5)goto bad;
-        if(!used || !pid || pid>np || kd>1u || comp>UINT32_MAX || a>UINT32_MAX || g>UINT32_MAX ||
+        if(!used || pid>np || (!pid && (!v2 || w==PID_LEGACY_WORLD || kd || !a || g)) || kd>1u || comp>UINT32_MAX || a>UINT32_MAX || g>UINT32_MAX ||
            q>UINT16_MAX || day<INT32_MIN || day>INT32_MAX ||
            (w==PID_LEGACY_WORLD?(day!=0 || q!=0u):(w>=WORLD_COUNT || !comp)))goto bad;
         out->rows[i].pid=(uint32_t)pid;out->rows[i].comp=(uint32_t)comp;out->rows[i].kind=(uint8_t)kd;

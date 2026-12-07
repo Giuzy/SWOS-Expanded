@@ -4221,6 +4221,332 @@
           "groupingBasis": "equal raw points/GD/GF; H2H next",
           "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
         }
+      },
+      "effectiveProgrammeReview20261207": {
+        "blocks": [
+          36,
+          37
+        ],
+        "participantsSource": "https://www.ligaprofesional.ar/notas/primera/2025/12/11/fixtures-de-la-temporada-2026/",
+        "nominalCount": 30,
+        "sourceGroups": "matchEvidence.participantsBySourceGroup",
+        "nominalStatus": "P_COMPLETE_LABELS_NATIVE_BINDING_PENDING",
+        "relegationSeed": {
+          "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Divisi%C3%B3n_2025_(Argentina)",
+          "corroboratingArchives": [
+            "https://www.rsssf.org/tablesa/arg2024.html",
+            "https://www.rsssf.org/tablesa/arg2025.html"
+          ],
+          "scope": "2024/25 annual regular tables, not KO; only historical prior to July 2026",
+          "columns": [
+            "2024",
+            "2025"
+          ],
+          "bySourceClub": {
+            "Aldosivi": [
+              null,
+              {
+                "points": 33,
+                "played": 32
+              }
+            ],
+            "Argentinos Juniors": [
+              {
+                "points": 56,
+                "played": 41
+              },
+              {
+                "points": 57,
+                "played": 32
+              }
+            ],
+            "Atlético Tucumán": [
+              {
+                "points": 50,
+                "played": 41
+              },
+              {
+                "points": 34,
+                "played": 32
+              }
+            ],
+            "Banfield": [
+              {
+                "points": 41,
+                "played": 41
+              },
+              {
+                "points": 35,
+                "played": 32
+              }
+            ],
+            "Barracas Central": [
+              {
+                "points": 49,
+                "played": 41
+              },
+              {
+                "points": 49,
+                "played": 32
+              }
+            ],
+            "Belgrano": [
+              {
+                "points": 49,
+                "played": 41
+              },
+              {
+                "points": 37,
+                "played": 32
+              }
+            ],
+            "Estudiantes (RC)": [
+              null,
+              null
+            ],
+            "Gimnasia y Esgrima (LP)": [
+              {
+                "points": 48,
+                "played": 41
+              },
+              {
+                "points": 38,
+                "played": 32
+              }
+            ],
+            "Huracán": [
+              {
+                "points": 62,
+                "played": 41
+              },
+              {
+                "points": 47,
+                "played": 32
+              }
+            ],
+            "Independiente Rivadavia": [
+              {
+                "points": 46,
+                "played": 41
+              },
+              {
+                "points": 43,
+                "played": 32
+              }
+            ],
+            "Racing Club": [
+              {
+                "points": 70,
+                "played": 41
+              },
+              {
+                "points": 53,
+                "played": 32
+              }
+            ],
+            "River Plate": [
+              {
+                "points": 70,
+                "played": 41
+              },
+              {
+                "points": 53,
+                "played": 32
+              }
+            ],
+            "Rosario Central": [
+              {
+                "points": 47,
+                "played": 41
+              },
+              {
+                "points": 66,
+                "played": 32
+              }
+            ],
+            "Sarmiento (J)": [
+              {
+                "points": 35,
+                "played": 41
+              },
+              {
+                "points": 35,
+                "played": 32
+              }
+            ],
+            "Tigre": [
+              {
+                "points": 39,
+                "played": 41
+              },
+              {
+                "points": 49,
+                "played": 32
+              }
+            ],
+            "Boca Juniors": [
+              {
+                "points": 67,
+                "played": 41
+              },
+              {
+                "points": 62,
+                "played": 32
+              }
+            ],
+            "Central Córdoba (SdE)": [
+              {
+                "points": 42,
+                "played": 41
+              },
+              {
+                "points": 42,
+                "played": 32
+              }
+            ],
+            "Defensa y Justicia": [
+              {
+                "points": 58,
+                "played": 41
+              },
+              {
+                "points": 38,
+                "played": 32
+              }
+            ],
+            "Deportivo Riestra": [
+              {
+                "points": 48,
+                "played": 41
+              },
+              {
+                "points": 52,
+                "played": 32
+              }
+            ],
+            "Estudiantes (LP)": [
+              {
+                "points": 63,
+                "played": 41
+              },
+              {
+                "points": 42,
+                "played": 32
+              }
+            ],
+            "Gimnasia y Esgrima (M)": [
+              null,
+              null
+            ],
+            "Independiente": [
+              {
+                "points": 63,
+                "played": 41
+              },
+              {
+                "points": 47,
+                "played": 32
+              }
+            ],
+            "Instituto": [
+              {
+                "points": 53,
+                "played": 41
+              },
+              {
+                "points": 34,
+                "played": 32
+              }
+            ],
+            "Lanús": [
+              {
+                "points": 59,
+                "played": 41
+              },
+              {
+                "points": 50,
+                "played": 32
+              }
+            ],
+            "Newell's Old Boys": [
+              {
+                "points": 49,
+                "played": 41
+              },
+              {
+                "points": 33,
+                "played": 32
+              }
+            ],
+            "Platense": [
+              {
+                "points": 57,
+                "played": 41
+              },
+              {
+                "points": 35,
+                "played": 32
+              }
+            ],
+            "San Lorenzo": [
+              {
+                "points": 45,
+                "played": 41
+              },
+              {
+                "points": 51,
+                "played": 32
+              }
+            ],
+            "Talleres (C)": [
+              {
+                "points": 72,
+                "played": 41
+              },
+              {
+                "points": 34,
+                "played": 32
+              }
+            ],
+            "Unión": [
+              {
+                "points": 60,
+                "played": 41
+              },
+              {
+                "points": 39,
+                "played": 32
+              }
+            ],
+            "Vélez Sarsfield": [
+              {
+                "points": 76,
+                "played": 41
+              },
+              {
+                "points": 40,
+                "played": 32
+              }
+            ]
+          },
+          "nullMeaning": "did not play this division that season, not zero points",
+          "status": "SECONDARY_SOURCE_CANDIDATE_NOT_OFFICIAL_SANCTION_CERTIFIED",
+          "promoted2026": [
+            "Gimnasia y Esgrima (M)",
+            "Estudiantes (RC)"
+          ],
+          "seasonCount": 2
+        },
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.rounds",
+          "preCutoffActualMatchCount": 255,
+          "firstPlayed2026": "2026-01-22",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "01-21",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-01-22"
+          }
+        }
       }
     },
     {
@@ -9501,6 +9827,19 @@
           "groupingBasis": "equal raw points/GD/GF; H2H next",
           "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
         }
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.rounds",
+          "preCutoffActualMatchCount": 323,
+          "firstPlayed2026": "2026-02-13",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "02-12",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-02-13"
+          }
+        }
       }
     },
     {
@@ -13359,6 +13698,19 @@
           "unresolvedRankingInputGroups": [],
           "groupingBasis": "equal raw points/GD/GF; H2H next",
           "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.rounds",
+          "preCutoffActualMatchCount": 242,
+          "firstPlayed2026": "2026-02-13",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "02-12",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-02-13"
+          }
         }
       }
     },
@@ -17486,6 +17838,343 @@
           "groupingBasis": "equal raw points; H2H first",
           "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
         }
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 38,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+        "scope": "phase1 ranking at cutoff candidate, no official sanctions, final-phase criteria not necessarily applicable before completion",
+        "miniTables": [
+          {
+            "group": "Zona 3",
+            "key": "16",
+            "teams": [
+              "Deportivo Rincón",
+              "FADEP",
+              "Huracán Las Heras",
+              "Juventud Unida Universitario"
+            ],
+            "headToHeadGames": 10,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Deportivo Rincón": [
+                5,
+                7,
+                1,
+                5,
+                3
+              ],
+              "FADEP": [
+                5,
+                6,
+                -1,
+                4,
+                0
+              ],
+              "Huracán Las Heras": [
+                4,
+                4,
+                -2,
+                2,
+                0
+              ],
+              "Juventud Unida Universitario": [
+                6,
+                8,
+                2,
+                6,
+                4
+              ]
+            },
+            "provisionalOrder": [
+              "Juventud Unida Universitario",
+              "Deportivo Rincón",
+              "FADEP",
+              "Huracán Las Heras"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": false
+          },
+          {
+            "group": "Zona 3",
+            "key": "21",
+            "teams": [
+              "Atenas (RC)",
+              "Cipolletti"
+            ],
+            "headToHeadGames": 2,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Atenas (RC)": [
+                2,
+                3,
+                1,
+                3,
+                0
+              ],
+              "Cipolletti": [
+                2,
+                3,
+                -1,
+                2,
+                1
+              ]
+            },
+            "provisionalOrder": [
+              "Atenas (RC)",
+              "Cipolletti"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 2",
+            "key": "16",
+            "teams": [
+              "Defensores de Vilelas",
+              "Tucumán Central"
+            ],
+            "headToHeadGames": 2,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Defensores de Vilelas": [
+                2,
+                3,
+                -1,
+                1,
+                0
+              ],
+              "Tucumán Central": [
+                2,
+                3,
+                1,
+                2,
+                0
+              ]
+            },
+            "provisionalOrder": [
+              "Tucumán Central",
+              "Defensores de Vilelas"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 1",
+            "key": "13",
+            "teams": [
+              "El Linqueño",
+              "Gimnasia y Esgrima (CdU)"
+            ],
+            "headToHeadGames": 1,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "El Linqueño": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "Gimnasia y Esgrima (CdU)": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "provisionalOrder": null,
+            "remainingTie": true,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 1",
+            "key": "17",
+            "teams": [
+              "Atlético Escobar",
+              "Independiente (C)"
+            ],
+            "headToHeadGames": 2,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Atlético Escobar": [
+                2,
+                1,
+                -1,
+                1,
+                1
+              ],
+              "Independiente (C)": [
+                2,
+                4,
+                1,
+                2,
+                0
+              ]
+            },
+            "provisionalOrder": [
+              "Independiente (C)",
+              "Atlético Escobar"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 1",
+            "key": "22",
+            "teams": [
+              "Defensores de Belgrano (VR)",
+              "Gimnasia y Esgrima (C)"
+            ],
+            "headToHeadGames": 1,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Defensores de Belgrano (VR)": [
+                1,
+                0,
+                -3,
+                0,
+                0
+              ],
+              "Gimnasia y Esgrima (C)": [
+                1,
+                3,
+                3,
+                3,
+                0
+              ]
+            },
+            "provisionalOrder": [
+              "Gimnasia y Esgrima (C)",
+              "Defensores de Belgrano (VR)"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 1",
+            "key": "27",
+            "teams": [
+              "Douglas Haig",
+              "Sportivo Belgrano"
+            ],
+            "headToHeadGames": 2,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Douglas Haig": [
+                2,
+                4,
+                1,
+                1,
+                1
+              ],
+              "Sportivo Belgrano": [
+                2,
+                1,
+                -1,
+                0,
+                0
+              ]
+            },
+            "provisionalOrder": [
+              "Douglas Haig",
+              "Sportivo Belgrano"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          },
+          {
+            "group": "Zona 4",
+            "key": "18",
+            "teams": [
+              "Germinal",
+              "Villa Mitre"
+            ],
+            "headToHeadGames": 2,
+            "columns": [
+              "played",
+              "points",
+              "GD",
+              "GF",
+              "awayGF"
+            ],
+            "miniTable": {
+              "Germinal": [
+                2,
+                4,
+                1,
+                1,
+                0
+              ],
+              "Villa Mitre": [
+                2,
+                1,
+                -1,
+                0,
+                0
+              ]
+            },
+            "provisionalOrder": [
+              "Germinal",
+              "Villa Mitre"
+            ],
+            "remainingTie": false,
+            "balancedPairSchedule": true
+          }
+        ],
+        "status": "P_NOT_OFFICIAL_RANKING",
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.rounds",
+          "preCutoffActualMatchCount": 255,
+          "firstPlayed2026": "2026-03-20",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "03-19",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-03-20"
+          }
+        }
       }
     },
     {
@@ -21400,6 +22089,19 @@
           "groupingBasis": "equal raw points/GD/GF; H2H next",
           "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
         }
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.rounds",
+          "preCutoffActualMatchCount": 238,
+          "firstPlayed2026": "2026-02-21",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "02-20",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-02-21"
+          }
+        }
       }
     },
     {
@@ -22778,6 +23480,107 @@
           "FederalA": 10
         },
         "limits": "Topology resolved, existing cutoff results preserved; dates, binding, B/C eligibility and full CE runtime not closed."
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 39,
+        "calendarPolicy": "actual local civil dates from final programme, not initial nominal dates",
+        "programmeSources": [
+          "https://www.copaargentina.org/es/news/11808_Este-viernes-retornara-la-Copa-Argentina.html",
+          "https://www.copaargentina.org/es/news/11842_Doblete-de-Tarragona-para-el-triunfo-de-Union-ante-Agropecuario-Argentino.html",
+          "https://www.copaargentina.org/es/news/11859_Venta-de-entradas-para-Gimnasia-de-Mendoza-Gimnasia-y-Tiro-de-Salta.html",
+          "https://www.copaargentina.org/es/pwa/news/11853_Venta-de-entradas-para-Gimnasia-La-Plata-Deportivo-Camioneros",
+          "https://www.diariomendoza.com.ar/deportes/confirmaron-dia-horario-debut-gimnasia-mendoza-copa-argentina-n155075"
+        ],
+        "dateReview": [
+          {
+            "match": "Unión–Agropecuario",
+            "actual": "2026-03-30",
+            "decision": "INCLUDE_FINAL_OFFICIAL_PROGRAMME"
+          },
+          {
+            "match": "Gimnasia LP–Camioneros",
+            "actual": "2026-04-09",
+            "decision": "INCLUDE_PROVISIONAL_FINAL_PROGRAMME_NO_EXPLICIT_POSTPONEMENT_PROVEN"
+          },
+          {
+            "match": "Gimnasia Mendoza–Gimnasia y Tiro",
+            "original": "2026-04-07",
+            "actual": "2026-04-15",
+            "decision": "EXCLUDE_PROFILE_KEEP_ACTUAL_FIXTURE_EXPLICIT_POSTPONEMENT"
+          }
+        ],
+        "profile": {
+          "order": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "n": 42,
+          "counts": [
+            2,
+            7,
+            16,
+            4,
+            5,
+            3,
+            5
+          ],
+          "percent": [
+            4.76,
+            16.67,
+            38.1,
+            9.52,
+            11.9,
+            7.14,
+            11.9
+          ],
+          "phaseCounts": {
+            "R64": [
+              2,
+              6,
+              12,
+              3,
+              3,
+              1,
+              4
+            ],
+            "R32": [
+              0,
+              1,
+              4,
+              1,
+              2,
+              2,
+              1
+            ]
+          },
+          "status": "P_ONLY_DOCUMENTED_POSTPONEMENT_EXCLUDED",
+          "limits": "Not an exhaustive original-to-final rescheduling register; keep ordinary final published dates, including midweek, and flag unverified revisions."
+        },
+        "fmHistoricalCandidate": {
+          "edition": "FM26",
+          "source": "https://sortitoutsi.net/football-manager-2026/competition/14043892/copa-argentina",
+          "id": 14043892,
+          "rep": 146,
+          "ca": null,
+          "pa": null,
+          "status": "RAW_HISTORICAL_DIFFERENT_SCALE_NOT_RUNTIME",
+          "limits": "Source edition differs from FM27; no conversion inferred."
+        },
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": "matchEvidence.matches",
+          "preCutoffActualMatchCount": 43,
+          "firstPlayed2026": "2026-01-18",
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "01-17",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-01-18"
+          }
+        }
       }
     },
     {
@@ -22861,6 +23664,36 @@
         "date": "2026-12-19",
         "source": "https://www.afa.com.ar/2069/posts/la-agenda-de-la-afa",
         "scope": "GAME_TEMPLATE_2026_ONLY"
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "fmHistoricalCandidate": {
+          "edition": "FM26",
+          "source": "https://sortitoutsi.net/football-manager-2026/competition/14251708/trofeo-de-campeones",
+          "id": 14251708,
+          "rep": 82,
+          "ca": null,
+          "pa": null,
+          "status": "RAW_HISTORICAL_DIFFERENT_SCALE_NOT_RUNTIME",
+          "limits": "Source edition differs from FM27; no conversion inferred."
+        },
+        "fmIdentityLead": {
+          "edition": "FM27",
+          "id": 2000524535,
+          "rep": 95,
+          "source": "https://sortitoutsi.net/football-manager-2027/competition/2000524535/trofeo-de-campeones",
+          "status": "INDEXED_LEAD_DETAIL_NOT_ACCESSIBLE_IDENTITY_NOT_MERGED"
+        },
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": null,
+          "preCutoffActualMatchCount": 0,
+          "firstPlayed2026": null,
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "12-18",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-12-19"
+          }
+        }
       }
     },
     {
@@ -22945,7 +23778,30 @@
           "competition": "Copa Argentina 2025",
           "source": "https://www.afa.com.ar/es/posts/independiente-rivadavia-se-corono-campeon-de-la-copa-argentina"
         }
-      ]
+      ],
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "fmHistoricalCandidate": {
+          "edition": "FM26",
+          "source": "https://sortitoutsi.net/football-manager-2026/competition/14063636/argentine-super-cup",
+          "id": 14063636,
+          "rep": 125,
+          "ca": null,
+          "pa": null,
+          "status": "RAW_HISTORICAL_DIFFERENT_SCALE_NOT_RUNTIME",
+          "limits": "Source edition differs from FM27; no conversion inferred."
+        },
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": null,
+          "preCutoffActualMatchCount": 0,
+          "firstPlayed2026": null,
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "11-11",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-11-12"
+          }
+        }
+      }
     },
     {
       "world": "2627",
@@ -23031,7 +23887,30 @@
           "competition": "Tabla anual 2025",
           "source": "https://www.afa.com.ar/n/posts/rosario-central-campeon-de-liga-2025"
         }
-      ]
+      ],
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "fmHistoricalCandidate": {
+          "edition": "FM26",
+          "source": "https://sortitoutsi.net/football-manager-2026/competition/2000298334/argentine-international-super-cup",
+          "id": 2000298334,
+          "rep": 125,
+          "ca": null,
+          "pa": null,
+          "status": "RAW_HISTORICAL_DIFFERENT_SCALE_NOT_RUNTIME",
+          "limits": "Source edition differs from FM27; no conversion inferred."
+        },
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": null,
+          "preCutoffActualMatchCount": 0,
+          "firstPlayed2026": null,
+          "seasonChangeTemplateCandidate": {
+            "monthDay": "09-25",
+            "rule": "day before first observed date or final template; not official successor",
+            "basis": "2026-09-26"
+          }
+        }
+      }
     },
     {
       "world": "2627",
@@ -23163,6 +24042,15 @@
         "dateStatus": "SECONDARY_PROPOSAL_NOT_OFFICIAL",
         "futureEntrantsImported": false,
         "publication": "NO_CERTIFIED_START_DATE"
+      },
+      "effectiveProgrammeReview20261207": {
+        "block": 40,
+        "checklistCalendar": {
+          "preCutoffActualRoundEvidence": null,
+          "preCutoffActualMatchCount": 0,
+          "firstPlayed2026": null,
+          "seasonChangeTemplateCandidate": null
+        }
       }
     }
   ],
@@ -23261,5 +24149,91 @@
     "scope": "2026 senior men's competition rules",
     "sourcesReviewed": "2026 annual documents, 6904 amendment and referenced general regulation; older 6508 only a candidate",
     "remaining": "No official sanction snapshot, no canonical participant/competition status promotion, no runtime changes."
+  },
+  "effectiveProgrammePolicy20261207": {
+    "source": "User 07/12: usa il programma effettivo",
+    "scope": "ARG 2627, 2026 rules/2027 cup access, 1996 evolution deferred",
+    "blocks": [
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "preCutoffCalendar": "actual civil match dates/round distribution, original nominal programmes preserved for audit only",
+    "weekday": "exclude documented postponements and cancellations, ordinary final programmed midweek included; no invented dates",
+    "renewal": "day before start of next edition, recurring candidate template based on effective first match, not official future date; retain lifecycle completion gate",
+    "checklist": [
+      "name",
+      "participants26",
+      "format26",
+      "regulation",
+      "movement",
+      "qualification",
+      "july1",
+      "roundDatesPreCutoff",
+      "competitionDays",
+      "evolution1996Deferred",
+      "seasonChange",
+      "fmCA_PA_REP"
+    ],
+    "fmCAHierarchy": [
+      {
+        "upper": "Liga Profesional de Fútbol",
+        "lower": "Primera Nacional",
+        "ca": [
+          61,
+          56
+        ],
+        "pass": true
+      },
+      {
+        "upper": "Primera Nacional",
+        "lower": "Primera B Metropolitana",
+        "ca": [
+          56,
+          52
+        ],
+        "pass": true
+      },
+      {
+        "upper": "Primera Nacional",
+        "lower": "Torneo Federal A",
+        "ca": [
+          56,
+          49
+        ],
+        "pass": true
+      },
+      {
+        "upper": "Primera B Metropolitana",
+        "lower": "Primera C",
+        "ca": [
+          52,
+          47
+        ],
+        "pass": true
+      }
+    ],
+    "lowerPoolCAHierarchy": [
+      {
+        "upper": "Federal A",
+        "ca": [
+          49,
+          45
+        ],
+        "pass": true
+      },
+      {
+        "upper": "Primera C",
+        "ca": [
+          47,
+          41
+        ],
+        "pass": true
+      }
+    ],
+    "fallback": "earlier editions only where current facts insufficient, labelled; no 2028 reform",
+    "status": "RESEARCH_ONLY"
   }
 }

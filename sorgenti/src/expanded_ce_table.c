@@ -78,12 +78,30 @@ typedef struct TbCtx {
     const ExpCeTableRules *rules;
     ExpCeNameCompare name_cmp;
     void *user;
+    const ExpCeTableSource *sources;
+    uint32_t nsources;
 } TbCtx;
 
+/* Select original fixture rows, never substitute keys or scores. */
 static int fixture_in(const TbCtx *c,const ExpandedUniversalFixture *f)
 {
+    uint32_t i;
+    if(c->sources) {
+        for(i=0u;i<c->nsources;++i)
+            if(c->sources[i].stage==f->key.stage &&
+               ExpandedEditionKey_Equal(c->sources[i].edition,f->key.edition))return 1;
+        return 0;
+    }
     return ExpandedEditionKey_Equal(f->key.edition,c->edition) &&
            f->key.stage==c->stage;
+}
+static void tb_context_rows(const TbCtx *c,TbRows *t)
+{
+    if(c->sources) {
+        /* Existing hook indexes one stage only. Aggregate queries deliberately
+         * scan the original ledger instead of using an incomplete stage index. */
+        t->idx=0;t->pos=t->buf;t->n=0u;
+    } else tb_rows(c->r,c->edition,c->stage,t);
 }
 static int row_find(ExpCeTableRow *rows,uint32_t n,ExpandedClubKey k)
 {
@@ -123,7 +141,7 @@ static int mini_values(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     if(!mini)return 0;
     for(i=0;i<n;++i)mini[i].club=rows[from+i].club;
     {   TbRows tr;uint32_t k;
-    tb_rows(r,c->edition,c->stage,&tr);
+    tb_context_rows(c,&tr);
     for(k=0;k<TB_COUNT(tr,r);++k) {
         const uint32_t q=TB_AT(tr,k);
         const ExpandedUniversalFixture *f=&r->fixtures[q];
@@ -170,7 +188,7 @@ static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t f
     if(!s_disc)return 0;
     for(k=0;k<to-from;++k)values[k]=0;
     {   TbRows tr;uint32_t z;
-    tb_rows(r,c->edition,c->stage,&tr);
+    tb_context_rows(c,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {
         const ExpandedUniversalFixture *f;
         uint32_t ph=0,pa=0;
@@ -244,14 +262,14 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
         uint32_t k,q,i2;
         TbRows tr;uint32_t z;
         for(k=0;k<n;++k)values[k]=0;
-        tb_rows(c->r,c->edition,c->stage,&tr);
+        tb_context_rows(c,&tr);
         for(z=0;z<TB_COUNT(tr,c->r);++z) {
             const ExpandedUniversalFixture *f;
             const ExpandedFixtureLedgerEntry *l;
             i2=TB_AT(tr,z);f=&c->r->fixtures[i2];l=&c->r->ledger.entries[i2];
             int hi=-1,ai=-1;
             if(!(l->score.flags&EXP_CE_SCORE_POSITION_PSO) || l->state!=EXP_FIXTURE_PLAYED ||
-               !ExpandedEditionKey_Equal(f->key.edition,c->edition) || f->key.stage!=c->stage)continue;
+               !fixture_in(c,f))continue;
             for(q=0;q<n;++q){
                 if(ExpandedClubKey_Equal(rows[from+q].club,f->home))hi=(int)q;
                 if(ExpandedClubKey_Equal(rows[from+q].club,f->away))ai=(int)q;}
@@ -325,7 +343,7 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
                        ExpCeNameCompare name_cmp,void *user,
                        ExpCeTableRow *rows,uint32_t capacity,uint32_t *used)
 {
-    TbCtx c;
+    TbCtx c={0};
     uint32_t i,n=0u,historical=0u;
     if(used)*used=0u;
     if(!r || !rules || !rows || !used || !capacity || !stage ||
@@ -419,6 +437,153 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
     *used=n;
     return 1;
 }
+/* Merge the counters produced by the same per-match table rule, checking
+ * arithmetic before publishing a completed aggregate. */
+static int aggregate_add_row(ExpCeTableRow *dst,const ExpCeTableRow *src)
+{
+#define ADD_COUNTER(x) do { if(dst->x>UINT32_MAX-src->x)return 0;dst->x+=src->x; } while(0)
+    ADD_COUNTER(played);ADD_COUNTER(wins);ADD_COUNTER(draws);ADD_COUNTER(losses);
+    ADD_COUNTER(goals_for);ADD_COUNTER(goals_against);ADD_COUNTER(away_goals_for);
+    ADD_COUNTER(away_wins);ADD_COUNTER(points);
+#undef ADD_COUNTER
+    return 1;
+}
+static int aggregate_add_i64(int64_t *a,int64_t b)
+{
+    if((b>0 && *a>INT64_MAX-b) || (b<0 && *a<INT64_MIN-b))return 0;
+    *a+=b;return 1;
+}
+static int aggregate_opponents(ExpCeTableRow *a,const ExpCeTableRow *b)
+{
+    return aggregate_add_i64(&a->opp_points,(int64_t)b->points) &&
+           aggregate_add_i64(&a->opp_goal_diff,(int64_t)b->goals_for-(int64_t)b->goals_against) &&
+           aggregate_add_i64(&a->opp_goals_for,(int64_t)b->goals_for);
+}
+typedef struct AggregateSeen { uint32_t fixtures,historical; } AggregateSeen;
+
+int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
+    const ExpCeTableSource *sources,uint32_t nsources,
+    const ExpandedClubKey *members,const uint32_t *expected_games,uint32_t nmembers,
+    const ExpCeTableRules *rules,ExpCeNameCompare name_cmp,void *user,
+    ExpCeTableRow *rows,uint32_t capacity,uint32_t *used)
+{
+    TbCtx c={0};
+    AggregateSeen *seen=NULL;
+    uint32_t i,j,k,anchor=0u;
+    int ok=0;
+    if(used)*used=0u;
+    if(!r || r->recovery_required || !sources || !nsources || !members ||
+       !expected_games || nmembers<2u || !rows || !used || capacity<nmembers ||
+       !r->fixtures || !r->ledger.entries || r->fixture_count!=r->ledger.count ||
+       !rules || rules->carry_stage || !ExpCeRules_ValidateTable(rules,NULL))return 0;
+    for(i=0u;i<rules->ntb;++i)
+        if(rules->tiebreak[i]==EXP_CE_TB_ACCESS_LIST ||
+           rules->tiebreak[i]==EXP_CE_TB_INTERIM_RANK ||
+           rules->tiebreak[i]==EXP_CE_TB_FIFA_RANK)return 0;
+    for(i=0u;i<nsources;++i) {
+        const ExpCeTableSource *x=&sources[i],*a=&sources[anchor];
+        if(!x->fixtures || !x->edition.competition.stable_competition ||
+           x->edition.competition.world!=r->world ||
+           !EXP_CE_STAGE_GROUP(x->stage) || EXP_CE_STAGE_GROUP(x->stage)==EXP_CE_KO_GROUP)return 0;
+        for(j=0u;j<i;++j)
+            if(x->stage==sources[j].stage &&
+               ExpandedEditionKey_Equal(x->edition,sources[j].edition))return 0;
+        /* Stable LOT anchor independent of the order of the source array.
+         * Stage zero is a ranking seed only, never a fixture identifier. */
+        if(x->edition.start_day<a->edition.start_day ||
+           (x->edition.start_day==a->edition.start_day &&
+            (x->edition.competition.stable_competition<a->edition.competition.stable_competition ||
+             (x->edition.competition.stable_competition==a->edition.competition.stable_competition &&
+              x->edition.sequence<a->edition.sequence))))anchor=i;
+    }
+    for(i=0u;i<nmembers;++i) {
+        if(!expected_games[i] || !ExpandedClubKey_Valid(members[i]) ||
+           members[i].world!=r->world || members[i].kind!=members[0].kind)return 0;
+        for(j=0u;j<i;++j)if(ExpandedClubKey_Equal(members[i],members[j]))return 0;
+        memset(&rows[i],0,sizeof rows[i]);rows[i].club=members[i];
+    }
+    seen=(AggregateSeen *)calloc(nsources,sizeof *seen);
+    if(!seen)return 0;
+    c.r=r;c.edition=sources[anchor].edition;c.stage=0u;c.rules=rules;
+    c.name_cmp=name_cmp;c.user=user;c.sources=sources;c.nsources=nsources;
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
+        ExpCeTableRow delta[2]={0};
+        ExpFixtureScoreLite score;
+        int hi,ai;
+        for(j=0u;j<nsources;++j)
+            if(f->key.stage==sources[j].stage &&
+               ExpandedEditionKey_Equal(f->key.edition,sources[j].edition))break;
+        if(j==nsources)continue;
+        if(!ExpandedFixtureKey_Equal(f->key,l->key) || f->key.replay ||
+           !f->event_id || l->state!=EXP_FIXTURE_PLAYED ||
+           seen[j].fixtures>=sources[j].fixtures)goto done;
+        ++seen[j].fixtures;
+        hi=row_find(rows,nmembers,f->home);ai=row_find(rows,nmembers,f->away);
+        if(hi<0 || ai<0 || hi==ai)goto done;
+        score.home=l->score.home;score.away=l->score.away;
+        score.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
+        score.pen_home=l->score.penalties_home;score.pen_away=l->score.penalties_away;
+        row_apply(&delta[0],&delta[1],&score,rules);
+        if(!aggregate_add_row(&rows[hi],&delta[0]) ||
+           !aggregate_add_row(&rows[ai],&delta[1]))goto done;
+        if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++seen[j].historical;
+    }
+    for(i=0u;i<nsources;++i) {
+        const HistoryRule *history=NULL;
+        if(seen[i].fixtures!=sources[i].fixtures)goto done;
+        /* The existing START history loader certifies exactly stage 1.
+         * Do not apply a deduction twice or guess multi-group history. */
+        if(sources[i].stage==1u)
+            for(j=0u;j<s_history_n;++j)
+                if(ExpandedEditionKey_Equal(s_history[j].edition,sources[i].edition))
+                    history=&s_history[j];
+        if(seen[i].historical || history) {
+            if(!history || seen[i].historical!=history->played)goto done;
+            for(j=0u;j<history->count;++j) {
+                uint64_t earned=0u;
+                uint32_t q;
+                for(k=0u;k<nmembers && rows[k].club.stable_club!=history->deductions[j].club;++k){}
+                if(k==nmembers || rows[k].points<history->deductions[j].points)goto done;
+                for(q=0u;q<r->fixture_count;++q) {
+                    const ExpandedUniversalFixture *f=&r->fixtures[q];
+                    const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[q];
+                    ExpCeTableRow delta[2]={0};
+                    ExpFixtureScoreLite score;
+                    int side;
+                    if(f->key.stage!=sources[i].stage ||
+                       !ExpandedEditionKey_Equal(f->key.edition,sources[i].edition))continue;
+                    side=ExpandedClubKey_Equal(f->home,rows[k].club)?0:
+                         ExpandedClubKey_Equal(f->away,rows[k].club)?1:-1;
+                    if(side<0)continue;
+                    score.home=l->score.home;score.away=l->score.away;
+                    score.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
+                    score.pen_home=l->score.penalties_home;score.pen_away=l->score.penalties_away;
+                    row_apply(&delta[0],&delta[1],&score,rules);
+                    earned+=delta[side].points;
+                }
+                if(earned<history->deductions[j].points)goto done;
+                rows[k].points-=history->deductions[j].points;
+            }
+        }
+    }
+    for(i=0u;i<nmembers;++i)if(rows[i].played!=expected_games[i])goto done;
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        int hi,ai;
+        if(!fixture_in(&c,f))continue;
+        hi=row_find(rows,nmembers,f->home);ai=row_find(rows,nmembers,f->away);
+        if(hi<0 || ai<0 || !aggregate_opponents(&rows[hi],&rows[ai]) ||
+           !aggregate_opponents(&rows[ai],&rows[hi]))goto done;
+    }
+    if(!rank_segment(&c,rows,0u,nmembers,0u))goto done;
+    for(i=0u;i<nmembers;++i)rows[i].rank=i+1u;
+    *used=nmembers;ok=1;
+done:
+    free(seen);return ok;
+}
+
 int ExpCeTable_StageComplete(const ExpandedUniversalRegistry *r,
                              ExpandedEditionKey edition,uint32_t stage,
                              uint32_t *fixtures)

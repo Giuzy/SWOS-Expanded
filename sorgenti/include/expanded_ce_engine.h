@@ -451,6 +451,10 @@ typedef struct ExpCeDef {
     uint8_t pdb_phase[6], pdb_clear_y[6], pdb_clear_sy[6];
     uint8_t pd_red_direct, pd_red_pool;   /* straight red length; shared dismissal pool (0 none) */
     uint8_t pd_ban[4][6], pd_cut[4][6];   /* per threshold: matches missed, last team match that counts */
+    /* Paired regular tournaments: opt-in final annual ranking. The existing
+     * immutable ranking snapshot is reused, independently of final_order. */
+    uint8_t annual_aggregate;
+    ExpCeTableRules annual_table;
 } ExpCeDef;
 
 typedef struct ExpCeEdition {
@@ -475,7 +479,8 @@ typedef struct ExpCeEdition {
     /* v00.13.357 immutable snapshot of the interim ranking across groups
      * (ExpCeDef.interim), taken once when its phase completes; readers
      * (later phases, other competitions' draws/sources) use it, so it
-     * survives the archive and the pruning of the fixtures (UL04) */
+     * survives the archive and the pruning of the fixtures (UL04).
+     * Opt-in annual_table uses this same rank snapshot, exclusively. */
     uint32_t ninterim;
     uint32_t interim_order[EXP_CE_MAX_ENTRANTS];
     /* v00.13.358 early group draw (before the qualifiers of the last slots are
@@ -619,6 +624,11 @@ int ExpCe_FixtureFifa(const ExpandedUniversalFixture *f,int *importance,
 int ExpCe_InterimRanking(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
                          ExpandedEditionKey edition,
                          ExpandedClubKey *out,uint32_t cap,uint32_t *n);
+/* Exact completed annual table of an opt-in second tournament, while both
+ * source ledgers are retained. The immutable rank snapshot is available
+ * through ExpCe_InterimRanking even after archive/prune. */
+int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n);
 /* v00.13.359 player discipline rules of a competition phase (0-based); 1 = managed */
 struct ExpPdRules;
 /* v00.13.360 historical results (EXP_CE_PAIR_HISTORICAL phases): the verified

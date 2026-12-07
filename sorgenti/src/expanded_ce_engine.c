@@ -242,6 +242,56 @@ uint32_t ExpCe_LeagueCompetitionId(uint8_t country,uint8_t comp_id,
 /* ------------------------------------------------------------------ */
 /* definitions                                                          */
 /* ------------------------------------------------------------------ */
+/* An annual-table definition opts in to a pair of ordinary regular RR
+ * phases; inter-group extra fixtures and slot templates need a separate
+ * certified schedule contract before they are admitted here. */
+static int annual_regular_supported(const ExpCeDef *d)
+{
+    const ExpCePhaseDef *p=&d->phases[0];
+    return d->nphases && d->type==0u && p->kind==EXP_CE_PHASE_TABLE &&
+        p->groups && p->groups<=EXP_CE_MAX_GROUPS && p->meetings>=1u && p->meetings<=4u &&
+        (p->groups==1u || p->pairing==EXP_CE_PAIR_LISTED) &&
+        p->pairing!=EXP_CE_PAIR_HISTORICAL && !p->gspec && !p->ntpl_rounds &&
+        !p->extras.rounds && !p->extras.nrivalries && !p->split_n &&
+        !p->table.carry_stage && ExpCeRules_ValidateTable(&p->table,NULL);
+}
+static int annual_points_equal(const ExpCeTableRules *a,const ExpCeTableRules *b)
+{
+    return a->win==b->win && a->draw==b->draw && a->loss==b->loss &&
+        a->draw_penalties==b->draw_penalties &&
+        a->draw_pen_win==b->draw_pen_win && a->draw_pen_loss==b->draw_pen_loss;
+}
+static int annual_definition_valid(const ExpCeDef *d)
+{
+    uint32_t i;
+    const ExpCeSourceSpec *sp=&d->sources[0];
+    if(!d->annual_aggregate)return 1;
+    if(d->origin!=EXP_CE_ORIGIN_JSON || d->nsources!=1u ||
+       sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS || !sp->after_closed ||
+       !sp->expected_count || sp->competition==d->id ||
+       !d->first_from_sources || d->nfirst || d->cycle_years>1u ||
+       d->ninterim_tiers || d->alloc || d->nbuckets ||
+       !annual_regular_supported(d) ||
+       (d->phases[0].groups>1u && !sp->preserve_groups) ||
+       d->annual_table.carry_stage || !ExpCeRules_ValidateTable(&d->annual_table,NULL) ||
+       !annual_points_equal(&d->annual_table,&d->phases[0].table))return 0;
+    for(i=0u;i<d->annual_table.ntb;++i)
+        if(d->annual_table.tiebreak[i]==EXP_CE_TB_ACCESS_LIST ||
+           d->annual_table.tiebreak[i]==EXP_CE_TB_INTERIM_RANK ||
+           d->annual_table.tiebreak[i]==EXP_CE_TB_FIFA_RANK)return 0;
+    return 1;
+}
+static int annual_link_valid(const ExpCeDef *d,const ExpCeDef *first)
+{
+    return d->annual_aggregate && annual_definition_valid(d) &&
+        first && !first->missing[0] && !first->annual_aggregate &&
+        first->world==d->world && first->country==d->country &&
+        first->type==0u && first->id==d->sources[0].competition &&
+        first->cycle_years<=1u && annual_regular_supported(first) &&
+        first->phases[0].groups==d->phases[0].groups &&
+        annual_points_equal(&first->phases[0].table,&d->annual_table);
+}
+
 static uint64_t def_hash(const ExpCeDef *d)
 {
     uint64_t h=UINT64_C(14695981039346656037);
@@ -266,6 +316,10 @@ static uint64_t def_hash(const ExpCeDef *d)
             for(i=0;i<sizeof values/sizeof values[0];++i)for(j=0;j<4u;++j){h^=(uint8_t)(values[i]>>(8u*j));h*=UINT64_C(1099511628211);}
             for(i=0;i<sp->nmembers_of;++i)for(j=0;j<4u;++j){h^=(uint8_t)(sp->members_of[i]>>(8u*j));h*=UINT64_C(1099511628211);}
         }
+    }
+    if(d->annual_aggregate) {
+        h^=0xA991u;h*=UINT64_C(1099511628211);
+        h^=ExpCeRules_Hash(&d->annual_table,&d->phases[0].match);h*=UINT64_C(1099511628211);
     }
     if(d->seeded_bracket){h^=0xEBu;h*=UINT64_C(1099511628211);}
     if(d->regional_rank_n) {
@@ -637,6 +691,9 @@ static int def_check(ExpCeDef *d)
             snprintf(d->missing,sizeof d->missing,"paired league membership: invalid source/options");
             return 0;
         }
+    }
+    if(!annual_definition_valid(d)) {
+        snprintf(d->missing,sizeof d->missing,"annual_table: invalid paired regular phases/rules");return 0;
     }
     if(d->seeded_bracket) {
         uint8_t joins[EXP_CE_MAX_ENTRANTS+1u];
@@ -4398,6 +4455,62 @@ static int exact_season_members(uint32_t comp,const ExpCeEdition *target,const E
            m->entrants[i].club.world!=target->key.competition.world)return -1;
     *out=m;return 1;
 }
+/* A completed annual table has exactly the same membership in both
+ * tournaments. Expected counts are calculated from the actual durable
+ * group membership and certified RR rules, never from observed results. */
+int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n)
+{
+    const ExpCeEdition *e=ed_find(second),*first=NULL;
+    const ExpCeDef *d=e?def_find(e->def_id):NULL,*sd;
+    const ExpCeEdition *eds[2];
+    const ExpCeDef *defs[2];
+    ExpandedClubKey members[EXP_CE_MAX_ENTRANTS];
+    uint32_t games[EXP_CE_MAX_ENTRANTS]={0},ns=0u,i,j,h;
+    ExpCeTableSource sources[2u*EXP_CE_MAX_GROUPS];
+    if(n)*n=0u;
+    if(!r || !n || !rows || !d || !d->annual_aggregate ||
+       e->partial || e->block || e->state<EXP_CE_ED_SCHEDULED ||
+       !e->nentrants || e->nentrants!=d->sources[0].expected_count ||
+       e->nentrants>EXP_CE_MAX_ENTRANTS || e->nentrants>cap ||
+       e->rules_hash!=d->rules_hash || e->participant_kind!=EXP_PARTICIPANT_CLUB)return 0;
+    sd=def_find(d->sources[0].competition);
+    if(!annual_link_valid(d,sd) ||
+       exact_season_members(sd->id,e,&first)!=1 ||
+       first->state!=EXP_CE_ED_ARCHIVED || first->key.start_day>=e->key.start_day ||
+       first->nentrants!=e->nentrants || first->nfinal!=first->nentrants ||
+       first->rules_hash!=sd->rules_hash || first->phase_ready==2u)return 0;
+    eds[0]=first;eds[1]=e;defs[0]=sd;defs[1]=d;
+    for(i=0u;i<e->nentrants;++i) {
+        members[i]=e->entrants[i].club;
+        if(e->entrants[i].join_phase)return 0;
+        for(j=0u;j<first->nentrants;++j)
+            if(ExpandedClubKey_Equal(first->entrants[j].club,members[i]))break;
+        if(j==first->nentrants || first->entrants[j].join_phase ||
+           (d->sources[0].preserve_groups && e->entrants[i].group!=first->entrants[j].group))return 0;
+    }
+    for(h=0u;h<2u;++h) {
+        const ExpCePhaseDef *p=&defs[h]->phases[0];
+        uint32_t sizes[EXP_CE_MAX_GROUPS]={0},groups[EXP_CE_MAX_ENTRANTS];
+        for(i=0u;i<e->nentrants;++i) {
+            for(j=0u;j<eds[h]->nentrants;++j)
+                if(ExpandedClubKey_Equal(eds[h]->entrants[j].club,members[i]))break;
+            if(j==eds[h]->nentrants)return 0;
+            groups[i]=p->groups==1u?1u:eds[h]->entrants[j].group;
+            if(!groups[i] || groups[i]>p->groups)return 0;
+            ++sizes[groups[i]-1u];
+        }
+        for(j=0u;j<p->groups;++j) {
+            if(sizes[j]<2u)return 0;
+            sources[ns++]=(ExpCeTableSource){eds[h]->key,EXP_CE_STAGE(0u,j+1u),
+                sizes[j]*(sizes[j]-1u)/2u*p->meetings};
+        }
+        for(i=0u;i<e->nentrants;++i)games[i]+=(sizes[groups[i]-1u]-1u)*p->meetings;
+    }
+    return ExpCeTable_ComputeAggregate(r,sources,ns,members,games,e->nentrants,
+        &d->annual_table,host?host->name_cmp:NULL,host?host->user:NULL,rows,cap,n);
+}
+
 /* 1 eligible, 0 not eligible, -1 a required edition does not exist yet (wait) */
 static int source_eligible(const ExpCeSourceSpec *sp,const ExpCeEdition *e,ExpandedClubKey c)
 {
@@ -4556,6 +4669,25 @@ static int regional_rank_holds_fixtures(const ExpCeEdition *p)
     }
     return 0;
 }
+/* Do not prune an earlier tournament until its paired annual rank has
+ * been materialised. The snapshot uses the existing UL04 rank section. */
+static int annual_holds_fixtures(const ExpCeEdition *p)
+{
+    uint32_t i,j;
+    for(i=0u;i<s_ce.ndefs;++i) {
+        const ExpCeDef *d=&s_ce.defs[i];
+        if(!d->annual_aggregate || d->sources[0].competition!=p->def_id ||
+           p->year<d->first_year || (d->last_year && p->year>d->last_year))continue;
+        for(j=0u;j<s_ce.neds;++j) {
+            const ExpCeEdition *e=&s_ce.eds[j];
+            if(e->def_id==d->id && e->year==p->year &&
+               e->ninterim && e->ninterim==e->nentrants && !e->partial)break;
+        }
+        if(j==s_ce.neds)return 1;
+    }
+    return 0;
+}
+
 /* where a rotating source starts in its candidates this season */
 static uint32_t rotate_start(const ExpCeDef *d,const ExpCeEdition *e,const ExpCeSourceSpec *sp)
 {
@@ -4733,16 +4865,26 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             /* v00.13.357: ranks of the interim snapshot of the latest edition of
              * `competition` that started before this one; wait until it exists */
             const ExpCeEdition *ie=NULL;
+            const ExpCeDef *id=def_find(sp->competition);
             uint32_t q2,rk;
+            if(id && id->annual_aggregate && !sp->season_back_p1) {
+                snprintf(why,wl,"annual rank: exact season_offset required");return -1;
+            }
             for(q2=0;q2<s_ce.neds;++q2) {
                 const ExpCeEdition *o=&s_ce.eds[q2];
                 if(o->key.competition.stable_competition!=sp->competition ||
                    o->key.start_day>=e->key.start_day)continue;
+                if(id && id->annual_aggregate && (uint32_t)o->year+sp->season_back_p1-1u!=e->year)continue;
                 if(!ie || o->key.start_day>ie->key.start_day)ie=o;
             }
             if(!ie || !def_find(sp->competition)) {
                 if(!def_find(sp->competition)){snprintf(why,wl,"source %lu not defined",(unsigned long)sp->competition);return -1;}
                 return 0;
+            }
+            if(id && id->annual_aggregate) {
+                if(ie->block || ie->partial){snprintf(why,wl,"annual source blocked or partial");return -2;}
+                if(ie->state<EXP_CE_ED_COMPLETED)return 0;
+                if(!ie->ninterim || ie->ninterim!=ie->nentrants){snprintf(why,wl,"annual source snapshot missing");return -2;}
             }
             if(!ie->ninterim) {
                 if(ie->block){snprintf(why,wl,"source %lu blocked",(unsigned long)sp->competition);return -2;}
@@ -5976,6 +6118,17 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                  * Drop the position index before any such callback. */
                 tick_rows_clear();
                 if(d->phases[e->phase].kind==EXP_CE_PHASE_TABLE)(void)group_end_pso(r,host,d,e,e->phase);
+                if(d->annual_aggregate && e->phase==0u && !e->ninterim) {
+                    ExpCeTableRow ar[EXP_CE_MAX_ENTRANTS];
+                    uint32_t na=0u,q;
+                    if(!ExpCe_AnnualTable(r,host,e->key,ar,EXP_CE_MAX_ENTRANTS,&na) ||
+                       na!=e->nentrants) {
+                        ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,
+                                 "annual table: incomplete or incompatible regular results");++moved;break;
+                    }
+                    for(q=0u;q<na;++q)e->interim_order[q]=ar[q].club.stable_club;
+                    e->ninterim=na;ed_log("ANNUAL_SNAPSHOT",e,NULL);
+                }
                 if(d->ninterim_tiers && e->phase==d->interim_phase && !e->ninterim) {
                     ExpandedClubKey ir[EXP_CE_MAX_ENTRANTS];
                     uint32_t ni=0u,q;
@@ -6100,7 +6253,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
         for(i=0;i<s_ce.neds;++i) {
             ExpCeEdition *e=&s_ce.eds[i];
             uint32_t j;
-            if(e->state!=EXP_CE_ED_ARCHIVED || !e->successor || e->phase_ready==2u || access_holds_fixtures(e) || regional_rank_holds_fixtures(e))
+            if(e->state!=EXP_CE_ED_ARCHIVED || !e->successor || e->phase_ready==2u || access_holds_fixtures(e) || regional_rank_holds_fixtures(e) || annual_holds_fixtures(e))
                 continue;
             for(j=0;j<s_ce.neds;++j) {
                 const ExpCeEdition *n=&s_ce.eds[j];
@@ -8131,6 +8284,15 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
         }
         if(!d->nphases && !d->missing[0])
             snprintf(d->missing,sizeof d->missing,"phases");
+        {   /* Explicit independent annual ranking rules (paired tournaments). */
+            const char *ao=NULL;int al=0;
+            const int at=mjson_find(c,vl,"$.annual_table",&ao,&al);
+            if(at!=MJSON_TOK_INVALID) {
+                d->annual_aggregate=1u;
+                if(at!=MJSON_TOK_OBJECT || !ExpCeRules_ParseTable(ao,al,NULL,&d->annual_table,NULL))
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"annual_table: invalid explicit rules");
+            }
+        }
         {   /* v00.13.355 "interim":{"phase":0,"tiers":[4,4,4,2],"cross":[...],"exclude_last_unequal":true} */
             const char *io=NULL;int iol=0;
             if(mjson_find(c,vl,"$.interim",&io,&iol)==MJSON_TOK_OBJECT) {
@@ -8529,6 +8691,12 @@ int ExpCe_ValidatePostseasonLinks(uint16_t world)
     for(i=0u;i<s_ce.ndefs;++i){
         const ExpCeDef *d=&s_ce.defs[i],*other;
         if(d->world!=world)continue;
+        if(d->annual_aggregate && (d->missing[0] || !annual_link_valid(d,def_find(d->sources[0].competition))))return 0;
+        for(j=0u;j<d->nsources;++j) {
+            other=def_find(d->sources[j].competition);
+            if(d->sources[j].source==EXP_CE_SRC_INTERIM_RANK && other && other->annual_aggregate &&
+               !d->sources[j].season_back_p1)return 0;
+        }
         if(d->par_extra_competition){
             other=def_find(d->par_extra_competition);
             if(!other || other->missing[0] || other->world!=world || other->country!=d->country ||

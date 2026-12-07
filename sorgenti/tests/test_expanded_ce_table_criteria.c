@@ -43,9 +43,69 @@ static void order(const char *tbjson,char *out)
     for(i=0;i<n;++i)out[i]=(char)(rows[i].club.stable_club-0x100u);
     out[n]=0;
 }
+static void aggregate_tables(void)
+{
+    const ExpandedEditionKey second={{1,556},46100,0};
+    ExpandedUniversalRegistry r={0};
+    ExpCeTableRules t;
+    ExpCeTableRow rows[4];
+    ExpandedClubKey members[4]={K('A'),K('B'),K('C'),K('D')};
+    uint32_t games[4]={2u,2u,2u,2u},n=0u;
+    ExpCeTableSource sources[4]={{ED,1u,1u},{ED,2u,1u},{second,1u,1u},{second,2u,1u}};
+    ExpandedUniversalFixture f_before[16];
+    ExpandedFixtureLedgerEntry l_before[16];
+    const char *js="{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"H2H_POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"VERIFIED\"}";
+    ExpCeDisc_Reset();ExpCeTable_HistoryReset();NF=0u;
+    game('A','B',1,0);game('C','D',0,0);
+    F[1].key.stage=2u;L[1].key=F[1].key;
+    game('A','C',0,1);game('B','D',2,0);
+    F[2].key.edition=second;F[3].key.edition=second;F[3].key.stage=2u;
+    F[2].day_index=46100;F[3].day_index=46101;
+    L[2].key=F[2].key;L[3].key=F[3].key;
+    game('A','D',100,0);F[4].key.stage=EXP_CE_STAGE(1u,EXP_CE_KO_GROUP);L[4].key=F[4].key;
+    r.world=1;r.fixtures=F;r.fixture_count=NF;r.ledger.entries=L;r.ledger.count=NF;
+    assert(ExpCeRules_ParseTable(js,(int)strlen(js),NULL,&t,NULL));
+    memcpy(f_before,F,sizeof F);memcpy(l_before,L,sizeof L);
+    assert(ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n));
+    assert(n==4u && rows[0].club.stable_club==K('C').stable_club && rows[0].points==4u);
+    assert(rows[1].club.stable_club==K('A').stable_club && rows[1].points==3u && rows[1].goals_for==1u);
+    assert(rows[2].club.stable_club==K('B').stable_club && rows[2].points==3u && rows[2].goals_for==2u);
+    assert(rows[3].club.stable_club==K('D').stable_club && rows[3].points==1u);
+    {   ExpCeTableSource x=sources[0];sources[0]=sources[3];sources[3]=x;
+        assert(ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n));
+        assert(rows[1].club.stable_club==K('A').stable_club);
+        sources[3]=sources[0];
+        assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+        sources[0]=x;sources[3]=(ExpCeTableSource){second,2u,1u};
+    }
+    L[2].state=EXP_FIXTURE_CLAIMED;
+    assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+    L[2].state=EXP_FIXTURE_PLAYED;
+    ++sources[2].fixtures;
+    assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+    --sources[2].fixtures;++games[0];
+    assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+    --games[0];t.carry_stage=1u;
+    assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+    t.carry_stage=0u;
+    assert(!memcmp(f_before,F,sizeof F) && !memcmp(l_before,L,sizeof L));
+    {   ExpCeInitialDeduction d={K('A').stable_club,1u};
+        L[0].score.flags|=EXP_CE_SCORE_START_HISTORY;
+        assert(!ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n) && !n);
+        assert(ExpCeTable_HistoryAdd(ED,1u,&d,1u));
+        assert(ExpCeTable_ComputeAggregate(&r,sources,4u,members,games,4u,&t,NULL,NULL,rows,4u,&n));
+        assert(rows[1].club.stable_club==K('B').stable_club && rows[2].points==2u);
+        ExpCeTable_HistoryReset();L[0].score.flags=0u;
+    }
+    assert(!memcmp(f_before,F,sizeof F) && !memcmp(l_before,L,sizeof L));
+    NF=0u;
+    puts("CE_ANNUAL_AGGREGATE_EXACT_STAGES_H2H_HISTORY_NO_REPLAY=PASS");
+}
+
 int main(void)
 {
     char o[8];
+    aggregate_tables();
     ExpCeTable_SetHooks(acc,disc,NULL);
     s_access[0]=4;s_access[1]=3;s_access[2]=2;s_access[3]=1;   /* A..D access ranks */
     /* A,B,C level on 3 points; the 3-team mini-table puts A first and leaves

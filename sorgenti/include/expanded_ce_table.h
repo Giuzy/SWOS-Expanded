@@ -53,6 +53,25 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
                        const ExpCeTableRules *rules,
                        ExpCeNameCompare name_cmp,void *user,
                        ExpCeTableRow *rows,uint32_t capacity,uint32_t *used);
+/* One exact regular table stage of an aggregate. The caller supplies the
+ * expected complete fixture count from its certified competition format. */
+typedef struct ExpCeTableSource {
+    ExpandedEditionKey edition;
+    uint32_t stage, fixtures;
+} ExpCeTableSource;
+/* Complete multi-stage / multi-edition standings (e.g. an annual table).
+ * Read the original ledger, never create fixtures or copy scores into CAR.
+ * Every source and member must be unique; expected_games is in member order.
+ * Only explicitly selected regular TABLE stages, all PLAYED, are counted.
+ * Failure (including pruned/incomplete history) leaves *used == 0.
+ * No carry_stage or edition-local ACCESS_LIST/INTERIM_RANK/FIFA_RANK here.
+ * Caller must certify family, stage shape, common points rules and retention. */
+int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
+    const ExpCeTableSource *sources,uint32_t nsources,
+    const ExpandedClubKey *members,const uint32_t *expected_games,uint32_t nmembers,
+    const ExpCeTableRules *rules,ExpCeNameCompare name_cmp,void *user,
+    ExpCeTableRow *rows,uint32_t capacity,uint32_t *used);
+
 /* v00.13.355 data hooks of the generic criteria (set by the engine):
  *  access(user, edition, club) -> access-list rank (1 best), 0 unknown;
  *  discipline(user, event_id, &home, &away) -> 1 known points of a played

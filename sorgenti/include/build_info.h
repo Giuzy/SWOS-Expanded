@@ -379,7 +379,11 @@
 /* v398 candidate: opt-in paired league membership; visible when known,
  * phase 0 waits for actual closure. Exact count and durable listed groups. No ARG activation.
  * Windows/gameplay/CAR NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.398"
+/* v399 candidate: exact complete regular-stage aggregate reader, across
+ * editions; opt-in paired RR lifecycle + immutable annual rank snapshot.
+ * Same ledger/rank engine, no country activation or new writer.
+ * Windows/gameplay/CAR NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.399"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

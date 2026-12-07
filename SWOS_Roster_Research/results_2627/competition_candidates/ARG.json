@@ -48942,6 +48942,3238 @@
         "all_ko_participants_from_previous_round": true,
         "source_preservation": true
       }
+    },
+    "clubMetadataFmBlog20261207": {
+      "status": "SOURCE_CANDIDATES_NOT_NATIVE_PUBLICATION",
+      "source": "FM Blog 27.1.1 user-provided export",
+      "sourceFile": "FMBLOG_FM27_COMP_CLUBS_1649_2026-12-07T08-29-20-479Z_COMPLETEarg.json.gz",
+      "sourceSha256": "3ae72531465b7faabc924cdbc5e3b999ad9d5fe3e29d2653b8c89a7f40592712",
+      "observedAt": "2026-12-07T08:38:31.049Z",
+      "scope": "Four playable leagues 125 clubs plus ONLY six approved Primera C pool clubs; 22 other C clubs excluded; seven Regional Federal pool clubs not in export",
+      "selectionCounts": [
+        30,
+        36,
+        22,
+        37,
+        6
+      ],
+      "selectedRowsFNV32": "815ca8fb",
+      "fieldsPolicy": "Only factual candidate fields, provider UID references, raw weekly wage budget and crest URL lead; existing TEAM and EFEM observations preserved. No FM rating, transfer budget, CA/PA or facilities substituted. No source assets downloaded. Provider values not proof of 1 July data. Staff manager role ambiguous, never assigned automatically.",
+      "coverage": {
+        "identities": 131,
+        "existingNativeIdentityCandidates": 66,
+        "newLeagueSourceMatches": 59,
+        "primeraCPool": 6,
+        "regionalFederalPoolInExport": 0,
+        "stadium": 131,
+        "stadiumCapacity": 131,
+        "crestUrl": 131,
+        "wageBudget": 66,
+        "managerRows": 274,
+        "singleManagerCandidates": 35,
+        "multiManagerClubs": 94,
+        "clubsWithoutManagerRows": 2,
+        "chairmen": 0,
+        "kits": 0,
+        "tactics": 0,
+        "rosters": 0,
+        "efemUidLeads": 9
+      },
+      "capacityConflicts": [
+        {
+          "club": "Arsenal",
+          "providerUid": "102476",
+          "priorCapacity": 16300,
+          "observedCapacity": 13875,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Brown de Adrogué",
+          "providerUid": "3101502",
+          "priorCapacity": 4500,
+          "observedCapacity": 2360,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Villa Dálmine",
+          "providerUid": "952724",
+          "priorCapacity": 11250,
+          "observedCapacity": 7500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Comunicaciones",
+          "providerUid": "952702",
+          "priorCapacity": 3500,
+          "observedCapacity": 2500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Defensores Unidos",
+          "providerUid": "952734",
+          "priorCapacity": 6000,
+          "observedCapacity": 6500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Flandria",
+          "providerUid": "3101508",
+          "priorCapacity": 5000,
+          "observedCapacity": 4000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Talleres (RdE)",
+          "providerUid": "3101518",
+          "priorCapacity": 13000,
+          "observedCapacity": 12500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Deportivo Armenio",
+          "providerUid": "108578",
+          "priorCapacity": 10500,
+          "observedCapacity": 4000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "UAI Urquiza",
+          "providerUid": "952737",
+          "priorCapacity": 1000,
+          "observedCapacity": 700,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Villa San Carlos",
+          "providerUid": "952755",
+          "priorCapacity": 6000,
+          "observedCapacity": 3000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Deportivo Merlo",
+          "providerUid": "950231",
+          "priorCapacity": 10000,
+          "observedCapacity": 7500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Excursionistas",
+          "providerUid": "952708",
+          "priorCapacity": 7200,
+          "observedCapacity": 6500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Argentino de Merlo",
+          "providerUid": "952693",
+          "priorCapacity": 11000,
+          "observedCapacity": 10000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Deportivo Camioneros",
+          "providerUid": "14024658",
+          "priorCapacity": 5000,
+          "observedCapacity": 4500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Dock Sud",
+          "providerUid": "3101506",
+          "priorCapacity": 9500,
+          "observedCapacity": 6000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sportivo Italiano",
+          "providerUid": "102479",
+          "priorCapacity": 7000,
+          "observedCapacity": 5000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Argentino de Quilmes",
+          "providerUid": "3101496",
+          "priorCapacity": 7000,
+          "observedCapacity": 3000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Deportivo Laferrere",
+          "providerUid": "952704",
+          "priorCapacity": 13000,
+          "observedCapacity": 10000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Ituzaingó",
+          "providerUid": "952685",
+          "priorCapacity": 5470,
+          "observedCapacity": 4000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "San Martín (B)",
+          "providerUid": "952721",
+          "priorCapacity": 6500,
+          "observedCapacity": 4000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Real Pilar",
+          "providerUid": "14188356",
+          "priorCapacity": 10000,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Liniers",
+          "providerUid": "952716",
+          "priorCapacity": 3500,
+          "observedCapacity": 1600,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Alvarado",
+          "providerUid": "14004603",
+          "priorCapacity": 35180,
+          "observedCapacity": 35500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Olimpo",
+          "providerUid": "108542",
+          "priorCapacity": 18000,
+          "observedCapacity": 15000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Villa Mitre",
+          "providerUid": "108569",
+          "priorCapacity": 7000,
+          "observedCapacity": 6000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Guillermo Brown",
+          "providerUid": "958199",
+          "priorCapacity": 14500,
+          "observedCapacity": 10000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Douglas Haig",
+          "providerUid": "102483",
+          "priorCapacity": 16000,
+          "observedCapacity": 10000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Cipolletti",
+          "providerUid": "108524",
+          "priorCapacity": 12000,
+          "observedCapacity": 8000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sportivo Belgrano",
+          "providerUid": "14022190",
+          "priorCapacity": 15500,
+          "observedCapacity": 9000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Ramón Santamarina",
+          "providerUid": "14002964",
+          "priorCapacity": 8762,
+          "observedCapacity": 8000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Argentino (MM)",
+          "providerUid": "14064652",
+          "priorCapacity": 5500,
+          "observedCapacity": 3500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Huracán Las Heras",
+          "providerUid": "108576",
+          "priorCapacity": 10000,
+          "observedCapacity": 8000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Juventud Antoniana",
+          "providerUid": "108538",
+          "priorCapacity": 12000,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Defensores de Belgrano (VR)",
+          "providerUid": "14031203",
+          "priorCapacity": 3000,
+          "observedCapacity": 2500,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sportivo Las Parejas",
+          "providerUid": "14031216",
+          "priorCapacity": 7000,
+          "observedCapacity": 3000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "San Martín (F)",
+          "providerUid": "14037347",
+          "priorCapacity": 3000,
+          "observedCapacity": 2000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "San Martín (SM)",
+          "providerUid": "108545",
+          "priorCapacity": 8782,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sol de Mayo (V)",
+          "providerUid": "14028729",
+          "priorCapacity": 5000,
+          "observedCapacity": 3000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sarmiento (LB)",
+          "providerUid": "14031215",
+          "priorCapacity": 8000,
+          "observedCapacity": 5000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Sol de América (F)",
+          "providerUid": "14046674",
+          "priorCapacity": 12000,
+          "observedCapacity": 8000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Gimnasia y Esgrima (CdU)",
+          "providerUid": "108567",
+          "priorCapacity": 9000,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "9 de Julio (R)",
+          "providerUid": "955218",
+          "priorCapacity": 8000,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Deportivo Rincón",
+          "providerUid": "14158099",
+          "priorCapacity": 400,
+          "observedCapacity": 800,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "El Linqueño",
+          "providerUid": "14020248",
+          "priorCapacity": 6500,
+          "observedCapacity": 5000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Germinal",
+          "providerUid": "14028695",
+          "priorCapacity": 10000,
+          "observedCapacity": 7000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Kimberley",
+          "providerUid": "14037344",
+          "priorCapacity": 1500,
+          "observedCapacity": 750,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "FADEP",
+          "providerUid": "14209375",
+          "priorCapacity": 1000,
+          "observedCapacity": 1200,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Defensores de Vilelas",
+          "providerUid": "14064734",
+          "priorCapacity": 1300,
+          "observedCapacity": 23000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        },
+        {
+          "club": "Atlético Escobar",
+          "providerUid": "2000532116",
+          "priorCapacity": 8000,
+          "observedCapacity": 4000,
+          "status": "KEEP_BOTH_NO_OVERWRITE"
+        }
+      ],
+      "clubs": [
+        {
+          "sourceLabel": "Boca Juniors",
+          "nativeKey": "43:3",
+          "nativeUuid": "f310928b-8840-5907-ab50-e2e89bb95b02",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "82",
+          "providerName": "Boca Juniors",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/82-boca-juniors",
+          "stadium": "Alberto J. Armando, 'La Bombonera'",
+          "stadiumCapacity": 57000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/82.webp",
+          "wageBudget": "£404.7k p/w",
+          "managerCandidateUids": [
+            "3100178",
+            "3100128",
+            "2000175"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "River Plate",
+          "nativeKey": "43:4",
+          "nativeUuid": "41121a8d-121c-5f90-9bfb-adc5229fa4c6",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "94",
+          "providerName": "River Plate",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/94-river-plate",
+          "stadium": "Monumental",
+          "stadiumCapacity": 86000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/94.webp",
+          "wageBudget": "£553.77k p/w",
+          "managerCandidateUids": [
+            "950349",
+            "950020",
+            "14125303"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Vélez Sarsfield",
+          "nativeKey": "43:25",
+          "nativeUuid": "b1f8b5b1-bfb8-5806-abff-9c82cb9e5ddc",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "98",
+          "providerName": "Vélez",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/98-velez",
+          "stadium": "José Amalfitani",
+          "stadiumCapacity": 49500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/98.webp",
+          "wageBudget": "£147.97k p/w",
+          "managerCandidateUids": [
+            "2000124",
+            "957701",
+            "14025168"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Racing Club",
+          "nativeKey": "43:5",
+          "nativeUuid": "7ea72fbe-70a4-509e-b598-e04ac0929560",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "93",
+          "providerName": "Racing Club",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/93-racing-club",
+          "stadium": "Presidente Perón, 'El Cilindro de Avellaneda'",
+          "stadiumCapacity": 51000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/93.webp",
+          "wageBudget": "£214.08k p/w",
+          "managerCandidateUids": [
+            "6700664",
+            "14041001"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Independiente",
+          "nativeKey": "43:6",
+          "nativeUuid": "b2e7127d-ea28-5079-a48d-14850958a3da",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "89",
+          "providerName": "Independiente",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/89-independiente",
+          "stadium": "Libertadores de América, 'Ricardo E. Bochini'",
+          "stadiumCapacity": 48000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/89.webp",
+          "wageBudget": "£129.17k p/w",
+          "managerCandidateUids": [
+            "78002368",
+            "961885",
+            "953189"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Lorenzo",
+          "nativeKey": "43:8",
+          "nativeUuid": "0af580ea-26d5-5e48-ab8e-9a57543d87a8",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "96",
+          "providerName": "San Lorenzo",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/96-san-lorenzo",
+          "stadium": "Pedro Bidegain, 'Nuevo Gasómetro'",
+          "stadiumCapacity": 47900,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/96.webp",
+          "wageBudget": "£110.96k p/w",
+          "managerCandidateUids": [
+            "6300019",
+            "3103190",
+            "14029269"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Estudiantes (LP)",
+          "nativeKey": "43:15",
+          "nativeUuid": "49bcf848-8f78-5a54-ab25-c49bc68c66af",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "85",
+          "providerName": "Estudiantes (LP)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/85-estudiantes-lp",
+          "stadium": "Dr. Jorge Luis Hirschi",
+          "stadiumCapacity": 32500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/85.webp",
+          "wageBudget": "£249.13k p/w",
+          "managerCandidateUids": [
+            "5512603",
+            "14009263",
+            "3100289"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Platense",
+          "nativeKey": "43:12",
+          "nativeUuid": "118556ca-768b-5bd0-9772-c6477be12db5",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "92",
+          "providerName": "Platense",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/92-platense",
+          "stadium": "Ciudad de Vicente López",
+          "stadiumCapacity": 22500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/92.webp",
+          "wageBudget": "£94.25k p/w",
+          "managerCandidateUids": [
+            "2000204",
+            "2000140767",
+            "2000192256"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Rosario Central",
+          "nativeKey": "43:2",
+          "nativeUuid": "b780d449-c02b-5854-a2e4-ee871e11bca4",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "95",
+          "providerName": "Rosario Central",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/95-rosario-central",
+          "stadium": "Gigante de Arroyito",
+          "stadiumCapacity": 46900,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/95.webp",
+          "wageBudget": "£187.66k p/w",
+          "managerCandidateUids": [
+            "5660192",
+            "950068",
+            "14006616"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Argentinos Juniors",
+          "nativeKey": "43:1",
+          "nativeUuid": "bd1e1d29-7505-5be8-ab2c-5e6a568a71d1",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "78",
+          "providerName": "Argentinos Juniors",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/78-argentinos-juniors",
+          "stadium": "Diego Armando Maradona",
+          "stadiumCapacity": 30000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/78.webp",
+          "wageBudget": "£106.68k p/w",
+          "managerCandidateUids": [
+            "108427",
+            "953926",
+            "14184012"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "78"
+        },
+        {
+          "sourceLabel": "Lanús",
+          "nativeKey": "43:14",
+          "nativeUuid": "9b18a829-929e-555f-a5d3-296e55ea866d",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "90",
+          "providerName": "Lanús",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/90-lanus",
+          "stadium": "Ciudad de Lanús-Néstor Díaz Pérez, 'La Fortaleza'",
+          "stadiumCapacity": 40000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/90.webp",
+          "wageBudget": "£135.12k p/w",
+          "managerCandidateUids": [
+            "6700718",
+            "953802",
+            "3100493"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Talleres (C)",
+          "nativeKey": "43:27",
+          "nativeUuid": "91be332c-8fcc-5dbc-a7eb-89816e6f4e4e",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "102489",
+          "providerName": "Talleres",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102489-talleres",
+          "stadium": "Mario Alberto Kempes",
+          "stadiumCapacity": 57000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102489.webp",
+          "wageBudget": "£131.01k p/w",
+          "managerCandidateUids": [
+            "955246",
+            "14008877",
+            "78036682"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Huracán",
+          "nativeKey": "43:7",
+          "nativeUuid": "5f81f23b-8290-5b8a-bd0d-d9803d5bcb3d",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "88",
+          "providerName": "Huracán",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/88-huracan",
+          "stadium": "Tomás Adolfo Ducó",
+          "stadiumCapacity": 48000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/88.webp",
+          "wageBudget": "£124.29k p/w",
+          "managerCandidateUids": [
+            "953815",
+            "955916",
+            "14033139"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Belgrano",
+          "nativeKey": "43:22",
+          "nativeUuid": "9be5a866-f649-5cca-927e-b2159f209396",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "81",
+          "providerName": "Belgrano",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/81-belgrano",
+          "stadium": "Julio César Villagra, 'El Gigante de Alberdi'",
+          "stadiumCapacity": 38500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/81.webp",
+          "wageBudget": "£116.17k p/w",
+          "managerCandidateUids": [
+            "6300154",
+            "3100752"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "81"
+        },
+        {
+          "sourceLabel": "Newell's Old Boys",
+          "nativeKey": "43:17",
+          "nativeUuid": "7089f48d-b1c6-5c68-8c8e-1ca574f6f322",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "91",
+          "providerName": "Newell's Old Boys",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/91-newell-s-old-boys",
+          "stadium": "Marcelo Alberto Bielsa, 'Coloso del Parque'",
+          "stadiumCapacity": 49000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/91.webp",
+          "wageBudget": "£108.05k p/w",
+          "managerCandidateUids": [
+            "954288",
+            "3100568",
+            "14004166"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Defensa y Justicia",
+          "nativeKey": "43:18",
+          "nativeUuid": "74947605-fd56-58fd-a96e-0da24a70d4cf",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "108526",
+          "providerName": "Defensa y Justicia",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108526-defensa-y-justicia",
+          "stadium": "Norberto 'Tito' Tomaghello",
+          "stadiumCapacity": 20005,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108526.webp",
+          "wageBudget": "£98.82k p/w",
+          "managerCandidateUids": [
+            "14159297",
+            "77047647",
+            "2000218992"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Atlético Tucumán",
+          "nativeKey": "43:19",
+          "nativeUuid": "6f7c4d1a-0e87-5362-8e3d-463afc0f5f59",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "102474",
+          "providerName": "Atlético Tucumán",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102474-atletico-tucuman",
+          "stadium": "Monumental José Fierro",
+          "stadiumCapacity": 32000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102474.webp",
+          "wageBudget": "£76.19k p/w",
+          "managerCandidateUids": [
+            "6300024",
+            "14046138",
+            "3102817"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (LP)",
+          "nativeKey": "43:21",
+          "nativeUuid": "2fb09357-9554-5e62-8c73-7007f8717801",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "87",
+          "providerName": "Gimnasia y Esgrima (LP)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/87-gimnasia-y-esgrima-lp",
+          "stadium": "Juan Carmelo Zerillo",
+          "stadiumCapacity": 27000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/87.webp",
+          "wageBudget": "£75.34k p/w",
+          "managerCandidateUids": [
+            "3100420",
+            "3102558",
+            "959354"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Banfield",
+          "nativeKey": "43:26",
+          "nativeUuid": "52e41b5b-c47f-51f2-a1b1-e066044a796b",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "80",
+          "providerName": "Banfield",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/80-banfield",
+          "stadium": "Florencio Sola",
+          "stadiumCapacity": 22500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/80.webp",
+          "wageBudget": "£51.28k p/w",
+          "managerCandidateUids": [
+            "3100427",
+            "14034550",
+            "952904"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "80"
+        },
+        {
+          "sourceLabel": "Tigre",
+          "nativeKey": "43:9",
+          "nativeUuid": "4e3073a8-637c-569e-8995-988f4cd5940a",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "3100018",
+          "providerName": "Tigre",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3100018-tigre",
+          "stadium": "Don José Dellagiovanna, 'Coliseo de Victoria'",
+          "stadiumCapacity": 21000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3100018.webp",
+          "wageBudget": "£76.72k p/w",
+          "managerCandidateUids": [
+            "961817",
+            "950772",
+            "14061121"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Central Córdoba (SdE)",
+          "nativeKey": "43:20",
+          "nativeUuid": "fdd2cf81-a15d-59a1-921d-275eb763c5fc",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "14018428",
+          "providerName": "Central Córdoba (SdE)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14018428-central-cordoba-sde",
+          "stadium": "Estadio Único Madre de Ciudades",
+          "stadiumCapacity": 30000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14018428.webp",
+          "wageBudget": "£39.28k p/w",
+          "managerCandidateUids": [
+            "6300114",
+            "14178447",
+            "2000097075"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Unión",
+          "nativeKey": "43:28",
+          "nativeUuid": "66539ca5-03c8-54d7-80eb-b608e5e52a3e",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "102467",
+          "providerName": "Unión de Santa Fe",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102467-union-de-santa-fe",
+          "stadium": "15 de Abril",
+          "stadiumCapacity": 29000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102467.webp",
+          "wageBudget": "£79.27k p/w",
+          "managerCandidateUids": [
+            "3102616",
+            "14182616",
+            "14223282"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Independiente Rivadavia",
+          "nativeKey": "43:11",
+          "nativeUuid": "54efa870-bfce-59d5-9bf5-6031ed9379ad",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "3101453",
+          "providerName": "Independiente Rivadavia",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101453-independiente-rivadavia",
+          "stadium": "Bautista Gargantini",
+          "stadiumCapacity": 16000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101453.webp",
+          "wageBudget": "£84.78k p/w",
+          "managerCandidateUids": [
+            "3100180",
+            "6300070",
+            "14031543"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Instituto",
+          "nativeKey": "43:16",
+          "nativeUuid": "deca157b-8377-5c71-9b6f-34b58d9685dd",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "102485",
+          "providerName": "Instituto ACC",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102485-instituto-acc",
+          "stadium": "Juan Domingo Perón, 'Monumental de Alta Córdoba'",
+          "stadiumCapacity": 23000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102485.webp",
+          "wageBudget": "£62.15k p/w",
+          "managerCandidateUids": [
+            "49044277",
+            "1014532",
+            "3103001"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Sarmiento (J)",
+          "nativeKey": "43:23",
+          "nativeUuid": "6fb222f0-f341-59b1-8306-dd386c984e32",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "3101516",
+          "providerName": "Sarmiento",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101516-sarmiento",
+          "stadium": "Eva Perón",
+          "stadiumCapacity": 19000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101516.webp",
+          "wageBudget": "£58.47k p/w",
+          "managerCandidateUids": [
+            "3100425",
+            "14003639",
+            "964758"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Barracas Central",
+          "nativeKey": "43:13",
+          "nativeUuid": "031e04b4-723b-5612-a034-78a30e6dcc22",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "952695",
+          "providerName": "Barracas Central",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952695-barracas-central",
+          "stadium": "Claudio 'Chiqui' Tapia",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952695.webp",
+          "wageBudget": "£73.4k p/w",
+          "managerCandidateUids": [
+            "86049434",
+            "961082",
+            "14003822"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "952695"
+        },
+        {
+          "sourceLabel": "Aldosivi",
+          "nativeKey": "43:24",
+          "nativeUuid": "48e7ab63-cb56-5b54-94b3-c626decdd324",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "108510",
+          "providerName": "Aldosivi",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108510-aldosivi",
+          "stadium": "José María Minella",
+          "stadiumCapacity": 35500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108510.webp",
+          "wageBudget": "£70.06k p/w",
+          "managerCandidateUids": [
+            "3102485",
+            "14244744",
+            "2000588136"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "108510"
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (M)",
+          "nativeKey": "43:29",
+          "nativeUuid": "72ef6d04-2b3c-5335-82ef-a2d7b0dd8ec5",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "956891",
+          "providerName": "Gimnasia (Mendoza)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/956891-gimnasia-mendoza",
+          "stadium": "Víctor Antonio Legrotaglie",
+          "stadiumCapacity": 11000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/956891.webp",
+          "wageBudget": "£48.01k p/w",
+          "managerCandidateUids": [
+            "2000163",
+            "43020582",
+            "2000591905"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Riestra",
+          "nativeKey": "43:10",
+          "nativeUuid": "47ffba03-7988-5662-9c46-46a175b5e7b2",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "952707",
+          "providerName": "Dep. Riestra",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952707-dep-riestra",
+          "stadium": "Guillermo Laza",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952707.webp",
+          "wageBudget": "£58.46k p/w",
+          "managerCandidateUids": [
+            "952873",
+            "14138857",
+            "2000160829"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Estudiantes (RC)",
+          "nativeKey": "43:30",
+          "nativeUuid": "2709c2ee-5481-5bc8-8181-6ee05f9a2fc2",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Liga Profesional de Fútbol",
+          "competitionUid": "102421",
+          "providerUid": "3101435",
+          "providerName": "Estudiantes (RC)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101435-estudiantes-rc",
+          "stadium": "Ciudad de Río Cuarto - Antonio Candini",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101435.webp",
+          "wageBudget": "£55.65k p/w",
+          "managerCandidateUids": [
+            "3102626",
+            "14133454"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Godoy Cruz",
+          "nativeKey": "43:46",
+          "nativeUuid": "ea4a56fc-ed1d-52c4-8d93-f69486f01497",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102491",
+          "providerName": "Godoy Cruz",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102491-godoy-cruz",
+          "stadium": "Feliciano Gambarte",
+          "stadiumCapacity": 21000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102491.webp",
+          "wageBudget": "£34.92k p/w",
+          "managerCandidateUids": [
+            "950290",
+            "958420",
+            "14008074"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Colón",
+          "nativeKey": "43:45",
+          "nativeUuid": "c5fe7b72-3dac-5ed7-942d-fcc66465d641",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102462",
+          "providerName": "Colón",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102462-colon",
+          "stadium": "Brigadier General Estanislao López",
+          "stadiumCapacity": 40000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102462.webp",
+          "wageBudget": "£31.77k p/w",
+          "managerCandidateUids": [
+            "3102623",
+            "14154949",
+            "2000531526"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Martín (T)",
+          "nativeKey": "43:53",
+          "nativeUuid": "2367e0ec-1df7-58e6-8ba6-ea1c801de6e4",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102466",
+          "providerName": "San Martín (Tucumán)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102466-san-martin-tucuman",
+          "stadium": "La Ciudadela",
+          "stadiumCapacity": 27000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102466.webp",
+          "wageBudget": "£28.95k p/w",
+          "managerCandidateUids": [
+            "6300310",
+            "2000053607"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Martín (SJ)",
+          "nativeKey": "43:64",
+          "nativeUuid": "84d59a03-c605-5e0d-9576-289d2da72a58",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108546",
+          "providerName": "San Martín (SJ)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108546-san-martin-sj",
+          "stadium": "Ing. Hilario Sánchez",
+          "stadiumCapacity": 17000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108546.webp",
+          "wageBudget": "£32.8k p/w",
+          "managerCandidateUids": [
+            "950793",
+            "2000520974",
+            "14075935"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Patronato",
+          "nativeKey": "43:57",
+          "nativeUuid": "40caf260-392e-5b98-a1fb-b84215d8f350",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3101457",
+          "providerName": "Patronato",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101457-patronato",
+          "stadium": "Presbítero Bartolomé Grella",
+          "stadiumCapacity": 15000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101457.webp",
+          "wageBudget": "£15.21k p/w",
+          "managerCandidateUids": [
+            "955087",
+            "953594",
+            "956614"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Ferro Carril Oeste",
+          "nativeKey": "43:39",
+          "nativeUuid": "074b84b8-316c-5ca4-80ae-bf622b245fb4",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "86",
+          "providerName": "Ferro Carril Oeste",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/86-ferro-carril-oeste",
+          "stadium": "Arq. Ricardo Etcheverri",
+          "stadiumCapacity": 15000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/86.webp",
+          "wageBudget": "£25.66k p/w",
+          "managerCandidateUids": [
+            "5200149",
+            "14039260",
+            "950189"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Chacarita Juniors",
+          "nativeKey": "43:59",
+          "nativeUuid": "fa3d817b-1843-55a1-94df-737f1d147be3",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102493",
+          "providerName": "Chacarita Jrs.",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102493-chacarita-jrs",
+          "stadium": "Chacarita Juniors",
+          "stadiumCapacity": 24500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102493.webp",
+          "wageBudget": "£29.95k p/w",
+          "managerCandidateUids": [
+            "3102359",
+            "3103252",
+            "3102480"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Quilmes",
+          "nativeKey": "43:62",
+          "nativeUuid": "a7fd86ff-306f-5a16-bbe3-4d85f8558fb1",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102487",
+          "providerName": "Quilmes",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102487-quilmes",
+          "stadium": "Centenario Ciudad de Quilmes",
+          "stadiumCapacity": 30000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102487.webp",
+          "wageBudget": "£19.84k p/w",
+          "managerCandidateUids": [
+            "951225",
+            "3102376",
+            "4206762"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Atlanta",
+          "nativeKey": "43:49",
+          "nativeUuid": "4a83ffe6-00cc-52d6-9e57-e61468ff9a0e",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108517",
+          "providerName": "Atlanta",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108517-atlanta",
+          "stadium": "Don León Kolbowski",
+          "stadiumCapacity": 11000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108517.webp",
+          "wageBudget": "£23.94k p/w",
+          "managerCandidateUids": [
+            "955621",
+            "3102447",
+            "876644"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "108517"
+        },
+        {
+          "sourceLabel": "Temperley",
+          "nativeKey": "43:54",
+          "nativeUuid": "3fc45741-92c6-5eaf-8578-0a5065069c2b",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3100019",
+          "providerName": "Temperley",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3100019-temperley",
+          "stadium": "Alfredo Martín Beranger",
+          "stadiumCapacity": 15000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3100019.webp",
+          "wageBudget": "£22.14k p/w",
+          "managerCandidateUids": [
+            "958319",
+            "6300322",
+            "952683"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Atlético de Rafaela",
+          "nativeKey": "43:65",
+          "nativeUuid": "e535d59d-454f-5ac7-806a-6c1cf1b2d7a3",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102472",
+          "providerName": "Atlético de Rafaela",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102472-atletico-de-rafaela",
+          "stadium": "Nuevo Monumental de Barrio Alberdi",
+          "stadiumCapacity": 16500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102472.webp",
+          "wageBudget": "£12.97k p/w",
+          "managerCandidateUids": [
+            "955329",
+            "2000493587"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (J)",
+          "nativeKey": "43:52",
+          "nativeUuid": "8690f6ff-1a4f-51ee-b4dc-29e393eb9e2f",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102957",
+          "providerName": "Gimnasia y Esgrima de Jujuy",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102957-gimnasia-y-esgrima-de-jujuy",
+          "stadium": "23 de Agosto",
+          "stadiumCapacity": 25000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102957.webp",
+          "wageBudget": "£20.57k p/w",
+          "managerCandidateUids": [
+            "956747",
+            "3100395"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Madryn",
+          "nativeKey": "43:31",
+          "nativeUuid": "0590b0c6-0272-5ff0-848c-bbb03be5b23f",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14031205",
+          "providerName": "Dep. Madryn",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14031205-dep-madryn",
+          "stadium": "Abel Sastre",
+          "stadiumCapacity": 12000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14031205.webp",
+          "wageBudget": "£23.69k p/w",
+          "managerCandidateUids": [
+            "14223155",
+            "14045114",
+            "14115588"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Morón",
+          "nativeKey": "43:33",
+          "nativeUuid": "273de000-fc07-5407-8df3-343465138c38",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102482",
+          "providerName": "Dep. Morón",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102482-dep-moron",
+          "stadium": "Nuevo Francisco Urbano",
+          "stadiumCapacity": 32000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102482.webp",
+          "wageBudget": "£14.79k p/w",
+          "managerCandidateUids": [
+            "6704037",
+            "2000249012"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "All Boys",
+          "nativeKey": "43:36",
+          "nativeUuid": "e7b8e606-a6dc-5020-b7f1-ed7ca4a4c8ae",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102490",
+          "providerName": "All Boys",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102490-all-boys",
+          "stadium": "Islas Malvinas",
+          "stadiumCapacity": 16000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102490.webp",
+          "wageBudget": "£12.29k p/w",
+          "managerCandidateUids": [
+            "955622",
+            "952951"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "102490"
+        },
+        {
+          "sourceLabel": "Nueva Chicago",
+          "nativeKey": "43:60",
+          "nativeUuid": "08032a34-6243-5ae7-97f3-11b06fa421b3",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102486",
+          "providerName": "Nueva Chicago",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102486-nueva-chicago",
+          "stadium": "Estadio Nueva Chicago",
+          "stadiumCapacity": 20000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102486.webp",
+          "wageBudget": "£14.33k p/w",
+          "managerCandidateUids": [
+            "2000011575",
+            "14010956"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Almirante Brown",
+          "nativeKey": "43:43",
+          "nativeUuid": "e65e074c-560c-559e-9c61-200e6e1cb43e",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102470",
+          "providerName": "Alte. Brown",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102470-alte-brown",
+          "stadium": "Fragata Presidente Sarmiento",
+          "stadiumCapacity": 22000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102470.webp",
+          "wageBudget": "£19.43k p/w",
+          "managerCandidateUids": [
+            "3100882",
+            "14140146"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Estudiantes (BA)",
+          "nativeKey": "43:32",
+          "nativeUuid": "c1f7988a-9446-51a4-9836-b728a6f567a0",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108531",
+          "providerName": "Estudiantes (BA)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108531-estudiantes-ba",
+          "stadium": "Ciudad de Caseros",
+          "stadiumCapacity": 14000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108531.webp",
+          "wageBudget": "£15.06k p/w",
+          "managerCandidateUids": [
+            "3102883"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3102883",
+            "rawName": "Alfredo GrelakArgentina",
+            "nameCandidate": "Alfredo Grelak",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3102883-alfredo-grelak",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Almagro",
+          "nativeKey": "43:63",
+          "nativeUuid": "d7c73672-0967-5e06-988f-23589df16185",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108514",
+          "providerName": "Almagro",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108514-almagro",
+          "stadium": "Tres de Febrero",
+          "stadiumCapacity": 13000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108514.webp",
+          "wageBudget": "£9.85k p/w",
+          "managerCandidateUids": [
+            "3102326",
+            "2000567094"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "108514"
+        },
+        {
+          "sourceLabel": "Defensores de Belgrano",
+          "nativeKey": "43:37",
+          "nativeUuid": "84bc6e26-076b-5453-9ed4-62163e075d24",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3101504",
+          "providerName": "Def. de Belgrano",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101504-def-de-belgrano",
+          "stadium": "Juan Pasquale",
+          "stadiumCapacity": 8500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101504.webp",
+          "wageBudget": "£12.78k p/w",
+          "managerCandidateUids": [
+            "3100604",
+            "956220",
+            "14130185"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Agropecuario",
+          "nativeKey": "43:56",
+          "nativeUuid": "6dcb9a83-f478-525e-be4c-eb8b2515f8a7",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14064697",
+          "providerName": "Agropecuario Argentino",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14064697-agropecuario-argentino",
+          "stadium": "Ofelia Rosenzuaig",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14064697.webp",
+          "wageBudget": "£19.44k p/w",
+          "managerCandidateUids": [
+            "3102525",
+            "2000220295"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Los Andes",
+          "nativeKey": "43:41",
+          "nativeUuid": "7b3dca9d-5d9f-52a0-b7c4-0056b7d876d4",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102495",
+          "providerName": "Los Andes",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102495-los-andes",
+          "stadium": "Eduardo Gallardón",
+          "stadiumCapacity": 36000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102495.webp",
+          "wageBudget": "£12.16k p/w",
+          "managerCandidateUids": [
+            "3102775",
+            "2000507148",
+            "14221905"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Mitre (SdE)",
+          "nativeKey": "43:42",
+          "nativeUuid": "f5640074-6c6a-58f3-8567-9089f3f56133",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14037231",
+          "providerName": "Mitre (SdE)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14037231-mitre-sde",
+          "stadium": "Doctores José y Antonio Castiglione",
+          "stadiumCapacity": 11000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14037231.webp",
+          "wageBudget": "£16.02k p/w",
+          "managerCandidateUids": [
+            "2000267789",
+            "14221749"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Tristán Suárez",
+          "nativeKey": "43:50",
+          "nativeUuid": "78be9837-afb6-5e72-9b00-785a3d24127f",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3101520",
+          "providerName": "Tristán Suárez",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101520-tristan-suarez",
+          "stadium": "20 de Octubre",
+          "stadiumCapacity": 5000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101520.webp",
+          "wageBudget": "£12.17k p/w",
+          "managerCandidateUids": [
+            "3102827",
+            "8830664",
+            "957694"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Maipú",
+          "nativeKey": "43:55",
+          "nativeUuid": "0310bdb9-c4f0-5117-ad3a-a1f4b646e745",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14008993",
+          "providerName": "Dep. Maipú",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14008993-dep-maipu",
+          "stadium": "Omar Higinio Sperdutti, 'La Fortaleza'",
+          "stadiumCapacity": 7500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14008993.webp",
+          "wageBudget": "£15.9k p/w",
+          "managerCandidateUids": [
+            "14011009"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14011009",
+            "rawName": "Mariano EcheverríaArgentina",
+            "nameCandidate": "Mariano Echeverría",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14011009-mariano-echeverria",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Gimnasia y Tiro (S)",
+          "nativeKey": "43:51",
+          "nativeUuid": "08889303-f3a8-503a-b69a-3814dd37d3ac",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "102464",
+          "providerName": "Gimnasia y Tiro",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102464-gimnasia-y-tiro",
+          "stadium": "David Michel Torino, 'El Gigante del Norte'",
+          "stadiumCapacity": 24000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102464.webp",
+          "wageBudget": "£15.6k p/w",
+          "managerCandidateUids": [
+            "3100270",
+            "3100140",
+            "14127215"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Chaco For Ever",
+          "nativeKey": "43:35",
+          "nativeUuid": "d2d9568e-5eae-52c6-bcd8-07cc8ddd095d",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108574",
+          "providerName": "Chaco For Ever",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108574-chaco-for-ever",
+          "stadium": "Juan Alberto García",
+          "stadiumCapacity": 23000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108574.webp",
+          "wageBudget": "£10.91k p/w",
+          "managerCandidateUids": [
+            "3100525"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3100525",
+            "rawName": "Daniel CraveroArgentina",
+            "nameCandidate": "Daniel Cravero",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3100525-daniel-cravero",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Racing (C)",
+          "nativeKey": "43:38",
+          "nativeUuid": "7d0ce24c-1c5f-5aa7-b8e7-39d8d282e28b",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3102137",
+          "providerName": "Racing (Córdoba)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3102137-racing-cordoba",
+          "stadium": "Miguel Sancho",
+          "stadiumCapacity": 14000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3102137.webp",
+          "wageBudget": "£21.32k p/w",
+          "managerCandidateUids": [
+            "14032492",
+            "2000525232",
+            "962076"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Telmo",
+          "nativeKey": "43:40",
+          "nativeUuid": "177d73f1-d0be-5fce-b517-4a944e05ed1f",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "3101514",
+          "providerName": "San Telmo",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101514-san-telmo",
+          "stadium": "Dr. Osvaldo Baletto",
+          "stadiumCapacity": 5500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101514.webp",
+          "wageBudget": "£9.98k p/w",
+          "managerCandidateUids": [
+            "956078",
+            "14220046"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Colegiales",
+          "nativeKey": "43:58",
+          "nativeUuid": "e40eacb3-136c-5b44-87d4-dae539465b87",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "951312",
+          "providerName": "Colegiales",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/951312-colegiales",
+          "stadium": "Libertarios Unidos",
+          "stadiumCapacity": 6000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/951312.webp",
+          "wageBudget": "£9.89k p/w",
+          "managerCandidateUids": [
+            "14155180",
+            "14033084"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Güemes (SdE)",
+          "nativeKey": "43:61",
+          "nativeUuid": "450e3cd3-5341-5ccb-908a-a7093af4662e",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14046675",
+          "providerName": "Güemes (SdE)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14046675-guemes-sde",
+          "stadium": "Arturo 'Jiya' Miranda",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14046675.webp",
+          "wageBudget": "£11.53k p/w",
+          "managerCandidateUids": [
+            "3100501",
+            "2000335113"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Central Norte (S)",
+          "nativeKey": "43:44",
+          "nativeUuid": "dcb344b7-e726-513b-93e5-359da4d70918",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14002958",
+          "providerName": "Central Norte (Salta)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14002958-central-norte-salta",
+          "stadium": "Padre Ernesto Martearena",
+          "stadiumCapacity": 20500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14002958.webp",
+          "wageBudget": "£7.25k p/w",
+          "managerCandidateUids": [
+            "14226186",
+            "2000454260",
+            "3100542"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Miguel",
+          "nativeKey": "43:34",
+          "nativeUuid": "12258864-7520-5654-87f8-1d0caec9da48",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "108547",
+          "providerName": "San Miguel",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108547-san-miguel",
+          "stadium": "Malvinas Argentinas",
+          "stadiumCapacity": 9000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108547.webp",
+          "wageBudget": "£12.78k p/w",
+          "managerCandidateUids": [
+            "76050156"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "76050156",
+            "rawName": "Alberto BulleriArgentina",
+            "nameCandidate": "Alberto Bulleri",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/76050156-alberto-bulleri",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Ciudad de Bolívar",
+          "nativeKey": "43:48",
+          "nativeUuid": "22fef390-c2c7-5bac-8651-f2488d6ee307",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "14256018",
+          "providerName": "Ciudad de Bolívar",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14256018-ciudad-de-bolivar",
+          "stadium": "Municipal Eva Perón",
+          "stadiumCapacity": 4500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14256018.webp",
+          "wageBudget": "£19.93k p/w",
+          "managerCandidateUids": [
+            "956618",
+            "14003922"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Acassuso",
+          "nativeKey": "43:47",
+          "nativeUuid": "98a2cd61-809f-5c7b-a175-40e6c9a7a1a8",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "952691",
+          "providerName": "Acassuso",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952691-acassuso",
+          "stadium": "La Quema",
+          "stadiumCapacity": 1100,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952691.webp",
+          "wageBudget": "£13.11k p/w",
+          "managerCandidateUids": [
+            "14001907",
+            "14202363"
+          ],
+          "managerAssignment": null,
+          "existingEfemUidLead": "952691"
+        },
+        {
+          "sourceLabel": "Ferrocarril Midland",
+          "nativeKey": "43:66",
+          "nativeUuid": "94acb9b5-5321-574d-84f6-f3ff2ccd2cbf",
+          "binding": "EXISTING_NATIVE_IDENTITY_CANDIDATE",
+          "competition": "Primera Nacional",
+          "competitionUid": "102422",
+          "providerUid": "952710",
+          "providerName": "Midland",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952710-midland",
+          "stadium": "Ciudad de Libertad",
+          "stadiumCapacity": 5000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952710.webp",
+          "wageBudget": "£30.66k p/w",
+          "managerCandidateUids": [
+            "14225028"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14225028",
+            "rawName": "Joaquín IturreríaArgentina",
+            "nameCandidate": "Joaquín Iturrería",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14225028-joaquin-iturreria",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Arsenal",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "102476",
+          "providerName": "Arsenal de Sarandí",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102476-arsenal-de-sarandi",
+          "stadium": "Julio Humberto Grondona, 'El Viaducto'",
+          "stadiumCapacity": 13875,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102476.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "953680",
+            "67177306"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Brown de Adrogué",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "3101502",
+          "providerName": "Brown (Adrogué)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101502-brown-adrogue",
+          "stadium": "Lorenzo Arandilla",
+          "stadiumCapacity": 2360,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101502.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3102818",
+            "2000567105",
+            "2000477308"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Villa Dálmine",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952724",
+          "providerName": "Villa Dálmine",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952724-villa-dalmine",
+          "stadium": "El Coliseo de Mitre y Puccini",
+          "stadiumCapacity": 7500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952724.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14197148"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14197148",
+            "rawName": "Ariel FuscaldoArgentina",
+            "nameCandidate": "Ariel Fuscaldo",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14197148-ariel-fuscaldo",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Comunicaciones",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952702",
+          "providerName": "Comunicaciones (ARG)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952702-comunicaciones-arg",
+          "stadium": "Alfredo Ramos",
+          "stadiumCapacity": 2500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952702.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "965646",
+            "965478"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Defensores Unidos",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952734",
+          "providerName": "Defensores Unidos",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952734-defensores-unidos",
+          "stadium": "Mario Losinno",
+          "stadiumCapacity": 6500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952734.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000214544",
+            "2000421871"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Flandria",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "3101508",
+          "providerName": "Flandria",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101508-flandria",
+          "stadium": "Carlos V",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101508.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "952900"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "952900",
+            "rawName": "Jesús DíazArgentina",
+            "nameCandidate": "Jesús Díaz",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/952900-jesus-diaz",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Talleres (RdE)",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "3101518",
+          "providerName": "Talleres (RE)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101518-talleres-re",
+          "stadium": "Pablo Comelli",
+          "stadiumCapacity": 12500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101518.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "952891",
+            "6300331"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Armenio",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "108578",
+          "providerName": "Dep. Armenio",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108578-dep-armenio",
+          "stadium": "República de Armenia",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108578.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "6300364",
+            "2000505936"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "UAI Urquiza",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952737",
+          "providerName": "UAI Urquiza",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952737-uai-urquiza",
+          "stadium": "Monumental de Villa Lynch",
+          "stadiumCapacity": 700,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952737.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "954187",
+            "14167234"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Villa San Carlos",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952755",
+          "providerName": "Villa San Carlos",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952755-villa-san-carlos",
+          "stadium": "Gennacio Sálice",
+          "stadiumCapacity": 3000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952755.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14085217",
+            "2000502313"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Merlo",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "950231",
+          "providerName": "Dep. Merlo",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/950231-dep-merlo",
+          "stadium": "José Manuel Moreno",
+          "stadiumCapacity": 7500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/950231.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "4202606"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "4202606",
+            "rawName": "Ariel ZárateArgentina",
+            "nameCandidate": "Ariel Zárate",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/4202606-ariel-zarate",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Excursionistas",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952708",
+          "providerName": "Excursionistas",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952708-excursionistas",
+          "stadium": "Coliseo del Bajo Belgrano",
+          "stadiumCapacity": 6500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952708.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3100782",
+            "5397541"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Argentino de Merlo",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952693",
+          "providerName": "Argentino (Merlo)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952693-argentino-merlo",
+          "stadium": "Juan Carlos Brieva",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952693.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14147626"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14147626",
+            "rawName": "Arián HerreraArgentina",
+            "nameCandidate": "Arián Herrera",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14147626-arian-herrera",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Deportivo Camioneros",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "14024658",
+          "providerName": "Camioneros",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14024658-camioneros",
+          "stadium": "Hugo Moyano",
+          "stadiumCapacity": 4500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14024658.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "964744",
+            "961331"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Dock Sud",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "3101506",
+          "providerName": "Dock Sud",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101506-dock-sud",
+          "stadium": "De los Inmigrantes",
+          "stadiumCapacity": 6000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101506.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000156785"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000156785",
+            "rawName": "Silvio GutiérrezArgentina",
+            "nameCandidate": "Silvio Gutiérrez",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000156785-silvio-gutierrez",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Sportivo Italiano",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "102479",
+          "providerName": "Sp. Italiano",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102479-sp-italiano",
+          "stadium": "República de Italia",
+          "stadiumCapacity": 5000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102479.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14148021"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14148021",
+            "rawName": "Matías GiménezArgentina",
+            "nameCandidate": "Matías Giménez",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14148021-matias-gimenez",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Argentino de Quilmes",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "3101496",
+          "providerName": "Argentino (Quilmes)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101496-argentino-quilmes",
+          "stadium": "Dr. Isidoro G. Iriarte, 'Barranca Quilmeña'",
+          "stadiumCapacity": 3000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101496.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "86060775",
+            "14034813",
+            "3102543"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Laferrere",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952704",
+          "providerName": "Dep. Laferrere",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952704-dep-laferrere",
+          "stadium": "Ciudad de Laferrere",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952704.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "952949",
+            "953794",
+            "956246"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Ituzaingó",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952685",
+          "providerName": "Ituzaingó",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
+          "stadium": "Carlos Alberto Sacaan",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952685.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Martín (B)",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952721",
+          "providerName": "San Martín (Burzaco)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952721-san-martin-burzaco",
+          "stadium": "Francisco Boga",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952721.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "965473"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "965473",
+            "rawName": "Federico ScurnikArgentina",
+            "nameCandidate": "Federico Scurnik",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/965473-federico-scurnik",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Real Pilar",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "14188356",
+          "providerName": "Real Pilar",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14188356-real-pilar",
+          "stadium": "Carlos Barraza",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14188356.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14007785",
+            "14050254"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Liniers",
+          "group": "single",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera B Metropolitana",
+          "competitionUid": "108508",
+          "providerUid": "952716",
+          "providerName": "Liniers",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952716-liniers",
+          "stadium": "Juan Antonio Arias",
+          "stadiumCapacity": 1600,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952716.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "953704"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "953704",
+            "rawName": "Darío LemaArgentina",
+            "nameCandidate": "Darío Lema",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/953704-dario-lema",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Alvarado",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14004603",
+          "providerName": "Alvarado",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14004603-alvarado",
+          "stadium": "José María Minella",
+          "stadiumCapacity": 35500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14004603.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14225325",
+            "957613",
+            "14032836"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Olimpo",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108542",
+          "providerName": "Olimpo",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108542-olimpo",
+          "stadium": "Roberto Natalio Carminatti",
+          "stadiumCapacity": 15000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108542.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14068991",
+            "14072265"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Villa Mitre",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108569",
+          "providerName": "Villa Mitre",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108569-villa-mitre",
+          "stadium": "El Fortín",
+          "stadiumCapacity": 6000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108569.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14028499"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14028499",
+            "rawName": "Horacio SchumacherArgentina",
+            "nameCandidate": "Horacio Schumacher",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14028499-horacio-schumacher",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Guillermo Brown",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "958199",
+          "providerName": "Guillermo Brown (PM)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/958199-guillermo-brown-pm",
+          "stadium": "Raúl Conti",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/958199.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "6300420"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "6300420",
+            "rawName": "Christian CorralesArgentina",
+            "nameCandidate": "Christian Corrales",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/6300420-christian-corrales",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Douglas Haig",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "102483",
+          "providerName": "Douglas Haig",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/102483-douglas-haig",
+          "stadium": "Miguel Morales",
+          "stadiumCapacity": 10000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/102483.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3100160",
+            "965723"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Boca Unidos",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14006366",
+          "providerName": "Boca Unidos",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14006366-boca-unidos",
+          "stadium": "Leoncio Benítez",
+          "stadiumCapacity": 18000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14006366.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3103009",
+            "14022453",
+            "3100166"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Cipolletti",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108524",
+          "providerName": "Cipolletti",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108524-cipolletti",
+          "stadium": "La Visera de Cemento",
+          "stadiumCapacity": 8000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108524.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000449040",
+            "14256094",
+            "14020486"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Sportivo Belgrano",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14022190",
+          "providerName": "Sportivo Belgrano",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14022190-sportivo-belgrano",
+          "stadium": "Juan Pablo Francia",
+          "stadiumCapacity": 9000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14022190.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14044270",
+            "14014391"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Sarmiento (R)",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14043913",
+          "providerName": "Sarmiento (Resistencia)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14043913-sarmiento-resistencia",
+          "stadium": "Estadio Centenario",
+          "stadiumCapacity": 25000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14043913.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14203503"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14203503",
+            "rawName": "Pablo RíosArgentina",
+            "nameCandidate": "Pablo Ríos",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14203503-pablo-rios",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Ramón Santamarina",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14002964",
+          "providerName": "Santamarina",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14002964-santamarina",
+          "stadium": "Municipal General San Martín",
+          "stadiumCapacity": 8000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14002964.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000274558",
+            "14109353"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Juventud Unida Universitario",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "955211",
+          "providerName": "Juv. Unida Universitario",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/955211-juv-unida-universitario",
+          "stadium": "Mario Sebastián Diez",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/955211.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3103069"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3103069",
+            "rawName": "Mauricio MagistrettiArgentina",
+            "nameCandidate": "Mauricio Magistretti",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3103069-mauricio-magistretti",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Argentino (MM)",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14064652",
+          "providerName": "Argentino (Monte Maíz)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14064652-argentino-monte-maiz",
+          "stadium": "Modesto Marrone",
+          "stadiumCapacity": 3500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14064652.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14069777"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14069777",
+            "rawName": "Carlos MazzolaArgentina",
+            "nameCandidate": "Carlos Mazzola",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14069777-carlos-mazzola",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Huracán Las Heras",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108576",
+          "providerName": "Huracán Las Heras",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108576-huracan-las-heras",
+          "stadium": "General San Martín",
+          "stadiumCapacity": 8000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108576.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000587475"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000587475",
+            "rawName": "Aldo BoladoArgentina",
+            "nameCandidate": "Aldo Bolado",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000587475-aldo-bolado",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Juventud Antoniana",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108538",
+          "providerName": "Juv. Antoniana",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108538-juv-antoniana",
+          "stadium": "Fray Honorato Pistoia",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108538.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14246058",
+            "2000434151"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Defensores de Belgrano (VR)",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14031203",
+          "providerName": "Defensores (VR)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14031203-defensores-vr",
+          "stadium": "Salomón Boeseldín",
+          "stadiumCapacity": 2500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14031203.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14215791",
+            "14202920"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Independiente (C)",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14046672",
+          "providerName": "Independiente (Chivilcoy)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14046672-independiente-chivilcoy",
+          "stadium": "Raúl Orlando Lungarzo",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14046672.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000532083"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000532083",
+            "rawName": "Juan José LungarzoArgentina",
+            "nameCandidate": "Juan José Lungarzo",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000532083-juan-jose-lungarzo",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Sportivo Las Parejas",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14031216",
+          "providerName": "Sp. Las Parejas",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14031216-sp-las-parejas",
+          "stadium": "4 de Septiembre",
+          "stadiumCapacity": 3000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14031216.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14226190"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14226190",
+            "rawName": "Lucas BaldinoArgentina",
+            "nameCandidate": "Lucas Baldino",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14226190-lucas-baldino",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "San Martín (F)",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14037347",
+          "providerName": "San Martín (Formosa)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14037347-san-martin-formosa",
+          "stadium": "17 de Octubre",
+          "stadiumCapacity": 2000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14037347.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000462876",
+            "3100458"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "San Martín (SM)",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108545",
+          "providerName": "San Martín (Mza)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108545-san-martin-mza",
+          "stadium": "Libertador General San Martín",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108545.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "950236"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "950236",
+            "rawName": "Alejandro AbaurreArgentina",
+            "nameCandidate": "Alejandro Abaurre",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/950236-alejandro-abaurre",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Sol de Mayo (V)",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14028729",
+          "providerName": "Sol de Mayo (Viedma)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14028729-sol-de-mayo-viedma",
+          "stadium": "Estadio Albiceleste",
+          "stadiumCapacity": 3000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14028729.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "951148"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "951148",
+            "rawName": "Diego GalvánArgentina",
+            "nameCandidate": "Diego Galván",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/951148-diego-galvan",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Sarmiento (LB)",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14031215",
+          "providerName": "Sarmiento (La Banda)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14031215-sarmiento-la-banda",
+          "stadium": "Ciudad de La Banda",
+          "stadiumCapacity": 5000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14031215.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000106372"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000106372",
+            "rawName": "Julio DíazArgentina",
+            "nameCandidate": "Julio Díaz",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000106372-julio-diaz",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Círculo Deportivo",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14046676",
+          "providerName": "Círculo Deportivo",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14046676-circulo-deportivo",
+          "stadium": "Guillermo Trama",
+          "stadiumCapacity": 300,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14046676.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "8830584",
+            "14226192"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Sol de América (F)",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14046674",
+          "providerName": "Sol de América (Formosa)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14046674-sol-de-america-formosa",
+          "stadium": "Club Sol de América",
+          "stadiumCapacity": 8000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14046674.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000529876",
+            "14253494"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (CdU)",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "108567",
+          "providerName": "Gimnasia (CdU)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/108567-gimnasia-cdu",
+          "stadium": "Manuel y Ramón Núñez",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/108567.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14128848"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14128848",
+            "rawName": "Ángel GómezArgentina",
+            "nameCandidate": "Ángel Gómez",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14128848-angel-gomez",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Atenas (RC)",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14031218",
+          "providerName": "Atenas (Río Cuarto)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14031218-atenas-rio-cuarto",
+          "stadium": "9 de Julio",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14031218.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "86008392",
+            "2000591791",
+            "2000155466"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "9 de Julio (R)",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "955218",
+          "providerName": "9 de Julio (Rafaela)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/955218-9-de-julio-rafaela",
+          "stadium": "Germán Soltermann",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/955218.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000488175",
+            "14031915"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Deportivo Rincón",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14158099",
+          "providerName": "Dep. Rincón",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14158099-dep-rincon",
+          "stadium": "Elías Moisés Gómez",
+          "stadiumCapacity": 800,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14158099.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3100419"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3100419",
+            "rawName": "Germán NoceArgentina",
+            "nameCandidate": "Germán Noce",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3100419-german-noce",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (C)",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14064649",
+          "providerName": "Gimnasia (Chivilcoy)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14064649-gimnasia-chivilcoy",
+          "stadium": "José María Paz",
+          "stadiumCapacity": 2000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14064649.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14127499"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14127499",
+            "rawName": "Alberto SalvaggioArgentina",
+            "nameCandidate": "Alberto Salvaggio",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14127499-alberto-salvaggio",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Costa Brava",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14089901",
+          "providerName": "Costa Brava (GP)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14089901-costa-brava-gp",
+          "stadium": "Nuevo Pacaembú",
+          "stadiumCapacity": 6500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14089901.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "952997"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "952997",
+            "rawName": "Marcos GelabertArgentina",
+            "nameCandidate": "Marcos Gelabert",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/952997-marcos-gelabert",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "El Linqueño",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14020248",
+          "providerName": "El Linqueño",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14020248-el-linqueno",
+          "stadium": "Leonardo Costa",
+          "stadiumCapacity": 5000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14020248.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "86009951",
+            "2000516919",
+            "2000321604"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Germinal",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14028695",
+          "providerName": "Germinal (Rawson)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14028695-germinal-rawson",
+          "stadium": "El Fortín",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14028695.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000314398",
+            "14071509"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Bartolomé Mitre (P)",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14046680",
+          "providerName": "Bartolomé Mitre (Posadas)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14046680-bartolome-mitre-posadas",
+          "stadium": "Ernesto 'Tito' Cucchiaroni",
+          "stadiumCapacity": 7000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14046680.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14154901",
+            "14060952"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Kimberley",
+          "group": "Zona 4",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14037344",
+          "providerName": "Kimberley",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14037344-kimberley",
+          "stadium": "José Alberto Valle",
+          "stadiumCapacity": 750,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14037344.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3102353"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3102353",
+            "rawName": "Mariano MigniniArgentina",
+            "nameCandidate": "Mariano Mignini",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3102353-mariano-mignini",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "FADEP",
+          "group": "Zona 3",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14209375",
+          "providerName": "F.A.D.E.P. (Mendoza)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14209375-f-a-d-e-p-mendoza",
+          "stadium": "Predio Social y Deportivo FADEP",
+          "stadiumCapacity": 1200,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14209375.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14003684"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14003684",
+            "rawName": "Marcelo PeruginiArgentina",
+            "nameCandidate": "Marcelo Perugini",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14003684-marcelo-perugini",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Defensores de Vilelas",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "14064734",
+          "providerName": "Defensores (Vilelas)",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/14064734-defensores-vilelas",
+          "stadium": "Juan Alberto García",
+          "stadiumCapacity": 23000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/14064734.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14227138"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14227138",
+            "rawName": "Joaquín EspíndolaArgentina",
+            "nameCandidate": "Joaquín Espíndola",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14227138-joaquin-espindola",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Tucumán Central",
+          "group": "Zona 2",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "2000416067",
+          "providerName": "Tucumán Central",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/2000416067-tucuman-central",
+          "stadium": "Club Tucumán Central",
+          "stadiumCapacity": 4500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/2000416067.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14162067",
+            "14162065"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Atlético Escobar",
+          "group": "Zona 1",
+          "binding": "SOURCE_IDENTITY_MATCH_NOT_NATIVE_ALLOCATED",
+          "competition": "Torneo Federal A",
+          "competitionUid": "108509",
+          "providerUid": "2000532116",
+          "providerName": "Atl. Escobar",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/2000532116-atl-escobar",
+          "stadium": "República de Armenia",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/2000532116.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "3102342"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "3102342",
+            "rawName": "Luciano ÁbalosArgentina",
+            "nameCandidate": "Luciano Ábalos",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/3102342-luciano-abalos",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Cañuelas",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "952697",
+          "providerName": "Cañuelas",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952697-canuelas",
+          "stadium": "Jorge Alfredo Arín",
+          "stadiumCapacity": 1500,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952697.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000490666"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000490666",
+            "rawName": "Nahuel OrtizArgentina",
+            "nameCandidate": "Nahuel Ortiz",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000490666-nahuel-ortiz",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Berazategui",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "3101500",
+          "providerName": "Berazategui",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/3101500-berazategui",
+          "stadium": "Norman Lee",
+          "stadiumCapacity": 6000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/3101500.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000296728"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "2000296728",
+            "rawName": "Nicolás MartínezArgentina",
+            "nameCandidate": "Nicolás Martínez",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/2000296728-nicolas-martinez",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        },
+        {
+          "sourceLabel": "Luján",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "952718",
+          "providerName": "Luján",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952718-lujan",
+          "stadium": "1° de Abril",
+          "stadiumCapacity": 1600,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952718.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Claypole",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "952731",
+          "providerName": "Claypole",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952731-claypole",
+          "stadium": "Rodolfo Vicente Capocasa",
+          "stadiumCapacity": 2000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952731.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "2000364488",
+            "14148587"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Sportivo Barracas",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "952752",
+          "providerName": "Sp. Barracas",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952752-sp-barracas",
+          "stadium": "Nuevo Francisco Urbano",
+          "stadiumCapacity": 32000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952752.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14131970",
+            "14227936"
+          ],
+          "managerAssignment": null
+        },
+        {
+          "sourceLabel": "Centro Español",
+          "binding": "APPROVED_POOL_ONLY_NOT_NATIVE_ALLOCATED",
+          "competition": "Primera C",
+          "competitionUid": "14037258",
+          "providerUid": "952730",
+          "providerName": "Centro Español",
+          "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/clubs/952730-centro-espanol",
+          "stadium": "Carlos Alberto Sacaan",
+          "stadiumCapacity": 4000,
+          "crestUrl": "https://media.footballmanagerblog.org/fm27/database-media/20261020-v1/clubs/952730.webp",
+          "wageBudget": null,
+          "managerCandidateUids": [
+            "14148781"
+          ],
+          "managerAssignment": null,
+          "singleManagerObservation": {
+            "uid": "14148781",
+            "rawName": "Sergio GeldsteinArgentina",
+            "nameCandidate": "Sergio Geldstein",
+            "sourceUrl": "https://www.footballmanagerblog.org/database/fm27/staff/14148781-sergio-geldstein",
+            "role": "Manager",
+            "status": "NOT_CERTIFIED_FIRST_TEAM_OR_CUTOFF"
+          }
+        }
+      ]
     }
   }
 }

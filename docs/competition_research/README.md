@@ -1,3 +1,15 @@
+## 07/12/2026 — ARG research blocks 61–65: playable leagues before cups
+
+Base 2e54bcfb3be723ec20d8b32ac14906026caec4c6, v00.13.397. Structured evidence in `ARG.json#leagueClosureReview20261207`; research only, no automatic V/P/I promotion.
+
+- 61. User approves 9 substitutes on bench for PN/B as historical fallback (AFA 6508, 2024). Five substitutions, PN single first-promotion final 12 bench and +1 ET, distinct source. Federal A Reválida stage 3 seed 1/2 tiebreak: earlier phase rank, GD, GF, away GF, draw. Stage 2 draw for equal PPG explicitly covers seeds 15–22 only.
+- 62. Federal A 2026 Reválida B ten-member fixture confirms five home games for Z3/4 ranks 5/6 and best seventh, 45 unique pairings (each club nine games); corrected sports-press text corroborates. No post-START outcomes imported. B Copa quota 5, champion + second promoted + three next eligible is a corroborated interpretation of the contradictory year in 6812; Federal quota 10 top5 in both second-phase groups.
+- 63. Official Federal A April revision pp4–5 visual: best fifth enters Championship B regardless of origin, leaves 9/10 or 10/9 Reválida sizes. 2025 hosting precedent supports A10 proposal Z1 ranks6–8 and Z2 ranks5–6; still an explicit fallback decision, not an official 2026 clause. Proposed analogous draw for equal PPG fifth-place seeds and analogous art12.3 comparison of seventh-place clubs.
+- 64. Historical direct affiliation list reopened; existing 21/9 LPF, 20/16 PN mapping retained, corroborated historical exceptional non-metropolitan direct clubs and 2025 promotion paths, not an official individual 2026 registry. No geography-only routing.
+- 65. Effective first-date templates renew LPF 21 Jan, PN/B 12 Feb, Federal A 19 Mar, gated by completion and movement prerequisites. Five compensation scenarios preserve 22/37 league cardinalities, initial standby 6/7; combined inventory13, but repeated imbalance may exhaust either branch. No borrowing between affiliation types, ordinary pool selection, C cup access or rule changes approved by implication.
+
+ST JS: additive roundtrip, 45-pair unique home witness, all three best-fifth partitions, historical affiliate counts, five pool balance cases, renewal arithmetic and existing weekday sample sums PASS. Remaining user decisions recorded separately in structured fields; no CE binding, canonical status changes, native club publication, Windows build, gameplay or CAR verification. 1996 remains deferred.
+
 ## 07/12/2026 — ARG research blocks 56–60
 
 Base 0780e4d55d53ba0069c31ef9d09913d234e8d846, source version 00.13.397. Dossier `affiliationStadiumHistoryResearch20261207`; research only.

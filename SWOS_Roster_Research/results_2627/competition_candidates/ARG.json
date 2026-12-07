@@ -26774,4 +26774,418 @@
       "limitations": "Exclude two positively documented postponements; remaining dates not all proven original ordinary programmes. Historical sample only, not future calendar or game template. No 2026 outcomes. 1996 deferred."
     }
   }
+,
+  "leagueClosureReview20261207": {
+    "blocks": [
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "baseHead": "2e54bcfb3be723ec20d8b32ac14906026caec4c6",
+    "scope": "ARG 2627 four approved playable leagues; research evidence and proposed policy only; cups deferred except league-derived qualification edges; 1996 deferred",
+    "status": "REVIEWED_RESEARCH_PENDING_GAME_RULE_DECISIONS_AND_CANONICAL_BINDING",
+    "userDecisions": {
+      "priority": "Leagues first, focus on rules implementable by CE; ask about unresolved sporting policies.",
+      "benchFallback": "APPROVED_HISTORICAL_FALLBACK_2024_IF_NO_NEWER_RULE",
+      "suspendedFixture": "User permits exception for isolated historical interrupted match; no terminal result imported, no general change to cutoff policy. Existing kitAndCutoffResearch20261207.partialFixture preserved."
+    },
+    "matchParameters": {
+      "PN": {
+        "bench": 9,
+        "substitutions": 5,
+        "sourceYear": 2024,
+        "status": "APPROVED_HISTORICAL_FALLBACK",
+        "promotionFinal": {
+          "bench": 12,
+          "substitutions": 5,
+          "extraTimeAdditionalSubstitutions": 1,
+          "source": "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf"
+        }
+      },
+      "B": {
+        "bench": 9,
+        "substitutions": 5,
+        "sourceYear": 2024,
+        "status": "APPROVED_HISTORICAL_FALLBACK"
+      },
+      "benchSource": "https://assets1.afa.com.ar/Imagenes/Bolet%C3%ADn_Resoluciones_6508_%2819-06-2024%29.pdf",
+      "benchTextVerified": true,
+      "benchScreenshot": "FAILED",
+      "substitutionHistoricalSource": "https://www.afa.com.ar/upload/builder/6232%20Bolet%C3%ADn%20Resoluciones%20%2826-01-2023%29.pdf",
+      "substitutionHistoricalScope": "2023 five substitutions, sixth for a single-match final with extra time; no blanket extra substitution or new 2026 confirmation",
+      "substitutionHistoricalScreenshot": "NOT_VERIFIED"
+    },
+    "federalA": {
+      "source": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+      "visualPages": [
+        4,
+        5
+      ],
+      "textPages": [
+        6,
+        7
+      ],
+      "screenshotPages6And7": "FAILED",
+      "promotionYear2027": "Official page4 confirms first promotion to 2027, article2 confirms two; earlier secondary edition typo is not a sporting exception.",
+      "revalidaStage3Seed1And2": {
+        "criteria": [
+          "GROUP_POSITION",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "DRAW"
+        ],
+        "status": "VERIFIED_TEXT"
+      },
+      "revalidaStage2Seeds23And24": {
+        "primary": "PPG",
+        "explicitDrawOnlySeeds15To22": true,
+        "proposedTie": "DRAW",
+        "status": "PROPOSED_NOT_APPROVED"
+      },
+      "partitionChecks": [
+        {
+          "bestFifthFromZone": 2,
+          "championshipA": 9,
+          "championshipB": 9,
+          "revalidaA": 9,
+          "revalidaB": 10,
+          "extraChampionshipB": "Z2:5"
+        },
+        {
+          "bestFifthFromZone": 3,
+          "championshipA": 9,
+          "championshipB": 9,
+          "revalidaA": 10,
+          "revalidaB": 9,
+          "extraChampionshipB": "Z3:5"
+        },
+        {
+          "bestFifthFromZone": 4,
+          "championshipA": 9,
+          "championshipB": 9,
+          "revalidaA": 10,
+          "revalidaB": 9,
+          "extraChampionshipB": "Z4:5"
+        }
+      ],
+      "homePolicy": {
+        "official2026Issue": "Page5 wording cannot refer to five eligible members of every possible ten-club Reválida group.",
+        "B10": {
+          "status": "CORROBORATED_APPLIED_2026",
+          "source": "https://www.ascensodelinterior.com.ar/noticias/35815/el-reglamento-oficial-del-torneo-federal-a-2026",
+          "witnessSource": "https://www.mundoascenso.com.ar/noticia/169621-federal-a--sorteo-del-fixture-de-la-primera-etapa-de-la-revalida-y-de-la-segunda-fase-del-campeonato",
+          "corroboratingSource": "https://www.elcomercial.com.ar/55502-san-martin-de-formosa-conocio-su-fixture-para-la-zona-campeonato",
+          "fiveHomeRanks": [
+            "Z3:5",
+            "Z3:6",
+            "Z4:5",
+            "Z4:6",
+            "BEST_OF_Z3:7_Z4:7"
+          ],
+          "observedHomeCounts": {
+            "Deportivo Rincón": 5,
+            "FADEP": 5,
+            "Germinal": 5,
+            "San Martín Mendoza": 5,
+            "Sol de Mayo": 5,
+            "Santamarina": 4,
+            "Costa Brava": 4,
+            "Juventud Unida Universitario": 4,
+            "Círculo Deportivo": 4,
+            "Guillermo Brown": 4
+          },
+          "witnessCount": 45,
+          "scope": "Post-START programme used only to validate structural hosting rule; no future fixtures, scores or entrants imported."
+        },
+        "A10": {
+          "status": "PROPOSED_HISTORICAL_FALLBACK_REQUIRES_APPROVAL",
+          "source2025": "https://ascensodelinterior.com.ar/noticias/34939/federal-a%3A-las-zonas-de-la-segunda-fase-y-de-la-revlida/",
+          "sourceScope": "2025 historical host policy 3 eligible highest excluded from ten-team group and 2 from nine-team group; snippet only, page reopening failed.",
+          "fiveHomeRanks": [
+            "Z1:6",
+            "Z1:7",
+            "Z1:8",
+            "Z2:5",
+            "Z2:6"
+          ]
+        },
+        "bestSeventhEqualPoints": {
+          "status": "PROPOSED_NOT_APPROVED",
+          "criteria": [
+            "POINTS",
+            "GD",
+            "GF",
+            "AWAY_GF",
+            "DRAW"
+          ],
+          "basis": "Analogy to 2026 art12.3 cross-zone best fifth, not expressed as best seventh rule"
+        }
+      }
+    },
+    "leagueCupQualification": {
+      "LPF": {
+        "source": "existing audit qualification",
+        "quota": 30
+      },
+      "PN": {
+        "source": "existing audit qualification",
+        "quota": 15
+      },
+      "B": {
+        "quota": 5,
+        "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "officialWordingConflict": "2025 vs 2026",
+        "proposedRule": [
+          "2026_CHAMPION",
+          "2026_SECOND_PROMOTED",
+          "NEXT_3_ELIGIBLE_FINAL_TABLE"
+        ],
+        "status": "CORROBORATED_CANDIDATE_NO_OFFICIAL_CORRIGENDUM",
+        "historicalSource": "https://www.afa.com.ar/es/posts/se-realizo-el-sorteo-de-la-14-edicion-de-la-copa-argentina",
+        "secondarySource": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)"
+      },
+      "Federal": {
+        "quota": 10,
+        "rule": "TOP_5_EACH_CHAMPIONSHIP_SECOND_PHASE_GROUP",
+        "source": "https://deportv.gob.ar/futbol/sorteo-fase-torneo-federal-nid%3A15438",
+        "status": "CORROBORATED_2026_RULE_NO_FUTURE_ENTRANTS"
+      },
+      "C": {
+        "quota": 4,
+        "status": "POOL_ONLY_GAME_SELECTION_REQUIRES_APPROVAL"
+      }
+    },
+    "affiliation": {
+      "existingMapping": "affiliationStadiumHistoryResearch20261207.affiliation",
+      "source": "https://es.wikipedia.org/wiki/Anexo:Clubes_directamente_afiliados_a_la_AFA",
+      "sourceScope": "Historical 88 direct clubs page, re-opened, not 2026 official affiliation register.",
+      "license": "CC BY-SA 4.0",
+      "historicalCrosscheck": "https://cihf.com.ar/ascender-y-clasificar-dos-conceptos-diferentes/",
+      "pathway2025": "https://www.rsssf.org/tablesa/arg2025.html",
+      "newParticipants2026": "https://www.tycsports.com/primera-nacional/guia-de-la-primera-nacional-formato-principales-figuras-clubes-nuevos-y-lo-que-hay-que-saber-id712687.html",
+      "positivePathExamples": {
+        "direct": [
+          "Ferrocarril Midland",
+          "Acassuso"
+        ],
+        "indirect": [
+          "Ciudad de Bolívar",
+          "Atlético de Rafaela"
+        ]
+      },
+      "geographicExceptions": [
+        "Colón",
+        "Unión",
+        "Rosario Central",
+        "Newell's Old Boys",
+        "Sarmiento (J)"
+      ],
+      "counts": {
+        "LPF": {
+          "direct": 21,
+          "indirect": 9
+        },
+        "PN": {
+          "direct": 20,
+          "indirect": 16
+        }
+      },
+      "status": "HISTORICAL_MAPPING_CORROBORATED_NOT_CERTIFIED_CUTOFF_FOR_ALL",
+      "routingPolicy": "AFA affiliation determines route; not geographic inference. User approval requested to use historical mapping where no more recent evidence. Preserve Camioneros exception and no native ID inference."
+    },
+    "renewal": {
+      "dates": [
+        {
+          "name": "Liga Profesional de Fútbol",
+          "firstObserved2026": "2026-01-22",
+          "renewalMonthDay": "01-21",
+          "scope": "GAME_TEMPLATE_2026_NOT_OFFICIAL_FUTURE"
+        },
+        {
+          "name": "Primera Nacional",
+          "firstObserved2026": "2026-02-13",
+          "renewalMonthDay": "02-12",
+          "scope": "GAME_TEMPLATE_2026_NOT_OFFICIAL_FUTURE"
+        },
+        {
+          "name": "Primera B Metropolitana",
+          "firstObserved2026": "2026-02-13",
+          "renewalMonthDay": "02-12",
+          "scope": "GAME_TEMPLATE_2026_NOT_OFFICIAL_FUTURE"
+        },
+        {
+          "name": "Torneo Federal A",
+          "firstObserved2026": "2026-03-20",
+          "renewalMonthDay": "03-19",
+          "scope": "GAME_TEMPLATE_2026_NOT_OFFICIAL_FUTURE"
+        }
+      ],
+      "policy": "Actual first observed 2026 match, day before as recurring GAME_TEMPLATE_2026, only when previous edition and prerequisite movements finished. No global reset. 2027 reports are not used to replace approved 2026 baseline.",
+      "FederalOfficialNominalStart": "2026-03-22",
+      "FederalActualFirstObserved": "2026-03-20",
+      "future2027Lead": "https://www.lpf.org.ar/notas/institucional/2026/08/06/definiciones-temporada-2027/"
+    },
+    "pool": {
+      "existingCandidates": "playableTierScope20261207.poolCandidates",
+      "initial": {
+        "B": 6,
+        "Federal": 7
+      },
+      "ordinary": {
+        "B": {
+          "up": 2,
+          "down": 2
+        },
+        "Federal": {
+          "up": 4,
+          "down": 4
+        }
+      },
+      "balanceScenarios": [
+        {
+          "PNtoB": 0,
+          "PNtoFederal": 4,
+          "B": {
+            "up": 4,
+            "down": 2,
+            "poolEnd": 4
+          },
+          "Federal": {
+            "up": 4,
+            "down": 6,
+            "poolEnd": 9
+          }
+        },
+        {
+          "PNtoB": 1,
+          "PNtoFederal": 3,
+          "B": {
+            "up": 3,
+            "down": 2,
+            "poolEnd": 5
+          },
+          "Federal": {
+            "up": 4,
+            "down": 5,
+            "poolEnd": 8
+          }
+        },
+        {
+          "PNtoB": 2,
+          "PNtoFederal": 2,
+          "B": {
+            "up": 2,
+            "down": 2,
+            "poolEnd": 6
+          },
+          "Federal": {
+            "up": 4,
+            "down": 4,
+            "poolEnd": 7
+          }
+        },
+        {
+          "PNtoB": 3,
+          "PNtoFederal": 1,
+          "B": {
+            "up": 2,
+            "down": 3,
+            "poolEnd": 7
+          },
+          "Federal": {
+            "up": 5,
+            "down": 4,
+            "poolEnd": 6
+          }
+        },
+        {
+          "PNtoB": 4,
+          "PNtoFederal": 0,
+          "B": {
+            "up": 2,
+            "down": 4,
+            "poolEnd": 8
+          },
+          "Federal": {
+            "up": 6,
+            "down": 4,
+            "poolEnd": 5
+          }
+        }
+      ],
+      "proof": "At each rollover subtract 2 promotions to PN, add relegations from PN; extra promotion or relegation offsets difference, preserve 22/37. Combined standby inventory remains 13 in these five one-cycle cases.",
+      "multiYearRisk": "If all four PN relegations repeatedly go to Federal, B pool decreases by 2 per season; converse for Federal. No indefinite capacity claim; borrowing across affiliation routes is not authorized by Australian geographic pool precedent.",
+      "status": "MATHEMATICAL_CANDIDATE_NOT_APPROVED_FOR_ARGENTINA",
+      "requiresDecision": [
+        "selection of ordinary pool promotions when lower leagues not played",
+        "how to handle reserve exhaustion without inventing clubs or silently changing affiliation",
+        "C cup qualification pool selection"
+      ]
+    },
+    "audit": {
+      "summary": [
+        {
+          "name": "Liga Profesional de Fútbol",
+          "clubs": 30,
+          "sourceRatings": {
+            "ca": 61,
+            "pa": 66,
+            "rep": 72
+          },
+          "profileSample": 237,
+          "profileStatus": "P"
+        },
+        {
+          "name": "Primera Nacional",
+          "clubs": 36,
+          "sourceRatings": {
+            "ca": 56,
+            "pa": 60,
+            "rep": 56
+          },
+          "profileSample": 302,
+          "profileStatus": "P"
+        },
+        {
+          "name": "Primera B Metropolitana",
+          "clubs": 22,
+          "sourceRatings": {
+            "ca": 52,
+            "pa": 57,
+            "rep": 47
+          },
+          "profileSample": 231,
+          "profileStatus": "P"
+        },
+        {
+          "name": "Torneo Federal A",
+          "clubs": 37,
+          "sourceRatings": {
+            "ca": 49,
+            "pa": 54,
+            "rep": 47
+          },
+          "profileSample": 255,
+          "profileStatus": "P"
+        }
+      ],
+      "tests": {
+        "jsonAdditiveRoundtrip": "PASS",
+        "revalidaB45PairHomeDistribution": "PASS",
+        "threeBestFifthPartitions": "PASS",
+        "historicalAffiliationCountsAndUniqueness": "PASS",
+        "fivePoolScenarios": "PASS",
+        "renewalDayBefore": "PASS",
+        "existingWeekdayCountsSum": "PASS"
+      },
+      "limitations": [
+        "No matrix status changed. Native bindings and sanction snapshots remain incomplete. Profile exclusion register is not exhaustive.",
+        "No Python reader validation, CE gameplay, Windows build or CAR tests.",
+        "No post-START score or fixed future participant imported."
+      ]
+    }
+  }
 }

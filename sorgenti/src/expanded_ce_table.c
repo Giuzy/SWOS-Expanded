@@ -61,6 +61,18 @@ int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
 {
     return ExpCeTable_HistoryAddStage(edition,1u,0u,played,deductions,count);
 }
+/* Publish all three immutable witnesses or none. */
+int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[3],
+    const ExpCeInitialDeduction *a,uint32_t na,const ExpCeInitialDeduction *b,uint32_t nb)
+{
+    const uint32_t old=s_history_n;
+    if(!played)return 0;
+    if(ExpCeTable_HistoryAddStage(edition,1u,EXP_CE_CROSS_GROUP,played[0],a,na) &&
+       ExpCeTable_HistoryAddStage(edition,2u,EXP_CE_CROSS_GROUP,played[1],b,nb) &&
+       ExpCeTable_HistoryAddStage(edition,EXP_CE_CROSS_GROUP,0u,played[2],NULL,0u))return 1;
+    while(s_history_n>old)free(s_history[--s_history_n].deductions);
+    return 0;
+}
 static ExpCeAccessRank s_access;
 static ExpCeDisciplineOf s_disc;
 static void *s_hook_user;

@@ -37,6 +37,8 @@ int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
  * certifies its own count and refers to the same cross witness. */
 int ExpCeTable_HistoryAddStage(ExpandedEditionKey edition,uint32_t stage,
     uint32_t carry_stage,uint32_t played,const ExpCeInitialDeduction *deductions,uint32_t count);
+int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[3],
+    const ExpCeInitialDeduction *a,uint32_t na,const ExpCeInitialDeduction *b,uint32_t nb);
 
 typedef struct ExpCeTableRow {
     ExpandedClubKey club;

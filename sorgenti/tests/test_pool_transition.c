@@ -159,8 +159,64 @@ static void fixed_pool_capacity(void)
     puts("FIXED_POOL_FIVE_AFFILIATION_CASES_ATOMIC_UNIQUENESS=PASS");
 }
 
+
+/* Synthetic sizes match the proposed four-tier structure; no actual
+ * ARG standings, routes, pool ordering or winners are asserted here. */
+static void pyramid_fixed(void)
+{
+    uint32_t top[30],middle[36],a[22],b[37],ap[6],bp[7];
+    uint32_t nt[30],nm[36],na[22],nb[37],npa[6],npb[7],target[2]={6u,7u};
+    uint32_t x,i,j,n,all[138];
+    const uint8_t eligible[2]={1u,1u};
+    for(x=0u;x<=4u;++x) {
+        ExpCePoolRegion reg[2]={{a,a,ap,22u,6u,2u,0u,0u,1,na,npa,6u,0u},
+                               {b,b,bp,37u,7u,4u,0u,0u,1,nb,npb,7u,0u}};
+        ExpCePoolRegionalMove input[4],moves[4];
+        ExpCePoolRegionalReserve reserves[4];
+        ExpCePoolSwap swaps[2];
+        uint32_t nr=0u;
+        for(i=0u;i<30u;++i)top[i]=301u+i;
+        for(i=0u;i<36u;++i)middle[i]=201u+i;
+        for(i=0u;i<22u;++i)a[i]=1u+i;
+        for(i=0u;i<37u;++i)b[i]=101u+i;
+        for(i=0u;i<6u;++i)ap[i]=31u+i;
+        for(i=0u;i<7u;++i)bp[i]=151u+i;
+        for(i=0u;i<4u;++i)
+            input[i]=(ExpCePoolRegionalMove){i<2u?a[i]:b[i-2u],middle[32u+i],i/2u,i<x?0u:1u};
+        swaps[0].promoted=middle[0];swaps[0].relegated=top[28];
+        swaps[1].promoted=middle[1];swaps[1].relegated=top[29];
+        assert(ExpCePool_ResolveRoutes(input,4u,reg,2u,eligible,eligible,
+                                     moves,reserves,4u,&nr)==EXP_CE_POOL_READY);
+        nt[0]=nm[0]=na[0]=nb[0]=npa[0]=npb[0]=9999u;
+        assert(ExpCePool_PyramidFixedN(top,30u,middle,36u,0,1,swaps,2u,moves,4u,
+                  reserves,nr,reg,2u,NULL,target,fixed_home,NULL,nt,nm)==EXP_CE_POOL_WAIT);
+        assert(nt[0]==9999u && nm[0]==9999u && na[0]==9999u && nb[0]==9999u &&
+               npa[0]==9999u && npb[0]==9999u && reg[0].next_np==0u);
+        swaps[0].promoted=middle[32];
+        assert(ExpCePool_PyramidFixedN(top,30u,middle,36u,1,1,swaps,2u,moves,4u,
+                  reserves,nr,reg,2u,NULL,target,fixed_home,NULL,nt,nm)==EXP_CE_POOL_INVALID);
+        assert(nt[0]==9999u && nm[0]==9999u && na[0]==9999u);
+        swaps[0].promoted=middle[0];
+        assert(ExpCePool_PyramidFixedN(top,30u,middle,36u,1,1,swaps,2u,moves,4u,
+                  reserves,nr,reg,2u,NULL,target,fixed_home,NULL,nt,nm)==EXP_CE_POOL_READY);
+        assert(ExpCePool_Has(nt,30u,middle[0]) && ExpCePool_Has(nm,36u,top[28]));
+        assert(reg[0].next_np==6u && reg[1].next_np==7u);
+        n=0u;
+        for(i=0u;i<30u;++i)all[n++]=nt[i];
+        for(i=0u;i<36u;++i)all[n++]=nm[i];
+        for(i=0u;i<22u;++i)all[n++]=na[i];
+        for(i=0u;i<37u;++i)all[n++]=nb[i];
+        for(i=0u;i<6u;++i)all[n++]=npa[i];
+        for(i=0u;i<7u;++i)all[n++]=npb[i];
+        assert(n==138u);
+        for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(all[i]!=all[j]);
+    }
+    puts("PYRAMID_FIXED_138_FIVE_ROUTES_ATOMIC=PASS");
+}
+
 int main(void)
 {
+    pyramid_fixed();
     fixed_pool_capacity();
     uint32_t members[]={1,2,3,4},rank[]={2,1,4,3},pool[]={5,6};
     uint32_t next[]={99,99,99,99},reserve[]={99,99};

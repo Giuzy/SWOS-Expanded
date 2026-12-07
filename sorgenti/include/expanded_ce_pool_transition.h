@@ -637,4 +637,101 @@ done:
     free(work);return rc;
 }
 
+
+/* Compose the upper exchange and the regional/bottom transaction using the
+ * same original membership snapshot. Both boundaries must be resolved by
+ * CE before calling. A promoted middle member cannot also be relegated
+ * from the middle; a newly arriving member cannot move twice in one edition.
+ * No persistent writer: the caller receives one complete successor candidate.
+ * All output buffers must be disjoint, with capacity as declared. */
+static inline int ExpCePool_PyramidFixedN(
+    const uint32_t *top,uint32_t nt,const uint32_t *middle,uint32_t nm,
+    int top_complete,int middle_complete,
+    const ExpCePoolSwap *top_moves,uint32_t ntmoves,
+    const ExpCePoolRegionalMove *moves,uint32_t nmoves,
+    const ExpCePoolRegionalReserve *reserves,uint32_t nreserves,
+    ExpCePoolRegion *regions,uint32_t nr,const uint32_t *const *winners,
+    const uint32_t *target,ExpCePoolHomeRegion home_of,void *user,
+    uint32_t *next_top,uint32_t *next_middle)
+{
+    ExpCePoolRegion *work=NULL;
+    uint32_t *st=NULL,*sm=NULL;
+    uint32_t i,j,k;
+    int rc=EXP_CE_POOL_INVALID;
+    if(!top || !nt || !middle || !nm || !regions || !nr || !target ||
+       !home_of || !next_top || !next_middle || ntmoves>nt || ntmoves>nm ||
+       (ntmoves && !top_moves) || (nmoves && !moves))return rc;
+    if(!top_complete || !middle_complete)return EXP_CE_POOL_WAIT;
+    for(i=0u;i<nr;++i) {
+        const ExpCePoolRegion *r=&regions[i];
+        if(!r->complete)return EXP_CE_POOL_WAIT;
+        if(!r->members || !r->nm || !r->next_members ||
+           (r->np && !r->pool) || target[i]>r->pool_cap ||
+           (target[i] && !r->next_pool))return rc;
+    }
+    for(i=0u;i<nt;++i) {
+        const uint32_t c=top[i];
+        if(!c || ExpCePool_Has(top,i,c) || ExpCePool_Has(middle,nm,c))return rc;
+        for(j=0u;j<nr;++j)
+            if(ExpCePool_Has(regions[j].members,regions[j].nm,c) ||
+               ExpCePool_Has(regions[j].pool,regions[j].np,c))return rc;
+    }
+    for(i=0u;i<ntmoves;++i) {
+        const ExpCePoolSwap *s=&top_moves[i];
+        if(!s->promoted || !s->relegated)return EXP_CE_POOL_WAIT;
+        if(!ExpCePool_Has(top,nt,s->relegated) ||
+           !ExpCePool_Has(middle,nm,s->promoted))return rc;
+        for(j=0u;j<i;++j)
+            if(top_moves[j].promoted==s->promoted ||
+               top_moves[j].relegated==s->relegated)return rc;
+        for(j=0u;j<nmoves;++j)
+            if(moves[j].relegated==s->promoted)return rc;
+    }
+#if SIZE_MAX <= UINT32_MAX
+    if(nt>SIZE_MAX/sizeof *st || nm>SIZE_MAX/sizeof *sm ||
+       nr>SIZE_MAX/sizeof *work)return rc;
+#endif
+    st=malloc((size_t)nt*sizeof *st);
+    sm=malloc((size_t)nm*sizeof *sm);
+    work=calloc(nr,sizeof *work);
+    if(!st || !sm || !work)goto done;
+    for(i=0u;i<nr;++i) {
+#if SIZE_MAX <= UINT32_MAX
+        if(regions[i].nm>SIZE_MAX/sizeof *sm || target[i]>SIZE_MAX/sizeof *sm)goto done;
+#endif
+        work[i]=regions[i];
+        work[i].next_members=malloc((size_t)work[i].nm*sizeof *sm);
+        work[i].next_pool=target[i]?malloc((size_t)target[i]*sizeof *sm):NULL;
+        work[i].pool_cap=target[i];
+        if(!work[i].next_members || (target[i] && !work[i].next_pool))goto done;
+    }
+    rc=ExpCePool_CrossRegionFixedN(middle,nm,moves,nmoves,reserves,nreserves,
+                                  work,nr,winners,target,home_of,user,sm);
+    if(rc!=EXP_CE_POOL_READY)goto done;
+    rc=EXP_CE_POOL_INVALID;
+    memcpy(st,top,(size_t)nt*sizeof *st);
+    for(i=0u;i<ntmoves;++i) {
+        for(j=0u;j<nt && st[j]!=top_moves[i].relegated;++j){}
+        for(k=0u;k<nm && sm[k]!=top_moves[i].promoted;++k){}
+        if(j==nt || k==nm)goto done;
+        st[j]=top_moves[i].promoted;
+        sm[k]=top_moves[i].relegated;
+    }
+    /* CrossRegionFixedN proves uniqueness/conservation in its universe.
+     * Top was disjoint; exchanges above preserve that proof for all tiers. */
+    memcpy(next_top,st,(size_t)nt*sizeof *st);
+    memcpy(next_middle,sm,(size_t)nm*sizeof *sm);
+    for(i=0u;i<nr;++i) {
+        memcpy(regions[i].next_members,work[i].next_members,
+               (size_t)work[i].nm*sizeof *sm);
+        if(target[i])memcpy(regions[i].next_pool,work[i].next_pool,
+                            (size_t)target[i]*sizeof *sm);
+        regions[i].next_np=work[i].next_np;
+    }
+    rc=EXP_CE_POOL_READY;
+done:
+    if(work)for(i=0u;i<nr;++i){free(work[i].next_members);free(work[i].next_pool);}
+    free(work);free(st);free(sm);return rc;
+}
+
 #endif

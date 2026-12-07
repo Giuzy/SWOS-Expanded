@@ -127,7 +127,62 @@
         "LPF detail PA65 differs from list PA66; preserve both raw; do not reconcile automatically",
         "240 group scores and postponement-classified actual weekday profile missing; no future scores"
       ],
-      "empiricalMatchDayProfile": null,
+      "empiricalMatchDayProfile": {
+        "status": "P",
+        "scope": "2026 played matches before July 1; known strike rounds and documented postponements excluded; genuinely scheduled midweek included; no full postponement register",
+        "order": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "allPhases": {
+          "n": 237,
+          "counts": [
+            36,
+            25,
+            17,
+            25,
+            27,
+            52,
+            55
+          ],
+          "percent": [
+            15.19,
+            10.55,
+            7.17,
+            10.55,
+            11.39,
+            21.94,
+            23.21
+          ]
+        },
+        "regularSeason": {
+          "n": 222,
+          "counts": [
+            36,
+            23,
+            15,
+            25,
+            27,
+            47,
+            49
+          ],
+          "percent": [
+            16.22,
+            10.36,
+            6.76,
+            11.26,
+            12.16,
+            21.17,
+            22.07
+          ]
+        },
+        "excluded": 18
+      },
       "matchEvidence": {
         "status": "REVIEWED_SOURCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
         "source": "https://es.wikipedia.org/wiki/Anexo:Torneo_Apertura_2026_(Argentina)",
@@ -3950,7 +4005,7 @@
           "filteredCandidateCounts": [
             36,
             25,
-            16,
+            17,
             25,
             27,
             52,
@@ -3959,7 +4014,7 @@
           "regularOnlyCandidateCounts": [
             36,
             23,
-            14,
+            15,
             25,
             27,
             47,
@@ -4093,19 +4148,24 @@
               "AFA_STRIKE_ROUND"
             ]
           ],
-          "unresolvedDateOutliers": [
-            [
-              "Fecha 12",
-              "2026-03-25",
-              "Deportivo Riestra",
-              "San Lorenzo"
-            ]
-          ],
-          "status": "PARTIAL_EXCLUDES_DOCUMENTED_RECOVERIES_AND_QUARANTINES_UNVERIFIED_OUTLIERS_NOT_CERTIFIED_COMPLETE",
+          "unresolvedDateOutliers": [],
+          "status": "PARTIAL_ALL_FLAGGED_OUTLIERS_RESOLVED_NO_COMPLETE_OFFICIAL_POSTPONEMENT_REGISTER",
           "sources": [
             "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana",
             "https://www.afa.com.ar/en/posts/cronograma-para-12-fechas-del-torneo-apertura",
             "https://canalshowsport.com.ar/lpf-informo-cuando-se-jugaran-los-partidos-postergados/"
+          ],
+          "outlierResolution": [
+            {
+              "round": "Fecha 12",
+              "date": "2026-03-25",
+              "home": "Deportivo Riestra",
+              "away": "San Lorenzo",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.afa.com.ar/en/posts/cronograma-para-12-fechas-del-torneo-apertura"
+              ]
+            }
           ]
         },
         "coverage": {
@@ -4270,7 +4330,62 @@
         },
         "notEmpirical": true
       },
-      "empiricalMatchDayProfile": null,
+      "empiricalMatchDayProfile": {
+        "status": "P",
+        "scope": "2026 played matches before July 1; known strike rounds and documented postponements excluded; genuinely scheduled midweek included; no full postponement register",
+        "order": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "allPhases": {
+          "n": 302,
+          "counts": [
+            18,
+            2,
+            0,
+            1,
+            15,
+            110,
+            156
+          ],
+          "percent": [
+            5.96,
+            0.66,
+            0,
+            0.33,
+            4.97,
+            36.42,
+            51.66
+          ]
+        },
+        "regularSeason": {
+          "n": 302,
+          "counts": [
+            18,
+            2,
+            0,
+            1,
+            15,
+            110,
+            156
+          ],
+          "percent": [
+            5.96,
+            0.66,
+            0,
+            0.33,
+            4.97,
+            36.42,
+            51.66
+          ]
+        },
+        "excluded": 21
+      },
       "matchEvidence": {
         "status": "REVIEWED_SOURCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
         "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026",
@@ -8987,7 +9102,7 @@
           ],
           "filteredCandidateCounts": [
             18,
-            0,
+            2,
             0,
             1,
             15,
@@ -8996,7 +9111,7 @@
           ],
           "regularOnlyCandidateCounts": [
             18,
-            0,
+            2,
             0,
             1,
             15,
@@ -9136,38 +9251,75 @@
               "Nueva Chicago",
               "Atlético de Rafaela",
               "AFA_STRIKE_ROUND"
-            ]
-          ],
-          "unresolvedDateOutliers": [
-            [
-              "Fecha 8",
-              "2026-04-07",
-              "Atlanta",
-              "Nueva Chicago"
             ],
             [
               "Fecha 7",
               "2026-04-08",
               "Ferrocarril Midland",
-              "Acassuso"
-            ],
-            [
-              "Fecha 11",
-              "2026-04-28",
-              "Ferro Carril Oeste",
-              "Almirante Brown"
+              "Acassuso",
+              "REPORTED_POSTPONED"
             ],
             [
               "Fecha 13",
               "2026-05-12",
               "San Martín (T)",
-              "Gimnasia y Esgrima (J)"
+              "Gimnasia y Esgrima (J)",
+              "REPORTED_POSTPONED"
             ]
           ],
-          "status": "PARTIAL_EXCLUDES_DOCUMENTED_RECOVERIES_AND_QUARANTINES_UNVERIFIED_OUTLIERS_NOT_CERTIFIED_COMPLETE",
+          "unresolvedDateOutliers": [],
+          "status": "PARTIAL_ALL_FLAGGED_OUTLIERS_RESOLVED_NO_COMPLETE_OFFICIAL_POSTPONEMENT_REGISTER",
           "sources": [
             "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana",
-            "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026"
+            "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026",
+            "https://www.soloascenso.com.ar/notas/barracas-central/arbitros-designados-para-la-fecha-8-de-la-primera-nacional/226468",
+            "https://www.clarin.com/deportes/primera-nacional-fecha-alto-voltaje-clasicos-picantes-choques-mucha-historia-derbis-regionales-gustos_0_zOgoxp7Xyz.html",
+            "https://noticiasargentinas.com/deportes/primera-nacional--midland-se-impuso-por-la-minima-ante-acassuso_a69d710ee7825f881531d6222",
+            "https://www.soloascenso.com.ar/notas/afa/los-arbitros-para-la-fecha-11-de-la-primera-nacional/227293",
+            "https://www.somosjujuy.com.ar/deportes/cambio-horario-partido-gimnasia-jujuy-frente-san-martin-tucuman-n117537"
+          ],
+          "outlierResolution": [
+            {
+              "round": "Fecha 8",
+              "date": "2026-04-07",
+              "home": "Atlanta",
+              "away": "Nueva Chicago",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.soloascenso.com.ar/notas/barracas-central/arbitros-designados-para-la-fecha-8-de-la-primera-nacional/226468"
+              ]
+            },
+            {
+              "round": "Fecha 7",
+              "date": "2026-04-08",
+              "home": "Ferrocarril Midland",
+              "away": "Acassuso",
+              "classification": "POSTPONED",
+              "sources": [
+                "https://www.clarin.com/deportes/primera-nacional-fecha-alto-voltaje-clasicos-picantes-choques-mucha-historia-derbis-regionales-gustos_0_zOgoxp7Xyz.html",
+                "https://noticiasargentinas.com/deportes/primera-nacional--midland-se-impuso-por-la-minima-ante-acassuso_a69d710ee7825f881531d6222"
+              ]
+            },
+            {
+              "round": "Fecha 11",
+              "date": "2026-04-28",
+              "home": "Ferro Carril Oeste",
+              "away": "Almirante Brown",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.soloascenso.com.ar/notas/afa/los-arbitros-para-la-fecha-11-de-la-primera-nacional/227293"
+              ]
+            },
+            {
+              "round": "Fecha 13",
+              "date": "2026-05-12",
+              "home": "San Martín (T)",
+              "away": "Gimnasia y Esgrima (J)",
+              "classification": "POSTPONED",
+              "sources": [
+                "https://www.somosjujuy.com.ar/deportes/cambio-horario-partido-gimnasia-jujuy-frente-san-martin-tucuman-n117537"
+              ]
+            }
           ]
         },
         "coverage": {
@@ -9388,7 +9540,62 @@
         },
         "notEmpirical": true
       },
-      "empiricalMatchDayProfile": null,
+      "empiricalMatchDayProfile": {
+        "status": "P",
+        "scope": "2026 played matches before July 1; known strike rounds and documented postponements excluded; genuinely scheduled midweek included; no full postponement register",
+        "order": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "allPhases": {
+          "n": 231,
+          "counts": [
+            9,
+            14,
+            8,
+            2,
+            27,
+            111,
+            60
+          ],
+          "percent": [
+            3.9,
+            6.06,
+            3.46,
+            0.87,
+            11.69,
+            48.05,
+            25.97
+          ]
+        },
+        "regularSeason": {
+          "n": 231,
+          "counts": [
+            9,
+            14,
+            8,
+            2,
+            27,
+            111,
+            60
+          ],
+          "percent": [
+            3.9,
+            6.06,
+            3.46,
+            0.87,
+            11.69,
+            48.05,
+            25.97
+          ]
+        },
+        "excluded": 11
+      },
       "matchEvidence": {
         "status": "REVIEWED_SOURCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
         "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)",
@@ -12783,7 +12990,7 @@
           ],
           "filteredCandidateCounts": [
             9,
-            12,
+            14,
             8,
             2,
             27,
@@ -12792,7 +12999,7 @@
           ],
           "regularOnlyCandidateCounts": [
             9,
-            12,
+            14,
             8,
             2,
             27,
@@ -12878,23 +13085,34 @@
               "AFA_STRIKE_ROUND"
             ]
           ],
-          "unresolvedDateOutliers": [
-            [
-              "Fecha 12",
-              "2026-04-21",
-              "Deportivo Merlo",
-              "Comunicaciones"
-            ],
-            [
-              "Fecha 18",
-              "2026-06-02",
-              "Deportivo Merlo",
-              "Deportivo Laferrere"
-            ]
-          ],
-          "status": "PARTIAL_EXCLUDES_DOCUMENTED_RECOVERIES_AND_QUARANTINES_UNVERIFIED_OUTLIERS_NOT_CERTIFIED_COMPLETE",
+          "unresolvedDateOutliers": [],
+          "status": "PARTIAL_ALL_FLAGGED_OUTLIERS_RESOLVED_NO_COMPLETE_OFFICIAL_POSTPONEMENT_REGISTER",
           "sources": [
-            "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana"
+            "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana",
+            "https://www.soloascenso.com.ar/notas/nueva-chicago/arbitros-confirmados-para-la-fecha-12-de-la-primera-b/227028",
+            "https://www.soloascenso.com.ar/notas/deportivo-merlo/dias-y-horarios-para-la-fecha-18-de-la-primera-b/228512"
+          ],
+          "outlierResolution": [
+            {
+              "round": "Fecha 12",
+              "date": "2026-04-21",
+              "home": "Deportivo Merlo",
+              "away": "Comunicaciones",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.soloascenso.com.ar/notas/nueva-chicago/arbitros-confirmados-para-la-fecha-12-de-la-primera-b/227028"
+              ]
+            },
+            {
+              "round": "Fecha 18",
+              "date": "2026-06-02",
+              "home": "Deportivo Merlo",
+              "away": "Deportivo Laferrere",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.soloascenso.com.ar/notas/deportivo-merlo/dias-y-horarios-para-la-fecha-18-de-la-primera-b/228512"
+              ]
+            }
           ]
         },
         "coverage": {
@@ -13084,7 +13302,62 @@
         },
         "notEmpirical": true
       },
-      "empiricalMatchDayProfile": null,
+      "empiricalMatchDayProfile": {
+        "status": "P",
+        "scope": "2026 played matches before July 1; known strike rounds and documented postponements excluded; genuinely scheduled midweek included; no full postponement register",
+        "order": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "allPhases": {
+          "n": 255,
+          "counts": [
+            9,
+            0,
+            0,
+            1,
+            10,
+            49,
+            186
+          ],
+          "percent": [
+            3.53,
+            0,
+            0,
+            0.39,
+            3.92,
+            19.22,
+            72.94
+          ]
+        },
+        "regularSeason": {
+          "n": 255,
+          "counts": [
+            9,
+            0,
+            0,
+            1,
+            10,
+            49,
+            186
+          ],
+          "percent": [
+            3.53,
+            0,
+            0,
+            0.39,
+            3.92,
+            19.22,
+            72.94
+          ]
+        },
+        "excluded": 0
+      },
       "matchEvidence": {
         "status": "REVIEWED_SOURCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
         "source": "https://es.wikipedia.org/wiki/Torneo_Federal_A_2026",
@@ -16767,10 +17040,24 @@
           ],
           "excluded": [],
           "unresolvedDateOutliers": [],
-          "status": "PARTIAL_EXCLUDES_DOCUMENTED_RECOVERIES_AND_QUARANTINES_UNVERIFIED_OUTLIERS_NOT_CERTIFIED_COMPLETE",
+          "status": "PARTIAL_ALL_FLAGGED_OUTLIERS_RESOLVED_NO_COMPLETE_OFFICIAL_POSTPONEMENT_REGISTER",
           "sources": [
-            "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana"
-          ]
+            "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana",
+            "https://www.soloascenso.com.ar/notas/gimnasia-y-tiro-salta/dias-horarios-y-arbitros-para-la-fecha-5-del-federal-a/227037",
+            "https://ascensodelinterior.com.ar/noticias/35814/el-fixture-del-torneo-federal-a-2026"
+          ],
+          "outlierResolution": [],
+          "programmeCheck": {
+            "matches": [
+              [
+                "2026-04-16",
+                "Atlético Escobar",
+                "Gimnasia y Esgrima (C)"
+              ]
+            ],
+            "source": "https://www.soloascenso.com.ar/notas/gimnasia-y-tiro-salta/dias-horarios-y-arbitros-para-la-fecha-5-del-federal-a/227037",
+            "scope": "published round programme, Thursday fixture; no full postponement register"
+          }
         },
         "coverage": {
           "records": 255,
@@ -16927,7 +17214,62 @@
         },
         "notEmpirical": true
       },
-      "empiricalMatchDayProfile": null,
+      "empiricalMatchDayProfile": {
+        "status": "P",
+        "scope": "2026 played matches before July 1; known strike rounds and documented postponements excluded; genuinely scheduled midweek included; no full postponement register",
+        "order": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "allPhases": {
+          "n": 221,
+          "counts": [
+            39,
+            3,
+            1,
+            0,
+            9,
+            98,
+            71
+          ],
+          "percent": [
+            17.65,
+            1.36,
+            0.45,
+            0,
+            4.07,
+            44.34,
+            32.13
+          ]
+        },
+        "regularSeason": {
+          "n": 221,
+          "counts": [
+            39,
+            3,
+            1,
+            0,
+            9,
+            98,
+            71
+          ],
+          "percent": [
+            17.65,
+            1.36,
+            0.45,
+            0,
+            4.07,
+            44.34,
+            32.13
+          ]
+        },
+        "excluded": 17
+      },
       "matchEvidence": {
         "status": "REVIEWED_SOURCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
         "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
@@ -20315,8 +20657,8 @@
           ],
           "filteredCandidateCounts": [
             39,
-            2,
-            0,
+            3,
+            1,
             0,
             9,
             98,
@@ -20324,8 +20666,8 @@
           ],
           "regularOnlyCandidateCounts": [
             39,
-            2,
-            0,
+            3,
+            1,
             0,
             9,
             98,
@@ -20443,33 +20785,58 @@
               "Fénix",
               "El Porvenir",
               "REPORTED_POSTPONED"
-            ]
-          ],
-          "unresolvedDateOutliers": [
-            [
-              "Fecha 2",
-              "2026-03-03",
-              "Central Córdoba (R)",
-              "Cañuelas"
             ],
             [
               "Fecha 1",
               "2026-03-09",
               "Leones de Rosario",
-              "El Porvenir"
-            ],
-            [
-              "Fecha 14",
-              "2026-06-03",
-              "Sacachispas",
-              "Berazategui"
+              "El Porvenir",
+              "REPORTED_POSTPONED"
             ]
           ],
-          "status": "PARTIAL_EXCLUDES_DOCUMENTED_RECOVERIES_AND_QUARANTINES_UNVERIFIED_OUTLIERS_NOT_CERTIFIED_COMPLETE",
+          "unresolvedDateOutliers": [],
+          "status": "PARTIAL_ALL_FLAGGED_OUTLIERS_RESOLVED_NO_COMPLETE_OFFICIAL_POSTPONEMENT_REGISTER",
           "sources": [
             "https://www.mundoascenso.com.ar/noticia/166672-afa---no-habra-futbol-este-fin-de-semana",
             "https://it.wikipedia.org/wiki/Primera_C_2026_(Argentina)",
-            "https://www.soloascenso.com.ar/notas/fenix/fenix-y-el-porvenir-empataron-en-el-parque-san-martin/227321"
+            "https://www.soloascenso.com.ar/notas/fenix/fenix-y-el-porvenir-empataron-en-el-parque-san-martin/227321",
+            "https://www.mundoascenso.com.ar/noticia/166470-primera-c---programacion-de-la-segunda-fecha",
+            "https://www.tycsports.com/primera-c/se-postergo-el-debut-de-leones-fc-el-club-de-la-familia-messi-en-la-primera-c-id714156.html",
+            "https://www.soloascenso.com.ar/notas/talleres-re/leones-de-rosario-y-el-porvenir-se-repartieron-puntos/225677",
+            "https://www.soloascenso.com.ar/notas/3-afa-c/dias-y-horarios-tentativos-para-la-fecha-14-de-la-primera-c/228350"
+          ],
+          "outlierResolution": [
+            {
+              "round": "Fecha 2",
+              "date": "2026-03-03",
+              "home": "Central Córdoba (R)",
+              "away": "Cañuelas",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.mundoascenso.com.ar/noticia/166470-primera-c---programacion-de-la-segunda-fecha"
+              ]
+            },
+            {
+              "round": "Fecha 1",
+              "date": "2026-03-09",
+              "home": "Leones de Rosario",
+              "away": "El Porvenir",
+              "classification": "POSTPONED",
+              "sources": [
+                "https://www.tycsports.com/primera-c/se-postergo-el-debut-de-leones-fc-el-club-de-la-familia-messi-en-la-primera-c-id714156.html",
+                "https://www.soloascenso.com.ar/notas/talleres-re/leones-de-rosario-y-el-porvenir-se-repartieron-puntos/225677"
+              ]
+            },
+            {
+              "round": "Fecha 14",
+              "date": "2026-06-03",
+              "home": "Sacachispas",
+              "away": "Berazategui",
+              "classification": "ORDINARY",
+              "sources": [
+                "https://www.soloascenso.com.ar/notas/3-afa-c/dias-y-horarios-tentativos-para-la-fecha-14-de-la-primera-c/228350"
+              ]
+            }
           ]
         },
         "coverage": {

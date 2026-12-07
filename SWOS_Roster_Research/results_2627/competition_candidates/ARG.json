@@ -491,7 +491,9 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
         "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
         "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
-        "https://ascensodelinterior.com.ar/noticias/35814/el-fixture-del-torneo-federal-a-2026"
+        "https://ascensodelinterior.com.ar/noticias/35814/el-fixture-del-torneo-federal-a-2026",
+        "https://www.lanueva.com/nota/2026-7-29-21-40-0-segunda-fase-del-federal-a-que-equipos-clasifican-a-la-copa-argentina-2027",
+        "https://www.soloascenso.com.ar/notas/sportivo-belgrano-de-san-francisco/los-10-clasificados-del-federal-a-a-la-copa-argentina-2027/232900"
       ],
       "fmRatings": {
         "database": "FM27 27.1.1",
@@ -582,7 +584,7 @@
       },
       "qualification": {
         "copaArgentina2027": 10,
-        "exactSeeds": null
+        "exactSeeds": "top five of each championship second-phase nonagonals, reported 29 July 2026; rule candidate published after START, no fixed qualifiers"
       },
       "july1": {
         "scheduledRounds": 15,
@@ -776,6 +778,765 @@
         "notEmpirical": true
       },
       "empiricalMatchDayProfile": null
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "NATIONAL_CUP",
+      "name": "Copa Argentina",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6811---Reglamento-de-la-Copa-Argentina-2026.pdf",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://www.afa.com.ar/es/posts/se-realizo-el-sorteo-de-la-14-edicion-de-la-copa-argentina",
+        "https://www.copaargentina.org/es/pwa/news/11740_Los-64-equipos-de-la-decimocuarta-edicion-de-la-Copa-Argentina-AXION-energy",
+        "https://www.afa.com.ar/6159/posts/platense-le-gano-1-0-a-argentino-de-monte-maiz",
+        "https://www.rsssf.org/tablesa/arg2026.html"
+      ],
+      "fmRatings": {
+        "ca": null,
+        "pa": null,
+        "rep": null,
+        "status": "NOT_LISTED_IN_OBSERVED_FM27_COMPETITION_CATALOGUE"
+      },
+      "nativeRow": 327,
+      "participants": {
+        "LPF2025": [
+          "Aldosivi",
+          "Argentinos Juniors",
+          "Atlético Tucumán",
+          "Banfield",
+          "Barracas Central",
+          "Belgrano",
+          "Boca Juniors",
+          "Central Córdoba Santiago del Estero",
+          "Defensa y Justicia",
+          "Deportivo Riestra",
+          "Estudiantes La Plata",
+          "Gimnasia La Plata",
+          "Godoy Cruz",
+          "Huracán",
+          "Independiente",
+          "Independiente Rivadavia",
+          "Instituto",
+          "Lanús",
+          "Newell's Old Boys",
+          "Platense",
+          "Racing Club",
+          "River Plate",
+          "Rosario Central",
+          "San Lorenzo",
+          "San Martín San Juan",
+          "Sarmiento Junín",
+          "Talleres Córdoba",
+          "Tigre",
+          "Unión Santa Fe",
+          "Vélez Sarsfield"
+        ],
+        "PN2025": [
+          "Deportivo Madryn",
+          "Atlanta",
+          "Tristán Suárez",
+          "San Miguel",
+          "Deportivo Maipú",
+          "Gimnasia y Tiro",
+          "San Martín Tucumán",
+          "Gimnasia Mendoza",
+          "Estudiantes Río Cuarto",
+          "Estudiantes Caseros",
+          "Deportivo Morón",
+          "Gimnasia Jujuy",
+          "Temperley",
+          "Agropecuario",
+          "Chaco For Ever"
+        ],
+        "B2025": [
+          "Ferrocarril Midland",
+          "Real Pilar",
+          "Argentino de Merlo",
+          "Deportivo Armenio",
+          "Acassuso"
+        ],
+        "Federal2025": [
+          "Ciudad Bolívar",
+          "Argentino de Monte Maíz",
+          "Olimpo",
+          "Deportivo Rincón",
+          "Atenas Río Cuarto",
+          "Sarmiento La Banda",
+          "Sportivo Belgrano San Francisco",
+          "Atlético Rafaela",
+          "Gimnasia Chivilcoy",
+          "San Martín Formosa"
+        ],
+        "C2025": [
+          "Camioneros",
+          "Ituzaingó",
+          "Sportivo Barracas",
+          "Claypole"
+        ]
+      },
+      "participantsBasis": "2025 tiers, official list 2026 edition",
+      "draw": {
+        "date": "2025-12-10",
+        "round64": [
+          {
+            "matchNumber": 1,
+            "teams": [
+              "San Lorenzo",
+              "Deportivo Rincón"
+            ]
+          },
+          {
+            "matchNumber": 2,
+            "teams": [
+              "Huracán",
+              "Olimpo"
+            ]
+          },
+          {
+            "matchNumber": 3,
+            "teams": [
+              "River Plate",
+              "Ciudad Bolívar"
+            ]
+          },
+          {
+            "matchNumber": 4,
+            "teams": [
+              "Boca Juniors",
+              "Gimnasia Chivilcoy"
+            ]
+          },
+          {
+            "matchNumber": 5,
+            "teams": [
+              "Racing Club",
+              "San Martín Formosa"
+            ]
+          },
+          {
+            "matchNumber": 6,
+            "teams": [
+              "Independiente",
+              "Atenas Río Cuarto"
+            ]
+          },
+          {
+            "matchNumber": 7,
+            "teams": [
+              "Platense",
+              "Argentino de Monte Maíz"
+            ]
+          },
+          {
+            "matchNumber": 8,
+            "teams": [
+              "Argentinos Juniors",
+              "Ferrocarril Midland"
+            ]
+          },
+          {
+            "matchNumber": 9,
+            "teams": [
+              "Banfield",
+              "Real Pilar"
+            ]
+          },
+          {
+            "matchNumber": 10,
+            "teams": [
+              "Lanús",
+              "Sarmiento La Banda"
+            ]
+          },
+          {
+            "matchNumber": 11,
+            "teams": [
+              "Talleres Córdoba",
+              "Argentino de Merlo"
+            ]
+          },
+          {
+            "matchNumber": 12,
+            "teams": [
+              "Belgrano",
+              "Atlético Rafaela"
+            ]
+          },
+          {
+            "matchNumber": 13,
+            "teams": [
+              "Vélez Sarsfield",
+              "Deportivo Armenio"
+            ]
+          },
+          {
+            "matchNumber": 14,
+            "teams": [
+              "Tigre",
+              "Claypole"
+            ]
+          },
+          {
+            "matchNumber": 15,
+            "teams": [
+              "Estudiantes La Plata",
+              "Ituzaingó"
+            ]
+          },
+          {
+            "matchNumber": 16,
+            "teams": [
+              "Gimnasia La Plata",
+              "Camioneros"
+            ]
+          },
+          {
+            "matchNumber": 17,
+            "teams": [
+              "Newell's Old Boys",
+              "Acassuso"
+            ]
+          },
+          {
+            "matchNumber": 18,
+            "teams": [
+              "Rosario Central",
+              "Sportivo Belgrano San Francisco"
+            ]
+          },
+          {
+            "matchNumber": 19,
+            "teams": [
+              "Independiente Rivadavia",
+              "Estudiantes Caseros"
+            ]
+          },
+          {
+            "matchNumber": 20,
+            "teams": [
+              "Gimnasia Mendoza",
+              "Gimnasia y Tiro"
+            ]
+          },
+          {
+            "matchNumber": 21,
+            "teams": [
+              "Central Córdoba Santiago del Estero",
+              "Gimnasia Jujuy"
+            ]
+          },
+          {
+            "matchNumber": 22,
+            "teams": [
+              "Atlético Tucumán",
+              "Sportivo Barracas"
+            ]
+          },
+          {
+            "matchNumber": 23,
+            "teams": [
+              "Instituto",
+              "Atlanta"
+            ]
+          },
+          {
+            "matchNumber": 24,
+            "teams": [
+              "Estudiantes Río Cuarto",
+              "San Martín Tucumán"
+            ]
+          },
+          {
+            "matchNumber": 25,
+            "teams": [
+              "Godoy Cruz",
+              "Deportivo Morón"
+            ]
+          },
+          {
+            "matchNumber": 26,
+            "teams": [
+              "San Martín San Juan",
+              "Deportivo Madryn"
+            ]
+          },
+          {
+            "matchNumber": 27,
+            "teams": [
+              "Unión Santa Fe",
+              "Agropecuario"
+            ]
+          },
+          {
+            "matchNumber": 28,
+            "teams": [
+              "Defensa y Justicia",
+              "Chaco For Ever"
+            ]
+          },
+          {
+            "matchNumber": 29,
+            "teams": [
+              "Sarmiento Junín",
+              "Tristán Suárez"
+            ]
+          },
+          {
+            "matchNumber": 30,
+            "teams": [
+              "Aldosivi",
+              "San Miguel"
+            ]
+          },
+          {
+            "matchNumber": 31,
+            "teams": [
+              "Barracas Central",
+              "Temperley"
+            ]
+          },
+          {
+            "matchNumber": 32,
+            "teams": [
+              "Deportivo Riestra",
+              "Deportivo Maipú"
+            ]
+          }
+        ],
+        "bracketDependencies": "R32 onward fixed by official diagram; validate before activation"
+      },
+      "format": {
+        "entrants": 64,
+        "mainRoundSizes": [
+          64,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "matches": 63,
+        "legs": 1,
+        "venue": "AFA designated",
+        "tieBreak": "direct penalties after 90 minutes",
+        "firstPot": "30 LPF2025 + two PN2025 promoted clubs",
+        "secondPot": "remaining 32 qualifiers"
+      },
+      "regulation": {
+        "article12": "48h rest measured from 00:01 day after prior official match",
+        "article9": "Federal A list registered; metropolitan clubs AFA registered; LPF professional minimum art205",
+        "article13": "unexcused absence or abandonment eliminates team, opponent wins"
+      },
+      "qualification": {
+        "incoming2026": "30 LPF2025,15 PN,5 B,4 C,10 Federal",
+        "PN2026BulletinConflict": "art7 prints 2024 group rankings and 2025 eighth; actual official list and draw establish existing entrants",
+        "outgoing": "Libertadores2027 Argentina3; LPF art27.8 eligibility/substitution; Supercopa Argentina 2027 and Recopa 2027",
+        "incoming2027": "2026 tiers; 30+15+5+4+10; exact B/C ambiguities remain"
+      },
+      "july1": {
+        "priorEvidence": {
+          "shard": "89dbbaedbb45cf3a99081abfa452eda384e56c4c",
+          "row": 327,
+          "block": 64
+        },
+        "recordedMatches": 43,
+        "round64Completed": 32,
+        "round32Completed": 11,
+        "round32Remaining": 5,
+        "advancedR16": [
+          "Gimnasia La Plata",
+          "Ferrocarril Midland",
+          "Vélez Sarsfield",
+          "Banfield",
+          "Platense",
+          "Atlético Tucumán",
+          "Independiente",
+          "Belgrano",
+          "Instituto",
+          "Estudiantes La Plata",
+          "Barracas Central"
+        ],
+        "corrections": [
+          {
+            "key": {
+              "date": "2026-02-04",
+              "phase": "R64",
+              "home": "Platense"
+            },
+            "quarantineOldAway": "Argentino de Rosario",
+            "verifiedAway": "Argentino de Monte Maíz",
+            "score": [
+              1,
+              0
+            ],
+            "venue": "Estadio Ciudad de Caseros",
+            "source": "https://www.afa.com.ar/6159/posts/platense-le-gano-1-0-a-argentino-de-monte-maiz"
+          }
+        ],
+        "note": "original source retained; do not activate uncorrected row327; independent date/pair identity reconciliation still required"
+      },
+      "roundDates": {
+        "firstPlayed": "2026-01-18",
+        "lastRecordedBeforeStart": "2026-06-02",
+        "source": "prior block64 43 dates; correction above"
+      },
+      "observedUnfilteredDayProfile": {
+        "counts": {
+          "Sun": 5,
+          "Mon": 2,
+          "Wed": 17,
+          "Thu": 4,
+          "Tue": 7,
+          "Fri": 5,
+          "Sat": 3
+        },
+        "denominator": 43,
+        "percent": {
+          "Sun": 11.63,
+          "Mon": 4.65,
+          "Wed": 39.53,
+          "Thu": 9.3,
+          "Tue": 16.28,
+          "Fri": 11.63,
+          "Sat": 6.98
+        },
+        "status": "OBSERVED_PLAYED_NOT_POSTPONEMENT_FILTERED"
+      },
+      "seasonChange": {
+        "annual": true,
+        "actualSuccessorStart": null
+      }
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Trofeo de Campeones",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf"
+      ],
+      "fmRatings": {
+        "ca": null,
+        "pa": null,
+        "rep": null,
+        "status": "NOT_LISTED_IN_OBSERVED_FM27_COMPETITION_CATALOGUE"
+      },
+      "participants": {
+        "atStart": [
+          "Belgrano"
+        ],
+        "remainingSlot": "Clausura champion unknown at START",
+        "doubleChampion": "playoff between both runners-up; if same runner-up directly qualifies"
+      },
+      "format": {
+        "finals": 1,
+        "conditionalPlayoff": 1,
+        "neutral": true,
+        "administrativeHome": "higher annual table",
+        "tieBreak": "30 minutes ET then penalties both fixtures"
+      },
+      "qualification": {
+        "outgoing": [
+          "Supercopa Argentina 2027",
+          "Supercopa Internacional 2027"
+        ],
+        "incoming": "Apertura + Clausura of same season"
+      },
+      "july1": {
+        "played": 0,
+        "status": "NOT_STARTED",
+        "knownQualifier": "Belgrano"
+      },
+      "roundDates": {
+        "templateFinal": "2026-12-19",
+        "conditionalPlayoff": "2026-12-16",
+        "source": "LPF arts20–23 issued before cutoff"
+      },
+      "seasonChange": {
+        "nextEditionAfterCompletion": true,
+        "actualSuccessorStart": null
+      }
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Supercopa Argentina",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+        "https://www.afa.com.ar/es/posts/programacion-y-terna-arbitral-para-la-supercopa-argentina-2026-entre-estudiantes-lp-independiente-rivadavia",
+        "https://www.copaargentina.org/es/pwa/news/11999_Estudiantes-de-La-Plata-e-Independiente-Rivadavia-se-enfrentaran-este-jueves-en-Cordoba"
+      ],
+      "fmRatings": {
+        "ca": null,
+        "pa": null,
+        "rep": null,
+        "status": "NOT_LISTED_IN_OBSERVED_FM27_COMPETITION_CATALOGUE"
+      },
+      "participants": {
+        "edition2026": [
+          "Estudiantes La Plata",
+          "Independiente Rivadavia"
+        ],
+        "basis": "Trofeo de Campeones 2025 and Copa Argentina 2025"
+      },
+      "format": {
+        "finals": 1,
+        "neutral": true,
+        "tieBreak": "30min ET then penalties"
+      },
+      "qualification": {
+        "edition2027": {
+          "source": "LPF art29",
+          "slots": [
+            "2026 Trofeo champion",
+            "2026 Copa Argentina champion"
+          ],
+          "duplicate": "Trofeo runner-up",
+          "registeredPlayers": "at least eight of twenty art205 declared professionals"
+        },
+        "outgoing2026": "Recopa 2027"
+      },
+      "july1": {
+        "played": 0,
+        "status": "NOT_STARTED",
+        "qualifiersKnown": true
+      },
+      "roundDates": {
+        "templateFinal": "2026-11-12",
+        "earlierPublished": "2026-11-11",
+        "sourcePublishedAfterStart": true,
+        "scope": "GAME_TEMPLATE_2026; no future score"
+      },
+      "seasonChange": {
+        "annual": true,
+        "actualSuccessorStart": null
+      }
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Supercopa Internacional",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+        "https://www.afa.com.ar/es/posts/la-supercopa-internacional-2026-entre-estudiantes-lp-y-rosario-central-tiene-fecha-y-estadio-confirmados",
+        "https://deportv.gob.ar/futbol/final-supercopa-internacional-fecha-nid%3A16588"
+      ],
+      "fmRatings": {
+        "ca": null,
+        "pa": null,
+        "rep": null,
+        "status": "NOT_LISTED_IN_OBSERVED_FM27_COMPETITION_CATALOGUE"
+      },
+      "participants": {
+        "edition2026": [
+          "Estudiantes La Plata",
+          "Rosario Central"
+        ],
+        "basis": "2025 Trofeo champion and 2025 annual table champion"
+      },
+      "format": {
+        "finals": 1,
+        "neutral": true,
+        "tieBreak": "30min ET then penalties",
+        "venue2026Exception": "Argentina; Santiago del Estero",
+        "venue2027Rule": "neutral international venue unless AFA changes"
+      },
+      "qualification": {
+        "edition2027": {
+          "source": "LPF art30",
+          "slots": [
+            "2026 Trofeo champion",
+            "2026 annual table champion"
+          ],
+          "duplicate": "annual runner-up",
+          "relegated": "next eligible Primera club in annual table",
+          "registeredPlayers": "at least eight of twenty art205 declared professionals"
+        },
+        "outgoing2026": "Recopa 2027"
+      },
+      "july1": {
+        "played": 0,
+        "status": "NOT_STARTED",
+        "qualifiersKnown": true
+      },
+      "roundDates": {
+        "templateFinal": "2026-09-26",
+        "sourcePublishedAfterStart": true,
+        "scope": "GAME_TEMPLATE_2026; no future score"
+      },
+      "seasonChange": {
+        "annual": true,
+        "actualSuccessorStart": null
+      }
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "name": "Recopa de Campeones",
+      "season": "2026/27",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "NA",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+        "https://assets1.afa.com.ar/2025/Boletines/Boletin-Especial-6795-x-Reglamento-Recopa-de-Campeones-%2820-11-2025%29.pdf"
+      ],
+      "fmRatings": {
+        "ca": null,
+        "pa": null,
+        "rep": null,
+        "status": "NOT_LISTED_IN_OBSERVED_FM27_COMPETITION_CATALOGUE"
+      },
+      "firstActualEdition": 2027,
+      "participants": {
+        "count": 3,
+        "slots": [
+          "Copa Argentina 2026 winner",
+          "Supercopa Argentina 2026 winner",
+          "Supercopa Internacional 2026 winner"
+        ],
+        "duplicateResolution": [
+          "replace duplicate Supercopa Argentina winner with runner-up",
+          "replace duplicate Supercopa Internacional winner with runner-up",
+          "if duplicate remains, Copa Argentina runner-up"
+        ],
+        "limits": "no winners known at July1; remaining all-duplicate edge not specified"
+      },
+      "format": {
+        "matches": 3,
+        "matchOrder": [
+          "Supercopa Argentina slot vs Supercopa Internacional slot",
+          "Copa Argentina slot vs loser match1",
+          "Copa Argentina slot vs winner match1"
+        ],
+        "tieBreak": "direct penalties after 90 minutes",
+        "points": {
+          "win90": 3,
+          "winPens": 2,
+          "lossPens": 1,
+          "loss90": 0
+        },
+        "ranking": [
+          "GD90",
+          "GF90",
+          "GA90 ascending",
+          "fair play"
+        ],
+        "fairPlay": {
+          "start": 30,
+          "playerYellow": -1,
+          "playerRed": -2,
+          "staffYellow": -1.5,
+          "staffRed": -3
+        },
+        "remainingTie": "AFA decision; not specified"
+      },
+      "regulation": {
+        "LPFArticle": 31,
+        "bulletin6795Page2Indexed": {
+          "bench": 12,
+          "substitutions": 5,
+          "suspension": "match bans from other tournaments not carried into Recopa; Recopa match bans carry to future Recopa; time bans apply all scopes"
+        },
+        "limits": "6795 full PDF unavailable; indexed p2 and LPF text corroborated"
+      },
+      "qualification": {
+        "incoming": "three previous calendar-year cup winners and replacements above",
+        "outgoing": "not established"
+      },
+      "july1": {
+        "status": "NOT_CREATED_YET",
+        "played": 0,
+        "entrantsKnown": 0
+      },
+      "roundDates": {
+        "firstEdition": 2027,
+        "officialDates": null
+      },
+      "seasonChange": {
+        "annual": true,
+        "actualSuccessorStart": null
+      }
     }
   ],
   "lastSearch": {
@@ -784,7 +1545,10 @@
       "Full actual pre-START result extraction unavailable; direct archive DNS failure; web text partial",
       "Cup qualifying bulletin B/C contradictions",
       "No complete postponement classification; nominal profiles separate",
-      "1996 research deferred by user"
+      "1996 research deferred by user",
+      "Cups not in observed FM list; no invented ratings",
+      "Full 6795 PDF inaccessible, indexed p2 only; Recopa date unavailable",
+      "Copa actual result correction quarantines wrong Argentino Rosario identity; full bracket and individual date checks pending"
     ],
     "date": "2026-12-07"
   },

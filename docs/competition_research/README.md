@@ -1,3 +1,6 @@
+## 07/12/2026 — ARG, ricerca cinque divisioni (2627)
+Fonte e dettagli strutturati: `SWOS_Roster_Research/results_2627/competition_candidates/ARG.json`, cinque audit REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE. AFA LPF/6823/6824/Federal A revisione 14 aprile/6825, fixture AFA, RSSSF, FM Blog 27.1.1. V 153 club nominali, FM raw 61/66/72,56/60/56,52/57/47,49/54/47,47/53/42; PA LPF dettaglio 65 vs lista66 conservati. PN 2x18, 36 turni, R7/25 interzona; B 22,42; Federal 10+9+9+9, 18 turni prima fase, reválida e quattro retrocessioni; C 2x14,32 turni, sei interzona, dedup fixture ripetute. P date nominali preSTART e profili per turno (non percentuali reali partite), stato 1 luglio; I risultati completi, recuperi, weekday empirici, storico 1996 differito; cambio stagione successivo non certificato. Copa 2027 B5/C4 contraddizioni testuali bollettino6812, non inventare criterio. Matrice operativa invariata. Dati sorgente e osservazioni esistenti non sovrascritti.
+
 ## 03/12/2026 — Collegamenti espliciti fra dossier e competizioni
 
 Vedi `docs/DATA_COMPILER.md`, sezione del 03/12/2026: sidecar `evidence_links/<CC>.json`, ambiti di ricerca riconosciuti, edizioni 2026/27 e 2026, valutazioni successive con storia. Le evidenze senza valutazione non cambiano stato.

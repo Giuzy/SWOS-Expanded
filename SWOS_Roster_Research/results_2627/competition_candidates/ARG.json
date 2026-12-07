@@ -1,0 +1,827 @@
+{
+  "schema": "SWOS_DOMESTIC_COMPETITION_CANDIDATES_1",
+  "country": "ARG",
+  "world": "2627",
+  "observations": [],
+  "pilotResearchAudits": [
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "LEAGUE_DIVISION",
+      "name": "Liga Profesional de Fútbol",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+        "https://assets1.afa.com.ar/2025/GAIOLI---septoct/Estatuto----28.10.2025.pdf",
+        "https://www.rsssf.org/tablesa/arg2026.html"
+      ],
+      "fmRatings": {
+        "database": "FM27 27.1.1",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "id": 102421,
+        "ca": 61,
+        "pa": 66,
+        "rep": 72,
+        "clubCount": 30,
+        "scale": 99,
+        "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+      },
+      "nativeRow": 203,
+      "priorEvidence": {
+        "shard": "e072fb553d42152b02431e7e7ed5befc2b31bce9",
+        "blocks": [
+          63,
+          133
+        ],
+        "groupStandings": 30,
+        "knownKOResults": 15,
+        "groupDateCandidates": 239,
+        "expectedGroupMatches": 240,
+        "missingPair": "Estudiantes LP–Lanús"
+      },
+      "format": {
+        "groups": [
+          15,
+          15
+        ],
+        "regularGamesPerClubPerHalf": 16,
+        "regularMatchesPerHalf": 240,
+        "knockoutMatchesPerHalf": 15,
+        "halfSeasons": [
+          "Apertura",
+          "Clausura"
+        ],
+        "annualTable": "sum of two group phases only"
+      },
+      "regulation": {
+        "annualTieBreak": [
+          "GD",
+          "GF",
+          "fair play",
+          "draw"
+        ],
+        "fairPlay": {
+          "start": 1000,
+          "yellow": -1,
+          "secondYellowRed": -3,
+          "directRed": -5,
+          "finalTie": "fewer red cards"
+        },
+        "relegationTie": "decider",
+        "sources": [
+          "LPF art24",
+          "AFA statute art93"
+        ]
+      },
+      "movement": {
+        "down": 2,
+        "upFromPN": 2,
+        "sequence": [
+          "lowest average 2024–2026",
+          "lowest annual points excluding first relegated club"
+        ]
+      },
+      "qualification": {
+        "libertadores2027": [
+          "Apertura champion",
+          "Clausura champion",
+          "Copa Argentina champion",
+          "next three eligible annual table clubs"
+        ],
+        "duplicateLeagueChampion": "next eligible annual club",
+        "cupChampionDuplicateOrIneligible": "eligible Primera club reaching deepest cup round, tie by annual table",
+        "sudamericana": "next six eligible annual clubs excluding Libertadores entrants",
+        "continentalTitleHolders": "additional slots; applicable replacement by annual table or cup",
+        "eligibility": "first division in competition year",
+        "copaArgentina2027": 30
+      },
+      "july1": {
+        "aperturaChampion": "Belgrano",
+        "aperturaFinalDate": "2026-05-24",
+        "clausuraStarted": false,
+        "clausuraFirstDate": "2026-07-23",
+        "resultsStoredInExistingRow": true
+      },
+      "seasonChange": {
+        "administrativeCalendar": "January 1–December 31",
+        "actualSuccessorStart": null
+      },
+      "limits": [
+        "LPF detail PA65 differs from list PA66; preserve both raw; do not reconcile automatically",
+        "240 group scores and postponement-classified actual weekday profile missing; no future scores"
+      ],
+      "empiricalMatchDayProfile": null
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "LEAGUE_DIVISION",
+      "name": "Primera Nacional",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf",
+        "https://www.afa.com.ar/agenda/posts/primera-nacional-fixture-para-la-temporada-2026"
+      ],
+      "fmRatings": {
+        "database": "FM27 27.1.1",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "id": 102422,
+        "ca": 56,
+        "pa": 60,
+        "rep": 56,
+        "clubCount": 36,
+        "scale": 99,
+        "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+      },
+      "nativeRow": 204,
+      "nativeSlotsNote": "league1 and league2 are zones A/B of one competition; not Primera B",
+      "participants": {
+        "A": [
+          "Racing Córdoba",
+          "Estudiantes Caseros",
+          "All Boys",
+          "Mitre SDE",
+          "Los Andes",
+          "Almirante Brown",
+          "Godoy Cruz",
+          "Ciudad Bolívar",
+          "Deportivo Morón",
+          "Defensores de Belgrano",
+          "Colón",
+          "Deportivo Madryn",
+          "San Miguel",
+          "Central Norte Salta",
+          "San Telmo",
+          "Ferro Carril Oeste",
+          "Acassuso",
+          "Chaco For Ever"
+        ],
+        "B": [
+          "Gimnasia Jujuy",
+          "Midland",
+          "Atlanta",
+          "Quilmes",
+          "Gimnasia y Tiro",
+          "Colegiales",
+          "San Martín Tucumán",
+          "Patronato",
+          "Atlético Rafaela",
+          "Almagro",
+          "Agropecuario",
+          "Deportivo Maipú",
+          "Tristán Suárez",
+          "Temperley",
+          "Güemes",
+          "Nueva Chicago",
+          "Chacarita",
+          "San Martín San Juan"
+        ]
+      },
+      "format": {
+        "groupSizes": [
+          18,
+          18
+        ],
+        "intragroupGames": 34,
+        "intergroupGames": 2,
+        "intergroupRounds": [
+          7,
+          25
+        ],
+        "regularRounds": 36,
+        "regularMatches": 648
+      },
+      "movement": {
+        "up": 2,
+        "down": 4,
+        "downPerGroup": 2,
+        "firstPromotion": "group winners single neutral final ET/pens",
+        "secondPromotion": "ranks 2–8 from each group + final loser; seven single first-round ties higher seed hosts; then eight teams two legs, semifinals and final two legs; higher seed advances on aggregate tie before final; final penalties",
+        "lowerDestination": "affiliation-dependent, binding pending"
+      },
+      "qualification": {
+        "copaArgentina2027": 15,
+        "rule": "top seven per group + best eighth, points/GD/GF/draw"
+      },
+      "july1": {
+        "scheduledRounds": 19,
+        "scheduledFixtures": 342,
+        "actualVerifiedScoresInPriorRow": 18,
+        "actualStandings": null
+      },
+      "roundDates": {
+        "kind": "NOMINAL_OFFICIAL_NOT_ACTUAL",
+        "preSTART": [
+          "2026-02-14",
+          "2026-02-21",
+          "2026-02-28",
+          "2026-03-07",
+          "2026-03-14",
+          "2026-03-21",
+          "2026-03-28",
+          "2026-04-04",
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-27"
+        ],
+        "plannedRegularEnd": "2026-10-24"
+      },
+      "seasonChange": {
+        "plannedPlayoffFinalWindow": "2026-12-12",
+        "actualSuccessorStart": null
+      },
+      "nominalRoundDayProfile": {
+        "counts": {
+          "Sat": 19
+        },
+        "denominator": 19,
+        "percent": {
+          "Sat": 100
+        },
+        "notEmpirical": true
+      },
+      "empiricalMatchDayProfile": null
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "LEAGUE_DIVISION",
+      "name": "Primera B Metropolitana",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6824---Reglamento-del-Campeonato-de-Primera-Division-B-2026.pdf",
+        "https://www.afa.com.ar/campeonatos/posts/primera-b-se-realizo-el-sorteo-para-la-temporada-2026"
+      ],
+      "fmRatings": {
+        "database": "FM27 27.1.1",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "id": 108508,
+        "ca": 52,
+        "pa": 57,
+        "rep": 47,
+        "clubCount": 22,
+        "scale": 99,
+        "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+      },
+      "nativeRow": 205,
+      "nativeBinding": "BLOCKED_WRONG_DIVISION_SLOT",
+      "participants": {
+        "single": [
+          "Ituzaingó",
+          "Deportivo Armenio",
+          "Flandria",
+          "Brown Adrogué",
+          "Argentino Quilmes",
+          "Deportivo Laferrere",
+          "Defensores Unidos",
+          "Talleres RE",
+          "Comunicaciones",
+          "Argentino Merlo",
+          "Dock Sud",
+          "Arsenal",
+          "Deportivo Merlo",
+          "Excursionistas",
+          "Camioneros",
+          "Villa Dálmine",
+          "Sportivo Italiano",
+          "UAI Urquiza",
+          "San Martín Burzaco",
+          "Real Pilar",
+          "Villa San Carlos",
+          "Liniers"
+        ]
+      },
+      "format": {
+        "regularRounds": 42,
+        "gamesPerClub": 42,
+        "regularMatches": 462,
+        "roundRobinLegs": 2
+      },
+      "movement": {
+        "up": 2,
+        "down": 2,
+        "upDirect": 1,
+        "reducedRanks": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "quarterFinalSeeds": [
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "semifinalReseed": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "legs": 2,
+        "betterSeedHomeSecond": true,
+        "tieBreak": [
+          "points",
+          "aggregate GD",
+          "penalties"
+        ],
+        "titleAndRelegationBoundary": "art111 decider"
+      },
+      "regulation": {
+        "art10": "weather-postponed Saturday match normally following Tuesday; exclude recovery from empirical weekday profile",
+        "art12": "registration first period February 26; second July 2, maximum four plus exceptions"
+      },
+      "qualification": {
+        "copaArgentina2027": 5,
+        "ambiguity": "bulletin 6812 mixes 2025 champion with 2026 champion exclusion; exact selection pending correction"
+      },
+      "july1": {
+        "scheduledRounds": 22,
+        "scheduledFixtures": 242,
+        "actualVerifiedScoresInPriorRow": 33,
+        "actualStandings": null
+      },
+      "roundDates": {
+        "kind": "NOMINAL_OFFICIAL_NOT_ACTUAL",
+        "preSTART": [
+          "2026-02-14",
+          "2026-02-21",
+          "2026-02-28",
+          "2026-03-03",
+          "2026-03-07",
+          "2026-03-14",
+          "2026-03-21",
+          "2026-03-28",
+          "2026-04-04",
+          "2026-04-11",
+          "2026-04-14",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-13",
+          "2026-06-20",
+          "2026-06-27"
+        ]
+      },
+      "seasonChange": {
+        "plannedFinalWindow": "2026-12-12",
+        "actualSuccessorStart": null
+      },
+      "nominalRoundDayProfile": {
+        "counts": {
+          "Sat": 20,
+          "Tue": 2
+        },
+        "denominator": 22,
+        "percent": {
+          "Sat": 90.91,
+          "Tue": 9.09
+        },
+        "notEmpirical": true
+      },
+      "empiricalMatchDayProfile": null
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "LEAGUE_DIVISION",
+      "name": "Torneo Federal A",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "P",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "I",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+        "https://ascensodelinterior.com.ar/noticias/35814/el-fixture-del-torneo-federal-a-2026"
+      ],
+      "fmRatings": {
+        "database": "FM27 27.1.1",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "id": 108509,
+        "ca": 49,
+        "pa": 54,
+        "rep": 47,
+        "clubCount": 37,
+        "scale": 99,
+        "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+      },
+      "participants": {
+        "Z1": [
+          "El Linqueño Lincoln",
+          "Gimnasia Chivilcoy",
+          "Independiente Chivilcoy",
+          "Douglas Haig Pergamino",
+          "Escobar FC Ing Maschwitz",
+          "Defensores de Belgrano Villa Ramallo",
+          "Gimnasia Concepción del Uruguay",
+          "Sportivo AC Las Parejas",
+          "9 de Julio Rafaela",
+          "Sportivo Belgrano San Francisco"
+        ],
+        "Z2": [
+          "Juventud Antoniana Salta",
+          "Tucumán Central",
+          "San Martín Formosa",
+          "Sol de América Formosa",
+          "Sarmiento Resistencia",
+          "Defensores Puerto Vilelas",
+          "Sarmiento La Banda",
+          "Bartolomé Mitre Posadas",
+          "Boca Unidos Corrientes"
+        ],
+        "Z3": [
+          "Cipolletti",
+          "Deportivo Rincón",
+          "Huracán Las Heras",
+          "AC San Martín Mendoza",
+          "FADEP Russell",
+          "Juventud Unida Universitario San Luis",
+          "Costa Brava General Pico",
+          "Atenas Río Cuarto",
+          "Deportivo Argentino Monte Maíz"
+        ],
+        "Z4": [
+          "Germinal Rawson",
+          "Guillermo Brown Puerto Madryn",
+          "Sol de Mayo Viedma",
+          "Olimpo Bahía Blanca",
+          "Villa Mitre Bahía Blanca",
+          "Santamarina Tandil",
+          "Círculo Deportivo Comandante Nicanor Otamendi",
+          "Alvarado Mar del Plata",
+          "Kimberley Mar del Plata"
+        ]
+      },
+      "format": {
+        "regulationRevision": "2026-04-14",
+        "groupSizes": [
+          10,
+          9,
+          9,
+          9
+        ],
+        "phase1Rounds": 18,
+        "phase1Matches": 306,
+        "phase1PromotionQualifiers": "Z1 top5, Z2–4 top4, best fifth among Z2–4",
+        "phase2Groups": "A: Z1 top5 + Z2 top4; B: Z3/Z4 top4 + best fifth",
+        "phase2": "single RR, points reset, top4 each advance; other10 reválida",
+        "phase3": "A1-B4 A2-B3 B1-A4 B2-A3; two legs, weaker host first; points/GD then higher seed",
+        "phase4": "ranked winners 1v2 3v4 two legs higher seed",
+        "phase5": "neutral single, direct penalties; winner promoted, loser reválida4",
+        "revalida1": "two geographic groups 9/10, reset points, top5 each excluding relegated and replacing next",
+        "revalida2": "24: 10 rev1+10 phase2+4 phase3 losers, 1v24 etc, two legs, higher seed on pts/GD tie",
+        "revalida3": "14: 12+2 phase4 losers",
+        "revalida4": "8: 7+main final loser",
+        "revalida5": 4,
+        "revalida6": "2, two legs, penalties in final"
+      },
+      "movement": {
+        "up": 2,
+        "down": 4,
+        "relegation": "worst two aggregate PPG zone A; worst two aggregate points zone B across phase1+rev1; art111 decider if tied",
+        "nextEditionConflict": "regulation final wording 2026 conflicts with 2027 promotion; not silently corrected"
+      },
+      "qualification": {
+        "copaArgentina2027": 10,
+        "exactSeeds": null
+      },
+      "july1": {
+        "scheduledRounds": 15,
+        "scheduledFixtures": 255,
+        "actualScores": null
+      },
+      "roundDates": {
+        "kind": "NOMINAL_NOT_ACTUAL",
+        "preSTART": [
+          "2026-03-22",
+          "2026-03-29",
+          "2026-04-05",
+          "2026-04-12",
+          "2026-04-19",
+          "2026-04-26",
+          "2026-05-03",
+          "2026-05-10",
+          "2026-05-17",
+          "2026-05-24",
+          "2026-05-31",
+          "2026-06-07",
+          "2026-06-14",
+          "2026-06-21",
+          "2026-06-28"
+        ],
+        "plannedPhase1End": "2026-07-19"
+      },
+      "seasonChange": {
+        "actualSuccessorStart": null
+      },
+      "limits": [
+        "Phase2 wording best fifth may require cross-zone placement adjustment if from Z2; check full seeding article before execution",
+        "No actual results or empirical weekdays"
+      ],
+      "nominalRoundDayProfile": {
+        "counts": {
+          "Sun": 15
+        },
+        "denominator": 15,
+        "percent": {
+          "Sun": 100
+        },
+        "notEmpirical": true
+      },
+      "empiricalMatchDayProfile": null
+    },
+    {
+      "world": "2627",
+      "country": "ARG",
+      "category": "LEAGUE_DIVISION",
+      "name": "Primera C",
+      "season": "2026",
+      "scope": "REVIEWED_EVIDENCE_NOT_CANONICAL_OPERATIONAL_CLOSURE",
+      "fields": {
+        "name": "V",
+        "identity": "V",
+        "participants": "P",
+        "format": "V",
+        "regulation": "P",
+        "movement": "P",
+        "qualification": "P",
+        "july1": "P",
+        "roundDates": "P",
+        "competitionDays": "I",
+        "evolution": "I",
+        "seasonChange": "P"
+      },
+      "sources": [
+        "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6825---Reglamento-del-Campeonato-de-Primera-Division-C-2026.pdf",
+        "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026"
+      ],
+      "fmRatings": {
+        "database": "FM27 27.1.1",
+        "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+        "id": 14037258,
+        "ca": 47,
+        "pa": 53,
+        "rep": 42,
+        "clubCount": 28,
+        "scale": 99,
+        "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+      },
+      "participants": {
+        "A": [
+          "Lugano",
+          "Sacachispas",
+          "Argentino Rosario",
+          "Juventud Unida",
+          "Estrella del Sur",
+          "Defensores de Cambaceres",
+          "Berazategui",
+          "Leandro N Alem",
+          "Victoriano Arenas",
+          "Puerto Nuevo",
+          "Centro Recreativo Español",
+          "Deportivo Paraguayo",
+          "JJ Urquiza",
+          "Mercedes"
+        ],
+        "B": [
+          "Deportivo Español",
+          "Yupanqui",
+          "Muñiz",
+          "Central Córdoba Rosario",
+          "Cañuelas",
+          "Claypole",
+          "Atlas",
+          "Central Ballester",
+          "Leones FC",
+          "El Porvenir",
+          "General Lamadrid",
+          "Fénix",
+          "Luján",
+          "Sportivo Barracas"
+        ]
+      },
+      "format": {
+        "groupSizes": [
+          14,
+          14
+        ],
+        "regularRounds": 32,
+        "intragroupGames": 26,
+        "intergroupGames": 6,
+        "intergroupRounds": [
+          4,
+          8,
+          12,
+          20,
+          24,
+          28
+        ],
+        "regularMatches": 448,
+        "fixtureDedup": "interzone pairs repeated in both source groups; one fixture per round+pair"
+      },
+      "movement": {
+        "up": 2,
+        "first": "group champions two legs, more points hosts second, points/GD/pens",
+        "second": "six per group ranks 2–7 + main final loser; first 6 cross-group ties A2-B7 etc; second 1v6 2v5 3v4; three winners + main final loser seed1 in semifinals; 1v4 2v3; final; all two legs higher seed hosts second, direct pens",
+        "bottom": "last each group neutral match ET/pens; loser suspended one season; winner two-leg playoff against Promocional Amateur representative, C hosts second and stays on points/GD tie"
+      },
+      "regulation": {
+        "registrationConflict": "art8 cap40 vs art9 max45 min12, unresolved"
+      },
+      "qualification": {
+        "copaArgentina2027": 4,
+        "ambiguity": "literal two best in each group plus two promoted appears to total six, not four; needs correction"
+      },
+      "july1": {
+        "scheduledRounds": 17,
+        "scheduledFixtures": 238,
+        "actualScores": null
+      },
+      "roundDates": {
+        "kind": "NOMINAL_OFFICIAL_NOT_ACTUAL",
+        "preSTART": [
+          "2026-02-21",
+          "2026-02-28",
+          "2026-03-07",
+          "2026-03-14",
+          "2026-03-21",
+          "2026-03-28",
+          "2026-04-04",
+          "2026-04-11",
+          "2026-04-18",
+          "2026-04-25",
+          "2026-05-02",
+          "2026-05-09",
+          "2026-05-16",
+          "2026-05-23",
+          "2026-05-30",
+          "2026-06-06",
+          "2026-06-27"
+        ],
+        "plannedRegularEnd": "2026-10-10"
+      },
+      "seasonChange": {
+        "plannedFinalWindow": "2026-12-05",
+        "actualSuccessorStart": null
+      },
+      "nominalRoundDayProfile": {
+        "counts": {
+          "Sat": 17
+        },
+        "denominator": 17,
+        "percent": {
+          "Sat": 100
+        },
+        "notEmpirical": true
+      },
+      "empiricalMatchDayProfile": null
+    }
+  ],
+  "lastSearch": {
+    "complete": false,
+    "errors": [
+      "Full actual pre-START result extraction unavailable; direct archive DNS failure; web text partial",
+      "Cup qualifying bulletin B/C contradictions",
+      "No complete postponement classification; nominal profiles separate",
+      "1996 research deferred by user"
+    ],
+    "date": "2026-12-07"
+  },
+  "priorNativeEvidence": {
+    "head": "fdd51d9145995d5889b23c5ecec0e3a1276dcb23",
+    "teamFile": "data_json/worlds/2627/teams/ARGENTINA.json",
+    "blob": "530dd3b14c7daaddbb6b23d407a7fc360f1b5ea3",
+    "nativeClubs": 66,
+    "divisionCounts": [
+      30,
+      18,
+      18
+    ],
+    "note": "two PN groups not distinct competitions; no automatic binding, reuse existing club IDs when verified; no runtime pool allocation"
+  },
+  "fmCatalogue": {
+    "database": "27.1.1",
+    "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+    "results": 13,
+    "lowerPoolCandidates": [
+      {
+        "id": 14037261,
+        "name": "Torneo Regional Federal Amateur",
+        "ca": 45,
+        "pa": 50,
+        "rep": 42,
+        "clubCount": 251
+      },
+      {
+        "id": 2000446424,
+        "name": "Torneo Promocional Amateur",
+        "ca": 41,
+        "pa": 48,
+        "rep": 20,
+        "clubCount": 17
+      }
+    ],
+    "limits": "FM catalogue not official pool membership"
+  }
+}

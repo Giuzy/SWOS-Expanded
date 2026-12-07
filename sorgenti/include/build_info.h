@@ -391,7 +391,9 @@
  * tables, ordinary fixture arithmetic unchanged. Opt-in grouped history
  * reader; historical loader and ARG activation pending. Windows/gameplay NP. */
 /* v402 candidate: opt-in witnessed joint START seed and continuation. */
-#define SWOS_EXPANDED_VERSION "00.13.402"
+/* v403 candidate: exact optional post-START recovery day for joint history.
+ * No future score; ARG candidate data only, no sporting activation. */
+#define SWOS_EXPANDED_VERSION "00.13.403"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

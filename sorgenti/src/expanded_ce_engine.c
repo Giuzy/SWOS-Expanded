@@ -123,6 +123,7 @@ static int ph_decode(uint32_t stable,uint32_t *gs,uint32_t *i,uint32_t *side)
  * ledger. Pointer-free phase handles remain stable during definition copies. */
 typedef struct CeJointSeed {
     int32_t day;                 /* original actual date, even if unfinished */
+    int32_t recovery_day;        /* optional verified future date, never a result */
     uint16_t hg,ag;
     uint8_t state;               /* 1 verified PLAYED, 2 approved unfinished */
 } CeJointSeed;
@@ -436,6 +437,8 @@ static uint64_t def_hash(const ExpCeDef *d)
                         h^=(uint32_t)x->day;h*=UINT64_C(1099511628211);
                         h^=((uint32_t)x->hg<<16)|x->ag;h*=UINT64_C(1099511628211);
                         h^=x->state;h*=UINT64_C(1099511628211);
+                        if(x->recovery_day){h^=0x524543u;h*=UINT64_C(1099511628211);
+                            h^=(uint32_t)x->recovery_day;h*=UINT64_C(1099511628211);}
                     }
                 }
             }
@@ -910,9 +913,15 @@ static int busy_cmp(const void *a,const void *b)
     const int32_t x=*(const int32_t *)a,y=*(const int32_t *)b;
     return x<y?-1:x>y?1:0;
 }
+/* One optional fixed recovery lane, active only during joint START planning.
+ * It is not discarded when other competitions yield priority. */
+static int32_t s_recovery_plan_day;
+static uint32_t s_recovery_plan_rest;
 static int busy_blocked(void *ctx,int32_t day)
 {
     (void)ctx;
+    if(s_recovery_plan_day && (int64_t)day>= (int64_t)s_recovery_plan_day-s_recovery_plan_rest &&
+       (int64_t)day<= (int64_t)s_recovery_plan_day+s_recovery_plan_rest)return 1;
     return s_busy_n && bsearch(&day,s_busy,s_busy_n,sizeof s_busy[0],busy_cmp)!=NULL;
 }
 static int busy_key_cmp(const void *aa,const void *bb)
@@ -3449,7 +3458,11 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             if(rr>rounds)rounds=rr;
         }
         const int seeded=joint && joint->seed && e->year==d->first_year;
-        const uint32_t needed=seeded?rounds-joint->prefix+joint->pending:rounds;
+        int32_t recovery_day=0;
+        if(seeded && joint->pending)for(uint32_t q=0u;q<joint->prefix*joint->size;++q)
+            if(joint->seed[q].state==2u)recovery_day=joint->seed[q].recovery_day;
+        const uint32_t floating=seeded && joint->pending && !recovery_day?1u:0u;
+        const uint32_t needed=seeded?rounds-joint->prefix+floating:rounds;
         if(seeded && today!=joint->cutoff) {
             snprintf(why,whylen,"joint START history: not career cutoff");goto done;
         }
@@ -3457,8 +3470,12 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             if(!ExpandedClubKey_Equal(groups[gi/joint->size][gi%joint->size],joint->first_keys[gi])){
                 snprintf(why,whylen,"joint START history: membership/order mismatch");goto done;
             }
-        if(!rounds || rounds>2048u ||
-           (needed && !plan_with_priority(d,e,ph,earliest,needed,days))) {
+        s_recovery_plan_day=recovery_day;s_recovery_plan_rest=ph->window.rest;
+        const int planned=rounds && rounds<=2048u &&
+                          (!needed || plan_with_priority(d,e,ph,earliest,needed,days));
+        s_recovery_plan_day=0;s_recovery_plan_rest=0u;
+        if(!planned || (recovery_day && (recovery_day<earliest ||
+           recovery_day<s_plan_first_day || recovery_day>s_plan_last_day))) {
             snprintf(why,whylen,"phase %u: %lu rounds do not fit the window",
                      (unsigned)phase,(unsigned long)rounds);
             *block=EXP_CE_BLOCK_DATE_PLAN;
@@ -3476,8 +3493,8 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 f.away=groups[as/joint->size][as%joint->size];
                 if(seeded && rr<joint->prefix) {
                     const CeJointSeed *x=&joint->seed[ix/2u];
-                    f.day_index=x->state==1u?x->day:days[0];
-                } else f.day_index=days[seeded?rr-joint->prefix+joint->pending:rr];
+                    f.day_index=x->state==1u?x->day:(recovery_day?recovery_day:days[0]);
+                } else f.day_index=days[seeded?rr-joint->prefix+floating:rr];
                 f.key.stage=EXP_CE_STAGE(phase,hs/joint->size==as/joint->size?
                                         hs/joint->size+1u:EXP_CE_CROSS_GROUP);
                 f.key.tie=rr*joint->size+mm+1u;
@@ -7390,6 +7407,10 @@ static int parse_joint_start(const char *j,int len,ExpCeDef *d)
            !ExpCeHistory_DateOf(a,vl,"$.date",&r->day) || r->day<start || r->day>=cutoff ||
            !json_str(a,vl,"$.state",state,sizeof state))goto done;
         group=hs/x->size==as/x->size?hs/x->size:2u;
+        { const char *recovery=NULL;int rl=0;
+          if(mjson_find(a,vl,"$.recovery_date",&recovery,&rl)!=MJSON_TOK_INVALID &&
+             (strcmp(state,"UNFINISHED") || !ExpCeHistory_DateOf(a,vl,"$.recovery_date",&r->recovery_day) ||
+              r->recovery_day<=cutoff || r->recovery_day<=r->day || prefix==x->rounds))goto done; }
         if(!strcmp(state,"PLAYED")){
             if(mjson_get_number(a,vl,"$.hg",&z)<=0 || z<0 || z>31 || z!=(double)(uint32_t)z)goto done;
             r->hg=(uint16_t)z;

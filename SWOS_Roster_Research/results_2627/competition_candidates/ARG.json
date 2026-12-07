@@ -47855,7 +47855,8 @@
               "home": "43:64",
               "away": "43:60",
               "date": "2026-06-06",
-              "state": "UNFINISHED"
+              "state": "UNFINISHED",
+              "recovery_date": "2026-08-26"
             },
             {
               "tie": 307,
@@ -48357,6 +48358,590 @@
       "B/Federal club data and native binding",
       "runtime four-tier family movement and capacity proof",
       "qualification and actual scheduling tests"
-    ]
+    ],
+    "historicalValidation20261207": {
+      "status": "CANDIDATE_DATA_CROSSCHECK_NOT_RUNTIME",
+      "source": "https://www.rsssf.org/tablesa/arg2026.html",
+      "source_scope": "Apertura 2026 phase of groups and rounds of 16 through final; RSSSF labels tables non-official; no later scores used",
+      "cutoffExclusive": "2026-07-01",
+      "lpf": {
+        "group_rank_points_crosscheck": [
+          [
+            {
+              "club": "43:15",
+              "rank": 1,
+              "played": 16,
+              "raw_points": 31,
+              "source_points": 31,
+              "net_points_delta": 0,
+              "gf": 19,
+              "ga": 7
+            },
+            {
+              "club": "43:3",
+              "rank": 2,
+              "played": 16,
+              "raw_points": 30,
+              "source_points": 30,
+              "net_points_delta": 0,
+              "gf": 22,
+              "ga": 9
+            },
+            {
+              "club": "43:25",
+              "rank": 3,
+              "played": 16,
+              "raw_points": 28,
+              "source_points": 28,
+              "net_points_delta": 0,
+              "gf": 18,
+              "ga": 12
+            },
+            {
+              "club": "43:27",
+              "rank": 4,
+              "played": 16,
+              "raw_points": 26,
+              "source_points": 26,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 13
+            },
+            {
+              "club": "43:6",
+              "rank": 5,
+              "played": 16,
+              "raw_points": 24,
+              "source_points": 24,
+              "net_points_delta": 0,
+              "gf": 24,
+              "ga": 20
+            },
+            {
+              "club": "43:14",
+              "rank": 6,
+              "played": 16,
+              "raw_points": 24,
+              "source_points": 24,
+              "net_points_delta": 0,
+              "gf": 18,
+              "ga": 15
+            },
+            {
+              "club": "43:8",
+              "rank": 7,
+              "played": 16,
+              "raw_points": 22,
+              "source_points": 22,
+              "net_points_delta": 0,
+              "gf": 14,
+              "ga": 14
+            },
+            {
+              "club": "43:28",
+              "rank": 8,
+              "played": 16,
+              "raw_points": 21,
+              "source_points": 21,
+              "net_points_delta": 0,
+              "gf": 24,
+              "ga": 20
+            },
+            {
+              "club": "43:16",
+              "rank": 9,
+              "played": 16,
+              "raw_points": 21,
+              "source_points": 21,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 17
+            },
+            {
+              "club": "43:18",
+              "rank": 10,
+              "played": 16,
+              "raw_points": 19,
+              "source_points": 19,
+              "net_points_delta": 0,
+              "gf": 18,
+              "ga": 21
+            },
+            {
+              "club": "43:29",
+              "rank": 11,
+              "played": 16,
+              "raw_points": 19,
+              "source_points": 19,
+              "net_points_delta": 0,
+              "gf": 14,
+              "ga": 22
+            },
+            {
+              "club": "43:12",
+              "rank": 12,
+              "played": 16,
+              "raw_points": 16,
+              "source_points": 16,
+              "net_points_delta": 0,
+              "gf": 10,
+              "ga": 15
+            },
+            {
+              "club": "43:20",
+              "rank": 13,
+              "played": 16,
+              "raw_points": 16,
+              "source_points": 16,
+              "net_points_delta": 0,
+              "gf": 11,
+              "ga": 21
+            },
+            {
+              "club": "43:17",
+              "rank": 14,
+              "played": 16,
+              "raw_points": 15,
+              "source_points": 15,
+              "net_points_delta": 0,
+              "gf": 15,
+              "ga": 27
+            },
+            {
+              "club": "43:10",
+              "rank": 15,
+              "played": 16,
+              "raw_points": 11,
+              "source_points": 11,
+              "net_points_delta": 0,
+              "gf": 5,
+              "ga": 12
+            }
+          ],
+          [
+            {
+              "club": "43:11",
+              "rank": 1,
+              "played": 16,
+              "raw_points": 34,
+              "source_points": 34,
+              "net_points_delta": 0,
+              "gf": 29,
+              "ga": 15
+            },
+            {
+              "club": "43:4",
+              "rank": 2,
+              "played": 16,
+              "raw_points": 29,
+              "source_points": 29,
+              "net_points_delta": 0,
+              "gf": 22,
+              "ga": 12
+            },
+            {
+              "club": "43:1",
+              "rank": 3,
+              "played": 16,
+              "raw_points": 29,
+              "source_points": 29,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 13
+            },
+            {
+              "club": "43:2",
+              "rank": 4,
+              "played": 16,
+              "raw_points": 28,
+              "source_points": 28,
+              "net_points_delta": 0,
+              "gf": 20,
+              "ga": 16
+            },
+            {
+              "club": "43:22",
+              "rank": 5,
+              "played": 16,
+              "raw_points": 26,
+              "source_points": 26,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 13
+            },
+            {
+              "club": "43:21",
+              "rank": 6,
+              "played": 16,
+              "raw_points": 26,
+              "source_points": 26,
+              "net_points_delta": 0,
+              "gf": 19,
+              "ga": 19
+            },
+            {
+              "club": "43:7",
+              "rank": 7,
+              "played": 16,
+              "raw_points": 22,
+              "source_points": 22,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 13
+            },
+            {
+              "club": "43:5",
+              "rank": 8,
+              "played": 16,
+              "raw_points": 21,
+              "source_points": 21,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 15
+            },
+            {
+              "club": "43:13",
+              "rank": 9,
+              "played": 16,
+              "raw_points": 21,
+              "source_points": 21,
+              "net_points_delta": 0,
+              "gf": 15,
+              "ga": 15
+            },
+            {
+              "club": "43:9",
+              "rank": 10,
+              "played": 16,
+              "raw_points": 20,
+              "source_points": 20,
+              "net_points_delta": 0,
+              "gf": 18,
+              "ga": 15
+            },
+            {
+              "club": "43:23",
+              "rank": 11,
+              "played": 16,
+              "raw_points": 19,
+              "source_points": 19,
+              "net_points_delta": 0,
+              "gf": 13,
+              "ga": 20
+            },
+            {
+              "club": "43:26",
+              "rank": 12,
+              "played": 16,
+              "raw_points": 18,
+              "source_points": 18,
+              "net_points_delta": 0,
+              "gf": 17,
+              "ga": 19
+            },
+            {
+              "club": "43:19",
+              "rank": 13,
+              "played": 16,
+              "raw_points": 14,
+              "source_points": 14,
+              "net_points_delta": 0,
+              "gf": 15,
+              "ga": 20
+            },
+            {
+              "club": "43:24",
+              "rank": 14,
+              "played": 16,
+              "raw_points": 8,
+              "source_points": 8,
+              "net_points_delta": 0,
+              "gf": 6,
+              "ga": 19
+            },
+            {
+              "club": "43:30",
+              "rank": 15,
+              "played": 16,
+              "raw_points": 5,
+              "source_points": 5,
+              "net_points_delta": 0,
+              "gf": 5,
+              "ga": 24
+            }
+          ]
+        ],
+        "net_points_delta_status": "30/30 raw points match independent published group points; no net deduction observed; not an official disciplinary bulletin",
+        "ko": [
+          {
+            "date": "2026-05-09",
+            "home": "43:27",
+            "away": "43:22",
+            "hg": 0,
+            "ag": 1,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:22"
+          },
+          {
+            "date": "2026-05-09",
+            "home": "43:3",
+            "away": "43:7",
+            "hg": 2,
+            "ag": 3,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": true,
+            "neutral": false,
+            "winner": "43:7"
+          },
+          {
+            "date": "2026-05-09",
+            "home": "43:11",
+            "away": "43:28",
+            "hg": 1,
+            "ag": 2,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:28"
+          },
+          {
+            "date": "2026-05-09",
+            "home": "43:1",
+            "away": "43:14",
+            "hg": 2,
+            "ag": 0,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:1"
+          },
+          {
+            "date": "2026-05-10",
+            "home": "43:2",
+            "away": "43:6",
+            "hg": 3,
+            "ag": 1,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:2"
+          },
+          {
+            "date": "2026-05-10",
+            "home": "43:15",
+            "away": "43:5",
+            "hg": 0,
+            "ag": 1,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:5"
+          },
+          {
+            "date": "2026-05-10",
+            "home": "43:4",
+            "away": "43:8",
+            "hg": 2,
+            "ag": 2,
+            "home_pens": 4,
+            "away_pens": 3,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": true,
+            "neutral": false,
+            "winner": "43:4"
+          },
+          {
+            "date": "2026-05-10",
+            "home": "43:25",
+            "away": "43:21",
+            "hg": 0,
+            "ag": 1,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Octavos",
+            "extra_time": null,
+            "stage_index": 1,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:21"
+          },
+          {
+            "date": "2026-05-12",
+            "home": "43:22",
+            "away": "43:28",
+            "hg": 2,
+            "ag": 0,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Cuartos",
+            "extra_time": null,
+            "stage_index": 2,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:22"
+          },
+          {
+            "date": "2026-05-12",
+            "home": "43:1",
+            "away": "43:7",
+            "hg": 1,
+            "ag": 0,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Cuartos",
+            "extra_time": null,
+            "stage_index": 2,
+            "extra_time_reported": true,
+            "neutral": false,
+            "winner": "43:1"
+          },
+          {
+            "date": "2026-05-13",
+            "home": "43:2",
+            "away": "43:5",
+            "hg": 2,
+            "ag": 1,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Cuartos",
+            "extra_time": null,
+            "stage_index": 2,
+            "extra_time_reported": true,
+            "neutral": false,
+            "winner": "43:2"
+          },
+          {
+            "date": "2026-05-13",
+            "home": "43:4",
+            "away": "43:21",
+            "hg": 2,
+            "ag": 0,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Cuartos",
+            "extra_time": null,
+            "stage_index": 2,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:4"
+          },
+          {
+            "date": "2026-05-16",
+            "home": "43:4",
+            "away": "43:2",
+            "hg": 1,
+            "ag": 0,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Semifinales",
+            "extra_time": null,
+            "stage_index": 3,
+            "extra_time_reported": false,
+            "neutral": false,
+            "winner": "43:4"
+          },
+          {
+            "date": "2026-05-17",
+            "home": "43:1",
+            "away": "43:22",
+            "hg": 1,
+            "ag": 1,
+            "home_pens": 3,
+            "away_pens": 4,
+            "round": "Semifinales",
+            "extra_time": null,
+            "stage_index": 3,
+            "extra_time_reported": true,
+            "neutral": false,
+            "winner": "43:22"
+          },
+          {
+            "date": "2026-05-24",
+            "home": "43:4",
+            "away": "43:22",
+            "hg": 2,
+            "ag": 3,
+            "home_pens": null,
+            "away_pens": null,
+            "round": "Final",
+            "extra_time": null,
+            "stage_index": 4,
+            "extra_time_reported": false,
+            "neutral": true,
+            "winner": "43:22"
+          }
+        ],
+        "extra_time_status": "five explicit aet markers; false denotes no aet marker in this source",
+        "champion": "43:22",
+        "runner_up": "43:4",
+        "completed_on": "2026-05-24",
+        "fixture_count": 255,
+        "reader_gate": "historical KO exact stage/tie mapping, replay/restore and archive integration remain required"
+      },
+      "pn": {
+        "played": 323,
+        "unfinished": 1,
+        "deductions_status": "UNKNOWN_AT_CUTOFF_NO_INDEPENDENT_DATED_TABLE",
+        "note": "Later standings not used; no zero deduction assumption",
+        "recovery": {
+          "tie": 306,
+          "original_date": "2026-06-06",
+          "recovery_date": "2026-08-26",
+          "state_at_START": "UNFINISHED",
+          "historical_partial_score": {
+            "home": 1,
+            "away": 0,
+            "scope": "EVIDENCE_ONLY_NOT_CE_SCORE"
+          },
+          "future_score_policy": "OG_MATCH_NO_IMPORTED_RESULT",
+          "source": "https://www.soloascenso.com.ar/notas/quilmes/chicago-no-pudo-romper-el-cero-y-sumo-una-nueva-derrota/231925",
+          "decision": "User 07/12: preserve real post-START recovery date and simulate; supersedes immediate preceding request to backdate final score. Existing whole-match OG path, no new partial-match resumption."
+        }
+      },
+      "tests": {
+        "regular_matches": 240,
+        "group_clubs": 30,
+        "ko_round_counts": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "ko_results_crosschecked": 15,
+        "ko_extra_time_markers": 5,
+        "ko_penalty_shootouts": 2,
+        "unique_club_day": true,
+        "all_ko_participants_from_previous_round": true,
+        "source_preservation": true
+      }
+    }
   }
 }

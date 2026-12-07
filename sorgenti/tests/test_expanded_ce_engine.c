@@ -1155,9 +1155,47 @@ static void test_joint_start_history(void)
     puts("JOINT_START_HISTORY_REAL_SCORES_NO_REPLAY=PASS");
 }
 
+static void test_joint_fixed_recovery(void)
+{
+    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1508610,\"name\":\"JOINT HISTORY TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"pairing\":\"LISTED\",\"joint_rounds\":{\"group_size\":2,\"cross_games\":2,\"rounds\":[[[0,1],[2,3]],[[0,2],[1,3]],[[3,0],[2,1]]]},\"window\":{\"first\":\"06-20\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"qualify\":1},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-16\",\"last\":\"07-18\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026,\"joint_start_history\":{\"cutoff\":\"2026-07-01\",\"programme\":{\"group_size\":2,\"cross_games\":2,\"rounds\":[[[0,1],[2,3]],[[0,2],[1,3]],[[3,0],[2,1]]]},\"prefix_rounds\":1,\"fixtures\":[{\"tie\":1,\"date\":\"2026-06-22\",\"home\":\"23:1\",\"away\":\"23:2\",\"state\":\"PLAYED\",\"hg\":2,\"ag\":0},{\"tie\":2,\"date\":\"2026-06-23\",\"home\":\"23:3\",\"away\":\"23:4\",\"state\":\"UNFINISHED\",\"recovery_date\":\"2026-07-09\"}],\"deductions\":[]}}]}";
+    const ExpCeEdition *e;
+    ExpCeTableRules tr;ExpCeTableRow rows[4];
+    uint32_t i,n=0u,past=0u,recovery=0u;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    s_ran_n=s_et=s_pens=s_dupes=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+    assert(ExpCe_LoadJsonDefinitions(js,(int)strlen(js),WORLD_2627,"joint-history-test.json")==1);
+    assert(ExpCe_Definition(1508610u) && !ExpCe_Definition(1508610u)->missing[0]);
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,7,1));
+    e=edition_of(1508610u,2026);
+    assert(e && !e->block && R()->fixture_count==6u && s_ran_n==0u);
+    for(i=0u;i<R()->fixture_count;++i) {
+        if(R()->fixtures[i].day_index<D(2026,7,1)){
+            assert(R()->ledger.entries[i].state==EXP_FIXTURE_PLAYED);
+            assert(R()->ledger.entries[i].score.flags&EXP_CE_SCORE_START_HISTORY);++past;
+        } else {
+            assert(R()->ledger.entries[i].state==EXP_FIXTURE_SCHEDULED);
+            if(R()->fixtures[i].key.tie==2u){
+                assert(R()->fixtures[i].day_index==D(2026,7,9));
+                assert(!R()->ledger.entries[i].score.flags);++recovery;
+            } else assert(R()->fixtures[i].day_index!=D(2026,7,9));
+        }
+    }
+    assert(past==1u && recovery==1u && ExpCe_TableRules(e->key,1u,&tr));
+    assert(ExpCeTable_Compute(R(),e->key,1u,&tr,NULL,NULL,rows,4u,&n) && n==2u &&
+           rows[0].club.stable_club==C(23,1).stable_club && rows[0].points==3u);
+    run_until(D(2026,7,20));
+    e=edition_of(1508610u,2026);
+    assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED && s_ran_n==6u && !s_dupes);
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("JOINT_FIXED_RECOVERY_REAL_DATE_NO_FUTURE_RESULT=PASS");
+}
+
 int main(void)
 {
     test_joint_start_history();
+    test_joint_fixed_recovery();
     test_joint_rounds();
     test_paired_league_membership();
     test_regional_rank_sources();

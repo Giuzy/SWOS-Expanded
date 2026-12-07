@@ -9840,6 +9840,17 @@
             "basis": "2026-02-13"
           }
         }
+      },
+      "promotionAndHistoryReview20261207": {
+        "block": 42,
+        "affiliationRoute": {
+          "sources": [
+            "https://assets1.afa.com.ar/2025/GAIOLI---septoct/Estatuto----28.10.2025.pdf#page=12",
+            "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf#page=2"
+          ],
+          "routing": "four relegated clubs go to B or Federal A according to direct/indirect affiliation rather than geography alone",
+          "status": "RULE_TEXT_CONFIRMED_INDIVIDUAL_MEMBERSHIP_UNVERIFIED"
+        }
       }
     },
     {
@@ -18175,6 +18186,276 @@
             "basis": "2026-03-20"
           }
         }
+      },
+      "promotionAndHistoryReview20261207": {
+        "blocks": [
+          42,
+          43
+        ],
+        "poolDependency": {
+          "block": 42,
+          "scope": "lower pool evidence; historical reference only",
+          "source": "https://www.ascensodelinterior.com.ar/noticias/35713/torneo-federal-regional-amateur-2025-26---cruces-finales-para-determinar-los-4-ascensos/",
+          "sourceType": "Council Federal dispatch reproduced by specialist press",
+          "formatReference2025_26": {
+            "regions": 8,
+            "oneQualifierEach": true,
+            "finalTies": 4,
+            "legs": 1,
+            "decider": "PENALTIES_AFTER_90",
+            "promotedToFederalA": 4
+          },
+          "promoted2026": {
+            "source": "https://4palabras.varcreative.com.ar/entrada/se-definieron-los-cuatro-ascensos-al-federal-a-111205",
+            "date": "2026-02-15",
+            "names": [
+              "Escobar FC",
+              "FADEP",
+              "Defensores de Puerto Vilelas",
+              "Tucumán Central"
+            ],
+            "scope": "historical entrants already present in Federal A dossier; do not generate or duplicate fixtures"
+          },
+          "new2027PathLead": {
+            "source": "https://deportv.gob.ar/futbol/regional-federal-amateur-presentado-neuquen-arranca-semana-nid%3A16376",
+            "status": "REPORTED_NEW_COMPETITION_OUTSIDE_APPROVED_TEMPLATE",
+            "note": "Reported Torneo Argentino del Interior changes pathway from 2027; no activation, no future automatic replacement."
+          },
+          "limits": "Full 2026 regional competition membership and format not verified; no blanket FM pool promotion."
+        },
+        "revalidaDetails": {
+          "block": 43,
+          "source": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+          "textPages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "screenshot": "FAILED_SOURCE_ACCESS_P5_P6",
+          "phase2AndRevalidaHostStillUnresolved": true,
+          "revalida2": {
+            "seedGroups": [
+              {
+                "range": [
+                  1,
+                  4
+                ],
+                "from": "phase3 four losers",
+                "order": [
+                  "PHASE2_POSITION",
+                  "GD",
+                  "GF",
+                  "AWAY_GF",
+                  "DRAW"
+                ]
+              },
+              {
+                "range": [
+                  5,
+                  14
+                ],
+                "from": "phase2 ranks 5–9 each group",
+                "order": [
+                  "GROUP_RANK",
+                  "POINTS",
+                  "GD",
+                  "GF",
+                  "AWAY_GF",
+                  "DRAW"
+                ]
+              },
+              {
+                "range": [
+                  15,
+                  24
+                ],
+                "from": "Revalida stage1 eligible ranks 1–5 each group",
+                "order": [
+                  "GROUP_RANK",
+                  "PPG"
+                ],
+                "remainingTie": {
+                  "range": [
+                    15,
+                    22
+                  ],
+                  "rule": "DRAW",
+                  "range23_24": "NOT_EXPLICIT"
+                }
+              }
+            ],
+            "pairs": [
+              [
+                1,
+                24
+              ],
+              [
+                2,
+                23
+              ],
+              [
+                3,
+                22
+              ],
+              [
+                4,
+                21
+              ],
+              [
+                5,
+                20
+              ],
+              [
+                6,
+                19
+              ],
+              [
+                7,
+                18
+              ],
+              [
+                8,
+                17
+              ],
+              [
+                9,
+                16
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                12,
+                13
+              ]
+            ],
+            "legs": 2,
+            "secondLegHost": "lower seed number",
+            "tie": [
+              "POINTS",
+              "AGGREGATE_GD",
+              "HIGHER_SEED"
+            ]
+          },
+          "revalida3": {
+            "entrants": 14,
+            "seed1to2": "two phase4 losers ranked by phase2 position; prior tie criteria need exact confirmation",
+            "seed3to14": "stage2 winners in prior order",
+            "pairs": [
+              [
+                1,
+                14
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                7,
+                8
+              ]
+            ],
+            "legs": 2,
+            "secondLegHost": "higher seed",
+            "tie": [
+              "POINTS",
+              "AGGREGATE_GD",
+              "HIGHER_SEED"
+            ]
+          },
+          "revalida4": {
+            "entrants": 8,
+            "seed1": "main final loser",
+            "remaining": "stage3 winners retain prior order",
+            "pairs": [
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "legs": 2,
+            "secondLegHost": "higher seed",
+            "tie": [
+              "POINTS",
+              "AGGREGATE_GD",
+              "HIGHER_SEED"
+            ]
+          },
+          "revalida5": {
+            "entrants": 4,
+            "order": "retained",
+            "pairs": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "legs": 2,
+            "secondLegHost": "higher seed",
+            "tie": [
+              "POINTS",
+              "AGGREGATE_GD",
+              "HIGHER_SEED"
+            ]
+          },
+          "revalida6": {
+            "entrants": 2,
+            "order": "retained",
+            "pairs": [
+              [
+                1,
+                2
+              ]
+            ],
+            "legs": 2,
+            "secondLegHost": "higher seed",
+            "tie": [
+              "POINTS",
+              "AGGREGATE_GD",
+              "PENALTIES"
+            ],
+            "promotion": 1
+          },
+          "limits": "Source explicitly draws equal PPG for seeds 15–22, not 23–24; home assignment when ten-club group differs and affiliation/pool routing remain P."
+        }
       }
     },
     {
@@ -22102,6 +22383,133 @@
             "basis": "2026-02-21"
           }
         }
+      },
+      "promotionAndHistoryReview20261207": {
+        "block": 41,
+        "poolDependency": {
+          "block": 41,
+          "scope": "lower pool evidence, not additional playable competition",
+          "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Especial-6896---Reglamento-del-Torneo-Promocional-Amateur-2026.pdf",
+          "visualPagesVerified": [
+            1,
+            2
+          ],
+          "bulletin": 6896,
+          "publication": "2026-05-15",
+          "participants": {
+            "count": 17,
+            "sourceLabels": [
+              "Academia Ctrol. Orientado",
+              "Alumni (Los Hornos)",
+              "At. Pilar",
+              "Barrancas F.C.",
+              "Belgrano (Zárate)",
+              "Buenos Aires City F.C.",
+              "Def. de Glew",
+              "Dep. Metalúrgico",
+              "Estrella de Berisso",
+              "Everton (La Plata)",
+              "F.C. Ezeiza",
+              "Juv. de Bernal",
+              "Náutico Hacoaj",
+              "La Mandarina (Brandsen)",
+              "Provincial de Lobos",
+              "S.A.T.",
+              "Uribelarrea F.C."
+            ],
+            "groupSizes": [
+              8,
+              9
+            ],
+            "groupMembership": null
+          },
+          "format": {
+            "legs": 2,
+            "regularMatches": 128,
+            "regularRounds": 18,
+            "groupTiebreak": "AFA general art112(1–3)",
+            "firstPromotion": {
+              "entrants": [
+                "A1",
+                "B1"
+              ],
+              "legs": 2,
+              "secondLegHost": [
+                "PPG",
+                "GD",
+                "GF",
+                "DRAW"
+              ],
+              "tie": [
+                "POINTS",
+                "AGGREGATE_GD",
+                "PENALTIES"
+              ],
+              "promoted": 1
+            },
+            "reducido": {
+              "entrants": [
+                "A2",
+                "A3",
+                "A4",
+                "B2",
+                "B3",
+                "B4",
+                "FIRST_FINAL_LOSER"
+              ],
+              "firstPairs": [
+                [
+                  "A2",
+                  "B4"
+                ],
+                [
+                  "B2",
+                  "A4"
+                ],
+                [
+                  "A3",
+                  "B3"
+                ]
+              ],
+              "semifinals": {
+                "firstFinalLoserSeed": 1,
+                "remainingRank": [
+                  "GROUP_RANK",
+                  "PPG",
+                  "GD",
+                  "GF",
+                  "DRAW"
+                ],
+                "pairs": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              "final": 1,
+              "legs": 2,
+              "secondLegHost": "higher seed; equal rank compare PPG/GD/GF/draw",
+              "tie": [
+                "POINTS",
+                "AGGREGATE_GD",
+                "PENALTIES"
+              ],
+              "winner": "playoff against Primera C representative; C rules art7B"
+            }
+          },
+          "nominalReferenceOnly": {
+            "start": "2026-05-23",
+            "regularEnd": "2026-09-05",
+            "promotionWindow": "2026-10-24/2026-10-31",
+            "effectiveProgrammePending": true
+          },
+          "limits": "No July cutoff table, exact group assignment, actual match dates or native pool binding; no competition activation."
+        }
       }
     },
     {
@@ -23694,6 +24102,108 @@
             "basis": "2026-12-19"
           }
         }
+      },
+      "promotionAndHistoryReview20261207": {
+        "block": 44,
+        "sources": [
+          "https://www.elgrafico.com.ar/articulo/primera-division/58747/el-trono-de-los-mejores-un-viaje-por-todas-las-finales-del-trofeo-de-campeones",
+          "https://www.afa.com.ar/6402/posts/dia-y-horario-del-trofeo-de-campeones-2021",
+          "https://noticiasargentinas.com/deportes/uno-por-uno--todos-los-ganadores-del-trofeo-de-campeones_a69454c23cbf033dd992d3f8d",
+          "https://www.afa.com.ar/3003/posts/trofeo-de-campeones-que-disputaran-estudiantes-y-platense",
+          "https://www.afa.com.ar/6604/posts/river-y-banfield-se-enfrentan-en-la-semifinal-del-trofeo-de-campeones",
+          "https://datopotrero.com/copas/trofeo-de-campeones/"
+        ],
+        "dates": [
+          {
+            "edition": 2019,
+            "date": "2019-12-14",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2021,
+            "date": "2021-12-18",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2022,
+            "date": "2022-11-06",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2023,
+            "date": "2023-12-22",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2024,
+            "date": "2024-12-21",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2025,
+            "date": "2025-12-20",
+            "phase": "FINAL",
+            "include": true
+          },
+          {
+            "edition": 2020,
+            "date": "2023-02-22",
+            "phase": "QUALIFIER",
+            "include": false,
+            "reason": "historical deferred edition; no final played in consulted archive"
+          }
+        ],
+        "profile": {
+          "status": "P_HISTORICAL_SMALL_SAMPLE_NOT_2026_PROFILE",
+          "order": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "n": 6,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            1
+          ],
+          "percent": [
+            0,
+            0,
+            0,
+            0,
+            16.67,
+            66.67,
+            16.67
+          ],
+          "exclusions": [
+            {
+              "date": "2023-02-22",
+              "reason": "historical deferred edition; no final played in consulted archive"
+            }
+          ]
+        },
+        "profileScope": "finals only, 2019 and 2021–2025; no assumption that conditional playoff follows same weekday",
+        "sourceConflict": "El Gráfico table prints 19 Dec 2021 but text and official final programme confirm 18 Dec; retain conflict. Earlier AFA programme 17 Dec superseded by final programme.",
+        "evolution": "2019 Superliga predecessor; 2021 LPF, 2022 double champion conditional qualifier observed, 2025 Apertura/Clausura entrants; no 1996 predecessor active assumed",
+        "finalTemplate2026": {
+          "date": "2026-12-19",
+          "source": "https://www.afa.com.ar/reserva/posts/la-agenda-de-la-afa",
+          "status": "OFFICIAL_2026_PROGRAMME_NOT_FUTURE_RESULT"
+        },
+        "limits": "Only historical final date sample; no complete postponement registry or 2026 observed matches."
       }
     },
     {
@@ -23910,6 +24420,79 @@
             "basis": "2026-09-26"
           }
         }
+      },
+      "promotionAndHistoryReview20261207": {
+        "block": 45,
+        "sources": [
+          "https://es.wikipedia.org/wiki/Supercopa_Internacional",
+          "https://www.afa.com.ar/app/posts/toda-la-informacion-sobre-la-supercopa-internacional-que-disputaran-estudiantes-y-velez",
+          "https://www.lpf.org.ar/notas/supercopa-internacional/2025/07/08/todo-sobre-la-supercopa-internacional/",
+          "https://www.tycsports.com/liga-profesional-de-futbol/todos-los-campeones-de-la-supercopa-internacional-id671815.html"
+        ],
+        "dates": [
+          {
+            "editionBasis": 2022,
+            "date": "2023-01-20",
+            "include": true
+          },
+          {
+            "editionBasis": 2023,
+            "date": "2025-03-05",
+            "include": false,
+            "reason": "original June 2024 plan postponed after UAE agreement ended"
+          },
+          {
+            "editionBasis": 2024,
+            "date": "2025-07-08",
+            "include": true
+          }
+        ],
+        "profile": {
+          "status": "P_HISTORICAL_SMALL_SAMPLE_NOT_2026_PROFILE",
+          "order": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "n": 2,
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "percent": [
+            0,
+            50,
+            0,
+            0,
+            50,
+            0,
+            0
+          ],
+          "exclusions": [
+            {
+              "date": "2025-03-05",
+              "reason": "original June 2024 plan postponed after UAE agreement ended"
+            }
+          ]
+        },
+        "editionLabels": "qualification season vs civil match year stored separately; no inference of edition identity from date alone",
+        "evolution": {
+          "creation": "December 2022",
+          "firstPlayed": "2023-01-20",
+          "priorRules": "AFA 6219; same season trophy winner vs annual leader, duplicate replaced by annual runner-up",
+          "source": "https://www.afa.com.ar/upload/microsite/NewFolder/6219%20Bolet%C3%ADn%20x%20Reglamento%20Supercopa%20Internacional%20%2828-12-2022%29.pdf",
+          "limits": "2026 current rules retained; historical sample only"
+        },
+        "limits": "Two ordinary final dates only; not enough to certify weekday pattern."
       }
     },
     {
@@ -24235,5 +24818,26 @@
     ],
     "fallback": "earlier editions only where current facts insufficient, labelled; no 2028 reform",
     "status": "RESEARCH_ONLY"
+  },
+  "promotionAndHistoryPolicy20261207": {
+    "blocks": [
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "status": "RESEARCH_ONLY",
+    "scope": "2026/27 ten-competition catalog; lower pool evidence not new playable competitions",
+    "rules": "preserve current user template; historical weekdays separate; no future winners; no promotions to V without full verification",
+    "pending": [
+      "official affiliation per club",
+      "Federal A home rule and seeds23–24 tie",
+      "pool membership/selection",
+      "B/C Copa qualification contradictions",
+      "sanctions and July official tables",
+      "FM cups and renewal dates",
+      "CE gate"
+    ]
   }
 }

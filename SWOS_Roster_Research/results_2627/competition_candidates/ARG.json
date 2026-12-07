@@ -9186,6 +9186,22 @@
           "source": "https://www.soloascenso.com.ar/notas/san-martin-san-juan/el-tribunal-resolvio-como-seguira-san-martin-chicago/229385",
           "note": "18 rounds with 323 of 324 completed; round 19 not played by cutoff; previous nominal 342 not actual. No future result retained."
         }
+      },
+      "postSTARTCalendarRevision": {
+        "source": "https://assets1.afa.com.ar/2025/LEA-2026/OCTUBRE/Boletin-Resoluciones-6969-%2830-10-2026%29.pdf#page=1",
+        "date": "2026-10-30",
+        "days": [
+          "2026-11-14",
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-02",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ],
+        "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
+        "reason": "papal visit calendar revision",
+        "visualScreenshot": "failed"
       }
     },
     {
@@ -9317,7 +9333,11 @@
       },
       "qualification": {
         "copaArgentina2027": 5,
-        "ambiguity": "bulletin 6812 mixes 2025 champion with 2026 champion exclusion; exact selection pending correction"
+        "ambiguity": "bulletin 6812 mixes 2025 champion with 2026 champion exclusion; exact selection pending correction",
+        "additionalConflictEvidence": {
+          "source": "https://noticiasargentinas.com/deportes/midland--el-primer-clasificado-a-la-copa-argentina-2027--el-error-en-el-documento-de-la-afa_a695fc3f4cbf033dd992482f4",
+          "status": "SECONDARY_REPORT_IDENTIFIES_2025_TYPO_NO_OFFICIAL_CORRIGENDUM_FOUND"
+        }
       },
       "july1": {
         "scheduledRounds": 22,
@@ -12884,6 +12904,21 @@
           "distinctClubs": 22,
           "scoreCompleteness": "SOURCE_COMPLETE_THROUGH_CUTOFF_NOT_INDEPENDENT_MATCH_BY_MATCH_VERIFIED"
         }
+      },
+      "postSTARTCalendarRevision": {
+        "source": "https://assets1.afa.com.ar/2025/LEA-2026/OCTUBRE/Boletin-Resoluciones-6969-%2830-10-2026%29.pdf#page=1",
+        "date": "2026-10-30",
+        "days": [
+          "2026-11-14",
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19"
+        ],
+        "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
+        "reason": "papal visit calendar revision",
+        "visualScreenshot": "failed"
       }
     },
     {
@@ -20444,6 +20479,20 @@
           "distinctClubs": 28,
           "scoreCompleteness": "SOURCE_COMPLETE_THROUGH_CUTOFF_NOT_INDEPENDENT_MATCH_BY_MATCH_VERIFIED"
         }
+      },
+      "postSTARTCalendarRevision": {
+        "source": "https://assets1.afa.com.ar/2025/LEA-2026/OCTUBRE/Boletin-Resoluciones-6969-%2830-10-2026%29.pdf#page=1",
+        "date": "2026-10-30",
+        "days": [
+          "2026-11-14",
+          "2026-11-21",
+          "2026-11-28",
+          "2026-12-05",
+          "2026-12-12"
+        ],
+        "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
+        "reason": "papal visit calendar revision",
+        "visualScreenshot": "failed"
       }
     },
     {
@@ -20463,7 +20512,7 @@
         "qualification": "P",
         "july1": "P",
         "roundDates": "P",
-        "competitionDays": "I",
+        "competitionDays": "P",
         "evolution": "I",
         "seasonChange": "P"
       },
@@ -20889,6 +20938,672 @@
       "seasonChange": {
         "annual": true,
         "actualSuccessorStart": null
+      },
+      "matchEvidence": {
+        "source": "https://es.wikipedia.org/wiki/Copa_Argentina_2026",
+        "sourceArchiveCommit": "539c72f004c99181d0738d0946bf6a8e20eb7567",
+        "license": "CC BY-SA 4.0",
+        "cutoffExclusive": "2026-07-01",
+        "columns": [
+          "date",
+          "homeSource",
+          "awaySource",
+          "homeGoals",
+          "awayGoals",
+          "homePens",
+          "awayPens",
+          "phase",
+          "winnerDrawName"
+        ],
+        "matches": [
+          [
+            "2026-01-18",
+            "Independiente Rivadavia",
+            "Estudiantes (BA)",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Independiente Rivadavia"
+          ],
+          [
+            "2026-01-18",
+            "Lanús",
+            "Sarmiento (LB)",
+            4,
+            1,
+            null,
+            null,
+            "R64",
+            "Lanús"
+          ],
+          [
+            "2026-01-19",
+            "Estudiantes (LP)",
+            "Ituzaingó",
+            4,
+            0,
+            null,
+            null,
+            "R64",
+            "Estudiantes La Plata"
+          ],
+          [
+            "2026-01-21",
+            "Argentinos Juniors",
+            "Ferrocarril Midland",
+            1,
+            1,
+            5,
+            6,
+            "R64",
+            "Ferrocarril Midland"
+          ],
+          [
+            "2026-02-04",
+            "Platense",
+            "Argentino (MM)",
+            1,
+            0,
+            null,
+            null,
+            "R64",
+            "Platense"
+          ],
+          [
+            "2026-02-04",
+            "Talleres (C)",
+            "Argentino de Merlo",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Talleres Córdoba"
+          ],
+          [
+            "2026-02-05",
+            "Barracas Central",
+            "Temperley",
+            2,
+            2,
+            4,
+            3,
+            "R64",
+            "Barracas Central"
+          ],
+          [
+            "2026-02-05",
+            "Deportivo Riestra",
+            "Deportivo Maipú",
+            1,
+            0,
+            null,
+            null,
+            "R64",
+            "Deportivo Riestra"
+          ],
+          [
+            "2026-02-11",
+            "Central Córdoba (SdE)",
+            "Gimnasia y Esgrima (J)",
+            2,
+            2,
+            4,
+            5,
+            "R64",
+            "Gimnasia Jujuy"
+          ],
+          [
+            "2026-02-11",
+            "Rosario Central",
+            "Sportivo Belgrano",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Rosario Central"
+          ],
+          [
+            "2026-02-17",
+            "Aldosivi",
+            "San Miguel",
+            3,
+            0,
+            null,
+            null,
+            "R64",
+            "Aldosivi"
+          ],
+          [
+            "2026-02-17",
+            "River Plate",
+            "Ciudad de Bolívar",
+            1,
+            0,
+            null,
+            null,
+            "R64",
+            "River Plate"
+          ],
+          [
+            "2026-02-17",
+            "Tigre",
+            "Claypole",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Tigre"
+          ],
+          [
+            "2026-02-24",
+            "Boca Juniors",
+            "Gimnasia y Esgrima (C)",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Boca Juniors"
+          ],
+          [
+            "2026-02-25",
+            "Godoy Cruz",
+            "Deportivo Morón",
+            0,
+            1,
+            null,
+            null,
+            "R64",
+            "Deportivo Morón"
+          ],
+          [
+            "2026-02-25",
+            "San Martín (SJ)",
+            "Deportivo Madryn",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "San Martín San Juan"
+          ],
+          [
+            "2026-03-20",
+            "San Lorenzo",
+            "Deportivo Rincón",
+            5,
+            0,
+            null,
+            null,
+            "R64",
+            "San Lorenzo"
+          ],
+          [
+            "2026-03-25",
+            "Atlético Tucumán",
+            "Sportivo Barracas",
+            2,
+            1,
+            null,
+            null,
+            "R64",
+            "Atlético Tucumán"
+          ],
+          [
+            "2026-03-25",
+            "Banfield",
+            "Real Pilar",
+            3,
+            0,
+            null,
+            null,
+            "R64",
+            "Banfield"
+          ],
+          [
+            "2026-03-27",
+            "Belgrano",
+            "Atlético de Rafaela",
+            3,
+            0,
+            null,
+            null,
+            "R64",
+            "Belgrano"
+          ],
+          [
+            "2026-03-27",
+            "Independiente",
+            "Atenas (RC)",
+            4,
+            2,
+            null,
+            null,
+            "R64",
+            "Independiente"
+          ],
+          [
+            "2026-03-28",
+            "Racing Club",
+            "San Martín (F)",
+            1,
+            0,
+            null,
+            null,
+            "R64",
+            "Racing Club"
+          ],
+          [
+            "2026-03-29",
+            "Huracán",
+            "Olimpo",
+            2,
+            1,
+            null,
+            null,
+            "R64",
+            "Huracán"
+          ],
+          [
+            "2026-03-29",
+            "Newell's Old Boys",
+            "Acassuso",
+            0,
+            2,
+            null,
+            null,
+            "R64",
+            "Acassuso"
+          ],
+          [
+            "2026-03-30",
+            "Unión",
+            "Agropecuario",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Unión Santa Fe"
+          ],
+          [
+            "2026-04-01",
+            "Defensa y Justicia",
+            "Chaco For Ever",
+            2,
+            1,
+            null,
+            null,
+            "R64",
+            "Defensa y Justicia"
+          ],
+          [
+            "2026-04-01",
+            "Instituto",
+            "Atlanta",
+            2,
+            0,
+            null,
+            null,
+            "R64",
+            "Instituto"
+          ],
+          [
+            "2026-04-07",
+            "Estudiantes (RC)",
+            "San Martín (T)",
+            0,
+            0,
+            3,
+            4,
+            "R64",
+            "San Martín Tucumán"
+          ],
+          [
+            "2026-04-07",
+            "Vélez Sarsfield",
+            "Deportivo Armenio",
+            4,
+            1,
+            null,
+            null,
+            "R64",
+            "Vélez Sarsfield"
+          ],
+          [
+            "2026-04-08",
+            "Sarmiento (J)",
+            "Tristán Suárez",
+            1,
+            0,
+            null,
+            null,
+            "R64",
+            "Sarmiento Junín"
+          ],
+          [
+            "2026-04-09",
+            "Gimnasia y Esgrima (LP)",
+            "Deportivo Camioneros",
+            4,
+            1,
+            null,
+            null,
+            "R64",
+            "Gimnasia La Plata"
+          ],
+          [
+            "2026-04-15",
+            "Gimnasia y Esgrima (M)",
+            "Gimnasia y Tiro (S)",
+            0,
+            0,
+            3,
+            4,
+            "R64",
+            "Gimnasia y Tiro"
+          ],
+          [
+            "2026-04-22",
+            "Acassuso",
+            "Gimnasia y Esgrima (LP)",
+            0,
+            3,
+            null,
+            null,
+            "R32",
+            "Gimnasia La Plata"
+          ],
+          [
+            "2026-04-22",
+            "Deportivo Morón",
+            "Ferrocarril Midland",
+            1,
+            2,
+            null,
+            null,
+            "R32",
+            "Ferrocarril Midland"
+          ],
+          [
+            "2026-04-30",
+            "Vélez Sarsfield",
+            "Gimnasia y Tiro (S)",
+            2,
+            0,
+            null,
+            null,
+            "R32",
+            "Vélez Sarsfield"
+          ],
+          [
+            "2026-05-08",
+            "Banfield",
+            "San Martín (T)",
+            1,
+            1,
+            5,
+            4,
+            "R32",
+            "Banfield"
+          ],
+          [
+            "2026-05-13",
+            "Platense",
+            "San Martín (SJ)",
+            0,
+            0,
+            4,
+            3,
+            "R32",
+            "Platense"
+          ],
+          [
+            "2026-05-20",
+            "Talleres (C)",
+            "Atlético Tucumán",
+            0,
+            3,
+            null,
+            null,
+            "R32",
+            "Atlético Tucumán"
+          ],
+          [
+            "2026-05-22",
+            "Unión",
+            "Independiente",
+            0,
+            2,
+            null,
+            null,
+            "R32",
+            "Independiente"
+          ],
+          [
+            "2026-05-30",
+            "Gimnasia y Esgrima (J)",
+            "Belgrano",
+            2,
+            2,
+            2,
+            4,
+            "R32",
+            "Belgrano"
+          ],
+          [
+            "2026-05-30",
+            "Instituto",
+            "Lanús",
+            2,
+            1,
+            null,
+            null,
+            "R32",
+            "Instituto"
+          ],
+          [
+            "2026-05-31",
+            "Estudiantes (LP)",
+            "Rosario Central",
+            3,
+            0,
+            null,
+            null,
+            "R32",
+            "Estudiantes La Plata"
+          ],
+          [
+            "2026-06-02",
+            "Barracas Central",
+            "Huracán",
+            1,
+            0,
+            null,
+            null,
+            "R32",
+            "Barracas Central"
+          ]
+        ],
+        "sourceNameToDrawName": {
+          "Estudiantes (BA)": "Estudiantes Caseros",
+          "Sarmiento (LB)": "Sarmiento La Banda",
+          "Estudiantes (LP)": "Estudiantes La Plata",
+          "Argentino (MM)": "Argentino de Monte Maíz",
+          "Talleres (C)": "Talleres Córdoba",
+          "Central Córdoba (SdE)": "Central Córdoba Santiago del Estero",
+          "Gimnasia y Esgrima (J)": "Gimnasia Jujuy",
+          "Sportivo Belgrano": "Sportivo Belgrano San Francisco",
+          "Ciudad de Bolívar": "Ciudad Bolívar",
+          "Gimnasia y Esgrima (C)": "Gimnasia Chivilcoy",
+          "San Martín (SJ)": "San Martín San Juan",
+          "Atlético de Rafaela": "Atlético Rafaela",
+          "Atenas (RC)": "Atenas Río Cuarto",
+          "San Martín (F)": "San Martín Formosa",
+          "Unión": "Unión Santa Fe",
+          "Estudiantes (RC)": "Estudiantes Río Cuarto",
+          "San Martín (T)": "San Martín Tucumán",
+          "Sarmiento (J)": "Sarmiento Junín",
+          "Gimnasia y Esgrima (LP)": "Gimnasia La Plata",
+          "Deportivo Camioneros": "Camioneros",
+          "Gimnasia y Esgrima (M)": "Gimnasia Mendoza",
+          "Gimnasia y Tiro (S)": "Gimnasia y Tiro"
+        },
+        "comparison": {
+          "priorBlob": "89dbbaedbb45cf3a99081abfa452eda384e56c4c",
+          "matchedDateTeamsScoresPenalties": 43,
+          "identityCorrection": "Platense opponent Monte Maíz; original incorrect Rosario retained",
+          "draw64": 32,
+          "knownR32Edges": [
+            {
+              "fromDrawNumbers": [
+                17,
+                16
+              ],
+              "winner": "Gimnasia La Plata"
+            },
+            {
+              "fromDrawNumbers": [
+                25,
+                8
+              ],
+              "winner": "Ferrocarril Midland"
+            },
+            {
+              "fromDrawNumbers": [
+                13,
+                20
+              ],
+              "winner": "Vélez Sarsfield"
+            },
+            {
+              "fromDrawNumbers": [
+                9,
+                24
+              ],
+              "winner": "Banfield"
+            },
+            {
+              "fromDrawNumbers": [
+                7,
+                26
+              ],
+              "winner": "Platense"
+            },
+            {
+              "fromDrawNumbers": [
+                11,
+                22
+              ],
+              "winner": "Atlético Tucumán"
+            },
+            {
+              "fromDrawNumbers": [
+                27,
+                6
+              ],
+              "winner": "Independiente"
+            },
+            {
+              "fromDrawNumbers": [
+                21,
+                12
+              ],
+              "winner": "Belgrano"
+            },
+            {
+              "fromDrawNumbers": [
+                23,
+                10
+              ],
+              "winner": "Instituto"
+            },
+            {
+              "fromDrawNumbers": [
+                15,
+                18
+              ],
+              "winner": "Estudiantes La Plata"
+            },
+            {
+              "fromDrawNumbers": [
+                31,
+                2
+              ],
+              "winner": "Barracas Central"
+            }
+          ],
+          "unpairedR64Winners": [
+            {
+              "club": "Independiente Rivadavia",
+              "drawNumber": 19
+            },
+            {
+              "club": "Deportivo Riestra",
+              "drawNumber": 32
+            },
+            {
+              "club": "Aldosivi",
+              "drawNumber": 30
+            },
+            {
+              "club": "River Plate",
+              "drawNumber": 3
+            },
+            {
+              "club": "Tigre",
+              "drawNumber": 14
+            },
+            {
+              "club": "Boca Juniors",
+              "drawNumber": 4
+            },
+            {
+              "club": "San Lorenzo",
+              "drawNumber": 1
+            },
+            {
+              "club": "Racing Club",
+              "drawNumber": 5
+            },
+            {
+              "club": "Defensa y Justicia",
+              "drawNumber": 28
+            },
+            {
+              "club": "Sarmiento Junín",
+              "drawNumber": 29
+            }
+          ],
+          "penaltyMatches": 8,
+          "crossLeagueDateCollisions": 0
+        },
+        "weekday": {
+          "order": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "rawCounts": [
+            2,
+            7,
+            17,
+            4,
+            5,
+            3,
+            5
+          ],
+          "status": "P_NOT_VERIFIED_EXCLUDING_POSTPONEMENTS"
+        }
       }
     },
     {
@@ -20906,7 +21621,7 @@
         "regulation": "P",
         "movement": "NA",
         "qualification": "P",
-        "july1": "P",
+        "july1": "V",
         "roundDates": "P",
         "competitionDays": "I",
         "evolution": "I",
@@ -20955,6 +21670,23 @@
       "seasonChange": {
         "nextEditionAfterCompletion": true,
         "actualSuccessorStart": null
+      },
+      "cutoffQualifierProof": {
+        "winner": "Belgrano",
+        "runnerUp": "River Plate",
+        "date": "2026-05-24",
+        "score": [
+          3,
+          2
+        ],
+        "source": "https://www.afa.com.ar/es/posts/la-campana-de-belgrano-de-cordoba-campeon-del-torneo-apertura-2026",
+        "remaining": "Clausura and conditional playoff computed by CE"
+      },
+      "preStartMatchCount": 0,
+      "templateConfirmation": {
+        "date": "2026-12-19",
+        "source": "https://www.afa.com.ar/2069/posts/la-agenda-de-la-afa",
+        "scope": "GAME_TEMPLATE_2026_ONLY"
       }
     },
     {
@@ -20967,12 +21699,12 @@
       "fields": {
         "name": "V",
         "identity": "V",
-        "participants": "P",
+        "participants": "V",
         "format": "V",
         "regulation": "P",
         "movement": "NA",
         "qualification": "P",
-        "july1": "P",
+        "july1": "V",
         "roundDates": "P",
         "competitionDays": "I",
         "evolution": "I",
@@ -21027,7 +21759,19 @@
       "seasonChange": {
         "annual": true,
         "actualSuccessorStart": null
-      }
+      },
+      "cutoffQualifierProof": [
+        {
+          "winner": "Estudiantes La Plata",
+          "competition": "Trofeo de Campeones 2025",
+          "source": "https://www.afa.com.ar/es/posts/trofeo-de-campeones-se-miden-estudiantes-y-platense"
+        },
+        {
+          "winner": "Independiente Rivadavia",
+          "competition": "Copa Argentina 2025",
+          "source": "https://www.afa.com.ar/es/posts/independiente-rivadavia-se-corono-campeon-de-la-copa-argentina"
+        }
+      ]
     },
     {
       "world": "2627",
@@ -21039,12 +21783,12 @@
       "fields": {
         "name": "V",
         "identity": "V",
-        "participants": "P",
+        "participants": "V",
         "format": "V",
         "regulation": "P",
         "movement": "NA",
         "qualification": "P",
-        "july1": "P",
+        "july1": "V",
         "roundDates": "P",
         "competitionDays": "I",
         "evolution": "I",
@@ -21101,7 +21845,19 @@
       "seasonChange": {
         "annual": true,
         "actualSuccessorStart": null
-      }
+      },
+      "cutoffQualifierProof": [
+        {
+          "winner": "Estudiantes La Plata",
+          "competition": "Trofeo de Campeones 2025",
+          "source": "https://www.afa.com.ar/es/posts/trofeo-de-campeones-se-miden-estudiantes-y-platense"
+        },
+        {
+          "winner": "Rosario Central",
+          "competition": "Tabla anual 2025",
+          "source": "https://www.afa.com.ar/n/posts/rosario-central-campeon-de-liga-2025"
+        }
+      ]
     },
     {
       "world": "2627",
@@ -21118,7 +21874,7 @@
         "regulation": "P",
         "movement": "NA",
         "qualification": "P",
-        "july1": "P",
+        "july1": "V",
         "roundDates": "P",
         "competitionDays": "I",
         "evolution": "I",
@@ -21185,7 +21941,22 @@
           "substitutions": 5,
           "suspension": "match bans from other tournaments not carried into Recopa; Recopa match bans carry to future Recopa; time bans apply all scopes"
         },
-        "limits": "6795 full PDF unavailable; indexed p2 and LPF text corroborated"
+        "limits": "6795 full PDF unavailable; indexed p2 and LPF text corroborated",
+        "fullIndexedTextReview": {
+          "source": "https://assets1.afa.com.ar/2025/Boletines/Boletin-Especial-6795-x-Reglamento-Recopa-de-Campeones-%2820-11-2025%29.pdf#page=1",
+          "pages": 2,
+          "article1to11": true,
+          "visualScreenshot": "FAILED_SOURCE_ACCESS",
+          "effectiveEditionConflict": "6795 (Nov2025) says from 2026; later LPF 2026 art31.1 explicitly first 2027, supersedes earlier year for LPF rules",
+          "laterSource": "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf#page=37",
+          "bench": 12,
+          "substitutions": 5,
+          "professionalDeclaredMinimum": 8,
+          "declaredPool": 20,
+          "fixtureDateVenue": "AFA determines; not published in cited regulation",
+          "suspensions": "match bans only same competition; time bans all competitions",
+          "unprovidedCase": "AFA Executive Committee decides"
+        }
       },
       "qualification": {
         "incoming": "three previous calendar-year cup winners and replacements above",

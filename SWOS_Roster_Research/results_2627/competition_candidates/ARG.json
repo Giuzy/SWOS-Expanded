@@ -13137,6 +13137,27 @@
         "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
         "reason": "papal visit calendar revision",
         "visualScreenshot": "failed"
+      },
+      "currentRulesReview20261207": {
+        "block": 26,
+        "status": "P",
+        "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "pagesVisuallyVerified": [
+          1,
+          2
+        ],
+        "confirmedQuota": 5,
+        "contradiction": "The first champion is labelled 2025, while the exclusion explicitly refers to the 2026 champion.",
+        "candidate": {
+          "champion2026": 1,
+          "secondPromotion": 1,
+          "nextEligibleFinalTable": 3
+        },
+        "precedent": "https://www.afa.com.ar/es/posts/se-realizo-el-sorteo-de-la-14-edicion-de-la-copa-argentina",
+        "precedentScope": "2026 cup uses the previous B season champion, second promoted and next three; analogy, not a 2027 corrigendum.",
+        "secondaryRecheck": "The retrieved Wikipedia B page says qualification to be defined; it does not corroborate the candidate.",
+        "officialCorrection": null,
+        "publication": "BLOCKED_UNTIL_CORRECTION_OR_EXPLICIT_GAME_RULE"
       }
     },
     {
@@ -17066,6 +17087,75 @@
           "distinctClubs": 37,
           "scoreCompleteness": "SOURCE_COMPLETE_THROUGH_CUTOFF_NOT_INDEPENDENT_MATCH_BY_MATCH_VERIFIED"
         }
+      },
+      "currentRulesReview20261207": {
+        "block": 28,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+        "pagesVisuallyVerified": [
+          4,
+          5
+        ],
+        "status": "P",
+        "phase2": {
+          "groupA": {
+            "zone1": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "zone2": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "groupB": {
+            "zone3": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "zone4": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "extra": "best fifth among zones 2–4"
+          }
+        },
+        "phase4": {
+          "pairing": "FIXED_PREVIOUS_TIE_WINNERS",
+          "pairs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "homeFirst": "lower phase2 position",
+          "tieAdvances": "better phase2 position",
+          "correction": "Do not reseed phase3 winners."
+        },
+        "revalida": {
+          "groupA": "Z1 ranks 6–10 and Z2 ranks 6–9, plus Z2 fifth if not promoted-phase qualified",
+          "groupB": "Z3 and Z4 ranks 6–9 plus each unqualified fifth",
+          "sizes": [
+            9,
+            10
+          ],
+          "relegation": "A lowest combined points per game two; B lowest combined points two; art111 decider for relegation ties",
+          "replacement": "Top five per group in Reválida stage 1; skip relegated clubs and fill from following ranks in same group.",
+          "hostRule": "The ten-club group gives five home games to the stated Z1 sixth/seventh, two nonqualified fifths and best sixth of nine-club zones. Text can reference clubs outside the relevant group; do not silently invent replacements."
+        },
+        "open": "Cross-group best-sixth comparison/host assignment and equal-position cross-group ranking need exact rule or approval; no sport implementation."
       }
     },
     {
@@ -20860,6 +20950,25 @@
         "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
         "reason": "papal visit calendar revision",
         "visualScreenshot": "failed"
+      },
+      "currentRulesReview20261207": {
+        "block": 27,
+        "status": "P",
+        "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+        "pagesVisuallyVerified": [
+          1,
+          2
+        ],
+        "confirmedQuota": 4,
+        "literalCount": 6,
+        "candidate": {
+          "champion": 1,
+          "secondPromotion": 1,
+          "bestRemainingEachGroup": 1
+        },
+        "candidateSource": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+        "scope": "Secondary interpretation matches the total; no official corrigendum verified. The 2026 Copa Argentina entrants rule was different and cannot be reused as 2027 evidence.",
+        "publication": "BLOCKED_UNTIL_CORRECTION_OR_EXPLICIT_GAME_RULE"
       }
     },
     {
@@ -21971,6 +22080,273 @@
           ],
           "status": "P_NOT_VERIFIED_EXCLUDING_POSTPONEMENTS"
         }
+      },
+      "currentRulesReview20261207": {
+        "block": 30,
+        "bracketStatus": "VERIFIED_TOPOLOGY_RESEARCH_ONLY",
+        "drawNumberSource": "https://www.afa.com.ar/es/posts/se-realizo-el-sorteo-de-la-14-edicion-de-la-copa-argentina",
+        "officialPreCutoffR32Source": "https://www.copaargentina.org/es/pwa/news/11863_Dos-encuentros-daran-inicio-a-los-16avos-de-Final-el-proximo-miercoles",
+        "officialBracketPdf": "https://copaargentina.s3.amazonaws.com/files/m106801_Cuadroff.pdf",
+        "pdfVisualAccess": "FAILED_SOURCE_ACCESS",
+        "secondaryFullNumbering": "https://www.sportingnews.com/ar/futbol/news/copa-argentina-2026-llave-cuadro-resultados-calendario-partidos/4eb1e7f5e21dd71916bc67e9",
+        "numbering": "R64 labels use official AFA draw numbers; R32 33..48 are new internal research labels ordered by physical bracket (not AFA first-round draw numbers). Later edges refer to research fixture IDs.",
+        "r32": [
+          {
+            "fixture": 33,
+            "from": [
+              1,
+              32
+            ],
+            "playedBeforeCutoff": false
+          },
+          {
+            "fixture": 34,
+            "from": [
+              17,
+              16
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 35,
+            "from": [
+              9,
+              24
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 36,
+            "from": [
+              25,
+              8
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 37,
+            "from": [
+              5,
+              28
+            ],
+            "playedBeforeCutoff": false
+          },
+          {
+            "fixture": 38,
+            "from": [
+              21,
+              12
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 39,
+            "from": [
+              13,
+              20
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 40,
+            "from": [
+              29,
+              4
+            ],
+            "playedBeforeCutoff": false
+          },
+          {
+            "fixture": 41,
+            "from": [
+              3,
+              30
+            ],
+            "playedBeforeCutoff": false
+          },
+          {
+            "fixture": 42,
+            "from": [
+              19,
+              14
+            ],
+            "playedBeforeCutoff": false
+          },
+          {
+            "fixture": 43,
+            "from": [
+              11,
+              22
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 44,
+            "from": [
+              27,
+              6
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 45,
+            "from": [
+              7,
+              26
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 46,
+            "from": [
+              23,
+              10
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 47,
+            "from": [
+              15,
+              18
+            ],
+            "playedBeforeCutoff": true
+          },
+          {
+            "fixture": 48,
+            "from": [
+              31,
+              2
+            ],
+            "playedBeforeCutoff": true
+          }
+        ],
+        "laterRounds": [
+          {
+            "fixture": 49,
+            "from": [
+              33,
+              34
+            ]
+          },
+          {
+            "fixture": 50,
+            "from": [
+              35,
+              36
+            ]
+          },
+          {
+            "fixture": 51,
+            "from": [
+              37,
+              38
+            ]
+          },
+          {
+            "fixture": 52,
+            "from": [
+              39,
+              40
+            ]
+          },
+          {
+            "fixture": 53,
+            "from": [
+              41,
+              42
+            ]
+          },
+          {
+            "fixture": 54,
+            "from": [
+              43,
+              44
+            ]
+          },
+          {
+            "fixture": 55,
+            "from": [
+              45,
+              46
+            ]
+          },
+          {
+            "fixture": 56,
+            "from": [
+              47,
+              48
+            ]
+          },
+          {
+            "fixture": 57,
+            "from": [
+              49,
+              50
+            ]
+          },
+          {
+            "fixture": 58,
+            "from": [
+              51,
+              52
+            ]
+          },
+          {
+            "fixture": 59,
+            "from": [
+              53,
+              54
+            ]
+          },
+          {
+            "fixture": 60,
+            "from": [
+              55,
+              56
+            ]
+          },
+          {
+            "fixture": 61,
+            "from": [
+              57,
+              58
+            ]
+          },
+          {
+            "fixture": 62,
+            "from": [
+              59,
+              60
+            ]
+          },
+          {
+            "fixture": 63,
+            "from": [
+              61,
+              62
+            ]
+          }
+        ],
+        "missingR32AtCutoff": 5,
+        "validation": {
+          "r64": 32,
+          "r32": 16,
+          "later": 15,
+          "total": 63,
+          "knownR32EdgesMatched": 11,
+          "remainingR32Confirmed": 5,
+          "allR64ConsumedOnce": true
+        },
+        "sourceTiming": "R32 pairings known 2026-04-20; no later winners or results stored. Later rounds encode edges only, not club names.",
+        "quota2027": {
+          "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+          "LPF": 30,
+          "PN": 15,
+          "B": 5,
+          "C": 4,
+          "FederalA": 10
+        },
+        "limits": "Topology resolved, existing cutoff results preserved; dates, binding, B/C eligibility and full CE runtime not closed."
       }
     },
     {
@@ -22341,6 +22717,21 @@
       "seasonChange": {
         "annual": true,
         "actualSuccessorStart": null
+      },
+      "currentRulesReview20261207": {
+        "block": 29,
+        "status": "P",
+        "source": "https://www.tycsports.com/liga-profesional-de-futbol/recopa-de-campeones-2027-cuando-se-juega-fecha-y-equipos-id704621.html?mrfcid=202612036b0d6540bfcb503aa9873ce5",
+        "reportedOn": "2026-12-02",
+        "provisionalDates": [
+          "2027-01-10",
+          "2027-01-13",
+          "2027-01-16"
+        ],
+        "provisionalVenue": "Estadio Único Diego Armando Maradona, La Plata",
+        "dateStatus": "SECONDARY_PROPOSAL_NOT_OFFICIAL",
+        "futureEntrantsImported": false,
+        "publication": "NO_CERTIFIED_START_DATE"
       }
     }
   ],
@@ -22403,5 +22794,29 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "upstreamDataLicense": "https://raw.githubusercontent.com/rhinoah/futbol-argentino-data/539c72f004c99181d0738d0946bf6a8e20eb7567/LICENSE-DATOS.md",
     "transformation": "Selected senior male competition/2026 records with date strictly before 2026-07-01; retained source club labels, dates, scores, penalties, stage and round; derived standings and weekday profiles. No future result imported. Source status blank is not proof of no postponement."
+  },
+  "currentRulesPolicy20261207": {
+    "source": "User decision 2026-12-07",
+    "world": "2627",
+    "baseline": "2026 domestic rules and 2027 Copa Argentina qualification rules as recurring game templates",
+    "excludeReform2028": true,
+    "firstSeasonHistoricalCutoffExclusive": "2026-07-01",
+    "status": "RESEARCH_ONLY_NO_RUNTIME_PUBLICATION",
+    "blocks": [
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "remaining": [
+      "official B/C qualification ambiguity",
+      "official sanctions and standings at cutoff",
+      "Federal A host/ranking corner cases",
+      "official renewal windows and Recopa dates",
+      "club crosswalk and affiliation/pool binding",
+      "9697 historical evolution",
+      "CE K/R/S publication and runtime validation"
+    ]
   }
 }

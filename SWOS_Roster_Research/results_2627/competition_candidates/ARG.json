@@ -25811,5 +25811,592 @@
         "NA": 0
       }
     }
+  },
+  "kitAndCutoffResearch20261207": {
+    "blocks": [
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "scope": "2026/27 approved 4 leagues + 5 cups; 72 new-club candidates; no player research",
+    "status": "RESEARCH_ONLY",
+    "kitSources": [
+      {
+        "block": 51,
+        "competition": "Primera B Metropolitana",
+        "source": "https://www.footballkitarchive.com/primera-b-metropolitana-kits-2026-l405/",
+        "access": "listing text accessible, individual samples failed",
+        "clubs": [
+          {
+            "sourceLabel": "Argentino de Merlo",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Argentino de Quilmes",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Arsenal",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Brown de Adrogué",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Talleres (RdE)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Flandria",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Deportivo Armenio",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Deportivo Laferrere",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Deportivo Merlo",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Dock Sud",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Ituzaingó",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Liniers",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "San Martín (B)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Sportivo Italiano",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Villa Dálmine",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Villa San Carlos",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Excursionistas",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Comunicaciones",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Defensores Unidos",
+            "home": false,
+            "away": false,
+            "trainingOnly": true
+          }
+        ]
+      },
+      {
+        "block": 52,
+        "competition": "Primera C-source pool",
+        "source": "https://www.footballkitarchive.com/es/primera-c-camisetas-2026-l407/",
+        "access": "listing text accessible, individual samples failed",
+        "clubs": [
+          {
+            "sourceLabel": "Claypole",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Sportivo Barracas",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Centro Español",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Berazategui",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Cañuelas",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Luján",
+            "home": true,
+            "away": true
+          }
+        ]
+      },
+      {
+        "block": 53,
+        "competition": "Torneo Federal A",
+        "source": "https://www.footballkitarchive.com/torneo-federal-a-kits-2026-l568/",
+        "access": "index search excerpts, direct open failed; partial named coverage only",
+        "clubs": [
+          {
+            "sourceLabel": "Deportivo Rincón",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "El Linqueño",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Gimnasia y Esgrima (C)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Gimnasia y Esgrima (CdU)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Guillermo Brown",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Huracán Las Heras",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Independiente (C)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Juventud Antoniana",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Argentino (MM)",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Alvarado",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Círculo Deportivo",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Douglas Haig",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "Sportivo Las Parejas",
+            "home": true,
+            "away": true
+          },
+          {
+            "sourceLabel": "San Martín (F)",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Sol de América (F)",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Tucumán Central",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "FADEP",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Cipolletti",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Olimpo",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Ramón Santamarina",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Costa Brava",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Boca Unidos",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Juventud Unida Universitario",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Atlético Escobar",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Defensores de Vilelas",
+            "home": true,
+            "away": false
+          },
+          {
+            "sourceLabel": "Bartolomé Mitre (P)",
+            "home": true,
+            "away": false
+          }
+        ]
+      }
+    ],
+    "kitDetail": [
+      {
+        "sourceLabel": "Deportivo Rincón",
+        "type": "home",
+        "colors": [
+          "White",
+          "Navy"
+        ],
+        "design": "Graphic",
+        "added": "2026-02-26",
+        "source": "https://www.footballkitarchive.com/deportivo-rincon-2026-home-kit-459869/"
+      },
+      {
+        "sourceLabel": "Deportivo Rincón",
+        "type": "away",
+        "colors": [
+          "Black",
+          "Gold"
+        ],
+        "design": "Graphic",
+        "added": "2026-02-26",
+        "source": "https://www.footballkitarchive.com/deportivo-rincon-2026-away-kit-459868/"
+      },
+      {
+        "sourceLabel": "Gimnasia y Esgrima (CdU)",
+        "type": "home",
+        "colors": [
+          "White",
+          "Navy",
+          "Sky blue"
+        ],
+        "design": "Chest band",
+        "added": "2026-06-08",
+        "source": "https://www.footballkitarchive.com/ms/gimnasia-y-esgrima-de-concepcion-2026-kit-home-487809/",
+        "note": "translated from Malay source labels"
+      }
+    ],
+    "kitScope": "Reference to named 2026 match-shirt entries, not verified complete uniform, image license, crest, or native palette; false means not observed in consulted excerpt, not proof unavailable. Some listings added after July; do not infer cutoff kit.",
+    "partialFixture": {
+      "competition": "Primera Nacional",
+      "round": "Fecha 17",
+      "group": "Zona B",
+      "home": "San Martín (SJ)",
+      "away": "Nueva Chicago",
+      "originalDate": "2026-06-06",
+      "stateAtCutoff": "SUSPENDED_PENDING_RESUMPTION",
+      "scoreAtSuspension": [
+        1,
+        0
+      ],
+      "completedMinutes": 45,
+      "remainingRegulationMinutes": 45,
+      "finalScore": null,
+      "tableCredit": false,
+      "caseNumber": 99214,
+      "decisions": [
+        {
+          "date": "2026-06-18",
+          "bulletin": 6908,
+          "page": 2,
+          "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6908-18.06.pdf#page=2",
+          "visualVerified": true,
+          "effect": "resume at new date; away travel costs initially ordered"
+        },
+        {
+          "date": "2026-06-25",
+          "bulletin": 6910,
+          "page": 2,
+          "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6910-25.06.pdf#page=2",
+          "visualVerified": true,
+          "effect": "only paragraph 2 travel costs rescinded; resumption order remains"
+        }
+      ],
+      "contemporarySource": "https://www.diariohuarpe.com/nota/la-afa-ordeno-completar-el-partido-entre-san-martin-y-chicago-20266182060",
+      "resumeDateKnownAtCutoff": null,
+      "status": "VERIFIED_DISCIPLINARY_ORDER_AND_REPORTED_PARTIAL_SCORE_NOT_RUNTIME",
+      "limits": "No final result; preserve same fixture and partial historical score, not a second match; existing OG cancellation restores pre-match state, not evidence of ability to resume a historical partial fixture. Generic CE/OG continuation semantics need verified support or explicit design decision before activation."
+    },
+    "programmeAudit": [
+      {
+        "competition": "Primera Nacional",
+        "round": "Fecha 4",
+        "datesAndPairs": [
+          [
+            "2026-06-20",
+            "San Telmo",
+            "Racing (C)"
+          ],
+          [
+            "2026-06-20",
+            "Ciudad de Bolívar",
+            "Estudiantes (BA)"
+          ],
+          [
+            "2026-06-20",
+            "Acassuso",
+            "San Miguel"
+          ],
+          [
+            "2026-06-20",
+            "Chaco For Ever",
+            "Colón"
+          ],
+          [
+            "2026-06-21",
+            "Deportivo Madryn",
+            "Los Andes"
+          ],
+          [
+            "2026-06-21",
+            "Ferro Carril Oeste",
+            "Deportivo Morón"
+          ],
+          [
+            "2026-06-21",
+            "Defensores de Belgrano",
+            "All Boys"
+          ],
+          [
+            "2026-06-21",
+            "Almirante Brown",
+            "Mitre (SdE)"
+          ],
+          [
+            "2026-06-21",
+            "Central Norte (S)",
+            "Godoy Cruz"
+          ],
+          [
+            "2026-06-20",
+            "Almagro",
+            "Atlanta"
+          ],
+          [
+            "2026-06-20",
+            "Colegiales",
+            "Quilmes"
+          ],
+          [
+            "2026-06-20",
+            "San Martín (SJ)",
+            "Agropecuario"
+          ],
+          [
+            "2026-06-20",
+            "Temperley",
+            "San Martín (T)"
+          ],
+          [
+            "2026-06-21",
+            "Chacarita Juniors",
+            "Tristán Suárez"
+          ],
+          [
+            "2026-06-21",
+            "Patronato",
+            "Ferrocarril Midland"
+          ],
+          [
+            "2026-06-21",
+            "Deportivo Maipú",
+            "Gimnasia y Tiro (S)"
+          ],
+          [
+            "2026-06-21",
+            "Güemes (SdE)",
+            "Gimnasia y Esgrima (J)"
+          ],
+          [
+            "2026-06-23",
+            "Nueva Chicago",
+            "Atlético de Rafaela"
+          ]
+        ],
+        "actualMatched": 18,
+        "excludedFromProfile": 18,
+        "source": "https://assets1.afa.com.ar/2025/LEA-2026/JUNIO/Boletin-Resoluciones-6909-%2819-06-2026%29.pdf#page=2",
+        "sourceDate": "2026-06-19",
+        "sourcePage": 2,
+        "visualVerified": false,
+        "scope": "official programme vs existing played matches, not confirmation of all seasons or scores"
+      },
+      {
+        "competition": "Primera B Metropolitana",
+        "round": "Fecha 21",
+        "datesAndPairs": [
+          [
+            "2026-06-19",
+            "Ituzaingó",
+            "Liniers"
+          ],
+          [
+            "2026-06-20",
+            "UAI Urquiza",
+            "San Martín (B)"
+          ],
+          [
+            "2026-06-20",
+            "Deportivo Laferrere",
+            "Defensores Unidos"
+          ],
+          [
+            "2026-06-20",
+            "Brown de Adrogué",
+            "Argentino de Quilmes"
+          ],
+          [
+            "2026-06-20",
+            "Deportivo Armenio",
+            "Flandria"
+          ],
+          [
+            "2026-06-20",
+            "Excursionistas",
+            "Deportivo Camioneros"
+          ],
+          [
+            "2026-06-20",
+            "Villa Dálmine",
+            "Sportivo Italiano"
+          ],
+          [
+            "2026-06-20",
+            "Real Pilar",
+            "Villa San Carlos"
+          ],
+          [
+            "2026-06-21",
+            "Arsenal",
+            "Deportivo Merlo"
+          ],
+          [
+            "2026-06-21",
+            "Argentino de Merlo",
+            "Dock Sud"
+          ],
+          [
+            "2026-06-21",
+            "Talleres (RdE)",
+            "Comunicaciones"
+          ]
+        ],
+        "actualMatched": 11,
+        "excludedFromProfile": 0,
+        "source": "https://assets1.afa.com.ar/2025/LEA-2026/JUNIO/Boletin-Resoluciones-6909-%2819-06-2026%29.pdf#page=2",
+        "sourceDate": "2026-06-19",
+        "sourcePage": 2,
+        "visualVerified": false,
+        "scope": "official programme vs existing played matches, not confirmation of all seasons or scores"
+      }
+    ],
+    "staffObservations": [
+      {
+        "club": "Comunicaciones",
+        "role": "head coach",
+        "name": "Sergio Román Leroy",
+        "observedOn": "2026-06-13",
+        "bulletin": 6908,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6908-18.06.pdf#page=3",
+        "status": "P_SENIOR_ROLE_OBSERVED_NOT_CUTOFF_CERTIFIED",
+        "visualVerified": false
+      },
+      {
+        "club": "Mitre (SdE)",
+        "role": "head coach",
+        "name": "Alberto Luis Gómez",
+        "observedOn": "2026-06-14",
+        "bulletin": 6908,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6908-18.06.pdf#page=3",
+        "status": "P_SENIOR_ROLE_OBSERVED_NOT_CUTOFF_CERTIFIED",
+        "visualVerified": false
+      },
+      {
+        "club": "Gimnasia y Tiro (S)",
+        "role": "head coach",
+        "name": "Raúl Heriberto Aredes",
+        "observedOn": "2026-06-21",
+        "bulletin": 6910,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6910-25.06.pdf#page=3",
+        "status": "P_SENIOR_ROLE_OBSERVED_NOT_CUTOFF_CERTIFIED",
+        "visualVerified": false
+      },
+      {
+        "club": "Patronato",
+        "role": "head coach",
+        "name": "Marcelo Candia",
+        "observedOn": "2026-06-21",
+        "bulletin": 6910,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-6910-25.06.pdf#page=3",
+        "status": "P_SENIOR_ROLE_OBSERVED_NOT_CUTOFF_CERTIFIED",
+        "visualVerified": false
+      }
+    ],
+    "remaining": "Official sanction snapshot still incomplete; no assumption of zero penalties; no final result of suspended match imported. Actual colours/shorts/socks/crest and finance data for most clubs unverified; FM27 B/Federal detail inaccessible; no bypass."
   }
 }

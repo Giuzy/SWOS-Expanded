@@ -1071,8 +1071,43 @@ static void test_paired_league_membership(void)
     puts("PAIRED_LEAGUE_CLOSURES_ANNUAL_RANK_SNAPSHOT_ZERO_REPLAY=PASS");
 }
 
+static void test_joint_rounds(void)
+{
+    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1508354,\"name\":\"JOINT TABLE TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"pairing\":\"LISTED\",\"joint_rounds\":{\"group_size\":2,\"cross_games\":2,\"rounds\":[[[0,1],[2,3]],[[0,2],[1,3]],[[3,0],[2,1]]]},\"window\":{\"first\":\"07-04\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026}]}";
+    const ExpCeEdition *e;
+    ExpCeTableRules tr;
+    ExpCeTableRow rows[4];
+    uint32_t g,n,i,cross=0u;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    s_ran_n=s_et=s_pens=s_dupes=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+    assert(ExpCe_LoadJsonDefinitions(js,(int)strlen(js),WORLD_2627,"joint-test.json")==1);
+    assert(ExpCe_Definition(1508354u) && !ExpCe_Definition(1508354u)->missing[0]);
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,7,20));
+    e=edition_of(1508354u,2026);
+    assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED);
+    for(i=0u;i<R()->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        if(ExpandedEditionKey_Equal(f->key.edition,e->key) &&
+           EXP_CE_STAGE_GROUP(f->key.stage)==EXP_CE_CROSS_GROUP)++cross;
+    }
+    assert(cross==4u && s_ran_n==6u && !s_dupes);
+    for(g=1u;g<=2u;++g) {
+        assert(ExpCe_TableRules(e->key,EXP_CE_STAGE(0u,g),&tr));
+        assert(ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(0u,g),&tr,NULL,NULL,rows,4u,&n) && n==2u);
+        for(i=0u;i<n;++i)assert(rows[i].played==3u);
+    }
+    run_until(D(2026,7,31));
+    e=edition_of(1508354u,2026);
+    assert(e && e->state==EXP_CE_ED_ARCHIVED && s_ran_n==6u && !s_dupes);
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("JOINT_ROUNDS_ONE_FIXTURE_BOTH_TABLES_NO_REPLAY=PASS");
+}
+
 int main(void)
 {
+    test_joint_rounds();
     test_paired_league_membership();
     test_regional_rank_sources();
     test_split_league();

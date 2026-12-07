@@ -17,6 +17,8 @@
 #define EXP_CE_STAGE_PHASE(stage) ((uint32_t)(stage)>>8)
 #define EXP_CE_STAGE_GROUP(stage) ((uint32_t)(stage)&0xffu)
 #define EXP_CE_KO_GROUP 0xffu
+/* One shared regular fixture stage, counted in both group tables, never KO. */
+#define EXP_CE_CROSS_GROUP 0xfeu
 
 /* score.flags bits written by the OG adapters (witness). */
 #define EXP_CE_SCORE_EXTRA_TIME 0x01u  /* extra time was played */

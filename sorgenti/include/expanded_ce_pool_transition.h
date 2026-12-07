@@ -1,6 +1,7 @@
 #ifndef EXPANDED_CE_POOL_TRANSITION_H
 #define EXPANDED_CE_POOL_TRANSITION_H
 #include "expanded_ce_pool.h"
+#include "expanded_ce_fixed_pool.h"
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
@@ -419,6 +420,86 @@ done:
     return rc;
 }
 
+
+/* Fixed-capacity variant: reuse CrossRegionN's sporting transactions.
+ * Private staging permits temporary unequal free-pool sizes; reconstruct
+ * the final partition using the immutable real affiliation and stable ID
+ * administrative priority. No output published on WAIT or INVALID. */
+typedef int (*ExpCePoolHomeRegion)(void *user,uint32_t club,uint32_t *region);
+static inline int ExpCePool_FixedClubCmp(const void *a,const void *b)
+{
+    uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;
+    return x<y?-1:x>y?1:0;
+}
+static inline int ExpCePool_CrossRegionFixedN(const uint32_t *upper,uint32_t nu,
+    const ExpCePoolRegionalMove *moves,uint32_t nmoves,
+    const ExpCePoolRegionalReserve *reserves,uint32_t nreserves,
+    ExpCePoolRegion *regions,uint32_t nr,const uint32_t *const *winners,
+    const uint32_t *target,ExpCePoolHomeRegion home_of,void *user,
+    uint32_t *next_upper)
+{
+    ExpCePoolRegion *work=NULL;
+    uint32_t *up=NULL,*clubs=NULL,*homes=NULL,*assignment=NULL,*used=NULL;
+    uint32_t i,j,nfree=0u,want=0u,pos=0u;
+    int rc=EXP_CE_POOL_INVALID;
+    if(!upper || !nu || !regions || !nr || !target || !home_of || !next_upper)return rc;
+    for(i=0u;i<nr;++i) {
+        const ExpCePoolRegion *p=&regions[i];
+        if(!p->complete)return EXP_CE_POOL_WAIT;
+        if(!p->nm || !p->next_members || target[i]>p->pool_cap ||
+           (target[i] && !p->next_pool) || p->np>UINT32_MAX-nfree ||
+           target[i]>UINT32_MAX-want)return rc;
+        nfree+=p->np;want+=target[i];
+    }
+    if(!nfree || nfree!=want)return rc;
+#if SIZE_MAX <= UINT32_MAX
+    if(nr>SIZE_MAX/sizeof *work || nr>SIZE_MAX/sizeof *used ||
+       nu>SIZE_MAX/sizeof *up || nfree>SIZE_MAX/sizeof *clubs)return rc;
+#endif
+    work=(ExpCePoolRegion *)calloc(nr,sizeof *work);
+    up=(uint32_t *)malloc((size_t)nu*sizeof *up);
+    clubs=(uint32_t *)malloc((size_t)nfree*sizeof *clubs);
+    homes=(uint32_t *)malloc((size_t)nfree*sizeof *homes);
+    assignment=(uint32_t *)malloc((size_t)nfree*sizeof *assignment);
+    used=(uint32_t *)calloc(nr,sizeof *used);
+    if(!work || !up || !clubs || !homes || !assignment || !used)goto done;
+    for(i=0u;i<nr;++i) {
+#if SIZE_MAX <= UINT32_MAX
+        if(regions[i].nm>SIZE_MAX/sizeof *up)goto done;
+#endif
+        work[i]=regions[i];
+        work[i].next_members=(uint32_t *)malloc((size_t)work[i].nm*sizeof *up);
+        work[i].next_pool=(uint32_t *)malloc((size_t)nfree*sizeof *up);
+        work[i].pool_cap=nfree;
+        if(!work[i].next_members || !work[i].next_pool)goto done;
+    }
+    rc=ExpCePool_CrossRegionN(upper,nu,moves,nmoves,reserves,nreserves,
+                            work,nr,winners,up);
+    if(rc!=EXP_CE_POOL_READY)goto done;
+    rc=EXP_CE_POOL_INVALID;
+    for(i=0u;i<nr;++i) {
+        if(work[i].next_np>nfree-pos)goto done;
+        for(j=0u;j<work[i].next_np;++j)clubs[pos++]=work[i].next_pool[j];
+    }
+    if(pos!=nfree)goto done;
+    qsort(clubs,nfree,sizeof *clubs,ExpCePool_FixedClubCmp);
+    for(i=0u;i<nfree;++i)
+        if(!home_of(user,clubs[i],&homes[i]) || homes[i]>=nr)goto done;
+    if(!ExpCePool_FixedAssign(clubs,homes,nfree,target,nr,assignment))goto done;
+    memcpy(next_upper,up,(size_t)nu*sizeof *up);
+    for(i=0u;i<nr;++i) {
+        memcpy(regions[i].next_members,work[i].next_members,(size_t)work[i].nm*sizeof *up);
+        regions[i].next_np=target[i];
+    }
+    for(i=0u;i<nfree;++i) {
+        j=assignment[i];regions[j].next_pool[used[j]++]=clubs[i];
+    }
+    rc=EXP_CE_POOL_READY;
+done:
+    if(work)for(i=0u;i<nr;++i){free(work[i].next_members);free(work[i].next_pool);}
+    free(work);free(up);free(clubs);free(homes);free(assignment);free(used);
+    return rc;
+}
 
 /* Resolve destinations and standby assignments for a batch of already decided
  * exchanges. The caller supplies eligible regions in persistent priority order,

@@ -118,8 +118,50 @@ static void cross_consecutive(void)
     }
 }
 
+static int fixed_home(void *u,uint32_t club,uint32_t *out)
+{
+    (void)u;
+    if(!club)return 0;
+    *out=club<100u?0u:1u;return 1;
+}
+static void fixed_pool_capacity(void)
+{
+    uint32_t x;
+    for(x=0u;x<=4u;++x) {
+        uint32_t u[8]={201,202,203,204,205,206,207,208},nu[8];
+        uint32_t a[8]={1,2,3,4,5,6,7,8},b[10]={101,102,103,104,105,106,107,108,109,110};
+        uint32_t ap[6]={11,12,13,14,15,16},bp[7]={111,112,113,114,115,116,117};
+        uint32_t na[8],nb[10],npa[6],npb[7],target[2]={6u,7u};
+        ExpCePoolRegion reg[2]={{a,a,ap,8u,6u,2u,0u,0u,1,na,npa,6u,0u},
+                                {b,b,bp,10u,7u,4u,0u,0u,1,nb,npb,7u,0u}};
+        ExpCePoolRegionalMove input[4]={{1u,201u,0u,0u},{2u,202u,0u,0u},
+                                      {101u,203u,1u,0u},{102u,204u,1u,0u}},moves[4];
+        ExpCePoolRegionalReserve reserves[4];
+        uint8_t eligible[2]={1u,1u};
+        uint32_t nr=0u,i,j,all[39],n=0u;
+        for(i=0u;i<4u;++i)input[i].to=i<x?0u:1u;
+        assert(ExpCePool_ResolveRoutes(input,4u,reg,2u,eligible,eligible,
+                                      moves,reserves,4u,&nr)==EXP_CE_POOL_READY);
+        assert(ExpCePool_CrossRegionFixedN(u,8u,moves,4u,reserves,nr,reg,2u,
+                       NULL,target,fixed_home,NULL,nu)==EXP_CE_POOL_READY);
+        assert(reg[0].next_np==6u && reg[1].next_np==7u);
+        for(i=0u;i<8u;++i)all[n++]=nu[i];
+        for(i=0u;i<8u;++i)all[n++]=na[i];
+        for(i=0u;i<10u;++i)all[n++]=nb[i];
+        for(i=0u;i<6u;++i)all[n++]=npa[i];
+        for(i=0u;i<7u;++i)all[n++]=npb[i];
+        assert(n==39u);
+        for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(all[i]!=all[j]);
+        target[0]=7u;nu[0]=9999u;
+        assert(ExpCePool_CrossRegionFixedN(u,8u,moves,4u,reserves,nr,reg,2u,
+                       NULL,target,fixed_home,NULL,nu)==EXP_CE_POOL_INVALID && nu[0]==9999u);
+    }
+    puts("FIXED_POOL_FIVE_AFFILIATION_CASES_ATOMIC_UNIQUENESS=PASS");
+}
+
 int main(void)
 {
+    fixed_pool_capacity();
     uint32_t members[]={1,2,3,4},rank[]={2,1,4,3},pool[]={5,6};
     uint32_t next[]={99,99,99,99},reserve[]={99,99};
     uint32_t universe[]={1,2,3,4,5,6};

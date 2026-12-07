@@ -383,7 +383,11 @@
  * editions; opt-in paired RR lifecycle + immutable annual rank snapshot.
  * Same ledger/rank engine, no country activation or new writer.
  * Windows/gameplay/CAR NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.399"
+/* v400 candidate: opt-in joint round programme of two equal groups,
+ * shared inter-group stage; one fixture, points in both tables, aggregate
+ * includes it once. Fixed-capacity regional movement staging uses the
+ * existing transaction planner. No ARG activation or Windows/gameplay proof. */
+#define SWOS_EXPANDED_VERSION "00.13.400"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

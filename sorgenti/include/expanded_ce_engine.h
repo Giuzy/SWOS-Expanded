@@ -228,6 +228,7 @@ typedef struct ExpCePhaseDef {
     uint8_t band_size, band_groups, band_per_group;
     uint8_t ntpl_rounds, ntpl_matches;
     uint8_t tpl[16][8][2];
+    uint32_t joint_rounds; /* 1-based immutable two-group template in definition pool */
     /* v00.13.357 CONSTRAINED_POTS data (pool entry, 1-based, 0 none);
      * draw_day: the first edition's draw is not made before this day */
     uint8_t gspec;

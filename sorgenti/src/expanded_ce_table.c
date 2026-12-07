@@ -188,13 +188,19 @@ static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t f
     if(!s_disc)return 0;
     for(k=0;k<to-from;++k)values[k]=0;
     {   TbRows tr;uint32_t z;
-    tb_context_rows(c,&tr);
+    if(c->rules->carry_stage && EXP_CE_STAGE_GROUP(c->rules->carry_stage)==EXP_CE_CROSS_GROUP) {
+        tr.idx=0;tr.pos=tr.buf;tr.n=0u;
+    } else tb_context_rows(c,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {
         const ExpandedUniversalFixture *f;
         uint32_t ph=0,pa=0;
         int hi=-1,ai=-1;
         i=TB_AT(tr,z);f=&r->fixtures[i];
-        if(!fixture_in(c,f) || r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)continue;
+        if((!fixture_in(c,f) && !(c->rules->carry_stage &&
+             EXP_CE_STAGE_GROUP(c->rules->carry_stage)==EXP_CE_CROSS_GROUP &&
+             f->key.stage==c->rules->carry_stage &&
+             ExpandedEditionKey_Equal(f->key.edition,c->edition))) ||
+           r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)continue;
         for(k=0;k<to-from;++k){
             if(ExpandedClubKey_Equal(rows[from+k].club,f->home))hi=(int)k;
             if(ExpandedClubKey_Equal(rows[from+k].club,f->away))ai=(int)k;
@@ -382,7 +388,7 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++historical;
     }
     tb_rows_free(&tr);}
-    if(rules->carry_stage && rules->carry_stage!=stage && n) {   /* split league: earlier phase's results */
+    if(rules->carry_stage && rules->carry_stage!=stage && n) {   /* split league or shared inter-group stage */
         TbCtx cc=c;
         TbRows tr;uint32_t z;
         cc.stage=rules->carry_stage;
@@ -394,9 +400,14 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             const ExpandedFixtureLedgerEntry *l;
             int hi,ai;
             i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
-            if(!fixture_in(&cc,f) || l->state!=EXP_FIXTURE_PLAYED)continue;
+            if(!fixture_in(&cc,f))continue;
             hi=row_find(rows,n,f->home);ai=row_find(rows,n,f->away);
             if(hi<0 && ai<0)continue;
+            if(EXP_CE_STAGE_GROUP(cc.stage)==EXP_CE_CROSS_GROUP &&
+               (!ExpandedFixtureKey_Equal(f->key,l->key) || f->key.replay ||
+                l->state==EXP_FIXTURE_CLAIMED || (hi>=0 && ai>=0) ||
+                (l->score.flags&EXP_CE_SCORE_START_HISTORY))) {tb_rows_free(&tr);return 0;}
+            if(l->state!=EXP_FIXTURE_PLAYED)continue;
             memset(other,0,sizeof other);          /* an opponent of the other half: counted for our club only */
             s.home=l->score.home;s.away=l->score.away;
             s.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;

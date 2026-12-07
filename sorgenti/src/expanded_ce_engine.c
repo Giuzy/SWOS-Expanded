@@ -5,6 +5,7 @@
 #include "expanded_ce_engine.h"
 #include "expanded_ce_geo.h"
 #include "expanded_ce_pool_transition.h"
+#include "expanded_ce_joint_rounds.h"
 #include "expanded_ce_regional_exchange.h"
 #include "expanded_ce_ranked_playoff.h"
 #include "expanded_universal_date_planner.h"
@@ -118,6 +119,23 @@ static int ph_decode(uint32_t stable,uint32_t *gs,uint32_t *i,uint32_t *side)
     *gs=(stable>>8)&0xFu;*i=(stable>>1)&0x7Fu;*side=stable&1u;
     return *gs>=1u && *gs<=s_ngspec && *i<s_gspec[*gs-1u].nph;
 }
+/* Joint schedule templates belong to definitions, not the save or fixture
+ * ledger. Pointer-free phase handles remain stable during definition copies. */
+typedef struct CeJoint {
+    uint32_t size,meetings,cross,rounds;
+    uint8_t *pairs;
+} CeJoint;
+static CeJoint *s_joint;
+static uint32_t s_njoint;
+static const CeJoint *joint_find(uint32_t id)
+{return id && id<=s_njoint?&s_joint[id-1u]:NULL;}
+static void joint_reset(void)
+{
+    uint32_t i;
+    for(i=0u;i<s_njoint;++i)free(s_joint[i].pairs);
+    free(s_joint);s_joint=NULL;s_njoint=0u;
+}
+
 static void ExpCe_AllocReset(void);
 static void sx_clear(void);
 static int ce_stage_rows(const ExpandedUniversalRegistry *r,ExpandedEditionKey ed,uint32_t st,uint32_t *pos,uint32_t cap,uint32_t *n);
@@ -177,7 +195,7 @@ void ExpCe_Reset(void)
     tick_rows_clear();
     s_ngspec=0u;memset(s_gspec,0,sizeof s_gspec);
     ExpCe_AllocReset();
-    hist_reset();
+    hist_reset();joint_reset();
     ExpCeTable_SetHooks(ce_access_rank,ce_discipline_of,NULL);
     ExpCeTable_SetInterimHook(ce_interim_rank);
     ExpCeTable_SetFifaHook(ce_fifa_rank);
@@ -253,7 +271,9 @@ static int annual_regular_supported(const ExpCeDef *d)
         (p->groups==1u || p->pairing==EXP_CE_PAIR_LISTED) &&
         p->pairing!=EXP_CE_PAIR_HISTORICAL && !p->gspec && !p->ntpl_rounds &&
         !p->extras.rounds && !p->extras.nrivalries && !p->split_n &&
-        !p->table.carry_stage && ExpCeRules_ValidateTable(&p->table,NULL);
+        (!p->table.carry_stage || (joint_find(p->joint_rounds) &&
+            p->table.carry_stage==EXP_CE_STAGE(0u,EXP_CE_CROSS_GROUP))) &&
+        ExpCeRules_ValidateTable(&p->table,NULL);
 }
 static int annual_points_equal(const ExpCeTableRules *a,const ExpCeTableRules *b)
 {
@@ -378,6 +398,18 @@ static uint64_t def_hash(const ExpCeDef *d)
             h^=ph->fifa_importance;h*=UINT64_C(1099511628211);
             h^=ph->fifa_protect;h*=UINT64_C(1099511628211);
             h^=ph->fifa_seeding;h*=UINT64_C(1099511628211);
+        }
+        if(ph->joint_rounds) {
+            const CeJoint *j=joint_find(ph->joint_rounds);
+            uint32_t z;
+            h^=0xCAu;h*=UINT64_C(1099511628211);
+            if(j) {
+                h^=j->size;h*=UINT64_C(1099511628211);
+                h^=j->meetings;h*=UINT64_C(1099511628211);
+                h^=j->cross;h*=UINT64_C(1099511628211);
+                h^=j->rounds;h*=UINT64_C(1099511628211);
+                for(z=0u;z<2u*j->size*j->rounds;++z){h^=j->pairs[z];h*=UINT64_C(1099511628211);}
+            }
         }
         if(ph->band_size || ph->ntpl_rounds) {   /* v00.13.355, only when used */
             unsigned z;
@@ -615,6 +647,28 @@ static int def_check(ExpCeDef *d)
             snprintf(buf,sizeof buf,"phase %u: %.79s",(unsigned)p,ph->missing);
             snprintf(d->missing,sizeof d->missing,"%s",buf);
             return 0;
+        }
+        if(ph->joint_rounds) {
+            const CeJoint *j=joint_find(ph->joint_rounds);
+            uint32_t z;
+            if(!j || d->origin!=EXP_CE_ORIGIN_JSON || p!=0u ||
+               ph->kind!=EXP_CE_PHASE_TABLE || ph->groups!=2u ||
+               ph->pairing!=EXP_CE_PAIR_LISTED || ph->meetings!=j->meetings ||
+               2u*j->size>EXP_CE_MAX_ENTRANTS || ph->extras.rounds ||
+               ph->extras.nrivalries || ph->ntpl_rounds || ph->gspec ||
+               ph->split_n || (ph->table.carry_stage && ph->table.carry_stage!=EXP_CE_STAGE(p,EXP_CE_CROSS_GROUP)) || ph->cal.cal_draw ||
+               ph->cal.return_order || ph->has_gdays ||
+               (d->nfirst && d->nfirst!=2u*j->size)) {
+                snprintf(d->missing,sizeof d->missing,"joint_rounds: incompatible phase/size");return 0;
+            }
+            for(z=0u;z<ph->table.ntb;++z) {
+                const uint8_t tb=ph->table.tiebreak[z];
+                if(tb==EXP_CE_TB_OPP_POINTS || tb==EXP_CE_TB_OPP_GOAL_DIFF ||
+                   tb==EXP_CE_TB_OPP_GOALS_FOR) {
+                    snprintf(d->missing,sizeof d->missing,"joint_rounds: opponent totals unsupported");return 0;
+                }
+            }
+            ph->table.carry_stage=EXP_CE_STAGE(p,EXP_CE_CROSS_GROUP);
         }
         if(ph->kind==EXP_CE_PHASE_TABLE) {
             if(ph->pairing==EXP_CE_PAIR_RESEED_TABLE) {
@@ -1350,6 +1404,45 @@ static int profile_free_day(void *ctx,const ExpandedUniversalFixture *x,
     g.f=(ExpandedUniversalFixture *)all;g.n=n;g.cap=n;
     return !p->r || club_free_on(p->r,&g,x->event_id,x->home,x->away,day);
 }
+/* Inspect chronological sequences including both intra- and inter-group
+ * games. The joint template may never bypass explicit max-run/return-gap. */
+static int joint_run_ok(const GenBuf *g,ExpandedClubKey clubs[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS],
+                        uint32_t size,uint32_t maxrun,uint32_t mingap)
+{
+    uint32_t gi,i,k;
+    if(!maxrun && !mingap)return 1;
+    for(gi=0u;gi<2u;++gi)for(i=0u;i<size;++i) {
+        uint32_t run=0u,played=0u,lastpos[256]={0};
+        int32_t prev=INT32_MIN;
+        int last=-1;
+        for(;;) {
+            uint32_t best=UINT32_MAX,og,oi;
+            int32_t day=INT32_MAX;
+            const ExpandedUniversalFixture *f;
+            int home;
+            for(k=0u;k<g->n;++k)if(g->f[k].day_index>prev && g->f[k].day_index<day &&
+                (ExpandedClubKey_Equal(g->f[k].home,clubs[gi][i]) ||
+                 ExpandedClubKey_Equal(g->f[k].away,clubs[gi][i]))) {
+                best=k;day=g->f[k].day_index;
+            }
+            if(best==UINT32_MAX)break;
+            f=&g->f[best];home=ExpandedClubKey_Equal(f->home,clubs[gi][i]);
+            run=home==last?run+1u:1u;last=home;prev=day;++played;
+            if(maxrun && run>maxrun)return 0;
+            if(mingap) {
+                for(og=0u;og<2u;++og){
+                    for(oi=0u;oi<size;++oi)
+                        if(ExpandedClubKey_Equal(home?f->away:f->home,clubs[og][oi]))break;
+                    if(oi<size)break;
+                }
+                if(og>=2u || (lastpos[og*size+oi] && played-lastpos[og*size+oi]<mingap))return 0;
+                lastpos[og*size+oi]=played;
+            }
+        }
+    }
+    return 1;
+}
+
 /* Independent validation of a generated TABLE phase before publication.
  * Returns the HARD failures (0 = publish). */
 static uint32_t validate_table_phase(const GenBuf *g,const ExpCeDef *d,const ExpCeEdition *e,
@@ -1360,6 +1453,20 @@ static uint32_t validate_table_phase(const GenBuf *g,const ExpCeDef *d,const Exp
     ExpCevReport rep;
     uint32_t gi,hard=0u;
     char tag[80];
+    if(ph->joint_rounds) {
+        const CeJoint *j=joint_find(ph->joint_rounds);
+        if(!j || size[0]!=j->size || size[1]!=j->size || g->n!=j->size*j->rounds)return 1u;
+        if(!joint_run_ok(g,groups,j->size,ph->cal.max_run,ph->cal.min_return_gap)) {
+            fprintf(stderr,"[ce-validate] joint programme violates home/away run or return gap\n");return 1u;
+        }
+        ExpCev_Init(&rep);
+        ExpCev_Global(g->f,g->n,ph->window.rest,&rep);
+        if(rep.c[27].status!=EXP_CEV_PASS || rep.c[21].status!=EXP_CEV_PASS ||
+           (ph->window.rest && rep.c[28].status!=EXP_CEV_PASS))return 1u;
+        snprintf(tag,sizeof tag,"competition=%lu edition=%ld phase=%u joint=1",
+                 (unsigned long)d->id,(long)e->key.start_day,(unsigned)phase);
+        return ExpCev_Log(&rep,tag);
+    }
     for(gi=0u;gi<ph->groups;++gi) {
         uint32_t clubs[EXP_CE_MAX_ENTRANTS],j;
         ExpCevRoundRobin x;
@@ -1527,7 +1634,8 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
      * including newly inserted, held/released, restored and pruned fixtures. */
     if(ph->kind==EXP_CE_PHASE_TABLE && ph->groups>0u && ph->groups<EXP_CE_KO_GROUP) {
         uint8_t present[EXP_CE_KO_GROUP]={0};
-        uint32_t i,seen=0u;
+        uint32_t i,seen=0u,counts[3]={0};
+        const CeJoint *joint=joint_find(ph->joint_rounds);
         CeEditionRange range;
         if(!r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
         range=edition_range(r,e->key);
@@ -1537,9 +1645,20 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
             if(!ExpandedEditionKey_Equal(f->key.edition,e->key) ||
                EXP_CE_STAGE_PHASE(f->key.stage)!=phase)continue;
             g=EXP_CE_STAGE_GROUP(f->key.stage);
+            if(joint) {
+                uint32_t which=g==EXP_CE_CROSS_GROUP?2u:g==1u?0u:g==2u?1u:3u;
+                if(which>2u || r->ledger.entries[pos].state!=EXP_FIXTURE_PLAYED ||
+                   !ExpandedFixtureKey_Equal(f->key,r->ledger.entries[pos].key))return 0;
+                ++counts[which];
+            }
             if(!g || g>ph->groups)continue;
             if(r->ledger.entries[pos].state!=EXP_FIXTURE_PLAYED)return 0;
             if(!present[g]){present[g]=1u;++seen;}
+        }
+        if(joint) {
+            const uint32_t intra=joint->size*(joint->size-1u)/2u*joint->meetings;
+            return seen==2u && counts[0]==intra && counts[1]==intra &&
+                   counts[2]==joint->size*joint->cross;
         }
         return seen==ph->groups;
     }
@@ -3262,7 +3381,11 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             for(gi=0;gi<ph->groups;++gi)
                 ExpCal_DrawOrder(groups[gi],size[gi],draw_seed(e,phase)^UINT64_C(0xC0FFEE)^gi);
         const ExpCeGroupSpec *gsp=ph->gspec && ph->gspec<=s_ngspec?&s_gspec[ph->gspec-1u]:NULL;
+        const CeJoint *joint=joint_find(ph->joint_rounds);
         s_gen_r=r;
+        if(joint && (size[0]!=joint->size || size[1]!=joint->size)) {
+            snprintf(why,whylen,"joint_rounds: wrong listed group sizes");goto done;
+        }
         for(gi=0;gi<ph->groups;++gi) {
             uint32_t tt;
             if(gsp)for(tt=0;tt<gsp->ntpl;++tt)
@@ -3270,7 +3393,7 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                     rounds=gsp->tpl_off[tt]+gsp->tpl_nr[tt];
         }
         for(gi=0;gi<ph->groups;++gi) {
-            const uint32_t rr=gsp?0u:ph->ntpl_rounds?ph->ntpl_rounds:
+            const uint32_t rr=joint?joint->rounds:gsp?0u:ph->ntpl_rounds?ph->ntpl_rounds:
                 ((size[gi]&1u)?size[gi]:size[gi]-1u)*ph->meetings+ph->extras.rounds;
             if(rr>rounds)rounds=rr;
         }
@@ -3281,7 +3404,23 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
             *block=EXP_CE_BLOCK_DATE_PLAN;
             return 0;
         }
-        for(gi=0;gi<ph->groups;++gi) {
+        if(joint) {
+            uint32_t rr,mm;
+            for(rr=0u;rr<joint->rounds;++rr)for(mm=0u;mm<joint->size;++mm) {
+                const uint32_t ix=2u*(rr*joint->size+mm);
+                const uint32_t hs=joint->pairs[ix],as=joint->pairs[ix+1u];
+                ExpandedUniversalFixture f;
+                fixture_base(d,e,&f);
+                f.home=groups[hs/joint->size][hs%joint->size];
+                f.away=groups[as/joint->size][as%joint->size];
+                f.day_index=days[rr];
+                f.key.stage=EXP_CE_STAGE(phase,hs/joint->size==as/joint->size?
+                                        hs/joint->size+1u:EXP_CE_CROSS_GROUP);
+                f.key.tie=rr*joint->size+mm+1u;
+                f.event_id=fixture_event_id(&f.key);
+                if(!gen_push(&g,&f)){*block=EXP_CE_BLOCK_CAPACITY;goto done;}
+            }
+        } else for(gi=0;gi<ph->groups;++gi) {
             RrCtx c;
             memset(&c,0,sizeof c);
             c.g=&g;c.d=d;c.e=e;c.clubs=groups[gi];c.n=size[gi];
@@ -4467,7 +4606,7 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
     const ExpCeDef *defs[2];
     ExpandedClubKey members[EXP_CE_MAX_ENTRANTS];
     uint32_t games[EXP_CE_MAX_ENTRANTS]={0},ns=0u,i,j,h;
-    ExpCeTableSource sources[2u*EXP_CE_MAX_GROUPS];
+    ExpCeTableSource sources[2u*(EXP_CE_MAX_GROUPS+1u)];
     if(n)*n=0u;
     if(!r || !n || !rows || !d || !d->annual_aggregate ||
        e->partial || e->block || e->state<EXP_CE_ED_SCHEDULED ||
@@ -4505,7 +4644,15 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
             sources[ns++]=(ExpCeTableSource){eds[h]->key,EXP_CE_STAGE(0u,j+1u),
                 sizes[j]*(sizes[j]-1u)/2u*p->meetings};
         }
-        for(i=0u;i<e->nentrants;++i)games[i]+=(sizes[groups[i]-1u]-1u)*p->meetings;
+        {   const CeJoint *joint=joint_find(p->joint_rounds);
+            if(joint) {
+                if(sizes[0]!=joint->size || sizes[1]!=joint->size)return 0;
+                sources[ns++]=(ExpCeTableSource){eds[h]->key,EXP_CE_STAGE(0u,EXP_CE_CROSS_GROUP),
+                    joint->size*joint->cross};
+            }
+            for(i=0u;i<e->nentrants;++i)
+                games[i]+=(sizes[groups[i]-1u]-1u)*p->meetings+(joint?joint->cross:0u);
+        }
     }
     return ExpCeTable_ComputeAggregate(r,sources,ns,members,games,e->nentrants,
         &d->annual_table,host?host->name_cmp:NULL,host?host->user:NULL,rows,cap,n);
@@ -6587,7 +6734,8 @@ int ExpCe_TableRules(ExpandedEditionKey edition,uint32_t stage,
     const ExpCeDef *d=def_find(edition.competition.stable_competition);
     const uint32_t phase=EXP_CE_STAGE_PHASE(stage);
     if(!d || !table || phase>=d->nphases ||
-       d->phases[phase].kind!=EXP_CE_PHASE_TABLE)return 0;
+       d->phases[phase].kind!=EXP_CE_PHASE_TABLE ||
+       EXP_CE_STAGE_GROUP(stage)==EXP_CE_CROSS_GROUP)return 0;
     *table=d->phases[phase].table;
     return ExpCeRules_ValidateTable(table,NULL);
 }
@@ -7035,6 +7183,51 @@ static int parse_alloc(const char *o,int ol,ExpCeDef *d)
     d->alloc=(uint8_t)(++s_nalloc);
     return 1;
 }
+/* Complete, oriented slot programme (not real future results). A partial
+ * programme is never expanded by guessing the missing inter-group pair. */
+static int parse_joint_rounds(const char *j,int len,ExpCePhaseDef *ph)
+{
+    CeJoint x={0},*next;
+    const char *arr=NULL;
+    int al=0,ro=0,rk,rkl,rv,rvl,rt;
+    uint32_t r=0u;
+    double v;
+    if(mjson_get_number(j,len,"$.group_size",&v)<=0 || v<2 || v>128 ||
+       v!=(double)(uint32_t)v)return 0;
+    x.size=(uint32_t)v;x.meetings=ph->meetings;
+    if(mjson_get_number(j,len,"$.cross_games",&v)<=0 || v<1 || v>x.size*4u ||
+       v!=(double)(uint32_t)v)return 0;
+    x.cross=(uint32_t)v;x.rounds=(x.size-1u)*x.meetings+x.cross;
+    if(mjson_find(j,len,"$.rounds",&arr,&al)!=MJSON_TOK_ARRAY)return 0;
+    x.pairs=(uint8_t *)malloc((size_t)2u*x.size*x.rounds);
+    if(!x.pairs)return 0;
+    while((ro=mjson_next(arr,al,ro,&rk,&rkl,&rv,&rvl,&rt))>0) {
+        uint32_t m=0u;
+        int mo=0,mk,mkl,mv,mvl,mt;
+        if(rt!=MJSON_TOK_ARRAY || r>=x.rounds)goto fail;
+        while((mo=mjson_next(arr+rv,rvl,mo,&mk,&mkl,&mv,&mvl,&mt))>0) {
+            double h=0,a=0;const char *extra=NULL;int extra_len=0;
+            if(mt!=MJSON_TOK_ARRAY || m>=x.size ||
+               mjson_get_number(arr+rv+mv,mvl,"$[0]",&h)<=0 ||
+               mjson_get_number(arr+rv+mv,mvl,"$[1]",&a)<=0 ||
+               mjson_find(arr+rv+mv,mvl,"$[2]",&extra,&extra_len)!=MJSON_TOK_INVALID ||
+               h<0 || h>=2u*x.size || a<0 || a>=2u*x.size ||
+               h!=(double)(uint32_t)h || a!=(double)(uint32_t)a)goto fail;
+            x.pairs[2u*(r*x.size+m)]=(uint8_t)h;
+            x.pairs[2u*(r*x.size+m)+1u]=(uint8_t)a;++m;
+        }
+        if(mo<0 || m!=x.size)goto fail;
+        ++r;
+    }
+    if(ro<0 || r!=x.rounds || !ExpCeJoint_Validate(x.size,x.meetings,x.cross,x.rounds,x.pairs) ||
+       s_njoint==UINT32_MAX || (size_t)s_njoint+1u>SIZE_MAX/sizeof *next)goto fail;
+    next=(CeJoint *)realloc(s_joint,((size_t)s_njoint+1u)*sizeof *next);
+    if(!next)goto fail;
+    s_joint=next;s_joint[s_njoint++]=x;ph->joint_rounds=s_njoint;return 1;
+fail:
+    free(x.pairs);return 0;
+}
+
 static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
                        const ExpCeMatchRules *mbase,ExpCePhaseDef *ph)
 {
@@ -7071,6 +7264,12 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
         }
     }
     NUM("$.meetings",meetings,1,4);
+    {   const char *jo=NULL;int jl=0;
+        const int jt=mjson_find(j,l,"$.joint_rounds",&jo,&jl);
+        if(jt!=MJSON_TOK_INVALID && (jt!=MJSON_TOK_OBJECT || !parse_joint_rounds(jo,jl,ph))) {
+            snprintf(ph->missing,sizeof ph->missing,"joint_rounds: invalid/incomplete slot programme");return 0;
+        }
+    }
     NUM("$.qualify",qualify,0,64);
     NUM("$.qualify_groups",qualify_groups,0,EXP_CE_MAX_GROUPS);
     NUM("$.source_phase",source_phase_p1,0,EXP_CE_MAX_PHASES);   /* 1-based phase */

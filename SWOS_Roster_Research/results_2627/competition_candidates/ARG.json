@@ -4175,6 +4175,52 @@
           "distinctClubs": 30,
           "scoreCompleteness": "SOURCE_COMPLETE_THROUGH_CUTOFF_NOT_INDEPENDENT_MATCH_BY_MATCH_VERIFIED"
         }
+      },
+      "matchRulesReview20261207": {
+        "block": 31,
+        "source": "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+        "visualPages": [
+          13,
+          46,
+          47
+        ],
+        "matchRules": {
+          "bench": 12,
+          "substitutions": 5,
+          "windows": 3,
+          "halfTimeCountsAsWindow": false,
+          "extraTimeWindows": 1,
+          "extraTimeAdditionalSubstitutions": null,
+          "extraTimeNote": "Art38 grants one more opportunity, not explicitly one more player. No +1 replacement inferred.",
+          "yellowThreshold": 5,
+          "banMatches": 1,
+          "clearAtGroupEnd": true,
+          "clearAtTournamentEnd": true,
+          "preserveEarnedBan": true,
+          "leagueMatchBans": "Apertura/Clausura",
+          "trofeoMatchBans": "same competition future editions",
+          "timeBans": "all scopes"
+        },
+        "groupTiebreak": [
+          "GD",
+          "GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF",
+          "FAIR_PLAY",
+          "DRAW"
+        ],
+        "recursiveH2H": true,
+        "annualTiebreakSeparate": true,
+        "status": "PARTIAL_OVERALL_REGULATION",
+        "cutoffRawAudit": {
+          "matches": 240,
+          "clubs": 30,
+          "rawStandingsRecomputedExactly": true,
+          "unresolvedRankingInputGroups": [],
+          "groupingBasis": "equal raw points/GD/GF; H2H next",
+          "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
       }
     },
     {
@@ -9354,6 +9400,107 @@
         "scope": "GAME_TEMPLATE_2026_REVISED_PLAYOFF_WINDOWS_NOT_ACTUAL_MATCHES_OR_ROLLOVER",
         "reason": "papal visit calendar revision",
         "visualScreenshot": "failed"
+      },
+      "matchRulesReview20261207": {
+        "block": 32,
+        "source": "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6823---Reglamento-del-Campeonato-de-Primera-Nacional-2026.pdf",
+        "visualPages": [
+          2,
+          5
+        ],
+        "generalSource": "https://www.afa.com.ar/upload/torneo/Reglamento_General_AFA.pdf",
+        "ordinaryTie": [
+          "GD",
+          "GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF"
+        ],
+        "includingGroupFirst": true,
+        "relegationTie": {
+          "twoClubs": "neutral playoff, general rule within 72 hours, ET and penalties",
+          "threeOrMore": "neutral single round robin, draw order; repeat tied-team comparison under art111",
+          "qualification": "competition-specific annual rules override"
+        },
+        "firstPlayoffPairs": [
+          [
+            "A2",
+            "B8"
+          ],
+          [
+            "B2",
+            "A8"
+          ],
+          [
+            "A3",
+            "B7"
+          ],
+          [
+            "B3",
+            "A7"
+          ],
+          [
+            "A4",
+            "B6"
+          ],
+          [
+            "B4",
+            "A6"
+          ],
+          [
+            "A5",
+            "B5"
+          ]
+        ],
+        "equalRankHost": [
+          "POINTS",
+          "GD",
+          "GF",
+          "DRAW"
+        ],
+        "singleLegDraw": "HIGHER_SEED_ADVANCES",
+        "reseedRanking": [
+          "GROUP_RANK",
+          "POINTS",
+          "GD",
+          "GF",
+          "DRAW"
+        ],
+        "firstPromotionFinal": {
+          "bench": 12,
+          "substitutions": 5,
+          "extraTimeAdditionalSubstitutions": 1
+        },
+        "discipline": {
+          "clearAtGroupEnd": true,
+          "preserveEarnedFifthYellowBan": true
+        },
+        "regularBench": {
+          "bench": 9,
+          "source": "https://assets1.afa.com.ar/Imagenes/Bolet%C3%ADn_Resoluciones_6508_%2819-06-2024%29.pdf",
+          "year": 2024,
+          "status": "P_CONTINUITY_NOT_CERTIFIED_2026",
+          "screenshot": "FAILED_SOURCE_ACCESS"
+        },
+        "registrationAmendment": {
+          "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Resoluciones-6904-%2805-06-2026%29.pdf",
+          "bulletin": 6904,
+          "date": "2026-06-05",
+          "article": "17.2",
+          "reopenAfterRound": 18,
+          "close": "2026-07-02T18:00:00",
+          "maxAdditions": 4,
+          "screenshot": "FAILED_SOURCE_ACCESS"
+        },
+        "status": "PARTIAL_OVERALL_REGULATION",
+        "cutoffRawAudit": {
+          "matches": 323,
+          "clubs": 36,
+          "rawStandingsRecomputedExactly": true,
+          "unresolvedRankingInputGroups": [],
+          "groupingBasis": "equal raw points/GD/GF; H2H next",
+          "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
       }
     },
     {
@@ -13158,6 +13305,61 @@
         "secondaryRecheck": "The retrieved Wikipedia B page says qualification to be defined; it does not corroborate the candidate.",
         "officialCorrection": null,
         "publication": "BLOCKED_UNTIL_CORRECTION_OR_EXPLICIT_GAME_RULE"
+      },
+      "matchRulesReview20261207": {
+        "block": 33,
+        "source": "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6824---Reglamento-del-Campeonato-de-Primera-Division-B-2026.pdf",
+        "visualPages": [
+          2
+        ],
+        "generalSource": "https://www.afa.com.ar/upload/torneo/Reglamento_General_AFA.pdf",
+        "generalScreenshot": "FAILED_SOURCE_ACCESS",
+        "titleAndRelegationTie": {
+          "twoClubs": "neutral playoff, general rule within 72 hours, ET and penalties",
+          "threeOrMore": "neutral single round robin, draw order; repeat tied-team comparison under art111",
+          "qualification": "competition-specific annual rules override"
+        },
+        "ordinaryTie": [
+          "GD",
+          "GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF"
+        ],
+        "qualificationReducedTie": [
+          "GD",
+          "GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF"
+        ],
+        "twoLegTie": [
+          "POINTS",
+          "AGGREGATE_GD",
+          "PENALTIES"
+        ],
+        "regularBench": {
+          "bench": 9,
+          "source": "https://assets1.afa.com.ar/Imagenes/Bolet%C3%ADn_Resoluciones_6508_%2819-06-2024%29.pdf",
+          "year": 2024,
+          "status": "P_CONTINUITY_NOT_CERTIFIED_2026",
+          "screenshot": "FAILED_SOURCE_ACCESS"
+        },
+        "registration": {
+          "initialClose": "2026-02-26T18:00:00",
+          "secondClose": "2026-07-02T18:00:00",
+          "maxAdditions": 4,
+          "exceptions": "art12.3/12.4"
+        },
+        "status": "PARTIAL_OVERALL_REGULATION",
+        "cutoffRawAudit": {
+          "matches": 242,
+          "clubs": 22,
+          "rawStandingsRecomputedExactly": true,
+          "unresolvedRankingInputGroups": [],
+          "groupingBasis": "equal raw points/GD/GF; H2H next",
+          "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
       }
     },
     {
@@ -17156,6 +17358,134 @@
           "hostRule": "The ten-club group gives five home games to the stated Z1 sixth/seventh, two nonqualified fifths and best sixth of nine-club zones. Text can reference clubs outside the relevant group; do not silently invent replacements."
         },
         "open": "Cross-group best-sixth comparison/host assignment and equal-position cross-group ranking need exact rule or approval; no sport implementation."
+      },
+      "matchRulesReview20261207": {
+        "block": 34,
+        "source": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+        "visualPages": [
+          9,
+          10
+        ],
+        "article41Screenshot": "FAILED_SOURCE_ACCESS",
+        "matchRules": {
+          "bench": 9,
+          "substitutions": 5,
+          "windows": 3,
+          "halfTimeCountsAsWindow": false
+        },
+        "phase1Tie": [
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF",
+          "H2H_AWAY_GF",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "DRAW"
+        ],
+        "recursiveH2H": true,
+        "phase2Tie": [
+          "GD",
+          "GF",
+          "COMBINED_PHASE1_PHASE2_PPG_RANK_ZONE_A_OR_POINTS_RANK_ZONE_B",
+          "DRAW"
+        ],
+        "revalida1Tie": [
+          "GD",
+          "GF",
+          "COMBINED_PHASE1_REVALIDA1_PPG_RANK_ZONE_A_OR_POINTS_RANK_ZONE_B",
+          "DRAW"
+        ],
+        "bestFifthTie": [
+          "POINTS",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "DRAW"
+        ],
+        "registration": {
+          "max": 45,
+          "minProfessionalOver21": 8,
+          "initialClose": "2026-03-20",
+          "maxRegisteredClubsPerSeason": 3,
+          "maxPlayedClubsPerSeason": 2
+        },
+        "status": "PARTIAL_OVERALL_REGULATION",
+        "cutoffRawAudit": {
+          "matches": 255,
+          "clubs": 37,
+          "rawStandingsRecomputedExactly": true,
+          "unresolvedRankingInputGroups": [
+            {
+              "group": "Zona 3",
+              "key": "16",
+              "teams": [
+                "Deportivo Rincón",
+                "FADEP",
+                "Huracán Las Heras",
+                "Juventud Unida Universitario"
+              ]
+            },
+            {
+              "group": "Zona 3",
+              "key": "21",
+              "teams": [
+                "Atenas (RC)",
+                "Cipolletti"
+              ]
+            },
+            {
+              "group": "Zona 2",
+              "key": "16",
+              "teams": [
+                "Defensores de Vilelas",
+                "Tucumán Central"
+              ]
+            },
+            {
+              "group": "Zona 1",
+              "key": "13",
+              "teams": [
+                "El Linqueño",
+                "Gimnasia y Esgrima (CdU)"
+              ]
+            },
+            {
+              "group": "Zona 1",
+              "key": "17",
+              "teams": [
+                "Atlético Escobar",
+                "Independiente (C)"
+              ]
+            },
+            {
+              "group": "Zona 1",
+              "key": "22",
+              "teams": [
+                "Defensores de Belgrano (VR)",
+                "Gimnasia y Esgrima (C)"
+              ]
+            },
+            {
+              "group": "Zona 1",
+              "key": "27",
+              "teams": [
+                "Douglas Haig",
+                "Sportivo Belgrano"
+              ]
+            },
+            {
+              "group": "Zona 4",
+              "key": "18",
+              "teams": [
+                "Germinal",
+                "Villa Mitre"
+              ]
+            }
+          ],
+          "groupingBasis": "equal raw points; H2H first",
+          "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
       }
     },
     {
@@ -20969,6 +21299,107 @@
         "candidateSource": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
         "scope": "Secondary interpretation matches the total; no official corrigendum verified. The 2026 Copa Argentina entrants rule was different and cannot be reused as 2027 evidence.",
         "publication": "BLOCKED_UNTIL_CORRECTION_OR_EXPLICIT_GAME_RULE"
+      },
+      "matchRulesReview20261207": {
+        "block": 35,
+        "source": "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6825---Reglamento-del-Campeonato-de-Primera-Division-C-2026.pdf",
+        "visualPages": [
+          3
+        ],
+        "page2Screenshot": "FAILED_SOURCE_ACCESS",
+        "generalSource": "https://www.afa.com.ar/upload/torneo/Reglamento_General_AFA.pdf",
+        "bottomTie": {
+          "twoClubs": "neutral playoff, general rule within 72 hours, ET and penalties",
+          "threeOrMore": "neutral single round robin, draw order; repeat tied-team comparison under art111",
+          "qualification": "competition-specific annual rules override"
+        },
+        "ordinaryTie": [
+          "GD",
+          "GF",
+          "H2H_POINTS",
+          "H2H_GD",
+          "H2H_GF"
+        ],
+        "includingGroupFirst": true,
+        "reducedFirstPairs": [
+          [
+            "A2",
+            "B7"
+          ],
+          [
+            "B2",
+            "A7"
+          ],
+          [
+            "A3",
+            "B6"
+          ],
+          [
+            "B3",
+            "A6"
+          ],
+          [
+            "A4",
+            "B5"
+          ],
+          [
+            "B4",
+            "A5"
+          ]
+        ],
+        "reducedSecondFixedWinnerPairs": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "equalRankHostThirdTie": "POINTS; exact equality beyond points not stated",
+        "reducedSemiReseed": [
+          "GROUP_RANK",
+          "POINTS",
+          "GD",
+          "GF",
+          "DRAW"
+        ],
+        "regularBench": {
+          "bench": 9,
+          "source": "https://assets1.afa.com.ar/Imagenes/Bolet%C3%ADn_Resoluciones_6508_%2819-06-2024%29.pdf",
+          "year": 2024,
+          "status": "P_CONTINUITY_NOT_CERTIFIED_2026",
+          "screenshot": "FAILED_SOURCE_ACCESS"
+        },
+        "registration": {
+          "initialClose": "2026-03-05T18:00:00",
+          "secondClose": "2026-07-09T18:00:00",
+          "maxAdditions": 4,
+          "maxRegistered": 45,
+          "amendment": {
+            "source": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Resoluciones-6904-%2805-06-2026%29.pdf",
+            "bulletin": 6904,
+            "date": "2026-06-05",
+            "article": "8.3",
+            "supersedes": 40,
+            "screenshot": "FAILED_SOURCE_ACCESS"
+          },
+          "scope": "real registration limit, not SWOS roster capacity change"
+        },
+        "status": "PARTIAL_OVERALL_REGULATION",
+        "cutoffRawAudit": {
+          "matches": 238,
+          "clubs": 28,
+          "rawStandingsRecomputedExactly": true,
+          "unresolvedRankingInputGroups": [],
+          "groupingBasis": "equal raw points/GD/GF; H2H next",
+          "status": "RECOMPUTED_RAW_NOT_OFFICIAL_SANCTIONS_OR_RANKS"
+        }
       }
     },
     {
@@ -22818,5 +23249,17 @@
       "9697 historical evolution",
       "CE K/R/S publication and runtime validation"
     ]
+  },
+  "matchRulesPolicy20261207": {
+    "blocks": [
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "scope": "2026 senior men's competition rules",
+    "sourcesReviewed": "2026 annual documents, 6904 amendment and referenced general regulation; older 6508 only a candidate",
+    "remaining": "No official sanction snapshot, no canonical participant/competition status promotion, no runtime changes."
   }
 }

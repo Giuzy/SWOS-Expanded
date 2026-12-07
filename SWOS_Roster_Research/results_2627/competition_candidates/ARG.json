@@ -52620,6 +52620,5584 @@
         }
       ],
       "remaining": "LPF seed deduction array explicitly unresolved; runtime definition and annual membership not published. Neutral final evidence retained in historicalValidation20261207; no new neutral-venue behavior."
+    },
+    "nativeCataloguePlan20261207": {
+      "status": "APPROVED_REAL_CLUBS_TEST_PLAYERS_STAGING",
+      "basis": "GAME_DESIGN.md 07/12 expansion rule and user reaffirmation 07/12; no player research in this block",
+      "oldNativeFamily": {
+        "country": 43,
+        "compId": 87,
+        "divisions": [
+          30,
+          18,
+          18
+        ]
+      },
+      "existing": [
+        {
+          "key": "43:24",
+          "uuid": "48e7ab63-cb56-5b54-94b3-c626decdd324",
+          "sourceLabel": "Aldosivi"
+        },
+        {
+          "key": "43:1",
+          "uuid": "bd1e1d29-7505-5be8-ab2c-5e6a568a71d1",
+          "sourceLabel": "Argentinos Juniors"
+        },
+        {
+          "key": "43:19",
+          "uuid": "6f7c4d1a-0e87-5362-8e3d-463afc0f5f59",
+          "sourceLabel": "Atlético Tucumán"
+        },
+        {
+          "key": "43:26",
+          "uuid": "52e41b5b-c47f-51f2-a1b1-e066044a796b",
+          "sourceLabel": "Banfield"
+        },
+        {
+          "key": "43:13",
+          "uuid": "031e04b4-723b-5612-a034-78a30e6dcc22",
+          "sourceLabel": "Barracas Central"
+        },
+        {
+          "key": "43:22",
+          "uuid": "9be5a866-f649-5cca-927e-b2159f209396",
+          "sourceLabel": "Belgrano"
+        },
+        {
+          "key": "43:3",
+          "uuid": "f310928b-8840-5907-ab50-e2e89bb95b02",
+          "sourceLabel": "Boca Juniors"
+        },
+        {
+          "key": "43:20",
+          "uuid": "fdd2cf81-a15d-59a1-921d-275eb763c5fc",
+          "sourceLabel": "Central Córdoba (SdE)"
+        },
+        {
+          "key": "43:18",
+          "uuid": "74947605-fd56-58fd-a96e-0da24a70d4cf",
+          "sourceLabel": "Defensa y Justicia"
+        },
+        {
+          "key": "43:10",
+          "uuid": "47ffba03-7988-5662-9c46-46a175b5e7b2",
+          "sourceLabel": "Deportivo Riestra"
+        },
+        {
+          "key": "43:15",
+          "uuid": "49bcf848-8f78-5a54-ab25-c49bc68c66af",
+          "sourceLabel": "Estudiantes (LP)"
+        },
+        {
+          "key": "43:30",
+          "uuid": "2709c2ee-5481-5bc8-8181-6ee05f9a2fc2",
+          "sourceLabel": "Estudiantes (RC)"
+        },
+        {
+          "key": "43:21",
+          "uuid": "2fb09357-9554-5e62-8c73-7007f8717801",
+          "sourceLabel": "Gimnasia y Esgrima (LP)"
+        },
+        {
+          "key": "43:29",
+          "uuid": "72ef6d04-2b3c-5335-82ef-a2d7b0dd8ec5",
+          "sourceLabel": "Gimnasia y Esgrima (M)"
+        },
+        {
+          "key": "43:7",
+          "uuid": "5f81f23b-8290-5b8a-bd0d-d9803d5bcb3d",
+          "sourceLabel": "Huracán"
+        },
+        {
+          "key": "43:6",
+          "uuid": "b2e7127d-ea28-5079-a48d-14850958a3da",
+          "sourceLabel": "Independiente"
+        },
+        {
+          "key": "43:11",
+          "uuid": "54efa870-bfce-59d5-9bf5-6031ed9379ad",
+          "sourceLabel": "Independiente Rivadavia"
+        },
+        {
+          "key": "43:16",
+          "uuid": "deca157b-8377-5c71-9b6f-34b58d9685dd",
+          "sourceLabel": "Instituto"
+        },
+        {
+          "key": "43:14",
+          "uuid": "9b18a829-929e-555f-a5d3-296e55ea866d",
+          "sourceLabel": "Lanús"
+        },
+        {
+          "key": "43:17",
+          "uuid": "7089f48d-b1c6-5c68-8c8e-1ca574f6f322",
+          "sourceLabel": "Newell's Old Boys"
+        },
+        {
+          "key": "43:12",
+          "uuid": "118556ca-768b-5bd0-9772-c6477be12db5",
+          "sourceLabel": "Platense"
+        },
+        {
+          "key": "43:5",
+          "uuid": "7ea72fbe-70a4-509e-b598-e04ac0929560",
+          "sourceLabel": "Racing Club"
+        },
+        {
+          "key": "43:4",
+          "uuid": "41121a8d-121c-5f90-9bfb-adc5229fa4c6",
+          "sourceLabel": "River Plate"
+        },
+        {
+          "key": "43:2",
+          "uuid": "b780d449-c02b-5854-a2e4-ee871e11bca4",
+          "sourceLabel": "Rosario Central"
+        },
+        {
+          "key": "43:8",
+          "uuid": "0af580ea-26d5-5e48-ab8e-9a57543d87a8",
+          "sourceLabel": "San Lorenzo"
+        },
+        {
+          "key": "43:23",
+          "uuid": "6fb222f0-f341-59b1-8306-dd386c984e32",
+          "sourceLabel": "Sarmiento (J)"
+        },
+        {
+          "key": "43:27",
+          "uuid": "91be332c-8fcc-5dbc-a7eb-89816e6f4e4e",
+          "sourceLabel": "Talleres (C)"
+        },
+        {
+          "key": "43:9",
+          "uuid": "4e3073a8-637c-569e-8995-988f4cd5940a",
+          "sourceLabel": "Tigre"
+        },
+        {
+          "key": "43:28",
+          "uuid": "66539ca5-03c8-54d7-80eb-b608e5e52a3e",
+          "sourceLabel": "Unión"
+        },
+        {
+          "key": "43:25",
+          "uuid": "b1f8b5b1-bfb8-5806-abff-9c82cb9e5ddc",
+          "sourceLabel": "Vélez Sarsfield"
+        },
+        {
+          "key": "43:47",
+          "uuid": "98a2cd61-809f-5c7b-a175-40e6c9a7a1a8",
+          "sourceLabel": "Acassuso"
+        },
+        {
+          "key": "43:56",
+          "uuid": "6dcb9a83-f478-525e-be4c-eb8b2515f8a7",
+          "sourceLabel": "Agropecuario"
+        },
+        {
+          "key": "43:36",
+          "uuid": "e7b8e606-a6dc-5020-b7f1-ed7ca4a4c8ae",
+          "sourceLabel": "All Boys"
+        },
+        {
+          "key": "43:63",
+          "uuid": "d7c73672-0967-5e06-988f-23589df16185",
+          "sourceLabel": "Almagro"
+        },
+        {
+          "key": "43:43",
+          "uuid": "e65e074c-560c-559e-9c61-200e6e1cb43e",
+          "sourceLabel": "Almirante Brown"
+        },
+        {
+          "key": "43:49",
+          "uuid": "4a83ffe6-00cc-52d6-9e57-e61468ff9a0e",
+          "sourceLabel": "Atlanta"
+        },
+        {
+          "key": "43:65",
+          "uuid": "e535d59d-454f-5ac7-806a-6c1cf1b2d7a3",
+          "sourceLabel": "Atlético de Rafaela"
+        },
+        {
+          "key": "43:44",
+          "uuid": "dcb344b7-e726-513b-93e5-359da4d70918",
+          "sourceLabel": "Central Norte (S)"
+        },
+        {
+          "key": "43:59",
+          "uuid": "fa3d817b-1843-55a1-94df-737f1d147be3",
+          "sourceLabel": "Chacarita Juniors"
+        },
+        {
+          "key": "43:35",
+          "uuid": "d2d9568e-5eae-52c6-bcd8-07cc8ddd095d",
+          "sourceLabel": "Chaco For Ever"
+        },
+        {
+          "key": "43:48",
+          "uuid": "22fef390-c2c7-5bac-8651-f2488d6ee307",
+          "sourceLabel": "Ciudad de Bolívar"
+        },
+        {
+          "key": "43:58",
+          "uuid": "e40eacb3-136c-5b44-87d4-dae539465b87",
+          "sourceLabel": "Colegiales"
+        },
+        {
+          "key": "43:45",
+          "uuid": "c5fe7b72-3dac-5ed7-942d-fcc66465d641",
+          "sourceLabel": "Colón"
+        },
+        {
+          "key": "43:37",
+          "uuid": "84bc6e26-076b-5453-9ed4-62163e075d24",
+          "sourceLabel": "Defensores de Belgrano"
+        },
+        {
+          "key": "43:31",
+          "uuid": "0590b0c6-0272-5ff0-848c-bbb03be5b23f",
+          "sourceLabel": "Deportivo Madryn"
+        },
+        {
+          "key": "43:55",
+          "uuid": "0310bdb9-c4f0-5117-ad3a-a1f4b646e745",
+          "sourceLabel": "Deportivo Maipú"
+        },
+        {
+          "key": "43:33",
+          "uuid": "273de000-fc07-5407-8df3-343465138c38",
+          "sourceLabel": "Deportivo Morón"
+        },
+        {
+          "key": "43:32",
+          "uuid": "c1f7988a-9446-51a4-9836-b728a6f567a0",
+          "sourceLabel": "Estudiantes (BA)"
+        },
+        {
+          "key": "43:39",
+          "uuid": "074b84b8-316c-5ca4-80ae-bf622b245fb4",
+          "sourceLabel": "Ferro Carril Oeste"
+        },
+        {
+          "key": "43:66",
+          "uuid": "94acb9b5-5321-574d-84f6-f3ff2ccd2cbf",
+          "sourceLabel": "Ferrocarril Midland"
+        },
+        {
+          "key": "43:52",
+          "uuid": "8690f6ff-1a4f-51ee-b4dc-29e393eb9e2f",
+          "sourceLabel": "Gimnasia y Esgrima (J)"
+        },
+        {
+          "key": "43:51",
+          "uuid": "08889303-f3a8-503a-b69a-3814dd37d3ac",
+          "sourceLabel": "Gimnasia y Tiro (S)"
+        },
+        {
+          "key": "43:46",
+          "uuid": "ea4a56fc-ed1d-52c4-8d93-f69486f01497",
+          "sourceLabel": "Godoy Cruz"
+        },
+        {
+          "key": "43:61",
+          "uuid": "450e3cd3-5341-5ccb-908a-a7093af4662e",
+          "sourceLabel": "Güemes (SdE)"
+        },
+        {
+          "key": "43:41",
+          "uuid": "7b3dca9d-5d9f-52a0-b7c4-0056b7d876d4",
+          "sourceLabel": "Los Andes"
+        },
+        {
+          "key": "43:42",
+          "uuid": "f5640074-6c6a-58f3-8567-9089f3f56133",
+          "sourceLabel": "Mitre (SdE)"
+        },
+        {
+          "key": "43:60",
+          "uuid": "08032a34-6243-5ae7-97f3-11b06fa421b3",
+          "sourceLabel": "Nueva Chicago"
+        },
+        {
+          "key": "43:57",
+          "uuid": "40caf260-392e-5b98-a1fb-b84215d8f350",
+          "sourceLabel": "Patronato"
+        },
+        {
+          "key": "43:62",
+          "uuid": "a7fd86ff-306f-5a16-bbe3-4d85f8558fb1",
+          "sourceLabel": "Quilmes"
+        },
+        {
+          "key": "43:38",
+          "uuid": "7d0ce24c-1c5f-5aa7-b8e7-39d8d282e28b",
+          "sourceLabel": "Racing (C)"
+        },
+        {
+          "key": "43:64",
+          "uuid": "84d59a03-c605-5e0d-9576-289d2da72a58",
+          "sourceLabel": "San Martín (SJ)"
+        },
+        {
+          "key": "43:53",
+          "uuid": "2367e0ec-1df7-58e6-8ba6-ea1c801de6e4",
+          "sourceLabel": "San Martín (T)"
+        },
+        {
+          "key": "43:34",
+          "uuid": "12258864-7520-5654-87f8-1d0caec9da48",
+          "sourceLabel": "San Miguel"
+        },
+        {
+          "key": "43:40",
+          "uuid": "177d73f1-d0be-5fce-b517-4a944e05ed1f",
+          "sourceLabel": "San Telmo"
+        },
+        {
+          "key": "43:54",
+          "uuid": "3fc45741-92c6-5eaf-8578-0a5065069c2b",
+          "sourceLabel": "Temperley"
+        },
+        {
+          "key": "43:50",
+          "uuid": "78be9837-afb6-5e72-9b00-785a3d24127f",
+          "sourceLabel": "Tristán Suárez"
+        }
+      ],
+      "newClubs": [
+        {
+          "sourceLabel": "Argentino de Merlo",
+          "nativeName": "ARGENTINO MERLO",
+          "key": "43:257",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952693",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Argentino de Quilmes",
+          "nativeName": "ARG. DE QUILMES",
+          "key": "43:258",
+          "division": 2,
+          "group": "single",
+          "providerUid": "3101496",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Arsenal",
+          "nativeName": "ARSENAL SARANDI",
+          "key": "43:259",
+          "division": 2,
+          "group": "single",
+          "providerUid": "102476",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Brown de Adrogué",
+          "nativeName": "BROWN ADROGUE",
+          "key": "43:260",
+          "division": 2,
+          "group": "single",
+          "providerUid": "3101502",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Comunicaciones",
+          "nativeName": "COMUNICACIONES",
+          "key": "43:261",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952702",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Defensores Unidos",
+          "nativeName": "DEF. UNIDOS",
+          "key": "43:262",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952734",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Deportivo Armenio",
+          "nativeName": "DEP. ARMENIO",
+          "key": "43:263",
+          "division": 2,
+          "group": "single",
+          "providerUid": "108578",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Deportivo Camioneros",
+          "nativeName": "CAMIONEROS",
+          "key": "43:264",
+          "division": 2,
+          "group": "single",
+          "providerUid": "14024658",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Deportivo Laferrere",
+          "nativeName": "DEP. LAFERRERE",
+          "key": "43:265",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952704",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Deportivo Merlo",
+          "nativeName": "DEPORTIVO MERLO",
+          "key": "43:266",
+          "division": 2,
+          "group": "single",
+          "providerUid": "950231",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Dock Sud",
+          "nativeName": "DOCK SUD",
+          "key": "43:267",
+          "division": 2,
+          "group": "single",
+          "providerUid": "3101506",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Excursionistas",
+          "nativeName": "EXCURSIONISTAS",
+          "key": "43:268",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952708",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Flandria",
+          "nativeName": "FLANDRIA",
+          "key": "43:269",
+          "division": 2,
+          "group": "single",
+          "providerUid": "3101508",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Ituzaingó",
+          "nativeName": "ITUZAINGO",
+          "key": "43:270",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952685",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Liniers",
+          "nativeName": "LINIERS",
+          "key": "43:271",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952716",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Real Pilar",
+          "nativeName": "REAL PILAR",
+          "key": "43:272",
+          "division": 2,
+          "group": "single",
+          "providerUid": "14188356",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "San Martín (B)",
+          "nativeName": "SAN MARTIN BURZ",
+          "key": "43:273",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952721",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sportivo Italiano",
+          "nativeName": "SP. ITALIANO",
+          "key": "43:274",
+          "division": 2,
+          "group": "single",
+          "providerUid": "102479",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Talleres (RdE)",
+          "nativeName": "TALLERES RE",
+          "key": "43:275",
+          "division": 2,
+          "group": "single",
+          "providerUid": "3101518",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "UAI Urquiza",
+          "nativeName": "UAI URQUIZA",
+          "key": "43:276",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952737",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Villa Dálmine",
+          "nativeName": "VILLA DALMINE",
+          "key": "43:277",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952724",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Villa San Carlos",
+          "nativeName": "VILLA SAN CARLOS",
+          "key": "43:278",
+          "division": 2,
+          "group": "single",
+          "providerUid": "952755",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "9 de Julio (R)",
+          "nativeName": "9 DE JULIO RAFA",
+          "key": "43:279",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "955218",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Atlético Escobar",
+          "nativeName": "ATLETICO ESCOBAR",
+          "key": "43:280",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "2000532116",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Defensores de Belgrano (VR)",
+          "nativeName": "DEF BELGRANO VR",
+          "key": "43:281",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14031203",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Douglas Haig",
+          "nativeName": "DOUGLAS HAIG",
+          "key": "43:282",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "102483",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "El Linqueño",
+          "nativeName": "EL LINQUENO",
+          "key": "43:283",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14020248",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (C)",
+          "nativeName": "GIMNASIA CHIVIL",
+          "key": "43:284",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14064649",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Gimnasia y Esgrima (CdU)",
+          "nativeName": "GIMNASIA CDU",
+          "key": "43:285",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "108567",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Independiente (C)",
+          "nativeName": "IND. CHIVILCOY",
+          "key": "43:286",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14046672",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sportivo Belgrano",
+          "nativeName": "SP. BELGRANO",
+          "key": "43:287",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14022190",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sportivo Las Parejas",
+          "nativeName": "SP. LAS PAREJAS",
+          "key": "43:288",
+          "division": 3,
+          "group": "Zona 1",
+          "providerUid": "14031216",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Bartolomé Mitre (P)",
+          "nativeName": "BARTOLOME MITRE",
+          "key": "43:289",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14046680",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Boca Unidos",
+          "nativeName": "BOCA UNIDOS",
+          "key": "43:290",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14006366",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Defensores de Vilelas",
+          "nativeName": "DEF. DE VILELAS",
+          "key": "43:291",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14064734",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Juventud Antoniana",
+          "nativeName": "JUV. ANTONIANA",
+          "key": "43:292",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "108538",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "San Martín (F)",
+          "nativeName": "SAN MARTIN FORM",
+          "key": "43:293",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14037347",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sarmiento (LB)",
+          "nativeName": "SARMIENTO BANDA",
+          "key": "43:294",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14031215",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sarmiento (R)",
+          "nativeName": "SARMIENTO RESIST",
+          "key": "43:295",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14043913",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sol de América (F)",
+          "nativeName": "SOL DE AMERICA F",
+          "key": "43:296",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "14046674",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Tucumán Central",
+          "nativeName": "TUCUMAN CENTRAL",
+          "key": "43:297",
+          "division": 3,
+          "group": "Zona 2",
+          "providerUid": "2000416067",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Argentino (MM)",
+          "nativeName": "ARGENTINO MM",
+          "key": "43:298",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "14064652",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Atenas (RC)",
+          "nativeName": "ATENAS RIO IV",
+          "key": "43:299",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "14031218",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Cipolletti",
+          "nativeName": "CIPOLLETTI",
+          "key": "43:300",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "108524",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Costa Brava",
+          "nativeName": "COSTA BRAVA",
+          "key": "43:301",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "14089901",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Deportivo Rincón",
+          "nativeName": "DEPORTIVO RINCON",
+          "key": "43:302",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "14158099",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "FADEP",
+          "nativeName": "FADEP",
+          "key": "43:303",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "14209375",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Huracán Las Heras",
+          "nativeName": "HURACAN L HERAS",
+          "key": "43:304",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "108576",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Juventud Unida Universitario",
+          "nativeName": "JUVENTUD UNIDA U",
+          "key": "43:305",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "955211",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "San Martín (SM)",
+          "nativeName": "SAN MARTIN MZA",
+          "key": "43:306",
+          "division": 3,
+          "group": "Zona 3",
+          "providerUid": "108545",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Alvarado",
+          "nativeName": "ALVARADO",
+          "key": "43:307",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14004603",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Círculo Deportivo",
+          "nativeName": "CIRCULO DEP.",
+          "key": "43:308",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14046676",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Germinal",
+          "nativeName": "GERMINAL",
+          "key": "43:309",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14028695",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Guillermo Brown",
+          "nativeName": "GUILLERMO BROWN",
+          "key": "43:310",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "958199",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Kimberley",
+          "nativeName": "KIMBERLEY",
+          "key": "43:311",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14037344",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Olimpo",
+          "nativeName": "OLIMPO",
+          "key": "43:312",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "108542",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Ramón Santamarina",
+          "nativeName": "SANTAMARINA",
+          "key": "43:313",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14002964",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Sol de Mayo (V)",
+          "nativeName": "SOL DE MAYO",
+          "key": "43:314",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "14028729",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        },
+        {
+          "sourceLabel": "Villa Mitre",
+          "nativeName": "VILLA MITRE",
+          "key": "43:315",
+          "division": 3,
+          "group": "Zona 4",
+          "providerUid": "108569",
+          "roster": "TEST_ZERO_PENDING_REAL_IMPORT",
+          "administrative_test": false
+        }
+      ],
+      "pools": [
+        {
+          "name": "Claypole",
+          "nativeName": "CLAYPOLE",
+          "key": "43:126",
+          "poolId": 62,
+          "ordinal": 125,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "Sportivo Barracas",
+          "nativeName": "SP. BARRACAS",
+          "key": "43:127",
+          "poolId": 63,
+          "ordinal": 126,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "Centro Español",
+          "nativeName": "CENTRO ESPANOL",
+          "key": "43:128",
+          "poolId": 64,
+          "ordinal": 127,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "Berazategui",
+          "nativeName": "BERAZATEGUI",
+          "key": "43:129",
+          "poolId": 65,
+          "ordinal": 128,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "Cañuelas",
+          "nativeName": "CANUELAS",
+          "key": "43:130",
+          "poolId": 66,
+          "ordinal": 129,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "Luján",
+          "nativeName": "LUJAN",
+          "key": "43:131",
+          "poolId": 67,
+          "ordinal": 130,
+          "division": 2,
+          "source": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+          "affiliation": "B",
+          "administrative_test": false
+        },
+        {
+          "name": "La Amistad",
+          "nativeName": "LA AMISTAD",
+          "key": "43:132",
+          "poolId": 68,
+          "ordinal": 131,
+          "division": 3,
+          "source": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "Ferro Carril Oeste (General Pico)",
+          "nativeName": "FERRO GRAL PICO",
+          "key": "43:133",
+          "poolId": 69,
+          "ordinal": 132,
+          "division": 3,
+          "source": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "Juventud Unida (Gualeguaychú)",
+          "nativeName": "JUVENTUD UNIDA G",
+          "key": "43:134",
+          "poolId": 70,
+          "ordinal": 133,
+          "division": 3,
+          "source": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "General Paz Juniors",
+          "nativeName": "GENERAL PAZ JRS",
+          "key": "43:135",
+          "poolId": 71,
+          "ordinal": 134,
+          "division": 3,
+          "source": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "Guaraní Antonio Franco",
+          "nativeName": "GUARANI A FRANCO",
+          "key": "43:136",
+          "poolId": 72,
+          "ordinal": 135,
+          "division": 3,
+          "source": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "Racing Athletic Club (Olavarría)",
+          "nativeName": "RACING OLAVARRIA",
+          "key": "43:137",
+          "poolId": 73,
+          "ordinal": 136,
+          "division": 3,
+          "source": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        },
+        {
+          "name": "Boxing Club",
+          "nativeName": "BOXING CLUB",
+          "key": "43:138",
+          "poolId": 74,
+          "ordinal": 137,
+          "division": 3,
+          "source": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+          "affiliation": "Federal",
+          "administrative_test": false
+        }
+      ],
+      "lowerHistory": [
+        {
+          "competition": "Primera B Metropolitana",
+          "division": 2,
+          "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)",
+          "cutoffExclusive": "2026-07-01",
+          "status": "EXACT_PRE_START_BINDING_PLANNED_NOT_RUNTIME",
+          "deductions": null,
+          "fixtures": [
+            {
+              "date": "2026-02-13",
+              "home": "43:270",
+              "away": "43:263",
+              "hg": 0,
+              "ag": 1,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-14",
+              "home": "43:264",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 2,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-14",
+              "home": "43:269",
+              "away": "43:260",
+              "hg": 3,
+              "ag": 1,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-14",
+              "home": "43:273",
+              "away": "43:272",
+              "hg": 1,
+              "ag": 2,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-14",
+              "home": "43:278",
+              "away": "43:271",
+              "hg": 0,
+              "ag": 1,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-15",
+              "home": "43:258",
+              "away": "43:265",
+              "hg": 1,
+              "ag": 1,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-15",
+              "home": "43:262",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 0,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-15",
+              "home": "43:267",
+              "away": "43:259",
+              "hg": 1,
+              "ag": 1,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-15",
+              "home": "43:274",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 0,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-15",
+              "home": "43:266",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 2,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-16",
+              "home": "43:261",
+              "away": "43:257",
+              "hg": 1,
+              "ag": 0,
+              "round": 1,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-20",
+              "home": "43:268",
+              "away": "43:267",
+              "hg": 1,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-21",
+              "home": "43:257",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-21",
+              "home": "43:259",
+              "away": "43:261",
+              "hg": 2,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-21",
+              "home": "43:265",
+              "away": "43:269",
+              "hg": 3,
+              "ag": 2,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-21",
+              "home": "43:272",
+              "away": "43:274",
+              "hg": 1,
+              "ag": 2,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-22",
+              "home": "43:271",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-22",
+              "home": "43:275",
+              "away": "43:258",
+              "hg": 1,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-22",
+              "home": "43:277",
+              "away": "43:266",
+              "hg": 0,
+              "ag": 1,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-22",
+              "home": "43:278",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 1,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-22",
+              "home": "43:260",
+              "away": "43:263",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-23",
+              "home": "43:276",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:258",
+              "away": "43:257",
+              "hg": 0,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:262",
+              "away": "43:259",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:267",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:274",
+              "away": "43:271",
+              "hg": 2,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:266",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 0,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:270",
+              "away": "43:260",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-27",
+              "home": "43:273",
+              "away": "43:278",
+              "hg": 3,
+              "ag": 3,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-28",
+              "home": "43:261",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-28",
+              "home": "43:263",
+              "away": "43:265",
+              "hg": 1,
+              "ag": 2,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-28",
+              "home": "43:264",
+              "away": "43:272",
+              "hg": 0,
+              "ag": 1,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-02-28",
+              "home": "43:269",
+              "away": "43:275",
+              "hg": 1,
+              "ag": 0,
+              "round": 3,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-03",
+              "home": "43:265",
+              "away": "43:260",
+              "hg": 0,
+              "ag": 1,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-03",
+              "home": "43:278",
+              "away": "43:274",
+              "hg": 0,
+              "ag": 1,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-03",
+              "home": "43:257",
+              "away": "43:269",
+              "hg": 2,
+              "ag": 0,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-03",
+              "home": "43:273",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 0,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-03",
+              "home": "43:275",
+              "away": "43:263",
+              "hg": 2,
+              "ag": 1,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:259",
+              "away": "43:258",
+              "hg": 0,
+              "ag": 1,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:271",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 2,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:276",
+              "away": "43:267",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:277",
+              "away": "43:261",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:268",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-04",
+              "home": "43:272",
+              "away": "43:266",
+              "hg": 1,
+              "ag": 3,
+              "round": 4,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-14",
+              "home": "43:257",
+              "away": "43:260",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-14",
+              "home": "43:259",
+              "away": "43:263",
+              "hg": 2,
+              "ag": 1,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-14",
+              "home": "43:278",
+              "away": "43:266",
+              "hg": 1,
+              "ag": 1,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-14",
+              "home": "43:268",
+              "away": "43:269",
+              "hg": 2,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:271",
+              "away": "43:267",
+              "hg": 3,
+              "ag": 2,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:274",
+              "away": "43:270",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:275",
+              "away": "43:265",
+              "hg": 2,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:276",
+              "away": "43:262",
+              "hg": 2,
+              "ag": 2,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:277",
+              "away": "43:258",
+              "hg": 1,
+              "ag": 1,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:273",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-15",
+              "home": "43:272",
+              "away": "43:261",
+              "hg": 2,
+              "ag": 0,
+              "round": 6,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-20",
+              "home": "43:270",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 0,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:260",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 4,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:262",
+              "away": "43:272",
+              "hg": 1,
+              "ag": 2,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:269",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 1,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:263",
+              "away": "43:268",
+              "hg": 0,
+              "ag": 2,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:266",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 4,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:258",
+              "away": "43:276",
+              "hg": 1,
+              "ag": 1,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:264",
+              "away": "43:274",
+              "hg": 2,
+              "ag": 1,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:265",
+              "away": "43:257",
+              "hg": 1,
+              "ag": 3,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-23",
+              "home": "43:267",
+              "away": "43:278",
+              "hg": 2,
+              "ag": 0,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-23",
+              "home": "43:261",
+              "away": "43:271",
+              "hg": 2,
+              "ag": 0,
+              "round": 7,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:259",
+              "away": "43:265",
+              "hg": 3,
+              "ag": 0,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:264",
+              "away": "43:270",
+              "hg": 2,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:276",
+              "away": "43:269",
+              "hg": 2,
+              "ag": 0,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:278",
+              "away": "43:261",
+              "hg": 0,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:277",
+              "away": "43:263",
+              "hg": 2,
+              "ag": 0,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:268",
+              "away": "43:260",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:271",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:274",
+              "away": "43:266",
+              "hg": 2,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:257",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:272",
+              "away": "43:258",
+              "hg": 3,
+              "ag": 2,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:273",
+              "away": "43:267",
+              "hg": 1,
+              "ag": 1,
+              "round": 8,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-03",
+              "home": "43:260",
+              "away": "43:277",
+              "hg": 1,
+              "ag": 4,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-03",
+              "home": "43:270",
+              "away": "43:257",
+              "hg": 0,
+              "ag": 1,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:262",
+              "away": "43:278",
+              "hg": 2,
+              "ag": 0,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:275",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 1,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:263",
+              "away": "43:276",
+              "hg": 2,
+              "ag": 1,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:269",
+              "away": "43:272",
+              "hg": 1,
+              "ag": 3,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:265",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 0,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:258",
+              "away": "43:271",
+              "hg": 1,
+              "ag": 2,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:261",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 1,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:267",
+              "away": "43:274",
+              "hg": 1,
+              "ag": 3,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:266",
+              "away": "43:264",
+              "hg": 1,
+              "ag": 1,
+              "round": 9,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-10",
+              "home": "43:259",
+              "away": "43:257",
+              "hg": 3,
+              "ag": 0,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-10",
+              "home": "43:271",
+              "away": "43:269",
+              "hg": 0,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-10",
+              "home": "43:276",
+              "away": "43:260",
+              "hg": 0,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-10",
+              "home": "43:268",
+              "away": "43:275",
+              "hg": 1,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:272",
+              "away": "43:263",
+              "hg": 0,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:273",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:274",
+              "away": "43:261",
+              "hg": 1,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:277",
+              "away": "43:265",
+              "hg": 2,
+              "ag": 2,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:278",
+              "away": "43:258",
+              "hg": 1,
+              "ag": 1,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:266",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 2,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:264",
+              "away": "43:267",
+              "hg": 0,
+              "ag": 0,
+              "round": 10,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:257",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 1,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:262",
+              "away": "43:274",
+              "hg": 2,
+              "ag": 0,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:269",
+              "away": "43:278",
+              "hg": 1,
+              "ag": 4,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:270",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:275",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 2,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:260",
+              "away": "43:272",
+              "hg": 1,
+              "ag": 1,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-14",
+              "home": "43:265",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-15",
+              "home": "43:263",
+              "away": "43:271",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-15",
+              "home": "43:258",
+              "away": "43:273",
+              "hg": 3,
+              "ag": 0,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-16",
+              "home": "43:261",
+              "away": "43:264",
+              "hg": 1,
+              "ag": 2,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-16",
+              "home": "43:267",
+              "away": "43:266",
+              "hg": 1,
+              "ag": 1,
+              "round": 11,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-17",
+              "home": "43:268",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 1,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:274",
+              "away": "43:258",
+              "hg": 2,
+              "ag": 1,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:276",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 2,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:272",
+              "away": "43:265",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:273",
+              "away": "43:269",
+              "hg": 0,
+              "ag": 1,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:271",
+              "away": "43:260",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:267",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:277",
+              "away": "43:257",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:278",
+              "away": "43:263",
+              "hg": 4,
+              "ag": 1,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-20",
+              "home": "43:264",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-21",
+              "home": "43:266",
+              "away": "43:261",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:260",
+              "away": "43:278",
+              "hg": 2,
+              "ag": 1,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:257",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 2,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:258",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:262",
+              "away": "43:266",
+              "hg": 1,
+              "ag": 1,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:269",
+              "away": "43:274",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:270",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 3,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:263",
+              "away": "43:273",
+              "hg": 1,
+              "ag": 1,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:259",
+              "away": "43:277",
+              "hg": 1,
+              "ag": 1,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:261",
+              "away": "43:267",
+              "hg": 2,
+              "ag": 0,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:265",
+              "away": "43:271",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:275",
+              "away": "43:272",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:264",
+              "away": "43:269",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:267",
+              "away": "43:262",
+              "hg": 2,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:272",
+              "away": "43:257",
+              "hg": 1,
+              "ag": 1,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:274",
+              "away": "43:263",
+              "hg": 1,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:276",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 1,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:277",
+              "away": "43:268",
+              "hg": 1,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:278",
+              "away": "43:265",
+              "hg": 0,
+              "ag": 2,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:273",
+              "away": "43:260",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:266",
+              "away": "43:258",
+              "hg": 1,
+              "ag": 0,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:271",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 1,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-04",
+              "home": "43:261",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 2,
+              "round": 14,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-08",
+              "home": "43:268",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 0,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:260",
+              "away": "43:274",
+              "hg": 0,
+              "ag": 0,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:257",
+              "away": "43:271",
+              "hg": 0,
+              "ag": 1,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:262",
+              "away": "43:261",
+              "hg": 1,
+              "ag": 1,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:263",
+              "away": "43:264",
+              "hg": 1,
+              "ag": 3,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:265",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 2,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:269",
+              "away": "43:266",
+              "hg": 2,
+              "ag": 0,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:275",
+              "away": "43:278",
+              "hg": 1,
+              "ag": 0,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:270",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 2,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:258",
+              "away": "43:267",
+              "hg": 0,
+              "ag": 2,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:259",
+              "away": "43:272",
+              "hg": 2,
+              "ag": 1,
+              "round": 15,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:262",
+              "away": "43:270",
+              "hg": 2,
+              "ag": 1,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:264",
+              "away": "43:260",
+              "hg": 1,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:267",
+              "away": "43:269",
+              "hg": 0,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:271",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:272",
+              "away": "43:268",
+              "hg": 0,
+              "ag": 1,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:273",
+              "away": "43:275",
+              "hg": 0,
+              "ag": 2,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:276",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:278",
+              "away": "43:257",
+              "hg": 0,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:266",
+              "away": "43:263",
+              "hg": 3,
+              "ag": 2,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:261",
+              "away": "43:258",
+              "hg": 0,
+              "ag": 0,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-18",
+              "home": "43:274",
+              "away": "43:265",
+              "hg": 1,
+              "ag": 1,
+              "round": 16,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:259",
+              "away": "43:278",
+              "hg": 2,
+              "ag": 2,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:260",
+              "away": "43:266",
+              "hg": 0,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:270",
+              "away": "43:276",
+              "hg": 1,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:265",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 2,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:268",
+              "away": "43:271",
+              "hg": 4,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:257",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:258",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:263",
+              "away": "43:267",
+              "hg": 1,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:269",
+              "away": "43:261",
+              "hg": 1,
+              "ag": 2,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:275",
+              "away": "43:274",
+              "hg": 0,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:277",
+              "away": "43:272",
+              "hg": 1,
+              "ag": 1,
+              "round": 17,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:263",
+              "away": "43:257",
+              "hg": 2,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:264",
+              "away": "43:278",
+              "hg": 3,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:267",
+              "away": "43:272",
+              "hg": 2,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:269",
+              "away": "43:259",
+              "hg": 0,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:260",
+              "away": "43:275",
+              "hg": 1,
+              "ag": 2,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:261",
+              "away": "43:276",
+              "hg": 3,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:266",
+              "away": "43:271",
+              "hg": 0,
+              "ag": 0,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-26",
+              "home": "43:270",
+              "away": "43:265",
+              "hg": 0,
+              "ag": 2,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-27",
+              "home": "43:258",
+              "away": "43:268",
+              "hg": 2,
+              "ag": 2,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-27",
+              "home": "43:262",
+              "away": "43:277",
+              "hg": 2,
+              "ag": 1,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-27",
+              "home": "43:274",
+              "away": "43:273",
+              "hg": 1,
+              "ag": 2,
+              "round": 5,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-30",
+              "home": "43:261",
+              "away": "43:263",
+              "hg": 0,
+              "ag": 1,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-30",
+              "home": "43:267",
+              "away": "43:260",
+              "hg": 0,
+              "ag": 1,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-30",
+              "home": "43:272",
+              "away": "43:276",
+              "hg": 2,
+              "ag": 1,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:271",
+              "away": "43:277",
+              "hg": 1,
+              "ag": 0,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:264",
+              "away": "43:275",
+              "hg": 1,
+              "ag": 4,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:274",
+              "away": "43:257",
+              "hg": 0,
+              "ag": 2,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:262",
+              "away": "43:269",
+              "hg": 1,
+              "ag": 0,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:278",
+              "away": "43:268",
+              "hg": 0,
+              "ag": 2,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:273",
+              "away": "43:259",
+              "hg": 2,
+              "ag": 0,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-01",
+              "home": "43:258",
+              "away": "43:270",
+              "hg": 2,
+              "ag": 0,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-02",
+              "home": "43:266",
+              "away": "43:265",
+              "hg": 2,
+              "ag": 1,
+              "round": 18,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-05",
+              "home": "43:270",
+              "away": "43:272",
+              "hg": 2,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-05",
+              "home": "43:275",
+              "away": "43:266",
+              "hg": 2,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:259",
+              "away": "43:274",
+              "hg": 1,
+              "ag": 3,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:260",
+              "away": "43:261",
+              "hg": 1,
+              "ag": 2,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:257",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:263",
+              "away": "43:262",
+              "hg": 3,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:268",
+              "away": "43:273",
+              "hg": 2,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:269",
+              "away": "43:258",
+              "hg": 0,
+              "ag": 1,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:277",
+              "away": "43:278",
+              "hg": 0,
+              "ag": 0,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:265",
+              "away": "43:267",
+              "hg": 2,
+              "ag": 1,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-08",
+              "home": "43:276",
+              "away": "43:271",
+              "hg": 2,
+              "ag": 1,
+              "round": 19,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-12",
+              "home": "43:273",
+              "away": "43:277",
+              "hg": 0,
+              "ag": 2,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:278",
+              "away": "43:276",
+              "hg": 0,
+              "ag": 0,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:261",
+              "away": "43:265",
+              "hg": 3,
+              "ag": 3,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:262",
+              "away": "43:260",
+              "hg": 1,
+              "ag": 1,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:264",
+              "away": "43:259",
+              "hg": 1,
+              "ag": 2,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:267",
+              "away": "43:275",
+              "hg": 1,
+              "ag": 1,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:269",
+              "away": "43:270",
+              "hg": 3,
+              "ag": 2,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:274",
+              "away": "43:268",
+              "hg": 0,
+              "ag": 1,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:258",
+              "away": "43:263",
+              "hg": 1,
+              "ag": 1,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:271",
+              "away": "43:272",
+              "hg": 0,
+              "ag": 1,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:266",
+              "away": "43:257",
+              "hg": 2,
+              "ag": 2,
+              "round": 20,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-19",
+              "home": "43:270",
+              "away": "43:271",
+              "hg": 1,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:265",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:276",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 0,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:260",
+              "away": "43:258",
+              "hg": 2,
+              "ag": 4,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:263",
+              "away": "43:269",
+              "hg": 2,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:268",
+              "away": "43:264",
+              "hg": 1,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:272",
+              "away": "43:278",
+              "hg": 1,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:277",
+              "away": "43:274",
+              "hg": 2,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:257",
+              "away": "43:267",
+              "hg": 3,
+              "ag": 1,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:259",
+              "away": "43:266",
+              "hg": 4,
+              "ag": 2,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:275",
+              "away": "43:261",
+              "hg": 0,
+              "ag": 0,
+              "round": 21,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:272",
+              "away": "43:273",
+              "hg": 0,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:277",
+              "away": "43:264",
+              "hg": 0,
+              "ag": 1,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:260",
+              "away": "43:269",
+              "hg": 2,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:268",
+              "away": "43:266",
+              "hg": 5,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:275",
+              "away": "43:262",
+              "hg": 1,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:263",
+              "away": "43:270",
+              "hg": 2,
+              "ag": 1,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:265",
+              "away": "43:258",
+              "hg": 1,
+              "ag": 1,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:271",
+              "away": "43:278",
+              "hg": 1,
+              "ag": 1,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:276",
+              "away": "43:274",
+              "hg": 0,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:257",
+              "away": "43:261",
+              "hg": 3,
+              "ag": 2,
+              "round": 22,
+              "group": "single"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:259",
+              "away": "43:267",
+              "hg": 0,
+              "ag": 0,
+              "round": 22,
+              "group": "single"
+            }
+          ]
+        },
+        {
+          "competition": "Torneo Federal A",
+          "division": 3,
+          "source": "https://es.wikipedia.org/wiki/Torneo_Federal_A_2026",
+          "cutoffExclusive": "2026-07-01",
+          "status": "EXACT_PRE_START_BINDING_PLANNED_NOT_RUNTIME",
+          "deductions": null,
+          "fixtures": [
+            {
+              "date": "2026-03-20",
+              "home": "43:299",
+              "away": "43:300",
+              "hg": 3,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-20",
+              "home": "43:295",
+              "away": "43:292",
+              "hg": 1,
+              "ag": 3,
+              "round": 1,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-20",
+              "home": "43:287",
+              "away": "43:279",
+              "hg": 3,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-20",
+              "home": "43:306",
+              "away": "43:305",
+              "hg": 0,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-21",
+              "home": "43:301",
+              "away": "43:303",
+              "hg": 3,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:314",
+              "away": "43:309",
+              "hg": 1,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:281",
+              "away": "43:285",
+              "hg": 2,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:283",
+              "away": "43:288",
+              "hg": 1,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:310",
+              "away": "43:313",
+              "hg": 2,
+              "ag": 2,
+              "round": 1,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:286",
+              "away": "43:280",
+              "hg": 2,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:311",
+              "away": "43:315",
+              "hg": 1,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:312",
+              "away": "43:307",
+              "hg": 2,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:297",
+              "away": "43:289",
+              "hg": 1,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:293",
+              "away": "43:291",
+              "hg": 2,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:304",
+              "away": "43:298",
+              "hg": 0,
+              "ag": 0,
+              "round": 1,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:290",
+              "away": "43:294",
+              "hg": 3,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-22",
+              "home": "43:282",
+              "away": "43:284",
+              "hg": 2,
+              "ag": 1,
+              "round": 1,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-27",
+              "home": "43:292",
+              "away": "43:296",
+              "hg": 2,
+              "ag": 1,
+              "round": 2,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:303",
+              "away": "43:302",
+              "hg": 2,
+              "ag": 2,
+              "round": 2,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:291",
+              "away": "43:297",
+              "hg": 1,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:305",
+              "away": "43:304",
+              "hg": 2,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-28",
+              "home": "43:313",
+              "away": "43:314",
+              "hg": 0,
+              "ag": 2,
+              "round": 2,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:279",
+              "away": "43:286",
+              "hg": 3,
+              "ag": 2,
+              "round": 2,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:309",
+              "away": "43:311",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:307",
+              "away": "43:310",
+              "hg": 2,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:300",
+              "away": "43:306",
+              "hg": 3,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:284",
+              "away": "43:287",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:298",
+              "away": "43:301",
+              "hg": 0,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:289",
+              "away": "43:290",
+              "hg": 1,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:281",
+              "away": "43:283",
+              "hg": 3,
+              "ag": 1,
+              "round": 2,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:315",
+              "away": "43:308",
+              "hg": 2,
+              "ag": 0,
+              "round": 2,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:285",
+              "away": "43:282",
+              "hg": 1,
+              "ag": 3,
+              "round": 2,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-03-29",
+              "home": "43:294",
+              "away": "43:295",
+              "hg": 1,
+              "ag": 1,
+              "round": 2,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-03-30",
+              "home": "43:280",
+              "away": "43:288",
+              "hg": 1,
+              "ag": 1,
+              "round": 2,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-03",
+              "home": "43:314",
+              "away": "43:307",
+              "hg": 0,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:308",
+              "away": "43:309",
+              "hg": 2,
+              "ag": 1,
+              "round": 3,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:290",
+              "away": "43:291",
+              "hg": 2,
+              "ag": 4,
+              "round": 3,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-04",
+              "home": "43:301",
+              "away": "43:305",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:310",
+              "away": "43:312",
+              "hg": 0,
+              "ag": 2,
+              "round": 3,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:311",
+              "away": "43:313",
+              "hg": 0,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:302",
+              "away": "43:298",
+              "hg": 2,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:283",
+              "away": "43:280",
+              "hg": 2,
+              "ag": 1,
+              "round": 3,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:286",
+              "away": "43:284",
+              "hg": 3,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:288",
+              "away": "43:279",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:297",
+              "away": "43:293",
+              "hg": 2,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:304",
+              "away": "43:300",
+              "hg": 1,
+              "ag": 1,
+              "round": 3,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:296",
+              "away": "43:294",
+              "hg": 1,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:306",
+              "away": "43:299",
+              "hg": 1,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:282",
+              "away": "43:281",
+              "hg": 3,
+              "ag": 2,
+              "round": 3,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:295",
+              "away": "43:289",
+              "hg": 0,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-05",
+              "home": "43:287",
+              "away": "43:285",
+              "hg": 0,
+              "ag": 0,
+              "round": 3,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:307",
+              "away": "43:311",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:289",
+              "away": "43:296",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:313",
+              "away": "43:308",
+              "hg": 4,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-11",
+              "home": "43:285",
+              "away": "43:286",
+              "hg": 0,
+              "ag": 1,
+              "round": 4,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:309",
+              "away": "43:315",
+              "hg": 1,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:300",
+              "away": "43:301",
+              "hg": 1,
+              "ag": 1,
+              "round": 4,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:305",
+              "away": "43:302",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:312",
+              "away": "43:314",
+              "hg": 1,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:298",
+              "away": "43:303",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:281",
+              "away": "43:287",
+              "hg": 1,
+              "ag": 1,
+              "round": 4,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:284",
+              "away": "43:288",
+              "hg": 1,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:299",
+              "away": "43:304",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:282",
+              "away": "43:283",
+              "hg": 1,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:279",
+              "away": "43:280",
+              "hg": 4,
+              "ag": 1,
+              "round": 4,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:293",
+              "away": "43:290",
+              "hg": 1,
+              "ag": 1,
+              "round": 4,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-12",
+              "home": "43:294",
+              "away": "43:292",
+              "hg": 0,
+              "ag": 0,
+              "round": 4,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-13",
+              "home": "43:291",
+              "away": "43:295",
+              "hg": 2,
+              "ag": 2,
+              "round": 4,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-16",
+              "home": "43:280",
+              "away": "43:284",
+              "hg": 0,
+              "ag": 2,
+              "round": 5,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-17",
+              "home": "43:287",
+              "away": "43:282",
+              "hg": 0,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-17",
+              "home": "43:292",
+              "away": "43:289",
+              "hg": 1,
+              "ag": 2,
+              "round": 5,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:308",
+              "away": "43:307",
+              "hg": 0,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:286",
+              "away": "43:281",
+              "hg": 1,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:311",
+              "away": "43:312",
+              "hg": 0,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:302",
+              "away": "43:300",
+              "hg": 1,
+              "ag": 2,
+              "round": 5,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:295",
+              "away": "43:293",
+              "hg": 1,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-18",
+              "home": "43:296",
+              "away": "43:291",
+              "hg": 2,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:290",
+              "away": "43:297",
+              "hg": 3,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:303",
+              "away": "43:305",
+              "hg": 1,
+              "ag": 3,
+              "round": 5,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:314",
+              "away": "43:310",
+              "hg": 1,
+              "ag": 0,
+              "round": 5,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:288",
+              "away": "43:285",
+              "hg": 2,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:283",
+              "away": "43:279",
+              "hg": 0,
+              "ag": 3,
+              "round": 5,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:304",
+              "away": "43:306",
+              "hg": 1,
+              "ag": 0,
+              "round": 5,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:315",
+              "away": "43:313",
+              "hg": 0,
+              "ag": 0,
+              "round": 5,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-19",
+              "home": "43:301",
+              "away": "43:299",
+              "hg": 0,
+              "ag": 1,
+              "round": 5,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:297",
+              "away": "43:295",
+              "hg": 1,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:291",
+              "away": "43:292",
+              "hg": 0,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-25",
+              "home": "43:313",
+              "away": "43:309",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:307",
+              "away": "43:315",
+              "hg": 1,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:300",
+              "away": "43:303",
+              "hg": 2,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:285",
+              "away": "43:280",
+              "hg": 1,
+              "ag": 2,
+              "round": 6,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:310",
+              "away": "43:311",
+              "hg": 3,
+              "ag": 4,
+              "round": 6,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:305",
+              "away": "43:298",
+              "hg": 1,
+              "ag": 2,
+              "round": 6,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:281",
+              "away": "43:288",
+              "hg": 2,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:282",
+              "away": "43:286",
+              "hg": 1,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:284",
+              "away": "43:279",
+              "hg": 1,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:306",
+              "away": "43:301",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:287",
+              "away": "43:283",
+              "hg": 1,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:289",
+              "away": "43:294",
+              "hg": 0,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:293",
+              "away": "43:296",
+              "hg": 1,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-04-26",
+              "home": "43:299",
+              "away": "43:302",
+              "hg": 3,
+              "ag": 1,
+              "round": 6,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-04-27",
+              "home": "43:312",
+              "away": "43:308",
+              "hg": 1,
+              "ag": 0,
+              "round": 6,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:308",
+              "away": "43:310",
+              "hg": 1,
+              "ag": 1,
+              "round": 7,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:301",
+              "away": "43:304",
+              "hg": 1,
+              "ag": 2,
+              "round": 7,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:286",
+              "away": "43:287",
+              "hg": 0,
+              "ag": 3,
+              "round": 7,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-02",
+              "home": "43:311",
+              "away": "43:314",
+              "hg": 0,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:303",
+              "away": "43:299",
+              "hg": 4,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:280",
+              "away": "43:281",
+              "hg": 3,
+              "ag": 2,
+              "round": 7,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:302",
+              "away": "43:306",
+              "hg": 1,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:309",
+              "away": "43:307",
+              "hg": 1,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:315",
+              "away": "43:312",
+              "hg": 0,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:279",
+              "away": "43:285",
+              "hg": 4,
+              "ag": 1,
+              "round": 7,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:298",
+              "away": "43:300",
+              "hg": 2,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:283",
+              "away": "43:284",
+              "hg": 1,
+              "ag": 1,
+              "round": 7,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:295",
+              "away": "43:290",
+              "hg": 1,
+              "ag": 1,
+              "round": 7,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:296",
+              "away": "43:297",
+              "hg": 3,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:288",
+              "away": "43:282",
+              "hg": 0,
+              "ag": 0,
+              "round": 7,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:294",
+              "away": "43:291",
+              "hg": 1,
+              "ag": 2,
+              "round": 7,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-03",
+              "home": "43:292",
+              "away": "43:293",
+              "hg": 0,
+              "ag": 3,
+              "round": 7,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:291",
+              "away": "43:289",
+              "hg": 1,
+              "ag": 3,
+              "round": 8,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-09",
+              "home": "43:286",
+              "away": "43:283",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:307",
+              "away": "43:313",
+              "hg": 3,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:310",
+              "away": "43:315",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:314",
+              "away": "43:308",
+              "hg": 0,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:299",
+              "away": "43:298",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:300",
+              "away": "43:305",
+              "hg": 0,
+              "ag": 1,
+              "round": 8,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:285",
+              "away": "43:284",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:312",
+              "away": "43:309",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:290",
+              "away": "43:296",
+              "hg": 0,
+              "ag": 1,
+              "round": 8,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:281",
+              "away": "43:279",
+              "hg": 0,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:282",
+              "away": "43:280",
+              "hg": 4,
+              "ag": 1,
+              "round": 8,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:304",
+              "away": "43:302",
+              "hg": 1,
+              "ag": 1,
+              "round": 8,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:306",
+              "away": "43:303",
+              "hg": 1,
+              "ag": 1,
+              "round": 8,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:287",
+              "away": "43:288",
+              "hg": 2,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:297",
+              "away": "43:292",
+              "hg": 1,
+              "ag": 0,
+              "round": 8,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-10",
+              "home": "43:293",
+              "away": "43:294",
+              "hg": 4,
+              "ag": 2,
+              "round": 8,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-16",
+              "home": "43:284",
+              "away": "43:281",
+              "hg": 3,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:303",
+              "away": "43:304",
+              "hg": 1,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:308",
+              "away": "43:311",
+              "hg": 0,
+              "ag": 1,
+              "round": 9,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:302",
+              "away": "43:301",
+              "hg": 1,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:283",
+              "away": "43:285",
+              "hg": 0,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:309",
+              "away": "43:310",
+              "hg": 1,
+              "ag": 1,
+              "round": 9,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:315",
+              "away": "43:314",
+              "hg": 2,
+              "ag": 1,
+              "round": 9,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:279",
+              "away": "43:282",
+              "hg": 2,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:298",
+              "away": "43:306",
+              "hg": 4,
+              "ag": 1,
+              "round": 9,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:280",
+              "away": "43:287",
+              "hg": 1,
+              "ag": 3,
+              "round": 9,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:292",
+              "away": "43:290",
+              "hg": 0,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:305",
+              "away": "43:299",
+              "hg": 0,
+              "ag": 1,
+              "round": 9,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:289",
+              "away": "43:293",
+              "hg": 2,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:296",
+              "away": "43:295",
+              "hg": 3,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:288",
+              "away": "43:286",
+              "hg": 1,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:294",
+              "away": "43:297",
+              "hg": 1,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-17",
+              "home": "43:313",
+              "away": "43:312",
+              "hg": 0,
+              "ag": 0,
+              "round": 9,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-22",
+              "home": "43:292",
+              "away": "43:295",
+              "hg": 2,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:298",
+              "away": "43:304",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:284",
+              "away": "43:282",
+              "hg": 2,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-23",
+              "home": "43:305",
+              "away": "43:306",
+              "hg": 1,
+              "ag": 1,
+              "round": 10,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:279",
+              "away": "43:287",
+              "hg": 0,
+              "ag": 2,
+              "round": 10,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:285",
+              "away": "43:281",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:313",
+              "away": "43:310",
+              "hg": 0,
+              "ag": 2,
+              "round": 10,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:303",
+              "away": "43:301",
+              "hg": 2,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:307",
+              "away": "43:312",
+              "hg": 2,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:288",
+              "away": "43:283",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:309",
+              "away": "43:314",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:280",
+              "away": "43:286",
+              "hg": 0,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-24",
+              "home": "43:300",
+              "away": "43:299",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-25",
+              "home": "43:315",
+              "away": "43:311",
+              "hg": 0,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-25",
+              "home": "43:289",
+              "away": "43:297",
+              "hg": 1,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-25",
+              "home": "43:291",
+              "away": "43:293",
+              "hg": 2,
+              "ag": 3,
+              "round": 10,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-25",
+              "home": "43:294",
+              "away": "43:290",
+              "hg": 3,
+              "ag": 0,
+              "round": 10,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-30",
+              "home": "43:311",
+              "away": "43:309",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-30",
+              "home": "43:288",
+              "away": "43:280",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:301",
+              "away": "43:298",
+              "hg": 2,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:308",
+              "away": "43:315",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:302",
+              "away": "43:303",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:283",
+              "away": "43:281",
+              "hg": 0,
+              "ag": 2,
+              "round": 11,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:310",
+              "away": "43:307",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:286",
+              "away": "43:279",
+              "hg": 2,
+              "ag": 2,
+              "round": 11,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:314",
+              "away": "43:313",
+              "hg": 3,
+              "ag": 2,
+              "round": 11,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:290",
+              "away": "43:289",
+              "hg": 2,
+              "ag": 1,
+              "round": 11,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:282",
+              "away": "43:285",
+              "hg": 0,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:296",
+              "away": "43:292",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:304",
+              "away": "43:305",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:306",
+              "away": "43:300",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:295",
+              "away": "43:294",
+              "hg": 0,
+              "ag": 1,
+              "round": 11,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:287",
+              "away": "43:284",
+              "hg": 1,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-05-31",
+              "home": "43:297",
+              "away": "43:291",
+              "hg": 2,
+              "ag": 0,
+              "round": 11,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:291",
+              "away": "43:290",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-06",
+              "home": "43:289",
+              "away": "43:295",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:307",
+              "away": "43:314",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:309",
+              "away": "43:308",
+              "hg": 0,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:305",
+              "away": "43:301",
+              "hg": 0,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:312",
+              "away": "43:310",
+              "hg": 0,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:279",
+              "away": "43:288",
+              "hg": 2,
+              "ag": 2,
+              "round": 12,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:298",
+              "away": "43:302",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:299",
+              "away": "43:306",
+              "hg": 0,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:280",
+              "away": "43:283",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:300",
+              "away": "43:304",
+              "hg": 3,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:281",
+              "away": "43:282",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:284",
+              "away": "43:286",
+              "hg": 0,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:285",
+              "away": "43:287",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:313",
+              "away": "43:311",
+              "hg": 1,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:293",
+              "away": "43:297",
+              "hg": 3,
+              "ag": 2,
+              "round": 12,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-07",
+              "home": "43:294",
+              "away": "43:296",
+              "hg": 2,
+              "ag": 0,
+              "round": 12,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-12",
+              "home": "43:292",
+              "away": "43:294",
+              "hg": 0,
+              "ag": 1,
+              "round": 13,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:280",
+              "away": "43:279",
+              "hg": 2,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-13",
+              "home": "43:288",
+              "away": "43:284",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:303",
+              "away": "43:298",
+              "hg": 2,
+              "ag": 2,
+              "round": 13,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:308",
+              "away": "43:313",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:302",
+              "away": "43:305",
+              "hg": 2,
+              "ag": 1,
+              "round": 13,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:283",
+              "away": "43:282",
+              "hg": 2,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:286",
+              "away": "43:285",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:311",
+              "away": "43:307",
+              "hg": 2,
+              "ag": 2,
+              "round": 13,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:314",
+              "away": "43:312",
+              "hg": 1,
+              "ag": 1,
+              "round": 13,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:315",
+              "away": "43:309",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:290",
+              "away": "43:293",
+              "hg": 3,
+              "ag": 1,
+              "round": 13,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:304",
+              "away": "43:299",
+              "hg": 1,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:296",
+              "away": "43:289",
+              "hg": 0,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:295",
+              "away": "43:291",
+              "hg": 2,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-14",
+              "home": "43:301",
+              "away": "43:300",
+              "hg": 1,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-15",
+              "home": "43:287",
+              "away": "43:281",
+              "hg": 1,
+              "ag": 0,
+              "round": 13,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:307",
+              "away": "43:308",
+              "hg": 1,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:282",
+              "away": "43:287",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:284",
+              "away": "43:280",
+              "hg": 2,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:305",
+              "away": "43:303",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:312",
+              "away": "43:311",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:289",
+              "away": "43:292",
+              "hg": 0,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:313",
+              "away": "43:315",
+              "hg": 0,
+              "ag": 2,
+              "round": 14,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-20",
+              "home": "43:306",
+              "away": "43:304",
+              "hg": 3,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:310",
+              "away": "43:314",
+              "hg": 0,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:300",
+              "away": "43:302",
+              "hg": 2,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:281",
+              "away": "43:286",
+              "hg": 2,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:291",
+              "away": "43:296",
+              "hg": 2,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:285",
+              "away": "43:288",
+              "hg": 0,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:293",
+              "away": "43:295",
+              "hg": 3,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:297",
+              "away": "43:290",
+              "hg": 2,
+              "ag": 0,
+              "round": 14,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-21",
+              "home": "43:299",
+              "away": "43:301",
+              "hg": 1,
+              "ag": 1,
+              "round": 14,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-22",
+              "home": "43:279",
+              "away": "43:283",
+              "hg": 3,
+              "ag": 2,
+              "round": 14,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:303",
+              "away": "43:300",
+              "hg": 0,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:298",
+              "away": "43:305",
+              "hg": 0,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:302",
+              "away": "43:299",
+              "hg": 0,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-27",
+              "home": "43:288",
+              "away": "43:281",
+              "hg": 1,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:308",
+              "away": "43:312",
+              "hg": 1,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:283",
+              "away": "43:287",
+              "hg": 1,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:309",
+              "away": "43:313",
+              "hg": 1,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:286",
+              "away": "43:282",
+              "hg": 0,
+              "ag": 4,
+              "round": 15,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:311",
+              "away": "43:310",
+              "hg": 3,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:296",
+              "away": "43:293",
+              "hg": 1,
+              "ag": 2,
+              "round": 15,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:315",
+              "away": "43:307",
+              "hg": 1,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 4"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:280",
+              "away": "43:285",
+              "hg": 2,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:301",
+              "away": "43:306",
+              "hg": 2,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 3"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:292",
+              "away": "43:291",
+              "hg": 4,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:279",
+              "away": "43:284",
+              "hg": 2,
+              "ag": 1,
+              "round": 15,
+              "group": "Zona 1"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:294",
+              "away": "43:289",
+              "hg": 1,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 2"
+            },
+            {
+              "date": "2026-06-28",
+              "home": "43:295",
+              "away": "43:297",
+              "hg": 1,
+              "ag": 0,
+              "round": 15,
+              "group": "Zona 2"
+            }
+          ]
+        }
+      ],
+      "notes": "Staging through existing native_clubs/evidence_publish writer; 59 clubs use stable first segment slots 257..315, raw file number allocated by existing manifest. No competitive publication in catalogue-only route."
     }
   }
 }

@@ -182,7 +182,7 @@ def register_test_clubs(work, approval, keys, notes):
     TEST players, so the engine gives them a roster and their matches are really played."""
     nds = new_divisions(approval)
     members = {keys.get(native_clubs.ascii_upper(n, 16)) or keys.get(n) for nd in nds for n in nd['clubs']}
-    outside = max(nd['division'] for nd in nds) + 1 if nds else 4
+    outside = max(nd['division'] for nd in nds) + 1 if nds else max(4, len((approval.get('catalogueFamily') or {}).get('divisions', [])))
     wanted = {keys.get(native_clubs.ascii_upper(n, 16)) or keys.get(n)
               for n in approval.get('testClubs') or []} - {None} - members
     if not wanted:
@@ -443,6 +443,124 @@ def activation_blocker(notes, counts):
 
 
 
+def catalogue_only_check(work, approval, country_name, after=False):
+    """Identity-only K staging: fail closed on a changed family or wrong binding.
+    The existing league membership and all sporting definitions must stay intact."""
+    if not approval.get('catalogueOnly'):
+        return {}
+    allowed = {'schema', 'world', 'country', 'approvedBy', 'competitions',
+               'catalogueOnly', 'catalogueFamily', 'catalogueBindings', 'testClubs', 'cataloguePools'}
+    if set(approval) - allowed or approval.get('competitions'):
+        raise ValueError('catalogueOnly: sporting changes are not allowed')
+    fam = approval['catalogueFamily']
+    base = work / 'data_json/worlds/2627'
+    leagues = json.loads((base / 'competitions/leagues.json').read_text(encoding='utf-8'))['leagues']
+    hit = [x for x in leagues if (x['comp']['team_number'], x['comp']['comp_id']) ==
+           (fam['country'], fam['compId'])]
+    if len(hit) != 1 or [x['teams'] for x in hit[0]['divisions']] != fam['divisions']:
+        raise ValueError('catalogueOnly: active native family has changed; do not overwrite')
+    keys = keys_by_name(work, country_name)
+    manifest = json.loads((base / 'competitions/team_files.json').read_text(encoding='utf-8'))
+    segments = [e['number'] for e in manifest['files'] if e.get('country') == fam['country']]
+    records = {}
+    raw_ids = set()
+    for path in (base / 'teams').glob('*.json'):
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        for t in doc.get('teams', []):
+            file, ordinal = t['team']['country_number'], t['team']['team_ordinal']
+            raw = (file, ordinal)
+            if file == fam['country'] or file in segments:
+                if raw in raw_ids:
+                    raise ValueError('catalogueOnly: duplicate native raw key')
+                raw_ids.add(raw)
+                slot = ordinal + 1 + (256 * (segments.index(file) + 1) if file in segments else 0)
+                key = '%d:%d' % (fam['country'], slot)
+                if key in records:
+                    raise ValueError('catalogueOnly: duplicate logical key')
+                records[key] = t
+    spec = approval['catalogueBindings']
+    bound = [row['key'] for row in spec['existing'] + spec['newClubs'] + spec['pools']]
+    if len(bound) != len(set(bound)):
+        raise ValueError('catalogueOnly: duplicate approved identity')
+    outside = max(4, len(fam['divisions']))
+    for row in spec['existing']:
+        if row['key'] not in records or records[row['key']]['uuid'] != row['uuid']:
+            raise ValueError('catalogueOnly: existing identity changed: ' + row['key'])
+    intended = [x['name'] for x in spec['newClubs']]
+    if len(intended) != len(set(intended)) or intended != approval['testClubs']:
+        raise ValueError('catalogueOnly: invalid TEST club list')
+    admin = json.loads((base / 'competitions/test_clubs.json').read_text(encoding='utf-8'))
+    for row in spec['newClubs']:
+        key, name = row['key'], row['name']
+        if not after and name not in keys:
+            continue
+        t = records.get(key)
+        if keys.get(name) != key or not t or t['team']['team_name'] != name:
+            raise ValueError('catalogueOnly: native binding mismatch: ' + name)
+        if t['team']['league'] != outside or key in admin['clubs']:
+            raise ValueError('catalogueOnly: club already active or administrative: ' + name)
+        if after and (len(t['players']) != 16 or key not in admin.get('real_clubs_with_test_players', [])):
+            raise ValueError('catalogueOnly: real club not registered: ' + name)
+        if all(p['player_name'] == 'TEST' for p in t['players']):
+            for p in t['players']:
+                if any(p[k] for k in ('passing','velocity','heading','tackling','control','speed','finishing','price')):
+                    raise ValueError('catalogueOnly: nonzero TEST attributes: ' + name)
+    doc = json.loads((base / 'competitions/bottom_pools.json').read_text(encoding='utf-8'))
+    for field in ('key', 'pool_id'):
+        vals = [p[field] for p in doc['clubs']]
+        if len(vals) != len(set(vals)):
+            raise ValueError('catalogueOnly: duplicate pool ' + field)
+    pool_raw = [(p['proposed_native_file'], p['proposed_native_ordinal']) for p in doc['clubs']]
+    if len(pool_raw) != len(set(pool_raw)):
+        raise ValueError('catalogueOnly: duplicate shared pool raw key')
+    for row in spec['pools']:
+        matches = [p for p in doc['clubs'] if p['key'] == row['key'] or p['pool_id'] == row['pool_id']]
+        if not matches and not after:
+            continue
+        if len(matches) != 1:
+            raise ValueError('catalogueOnly: pool missing or ambiguous: ' + row['name'])
+        p = matches[0]
+        if (p['key'], p['pool_id'], p['name'], p['native_name'], p['home_pyramid_division'],
+            p['administrative_test']) != (row['key'], row['pool_id'], row['name'], row['native_name'],
+                                         row['division'], False):
+            raise ValueError('catalogueOnly: pool identity mismatch: ' + row['name'])
+        if (p['proposed_native_file'], p['proposed_native_ordinal']) in raw_ids:
+            raise ValueError('catalogueOnly: pool raw collision: ' + row['name'])
+    # Preserve complete existing team records, not just UUIDs; caller compares
+    # every pre-existing bound record after K staging.
+    return {key: records[key] for key in bound if key in records}
+
+
+def catalogue_only_publish(country, files, report, years, root, apply, notes):
+    """Same gate and atomic publisher, but no sporting definition is changed.
+    Existing competitions must have identical reports, not merely avoid regression."""
+    import publish_files
+    prefix = 'data_json/worlds/2627/'
+    allowed = {'competitions/team_files.json', 'competitions/test_clubs.json', 'competitions/bottom_pools.json'}
+    if any(not (p == 'data_json/coaches/2627.json' or
+                (p.startswith(prefix) and (p[len(prefix):] in allowed or
+                 p[len(prefix):].startswith(('teams/', 'squad_extras/'))))) for p in files):
+        return notes + ['ESITO %s: catalogo modifica dati sportivi, nessuna scrittura' % country]
+    if Path(root).resolve() != gate.ROOT.resolve() or Path(root).resolve() != publish_files.ROOT.resolve():
+        return notes + ['ESITO %s: root diverso da gate/writer, nessuna scrittura' % country]
+    if not report.get('ok'):
+        return notes + ['ESITO %s: GATE catalogo NON SUPERATO (%s), nessuna scrittura' % (country, report.get('error'))]
+    base = gate.baseline(years)
+    if not base.get('ok'):
+        return notes + ['ESITO %s: BASELINE NON VALIDA, nessuna scrittura' % country]
+    def competitions(rep):
+        return sorted(rep.get('competitions', []), key=lambda x: x['id'])
+    if not competitions(base) or competitions(base) != competitions(report) or gate.regressions(base, report, set(), years):
+        return notes + ['ESITO %s: competizioni esistenti cambiate, nessuna scrittura' % country]
+    if not apply:
+        return notes + ['ESITO %s: catalogo verificato, sola lettura (%d file)' % (country, len(files))]
+    try:
+        n = publish_files.publish(files)
+    except (OSError, ValueError) as exc:
+        return notes + ['ESITO %s: ERRORE PUBBLICAZIONE catalogo (%s)' % (country, exc)]
+    return notes + ['ESITO %s: CATALOGO INSERITO (%d file), nessuna competizione attivata' % (country, n)]
+
+
 def build(country, work, root=ROOT):
     """Everything into the temporary tree `work`. -> (report lines, competitions built)."""
     import wikipedia_seasons as wps
@@ -453,6 +571,7 @@ def build(country, work, root=ROOT):
     research = Research(country, root)
     db = coaches.load('2627', work / 'data_json/coaches/2627.json')
     notes, packets = [], {}
+    old_catalogue = catalogue_only_check(work, approval, wps.country_name(country))
     present = keys_by_name(work, wps.country_name(country))      # already in the country's files: nothing to build again
     for comp in approval['competitions'].values():
         for club in comp['clubs']:
@@ -505,6 +624,15 @@ def build(country, work, root=ROOT):
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
     register_test_clubs(work, approval, keys, notes)
+    if approval.get('catalogueOnly'):
+        for rule in approval['cataloguePools']:
+            bottom_pool(work, dict(approval, bottomPool=dict(rule, registerOnly=True)), notes)
+        now_catalogue = catalogue_only_check(work, approval, wps.country_name(country), after=True)
+        if any(now_catalogue.get(key) != row for key, row in old_catalogue.items()):
+            raise ValueError('catalogueOnly: existing roster or team metadata changed')
+        n = len(approval['catalogueBindings']['newClubs']) + len(approval['catalogueBindings']['pools'])
+        notes.append('CATALOGO: %d identita reali, nessuna nuova definizione sportiva' % n)
+        return notes, n
     divided = new_division(work, approval, keys, notes)
     league_clubs(work, approval, keys, notes)
     entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
@@ -1379,7 +1507,11 @@ def bottom_pool(work, approval, notes):
     country, comp_id, division = rule['country'], rule['compId'], rule['division']
     if not 1 <= rule['direct'] <= len(rule['clubs']) <= 16:
         raise ValueError('bottomPool: direct 1..15 e al massimo 16 squadre')
-    division_rows(work, country, comp_id, notes)
+    register_only = rule.get('registerOnly', False)
+    if not register_only:
+        division_rows(work, country, comp_id, notes)
+    elif rule.get('administrativeResults') is not False:
+        raise ValueError('catalogue pool: administrative results forbidden')
     base = work / 'data_json/worlds/2627'
     path = base / 'competitions/bottom_pools.json'
     doc = json.loads(path.read_text(encoding='utf-8'))
@@ -1387,9 +1519,14 @@ def bottom_pool(work, approval, notes):
     end = max(t['team']['team_ordinal'] + 1 for f in (base / 'teams').glob('*.json') if not f.name.endswith('_POOL.json')
               for t in json.loads(f.read_text(encoding='utf-8')).get('teams', []) if t['team']['country_number'] == country)
     end = max([end] + [c['proposed_native_ordinal'] + 1 for c in doc['clubs'] if c['proposed_native_file'] == country])
+    if register_only:
+        end = max(end, rule['firstOrdinal'])
     added = 0
     for name in rule['clubs']:
-        native = native_clubs.ascii_upper(name, 17)
+        native = (rule.get('nativeNames') or {}).get(name) or native_clubs.ascii_upper(name, 17)
+        if not native or len(native) > 16 or native_clubs.ascii_upper(native, 16) != native:
+            if register_only:
+                raise ValueError('catalogue pool: invalid native name ' + name)
         if any(c['native_name'] == native for c in own):
             continue
         if end > 255:
@@ -1406,6 +1543,12 @@ def bottom_pool(work, approval, notes):
         doc['storage']['next_pool_id'] = pool_id + 1
         end += 1
         added += 1
+    if register_only:
+        if added:
+            import publish_files
+            path.write_bytes(publish_files.encode(doc))
+        notes.append('POOL CATALOGO: %d nuove identita, nessun movimento attivato' % added)
+        return added
     keys = [c['key'] for c in doc['clubs'] if c['country'] == country and c['home_pyramid_division'] == division]
     keys += rule.get('nativeClubs') or []       # a pool identity that already is a team record
     entry = next((c for c in doc['countries'] if c.get('country') == country), None)
@@ -2165,7 +2308,12 @@ def run(country, apply=False, years=2, root=ROOT):
     """-> report lines. apply=True copies into the repository only after the CE gate accepts the new definitions."""
     with tempfile.TemporaryDirectory(prefix='swos_evidence_') as td:
         work = Path(td)
-        notes, built = build(country, work, root)
+        try:
+            notes, built = build(country, work, root)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            if (load_approval(country, root) or {}).get('catalogueOnly'):
+                return ['ESITO %s: catalogo non costruito (%s), nessuna scrittura' % (country, exc)]
+            raise
         if not built:
             return notes + ['ESITO %s: nessuna competizione costruita, nessuna scrittura' % country]
         files = changed_files(work, root)
@@ -2173,6 +2321,9 @@ def run(country, apply=False, years=2, root=ROOT):
             return notes + ['ESITO %s: gia inserito, nessuna modifica' % country]
         world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
         report = gate.run(world, years=years)
+        approval = load_approval(country, root) or {}
+        if approval.get('catalogueOnly'):
+            return catalogue_only_publish(country, files, report, years, root, apply, notes)
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
         ids = {c['id'] for c in json.loads(ce)['competitions']
                if str(c.get('packet_key', '')).startswith('2627:%s:' % country)}
@@ -2256,7 +2407,76 @@ def run(country, apply=False, years=2, root=ROOT):
         return notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, len(files))]
 
 
+def catalogue_only_selftest():
+    """Real helper / shared pool writer on an isolated miniature world."""
+    with tempfile.TemporaryDirectory(prefix='swos_catalogue_test_') as td:
+        root = Path(td)
+        base = root / 'data_json/worlds/2627'
+        comp, teams = base / 'competitions', base / 'teams'
+        comp.mkdir(parents=True)
+        teams.mkdir()
+        def write(p, value):
+            p.write_text(json.dumps(value), encoding='utf-8')
+        def team(file, ordinal, name, league, uid):
+            return {'uuid': uid, 'team': {'country_number': file, 'team_ordinal': ordinal,
+                    'team_name': name, 'league': league},
+                    'players': [dict(player_name='TEST', **{k:0 for k in
+                    ('passing','velocity','heading','tackling','control','speed','finishing','price')})
+                    for _ in range(16)]}
+        approval = {'schema': SCHEMA, 'world':'2627', 'country':'TST',
+                    'approvedBy':'test', 'competitions':{}, 'catalogueOnly':True,
+                    'catalogueFamily':{'country':43,'compId':87,'divisions':[1]},
+                    'catalogueBindings':{'existing':[{'key':'43:1','uuid':'existing'}],
+                       'newClubs':[{'key':'43:257','name':'REAL CLUB'}],
+                       'pools':[{'key':'43:126','pool_id':62,'name':'Reserve FC',
+                                 'native_name':'RESERVE FC','division':2}]},
+                    'testClubs':['REAL CLUB'], 'cataloguePools':[]}
+        write(comp/'leagues.json', {'leagues':[{'comp':{'team_number':43,'comp_id':87},
+              'divisions':[{'teams':1}]}]})
+        write(comp/'team_files.json', {'files':[], 'aliases':[]})
+        first = team(43,0,'EXISTING',0,'existing')
+        write(teams/'TESTLAND.json', {'country':43,'country_name':'TESTLAND','teams':[first]})
+        write(comp/'test_clubs.json', {'clubs':[], 'real_clubs_with_test_players':[]})
+        write(comp/'bottom_pools.json', {'clubs':[], 'storage':{'next_pool_id':62}})
+        old = catalogue_only_check(root, approval, 'TESTLAND')
+        assert old == {'43:1':first}
+        write(comp/'team_files.json', {'files':[{'number':104,'country':43}], 'aliases':[]})
+        new = team(104,0,'REAL CLUB',0,'new')
+        write(teams/'TESTLAND_2.json', {'country':104,'country_name':'TESTLAND','teams':[new]})
+        notes = []
+        register_test_clubs(root, approval, keys_by_name(root, 'TESTLAND'), notes)
+        rule = {'country':43,'compId':87,'division':2,'direct':1,'clubs':['Reserve FC'],
+                'firstOrdinal':125,'administrativeResults':False,'registerOnly':True,'provenance':'test'}
+        assert bottom_pool(root, dict(approval,bottomPool=rule), notes) == 1
+        assert bottom_pool(root, dict(approval,bottomPool=rule), notes) == 0
+        after = catalogue_only_check(root, approval, 'TESTLAND', after=True)
+        assert after['43:1'] == old['43:1'] and after['43:257']['team']['league'] == 4
+        assert json.loads((comp/'test_clubs.json').read_text()) == {
+            'clubs':[], 'real_clubs_with_test_players':['43:257']}
+        pool = json.loads((comp/'bottom_pools.json').read_text())
+        assert pool['clubs'][0]['administrative_test'] is False
+        assert pool['clubs'][0]['key'] == '43:126' and pool['storage']['next_pool_id'] == 63
+        assert 'countries' not in pool  # never attaches to the old native league
+        for bad in (dict(approval, competitions={'league':{}}),
+                    dict(approval, catalogueFamily={'country':43,'compId':87,'divisions':[2]})):
+            try:
+                catalogue_only_check(root,bad,'TESTLAND',after=True)
+            except ValueError:
+                continue
+            raise AssertionError('unsafe catalogue accepted')
+        pool['clubs'][0]['administrative_test'] = True
+        write(comp/'bottom_pools.json',pool)
+        try:
+            catalogue_only_check(root,approval,'TESTLAND',after=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('administrative pool accepted')
+    print('PASS real TEST catalogue binding / preservation / pool idempotence / no sporting activation')
+
+
 def selftest():
+    catalogue_only_selftest()
     a = {'id': 1, 'packet_key': 'a', 'viewer_button': True}
     b = {'id': 2, 'packet_key': 'b', 'viewer_button': True}
     p = {'id': 3, 'packet_key': 'a:TITLE_PLAYOFF', 'viewer_button': True}

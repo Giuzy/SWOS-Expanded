@@ -1,0 +1,856 @@
+{
+  "schema": "SWOS_USER_APPROVALS_1",
+  "world": "2627",
+  "country": "ARG",
+  "approvedBy": "user 07/12/2026: real clubs, preserve existing players, TEST for missing players; no administrative results",
+  "competitions": {},
+  "catalogueOnly": true,
+  "catalogueFamily": {
+    "country": 43,
+    "compId": 87,
+    "divisions": [
+      30,
+      18,
+      18
+    ]
+  },
+  "catalogueBindings": {
+    "existing": [
+      {
+        "key": "43:24",
+        "uuid": "48e7ab63-cb56-5b54-94b3-c626decdd324",
+        "sourceLabel": "Aldosivi"
+      },
+      {
+        "key": "43:1",
+        "uuid": "bd1e1d29-7505-5be8-ab2c-5e6a568a71d1",
+        "sourceLabel": "Argentinos Juniors"
+      },
+      {
+        "key": "43:19",
+        "uuid": "6f7c4d1a-0e87-5362-8e3d-463afc0f5f59",
+        "sourceLabel": "Atlético Tucumán"
+      },
+      {
+        "key": "43:26",
+        "uuid": "52e41b5b-c47f-51f2-a1b1-e066044a796b",
+        "sourceLabel": "Banfield"
+      },
+      {
+        "key": "43:13",
+        "uuid": "031e04b4-723b-5612-a034-78a30e6dcc22",
+        "sourceLabel": "Barracas Central"
+      },
+      {
+        "key": "43:22",
+        "uuid": "9be5a866-f649-5cca-927e-b2159f209396",
+        "sourceLabel": "Belgrano"
+      },
+      {
+        "key": "43:3",
+        "uuid": "f310928b-8840-5907-ab50-e2e89bb95b02",
+        "sourceLabel": "Boca Juniors"
+      },
+      {
+        "key": "43:20",
+        "uuid": "fdd2cf81-a15d-59a1-921d-275eb763c5fc",
+        "sourceLabel": "Central Córdoba (SdE)"
+      },
+      {
+        "key": "43:18",
+        "uuid": "74947605-fd56-58fd-a96e-0da24a70d4cf",
+        "sourceLabel": "Defensa y Justicia"
+      },
+      {
+        "key": "43:10",
+        "uuid": "47ffba03-7988-5662-9c46-46a175b5e7b2",
+        "sourceLabel": "Deportivo Riestra"
+      },
+      {
+        "key": "43:15",
+        "uuid": "49bcf848-8f78-5a54-ab25-c49bc68c66af",
+        "sourceLabel": "Estudiantes (LP)"
+      },
+      {
+        "key": "43:30",
+        "uuid": "2709c2ee-5481-5bc8-8181-6ee05f9a2fc2",
+        "sourceLabel": "Estudiantes (RC)"
+      },
+      {
+        "key": "43:21",
+        "uuid": "2fb09357-9554-5e62-8c73-7007f8717801",
+        "sourceLabel": "Gimnasia y Esgrima (LP)"
+      },
+      {
+        "key": "43:29",
+        "uuid": "72ef6d04-2b3c-5335-82ef-a2d7b0dd8ec5",
+        "sourceLabel": "Gimnasia y Esgrima (M)"
+      },
+      {
+        "key": "43:7",
+        "uuid": "5f81f23b-8290-5b8a-bd0d-d9803d5bcb3d",
+        "sourceLabel": "Huracán"
+      },
+      {
+        "key": "43:6",
+        "uuid": "b2e7127d-ea28-5079-a48d-14850958a3da",
+        "sourceLabel": "Independiente"
+      },
+      {
+        "key": "43:11",
+        "uuid": "54efa870-bfce-59d5-9bf5-6031ed9379ad",
+        "sourceLabel": "Independiente Rivadavia"
+      },
+      {
+        "key": "43:16",
+        "uuid": "deca157b-8377-5c71-9b6f-34b58d9685dd",
+        "sourceLabel": "Instituto"
+      },
+      {
+        "key": "43:14",
+        "uuid": "9b18a829-929e-555f-a5d3-296e55ea866d",
+        "sourceLabel": "Lanús"
+      },
+      {
+        "key": "43:17",
+        "uuid": "7089f48d-b1c6-5c68-8c8e-1ca574f6f322",
+        "sourceLabel": "Newell's Old Boys"
+      },
+      {
+        "key": "43:12",
+        "uuid": "118556ca-768b-5bd0-9772-c6477be12db5",
+        "sourceLabel": "Platense"
+      },
+      {
+        "key": "43:5",
+        "uuid": "7ea72fbe-70a4-509e-b598-e04ac0929560",
+        "sourceLabel": "Racing Club"
+      },
+      {
+        "key": "43:4",
+        "uuid": "41121a8d-121c-5f90-9bfb-adc5229fa4c6",
+        "sourceLabel": "River Plate"
+      },
+      {
+        "key": "43:2",
+        "uuid": "b780d449-c02b-5854-a2e4-ee871e11bca4",
+        "sourceLabel": "Rosario Central"
+      },
+      {
+        "key": "43:8",
+        "uuid": "0af580ea-26d5-5e48-ab8e-9a57543d87a8",
+        "sourceLabel": "San Lorenzo"
+      },
+      {
+        "key": "43:23",
+        "uuid": "6fb222f0-f341-59b1-8306-dd386c984e32",
+        "sourceLabel": "Sarmiento (J)"
+      },
+      {
+        "key": "43:27",
+        "uuid": "91be332c-8fcc-5dbc-a7eb-89816e6f4e4e",
+        "sourceLabel": "Talleres (C)"
+      },
+      {
+        "key": "43:9",
+        "uuid": "4e3073a8-637c-569e-8995-988f4cd5940a",
+        "sourceLabel": "Tigre"
+      },
+      {
+        "key": "43:28",
+        "uuid": "66539ca5-03c8-54d7-80eb-b608e5e52a3e",
+        "sourceLabel": "Unión"
+      },
+      {
+        "key": "43:25",
+        "uuid": "b1f8b5b1-bfb8-5806-abff-9c82cb9e5ddc",
+        "sourceLabel": "Vélez Sarsfield"
+      },
+      {
+        "key": "43:47",
+        "uuid": "98a2cd61-809f-5c7b-a175-40e6c9a7a1a8",
+        "sourceLabel": "Acassuso"
+      },
+      {
+        "key": "43:56",
+        "uuid": "6dcb9a83-f478-525e-be4c-eb8b2515f8a7",
+        "sourceLabel": "Agropecuario"
+      },
+      {
+        "key": "43:36",
+        "uuid": "e7b8e606-a6dc-5020-b7f1-ed7ca4a4c8ae",
+        "sourceLabel": "All Boys"
+      },
+      {
+        "key": "43:63",
+        "uuid": "d7c73672-0967-5e06-988f-23589df16185",
+        "sourceLabel": "Almagro"
+      },
+      {
+        "key": "43:43",
+        "uuid": "e65e074c-560c-559e-9c61-200e6e1cb43e",
+        "sourceLabel": "Almirante Brown"
+      },
+      {
+        "key": "43:49",
+        "uuid": "4a83ffe6-00cc-52d6-9e57-e61468ff9a0e",
+        "sourceLabel": "Atlanta"
+      },
+      {
+        "key": "43:65",
+        "uuid": "e535d59d-454f-5ac7-806a-6c1cf1b2d7a3",
+        "sourceLabel": "Atlético de Rafaela"
+      },
+      {
+        "key": "43:44",
+        "uuid": "dcb344b7-e726-513b-93e5-359da4d70918",
+        "sourceLabel": "Central Norte (S)"
+      },
+      {
+        "key": "43:59",
+        "uuid": "fa3d817b-1843-55a1-94df-737f1d147be3",
+        "sourceLabel": "Chacarita Juniors"
+      },
+      {
+        "key": "43:35",
+        "uuid": "d2d9568e-5eae-52c6-bcd8-07cc8ddd095d",
+        "sourceLabel": "Chaco For Ever"
+      },
+      {
+        "key": "43:48",
+        "uuid": "22fef390-c2c7-5bac-8651-f2488d6ee307",
+        "sourceLabel": "Ciudad de Bolívar"
+      },
+      {
+        "key": "43:58",
+        "uuid": "e40eacb3-136c-5b44-87d4-dae539465b87",
+        "sourceLabel": "Colegiales"
+      },
+      {
+        "key": "43:45",
+        "uuid": "c5fe7b72-3dac-5ed7-942d-fcc66465d641",
+        "sourceLabel": "Colón"
+      },
+      {
+        "key": "43:37",
+        "uuid": "84bc6e26-076b-5453-9ed4-62163e075d24",
+        "sourceLabel": "Defensores de Belgrano"
+      },
+      {
+        "key": "43:31",
+        "uuid": "0590b0c6-0272-5ff0-848c-bbb03be5b23f",
+        "sourceLabel": "Deportivo Madryn"
+      },
+      {
+        "key": "43:55",
+        "uuid": "0310bdb9-c4f0-5117-ad3a-a1f4b646e745",
+        "sourceLabel": "Deportivo Maipú"
+      },
+      {
+        "key": "43:33",
+        "uuid": "273de000-fc07-5407-8df3-343465138c38",
+        "sourceLabel": "Deportivo Morón"
+      },
+      {
+        "key": "43:32",
+        "uuid": "c1f7988a-9446-51a4-9836-b728a6f567a0",
+        "sourceLabel": "Estudiantes (BA)"
+      },
+      {
+        "key": "43:39",
+        "uuid": "074b84b8-316c-5ca4-80ae-bf622b245fb4",
+        "sourceLabel": "Ferro Carril Oeste"
+      },
+      {
+        "key": "43:66",
+        "uuid": "94acb9b5-5321-574d-84f6-f3ff2ccd2cbf",
+        "sourceLabel": "Ferrocarril Midland"
+      },
+      {
+        "key": "43:52",
+        "uuid": "8690f6ff-1a4f-51ee-b4dc-29e393eb9e2f",
+        "sourceLabel": "Gimnasia y Esgrima (J)"
+      },
+      {
+        "key": "43:51",
+        "uuid": "08889303-f3a8-503a-b69a-3814dd37d3ac",
+        "sourceLabel": "Gimnasia y Tiro (S)"
+      },
+      {
+        "key": "43:46",
+        "uuid": "ea4a56fc-ed1d-52c4-8d93-f69486f01497",
+        "sourceLabel": "Godoy Cruz"
+      },
+      {
+        "key": "43:61",
+        "uuid": "450e3cd3-5341-5ccb-908a-a7093af4662e",
+        "sourceLabel": "Güemes (SdE)"
+      },
+      {
+        "key": "43:41",
+        "uuid": "7b3dca9d-5d9f-52a0-b7c4-0056b7d876d4",
+        "sourceLabel": "Los Andes"
+      },
+      {
+        "key": "43:42",
+        "uuid": "f5640074-6c6a-58f3-8567-9089f3f56133",
+        "sourceLabel": "Mitre (SdE)"
+      },
+      {
+        "key": "43:60",
+        "uuid": "08032a34-6243-5ae7-97f3-11b06fa421b3",
+        "sourceLabel": "Nueva Chicago"
+      },
+      {
+        "key": "43:57",
+        "uuid": "40caf260-392e-5b98-a1fb-b84215d8f350",
+        "sourceLabel": "Patronato"
+      },
+      {
+        "key": "43:62",
+        "uuid": "a7fd86ff-306f-5a16-bbe3-4d85f8558fb1",
+        "sourceLabel": "Quilmes"
+      },
+      {
+        "key": "43:38",
+        "uuid": "7d0ce24c-1c5f-5aa7-b8e7-39d8d282e28b",
+        "sourceLabel": "Racing (C)"
+      },
+      {
+        "key": "43:64",
+        "uuid": "84d59a03-c605-5e0d-9576-289d2da72a58",
+        "sourceLabel": "San Martín (SJ)"
+      },
+      {
+        "key": "43:53",
+        "uuid": "2367e0ec-1df7-58e6-8ba6-ea1c801de6e4",
+        "sourceLabel": "San Martín (T)"
+      },
+      {
+        "key": "43:34",
+        "uuid": "12258864-7520-5654-87f8-1d0caec9da48",
+        "sourceLabel": "San Miguel"
+      },
+      {
+        "key": "43:40",
+        "uuid": "177d73f1-d0be-5fce-b517-4a944e05ed1f",
+        "sourceLabel": "San Telmo"
+      },
+      {
+        "key": "43:54",
+        "uuid": "3fc45741-92c6-5eaf-8578-0a5065069c2b",
+        "sourceLabel": "Temperley"
+      },
+      {
+        "key": "43:50",
+        "uuid": "78be9837-afb6-5e72-9b00-785a3d24127f",
+        "sourceLabel": "Tristán Suárez"
+      }
+    ],
+    "newClubs": [
+      {
+        "key": "43:257",
+        "name": "ARGENTINO MERLO",
+        "sourceLabel": "Argentino de Merlo"
+      },
+      {
+        "key": "43:258",
+        "name": "ARG. DE QUILMES",
+        "sourceLabel": "Argentino de Quilmes"
+      },
+      {
+        "key": "43:259",
+        "name": "ARSENAL SARANDI",
+        "sourceLabel": "Arsenal"
+      },
+      {
+        "key": "43:260",
+        "name": "BROWN ADROGUE",
+        "sourceLabel": "Brown de Adrogué"
+      },
+      {
+        "key": "43:261",
+        "name": "COMUNICACIONES",
+        "sourceLabel": "Comunicaciones"
+      },
+      {
+        "key": "43:262",
+        "name": "DEF. UNIDOS",
+        "sourceLabel": "Defensores Unidos"
+      },
+      {
+        "key": "43:263",
+        "name": "DEP. ARMENIO",
+        "sourceLabel": "Deportivo Armenio"
+      },
+      {
+        "key": "43:264",
+        "name": "CAMIONEROS",
+        "sourceLabel": "Deportivo Camioneros"
+      },
+      {
+        "key": "43:265",
+        "name": "DEP. LAFERRERE",
+        "sourceLabel": "Deportivo Laferrere"
+      },
+      {
+        "key": "43:266",
+        "name": "DEPORTIVO MERLO",
+        "sourceLabel": "Deportivo Merlo"
+      },
+      {
+        "key": "43:267",
+        "name": "DOCK SUD",
+        "sourceLabel": "Dock Sud"
+      },
+      {
+        "key": "43:268",
+        "name": "EXCURSIONISTAS",
+        "sourceLabel": "Excursionistas"
+      },
+      {
+        "key": "43:269",
+        "name": "FLANDRIA",
+        "sourceLabel": "Flandria"
+      },
+      {
+        "key": "43:270",
+        "name": "ITUZAINGO",
+        "sourceLabel": "Ituzaingó"
+      },
+      {
+        "key": "43:271",
+        "name": "LINIERS",
+        "sourceLabel": "Liniers"
+      },
+      {
+        "key": "43:272",
+        "name": "REAL PILAR",
+        "sourceLabel": "Real Pilar"
+      },
+      {
+        "key": "43:273",
+        "name": "SAN MARTIN BURZ",
+        "sourceLabel": "San Martín (B)"
+      },
+      {
+        "key": "43:274",
+        "name": "SP. ITALIANO",
+        "sourceLabel": "Sportivo Italiano"
+      },
+      {
+        "key": "43:275",
+        "name": "TALLERES RE",
+        "sourceLabel": "Talleres (RdE)"
+      },
+      {
+        "key": "43:276",
+        "name": "UAI URQUIZA",
+        "sourceLabel": "UAI Urquiza"
+      },
+      {
+        "key": "43:277",
+        "name": "VILLA DALMINE",
+        "sourceLabel": "Villa Dálmine"
+      },
+      {
+        "key": "43:278",
+        "name": "VILLA SAN CARLOS",
+        "sourceLabel": "Villa San Carlos"
+      },
+      {
+        "key": "43:279",
+        "name": "9 DE JULIO RAFA",
+        "sourceLabel": "9 de Julio (R)"
+      },
+      {
+        "key": "43:280",
+        "name": "ATLETICO ESCOBAR",
+        "sourceLabel": "Atlético Escobar"
+      },
+      {
+        "key": "43:281",
+        "name": "DEF BELGRANO VR",
+        "sourceLabel": "Defensores de Belgrano (VR)"
+      },
+      {
+        "key": "43:282",
+        "name": "DOUGLAS HAIG",
+        "sourceLabel": "Douglas Haig"
+      },
+      {
+        "key": "43:283",
+        "name": "EL LINQUENO",
+        "sourceLabel": "El Linqueño"
+      },
+      {
+        "key": "43:284",
+        "name": "GIMNASIA CHIVIL",
+        "sourceLabel": "Gimnasia y Esgrima (C)"
+      },
+      {
+        "key": "43:285",
+        "name": "GIMNASIA CDU",
+        "sourceLabel": "Gimnasia y Esgrima (CdU)"
+      },
+      {
+        "key": "43:286",
+        "name": "IND. CHIVILCOY",
+        "sourceLabel": "Independiente (C)"
+      },
+      {
+        "key": "43:287",
+        "name": "SP. BELGRANO",
+        "sourceLabel": "Sportivo Belgrano"
+      },
+      {
+        "key": "43:288",
+        "name": "SP. LAS PAREJAS",
+        "sourceLabel": "Sportivo Las Parejas"
+      },
+      {
+        "key": "43:289",
+        "name": "BARTOLOME MITRE",
+        "sourceLabel": "Bartolomé Mitre (P)"
+      },
+      {
+        "key": "43:290",
+        "name": "BOCA UNIDOS",
+        "sourceLabel": "Boca Unidos"
+      },
+      {
+        "key": "43:291",
+        "name": "DEF. DE VILELAS",
+        "sourceLabel": "Defensores de Vilelas"
+      },
+      {
+        "key": "43:292",
+        "name": "JUV. ANTONIANA",
+        "sourceLabel": "Juventud Antoniana"
+      },
+      {
+        "key": "43:293",
+        "name": "SAN MARTIN FORM",
+        "sourceLabel": "San Martín (F)"
+      },
+      {
+        "key": "43:294",
+        "name": "SARMIENTO BANDA",
+        "sourceLabel": "Sarmiento (LB)"
+      },
+      {
+        "key": "43:295",
+        "name": "SARMIENTO RESIST",
+        "sourceLabel": "Sarmiento (R)"
+      },
+      {
+        "key": "43:296",
+        "name": "SOL DE AMERICA F",
+        "sourceLabel": "Sol de América (F)"
+      },
+      {
+        "key": "43:297",
+        "name": "TUCUMAN CENTRAL",
+        "sourceLabel": "Tucumán Central"
+      },
+      {
+        "key": "43:298",
+        "name": "ARGENTINO MM",
+        "sourceLabel": "Argentino (MM)"
+      },
+      {
+        "key": "43:299",
+        "name": "ATENAS RIO IV",
+        "sourceLabel": "Atenas (RC)"
+      },
+      {
+        "key": "43:300",
+        "name": "CIPOLLETTI",
+        "sourceLabel": "Cipolletti"
+      },
+      {
+        "key": "43:301",
+        "name": "COSTA BRAVA",
+        "sourceLabel": "Costa Brava"
+      },
+      {
+        "key": "43:302",
+        "name": "DEPORTIVO RINCON",
+        "sourceLabel": "Deportivo Rincón"
+      },
+      {
+        "key": "43:303",
+        "name": "FADEP",
+        "sourceLabel": "FADEP"
+      },
+      {
+        "key": "43:304",
+        "name": "HURACAN L HERAS",
+        "sourceLabel": "Huracán Las Heras"
+      },
+      {
+        "key": "43:305",
+        "name": "JUVENTUD UNIDA U",
+        "sourceLabel": "Juventud Unida Universitario"
+      },
+      {
+        "key": "43:306",
+        "name": "SAN MARTIN MZA",
+        "sourceLabel": "San Martín (SM)"
+      },
+      {
+        "key": "43:307",
+        "name": "ALVARADO",
+        "sourceLabel": "Alvarado"
+      },
+      {
+        "key": "43:308",
+        "name": "CIRCULO DEP.",
+        "sourceLabel": "Círculo Deportivo"
+      },
+      {
+        "key": "43:309",
+        "name": "GERMINAL",
+        "sourceLabel": "Germinal"
+      },
+      {
+        "key": "43:310",
+        "name": "GUILLERMO BROWN",
+        "sourceLabel": "Guillermo Brown"
+      },
+      {
+        "key": "43:311",
+        "name": "KIMBERLEY",
+        "sourceLabel": "Kimberley"
+      },
+      {
+        "key": "43:312",
+        "name": "OLIMPO",
+        "sourceLabel": "Olimpo"
+      },
+      {
+        "key": "43:313",
+        "name": "SANTAMARINA",
+        "sourceLabel": "Ramón Santamarina"
+      },
+      {
+        "key": "43:314",
+        "name": "SOL DE MAYO",
+        "sourceLabel": "Sol de Mayo (V)"
+      },
+      {
+        "key": "43:315",
+        "name": "VILLA MITRE",
+        "sourceLabel": "Villa Mitre"
+      }
+    ],
+    "pools": [
+      {
+        "key": "43:126",
+        "pool_id": 62,
+        "name": "Claypole",
+        "native_name": "CLAYPOLE",
+        "division": 2
+      },
+      {
+        "key": "43:127",
+        "pool_id": 63,
+        "name": "Sportivo Barracas",
+        "native_name": "SP. BARRACAS",
+        "division": 2
+      },
+      {
+        "key": "43:128",
+        "pool_id": 64,
+        "name": "Centro Español",
+        "native_name": "CENTRO ESPANOL",
+        "division": 2
+      },
+      {
+        "key": "43:129",
+        "pool_id": 65,
+        "name": "Berazategui",
+        "native_name": "BERAZATEGUI",
+        "division": 2
+      },
+      {
+        "key": "43:130",
+        "pool_id": 66,
+        "name": "Cañuelas",
+        "native_name": "CANUELAS",
+        "division": 2
+      },
+      {
+        "key": "43:131",
+        "pool_id": 67,
+        "name": "Luján",
+        "native_name": "LUJAN",
+        "division": 2
+      },
+      {
+        "key": "43:132",
+        "pool_id": 68,
+        "name": "La Amistad",
+        "native_name": "LA AMISTAD",
+        "division": 3
+      },
+      {
+        "key": "43:133",
+        "pool_id": 69,
+        "name": "Ferro Carril Oeste (General Pico)",
+        "native_name": "FERRO GRAL PICO",
+        "division": 3
+      },
+      {
+        "key": "43:134",
+        "pool_id": 70,
+        "name": "Juventud Unida (Gualeguaychú)",
+        "native_name": "JUVENTUD UNIDA G",
+        "division": 3
+      },
+      {
+        "key": "43:135",
+        "pool_id": 71,
+        "name": "General Paz Juniors",
+        "native_name": "GENERAL PAZ JRS",
+        "division": 3
+      },
+      {
+        "key": "43:136",
+        "pool_id": 72,
+        "name": "Guaraní Antonio Franco",
+        "native_name": "GUARANI A FRANCO",
+        "division": 3
+      },
+      {
+        "key": "43:137",
+        "pool_id": 73,
+        "name": "Racing Athletic Club (Olavarría)",
+        "native_name": "RACING OLAVARRIA",
+        "division": 3
+      },
+      {
+        "key": "43:138",
+        "pool_id": 74,
+        "name": "Boxing Club",
+        "native_name": "BOXING CLUB",
+        "division": 3
+      }
+    ]
+  },
+  "testClubs": [
+    "ARGENTINO MERLO",
+    "ARG. DE QUILMES",
+    "ARSENAL SARANDI",
+    "BROWN ADROGUE",
+    "COMUNICACIONES",
+    "DEF. UNIDOS",
+    "DEP. ARMENIO",
+    "CAMIONEROS",
+    "DEP. LAFERRERE",
+    "DEPORTIVO MERLO",
+    "DOCK SUD",
+    "EXCURSIONISTAS",
+    "FLANDRIA",
+    "ITUZAINGO",
+    "LINIERS",
+    "REAL PILAR",
+    "SAN MARTIN BURZ",
+    "SP. ITALIANO",
+    "TALLERES RE",
+    "UAI URQUIZA",
+    "VILLA DALMINE",
+    "VILLA SAN CARLOS",
+    "9 DE JULIO RAFA",
+    "ATLETICO ESCOBAR",
+    "DEF BELGRANO VR",
+    "DOUGLAS HAIG",
+    "EL LINQUENO",
+    "GIMNASIA CHIVIL",
+    "GIMNASIA CDU",
+    "IND. CHIVILCOY",
+    "SP. BELGRANO",
+    "SP. LAS PAREJAS",
+    "BARTOLOME MITRE",
+    "BOCA UNIDOS",
+    "DEF. DE VILELAS",
+    "JUV. ANTONIANA",
+    "SAN MARTIN FORM",
+    "SARMIENTO BANDA",
+    "SARMIENTO RESIST",
+    "SOL DE AMERICA F",
+    "TUCUMAN CENTRAL",
+    "ARGENTINO MM",
+    "ATENAS RIO IV",
+    "CIPOLLETTI",
+    "COSTA BRAVA",
+    "DEPORTIVO RINCON",
+    "FADEP",
+    "HURACAN L HERAS",
+    "JUVENTUD UNIDA U",
+    "SAN MARTIN MZA",
+    "ALVARADO",
+    "CIRCULO DEP.",
+    "GERMINAL",
+    "GUILLERMO BROWN",
+    "KIMBERLEY",
+    "OLIMPO",
+    "SANTAMARINA",
+    "SOL DE MAYO",
+    "VILLA MITRE"
+  ],
+  "cataloguePools": [
+    {
+      "country": 43,
+      "compId": 87,
+      "division": 2,
+      "direct": 2,
+      "clubs": [
+        "Claypole",
+        "Sportivo Barracas",
+        "Centro Español",
+        "Berazategui",
+        "Cañuelas",
+        "Luján"
+      ],
+      "nativeNames": {
+        "Claypole": "CLAYPOLE",
+        "Sportivo Barracas": "SP. BARRACAS",
+        "Centro Español": "CENTRO ESPANOL",
+        "Berazategui": "BERAZATEGUI",
+        "Cañuelas": "CANUELAS",
+        "Luján": "LUJAN"
+      },
+      "firstOrdinal": 125,
+      "administrativeResults": false,
+      "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+    },
+    {
+      "country": 43,
+      "compId": 87,
+      "division": 3,
+      "direct": 4,
+      "clubs": [
+        "La Amistad",
+        "Ferro Carril Oeste (General Pico)",
+        "Juventud Unida (Gualeguaychú)",
+        "General Paz Juniors",
+        "Guaraní Antonio Franco",
+        "Racing Athletic Club (Olavarría)",
+        "Boxing Club"
+      ],
+      "nativeNames": {
+        "La Amistad": "LA AMISTAD",
+        "Ferro Carril Oeste (General Pico)": "FERRO GRAL PICO",
+        "Juventud Unida (Gualeguaychú)": "JUVENTUD UNIDA G",
+        "General Paz Juniors": "GENERAL PAZ JRS",
+        "Guaraní Antonio Franco": "GUARANI A FRANCO",
+        "Racing Athletic Club (Olavarría)": "RACING OLAVARRIA",
+        "Boxing Club": "BOXING CLUB"
+      },
+      "firstOrdinal": 131,
+      "administrativeResults": false,
+      "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+    }
+  ]
+}

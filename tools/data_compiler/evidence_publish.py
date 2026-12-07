@@ -1033,7 +1033,7 @@ def exact_successor_sources(rows, definitions, club_keys):
         kind = q.get('source')
         fields = {'LISTED':{'clubs','count','fixed_entitlement'},
                   'LEAGUE_RANK':{'league','competition','from','to'},
-                  'LEAGUE_MEMBERS':{'league','competition','expected_count'},
+                  'LEAGUE_MEMBERS':{'league','competition','expected_count','after_closed','preserve_groups'},
                   'CUP_WINNER':{'competition','else_next'},
                   'CUP_RUNNER_UP':{'competition'}}
         need(kind in fields and set(q)<=common|fields[kind], 'unsupported successor source field')
@@ -1041,7 +1041,7 @@ def exact_successor_sources(rows, definitions, club_keys):
             need(kind not in ('LISTED','LEAGUE_MEMBERS') and integer(q['season_offset'],0,3), 'invalid exact source season')
         if 'join_phase' in q:
             need(integer(q['join_phase'],0,7), 'invalid join phase')
-        for k in ('reallocate','skip_qualified','else_next'):
+        for k in ('reallocate','skip_qualified','else_next','after_closed','preserve_groups'):
             need(k not in q or type(q[k]) is bool, 'invalid source flag')
         if kind == 'LISTED':
             clubs = q.get('clubs')
@@ -1061,6 +1061,11 @@ def exact_successor_sources(rows, definitions, club_keys):
             if kind=='LEAGUE_MEMBERS':
                 need(integer(q.get('expected_count'),1,192), 'membership count required')
                 need(not any(k in q for k in ('exclude','reallocate')), 'unsupported membership flag')
+                if q.get('preserve_groups'):
+                    need(q.get('after_closed') is True, 'preserve_groups requires after_closed')
+                if q.get('after_closed'):
+                    need(len(rows)==1 and not q.get('join_phase') and not q.get('skip_qualified')
+                         and 'only_members_of' not in q, 'paired tournament requires whole membership')
             if 'exclude' in q:
                 xs=q['exclude']
                 need(isinstance(xs,list) and len(xs)<=8 and len(set(xs))==len(xs) and all(isinstance(c,str) and c in club_keys for c in xs), 'unknown/duplicate exclusion')
@@ -1095,7 +1100,18 @@ def exact_successor_selftest():
         except ValueError:
             continue
         raise AssertionError('unsafe successor source accepted')
-    print('PASS exact successor sources / fixed entitlement / references / no mutation')
+    paired={'source':'LEAGUE_MEMBERS','league':league,'expected_count':4,
+            'after_closed':True,'preserve_groups':True}
+    assert exact_successor_sources([paired],defs,keys)==[paired]
+    for bad in ([dict(paired,after_closed=False)], [dict(paired,after_closed='yes')],
+                [dict(paired,skip_qualified=True)], [dict(paired,join_phase=1)],
+                [paired,rows[2]]):
+        try:
+            exact_successor_sources(bad,defs,keys)
+        except ValueError:
+            continue
+        raise AssertionError('unsafe paired membership accepted')
+    print('PASS exact successor sources / fixed entitlement / references / no mutation / paired membership')
 
 
 def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
@@ -1221,6 +1237,9 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
                 definitions = dict(league_types or {})
                 definitions.update({x['id']:x['type'] for x in doc['competitions']})
                 following = exact_successor_sources(u['nextSources'], definitions, set(keys.values()))
+                if any(q.get('after_closed') or q.get('preserve_groups') for q in following):
+                    if old.get('type')!=0 or any(q.get('competition')==old['id'] for q in following):
+                        raise ValueError('paired membership requires a distinct league source')
             except (TypeError, KeyError, ValueError) as exc:
                 notes.append('BLOCCATA successione id %d: %s' % (u['id'], exc))
                 continue

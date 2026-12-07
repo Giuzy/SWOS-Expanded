@@ -255,6 +255,10 @@ static uint64_t def_hash(const ExpCeDef *d)
         if(sp->successor_only){h^=0x5C00u|sp->successor_only;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->else_next){h^=0xE1u;h*=UINT64_C(1099511628211);h^=p;h*=UINT64_C(1099511628211);}
         if(sp->season_back_p1){h^=0xE3u;h*=UINT64_C(1099511628211);h^=((uint32_t)sp->season_back_p1<<16)|p;h*=UINT64_C(1099511628211);}
+        if(sp->after_closed || sp->preserve_groups) {
+            h^=0xE9u;h*=UINT64_C(1099511628211);
+            h^=((uint32_t)sp->after_closed<<16)|((uint32_t)sp->preserve_groups<<8)|p;h*=UINT64_C(1099511628211);
+        }
         if(sp->expected_count) {
             uint32_t i,j;
             const uint32_t values[]={p,sp->competition,sp->expected_count,sp->join_phase,sp->skip_qualified,sp->nmembers_of};
@@ -614,6 +618,23 @@ static int def_check(ExpCeDef *d)
            !ph->qualify) {
             snprintf(d->missing,sizeof d->missing,
                      "phase %u: qualifiers to next phase missing",(unsigned)p);
+            return 0;
+        }
+    }
+    for(p=0;p<d->nsources;++p) {
+        const ExpCeSourceSpec *sp=&d->sources[p];
+        if(!sp->after_closed && !sp->preserve_groups)continue;
+        /* Whole membership, one earlier tournament: no filtering or
+         * fallback. Only an explicit JSON league opts in. */
+        if(d->origin!=EXP_CE_ORIGIN_JSON || d->type!=0u ||
+           d->nsources!=1u || sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS ||
+           !sp->after_closed || !sp->expected_count || sp->competition==d->id ||
+           sp->join_phase || sp->skip_qualified || sp->nmembers_of ||
+           sp->nexclude || sp->reallocate || sp->nnot_members ||
+           sp->season_back_p1 || sp->successor_only ||
+           (sp->preserve_groups && (d->phases[0].kind!=EXP_CE_PHASE_TABLE ||
+               d->phases[0].groups<2u || d->phases[0].pairing!=EXP_CE_PAIR_LISTED))) {
+            snprintf(d->missing,sizeof d->missing,"paired league membership: invalid source/options");
             return 0;
         }
     }
@@ -4621,6 +4642,31 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                     return 0;   /* wait until that edition's participants are confirmed */
                 }
             }
+            if(sp->after_closed) {
+                const ExpCeDef *sd=def_find(sp->competition);
+                uint32_t counts[EXP_CE_MAX_GROUPS]={0};
+                if(!sd || sd->type!=0u || sd->country!=d->country ||
+                   m->key.start_day>=e->key.start_day || m->nentrants!=sp->expected_count) {
+                    snprintf(why,wl,"paired league membership: wrong source/date/count");return -1;
+                }
+                if(sp->preserve_groups) {
+                    const uint32_t groups=d->phases[0].groups;
+                    if(sd->phases[0].kind!=EXP_CE_PHASE_TABLE ||
+                       sd->phases[0].groups!=groups || sd->phases[0].pairing!=EXP_CE_PAIR_LISTED) {
+                        snprintf(why,wl,"paired league membership: source listed groups unavailable");return -1;
+                    }
+                    for(q=0;q<m->nentrants;++q) {
+                        const uint32_t g=m->entrants[q].group;
+                        if(!g || g>groups || m->entrants[q].join_phase) {
+                            snprintf(why,wl,"paired league membership: missing durable group");return -1;
+                        }
+                        ++counts[g-1u];
+                    }
+                    for(q=0;q<groups;++q)if(counts[q]<2u) {
+                        snprintf(why,wl,"paired league membership: empty/incomplete group");return -1;
+                    }
+                }
+            }
             for(q=0;q<m->nentrants;++q) {
                 const ExpandedClubKey c=m->entrants[q].club;
                 const int el=source_eligible(sp,e,c);
@@ -4632,7 +4678,8 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                     return -1;
                 }
                 if(k>=EXP_CE_MAX_ENTRANTS)return -1;
-                e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LEAGUE_MEMBERS,0u,0u,(uint8_t)(k+1u),sp->join_phase,
+                e->entrants[k]=(ExpCeEntrant){c,EXP_CE_SRC_LEAGUE_MEMBERS,0u,
+                                              sp->preserve_groups?m->entrants[q].group:0u,(uint8_t)(k+1u),sp->join_phase,
                                               sp->competition,m->key.start_day};
                 ++k;
             }
@@ -5806,6 +5853,46 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                 break;
             }
             case EXP_CE_ED_PARTICIPANTS:
+                /* v398: known members remain visible while waiting for the
+                 * preceding tournament. Only phase publication waits for
+                 * its actual completion + expiry (ARCHIVED). Recheck the
+                 * exact membership before generation, including after load. */
+                if(d->nsources==1u && d->sources[0].after_closed) {
+                    const ExpCeSourceSpec *sp=&d->sources[0];
+                    const ExpCeEdition *m=NULL;
+                    const ExpCeDef *sd=def_find(sp->competition);
+                    const int ms=exact_season_members(sp->competition,e,&m);
+                    uint32_t q,j;
+                    int valid=1;
+                    if(ms<0 || !sd || sd->type!=0u || sd->country!=d->country) {
+                        tick_rows_clear();
+                        ed_block(r,host,e,EXP_CE_BLOCK_DEPENDENCY,"paired league source unavailable");++moved;break;
+                    }
+                    if(!ms)break;
+                    if(m->key.start_day>=e->key.start_day ||
+                       m->nentrants!=sp->expected_count || e->nentrants!=sp->expected_count)
+                        valid=0;
+                    if(sp->preserve_groups &&
+                       (sd->phases[0].kind!=EXP_CE_PHASE_TABLE ||
+                        sd->phases[0].pairing!=EXP_CE_PAIR_LISTED ||
+                        sd->phases[0].groups!=d->phases[0].groups))valid=0;
+                    for(q=0u;valid && q<e->nentrants;++q) {
+                        uint32_t z;
+                        for(z=0u;z<q;++z)
+                            if(ExpandedClubKey_Equal(e->entrants[q].club,e->entrants[z].club))valid=0;
+                        for(j=0u;j<m->nentrants;++j)
+                            if(ExpandedClubKey_Equal(e->entrants[q].club,m->entrants[j].club))break;
+                        if(j==m->nentrants || e->entrants[q].join_phase ||
+                           (sp->preserve_groups &&
+                            (!m->entrants[j].group || m->entrants[j].group>d->phases[0].groups ||
+                             m->entrants[j].join_phase || e->entrants[q].group!=m->entrants[j].group)))valid=0;
+                    }
+                    if(!valid || (m->state==EXP_CE_ED_ARCHIVED && m->nfinal!=m->nentrants)) {
+                        tick_rows_clear();
+                        ed_block(r,host,e,EXP_CE_BLOCK_ENTRANTS,"paired league membership mismatch");++moved;break;
+                    }
+                    if(m->state!=EXP_CE_ED_ARCHIVED)break;
+                }
                 if(d->phases[0].draw_day && e->year==d->first_year && today<d->phases[0].draw_day)
                     break;                       /* v00.13.357 draw not before its day */
                 tick_rows_clear();
@@ -8281,6 +8368,26 @@ int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                     }
                     sp->expected_count=(uint8_t)v;
                   }
+                }
+                {   /* The new flags are strict booleans, never silently ignored. */
+                    const char *opt=NULL;int optlen=0,flag=0;
+                    if(mjson_find(sj,svl,"$.after_closed",&opt,&optlen)!=MJSON_TOK_INVALID) {
+                        if(sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS ||
+                           mjson_get_bool(sj,svl,"$.after_closed",&flag)<=0) {
+                            if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"invalid after_closed");
+                            continue;
+                        }
+                        sp->after_closed=(uint8_t)(flag!=0);
+                    }
+                    flag=0;
+                    if(mjson_find(sj,svl,"$.preserve_groups",&opt,&optlen)!=MJSON_TOK_INVALID) {
+                        if(sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS ||
+                           mjson_get_bool(sj,svl,"$.preserve_groups",&flag)<=0) {
+                            if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"invalid preserve_groups");
+                            continue;
+                        }
+                        sp->preserve_groups=(uint8_t)(flag!=0);
+                    }
                 }
                 if(sp->source==EXP_CE_SRC_LISTED ? (!sp->count || !sp->nclubs) : !sp->competition)continue;
                 ++d->nsources;

@@ -299,6 +299,10 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      * of these is not taken (a reserve list never fields a club twice in one pyramid) */
     uint8_t nnot_members;
     uint32_t not_members[3];
+    /* Opt-in paired tournaments (Apertura/Clausura): exact same-year
+     * membership when known, phase 0 only after the earlier edition closes.
+     * Optional listed groups survive in the ordinary CE entrant record. */
+    uint8_t after_closed,preserve_groups;
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {

@@ -376,7 +376,10 @@
 /* v395: original VIEW COMPETITIONS, club scorer scope, rules provenance tags. */
 /* v396: own squad OG scorer counters, native phase routing, edition scorer foundation. */
 /* v397: original OG scorer counters for all clubs, exact CE edition STATS. */
-#define SWOS_EXPANDED_VERSION "00.13.397"
+/* v398 candidate: opt-in paired league membership; visible when known,
+ * phase 0 waits for actual closure. Exact count and durable listed groups. No ARG activation.
+ * Windows/gameplay/CAR NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.398"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -27188,4 +27188,531 @@
       ]
     }
   }
+,
+  "leagueResearchConsolidation20261207": {
+    "blocks": [
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "baseHead": "16dcb1a02c8d63dd56af6952ba7dca1335428e46",
+    "scope": "Research only, four playable ARG2627 leagues; C/TRFA pools only.",
+    "researchPolicy": {
+      "oneReliableSourceSufficient": true,
+      "maximumAdditionalSourceComparisons": 1,
+      "askOnConflicts": true,
+      "earlierEditionFallback": true,
+      "source": "User 07/12/2026"
+    },
+    "cup": {
+      "quotas": {
+        "LPF": 30,
+        "PN": 15,
+        "B": 5,
+        "Federal": 10,
+        "C": 4,
+        "TRFA": 0
+      },
+      "sources": [
+        "https://assets1.afa.com.ar/Banners/Boletin-6608-x-Clasificacion-Copa-Argentina-2026.pdf",
+        "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf"
+      ],
+      "visualPages": [
+        1,
+        1
+      ],
+      "userSource": "https://en.wikipedia.org/w/index.php?title=2026_Copa_Argentina&oldid=1367958855",
+      "license": "CC BY-SA 4.0",
+      "B": "2025 historical rule champion, second promoted, next three eligible; 6812 year typo retained; no corrigendum located",
+      "CReal2027": "Contradictory 6812 wording; two promoted plus best remaining per zone reported in snippet https://www.vermouth-deportivo.com.ar/no-habra-reducido-por-cupo-para-copa-argentina-en-la-c/",
+      "CGame": "USER_APPROVED_RANDOM_FOUR_DISTINCT_CURRENT_C_POOL_CLUBS_FUTURE_EDITIONS_WITHOUT_CONSUMING_POOL",
+      "preserve2026": true
+    },
+    "movementHistory": {
+      "B": {
+        "before": 21,
+        "after": 22,
+        "upToPN": 2,
+        "downToC": 2,
+        "inFromPN": 3,
+        "inFromC": 2,
+        "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)"
+      },
+      "Federal": {
+        "before": 38,
+        "after": 37,
+        "upToPN": 2,
+        "downToTRFA": 4,
+        "inFromPN": 1,
+        "inFromTRFA": 4,
+        "sources": [
+          "https://assets1.afa.com.ar/2025/BOLETIN-NRO-62-25.pdf",
+          "https://www.afa.com.ar/Futbol/posts/quedaron-definidas-las-zonas-del-torneo-federal-a"
+        ]
+      },
+      "reformLead": {
+        "date": "2026-03-16",
+        "source": "https://afacffa.com.ar/novedades-del-encuentro-de-dirigentes-los-principales-anuncios-para-el-futbol-del-interior/",
+        "scope": "2027 fourth-tier reform announced, not activated"
+      }
+    },
+    "affiliation": {
+      "existingMapping": "affiliationStadiumHistoryResearch20261207.affiliation",
+      "LPF": {
+        "direct": 21,
+        "indirect": 9,
+        "source": "https://www.izquierdadiario.es/Gimnasia-de-Mendoza-y-Estudiantes-de-Rio-Cuarto-jugaran-en-Primera-Division-el-ano-que-viene",
+        "date": "2025-12-01"
+      },
+      "PN": {
+        "direct": 20,
+        "indirect": 16,
+        "directSource": "https://es.wikipedia.org/wiki/Anexo:Clubes_directamente_afiliados_a_la_AFA",
+        "additionalHistoricalIndirect": [
+          "Patronato",
+          "Gimnasia y Esgrima (J)",
+          "Godoy Cruz",
+          "San Martín (SJ)"
+        ],
+        "source": "https://cihf.com.ar/ascender-y-clasificar-dos-conceptos-diferentes/",
+        "other12": "affiliationStadiumHistoryResearch20261207.indirectPathEvidence",
+        "status": "HISTORICAL_POSITIVE_PATHS_NOT_CURRENT_LEGAL_REGISTER"
+      },
+      "route": "affiliation not geography"
+    },
+    "federal": {
+      "source2025": "https://es.scribd.com/document/828187385/Reglamento-del-Federal-A-2025-zonas-y-como-se-juega-el-torneo",
+      "historicalHostReference": [
+        "Z1:6",
+        "Z1:7",
+        "Z1:8",
+        "Z2:5",
+        "Z2:6"
+      ],
+      "source2026": "https://assets1.afa.com.ar/2026/BOLETINES/14-REGLAMENTO-FEDERAL-A-2026-14.04.26.pdf",
+      "seeds15to24": {
+        "rankFirst": true,
+        "compare": "EXACT_RATIONAL_PPG",
+        "tie": "DRAW",
+        "status": "USER_APPROVED",
+        "scope": "2026 explicit 15–22, 23–24 omitted; user extends draw after verification; no GD/GF."
+      },
+      "bestSeventhTie": "REMAINING_NARROW_CONFLICT; prior proposed criteria not approved"
+    },
+    "pool": {
+      "fixedCardinalities": {
+        "LPF": 30,
+        "PN": 36,
+        "B": 22,
+        "Federal": 37,
+        "C": 6,
+        "TRFA": 7
+      },
+      "status": "USER_APPROVED_FIXED_CARDINALITIES_AND_INTERNAL_TRANSFER",
+      "initial": {
+        "C": 6,
+        "TRFA": 7
+      },
+      "ordinary": {
+        "B": {
+          "up": 2,
+          "down": 2
+        },
+        "Federal": {
+          "up": 4,
+          "down": 4
+        }
+      },
+      "balance": [
+        {
+          "PNtoB": 0,
+          "PNtoFederal": 4,
+          "B": {
+            "up": 4,
+            "down": 2
+          },
+          "F": {
+            "up": 4,
+            "down": 6
+          },
+          "beforeTransfer": {
+            "C": 4,
+            "TRFA": 9
+          },
+          "netTransferToC": 2,
+          "afterTransfer": {
+            "C": 6,
+            "TRFA": 7
+          }
+        },
+        {
+          "PNtoB": 1,
+          "PNtoFederal": 3,
+          "B": {
+            "up": 3,
+            "down": 2
+          },
+          "F": {
+            "up": 4,
+            "down": 5
+          },
+          "beforeTransfer": {
+            "C": 5,
+            "TRFA": 8
+          },
+          "netTransferToC": 1,
+          "afterTransfer": {
+            "C": 6,
+            "TRFA": 7
+          }
+        },
+        {
+          "PNtoB": 2,
+          "PNtoFederal": 2,
+          "B": {
+            "up": 2,
+            "down": 2
+          },
+          "F": {
+            "up": 4,
+            "down": 4
+          },
+          "beforeTransfer": {
+            "C": 6,
+            "TRFA": 7
+          },
+          "netTransferToC": 0,
+          "afterTransfer": {
+            "C": 6,
+            "TRFA": 7
+          }
+        },
+        {
+          "PNtoB": 3,
+          "PNtoFederal": 1,
+          "B": {
+            "up": 2,
+            "down": 3
+          },
+          "F": {
+            "up": 5,
+            "down": 4
+          },
+          "beforeTransfer": {
+            "C": 7,
+            "TRFA": 6
+          },
+          "netTransferToC": -1,
+          "afterTransfer": {
+            "C": 6,
+            "TRFA": 7
+          }
+        },
+        {
+          "PNtoB": 4,
+          "PNtoFederal": 0,
+          "B": {
+            "up": 2,
+            "down": 4
+          },
+          "F": {
+            "up": 6,
+            "down": 4
+          },
+          "beforeTransfer": {
+            "C": 8,
+            "TRFA": 5
+          },
+          "netTransferToC": -2,
+          "afterTransfer": {
+            "C": 6,
+            "TRFA": 7
+          }
+        }
+      ],
+      "CReal": {
+        "source": "https://assets1.afa.com.ar/2026/Lau/Boletin-Especial-6825---Reglamento-del-Campeonato-de-Primera-Division-C-2026.pdf",
+        "article": "7",
+        "visualPage": 3,
+        "oneSeasonAffiliationSuspension": 1,
+        "possibleAdditionalRelegation": 1,
+        "scope": "not simulated in SWOS"
+      },
+      "policy": {
+        "preferOriginalRegion": true,
+        "moveOnlyWhenNecessary": true,
+        "minimumNetTransfers": true,
+        "eligible": "free pool clubs only, no active league member",
+        "preserveRealAffiliation": true,
+        "preferReturnToOriginalRegionWhenPossible": true,
+        "gameException": "pool assignment distinct from real affiliation; PN sporting relegation routing unchanged",
+        "noNewClubs": true,
+        "cupDraw": "four distinct current C pool members, not removed; persist once per edition",
+        "implementation": "reuse generic CE single writer; selection order and transaction validation remain implementation work"
+      }
+    },
+    "researchMatrix": {
+      "rows": [
+        {
+          "name": "Liga Profesional de Fútbol",
+          "participants": 30,
+          "results": 255,
+          "rounds": 20,
+          "weekday": {
+            "n": 237,
+            "counts": [
+              36,
+              25,
+              17,
+              25,
+              27,
+              52,
+              55
+            ],
+            "percent": [
+              15.19,
+              10.55,
+              7.17,
+              10.55,
+              11.39,
+              21.94,
+              23.21
+            ]
+          },
+          "renewal": "01-21",
+          "fm": {
+            "database": "FM27 27.1.1",
+            "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+            "id": 102421,
+            "ca": 61,
+            "pa": 66,
+            "rep": 72,
+            "clubCount": 30,
+            "scale": 99,
+            "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+          },
+          "fields": {
+            "name": "COLLECTED",
+            "participants26": "COLLECTED",
+            "format26": "COLLECTED",
+            "regulation": "COLLECTED_WITH_DOCUMENTED_LIMITS",
+            "movement": "COLLECTED_FIXED_CARDINALITIES_AND_INTERNAL_BALANCE_APPROVED",
+            "qualification": "COLLECTED",
+            "july1": "COLLECTED_RAW_STANDINGS",
+            "roundDates": "COLLECTED",
+            "competitionDays": "COLLECTED_KNOWN_POSTPONEMENTS_EXCLUDED",
+            "evolution": "1996_DEFERRED_INTERMEDIATE_NOT_CERTIFIED",
+            "seasonChange": "GAME_TEMPLATE_2026",
+            "fmCA": "COLLECTED",
+            "fmPA": "COLLECTED",
+            "fmREP": "COLLECTED"
+          }
+        },
+        {
+          "name": "Primera Nacional",
+          "participants": 36,
+          "results": 323,
+          "rounds": 18,
+          "weekday": {
+            "n": 302,
+            "counts": [
+              18,
+              2,
+              0,
+              1,
+              15,
+              110,
+              156
+            ],
+            "percent": [
+              5.96,
+              0.66,
+              0,
+              0.33,
+              4.97,
+              36.42,
+              51.66
+            ]
+          },
+          "renewal": "02-12",
+          "fm": {
+            "database": "FM27 27.1.1",
+            "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+            "id": 102422,
+            "ca": 56,
+            "pa": 60,
+            "rep": 56,
+            "clubCount": 36,
+            "scale": 99,
+            "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+          },
+          "fields": {
+            "name": "COLLECTED",
+            "participants26": "COLLECTED",
+            "format26": "COLLECTED",
+            "regulation": "COLLECTED_WITH_DOCUMENTED_LIMITS",
+            "movement": "COLLECTED_FIXED_CARDINALITIES_AND_INTERNAL_BALANCE_APPROVED",
+            "qualification": "COLLECTED",
+            "july1": "COLLECTED_RAW_STANDINGS",
+            "roundDates": "COLLECTED",
+            "competitionDays": "COLLECTED_KNOWN_POSTPONEMENTS_EXCLUDED",
+            "evolution": "1996_DEFERRED_INTERMEDIATE_NOT_CERTIFIED",
+            "seasonChange": "GAME_TEMPLATE_2026",
+            "fmCA": "COLLECTED",
+            "fmPA": "COLLECTED",
+            "fmREP": "COLLECTED"
+          }
+        },
+        {
+          "name": "Primera B Metropolitana",
+          "participants": 22,
+          "results": 242,
+          "rounds": 22,
+          "weekday": {
+            "n": 231,
+            "counts": [
+              9,
+              14,
+              8,
+              2,
+              27,
+              111,
+              60
+            ],
+            "percent": [
+              3.9,
+              6.06,
+              3.46,
+              0.87,
+              11.69,
+              48.05,
+              25.97
+            ]
+          },
+          "renewal": "02-12",
+          "fm": {
+            "database": "FM27 27.1.1",
+            "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+            "id": 108508,
+            "ca": 52,
+            "pa": 57,
+            "rep": 47,
+            "clubCount": 22,
+            "scale": 99,
+            "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+          },
+          "fields": {
+            "name": "COLLECTED",
+            "participants26": "COLLECTED",
+            "format26": "COLLECTED",
+            "regulation": "COLLECTED_WITH_DOCUMENTED_LIMITS",
+            "movement": "COLLECTED_FIXED_CARDINALITIES_AND_INTERNAL_BALANCE_APPROVED",
+            "qualification": "COLLECTED",
+            "july1": "COLLECTED_RAW_STANDINGS",
+            "roundDates": "COLLECTED",
+            "competitionDays": "COLLECTED_KNOWN_POSTPONEMENTS_EXCLUDED",
+            "evolution": "1996_DEFERRED_INTERMEDIATE_NOT_CERTIFIED",
+            "seasonChange": "GAME_TEMPLATE_2026",
+            "fmCA": "COLLECTED",
+            "fmPA": "COLLECTED",
+            "fmREP": "COLLECTED"
+          }
+        },
+        {
+          "name": "Torneo Federal A",
+          "participants": 37,
+          "results": 255,
+          "rounds": 15,
+          "weekday": {
+            "n": 255,
+            "counts": [
+              9,
+              0,
+              0,
+              1,
+              10,
+              49,
+              186
+            ],
+            "percent": [
+              3.53,
+              0,
+              0,
+              0.39,
+              3.92,
+              19.22,
+              72.94
+            ]
+          },
+          "renewal": "03-19",
+          "fm": {
+            "database": "FM27 27.1.1",
+            "source": "https://www.footballmanagerblog.org/database/fm27/competitions?q=&nationUid=1649&sort=level&direction=asc",
+            "id": 108509,
+            "ca": 49,
+            "pa": 54,
+            "rep": 47,
+            "clubCount": 37,
+            "scale": 99,
+            "scope": "RAW_LIST_VALUES_NOT_RUNTIME"
+          },
+          "fields": {
+            "name": "COLLECTED",
+            "participants26": "COLLECTED",
+            "format26": "COLLECTED",
+            "regulation": "HISTORICAL_FALLBACK_AND_APPROVED_SEED_RULE; BEST_SEVENTH_TIE_PENDING",
+            "movement": "COLLECTED_FIXED_CARDINALITIES_AND_INTERNAL_BALANCE_APPROVED",
+            "qualification": "COLLECTED",
+            "july1": "COLLECTED_RAW_STANDINGS",
+            "roundDates": "COLLECTED",
+            "competitionDays": "COLLECTED_KNOWN_POSTPONEMENTS_EXCLUDED",
+            "evolution": "1996_DEFERRED_INTERMEDIATE_NOT_CERTIFIED",
+            "seasonChange": "GAME_TEMPLATE_2026",
+            "fmCA": "COLLECTED",
+            "fmPA": "COLLECTED",
+            "fmREP": "COLLECTED"
+          }
+        }
+      ],
+      "scope": "Research availability, not canonical insertion readiness",
+      "totals": {
+        "leagueClubs": 125,
+        "initialPoolClubs": 13,
+        "resultsPreCutoff": 1075,
+        "weekdaySample": 1025
+      },
+      "limits": [
+        "59 playable clubs lacked native binding in previous crosswalk",
+        "sanctions and postponement register not exhaustive",
+        "1996 deferred and intermediate evolution not certified",
+        "canonical matrix unchanged",
+        "suspended PN fixture unchanged"
+      ]
+    },
+    "tests": {
+      "status": "ST_JS_PASS",
+      "checks": [
+        "125 member labels",
+        "exact LPF/PN affiliation partition",
+        "1075 cutoff results and unique club/day",
+        "1025 weekday sample counts",
+        "CA hierarchy",
+        "five pool scenarios",
+        "64 cup quota",
+        "additive JSON"
+      ],
+      "countOnlyFourCycleSequences": 625,
+      "countOnlyTransitions": 2500,
+      "notTested": [
+        "club identity assignment and selection order",
+        "Python reader",
+        "CE",
+        "Windows",
+        "gameplay",
+        "CAR"
+      ]
+    }
+  }
 }

@@ -1,3 +1,7 @@
+## 07/12/2026 — Ricerca competizioni: limite delle verifiche (decisione utente)
+
+Una fonte attendibile può bastare, al massimo un confronto con una seconda fonte per lo stesso dato. Non ripetere verifiche dei dati acquisiti; cercare lacune e contraddizioni effettive, chiedere all'utente sui conflitti. Fallback da edizioni precedenti con anno e provenienza espliciti. Restano invariati gate tecnici, cutoff, matrice e separazione ricerca/implementazione.
+
 ## 04/12/2026 — EFEM: uso del fallback storico con appartenenza corrente confermata
 
 ## 04/12/2026 — Individuazione automatica archivi preferiti

@@ -1,3 +1,9 @@
+## 07/12/2026 — ARG research blocks 66–70: consolidated league evidence and decisions
+
+Base 16dcb1a02c8d63dd56af6952ba7dca1335428e46, v00.13.397. Structured evidence and research checklist in `ARG.json#leagueResearchConsolidation20261207`.
+
+66: AFA6608/6812 p1 visual, 64 places, zero TRFA. B historical qualification rule and 6812 typo preserved, C real 2027 contradictory source retained; user chooses random four from current C pool for future editions. 67: real B21→22 and Federal38→37, 2027 reform announcement kept apart from game fixed sizes. 68: LPF 30/30 affiliations from dated source; PN20/16 historical positive evidence, exact partition. 69: user-approved fixed 30/36/22/37 and pools6/7; five compensating cases, no lower-tier simulation, actual C art7 p3 visual one temporary suspension and possible additional relegation. Internal pool transfer 2−x restores sizes, original region preferred, free clubs only as needed, real affiliation unchanged. Copa draw does not consume pool; no direct TRFA place. 70: 2025 hosting fallback, approved 2026 seeds15–24 exact PPG then draw; distinct best-seventh tie still unresolved. One reliable source sufficient, at most one comparison. Research matrix updated with 1075 preSTART results/1025 weekday observations, renewal and FM. 1996 deferred, intermediate history not certified. ST JS PASS; 625 four-cycle count sequences only, no identity assignment or runtime test. Canonical matrix unchanged; 59 native bindings missing in earlier audit. No Windows/gameplay/CAR proof.
+
 ## 07/12/2026 — ARG research blocks 61–65: playable leagues before cups
 
 Base 2e54bcfb3be723ec20d8b32ac14906026caec4c6, v00.13.397. Structured evidence in `ARG.json#leagueClosureReview20261207`; research only, no automatic V/P/I promotion.

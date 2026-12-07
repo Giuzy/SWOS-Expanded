@@ -2,7 +2,7 @@
 
 **Mandatory precheck:** read the matching RG and RG-T sections, dependencies, prior fixes and failed attempts across all parts before modifications. The index alone is not the regression guide. Search all `docs/REGRESSION_HISTORY_AND_DEPENDENCIES_PART_*.md` for the relevant RG identifiers. Original sequence and content are retained. New entries go at the top of the current part (PART_06); when it approaches 450 KB, create another bounded part and update this index. Do not duplicate history or discard evidence.
 
-- [Part 6 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_06.md) — 6236 bytes; begins: ## 07/12/2026 — RG-MATRIX-COMPETITION-SHARDS / RG-CE-ROUND-TEMPLATE / RG-CE-ABANDONED-MATCH / RG-EFEM-BOOKMARK-COUNTRY-SCOPE: ARG 51–55
+- [Part 6 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_06.md) — 7323 bytes; begins: ## 07/12/2026 — RG-MATRIX-COMPETITION-SHARDS / RG-CE-MOVEMENT-308 / RG-CE-POOL-CROSS-REGION-308 / RG-CE-ROUND-TEMPLATE: ARG 56–60
 - [Part 5](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_05.md) — 447746 bytes; begins: ### ARG 2627 — verifica giorni di gara (blocchi 21–25)
 - [Part 1](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_01.md) — 448808 bytes; begins: ## 01/12/2026 — RG-CE-DEFINITION-IMPORT / RG-CE-CALENDAR-UPGRADE-354: importer v1 read-only candidate
 - [Part 2](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_02.md) — 411466 bytes; begins: ## 23/11/2026 — RG-CE-SAVE-SNAPSHOT v00.13.288: SNAPSHOT IMMUTABILE (FASE 2b) + FORWARD CONCORRENTE (FASE 3), IMPLEMENTATI MA GATED (SOURCE + TEST ISOLATI + BUILD OK; EQUIVALENZA RUNTIME E GAMEPLAY NON PROVATI)

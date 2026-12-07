@@ -24839,5 +24839,977 @@
       "FM cups and renewal dates",
       "CE gate"
     ]
+  },
+  "playableTierScope20261207": {
+    "blocks": [
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "source": "User 07/12/2026: all parallel divisions of a level or none; ARG ends at level 3; club data except players",
+    "status": "RESEARCH_SCOPE_APPROVED_POOL_PROPOSAL_NOT_ACTIVATED",
+    "activeResearchCompetitions": [
+      "Liga Profesional de Fútbol",
+      "Primera Nacional",
+      "Primera B Metropolitana",
+      "Torneo Federal A",
+      "Copa Argentina",
+      "Trofeo de Campeones",
+      "Supercopa Argentina",
+      "Supercopa Internacional",
+      "Recopa de Campeones"
+    ],
+    "activeLeagues": [
+      {
+        "name": "Liga Profesional de Fútbol",
+        "level": 1,
+        "clubs": 30
+      },
+      {
+        "name": "Primera Nacional",
+        "level": 2,
+        "clubs": 36
+      },
+      {
+        "name": "Primera B Metropolitana",
+        "level": 3,
+        "clubs": 22
+      },
+      {
+        "name": "Torneo Federal A",
+        "level": 3,
+        "clubs": 37
+      }
+    ],
+    "outOfPlayableScope": [
+      {
+        "name": "Primera C",
+        "role": "pool evidence only"
+      },
+      {
+        "name": "Torneo Regional Federal Amateur",
+        "role": "pool evidence only"
+      },
+      {
+        "name": "Torneo Promocional Amateur",
+        "role": "outside scope, preserve previous evidence"
+      }
+    ],
+    "nominalActiveLeagueClubs": 125,
+    "nativeCandidates": 66,
+    "missingLeagueClubs": 59,
+    "cutoff": {
+      "activeMatches": 1118,
+      "leagueMatches": 1075,
+      "cupMatches": 43,
+      "excludedPrimeraCResearchMatches": 238
+    },
+    "poolCandidates": {
+      "B": {
+        "initialSize": 6,
+        "ordinaryRelegations": 2,
+        "maximumFirstCyclePromotions": 4,
+        "minWithReserve": 5,
+        "additionalCupConstraint": "four C-source cup places; six initial preserves four after worst first-cycle net loss",
+        "fmReference": {
+          "ca": 47,
+          "pa": 53,
+          "rep": 42
+        },
+        "clubs": [
+          {
+            "sourceLabel": "Claypole",
+            "locality": "Claypole",
+            "stadium": "Rodolfo Capocasa",
+            "capacity": 3000,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 20,
+            "reason": "retain 2026 Copa Argentina entrant"
+          },
+          {
+            "sourceLabel": "Sportivo Barracas",
+            "locality": "Barracas",
+            "stadium": "Tres de Febrero",
+            "capacity": 19000,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 25,
+            "reason": "retain 2026 Copa Argentina entrant"
+          },
+          {
+            "sourceLabel": "Centro Español",
+            "locality": "Villa Sarmiento",
+            "stadium": "Carlos Sacaan",
+            "capacity": 5470,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 29,
+            "reason": "29 raw points at cutoff; no official promotion ranking inferred"
+          },
+          {
+            "sourceLabel": "Berazategui",
+            "locality": "Berazategui",
+            "stadium": "Norman Lee",
+            "capacity": 10000,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 29,
+            "reason": "29 raw points at cutoff; no official promotion ranking inferred"
+          },
+          {
+            "sourceLabel": "Cañuelas",
+            "locality": "Cañuelas",
+            "stadium": "Jorge Arin",
+            "capacity": 1500,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 29,
+            "reason": "29 raw points at cutoff; no official promotion ranking inferred"
+          },
+          {
+            "sourceLabel": "Luján",
+            "locality": "Luján",
+            "stadium": "1.º de Abril",
+            "capacity": 2000,
+            "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED",
+            "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)",
+            "membershipSource": "https://www.afa.com.ar/es/posts/primera-c-fixture-para-la-temporada-2026",
+            "rawCutoffPoints": 29,
+            "reason": "29 raw points at cutoff; no official promotion ranking inferred"
+          }
+        ]
+      },
+      "Federal": {
+        "initialSize": 7,
+        "ordinaryRelegations": 4,
+        "maximumFirstCyclePromotions": 6,
+        "minWithReserve": 7,
+        "fmReference": {
+          "ca": 45,
+          "pa": 50,
+          "rep": 42
+        },
+        "membershipCrossCheck": "https://afacffa.com.ar/federal-a-2026-zonas-definidas-para-una-nueva-temporada/",
+        "finalResultsSource": "https://www.afa.com.ar/es/posts/arbitros-y-cronograma-para-el-torneo-regional-amateur",
+        "clubs": [
+          {
+            "sourceLabel": "La Amistad",
+            "locality": "Cipolletti, Río Negro",
+            "stadium": "Predio La Amistad",
+            "capacity": null,
+            "capacityObservations": [
+              {
+                "value": 500,
+                "scope": "2024 match attendance, NOT certified stadium capacity",
+                "source": "https://www.lmcipolletti.com/deportes/la-amistad-va-todo-gano-el-bicampeonato-la-liga-confluencia-n1159817"
+              }
+            ],
+            "stadiumSource": "https://www.estadiosdeargentina.com.ar/cancha-la-amistad-de-cipolletti/",
+            "edition": "2025/26",
+            "membershipSource": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+            "reason": "national finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "Ferro Carril Oeste",
+            "locality": "General Pico, La Pampa",
+            "stadium": "El Coloso del Barrio Talleres",
+            "capacity": 17000,
+            "stadiumSource": "https://ligasargentinas.com.ar/club/ferro-carril-oeste-pico",
+            "edition": "2025/26",
+            "membershipSource": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+            "reason": "national finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "Juventud Unida",
+            "locality": "Gualeguaychú, Entre Ríos",
+            "stadium": "Estadio de los Eucaliptos / La Vía",
+            "capacity": null,
+            "capacityObservations": [
+              {
+                "value": 10000,
+                "source": "https://es.wikipedia.org/wiki/Club_Deportivo_Juventud_Unida"
+              },
+              {
+                "value": 5000,
+                "source": "https://ligasargentinas.com.ar/club/juventud-unida-gualeguaychu",
+                "stadiumLabel": "Luis Delfino"
+              }
+            ],
+            "stadiumSource": "https://www.transfermarkt.com.ar/cd-juventud-unida-gualeguaychu-/stadion/verein/26299",
+            "edition": "2025/26",
+            "membershipSource": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+            "reason": "national finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "General Paz Juniors",
+            "locality": "Córdoba",
+            "stadium": "Carlos Lalo Lacasia",
+            "capacity": null,
+            "capacityObservations": [
+              {
+                "value": 15000,
+                "source": "https://www.generalpazjuniors.com.ar/historia/"
+              },
+              {
+                "value": 16000,
+                "source": "https://www.copaargentina.org/es/equipos/235_General-Paz-Juniors.html"
+              }
+            ],
+            "stadiumSource": "https://pulsoenvivo.com/regional/club/general-paz-juniors-cordoba",
+            "edition": "2025/26",
+            "membershipSource": "https://afacffa.com.ar/el-regional-amateur-ya-tiene-a-sus-8-finalistas/",
+            "reason": "national finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "Guaraní Antonio Franco",
+            "locality": "Posadas, Misiones",
+            "stadium": "Clemente Argentino Fernández de Oliveira",
+            "capacity": 12000,
+            "stadiumSource": "https://www.copaargentina.org/es/equipos/231_Guarani-AF-.html",
+            "edition": "2025/26",
+            "membershipSource": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+            "reason": "regional finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "Racing Athletic Club",
+            "locality": "Olavarría, Buenos Aires",
+            "stadium": "José Buglione Martinese",
+            "capacity": null,
+            "capacityObservations": [
+              {
+                "value": 15000,
+                "source": "https://es.wikipedia.org/wiki/Racing_Athletic_Club"
+              },
+              {
+                "value": 11000,
+                "source": "https://www.transfermarkt.com.ar/racing-de-olavarria/stadion/verein/14603"
+              }
+            ],
+            "stadiumSource": "https://pulsoenvivo.com/regional/club/racing-athletic-club-olavarria",
+            "edition": "2025/26",
+            "membershipSource": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+            "reason": "regional finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          },
+          {
+            "sourceLabel": "Boxing Club",
+            "locality": "Río Gallegos, Santa Cruz",
+            "stadium": "Emilio Pichón Guatti",
+            "capacity": null,
+            "capacityObservations": [
+              {
+                "value": 1500,
+                "source": "https://oncepatagonico.com.ar/asociacion-atletica-boxing-club/"
+              },
+              {
+                "value": 3500,
+                "source": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Atl%C3%A9tico_Boxing_Club"
+              }
+            ],
+            "stadiumSource": "https://www.estadiosdeargentina.com.ar/cancha-de-boxing-club-de-rio-gallegos/",
+            "edition": "2025/26",
+            "membershipSource": "https://altoquedeportes.com.ar/definidas-las-finales-del-regional-amateur/",
+            "reason": "regional finalist not promoted",
+            "status": "P_REAL_CLUB_NOT_NATIVE_BOUND"
+          }
+        ]
+      },
+      "status": "P_PROPOSED_INITIAL_DIMENSIONS_NOT_RUNTIME"
+    },
+    "balanceModel": {
+      "status": "GAME_DESIGN_CANDIDATE",
+      "scenarios": [
+        {
+          "PNtoB": 0,
+          "PNtoFederal": 4,
+          "B": {
+            "poolPromotions": 4,
+            "poolRelegations": 2,
+            "poolEnd": 4
+          },
+          "Federal": {
+            "poolPromotions": 4,
+            "poolRelegations": 6,
+            "poolEnd": 9
+          }
+        },
+        {
+          "PNtoB": 1,
+          "PNtoFederal": 3,
+          "B": {
+            "poolPromotions": 3,
+            "poolRelegations": 2,
+            "poolEnd": 5
+          },
+          "Federal": {
+            "poolPromotions": 4,
+            "poolRelegations": 5,
+            "poolEnd": 8
+          }
+        },
+        {
+          "PNtoB": 2,
+          "PNtoFederal": 2,
+          "B": {
+            "poolPromotions": 2,
+            "poolRelegations": 2,
+            "poolEnd": 6
+          },
+          "Federal": {
+            "poolPromotions": 4,
+            "poolRelegations": 4,
+            "poolEnd": 7
+          }
+        },
+        {
+          "PNtoB": 3,
+          "PNtoFederal": 1,
+          "B": {
+            "poolPromotions": 2,
+            "poolRelegations": 3,
+            "poolEnd": 7
+          },
+          "Federal": {
+            "poolPromotions": 5,
+            "poolRelegations": 4,
+            "poolEnd": 6
+          }
+        },
+        {
+          "PNtoB": 4,
+          "PNtoFederal": 0,
+          "B": {
+            "poolPromotions": 2,
+            "poolRelegations": 4,
+            "poolEnd": 8
+          },
+          "Federal": {
+            "poolPromotions": 6,
+            "poolRelegations": 4,
+            "poolEnd": 5
+          }
+        }
+      ],
+      "assumptions": "2 promotions from each branch and 4 total PN relegations, ordinary B2/Federal4 exchanges, adjust net balance, division sizes 22 and 37 fixed. Pool capacity not guaranteed indefinitely. Existing CE selection policy must be checked; no invented sporting result."
+    },
+    "cupDependency": {
+      "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6812---Clasificacion-y-Sistema-de-Disputa-Copa-Argentina-2027.pdf",
+      "quota64": {
+        "LPF": 30,
+        "PN": 15,
+        "B": 5,
+        "Federal": 10,
+        "C": 4
+      },
+      "initial2026": {
+        "pool": [
+          "Claypole",
+          "Sportivo Barracas"
+        ],
+        "nowInB": [
+          "Camioneros",
+          "Ituzaingó"
+        ],
+        "preserveDraw": true
+      },
+      "future": "4 C places require explicit GAME_RULE for pool selection; do not generate C league or reduce/reallocate quota without approval",
+      "status": "P"
+    },
+    "clubMetadata": {
+      "status": "P_RESEARCH_ONLY",
+      "requiredFields": [
+        "exact real identity/full and short names, country, city, affiliation and membership",
+        "stable native UUID/ordinal/global slot only after mapping",
+        "stadium name/capacity",
+        "home and away kit pattern and colors",
+        "crest source/license/validated local asset",
+        "manager and chairman identity, at cutoff when required",
+        "club reputation, finances/budget and training/youth/coaching/recruitment from authorized sources",
+        "formation/tactics only where source provides preferred values"
+      ],
+      "nativeExisting": {
+        "path": "data_json/worlds/2627/teams/ARGENTINA.json",
+        "blob": "530dd3b14c7daaddbb6b23d407a7fc360f1b5ea3",
+        "records": 66,
+        "metadata": "preserve existing team-level data; no player copying"
+      },
+      "existingEfem": {
+        "path": "SWOS_Roster_Research/results_2627/countries/ARG.json",
+        "blob": "c7dc950c779102bf4d97163ede392b6ebdd98747",
+        "records": 9,
+        "fieldCounts": {
+          "coaching": 9,
+          "name": 9,
+          "recruit": 9,
+          "reputation": 9,
+          "training": 9,
+          "youth": 9,
+          "youthIntake": 9
+        },
+        "scope": "existing source candidates not automatically bound"
+      },
+      "newLeagueCandidates": [
+        {
+          "competition": "Primera B Metropolitana",
+          "source": "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)",
+          "license": "CC BY-SA 4.0",
+          "clubs": [
+            {
+              "sourceLabel": "Argentino de Merlo",
+              "locality": "Merlo",
+              "stadium": "Juan Carlos Brieva",
+              "capacity": 11000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Argentino de Quilmes",
+              "locality": "Quilmes",
+              "stadium": "Argentino de Quilmes",
+              "capacity": 7000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Arsenal",
+              "locality": "Sarandí",
+              "stadium": "Julio Humberto Grondona",
+              "capacity": 16300,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Brown de Adrogué",
+              "locality": "Adrogué",
+              "stadium": "Lorenzo Arandilla",
+              "capacity": 4500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Comunicaciones",
+              "locality": "Buenos Aires",
+              "stadium": "Alfredo Ramos",
+              "capacity": 3500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Defensores Unidos",
+              "locality": "Zárate",
+              "stadium": "Mario Losinno",
+              "capacity": 6000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Deportivo Armenio",
+              "locality": "Ingeniero Maschwitz",
+              "stadium": "Armenia",
+              "capacity": 10500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Deportivo Camioneros",
+              "locality": "9 de Abril",
+              "stadium": "Hugo Moyano",
+              "capacity": 5000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Deportivo Laferrere",
+              "locality": "Laferrere",
+              "stadium": "Ciudad de Laferrere",
+              "capacity": 13000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Deportivo Merlo",
+              "locality": "Parque San Martín",
+              "stadium": "José Manuel Moreno",
+              "capacity": 10000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Dock Sud",
+              "locality": "Dock Sud",
+              "stadium": "De los Inmigrantes",
+              "capacity": 9500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Excursionistas",
+              "locality": "Buenos Aires",
+              "stadium": "Excursionistas",
+              "capacity": 7200,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Flandria",
+              "locality": "Jáuregui",
+              "stadium": "Carlos V",
+              "capacity": 5000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Ituzaingó",
+              "locality": "Ituzaingó",
+              "stadium": "Carlos Sacaan",
+              "capacity": 5470,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Liniers",
+              "locality": "San Justo",
+              "stadium": "Juan Antonio Arias",
+              "capacity": 3500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Real Pilar",
+              "locality": "Pilar",
+              "stadium": "Carlos Barraza",
+              "capacity": 10000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "San Martín (B)",
+              "locality": "Burzaco",
+              "stadium": "Francisco Boga",
+              "capacity": 6500,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sportivo Italiano",
+              "locality": "Ciudad Evita",
+              "stadium": "República de Italia",
+              "capacity": 7000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Talleres (RdE)",
+              "locality": "Remedios de Escalada",
+              "stadium": "Pablo Comelli",
+              "capacity": 13000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "UAI Urquiza",
+              "locality": "Villa Lynch",
+              "stadium": "Monumental de Villa Lynch",
+              "capacity": 1000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Villa Dálmine",
+              "locality": "Campana",
+              "stadium": "El Coliseo de Mitre y Puccini",
+              "capacity": 11250,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Villa San Carlos",
+              "locality": "Berisso",
+              "stadium": "Genacio Sálice",
+              "capacity": 6000,
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            }
+          ]
+        },
+        {
+          "competition": "Torneo Federal A",
+          "source": "https://es.wikipedia.org/wiki/Torneo_Federal_A_2026",
+          "license": "CC BY-SA 4.0",
+          "clubs": [
+            {
+              "sourceLabel": "9 de Julio (R)",
+              "locality": "Rafaela",
+              "stadium": "Germán Solterman",
+              "capacity": 8000,
+              "localLeague": "Liga Rafaelina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Atlético Escobar",
+              "locality": "Ingeniero Maschwitz",
+              "stadium": "Armenia",
+              "capacity": 8000,
+              "localLeague": "Liga Escobarense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Defensores de Belgrano (VR)",
+              "locality": "Villa Ramallo",
+              "stadium": "Salomón Boeseldín",
+              "capacity": 3000,
+              "localLeague": "Liga Nicoleña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Douglas Haig",
+              "locality": "Pergamino",
+              "stadium": "Miguel Morales",
+              "capacity": 16000,
+              "localLeague": "Liga de Pergamino",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "El Linqueño",
+              "locality": "Lincoln",
+              "stadium": "Leonardo Costa",
+              "capacity": 6500,
+              "localLeague": "Liga de Lincoln",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Gimnasia y Esgrima (C)",
+              "locality": "Chivilcoy",
+              "stadium": "José María Paz",
+              "capacity": 2000,
+              "localLeague": "Liga Chivilcoyana",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Gimnasia y Esgrima (CdU)",
+              "locality": "Concepción del Uruguay",
+              "stadium": "Manuel y Ramón Núñez",
+              "capacity": 9000,
+              "localLeague": "Liga de Concepción del Uruguay",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Independiente (C)",
+              "locality": "Chivilcoy",
+              "stadium": "Raúl Orlando Lungarzo",
+              "capacity": 4000,
+              "localLeague": "Liga Chivilcoyana",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sportivo Las Parejas",
+              "locality": "Las Parejas",
+              "stadium": "4 de Septiembre",
+              "capacity": 7000,
+              "localLeague": "Liga Cañadense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sportivo Belgrano",
+              "locality": "San Francisco",
+              "stadium": "Juan Pablo Francia",
+              "capacity": 15500,
+              "localLeague": "Liga de San Francisco",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Bartolomé Mitre (P)",
+              "locality": "Posadas",
+              "stadium": "Ernesto Cucchiaroni",
+              "capacity": 7000,
+              "localLeague": "Liga Posadeña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Boca Unidos",
+              "locality": "Corrientes",
+              "stadium": "Leoncio Benítez",
+              "capacity": 18000,
+              "localLeague": "Liga Correntina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Defensores de Vilelas",
+              "locality": "Puerto Vilelas",
+              "stadium": "Pedro Álvarez",
+              "capacity": 1300,
+              "localLeague": "Liga Chaqueña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Juventud Antoniana",
+              "locality": "Salta",
+              "stadium": "Fray Honorato Pistoia",
+              "capacity": 12000,
+              "localLeague": "Liga Salteña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "San Martín (F)",
+              "locality": "Formosa",
+              "stadium": "17 de Octubre",
+              "capacity": 3000,
+              "localLeague": "Liga Formoseña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sarmiento (LB)",
+              "locality": "La Banda",
+              "stadium": "Ciudad de La Banda",
+              "capacity": 8000,
+              "localLeague": "Liga Santiagueña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sarmiento (R)",
+              "locality": "Resistencia",
+              "stadium": "Centenario",
+              "capacity": 25000,
+              "localLeague": "Liga Chaqueña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sol de América (F)",
+              "locality": "Formosa",
+              "stadium": "Sol de América",
+              "capacity": 12000,
+              "localLeague": "Liga Formoseña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Tucumán Central",
+              "locality": "San Miguel de Tucumán",
+              "stadium": "Tucumán Central",
+              "capacity": 4500,
+              "localLeague": "Liga Tucumana",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Argentino (MM)",
+              "locality": "Monte Maíz",
+              "stadium": "Modesto Marrone",
+              "capacity": 5500,
+              "localLeague": "Liga Beccar Varela",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Atenas (RC)",
+              "locality": "Río Cuarto",
+              "stadium": "9 de Julio",
+              "capacity": 7000,
+              "localLeague": "Liga Regional de Río Cuarto",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Cipolletti",
+              "locality": "Cipolletti",
+              "stadium": "La Visera de Cemento",
+              "capacity": 12000,
+              "localLeague": "Liga Deportiva Confluencia",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Costa Brava",
+              "locality": "General Pico",
+              "stadium": "Nuevo Pacaembú",
+              "capacity": 6500,
+              "localLeague": "Liga Pampeana",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Deportivo Rincón",
+              "locality": "Rincón de los Sauces",
+              "stadium": "Elías Moisés Gómez",
+              "capacity": 400,
+              "localLeague": "Liga del Neuquén",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "FADEP",
+              "locality": "Russell",
+              "stadium": "Predio Social y Deportivo FADEP",
+              "capacity": 1000,
+              "localLeague": "Liga Mendocina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Huracán Las Heras",
+              "locality": "Las Heras",
+              "stadium": "General San Martín",
+              "capacity": 10000,
+              "localLeague": "Liga Mendocina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Juventud Unida Universitario",
+              "locality": "San Luis",
+              "stadium": "Mario Sebastián Diez",
+              "capacity": 7000,
+              "localLeague": "Liga Sanluiseña",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "San Martín (SM)",
+              "locality": "San Martín",
+              "stadium": "Libertador General San Martín",
+              "capacity": 8782,
+              "localLeague": "Liga Mendocina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Alvarado",
+              "locality": "Mar del Plata",
+              "stadium": "José María Minella",
+              "capacity": 35180,
+              "localLeague": "Liga Marplatense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Círculo Deportivo",
+              "locality": "Comandante Otamendi",
+              "stadium": "Guillermo Trama",
+              "capacity": 300,
+              "localLeague": "Liga Marplatense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Germinal",
+              "locality": "Rawson",
+              "stadium": "El Fortín",
+              "capacity": 10000,
+              "localLeague": "Liga del Valle del Chubut",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Guillermo Brown",
+              "locality": "Puerto Madryn",
+              "stadium": "Raúl Conti",
+              "capacity": 14500,
+              "localLeague": "Liga del Valle del Chubut",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Kimberley",
+              "locality": "Mar del Plata",
+              "stadium": "José Alberto Valle",
+              "capacity": 1500,
+              "localLeague": "Liga Marplatense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Olimpo",
+              "locality": "Bahía Blanca",
+              "stadium": "Roberto Natalio Carminatti",
+              "capacity": 18000,
+              "localLeague": "Liga del Sur",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Ramón Santamarina",
+              "locality": "Tandil",
+              "stadium": "Municipal General San Martín",
+              "capacity": 8762,
+              "localLeague": "Liga Tandilense",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Sol de Mayo (V)",
+              "locality": "Viedma",
+              "stadium": "Sol de Mayo",
+              "capacity": 5000,
+              "localLeague": "Liga Rionegrina",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            },
+            {
+              "sourceLabel": "Villa Mitre",
+              "locality": "Bahía Blanca",
+              "stadium": "El Fortín",
+              "capacity": 7000,
+              "localLeague": "Liga del Sur",
+              "status": "P_SOURCE_FACTS_NOT_CUTOFF_OR_NATIVE_CERTIFIED"
+            }
+          ]
+        }
+      ],
+      "newPoolCandidates": "poolCandidates.B/Federal.clubs",
+      "sourceNote": "Published locality/stadium/capacity are candidates; match venue not necessarily owned stadium or approved capacity. Shared venue Armenia has different reported capacities, retain both. No current staff, kit, crest file, finances or individual rating invented. No player data added.",
+      "newClubCandidates": 72,
+      "sourceShortLabelConflicts": [],
+      "remaining": "verify cutoff and native identity, collect kit/crest/manager/board/finance/reputation/facilities gaps for new clubs, preserve old club metadata and avoid players"
+    },
+    "historyRefs": [
+      "docs/competition_research/history/league_versions/SOUTH_AMERICA/ARG.json",
+      "docs/competition_research/history/transitions/SOUTH_AMERICA/ARG.json"
+    ],
+    "matrixScope": {
+      "name": {
+        "V": 9,
+        "P": 0,
+        "I": 0,
+        "NA": 0
+      },
+      "identity": {
+        "V": 9,
+        "P": 0,
+        "I": 0,
+        "NA": 0
+      },
+      "participants": {
+        "V": 2,
+        "P": 7,
+        "I": 0,
+        "NA": 0
+      },
+      "format": {
+        "V": 8,
+        "P": 1,
+        "I": 0,
+        "NA": 0
+      },
+      "regulation": {
+        "V": 0,
+        "P": 9,
+        "I": 0,
+        "NA": 0
+      },
+      "movement": {
+        "V": 0,
+        "P": 4,
+        "I": 0,
+        "NA": 5
+      },
+      "qualification": {
+        "V": 0,
+        "P": 9,
+        "I": 0,
+        "NA": 0
+      },
+      "july1": {
+        "V": 4,
+        "P": 5,
+        "I": 0,
+        "NA": 0
+      },
+      "roundDates": {
+        "V": 0,
+        "P": 9,
+        "I": 0,
+        "NA": 0
+      },
+      "competitionDays": {
+        "V": 0,
+        "P": 5,
+        "I": 4,
+        "NA": 0
+      },
+      "evolution": {
+        "V": 0,
+        "P": 0,
+        "I": 9,
+        "NA": 0
+      },
+      "seasonChange": {
+        "V": 0,
+        "P": 9,
+        "I": 0,
+        "NA": 0
+      }
+    }
   }
 }

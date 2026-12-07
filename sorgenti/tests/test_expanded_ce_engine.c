@@ -1089,8 +1089,24 @@ static void test_joint_rounds(void)
     assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED);
     for(i=0u;i<R()->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&R()->fixtures[i];
-        if(ExpandedEditionKey_Equal(f->key.edition,e->key) &&
-           EXP_CE_STAGE_GROUP(f->key.stage)==EXP_CE_CROSS_GROUP)++cross;
+        if(ExpandedEditionKey_Equal(f->key.edition,e->key)) {
+            uint32_t hs=0u,as=0u;
+            assert(ExpCe_FixtureTableStages(f,&hs,&as));
+            if(EXP_CE_STAGE_GROUP(f->key.stage)==EXP_CE_CROSS_GROUP) {
+                ExpandedUniversalFixture bad=*f;
+                uint32_t h=hs,a=as;
+                ++cross;
+                assert(hs!=as && (hs==EXP_CE_STAGE(0u,1u) || hs==EXP_CE_STAGE(0u,2u)) &&
+                       (as==EXP_CE_STAGE(0u,1u) || as==EXP_CE_STAGE(0u,2u)));
+                bad.home=f->away;bad.away=f->home;
+                assert(ExpCe_FixtureTableStages(&bad,&h,&a) && h==as && a==hs);
+                bad.away=bad.home;
+                assert(!ExpCe_FixtureTableStages(&bad,&h,&a) && h==as && a==hs);
+                bad=*f;bad.away.stable_club=UINT32_MAX;
+                assert(!ExpCe_FixtureTableStages(&bad,&h,&a) && h==as && a==hs);
+                assert(!ExpCe_TableRules(e->key,f->key.stage,&tr));
+            } else assert(hs==f->key.stage && as==f->key.stage);
+        }
     }
     assert(cross==4u && s_ran_n==6u && !s_dupes);
     for(g=1u;g<=2u;++g) {

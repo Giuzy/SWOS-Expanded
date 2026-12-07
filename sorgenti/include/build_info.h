@@ -387,7 +387,10 @@
  * shared inter-group stage; one fixture, points in both tables, aggregate
  * includes it once. Fixed-capacity regional movement staging uses the
  * existing transaction planner. No ARG activation or Windows/gameplay proof. */
-#define SWOS_EXPANDED_VERSION "00.13.400"
+/* v401 candidate: joint fixture economic rank reads both canonical group
+ * tables, ordinary fixture arithmetic unchanged. Opt-in grouped history
+ * reader; historical loader and ARG activation pending. Windows/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.401"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

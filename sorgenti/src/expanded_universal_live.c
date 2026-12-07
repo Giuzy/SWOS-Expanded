@@ -559,11 +559,13 @@ static int exp_live_equal_regular_points(const ExpandedUniversalFixture *f)
     }
     return h>=0 && a>=0 && rows[h].points==rows[a].points;
 }
-/* Before claim: obtain both positions from the SAME canonical CE table.
- * Original OG threshold: leading row has played >=10; original 16-player
- * average price and strict greater-than comparison. No table, no offset. */
-static void exp_live_economic(const ExpandedUniversalFixture *f,
-    ExpandedUniversalNativeMatch *ctx,int human,ExpandedClubKey manager)
+/* Before claim: use the same canonical CE table for ordinary fixtures,
+ * and each participant's own listed table for an inter-group fixture.
+ * Original OG threshold (leading row has played >=10), native 16-player
+ * price and strict greater-than comparison stay unchanged. */
+static int exp_live_economic_table(const ExpandedUniversalFixture *f,
+    uint32_t stage,int human,ExpandedClubKey manager,int want_home,int want_away,
+    int16_t *home_offset,int16_t *away_offset)
 {
     ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
     ExpCeTableRules tr;
@@ -572,22 +574,39 @@ static void exp_live_economic(const ExpandedUniversalFixture *f,
     uint32_t n=0u;
     int h=-1,a=-1,he=0,ae=0;
     extern uint16_t GetAveragePlayerPrice(TeamFileEx *);
-    if(!r || !ExpCe_TableRules(f->key.edition,f->key.stage,&tr) ||
-       !ExpCeTable_Compute(r,f->key.edition,f->key.stage,&tr,
+    if(!r || !ExpCe_TableRules(f->key.edition,stage,&tr) ||
+       !ExpCeTable_Compute(r,f->key.edition,stage,&tr,
            ExpandedUniversalLive_ClubNameCompare,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) ||
-       n<2u || rows[0].played<10u)return;
+       n<2u)return 0;
+    /* Before the OG threshold the table has no economic offset. */
+    if(rows[0].played<10u)return 1;
     for(uint32_t i=0;i<n;++i) {
         TeamFileEx *team=human && ExpandedClubKey_Equal(manager,rows[i].club)?
             &_careerTeam:ExpandedUniversalCatalog_Roster(rows[i].club);
-        if(!team)return; /* no partial price population */
+        if(!team)return 0; /* no partial price population */
         prices[i]=GetAveragePlayerPrice(team);
         if(ExpandedClubKey_Equal(rows[i].club,f->home)){h=(int)i;hp=prices[i];}
         if(ExpandedClubKey_Equal(rows[i].club,f->away)){a=(int)i;ap=prices[i];}
     }
-    if(h<0 || a<0)return;
+    if((want_home && h<0) || (want_away && a<0))return 0;
     for(uint32_t i=0;i<n;++i) {he+=prices[i]>hp;ae+=prices[i]>ap;}
-    ctx->economic_home=MatchSim_PriceRankOffset((int16_t)(he-h),(int16_t)n);
-    ctx->economic_away=MatchSim_PriceRankOffset((int16_t)(ae-a),(int16_t)n);
+    if(want_home)*home_offset=MatchSim_PriceRankOffset((int16_t)(he-h),(int16_t)n);
+    if(want_away)*away_offset=MatchSim_PriceRankOffset((int16_t)(ae-a),(int16_t)n);
+    return 1;
+}
+static void exp_live_economic(const ExpandedUniversalFixture *f,
+    ExpandedUniversalNativeMatch *ctx,int human,ExpandedClubKey manager)
+{
+    uint32_t hs,as;
+    int16_t h=0,a=0;
+    if(!ExpCe_FixtureTableStages(f,&hs,&as))return;
+    if(hs==as) {
+        if(!exp_live_economic_table(f,hs,human,manager,1,1,&h,&a))return;
+    } else {
+        if(!exp_live_economic_table(f,hs,human,manager,1,0,&h,&a) ||
+           !exp_live_economic_table(f,as,human,manager,0,1,&h,&a))return;
+    }
+    ctx->economic_home=h;ctx->economic_away=a;
 }
 static ExpandedUniversalResult run_match(
     const ExpandedUniversalFixture *f,int interactive,int cpu_batch)

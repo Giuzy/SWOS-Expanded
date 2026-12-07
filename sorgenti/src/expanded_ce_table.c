@@ -5,7 +5,7 @@
 
 typedef struct HistoryRule {
     ExpandedEditionKey edition;
-    uint32_t played,count;
+    uint32_t stage,carry_stage,played,count;
     ExpCeInitialDeduction *deductions;
 } HistoryRule;
 static HistoryRule *s_history;
@@ -16,18 +16,34 @@ void ExpCeTable_HistoryReset(void)
     for(i=0;i<s_history_n;++i)free(s_history[i].deductions);
     free(s_history);s_history=NULL;s_history_n=0;
 }
-int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
-    const ExpCeInitialDeduction *deductions,uint32_t count)
+static const HistoryRule *history_find(ExpandedEditionKey edition,uint32_t stage)
+{
+    uint32_t i;
+    for(i=0;i<s_history_n;++i)
+        if(s_history[i].stage==stage && ExpandedEditionKey_Equal(s_history[i].edition,edition))
+            return &s_history[i];
+    return NULL;
+}
+int ExpCeTable_HistoryAddStage(ExpandedEditionKey edition,uint32_t stage,
+    uint32_t carry_stage,uint32_t played,const ExpCeInitialDeduction *deductions,uint32_t count)
 {
     HistoryRule *rules;
     ExpCeInitialDeduction *copy=NULL;
     uint32_t i,j;
-    if(!played || (count&&!deductions))return 0;
-    for(i=0;i<s_history_n;++i)
-        if(ExpandedEditionKey_Equal(s_history[i].edition,edition))return 0;
+    if((count&&!deductions) || !EXP_CE_STAGE_GROUP(stage) ||
+       EXP_CE_STAGE_GROUP(stage)==EXP_CE_KO_GROUP || history_find(edition,stage))return 0;
+    if(EXP_CE_STAGE_GROUP(stage)==EXP_CE_CROSS_GROUP && (carry_stage || count))return 0;
+    if(carry_stage && (EXP_CE_STAGE_GROUP(stage)>2u ||
+       carry_stage!=EXP_CE_STAGE(EXP_CE_STAGE_PHASE(stage),EXP_CE_CROSS_GROUP)))return 0;
+    if(!carry_stage && EXP_CE_STAGE_GROUP(stage)!=EXP_CE_CROSS_GROUP && !played)return 0;
     for(i=0;i<count;++i){
         if(!deductions[i].club||!deductions[i].points)return 0;
+        uint32_t q;
         for(j=0;j<i;++j)if(deductions[j].club==deductions[i].club)return 0;
+        for(q=0;q<s_history_n;++q)
+            if(ExpandedEditionKey_Equal(s_history[q].edition,edition))
+                for(j=0;j<s_history[q].count;++j)
+                    if(s_history[q].deductions[j].club==deductions[i].club)return 0;
     }
     if(count){
         copy=(ExpCeInitialDeduction *)malloc((size_t)count*sizeof *copy);
@@ -37,8 +53,13 @@ int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
     rules=(HistoryRule *)realloc(s_history,(size_t)(s_history_n+1u)*sizeof *rules);
     if(!rules){free(copy);return 0;}
     s_history=rules;
-    s_history[s_history_n++]=(HistoryRule){edition,played,count,copy};
+    s_history[s_history_n++]=(HistoryRule){edition,stage,carry_stage,played,count,copy};
     return 1;
+}
+int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
+    const ExpCeInitialDeduction *deductions,uint32_t count)
+{
+    return ExpCeTable_HistoryAddStage(edition,1u,0u,played,deductions,count);
 }
 static ExpCeAccessRank s_access;
 static ExpCeDisciplineOf s_disc;
@@ -350,7 +371,8 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
                        ExpCeTableRow *rows,uint32_t capacity,uint32_t *used)
 {
     TbCtx c={0};
-    uint32_t i,n=0u,historical=0u;
+    uint32_t i,n=0u,historical=0u,cross_history=0u;
+    const HistoryRule *history=history_find(edition,stage);
     if(used)*used=0u;
     if(!r || !rules || !rows || !used || !capacity || !stage ||
        !r->fixtures || !r->ledger.entries ||
@@ -405,9 +427,10 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             if(hi<0 && ai<0)continue;
             if(EXP_CE_STAGE_GROUP(cc.stage)==EXP_CE_CROSS_GROUP &&
                (!ExpandedFixtureKey_Equal(f->key,l->key) || f->key.replay ||
-                l->state==EXP_FIXTURE_CLAIMED || (hi>=0 && ai>=0) ||
-                (l->score.flags&EXP_CE_SCORE_START_HISTORY))) {tb_rows_free(&tr);return 0;}
+                l->state==EXP_FIXTURE_CLAIMED || (hi>=0 && ai>=0))) {tb_rows_free(&tr);return 0;}
             if(l->state!=EXP_FIXTURE_PLAYED)continue;
+            if(EXP_CE_STAGE_GROUP(cc.stage)==EXP_CE_CROSS_GROUP &&
+               (l->score.flags&EXP_CE_SCORE_START_HISTORY))++cross_history;
             memset(other,0,sizeof other);          /* an opponent of the other half: counted for our club only */
             s.home=l->score.home;s.away=l->score.away;
             s.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
@@ -416,10 +439,17 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         }
         tb_rows_free(&tr);
     }
-    if(historical){
-        const HistoryRule *h=NULL;uint32_t j,k;
-        for(j=0;j<s_history_n;++j)if(ExpandedEditionKey_Equal(s_history[j].edition,edition))h=&s_history[j];
-        if(!h || stage!=1u || historical!=h->played)return 0;
+    if(rules->carry_stage && EXP_CE_STAGE_GROUP(rules->carry_stage)==EXP_CE_CROSS_GROUP){
+        const HistoryRule *x=history_find(edition,rules->carry_stage);
+        if(cross_history || x || (history && history->carry_stage)){
+            if(!x || x->played!=cross_history || !history ||
+               history->carry_stage!=rules->carry_stage)return 0;
+        }
+    }
+    if(historical || (history && (history->stage!=1u || history->carry_stage))){
+        const HistoryRule *h=history;uint32_t j,k;
+        if(!h || historical!=h->played ||
+           (h->carry_stage && h->carry_stage!=rules->carry_stage))return 0;
         for(j=0;j<h->count;++j){
             for(k=0;k<n&&rows[k].club.stable_club!=h->deductions[j].club;++k){}
             if(k==n||rows[k].points<h->deductions[j].points)return 0;
@@ -542,19 +572,20 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++seen[j].historical;
     }
     for(i=0u;i<nsources;++i) {
-        const HistoryRule *history=NULL;
+        const HistoryRule *history=history_find(sources[i].edition,sources[i].stage);
         if(seen[i].fixtures!=sources[i].fixtures)goto done;
-        /* The existing START history loader certifies exactly stage 1.
-         * Do not apply a deduction twice or guess multi-group history. */
-        if(sources[i].stage==1u)
-            for(j=0u;j<s_history_n;++j)
-                if(ExpandedEditionKey_Equal(s_history[j].edition,sources[i].edition))
-                    history=&s_history[j];
+        if(history && history->carry_stage){
+            for(j=0u;j<nsources;++j)
+                if(sources[j].stage==history->carry_stage &&
+                   ExpandedEditionKey_Equal(sources[j].edition,sources[i].edition))break;
+            if(j==nsources || !history_find(sources[i].edition,history->carry_stage))goto done;
+        }
         if(seen[i].historical || history) {
             if(!history || seen[i].historical!=history->played)goto done;
             for(j=0u;j<history->count;++j) {
                 uint64_t earned=0u;
                 uint32_t q;
+                int primary=0;
                 for(k=0u;k<nmembers && rows[k].club.stable_club!=history->deductions[j].club;++k){}
                 if(k==nmembers || rows[k].points<history->deductions[j].points)goto done;
                 for(q=0u;q<r->fixture_count;++q) {
@@ -563,18 +594,20 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
                     ExpCeTableRow delta[2]={0};
                     ExpFixtureScoreLite score;
                     int side;
-                    if(f->key.stage!=sources[i].stage ||
+                    if((f->key.stage!=sources[i].stage &&
+                        (!history->carry_stage || f->key.stage!=history->carry_stage)) ||
                        !ExpandedEditionKey_Equal(f->key.edition,sources[i].edition))continue;
                     side=ExpandedClubKey_Equal(f->home,rows[k].club)?0:
                          ExpandedClubKey_Equal(f->away,rows[k].club)?1:-1;
                     if(side<0)continue;
+                    if(f->key.stage==sources[i].stage)primary=1;
                     score.home=l->score.home;score.away=l->score.away;
                     score.pen=(l->score.flags&EXP_CE_SCORE_PENALTIES)!=0u;
                     score.pen_home=l->score.penalties_home;score.pen_away=l->score.penalties_away;
                     row_apply(&delta[0],&delta[1],&score,rules);
                     earned+=delta[side].points;
                 }
-                if(earned<history->deductions[j].points)goto done;
+                if(!primary || earned<history->deductions[j].points)goto done;
                 rows[k].points-=history->deductions[j].points;
             }
         }

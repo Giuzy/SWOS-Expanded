@@ -6740,6 +6740,42 @@ int ExpCe_TableRules(ExpandedEditionKey edition,uint32_t stage,
     return ExpCeRules_ValidateTable(table,NULL);
 }
 
+int ExpCe_FixtureTableStages(const ExpandedUniversalFixture *f,
+                             uint32_t *home_stage,uint32_t *away_stage)
+{
+    const ExpCeDef *d;
+    const ExpCeEdition *e;
+    const ExpCePhaseDef *p;
+    const CeJoint *j;
+    uint32_t phase,group,h=0u,a=0u,i,counts[2]={0};
+    if(!f || !home_stage || !away_stage || home_stage==away_stage ||
+       !(d=def_find(f->key.edition.competition.stable_competition)) ||
+       d->world!=f->key.edition.competition.world || f->competition_type!=d->type ||
+       ExpandedClubKey_Equal(f->home,f->away))return 0;
+    phase=EXP_CE_STAGE_PHASE(f->key.stage);group=EXP_CE_STAGE_GROUP(f->key.stage);
+    if(phase>=d->nphases || (p=&d->phases[phase])->kind!=EXP_CE_PHASE_TABLE ||
+       p->missing[0])return 0;
+    if(group!=EXP_CE_CROSS_GROUP) {
+        if(!group || group>p->groups)return 0;
+        *home_stage=*away_stage=f->key.stage;return 1;
+    }
+    /* Joint phases are restricted to phase zero with durable LISTED groups. */
+    if(phase || !(j=joint_find(p->joint_rounds)) ||
+       !(e=ed_find(f->key.edition)) || e->def_id!=d->id ||
+       e->nentrants!=2u*j->size)return 0;
+    for(i=0u;i<e->nentrants;++i) {
+        const ExpCeEntrant *x=&e->entrants[i];
+        if(x->join_phase || x->group<1u || x->group>2u ||
+           x->club.world!=d->world || x->club.kind!=e->participant_kind)return 0;
+        ++counts[x->group-1u];
+        if(ExpandedClubKey_Equal(x->club,f->home)){if(h)return 0;h=x->group;}
+        if(ExpandedClubKey_Equal(x->club,f->away)){if(a)return 0;a=x->group;}
+    }
+    if(!h || !a || h==a || counts[0]!=j->size || counts[1]!=j->size)return 0;
+    *home_stage=EXP_CE_STAGE(phase,h);*away_stage=EXP_CE_STAGE(phase,a);
+    return 1;
+}
+
 /* ------------------------------------------------------------------ */
 /* JSON definitions (ce_competitions.json)                              */
 /* ------------------------------------------------------------------ */

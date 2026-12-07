@@ -659,6 +659,11 @@ int ExpCe_FixtureCompetitionName(const ExpandedUniversalFixture *f,
 /* Table rules of (competition, stage), for readers. */
 int ExpCe_TableRules(ExpandedEditionKey edition,uint32_t stage,
                      ExpCeTableRules *table);
+/* Canonical table stages for the two participants of a TABLE fixture.
+ * For a joint inter-group fixture these are the two listed groups, never
+ * the shared carry stage. Outputs are unchanged on invalid membership. */
+int ExpCe_FixtureTableStages(const ExpandedUniversalFixture *f,
+                             uint32_t *home_stage,uint32_t *away_stage);
 /* Local fault: block the edition (+ dependents), hold its events. */
 int ExpCe_BlockEdition(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                        ExpandedEditionKey edition,uint8_t block,

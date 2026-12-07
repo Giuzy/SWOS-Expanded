@@ -33,6 +33,10 @@ typedef struct ExpCeInitialDeduction { uint32_t club, points; } ExpCeInitialDedu
 void ExpCeTable_HistoryReset(void);
 int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
     const ExpCeInitialDeduction *deductions,uint32_t count);
+/* Opt-in grouped START witness. Cross stage has no deductions; each group
+ * certifies its own count and refers to the same cross witness. */
+int ExpCeTable_HistoryAddStage(ExpandedEditionKey edition,uint32_t stage,
+    uint32_t carry_stage,uint32_t played,const ExpCeInitialDeduction *deductions,uint32_t count);
 
 typedef struct ExpCeTableRow {
     ExpandedClubKey club;

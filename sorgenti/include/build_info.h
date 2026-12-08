@@ -396,7 +396,9 @@
 /* v405 candidate: ordinary group START history with exact pre-cutoff ledger
  * witnesses; future rounds via CE planner, no ARG activation or new writer.
  * Full C/Windows/gameplay/CAR NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.405"
+/* v406 candidate: sparse annual points/played summary in UL06;
+ * opt-in rolling average reader, no active ARG definitions. */
+#define SWOS_EXPANDED_VERSION "00.13.406"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

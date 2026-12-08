@@ -456,6 +456,7 @@ typedef struct ExpCeDef {
     /* Paired regular tournaments: opt-in final annual ranking. The existing
      * immutable ranking snapshot is reused, independently of final_order. */
     uint8_t annual_aggregate;
+    uint8_t annual_average_years; /* retain only this many annual totals; 0 = rank only */
     ExpCeTableRules annual_table;
 } ExpCeDef;
 
@@ -634,6 +635,21 @@ int ExpCe_InterimRanking(const ExpandedUniversalRegistry *r,const ExpCeHost *hos
  * through ExpCe_InterimRanking even after archive/prune. */
 int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
     ExpandedEditionKey second,ExpCeTableRow *rows,uint32_t cap,uint32_t *n);
+/* Durable complete regular-season totals, independent of fixture pruning.
+ * Opt-in annual_average_years on the paired annual-table definition. */
+typedef struct ExpCeAnnualTotal { uint32_t club,points,played; } ExpCeAnnualTotal;
+typedef struct ExpCeAnnualSeedRow {
+    uint16_t year;
+    ExpCeAnnualTotal total; /* explicit 0 games/0 points = did not participate */
+} ExpCeAnnualSeedRow;
+int ExpCe_AnnualTotals(ExpandedEditionKey edition,ExpCeAnnualTotal *out,
+    uint32_t cap,uint32_t *n);
+/* Select the two drops using the certified annual summaries and explicit
+ * pre-START seasons; absence is not inferred from a missing seed row.
+ * Returns EXP_CE_POOL_READY / WAIT / INVALID, leaves out unchanged otherwise. */
+int ExpCe_AnnualAverageDrops(ExpandedEditionKey edition,
+    const ExpCeAnnualSeedRow *seed,uint32_t nseed,uint32_t average_decider,
+    uint32_t annual_decider,uint32_t out[2]);
 /* v00.13.359 player discipline rules of a competition phase (0-based); 1 = managed */
 struct ExpPdRules;
 /* v00.13.360 historical results (EXP_CE_PAIR_HISTORICAL phases): the verified

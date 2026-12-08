@@ -210,6 +210,28 @@ static void pyramid_fixed(void)
         for(i=0u;i<7u;++i)all[n++]=npb[i];
         assert(n==138u);
         for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(all[i]!=all[j]);
+        {   /* Reconstruct pools using only immutable identities and the four
+             * restored memberships; no remembered pool or move list. */
+            uint32_t universe[138],active[125],restored[13];
+            for(i=0u;i<n;++i)universe[i]=all[n-1u-i];
+            for(i=0u;i<125u;++i)active[i]=all[124u-i];
+            assert(ExpCePool_RecoverFixedN(universe,138u,active,125u,target,2u,
+                        fixed_home,NULL,restored,13u)==EXP_CE_POOL_READY);
+            assert(!memcmp(restored,npa,sizeof npa));
+            assert(!memcmp(restored+6u,npb,sizeof npb));
+            restored[0]=9999u;active[0]=active[1];
+            assert(ExpCePool_RecoverFixedN(universe,138u,active,125u,target,2u,
+                        fixed_home,NULL,restored,13u)==EXP_CE_POOL_INVALID);
+            assert(restored[0]==9999u);
+            active[0]=all[124u];universe[0]=universe[1];
+            assert(ExpCePool_RecoverFixedN(universe,138u,active,125u,target,2u,
+                        fixed_home,NULL,restored,13u)==EXP_CE_POOL_INVALID);
+            assert(restored[0]==9999u);
+            universe[0]=all[137u];target[0]=5u;
+            assert(ExpCePool_RecoverFixedN(universe,138u,active,125u,target,2u,
+                        fixed_home,NULL,restored,13u)==EXP_CE_POOL_INVALID);
+            assert(restored[0]==9999u);target[0]=6u;
+        }
     }
     puts("PYRAMID_FIXED_138_FIVE_ROUTES_ATOMIC=PASS");
 }

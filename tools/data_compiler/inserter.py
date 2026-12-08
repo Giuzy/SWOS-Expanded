@@ -754,6 +754,7 @@ def main():
     evidence_ce.selftest()
     evidence_ask.selftest()
     evidence_publish.selftest()
+    catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules
     promotion_modules.selftest()
@@ -856,6 +857,31 @@ def select_operation(mode):
         return None if match is None else (domains, match, label)
 
 
+def approved_catalogue_selection(mode, domains, label, load=evidence_publish.load_approval):
+    """Only explicit country C/K selection, with a pre-existing catalogue-only approval."""
+    if mode not in ('2', '3') or not domains or not set(domains) <= {'C', 'K'}:
+        return None
+    if not label.startswith('paese '):
+        return None
+    country = label[len('paese '):]
+    if not re.fullmatch(r'[A-Z]{3}', country):
+        return None
+    approval = load(country, ROOT)
+    return country if approval and approval.get('catalogueOnly') is True else None
+
+
+def catalogue_selection_selftest():
+    load = lambda country, root: {'catalogueOnly': country == 'ARG'}
+    assert approved_catalogue_selection('2', ('C',), 'paese ARG', load) == 'ARG'
+    assert approved_catalogue_selection('2', ('K',), 'paese ARG', load) == 'ARG'
+    assert approved_catalogue_selection('3', ('C', 'K'), 'paese ARG', load) == 'ARG'
+    assert approved_catalogue_selection('1', ('C',), 'paese ARG', load) is None
+    assert approved_catalogue_selection('2', ('C',), 'paese ITA', load) is None
+    assert approved_catalogue_selection('2', ('C', 'R'), 'paese ARG', load) is None
+    assert approved_catalogue_selection('2', ('K',), 'confederazione CONMEBOL', load) is None
+    assert approved_catalogue_selection('2', ('C',), 'paese GLOBAL_2627', load) is None
+
+
 def execute_operation(mode, choice, a):
     domains, match, label = choice
     apply = mode in ('1', '2')
@@ -863,7 +889,12 @@ def execute_operation(mode, choice, a):
     out = ['INSERIMENTO domini=%s modo=%s selezione=%s scrittura=%s' % (''.join(domains), mode, label, 'SI' if apply else 'NO')]
     comp_rows = []
     heading('ELABORAZIONE - ' + label)
-    if 'C' in domains:
+    catalogue = approved_catalogue_selection(mode, domains, label)
+    if catalogue:
+        # The existing approval authorizes identities only, not sporting definitions.
+        # Keep the existing publisher and its gate; no cup questions or second K batch.
+        out.extend(evidence_publish.run(catalogue, apply=apply, years=max(2, min(a.years, 70))))
+    elif 'C' in domains:
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out)
     if 'R' in domains and 'C' not in domains:
         run_rosters(mode, match, apply, out)
@@ -871,7 +902,7 @@ def execute_operation(mode, choice, a):
         out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:
         run_stats(mode, match, apply, out)
-    if 'K' in domains:
+    if 'K' in domains and not catalogue:
         # New K packets do not yet bind a planned native UUID to a verified CE participant.
         # With C never publish an independent club batch after a failed competition gate.
         run_new_clubs(mode, match, apply and 'C' not in domains, out)

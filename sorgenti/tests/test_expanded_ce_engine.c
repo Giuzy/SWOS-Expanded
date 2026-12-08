@@ -20,6 +20,7 @@
 #include "expanded_universal_pairings.h"
 #include "expanded_ce_pool.h"
 #include "expanded_ce_rank_qualification.h"
+#include "expanded_ce_pool_transition.h"
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_calendar_validator.h"
 #include "expanded_ce_geo.h"
@@ -64,12 +65,17 @@ static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static ExpandedClubKey C(uint32_t country,uint32_t slot);
 static int s_div21; /* v298 late-window scenario */
+static int s_pyramid22; /* synthetic four-tier native family */
 static uint32_t h_div(void *u,uint8_t country,uint8_t division,ExpandedClubKey *out,uint32_t cap)
 {
     uint32_t k;
     (void)u;
     if(country==21u && s_div21 && division<2u && cap>=4u) {
         for(k=0;k<4u;++k)out[k]=C(21u,1u+4u*division+k);
+        return 4u;
+    }
+    if(country==22u && s_pyramid22 && division<4u && cap>=4u){
+        for(k=0u;k<4u;++k)out[k]=C(22u,1u+4u*division+k);
         return 4u;
     }
     if(country!=19u || division!=0u || cap<4u)return 0u;
@@ -1015,7 +1021,7 @@ static void test_regional_rank_sources(void)
  * Synthetic dates and mock OG only; no Argentine sporting assumptions. */
 static void test_paired_league_membership(void)
 {
-    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1507586,\"name\":\"FIRST HALF TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-04\",\"last\":\"07-07\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-12\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026},{\"id\":1507842,\"name\":\"SECOND HALF TEST\",\"country\":23,\"type\":0,\"annual_table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":true,\"preserve_groups\":true}]},{\"id\":1508098,\"name\":\"INVALID HALF\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":false,\"preserve_groups\":true}]}]}";
+    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1507586,\"name\":\"FIRST HALF TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-04\",\"last\":\"07-07\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-12\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026},{\"id\":1507842,\"name\":\"SECOND HALF TEST\",\"country\":23,\"type\":0,\"annual_average_years\":3,\"annual_table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":true,\"preserve_groups\":true}]},{\"id\":1508098,\"name\":\"INVALID HALF\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":false,\"preserve_groups\":true}]}]}";
     const ExpCeEdition *a,*b;
     const ExpCeDef *invalid;
     uint32_t i,n=0u;
@@ -1056,15 +1062,37 @@ static void test_paired_league_membership(void)
     assert(s_ran_n==6u && !s_dupes);
     {   ExpCeTableRow ar[4];ExpandedClubKey order[4];
         uint32_t nr=0u,q,saved[4];size_t len=0u;char *hex;
+        ExpCeAnnualTotal totals[4];ExpCeAnnualSeedRow seed[8];uint32_t drops[2]={999u,998u},nt=0u;
         ExpandedEditionKey key=b->key;
         assert(b->ninterim==4u && ExpCe_AnnualTable(R(),&H,key,ar,4u,&nr) && nr==4u);
         for(q=0u;q<nr;++q) {
             assert(ar[q].played==2u && ar[q].club.stable_club==b->interim_order[q]);
             saved[q]=b->interim_order[q];
         }
+        assert(ExpCe_AnnualTotals(key,totals,4u,&nt) && nt==4u);
+        for(q=0u;q<4u;++q){
+            assert(totals[q].club==saved[q] && totals[q].points==ar[q].points && totals[q].played==ar[q].played);
+            seed[q]=(ExpCeAnnualSeedRow){2024u,{saved[q],q*100u,100u}};
+            seed[q+4u]=(ExpCeAnnualSeedRow){2025u,{saved[q],0u,0u}};
+        }
+        assert(ExpCe_AnnualAverageDrops(key,seed,7u,0u,0u,drops)==EXP_CE_POOL_WAIT && drops[0]==999u);
+        seed[7].total.club=seed[6].total.club;
+        assert(ExpCe_AnnualAverageDrops(key,seed,8u,0u,0u,drops)==EXP_CE_POOL_INVALID && drops[0]==999u);
+        seed[7].total.club=saved[3];
         hex=ExpCe_EncodeHex(WORLD_2627,&len);
-        assert(hex && ExpCe_ValidateHex(hex,len,WORLD_2627) && ExpCe_DecodeHex(hex,len,WORLD_2627));
-        free(hex);
+        assert(hex && !strncmp(hex,"554c3036",8u) && ExpCe_ValidateHex(hex,len,WORLD_2627));
+        { ExpCeSnapshot *snap=ExpCe_SnapshotCapture();size_t len2=0u;char *hex2;
+          assert(snap && (hex2=ExpCe_SnapshotEncodeHex(snap,WORLD_2627,&len2))!=NULL);
+          assert(len2==len && !strcmp(hex2,hex));free(hex2);ExpCe_SnapshotRelease(snap); }
+        assert(ExpCe_DecodeHex(hex,len,WORLD_2627));free(hex);
+        memset(totals,0,sizeof totals);nt=0u;
+        assert(ExpCe_AnnualTotals(key,totals,4u,&nt) && nt==4u);
+        for(q=0u;q<4u;++q)assert(totals[q].club==saved[q] && totals[q].points==ar[q].points && totals[q].played==ar[q].played);
+        { ExpCePoolAverageRow rows[4];uint32_t expected[2]={999u,998u};int want,actual;
+          for(q=0u;q<4u;++q)rows[q]=(ExpCePoolAverageRow){saved[q],ar[q].points+q*100u,ar[q].played+100u,ar[q].points};
+          want=ExpCePool_AverageAnnualDrops(rows,4u,1,0u,0u,expected);
+          actual=ExpCe_AnnualAverageDrops(key,seed,8u,0u,0u,drops);
+          assert(actual==want && drops[0]==expected[0] && drops[1]==expected[1]); }
         assert(ExpCe_InterimRanking(R(),&H,key,order,4u,&nr) && nr==4u);
         for(q=0u;q<nr;++q)assert(order[q].stable_club==saved[q]);
     }
@@ -1302,6 +1330,9 @@ static void test_native_graph_start(void)
         assert(e && !e->block && R()->fixture_count==12u && !s_ran_n);
         run_until(D(2026,7,26));e=edition_of(id,2026);
         assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED && s_ran_n==10u && !s_dupes);
+        run_until(D(2026,8,2));e=edition_of(id,2026);
+        assert(e && !e->block && e->state==EXP_CE_ED_ARCHIVED && !e->successor);
+        assert(!edition_of(id,2027) && R()->fixture_count==12u && s_ran_n==10u && !s_dupes);
     }
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     puts("NATIVE_GRAPH_EXACT_START_NO_DUPLICATE_CALENDAR=PASS");
@@ -1332,9 +1363,90 @@ static void rank_qualification(void)
     puts("RANK_QUALIFICATION_REALLOCATION_ATOMIC=PASS");
 }
 
+/* Every result used by this family is from the normal CE mock-OG runner.
+ * Synthetic scope: four clubs per tier, two regions with two reserves each. */
+static void native_pyramid_defs(int bad)
+{
+    char buf[24576];uint32_t i,j;int n=0;
+    const ExpCeWindow w={7,3,7,25,0,127u,0u,1,0,{{0}},0,{0},0};
+#define PYADD(...) do{int z=snprintf(buf+n,sizeof buf-(size_t)n,__VA_ARGS__);assert(z>0 && (size_t)z<sizeof buf-(size_t)n);n+=z;}while(0)
+    PYADD("{\"schema\":1,\"leagues\":[");
+    for(i=0u;i<4u;++i){
+        const uint32_t id=ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i);ExpCeDef *d=calloc(1u,sizeof *d);
+        assert(d && ExpCe_LeagueDefinition(WORLD_2627,22u,1u,(uint8_t)i,4u,4u,1u,3u,3u,5u,0u,0u,0u,0u,&w,d));
+        assert(ExpCe_AddDefinition(d));free(d);
+        PYADD("%s{\"team_number\":22,\"comp_id\":1,\"division\":%u,\"deferred_first_edition\":true,",i?",":"",i);
+        if(!i){
+            PYADD("\"pyramid_exchange\":{\"pool_sizes\":[2,2],\"pool_direct\":[1,1],\"tiers\":["
+                  "{\"up\":[],\"down\":[{\"kind\":\"FINAL\",\"rank\":4}]},"
+                  "{\"up\":[{\"kind\":\"FINAL\",\"rank\":1}],\"down\":[{\"kind\":\"FINAL\",\"rank\":3},{\"kind\":\"FINAL\",\"rank\":4}]},"
+                  "{\"up\":[{\"kind\":\"TABLE\",\"phase\":0,\"group\":1,\"rank\":1}],\"down\":[{\"kind\":\"TABLE\",\"phase\":0,\"group\":1,\"rank\":4},{\"kind\":\"TABLE\",\"phase\":0,\"group\":1,\"rank\":3}]},"
+                  "{\"up\":[{\"kind\":\"FINAL\",\"rank\":1}],\"down\":[{\"kind\":\"FINAL\",\"rank\":4},{\"kind\":\"FINAL\",\"rank\":3}]}],\"routing\":[");
+            for(j=1u;j<=20u;++j)PYADD("%s{\"club\":\"22:%u\",\"home\":%u}",j>1u?",":"",bad && j==20u?19u:j,(j>=13u && j<=16u)||j>=19u?1u:0u);
+            PYADD("]},");
+        }
+        PYADD("\"native_ce_definition\":{\"id\":%u,\"name\":\"PYRAMID TEST %u\",\"country\":22,\"type\":0,"
+              "\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},"
+              "\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},"
+              "\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-03\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],"
+              "\"expiry\":{\"date\":\"08-%02u\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[",id,i+1u,1u+10u*i);
+        for(j=0u;j<4u;++j)PYADD("%s{\"club\":\"22:%u\",\"source\":\"VERIFIED\",\"group\":1}",j?",":"",1u+4u*i+j);
+        PYADD("]}}}");
+    }
+    PYADD("]}");
+#undef PYADD
+    assert(ExpCe_LoadNativeGraphs(buf,n,WORLD_2627)==(bad?-1:4));
+}
+static int pyramid_test_has(const uint32_t *a,uint32_t n,uint32_t id)
+{uint32_t i;for(i=0u;i<n;++i)if(a[i]==id)return 1;return 0;}
+static void test_native_pyramid(void)
+{
+    uint32_t i,j,n=0u,ids[20],prom[3],drop[3],pool[2],used=0u;
+    char *saved;size_t len=0u;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    s_ran_n=s_dupes=0u;s_pyramid22=1;
+    native_pyramid_defs(1);ExpCe_Reset();native_pyramid_defs(0);
+    assert(ExpCe_ValidatePostseasonLinks(WORLD_2627));
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,8,2));
+    assert(s_ran_n==24u && !s_dupes);
+    for(i=0u;i<4u;++i){
+        const uint32_t id=ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i);
+        const ExpCeEdition *e=edition_of(id,2026);assert(e && e->state>=EXP_CE_ED_COMPLETED && !e->successor);
+        assert(!edition_of(id,2027));
+        if(i)prom[i-1u]=e->final_order[0];
+        if(i<2u)drop[i]=e->final_order[3];
+        if(i==1u)drop[2]=e->final_order[2];
+    }
+    run_until(D(2026,9,1));
+    for(i=0u;i<4u;++i){
+        const uint32_t id=ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i);
+        const ExpCeEdition *e=edition_of(id,2027),*old=edition_of(id,2026);
+        assert(e && !e->block && e->nentrants==4u && old && old->successor);
+        for(j=0u;j<4u;++j)ids[n++]=e->entrants[j].club.stable_club;
+    }
+    assert(n==16u && pyramid_test_has(ids,4u,prom[0]) && pyramid_test_has(ids+4,4u,drop[0]));
+    assert(pyramid_test_has(ids+4,4u,prom[1]) && pyramid_test_has(ids+4,4u,prom[2]));
+    assert(pyramid_test_has(ids+8,4u,drop[1]) && pyramid_test_has(ids+8,4u,drop[2]));
+    for(i=2u;i<4u;++i){
+        const ExpCeEdition *e=edition_of(ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i),2027);
+        assert(ExpCe_CurrentPool(e->key,pool,2u,&used) && used==2u);
+        for(j=0u;j<used;++j)ids[n++]=pool[j];
+    }
+    assert(n==20u);for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(ids[i]!=ids[j]);
+    saved=ExpCe_EncodeHex(WORLD_2627,&len);assert(saved && ExpCe_ValidateHex(saved,len,WORLD_2627));
+    ExpCe_Reset();native_pyramid_defs(0);assert(ExpCe_DecodeHex(saved,len,WORLD_2627));free(saved);
+    assert(ExpCe_ValidateAfterRestore(R(),&H)>=0);
+    run_until(D(2027,9,1));assert(s_ran_n==48u && !s_dupes);
+    for(i=0u;i<4u;++i){const ExpCeEdition *e=edition_of(ExpCe_LeagueCompetitionId(22u,1u,(uint8_t)i),2028);assert(e && !e->block && e->nentrants==4u);}
+    s_pyramid22=0;ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("NATIVE_PYRAMID_ATOMIC_ROLLOVER_RESTORE=PASS");
+}
 int main(void)
 {
     rank_qualification();
+    test_native_pyramid();
     test_native_graph_start();
     test_ord_start_history();
     test_club_start_ko_history();

@@ -431,6 +431,46 @@ static inline int ExpCePool_FixedClubCmp(const void *a,const void *b)
     uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;
     return x<y?-1:x>y?1:0;
 }
+/* Recover the canonical reserve assignment from the immutable family universe
+ * and the current CE memberships of ALL playable tiers. The flattened output
+ * is grouped by target capacities, in stable club-key order within each pool.
+ * It is exactly the same home-first assignment as CrossRegionFixedN, so the
+ * pools need no second persistent membership list. No outputs on failure. */
+static inline int ExpCePool_RecoverFixedN(const uint32_t *universe,uint32_t nu,
+    const uint32_t *active,uint32_t na,const uint32_t *target,uint32_t nr,
+    ExpCePoolHomeRegion home_of,void *user,uint32_t *out,uint32_t cap)
+{
+    uint32_t *clubs=NULL,*homes=NULL,*assignment=NULL,*stage=NULL;
+    uint32_t i,j,n=0u,pos=0u;
+    int rc=EXP_CE_POOL_INVALID;
+    if(!universe || !active || !na || na>=nu || !target || !nr ||
+       !home_of || !out || cap<nu-na)return rc;
+    for(i=0u;i<nr;++i){
+        if(target[i]>nu-na-n)return rc;
+        n+=target[i];
+    }
+    if(n!=nu-na)return rc;
+#if SIZE_MAX <= UINT32_MAX
+    if(n>SIZE_MAX/sizeof *clubs)return rc;
+#endif
+    clubs=malloc((size_t)n*sizeof *clubs);
+    homes=malloc((size_t)n*sizeof *homes);
+    assignment=malloc((size_t)n*sizeof *assignment);
+    stage=malloc((size_t)n*sizeof *stage);
+    if(!clubs || !homes || !assignment || !stage)goto done;
+    if(ExpCePool_Recover(universe,nu,active,na,clubs,n)!=EXP_CE_POOL_READY)goto done;
+    qsort(clubs,n,sizeof *clubs,ExpCePool_FixedClubCmp);
+    for(i=0u;i<n;++i)
+        if(!home_of(user,clubs[i],&homes[i]) || homes[i]>=nr)goto done;
+    if(!ExpCePool_FixedAssign(clubs,homes,n,target,nr,assignment))goto done;
+    for(i=0u;i<nr;++i)for(j=0u;j<n;++j)
+        if(assignment[j]==i)stage[pos++]=clubs[j];
+    if(pos!=n)goto done;
+    memcpy(out,stage,(size_t)n*sizeof *out);rc=EXP_CE_POOL_READY;
+done:
+    free(clubs);free(homes);free(assignment);free(stage);return rc;
+}
+
 static inline int ExpCePool_CrossRegionFixedN(const uint32_t *upper,uint32_t nu,
     const ExpCePoolRegionalMove *moves,uint32_t nmoves,
     const ExpCePoolRegionalReserve *reserves,uint32_t nreserves,

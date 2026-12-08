@@ -1,3 +1,23 @@
+## 08/12/2026 — Lista di collegamento obbligatoria per ogni competizione importata (decisione utente)
+**Campionati club:** promozioni e retrocessioni, pool sotto la serie minore, play-off, play-out, spareggi, giorni delle partite, regole generali, sostituzioni e numero in panchina, accessi ad altre competizioni.
+**Coppe club:** qualificazioni, giorni, regole generali, sostituzioni e panchina, accessi ad altre competizioni.
+**Menu:**
+- Calendario: giorni corretti e nome competizione.
+- Squad: nomi, nazionalita' e ruolo corretti (se esistenti).
+- Competition: tutte le comp a cui il club e' iscritto ora; tasto competizioni in CLUB OFFER da disoccupato; comp dello stesso livello con tasti affiancati (non sovrapposti) e numero del livello a sinistra. Click -> tabellone/schema con tasti STATS (OG), POOL, PLAY OFF, PLAY OUT e altre fasi se esistono. POOL: lista in tempo reale con menu OG, click squadra -> menu squadra. Fasi speciali: gare in tempo reale; se non iniziate, data prima partita e nome turno.
+- Stats: HIGHEST SCORER LIST in tempo reale dal CE; COMPETITION INFO e MORE RULES con regole vere; VIEW SQUADS -> menu squadre e rose.
+- Club TOP SCORER LIST: gol dei giocatori in tutte le comp del club.
+- VIEW WORLD / DEBUG WORLD: nella regione e stato giusti; togliere i doppioni gestiti OG; se non iniziata, data e turno.
+- START: scelta club o nazione; solo le leghe (club) e gli stati (nazionali), niente coppe, pool, playoff.
+- Nazionali: tutto uguale, con tasto NATIONS nel menu calendario; VIEW WORLD resta per i club.
+- Possibilita' di selezionare le squadre B da mantenere.
+
+## 08/12/2026 — ARG: zero penalizzazioni PN/B/Federal A
+Utente approva partenza con nessuna penalizzazione al 01/07/2026 in Primera Nacional, Primera B e Federal A (nessuna trovata, controllo parziale).
+
+## 08/12/2026 — ARG coppe: decisioni utente (non ancora runtime)
+Recopa: sorteggio CE per doppione residuo o parità totale; date di gioco 10, 13 e 16/01/2027 finché mancano date ufficiali. Qualificazioni continentali: il CE registra ora le qualificate argentine, Libertadores e Sudamericana si completano in una fase successiva. Cinque coppe: 12 in panchina, 5 cambi, 3 finestre più intervallo, una finestra extra nei supplementari (prove e limiti in ARG.json, cupDecisions20261208).
+
 ## 08/12/2026 — ARG: tre decisioni residue approvate
 Utente approva esplicitamente (1) migliore settima Federal A: punti, differenza reti, gol fatti, gol in trasferta, sorteggio; (2) Reválida 10 squadre, quando testo 2026 contraddittorio, fallback storico 2025 per A10: Z1:6/7/8 e Z2:5/6 con cinque gare in casa, B10 osservata invariata; (3) mappatura storica affiliazioni già raccolta (LPF 21/9, PN 20/16; routing reale, non geografico, Camioneros eccezione preservata). V dati ARG.json#leagueActivationDecisions20261208. Regole già approvate pool, calendario, bench, recupero e seed15–24 immutate. L'utente ha selezionato solo queste tre voci, riferendosi alla deduzione LPF già risolta: non interpretare come approvazione generale di zero penalizzazioni ignote PN/B/Federal. Nessun lavoro coppe. V decisione, non implementazione; schema dati additivo ST SI, runtime/gate/Windows/GP/CAR NP. Precheck RG-CE-START-HISTORY-MIRROR / RG-CE-NATIVE-PHASE-LINKS / RG-CE-MOVEMENT, RG-T04/05/10/14/16/19/20. HEAD 0806fd2eabc5bccb65267ba26ab1272455d59e4c, v00.13.406.
 

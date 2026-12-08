@@ -370,7 +370,7 @@
       },
       {
         "key": "43:261",
-        "name": "COMUNICACIONES",
+        "name": "COMUNICACIONES", "homonym": true,
         "sourceLabel": "Comunicaciones"
       },
       {

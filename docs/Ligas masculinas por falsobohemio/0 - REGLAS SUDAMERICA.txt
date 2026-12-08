@@ -1,0 +1,58 @@
+BOLIVIA - ESTRUCTURA 1 - CASI REAL
+
+Primera División de 16 equipos, a dos rondas, desde abril a diciembre, el último desciende y el anteúltimo juega la promoción de descenso
+Torneo de Verano a eliminación directa entre los 16 equipos de Primera
+Copa Bolivia: son los 16 equipos en cuatro grupos de cuatro, los primeros dos avanzan a cuartos de final donde a ida y vuelta se eliminan hasta la final
+En segunda división se juegan los campeonatos provinciales, donde cada uno tendrá cupos en la Copa Simón Bolívar
+En esta son 24 equipos con los siguientes cupos: La Paz, Santa Cruz, Oruro, Cochabamba, Chuquisaca y Potosí con 3 cupos y Beni, Tarija y Pando con dos cupos. 
+6 grupos de 6 equipos donde los dos primeros avanzan a la fase de ascenso más los cuatro mejores terceros, desde allí eliminación directa. El campeón recibirá el ascenso directo y el subcampeón jugará la promoción. 
+20 equipos fueron dados con colores correctos 
+
+
+BRASIL ESTRUCTURA 2 - REAL LIGHT 
+
+Estructura con las tres divisiones principales + los estaduales con el formato por default del FM27
+Serie D con formato realista con equipos de los estaduales con los cupos que hubo en 2026.
+
+CHILE ESTRUCTURA 1 - CASI REAL
+
+Primeras dos divisiones tal cual como vienen en el juego
+Segunda Profesional, Tercera A y Tercera B tal cual como son en la realidad
+Momentáneamente esta ANFA deshabilitado.
+
+
+COLOMBIA - ESTRUCTURA 1 - ESTRUCTURA CASI REAL CON DESCENSOS A LA C
+
+Primera división colombiana y segunda división tal como es en la realidad pero se suma un descenso a la Categoria Primera C.
+Esta es jugada por diferentes ligas (una por departamento) dando clasificación a la Primera C, un torneo de 96 equipos en 16 grupos, donde dos por grupo avanzan a los playoff, donde se eliminan en rondas ida y vuelta hasta la gran final. 
+
+ECUADOR - ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+Tercera división muy parecida a la realidad con formatos especifico por cada región de Ecuador.
+
+PARAGUAY - ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+Tercera y cuarta reales con desafiliación en la cuarta por una temporada
+Primera B Nacional para equipos del interior con formato grupos. 
+
+
+PERU - ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales sin los equipos B
+Liga 3 ordenada sin equipos B
+Copa Peru con ascenso a Liga 2 y a Liga 3
+No están los cambios de nombre
+
+URUGUAY - ESTRUCTURA 1 - REAL
+
+Primera y segunda como están en el juego
+Tercera división con formato real salvo que si hay dos descensos a la D
+Cuarta división con formato real, con dos descensos a desafiliaciones por un año (esperando Cooper y El Tanque Sisley)
+
+VENEZUELA - ESTRUCTURA 1 -  REAL
+
+Primera división como es en la realidad
+Segunda división con formato real, tiene un descenso que no tiene en realidad y son 18 equipos con el añadido del Deportivo Anzoátegui. 
+Existe la tercera división con un ascenso. 

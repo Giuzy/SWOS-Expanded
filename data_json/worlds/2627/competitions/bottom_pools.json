@@ -4728,6 +4728,253 @@
    "storage": "SHARED_WORLD_POOL",
    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
    "provenance": "user 03/12/2026: approved regional pool identities (decision.regionalPoolSelection20261203)"
+  },
+  {
+   "key": "43:126",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 125,
+   "name": "Claypole",
+   "native_name": "CLAYPOLE",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 62,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:127",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 126,
+   "name": "Sportivo Barracas",
+   "native_name": "SP. BARRACAS",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 63,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:128",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 127,
+   "name": "Centro Español",
+   "native_name": "CENTRO ESPANOL",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 64,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:129",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 128,
+   "name": "Berazategui",
+   "native_name": "BERAZATEGUI",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 65,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:130",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 129,
+   "name": "Cañuelas",
+   "native_name": "CANUELAS",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 66,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:131",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 130,
+   "name": "Luján",
+   "native_name": "LUJAN",
+   "home_pyramid_division": 2,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 67,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:132",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 131,
+   "name": "La Amistad",
+   "native_name": "LA AMISTAD",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 68,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:133",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 132,
+   "name": "Ferro Carril Oeste (General Pico)",
+   "native_name": "FERRO GRAL PICO",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 69,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:134",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 133,
+   "name": "Juventud Unida (Gualeguaychú)",
+   "native_name": "JUVENTUD UNIDA G",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 70,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:135",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 134,
+   "name": "General Paz Juniors",
+   "native_name": "GENERAL PAZ JRS",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 71,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:136",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 135,
+   "name": "Guaraní Antonio Franco",
+   "native_name": "GUARANI A FRANCO",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 72,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:137",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 136,
+   "name": "Racing Athletic Club (Olavarría)",
+   "native_name": "RACING OLAVARRIA",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 73,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
+  },
+  {
+   "key": "43:138",
+   "proposed_native_file": 43,
+   "proposed_native_ordinal": 137,
+   "name": "Boxing Club",
+   "native_name": "BOXING CLUB",
+   "home_pyramid_division": 3,
+   "identity_status": "REAL_NAME_TEST_PLAYERS",
+   "administrative_test": false,
+   "roster": {
+    "template": "TEST_ZERO",
+    "base_slots": 16
+   },
+   "pool_id": 74,
+   "country": 43,
+   "storage": "SHARED_WORLD_POOL",
+   "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+   "provenance": "User 07/12 approved real club identity; TEST players only; ARG dossier nativeCataloguePlan20261207"
   }
  ],
  "roster_template": {
@@ -4769,7 +5016,7 @@
   "record_id": "pool_id",
   "allocation": "PERSISTENT_UNIQUE_APPEND_ONLY_NO_REUSE",
   "native_mapping": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
-  "next_pool_id": 62,
+  "next_pool_id": 75,
   "legacy_reservations": "Raw country/ordinal is stable club lookup key, not a country-global array offset. Shared JSON is sole source.",
   "native_mapping_rule": "GLOBAL_TEAM_NUMBERS minus immutable pool_id; require slot >= native country end + 256 and no raw/global collision. No country interval changed."
  },

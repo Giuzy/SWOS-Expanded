@@ -1,0 +1,136 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EFEM Solo Club v6.9D</title><style>body{background:#172033;color:#fff;font:16px/1.5 system-ui,sans-serif;max-width:740px;margin:50px auto;padding:24px}main{border:1px solid #596580;border-radius:12px;padding:24px;background:#232e43}h1{margin-top:0}button,input{font:inherit}button{background:#9d7af5;color:#111827;border:0;border-radius:6px;padding:12px 20px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}#status{white-space:pre-wrap;color:#d4c4ff}li{margin:8px 0}</style><main><h1>EFEM — Solo Club v6.9D</h1><p>Genera il nuovo preferito con scelta delle leghe dal file v6.9 originale oppure dal preferito Solo Club v6.9C, senza modificarli. Nessun dato viene inviato in rete da questa pagina.</p><ol><li>Seleziona <b>EFEM_Preferito_Solo_Club_v6_9C.html</b> oppure <b>EFEM_Esporta_Club_Paese_Profili_v6_9.html</b>.</li><li>Premi Genera preferito e importa il nuovo HTML nei Preferiti di Edge.</li><li>Apri la pagina EFEM della nazione e clicca il nuovo preferito. Passa al catalogo Clubs e prova a impostare Nation e Male. Se la pagina si ricarica, clicca nuovamente il preferito. Se i filtri non sono confermati, impostali in Clubs e riprova.</li></ol><input id="file" type="file" accept=".html,.htm,text/html"><p><button id="go">Genera preferito Solo Club</button></p><div id="status" role="status">In attesa del file originale.</div><p>Scegli una o più leghe dall’elenco con caselle, oppure tutti i club. Non devi digitare nomi di club o UID. La raccolta conserva le tabelle delle schede club, ma non apre i profili individuali. Termina con il salvataggio dei club. Il vecchio preferito e i suoi dati rimangono invariati.</p></main><script>
+'use strict';
+function transformBase(source){
+ const match=source.match(/HREF="javascript:([^"\r\n]+(?:\r?\n[^"\r\n]*)?)"/i);
+ if(!match||!source.includes('EFEM v6.9 - Paese, campionati e tutti i club'))throw Error('Non è il preferito originale v6.9.');
+ let js=decodeURIComponent(match[1]);
+ const replace=(old,next,n=1)=>{const count=js.split(old).length-1;if(count!==n)throw Error('Ancora non verificata ('+count+'/'+n+'): '+old.slice(0,90));js=js.split(old).join(next);};
+ const line=(prefix,next)=>{const lines=js.split('\n');const hits=lines.map((l,i)=>l.trimStart().startsWith(prefix)?i:-1).filter(i=>i>=0);if(hits.length!==1)throw Error('Riga non univoca: '+prefix);lines[hits[0]]=next;js=lines.join('\n');};
+ const cut=(start,end)=>{const a=js.indexOf(start),b=js.indexOf(end);if(a<0||b<=a||js.indexOf(start,a+1)>=0||js.indexOf(end,b+1)>=0)throw Error('Blocco non verificato: '+start);js=js.slice(0,a)+js.slice(b);};
+ replace("(!club&&!nation&&!profile&&!catalogue)","(!club&&!nation&&!catalogue)");
+ replace("const RUNKEY='efem-bookmark-v5-run';","const RUNKEY='efem-bookmark-v6-9-clubs-only-run';");
+ // The existing panel id is deliberately shared to prevent two simultaneous runs.
+ replace('EFEM - Esporta club / paese v6.9','EFEM - Solo Club v6.9C');
+ replace('const clubMeter=makeMeter(),profileMeter=makeMeter();','const clubMeter=makeMeter();');
+ replace(',profileMeter.label,profileMeter.bar','');
+ replace("profileMeter.label.textContent='Profili: in attesa';",'');
+ replace('Fase 1/2 - Catalogo club','Elenco - Catalogo club');replace('Fase 1/2 - Elenco nazionale','Elenco nazionale');
+ replace("state.phase==='profiles'?'Fase 2/2 - Giocatori e staff':'Fase 1/2 - Club'","'Raccolta club'");
+ line('if(state.profileTargets)setMeter(', '');
+ line("const target=state.phase==='profiles'?", " const target=(state.targets||[]).find(t=>!(state.done||[]).includes(t.id)&&!(state.skipped||[]).includes(t.id));");
+ line('const sourceId=target?.clubSources?', ' const clubName=null;');
+ // No profile collection dispatcher, no import-to-profile workflow.
+ cut('const profileTargetsFrom=','const resume=');
+ line("if(!state){const mode=prompt(",'');
+ line('if(!state&&profile)', '');
+ replace('await runProfiles();return;','await exportBatch();return;',3);
+ replace("if(state.phase==='profiles')await runProfiles();else await resume();","await resume();");
+ replace("const next=state.phase==='profiles'?currentProfile():currentTarget();","const next=currentTarget();");
+ replace('Profili / completamento','Completamento club');
+ // Preserve raw listing units, including pound signs, decimal notation and zero.
+ const helper=` const listingMetrics=(h,row)=>{const keys={efemScore:'efem score',playerRating:'player rating',staffRating:'staff rating',reputation:'reputation',transferBudget:'transfer budget'};return Object.fromEntries(Object.entries(keys).map(([k,v])=>{const i=h.indexOf(v),raw=i<0?'':String(row.cells[i]?.innerText||'').trim();return [k,!raw||/^(?:[-–—]+|n\\/a|none|unknown|not available)$/i.test(raw)?null:raw];}));};\n`;
+ replace('const catalogueRows=t=>',helper+'const catalogueRows=t=>');
+ replace("const country=cellLabel(c('nation')),competition=", "const country=cellLabel(c('nation')).replace(/\\s+Flag$/i,''),competition=");
+ replace('name,country,competition,gender};','name,country,competition,gender,listingMetrics:listingMetrics(h,row)};');
+ replace('v.id,listPage:page});','v.id,listPage:page,listingMetrics:listingMetrics(catalogueHeaders(t),r)});');
+ replace("const header=d.querySelector('#club-header-card');", "result.listingMetrics=expected.listingMetrics||{efemScore:null,playerRating:null,staffRating:null,reputation:null,transferBudget:null};result.competition=expected.competition||null;\n  const header=d.querySelector('#club-header-card');");
+ replace("labelKey(a.innerText||a.querySelector('img')?.alt)","labelKey(String(a.innerText||a.querySelector('img')?.alt||'').replace(/\\s+Flag$/i,''))");
+ replace('exporterRevision:"6.9",','exporterRevision:"6.9C",collectionMode:"CLUBS_ONLY",');
+ replace('Public club tabs and separate profile evidence; review failures and missing fields. No inferred membership.','Public club tabs and listing metrics only; no individual player or staff profiles. Review failures and missing fields. No inferred membership.');
+ replace("'EFEM_V6_'+(state.catalogueMode?","'EFEM_V6_CLUBS_ONLY_'+(state.catalogueMode?");
+ replace("+' senza avvisi; profili '+b.profileSummary.captured+'/'+b.profileSummary.targets+', '+b.profileSummary.failed+' saltati.'","+' senza avvisi. Solo club.'");
+ replace('Clicca di nuovo il preferito v6.9','Clicca di nuovo il preferito Solo Club v6.9C');
+ if(/\b(?:runProfiles|captureProfile|navigateProfile|profileTargetsFrom|currentProfile|importArchive)\b/.test(js))throw Error('Un percorso profili è ancora presente.');
+ // Compile for syntax only: the bookmarklet is not executed here.
+ new Function(js);
+ return '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>EFEM Solo Club v6.9C</TITLE>\n<H1>EFEM Solo Club v6.9C</H1>\n<DL><p>\n<DT><A HREF="javascript:'+encodeURIComponent(js)+'">EFEM v6.9C - SOLO CLUB</A>\n</DL><p>\n';
+}
+function addLeagueSelection(source){
+ const match=source.match(/HREF="javascript:([^"\r\n]+(?:\r?\n[^"\r\n]*)?)"/i);
+ if(!match||!source.includes('EFEM v6.9C - SOLO CLUB'))throw Error('Serve il preferito Solo Club v6.9C oppure il file originale v6.9.');
+ let js=decodeURIComponent(match[1]);
+ const replace=(old,next,n=1)=>{const count=js.split(old).length-1;if(count!==n)throw Error('Ancora D non verificata ('+count+'/'+n+'): '+old.slice(0,100));js=js.split(old).join(next);};
+ const line=(prefix,next)=>{const lines=js.split('\n');const hits=lines.map((l,i)=>l.trimStart().startsWith(prefix)?i:-1).filter(i=>i>=0);if(hits.length!==1)throw Error('Riga D non univoca: '+prefix);lines[hits[0]]=next;js=lines.join('\n');};
+ const handoff=String.raw`const HANDOFF='efem-bookmark-v6-9d-nation-handoff';
+ const fromNation=route(location.href,'nations');
+ if(fromNation){
+  if(['efem-export-progress-v5',panelId].some(id=>document.getElementById(id)?.dataset.running==='yes')){alert('Ferma e salva la raccolta precedente prima di scegliere le leghe.');return;}
+  const link=[...document.querySelectorAll('a[href]')].find(a=>isCatalogue(a.href)&&a.textContent.trim()==='Clubs'&&(!a.target||a.target==='_self')&&a.getClientRects().length);
+  if(!link){alert('Apri Clubs nel menu principale EFEM, filtra Nation e Male, poi clicca il preferito.');return;}
+  let name='';try{name=decodeURIComponent(new URL(fromNation.url).pathname.split('/').pop()).replace(/^\d+-/,'').replace(/-/g,' ');}catch{}
+  const title=String(document.title||'').split(/\s+-\s+(?:Football Manager|FM\d|EFEM)/i)[0].trim();if(title&&title!==document.title&&!/^EFEM$/i.test(title))name=title;
+  if(!name||name===fromNation.id){alert('Paese non identificato: apri Clubs e usa il filtro Nation.');return;}
+  sessionStorage.setItem(HANDOFF,JSON.stringify({id:fromNation.id,name,url:fromNation.url}));
+  const old=document.getElementById(panelId);old?.remove();
+  link.click();
+  for(let i=0;i<60&&!isCatalogue(location.href);i++)await new Promise(r=>setTimeout(r,150));
+  if(!isCatalogue(location.href)){alert('Apri Clubs nel menu EFEM e clicca nuovamente Solo Club v6.9D. Il paese '+name+' è stato conservato.');return;}
+ }
+ const readHandoff=()=>{try{const h=JSON.parse(sessionStorage.getItem(HANDOFF)||'null');return h&&route(h.url,'nations')?.id===h.id&&typeof h.name==='string'?h:null;}catch{return null;}};
+ const requestedNation=isCatalogue(location.href)?readHandoff():null;
+ `;
+ replace('const catalogue=isCatalogue(location.href),',handoff+'const catalogue=isCatalogue(location.href),');
+ replace("const RUNKEY='efem-bookmark-v6-9-clubs-only-run';","const RUNKEY='efem-bookmark-v6-9d-clubs-only-run';");
+ replace('EFEM - Solo Club v6.9C','EFEM - Solo Club v6.9D');
+ replace('exporterRevision:"6.9C"','exporterRevision:"6.9D"');
+ replace('Clicca di nuovo il preferito Solo Club v6.9C','Clicca di nuovo il preferito Solo Club v6.9D');
+ // The Competition column must actually exist, not merely be inferred from a missing column.
+ replace("['name','nation','gender'].every(k=>h.includes(k))","['name','nation','gender','competition'].every(k=>h.includes(k))");
+ replace("const country=cellLabel(c('nation')).replace(/\\s+Flag$/i,''),competition=","const nationIds=[...new Set([...c('nation')?.querySelectorAll('a[href]')||[]].map(a=>route(a.href,'nations')?.id).filter(Boolean))];const countryId=nationIds.length===1?nationIds[0]:null;const country=cellLabel(c('nation')).replace(/\\s+Flag$/i,''),competition=");
+ replace('name,country,competition,gender,listingMetrics:','name,country,countryId,competition,gender,listingMetrics:');
+ const helpers=String.raw`const rowsMatch=(rows,country,id)=>rows.length>0&&rows.every(r=>r.gender==='male'&&labelKey(r.country)===labelKey(country)&&(!id||r.countryId===id));
+ const prepareCatalogue=async()=>{
+  if(!await wait(()=>catalogueTable()&&settled(catalogueTable()),12000,()=>isCatalogue(location.href)))throw Error('In Clubs scegli Views > Default: servono Name, Nation, Competition e Gender.');
+  if(catalogueEdition()!==VERSION)throw Error('Seleziona database '+VERSION+' nel catalogo Clubs.');
+  const get=()=>catalogueTable()?catalogueRows(catalogueTable()):[];
+  if(requestedNation){
+   report('Catalogo: filtro '+requestedNation.name+' / Male');
+   const exact=()=>{const rows=get();return rows.length>0&&rows.every(r=>r.countryId===requestedNation.id&&r.gender==='male');};
+   if(!exact()){
+    const male=document.querySelector('button[aria-label="Show male players only"]');
+    if(get().some(r=>r.gender!=='male')&&usable(male)){male.click();await wait(()=>get().length>0&&get().every(r=>r.gender==='male'),7000,()=>isCatalogue(location.href));}
+    if(stop)return null;
+    if(!exact()){
+     const input=document.querySelector('input[aria-label="Filter Nation"]');
+     if(input&&input.getClientRects().length&&!input.disabled&&input.value!==requestedNation.name){const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set;if(setter){setter.call(input,requestedNation.name);input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));}}
+     await wait(exact,9000,()=>isCatalogue(location.href));
+    }
+   }
+   if(stop)return null;
+   if(!exact())throw Error('Filtro '+requestedNation.name+' non confermato. In Clubs seleziona Male e Nation = '+requestedNation.name+'; poi riclicca il preferito. Nessuna lega dedotta.');
+  }
+  const rows=get(),countries=[...new Set(rows.map(r=>r.country))],ids=[...new Set(rows.map(r=>r.countryId).filter(Boolean))];
+  if(countries.length!==1||!countries[0]||ids.length>1||!rowsMatch(rows,countries[0],requestedNation?.id||null))throw Error('Filtra Clubs per un solo Stato e Male, poi riclicca il preferito.');
+  return {country:countries[0],id:requestedNation?.id||(ids.length===1&&rows.every(r=>r.countryId===ids[0])?ids[0]:null)};
+ };
+ `;
+ replace('const listEl=()=>',helpers+'const listEl=()=>');
+ // Preserve catalogue checkpoints per actual nation UID without overloading the national-list field.
+ replace('const nationRunKey=id=>RUNKEY+', 'const runCountryId=run=>run?.catalogueNationId||run?.nationId||null;\nconst nationRunKey=id=>RUNKEY+');
+ line('const rememberRun=run=>',"const rememberRun=run=>{const id=runCountryId(run);if(id)sessionStorage.setItem(nationRunKey(id),run.runId);sessionStorage.setItem(RUNKEY,run.runId);};");
+ line('const detachRun=run=>',"const detachRun=run=>{const id=runCountryId(run);if(sessionStorage.getItem(RUNKEY)===run.runId)sessionStorage.removeItem(RUNKEY);if(id&&sessionStorage.getItem(nationRunKey(id))===run.runId)sessionStorage.removeItem(nationRunKey(id));};");
+ replace('run.nationId!==nationId','runCountryId(run)!==nationId');
+ replace('if(run.nationId)sessionStorage.setItem(nationRunKey(run.nationId),run.runId);run=null;','if(runCountryId(run))sessionStorage.setItem(nationRunKey(runCountryId(run)),run.runId);run=null;');
+ replace('candidate?.nationId===nationId','runCountryId(candidate)===nationId');
+ // A new run can only enter the league selector via the general catalogue. No name/UID prompt.
+ line('const captureListing=async()=>',"const captureListing=async()=>{if(!state.catalogueMode)throw Error('Per scegliere le leghe apri il catalogo Clubs.');await captureCatalogueListing();};");
+ replace("input.type='checkbox';input.checked=true;","input.type='checkbox';input.checked=false;");
+ replace("actions.appendChild(area);addButton('Avvia tutti i club", "const note=document.createElement('div');note.textContent='Scegli una o più leghe ('+options.length+'). Conteggi del catalogo filtrato, non elenco ufficiale.';note.style.cssText='width:100%;font-weight:600;';actions.append(note,area);addButton('Avvia tutti i club");
+ replace("const country=countries[0];if(first.some(r=>r.gender!=='male'))", "const country=countries[0];if(!rowsMatch(first,country,state.catalogueNationId||null))");
+ replace('state.catalogueCountry=country;const found=', 'state.catalogueCountry=country;state.catalogueSource=location.href;rememberRun(state);const found=');
+ replace("if(labelKey(r.country)!==labelKey(country)||r.gender!=='male')throw Error('Filtro Stato/Male non conservato: '","if(!rowsMatch([r],country,state.catalogueNationId||null))throw Error('Filtro Stato/Male non conservato: '");
+ replace('state.listReady=true;await save();actions.replaceChildren();', 'state.listReady=true;await save();if(requestedNation?.id===state.catalogueNationId)sessionStorage.removeItem(HANDOFF);actions.replaceChildren();');
+ replace("rows.some(r=>labelKey(r.country)!==labelKey(state.catalogueCountry)||r.gender!=='male')","!rowsMatch(rows,state.catalogueCountry,state.catalogueNationId||null)");
+ replace("catalogueRows(catalogueTable()).some(r=>labelKey(r.country)!==labelKey(state.catalogueCountry)||r.gender!=='male')","!rowsMatch(catalogueRows(catalogueTable()),state.catalogueCountry,state.catalogueNationId||null)",2);
+ replace('batch.catalogueCountry=state.catalogueCountry;','batch.catalogueCountry=state.catalogueCountry;batch.catalogueNationId=state.catalogueNationId||null;');
+ replace("db=await openDB();const previousRun=await selectSavedRun(nation?.id||null,", "let catalogueIdentity=null;if(catalogue){try{catalogueIdentity=await prepareCatalogue();if(!catalogueIdentity){panel.remove();return;}}catch(e){panel.dataset.running='no';report(e.message);actions.replaceChildren();addButton('Riprova dopo aver corretto i filtri',()=>{panel.remove();alert('Clicca nuovamente Solo Club v6.9D.');});if(requestedNation)addButton('Annulla paese memorizzato',()=>{sessionStorage.removeItem(HANDOFF);panel.remove();});return;}}\ndb=await openDB();const previousRun=await selectSavedRun(catalogueIdentity?.id||nation?.id||null,");
+ replace('catalogueSource:location.href,catalogueMode:true,nationId:null,','catalogueSource:location.href,catalogueMode:true,catalogueNationId:catalogueIdentity?.id||null,catalogueCountry:catalogueIdentity?.country||null,nationId:null,');
+ // If the user returns from a nation into a saved same-country catalogue run, discard only the navigation hint.
+ replace('let runId=state?.runId||null;', 'let runId=state?.runId||null;if(state?.listReady&&requestedNation?.id===state.catalogueNationId)sessionStorage.removeItem(HANDOFF);');
+ if(/Inserisci gli UID EFEM|runProfiles\(|captureProfile\(|importArchive\(/.test(js))throw Error('Percorso obsoleto ancora presente.');
+ new Function(js);
+ return '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>EFEM Solo Club v6.9D</TITLE>\n<H1>EFEM Solo Club v6.9D</H1>\n<DL><p>\n<DT><A HREF="javascript:'+encodeURIComponent(js)+'">EFEM v6.9D - SOLO CLUB E LEGHE</A>\n</DL><p>\n';
+}
+function transform(source){return addLeagueSelection(source.includes('EFEM v6.9C - SOLO CLUB')?source:transformBase(source));}
+const status=document.getElementById('status');document.getElementById('go').onclick=async()=>{try{const file=document.getElementById('file').files[0];if(!file)throw Error('Seleziona il vecchio preferito v6.9 o v6.9C.');const out=transform(await file.text());const blob=new Blob([out],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='EFEM_Preferito_Solo_Club_v6_9D.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Generato EFEM_Preferito_Solo_Club_v6_9D.html. Sintassi verificata. Importalo nei Preferiti di Edge. Il file originale non è stato modificato.';}catch(e){status.textContent='Nessun file generato. '+e.message;}};
+</script></html>

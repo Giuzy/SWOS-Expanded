@@ -11,12 +11,12 @@
 #include <stdio.h>
 #include <limits.h>
 
-enum { CE_X_QUAL,CE_X_SPAREGGI,CE_X_PLAYOFF,CE_X_PLAYOUT,CE_X_POOL,CE_X_RELATED,CE_X_COUNT };
+enum { CE_X_QUAL,CE_X_SPAREGGI,CE_X_PLAYOFF,CE_X_PLAYOUT,CE_X_POOL,CE_X_RELATED,CE_X_ZONE,CE_X_COUNT };
 static const char *const ce_x_name[CE_X_COUNT]={
-    "QUAL","SPAREGGI","PLAYOFF","PLAYOUT","POOL","PROMOTION"};
+    "QUAL","SPAREGGI","PLAYOFF","PLAYOUT","POOL","PROMOTION","ZONE"};
 static const char *const ce_x_path[CE_X_POOL]={
     "$.qual","$.spareggi","$.playoff","$.playout"};
-static const unsigned ce_x_width[CE_X_COUNT]={30u,50u,44u,44u,30u,58u};
+static const unsigned ce_x_width[CE_X_COUNT]={30u,50u,44u,44u,30u,58u,30u};
 typedef struct CeExtraLinks {
     ExpandedEditionKey edition;
     uint8_t visible[CE_X_COUNT];
@@ -25,6 +25,10 @@ typedef struct CeExtraLinks {
     char title[40];
 } CeExtraLinks;
 static CeExtraLinks s_ceExtra;
+/* A league played in zones: the table on screen and the one ZONE asks for
+ * next (CE stage keys, 0 none). Presentation only. */
+static uint32_t s_ceZoneStage,s_ceZoneNext;
+static char s_ceZoneBase[40];
 typedef struct CeNativeMatchRow {
     char home[18],away[18],detail[56];
     uint16_t gh,ga;
@@ -160,6 +164,11 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
         return;
     }
     if(d->pool_n)tmp.visible[CE_X_POOL]=1u;
+    /* A native pyramid keeps its pools in the CE rollover, not in pool_n. */
+    if(d->native_graph) {
+        uint32_t members[64],used=0u;
+        if(ExpCe_CurrentPool(key,members,64u,&used) && used)tmp.visible[CE_X_POOL]=1u;
+    }
     /* CE-declared play-out uses reserved stage 7, not a phase array index. */
     if(ExpCe_PlayoutActive(d)) {
         tmp.visible[CE_X_PLAYOUT]=1u;
@@ -173,6 +182,8 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
         }
     }
     tmp.visible[CE_X_RELATED]=(uint8_t)ExpCeViewer_HasQualifiers(d->id);
+    tmp.visible[CE_X_ZONE]=(uint8_t)(s_ceZoneStage!=0u);
+    if(s_ceZoneBase[0])snprintf(tmp.title,sizeof tmp.title,"%.39s",s_ceZoneBase);
     s_ceExtra=tmp;
 }
 extern char _aStats[];
@@ -258,7 +269,7 @@ static void ce_native_cup_draw(void)
 }
 static const ExpCePhaseDef *ce_x_phase(const ExpCeDef *d,unsigned p)
 {
-    if(p==EXP_CE_PLAYOUT_PHASE && d->origin==EXP_CE_ORIGIN_LEAGUE)
+    if(p==EXP_CE_PLAYOUT_PHASE && d->origin==EXP_CE_ORIGIN_LEAGUE && !d->native_graph)
         return ExpCe_PlayoutActive(d)?&d->playout:NULL;
     return p<d->nphases?&d->phases[p]:NULL;
 }
@@ -364,9 +375,14 @@ static void ce_native_cup_open(ExpandedEditionKey key,uint16_t mask,
             char round[32];
             ExpCeViewer_PhaseName(d->id,p,0u,round,sizeof round);
             snprintf(s_ceNativeCup.current,sizeof s_ceNativeCup.current,"NEXT ROUND: %.23s",round);
-            if(ExpCe_PhaseFirstMatchDay(r,key,p,&first) && ExpandedWorld_IndexToDate(first,&x))
-                snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,"FIRST MATCH ON %02u/%02u/%04u",
-                         (unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
+            if(ExpCe_PhaseFirstMatchDay(r,key,p,&first) && ExpandedWorld_IndexToDate(first,&x)) {
+                const ExpandedWorldDate from={(uint16_t)(x.month>=7u?x.year:x.year-1u),7u,1u};
+                uint32_t week=1u;                  /* season week, from 1 July */
+                (void)ExpandedWorld_SeasonWeek(from,x,&week);
+                snprintf(s_ceNativeCup.status,sizeof s_ceNativeCup.status,
+                         "NOT STARTED - BEGINS %02u/%02u/%04u (WEEK %02u)",
+                         (unsigned)x.day,(unsigned)x.month,(unsigned)x.year,(unsigned)week);
+            }
         }
     }
     s_ceNativeCup.active=1;
@@ -766,6 +782,23 @@ static void ce_x_pool_open(void)
 unavailable:
     ce_x_error("POOL MEMBERSHIP DATA UNAVAILABLE");
 }
+/* The next materialised TABLE stage of the edition, in stage order. */
+static uint32_t ce_zone_after(ExpandedEditionKey key,uint32_t stage)
+{
+    const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    uint32_t first=0u,next=0u;
+    if(!r || r->recovery_required)return 0u;
+    for(uint32_t i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *x=&r->fixtures[i];
+        const uint32_t s=x->key.stage;
+        uint8_t kind=0u;
+        if(!ExpandedEditionKey_Equal(x->key.edition,key) ||
+           !ExpCe_FixturePhase(x,&kind,NULL) || kind!=EXP_CE_PHASE_TABLE)continue;
+        if(!first || s<first)first=s;
+        if(s>stage && (!next || s<next))next=s;
+    }
+    return next?next:first;
+}
 static void ce_board_extra_select(MenuEntry *entry)
 {
     unsigned role;
@@ -773,6 +806,13 @@ static void ce_board_extra_select(MenuEntry *entry)
     for(role=0;role<CE_X_COUNT;++role)
         if(entry->fg==(uintptr_t)ce_x_name[role] && s_ceExtra.visible[role])break;
     if(role==CE_X_COUNT)return;
+    if(role==CE_X_ZONE) {
+        extern void SetExitMenuFlag(void);
+        s_ceZoneNext=ce_zone_after(s_ceExtra.edition,s_ceZoneStage);
+        _fireResetFlag=1;
+        if(s_ceZoneNext)SetExitMenuFlag();
+        return;
+    }
     if(role==CE_X_POOL)ce_x_pool_open();
     else if(role==CE_X_RELATED)(void)ExpCeViewer_OpenQualifiers(s_ceExtra.edition.competition.stable_competition);
     else ce_native_cup_open(s_ceExtra.edition,s_ceExtra.phases[role],

@@ -157,7 +157,7 @@ static int cv_begin(const char *title)
     if(!s_lines)s_lines=(CvLine *)malloc(CV_MAX_LINES*sizeof *s_lines);
     if(!s_lines)return 0;
     s_n=0u;s_page=0u;s_pick=-1;
-    snprintf(s_title,sizeof s_title,"%s",title?title:"");
+    snprintf(s_title,sizeof s_title,"%.47s",title?title:"");
     cv_upper(s_title);
     return 1;
 }
@@ -275,6 +275,13 @@ void ExpCeViewer_PhaseName(uint32_t def_id,unsigned phase,unsigned ties,char *b,
     else if(ties==4u && phase+3u==d->nphases)snprintf(b,n,"QUARTER-FINALS");
     else if(ties>=2u)snprintf(b,n,"ROUND OF %u",ties*2u);
     else snprintf(b,n,"ROUND %u",phase+1u);
+}
+static unsigned cv_season_week(ExpandedWorldDate x)
+{
+    const ExpandedWorldDate s={(uint16_t)(x.month>=7u?x.year:x.year-1u),7u,1u};
+    uint32_t w=1u;
+    (void)ExpandedWorld_SeasonWeek(s,x,&w);
+    return (unsigned)w;
 }
 static void cv_current_round(const ExpandedUniversalRegistry *r,const ExpCeEdition *ed,char *b,size_t n)
 {
@@ -444,16 +451,23 @@ static uint32_t cv_expected_slots(const ExpCeDef *d,int list,uint32_t *known)
     if(known)*known=nk;
     return total;
 }
-/* an edition not drawn yet: the day of its first match */
+/* an edition not drawn yet: first match day, season week (from 1 July, as the
+ * career calendar) and the name of the opening round */
 static void cv_first_match(const ExpCeDef *d,uint16_t year)
 {
     int32_t day=0;
     ExpandedWorldDate x={0};
-    char t[16];
+    char t[32],round[32];
+    cv_add("COMPETITION NOT STARTED","",CV_COLOR_NORMAL);
     if(ExpCe_FirstMatchDay(d,year,&day) && ExpandedWorld_IndexToDate(day,&x))
-        snprintf(t,sizeof t,"%02u/%02u/%04u",(unsigned)x.day,(unsigned)x.month,(unsigned)x.year);
-    else snprintf(t,sizeof t,"NOT AVAILABLE");
-    cv_add("FIRST MATCH",t,CV_COLOR_NORMAL);
+        snprintf(t,sizeof t,"%02u/%02u/%04u (WEEK %02u)",(unsigned)x.day,
+                 (unsigned)x.month,(unsigned)x.year,cv_season_week(x));
+    else {cv_add("START DATE UNAVAILABLE","",CV_COLOR_NORMAL);return;}
+    cv_add("BEGINS ON",t,CV_COLOR_NORMAL);
+    if(d->type!=0u || d->nphases>1u) {
+        ExpCeViewer_PhaseName(d->id,0u,0u,round,sizeof round);
+        cv_add("FIRST ROUND",round,CV_COLOR_NORMAL);
+    }
 }
 static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
 {

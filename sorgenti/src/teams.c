@@ -2981,6 +2981,10 @@ void SetTeamsCoordinates(void)
 extern int Expanded_UnemployedWorldPickerActive(void);
 extern uint8_t _currentMenu[];
 #endif
+#ifdef SWOS_SDL_BUILD
+static void Expanded_LayoutPickerLevels(void);
+#endif
+
 __attribute__((used, externally_visible))
 void SelectTeamsReinit(void)
 {
@@ -3095,6 +3099,9 @@ void SelectTeamsReinit(void)
 
     SetTeamsCoordinates();
     SetLeagueNames();
+#ifdef SWOS_SDL_BUILD
+    Expanded_LayoutPickerLevels();
+#endif
     SetCountryNames();
 
     /* Set cursor to previous selection if valid */
@@ -3263,6 +3270,57 @@ static uint16_t groupedLeagueRows(const LeagueGroups *lg, uint8_t *compEntry,
     }
     return rows;
 }
+
+#ifdef SWOS_SDL_BUILD
+/* The league level shown left of each picker row (0: none), by row. */
+static uint8_t s_expPickerLevel[10];
+unsigned Expanded_CompetitionPickerLevel(unsigned ordinal)
+{
+    return ordinal>=11u && ordinal<21u ? s_expPickerLevel[ordinal-11u] : 0u;
+}
+/* World 2026-27 league rows (user decision 08/12/2026): the level number on the left,
+ * two leagues of one level side by side. Runs once per menu build, after the names. */
+static void Expanded_LayoutPickerLevels(void)
+{
+    extern uint16_t g_expSelectTeamsCountry;
+    extern int Expanded_StartClubPickerActive(void);
+    extern const uint8_t *World_DivisionLevels(uint16_t,uint32_t *);
+    uint32_t count=0;
+    unsigned row,rows=_numLeaguesInCountry<10u?_numLeaguesInCountry:10u,shift=0;
+    uint8_t level[10];
+    memset(s_expPickerLevel,0,sizeof s_expPickerLevel);
+    if(World_Current()!=WORLD_2627 || _teamsType==ORIGINAL_CUSTOM_TEAMS ||
+       _teamsType==EDITED_CUSTOM_TEAMS ||
+       (_gameType!=GAME_TYPE_CAREER && !Expanded_StartClubPickerActive()))return;
+    const uint8_t *levels=World_DivisionLevels(g_expSelectTeamsCountry,&count);
+    for(row=0;row<rows;++row){
+        const uint16_t division=_leagueNumbersTable[row];
+        const uint8_t *comp=(const uint8_t *)_leaguesPtrTable[row];
+        level[row]=0;
+        if(division==0xFFFFu || (uintptr_t)comp<256u ||
+           ((const Competition *)comp)->type!=0)continue;
+        if(division&LEVEL_ROW)level[row]=(uint8_t)((division&0xffu)+1u);
+        else if(s_groupLevel>=0)level[row]=(uint8_t)(s_groupLevel+1);
+        else level[row]=division<count?levels[division]:(uint8_t)(division+1u);
+    }
+    for(row=0;row<rows;++row){
+        MenuEntry *a=&_menuEntries[11u+row];
+        a->y=(uint16_t)(a->y-shift);
+        s_expPickerLevel[row]=level[row];
+        if(count && level[row] && row+1u<rows && level[row+1u]==level[row] &&
+           (row+2u>=rows || level[row+2u]!=level[row])){
+            MenuEntry *b=a+1;
+            a->x=10;a->dwWidth=138;
+            b->x=163;b->dwWidth=140;b->y=a->y;
+            a->rightEntry=(int8_t)b->ordinal;b->leftEntry=(int8_t)a->ordinal;
+            b->upEntry=a->upEntry;a->downEntry=b->downEntry;
+            if(row+2u<rows)(b+1)->upEntry=(int8_t)a->ordinal;
+            ++row;
+            shift+=9u;
+        }
+    }
+}
+#endif
 
 #ifdef SWOS_SDL_BUILD
 /* Called at two distinct paths in SelectTeamsFinalMenu. It must be

@@ -3,6 +3,54 @@
   "scope": "READ_ONLY_UI_LINKS_NOT_SPORT_RULES",
   "leagues": [
     {
+      "country": 43,
+      "comp_id": 87,
+      "division": 0,
+      "playoff": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "country": 43,
+      "comp_id": 87,
+      "division": 1,
+      "playoff": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "country": 43,
+      "comp_id": 87,
+      "division": 2,
+      "playoff": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "country": 43,
+      "comp_id": 87,
+      "division": 3,
+      "playoff": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
       "country": 44,
       "comp_id": 88,
       "division": 0,

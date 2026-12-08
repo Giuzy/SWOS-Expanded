@@ -66766,5 +66766,155 @@
       "Annual seed covers 2026 LPF members only; former top-flight clubs promoted in later years still need historical rows where the window includes 2024/25.",
       "No active graph or roster publication; PN/B/Federal net deduction witnesses, cross-stage final rankings, boundary deciders and actual catalogue gate remain incomplete."
     ]
+  },
+  "cupGapResearch20261208": {
+  "source": "web search 2026-12-08",
+  "status": "RESEARCH_ONLY",
+  "scope": "GAME_TEMPLATE_2026 dates only; no post-cutoff score or winner stored",
+  "copaArgentinaRemainingDates": {
+    "count": 20,
+    "R32": {
+      "dates": [
+        "2026-07-12",
+        "2026-07-16",
+        "2026-07-16",
+        "2026-07-17",
+        "2026-07-17"
+      ],
+      "matches": [
+        "Independiente Rivadavia-Tigre",
+        "Boca Juniors-Sarmiento Junin",
+        "Racing Club-Defensa y Justicia",
+        "River Plate-Aldosivi",
+        "San Lorenzo-Deportivo Riestra"
+      ],
+      "sources": [
+        "https://442.perfil.com/noticias/futbol/16avos-de-la-copa-argentina-dias-confirmados-para-boca-river-y-el-resto-de-los-cruces.phtml",
+        "https://www.lanacion.com.ar/deportes/futbol/se-confirmo-el-cronograma-de-la-copa-argentina-boca-river-san-lorenzo-y-racing-jugaran-antes-de-la-nid11062026/"
+      ],
+      "note": "search summary; pairing names to be reconciled with bracket fixture ids before import"
+    },
+    "R16": {
+      "dates": [
+        "2026-08-12",
+        "2026-08-18",
+        "2026-08-18",
+        "2026-08-19",
+        "2026-08-26",
+        "2026-08-27",
+        "2026-08-27",
+        "2026-09-02"
+      ],
+      "sources": [
+        "https://www.lanueva.com/nota/2026-8-5-21-4-0-fechas-confirmadas-para-la-final-y-los-octavos-de-la-copa-argentina-mira-cuando-juegan-los-grandes",
+        "https://www.alertadigital.ar/noticias/2026/08/06/172411-octavos-confirmados-en-la-copa-argentina-dias-horarios-y-sedes-para-los-cruces-decisivos"
+      ]
+    },
+    "QF": {
+      "dates": [
+        "2026-09-09",
+        "2026-09-16",
+        "2026-09-27",
+        "2026-10-01"
+      ],
+      "sources": [
+        "https://www.dobleamarilla.com.ar/liga-/copa-argentina--programacion-confirmada-para-los-primeros-partidos-de-cuartos-de-final_a6a99c8fc67360759b2303044",
+        "https://www.mundoascenso.com.ar/noticia/170722-programacion-de-partidos-de-cuartos-de-final"
+      ]
+    },
+    "SF": {
+      "dates": [
+        "2026-10-28",
+        "2026-11-14"
+      ],
+      "sources": [
+        "https://442.perfil.com/noticias/futbol/semifinales-de-la-copa-argentina-2026-cruces-confirmados-fechas-y-el-cuadro-definido.phtml",
+        "https://www.lagaceta.com.ar/nota/1160130/deportes/cuando-se-juega-final-copa-argentina-2026-falta-definir.html"
+      ]
+    },
+    "F": {
+      "dates": [
+        "2026-12-02"
+      ],
+      "note": "moved from 2026-11-04",
+      "sources": [
+        "https://www.lagaceta.com.ar/nota/1160130/deportes/cuando-se-juega-final-copa-argentina-2026-falta-definir.html"
+      ]
+    }
+  },
+  "copaArgentinaMatchRules": {
+    "status": "UNKNOWN",
+    "note": "AFA bulletin 6811 downloaded but text not extractable; no bench/substitution value inferred",
+    "source": "https://assets1.afa.com.ar/2025/Boletin-Especial-6811---Reglamento-de-la-Copa-Argentina-2026.pdf"
+  },
+  "recopaDates": {
+    "status": "NOT_OFFICIAL",
+    "proposed": [
+      "2027-01-10",
+      "2027-01-13",
+      "2027-01-16"
+    ],
+    "sources": [
+      "https://eleconomista.com.ar/deportes/recopa-campeones-equipos-nuevo-titulo-afa-n98348",
+      "https://urgente24.com/golazo24/atentos-boca-estudiantes-y-central-afa-definio-el-calendario-la-recopa-n638109"
+    ],
+    "note": "one outlet reports AFA informed clubs; others say not yet official"
   }
+},
+  "cupDecisions20261208": {
+  "approvedBy": "user 2026-12-08",
+  "status": "APPROVED_NOT_RUNTIME",
+  "recopaEdgeCases": "GAME_RULE: CE draw for residual duplicate and for full tie",
+  "recopaDates": {
+    "scope": "GAME_TEMPLATE; official dates not published at 2026-12-08",
+    "dates": [
+      "2027-01-10",
+      "2027-01-13",
+      "2027-01-16"
+    ]
+  },
+  "continental": "GAME_RULE: CE records Argentine qualifiers now; Libertadores/Sudamericana completed in a later phase",
+  "cupMatchRules": {
+    "bench": 12,
+    "substitutions": 5,
+    "windows": 3,
+    "halfTimeCountsAsWindow": false,
+    "extraTimeWindows": 1,
+    "extraTimeAdditionalSubstitutions": 0,
+    "evidence": {
+      "Trofeo de Campeones": "V LPF 2026 art38 (TORNEOS LPF)",
+      "Supercopa Argentina": "DERIVED same LPF regulation, art38",
+      "Supercopa Internacional": "DERIVED same LPF regulation, art38",
+      "Copa Argentina": "bulletin 6811 has no substitution article (art33 defers to AFA rules); press reports 12 substitutes; 5/3 derived",
+      "Recopa de Campeones": "V bulletin 6795 bench12 subs5; windows derived"
+    },
+    "sources": [
+      "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026-1.pdf",
+      "https://assets1.afa.com.ar/2025/Boletin-Especial-6811---Reglamento-de-la-Copa-Argentina-2026.pdf",
+      "https://www.infobae.com/deportes/2026/09/05/el-debate-detras-del-triunfo-de-boca-juniors-sobre-velez-en-la-copa-argentina-por-la-inclusion-de-seis-extranjeros-el-reclamo-que-evalua-el-fortin/"
+    ]
+  },
+  "copaArgentinaBans": "V bulletin 6811 art28: match bans served only inside Copa Argentina, carried to next edition; time bans apply everywhere"
+},
+  "deductionSearch20261208": {
+  "status": "NO_DEDUCTION_FOUND_NOT_APPROVED_AS_ZERO",
+  "scope": "PN, Primera B, Federal A before 2026-07-01",
+  "sources": [
+    "https://en.wikipedia.org/wiki/2026_Primera_Nacional",
+    "https://en.wikipedia.org/wiki/2026_Torneo_Federal_A",
+    "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)",
+    "https://es.wikipedia.org/wiki/Torneo_Federal_A_2026"
+  ],
+  "limits": "pages partly read through summaries; standings not recomputed against published cutoff tables; user approval needed before deductions=[]"
+},
+  "deductionDecision20261208": {
+  "approvedBy": "user 2026-12-08 reply 'si'",
+  "competitions": [
+    "Primera Nacional",
+    "Primera B Metropolitana",
+    "Torneo Federal A"
+  ],
+  "deductions": [],
+  "scope": "GAME_RULE at START; search found none, not certified"
+}
 }

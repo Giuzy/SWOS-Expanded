@@ -42,11 +42,12 @@ void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
+    if(c==43u && slot>=256u)return (uint16_t)((104u<<8)|(slot&255u));
     return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
@@ -81,7 +82,15 @@ static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 {(void)u;return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);}
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static uint32_t h_div(void *u,uint8_t c,uint8_t d,ExpandedClubKey *o,uint32_t cap)
-{(void)u;(void)c;(void)d;(void)o;(void)cap;return 0u;}
+{   /* native graphs (other countries) take their declared first membership */
+    uint32_t i,k;(void)u;
+    for(i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *x=ExpCe_DefinitionAt(i);
+        if(!x->native_graph || x->country!=c || x->division!=d || x->nfirst>cap)continue;
+        for(k=0u;k<x->nfirst;++k)o[k]=x->first[k].club;
+        return x->nfirst;
+    }
+    return 0u;}
 static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div,NULL};
 static int32_t D(int y,int m,int d)
 {

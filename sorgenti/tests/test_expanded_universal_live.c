@@ -43,6 +43,7 @@ const TeamPool *World_TeamPools(int32_t *c){*c=6;return s_test_pools;}
 /* ---- game globals read by the live layer -------------------------------- */
 uint16_t _quitToDos,_gameType,_selTeamNumber=0xffffu,_youreSacked;
 TeamFileEx _careerTeam;
+uint8_t *_secondaryCompetitionPtr,*_tertiaryCompetitionPtr,*_quaternaryCompetitionPtr; /* v00.13.396 live */
 
 /* Test-only OG mocks: the CE live isolation harness does not link OG.
  * v374 introduced these two symbols; their production code is unchanged. */

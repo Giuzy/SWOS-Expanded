@@ -78,7 +78,15 @@ static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 {(void)u;return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);}
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static uint32_t h_div(void *u,uint8_t c,uint8_t d,ExpandedClubKey *o,uint32_t cap)
-{(void)u;(void)c;(void)d;(void)o;(void)cap;return 0u;}
+{   /* native graphs (other countries) take their declared first membership */
+    uint32_t i,k;(void)u;
+    for(i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *x=ExpCe_DefinitionAt(i);
+        if(!x->native_graph || x->country!=c || x->division!=d || x->nfirst>cap)continue;
+        for(k=0u;k<x->nfirst;++k)o[k]=x->first[k].club;
+        return x->nfirst;
+    }
+    return 0u;}
 static const ExpCeHost H={h_ins,h_prune,h_hold,h_res,h_arch,h_club,NULL,NULL,h_div,NULL};
 static int32_t D(int y,int m,int d)
 {

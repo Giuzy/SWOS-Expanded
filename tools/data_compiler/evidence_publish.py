@@ -595,6 +595,8 @@ def build(country, work, root=ROOT):
         p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
         if p:      # the user's list of real clubs: only the exact name is the same club ("Cray Wanderers" is not
             p['distinctName'] = True        # the "Wanderers" already in the game)
+            if any(r.get('homonym') and r['name'] == name for r in (approval.get('catalogueBindings') or {}).get('newClubs', [])):
+                p['homonym'] = True         # same exact name as a club of another country: declared a different club
             packets[name] = p
     for name in [n for nd in new_divisions(approval) for n in nd['clubs']]:
         if native_clubs.ascii_upper(name, 16) not in present and name not in present and name not in packets:

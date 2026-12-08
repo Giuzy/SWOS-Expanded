@@ -69,6 +69,13 @@
           "competition": 6801922
         }
       ]
+    },
+    {
+      "number": 104,
+      "name": "ARGENTINA",
+      "file": "teams/ARGENTINA_2.json",
+      "teams": 59,
+      "country": 43
     }
   ],
   "aliases": [

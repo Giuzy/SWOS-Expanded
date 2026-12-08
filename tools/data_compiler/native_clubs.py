@@ -370,6 +370,8 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         cc = p['identity']['country']
         cname = wps.country_name(cc)
         hit = idx.get(re.sub(r'[^a-z0-9]+', '', name.lower()))
+        if hit and p.get('homonym') and cname and norm_country(hit[1].get('country_name')) != norm_country(cname)                 and hit[1].get('country') not in GUEST_FILES:
+            hit = None                      # a declared homonym of another country is not this club
         pool = bool(hit and p.get('declaredNative') and Path(hit[0]).stem.endswith('_POOL'))   # a reserve-pool club
         if hit and (hit[1].get('country') in GUEST_FILES or pool) and cname:       # declared by the approval file
             # homonym guard: the guest club's own players must include the country's nationality (a club of another

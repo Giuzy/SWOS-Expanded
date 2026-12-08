@@ -1,0 +1,931 @@
+AFGANISTAN ESTRUCTURA 1 - REAL
+
+Primera división de 10 equipos, una sola ronda, dos descensos.
+Segunda división ficticia de 18 equipos. 
+
+ALBANIA ESTRUCTURA 1 - REAL
+
+Primera división con formato real
+Segunda división con formato real
+
+ALEMANIA ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera reales
+Regionalliga y Oberliga reales
+
+ALEMANIA ESTRUCTURA 2 - FICTICIA - 2200 clubes y 11 divisiones
+
+Primera, segunda y tercera reales
+Regionaliga dividida en cinco grupos, donde los primeros juegan un playoff para derimir los 4 ascensos,hay 20 descensos. 
+Oberliga de 240 equipos divididos en 15 grupos, 20 ascensos y 30 descensos
+Landesliga de 240 equipos divididos en 15 grupos: 30 ascensos y 30 descensos.
+Verbandsliga de 320 equipos dividos en 20 grupos: 30 ascensos y 40 descensos.
+Kreisliga, Kreisklasse A/B/C con el mismo formato
+Copa de Alemania con mas de 1900 equipos
+
+ANGOLA ESTRUCTURA 1 - REAL
+
+Primera división como en la realidad
+Segunda división con grupos simulando las ligas provinciales, luego una fase de Segundona.
+
+ANGUILA ESTRUCTURA 1 - REAL
+
+Primera división de 10 equipos, formato real
+
+ANTIGUA Y BARBUDA ESTRUCTURA 1 - REAL
+
+Tres divisiones reales + Barbuda United.
+
+ARGELIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división tal cual son en la realidad se asignan ciudades, estadios y colores a los faltantes
+Tercera división semi real.
+
+ARMENIA ESTRUCTURA 1 - REAL
+
+Primera división y segunda como es en realidad, salvo que aca hay un descenso a las ligas amateur.
+Tercera, cuarta y quinta división ficticias
+Todos los equipos con ciudades, estadios y colores. 
+
+ARUBA ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división reales. 
+
+AUSTRALIA ESTRUCTURA 1
+
+Primera división como es en la realidad
+A partir de segunda división cada estado tiene su propia pirámide, llegando a la decima división. 
+
+AZERBAIYAN ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera como en la realidad
+Estadios, ciudades y colores asignados
+
+BAHAMAS ESTRUCTURA 1 - REAL
+
+Primera división de 9 equipos, formato real
+
+BAHREIN ESTRUCTURA 1 - REAL
+
+Primera y segunda división con el formato real
+
+BANGLADESH - ESTRUCTURA 1 - REAL
+
+Primera división y segunda división reales (faltan ver si descender equipos)
+Hay una Copa de la Independencia donde se invita al Deportivo Bangladesh argentino.
+
+BELGICA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera, cuarta, quinta con formato real
+Sexta división unificada por provincia. 
+
+BELICE ESTRUCTURA 1 - REAL
+
+Primera división con formato real con apertura y clausura
+
+BENIN ESTRUCTURA 1 - REAL
+
+Primera división de 18 equipos, real.
+
+BERMUDA ESTRUCTURA 1 - REAL
+
+Primera y segunda división con formato real
+
+BHUTAN ESTRUCTURA 1 - REAL
+
+Primera división como en la realidad
+Segunda división simulando los Qualifiers
+
+BIELORRUSIA ESTRUCTURA 1 - REAL
+
+Primera. segunda y tercera división como en la realidad.
+
+BONAIRE - ESTRUCTURA 1 - REAL
+
+Primera división real
+
+BOSNIA Y HERZEGOVINA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta reales
+
+BOTSWANA ESTRUCTURA REAL 
+
+Primera y segunda división como es en la realidad, se crean los equipos nuevos
+
+BRUNEI ESTRUCTURA 1 - REAL
+
+Primera división como es en la realidad
+
+BULGARIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división como es en la realidad
+Tercera división simplificada
+Cuarta división regionalizada, puede haber algunos errores en camisetas, ciudades y estadios
+
+BURUNDI ESTRUCTURA 1 - REAL
+
+Primera y segunda división como son en realidad
+
+CABO VERDE ESTRUCTURA 1 - REAL CON 11 LIGAS ISLEÑAS
+
+Formato real
+
+CAMBOYA ESTRUCTURA 1 - REAL
+
+Primera división de 11 equipos con formato real
+
+CAMERUN ESTRUCTURA 1 - REAL
+
+Primera, segunda división real
+Tercera ficticia.
+
+CANADA ESTRUCTURA 1 - FICTICIA CON DESCENSOS
+
+Primera división como es en la realidad PERO con un descenso
+Segunda división dividida en ligas provinciales, se crearon equipos en las provincias que no tenían representación.
+
+CHAD ESTRUCTURA 1 - REAL
+
+Liga de 12 equipos, dos rondas, el ultimo desciende, el anteúltimo juega la promoción
+
+CHINA ESTRUCTURA 1 - REAL
+
+Primera y segunda división como es en realidad
+Tercera y cuarta división regionalizada con ligas provinciales.
+
+CHIPRE ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera con formato real
+
+COMORES ESTRUCTURA 1 - REAL
+
+1 división con tres ligas isleñas y triangular final
+
+CONGO ESTRUCTURA 1 - FORMATO VIEJO
+
+Liga de 16 equipos, dos rondas, con descensos - formato de 2024
+
+COREA DEL NORTE ESTRUCTURA 1 - FORMATO LIGA UNICA
+
+Liga única de 12 equipos, sin descensos
+
+COREA DEL SUR ESTRUCTURA 1 - REAL CON DESCENSOS
+
+Primera y segunda como es en la realidad, salvo que hay descensos en segunda
+Tercera y cuarta reales pero cuarta con descensos a una quinta regionalizada
+
+COSTA DE MARFIL ESTRUCTURA 1 -REAL
+
+Primera y segunda división con fromatos reales
+
+COSTA RICA ESTRUCTURA 1 - REAL
+
+Formato real de la primera y segunda división de Costa Rica
+
+CROACIA ESTRUCTURA 1 - REAL
+
+Formato real de la primera, segunda y tercera croata, real de la cuarta y ligas condales en quinta.
+
+CUBA ESTRUCTURA 1 - CASI REAL
+
+Liga con formato 2025!
+
+CURAZAO ESTRUCTURA 1 - REAL
+
+Tres divisiones con formato real en Curazao. 
+
+DINAMARCA ESTRUCTURA 1 - REAL
+
+Ligas reales danesas hasta la sexta división con la única licencia que el Christiania estará jugable en sexta
+
+DOMINICA ESTRUCTURA 1 - REAL
+
+Primera división de 10 equipos con formato real
+
+EGIPTO ESTRUCTURA 1 - REAL
+
+Primera división como esta en el juego
+Segunda y tercera con reglas reales
+
+EL SALVADOR ESTRUCTURA 1 - REAL
+
+Primera y segunda división como es en la realidad
+
+EMIRATOS ARABES UNIDOS ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división como es en realidad
+
+ERITREA ESTRUCTURA 1 - FICTICIA
+
+En vez de las liguillas regionales, hay una liga única.
+
+ESCOCIA ESTRUCTURA 1 - SEMI REAL
+
+Primera, segunda, tercera y cuarta como están en el juego
+Quinta división unificadas las dos ligas de Lowland y regionalización hasta decima división siguiendo una estructura semi-real
+
+ESLOVAQUIA ESTRUCTURA 1 - REAL
+
+Tres divisiones reales, se crea la III Liga y se asignan colores, estadios y ciudades.
+
+ESLOVENIA ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división como es en la realidad
+
+ESTONIA ESTRUCTURA 1 -REAL
+
+Primera, segunda y tercera división como es en realidad
+
+ESUATINI ESTRUCTURA 1 - REAL
+
+Primera y segunda división real
+
+ETIOPIA ESTRUCTURA 1 - FICTICA SIN DESCENSOS
+
+Liga de 18 equipos a dos rondas sin descensos.
+
+ESTADOS UNIDOS ESTRUCTURA 1 - FICTICIA
+
+Primera división de 30 equipos, a una sola rueda todos contra todos, los primeros 14 avanzan al playoff de campeones mientras que el ultimo juega una promoción para no descender.
+USL Championship dividido en dos grupos de 12/14 equipos, donde los primeros de cada grupo juegan entre sí para un cupo en la promoción con el equipo de la MLS, el ultimo de cada grupo desciende a la USL League One. 
+USL League One es una liga donde el campeón asciende y hay un playoff por el segundo ascenso. Hay 4 descensos a la National League
+Cuarta división de 406 equipos (hay equipos de los 50 estados y de Puerto Rico), donde juegan en 16 grupos para llegar a un playoff donde hay cuatro ascensos.
+
+ESPAÑA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta como están en el juego pero SIN los limites salariales
+Se crea la Tercera RFEF y la Primera Regional con su correcta regionalización
+
+FILIPINAS ESTRUCTURA 1 -REAL
+
+Liga con formato real
+
+FINLANDIA ESTRUCTURA 1 - REAL
+
+5 divisiones reales
+
+FIYI ESTRUCTURA 1 - REAL
+
+Primera y segunda división como son en la realidad
+Se crea una división fantasma para poder jugar con el Bula FC. 
+
+FRANCIA ESTRUCTURA  - REAL
+
+Primera, segunda, tercer ay cuarta como están en el juego
+Creadas la quinta y sexta lo mas real posible
+
+GABON ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+GAMBIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales.
+
+GEORGIA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta división reales
+Quinta división ficticia
+
+GHANA ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+GRANADA ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+GRECIA ESTRUCTURA 1 - SEMIREAL 53 LIGAS
+
+Primera división y segunda división reales
+Tercera división con grupos donde hay un playoff por los 4 ascensos (no es real)
+Cuarta división con 53 ligas sin descensos.
+
+GROENLANDIA ESTRUCTURA 1 - FICTICIA
+
+16 equipos de toda la isla en dos rondas, es una liga de CONCACAF.
+
+GUADALUPE ESTRUCTURA 1 -REAL
+
+2 divisiones reales. 
+
+GUAM ESTRUCTURA 1 - FICTICIA
+
+Liga de 14 equipos, sin descensos a dos vueltas
+
+GUATEMALA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+GUAYANA FRANCESA ESTRUCTURA 1 - REAL
+
+Primera división real de 14 equipos
+
+GUINEA ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+
+GUINEA ECUATORIAL ESTRUCTURA 1 - REAL
+
+Primera división dividida en continental e insular
+
+GUYANA ESTRUCTURA 1 - REAL
+
+Primera división real
+Segunda división con grupos regionales armando como si fueran las asociaciones provinciales guyanesas.
+
+HAITI ESTRUCTURA 1 - FICTICIA
+
+Liga de 14 equipos dividida en dos grupos de 7 que juegan dos ruedas entre si, los primeros dos de cada grupo avanzan a las semifinales
+
+HONDURAS ESTRUCTURA 1 - REAL
+
+Primera división con el formato real 2026/2027
+Segunda división con el formato 2025/26
+
+HUNGRIA ESTRUCTURA 1- REAL
+
+Primera y segunda división como están en el juego
+Creada la tercera división
+
+INDIA ESTRUCTURA 1 - FICTICIA
+
+Liga de 14 equipos a dos rondas con un descenso, 100 puntos deducidos a Diamond Harbour que abandono la liga
+Segunda división de 11 equipos, dos rondas, un ascenso y dos descensos.
+Tercera división de 9 equipos con 2 ascensos y 1 descenso
+Cuarta división de 19 equipos, donde uno asceinde y uno desciende a las ligas regionales indias
+
+INDONESIA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta división reales
+
+IRAK ESTRUCTURA 1 - REAL
+
+Primera división con 20 equipos, dos rondas, cuatro descensos la primera temporada, la segunda ya son 18 equipos con dos descensos
+Segunda división real con 20 equipos, luego 22
+
+IRAN ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera divisiones reales
+
+IRLANDA ESTRUCTURA 1 - REAL CON DESCENSOS
+
+Primera como esta en el juego
+Segunda como esta en el juego pero con dos descensos
+Sistema regional irlandés incluido a la pirámide.
+
+ISLANDIA ESTRUCTURA 1 - REAL
+
+6 divisiones reales
+
+ISLAS CAIMAN ESTRUCTURA 1 - REAL
+
+Liga de 12 equipos con tres descensos
+
+ISLAS COOK ESTRUCTURA 1 - REAL
+
+Liga de 6 equipos
+
+ISLAS FEROE ESTRUCTURA 1 - REAL
+
+4 divisiones reales
+
+ISLAS MARSHALL ESTRUCTURA 1 - FICTICIA
+
+8 equipos inventados en uno de los países que no tienen futbol
+
+ISLAS SALOMON ESTRUCTURA 1 - REAL
+
+Liga de 12 equipos
+Se crea una liga ficticia para que Solomon Kings sea jugable
+
+ISLAS TURCAS Y CAICOS ESTRUCTURA 1 - REAL
+
+Liga de 7 equipos apertura y clausura
+
+ISLAS VIRGENES BRITANICAS ESTRUCTURA 1 - REAL
+
+Liga real
+
+ISLAS VIRGENES DE ESTADOS UNIDOS ESTRUCTURA 1 - REAL
+
+Dos ligas isleñas y un playoff final
+
+ITALIA ESTRUCTURA 1 - REAL
+
+7 divisiones reales
+
+JAMAICA ESTRUCTURA 1 - REAL
+
+Primera división como es en la realidad
+Segunda división de 15 equipos
+Tercera división regionalizada
+
+JORDANIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división real.
+
+JAPON ESTRUCTURA 1 - REAL
+
+5 divisiones reales
+
+KAZAJISTAN ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+KENIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+KIRGUISTAN ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+KIRIBATI ESTRUCTURA 1 - FICTICIA
+
+Liga nacional de 34 equipos
+
+KOSOVO ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera reales
+
+KUWAIT ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+LAOS ESTRUCTURA 1 - REAL
+
+Primera división real
+
+LESOTHO ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+LETONIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales. 
+
+LIBANO ESTRUCTURA 1 - REAL
+
+Primera y segunda reales
+
+LIBERIA ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+
+LIBIA ESTRUCTURA 1 - REAL
+
+Liga de 28 equipos en dos grupos y fase final en Italia.
+
+LITUANIA ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división reales
+
+LUXEMBURGO ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta división reales. 
+
+MACAO ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división
+
+MACEDONIA DEL NORTE ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera divisiones reales
+Cuarta división simplificada
+
+MADAGASCAR ESTRUCTURA 1 - REAL
+
+Liga de 16 equipos
+
+MALASIA ESTRUCTURA 1 - REAL
+
+Primera, segunda, tercera y cuarta división reales
+
+MALAWI ESTRUCTURA 1 - REAL
+
+Primera división y segunda división reales
+
+MALDIVAS ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos real
+
+MALI ESTRUCTURA 1 - REAL DOS DIVISIONES
+
+Liga de 14 equipos y regionalizada la segunda división. 
+
+MALTA ESTRUCTURA 1 - FICTICIA
+
+Liga de 12 equipos, tres rondas + una ronda por el campeonato, dos descensos
+Segunda división de 16 equipos, un ascenso directo + playoffs, dos descensos
+Tercera y cuarta con liga con dos ascensos y dos descensos
+
+MARIANAS DEL NORTE ESTRUCTURA 1 - REAL
+
+Liga de 4 equipos
+
+MARRUECOS ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales como están en el juego
+Tercera división con 22 equipos (no encontré info de los descensos en la temporada 2025/2026)
+Cuarta división en grupos regionales
+
+MARTINICA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+MAURICIO ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+Tercera división es una liga de 18 equipos
+
+MAURITANIA ESTRUCTURA 1 - REAL
+
+Primera división real
+Segunda división en formato copa, luego grupos y luego copa
+
+MAYOTTE ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división mayottesa
+
+MEXICO ESTRUCTURA 1 - REAL
+
+Primera división y segunda como están en el juego pero con ascensos y descensos
+Liga Primera Premier con liga de 18 equipos a dos rondas, el campeón asciende, los últimos dos descienden
+Premier A dividida en dos grupos donde los primeros de cada grupo ascienden y los últimos de cada grupo descienden
+Premier B con liga uninca, donde dos ascienden y dos descienden, no hay descensos por 5 años para llenarse de equipos de la TDP
+Tercera División de Mexico con grupos regionales, liguilla y dos ascensos. 
+
+MICRONESIA ESTRUCTURA 1 - REAL
+
+2 ligas isleñas: Pohnpei y Yap, con final entre ellas. 
+
+MOLDAVIA - ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+MONGOLIA ESTRUCTURA 1 - SEMIREAL
+
+Primera y sgeunda división con el formato viejo pero con los equipos de transición
+
+MONTSERRAT DIVISION 1 - ESTRUCTURA 1 - FORMATO VIEJO
+
+Liga inactiva, formato ultimo conocido
+
+MOZAMBIQUE ESTRUCTURA 1 - REAL
+
+Primera división real
+Segunda división simulando grupos regionales, otro grupo + playoff
+
+MYANMAR ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+
+NAMIBIA ESTRUCTURA 1 - REAL
+
+Liga de 16 equipos
+
+NAURU ESTRUCTURA 1 - FICTICIA
+
+Liga de 14 equipos, un equipo por cada municipio de Nauru
+
+NEPAL ESTRUCTURA 1 - REAL
+
+Primera división + Superliga
+
+NICARAGUA ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+
+NIGER ESTRUCTURA 1 - REAL
+
+Liga de 16 equipos
+
+NIGERIA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+Tercera división con grupos simulando la liga Nationwide
+
+NORUEGA ESTRUCTURA 1 - REAL
+
+Cinco divisiones reales.
+
+NUEVA CALEDONIA ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos
+
+NUEVA ZELANDA ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales 
+División fantasma para poder manejar a Auckland FC B y a South Island
+
+OMAN ESTRUCTURA 1 - REAL
+
+Primera división real, segunda división casi que real.
+
+PAISES BAJOS ESTRUCTURA 1 - SEMIREAL
+
+Primera división como esta en el juego
+Segunda división como esta en el juego pero con un descenso
+Tercera división de 18 equipos con formato casi real, mismo para la cuarta y quinta,
+Sexta, séptima y octava regionalizada
+
+PAKISTAN ESTRUCTURA 1 - FICTICIA
+
+Liga de 10 equipos
+
+PALAOS ESTRUCTURA 1 - FICTICIA
+
+Liga de Palaos creada con algunos datos de cuando hubo futbol en la isla
+
+PALESTINA ESTRUCTURA 1 - REAL
+
+Primera, segunda y tercera división de Cisjordania, reales
+Lamentablemente por el genocidio en Gaza no se esta jugando la liga local, por obvias razones, por eso no se edito. 
+
+CIUDAD DEL VATICANO 1 - "REAL"
+
+Equipos reales de la liga vaticana, no afiliado ni a UEFA ni a FIFA
+
+CHIPRE DEL NORTE ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+MONACO ESTRUCTURA 1 - REAL
+
+Primera división real de Monaco con 7 equipos locales
+
+PANAMA ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+
+PAPUA NUEVA GUINEA ESTRUCTURA 1 - REAL
+
+Liga real de 8 equipos, el Hekari pasa a ser equipo exclusivo de la Pro League y el equipo B es el que juega la liga papú.
+
+POLONIA ESTRUCTURA 1
+
+Pirmera, segunda, tercera y cuarta tal cual es en la realidad
+Quinta división simplificada en grupos regionales.
+
+MONTENEGRO ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+Tercera división con grupos y playoff
+
+PORTUGAL ESTRUCTURA 1 - REAL
+
+Seis divisiones reales, no esta testeado a pleno.
+
+PUERTO RICO ESTRUCTURA 1 - REAL
+
+Primera división de 9 equipos con Apertura y Clausura
+
+QATAR ESTRUCTURA 1 - REAL
+
+Primera y segunda división reales
+
+RAPA NUI ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos con Apertura y Clausura
+
+REPUBLICA DEMOCRATICA DEL CONGO ESTRUCTURA 1 - REAL
+
+Estructura real congoleña
+
+REPUBLICA CENTROAFRICANA ESTRUCTURA 1 - FICTICIA
+
+Liga de 12 equipos ficticia
+
+REPUBLICA CHECA ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones como están en el juego
+Tercera y cuarta división unificadas con grupos regionales.
+
+REUNION ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+RUANDA ESTRUCTURA 1 - REAL
+
+Liga de 18 equipos con los dos sudaneses refugiados hasta 2030, luego es liga única de 16 equipos
+
+RUMANIA ESTRUCTURA 1 - REGIONALIZADO
+
+Liga de 16 equipos, segunda de 22, tercera en grupos y cuarta con divisiones por provincia
+
+RUSIA ESTRUCTURA 1 - REAL
+
+5 divisiones reales con algunos equipos nuevos...
+
+SAMOA ESTRUCTURA 1 - REAL
+
+1 división de 12 equipos
+
+SAMOA AMERICANA ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos
+
+SAN BARTOLOME ESTRUCTURA 1 -LIGA
+
+Liga de 6 equipos
+
+SAN CRISTOBAL Y NIEVES ESTRUCTURA 1 - REAL
+
+Primera y segunda divisiones reales
+Liga de Nevis en paralelo
+
+SAN MARINO ESTRUCTURA 1 - SIMPLIFICADA
+
+Liga de 16 equipos a dos ruedas.
+
+SAN MARTIN ESTRUCTURA 1 - REAL
+
+Liga de 4 equipos
+
+SAN PEDRO Y MIQUELON ESTRUCTURA 1 - REAL
+
+Liga de 3 equipos
+
+SAN VICENTE Y LAS GRANADINAS ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos
+
+SANTA HELENA, ASCENSION Y TRISTAN DE CUNHA - ESTRUCTURA 1
+
+Liga de Ascensión, liga de Santa Helena y un equipo de Tristan de Cunha con una final entre los tres
+
+SANTA LUCIA ESTRUCTURA 1 - FICTICIO
+
+Tres divisiones en formato liga
+
+SANTO TOME Y PRINCIPE ESTRUCTURA 1 - REAL
+
+Liga de Santo Tome y de Príncipe, Santo Tome con dos divisiones.
+
+SENEGAL ESTRUCTURA 1 - REAL
+
+Tres divisiones reales. 
+
+SERBIA ESTRUCTURA 1 - REAL
+
+Cinco divisiones reales
+
+SEYCHELLES ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+SIERRA LEONA ESTRUCTURA 1 - REAL
+
+Liga de 16 equipos con dos descensos. 
+
+SINT MAARTEN ESTRUCTURA 1 - REAL + SABA Y STATIA
+
+Liga real + un equipo de Saba y un equipo de San Eustaquio. 
+
+SIRIA ESTRUCTURA 1 - REAL
+
+Tres divisiones reales. 
+
+SOMALIA ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+SOMALILANDIA ESTRUCTURA 1 - "REAL"
+
+Liga con el formato del campeonato 2024/25
+
+SRI LANKA ESTRCUTURA 1 - REAL
+
+Formato real de la nueva temporada 2026/27
+
+SUDAFRICA ESTRUCTURA 1 - REAL
+
+4 divisiones reales sudafricanas regionalizadas
+
+SUDAN ESTRUCTURA 1 - REAL 
+
+Primera división con formato rápido por la guerra hasta 2030
+A partir de 2030, 24 equipos dos rondas
+
+SUDAN DEL SUR ESTRUCTURA 1 - REAL
+
+Liga de 14 equipos con dos descensos
+
+SUECIA ESTRUCTURA 1 - REAL
+
+5 divisiones reales
+
+SUIZA ESTRUCTURA 1 - REAL
+
+Liga real hasta quinta división, sexta división unificada y regionalizada.
+
+SURINAM ESTRUCTURA 1 - REAL
+
+Liga de 10 equipos
+
+TAHITI ESTRUCTURA 1 - REAL
+
+Tres divisiones reales + división fantasma para usar al Tahiti United
+
+TAILANDIA ESTRUCTURA 1 - REAL
+
+Tres divisiones reales
+
+TAIWAN ESTRUCTURA 1 - REAL
+
+Tres divisiones reales
+
+TANZANIA ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+TAYIKISTAN ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+TIMOR ORIENTAL ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+TOGO ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+TONGA ESTRUCTURA 1 - REAL
+
+Liga de 7 equipos
+
+TRINIDAD Y TOBAGO ESTRUCTURA 1 - REGIONALIZADO
+
+Primera y segunda división reales, tercera división regionalizada
+
+TUNEZ ESTRUCTURA 1 - REAL
+
+Cuatro divisiones reales. 
+
+TURKMENISTAN ESTRUCTURA 1 - REAL
+
+Liga de 8 equipos
+
+TURQUIA ESTRUCTURA 1 - CASI REAL
+
+Primeras cinco divisiones reales
+Desde la sexta a la doceava hay categorías de 400 equipos
+
+TUVALU ESTRUCTURA 1 - LIGA
+
+Dos divisiones, una de 6 equipos y otra de 10
+
+UGANDA ESTRUCTURA 1 - REAL
+
+Dos divisiones
+
+UCRANIA ESTRUCTURA 1 - REAL
+
+Añade la tercera división ucraniana
+
+UZBEKISTAN ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+VANUATU ESTRUCTURA 1 - LIGAS ISLEÑAS
+
+Cada isla tiene su liga y se encuentra en una final nacional 
+Hay una división fantasma para jugar con Vanuatu United. 
+
+VIETNAM ESTRUCTURA 1 - REAL
+
+Tres divisiones reales
+
+YEMEN ESTRUCTURA 1 - FICTICIA
+
+Dos divisiones 
+
+YIBUTI ESTRUCTURA 1 - REAL
+
+Dos divisiones reales
+
+ZAMBIA ESTRUCTURA 1 - REAL
+
+Dos divisiones reales ya con el calendario enero - diciembre de 2027
+
+ZANZIBAR ESTRUCTURA 1 - REAL
+
+Primera división real, segunda en grupos regionales.
+
+ZIMBABUE ESTRUCTURA 1 - REAL
+
+Liga de 18 equipos
+
+ABJASIA ESTRUCTURA 1 - LIGA
+
+Liga abjasia + un equipo de Osetia.
+
+
+
+
+
+
+
+

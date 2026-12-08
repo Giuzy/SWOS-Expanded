@@ -23,7 +23,7 @@
 #include "expanded_ce_table.h"
 #include "expanded_universal_fixture_registry.h"
 
-#define EXP_CE_MAX_PHASES 10u   /* v00.13.357: 10 (EURO qualifying..final) */
+#define EXP_CE_MAX_PHASES 12u   /* 08/12/2026: 12 (ARG Federal A 11 fasi); maschere viewer a 16 bit */
 #define EXP_CE_MAX_GROUPS 16u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
@@ -251,8 +251,31 @@ typedef struct ExpCePhaseDef {
      * single-group table, in rank order; split_carry: the previous results stay in the tables. 0 groups: no split. */
     uint8_t split_n, split_carry;
     uint8_t split_size[4];
+    /* seeded SOURCES phase (JSON "seeding"): the tie sides, in listed order, form consecutive blocks; each block
+     * is ordered by its keys (CE lot last) and the blocks give seeds 1..n. "top" takes seed 1 when it plays.
+     * seed_listed 0: ties are 1 v n, 2 v n-1 ...; 1: listed ties stay and the better seed is the first side.
+     * A block reads a finished TABLE phase (phase = 1-based) or, with PREVIOUS_SEED, an earlier seeded KO phase
+     * (phase = 0-based). tsrc_tp: TABLE phase (1-based) of one group source, 0 = source_table_phase. */
+    uint8_t nseed,seed_listed,seed_top[3];
+    struct { uint8_t size,phase,nkeys,key[6]; } seed_block[4];
+    uint8_t tsrc_tp[EXP_CE_MAX_ENTRANTS/2u][2];
+    /* composed groups (TABLE phase, JSON "compose"): each place of the new groups names a finished TABLE phase
+     * rank. kind 1: that rank; 2: the best club of rank best_rank among the groups in best_mask (points, goal
+     * difference, goals, away goals, CE lot); 3: that rank only when it is not the club taken by kind 2. */
+    uint8_t ncompose,compose_phase,best_rank;
+    uint16_t best_mask;
+    /* extra_home: in an even group playing a single round robin these places get one more home match.
+     * 1 = always; 2 = only the best club among the places marked 2. */
+    struct { uint8_t to,kind,group,rank,extra_home; } compose[32];
+    /* bottom places of a TABLE phase (JSON "bottom"): each group is ordered worst first on this phase plus the
+     * TABLE phase bottom_with (1-based), by points per game (1) or points (2). The first bottom_count clubs of a
+     * group are out: an "eligible" group source skips them. Movement selectors "BOTTOM" read the same order. */
+    uint8_t bottom_with,bottom_count[4],bottom_by[4];
+    uint8_t title;                /* KO: this tie decides the title (JSON "title"), not the last phase */
 } ExpCePhaseDef;
 
+#define EXP_CE_LAYOUT_PLAYOFF_FINAL 1u /* 3: 2nd v 3rd, winner v 1st; 2: only the final */
+#define EXP_CE_LAYOUT_THREE_CORNER 2u  /* 1st v 2nd, 3rd v loser, 3rd v winner; one table decides */
 typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint8_t source;               /* LEAGUE_RANK / CUP_WINNER / CUP_RUNNER_UP */
     uint8_t rank_from, rank_to;   /* LEAGUE_RANK inclusive */
@@ -286,6 +309,13 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint8_t join_phase;
     uint8_t skip_qualified;
     uint8_t else_next;
+    /* the source applies only when an earlier "skip_qualified" source found its club already in */
+    uint8_t after_duplicate;
+    /* club already in: the first free one of these (competition, place) of the same season takes the place */
+    uint8_t nfallback,fallback_rank[3];
+    /* INTERIM_RANK of an annual table: take the best eligible clubs until the edition has this many */
+    uint8_t fill_to;
+    uint32_t fallback[3];
     uint8_t nmembers_of;
     uint32_t members_of[4];
     /* "rotate":{"step":s,"offset":o} on LISTED / LEAGUE_POOL: the candidates are walked from
@@ -330,6 +360,16 @@ typedef struct ExpCeDef {
     uint64_t regional_exchange_hash; /* optional family routing definition, not CAR state */
     /* JSON postseason of completed regular tables from several league groups.
      * Entrants/ranks/seed/join phase already persist in the existing edition. */
+    /* Draw of a seeded bracket after the first edition: the entry seeds are shuffled inside consecutive
+     * pots of these sizes (the draw is derived from the edition, so it survives SAVE/CONTINUE). */
+    uint8_t nentry_draw,entry_draw[4];
+    /* Small cups whose pairings follow the results (EXP_CE_LAYOUT_*). Entrants keep their source order. */
+    uint8_t layout;
+    /* Only records who qualified (a competition not played yet in the game): no fixtures. */
+    uint8_t register_only;
+    /* 1-based TABLE phase whose group ranking (all firsts, all seconds, ...) is the league ranking read
+     * by other competitions; 0 = no merged ranking. */
+    uint8_t rank_phase;
     uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
     /* Opt-in regional rank source for a seeded single-elimination path.
      * Explicit globally ranked slots; each path stores normal entrant provenance. */
@@ -405,6 +445,7 @@ typedef struct ExpCeDef {
     /* league family link (origin LEAGUE) */
     uint8_t comp_id, division, divisions, promoted, relegated;
     uint8_t native_graph; /* explicit deferred START graph, same native league ID */
+    uint8_t on_demand;    /* editions are created by the CE only when needed (boundary decider) */
     uint16_t clubs;
     uint8_t nphases;
     ExpCePhaseDef phases[EXP_CE_MAX_PHASES];

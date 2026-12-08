@@ -748,11 +748,14 @@ static CompetitionLeague kWorld2627_worldAndLeague = {
     { kWorld2627_name16, kWorld2627_name16 }
 };
 
+/* Argentina fragment from leagues.json (08/12/2026): four divisions; the CE
+ * owns zones, finals, promotions and relegations. */
+static char kWorld2627_arg0[]="LIGA PROFESIONAL DE FUTBOL",kWorld2627_arg1[]="LIGA PROFESIONAL",kWorld2627_arg2[]="PRIMERA NACIONAL",kWorld2627_arg3[]="P. NACIONAL",kWorld2627_arg4[]="PRIMERA B METROPOLITANA",kWorld2627_arg5[]="B METRO",kWorld2627_arg6[]="TORNEO FEDERAL A",kWorld2627_arg7[]="FEDERAL A";
 static CompetitionLeague kWorld2627_argentinianLeague = {
-    { { 87, 0, 43, 64, 32, 33, 0, 0, 0 }, 3, 2, 3, 53 },
-    { { 30, 0, 0, 0, 0, 0 }, { 18, 0, 0, 0, 0, 0 }, { 18, 0, 0, 0, 0, 0 } },
+    { { 87, 0, 43, 64, 32, 33, 0, 0, 0 }, 4, 2, 3, 53 },
+    { { 30, 0, 0, 0, 0, 0 }, { 36, 0, 0, 0, 0, 0 }, { 22, 0, 0, 0, 0, 0 }, { 37, 0, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name17, kWorld2627_name18, kWorld2627_name19, kWorld2627_name20, kWorld2627_name21, kWorld2627_name22 }
+    { kWorld2627_arg0, kWorld2627_arg1, kWorld2627_arg2, kWorld2627_arg3, kWorld2627_arg4, kWorld2627_arg5, kWorld2627_arg6, kWorld2627_arg7 }
 };
 
 static CompetitionLeague kWorld2627_worldArmLeague = {
@@ -2322,7 +2325,6 @@ static const LeagueGroupClub kWorld2627_elsalvadorClubs[] = {
 
 static const LeagueGroups kWorld2627Groups[] = {
     { 20, 4, kWorld2627_italyLevels, 256, kWorld2627_italyClubs },   /* Italy */
-    { 43, 2, kWorld2627_argentinaLevels, 66, kWorld2627_argentinaClubs },   /* Argentina */
     { 44, 2, kWorld2627_australiaLevels, 54, kWorld2627_australiaClubs },   /* Australia */
     { 51, 3, kWorld2627_elsalvadorLevels, 55, kWorld2627_elsalvadorClubs },   /* ElSalvador */
 };
@@ -2333,13 +2335,30 @@ const LeagueGroups *World_LeagueGroups(int32_t *count)
     switch (World_Current()) {
 #if SWOS_WORLDS
     case WORLD_2627:
-        *count = 4;
+        *count = (int32_t)(sizeof kWorld2627Groups / sizeof kWorld2627Groups[0]);
         return kWorld2627Groups;
 #endif
     default:
         *count = 0;
         return 0;
     }
+}
+
+/* The level (1 = top) of each division of a country whose parallel divisions are separate
+ * competitions: the team picker shows the same level side by side (user decision,
+ * 08/12/2026). NULL: level = division + 1. Source: leagues.json "division_levels". */
+const uint8_t *World_DivisionLevels(uint16_t country, uint32_t *count)
+{
+#if SWOS_WORLDS
+    static const uint8_t argentina[] = { 1, 2, 3, 3 };
+    if (World_Current() == WORLD_2627 && country == 43u) {
+        *count = (uint32_t)sizeof argentina;
+        return argentina;
+    }
+#endif
+    (void)country;
+    *count = 0;
+    return 0;
 }
 
 /* The leagues' play-offs and play-outs (src/league_playoffs.c): the Mod's counts per
@@ -4170,7 +4189,6 @@ static const LeagueWinLine kWorld2627_walesWinners[] = {
 
 static const LeaguePlayoffs kWorld2627Playoffs[] = {
     { 20, 14, kWorld2627_italyPromoted, kWorld2627_italyRelegated, 1, 1, 2, 3, kWorld2627_italySpec, 4, kWorld2627_italySeconds, 1, 3, kWorld2627_italyNames, 22, kWorld2627_italyThen, kWorld2627_italyRounds, kWorld2627_italyRecords, 0, kWorld2627_italyWinners, 27 },   /* Italy */
-    { 43, 3, kWorld2627_argentinaPromoted, kWorld2627_argentinaRelegated, 0, 0, 0, 0, kWorld2627_argentinaSpec, 0, kWorld2627_argentinaSeconds, 255, 0, kWorld2627_argentinaNames, 6, kWorld2627_argentinaThen, kWorld2627_argentinaRounds, kWorld2627_argentinaRecords, kWorld2627_argentinaCombined, kWorld2627_argentinaWinners, 10 },   /* Argentina */
     { 44, 4, kWorld2627_australiaPromoted, kWorld2627_australiaRelegated, 0, 0, 0, 0, kWorld2627_australiaSpec, 0, kWorld2627_australiaSeconds, 255, 0, kWorld2627_australiaNames, 1, kWorld2627_australiaThen, kWorld2627_australiaRounds, kWorld2627_australiaRecords, 0, kWorld2627_australiaWinners, 2 },   /* Australia */
     { 1, 1, kWorld2627_austriaPromoted, kWorld2627_austriaRelegated, 0, 0, 0, 0, kWorld2627_austriaSpec, 0, kWorld2627_austriaSeconds, 255, 0, kWorld2627_austriaNames, 1, kWorld2627_austriaThen, kWorld2627_austriaRounds, kWorld2627_austriaRecords, 0, kWorld2627_austriaWinners, 2 },   /* Austria */
     { 46, 2, kWorld2627_brazilPromoted, kWorld2627_brazilRelegated, 0, 0, 0, 0, kWorld2627_brazilSpec, 0, kWorld2627_brazilSeconds, 255, 0, kWorld2627_brazilNames, 2, kWorld2627_brazilThen, kWorld2627_brazilRounds, kWorld2627_brazilRecords, 0, kWorld2627_brazilWinners, 4 },   /* Brazil */
@@ -4212,7 +4230,7 @@ const LeaguePlayoffs *World_LeaguePlayoffs(int32_t *count)
     switch (World_Current()) {
 #if SWOS_WORLDS
     case WORLD_2627:
-        *count = 35;
+        *count = (int32_t)(sizeof kWorld2627Playoffs / sizeof kWorld2627Playoffs[0]);
         return kWorld2627Playoffs;
 #endif
     default:
@@ -7265,7 +7283,6 @@ static const WorldCup kWorld2627Cups[] = {
     { 0, 1, &kWorld2627_albanianCup, 10, 2, 0, 4, kWorld2627_albanianCupFlips, 1, kWorld2627_albanianCupQuota, kWorld2627_albanianCupOrder1, 0, 1 },   /* _albanianCup */
     { 42, 1, &kWorld2627_algerianCup, 16, 8, 0, 4, kWorld2627_algerianCupFlips, 1, kWorld2627_algerianCupQuota, kWorld2627_algerianCupOrder1, 0, 1 },   /* _algerianCup */
     { 47, 1, &kWorld2627_worldAndCup, 10, 2, 0, 4, kWorld2627_worldAndCupFlips, 1, kWorld2627_worldAndCupQuota, kWorld2627_worldAndCupOrder1, 0, 1 },   /* _worldAndCup */
-    { 43, 1, &kWorld2627_worldArgCup, 8, 4, 0, 3, kWorld2627_worldArgCupFlips, 1, kWorld2627_worldArgCupQuota, kWorld2627_worldArgCupOrder1, 0, 1 },   /* _worldArgCup */
     { 52, 1, &kWorld2627_worldArmCup, 11, 3, 0, 4, kWorld2627_worldArmCupFlips, 1, kWorld2627_worldArmCupQuota, kWorld2627_worldArmCupOrder1, 0, 1 },   /* _worldArmCup */
     { 44, 1, &kWorld2627_australianCup, 12, 4, 0, 4, kWorld2627_australianCupFlips, 3, kWorld2627_australianCupQuota, kWorld2627_australianCupOrder1, 0, 1 },   /* _australianCup */
     { 1, 1, &kWorld2627_austrianCup, 12, 4, 0, 4, kWorld2627_austrianCupFlips, 1, kWorld2627_austrianCupQuota, kWorld2627_austrianCupOrder1, 0, 1 },   /* _austrianCup */
@@ -7369,7 +7386,7 @@ const WorldCup *World_Cups(int32_t *count)
     switch (World_Current()) {
 #if SWOS_WORLDS
     case WORLD_2627:
-        *count = 101;
+        *count = (int32_t)(sizeof kWorld2627Cups / sizeof kWorld2627Cups[0]);
         return kWorld2627Cups;
 #endif
     default:

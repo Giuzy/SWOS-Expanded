@@ -84,6 +84,7 @@ int DIY_WorldLastLeagueAudit(uint16_t *g1,uint16_t *g2,
 }
 
 /* ---- Constants ---- */
+#define DIY_LEAGUE                      0
 #define DIY_CUP                         1
 
 /* ---- ASM externs (globals defined in assembly) ---- */
@@ -2314,12 +2315,23 @@ static void getCurrentFixtureTeamPtrs(uint8_t **team1Out, uint8_t **team2Out)
         schedule = _euroChampFixtureData;
     } else {
         uint16_t groups = (uint16_t)compEx->base.totalMatchesInRound;
-        schedule = (uint8_t *)_fixtureSchedulePtrTable[groups - 2];  /* drop const for schedule += writes below */
+        schedule = groups > 24u ? NULL :   /* past the OG tables: see below */
+                   (uint8_t *)_fixtureSchedulePtrTable[groups - 2];  /* drop const for schedule += writes below */
     }
 
     /* Advance to current round fixture pair */
     uint16_t roundIdx = _diyCompetitionStart.leagueSectionState.sectionMatchesProgress;
-    schedule += roundIdx * 2;
+    /* The OG pair tables end at 24 clubs. A larger 26/27 league is played by the
+     * Competition Engine: hand back a valid neighbouring pair instead of reading
+     * past the table. */
+    uint8_t pair[2];
+    if (!schedule) {
+        const uint16_t n = (uint16_t)compEx->base.totalMatchesInRound;
+        pair[0] = (uint8_t)(roundIdx % n);
+        pair[1] = (uint8_t)((roundIdx + 1u) % n);
+        schedule = pair;
+    } else
+        schedule += roundIdx * 2;
 
     /* Team A: position index → grid index → competition record */
     uint16_t posA = schedule[0];
@@ -10040,7 +10052,10 @@ void InitDIYCompetitionFromTableEntry(uint16_t idx, uint8_t *table)
     /* An odd division only where its pair table is real rounds (a world's,
      * include/fixture_rounds.h): the original's odd tables give the career
      * club two matches on some days, which its calendar cannot hold. */
-    if (!FixtureRounds_Real(divisions[idx].teams)) {
+    /* A 26/27 division past the OG pair tables (24 clubs), e.g. the 37 of the
+     * Torneo Federal A: its fixtures and calendar are the Competition Engine's. */
+    if (!FixtureRounds_Real(divisions[idx].teams) &&
+        !(World_Current() == WORLD_2627 && divisions[idx].teams > 24u)) {
         _panicReasonCode = 0x1313;
         PanicHaltLoop();
     }
@@ -11317,7 +11332,7 @@ static void ce_board_action(unsigned action)
  * display rows are reconstructed from immutable CE match identities. */
 /* One immutable CE league projection, shared by manager PLAY preview and
  * country WORLD viewer. No old OG competition/TSKC score writer is involved. */
-static int ce_board_project(const ExpandedUniversalFixture *f,
+static int ce_board_project_once(const ExpandedUniversalFixture *f,
                             ExpandedClubKey manager,int viewOnly,
                             const char *label)
 {
@@ -11532,6 +11547,48 @@ restore:
     fprintf(stderr,"[universal-og-board] OG_MENU_EXIT result=%d "
         "temp-restored=1 no-legacy-writer=1\n",result);
     return result;
+}
+
+/* A league in zones: ZONE closes the table and reopens it on the next one. */
+static int ce_board_project(const ExpandedUniversalFixture *f,
+                            ExpandedClubKey manager,int viewOnly,const char *label)
+{
+    ExpandedEditionKey key;
+    const ExpCeDef *d;
+    char base[40],title[48];
+    if(!f)return 0;
+    key=f->key.edition;
+    d=ExpCe_Definition(key.competition.stable_competition);
+    if(!viewOnly || f->competition_type!=0u || !d || !d->nphases ||
+       d->phases[0].kind!=EXP_CE_PHASE_TABLE || d->phases[0].groups<2u)
+        return ce_board_project_once(f,manager,viewOnly,label);
+    snprintf(base,sizeof base,"%.39s",label && *label?label:d->name);
+    for(;;) {
+        const unsigned phase=EXP_CE_STAGE_PHASE(f->key.stage);
+        const unsigned group=(unsigned)(f->key.stage&0xffu);
+        char round[32]="";
+        uint32_t next;
+        int result;
+        if(phase)ExpCeViewer_PhaseName(d->id,phase,0u,round,sizeof round);
+        if(group>=1u && group<=26u)
+            snprintf(title,sizeof title,"%.22s ZONE %c",phase?round:base,(char)('A'+group-1u));
+        else snprintf(title,sizeof title,"%.30s",phase?round:base);
+        s_ceZoneStage=f->key.stage;s_ceZoneNext=0u;
+        snprintf(s_ceZoneBase,sizeof s_ceZoneBase,"%s",base);
+        result=ce_board_project_once(f,manager,viewOnly,title);
+        next=s_ceZoneNext;
+        s_ceZoneStage=0u;s_ceZoneNext=0u;s_ceZoneBase[0]=0;
+        if(!result || !next)return result;
+        {
+            const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+            const ExpandedUniversalFixture *g=NULL;
+            for(uint32_t i=0u;r && i<r->fixture_count;++i)
+                if(ExpandedEditionKey_Equal(r->fixtures[i].key.edition,key) &&
+                   r->fixtures[i].key.stage==next){g=&r->fixtures[i];break;}
+            if(!g)return result;
+            f=g;
+        }
+    }
 }
 
 /* Native group/phase selector: exact materialised CE stage keys.

@@ -42,6 +42,7 @@ uint32_t ExpCeViewer_TestBuild(uint32_t def_id,char *title,size_t n);   /* EXP_C
  * only the OG / platform symbols those modules call are mocked here. */
 uint16_t _quitToDos,_gameType,_selTeamNumber=0xffffu,_youreSacked;
 TeamFileEx _careerTeam;
+uint8_t *_secondaryCompetitionPtr,*_tertiaryCompetitionPtr,*_quaternaryCompetitionPtr; /* v00.13.396 live */
 uint16_t GetAveragePlayerPrice(TeamFileEx *team)
 {
     uint16_t sum=0u;
@@ -77,11 +78,12 @@ void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 const char *World_Tag(void){return "2627";}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
+    if(c==43u && slot>=256u)return (uint16_t)((104u<<8)|(slot&255u));
     return (uint16_t)(((uint16_t)c<<8)|slot);}
 uint16_t World_FirstYear(void){return 2026u;}
 /* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a
@@ -602,6 +604,33 @@ static uint32_t ce_end_year(void)
     const long n=e?strtol(e,NULL,10):3L;
     return 2026u+(uint32_t)(n>=1L && n<=200L?n:3L);
 }
+/* Argentine cups: field sizes and distinct clubs of every drawn edition; the two continental
+ * records never share a club. */
+static void check_argentina_cups(void)
+{
+    static const struct {uint32_t id,lo,hi;} want[]={
+        {2924546u,64u,64u},{2924802u,2u,3u},{2925058u,2u,2u},{2925314u,2u,2u},{2925570u,3u,3u},
+        {2925826u,6u,6u},{2926082u,6u,6u}};
+    uint32_t i,j,a,b,seen[7]={0};
+    for(i=0u;i<ExpCe_EditionCount();++i) {
+        const ExpCeEdition *x=ExpCe_EditionAt(i);
+        for(j=0u;j<7u && x->def_id!=want[j].id;++j){}
+        if(j==7u || !x->nentrants)continue;
+        assert(!x->block && x->nentrants>=want[j].lo && x->nentrants<=want[j].hi);
+        for(a=0u;a<x->nentrants;++a)for(b=0u;b<a;++b)
+            assert(x->entrants[a].club.stable_club!=x->entrants[b].club.stable_club);
+        ++seen[j];
+        if(x->def_id==2926082u)for(b=0u;b<ExpCe_EditionCount();++b) {
+            const ExpCeEdition *l=ExpCe_EditionAt(b);
+            uint32_t c;
+            if(l->def_id!=2925826u || l->year!=x->year)continue;
+            for(a=0u;a<x->nentrants;++a)for(c=0u;c<l->nentrants;++c)
+                assert(x->entrants[a].club.stable_club!=l->entrants[c].club.stable_club);
+        }
+    }
+    for(j=0u;j<7u;++j)assert(seen[j]);
+    puts("CE_ARGENTINA_CUPS_FIELDS=PASS");
+}
 int main(void)
 {
     uint32_t i,y,m,max_fix=0u,end_y,blocked=0u,first_blocks=0u;
@@ -795,6 +824,7 @@ int main(void)
             }
         }
     }
+    check_argentina_cups();
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

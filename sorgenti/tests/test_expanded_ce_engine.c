@@ -1311,6 +1311,91 @@ static void test_ord_start_history(void)
     puts("ORDINARY_START_HISTORY_EXACT_PREFIX_NO_REPLAY=PASS");
 }
 
+/* Seeded SOURCES phases: two zones, champions' final, first round with fixed pairs, then reseeding by the
+ * cross-zone table with the final's loser placed first. Synthetic eight-club zones. */
+static void seeded_zone_defs(char *buf,size_t cap)
+{
+    int n=0;uint32_t i,j;
+    static const uint8_t first[7][4]={{1,2,2,8},{2,2,1,8},{1,3,2,7},{2,3,1,7},{1,4,2,6},{2,4,1,6},{1,5,2,5}};
+#define SZ(...) do{int z=snprintf(buf+n,cap-(size_t)n,__VA_ARGS__);assert(z>0 && (size_t)z<cap-(size_t)n);n+=z;}while(0)
+#define SZWIN(a,b) "\"window\":{\"first\":\"" a "\",\"last\":\"" b "\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}"
+#define SZKEYS "\"table_phase\":1,\"keys\":[\"GROUP_RANK\",\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\"]"
+#define SZTWO "\"match\":{\"legs\":2,\"needs_winner\":1,\"rank_tiebreak\":1}"
+    SZ("{\"schema\":1,\"competitions\":[{\"id\":1509378,\"name\":\"ZONE PLAYOFF TEST\",\"country\":23,\"type\":0,"
+       "\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},"
+       "\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},"
+       "\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"pairing\":\"LISTED\",\"qualify\":8," SZWIN("07-03","07-20") "},"
+       "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"source_table_phase\":1,\"ties\":[{\"home\":{\"group\":[1,1]},\"away\":{\"group\":[2,1]}}],\"match\":{\"legs\":1,\"extra_time\":1,\"penalties\":1}," SZWIN("07-22","07-23") "},"
+       "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"source_table_phase\":1,\"match\":{\"legs\":1,\"needs_winner\":1,\"rank_tiebreak\":1}," SZWIN("07-25","07-26") ",\"seeding\":{\"pairs\":\"LISTED\",\"blocks\":[{\"size\":14," SZKEYS "}]},\"ties\":[");
+    for(i=0;i<7u;++i)SZ("%s{\"home\":{\"group\":[%u,%u]},\"away\":{\"group\":[%u,%u]}}",i?",":"",first[i][2],first[i][3],first[i][0],first[i][1]);
+    SZ("]},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":2," SZTWO "," SZWIN("07-28","08-05") ",\"seeding\":{\"pairs\":\"BEST_V_WORST\",\"top\":{\"loser\":[1,1]},\"blocks\":[{\"size\":8," SZKEYS "}]},\"ties\":["
+       "{\"home\":{\"loser\":[1,1]},\"away\":{\"winner\":[2,1]}},{\"home\":{\"winner\":[2,2]},\"away\":{\"winner\":[2,3]}},{\"home\":{\"winner\":[2,4]},\"away\":{\"winner\":[2,5]}},{\"home\":{\"winner\":[2,6]},\"away\":{\"winner\":[2,7]}}]},"
+       "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":2," SZTWO "," SZWIN("08-07","08-15") ",\"seeding\":{\"pairs\":\"BEST_V_WORST\",\"top\":{\"loser\":[1,1]},\"blocks\":[{\"size\":4," SZKEYS "}]},\"ties\":["
+       "{\"home\":{\"winner\":[3,1]},\"away\":{\"winner\":[3,2]}},{\"home\":{\"winner\":[3,3]},\"away\":{\"winner\":[3,4]}}]},"
+       "{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":2,\"match\":{\"legs\":2,\"penalties\":1}," SZWIN("08-17","08-25") ",\"seeding\":{\"pairs\":\"BEST_V_WORST\",\"top\":{\"loser\":[1,1]},\"blocks\":[{\"size\":2," SZKEYS "}]},\"ties\":["
+       "{\"home\":{\"winner\":[4,1]},\"away\":{\"winner\":[4,2]}}]}],"
+       "\"expiry\":{\"date\":\"08-30\",\"year_offset\":0},\"last_year\":2026,\"first_edition\":{\"year\":2026,\"entrants\":[");
+    for(j=1u;j<=16u;++j)SZ("%s{\"club\":\"23:%u\",\"source\":\"VERIFIED\",\"group\":%u}",j>1u?",":"",j,j<=8u?1u:2u);
+    SZ("]}}]}");
+#undef SZ
+#undef SZWIN
+#undef SZKEYS
+#undef SZTWO
+}
+static void test_seeded_zone_playoff(void)
+{
+    static char buf[16384];
+    const ExpCeEdition *e;const ExpCeDef *d;
+    ExpCeTableRow rows[2][16];
+    uint32_t used=0u,g,j,i,p,loser1=0u;
+    uint32_t club[17];int64_t score[17];
+    seeded_zone_defs(buf,sizeof buf);
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();s_ran_n=s_dupes=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},256u));
+    assert(ExpCe_LoadJsonDefinitions(buf,(int)strlen(buf),WORLD_2627,"zone-playoff.json")==1);
+    d=ExpCe_Definition(1509378u);assert(d);
+    if(d->missing[0]){puts(d->missing);assert(0);}
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,8,28));
+    e=edition_of(1509378u,2026);
+    if(e && e->block)printf("zone playoff block %u state %u fixtures %u\n",(unsigned)e->block,(unsigned)e->state,(unsigned)R()->fixture_count);
+    assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED && !s_dupes);
+    assert(R()->fixture_count==56u+1u+7u+8u+4u+2u);
+    for(g=0;g<2u;++g)assert(ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(0u,g+1u),&d->phases[0].table,NULL,NULL,rows[g],16u,&used) && used==8u);
+    for(g=0;g<2u;++g)for(j=0;j<8u;++j){
+        i=1u+g*8u+j;club[i]=rows[g][j].club.stable_club;
+        score[i]=-(int64_t)(j+1u)*1000000+(int64_t)rows[g][j].points*10000+((int64_t)rows[g][j].goals_for-rows[g][j].goals_against+100)*10+rows[g][j].goals_for;
+    }
+    {   ExpandedClubKey w,l;
+        assert(ExpCeTie_Resolve(R(),e->key,EXP_CE_STAGE(1u,EXP_CE_KO_GROUP),1u,&d->phases[1].match,&w,&l)==EXP_CE_TIE_DECIDED);
+        loser1=l.stable_club;
+    }
+    for(p=2u;p<6u;++p){
+        const uint32_t last_leg=p==2u?0u:1u;
+        int64_t strong[8],weak[8];uint32_t nt=0u;
+        for(i=0;i<R()->fixture_count;++i){
+            const ExpandedUniversalFixture *f=&R()->fixtures[i];
+            int64_t h=0,a=0;
+            if(f->key.stage!=EXP_CE_STAGE(p,EXP_CE_KO_GROUP) || f->key.leg!=last_leg)continue;
+            for(j=1u;j<=16u;++j){
+                if(club[j]==f->home.stable_club)h=score[j];
+                if(club[j]==f->away.stable_club)a=score[j];
+            }
+            if(f->home.stable_club==loser1)h=INT64_MAX;
+            if(f->away.stable_club==loser1)a=INT64_MAX;
+            if(p==2u)h=h==INT64_MAX?score[1]:h;
+            if(p>2u)assert(h>=a);            /* the better seed hosts the deciding leg */
+            else assert(h>=a);
+            assert(f->key.tie>=1u && f->key.tie<=8u);
+            strong[f->key.tie-1u]=h;weak[f->key.tie-1u]=a;++nt;
+        }
+        assert(nt==(p==2u?7u:p==3u?4u:p==4u?2u:1u));
+        if(p>2u)for(i=1u;i<nt;++i)assert(strong[i-1u]>=strong[i] && weak[i-1u]<=weak[i]);   /* 1 v n, 2 v n-1 */
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("SEEDED_ZONE_PLAYOFF_RESEED_TOP_AND_LISTED=PASS");
+}
+
 static void test_native_graph_start(void)
 {
     static const char *const inputs[]={"{\"schema\":1,\"leagues\":[{\"team_number\":19,\"comp_id\":1,\"division\":0,\"deferred_first_edition\":true,\"native_ce_definition\":{\"id\":335610113,\"name\":\"NATIVE GRAPH TEST\",\"country\":19,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"19:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"19:1\",\"away\":\"19:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"19:2\",\"away\":\"19:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"19:3\",\"away\":\"19:1\"},{\"round\":2,\"home\":\"19:4\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:1\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:3\",\"away\":\"19:4\"},{\"round\":4,\"home\":\"19:4\",\"away\":\"19:1\"},{\"round\":4,\"home\":\"19:3\",\"away\":\"19:2\"},{\"round\":5,\"home\":\"19:1\",\"away\":\"19:3\"},{\"round\":5,\"home\":\"19:2\",\"away\":\"19:4\"},{\"round\":6,\"home\":\"19:2\",\"away\":\"19:1\"},{\"round\":6,\"home\":\"19:4\",\"away\":\"19:3\"}],\"deductions\":[]}]}}}]}",
@@ -1474,6 +1559,7 @@ static void test_arg_lpf_history(void)
 }
 int main(void)
 {
+    test_seeded_zone_playoff();
     test_arg_lpf_history();
     rank_qualification();
     test_native_pyramid();

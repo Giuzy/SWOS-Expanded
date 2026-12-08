@@ -298,7 +298,8 @@
         "team_list_offset": 0,
         "seed_reorder_flag": 0
       },
-      "divisions_count": 3,
+      "division_levels": [1, 2, 3, 3],
+      "divisions_count": 4,
       "rounds": 2,
       "points_for_win": 3,
       "substitutes": 3,
@@ -313,7 +314,7 @@
           "qualifier_link_offset": 0
         },
         {
-          "teams": 18,
+          "teams": 36,
           "promoted": 0,
           "promoted_po": 0,
           "relegated": 0,
@@ -321,7 +322,15 @@
           "qualifier_link_offset": 0
         },
         {
-          "teams": 18,
+          "teams": 22,
+          "promoted": 0,
+          "promoted_po": 0,
+          "relegated": 0,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
+        },
+        {
+          "teams": 37,
           "promoted": 0,
           "promoted_po": 0,
           "relegated": 0,
@@ -333,10 +342,12 @@
       "name": [
         "LIGA PROFESIONAL DE FUTBOL",
         "LIGA PROFESIONAL",
-        "PRIMERA NACIONAL ZONA A",
-        "P. NACIONAL A",
-        "PRIMERA NACIONAL ZONA B",
-        "P. NACIONAL B"
+        "PRIMERA NACIONAL",
+        "P. NACIONAL",
+        "PRIMERA B METROPOLITANA",
+        "B METRO",
+        "TORNEO FEDERAL A",
+        "FEDERAL A"
       ],
       "season_start_date": null,
       "season_expiry_date": null,

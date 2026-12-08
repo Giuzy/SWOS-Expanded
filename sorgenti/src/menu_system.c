@@ -982,6 +982,17 @@ post_draw_callback:
             owner=Expanded_CompetitionPickerEngine(entry->ordinal);
         else if(_currentMenuPtr==(uintptr_t)_viewCompetitionsMenu)
             owner=Expanded_ClubCompetitionEngine(entry->ordinal);
+        if(_currentMenuPtr==(uintptr_t)_selectTeamsMenu && _charTables[0]){
+            extern unsigned Expanded_CompetitionPickerLevel(unsigned);
+            const unsigned level=Expanded_CompetitionPickerLevel(entry->ordinal);
+            if(level && level<10u && entry->x>=9u){
+                char digit[2]={(char)('0'+level),0};
+                uint8_t *ct=(uint8_t *)_charTables[0];
+                const unsigned h=*(uint16_t *)(ct+CHARTABLE_CHARHEIGHT);
+                const unsigned y=(unsigned)entry->y+(entry->dwHeight>=h?(entry->dwHeight-h)/2u:0u);
+                DrawMenuText((uint16_t)(entry->x-8u),(uint16_t)y,2,(uint8_t *)digit,ct);
+            }
+        }
         if(owner && _charTables[0]){
             uint8_t *ct=(uint8_t *)_charTables[0];
             const unsigned x=(unsigned)entry->x+entry->dwWidth+3u;
@@ -2435,6 +2446,10 @@ no_event_or_done:
           } }
         { extern int Expanded_StartSquadScroll(unsigned,unsigned);
           if(selectedEntry && Expanded_StartSquadScroll(selectedEntry->ordinal,dirIdx)){
+              DrawMenu();return;
+          } }
+        { extern int Expanded_CeCompetitionScroll(unsigned,unsigned);
+          if(selectedEntry && Expanded_CeCompetitionScroll(selectedEntry->ordinal,dirIdx)){
               DrawMenu();return;
           } }
         { extern int Expanded_NominalSquadScroll(unsigned,unsigned);

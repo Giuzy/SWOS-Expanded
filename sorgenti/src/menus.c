@@ -6092,7 +6092,10 @@ static void Expanded_ViewClubCELeague(MenuEntry *entry)
         "division=%u comp=%u source=CE_LEDGER ok=%d no-CAR-write=1\n",
         (unsigned)country,(unsigned)_currentDivisionIndex,
         (unsigned)comp->compId,ok);
-    if(!ok) {
+    /* A league in groups and phases (native CE graph) has no single OG table:
+     * open its Competition Engine screens. */
+    if(!ok && !ExpCeViewer_OpenDefinition(ExpCe_LeagueCompetitionId(
+            country,comp->compId,(uint8_t)_currentDivisionIndex))) {
         static uint8_t unavailable[]=
             "CE LEAGUE: COMPETITION FIXTURES UNAVAILABLE";
         ShowErrorMenu(unavailable);
@@ -6131,6 +6134,31 @@ const char *Expanded_ClubCompetitionEngine(unsigned ordinal)
             (const void *)_currentCompetitionPtr,_currentDivisionIndex);
     return "OG";
 }
+/* User 08/12/2026: more competitions than the four OG rows -> the rows scroll
+ * (UP on the first row, DOWN on the last one); same entries, same geometry. */
+#define CE_CLUB_ROWS 20u
+static struct {uintptr_t fg;MenuEntryFn select;uint32_t def;char name[40];} s_clubRows[CE_CLUB_ROWS];
+static unsigned s_clubRowN,s_clubRowTop,s_clubSlot[4];
+static void Expanded_ShowClubRows(void)
+{
+    if(s_clubRowTop+4u>s_clubRowN)s_clubRowTop=s_clubRowN-4u;
+    for(unsigned i=0u;i<4u;++i) {
+        const unsigned k=s_clubSlot[i],at=s_clubRowTop+i;
+        _menuEntries[k].fg=s_clubRows[at].fg;
+        _menuEntries[k].onSelect=s_clubRows[at].select;
+        s_ceBtnDefs[k]=s_clubRows[at].def;
+    }
+}
+int Expanded_CeCompetitionScroll(unsigned ordinal,unsigned direction)
+{
+    extern uint8_t _viewCompetitionsMenu[];
+    if(_currentMenuPtr!=(uintptr_t)_viewCompetitionsMenu || s_clubRowN<=4u)return 0;
+    if(direction==0u && ordinal==s_clubSlot[0] && s_clubRowTop)--s_clubRowTop;
+    else if(direction==4u && ordinal==s_clubSlot[3] && s_clubRowTop+4u<s_clubRowN)++s_clubRowTop;
+    else return 0;
+    Expanded_ShowClubRows();
+    return 1;
+}
 /* v342 (user 27/11/2026): EVERY CE competition of the club gets its row (was ONE only:
  * the Australian Championship disappeared behind the Australia Cup). A competition
  * already shown by a native OG row reuses it; the others take the hidden OG rows. */
@@ -6138,11 +6166,11 @@ static void Expanded_AddCeCompetitionButton(void)
 {
     extern uint32_t ExpCeViewer_ClubButtons(uint32_t *,char (*)[40],uint32_t);
     extern int ExpCeViewer_MatchesNative(uint32_t,uint8_t,const void *);
-    uint32_t ids[8];
-    char names[8][40];
-    unsigned nb,b,k,order[6],n=0u,added=0u;
+    uint32_t ids[16],extra[16];
+    char names[16][40];
+    unsigned nb,b,k,order[6],n=0u,added=0u,nextra=0u;
     if(_gameType!=GAME_TYPE_CAREER)return;
-    nb=(unsigned)ExpCeViewer_ClubButtons(ids,names,8u);
+    nb=(unsigned)ExpCeViewer_ClubButtons(ids,names,16u);
     if(!nb)return;
     const uint8_t country=World_FileCountry(_careerTeam.team.countryNumber);
     const void *native[5]={NULL,(const void *)_currentCompetitionPtr,
@@ -6163,10 +6191,7 @@ static void Expanded_AddCeCompetitionButton(void)
         }
         if(used)continue;
         for(k=1u;k<=4u;++k)if(_menuEntries[k].isInvisible){h=k;break;}
-        if(!h) {
-            fprintf(stderr,"[ce-viewer] VIEW_COMPETITIONS no free slot for def=%u\n",(unsigned)ids[b]);
-            continue;
-        }
+        if(!h){extra[nextra++]=b;continue;}     /* reached by scrolling */
         s_ceBtnDefs[h]=ids[b];
         snprintf(s_ceBtnNames[h],sizeof s_ceBtnNames[h],"%s",names[b]);
         /* same position the next competition would have: where entry 5 now is;
@@ -6182,7 +6207,7 @@ static void Expanded_AddCeCompetitionButton(void)
         fprintf(stderr,"[ce-viewer] VIEW_COMPETITIONS button def=%u slot=%u source=CE\n",
                 (unsigned)ids[b],h);
     }
-    if(!added)return;
+    if(!added && !nextra)return;
     /* up/down links follow the visual order */
     for(k=1u;k<=4u;++k)if(!_menuEntries[k].isInvisible)order[n++]=k;
     for(k=0u;k+1u<n;++k)
@@ -6196,6 +6221,24 @@ static void Expanded_AddCeCompetitionButton(void)
         if(k+1u<n)e->downEntry=(int8_t)order[k+1u];
         e->skipUpEntry=0;e->skipDownEntry=0;
     }
+    if(!nextra || n!=5u)return;                 /* four rows plus entry 5 */
+    for(k=0u;k<4u;++k) {
+        const unsigned slot=order[k];
+        s_clubSlot[k]=slot;
+        if(!s_ceBtnRestore[slot])s_ceBtnRestore[slot]=_menuEntries[slot].onSelect;
+        s_clubRows[k].fg=_menuEntries[slot].fg;
+        s_clubRows[k].select=_menuEntries[slot].onSelect;
+        s_clubRows[k].def=s_ceBtnDefs[slot];
+    }
+    s_clubRowN=4u;
+    for(k=0u;k<nextra && s_clubRowN<CE_CLUB_ROWS;++k,++s_clubRowN) {
+        snprintf(s_clubRows[s_clubRowN].name,sizeof s_clubRows[0].name,"%s",names[extra[k]]);
+        s_clubRows[s_clubRowN].fg=(uintptr_t)s_clubRows[s_clubRowN].name;
+        s_clubRows[s_clubRowN].select=Expanded_ViewCeButton;
+        s_clubRows[s_clubRowN].def=ids[extra[k]];
+    }
+    fprintf(stderr,"[ce-viewer] VIEW_COMPETITIONS rows=%u scroll=1\n",s_clubRowN);
+    Expanded_ShowClubRows();
 }
 #endif
 
@@ -6211,11 +6254,11 @@ void ViewCompetitionsOnReturn(void)
 #ifdef SWOS_SDL_BUILD
     {   unsigned k;
         for(k=1u;k<=4u;++k) {
-            if(_menuEntries[k].onSelect==Expanded_ViewCeButton && s_ceBtnRestore[k])
-                _menuEntries[k].onSelect=s_ceBtnRestore[k];
+            if(s_ceBtnRestore[k])_menuEntries[k].onSelect=s_ceBtnRestore[k];
             s_ceBtnRestore[k]=NULL;
             s_ceBtnDefs[k]=0u;
         }
+        s_clubRowN=0u;
     }
     if(!s_viewCompFirstSlotCallback)
         s_viewCompFirstSlotCallback=_menuEntries[1].onSelect;
@@ -6326,6 +6369,9 @@ void ViewCompetitionsOnReturn(void)
 __attribute__((used, externally_visible))
 void ViewCompetitionsInit(void)
 {
+#ifdef SWOS_SDL_BUILD
+    s_clubRowTop=0u;
+#endif
     if (comp_is_tour_or_friendly(_currentCompetitionPtr
             ? comp_id((void *)_currentCompetitionPtr) : 0xFFu))
     {
@@ -9383,7 +9429,17 @@ void CareerGameListCommon(MenuEntry *item)
         }
     }
 
-    if (a6[5] != 0) {
+    /* A 26/27 league past the OG tables (24 clubs): the OG fixture rows are not
+     * real, the calendar shown is the Competition Engine's. Never load them. */
+    const int unreal = World_Current()==WORLD_2627 && _currentCompetitionPtr &&
+        ((const CompetitionLeague *)_currentCompetitionPtr)->header.comp.type==0 &&
+        ((const CompetitionLeague *)_currentCompetitionPtr)->divisions[_currentDivisionIndex&15u].teams>24u;
+    if (unreal) {
+        _careerGameTopTeamName = (char *)"";
+        _careerGameBottomTeamName = (char *)"";
+        a2 = 0;
+    }
+    if (a6[5] != 0 && !unreal) {
         /* Has teams — load them. Team IDs in the fixture record are
          * { countryByte, ordinalByte } pairs that the original asm
          * reads as a big-endian uint16 via `move.w`. Use BE_READ_U16

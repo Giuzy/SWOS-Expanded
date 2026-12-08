@@ -9707,5 +9707,2972 @@
       "preservation": true,
       "runtime": "NP"
     }
+  },
+  "stateActualDateProfilesBlock1_20261208": {
+    "scope": "2026 observed date slots by regular round and KO stage; dates only, no club research, pair/result binding, or historical snapshot. All events before START, do not replay.",
+    "rows": {
+      "AC": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-acreano-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/acreano/2026",
+        "rounds": [
+          [
+            "01-15",
+            "01-15",
+            "01-17",
+            "01-17"
+          ],
+          [
+            "01-22",
+            "01-22",
+            "01-24",
+            "01-26"
+          ],
+          [
+            "01-28",
+            "01-29",
+            "01-31",
+            "01-31"
+          ],
+          [
+            "02-02",
+            "02-04",
+            "02-05",
+            "02-07"
+          ],
+          [
+            "02-10",
+            "02-10",
+            "02-12",
+            "02-14"
+          ],
+          [
+            "02-23",
+            "02-24",
+            "02-28",
+            "03-02"
+          ],
+          [
+            "03-05",
+            "03-05",
+            "03-07",
+            "03-07"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "03-14",
+            "03-14"
+          ],
+          "SF2": [
+            "03-18",
+            "03-18"
+          ],
+          "third": [
+            "03-21"
+          ],
+          "final": [
+            "03-21"
+          ]
+        },
+        "count": 34,
+        "notes": "Complete source date-slot multiset; observed SF home direction in secondary ledger conflicts with nominal REC return-host direction; keep distinct and do not infer actual seed/venue.",
+        "weekdays": {
+          "MON": 4,
+          "TUE": 3,
+          "WED": 4,
+          "THU": 9,
+          "SAT": 14
+        }
+      },
+      "AP": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-amapaense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/amapaense/2026",
+        "rounds": [
+          [
+            "02-07",
+            "02-11",
+            "02-12",
+            "02-13"
+          ],
+          [
+            "02-14",
+            "02-15",
+            "02-19",
+            "03-13"
+          ],
+          [
+            "02-20",
+            "02-21",
+            "02-22",
+            "02-23"
+          ],
+          [
+            "02-26",
+            "02-27",
+            "02-28",
+            "03-01"
+          ],
+          [
+            "03-02",
+            "03-05",
+            "03-06",
+            "03-07"
+          ],
+          [
+            "03-08",
+            "03-09",
+            "03-10",
+            "03-11"
+          ],
+          [
+            "03-14",
+            "03-15",
+            "03-16",
+            "03-17"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "03-20",
+            "03-21"
+          ],
+          "SF2": [
+            "03-23",
+            "03-24"
+          ],
+          "final": [
+            "03-28"
+          ]
+        },
+        "count": 33,
+        "notes": "R2 slot March13 after R6, original date and cause unknown, keep round identity; no automatic shifting. Other source mislabeled Ypiranga as PE, not used for identity.",
+        "weekdays": {
+          "SUN": 5,
+          "MON": 5,
+          "TUE": 3,
+          "WED": 2,
+          "THU": 4,
+          "FRI": 6,
+          "SAT": 8
+        }
+      },
+      "AL": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-alagoano-2026/",
+        "rounds": [
+          [
+            "01-10",
+            "01-10",
+            "01-10",
+            "01-11"
+          ],
+          [
+            "01-14",
+            "01-14",
+            "01-14",
+            "01-15"
+          ],
+          [
+            "01-17",
+            "01-18",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-21"
+          ],
+          [
+            "01-24",
+            "01-24",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "02-01",
+            "02-01"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-07",
+            "02-07"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "02-14",
+            "02-18"
+          ],
+          "SF2": [
+            "02-21",
+            "02-22"
+          ],
+          "final1": [
+            "02-28"
+          ],
+          "final2": [
+            "03-07"
+          ]
+        },
+        "count": 34,
+        "notes": "One secondary source complete date slots; no independent full fixture witness; actual dates of each pair not bound.",
+        "weekdays": {
+          "SUN": 9,
+          "WED": 8,
+          "THU": 1,
+          "SAT": 16
+        }
+      },
+      "MA": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-maranhense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/maranhense/2026",
+        "base": "https://ge.globo.com/ma/futebol/campeonato-maranhense/noticia/2025/11/20/campeonato-maranhense-2026-tem-tabela-oficial-divulgada-pela-fmf.ghtml",
+        "rounds": [
+          [
+            "01-10",
+            "01-11",
+            "01-11",
+            "01-11"
+          ],
+          [
+            "01-14",
+            "01-14",
+            "01-14",
+            "01-14"
+          ],
+          [
+            "01-17",
+            "01-18",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-22"
+          ],
+          [
+            "01-24",
+            "01-25",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-28",
+            "01-28",
+            "01-28",
+            "01-28"
+          ],
+          [
+            "02-01",
+            "02-01",
+            "02-01",
+            "02-01"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "02-07",
+            "02-07"
+          ],
+          "SF2": [
+            "02-11",
+            "02-11"
+          ],
+          "playout1": [
+            "02-07"
+          ],
+          "playout2": [
+            "02-11"
+          ],
+          "final1": [
+            "02-22"
+          ],
+          "final2": [
+            "03-01"
+          ]
+        },
+        "count": 36,
+        "notes": "Official November base R4 four games Jan21 vs observed 3 Jan21 +1 Jan22; original date retained, cause unverified. R2/R5 home labels differ between base and archive, pair binding P.",
+        "playoutTie": "aggregate then penalties, no ranking advantage",
+        "playoutSource": "https://ge.globo.com/ma/futebol/campeonato-maranhense/noticia/2026/02/11/tuntum-x-imperatriz-tudo-sobre-o-duelo-de-volta-do-playoff-do-rebaixamento-do-maranhense-2026.ghtml",
+        "weekdays": {
+          "SUN": 15,
+          "WED": 14,
+          "THU": 1,
+          "SAT": 6
+        }
+      },
+      "RR": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-roraimense-2026/",
+        "revision": "https://ge.globo.com/rr/futebol/campeonato-roraimense/noticia/2026/02/28/calendario-do-roraimense-2026-e-ajustado-para-terminar-antes-da-serie-d.ghtml",
+        "rounds": [
+          [
+            "01-24",
+            "01-24",
+            "01-27",
+            "01-27"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "02-03",
+            "02-03"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-10",
+            "02-10"
+          ],
+          [
+            "02-14",
+            "02-14",
+            "02-16",
+            "02-16"
+          ],
+          [
+            "02-21",
+            "02-21",
+            "02-24",
+            "03-17"
+          ],
+          [
+            "02-28",
+            "03-01",
+            "03-18",
+            "03-18"
+          ],
+          [
+            "03-04",
+            "03-04",
+            "03-06",
+            "03-07"
+          ],
+          [
+            "03-07",
+            "03-10",
+            "03-10",
+            "03-11"
+          ],
+          [
+            "02-28",
+            "03-14",
+            "03-14",
+            "03-15"
+          ]
+        ],
+        "KO": {
+          "SF": [
+            "03-21",
+            "03-21"
+          ],
+          "final": [
+            "04-01"
+          ]
+        },
+        "count": 39,
+        "notes": "FRF revision 28/02 moves final Apr4→Apr1 to avoid D; regular schedule reordered, additional weekdays. Archive labels R2/R3/R5/R9 contain club appearing twice in a nominal round; don't feed directly to CE round-robin generator. R1 actual Jan24, prior dossier had Jan23 article date. Actual source slots P due round-label irregularity; full pair validation pending.",
+        "weekdays": {
+          "SUN": 2,
+          "MON": 2,
+          "TUE": 10,
+          "WED": 6,
+          "FRI": 1,
+          "SAT": 18
+        }
+      }
+    },
+    "count": 176,
+    "matrix": {
+      "fields": [
+        "date-slot multiset AC",
+        "AP",
+        "AL",
+        "MA",
+        "RR",
+        "MA playout tie",
+        "pair-level actual fixture/seed binding (5)"
+      ],
+      "counts": {
+        "V": 5,
+        "P": 6,
+        "I": 0
+      },
+      "note": "4 complete secondary date multisets plus MA tie V; RR P because anomalous round labels; five full pair ledgers still P. V not actual fixture certification."
+    },
+    "tests": {
+      "slotCounts": true,
+      "weekdayCounts": true,
+      "allBeforeJuly": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
+  },
+  "stateActualDateProfilesBlock2_20261208": {
+    "scope": "Date-slot profiles only, no pair/score binding; preSTART historical evidence, no replay.",
+    "rows": {
+      "PB": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-paraibano-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/paraibano/2026",
+        "rounds": [
+          [
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-22",
+            "01-22"
+          ],
+          [
+            "01-24",
+            "01-24",
+            "01-25",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-28",
+            "01-28",
+            "01-28",
+            "01-29",
+            "01-29"
+          ],
+          [
+            "01-31",
+            "02-01",
+            "02-01",
+            "02-01",
+            "02-01"
+          ],
+          [
+            "02-04",
+            "02-04",
+            "02-05",
+            "02-07",
+            "02-08"
+          ],
+          [
+            "02-08",
+            "02-12",
+            "02-14",
+            "02-14",
+            "02-18"
+          ],
+          [
+            "02-09",
+            "02-11",
+            "02-13",
+            "02-18",
+            "02-18"
+          ],
+          [
+            "02-22",
+            "02-22",
+            "02-22",
+            "02-22",
+            "02-22"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "02-28",
+            "03-01"
+          ],
+          "SF2": [
+            "03-07",
+            "03-08"
+          ],
+          "final1": [
+            "03-15"
+          ],
+          "final2": [
+            "03-21"
+          ]
+        },
+        "count": 51,
+        "weekdays": {
+          "SAT": 11,
+          "SUN": 20,
+          "WED": 12,
+          "THU": 6,
+          "MON": 1,
+          "FRI": 1
+        },
+        "notes": "Overlapping R6–8 dates, preserve round identity; original schedule and causes not established."
+      },
+      "RN": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-potiguar-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/potiguar/2026",
+        "rounds": [
+          [
+            "01-10",
+            "01-11",
+            "01-11",
+            "01-11"
+          ],
+          [
+            "01-14",
+            "01-14",
+            "01-14",
+            "01-15"
+          ],
+          [
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-24",
+            "01-25",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "02-01"
+          ],
+          [
+            "02-04",
+            "02-04",
+            "02-04",
+            "02-04"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-08",
+            "02-08"
+          ]
+        ],
+        "KO": {
+          "QF1": [
+            "02-28",
+            "02-28"
+          ],
+          "QF2": [
+            "03-04",
+            "03-04"
+          ],
+          "SF1": [
+            "03-07",
+            "03-08"
+          ],
+          "SF2": [
+            "03-14",
+            "03-15"
+          ],
+          "final1": [
+            "03-18"
+          ],
+          "final2": [
+            "03-21"
+          ]
+        },
+        "count": 38,
+        "weekdays": {
+          "SAT": 14,
+          "SUN": 13,
+          "WED": 10,
+          "THU": 1
+        },
+        "notes": "Observed dates, no pair/seed binding."
+      },
+      "SE": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-sergipano-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/sergipano/2026",
+        "rounds": [
+          [
+            "01-10",
+            "01-10",
+            "01-11",
+            "01-11",
+            "01-11"
+          ],
+          [
+            "01-16",
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-22"
+          ],
+          [
+            "01-24",
+            "01-24",
+            "01-25",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "01-31",
+            "01-31"
+          ],
+          [
+            "02-03",
+            "02-04",
+            "02-04",
+            "02-04",
+            "02-05"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-07",
+            "02-08",
+            "02-08"
+          ],
+          [
+            "02-10",
+            "02-11",
+            "02-11",
+            "02-11",
+            "02-11"
+          ],
+          [
+            "02-14",
+            "02-14",
+            "02-14",
+            "02-14",
+            "02-14"
+          ]
+        ],
+        "KO": {
+          "playin": [
+            "02-20",
+            "02-21",
+            "02-22"
+          ],
+          "SF1": [
+            "02-25",
+            "02-26"
+          ],
+          "SF2": [
+            "02-28",
+            "03-01"
+          ],
+          "third": [
+            "03-08"
+          ],
+          "final1": [
+            "03-07"
+          ],
+          "final2": [
+            "03-14"
+          ]
+        },
+        "count": 55,
+        "weekdays": {
+          "SAT": 23,
+          "SUN": 13,
+          "FRI": 2,
+          "WED": 12,
+          "THU": 3,
+          "TUE": 2
+        },
+        "notes": "55 slots rather than previous 54: third-place match confirmed for third Copa Brasil berth; Copa Governo winner route to D is separate. SF actual dates revised from Feb28/Mar1 and Mar7/8; cause unverified.",
+        "accessCorrection": {
+          "CopaBrasil": "finalists and third-place winner; supersedes stateRegulationBlock3_20261208.SE.access.CopaBrasil",
+          "matches": 55,
+          "source": "https://ge.globo.com/se/futebol/campeonato-sergipano/noticia/2026/02/14/campeonato-sergipano-2026-tem-segunda-fase-definida-veja-confrontos.ghtml"
+        },
+        "revision": "https://ge.globo.com/se/futebol/campeonato-sergipano/noticia/2026/02/27/fsf-define-arbitragens-dos-jogos-de-volta-das-semifinais-do-estadual.ghtml"
+      },
+      "TO": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-tocantinense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/tocantinense/2026",
+        "rounds": [
+          [
+            "01-17",
+            "01-17",
+            "01-17",
+            "01-18"
+          ],
+          [
+            "01-24",
+            "01-24",
+            "01-24",
+            "01-24"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "02-01"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-07",
+            "02-07"
+          ],
+          [
+            "02-14",
+            "02-14",
+            "02-14",
+            "02-15"
+          ],
+          [
+            "02-21",
+            "02-21",
+            "02-22",
+            "02-22"
+          ],
+          [
+            "03-07",
+            "03-07",
+            "03-07",
+            "03-07"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "03-14",
+            "03-14"
+          ],
+          "SF2": [
+            "03-21",
+            "03-21"
+          ],
+          "final1": [
+            "04-02"
+          ],
+          "final2": [
+            "04-05"
+          ]
+        },
+        "count": 34,
+        "weekdays": {
+          "SAT": 27,
+          "SUN": 6,
+          "THU": 1
+        },
+        "notes": "Observed dates, no pair/seed binding."
+      },
+      "PI": {
+        "source": "https://ne45.com.br/2025/11/26/piauiense-2026-tabela-jogos-detalhada/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/piauiense/2026",
+        "rounds": [
+          [
+            "01-10",
+            "01-10",
+            "01-10",
+            "01-10"
+          ],
+          [
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-24",
+            "01-25",
+            "01-26"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "02-01",
+            "02-01"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-08",
+            "02-08"
+          ],
+          [
+            "02-11",
+            "02-12",
+            "02-18",
+            "02-19"
+          ],
+          [
+            "02-22",
+            "02-22",
+            "02-22",
+            "02-22"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "02-28",
+            "03-02"
+          ],
+          "SF2": [
+            "03-07",
+            "03-14"
+          ],
+          "final1": [
+            "03-18"
+          ],
+          "final2": [
+            "03-21"
+          ]
+        },
+        "count": 34,
+        "weekdays": {
+          "SAT": 15,
+          "SUN": 11,
+          "WED": 4,
+          "MON": 2,
+          "THU": 2
+        },
+        "notes": "Mixed: regular rounds are original nominal schedule, KO observed; no full actual regular ledger. Partial observations separate, not counted twice.",
+        "regularStatus": "NOMINAL",
+        "actualPartial": {
+          "R1": [
+            "01-10",
+            "01-10",
+            "01-11",
+            "01-11"
+          ],
+          "R2": [
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          "R3": [
+            "01-23",
+            "01-24"
+          ],
+          "R7": [
+            "02-22",
+            "02-22",
+            "02-22",
+            "02-22"
+          ]
+        },
+        "actualSource": "https://jogosfutebol.com.br/campeonatos/piauiense/2026?ordem=asc"
+      }
+    },
+    "count": 212,
+    "observedCount": 184,
+    "nominalCount": 28,
+    "matrix": {
+      "fields": [
+        "PB/RN/SE/TO observed date slots",
+        "PI regular actual",
+        "PI KO actual",
+        "SE third/access",
+        "pair-level ledgers (5)"
+      ],
+      "counts": {
+        "V": 6,
+        "P": 6,
+        "I": 0
+      },
+      "note": "V only scoped date multisets/third correction, not fixture certification; 14 partial PI observations retained separately."
+    },
+    "tests": {
+      "slotCounts": true,
+      "weekdayCounts": true,
+      "allBeforeJuly": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
+  },
+  "stateActualDateProfilesBlock3_20261208": {
+    "scope": "Observed date-slot profiles only, preSTART historical evidence, no replay or results import.",
+    "rows": {
+      "RO": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-rondoniense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/rondoniense/2026",
+        "rounds": [
+          [
+            "01-17",
+            "01-17",
+            "01-18"
+          ],
+          [
+            "01-21",
+            "01-21",
+            "01-22"
+          ],
+          [
+            "01-24",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-28",
+            "01-28",
+            "01-28"
+          ],
+          [
+            "01-31",
+            "02-01",
+            "02-01"
+          ],
+          [
+            "02-04",
+            "02-04",
+            "02-04"
+          ],
+          [
+            "02-07",
+            "02-08",
+            "02-08"
+          ],
+          [
+            "02-18",
+            "02-18",
+            "03-09"
+          ],
+          [
+            "02-14",
+            "02-14",
+            "02-15"
+          ],
+          [
+            "02-25",
+            "02-25",
+            "03-04"
+          ],
+          [
+            "02-21",
+            "02-22",
+            "02-22"
+          ],
+          [
+            "02-11",
+            "02-11",
+            "02-12"
+          ],
+          [
+            "02-28",
+            "03-01",
+            "03-01"
+          ],
+          [
+            "03-07",
+            "03-12",
+            "03-12"
+          ]
+        ],
+        "KO": {
+          "SF1": [
+            "03-15",
+            "03-15"
+          ],
+          "SF2": [
+            "03-18",
+            "03-18"
+          ],
+          "final1": [
+            "03-21"
+          ],
+          "final2": [
+            "03-28"
+          ]
+        },
+        "count": 48,
+        "weekdays": {
+          "SAT": 12,
+          "SUN": 14,
+          "WED": 17,
+          "THU": 4,
+          "MON": 1
+        },
+        "notes": "Observed round labels preserved: R12 before R9, R8 includes March9, R10 includes March4. No automatic round reordering; original dates/reasons not established."
+      },
+      "MS": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-sul-mato-grossense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/sul-mato-grossense/2026",
+        "rounds": [
+          [
+            "01-24",
+            "01-24",
+            "01-24",
+            "01-24",
+            "01-24"
+          ],
+          [
+            "01-28",
+            "01-28",
+            "01-28",
+            "01-28",
+            "01-28"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "02-01",
+            "02-01"
+          ],
+          [
+            "02-04",
+            "02-04",
+            "02-04",
+            "02-04",
+            "02-05"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-08",
+            "02-08",
+            "02-08"
+          ],
+          [
+            "02-11",
+            "02-11",
+            "02-11",
+            "02-11",
+            "02-11"
+          ],
+          [
+            "01-18",
+            "02-15",
+            "02-15",
+            "02-15",
+            "02-15"
+          ],
+          [
+            "02-21",
+            "02-21",
+            "02-22",
+            "02-22",
+            "02-22"
+          ],
+          [
+            "02-28",
+            "03-01",
+            "03-01",
+            "03-01",
+            "03-01"
+          ]
+        ],
+        "KO": {
+          "QF1": [
+            "03-08",
+            "03-08"
+          ],
+          "QF2": [
+            "03-11",
+            "03-11"
+          ],
+          "SF1": [
+            "03-15",
+            "03-15"
+          ],
+          "SF2": [
+            "03-18",
+            "03-18"
+          ],
+          "final1": [
+            "03-21"
+          ],
+          "final2": [
+            "04-02"
+          ]
+        },
+        "count": 55,
+        "weekdays": {
+          "SAT": 14,
+          "WED": 18,
+          "SUN": 21,
+          "THU": 2
+        },
+        "notes": "R7 Jan18 precedes R1; December nominal QF Mar4/8 SF11/15 finals22/29 distinct from actual. March2 revision final25/28, later final actual21/Apr2. No unverified causal explanation.",
+        "nominalSource": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2025/12/18/federacao-de-ms-publica-regulamento-do-sul-mato-grossense-2026-veja-as-novidades.ghtml",
+        "revisionSource": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2026/03/02/sul-mato-grossense-2026-confira-os-confrontos-datas-e-horario-da-segunda-fase.ghtml",
+        "revision2": "https://ge.globo.com/ms/futebol/campeonato-sul-mato-grossense/noticia/2026/03/09/sul-mato-grossense-federacao-antecipa-data-e-horario-dos-jogos-de-volta-da-segunda-fase.ghtml"
+      },
+      "MT": {
+        "source": "https://blogandersonsouza.com.br/esportes/campeonato/campeonato-mato-grossense-2026/",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/mato-grossense/2026",
+        "rounds": [
+          [
+            "01-10",
+            "01-10",
+            "01-10",
+            "01-10",
+            "01-10"
+          ],
+          [
+            "01-13",
+            "01-14",
+            "01-14",
+            "01-14",
+            "01-14"
+          ],
+          [
+            "01-17",
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-20",
+            "01-21",
+            "01-21",
+            "01-21",
+            "01-22"
+          ],
+          [
+            "01-24",
+            "01-24",
+            "01-25",
+            "01-25",
+            "01-25"
+          ],
+          [
+            "01-27",
+            "01-28",
+            "01-28",
+            "01-28",
+            "01-28"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "01-31",
+            "02-01"
+          ],
+          [
+            "02-04",
+            "02-04",
+            "02-05",
+            "02-05",
+            "02-05"
+          ],
+          [
+            "02-08",
+            "02-08",
+            "02-08",
+            "02-08",
+            "02-08"
+          ]
+        ],
+        "KO": {
+          "QF": [
+            "02-11",
+            "02-12"
+          ],
+          "SF1": [
+            "02-14",
+            "02-15"
+          ],
+          "SF2": [
+            "02-21",
+            "02-22"
+          ],
+          "final1": [
+            "03-01"
+          ],
+          "final2": [
+            "03-08"
+          ]
+        },
+        "count": 53,
+        "weekdays": {
+          "SAT": 16,
+          "TUE": 3,
+          "WED": 14,
+          "SUN": 15,
+          "THU": 5
+        },
+        "notes": "Complete secondary date slots; no club/result/seed mapping.",
+        "nominalSource": "https://ge.globo.com/mt/futebol/campeonato-mato-grossense/noticia/2025/12/31/campeonato-mato-grossense-2026-comeca-com-cinco-jogos-no-sabado.ghtml"
+      }
+    },
+    "count": 156,
+    "partialLeads": {
+      "AM": {
+        "status": "P",
+        "source": "https://jogosfutebol.com.br/campeonatos/amazonense/2026?jogos=outras",
+        "observedTotalReported": 39,
+        "secondTurnR3": [
+          "02-25",
+          "02-25",
+          "03-01",
+          "03-01"
+        ],
+        "secondTurnQF": [
+          "03-04",
+          "03-05"
+        ],
+        "secondTurnSF": [
+          "03-07",
+          "03-08"
+        ],
+        "secondTurnFinal": [
+          "03-14"
+        ],
+        "overallFinal": [
+          "03-21"
+        ],
+        "officialIndex": "https://www.fafamazonas.com.br/site/pagina/notas-oficiais-2026/",
+        "officialNotes": "005 second-turn schedule; 007 playoffs and finals nominal dates",
+        "limits": "10 observed dates only; not counted in 156. Remaining round and first-turn KO dates absent in retrieved source; not a full profile."
+      },
+      "ES": {
+        "status": "P",
+        "lead": "https://classificacaogeral.com.br/campeonato-capixaba/2026",
+        "limits": "2026 complete date listing not retrieved; 2027 schedule excluded."
+      }
+    },
+    "matrix": {
+      "fields": [
+        "RO/MS/MT complete date slots",
+        "pair-level ledgers (3)",
+        "AM full profile",
+        "ES full profile"
+      ],
+      "counts": {
+        "V": 3,
+        "P": 5,
+        "I": 0
+      },
+      "note": "V scoped to dates only; no pair or fixture certification."
+    },
+    "tests": {
+      "slotCounts": true,
+      "weekdayCounts": true,
+      "allBeforeJuly": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
+  },
+  "stateActualDateProfilesBlock4_20261208": {
+    "scope": "Date-slot profiles, no outcome or club/pair ID import; all preSTART. Actual observations from official/secondary date ledgers; no invented dates.",
+    "rows": {
+      "AM": {
+        "source": "https://433brazil.com/competicao/522-amazonense/",
+        "phases": {
+          "turn1": [
+            [
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-12"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18"
+            ],
+            [
+              "01-23",
+              "01-24",
+              "01-24",
+              "01-25"
+            ],
+            [
+              "01-28",
+              "01-28",
+              "01-28",
+              "01-28"
+            ]
+          ],
+          "turn1KO": [
+            [
+              "01-31",
+              "02-01"
+            ],
+            [
+              "02-03",
+              "02-04"
+            ],
+            [
+              "02-08"
+            ]
+          ],
+          "turn2": [
+            [
+              "02-09",
+              "02-10",
+              "02-11",
+              "02-12"
+            ],
+            [
+              "02-18",
+              "02-19",
+              "02-21",
+              "02-21"
+            ],
+            [
+              "02-25",
+              "02-25",
+              "03-01",
+              "03-01"
+            ]
+          ],
+          "turn2KO": [
+            [
+              "03-04",
+              "03-05"
+            ],
+            [
+              "03-07",
+              "03-08"
+            ],
+            [
+              "03-14"
+            ]
+          ],
+          "overallFinal": [
+            [
+              "03-21"
+            ]
+          ]
+        },
+        "count": 39,
+        "weekdays": {
+          "SAT": 12,
+          "SUN": 9,
+          "MON": 2,
+          "FRI": 1,
+          "WED": 10,
+          "TUE": 2,
+          "THU": 3
+        },
+        "officialFixtureIdentity": "https://fafamazonas.com.br/site/pagina/sumula-campeonato-amazonense-serie-a-2026/",
+        "base": "https://ge.globo.com/am/futebol/campeonato-amazonense/noticia/2025/11/27/faf-divulga-tabela-completa-de-jogos-do-campeonato-amazonense-2026-decisao-sera-no-fim-de-marco.ghtml",
+        "corroboration": "https://jogosfutebol.com.br/campeonatos/amazonense/2026",
+        "notes": "28 regular + 10 turn KO + conditional overall final observed=39. First-turn playoffs within group 2v3, second cross (A2-B3,B2-A3); leaders bye confirmed federation fixture list. GE introductory text incorrectly says four qualify; detailed bracket and federation actual list prevail. Original final Mar28–30 vs observed Mar21. Source JC label corresponds to Itacoatiara fixture in official report, no new club identity established; no scores imported. Partial lead superseded."
+      },
+      "DF": {
+        "source": "https://433brazil.com/competicao/610-brasiliense/",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-11"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-08"
+            ],
+            [
+              "02-11",
+              "02-11",
+              "02-11",
+              "02-12",
+              "02-12"
+            ],
+            [
+              "02-21",
+              "02-21",
+              "02-21",
+              "02-22",
+              "02-22"
+            ],
+            [
+              "02-28",
+              "02-28",
+              "02-28",
+              "02-28",
+              "02-28"
+            ]
+          ],
+          "SF": [
+            [
+              "03-08",
+              "03-08"
+            ],
+            [
+              "03-14",
+              "03-15"
+            ]
+          ],
+          "final": [
+            [
+              "03-21"
+            ]
+          ]
+        },
+        "count": 50,
+        "weekdays": {
+          "SAT": 29,
+          "SUN": 11,
+          "WED": 8,
+          "THU": 2
+        },
+        "base": "https://distritodoesporte.com/guia-do-campeonato-candango-de-2026/",
+        "notes": "50 slots; guide duplicates label R2 for R3, chronological schedule and pairs establish R3. No third-place fixture in observed ledger. Pair-level mapping not certified."
+      },
+      "ES": {
+        "source": "https://futebolcapixaba.com/campeonatos/capixabao-2026/",
+        "phases": {
+          "regular": [
+            [
+              "01-13",
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-15"
+            ],
+            [
+              "01-16",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-20",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-26"
+            ],
+            [
+              "01-27",
+              "01-28",
+              "01-28",
+              "01-29",
+              "01-29"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "02-01",
+              "02-01",
+              "02-01"
+            ],
+            [
+              "02-03",
+              "02-03",
+              "02-04",
+              "02-04",
+              "02-05"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08",
+              "02-09"
+            ],
+            [
+              "02-12",
+              "02-12",
+              "02-12",
+              "02-12",
+              "02-12"
+            ]
+          ],
+          "QF": [
+            [
+              "02-20",
+              "02-21",
+              "02-22",
+              "02-23"
+            ],
+            [
+              "02-26",
+              "02-27",
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "SF": [
+            [
+              "03-07",
+              "03-08"
+            ],
+            [
+              "03-14",
+              "03-15"
+            ]
+          ],
+          "final": [
+            [
+              "03-21"
+            ],
+            [
+              "03-28"
+            ]
+          ]
+        },
+        "count": 59,
+        "weekdays": {
+          "TUE": 6,
+          "WED": 8,
+          "THU": 12,
+          "FRI": 3,
+          "SAT": 14,
+          "SUN": 13,
+          "MON": 3
+        },
+        "base": "https://ge.globo.com/es/futebol/campeonato-capixaba/noticia/2025/11/24/campeonato-capixaba-2026-veja-a-tabela-da-primeira-fase.ghtml",
+        "notes": "Official federation complete date list 59 results; 45 regular+8+4+2. Base R9 Feb11→actual Feb12; no reason asserted. Two Rio Branco labels remain distinct."
+      },
+      "BA": {
+        "source": "https://fbf.org.br/documentos/geral/202603021303tab_seriea_final_2026_020326.pdf",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-20",
+              "01-21",
+              "01-22",
+              "01-22",
+              "01-24"
+            ],
+            [
+              "01-25",
+              "01-27",
+              "01-28",
+              "01-28",
+              "01-29"
+            ],
+            [
+              "02-01",
+              "02-01",
+              "02-03",
+              "02-03",
+              "02-04"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-10",
+              "02-11"
+            ],
+            [
+              "02-11",
+              "02-14",
+              "02-15",
+              "02-18",
+              "02-19"
+            ],
+            [
+              "02-21",
+              "02-22",
+              "02-22",
+              "02-22",
+              "02-22"
+            ]
+          ],
+          "SF": [
+            [
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "final": [
+            [
+              "03-07"
+            ]
+          ]
+        },
+        "count": 48,
+        "weekdays": {
+          "SAT": 11,
+          "SUN": 16,
+          "TUE": 6,
+          "WED": 10,
+          "THU": 5
+        },
+        "base": "https://ge.globo.com/ba/futebol/campeonato-baiano/noticia/2025/12/14/campeonato-baiano-2026-fbf-divulga-tabela-detalhada-da-primeira-fase-com-ba-vi-dia-26-de-janeiro.ghtml",
+        "notes": "FBF revision 2Mar with refs1–47 results and ref48 scheduled; final date corroborated separately by https://pt.wikipedia.org/wiki/Campeonato_Baiano_de_Futebol_de_2026. Preserve base R6 Bahia-Porto Jan31→Feb1; Galícia-Bahia de Feira Feb4→Feb3; R8 Atlético-Porto Feb18→Feb15; R9 Atlético-Bahia Feb22→Feb21; official revision links IMT03,02/03 date notes as printed; exact reasons not extracted. PDF text read, screenshots pages0–3 failed. No outcomes imported."
+      },
+      "CE": {
+        "source": "https://433brazil.com/competicao/609-cearense-1/",
+        "phases": {
+          "first": [
+            [
+              "01-06",
+              "01-07",
+              "01-07",
+              "01-08"
+            ],
+            [
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-15"
+            ],
+            [
+              "01-16",
+              "01-17",
+              "01-17",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22"
+            ]
+          ],
+          "second": [
+            [
+              "01-25",
+              "01-26",
+              "01-27"
+            ],
+            [
+              "01-31",
+              "02-01",
+              "02-02"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-08"
+            ]
+          ],
+          "retention": [
+            [
+              "01-28",
+              "01-29"
+            ],
+            [
+              "02-03",
+              "02-04"
+            ],
+            [
+              "02-09",
+              "02-09"
+            ]
+          ],
+          "fifth": [
+            [
+              "02-11"
+            ]
+          ],
+          "SF": [
+            [
+              "02-14",
+              "02-15"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "third": [
+            [
+              "02-26"
+            ]
+          ],
+          "final": [
+            [
+              "03-01"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 43,
+        "weekdays": {
+          "TUE": 4,
+          "WED": 9,
+          "THU": 6,
+          "SAT": 9,
+          "SUN": 10,
+          "FRI": 1,
+          "MON": 4
+        },
+        "base": "https://www.futebolcearense.com.br/2010/downloads/arquivos/arquivo_10268.pdf",
+        "phase2Announcement": "https://ge.globo.com/ce/futebol/campeonato-cearense/noticia/2026/01/23/cearense-2026-veja-horarios-e-jogos-da-segunda-fase.ghtml",
+        "notes": "43 observed, 20+9+6+1+4+1+2. Base retention Jan25/Feb1/Feb8, actual Jan28–29/Feb3–4/Feb9. Third base Mar1→Feb26. Second-phase GE dates vs observations differ R2/3. PDF text available, screenshots 0/1 failed. No club binding/actual results."
+      }
+    },
+    "count": 239,
+    "matrix": {
+      "fields": [
+        "AM/DF/ES/BA/CE date slot profiles",
+        "AM playoff mapping",
+        "five pair/ID ledgers",
+        "five original date/reason audits"
+      ],
+      "counts": {
+        "V": 6,
+        "P": 10,
+        "I": 0
+      },
+      "note": "V only scoped date multisets and AM bracket; not whole country, BA final date is corroborated by secondary source."
+    },
+    "docsAudit": {
+      "tree": "f6073305b645daf8e10a77be94182cd9580d9a3a",
+      "notes": "docs/Ligas masculinas por falsobohemio/0 - REGLAS SUDAMERICA.txt (414e9f9d6407654e065600a579cd88c5b4b21c70) states FM27 defaults for first three national tiers and state competitions, D realistic 2026 state quotas. Two FMF opaque body/index verified earlier, no sports payload extracted. docs/competition_research/WORLD/INTERNATIONAL/2627/REGIONAL_STATE_LEAGUE.json c00813fc0fcaaa2e13c66e8ff8cd96b4fdd44165 rows435–447 are all existing BRA states, date review NOT_RECONCILED; BRA/2627/LEAGUE_DIVISION.json rows217/218 national only; Brasil.json.gz selected 5 competition export not rule/calendar source. No unsupported dates extracted from archives."
+    },
+    "tests": {
+      "slotCounts": true,
+      "weekdayCounts": true,
+      "allBeforeJuly": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
+  },
+  "stateActualDateProfilesBlock5_20261208": {
+    "scope": "Nine additional first-division state date-slot profiles plus PI full observed correction; no results/club mapping imported; all 2026 preSTART",
+    "rows": {
+      "PE": {
+        "source": "https://433brazil.com/competicao/622-pernambucano-1/",
+        "phases": {
+          "regular": [
+            [
+              "01-09",
+              "01-09",
+              "01-10",
+              "01-11"
+            ],
+            [
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-14"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25"
+            ],
+            [
+              "01-28",
+              "01-28",
+              "01-28",
+              "01-28"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31"
+            ]
+          ],
+          "playin": [
+            [
+              "02-04",
+              "02-05"
+            ],
+            [
+              "02-07",
+              "02-08"
+            ]
+          ],
+          "SF": [
+            [
+              "02-11",
+              "02-12"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "final": [
+            [
+              "03-01"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 38,
+        "weekdays": {
+          "FRI": 2,
+          "SAT": 10,
+          "SUN": 10,
+          "TUE": 1,
+          "WED": 12,
+          "THU": 3
+        },
+        "notes": "38 slots; transitional successor size not resolved."
+      },
+      "GO": {
+        "source": "https://433brazil.com/competicao/628-goiano-1/",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15",
+              "01-15",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-25"
+            ],
+            [
+              "01-28",
+              "01-28",
+              "01-28",
+              "01-29",
+              "01-29",
+              "01-29"
+            ],
+            [
+              "01-31",
+              "02-01",
+              "02-01",
+              "02-01",
+              "02-02",
+              "02-02"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08"
+            ]
+          ],
+          "QF": [
+            [
+              "02-11",
+              "02-11",
+              "02-12",
+              "02-12"
+            ],
+            [
+              "02-14",
+              "02-15",
+              "02-15",
+              "02-16"
+            ]
+          ],
+          "relegation": [
+            [
+              "02-14"
+            ],
+            [
+              "02-18"
+            ]
+          ],
+          "SF": [
+            [
+              "02-21",
+              "02-22"
+            ],
+            [
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "placementSF": [
+            [
+              "02-21",
+              "02-22"
+            ],
+            [
+              "02-28",
+              "02-28"
+            ]
+          ],
+          "placementFinal": [
+            [
+              "03-04"
+            ],
+            [
+              "03-08"
+            ]
+          ],
+          "final": [
+            [
+              "03-07"
+            ],
+            [
+              "03-15"
+            ]
+          ]
+        },
+        "count": 70,
+        "weekdays": {
+          "SAT": 21,
+          "SUN": 22,
+          "WED": 13,
+          "THU": 11,
+          "MON": 3
+        },
+        "notes": "2026 playout branch two legs observed, not forced future; placement5–8 separate phase."
+      },
+      "PA": {
+        "source": "https://433brazil.com/competicao/627-paraense/",
+        "phases": {
+          "regular": [
+            [
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-27",
+              "01-28"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "02-01",
+              "02-01",
+              "02-01"
+            ],
+            [
+              "02-04",
+              "02-04",
+              "02-04",
+              "02-04",
+              "02-05",
+              "02-05"
+            ],
+            [
+              "02-07",
+              "02-08",
+              "02-08",
+              "02-08",
+              "02-08",
+              "02-09"
+            ],
+            [
+              "02-11",
+              "02-11",
+              "02-12",
+              "02-12",
+              "02-12",
+              "02-12"
+            ],
+            [
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15"
+            ]
+          ],
+          "QF": [
+            [
+              "02-18",
+              "02-19",
+              "02-19",
+              "02-19"
+            ]
+          ],
+          "SF": [
+            [
+              "02-22",
+              "02-22"
+            ]
+          ],
+          "final": [
+            [
+              "03-01"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 44,
+        "weekdays": {
+          "SAT": 5,
+          "SUN": 20,
+          "TUE": 1,
+          "WED": 8,
+          "THU": 9,
+          "MON": 1
+        },
+        "notes": "44 main league; Copa Grão-Pará five separate games not counted; its exact date slots still P."
+      },
+      "MG": {
+        "source": "https://433brazil.com/competicao/629-campeonato-mineiro/",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31",
+              "02-01",
+              "02-01"
+            ],
+            [
+              "02-06",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-08"
+            ],
+            [
+              "02-14",
+              "02-14",
+              "02-14",
+              "02-14",
+              "02-14",
+              "02-14"
+            ]
+          ],
+          "SF": [
+            [
+              "02-21",
+              "02-22"
+            ],
+            [
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "inconfidenciaSF": [
+            [
+              "02-20",
+              "02-21"
+            ],
+            [
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "inconfidenciaFinal": [
+            [
+              "03-04"
+            ],
+            [
+              "03-07"
+            ]
+          ],
+          "final": [
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 59,
+        "weekdays": {
+          "SAT": 30,
+          "SUN": 14,
+          "WED": 12,
+          "THU": 1,
+          "FRI": 2
+        },
+        "notes": "59 observed incl Inconfidência, no extra interior fixture in ledger; conditional 59–61 prior rule preserved."
+      },
+      "PR": {
+        "source": "https://433brazil.com/competicao/606-paranaense-1/",
+        "phases": {
+          "regular": [
+            [
+              "01-06",
+              "01-07",
+              "01-07",
+              "01-07",
+              "01-08",
+              "01-08"
+            ],
+            [
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-20",
+              "01-20",
+              "01-20",
+              "01-21",
+              "01-21",
+              "01-21"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-24"
+            ]
+          ],
+          "QF": [
+            [
+              "01-31",
+              "02-01",
+              "02-01",
+              "02-03"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08"
+            ]
+          ],
+          "relegation": [
+            [
+              "02-01",
+              "02-04"
+            ],
+            [
+              "02-07",
+              "02-11"
+            ]
+          ],
+          "SF": [
+            [
+              "02-14",
+              "02-15"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "final": [
+            [
+              "02-28"
+            ],
+            [
+              "03-07"
+            ]
+          ]
+        },
+        "count": 54,
+        "weekdays": {
+          "TUE": 6,
+          "WED": 12,
+          "THU": 3,
+          "SAT": 20,
+          "SUN": 13
+        }
+      },
+      "RJ": {
+        "source": "https://433brazil.com/competicao/624-campeonato-carioca/",
+        "phases": {
+          "regular": [
+            [
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15",
+              "01-15",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-26",
+              "01-26",
+              "01-27"
+            ],
+            [
+              "01-11",
+              "01-30",
+              "01-30",
+              "02-01",
+              "02-02",
+              "02-02"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08"
+            ]
+          ],
+          "QF": [
+            [
+              "02-13",
+              "02-14",
+              "02-15",
+              "02-16"
+            ]
+          ],
+          "SF": [
+            [
+              "02-22",
+              "02-22"
+            ],
+            [
+              "03-01",
+              "03-02"
+            ]
+          ],
+          "tacaRioSF": [
+            [
+              "02-20",
+              "02-21"
+            ],
+            [
+              "02-27",
+              "02-28"
+            ]
+          ],
+          "tacaRioFinal": [
+            [
+              "03-07"
+            ]
+          ],
+          "retention": [
+            [
+              "02-11",
+              "02-12"
+            ],
+            [
+              "02-16",
+              "02-20"
+            ],
+            [
+              "02-23",
+              "02-23"
+            ],
+            [
+              "02-26",
+              "02-26"
+            ],
+            [
+              "03-01",
+              "03-02"
+            ],
+            [
+              "03-08",
+              "03-08"
+            ]
+          ],
+          "final": [
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 62,
+        "weekdays": {
+          "WED": 7,
+          "THU": 9,
+          "SAT": 12,
+          "SUN": 17,
+          "MON": 10,
+          "TUE": 1,
+          "FRI": 6
+        },
+        "notes": "Round 5 one fixture played Jan11 instead of Jan31 due Supercopa Rei. Official federation https://www.fferj.com.br/noticias/flamengo-e-portuguesa-empatam-na-estreia-do-carioca-superbet and https://odia.ig.com.br/esporte/flamengo/2026/01/7187445-jogo-entre-flamengo-e-portuguesa-no-carioca-e-antecipado-por-causa-da-supercopa.html; preserve original date and cause, no scores imported."
+      },
+      "RS": {
+        "source": "https://433brazil.com/competicao/477-campeonato-gaucho/",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-26"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31",
+              "01-31"
+            ]
+          ],
+          "QF": [
+            [
+              "02-06",
+              "02-07",
+              "02-08",
+              "02-09"
+            ]
+          ],
+          "SF": [
+            [
+              "02-15",
+              "02-15"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "farroupilhaSF": [
+            [
+              "02-14",
+              "02-16"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "farroupilhaFinal": [
+            [
+              "03-02"
+            ],
+            [
+              "03-06"
+            ]
+          ],
+          "retention": [
+            [
+              "02-05",
+              "02-06"
+            ],
+            [
+              "02-09",
+              "02-09"
+            ],
+            [
+              "02-14",
+              "02-16"
+            ],
+            [
+              "02-21",
+              "02-23"
+            ],
+            [
+              "02-28",
+              "02-28"
+            ],
+            [
+              "03-07",
+              "03-07"
+            ]
+          ],
+          "final": [
+            [
+              "03-01"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 64,
+        "weekdays": {
+          "SAT": 25,
+          "SUN": 15,
+          "WED": 8,
+          "THU": 5,
+          "MON": 8,
+          "FRI": 3
+        }
+      },
+      "SC": {
+        "source": "https://433brazil.com/competicao/604-catarinense-1/",
+        "phases": {
+          "regular": [
+            [
+              "01-06",
+              "01-06",
+              "01-07",
+              "01-07",
+              "01-07",
+              "01-08"
+            ],
+            [
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18",
+              "01-19"
+            ],
+            [
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-25"
+            ]
+          ],
+          "QF": [
+            [
+              "01-31",
+              "01-31",
+              "02-01",
+              "02-01"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08"
+            ]
+          ],
+          "retention": [
+            [
+              "02-02",
+              "02-03"
+            ],
+            [
+              "02-06",
+              "02-09"
+            ],
+            [
+              "02-13",
+              "02-13"
+            ],
+            [
+              "02-19",
+              "02-20"
+            ],
+            [
+              "02-26",
+              "02-27"
+            ],
+            [
+              "03-06",
+              "03-06"
+            ]
+          ],
+          "SF": [
+            [
+              "02-14",
+              "02-15"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "acescFirst": [
+            [
+              "02-12",
+              "02-14"
+            ],
+            [
+              "02-21",
+              "02-22"
+            ]
+          ],
+          "acescSF": [
+            [
+              "02-28",
+              "02-28"
+            ]
+          ],
+          "acescFinal": [
+            [
+              "03-04"
+            ],
+            [
+              "03-07"
+            ]
+          ],
+          "final": [
+            [
+              "03-01"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 70,
+        "weekdays": {
+          "TUE": 3,
+          "WED": 11,
+          "THU": 9,
+          "SAT": 15,
+          "SUN": 22,
+          "MON": 3,
+          "FRI": 7
+        },
+        "notes": "70 observed; ACESC conditional one/two legs remains; 2026 three down one up, successor ten not silently adjusted."
+      },
+      "SP": {
+        "source": "https://433brazil.com/competicao/475-paulistao/",
+        "phases": {
+          "regular": [
+            [
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-10",
+              "01-11",
+              "01-11",
+              "01-11",
+              "01-11"
+            ],
+            [
+              "01-13",
+              "01-13",
+              "01-14",
+              "01-14",
+              "01-14",
+              "01-15",
+              "01-15",
+              "01-15"
+            ],
+            [
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-17",
+              "01-18",
+              "01-18",
+              "01-18",
+              "01-18"
+            ],
+            [
+              "01-20",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-21",
+              "01-22",
+              "01-22",
+              "01-22"
+            ],
+            [
+              "01-24",
+              "01-24",
+              "01-24",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-25",
+              "01-26"
+            ],
+            [
+              "01-31",
+              "01-31",
+              "01-31",
+              "02-01",
+              "02-01",
+              "02-01",
+              "02-02",
+              "02-05"
+            ],
+            [
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-07",
+              "02-08",
+              "02-08",
+              "02-08",
+              "02-08"
+            ],
+            [
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15",
+              "02-15"
+            ]
+          ],
+          "QF": [
+            [
+              "02-21",
+              "02-21",
+              "02-22",
+              "02-22"
+            ]
+          ],
+          "SF": [
+            [
+              "02-28",
+              "03-01"
+            ]
+          ],
+          "final": [
+            [
+              "03-04"
+            ],
+            [
+              "03-08"
+            ]
+          ]
+        },
+        "count": 72,
+        "weekdays": {
+          "SAT": 21,
+          "SUN": 31,
+          "TUE": 3,
+          "WED": 8,
+          "THU": 7,
+          "MON": 2
+        },
+        "notes": "64 regular plus 8 KO. R6 Feb5 later observed; original cause not asserted."
+      }
+    },
+    "PIObservedCorrection": {
+      "source": "https://433brazil.com/competicao/621-piauiense/",
+      "phases": {
+        "regular": [
+          [
+            "01-10",
+            "01-10",
+            "01-11",
+            "01-11"
+          ],
+          [
+            "01-17",
+            "01-17",
+            "01-18",
+            "01-18"
+          ],
+          [
+            "01-23",
+            "01-24",
+            "01-25",
+            "01-26"
+          ],
+          [
+            "01-31",
+            "01-31",
+            "01-31",
+            "02-01"
+          ],
+          [
+            "02-07",
+            "02-07",
+            "02-08",
+            "02-08"
+          ],
+          [
+            "02-11",
+            "02-12",
+            "02-13",
+            "02-18"
+          ],
+          [
+            "02-22",
+            "02-22",
+            "02-22",
+            "02-22"
+          ]
+        ],
+        "SF": [
+          [
+            "02-28",
+            "03-02"
+          ],
+          [
+            "03-07",
+            "03-14"
+          ]
+        ],
+        "final": [
+          [
+            "03-18"
+          ],
+          [
+            "03-21"
+          ]
+        ]
+      },
+      "count": 34,
+      "weekdays": {
+        "SAT": 14,
+        "SUN": 12,
+        "FRI": 2,
+        "MON": 2,
+        "WED": 3,
+        "THU": 1
+      },
+      "notes": "Supersedes nominal slots only for observed profile; previous baseline/partial retained; 28 regular and six KO observed, no reason for reschedules invented."
+    },
+    "count": 529,
+    "cumulative": {
+      "states": 27,
+      "observedSlots": 1312,
+      "nominalSlotsRemaining": 0,
+      "notes": "Previous 755 observed +529 +28 PI replacement, not double counted; RR anomalous dates/labels remain quarantined. Phase/round date multisets only, not verified per-fixture IDs or seed results. Copa Grão-Pará separate not counted."
+    },
+    "matrix": {
+      "fields": [
+        "nine complete observed multisets",
+        "PI observed correction",
+        "ten fixture pair/ID reconciliations",
+        "ten full original date/reason audits"
+      ],
+      "counts": {
+        "V": 10,
+        "P": 20,
+        "I": 0
+      },
+      "note": "V only scoped date multisets; not full closure"
+    },
+    "tests": {
+      "slotCounts": true,
+      "weekdayCounts": true,
+      "allBeforeJuly": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
   }
 }

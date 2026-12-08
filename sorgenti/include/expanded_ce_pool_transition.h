@@ -734,4 +734,57 @@ done:
     free(work);free(st);free(sm);return rc;
 }
 
+
+/* Select one drop by exact multi-season points/game, then one by annual
+ * points, excluding the first club. Inputs are complete CE table witnesses
+ * for the current membership, not another standing or result writer.
+ * decider_* is the certified loser of the relevant sporting decider (zero
+ * while unresolved). Never use display order or rounded averages as a tie
+ * breaker. Both drops are staged together; WAIT/INVALID leave out unchanged. */
+typedef struct ExpCePoolAverageRow {
+    uint32_t club,points,played,annual_points;
+} ExpCePoolAverageRow;
+static inline int ExpCePool_AverageAnnualDrops(const ExpCePoolAverageRow *rows,
+    uint32_t n,int complete,uint32_t decider_average,uint32_t decider_annual,
+    uint32_t out[2])
+{
+    uint32_t i,j,a=0u,b=0u,na=0u,nb=0u,first=0u,second=0u;
+    if(!rows || !out || n<3u)return EXP_CE_POOL_INVALID;
+    if(!complete)return EXP_CE_POOL_WAIT;
+    for(i=0u;i<n;++i) {
+        if(!rows[i].club || !rows[i].played || rows[i].annual_points>rows[i].points)
+            return EXP_CE_POOL_INVALID;
+        for(j=0u;j<i;++j)if(rows[j].club==rows[i].club)return EXP_CE_POOL_INVALID;
+        if((uint64_t)rows[i].points*rows[a].played <
+           (uint64_t)rows[a].points*rows[i].played)a=i;
+    }
+    for(i=0u;i<n;++i)
+        if((uint64_t)rows[i].points*rows[a].played ==
+           (uint64_t)rows[a].points*rows[i].played) {
+            ++na;if(rows[i].club==decider_average)first=decider_average;
+        }
+    if(na==1u) {
+        if(decider_average)return EXP_CE_POOL_INVALID;
+        first=rows[a].club;
+    } else {
+        if(!decider_average)return EXP_CE_POOL_WAIT;
+        if(!first)return EXP_CE_POOL_INVALID;
+    }
+    for(i=0u;i<n;++i)if(rows[i].club!=first) {
+        if(!nb || rows[i].annual_points<rows[b].annual_points){b=i;nb=1u;}
+        else if(rows[i].annual_points==rows[b].annual_points)++nb;
+    }
+    if(nb==1u) {
+        if(decider_annual)return EXP_CE_POOL_INVALID;
+        second=rows[b].club;
+    } else {
+        if(!decider_annual)return EXP_CE_POOL_WAIT;
+        for(i=0u;i<n;++i)if(rows[i].club!=first && rows[i].club==decider_annual &&
+            rows[i].annual_points==rows[b].annual_points)second=decider_annual;
+        if(!second)return EXP_CE_POOL_INVALID;
+    }
+    out[0]=first;out[1]=second;
+    return EXP_CE_POOL_READY;
+}
+
 #endif

@@ -393,7 +393,10 @@
 /* v402 candidate: opt-in witnessed joint START seed and continuation. */
 /* v403 candidate: exact optional post-START recovery day for joint history.
  * No future score; ARG candidate data only, no sporting activation. */
-#define SWOS_EXPANDED_VERSION "00.13.404"
+/* v405 candidate: ordinary group START history with exact pre-cutoff ledger
+ * witnesses; future rounds via CE planner, no ARG activation or new writer.
+ * Full C/Windows/gameplay/CAR NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.405"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

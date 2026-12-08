@@ -404,6 +404,7 @@ typedef struct ExpCeDef {
     char name[40];
     /* league family link (origin LEAGUE) */
     uint8_t comp_id, division, divisions, promoted, relegated;
+    uint8_t native_graph; /* explicit deferred START graph, same native league ID */
     uint16_t clubs;
     uint8_t nphases;
     ExpCePhaseDef phases[EXP_CE_MAX_PHASES];
@@ -544,6 +545,9 @@ const ExpCePostponement *ExpCe_PostponementAt(uint32_t i);
  * malformed definitions are added WITH `missing` set (visible in the
  * capability matrix, never run). -1 on a malformed file. */
 int ExpCe_LoadLeagueFinals(const char *json,int len,uint16_t world);
+/* Full native graphs use the same JSON parser, with the exact native
+ * family id, count and deferred catalog declaration checked. */
+int ExpCe_LoadNativeGraphs(const char *json,int len,uint16_t world);
 int ExpCe_LoadJsonDefinitions(const char *json,int len,uint16_t world,
                               const char *source_file);
 /* League family definition from the OG league row (leagues.json). */

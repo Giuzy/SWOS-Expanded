@@ -19,6 +19,7 @@
 #include "expanded_ce_table.h"
 #include "expanded_universal_pairings.h"
 #include "expanded_ce_pool.h"
+#include "expanded_ce_rank_qualification.h"
 #include "expanded_fifa_ranking.h"
 #include "expanded_ce_calendar_validator.h"
 #include "expanded_ce_geo.h"
@@ -1236,8 +1237,106 @@ static void test_club_start_ko_history(void)
     puts("CLUB_START_KO_HISTORY_EXACT_BRACKET_NO_REPLAY=PASS");
 }
 
+static void test_ord_start_history(void)
+{
+    static const char *const inputs[]={
+        "{\"schema\":1,\"competitions\":[{\"id\":1508612,\"name\":\"ORDINARY HISTORY TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"last_year\":2026,\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"23:1\",\"away\":\"23:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"23:2\",\"away\":\"23:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"23:3\",\"away\":\"23:1\"},{\"round\":2,\"home\":\"23:4\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:1\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:3\",\"away\":\"23:4\"},{\"round\":4,\"home\":\"23:4\",\"away\":\"23:1\"},{\"round\":4,\"home\":\"23:3\",\"away\":\"23:2\"},{\"round\":5,\"home\":\"23:1\",\"away\":\"23:3\"},{\"round\":5,\"home\":\"23:2\",\"away\":\"23:4\"},{\"round\":6,\"home\":\"23:2\",\"away\":\"23:1\"},{\"round\":6,\"home\":\"23:4\",\"away\":\"23:3\"}],\"deductions\":[]}]}}]}",
+        "{\"schema\":1,\"competitions\":[{\"id\":1508612,\"name\":\"ORDINARY HISTORY TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"last_year\":2026,\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"23:1\",\"away\":\"23:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"23:2\",\"away\":\"23:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"23:3\",\"away\":\"23:1\"},{\"round\":2,\"home\":\"23:4\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:1\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:3\",\"away\":\"23:4\"},{\"round\":4,\"home\":\"23:4\",\"away\":\"23:1\"},{\"round\":4,\"home\":\"23:3\",\"away\":\"23:2\"},{\"round\":5,\"home\":\"23:1\",\"away\":\"23:3\"},{\"round\":5,\"home\":\"23:2\",\"away\":\"23:4\"},{\"round\":6,\"home\":\"23:2\",\"away\":\"23:1\"},{\"round\":6,\"home\":\"23:4\",\"away\":\"23:3\"}],\"deductions\":null}]}}]}",
+        "{\"schema\":1,\"competitions\":[{\"id\":1508612,\"name\":\"ORDINARY HISTORY TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"last_year\":2026,\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"23:1\",\"away\":\"23:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"23:2\",\"away\":\"23:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"23:3\",\"away\":\"23:1\",\"hg\":1},{\"round\":2,\"home\":\"23:4\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:1\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:3\",\"away\":\"23:4\"},{\"round\":4,\"home\":\"23:4\",\"away\":\"23:1\"},{\"round\":4,\"home\":\"23:3\",\"away\":\"23:2\"},{\"round\":5,\"home\":\"23:1\",\"away\":\"23:3\"},{\"round\":5,\"home\":\"23:2\",\"away\":\"23:4\"},{\"round\":6,\"home\":\"23:2\",\"away\":\"23:1\"},{\"round\":6,\"home\":\"23:4\",\"away\":\"23:3\"}],\"deductions\":[]}]}}]}",
+        "{\"schema\":1,\"competitions\":[{\"id\":1508612,\"name\":\"ORDINARY HISTORY TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"last_year\":2026,\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"23:1\",\"away\":\"23:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"23:2\",\"away\":\"23:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"23:3\",\"away\":\"23:1\"},{\"round\":2,\"home\":\"23:3\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:1\",\"away\":\"23:2\"},{\"round\":3,\"home\":\"23:3\",\"away\":\"23:4\"},{\"round\":4,\"home\":\"23:4\",\"away\":\"23:1\"},{\"round\":4,\"home\":\"23:3\",\"away\":\"23:2\"},{\"round\":5,\"home\":\"23:1\",\"away\":\"23:3\"},{\"round\":5,\"home\":\"23:2\",\"away\":\"23:4\"},{\"round\":6,\"home\":\"23:2\",\"away\":\"23:1\"},{\"round\":6,\"home\":\"23:4\",\"away\":\"23:3\"}],\"deductions\":[]}]}}]}"
+    };
+    uint32_t k;
+    for(k=0u;k<4u;++k) {
+        const ExpCeEdition *e;
+        uint32_t i,past=0u;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        s_ran_n=s_et=s_pens=s_dupes=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+        assert(ExpCe_LoadJsonDefinitions(inputs[k],(int)strlen(inputs[k]),WORLD_2627,"ordinary-history-test.json")==1);
+        assert(ExpCe_Definition(1508612u));
+        if(k){assert(ExpCe_Definition(1508612u)->missing[0]);continue;}
+        assert(!ExpCe_Definition(1508612u)->missing[0]);
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));run_until(D(2026,7,1));
+        e=edition_of(1508612u,2026);
+        assert(e && !e->block && R()->fixture_count==12u && !s_ran_n);
+        for(i=0u;i<R()->fixture_count;++i) {
+            const ExpandedUniversalFixture *f=&R()->fixtures[i];
+            const ExpandedFixtureLedgerEntry *l=&R()->ledger.entries[i];
+            if(f->day_index<D(2026,7,1)) {
+                ExpandedFixtureScore score;
+                ExpandedUniversalFixture bad=*f;
+                assert(l->state==EXP_FIXTURE_PLAYED && (l->score.flags&EXP_CE_SCORE_START_HISTORY));
+                assert(ExpCe_HistoricalResult(f,&score));bad.key.tie+=2u;
+                assert(!ExpCe_HistoricalResult(&bad,&score));++past;
+            } else assert(l->state==EXP_FIXTURE_SCHEDULED);
+        }
+        assert(past==2u);
+        run_until(D(2026,7,26));e=edition_of(1508612u,2026);
+        assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED && s_ran_n==10u && !s_dupes);
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("ORDINARY_START_HISTORY_EXACT_PREFIX_NO_REPLAY=PASS");
+}
+
+static void test_native_graph_start(void)
+{
+    static const char *const inputs[]={"{\"schema\":1,\"leagues\":[{\"team_number\":19,\"comp_id\":1,\"division\":0,\"deferred_first_edition\":true,\"native_ce_definition\":{\"id\":335610113,\"name\":\"NATIVE GRAPH TEST\",\"country\":19,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"19:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"19:1\",\"away\":\"19:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"19:2\",\"away\":\"19:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"19:3\",\"away\":\"19:1\"},{\"round\":2,\"home\":\"19:4\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:1\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:3\",\"away\":\"19:4\"},{\"round\":4,\"home\":\"19:4\",\"away\":\"19:1\"},{\"round\":4,\"home\":\"19:3\",\"away\":\"19:2\"},{\"round\":5,\"home\":\"19:1\",\"away\":\"19:3\"},{\"round\":5,\"home\":\"19:2\",\"away\":\"19:4\"},{\"round\":6,\"home\":\"19:2\",\"away\":\"19:1\"},{\"round\":6,\"home\":\"19:4\",\"away\":\"19:3\"}],\"deductions\":[]}]}}}]}",
+        "{\"schema\":1,\"leagues\":[{\"team_number\":19,\"comp_id\":1,\"division\":0,\"deferred_first_edition\":false,\"native_ce_definition\":{\"id\":335610113,\"name\":\"NATIVE GRAPH TEST\",\"country\":19,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":2,\"pairing\":\"LISTED\",\"window\":{\"first\":\"06-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"19:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"19:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"table_start_history\":{\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":1,\"fixtures\":[{\"round\":1,\"home\":\"19:1\",\"away\":\"19:4\",\"date\":\"2026-06-22\",\"hg\":2,\"ag\":0},{\"round\":1,\"home\":\"19:2\",\"away\":\"19:3\",\"date\":\"2026-06-23\",\"hg\":1,\"ag\":1},{\"round\":2,\"home\":\"19:3\",\"away\":\"19:1\"},{\"round\":2,\"home\":\"19:4\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:1\",\"away\":\"19:2\"},{\"round\":3,\"home\":\"19:3\",\"away\":\"19:4\"},{\"round\":4,\"home\":\"19:4\",\"away\":\"19:1\"},{\"round\":4,\"home\":\"19:3\",\"away\":\"19:2\"},{\"round\":5,\"home\":\"19:1\",\"away\":\"19:3\"},{\"round\":5,\"home\":\"19:2\",\"away\":\"19:4\"},{\"round\":6,\"home\":\"19:2\",\"away\":\"19:1\"},{\"round\":6,\"home\":\"19:4\",\"away\":\"19:3\"}],\"deductions\":[]}]}}}]}"};
+    const ExpCeWindow w={6,20,7,25,0,127u,0u,1,0,{{0}},0,{0},0};
+    uint32_t k;
+    for(k=0u;k<3u;++k) {
+        ExpCeDef *d=calloc(1u,sizeof *d);
+        const ExpCeEdition *e;
+        const uint32_t id=ExpCe_LeagueCompetitionId(19u,1u,0u);
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();s_ran_n=s_dupes=0u;
+        assert(d && ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+        assert(ExpCe_LeagueDefinition(WORLD_2627,19u,1u,0u,(uint8_t)(k==2u?2u:1u),
+            4u,2u,3u,3u,5u,0u,0u,0u,0u,&w,d));
+        assert(ExpCe_AddDefinition(d));free(d);
+        if(k){assert(ExpCe_LoadNativeGraphs(inputs[k==1u?1u:0u],(int)strlen(inputs[k==1u?1u:0u]),WORLD_2627)==-1);continue;}
+        assert(ExpCe_LoadNativeGraphs(inputs[0],(int)strlen(inputs[0]),WORLD_2627)==1);
+        assert(ExpCe_DefinitionCount()==1u && ExpCe_Definition(id)->origin==EXP_CE_ORIGIN_LEAGUE &&
+               ExpCe_Definition(id)->native_graph && !ExpCe_Definition(id)->missing[0]);
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));run_until(D(2026,7,1));
+        e=edition_of(id,2026);
+        assert(e && !e->block && R()->fixture_count==12u && !s_ran_n);
+        run_until(D(2026,7,26));e=edition_of(id,2026);
+        assert(e && !e->block && e->state==EXP_CE_ED_COMPLETED && s_ran_n==10u && !s_dupes);
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("NATIVE_GRAPH_EXACT_START_NO_DUPLICATE_CALENDAR=PASS");
+}
+
+static void rank_qualification(void)
+{
+    uint32_t ids[]={10,20,30,40,50,60,70,80};
+    uint8_t eligible[]={0,1,0,1,1,0,1,1};
+    uint32_t ranks[8]={99,99,99,99,99,99,99,99},n=99,d=99;
+    assert(ExpCeRank_Choose(ids,eligible,8,1,3,1,0,1,ranks,8,&n,&d));
+    assert(n==4 && !d && ranks[0]==2 && ranks[1]==4 && ranks[2]==5 && ranks[3]==7);
+    assert(ExpCeRank_Choose(ids,eligible,8,1,3,1,0,4,ranks,8,&n,&d));
+    assert(n==5 && d==2 && ranks[4]==8);
+    assert(ExpCeRank_Choose(ids,eligible,8,1,3,0,1,2,ranks,8,&n,&d));
+    assert(n==1 && d==2 && ranks[0]==2);
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,0,0,0,ranks,8,&n,&d));
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,1,1,0,ranks,8,&n,&d));
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,1,0,0,ranks,1,&n,&d));
+    assert(n==1 && d==2 && ranks[0]==2);
+    ids[7]=ids[0];
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,1,0,0,ranks,8,&n,&d));
+    ids[7]=80;eligible[7]=2;
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,1,0,0,ranks,8,&n,&d));
+    eligible[7]=1;
+    assert(!ExpCeRank_Choose(ids,eligible,8,1,3,1,0,UINT32_MAX,ranks,8,&n,&d));
+    assert(n==1 && d==2 && ranks[0]==2);
+    puts("RANK_QUALIFICATION_REALLOCATION_ATOMIC=PASS");
+}
+
 int main(void)
 {
+    rank_qualification();
+    test_native_graph_start();
+    test_ord_start_history();
     test_club_start_ko_history();
     test_joint_start_history();
     test_joint_fixed_recovery();

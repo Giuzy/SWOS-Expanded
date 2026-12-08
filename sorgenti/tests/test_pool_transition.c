@@ -214,8 +214,46 @@ static void pyramid_fixed(void)
     puts("PYRAMID_FIXED_138_FIVE_ROUTES_ATOMIC=PASS");
 }
 
+static void average_annual_drops(void)
+{
+    ExpCePoolAverageRow rows[]={{1,40,40,10},{2,30,20,20},{3,70,50,12},{4,20,10,20}};
+    uint32_t out[]={99,98};
+    assert(ExpCePool_AverageAnnualDrops(rows,4,0,0,0,out)==EXP_CE_POOL_WAIT);
+    assert(out[0]==99 && out[1]==98);
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,0,0,out)==EXP_CE_POOL_READY);
+    assert(out[0]==1 && out[1]==3); /* annual lowest 1 already relegated */
+    rows[1].points=20; /* 20/20 == 40/40: exact, not rounded */
+    out[0]=99;out[1]=98;
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,0,0,out)==EXP_CE_POOL_WAIT);
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,3,0,out)==EXP_CE_POOL_INVALID);
+    assert(out[0]==99 && out[1]==98);
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,2,0,out)==EXP_CE_POOL_READY);
+    assert(out[0]==2 && out[1]==1);
+    rows[3].annual_points=12;
+    out[0]=99;out[1]=98;
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,1,0,out)==EXP_CE_POOL_WAIT);
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,1,1,out)==EXP_CE_POOL_INVALID);
+    assert(out[0]==99 && out[1]==98);
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,1,4,out)==EXP_CE_POOL_READY);
+    assert(out[0]==1 && out[1]==4);
+    rows[1].played=0;
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,0,0,out)==EXP_CE_POOL_INVALID);
+    rows[1].played=20;rows[1].club=1;
+    assert(ExpCePool_AverageAnnualDrops(rows,4,1,0,0,out)==EXP_CE_POOL_INVALID);
+    assert(out[0]==1 && out[1]==4);
+    { const ExpCePoolAverageRow big[]={{1,UINT32_MAX-1u,UINT32_MAX,12},
+        {2,UINT32_MAX,UINT32_MAX,10},{3,UINT32_MAX,UINT32_MAX-1u,11}};
+      assert(ExpCePool_AverageAnnualDrops(big,3,1,0,0,out)==EXP_CE_POOL_READY);
+      assert(out[0]==1 && out[1]==2);
+      assert(ExpCePool_AverageAnnualDrops(big,3,1,1,0,out)==EXP_CE_POOL_INVALID);
+      assert(ExpCePool_AverageAnnualDrops(big,3,1,0,2,out)==EXP_CE_POOL_INVALID);
+      assert(out[0]==1 && out[1]==2); }
+    puts("AVERAGE_ANNUAL_TWO_DROPS_ATOMIC=PASS");
+}
+
 int main(void)
 {
+    average_annual_drops();
     pyramid_fixed();
     fixed_pool_capacity();
     uint32_t members[]={1,2,3,4},rank[]={2,1,4,3},pool[]={5,6};

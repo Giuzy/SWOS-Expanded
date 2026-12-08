@@ -177,6 +177,11 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         fprintf(stderr,"[ce-engine] LEAGUE_POSTSEASONS definitions=%d\n",post);
                         if(post<0)po=-1;
                     }
+                    if(po>=0) {
+                        const int graphs=ExpCe_LoadNativeGraphs(bytes,(int)size,world);
+                        fprintf(stderr,"[ce-engine] NATIVE_GRAPHS definitions=%d\n",graphs);
+                        if(graphs<0)po=-1;
+                    }
                     fprintf(stderr,"[ce-engine] LEAGUE_PLAYOUTS definitions=%d",po);
                     fputc(10,stderr);
                     if(po<0)finals=-1;
@@ -185,7 +190,7 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
             free(bytes);fclose(file);
         } else finals=0; /* no file: no optional finals (isolated tests, reduced data) */
         fprintf(stderr,"[ce-engine] LEAGUE_FINALS definitions=%d\n",finals);
-        if(finals<0)return -2;
+        if(finals<0){ExpCe_Reset();return -2;}
     }
     {
         char path[1024];

@@ -61,6 +61,20 @@ int ExpCeTable_HistoryAdd(ExpandedEditionKey edition,uint32_t played,
 {
     return ExpCeTable_HistoryAddStage(edition,1u,0u,played,deductions,count);
 }
+/* All ordinary group witnesses belong to the same immutable START seed. */
+int ExpCeTable_HistoryAddGroups(ExpandedEditionKey edition,uint32_t groups,
+    const uint32_t *played,const ExpCeInitialDeduction *const *deductions,const uint32_t *counts)
+{
+    const uint32_t old=s_history_n;
+    uint32_t g;
+    if(!groups || groups>=EXP_CE_CROSS_GROUP || !played || !deductions || !counts)return 0;
+    for(g=0u;g<groups;++g)
+        if(!ExpCeTable_HistoryAddStage(edition,g+1u,0u,played[g],deductions[g],counts[g])) {
+            while(s_history_n>old)free(s_history[--s_history_n].deductions);
+            return 0;
+        }
+    return 1;
+}
 /* Publish all three immutable witnesses or none. */
 int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[3],
     const ExpCeInitialDeduction *a,uint32_t na,const ExpCeInitialDeduction *b,uint32_t nb)

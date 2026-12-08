@@ -35980,5 +35980,208 @@
       "verifiedNativeOrdinals": true,
       "runtime": "NP"
     }
+  },
+  "nationalNativeAliasResolutionAndRename20261208": {
+    "scope": "World 2627, user-approved nine name-only changes and nine identity resolutions; no new native club, no membership changes, no roster changes",
+    "userDecision": "Eight selected aliases approved previously; 08/12/2026 explicit additional approval RECIFE → SPORT RECIFE",
+    "records": [
+      {
+        "division": "B",
+        "sourceId": "2011",
+        "fmProviderUid": "328",
+        "rawKey": "46:40",
+        "ordinal": 39,
+        "uuid": "91a02e73-1fe6-571a-8bc5-67ae61b00b91",
+        "oldName": "CAPIBARIBE",
+        "newName": "NAUTICO",
+        "renameApproved": true,
+        "checksum": "d35b38f4b90dfb9c",
+        "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-b/2026/925119",
+        "witness": "Gaston Guruceaga, PE"
+      },
+      {
+        "division": "B",
+        "sourceId": "1969",
+        "fmProviderUid": "332",
+        "rawKey": "46:39",
+        "ordinal": 38,
+        "uuid": "41cd2c1a-ff4a-58f3-b2eb-a90cfe604371",
+        "oldName": "ATLETICA",
+        "newName": "PONTE PRETA",
+        "renameApproved": true,
+        "checksum": "178f561246eab7f3",
+        "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-b/2026/20037",
+        "witness": "José Luiz, Kevyson, Jonathan Cafu, SP"
+      },
+      {
+        "division": "D",
+        "sourceId": "Joinville",
+        "fmProviderUid": "301310",
+        "rawKey": "46:101",
+        "ordinal": 100,
+        "uuid": "31906304-5871-5de7-891c-fca227e65b26",
+        "oldName": "ESPORTE",
+        "newName": "JOINVILLE",
+        "renameApproved": true,
+        "checksum": "c1dcca4bb1a3bf5d",
+        "source": "https://jec.com.br/jec-efetiva-serginho-braga-como-tecnico-para-a-disputa-da-serie-d/",
+        "witness": "Serginho Braga, SC; club announcement 12 March"
+      },
+      {
+        "division": "D",
+        "sourceId": "ASA",
+        "fmProviderUid": "301100",
+        "rawKey": "46:134",
+        "ordinal": 133,
+        "uuid": "d96d166c-409b-54b7-9b26-ba48590e55d1",
+        "oldName": "SPORTIVA",
+        "newName": "ASA",
+        "renameApproved": true,
+        "checksum": "ffa3b7edf63ee7fa",
+        "source": "https://www.fotmob.com/en-GB/teams/162164/squad",
+        "witness": "Itamar Schülle, Léo Príncipe, Jackson, Jan Pieter, Wesley, AL"
+      },
+      {
+        "division": "D",
+        "sourceId": "CSE",
+        "fmProviderUid": "313251",
+        "rawKey": "46:135",
+        "ordinal": 134,
+        "uuid": "48f5ce2f-8498-5d8a-935b-45f7a5bfab4b",
+        "oldName": "ESPORTIVA",
+        "newName": "CSE",
+        "renameApproved": true,
+        "checksum": "58c6f54d63b8d266",
+        "source": "https://ge.globo.com/al/futebol/times/cse/noticia/2026/05/08/cse-treina-em-palmeira-e-viaja-para-confronto-direto-com-jacuipense.ghtml",
+        "witness": "Geovani, Samuel, Erivaldo Pedra, AL"
+      },
+      {
+        "division": "D",
+        "sourceId": "CRAC",
+        "fmProviderUid": "303018",
+        "rawKey": "46:107",
+        "ordinal": 106,
+        "uuid": "003fc3a8-9906-5c46-9191-b96b27f78329",
+        "oldName": "RECREATIVO E",
+        "newName": "CRAC",
+        "renameApproved": true,
+        "checksum": "e4530eed55cf188f",
+        "source": "https://cracoficial.com.br/noticia.php?id=4",
+        "witness": "Ângelo Luiz, full name Clube Recreativo e Atlético Catalano, GO"
+      },
+      {
+        "division": "D",
+        "sourceId": "Ouvidorense",
+        "fmProviderUid": "19337749",
+        "rawKey": "46:113",
+        "ordinal": 112,
+        "uuid": "62cddd72-3077-5268-96f4-f1a6cedb1fb4",
+        "oldName": "OUVIDORENSE",
+        "newName": "ABECAT",
+        "renameApproved": true,
+        "checksum": "d47c59ad9136cb92",
+        "source": "https://cracoficial.com.br/noticia.php?id=4",
+        "witness": "ABECAT Ouvidorense, GO same group"
+      },
+      {
+        "division": "D",
+        "sourceId": "Operário-VG",
+        "fmProviderUid": "313902",
+        "rawKey": "46:142",
+        "ordinal": 141,
+        "uuid": "9506e99e-5d96-5e70-a63a-edfd81dedca0",
+        "oldName": "VARZEA-GRANDENSE",
+        "newName": "OPERARIO VG",
+        "renameApproved": true,
+        "checksum": "8c0e551673065e28",
+        "source": "https://ge.globo.com/mt/futebol/times/cuiaba/noticia/2026/04/24/cuiaba-empresta-jadson-e-gabriel-mineiro-ao-operario-vg-para-a-serie-d.ghtml",
+        "witness": "Jeferson Sabino and Jadson, MT; distinct ordinal137 VARZEA GRANDE Arthur Horn, Gilmar Baiano"
+      },
+      {
+        "division": "B",
+        "sourceId": "1959",
+        "fmProviderUid": "338",
+        "rawKey": "46:36",
+        "ordinal": 35,
+        "uuid": "6a76c270-b50d-5929-a95d-293404592f02",
+        "oldName": "RECIFE",
+        "newName": "SPORT RECIFE",
+        "renameApproved": true,
+        "checksum": "8147f8c2ae6955f0",
+        "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-b/2026/20010",
+        "witness": "Thiago Couto, Chrystian Barletta, PE; identity verified, explicitly approved 08/12/2026"
+      }
+    ],
+    "counts": {
+      "A": {
+        "local": 20,
+        "total": 20,
+        "fixturesBothRefs": 177,
+        "fixtures": 177
+      },
+      "B": {
+        "local": 20,
+        "total": 20,
+        "fixturesBothRefs": 150,
+        "fixtures": 150
+      },
+      "C": {
+        "local": 13,
+        "total": 20,
+        "fixturesBothRefs": 49,
+        "fixtures": 120
+      },
+      "D": {
+        "local": 52,
+        "total": 96,
+        "fixturesBothRefs": 196,
+        "fixtures": 544
+      }
+    },
+    "archive": {
+      "path": "docs/swos rose/Brasil.json.gz",
+      "sha": "5c487fd376bdd71a39fabc6bc68fc7ef77ff430e",
+      "databaseVersion": "27.1.1",
+      "crcAndSizeVerified": true,
+      "competitionClubCounts": [
+        20,
+        20,
+        20,
+        96,
+        540
+      ],
+      "note": "Source archive was extracted in previous interrupted turn; 156 national memberships corroborated, plus 540 lower division records. FM IDs are provider references, never SWOS IDs. No full missing-club crosswalk persisted in interrupted turn; 51 local missing remain."
+    },
+    "preparedData": {
+      "baseTeamBlob": "c038fe33f693dcc42c15517ac67ea91d9411970c",
+      "baseExtrasBlob": "984f8a58eb0d3ef82e166b8e8d85305d261d245b",
+      "teamBlob": "0ac6f91cfd44d9e60ca4ecfbdf2077aaf5599e23",
+      "extrasBlob": "d2c160cbbc8b16ffabc1d6d05d73442e26bab0e7"
+    },
+    "invariants": [
+      "same 159 native team records and order",
+      "same UUIDs, raw keys, country and league",
+      "same base and extra players byte-equivalent JSON values",
+      "same checksums (derived from player skills and price, not team names)",
+      "same original source fingerprint",
+      "no changes to historical raw evidence or valid saves",
+      "no runtime code or UI changes; existing CAR may retain old name until standard migration, not proven"
+    ],
+    "distinctClub": {
+      "rawKey": "46:138",
+      "name": "VARZEA GRANDE",
+      "source": "https://ge.globo.com/mt/futebol/times/varzea-grande/noticia/2025/12/10/varzea-grande-contrata-experiente-atacante-maicon-assis-e-zagueiro-ricardo-batista.ghtml",
+      "witness": "Gilmar Baiano; club renamed from Operário Ltda, distinct from CEOV"
+    },
+    "tests": {
+      "uniqueRawKeys": true,
+      "noNewNameCollision": true,
+      "allExtrasJoinByUuidChecksumOrdinal": true,
+      "noDailyNativeCollision": true,
+      "JSON": true,
+      "runtime": "NP",
+      "onlyNineTeamNamesAndNineMirrorsChanged": true
+    },
+    "limits": "No active CE definition, K/R/C gate, Windows build or gameplay tested. No automatic changes to old CAR. Other 51 national registrations still need review; historic labels in research files kept as source evidence. Name-dependent future research/import lookups must use raw key/UUID and this explicit alias mapping."
   }
 }

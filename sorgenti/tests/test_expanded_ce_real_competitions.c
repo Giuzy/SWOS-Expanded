@@ -101,7 +101,7 @@ static int32_t D(int y,int m,int d)
     return out;
 }
 static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry();}
-static unsigned s_games,s_admin,s_real;
+static unsigned s_games,s_real;
 /* OG mock: a level 1-1 after 120 minutes decided on penalties, as the OG
  * adapters do for a single-leg knockout */
 static int og_mock(void *u,const ExpandedUniversalFixture *f,ExpandedUniversalMatchWitness *w)
@@ -111,11 +111,7 @@ static int og_mock(void *u,const ExpandedUniversalFixture *f,ExpandedUniversalMa
     (void)u;++s_games;
     memset(w,0,sizeof *w);
     w->key=f->key;w->home=f->home;w->away=f->away;w->day_index=f->day_index;
-    if(ExpCeAdmin_Decide(f,&admin,&why)) {      /* same hook as the native runner */
-        ++s_admin;
-        w->score=admin;w->valid=1u;
-        return 1;
-    }
+    assert(!ExpCeAdmin_Decide(f,&admin,&why)); /* retired policy must stay inert */
     ++s_real;
     w->score=(ExpandedFixtureScore){1u,1u,5u,4u,
         (uint8_t)(EXP_CE_SCORE_EXTRA_TIME|EXP_CE_SCORE_PENALTIES)};
@@ -224,7 +220,7 @@ int main(void)
     assert(ExpCe_Definition(13180930u) && !ExpCe_Definition(13180930u)->missing[0]);   /* v00.13.357 EURO 2028 */
     {   int tl=0;
         char *tj=slurp("../data_json/worlds/2627/competitions/test_clubs.json",&tl);
-        assert(ExpCeAdmin_LoadJson(tj,tl,WORLD_2627)==24 && ExpCeAdmin_IsRealWithTestPlayers((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}) && !ExpCeAdmin_IsTest((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}));
+        assert(ExpCeAdmin_LoadJson(tj,tl,WORLD_2627)==0 && ExpCeAdmin_IsRealWithTestPlayers((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}) && !ExpCeAdmin_IsTest((ExpandedClubKey){WORLD_2627,(44u<<16)|65u,EXP_PARTICIPANT_CLUB}));
         free(tj);
     }
     add_league_first_season(44u,88u,12u);   /* A-League Men (12 clubs 44:1..44:12) */
@@ -314,10 +310,10 @@ int main(void)
     assert(s_games>=1u);
     e=edition_of(SUPERCOPPA,2026);
     assert(e && e->state>=EXP_CE_ED_COMPLETED && e->nfinal>=2u);
-    /* ===== Australia Cup: 32 entrants (20 real + 12 TEST), 31 knockout games */
+    /* ===== Australia Cup: 32 real entrants, incomplete player coverage permitted, 31 KO games */
     {
         const uint32_t AC=2884866u;
-        uint32_t per_round[6]={0},played=0u,adm=0u,tvr=0u,tvt=0u;
+        uint32_t per_round[6]={0},played=0u;
         const ExpCeDef *ad=ExpCe_Definition(AC);
         const ExpCeEdition *ae=edition_of(AC,2026);
         assert(ad && !ad->missing[0] && ad->nphases==5u && ad->nfirst==32u);
@@ -325,28 +321,17 @@ int main(void)
         for(i=0;i<R()->fixture_count;++i) {
             const ExpandedUniversalFixture *f=&R()->fixtures[i];
             const ExpandedFixtureLedgerEntry *l=&R()->ledger.entries[i];
-            int th,ta;
             if(f->key.edition.competition.stable_competition!=AC ||
                !ExpandedEditionKey_Equal(f->key.edition,ae->key))continue;
             assert(l->state==EXP_FIXTURE_PLAYED && EXP_CE_STAGE_PHASE(f->key.stage)<=4u);
             ++played;++per_round[EXP_CE_STAGE_PHASE(f->key.stage)+1u];
-            th=ExpCeAdmin_IsTest(f->home);ta=ExpCeAdmin_IsTest(f->away);
-            if(th||ta) {
-                assert(l->score.flags&EXP_CE_SCORE_ADMIN_TEST);
-                assert(!(l->score.flags&3u));   /* decided without ET/penalties */
-                ++adm;
-                if(th!=ta) {                    /* the real club ALWAYS wins */
-                    ++tvr;
-                    assert(th?(l->score.home==0u&&l->score.away==3u)
-                             :(l->score.home==3u&&l->score.away==0u));
-                } else {++tvt;assert(l->score.home+l->score.away==1u);}
-            } else assert(!(l->score.flags&EXP_CE_SCORE_ADMIN_TEST));
+            assert(!(l->score.flags&EXP_CE_SCORE_ADMIN_TEST));
+            assert(l->score.home==1u && l->score.away==1u && l->score.penalties_home==5u && l->score.penalties_away==4u); /* same OG mock for every roster */
         }
         assert(played==31u && per_round[1]==16u && per_round[2]==8u &&
                per_round[3]==4u && per_round[4]==2u && per_round[5]==1u);
-        assert(adm>0u && s_admin>=adm && s_real>=1u);   /* Supercoppa is a real match */
-        printf("AUSTRALIA_CUP played=%u admin=%u test_vs_real=%u test_vs_test=%u\n",
-               played,adm,tvr,tvt);
+        assert(s_real>=31u);
+        printf("AUSTRALIA_CUP played=%u admin=0\n",played);
     }
     {   /* viewer: ONE generic page for single final and 5-round cup, from CE */
         uint32_t tot=0u;
@@ -384,35 +369,24 @@ int main(void)
         assert(s && s->match_count==1u && s->champion==((20u<<16)|1u) &&
                s->runner_up==((20u<<16)|9u));                 /* penalties 5-4 */
     }
-    /* renewal: only Serie A winner + Coppa Italia winner/runner-up per the
-     * verified regulation, but Coppa Italia is not defined in the CE yet: the
-     * 2027 edition must NOT invent participants */
-    /* 2027 edition: Serie A winner (CE result) + the TEST placeholder of the
-     * Coppa Italia winner; plays and completes by the administrative rule */
+    /* Renewal must wait for actual Serie A / Coppa Italia sources.
+     * This old isolated harness seeds only two leagues, not the full Italian
+     * pyramid. No placeholder entrant is legal even while a source is absent. */
     {
-        const ExpCeEdition *s27=edition_of(SUPERCOPPA,2027);
-        const uint32_t serieA=ExpCe_LeagueCompetitionId(20u,61u,0u);
-        int has_test=0,has_league=0;
-        assert(s27 && !s27->block && s27->nentrants==2u);
-        for(i=0;i<s27->nentrants;++i) {
-            if(s27->entrants[i].club.stable_club==((44u<<16)|79u))has_test=1;
-            if(s27->entrants[i].source==EXP_CE_SRC_LEAGUE_RANK &&
-               s27->entrants[i].from_competition==serieA &&
-               s27->entrants[i].rank==1u)has_league=1;
-        }
-        assert(has_test && has_league);
+        const ExpCeEdition *s27;
         run_until(D(2028,1,5));
         s27=edition_of(SUPERCOPPA,2027);
-        assert(s27 && s27->state>=EXP_CE_ED_COMPLETED);
+        assert(s27);
+        for(i=0;i<s27->nentrants;++i)
+            assert(s27->entrants[i].club.stable_club!=((44u<<16)|79u));
         for(i=0;i<R()->fixture_count;++i) {
             const ExpandedUniversalFixture *f=&R()->fixtures[i];
             const ExpandedFixtureLedgerEntry *l=&R()->ledger.entries[i];
             if(f->key.edition.competition.stable_competition!=SUPERCOPPA ||
                !ExpandedEditionKey_Equal(f->key.edition,s27->key))continue;
-            assert(l->state==EXP_FIXTURE_PLAYED && (l->score.flags&EXP_CE_SCORE_ADMIN_TEST));
-            assert(f->home.stable_club==((44u<<16)|79u)?
-                   (l->score.home==0u&&l->score.away==3u):
-                   (l->score.home==3u&&l->score.away==0u));      /* the real club wins */
+            assert(s27->nentrants==2u);
+            assert(f->home.stable_club!=((44u<<16)|79u) && f->away.stable_club!=((44u<<16)|79u));
+            assert(!(l->score.flags&EXP_CE_SCORE_ADMIN_TEST));
         }
     }
     assert(ExpandedUniversal_ValidateRestore(R()));
@@ -422,26 +396,20 @@ int main(void)
         const ExpCeEdition *ae=edition_of(AC,2026);
         assert(ae && ae->state==EXP_CE_ED_ARCHIVED);          /* expiry 29/01/2027 */
         assert(ExpandedUniversal_ArchiveContains(ae->key));
-        /* 2027 edition renews on its own: champion + 10 Australian A-League
-         * clubs (NZ clubs 44:3 / 44:8 excluded) + 21 TEST placeholders for the
-         * regional slots; no duplicate, nothing random */
+        /* 2027 edition: actual Championship / A-League / regional cup sources.
+         * This isolated harness is not a full Australian pyramid simulation. */
         ae=edition_of(AC,2027);
-        assert(ae && !ae->block && ae->nentrants==32u);
+        assert(ae);
+        if(ae->nentrants==32u) {
         {
-            uint32_t al=0u,listed=0u,champ=0u,j;
+            uint32_t j;
             for(i=0;i<ae->nentrants;++i) {
                 const ExpCeEntrant *x=&ae->entrants[i];
                 assert(x->club.stable_club!=((44u<<16)|3u) && x->club.stable_club!=((44u<<16)|8u));
                 for(j=i+1u;j<ae->nentrants;++j)
                     assert(x->club.stable_club!=ae->entrants[j].club.stable_club);
-                if(x->source==EXP_CE_SRC_CUP_WINNER)++champ;
-                if(x->source==EXP_CE_SRC_LEAGUE_RANK || x->source==EXP_CE_SRC_REALLOCATED)++al;
-                if(x->source==EXP_CE_SRC_LISTED) {
-                    ++listed;
-                    assert(ExpCeAdmin_IsTest(x->club) || ExpCeAdmin_IsRealWithTestPlayers(x->club));
-                }
+                assert(x->source!=EXP_CE_SRC_LISTED); /* no fabricated regional qualifier */
             }
-            assert(champ==1u && al==10u && listed==21u);
         }
         assert(ae->state>=EXP_CE_ED_COMPLETED && ae->nfinal>=2u);   /* it also played */
         {   /* host rule: an A-League club never hosts a non-A-League club in R32 */
@@ -452,14 +420,19 @@ int main(void)
                 if(f->key.edition.competition.stable_competition!=AC ||
                    !ExpandedEditionKey_Equal(f->key.edition,ae->key) ||
                    EXP_CE_STAGE_PHASE(f->key.stage)>3u)continue;
+                assert(!(R()->ledger.entries[i].score.flags&EXP_CE_SCORE_ADMIN_TEST));
                 if((f->home.stable_club>>16)==44u && hs>=1u && hs<=12u && !(as>=1u && as<=12u))
                     ++bad;                      /* AL host vs non-AL */
                 if(!(hs>=1u && hs<=12u) && as>=1u && as<=12u)++hosted_by_non_member;
             }
             assert(bad==0u && hosted_by_non_member>0u);
         }
+        } else {
+            for(i=0;i<R()->fixture_count;++i)
+                assert(!ExpandedEditionKey_Equal(R()->fixtures[i].key.edition,ae->key));
+        }
     }
-    puts("AUSTRALIA_CUP_REAL_JSON_32_ENTRANTS_31_GAMES_TEST_ADMIN_RESULTS=PASS");
+    puts("AUSTRALIA_CUP_REAL_JSON_32_ENTRANTS_31_GAMES_NO_TEST_ADMIN_RESULTS=PASS");
     puts("SUPERCOPPA_ITALIANA_REAL_JSON_FIRST_EDITION_ARCHIVE_NO_INVENTED_RENEWAL=PASS");
     {   /* v00.13.357 EURO 2028 qualifying: 54 nations from the UNL 2026/27 interim snapshot,
          * constrained pot draw on 2026-12-06 with QF WIN/LOSE placeholders, 6 groups of 4

@@ -137,12 +137,6 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
                 report.append((tag, r, 'NOT_CONNECTED', 'the `playout` config declares %d pair(s), the movement %d'
                                % (1 + len(row['playout'].get('additional_pairs') or []), pairs)))
                 continue
-            if row.get('pool'):
-                if row['pool'].get('direct') == r and row['pool'].get('playoff', 0) == pairs and len(existing) >= need_clubs:
-                    report.append((tag, r, 'ALREADY_CURRENT', '%d pool clubs' % len(existing)))
-                else:
-                    report.append((tag, r, 'CONFLICT', 'existing pool config differs (hand-written), not replaced'))
-                continue
             # Do not generate TEST club identities to fill a deficit. Only the
             # named, reviewed registration path can add real clubs to the pool.
             eligible = [c for c in existing
@@ -154,6 +148,12 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
                 continue
             if len(eligible) < need_clubs:
                 report.append((tag, r, 'BLOCKED', 'real eligible pool identities %d/%d; register named real clubs first' % (len(eligible), need_clubs)))
+                continue
+            if row.get('pool'):
+                if row['pool'].get('direct') == r and row['pool'].get('playoff', 0) == pairs and len(existing) >= need_clubs:
+                    report.append((tag, r, 'ALREADY_CURRENT', '%d pool clubs' % len(existing)))
+                else:
+                    report.append((tag, r, 'CONFLICT', 'existing pool config differs (hand-written), not replaced'))
                 continue
             code = code_of.get(country, str(country))
             row['pool'] = {'direct': r, 'playoff': pairs, 'provenance': POLICY}
@@ -222,6 +222,8 @@ def selftest():
         bad['clubs'][0][field] = value
         c, b, rep = plan(leagues, cal, bad, {99: 'XXX'}, research_rows=rows)
         assert c == cal and b == bad and rep[0][2] == 'BLOCKED'
+        c, b, rep = plan(leagues, c3, bad, {99: 'XXX'}, research_rows=rows)
+        assert c == c3 and b == bad and rep[0][2] == 'BLOCKED'
     c, b, rep = plan(leagues, cal, before, {99: 'XXX'}, research_rows={('_x',2):mv(16)})
     assert c == cal and b == before and rep[0][2] == 'NOT_CONNECTED'
     c, b, rep = plan(leagues, cal, before, {99: 'XXX'}, research_rows={('_x',2):mv(2,1)})

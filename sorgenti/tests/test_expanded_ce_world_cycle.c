@@ -136,7 +136,7 @@ static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry()
 /* ---- mock OG: deterministic, varied scores; level knockout ties go to extra time / penalties ---- */
 /* anti-replay: every executed event id, open addressing (no size limit) */
 static uint64_t *s_ran;
-static uint32_t s_ran_n,s_ran_cap,s_dupes,s_admin;
+static uint32_t s_ran_n,s_ran_cap,s_dupes;
 static uint64_t mixh(uint64_t x){x^=x>>33;x*=UINT64_C(0xff51afd7ed558ccd);x^=x>>33;return x;}
 static void ran_add(uint64_t id)
 {
@@ -172,7 +172,7 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
     ran_add(f->event_id);
     memset(w,0,sizeof *w);
     w->key=f->key;w->home=f->home;w->away=f->away;w->day_index=f->day_index;
-    if(ExpCeAdmin_Decide(f,&admin,&why)){++s_admin;w->score=admin;w->valid=1u;return 1;}
+    assert(!ExpCeAdmin_Decide(f,&admin,&why)); /* every roster reaches the same mock */
     assert(ExpCe_RulesForFixture(f,&mr,NULL));
     assert(ExpCeTie_MatchContext(R(),f,&mr,&decides,&h1,&a1));
     if(decides && (v>>16)%2u==0u) {
@@ -474,7 +474,7 @@ static void setup(void)
 {
     ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     free(s_ran);s_ran=NULL;s_ran_cap=0u;
-    s_ran_n=s_dupes=s_admin=0u;
+    s_ran_n=s_dupes=0u;
     /* Load manifest before real definitions/catalog, as in the runtime. */
     {
         char path[1024];

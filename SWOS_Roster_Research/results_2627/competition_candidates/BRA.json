@@ -33002,5 +33002,2983 @@
       "postStartDatesOnly": true,
       "runtime": "NP"
     }
+  },
+  "nationalStartResidualAAndTieAudit20261208": {
+    "scope": "Senior men's national A/B/C/D only; residual rule and July 1 initial state; no clubs/rosters/financial research or runtime changes. Source labels not game IDs.",
+    "cutoffExclusive": "2026-07-01",
+    "Apostponements": {
+      "status": "V for official source refs, original nominal window and reason",
+      "sources": {
+        "base": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_BA_sica_Brasileiro_SA_rie_A_2026_d64996b4d8.pdf",
+        "detailedJanuary": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/ceara-x-esporte-clube-bahia/cbf-divulga-tabela-detalhada-da-primeira-rodada-da-serie-a-2026",
+        "contemporary": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/vila-nova-x-ceara/confira-o-retrospecto-dos-confrontos-da-4-rodada-do-brasileirao",
+        "independent": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/esportes/audio/2026-02/cbf-adia-tres-jogos-da-quarta-rodada-do-campeonato-brasileiro-confira",
+        "juneSchedule": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-a/cbf-divulga-tabela-detalhada-das-rodadas-19-a-24-do-brasileirao-serie-a",
+        "revised": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Detalhada_BSA_2026_30_11_7c33cba441.pdf"
+      },
+      "originalWindow": [
+        "2026-02-25",
+        "2026-02-26"
+      ],
+      "originalExactDate": null,
+      "reasonAnnouncedBy": "2026-02-24",
+      "fixtures": [
+        {
+          "sourceId": "2026-4-flamengo-mirassol",
+          "cbfRef": "031",
+          "reason": "Recopa Sudamericana final conflict",
+          "revisedDate": "2026-09-02",
+          "stateAtStart": "POSTPONED_UNPLAYED"
+        },
+        {
+          "sourceId": "2026-4-botafogo-vitoria",
+          "cbfRef": "032",
+          "reason": "Libertadores second qualifying phase conflict",
+          "revisedDate": "2026-07-23",
+          "stateAtStart": "POSTPONED_UNPLAYED"
+        },
+        {
+          "sourceId": "2026-4-bahia-chapecoense",
+          "cbfRef": "039",
+          "reason": "Libertadores second qualifying phase conflict",
+          "revisedDate": "2026-07-17",
+          "stateAtStart": "POSTPONED_UNPLAYED"
+        }
+      ],
+      "limits": "January detailed announcement left exact original day undefined; preserve the two-day base window, no fabricated original day. Revised dates GAME_TEMPLATE_2026; date-known-by-START not certified per IMT (June schedule announcement alone not sufficient). Official base PDF pages 1/2 visual SI; later detailed PDF indexed rows visible, direct open and screenshot failed; no later scores stored."
+    },
+    "initialTiebreakAudit": {
+      "status": "V arithmetic of existing source tables, not card-history coverage",
+      "fields": [
+        "points",
+        "wins",
+        "goal difference",
+        "goals for"
+      ],
+      "tableChecks": [
+        {
+          "label": "A",
+          "rows": 20,
+          "ties": []
+        },
+        {
+          "label": "B",
+          "rows": 20,
+          "ties": []
+        },
+        {
+          "label": "C",
+          "rows": 20,
+          "ties": []
+        },
+        {
+          "label": "D1",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D2",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D3",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D4",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D5",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D6",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D7",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D8",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D9",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D10",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D11",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D12",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D13",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D14",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D15",
+          "rows": 6,
+          "ties": []
+        },
+        {
+          "label": "D16",
+          "rows": 6,
+          "ties": []
+        }
+      ],
+      "cumulativeD": {
+        "qualified": 32,
+        "method": "sum RR and second phase match points/wins/GF/GA, exclude shootout goals",
+        "ties": [
+          {
+            "pointsWinsGDGF": "20/5/5/13",
+            "labels": [
+              "ASA",
+              "Marcílio Dias"
+            ]
+          }
+        ],
+        "knownInitialGroupCardTotals": [
+          {
+            "label": "ASA",
+            "yellow": 29,
+            "red": 1
+          },
+          {
+            "label": "Marcílio Dias",
+            "yellow": 19,
+            "red": 1
+          }
+        ],
+        "source": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026/2040?documento=Regulamento",
+        "limits": "group-stage totals only (10 matches); two KO legs per club still missing card counts. No inferred cumulative rank, no player suspension invented. Actual initial third-stage pairing and hosts already known from CBF June30; preserve. Future tie/discipline still requires real history and runtime."
+      },
+      "limits": "No tie remains after first four criteria in 156 rows across 19 tables at START; cannot conclude no cards needed for future table, cumulative ties, bans or CAR."
+    },
+    "renewal": {
+      "source": "https://www.cbf.com.br/a-cbf/noticias/analise-do-var/a/cbf-anuncia-novo-calendario-do-futebol-profissional-masculino",
+      "verifiedPlan": [
+        {
+          "edition": 2026,
+          "teams": 20,
+          "down": 2
+        },
+        {
+          "edition": 2027,
+          "teams": 24,
+          "down": 2
+        },
+        {
+          "edition": 2028,
+          "teams": 28,
+          "down": 6,
+          "groups": 2,
+          "groupSize": 14,
+          "legs": 2
+        }
+      ],
+      "equation": "20-4-2+4+6=24",
+      "gamePolicy": "P; preserve previous user decision to retain 2026 profile; need explicit reconciliation before changing cardinality or quotas. No invented compensation."
+    },
+    "matrix": {
+      "fields": [
+        "A three original nominal windows and reasons",
+        "A three official reference numbers and revised dates",
+        "Initial A/B/C and D group table tie audit",
+        "D cumulative survivors tie diagnosis",
+        "D complete cumulative card/suspension history",
+        "C future game-policy reconciliation"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "P",
+        "P"
+      ],
+      "V": 4,
+      "P": 2,
+      "I": 0,
+      "denominator": 6,
+      "canonicalUnchanged": true
+    },
+    "tests": {
+      "JSON": true,
+      "preservation": true,
+      "tableRows": 156,
+      "tableGroups": 19,
+      "allFirstFourUnique": true,
+      "D96unique": true,
+      "D32winners": true,
+      "DcumulativeTieCount": 1,
+      "cutoff": true,
+      "runtime": "NP"
+    }
+  },
+  "nationalContinentalAccessResidual20261208": {
+    "scope": "Only national league continental access cross-reference to Copa do Brasil REC, no research of participants or future outcomes, no cup fixture acquisition.",
+    "sources": {
+      "leagueREC": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_SA_rie_A_2026_v15_12_2025_final_02692c1077.pdf",
+      "leagueRECSecondCopy": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2026_c984f8cf05.pdf",
+      "cupREC": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2026_66989a5426.pdf",
+      "bothFinalistsInterpretation": "https://ge.globo.com/google/amp/rs/futebol/brasileirao-serie-a/noticia/2026/09/22/g-5-g-6-ou-ate-g-9-como-ficam-as-vagas-para-a-libertadores-via-brasileirao.ghtml"
+    },
+    "base": {
+      "domesticGroup": 5,
+      "domesticPreliminary": 2,
+      "leagueGroupRanks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leaguePreliminaryRanks": [
+        5
+      ],
+      "cupWinner": "GROUP",
+      "cupRunnerUp": "PRELIMINARY",
+      "continentalTitleSlots": "additional group-stage slots if eligible; national duplicates reallocate",
+      "sudamericana": "six highest eligible not in Libertadores",
+      "eligibility": "Cup REC art4 §6: club must participate in next edition Série A, not simply be in current edition; apply after promotion/relegation results; no semifinals cup access (§5)"
+    },
+    "cases": [
+      {
+        "id": "Q1",
+        "condition": "cup winner already direct via league/continental; runner-up eligible and no direct place",
+        "outcome": "runner-up upgrades to groups; vacated preliminary slot to next eligible league club",
+        "status": "V",
+        "article": "Cup art4 §1; A art6 §5"
+      },
+      {
+        "id": "Q2",
+        "condition": "cup winner has league preliminary slot",
+        "outcome": "winner uses cup group slot, vacated league preliminary to next eligible rank",
+        "status": "V",
+        "article": "Cup art4 §2; A art6 §3"
+      },
+      {
+        "id": "Q3",
+        "condition": "cup runner-up direct via other competition, cup winner still needs cup group berth",
+        "outcome": "runner-up preliminary passed to next eligible league rank; winner direct",
+        "status": "V specific §3; §8 wording overlap P",
+        "article": "Cup art4 §§3,8"
+      },
+      {
+        "id": "Q4",
+        "condition": "runner-up also league preliminary",
+        "outcome": "retain one preliminary berth, release one preliminary berth to next eligible league club",
+        "status": "V sporting result; P source attribution",
+        "article": "Cup art4 §4 says cup first; A art6 §4 league first; exact berth provenance conflict"
+      },
+      {
+        "id": "Q5",
+        "condition": "cup winner outside next Série A, runner-up eligible",
+        "outcome": "group slot transferred to runner-up; preliminary to next eligible league rank",
+        "status": "V",
+        "article": "Cup art4 §§6,7"
+      },
+      {
+        "id": "Q6",
+        "condition": "runner-up outside next Série A, winner eligible and no other group berth",
+        "outcome": "preliminary to next eligible league rank",
+        "status": "V",
+        "article": "Cup art4 §9"
+      },
+      {
+        "id": "Q7",
+        "condition": "both cup finalists already direct",
+        "outcome": "cup group and preliminary slots move to two best eligible league ranks",
+        "status": "V",
+        "article": "Cup art4 §§1,3,8; GE explicit two-finalist condition"
+      },
+      {
+        "id": "Q8",
+        "condition": "both cup finalists outside next Série A or winner already direct and runner-up outside next A",
+        "outcome": null,
+        "status": "P",
+        "article": "combine §§6,7,9; no explicit combined example recovered; do not silently select interpretation"
+      }
+    ],
+    "limits": "Cup §8 literal wording does not explicitly require winner already qualified; contextual reading under §1/7 supported by GE only for both finalists direct. For runner-up-only direct, §3 and §8 conflict if read independently. Do not lose cup winner berth or silently resolve wording. Need check CONMEBOL next-A constraint for continental title holder outside top flight independently, then common CE qualification resolver with deterministic single club/slot and no invented fallbacks. No current/future winners or actual qualification list retained. A registration dates already in REC, user uses common regulations rather than specific exceptions; no new registration implementation.",
+    "matrix": {
+      "V": 5,
+      "P": 3,
+      "I": 0,
+      "denominator": 8,
+      "scope": "bounded cases; Q3 and Q4 partial, Q8 unknown; not full national matrix; no activation",
+      "canonicalUnchanged": true
+    },
+    "tests": {
+      "JSON": true,
+      "preservation": true,
+      "baseDomesticPlaces": 7,
+      "noFutureOutcomes": true,
+      "sourceVisual": "A both copies pp6–7 SI; cup p7 SI, next PDF p8 screenshot failed but text SI",
+      "runtime": "NP"
+    }
+  },
+  "nationalStartSourceFieldQuarantine20261208": {
+    "scope": "BRA 2026 A/B senior male; only missing rules and 1 July state; no rosters or runtime",
+    "source": "https://github.com/PedroCayuella/brasileirao-2026/blob/main/fato_partidas_confrontos.csv",
+    "sourceBlob": "a3309d053d714b3cc8de0d8f309ab653cff8bf35",
+    "cutoffExclusive": "2026-07-01",
+    "checks": {
+      "A": {
+        "scoreMatch": 177,
+        "dateMatch": 149,
+        "delta": [
+          {
+            "sourceId": "2026-1-sao-paulo-flamengo",
+            "csvId": "15237886",
+            "localDate": "2026-01-28",
+            "csvDate": "2026-01-29",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-1-botafogo-cruzeiro",
+            "csvId": "15237885",
+            "localDate": "2026-01-29",
+            "csvDate": "2026-01-30",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-2-gremio-botafogo",
+            "csvId": "15237900",
+            "localDate": "2026-02-04",
+            "csvDate": "2026-02-05",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-2-palmeiras-vitoria",
+            "csvId": "15237897",
+            "localDate": "2026-02-04",
+            "csvDate": "2026-02-05",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-2-cruzeiro-coritiba",
+            "csvId": "15237899",
+            "localDate": "2026-02-05",
+            "csvDate": "2026-02-06",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-3-vitoria-flamengo",
+            "csvId": "15237912",
+            "localDate": "2026-02-10",
+            "csvDate": "2026-02-11",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-3-sao-paulo-gremio",
+            "csvId": "15237906",
+            "localDate": "2026-02-11",
+            "csvDate": "2026-02-12",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-3-vasco-bahia",
+            "csvId": "15237905",
+            "localDate": "2026-02-11",
+            "csvDate": "2026-02-12",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-3-internacional-palmeiras",
+            "csvId": "15237910",
+            "localDate": "2026-02-12",
+            "csvDate": "2026-02-13",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-4-gremio-atletico-mg",
+            "csvId": "15237921",
+            "localDate": "2026-02-25",
+            "csvDate": "2026-02-26",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-4-palmeiras-fluminense",
+            "csvId": "15237917",
+            "localDate": "2026-02-25",
+            "csvDate": "2026-02-26",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-5-mirassol-santos",
+            "csvId": "15237929",
+            "localDate": "2026-03-10",
+            "csvDate": "2026-03-11",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-5-corinthians-coritiba",
+            "csvId": "15237928",
+            "localDate": "2026-03-11",
+            "csvDate": "2026-03-12",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-5-flamengo-cruzeiro",
+            "csvId": "15237925",
+            "localDate": "2026-03-11",
+            "csvDate": "2026-03-12",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-5-gremio-bragantino",
+            "csvId": "15237931",
+            "localDate": "2026-03-12",
+            "csvDate": "2026-03-13",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-7-santos-internacional",
+            "csvId": "15237947",
+            "localDate": "2026-03-18",
+            "csvDate": "2026-03-19",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-7-vasco-fluminense",
+            "csvId": "15237946",
+            "localDate": "2026-03-18",
+            "csvDate": "2026-03-19",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-7-chapecoense-corinthians",
+            "csvId": "15237954",
+            "localDate": "2026-03-19",
+            "csvDate": "2026-03-20",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-8-sao-paulo-palmeiras",
+            "csvId": "15237957",
+            "localDate": "2026-03-21",
+            "csvDate": "2026-03-22",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-9-fluminense-corinthians",
+            "csvId": "15237965",
+            "localDate": "2026-04-01",
+            "csvDate": "2026-04-02",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-9-palmeiras-gremio",
+            "csvId": "15237968",
+            "localDate": "2026-04-02",
+            "csvDate": "2026-04-03",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-9-bragantino-flamengo",
+            "csvId": "15237969",
+            "localDate": "2026-04-02",
+            "csvDate": "2026-04-03",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-10-vasco-botafogo",
+            "csvId": "15235514",
+            "localDate": "2026-04-04",
+            "csvDate": "2026-04-05",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-13-sao-paulo-mirassol",
+            "csvId": "15235530",
+            "localDate": "2026-04-25",
+            "csvDate": "2026-04-26",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-14-cruzeiro-atletico-mg",
+            "csvId": "15235548",
+            "localDate": "2026-05-02",
+            "csvDate": "2026-05-03",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-15-bahia-cruzeiro",
+            "csvId": "15235559",
+            "localDate": "2026-05-09",
+            "csvDate": "2026-05-10",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-16-palmeiras-cruzeiro",
+            "csvId": "15235564",
+            "localDate": "2026-05-16",
+            "csvDate": "2026-05-17",
+            "deltaDays": 1
+          },
+          {
+            "sourceId": "2026-17-flamengo-palmeiras",
+            "csvId": "15235572",
+            "localDate": "2026-05-23",
+            "csvDate": "2026-05-24",
+            "deltaDays": 1
+          }
+        ]
+      },
+      "B": {
+        "scoreMatch": 150,
+        "dateMatch": 150,
+        "delta": []
+      }
+    },
+    "cardAudit": {
+      "teamMatchRows": 654,
+      "yellowValues": [
+        1,
+        2,
+        3
+      ],
+      "totalRed": 0,
+      "status": "QUARANTINE_YELLOW_RED_NOT_HISTORICAL",
+      "counterexamples": [
+        {
+          "tier": "A",
+          "fixture": "Coritiba–Bragantino",
+          "date": "2026-01-28",
+          "cbf": "https://www.cbf.com.br/a-cbf/noticias/analise-do-var/a/analise-do-var-coritiba-pr-x-red-bull-bragantino-sp-1-rodada-do-brasileirao-serie-a-2026-28012026",
+          "independent": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/gazeta-esportiva/2026/01/28/capixaba-marca-nos-acrescimos-e-bragantino-bate-o-coritiba-em-estreia-no-brasileirao.htm",
+          "finding": "confirmed player red after VAR, not reversed"
+        },
+        {
+          "tier": "B",
+          "fixture": "Sport–Vila Nova",
+          "date": "2026-04-01",
+          "cbf": "https://www.cbf.com.br/a-cbf/noticias/aplicacao-regra-/a/analise-do-var-sport-pe-x-vila-nova-go-2-rodada-do-brasileirao-serie-b-2026-01042026",
+          "finding": "CBF confirms yellow changed to red"
+        },
+        {
+          "tier": "B",
+          "fixture": "Juventude–Goiás",
+          "date": "2026-04-11",
+          "cbf": "https://www.cbf.com.br/a-cbf/noticias/noticias/a/analise-do-var-juventude-rs-x-goias-go-4-rodada-do-brasileirao-serie-b-2026-11042026",
+          "finding": "CBF confirms yellow changed to red"
+        }
+      ],
+      "limits": "No card count, suspension or player history imported. Score agreement independent of bad fields."
+    },
+    "localDateEvidence": [
+      {
+        "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/corinthians-x-gremio-novorizontino-saf/cbf-divulga-tabela-detalhada-da-primeira-rodada-da-serie-a-2026",
+        "fixtures": [
+          [
+            "São Paulo–Flamengo",
+            "2026-01-28"
+          ],
+          [
+            "Botafogo–Cruzeiro",
+            "2026-01-29"
+          ]
+        ]
+      }
+    ],
+    "interpretation": "All 28 date deltas +1 day; timezone rollover plausible, not certified. Keep prior local fixture dates; no mass date rewrite. Verify remaining discrepancies against official actual dates, not initial schedule.",
+    "matrix": {
+      "verified": [
+        "A score cross-check",
+        "B score/date cross-check",
+        "A/B card-source contradiction",
+        "A 28 date deltas"
+      ],
+      "partial": [
+        "historical actual date proof for all 28",
+        "discipline and suspensions at START"
+      ]
+    },
+    "tests": {
+      "static": "PASS counts, identity crosswalk, score comparison, date delta, yellow/red aggregate, previous JSON keys preserved",
+      "runtime": "NOT_RUN"
+    }
+  },
+  "nationalStartCoverageAndFixedC20261208": {
+    "scope": "National A/B/C/D senior men's; actual 2026 initial result coverage versus whole edition date slots; no roster or runtime changes",
+    "decision": {
+      "user": "1 teniamo le 20 lo abbiam gia detto",
+      "status": "APPROVED_FIXED_20_SERIE_C",
+      "editions": "2026 and all subsequent game editions",
+      "preserve": "Historical 2026 rules and evidence; real 24/28 expansion stays source-only, not game adoption",
+      "movement": "UNRESOLVED; 20-4-2+4+6=24. To maintain A/B/C at 20, C->D must equal D->C; retaining D six promotions implies C six relegations, retaining C two relegations implies D two promotions. Neither selected by user; no sporting fallback."
+    },
+    "cutoffExclusive": "2026-07-01",
+    "audit": {
+      "A": {
+        "historical": 177,
+        "slots": 380,
+        "profileBefore": 177,
+        "profileFromStart": 203,
+        "exactHistoricalDateMultiset": true,
+        "strictCutoff": true,
+        "scoresPresent": true,
+        "dailySourceClubCollisions": 0
+      },
+      "B": {
+        "historical": 150,
+        "slots": 384,
+        "profileBefore": 150,
+        "profileFromStart": 234,
+        "exactHistoricalDateMultiset": true,
+        "strictCutoff": true,
+        "scoresPresent": true,
+        "dailySourceClubCollisions": 0
+      },
+      "C": {
+        "historical": 120,
+        "slots": 216,
+        "profileBefore": 120,
+        "profileFromStart": 96,
+        "exactHistoricalDateMultiset": true,
+        "strictCutoff": true,
+        "scoresPresent": true,
+        "dailySourceClubCollisions": 0
+      },
+      "D": {
+        "historical": 544,
+        "slots": 610,
+        "profileBefore": 544,
+        "profileFromStart": 66,
+        "exactHistoricalDateMultiset": true,
+        "strictCutoff": true,
+        "scoresPresent": true,
+        "dailySourceClubCollisions": 0
+      }
+    },
+    "totals": {
+      "historical": 991,
+      "slots": 1590,
+      "fromStart": 599
+    },
+    "limits": "Date-slot profile has all dates, not full exact native binding or actual per-fixture rescheduling history. D group tables and 32 known third-stage entrants retained. No future scores. Discipline quarantine and D cumulative tie unresolved; no CAR/CE runtime implementation.",
+    "matrix": {
+      "fields": [
+        "A complete preSTART result inventory vs date profile",
+        "B complete preSTART result inventory vs date profile",
+        "C complete preSTART result inventory vs date profile",
+        "D complete preSTART result inventory vs date profile",
+        "C fixed cardinality game decision",
+        "C/D movement quota reconciliation",
+        "Native binding and discipline"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "V",
+        "P",
+        "P"
+      ],
+      "V": 5,
+      "P": 2,
+      "I": 0
+    },
+    "tests": {
+      "JSON": true,
+      "priorSectionsPreserved": true,
+      "allHistoricalDateMultisetsMatch": true,
+      "strictCutoff": true,
+      "sourceClubDailyCollisionFree": true,
+      "runtime": "NP"
+    },
+    "disciplineFollowup": {
+      "status": "P; continuation of same START audit, no field closed",
+      "scope": "ASA and Marcílio Dias only, second phase, all four legs before cutoff",
+      "officialFixtureRefs": [
+        {
+          "ref": 500,
+          "date": "2026-06-21",
+          "home": "ASA",
+          "away": "Sergipe"
+        },
+        {
+          "ref": 532,
+          "date": "2026-06-27",
+          "home": "Sergipe",
+          "away": "ASA"
+        },
+        {
+          "ref": 510,
+          "date": "2026-06-21",
+          "home": "Cascavel",
+          "away": "Marcílio Dias"
+        },
+        {
+          "ref": 542,
+          "date": "2026-06-28",
+          "home": "Marcílio Dias",
+          "away": "Cascavel"
+        }
+      ],
+      "sources": [
+        "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026?documento=Tabela+Detalhada",
+        "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/asa-x-sergipe/834905",
+        "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/cascavel-x-marcilio-dias/834916",
+        "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/marcilio-dias-x-cascavel/834948"
+      ],
+      "evidence": [
+        {
+          "ref": 542,
+          "source": "https://marciliodias.com.br/noticia.php?id=1782687358",
+          "kind": "club report",
+          "yellowHome": 2,
+          "yellowAway": 3,
+          "red": null,
+          "limits": "Listed five cautions; no inference of zero reds; not full referee report."
+        },
+        {
+          "ref": 510,
+          "source": "https://www.academiadasapostas.com/stats/match/brasil/serie-d/cascavel/marcilio-dias/KwNmzXnr8YaM5/live",
+          "kind": "secondary candidate",
+          "yellowHome": 2,
+          "yellowAway": 3,
+          "red": null
+        },
+        {
+          "ref": 500,
+          "source": "https://www.academiadasapostas.com/stats/match/brasil/serie-d/asa/sergipe/zjJmWN36GZbBP/live",
+          "kind": "secondary candidate",
+          "yellowHome": 6,
+          "yellowAway": 7,
+          "red": null
+        }
+      ],
+      "failed": [
+        "CBF game page 542 direct open inaccessible; indexed referee listing only.",
+        "https://federacaopr.com.br/download/sumula/1835/ direct open inaccessible, indexed page 2 blank event fields: not evidence of no cards.",
+        "https://fsf-se.com.br/jogo/55149/sumula/ direct open inaccessible; indexed identity insufficient; do not attach ambiguous five-card count.",
+        "https://minutelab.com.br/clubes/sergipe-se/profissional lists 27 June report but direct open inaccessible."
+      ],
+      "limits": "No certified complete four-leg card tally or suspension history; red-card criterion precedes yellows, do not infer cumulative order from partial cautions. Existing actual third-stage participants/hosts already witnessed. No player names or later results imported."
+    }
+  },
+  "nationalNativeReferenceAudit20261208": {
+    "scope": "Read-only national A/B/C/D mapping to existing local records; not CE stable IDs, no club creation/movement/roster changes",
+    "sources": [
+      {
+        "path": "data_json/worlds/2627/teams/BRAZIL.json",
+        "sha": "c038fe33f693dcc42c15517ac67ea91d9411970c"
+      },
+      {
+        "path": "data_json/worlds/2627/teams/BRAZIL_POOL.json",
+        "sha": "40abf6716d0ce45554d3a7a4dd927292e72b9b82"
+      },
+      {
+        "path": "tools/data_compiler/native_clubs.py",
+        "sha": "3a031ed593ad1beca99a38c11e9bca3db01479ac"
+      },
+      {
+        "path": "sorgenti/src/world_data.c",
+        "sha": "988484ee297e82b5e3bab010b6042ea5508d222e"
+      },
+      "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-divulga-grupos-da-serie-d-de-2026"
+    ],
+    "rows": {
+      "A": [
+        {
+          "sourceId": "palmeiras",
+          "name": "Palmeiras",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 1,
+            "rawKey": "46:2",
+            "uuid": "c17c8a5f-3558-5c1c-82d1-f6abc2a68d59",
+            "localName": "PALMEIRAS",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "flamengo",
+          "name": "Flamengo",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 0,
+            "rawKey": "46:1",
+            "uuid": "5a16e51e-b30a-5452-82bf-22278abec1c1",
+            "localName": "FLAMENGO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "fluminense",
+          "name": "Fluminense",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 4,
+            "rawKey": "46:5",
+            "uuid": "5a9f8248-0cbf-5910-aa4c-87da14cb23b6",
+            "localName": "FLUMINENSE",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "athletico-pr",
+          "name": "Athletico-PR",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 17,
+            "rawKey": "46:18",
+            "uuid": "143b33b3-2869-5d44-b4c7-d307241b3b6f",
+            "localName": "ATHLETICO-PR",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "bragantino",
+          "name": "Red Bull Bragantino",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 9,
+            "rawKey": "46:10",
+            "uuid": "ddd1ccb4-d3bd-54cf-a2bd-f552173449eb",
+            "localName": "RB BRAGANTINO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "bahia",
+          "name": "Bahia",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 6,
+            "rawKey": "46:7",
+            "uuid": "f424f3b1-c635-5161-8761-da734b81caaa",
+            "localName": "BAHIA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "coritiba",
+          "name": "Coritiba",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 16,
+            "rawKey": "46:17",
+            "uuid": "32851942-9c7f-53bd-8b24-9f7cb4d23b0b",
+            "localName": "CORITIBA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "sao-paulo",
+          "name": "São Paulo",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 7,
+            "rawKey": "46:8",
+            "uuid": "58661ac2-5651-5d2a-bb20-a12f79ce1b91",
+            "localName": "SAO PAULO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "atletico-mg",
+          "name": "Atlético-MG",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 10,
+            "rawKey": "46:11",
+            "uuid": "844d540b-e28a-5c11-8c0d-58422c87c5b5",
+            "localName": "ATLETICO MINEIRO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "corinthians",
+          "name": "Corinthians",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 12,
+            "rawKey": "46:13",
+            "uuid": "57b81b36-dc0f-5014-ba02-86f71c97e421",
+            "localName": "CORINTHIANS",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "cruzeiro",
+          "name": "Cruzeiro",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 2,
+            "rawKey": "46:3",
+            "uuid": "0bce1fbe-1426-54ab-9116-a2de200f2d75",
+            "localName": "CRUZEIRO ESPORTE",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "botafogo",
+          "name": "Botafogo",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 5,
+            "rawKey": "46:6",
+            "uuid": "886bdc49-8334-5235-a864-4d8bba279b62",
+            "localName": "BOTAFOGO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "vitoria",
+          "name": "Vitória",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 14,
+            "rawKey": "46:15",
+            "uuid": "44e8c679-465d-5370-8369-1e9b0af2ce22",
+            "localName": "VITORIA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "internacional",
+          "name": "Internacional",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 15,
+            "rawKey": "46:16",
+            "uuid": "00d78a55-0183-5084-b416-863d07ee0629",
+            "localName": "INTERNACIONAL",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "santos",
+          "name": "Santos",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 11,
+            "rawKey": "46:12",
+            "uuid": "3e0a8cb5-29ed-5cbc-97fd-5b3361cb2392",
+            "localName": "SANTOS",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "gremio",
+          "name": "Grêmio",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 8,
+            "rawKey": "46:9",
+            "uuid": "de457eff-3eb7-531d-b14e-42ce2e0d945f",
+            "localName": "GREMIO",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "vasco",
+          "name": "Vasco da Gama",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 13,
+            "rawKey": "46:14",
+            "uuid": "7823b26b-4487-5c1b-928b-e92e62d8719d",
+            "localName": "VASCO DA GAMA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "remo",
+          "name": "Remo",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 19,
+            "rawKey": "46:20",
+            "uuid": "699e5631-322a-5c51-832e-2f31b27cb813",
+            "localName": "REMO (PA)",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "mirassol",
+          "name": "Mirassol",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 3,
+            "rawKey": "46:4",
+            "uuid": "795dc417-cc87-5972-b153-0998c44e760e",
+            "localName": "MIRASSOL (SP)",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "chapecoense",
+          "name": "Chapecoense",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 18,
+            "rawKey": "46:19",
+            "uuid": "343fc0e3-3f06-5ef1-b8c4-c4d2af11a793",
+            "localName": "CHAPECOENSE",
+            "league": 0
+          },
+          "candidates": []
+        }
+      ],
+      "B": [
+        {
+          "sourceId": "2021",
+          "name": "Vila Nova FC",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 28,
+            "rawKey": "46:29",
+            "uuid": "ac9af9ec-b80b-54d8-9d61-9323060c5931",
+            "localName": "VILA NOVA (GO)",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "135514",
+          "name": "Grêmio Novorizontino",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 22,
+            "rawKey": "46:23",
+            "uuid": "e7074d66-9bdf-5386-82ce-1be472f8b210",
+            "localName": "NOVORIZONTINO",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1984",
+          "name": "Criciúma",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 20,
+            "rawKey": "46:21",
+            "uuid": "0d4c33bc-b2b2-5157-9d60-5478d78d5412",
+            "localName": "CRICIUMA",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "47504",
+          "name": "São Bernardo",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 36,
+            "rawKey": "46:37",
+            "uuid": "bbe0f5a4-e603-578c-aeaa-057079525275",
+            "localName": "SAO BERNARDO",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1980",
+          "name": "Juventude",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 34,
+            "rawKey": "46:35",
+            "uuid": "51b60903-e7da-5e93-a047-117877ec594a",
+            "localName": "JUVENTUDE",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "39634",
+          "name": "Operário-PR",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 27,
+            "rawKey": "46:28",
+            "uuid": "745680d3-5c6e-51ba-8b06-58f5b4639b81",
+            "localName": "OPERARIO-PR",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "2020",
+          "name": "Fortaleza",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 33,
+            "rawKey": "46:34",
+            "uuid": "5fca6d69-0167-5ba8-972c-14d77de6c55e",
+            "localName": "FORTALEZA",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1959",
+          "name": "Sport Recife",
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 35,
+              "rawKey": "46:36",
+              "uuid": "6a76c270-b50d-5929-a95d-293404592f02",
+              "localName": "RECIFE",
+              "league": 1
+            }
+          ]
+        },
+        {
+          "sourceId": "342775",
+          "name": "Athletic Club",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 30,
+            "rawKey": "46:31",
+            "uuid": "8aff8433-851f-5cea-b5fe-10386e0d535b",
+            "localName": "ATHLETIC",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1960",
+          "name": "Goiás",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 21,
+            "rawKey": "46:22",
+            "uuid": "39e408c5-639a-5c62-aff7-1e1a1a107a26",
+            "localName": "GOIAS",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "7314",
+          "name": "Atlético Goianiense",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 26,
+            "rawKey": "46:27",
+            "uuid": "057293ae-e647-5d52-afab-a40a866a3837",
+            "localName": "ATLETICO-GO",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "2011",
+          "name": "Náutico",
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 39,
+              "rawKey": "46:40",
+              "uuid": "91a02e73-1fe6-571a-8bc5-67ae61b00b91",
+              "localName": "CAPIBARIBE",
+              "league": 1
+            }
+          ]
+        },
+        {
+          "sourceId": "49202",
+          "name": "Cuiabá",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 25,
+            "rawKey": "46:26",
+            "uuid": "783275c4-526a-5c73-a5fb-8ecbd9c24a41",
+            "localName": "CUIABA-MT",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "22032",
+          "name": "CRB",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 23,
+            "rawKey": "46:24",
+            "uuid": "29a68847-43af-58ca-856d-3738981545fc",
+            "localName": "CRB",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "2001",
+          "name": "Ceará",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 32,
+            "rawKey": "46:33",
+            "uuid": "332cf959-c07f-5375-8fcd-d5e6db110342",
+            "localName": "CEARA SPORTING",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1979",
+          "name": "Botafogo-SP",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 31,
+            "rawKey": "46:32",
+            "uuid": "fbb7e229-9fcc-5db9-847b-4f1341c18667",
+            "localName": "BOTAFOGO-SP",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "2022",
+          "name": "Londrina",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 37,
+            "rawKey": "46:38",
+            "uuid": "c558b27a-bf8f-5991-a580-ec051184552b",
+            "localName": "LONDRINA",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "7315",
+          "name": "Avaí",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 24,
+            "rawKey": "46:25",
+            "uuid": "bde4a9bc-453c-5f5a-b49d-91661eefb724",
+            "localName": "AVAI",
+            "league": 1
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "1969",
+          "name": "Ponte Preta",
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 38,
+              "rawKey": "46:39",
+              "uuid": "41cd2c1a-ff4a-58f3-b2eb-a90cfe604371",
+              "localName": "ATLETICA",
+              "league": 1
+            }
+          ]
+        },
+        {
+          "sourceId": "1973",
+          "name": "América Mineiro",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 29,
+            "rawKey": "46:30",
+            "uuid": "68a69ed9-cb57-53c9-a213-ecb523f8347f",
+            "localName": "AMERICA (MG)",
+            "league": 1
+          },
+          "candidates": []
+        }
+      ],
+      "C": [
+        {
+          "sourceId": "MA",
+          "name": "Maranhão-MA",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "GU",
+          "name": "Guarani-SP",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 40,
+            "rawKey": "46:41",
+            "uuid": "4e257ead-96c0-520d-b2cb-46e6706e47f5",
+            "localName": "GUARANI (SP)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "BR",
+          "name": "Brusque-SC",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 95,
+            "rawKey": "46:96",
+            "uuid": "22ebe7d9-ebe0-5ae1-b0b3-6044881503c8",
+            "localName": "BRUSQUE (SC)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "CX",
+          "name": "Caxias-RS",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 78,
+            "rawKey": "46:79",
+            "uuid": "e69e563a-a1af-5152-b106-ce0f9601b157",
+            "localName": "CAXIAS",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "BO",
+          "name": "Botafogo-PB",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "BA",
+          "name": "Barra-SC",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 98,
+            "rawKey": "46:99",
+            "uuid": "7edd4cf8-6172-58e6-ac26-ce3302b331df",
+            "localName": "BARRA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "MR",
+          "name": "Maringá-PR",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 62,
+            "rawKey": "46:63",
+            "uuid": "d5693d5c-43e6-53b2-882b-9ffe791ec2ab",
+            "localName": "MARINGA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "FE",
+          "name": "Ferroviária-SP",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL_POOL.json",
+            "countryNumber": 191,
+            "ordinal": 1,
+            "rawKey": "191:2",
+            "uuid": "46c3304e-df77-597f-8258-8ccf8d67c014",
+            "localName": "FERROVIARIA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "IL",
+          "name": "Inter de Limeira-SP",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "FL",
+          "name": "Floresta-CE",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 87,
+            "rawKey": "46:88",
+            "uuid": "15b0129c-093e-5979-8ffc-f0ac31632647",
+            "localName": "FLORESTA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "IT",
+          "name": "Ituano-SP",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "AN",
+          "name": "Anápolis-GO",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 107,
+            "rawKey": "46:108",
+            "uuid": "24111e58-861d-5eb2-b2fb-72c0d646cd34",
+            "localName": "ANAPOLIS",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "CO",
+          "name": "Confiança-SE",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "AM",
+          "name": "Amazonas-AM",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "VR",
+          "name": "Volta Redonda-RJ",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 47,
+            "rawKey": "46:48",
+            "uuid": "60d4126c-cc65-5571-8264-33f0c54373b8",
+            "localName": "VOLTA REDONDA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "PA",
+          "name": "Paysandu-PA",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 119,
+            "rawKey": "46:120",
+            "uuid": "83f7d35d-5e59-564b-bcea-91e13879c690",
+            "localName": "PAYSANDU",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "SC",
+          "name": "Santa Cruz-PE",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 114,
+            "rawKey": "46:115",
+            "uuid": "3f71785e-8046-53ed-a6c9-9a56fc3291a9",
+            "localName": "SANTA CRUZ (PE)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "IB",
+          "name": "Itabaiana-SE",
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "YP",
+          "name": "Ypiranga-RS",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 83,
+            "rawKey": "46:84",
+            "uuid": "25e065d0-73d9-5d24-a430-2dbaee30cc2f",
+            "localName": "YPIRANGA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "FI",
+          "name": "Figueirense-SC",
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 96,
+            "rawKey": "46:97",
+            "uuid": "e7987b0a-de3e-5610-ab21-0f0ce18651cf",
+            "localName": "FIGUEIRENSE",
+            "league": 4
+          },
+          "candidates": []
+        }
+      ],
+      "D": [
+        {
+          "sourceId": "Manauara",
+          "name": "Manauara",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Nacional-AM",
+          "name": "Nacional-AM",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "São Raimundo-RR",
+          "name": "São Raimundo-RR",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Monte Roraima",
+          "name": "Monte Roraima",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Manaus",
+          "name": "Manaus",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "GAS",
+          "name": "GAS",
+          "group": 1,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Guaporé",
+          "name": "Guaporé",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Porto Velho",
+          "name": "Porto Velho",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Araguaína",
+          "name": "Araguaína",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Independência",
+          "name": "Independência",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Galvez",
+          "name": "Galvez",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Humaitá",
+          "name": "Humaitá",
+          "group": 2,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Gama",
+          "name": "Gama",
+          "group": 3,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Luverdense",
+          "name": "Luverdense",
+          "group": 3,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 140,
+            "rawKey": "46:141",
+            "uuid": "3e6e6580-d5c0-5d5f-a669-8dd771677687",
+            "localName": "LUVERDENSE (MT)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Brasiliense",
+          "name": "Brasiliense",
+          "group": 3,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Aparecidense",
+          "name": "Aparecidense",
+          "group": 3,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 108,
+            "rawKey": "46:109",
+            "uuid": "1e34f66b-4ec1-5697-8011-4c4fb000140f",
+            "localName": "APARECIDENSE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Primavera",
+          "name": "Primavera",
+          "group": 3,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 144,
+            "rawKey": "46:145",
+            "uuid": "e8432710-7e45-5855-bd70-4425bc11ec1a",
+            "localName": "PRIMAVERA AC",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Inhumas",
+          "name": "Inhumas",
+          "group": 3,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 110,
+            "rawKey": "46:111",
+            "uuid": "12f1c628-20ef-5682-990a-ba4950d3ac30",
+            "localName": "INHUMAS",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Capital-DF",
+          "name": "Capital-DF",
+          "group": 4,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Goiatuba",
+          "name": "Goiatuba",
+          "group": 4,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 104,
+            "rawKey": "46:105",
+            "uuid": "2d5b6a8b-3c64-55b5-a207-2d26efe83330",
+            "localName": "GOIATUBA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Ceilândia",
+          "name": "Ceilândia",
+          "group": 4,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Mixto",
+          "name": "Mixto",
+          "group": 4,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 139,
+            "rawKey": "46:140",
+            "uuid": "06216936-7a96-5e3d-b071-f349bc970ccf",
+            "localName": "MIXTO (MT)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "União Rondonópolis",
+          "name": "União Rondonópolis",
+          "group": 4,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 138,
+            "rawKey": "46:139",
+            "uuid": "c2091a4e-0819-51dc-9c9e-9750dcb3831b",
+            "localName": "RONDONOPOLIS",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Operário-VG",
+          "name": "Operário-VG",
+          "group": 4,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 137,
+              "rawKey": "46:138",
+              "uuid": "32a957f9-a775-5f7f-ac75-d148d85cc619",
+              "localName": "VARZEA GRANDE",
+              "league": 4
+            },
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 141,
+              "rawKey": "46:142",
+              "uuid": "9506e99e-5d96-5e70-a63a-edfd81dedca0",
+              "localName": "VARZEA-GRANDENSE",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Trem",
+          "name": "Trem",
+          "group": 5,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Águia de Marabá",
+          "name": "Águia de Marabá",
+          "group": 5,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 122,
+            "rawKey": "46:123",
+            "uuid": "301bf52a-e03a-59fe-bd15-ea1f73f22ae7",
+            "localName": "AGUIA MARABA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Imperatriz",
+          "name": "Imperatriz",
+          "group": 5,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Tuna Luso",
+          "name": "Tuna Luso",
+          "group": 5,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 121,
+            "rawKey": "46:122",
+            "uuid": "8df181bd-70dc-5805-b49e-8d732f5ff260",
+            "localName": "TUNA LUSO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Tocantinópolis",
+          "name": "Tocantinópolis",
+          "group": 5,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Oratório",
+          "name": "Oratório",
+          "group": 5,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Iguatu",
+          "name": "Iguatu",
+          "group": 6,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 92,
+            "rawKey": "46:93",
+            "uuid": "80005d99-6a1c-5476-8b97-9e059434fd68",
+            "localName": "IGUATU",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Maracanã",
+          "name": "Maracanã",
+          "group": 6,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 90,
+            "rawKey": "46:91",
+            "uuid": "21175160-eb3a-5bbd-89ff-dcd896a1bdf6",
+            "localName": "MARACANA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Parnahyba",
+          "name": "Parnahyba",
+          "group": 6,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Sampaio Corrêa",
+          "name": "Sampaio Corrêa",
+          "group": 6,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Moto Club",
+          "name": "Moto Club",
+          "group": 6,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Iape",
+          "name": "Iape",
+          "group": 6,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Ferroviário",
+          "name": "Ferroviário",
+          "group": 7,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 88,
+            "rawKey": "46:89",
+            "uuid": "b948d3db-3ed4-59d4-8e18-55bc07317446",
+            "localName": "FERROVIARIO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Piauí",
+          "name": "Piauí",
+          "group": 7,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Fluminense-PI",
+          "name": "Fluminense-PI",
+          "group": 7,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Altos-PI",
+          "name": "Altos-PI",
+          "group": 7,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Tirol",
+          "name": "Tirol",
+          "group": 7,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 94,
+            "rawKey": "46:95",
+            "uuid": "8225c2c6-591a-5f81-aff9-c24b336e4bf4",
+            "localName": "CEFAT TIROL",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Atlético-CE",
+          "name": "Atlético-CE",
+          "group": 7,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "ABC",
+          "name": "ABC",
+          "group": 8,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "América-RN",
+          "name": "América-RN",
+          "group": 8,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Maguary",
+          "name": "Maguary",
+          "group": 8,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 113,
+            "rawKey": "46:114",
+            "uuid": "a29b3c7b-383b-5b91-941e-3b46db134dcb",
+            "localName": "MAGUARY",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Central",
+          "name": "Central",
+          "group": 8,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Sousa",
+          "name": "Sousa",
+          "group": 8,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Laguna-RN",
+          "name": "Laguna-RN",
+          "group": 8,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Treze",
+          "name": "Treze",
+          "group": 9,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Sergipe",
+          "name": "Sergipe",
+          "group": 9,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Serra Branca",
+          "name": "Serra Branca",
+          "group": 9,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Lagarto",
+          "name": "Lagarto",
+          "group": 9,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Retrô",
+          "name": "Retrô",
+          "group": 9,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 117,
+            "rawKey": "46:118",
+            "uuid": "cfda2744-8042-57a0-b83e-72e07705b495",
+            "localName": "RETRO BRASIL",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Decisão",
+          "name": "Decisão",
+          "group": 9,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 116,
+            "rawKey": "46:117",
+            "uuid": "47cbd73f-0ccb-5e47-bcbd-6502e76aaaca",
+            "localName": "DECISAO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "CSA",
+          "name": "CSA",
+          "group": 10,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 132,
+            "rawKey": "46:133",
+            "uuid": "d2a7f731-b9f1-5333-881b-b552ef1f06f4",
+            "localName": "CENTRO SPORTIVO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Juazeirense",
+          "name": "Juazeirense",
+          "group": 10,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 72,
+            "rawKey": "46:73",
+            "uuid": "2c105512-662c-5c89-9d1f-e739d0e0cd65",
+            "localName": "JUAZEIRENSE (BA)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "ASA",
+          "name": "ASA",
+          "group": 10,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 133,
+              "rawKey": "46:134",
+              "uuid": "d96d166c-409b-54b7-9b26-ba48590e55d1",
+              "localName": "SPORTIVA",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Jacuipense",
+          "name": "Jacuipense",
+          "group": 10,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 73,
+            "rawKey": "46:74",
+            "uuid": "f528a2f8-f56a-595d-b3b3-98a6a7d613f9",
+            "localName": "JACUIPENSE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "CSE",
+          "name": "CSE",
+          "group": 10,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 134,
+              "rawKey": "46:135",
+              "uuid": "48f5ce2f-8498-5d8a-935b-45f7a5bfab4b",
+              "localName": "ESPORTIVA",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Atlético de Alagoinhas",
+          "name": "Atlético de Alagoinhas",
+          "group": 10,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 70,
+            "rawKey": "46:71",
+            "uuid": "a13991b6-7896-5dc0-b60d-bf091640ba99",
+            "localName": "ALAGOINHAS",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Uberlândia",
+          "name": "Uberlândia",
+          "group": 11,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 56,
+            "rawKey": "46:57",
+            "uuid": "28248fd3-35e0-5e26-8b4b-0b7439bcf440",
+            "localName": "UBERLANDIA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Betim",
+          "name": "Betim",
+          "group": 11,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 55,
+            "rawKey": "46:56",
+            "uuid": "9af372c4-86b0-5896-9b0c-a17f962cc295",
+            "localName": "BETIM",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "CRAC",
+          "name": "CRAC",
+          "group": 11,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 106,
+              "rawKey": "46:107",
+              "uuid": "003fc3a8-9906-5c46-9191-b96b27f78329",
+              "localName": "RECREATIVO E",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Ivinhema",
+          "name": "Ivinhema",
+          "group": 11,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Ouvidorense",
+          "name": "Ouvidorense",
+          "group": 11,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 112,
+              "rawKey": "46:113",
+              "uuid": "62cddd72-3077-5268-96f4-f1a6cedb1fb4",
+              "localName": "OUVIDORENSE",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Operário-MS",
+          "name": "Operário-MS",
+          "group": 11,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Democrata-GV",
+          "name": "Democrata-GV",
+          "group": 12,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 59,
+            "rawKey": "46:60",
+            "uuid": "c4c157c5-0745-5b0c-92e3-b11226a7ac5a",
+            "localName": "EC DEMOCRATA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Tombense",
+          "name": "Tombense",
+          "group": 12,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 58,
+            "rawKey": "46:59",
+            "uuid": "ba370aa1-e81c-5e65-81af-fb6e0d732298",
+            "localName": "TOMBENSE (MG)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Vitória",
+          "name": "Vitória",
+          "group": 12,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Rio Branco-ES",
+          "name": "Rio Branco-ES",
+          "group": 12,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Porto-BA",
+          "name": "Porto-BA",
+          "group": 12,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 77,
+            "rawKey": "46:78",
+            "uuid": "943e2e69-93c1-51b1-bc83-a3cea8b15cfb",
+            "localName": "PORTO SC",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Real Noroeste",
+          "name": "Real Noroeste",
+          "group": 12,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Portuguesa",
+          "name": "Portuguesa",
+          "group": 13,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 43,
+            "rawKey": "46:44",
+            "uuid": "12dfa8f3-4f8c-5de9-b101-12c124ae2031",
+            "localName": "PORTUGUESA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Água Santa",
+          "name": "Água Santa",
+          "group": 13,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Portuguesa-RJ",
+          "name": "Portuguesa-RJ",
+          "group": 13,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 52,
+            "rawKey": "46:53",
+            "uuid": "4718c91e-0f76-5fbd-b246-b582bb4ad00d",
+            "localName": "AA PORTUGUESA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "América-RJ",
+          "name": "América-RJ",
+          "group": 13,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL_POOL.json",
+            "countryNumber": 191,
+            "ordinal": 6,
+            "rawKey": "191:7",
+            "uuid": "70a3a722-0fd9-53c4-a16b-f54ae8f0b38d",
+            "localName": "AMERICA",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Madureira",
+          "name": "Madureira",
+          "group": 13,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 49,
+            "rawKey": "46:50",
+            "uuid": "7684de02-bc2c-5b0a-ab1d-01d87b84d92c",
+            "localName": "MADUREIRA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Pouso Alegre",
+          "name": "Pouso Alegre",
+          "group": 13,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 54,
+            "rawKey": "46:55",
+            "uuid": "8874e113-0270-511a-b420-7951dc1ee9ff",
+            "localName": "POUSO ALEGRE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "XV de Piracicaba",
+          "name": "XV de Piracicaba",
+          "group": 14,
+          "status": "I_NO_LOCAL_MATCH",
+          "native": null,
+          "candidates": []
+        },
+        {
+          "sourceId": "Noroeste",
+          "name": "Noroeste",
+          "group": 14,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 41,
+            "rawKey": "46:42",
+            "uuid": "803dfcbe-af72-5152-b4d4-ce873c6b2fcc",
+            "localName": "NOROESTE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Velo Clube",
+          "name": "Velo Clube",
+          "group": 14,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 42,
+            "rawKey": "46:43",
+            "uuid": "047bb1bb-e775-5210-bc7d-8789af6037d2",
+            "localName": "AE VELO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Sampaio Corrêa-RJ",
+          "name": "Sampaio Corrêa-RJ",
+          "group": 14,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 46,
+            "rawKey": "46:47",
+            "uuid": "be8db193-566a-50fd-b6d2-9838c9d0be5b",
+            "localName": "SAMPAIO CORREA E",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Nova Iguaçu",
+          "name": "Nova Iguaçu",
+          "group": 14,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 51,
+            "rawKey": "46:52",
+            "uuid": "be1b7372-9138-54d9-a06a-c26006190e55",
+            "localName": "NOVA IGUACU (RJ)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Maricá",
+          "name": "Maricá",
+          "group": 14,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 53,
+            "rawKey": "46:54",
+            "uuid": "dc152cf7-ca53-5b77-a293-41cad043e464",
+            "localName": "MARICA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Santa Catarina",
+          "name": "Santa Catarina",
+          "group": 15,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 97,
+            "rawKey": "46:98",
+            "uuid": "77109d2a-7750-5e61-94b8-3f8f3f3c8c3c",
+            "localName": "SANTA CATARINA",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Cianorte",
+          "name": "Cianorte",
+          "group": 15,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 64,
+            "rawKey": "46:65",
+            "uuid": "a7c493e9-a4a7-523b-8cce-d788f601083a",
+            "localName": "CIANORTE (PR)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Cascavel",
+          "name": "Cascavel",
+          "group": 15,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 66,
+            "rawKey": "46:67",
+            "uuid": "44d51905-02db-5fd0-82c4-f317813cb315",
+            "localName": "CASCAVEL (PR)",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "São Luiz",
+          "name": "São Luiz",
+          "group": 15,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 85,
+            "rawKey": "46:86",
+            "uuid": "17a0778a-21d5-55cd-acdb-fe1fcce7dfcb",
+            "localName": "SAO LUIZ",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Joinville",
+          "name": "Joinville",
+          "group": 15,
+          "status": "P_ALIAS",
+          "native": null,
+          "candidates": [
+            {
+              "file": "BRAZIL.json",
+              "countryNumber": 46,
+              "ordinal": 100,
+              "rawKey": "46:101",
+              "uuid": "31906304-5871-5de7-891c-fca227e65b26",
+              "localName": "ESPORTE",
+              "league": 4
+            }
+          ]
+        },
+        {
+          "sourceId": "Guarany de Bagé",
+          "name": "Guarany de Bagé",
+          "group": 15,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 84,
+            "rawKey": "46:85",
+            "uuid": "2a8cf7b9-3e6b-55f6-ba35-ce8953fa77a9",
+            "localName": "GUARANY BAGE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Blumenau",
+          "name": "Blumenau",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL_POOL.json",
+            "countryNumber": 191,
+            "ordinal": 24,
+            "rawKey": "191:25",
+            "uuid": "9a076cfb-af2b-59f1-a849-27800f18fdf0",
+            "localName": "BLUMENAU",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Marcílio Dias",
+          "name": "Marcílio Dias",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 101,
+            "rawKey": "46:102",
+            "uuid": "1aef6d0f-4473-5d23-a5bd-3040505f5eb2",
+            "localName": "NAUTICO MARCILIO",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "São Joseense",
+          "name": "São Joseense",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 68,
+            "rawKey": "46:69",
+            "uuid": "e9bf9663-ed5f-5386-8cd4-eb86b0efe7b5",
+            "localName": "SAO JOSEENSE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "São José",
+          "name": "São José",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 80,
+            "rawKey": "46:81",
+            "uuid": "0eecec12-8518-5d55-bac9-35f5a876e26d",
+            "localName": "ESPORTE SAO JOSE",
+            "league": 4
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Brasil de Pelotas",
+          "name": "Brasil de Pelotas",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL_POOL.json",
+            "countryNumber": 191,
+            "ordinal": 19,
+            "rawKey": "191:20",
+            "uuid": "81c93300-96d8-5401-97c5-0ebfccc420f4",
+            "localName": "BRASIL PELOTAS",
+            "league": 0
+          },
+          "candidates": []
+        },
+        {
+          "sourceId": "Azuriz",
+          "name": "Azuriz",
+          "group": 16,
+          "status": "V_LOCAL_REFERENCE",
+          "native": {
+            "file": "BRAZIL.json",
+            "countryNumber": 46,
+            "ordinal": 63,
+            "rawKey": "46:64",
+            "uuid": "d52bb4fd-28fd-561f-abd7-64d395c7af99",
+            "localName": "AZURIZ",
+            "league": 4
+          },
+          "candidates": []
+        }
+      ]
+    },
+    "counts": {
+      "A": {
+        "V": 20,
+        "P": 0,
+        "I": 0,
+        "fixturesBothLocalRefs": 177,
+        "totalFixtures": 177
+      },
+      "B": {
+        "V": 17,
+        "P": 3,
+        "I": 0,
+        "fixturesBothLocalRefs": 108,
+        "totalFixtures": 150
+      },
+      "C": {
+        "V": 13,
+        "P": 0,
+        "I": 7,
+        "fixturesBothLocalRefs": 49,
+        "totalFixtures": 120
+      },
+      "D": {
+        "V": 46,
+        "P": 6,
+        "I": 44,
+        "fixturesBothLocalRefs": 150,
+        "totalFixtures": 544
+      }
+    },
+    "limits": "V means local reference by distinctive name and league/state context only, not active CE participant or fully verified club identity. P abbreviated ambiguous labels held back, including B aliases. I no safe local match in two audited files; not whole-world absence. Pool record remains pool, no duplicate; no runtime binding. Existing spares not used. rawKey uses ordinal+1 per importer. D Primavera MT distinct from SP; Vitória ES distinct from BA; São Raimundo RR distinct PA; Porto BA distinct PE; Operário MT ambiguous two local records.",
+    "discipline": {
+      "scope": "D cumulative tiebreak targeted four legs; no player suspension import",
+      "newEvidence": [
+        {
+          "ref": 510,
+          "source": "https://www.rotascore.com/pt-PT/match/cascavel-pr-marcilio-dias/l7oqdehgzd98r51",
+          "yellow": [
+            2,
+            3
+          ],
+          "red": [
+            0,
+            0
+          ],
+          "status": "secondary candidate; yellow corroborated by Academia, red not official"
+        },
+        {
+          "ref": 542,
+          "source": "https://marciliodias.com.br/noticia.php?id=1782687358",
+          "yellow": [
+            2,
+            3
+          ],
+          "red": null,
+          "status": "club report explicitly lists five cautions; no inference of red zero"
+        },
+        {
+          "ref": 500,
+          "source": "https://www.academiadasapostas.com/stats/match/brasil/serie-d/asa/sergipe/zjJmWN36GZbBP/live",
+          "yellow": [
+            6,
+            7
+          ],
+          "red": null,
+          "status": "secondary candidate"
+        }
+      ],
+      "ref532": {
+        "source": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026?documento=Tabela+Detalhada",
+        "date": "2026-06-27",
+        "status": "fixture confirmed; cards not recovered"
+      },
+      "failed": [
+        "CBF group 2066 and match 834916 direct open inaccessible; OrcaScore direct open inaccessible. FSF search result 55165 is U17, rejected."
+      ],
+      "limits": "No official full four-leg red/yellow tally or player suspension; no inferred cumulative ordering. No postSTART results copied."
+    },
+    "matrix": {
+      "fields": [
+        "A local reference roster",
+        "B local reference roster",
+        "C local reference roster",
+        "D local reference roster",
+        "D second phase disciplinary evidence",
+        "player suspensions",
+        "CE runtime binding"
+      ],
+      "statuses": [
+        "V",
+        "P",
+        "P",
+        "P",
+        "P",
+        "I",
+        "I"
+      ],
+      "V": 1,
+      "P": 4,
+      "I": 2
+    },
+    "tests": {
+      "JSON": true,
+      "uniqueRawKeys": true,
+      "allHistoricalSourceLabelsPresent": true,
+      "verifiedNativeOrdinals": true,
+      "runtime": "NP"
+    }
   }
 }

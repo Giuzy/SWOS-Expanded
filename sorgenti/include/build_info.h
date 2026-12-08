@@ -398,7 +398,9 @@
  * Full C/Windows/gameplay/CAR NOT PROVEN. */
 /* v406 candidate: sparse annual points/played summary in UL06;
  * opt-in rolling average reader, no active ARG definitions. */
-#define SWOS_EXPANDED_VERSION "00.13.406"
+/* v407: preserve the verified first-edition joint slot order; real LPF
+ * 255-match START history regression. No active ARG family or cup change. */
+#define SWOS_EXPANDED_VERSION "00.13.407"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

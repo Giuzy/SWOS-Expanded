@@ -3232,7 +3232,11 @@ static int form_groups(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
                      (unsigned)g+1u);
             return 0;
         }
-        if(ph->pairing!=EXP_CE_PAIR_BANDED_POTS && ph->pairing!=EXP_CE_PAIR_CONSTRAINED_POTS)   /* slot order = pot order */
+        /* A historical joint programme refers to the verified listed slot
+         * order, not the numerical order of the native club identifiers. */
+        const CeJoint *joint=joint_find(ph->joint_rounds);
+        if(ph->pairing!=EXP_CE_PAIR_BANDED_POTS && ph->pairing!=EXP_CE_PAIR_CONSTRAINED_POTS &&
+           !(joint && joint->seed && e->year==d->first_year))
             qsort(groups[g],size[g],sizeof groups[g][0],key_cmp);
         if(ph->ntpl_rounds) {
             uint32_t r2,m2;

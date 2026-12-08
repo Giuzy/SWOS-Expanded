@@ -66,10 +66,15 @@ static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static ExpandedClubKey C(uint32_t country,uint32_t slot);
 static int s_div21; /* v298 late-window scenario */
 static int s_pyramid22; /* synthetic four-tier native family */
+static int s_arg43; /* historical LPF membership witness */
 static uint32_t h_div(void *u,uint8_t country,uint8_t division,ExpandedClubKey *out,uint32_t cap)
 {
     uint32_t k;
     (void)u;
+    if(country==43u && s_arg43 && division==0u && cap>=30u){
+        for(k=0;k<30u;++k)out[k]=C(43u,k+1u);
+        return 30u;
+    }
     if(country==21u && s_div21 && division<2u && cap>=4u) {
         for(k=0;k<4u;++k)out[k]=C(21u,1u+4u*division+k);
         return 4u;
@@ -1443,8 +1448,33 @@ static void test_native_pyramid(void)
     s_pyramid22=0;ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     puts("NATIVE_PYRAMID_ATOMIC_ROLLOVER_RESTORE=PASS");
 }
+/* Real 2026 Apertura: historical regular and KO input, not an active family. */
+static void test_arg_lpf_history(void)
+{
+    const uint32_t id=ExpCe_LeagueCompetitionId(43u,87u,0u);
+    const ExpCeWindow w={1,21,5,24,0,127u,0u,1,0,{{0}},0,{0},0};
+    const ExpCeEdition *e;
+    ExpCeDef *d=calloc(1u,sizeof *d);
+    FILE *f=fopen("tests/fixtures/ce_arg_lpf_history.json","rb");
+    char *js;long n;uint32_t j;
+    assert(f && d && !fseek(f,0,SEEK_END));n=ftell(f);assert(n>0 && n<1000000 && !fseek(f,0,SEEK_SET));
+    js=malloc((size_t)n+1u);assert(js && fread(js,1,(size_t)n,f)==(size_t)n);fclose(f);js[n]=0;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();s_ran_n=s_dupes=0u;s_arg43=1;
+    assert(ExpCe_LeagueDefinition(WORLD_2627,43u,87u,0u,1u,30u,1u,3u,12u,5u,0u,0u,0u,0u,&w,d));
+    assert(ExpCe_AddDefinition(d));free(d);
+    assert(ExpCe_LoadNativeGraphs(js,(int)n,WORLD_2627)==1);free(js);
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},512u));
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));run_until(D(2026,7,1));
+    e=edition_of(id,2026);
+    assert(e && !e->block && R()->fixture_count==255u && !s_ran_n && !s_dupes);
+    assert(e->state>=EXP_CE_ED_COMPLETED && e->nfinal==30u && e->final_order[0]==C(43u,22u).stable_club);
+    for(j=0;j<R()->fixture_count;++j)assert(R()->ledger.entries[j].state==EXP_FIXTURE_PLAYED && (R()->ledger.entries[j].score.flags&EXP_CE_SCORE_START_HISTORY));
+    s_arg43=0;ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("ARG_LPF_2026_REAL_255_HISTORICAL_NO_REPLAY=PASS");
+}
 int main(void)
 {
+    test_arg_lpf_history();
     rank_qualification();
     test_native_pyramid();
     test_native_graph_start();

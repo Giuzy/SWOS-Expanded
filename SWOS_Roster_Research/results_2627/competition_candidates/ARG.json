@@ -38318,7 +38318,7 @@
     },
     "seeds": {
       "lpf": {
-        "status": "CANDIDATE_NOT_RUNTIME_DEDUCTIONS_UNCERTIFIED",
+        "status": "CANDIDATE_NOT_RUNTIME_NET_POINTS_MATCH_PUBLISHED_TABLE",
         "first_edition_entrants": [
           {
             "club": "43:3",
@@ -41664,7 +41664,7 @@
               "ag": 2
             }
           ],
-          "deductions": null
+          "deductions": []
         },
         "knockout_history": [
           {
@@ -65780,5 +65780,991 @@
         }
       ]
     }
+  },
+  "leagueActivationDecisions20261208": {
+    "date": "2026-12-08",
+    "source": "Explicit user approval in chat (Federal A two rules and historical affiliation)",
+    "scope": "Only four playable leagues, no cup changes",
+    "federalA": {
+      "tenClubRevalidaFallback": {
+        "status": "USER_APPROVED_GAME_TEMPLATE_HISTORICAL_2025",
+        "homeFiveRanksIfA10": [
+          "Z1:6",
+          "Z1:7",
+          "Z1:8",
+          "Z2:5",
+          "Z2:6"
+        ],
+        "source": "https://ascensodelinterior.com.ar/noticias/34939/federal-a%3A-las-zonas-de-la-segunda-fase-y-de-la-revlida/",
+        "preserveObservedB10": true
+      },
+      "bestSeventh": {
+        "status": "USER_APPROVED_GAME_RULE",
+        "criteria": [
+          "POINTS",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "DRAW"
+        ]
+      }
+    },
+    "affiliation": {
+      "status": "USER_APPROVED_HISTORICAL_MAPPING",
+      "use": "affiliationStadiumHistoryResearch20261207.affiliation",
+      "LPF": {
+        "direct": 21,
+        "indirect": 9
+      },
+      "PN": {
+        "direct": 20,
+        "indirect": 16
+      },
+      "preserveRealAffiliation": true,
+      "neverInferGeography": true
+    },
+    "sanctions": {
+      "LPF": "30/30 net points verified; explicit deductions []",
+      "PN_B_Federal": "Still require cutoff points witness; user expressly approved only three other items. No invented zero."
+    }
+  },
+  "leagueCeBindings20261208": {
+    "status": "EXACT_LOGICAL_ID_PROJECTION_NOT_PUBLISHED",
+    "source": "leagueActivationDecisions20261208; nativeCataloguePlan20261207; affiliationStadiumHistoryResearch20261207",
+    "sizes": [
+      30,
+      36,
+      22,
+      37
+    ],
+    "pool_sizes": [
+      6,
+      7
+    ],
+    "pool_direct": [
+      2,
+      4
+    ],
+    "routing": [
+      {
+        "club": "43:3",
+        "home": 0
+      },
+      {
+        "club": "43:20",
+        "home": 1
+      },
+      {
+        "club": "43:18",
+        "home": 0
+      },
+      {
+        "club": "43:10",
+        "home": 0
+      },
+      {
+        "club": "43:15",
+        "home": 0
+      },
+      {
+        "club": "43:29",
+        "home": 1
+      },
+      {
+        "club": "43:6",
+        "home": 0
+      },
+      {
+        "club": "43:16",
+        "home": 1
+      },
+      {
+        "club": "43:14",
+        "home": 0
+      },
+      {
+        "club": "43:17",
+        "home": 0
+      },
+      {
+        "club": "43:12",
+        "home": 0
+      },
+      {
+        "club": "43:8",
+        "home": 0
+      },
+      {
+        "club": "43:27",
+        "home": 1
+      },
+      {
+        "club": "43:28",
+        "home": 0
+      },
+      {
+        "club": "43:25",
+        "home": 0
+      },
+      {
+        "club": "43:24",
+        "home": 1
+      },
+      {
+        "club": "43:1",
+        "home": 0
+      },
+      {
+        "club": "43:19",
+        "home": 1
+      },
+      {
+        "club": "43:26",
+        "home": 0
+      },
+      {
+        "club": "43:13",
+        "home": 0
+      },
+      {
+        "club": "43:22",
+        "home": 1
+      },
+      {
+        "club": "43:30",
+        "home": 1
+      },
+      {
+        "club": "43:21",
+        "home": 0
+      },
+      {
+        "club": "43:7",
+        "home": 0
+      },
+      {
+        "club": "43:11",
+        "home": 1
+      },
+      {
+        "club": "43:5",
+        "home": 0
+      },
+      {
+        "club": "43:4",
+        "home": 0
+      },
+      {
+        "club": "43:2",
+        "home": 0
+      },
+      {
+        "club": "43:23",
+        "home": 0
+      },
+      {
+        "club": "43:9",
+        "home": 0
+      },
+      {
+        "club": "43:47",
+        "home": 0
+      },
+      {
+        "club": "43:36",
+        "home": 0
+      },
+      {
+        "club": "43:43",
+        "home": 0
+      },
+      {
+        "club": "43:44",
+        "home": 1
+      },
+      {
+        "club": "43:35",
+        "home": 1
+      },
+      {
+        "club": "43:48",
+        "home": 1
+      },
+      {
+        "club": "43:45",
+        "home": 0
+      },
+      {
+        "club": "43:37",
+        "home": 0
+      },
+      {
+        "club": "43:31",
+        "home": 1
+      },
+      {
+        "club": "43:33",
+        "home": 0
+      },
+      {
+        "club": "43:32",
+        "home": 0
+      },
+      {
+        "club": "43:39",
+        "home": 0
+      },
+      {
+        "club": "43:46",
+        "home": 1
+      },
+      {
+        "club": "43:41",
+        "home": 0
+      },
+      {
+        "club": "43:42",
+        "home": 1
+      },
+      {
+        "club": "43:38",
+        "home": 1
+      },
+      {
+        "club": "43:34",
+        "home": 0
+      },
+      {
+        "club": "43:40",
+        "home": 0
+      },
+      {
+        "club": "43:56",
+        "home": 1
+      },
+      {
+        "club": "43:63",
+        "home": 0
+      },
+      {
+        "club": "43:49",
+        "home": 0
+      },
+      {
+        "club": "43:65",
+        "home": 1
+      },
+      {
+        "club": "43:59",
+        "home": 0
+      },
+      {
+        "club": "43:58",
+        "home": 0
+      },
+      {
+        "club": "43:55",
+        "home": 1
+      },
+      {
+        "club": "43:66",
+        "home": 0
+      },
+      {
+        "club": "43:52",
+        "home": 1
+      },
+      {
+        "club": "43:51",
+        "home": 1
+      },
+      {
+        "club": "43:61",
+        "home": 1
+      },
+      {
+        "club": "43:60",
+        "home": 0
+      },
+      {
+        "club": "43:57",
+        "home": 1
+      },
+      {
+        "club": "43:62",
+        "home": 0
+      },
+      {
+        "club": "43:64",
+        "home": 1
+      },
+      {
+        "club": "43:53",
+        "home": 1
+      },
+      {
+        "club": "43:54",
+        "home": 0
+      },
+      {
+        "club": "43:50",
+        "home": 0
+      },
+      {
+        "club": "43:257",
+        "home": 0
+      },
+      {
+        "club": "43:258",
+        "home": 0
+      },
+      {
+        "club": "43:259",
+        "home": 0
+      },
+      {
+        "club": "43:260",
+        "home": 0
+      },
+      {
+        "club": "43:261",
+        "home": 0
+      },
+      {
+        "club": "43:262",
+        "home": 0
+      },
+      {
+        "club": "43:263",
+        "home": 0
+      },
+      {
+        "club": "43:264",
+        "home": 0
+      },
+      {
+        "club": "43:265",
+        "home": 0
+      },
+      {
+        "club": "43:266",
+        "home": 0
+      },
+      {
+        "club": "43:267",
+        "home": 0
+      },
+      {
+        "club": "43:268",
+        "home": 0
+      },
+      {
+        "club": "43:269",
+        "home": 0
+      },
+      {
+        "club": "43:270",
+        "home": 0
+      },
+      {
+        "club": "43:271",
+        "home": 0
+      },
+      {
+        "club": "43:272",
+        "home": 0
+      },
+      {
+        "club": "43:273",
+        "home": 0
+      },
+      {
+        "club": "43:274",
+        "home": 0
+      },
+      {
+        "club": "43:275",
+        "home": 0
+      },
+      {
+        "club": "43:276",
+        "home": 0
+      },
+      {
+        "club": "43:277",
+        "home": 0
+      },
+      {
+        "club": "43:278",
+        "home": 0
+      },
+      {
+        "club": "43:279",
+        "home": 1
+      },
+      {
+        "club": "43:280",
+        "home": 1
+      },
+      {
+        "club": "43:281",
+        "home": 1
+      },
+      {
+        "club": "43:282",
+        "home": 1
+      },
+      {
+        "club": "43:283",
+        "home": 1
+      },
+      {
+        "club": "43:284",
+        "home": 1
+      },
+      {
+        "club": "43:285",
+        "home": 1
+      },
+      {
+        "club": "43:286",
+        "home": 1
+      },
+      {
+        "club": "43:287",
+        "home": 1
+      },
+      {
+        "club": "43:288",
+        "home": 1
+      },
+      {
+        "club": "43:289",
+        "home": 1
+      },
+      {
+        "club": "43:290",
+        "home": 1
+      },
+      {
+        "club": "43:291",
+        "home": 1
+      },
+      {
+        "club": "43:292",
+        "home": 1
+      },
+      {
+        "club": "43:293",
+        "home": 1
+      },
+      {
+        "club": "43:294",
+        "home": 1
+      },
+      {
+        "club": "43:295",
+        "home": 1
+      },
+      {
+        "club": "43:296",
+        "home": 1
+      },
+      {
+        "club": "43:297",
+        "home": 1
+      },
+      {
+        "club": "43:298",
+        "home": 1
+      },
+      {
+        "club": "43:299",
+        "home": 1
+      },
+      {
+        "club": "43:300",
+        "home": 1
+      },
+      {
+        "club": "43:301",
+        "home": 1
+      },
+      {
+        "club": "43:302",
+        "home": 1
+      },
+      {
+        "club": "43:303",
+        "home": 1
+      },
+      {
+        "club": "43:304",
+        "home": 1
+      },
+      {
+        "club": "43:305",
+        "home": 1
+      },
+      {
+        "club": "43:306",
+        "home": 1
+      },
+      {
+        "club": "43:307",
+        "home": 1
+      },
+      {
+        "club": "43:308",
+        "home": 1
+      },
+      {
+        "club": "43:309",
+        "home": 1
+      },
+      {
+        "club": "43:310",
+        "home": 1
+      },
+      {
+        "club": "43:311",
+        "home": 1
+      },
+      {
+        "club": "43:312",
+        "home": 1
+      },
+      {
+        "club": "43:313",
+        "home": 1
+      },
+      {
+        "club": "43:314",
+        "home": 1
+      },
+      {
+        "club": "43:315",
+        "home": 1
+      },
+      {
+        "club": "43:126",
+        "home": 0
+      },
+      {
+        "club": "43:127",
+        "home": 0
+      },
+      {
+        "club": "43:128",
+        "home": 0
+      },
+      {
+        "club": "43:129",
+        "home": 0
+      },
+      {
+        "club": "43:130",
+        "home": 0
+      },
+      {
+        "club": "43:131",
+        "home": 0
+      },
+      {
+        "club": "43:132",
+        "home": 1
+      },
+      {
+        "club": "43:133",
+        "home": 1
+      },
+      {
+        "club": "43:134",
+        "home": 1
+      },
+      {
+        "club": "43:135",
+        "home": 1
+      },
+      {
+        "club": "43:136",
+        "home": 1
+      },
+      {
+        "club": "43:137",
+        "home": 1
+      },
+      {
+        "club": "43:138",
+        "home": 1
+      }
+    ],
+    "annual_seed": [
+      {
+        "club": "43:24",
+        "year": 2024,
+        "points": 0,
+        "played": 0
+      },
+      {
+        "club": "43:24",
+        "year": 2025,
+        "points": 33,
+        "played": 32
+      },
+      {
+        "club": "43:1",
+        "year": 2024,
+        "points": 56,
+        "played": 41
+      },
+      {
+        "club": "43:1",
+        "year": 2025,
+        "points": 57,
+        "played": 32
+      },
+      {
+        "club": "43:19",
+        "year": 2024,
+        "points": 50,
+        "played": 41
+      },
+      {
+        "club": "43:19",
+        "year": 2025,
+        "points": 34,
+        "played": 32
+      },
+      {
+        "club": "43:26",
+        "year": 2024,
+        "points": 41,
+        "played": 41
+      },
+      {
+        "club": "43:26",
+        "year": 2025,
+        "points": 35,
+        "played": 32
+      },
+      {
+        "club": "43:13",
+        "year": 2024,
+        "points": 49,
+        "played": 41
+      },
+      {
+        "club": "43:13",
+        "year": 2025,
+        "points": 49,
+        "played": 32
+      },
+      {
+        "club": "43:22",
+        "year": 2024,
+        "points": 49,
+        "played": 41
+      },
+      {
+        "club": "43:22",
+        "year": 2025,
+        "points": 37,
+        "played": 32
+      },
+      {
+        "club": "43:30",
+        "year": 2024,
+        "points": 0,
+        "played": 0
+      },
+      {
+        "club": "43:30",
+        "year": 2025,
+        "points": 0,
+        "played": 0
+      },
+      {
+        "club": "43:21",
+        "year": 2024,
+        "points": 48,
+        "played": 41
+      },
+      {
+        "club": "43:21",
+        "year": 2025,
+        "points": 38,
+        "played": 32
+      },
+      {
+        "club": "43:7",
+        "year": 2024,
+        "points": 62,
+        "played": 41
+      },
+      {
+        "club": "43:7",
+        "year": 2025,
+        "points": 47,
+        "played": 32
+      },
+      {
+        "club": "43:11",
+        "year": 2024,
+        "points": 46,
+        "played": 41
+      },
+      {
+        "club": "43:11",
+        "year": 2025,
+        "points": 43,
+        "played": 32
+      },
+      {
+        "club": "43:5",
+        "year": 2024,
+        "points": 70,
+        "played": 41
+      },
+      {
+        "club": "43:5",
+        "year": 2025,
+        "points": 53,
+        "played": 32
+      },
+      {
+        "club": "43:4",
+        "year": 2024,
+        "points": 70,
+        "played": 41
+      },
+      {
+        "club": "43:4",
+        "year": 2025,
+        "points": 53,
+        "played": 32
+      },
+      {
+        "club": "43:2",
+        "year": 2024,
+        "points": 47,
+        "played": 41
+      },
+      {
+        "club": "43:2",
+        "year": 2025,
+        "points": 66,
+        "played": 32
+      },
+      {
+        "club": "43:23",
+        "year": 2024,
+        "points": 35,
+        "played": 41
+      },
+      {
+        "club": "43:23",
+        "year": 2025,
+        "points": 35,
+        "played": 32
+      },
+      {
+        "club": "43:9",
+        "year": 2024,
+        "points": 39,
+        "played": 41
+      },
+      {
+        "club": "43:9",
+        "year": 2025,
+        "points": 49,
+        "played": 32
+      },
+      {
+        "club": "43:3",
+        "year": 2024,
+        "points": 67,
+        "played": 41
+      },
+      {
+        "club": "43:3",
+        "year": 2025,
+        "points": 62,
+        "played": 32
+      },
+      {
+        "club": "43:20",
+        "year": 2024,
+        "points": 42,
+        "played": 41
+      },
+      {
+        "club": "43:20",
+        "year": 2025,
+        "points": 42,
+        "played": 32
+      },
+      {
+        "club": "43:18",
+        "year": 2024,
+        "points": 58,
+        "played": 41
+      },
+      {
+        "club": "43:18",
+        "year": 2025,
+        "points": 38,
+        "played": 32
+      },
+      {
+        "club": "43:10",
+        "year": 2024,
+        "points": 48,
+        "played": 41
+      },
+      {
+        "club": "43:10",
+        "year": 2025,
+        "points": 52,
+        "played": 32
+      },
+      {
+        "club": "43:15",
+        "year": 2024,
+        "points": 63,
+        "played": 41
+      },
+      {
+        "club": "43:15",
+        "year": 2025,
+        "points": 42,
+        "played": 32
+      },
+      {
+        "club": "43:29",
+        "year": 2024,
+        "points": 0,
+        "played": 0
+      },
+      {
+        "club": "43:29",
+        "year": 2025,
+        "points": 0,
+        "played": 0
+      },
+      {
+        "club": "43:6",
+        "year": 2024,
+        "points": 63,
+        "played": 41
+      },
+      {
+        "club": "43:6",
+        "year": 2025,
+        "points": 47,
+        "played": 32
+      },
+      {
+        "club": "43:16",
+        "year": 2024,
+        "points": 53,
+        "played": 41
+      },
+      {
+        "club": "43:16",
+        "year": 2025,
+        "points": 34,
+        "played": 32
+      },
+      {
+        "club": "43:14",
+        "year": 2024,
+        "points": 59,
+        "played": 41
+      },
+      {
+        "club": "43:14",
+        "year": 2025,
+        "points": 50,
+        "played": 32
+      },
+      {
+        "club": "43:17",
+        "year": 2024,
+        "points": 49,
+        "played": 41
+      },
+      {
+        "club": "43:17",
+        "year": 2025,
+        "points": 33,
+        "played": 32
+      },
+      {
+        "club": "43:12",
+        "year": 2024,
+        "points": 57,
+        "played": 41
+      },
+      {
+        "club": "43:12",
+        "year": 2025,
+        "points": 35,
+        "played": 32
+      },
+      {
+        "club": "43:8",
+        "year": 2024,
+        "points": 45,
+        "played": 41
+      },
+      {
+        "club": "43:8",
+        "year": 2025,
+        "points": 51,
+        "played": 32
+      },
+      {
+        "club": "43:27",
+        "year": 2024,
+        "points": 72,
+        "played": 41
+      },
+      {
+        "club": "43:27",
+        "year": 2025,
+        "points": 34,
+        "played": 32
+      },
+      {
+        "club": "43:28",
+        "year": 2024,
+        "points": 60,
+        "played": 41
+      },
+      {
+        "club": "43:28",
+        "year": 2025,
+        "points": 39,
+        "played": 32
+      },
+      {
+        "club": "43:25",
+        "year": 2024,
+        "points": 76,
+        "played": 41
+      },
+      {
+        "club": "43:25",
+        "year": 2025,
+        "points": 40,
+        "played": 32
+      }
+    ],
+    "limits": [
+      "Pool home is the approved original route, not a change of legal affiliation. Camioneros follows the documented current B path, not geography.",
+      "Annual seed covers 2026 LPF members only; former top-flight clubs promoted in later years still need historical rows where the window includes 2024/25.",
+      "No active graph or roster publication; PN/B/Federal net deduction witnesses, cross-stage final rankings, boundary deciders and actual catalogue gate remain incomplete."
+    ]
   }
 }

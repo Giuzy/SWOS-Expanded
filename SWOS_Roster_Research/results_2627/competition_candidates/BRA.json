@@ -12674,5 +12674,2409 @@
       "preservation": true,
       "runtime": "NP"
     }
+  },
+  "stateCalendarResidualRRGraoPara20261208": {
+    "scope": "2026 men's senior state competition rules and calendar evidence only; no new club/roster data, results, qualifiers or runtime; GAME_TEMPLATE_2026; no change to 1312 main-state observed slots",
+    "RR": {
+      "sources": [
+        "https://ge.globo.com/rr/futebol/campeonato-roraimense/noticia/2026/01/06/frf-divulga-tabela-do-roraimense-2026-veja-datas-e-horarios.ghtml",
+        "https://ge.globo.com/rr/futebol/campeonato-roraimense/noticia/2026/02/28/calendario-do-roraimense-2026-e-ajustado-para-terminar-antes-da-serie-d.ghtml"
+      ],
+      "basePublished": "2026-01-06",
+      "baseUpdated": "2026-01-13",
+      "revision": "2026-02-28",
+      "revisionReason": "Federation revised schedule to end before Série D start 2026-04-04; added Wednesday, Friday, Sunday; reason for overall revision, not individual postponements",
+      "changes": [
+        {
+          "phase": "R5",
+          "baseDate": "2026-02-24",
+          "revisionDate": "2026-03-17",
+          "count": 1
+        },
+        {
+          "phase": "R6",
+          "baseDate": "2026-02-28",
+          "revisionDate": "2026-03-18",
+          "count": 1
+        },
+        {
+          "phase": "R6",
+          "baseDate": "2026-03-03",
+          "revisionDate": "2026-03-18",
+          "count": 1
+        },
+        {
+          "phase": "R6",
+          "baseDate": "2026-03-03",
+          "revisionDate": "2026-03-01",
+          "count": 1
+        },
+        {
+          "phase": "R7",
+          "baseDate": "2026-03-07",
+          "revisionDate": "2026-03-04",
+          "count": 2
+        },
+        {
+          "phase": "R7",
+          "baseDate": "2026-03-10",
+          "revisionDate": "2026-03-06",
+          "count": 1
+        },
+        {
+          "phase": "R7",
+          "baseDate": "2026-03-10",
+          "revisionDate": "2026-03-07",
+          "count": 1
+        },
+        {
+          "phase": "R8",
+          "baseDate": "2026-03-14",
+          "revisionDate": "2026-03-07",
+          "count": 1
+        },
+        {
+          "phase": "R8",
+          "baseDate": "2026-03-14",
+          "revisionDate": "2026-03-10",
+          "count": 1
+        },
+        {
+          "phase": "R8",
+          "baseDate": "2026-03-17",
+          "revisionDate": "2026-03-10",
+          "count": 1
+        },
+        {
+          "phase": "R8",
+          "baseDate": "2026-03-17",
+          "revisionDate": "2026-03-11",
+          "count": 1
+        },
+        {
+          "phase": "R9",
+          "baseDate": "2026-03-21",
+          "revisionDate": "2026-02-28",
+          "count": 1
+        },
+        {
+          "phase": "R9",
+          "baseDate": "2026-03-21",
+          "revisionDate": "2026-03-14",
+          "count": 1
+        },
+        {
+          "phase": "R9",
+          "baseDate": "2026-03-24",
+          "revisionDate": "2026-03-14",
+          "count": 1
+        },
+        {
+          "phase": "R9",
+          "baseDate": "2026-03-24",
+          "revisionDate": "2026-03-15",
+          "count": 1
+        },
+        {
+          "phase": "SF",
+          "baseDate": "2026-03-28",
+          "revisionDate": "2026-03-21",
+          "count": 2
+        },
+        {
+          "phase": "F",
+          "baseDate": "2026-03-31",
+          "revisionDate": "2026-04-01",
+          "count": 1
+        }
+      ],
+      "changedSlots": 19,
+      "unchangedRevisionSlot": {
+        "phase": "R6",
+        "date": "2026-02-28",
+        "count": 1
+      },
+      "limitations": [
+        "January listing already has multiple appearances by one team within R2/R5, no invented relabeling; source revised round labels retained.",
+        "January final 31 March, February article refers to an intervening 4 April end not independently recovered; do not infer direct amendment chain.",
+        "Revised schedule is corroborating scheduling evidence, not pair-level completed-game or ID certification. No specific reason per match known. RSSSF exact page open failed."
+      ]
+    },
+    "GraoPara": {
+      "name": "Copa Grão-Pará",
+      "distinctFrom": "Super Copa Grão Pará and Parazão",
+      "sources": [
+        "https://www.fpfpara.com.br/files/d7cc35cca25edaf96ce85dd199d69589.pdf",
+        "https://www.fpfpara.com.br/images/blog/TABELA%20COPA%20GR%C3%83O%20PAR%C3%81%202026.pdf",
+        "https://www.fpfpara.com.br/files/c438a90876412f87ef56539d4cb4307e.pdf",
+        "https://www.fpfpara.com.br/files/boletins/BF%2049%20CASTANHAL%20X%20CAP%20PO%C3%87O.pdf"
+      ],
+      "articles": "2–10,12,15–16,18,20",
+      "teams": 6,
+      "matches": 5,
+      "phases": [
+        {
+          "name": "Semifinal 01",
+          "pairs": [
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "refs": [
+            1,
+            2
+          ],
+          "date": "2026-02-22"
+        },
+        {
+          "name": "Semifinal 02",
+          "pairs": [
+            [
+              3,
+              "winnerB"
+            ],
+            [
+              4,
+              "winnerA"
+            ]
+          ],
+          "refs": [
+            3,
+            4
+          ],
+          "date": "2026-02-28"
+        },
+        {
+          "name": "Final",
+          "pairs": [
+            [
+              "winnerC",
+              "winnerD"
+            ]
+          ],
+          "refs": [
+            5
+          ],
+          "date": "2026-03-07"
+        }
+      ],
+      "qualification": "Parazão overall classification of eliminated quarterfinalists 5–8 and semifinalists 3–4 as specified by REC; winner earns third Pará berth in next Copa do Brasil subject to CBF",
+      "legs": 1,
+      "tie": "direct penalties after draw",
+      "host": "higher Parazão rank first two phases; final venue set by FPF",
+      "bench": 12,
+      "substitutions": 5,
+      "windows": 3,
+      "intervalExcluded": true,
+      "eligibility": "Players who appeared in Parazão, no new registrations after its deadline; new competition registration required",
+      "discipline": "Automatic Parazão suspensions do not carry; tribunal sanctions do",
+      "calendar": {
+        "base": "2026-02-18",
+        "detailedUpdated": "2026-03-01",
+        "status": "V refs 1–4 results listed by federation but not copied; final date corroborated by official financial bulletin",
+        "baseFinalDate": null,
+        "baseTableTypo": "final winner C vs C; REC art7 explicitly C vs D",
+        "originalDateReason": "base flexible windows; no specific delay reason identified"
+      },
+      "limits": "REC art2 typo 2025, edition otherwise explicit; PDF screenshots all failed, official text available. No actual winner or club IDs imported; historical qualification seed still P."
+    },
+    "matrix": {
+      "fields": [
+        "RR revision date/reason",
+        "RR pair/round binding",
+        "RR individual reasons",
+        "Grão-Pará identity/format",
+        "Grão-Pará calendar",
+        "Grão-Pará bench/subs",
+        "Grão-Pará access",
+        "Grão-Pará preSTART qualification binding"
+      ],
+      "statuses": [
+        "V",
+        "P",
+        "P",
+        "V",
+        "V",
+        "V",
+        "V",
+        "P"
+      ],
+      "counts": {
+        "V": 5,
+        "P": 3,
+        "I": 0
+      },
+      "note": "8 targeted fields, not complete country; 5 cup date slots separate from state league count"
+    },
+    "tests": {
+      "json": true,
+      "previousEntriesPreserved": true,
+      "cupCount": true,
+      "revisionCount": true,
+      "runtime": "NP"
+    }
+  },
+  "stateCupCalendarAccessBlock2_20261208": {
+    "scope": "Senior state cups; rules/calendar, historical evidence before START only. Existing club names as source-local labels for historical reconstruction, not new club/roster research or native bindings. No postSTART results, winners or qualifiers copied.",
+    "ES": {
+      "source": "https://futebolcapixaba.com/campeonatos/copa-es-2026/",
+      "baseSource": "https://ge.globo.com/es/futebol/copa-espirito-santo/noticia/2026/04/22/guia-da-copa-espirito-santo-2026-tudo-que-voce-precisa-saber-sobre-o-torneio.ghtml",
+      "profile": "7 rounds 4 matches each, 2+2 SF, single final",
+      "observedSlots": 33,
+      "preStartCompleted": 32,
+      "atStartPending": 1,
+      "sourceLabels": [
+        {
+          "label": 1,
+          "name": "Porto Vitoria F.C.",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 2,
+          "name": "Vitoria F.C.",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 3,
+          "name": "Vilavelhense F.C.",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 4,
+          "name": "Rio Branco F.C.",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 5,
+          "name": "Rio Branco A.C. SAF",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 6,
+          "name": "S.C. Brasil Capixaba",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 7,
+          "name": "Serra F.C.",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 8,
+          "name": "Audax São Mateus",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        }
+      ],
+      "historicalFixtures": [
+        {
+          "round": 1,
+          "date": "2026-04-23",
+          "homeRankLabel": 5,
+          "awayRankLabel": 4,
+          "score": [
+            3,
+            0
+          ],
+          "sourceRow": 64
+        },
+        {
+          "round": 1,
+          "date": "2026-04-28",
+          "homeRankLabel": 8,
+          "awayRankLabel": 7,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 65
+        },
+        {
+          "round": 1,
+          "date": "2026-04-22",
+          "homeRankLabel": 1,
+          "awayRankLabel": 2,
+          "score": [
+            1,
+            3
+          ],
+          "sourceRow": 66
+        },
+        {
+          "round": 1,
+          "date": "2026-04-26",
+          "homeRankLabel": 3,
+          "awayRankLabel": 6,
+          "score": [
+            2,
+            1
+          ],
+          "sourceRow": 67
+        },
+        {
+          "round": 2,
+          "date": "2026-05-06",
+          "homeRankLabel": 1,
+          "awayRankLabel": 5,
+          "score": [
+            3,
+            0
+          ],
+          "sourceRow": 68
+        },
+        {
+          "round": 2,
+          "date": "2026-05-03",
+          "homeRankLabel": 4,
+          "awayRankLabel": 3,
+          "score": [
+            2,
+            0
+          ],
+          "sourceRow": 69
+        },
+        {
+          "round": 2,
+          "date": "2026-05-07",
+          "homeRankLabel": 2,
+          "awayRankLabel": 8,
+          "score": [
+            3,
+            1
+          ],
+          "sourceRow": 70
+        },
+        {
+          "round": 2,
+          "date": "2026-05-02",
+          "homeRankLabel": 7,
+          "awayRankLabel": 6,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 71
+        },
+        {
+          "round": 3,
+          "date": "2026-05-10",
+          "homeRankLabel": 4,
+          "awayRankLabel": 1,
+          "score": [
+            0,
+            1
+          ],
+          "sourceRow": 37
+        },
+        {
+          "round": 3,
+          "date": "2026-05-10",
+          "homeRankLabel": 6,
+          "awayRankLabel": 8,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 61
+        },
+        {
+          "round": 3,
+          "date": "2026-05-13",
+          "homeRankLabel": 5,
+          "awayRankLabel": 2,
+          "score": [
+            2,
+            2
+          ],
+          "sourceRow": 43
+        },
+        {
+          "round": 3,
+          "date": "2026-05-09",
+          "homeRankLabel": 7,
+          "awayRankLabel": 3,
+          "score": [
+            2,
+            3
+          ],
+          "sourceRow": 49
+        },
+        {
+          "round": 4,
+          "date": "2026-05-17",
+          "homeRankLabel": 3,
+          "awayRankLabel": 1,
+          "score": [
+            1,
+            2
+          ],
+          "sourceRow": 38
+        },
+        {
+          "round": 4,
+          "date": "2026-05-20",
+          "homeRankLabel": 2,
+          "awayRankLabel": 7,
+          "score": [
+            3,
+            2
+          ],
+          "sourceRow": 44
+        },
+        {
+          "round": 4,
+          "date": "2026-05-17",
+          "homeRankLabel": 8,
+          "awayRankLabel": 4,
+          "score": [
+            0,
+            0
+          ],
+          "sourceRow": 53
+        },
+        {
+          "round": 4,
+          "date": "2026-05-20",
+          "homeRankLabel": 6,
+          "awayRankLabel": 5,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 57
+        },
+        {
+          "round": 5,
+          "date": "2026-05-28",
+          "homeRankLabel": 5,
+          "awayRankLabel": 3,
+          "score": [
+            1,
+            1
+          ],
+          "sourceRow": 50
+        },
+        {
+          "round": 5,
+          "date": "2026-05-27",
+          "homeRankLabel": 2,
+          "awayRankLabel": 6,
+          "score": [
+            5,
+            0
+          ],
+          "sourceRow": 45
+        },
+        {
+          "round": 5,
+          "date": "2026-05-22",
+          "homeRankLabel": 1,
+          "awayRankLabel": 8,
+          "score": [
+            3,
+            0
+          ],
+          "sourceRow": 39
+        },
+        {
+          "round": 5,
+          "date": "2026-05-24",
+          "homeRankLabel": 4,
+          "awayRankLabel": 7,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 54
+        },
+        {
+          "round": 6,
+          "date": "2026-06-03",
+          "homeRankLabel": 8,
+          "awayRankLabel": 5,
+          "score": [
+            0,
+            4
+          ],
+          "sourceRow": 58
+        },
+        {
+          "round": 6,
+          "date": "2026-05-31",
+          "homeRankLabel": 6,
+          "awayRankLabel": 4,
+          "score": [
+            0,
+            2
+          ],
+          "sourceRow": 55
+        },
+        {
+          "round": 6,
+          "date": "2026-05-30",
+          "homeRankLabel": 7,
+          "awayRankLabel": 1,
+          "score": [
+            1,
+            1
+          ],
+          "sourceRow": 40
+        },
+        {
+          "round": 6,
+          "date": "2026-06-03",
+          "homeRankLabel": 3,
+          "awayRankLabel": 2,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 46
+        },
+        {
+          "round": 7,
+          "date": "2026-06-06",
+          "homeRankLabel": 2,
+          "awayRankLabel": 4,
+          "score": [
+            0,
+            1
+          ],
+          "sourceRow": 47
+        },
+        {
+          "round": 7,
+          "date": "2026-06-06",
+          "homeRankLabel": 3,
+          "awayRankLabel": 8,
+          "score": [
+            2,
+            0
+          ],
+          "sourceRow": 51
+        },
+        {
+          "round": 7,
+          "date": "2026-06-06",
+          "homeRankLabel": 5,
+          "awayRankLabel": 7,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 59
+        },
+        {
+          "round": 7,
+          "date": "2026-06-06",
+          "homeRankLabel": 1,
+          "awayRankLabel": 6,
+          "score": [
+            3,
+            0
+          ],
+          "sourceRow": 41
+        },
+        {
+          "round": "SF1",
+          "date": "2026-06-14",
+          "homeRankLabel": 4,
+          "awayRankLabel": 1,
+          "score": [
+            1,
+            0
+          ],
+          "sourceRow": 72
+        },
+        {
+          "round": "SF1",
+          "date": "2026-06-17",
+          "homeRankLabel": 3,
+          "awayRankLabel": 2,
+          "score": [
+            2,
+            2
+          ],
+          "sourceRow": 73
+        },
+        {
+          "round": "SF2",
+          "date": "2026-06-20",
+          "homeRankLabel": 1,
+          "awayRankLabel": 4,
+          "score": [
+            3,
+            3
+          ],
+          "sourceRow": 74
+        },
+        {
+          "round": "SF2",
+          "date": "2026-06-23",
+          "homeRankLabel": 2,
+          "awayRankLabel": 3,
+          "score": [
+            0,
+            0
+          ],
+          "sourceRow": 75,
+          "penaltyScore": [
+            4,
+            3
+          ]
+        }
+      ],
+      "regularStandings": [
+        {
+          "label": 1,
+          "name": "Porto Vitoria F.C.",
+          "P": 16,
+          "J": 7,
+          "W": 5,
+          "D": 1,
+          "L": 1,
+          "GF": 14,
+          "GA": 5
+        },
+        {
+          "label": 2,
+          "name": "Vitoria F.C.",
+          "P": 13,
+          "J": 7,
+          "W": 4,
+          "D": 1,
+          "L": 2,
+          "GF": 16,
+          "GA": 8
+        },
+        {
+          "label": 3,
+          "name": "Vilavelhense F.C.",
+          "P": 13,
+          "J": 7,
+          "W": 4,
+          "D": 1,
+          "L": 2,
+          "GF": 10,
+          "GA": 8
+        },
+        {
+          "label": 4,
+          "name": "Rio Branco F.C.",
+          "P": 13,
+          "J": 7,
+          "W": 4,
+          "D": 1,
+          "L": 2,
+          "GF": 6,
+          "GA": 4
+        },
+        {
+          "label": 5,
+          "name": "Rio Branco A.C. SAF",
+          "P": 11,
+          "J": 7,
+          "W": 3,
+          "D": 2,
+          "L": 2,
+          "GF": 11,
+          "GA": 7
+        },
+        {
+          "label": 6,
+          "name": "S.C. Brasil Capixaba",
+          "P": 6,
+          "J": 7,
+          "W": 2,
+          "D": 0,
+          "L": 5,
+          "GF": 3,
+          "GA": 13
+        },
+        {
+          "label": 7,
+          "name": "Serra F.C.",
+          "P": 4,
+          "J": 7,
+          "W": 1,
+          "D": 1,
+          "L": 5,
+          "GF": 6,
+          "GA": 10
+        },
+        {
+          "label": 8,
+          "name": "Audax São Mateus",
+          "P": 4,
+          "J": 7,
+          "W": 1,
+          "D": 1,
+          "L": 5,
+          "GF": 2,
+          "GA": 13
+        }
+      ],
+      "finalAtStart": {
+        "date": "2026-07-01",
+        "homeRankLabel": 2,
+        "awayRankLabel": 4,
+        "state": "SCHEDULED",
+        "sourceRow": 76
+      },
+      "originalFinal": "2026-06-27",
+      "rescheduledFinal": "2026-07-01",
+      "reason": "UNKNOWN",
+      "historicalScope": "Group stage and SF completed strictly before 2026-07-01. Final scheduled on START day, no score or winner. Source label ranks are not CE IDs. No historical goal-scorer attribution, card-by-fixture or player data asserted. Binding, CAR snapshot and original reasons P.",
+      "tests": {
+        "regularStandingsRecomputed": true,
+        "all28UnorderedPairs": true,
+        "allTeams7": true,
+        "noDailyCollisions": true,
+        "cutoff": true
+      }
+    },
+    "RS": {
+      "name": "Copa FGF",
+      "source": "https://fgf.com.br/Layout/documentos/69fba6bd035dbrec---copa-fgf-2026.pdf#page=2",
+      "articles": "2,4–5,9–14,16,20,23–24,27",
+      "access": {
+        "normal": {
+          "winner": [
+            "D subject to CBF ratification",
+            "Recopa"
+          ],
+          "runnerUp": "Sul-Sudeste"
+        },
+        "duplicate": "If winner already holds next-year A/B/C/D membership, D to runner-up and regional berth to winner; if runner-up already holds national league membership, D passes to highest eligible final rank below. CONMEBOL exclusion from regional REC remains. Further regional duplicate/empty list unresolved."
+      },
+      "ranking": "1/2 finalists; 3/4 SF losers by points percentage regular+SF; 5–8 regular points percentage",
+      "regularTie": [
+        "W",
+        "GD",
+        "GF",
+        "fewest red",
+        "fewest yellow",
+        "draw"
+      ],
+      "sf": [
+        [
+          "A1",
+          "B2"
+        ],
+        [
+          "B1",
+          "A2"
+        ]
+      ],
+      "sfReturnHost": "group winner",
+      "finalReturnHost": [
+        "cumulative points",
+        "W",
+        "GD",
+        "GF",
+        "fewest red",
+        "fewest yellow",
+        "draw"
+      ],
+      "koTie": [
+        "phase points",
+        "GD",
+        "penalties"
+      ],
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "discipline": "yellow reset after regular, pending bans remain; no further reset",
+      "calendar": {
+        "baseStart": "2026-05-13",
+        "baseEnd": "2026-07-15",
+        "sourceBase": "https://fgf.com.br/noticia/fgf-divulga-regulamento-especifico-e-tabela-da-copa-fgf-2026---trofeu-carlos-caetano-verri--dunga-",
+        "observedFinal": [
+          "2026-07-12",
+          "2026-07-23"
+        ],
+        "observedFinalSource": "https://fgf.com.br/competicoes/profissional/26/2026",
+        "status": "P regular and semifinal exact calendar not recovered; no future outcomes copied; source has 2 and 4 alterations to finals but not their individual reasons."
+      },
+      "limits": "PDF text read, page2 screenshot failed; group and SF links inaccessible; no future entrants/winners imported; preSTART historical result binding still P."
+    },
+    "MS": {
+      "sources": [
+        "https://ge.globo.com/ms/futebol/noticia/2026/09/24/copa-ms-federacao-divulga-regulamento-e-tabela-do-torneio-que-da-vaga-na-copa-do-brasil.ghtml",
+        "https://primeirapagina.com.br/esportes/futebol/copa-ms-2026-times-sul-mato-grossenses-comecam-disputa-por-uma-vaga-na-copa-do-brasil-2027/",
+        "https://ge.globo.com/ms/futebol/copa-ms/noticia/2026/10/27/guia-da-copa-ms-2026-tudo-sobre-o-torneio-que-da-vaga-na-copa-do-brasil-2027.ghtml"
+      ],
+      "teams": 6,
+      "groups": [
+        3,
+        3
+      ],
+      "intragroupLegs": 2,
+      "groupMatches": 12,
+      "qualify": "top2 per group",
+      "sfLegs": 2,
+      "finalLegs": 2,
+      "totalMatches": 18,
+      "returnHost": "better campaign",
+      "koTie": "penalties possible; exact tie sequence P",
+      "groupWindow": [
+        "2026-10-28",
+        "2026-11-15"
+      ],
+      "finalWindowBase": [
+        "2026-11-28",
+        "2026-12-05"
+      ],
+      "access": "winner Copa do Brasil",
+      "limits": "Search-indexed contemporaneous text, pages full-open failed; exact group membership, match days, tie order, amended final window and REC P. 18 is nominal count not observed ledger."
+    },
+    "SC": {
+      "source": "https://fcf.com.br/campeao-da-copa-sc-joinville-opta-por-vaga-na-serie-d-do-brasileiro-2027/",
+      "rule": "Champion chooses Copa do Brasil or Série D for following edition; official FCF announcement explicitly confirms choice. Choice policy for CPU and cascade if both already qualified remain P. Source postSTART actual club and outcome not recorded.",
+      "limits": "Indexed official announcement only; full page failed. No actual 2026 winner/choice assigned to game."
+    },
+    "matrix": {
+      "fields": [
+        "ES exact date profile",
+        "ES historical result ledger before START",
+        "ES START final pending",
+        "ES game ID and historical discipline binding",
+        "ES original date and individual causes",
+        "RS access cascade D",
+        "RS group and KO ranking/hosts",
+        "RS exact calendar",
+        "MS format and nominal count",
+        "MS exact calendar and tie chain",
+        "SC winner choice",
+        "SC CPU and duplicate decision"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "P",
+        "P",
+        "V",
+        "V",
+        "P",
+        "V",
+        "P",
+        "V",
+        "P"
+      ],
+      "counts": {
+        "V": 7,
+        "P": 5,
+        "I": 0
+      },
+      "note": "Targeted fields only; no full country closure. ES 33 observed slots outside 1312 main state league slots. MS 18 nominal, RS final two observed."
+    },
+    "tests": {
+      "JSON": true,
+      "preservation": true,
+      "ES32historical1pending": true,
+      "ESstandings": true,
+      "MSnominalCount": true,
+      "runtime": "NP"
+    }
+  },
+  "stateCupDatesBlock3_20261208": {
+    "scope": "2026 men's senior state selectors; date-slot profiles only, no future results/actual seeds or new club/roster data; GAME_TEMPLATE_2026; first edition source-scheduled vs observed distinguished. Prior 1312 main state league slots unchanged.",
+    "SC": {
+      "sources": [
+        "https://433brazil.com/competicao/1036-copa-santa-catarina/",
+        "https://fcf.com.br/copa-sc-galerabet-2026-sera-aberta-neste-sabado/",
+        "https://chmais.com.br/fcf-divulga-tabela-e-regulamento-especifico-da-copa-santa-catarina-2026/",
+        "https://fcf.com.br/definida-a-tabela-da-final-da-copa-santa-catarina-2026/"
+      ],
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-08-29",
+            "2026-08-30",
+            "2026-08-30",
+            "2026-09-23"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-09-05",
+            "2026-09-05",
+            "2026-09-06",
+            "2026-09-07"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-09-12",
+            "2026-09-12",
+            "2026-09-13",
+            "2026-09-15"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-09-19",
+            "2026-09-19",
+            "2026-09-19",
+            "2026-09-20"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-09-26",
+            "2026-09-26",
+            "2026-09-26",
+            "2026-09-27"
+          ]
+        },
+        {
+          "phase": "R6",
+          "dates": [
+            "2026-10-09",
+            "2026-10-10",
+            "2026-10-10",
+            "2026-10-11"
+          ]
+        },
+        {
+          "phase": "R7",
+          "dates": [
+            "2026-10-16",
+            "2026-10-17",
+            "2026-10-17",
+            "2026-10-18"
+          ]
+        },
+        {
+          "phase": "R8",
+          "dates": [
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-24",
+            "2026-10-24"
+          ]
+        },
+        {
+          "phase": "R9",
+          "dates": [
+            "2026-10-31",
+            "2026-11-01",
+            "2026-11-01",
+            "2026-11-01"
+          ]
+        },
+        {
+          "phase": "SF1",
+          "dates": [
+            "2026-11-07",
+            "2026-11-08"
+          ]
+        },
+        {
+          "phase": "SF2",
+          "dates": [
+            "2026-11-14",
+            "2026-11-15"
+          ]
+        },
+        {
+          "phase": "F1",
+          "dates": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "phase": "F2",
+          "dates": [
+            "2026-11-29"
+          ]
+        }
+      ],
+      "slots": 42,
+      "observedOrPublishedFinalDate": true,
+      "baseFirst": "2026-08-30",
+      "actualFirst": "2026-08-29",
+      "revisions": [
+        {
+          "round": 1,
+          "base": "2026-08-30",
+          "actual": "2026-08-29",
+          "count": 1,
+          "reason": "UNKNOWN"
+        },
+        {
+          "round": 1,
+          "base": "2026-08-30",
+          "actual": "2026-09-23",
+          "count": 1,
+          "reason": "UNKNOWN"
+        }
+      ],
+      "limits": "FCF official R1 explicitly closes 23 September, do not mislabel R5 or auto-sort by date. Secondary fixture list supplies observed dates; last final also official schedule. Remaining original individual date/reason and pair-to-ID P; no future sporting outputs copied."
+    },
+    "PR": {
+      "sources": [
+        "https://federacaopr.com.br/campeonato/profissional/2026/71",
+        "https://federacaopr.com.br/campeonato/base/2026/71/",
+        "https://federacaopr.com.br/noticias/fpf-desmembra-tres-primeiras-rodadas-da-copa-parana-2026/",
+        "https://ge.globo.com/pr/futebol/noticia/2026/08/17/copa-parana-tem-nova-tabela-basica-da-primeira-fase-divulgada-pela-fpf-veja-os-jogos.ghtml"
+      ],
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-08-29",
+            "2026-08-29",
+            "2026-08-30",
+            "2026-09-02"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-09-05",
+            "2026-09-05",
+            "2026-09-07",
+            "2026-09-07"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-09-12",
+            "2026-09-13",
+            "2026-09-13",
+            "2026-09-13"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-09-19",
+            "2026-09-19",
+            "2026-09-20",
+            "2026-09-21"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-09-26",
+            "2026-09-27",
+            "2026-09-27",
+            "2026-09-27"
+          ]
+        },
+        {
+          "phase": "R6",
+          "dates": [
+            "2026-10-02",
+            "2026-10-10",
+            "2026-10-10",
+            "2026-10-11"
+          ]
+        },
+        {
+          "phase": "R7",
+          "dates": [
+            "2026-10-18",
+            "2026-10-18",
+            "2026-10-18",
+            "2026-10-18"
+          ]
+        },
+        {
+          "phase": "QF",
+          "dates": [
+            "2026-10-24",
+            "2026-10-27"
+          ]
+        },
+        {
+          "phase": "SF1",
+          "dates": [
+            "2026-11-01",
+            "2026-11-03"
+          ]
+        },
+        {
+          "phase": "SF2",
+          "dates": [
+            "2026-11-07",
+            "2026-11-08"
+          ]
+        },
+        {
+          "phase": "F1",
+          "dates": [
+            "2026-11-16"
+          ]
+        },
+        {
+          "phase": "F2",
+          "dates": [
+            "2026-11-21"
+          ]
+        }
+      ],
+      "slots": 36,
+      "baseFirstThree": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-08-29",
+            "2026-08-29",
+            "2026-08-30",
+            "2026-09-02"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-09-04",
+            "2026-09-05",
+            "2026-09-07",
+            "2026-09-07"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-09-12",
+            "2026-09-13",
+            "2026-09-13",
+            "2026-09-13"
+          ]
+        }
+      ],
+      "revisions": [
+        {
+          "round": 2,
+          "base": "2026-09-04",
+          "actual": "2026-09-05",
+          "count": 1,
+          "reason": "UNKNOWN"
+        },
+        {
+          "round": 6,
+          "base": "2026-10-10",
+          "actual": "2026-10-02",
+          "count": 1,
+          "reason": "UNKNOWN"
+        }
+      ],
+      "access": "Winner chooses CdB or Sul-Sudeste; if already qualified through state first division, unused right(s) pass to runner-up then following final ranks (FPF release). CPU choice and full multiple-route ordering P.",
+      "limits": "Federation date list retrieved via indexed text; first 12 corroborated by official prior schedule but R2 actual date differs. R6 advance recorded relative to basic round date, individual initial schedule/reason P. No new entrants or actual future results."
+    },
+    "PB": {
+      "sources": [
+        "https://cbnparaiba.com.br/copa-paraiba-2026-confira-equipes-tabela-confrontos-e-regulamento/",
+        "https://paraibaonline.com.br/esportes/noticias/fpf-divulga-tabela-da-copa-paraiba-2026-treze-abre-a-competicao/"
+      ],
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-11-07",
+            "2026-11-08",
+            "2026-11-08"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-11-11",
+            "2026-11-11",
+            "2026-11-11"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-11-14",
+            "2026-11-15",
+            "2026-11-15"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-11-18",
+            "2026-11-18",
+            "2026-11-19"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-11-22",
+            "2026-11-22",
+            "2026-11-22"
+          ]
+        },
+        {
+          "phase": "SF",
+          "dates": [
+            "2026-11-25",
+            "2026-11-26"
+          ]
+        },
+        {
+          "phase": "F1",
+          "dates": [
+            "2026-11-29"
+          ]
+        },
+        {
+          "phase": "F2",
+          "dates": [
+            "2026-12-06"
+          ]
+        }
+      ],
+      "slots": 19,
+      "baseFinalEnd": "2026-12-05",
+      "listedFinalEnd": "2026-12-06",
+      "lastFinalStatus": "published updated date, not independent completed-game verification",
+      "regularTie": [
+        "wins",
+        "GD",
+        "GF",
+        "fewest red",
+        "fewest yellow",
+        "draw"
+      ],
+      "limits": "15 regular dates match September schedule; SF and final dates updated as of Nov30. Last date listed without score, reason unknown. Exact pair binding and last final completion not certified. No future results."
+    },
+    "SE": {
+      "sources": [
+        "https://fsf-se.com.br/falcon-e-lagarto-vencem-na-rodada-de-abertura-da-copa-lotese/",
+        "https://redatorchefe.com.br/copa-lotese-2a-rodada-e-encerrada-com-vitorias-da-desportiva-aracaju-e-falcon/",
+        "https://lagartense.com.br/em-audiencia-publica-comissao-estadual-divulga-escala-de-arbitragem-para-3a-rodada-da-copa-lotese/",
+        "https://fsf-se.com.br/desportiva-aracaju-falcon-e-guarany-vencem-na-4a-rodada-da-copa-lotese/",
+        "https://fsf-se.com.br/falcon-desportiva-aracaju-atletico-gloriense-e-lagarto-estao-nas-semifinais-da-copa-lotese/",
+        "https://fsf-se.com.br/fsf-divulga-detalhes-da-decisao-da-copa-lotese/",
+        "https://fixnews.com.br/fsf-transfere-inicio-da-copa-lotese/"
+      ],
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-07-29",
+            "2026-07-29",
+            "2026-07-29"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-08-01",
+            "2026-08-01",
+            "2026-08-01"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-08-05",
+            "2026-08-05",
+            "2026-08-05"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-08-08",
+            "2026-08-08",
+            "2026-08-10"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-08-13",
+            "2026-08-13",
+            "2026-08-13"
+          ]
+        },
+        {
+          "phase": "SF",
+          "dates": [
+            "2026-08-18",
+            "2026-08-19"
+          ]
+        },
+        {
+          "phase": "F1",
+          "dates": [
+            "2026-08-23"
+          ]
+        },
+        {
+          "phase": "F2",
+          "dates": [
+            "2026-08-30"
+          ]
+        }
+      ],
+      "slots": 19,
+      "baseFirst": "2026-07-25",
+      "actualFirst": "2026-07-29",
+      "revisionReason": "operational and logistical adjustments of participating teams (20 July bulletin quoted by Fix News)",
+      "simultaneousLastRound": true,
+      "limits": "R3 and SF dates announced; no separate completed-match confirmation on every slot. R5 home-venue reversal in successive announcements not resolved; no game IDs or future results."
+    },
+    "matrix": {
+      "fields": [
+        "SC date profile",
+        "PR date profile",
+        "PB date profile",
+        "SE date profile",
+        "SC pair and reasons",
+        "PR pair and reasons",
+        "PB pair and reasons",
+        "SE pair and remaining reasons",
+        "PB regular ranking",
+        "PR duplicate route"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "P",
+        "P",
+        "P",
+        "P",
+        "V",
+        "V"
+      ],
+      "counts": {
+        "V": 6,
+        "P": 4,
+        "I": 0
+      },
+      "note": "116 date slots of which some published schedule dates not individually verified played; V only date-profile coverage, not complete fixture ledger."
+    },
+    "tests": {
+      "JSON": true,
+      "counts": true,
+      "preservation": true,
+      "noFutureScores": true,
+      "runtime": "NP"
+    }
+  },
+  "stateCupDatesAndHistoryBlock4_20261208": {
+    "scope": "2026 men's senior state cups, date evidence and minimal historical preSTART fixture facts. No new club/roster research, source-local labels not game IDs. No result or winner from July 1 onward. No active CE changes.",
+    "RS": {
+      "sources": [
+        "https://rsssfbrasil.com/tablesr/rs2026cup.htm",
+        "https://futeboldegoyaz.com.br/campeonatos/1716/edicao?aba=es",
+        "https://fgf.com.br/competicoes/profissional/26/2026"
+      ],
+      "sourceLocalLabels": [
+        {
+          "label": 1,
+          "name": "Gramadense",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 2,
+          "name": "Santa Cruz (Santa Cruz do Sul)",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 3,
+          "name": "Monsoon",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 4,
+          "name": "Brasil (Farroupilha)",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 5,
+          "name": "Brasil (Pelotas)",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 6,
+          "name": "Bagé",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 7,
+          "name": "Guarany (Bagé)",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        },
+        {
+          "label": 8,
+          "name": "Farroupilha (Pelotas)",
+          "kind": "SOURCE_LOCAL_NOT_GAME_ID"
+        }
+      ],
+      "historicalFixtures": [
+        {
+          "round": 1,
+          "date": "2026-05-13",
+          "homeLabel": 5,
+          "awayLabel": 7,
+          "score": [
+            2,
+            0
+          ]
+        },
+        {
+          "round": 1,
+          "date": "2026-05-13",
+          "homeLabel": 6,
+          "awayLabel": 8,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 1,
+          "date": "2026-05-13",
+          "homeLabel": 1,
+          "awayLabel": 2,
+          "score": [
+            1,
+            2
+          ]
+        },
+        {
+          "round": 1,
+          "date": "2026-05-20",
+          "homeLabel": 4,
+          "awayLabel": 3,
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-05-20",
+          "homeLabel": 7,
+          "awayLabel": 6,
+          "score": [
+            0,
+            1
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-05-21",
+          "homeLabel": 8,
+          "awayLabel": 5,
+          "score": [
+            0,
+            1
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-05-23",
+          "homeLabel": 2,
+          "awayLabel": 4,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 2,
+          "date": "2026-05-24",
+          "homeLabel": 3,
+          "awayLabel": 1,
+          "score": [
+            1,
+            2
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-05-27",
+          "homeLabel": 7,
+          "awayLabel": 8,
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-05-27",
+          "homeLabel": 5,
+          "awayLabel": 6,
+          "score": [
+            1,
+            0
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-05-30",
+          "homeLabel": 1,
+          "awayLabel": 4,
+          "score": [
+            2,
+            2
+          ]
+        },
+        {
+          "round": 3,
+          "date": "2026-05-30",
+          "homeLabel": 2,
+          "awayLabel": 3,
+          "score": [
+            3,
+            1
+          ]
+        },
+        {
+          "round": 4,
+          "date": "2026-06-03",
+          "homeLabel": 8,
+          "awayLabel": 7,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 4,
+          "date": "2026-06-04",
+          "homeLabel": 6,
+          "awayLabel": 5,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 4,
+          "date": "2026-06-07",
+          "homeLabel": 4,
+          "awayLabel": 1,
+          "score": [
+            0,
+            1
+          ]
+        },
+        {
+          "round": 4,
+          "date": "2026-06-08",
+          "homeLabel": 3,
+          "awayLabel": 2,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 5,
+          "date": "2026-06-10",
+          "homeLabel": 5,
+          "awayLabel": 8,
+          "score": [
+            4,
+            0
+          ]
+        },
+        {
+          "round": 5,
+          "date": "2026-06-11",
+          "homeLabel": 1,
+          "awayLabel": 3,
+          "score": [
+            1,
+            0
+          ]
+        },
+        {
+          "round": 5,
+          "date": "2026-06-14",
+          "homeLabel": 6,
+          "awayLabel": 7,
+          "score": [
+            1,
+            2
+          ]
+        },
+        {
+          "round": 5,
+          "date": "2026-06-14",
+          "homeLabel": 4,
+          "awayLabel": 2,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": 6,
+          "date": "2026-06-17",
+          "homeLabel": 3,
+          "awayLabel": 4,
+          "score": [
+            2,
+            1
+          ]
+        },
+        {
+          "round": 6,
+          "date": "2026-06-17",
+          "homeLabel": 2,
+          "awayLabel": 1,
+          "score": [
+            2,
+            2
+          ]
+        },
+        {
+          "round": 6,
+          "date": "2026-06-17",
+          "homeLabel": 8,
+          "awayLabel": 6,
+          "score": [
+            1,
+            2
+          ]
+        },
+        {
+          "round": 6,
+          "date": "2026-06-17",
+          "homeLabel": 7,
+          "awayLabel": 5,
+          "score": [
+            3,
+            3
+          ]
+        },
+        {
+          "round": "SF1",
+          "date": "2026-06-27",
+          "homeLabel": 2,
+          "awayLabel": 5,
+          "score": [
+            1,
+            1
+          ]
+        },
+        {
+          "round": "SF1",
+          "date": "2026-06-27",
+          "homeLabel": 6,
+          "awayLabel": 1,
+          "score": [
+            0,
+            1
+          ]
+        }
+      ],
+      "regularStandings": [
+        {
+          "label": 1,
+          "name": "Gramadense",
+          "group": "A",
+          "P": 11,
+          "J": 6,
+          "W": 3,
+          "D": 2,
+          "L": 1,
+          "GF": 9,
+          "GA": 7
+        },
+        {
+          "label": 2,
+          "name": "Santa Cruz (Santa Cruz do Sul)",
+          "group": "A",
+          "P": 10,
+          "J": 6,
+          "W": 2,
+          "D": 4,
+          "L": 0,
+          "GF": 10,
+          "GA": 7
+        },
+        {
+          "label": 3,
+          "name": "Monsoon",
+          "group": "A",
+          "P": 5,
+          "J": 6,
+          "W": 1,
+          "D": 2,
+          "L": 3,
+          "GF": 5,
+          "GA": 8
+        },
+        {
+          "label": 4,
+          "name": "Brasil (Farroupilha)",
+          "group": "A",
+          "P": 4,
+          "J": 6,
+          "W": 0,
+          "D": 4,
+          "L": 2,
+          "GF": 5,
+          "GA": 7
+        },
+        {
+          "label": 5,
+          "name": "Brasil (Pelotas)",
+          "group": "B",
+          "P": 14,
+          "J": 6,
+          "W": 4,
+          "D": 2,
+          "L": 0,
+          "GF": 12,
+          "GA": 4
+        },
+        {
+          "label": 6,
+          "name": "Bagé",
+          "group": "B",
+          "P": 8,
+          "J": 6,
+          "W": 2,
+          "D": 2,
+          "L": 2,
+          "GF": 6,
+          "GA": 6
+        },
+        {
+          "label": 7,
+          "name": "Guarany (Bagé)",
+          "group": "B",
+          "P": 6,
+          "J": 6,
+          "W": 1,
+          "D": 3,
+          "L": 2,
+          "GF": 6,
+          "GA": 8
+        },
+        {
+          "label": 8,
+          "name": "Farroupilha (Pelotas)",
+          "group": "B",
+          "P": 3,
+          "J": 6,
+          "W": 0,
+          "D": 3,
+          "L": 3,
+          "GF": 3,
+          "GA": 9
+        }
+      ],
+      "atStartPending": [
+        {
+          "phase": "SF2",
+          "date": "2026-07-04",
+          "homeLabel": 5,
+          "awayLabel": 2,
+          "state": "SCHEDULED"
+        },
+        {
+          "phase": "SF2",
+          "date": "2026-07-05",
+          "homeLabel": 1,
+          "awayLabel": 6,
+          "state": "SCHEDULED"
+        },
+        {
+          "phase": "F1",
+          "date": "2026-07-12",
+          "home": "TBD_BY_CE",
+          "away": "TBD_BY_CE",
+          "state": "WAIT_QUALIFICATION"
+        },
+        {
+          "phase": "F2",
+          "date": "2026-07-23",
+          "home": "TBD_BY_CE",
+          "away": "TBD_BY_CE",
+          "state": "WAIT_QUALIFICATION"
+        }
+      ],
+      "preStartCompleted": 26,
+      "slots": 30,
+      "limits": "RSSSF full indexed text; page direct open failed. Partial independent secondary agrees with selected historical matches; official FGF confirms final dates only. Standings recomputed match RSSSF; 24 directed regular pairings, six games per club, no same-day duplicates. Match cards, player attribution, native IDs, official group/SF ledger and individual original date reasons not certified. Future final identities deliberately omitted."
+    },
+    "CE": {
+      "source": "https://www.futebolcearense.com.br/2010/downloads/arquivos/arquivo_11261.pdf",
+      "issued": "2026-08-21",
+      "updated": "2026-11-30",
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-10-31",
+            "2026-11-01",
+            "2026-11-02"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-11-07",
+            "2026-11-09",
+            "2026-11-14"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-11-14",
+            "2026-11-15",
+            "2026-11-17"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-11-18",
+            "2026-11-18",
+            "2026-11-19"
+          ]
+        },
+        {
+          "phase": "R6",
+          "dates": [
+            "2026-11-22",
+            "2026-11-22",
+            "2026-11-22"
+          ]
+        },
+        {
+          "phase": "QF",
+          "dates": [
+            "2026-11-25",
+            "2026-11-26"
+          ]
+        },
+        {
+          "phase": "SF",
+          "dates": [
+            "2026-11-29",
+            "2026-11-30"
+          ]
+        },
+        {
+          "phase": "F",
+          "dates": [
+            "2026-12-05"
+          ]
+        }
+      ],
+      "refsByPhase": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          9,
+          8
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14,
+          15
+        ],
+        [
+          16,
+          17,
+          18
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          23
+        ]
+      ],
+      "slots": 23,
+      "originalBase": {
+        "QF": "2026-11-25",
+        "SF": "2026-11-29",
+        "F": "2026-12-06"
+      },
+      "changes": [
+        [
+          "QF",
+          19,
+          "2026-11-25",
+          "2026-11-26"
+        ],
+        [
+          "SF",
+          22,
+          "2026-11-29",
+          "2026-11-30"
+        ],
+        [
+          "F",
+          23,
+          "2026-12-06",
+          "2026-12-05"
+        ]
+      ],
+      "finalDateConfirmed": "https://jogosfutebol.com.br/campeonatos/copa-fares-lopes/2026",
+      "limits": "FCF official detailed table text available, screenshot pages0/1 failed. Final date corroborated by secondary completed fixture report, no score copied. Generic TV/stadium policy not specific reason for changes. Preserve overlapping round2/4 on Nov14; native binding P."
+    },
+    "MS": {
+      "sources": [
+        "https://ge.globo.com/ms/futebol/noticia/2026/09/24/copa-ms-federacao-divulga-regulamento-e-tabela-do-torneio-que-da-vaga-na-copa-do-brasil.ghtml",
+        "https://ge.globo.com/ms/futebol/copa-ms/noticia/2026/11/16/copa-ms-ffms-divulga-datas-e-horarios-das-semifinais-confira-os-jogos.ghtml",
+        "https://ge.globo.com/ms/futebol/copa-ms/noticia/2026/11/23/copa-ms-ffms-define-datas-e-horarios-das-finais-entre-naviraiense-e-dourados.ghtml",
+        "https://minutelab.com.br/competicoes/copa-ms/2026"
+      ],
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-10-28",
+            "2026-10-28"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-11-01",
+            "2026-11-01"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-11-04",
+            "2026-11-04"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-11-07",
+            "2026-11-08"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-11-11",
+            "2026-11-11"
+          ]
+        },
+        {
+          "phase": "R6",
+          "dates": [
+            "2026-11-15",
+            "2026-11-15"
+          ]
+        },
+        {
+          "phase": "SF1",
+          "dates": [
+            "2026-11-18",
+            "2026-11-18"
+          ]
+        },
+        {
+          "phase": "SF2",
+          "dates": [
+            "2026-11-22",
+            "2026-11-22"
+          ]
+        },
+        {
+          "phase": "F1",
+          "dates": [
+            "2026-11-29"
+          ]
+        },
+        {
+          "phase": "F2",
+          "dates": [
+            "2026-12-06"
+          ]
+        }
+      ],
+      "slots": 18,
+      "qualifySF": [
+        [
+          "A1",
+          "B2"
+        ],
+        [
+          "B1",
+          "A2"
+        ]
+      ],
+      "ko": "two legs, aggregate tie direct penalties, better campaign returns home, no ranking advantage",
+      "revision": [
+        [
+          "SF2",
+          "2026-11-21",
+          "2026-11-22",
+          2
+        ],
+        [
+          "F1",
+          "2026-11-28",
+          "2026-11-29",
+          1
+        ]
+      ],
+      "limits": "Published federation schedule via press, partial observed group results confirm listed dates. All 18 calendar slots present but exact completion per fixture and reason for revisions not certified. No future seeds or results."
+    },
+    "MT": {
+      "sources": [
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2416",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2511",
+        "https://canalnacoruja.com/competicoes/copa-fmf/"
+      ],
+      "knownSlots": 9,
+      "nominalTotal": 37,
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-09-12",
+            "2026-09-13",
+            "2026-09-13",
+            "2026-09-16"
+          ]
+        },
+        {
+          "phase": "SF1",
+          "dates": [
+            "2026-10-29",
+            "2026-10-31"
+          ]
+        },
+        {
+          "phase": "SF2",
+          "dates": [
+            "2026-11-04",
+            "2026-11-06"
+          ]
+        },
+        {
+          "phase": "F",
+          "dates": [
+            "2026-11-10"
+          ]
+        }
+      ],
+      "revision": {
+        "R1": "one match 13→16 September, reason unknown"
+      },
+      "limits": "SF2 dates scheduled, others observed. 28 regular slots remain not collected; no inference from aggregate standings. Calendar P."
+    },
+    "matrix": {
+      "fields": [
+        "RS date profile",
+        "RS preSTART historical fixtures",
+        "RS initial table/KO pending",
+        "RS native binding/discipline",
+        "CE official calendar",
+        "CE reasons and ID",
+        "MS schedule",
+        "MS KO rule",
+        "MS actual binding/reasons",
+        "MT dates"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "P",
+        "V",
+        "P",
+        "V",
+        "V",
+        "P",
+        "P"
+      ],
+      "counts": {
+        "V": 6,
+        "P": 4,
+        "I": 0
+      },
+      "note": "71 complete date-profile slots RS30+CE23+MS18, plus MT9 partial =80 slots; some dates published schedules rather than actual individual completed games; not whole country."
+    },
+    "tests": {
+      "JSON": true,
+      "preservation": true,
+      "RS26history4future": true,
+      "RSstandings": true,
+      "RSdirectedPairs24": true,
+      "noDailyCollisions": true,
+      "cutoff": true,
+      "counts": true,
+      "runtime": "NP"
+    }
+  },
+  "stateCupDatesBlock5MT20261208": {
+    "scope": "Men's senior Copa FMF Mato Grosso 2026, not Maranhão, Copa Verde or women/youth. GAME_TEMPLATE_2026; no future sporting outputs, entrants or roster data.",
+    "MT": {
+      "federationSources": [
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2416",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2425",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2433",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2444",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2446",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2454",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2458",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2468",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2477",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2481",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2486",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2493",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2498",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2503",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2507",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2511",
+        "https://www.fmfmt.com.br/pt/noticias/view.php?id=2553"
+      ],
+      "secondarySource": "https://canalnacoruja.com/competicoes/copa-fmf/",
+      "rounds": [
+        {
+          "phase": "R1",
+          "dates": [
+            "2026-09-12",
+            "2026-09-13",
+            "2026-09-13",
+            "2026-09-16"
+          ]
+        },
+        {
+          "phase": "R2",
+          "dates": [
+            "2026-09-17",
+            "2026-09-19",
+            "2026-09-19",
+            "2026-09-20"
+          ]
+        },
+        {
+          "phase": "R3",
+          "dates": [
+            "2026-09-23",
+            "2026-09-23"
+          ]
+        },
+        {
+          "phase": "R4",
+          "dates": [
+            "2026-09-26",
+            "2026-09-27",
+            "2026-09-27",
+            "2026-09-27"
+          ]
+        },
+        {
+          "phase": "R5",
+          "dates": [
+            "2026-09-30",
+            "2026-09-30"
+          ]
+        },
+        {
+          "phase": "R6",
+          "dates": [
+            "2026-09-30",
+            "2026-10-03",
+            "2026-10-03",
+            "2026-10-14"
+          ]
+        },
+        {
+          "phase": "R7",
+          "dates": [
+            "2026-10-07",
+            "2026-10-07"
+          ]
+        },
+        {
+          "phase": "R8",
+          "dates": [
+            "2026-10-10",
+            "2026-10-10",
+            "2026-10-11",
+            "2026-10-11"
+          ]
+        },
+        {
+          "phase": "R9",
+          "dates": [
+            "2026-10-14",
+            "2026-10-18"
+          ]
+        },
+        {
+          "phase": "R10",
+          "dates": [
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-24",
+            "2026-10-24"
+          ]
+        },
+        {
+          "phase": "SF1",
+          "dates": [
+            "2026-10-29",
+            "2026-10-31"
+          ]
+        },
+        {
+          "phase": "SF2",
+          "dates": [
+            "2026-11-04",
+            "2026-11-06"
+          ]
+        },
+        {
+          "phase": "F",
+          "dates": [
+            "2026-11-10"
+          ]
+        }
+      ],
+      "slots": 37,
+      "groupStageSlots": 32,
+      "newSlots": 28,
+      "groupSchedule": {
+        "groups": [
+          5,
+          4
+        ],
+        "legs": 2,
+        "nominalRounds": 10,
+        "slotsPerRound": [
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4
+        ],
+        "groupARounds": 10,
+        "groupBRounds": 6,
+        "groupBRoundLabels": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "groupBNote": "Derived from federation explicit fixture labels; no artificial renumbering. Dates partly published schedule, not all completed-game confirmation."
+      },
+      "notableRevisions": [
+        {
+          "phase": "R1",
+          "base": "2026-09-13",
+          "observed": "2026-09-16",
+          "reason": "UNKNOWN",
+          "count": 1
+        },
+        {
+          "phase": "R6",
+          "observed": "2026-09-30",
+          "note": "advance before Oct3; precise prior date unknown"
+        },
+        {
+          "phase": "R6",
+          "observed": "2026-10-14",
+          "note": "after R8; prior date and individual cause unknown"
+        }
+      ],
+      "schedulePolicy": "FMF states 66h athlete interval, CBF/CONMEBOL/FIFA calendars, venue, travel and broadcast; not individual reasons or authorization for game day-level rest exceptions. No two matches per club per day in CE.",
+      "koSchedule": "FMF announced semifinal 29/31 Oct, 4/6 Nov, final 10 Nov, final observed. No postSTART winners or result data.",
+      "excluded": [
+        "FMF search result PDF titled FEMININO 2026 (not this competition); not used",
+        "Secondary zerozero groups/round inconsistencies not used to override FMF official report."
+      ],
+      "limits": "All 37 dates recovered; some are federation schedules, exact pair-game-ID binding, reasons, eligibility/qualification duplicates, detailed tiebreak and game integration P. No claim full regulatory or actual fixture closure."
+    },
+    "matrix": {
+      "fields": [
+        "MT 37-slot date profile",
+        "MT nominal round topology",
+        "MT calendar scheduling constraints",
+        "MT actual pair/ID and individual reason audit",
+        "MT full REC sport tie/cascade"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "P",
+        "P"
+      ],
+      "counts": {
+        "V": 3,
+        "P": 2,
+        "I": 0
+      },
+      "note": "37 total, 28 new since block4; date-profile not all actual-match certification."
+    },
+    "tests": {
+      "JSON": true,
+      "preservation": true,
+      "priorNineUnchanged": true,
+      "groupCount32": true,
+      "total37": true,
+      "noFutureScores": true,
+      "runtime": "NP"
+    }
   }
 }

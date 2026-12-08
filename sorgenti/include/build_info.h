@@ -404,7 +404,10 @@
  * Copa Simon Bolivar by department, Copa Pacena, promotion play-off, pool by
  * area); OG league shell capped at 64 rows; league zones on the match board.
  * Argentina and the TEST-club/administrative-result removal in the same tree. */
-#define SWOS_EXPANDED_VERSION "00.13.408"
+/* v00.13.409: the off-file pool clubs (e.g. ITALY_POOL.json) are loaded in the CE
+ * catalogue; Italian pool squads filled to 30 with TEST players. */
+/* v00.13.410: career header shows the next league season once the last one is archived. */
+#define SWOS_EXPANDED_VERSION "00.13.410"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

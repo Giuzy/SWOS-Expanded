@@ -654,6 +654,11 @@ int ExpCe_LoadLeaguePools(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueExchanges(const char *json,int len,uint16_t world);
 /* v331: real substitution regulation per league row ("match_override" in league_calendar.json). */
 int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world);
+/* "squad_limits" on a league_calendar.json row -> definitions loaded, -1 on a malformed block. */
+int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
+/* 1 = this definition limits the nominated squad. */
+struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age; };
+int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);
 /* the shared pool clubs of (country, division): stable keys, replaces the list. */

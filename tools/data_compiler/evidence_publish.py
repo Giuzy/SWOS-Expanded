@@ -2422,6 +2422,7 @@ def structure_run(country, apply=False, years=2, root=ROOT):
         shutil.copytree(root / 'data_json', work / 'data_json')
         added = adopt.apply_structure(work, country, notes, root)
         added += adopt.viewer_links(work, country, load_approval(country, root), notes)
+        added += adopt.squad_limits(work, country, load_approval(country, root), notes)
         if not load_approval(country, root).get('areaExchange'):    # a two-tier native family enters with its clubs
             added += adopt.native_leagues(work, country, load_approval(country, root), notes, root)
             added += adopt.ce_definitions(work, country, load_approval(country, root), notes)

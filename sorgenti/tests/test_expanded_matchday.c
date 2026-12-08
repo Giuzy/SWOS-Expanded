@@ -16,5 +16,20 @@ int main(void) {
     r[0].available=1;r[3].available=1;
     for(unsigned i=11;i<32;i++)r[i].available=0;
     assert(ExpMd_Build(r,32,15,&o)&&o.count==11);
+    /* squad limits: 4 foreigners and 3 over age in the nomination, 2 young starters */
+    const ExpMdLimits lim={4,3,2,69,20,28};
+    for(unsigned i=0;i<32;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
+    for(unsigned i=1;i<=7;i++)r[i].flags=EXP_MD_FOREIGN;
+    for(unsigned i=8;i<=12;i++)r[i].flags=EXP_MD_VETERAN;
+    r[25].flags=r[26].flags=EXP_MD_YOUNG;
+    assert(ExpMd_BuildLimited(r,30,12,&lim,&o)&&o.count==23);
+    {unsigned f=0,v=0,y=0,k=0;for(unsigned i=0;i<o.count;i++){const uint8_t g=r[o.order[i]].flags;
+        if(g&EXP_MD_FOREIGN)++f;if(g&EXP_MD_VETERAN)++v;if(i<11&&(g&EXP_MD_YOUNG))++y;if(i<11&&!r[o.order[i]].role)++k;}
+     assert(f==4 && v==3 && y==2 && k==1);}
+    /* without limits the nomination is the roster order */
+    assert(ExpMd_BuildLimited(r,30,12,NULL,&o));for(unsigned i=0;i<o.count;i++)assert(o.order[i]==i);
+    /* too few eligible players: the limited build refuses, the caller plays without limits */
+    for(unsigned i=0;i<30;i++)r[i].flags=EXP_MD_FOREIGN;
+    assert(!ExpMd_BuildLimited(r,30,12,&lim,&o) && ExpMd_Build(r,30,12,&o));
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

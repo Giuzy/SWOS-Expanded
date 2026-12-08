@@ -61,6 +61,8 @@ int16_t GetPlayerPrice(TeamFile *teamFile, PlayerFile *playerFile, uint16_t play
 #ifdef SWOS_SDL_BUILD
 int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,uint16_t discipline,int computer,uint16_t *out);
 #endif
+#include "expanded_matchday.h"
+void MatchSim_SetSquadLimits(const ExpMdLimits *limits,uint8_t (*flags)(const PlayerFile *));
 int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode);
 void MatchSim_EndMatchday(void);
 void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away);

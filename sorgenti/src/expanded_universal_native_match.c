@@ -21,6 +21,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SDL.h> /* timer/main thread scope published atomically */
+#include <dirent.h>
+#include "mjson.h"
+#include "swos_io.h"
+#include "expanded_matchday.h"
 static uint64_t s_md_prepared_event;   /* v00.13.376 matchday order kept from NativePrepare */
 
 extern uint16_t _gameType, _exitGameFlag, _gameCanceled, _isCareer;
@@ -176,6 +180,106 @@ static int exp_native_prepare_inner(ExpandedUniversalNativeMatch *context,
                                     const ExpandedUniversalFixture *fixture);
 static void pd_restore(void);
 static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileEx *away);
+/* v00.13.410 squad limits of the fixture (data: "squad_limits" of its league). The game's player
+ * records carry no birth date: an optional "birth_year" in teams/ and squad_extras/ JSON gives it,
+ * keyed by name and nationality. An unknown age counts neither as young nor as over age. */
+typedef struct { uint32_t key;uint16_t year; } ExpBirth;
+static ExpBirth *s_births;
+static unsigned s_nbirths,s_birth_cap;
+static ExpMdLimits s_squad_limits;
+static uint16_t s_squad_season;
+static uint32_t birth_key(const char *name,uint8_t nationality)
+{
+    uint32_t h=2166136261u^nationality;
+    for(unsigned i=0;i<23u && name[i];++i)h=(h^(uint8_t)name[i])*16777619u;
+    return h;
+}
+static void birth_scan_file(const char *path)
+{
+    FILE *f=fopen(path,"rb");
+    long size;
+    char *text,*p;
+    if(!f)return;
+    if(fseek(f,0,SEEK_END) || (size=ftell(f))<=0 || fseek(f,0,SEEK_SET) ||
+       !(text=(char *)malloc((size_t)size+1u))){fclose(f);return;}
+    if(fread(text,1,(size_t)size,f)!=(size_t)size)size=0;
+    fclose(f);
+    text[size]=0;
+    /* one player = the innermost object holding "birth_year" */
+    for(p=text;(p=strstr(p,"\"birth_year\""))!=NULL;++p) {
+        char *a=p,*z=p,name[24];
+        double year=0,nationality=0;
+        while(a>text && *a!='{')--a;
+        while(*z && *z!='}')++z;
+        if(*a!='{' || !*z ||
+           mjson_get_string(a,(int)(z-a+1),"$.player_name",name,sizeof name)<=0 ||
+           mjson_get_number(a,(int)(z-a+1),"$.nationality",&nationality)<=0 ||
+           mjson_get_number(a,(int)(z-a+1),"$.birth_year",&year)<=0 || year<1900 || year>2200)continue;
+        if(s_nbirths==s_birth_cap) {
+            const unsigned cap=s_birth_cap?s_birth_cap*2u:1024u;
+            ExpBirth *grown=(ExpBirth *)realloc(s_births,cap*sizeof *grown);
+            if(!grown)break;
+            s_births=grown;s_birth_cap=cap;
+        }
+        s_births[s_nbirths].key=birth_key(name,(uint8_t)nationality);
+        s_births[s_nbirths++].year=(uint16_t)year;
+    }
+    free(text);
+}
+static void birth_load(void)
+{
+    static const char *const folder[2]={"data_json/worlds/2627/teams","data_json/worlds/2627/squad_extras"};
+    static int loaded;
+    if(loaded)return;
+    loaded=1;
+    for(unsigned k=0;k<2u;++k) {
+        char dir[512],path[800];
+        DIR *d=opendir(swos_data_path(folder[k],dir,(uint32_t)sizeof dir));
+        if(!d)continue;
+        for(struct dirent *e=readdir(d);e;e=readdir(d)) {
+            if(!strstr(e->d_name,".json"))continue;
+            snprintf(path,sizeof path,"%s/%s",swos_data_path(folder[k],dir,(uint32_t)sizeof dir),e->d_name);
+            birth_scan_file(path);
+        }
+        closedir(d);
+    }
+    fprintf(stderr,"[matchday] BIRTH_YEARS players=%u\n",s_nbirths);
+}
+static uint8_t squad_flags(const PlayerFile *pf)
+{
+    const uint8_t nationality=(uint8_t)pf->nationality;
+    uint8_t flags=0u;
+    uint32_t key;
+    /* a TEST player is not a person: never a foreigner, never an age */
+    if(!strncmp((const char *)pf->playerName,"TEST",5))return 0u;
+    if(nationality!=s_squad_limits.home_nationality)flags|=EXP_MD_FOREIGN;
+    key=birth_key((const char *)pf->playerName,nationality);
+    for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key) {
+        const unsigned age=s_squad_season>s_births[i].year?(unsigned)(s_squad_season-s_births[i].year):0u;
+        if(age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
+        if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
+        break;
+    }
+    return flags;
+}
+static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *home,TeamFileEx *away,
+                          unsigned bench,int16_t mode)
+{
+    struct ExpCeSquadLimits l;
+    ExpandedWorldDate start={0};
+    int ok;
+    if(fixture && ExpCe_SquadLimits(fixture->key.edition.competition.stable_competition,&l) &&
+       ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
+        birth_load();
+        s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
+                                     l.young_age,l.veteran_age};
+        s_squad_season=start.year;
+        MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
+    }
+    ok=MatchSim_BeginMatchday(home,away,bench,mode);
+    MatchSim_SetSquadLimits(NULL,NULL);
+    return ok;
+}
 /* v00.13.359: a cancelled preparation never leaves a temporary suspension mark */
 int ExpandedUniversal_NativePrepare(
     ExpandedUniversalNativeMatch *context,
@@ -267,7 +371,7 @@ static int exp_native_prepare_inner(
     {
         ExpandedFixtureScore historical;
         if(!ExpCe_HistoricalResult(fixture,&historical)) {
-            int ok=MatchSim_BeginMatchday(context->home,context->away,
+            int ok=begin_matchday(fixture,context->home,context->away,
                 (unsigned)context->maximum_substitutes,(int16_t)context->match_parameters);
             /* v00.13.376: an unattended match runs right after this preparation with
              * the same rosters, marks and rules: keep the proven matchday order for
@@ -914,7 +1018,7 @@ static int exp_native_run_inner(
     {   const int reuse=!c->interactive && s_md_prepared_event && s_md_prepared_event==fixture->event_id &&
                         MatchSim_MatchdayOrder(c->home) && MatchSim_MatchdayOrder(c->away);
         s_md_prepared_event=0u;
-        if(!reuse && !MatchSim_BeginMatchday(c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
+        if(!reuse && !begin_matchday(fixture,c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
     }
     MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
     if(!c->interactive) {

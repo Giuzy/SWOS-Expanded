@@ -219,6 +219,11 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                         fprintf(stderr,"[ce-engine] LEAGUE_MATCH_OVERRIDES definitions=%d\n",mo);
                         if(mo<0)po=-1;
                     }
+                    if(po>=0) {  /* v00.13.410: squad limits of a league (foreigners / ages) */
+                        const int sl=ExpCe_LoadLeagueSquadLimits(bytes,(int)size,world);
+                        fprintf(stderr,"[ce-engine] LEAGUE_SQUAD_LIMITS definitions=%d\n",sl);
+                        if(sl<0)po=-1;
+                    }
                     if(po>=0) {
                         const int tb=ExpCe_LoadLeagueTableOverrides(bytes,(int)size,world);
                         fprintf(stderr,"[ce-engine] LEAGUE_TABLE_OVERRIDES definitions=%d\n",tb);

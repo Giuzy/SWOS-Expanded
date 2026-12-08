@@ -582,6 +582,7 @@
    "status": "P candidate restores reciprocal pairing, consistent prior secondary, user approval required; local date not UTC"
   }
  ],
+ "squadLimits": [{"team_number": 45, "comp_id": 89, "division": 1, "limits": {"max_foreign": 4, "max_over_age": 3, "min_young": 2, "home_nationality": 69, "young_age": 20, "over_age": 28}}],
  "viewerLinks": [{"country": 45, "comp_id": 89, "division": 1, "playoff": [3, 4, 5, 6]}],
  "nativeLeagues": [
   {
@@ -1961,8 +1962,8 @@
  },
  "coachArchives": {
   "files": [
-   "docs/swos rose/Bolivia National.json.gz",
-   "docs/swos rose/BoliviaRegional.json.gz"
+   "docs/swos rose/Bolivia NationalClub.json.gz",
+   "docs/swos rose/BoliviaRegionalClubs.json.gz"
   ],
   "aliases": {
    "SA BULO BULO": "San Antonio Bulo Bulo",

@@ -10250,6 +10250,47 @@ int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world)
     if(off<0)return -1;
     return applied;
 }
+/* Squad limits are read from the data at every load: a side table, not part of ExpCeDef or the CAR. */
+static struct { uint32_t def;struct ExpCeSquadLimits limits; } s_squad_limits[32];
+static unsigned s_nsquad_limits;
+int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
+{
+    static const char *const field[6]={"$.max_foreign","$.max_over_age","$.min_young",
+                                       "$.home_nationality","$.young_age","$.over_age"};
+    const char *arr=NULL;
+    int alen=0,off=0,ko,kl,vo,vl,vt;
+    s_nsquad_limits=0u;
+    if(!json || mjson_find(json,len,"$.leagues",&arr,&alen)!=MJSON_TOK_ARRAY)return -1;
+    while((off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
+        const char *row=arr+vo,*o=NULL;
+        int ol=0;
+        double country=0,comp=0,div=0,v[6];
+        const ExpCeDef *d;
+        unsigned i;
+        if(vt!=MJSON_TOK_OBJECT || mjson_find(row,vl,"$.squad_limits",&o,&ol)!=MJSON_TOK_OBJECT)continue;
+        if(mjson_get_number(row,vl,"$.team_number",&country)<=0 ||
+           mjson_get_number(row,vl,"$.comp_id",&comp)<=0 ||
+           mjson_get_number(row,vl,"$.division",&div)<=0)return -1;
+        d=def_find(ExpCe_LeagueCompetitionId((uint8_t)country,(uint8_t)comp,(uint8_t)div));
+        if(!d)continue;
+        for(i=0u;i<6u;++i)if(mjson_get_number(o,ol,field[i],&v[i])<=0 || v[i]<0 || v[i]>255)return -1;
+        if(d->world!=world || s_nsquad_limits>=32u)return -1;
+        s_squad_limits[s_nsquad_limits].def=d->id;
+        s_squad_limits[s_nsquad_limits].limits=(struct ExpCeSquadLimits){(uint8_t)v[0],(uint8_t)v[1],
+            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5]};
+        ++s_nsquad_limits;
+    }
+    return off<0?-1:(int)s_nsquad_limits;
+}
+int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out)
+{
+    unsigned i;
+    for(i=0u;i<s_nsquad_limits;++i)if(s_squad_limits[i].def==def_id) {
+        if(out)*out=s_squad_limits[i].limits;
+        return 1;
+    }
+    return 0;
+}
 static int parse_pdisc(const char *o,int ol,ExpCeDef *d);
 /* "player_discipline" on a league_calendar.json row (same block as the cup definitions). */
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world)

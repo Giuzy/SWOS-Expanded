@@ -668,6 +668,26 @@ def _free_shirts(taken, n):
     return out
 
 
+def squad_limits(work, country, approval, notes):
+    """approval['squadLimits']: foreigners / ages allowed in a league's match squad, on its calendar row.
+    A row that already has them is never overwritten. -> rows added"""
+    wanted = approval.get('squadLimits') or []
+    if not wanted:
+        return 0
+    path = competitions_dir(work) / 'league_calendar.json'
+    doc = _load(path)
+    added = 0
+    for spec in wanted:
+        for row in doc.get('leagues', []):
+            if all(row.get(k) == spec[k] for k in ('team_number', 'comp_id', 'division'))                     and not row.get('squad_limits'):
+                row['squad_limits'] = spec['limits']
+                _replace_row(path, row)
+                added += 1
+    if added:
+        notes.append('LIMITI ROSA %s: %d campionati' % (country, added))
+    return added
+
+
 def _test_player(uid, shirt, role):
     return {'uuid': uid, 'nationality': 0, 'cached_match_value': 0, 'shirt_number': shirt, 'player_name': 'TEST',
             'position': role, 'face': 0, 'flags': 0, 'cards': 0, 'injury': 0, 'status_bucket': 0, 'passing': 0,

@@ -119,6 +119,13 @@ void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away)
         s_md[0].economic=home;s_md[1].economic=away;
     }
 }
+/* The limits of the competition being played (set by the CE match path around BeginMatchday). */
+static const ExpMdLimits *s_md_limits;
+static uint8_t (*s_md_flags)(const PlayerFile *);
+void MatchSim_SetSquadLimits(const ExpMdLimits *limits,uint8_t (*flags)(const PlayerFile *))
+{
+    s_md_limits=limits;s_md_flags=limits?flags:NULL;
+}
 static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out)
 {
     ExpMdCandidate r[EXP_MD_CAP];
@@ -134,12 +141,15 @@ static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out
         r[i].id=(uint8_t)idx;
         r[i].role=(uint8_t)((pf->positionAndFace&PF_POSITION_MASK)>>5);
         r[i].available=(uint8_t)!Career_IsSelectionUnavailable(pf,mode);
+        r[i].flags=s_md_flags?s_md_flags(pf):0u;
 #ifdef SWOS_SDL_BUILD
         { extern int ExpandedUniversal_MatchdaySuspended(const TeamFileEx *,unsigned);
           if(ExpandedUniversal_MatchdaySuspended(team,(unsigned)idx))r[i].available=0u; }
 #endif
     }
-    return ExpMd_Build(r,limit,bench,out);
+    /* A squad the limits cannot field still plays: they never block a fixture. */
+    return ExpMd_BuildLimited(r,limit,bench,s_md_limits,out) ||
+           (s_md_limits && ExpMd_Build(r,limit,bench,out));
 }
 int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode)
 {

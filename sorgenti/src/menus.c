@@ -3714,8 +3714,26 @@ static int Expanded_ContestSeasonLabel(char *out)
         if(j==e->nentrants)continue;
         if(!best || e->key.start_day>best->key.start_day)best=e;
     }
+    /* v00.13.410: the last started league is over -> the header shows the one the club plays next. */
+    if(best && best->state==EXP_CE_ED_ARCHIVED) {
+        const ExpCeEdition *next=NULL;
+        for(i=0;i<ExpCe_EditionCount();++i) {
+            const ExpCeEdition *e=ExpCe_EditionAt(i);
+            const ExpCeDef *d=e?ExpCe_Definition(e->def_id):NULL;
+            if(!d || d->origin!=EXP_CE_ORIGIN_LEAGUE || e->key.start_day<=best->key.start_day)continue;
+            for(j=0;j<e->nentrants;++j)if(e->entrants[j].club.stable_club==k.stable_club)break;
+            if(j==e->nentrants)continue;
+            if(!next || e->key.start_day<next->key.start_day)next=e;
+        }
+        if(next)best=next;
+    }
     if(!best || !ExpandedWorld_IndexToDate(best->key.start_day,&s))return 0;
-    if(best->expiry_day && ExpandedWorld_IndexToDate(best->expiry_day,&x) && x.year>s.year)
+    /* A season over two years: the league window says so even when play-off phases without a window
+     * leave expiry_day on the start day. */
+    const ExpCeDef *bd=ExpCe_Definition(best->def_id);
+    if((bd && bd->nphases && bd->phases[0].has_window &&
+        bd->phases[0].window.last_m<bd->phases[0].window.first_m) ||
+       (best->expiry_day && ExpandedWorld_IndexToDate(best->expiry_day,&x) && x.year>s.year))
         sprintf(out,"%u/%02u SEASON",(unsigned)s.year,(unsigned)((s.year+1u)%100u));
     else sprintf(out,"%u SEASON",(unsigned)s.year);
     return 1;

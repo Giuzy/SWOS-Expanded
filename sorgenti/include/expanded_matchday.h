@@ -3,20 +3,39 @@
 #include <stdint.h>
 #include <string.h>
 enum { EXP_MD_CAP=32, EXP_MD_XI=11, EXP_MD_BENCH=15, EXP_MD_EMPTY=255 };
-typedef struct { uint8_t id,role,available; } ExpMdCandidate;
+typedef struct { uint8_t id,role,available,flags; } ExpMdCandidate;
+/* v00.13.410 squad limits of a competition (Copa Simon Bolivar: foreigners / over 28 / under 20).
+ * The two maxima count the whole nomination (XI + bench), so they hold on the pitch whatever the
+ * substitutions; the minimum is asked of the XI. 255 = no maximum. */
+enum { EXP_MD_FOREIGN=1, EXP_MD_VETERAN=2, EXP_MD_YOUNG=4, EXP_MD_NO_MAX=255 };
+typedef struct { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age; } ExpMdLimits;
 typedef struct { uint8_t order[EXP_MD_CAP],count; } ExpMdOrder;
 /* The order of the candidates is the nominated roster order. Keep every
  * legal starter in place; fill holes from unused available reserves, same
  * role first. Only one goalkeeper in the XI. A shorter bench is legal. */
-static inline int ExpMd_Build(const ExpMdCandidate *r,unsigned n,unsigned bench,ExpMdOrder *out)
+static inline int ExpMd_Fits(const ExpMdLimits *l,uint8_t flags,const unsigned *count)
+{
+    return !l || ((!(flags&EXP_MD_FOREIGN) || count[0]<l->max_foreign) &&
+                  (!(flags&EXP_MD_VETERAN) || count[1]<l->max_veteran));
+}
+static inline void ExpMd_Count(uint8_t flags,unsigned *count)
+{
+    if(flags&EXP_MD_FOREIGN)++count[0];
+    if(flags&EXP_MD_VETERAN)++count[1];
+}
+static inline int ExpMd_BuildLimited(const ExpMdCandidate *r,unsigned n,unsigned bench,
+                                     const ExpMdLimits *l,ExpMdOrder *out)
 {
     uint32_t used=0;
+    unsigned count[2]={0,0};
+    uint8_t xi[EXP_MD_XI];   /* candidate row of each starter */
     if(!r || !out || n>EXP_MD_CAP || n<EXP_MD_XI || bench>EXP_MD_BENCH)return 0;
     memset(out->order,EXP_MD_EMPTY,sizeof out->order);out->count=0;
     for(unsigned i=0;i<EXP_MD_XI;++i) {
         const ExpMdCandidate a=r[i];
-        if(a.available && a.id<EXP_MD_CAP && ((a.role==0)==(i==0)) && !(used&(UINT32_C(1)<<a.id))) {
-            out->order[i]=a.id;used|=UINT32_C(1)<<a.id;
+        if(a.available && a.id<EXP_MD_CAP && ((a.role==0)==(i==0)) && !(used&(UINT32_C(1)<<a.id)) &&
+           ExpMd_Fits(l,a.flags,count)) {
+            out->order[i]=a.id;used|=UINT32_C(1)<<a.id;xi[i]=(uint8_t)i;ExpMd_Count(a.flags,count);
         }
     }
     for(unsigned i=0;i<EXP_MD_XI;++i) {
@@ -26,19 +45,45 @@ static inline int ExpMd_Build(const ExpMdCandidate *r,unsigned n,unsigned bench,
             for(unsigned j=0;j<n;++j) {
                 const ExpMdCandidate a=r[j];
                 if(!a.available || a.id>=EXP_MD_CAP || (used&(UINT32_C(1)<<a.id)) || ((a.role==0)!=(i==0)))continue;
-                if(!pass && a.role!=r[i].role)continue;
+                if(!ExpMd_Fits(l,a.flags,count) || (!pass && a.role!=r[i].role))continue;
                 found=(int)j;break;
             }
         if(found<0)return 0;
         const unsigned id=r[found].id;
-        out->order[i]=(uint8_t)id;used|=UINT32_C(1)<<id;
+        out->order[i]=(uint8_t)id;used|=UINT32_C(1)<<id;xi[i]=(uint8_t)found;ExpMd_Count(r[found].flags,count);
+    }
+    /* Minimum of young starters: bring in an unused one for a starter of the same role first. It is
+     * as far as the squad allows: unknown ages never stop a match. */
+    if(l && l->min_young) {
+        unsigned young=0;
+        for(unsigned i=0;i<EXP_MD_XI;++i)if(r[xi[i]].flags&EXP_MD_YOUNG)++young;
+        for(unsigned pass=0;pass<2 && young<l->min_young;++pass)
+            for(unsigned j=0;j<n && young<l->min_young;++j) {
+                const ExpMdCandidate a=r[j];
+                if(!a.available || !(a.flags&EXP_MD_YOUNG) || a.id>=EXP_MD_CAP || (used&(UINT32_C(1)<<a.id)))continue;
+                for(unsigned i=EXP_MD_XI;i-->0;) {
+                    const ExpMdCandidate s=r[xi[i]];
+                    unsigned less[2]={count[0],count[1]};
+                    if((s.flags&EXP_MD_YOUNG) || ((a.role==0)!=(i==0)) || (!pass && a.role!=s.role))continue;
+                    if(s.flags&EXP_MD_FOREIGN)--less[0];
+                    if(s.flags&EXP_MD_VETERAN)--less[1];
+                    if(!ExpMd_Fits(l,a.flags,less))continue;
+                    used&=~(UINT32_C(1)<<s.id);used|=UINT32_C(1)<<a.id;
+                    out->order[i]=a.id;xi[i]=(uint8_t)j;count[0]=less[0];count[1]=less[1];
+                    ExpMd_Count(a.flags,count);++young;break;
+                }
+            }
     }
     out->count=EXP_MD_XI;
     for(unsigned j=0;j<n && out->count<EXP_MD_XI+bench;++j) {
         const ExpMdCandidate a=r[j];
-        if(!a.available || a.id>=EXP_MD_CAP || (used&(UINT32_C(1)<<a.id)))continue;
-        out->order[out->count++]=a.id;used|=UINT32_C(1)<<a.id;
+        if(!a.available || a.id>=EXP_MD_CAP || (used&(UINT32_C(1)<<a.id)) || !ExpMd_Fits(l,a.flags,count))continue;
+        out->order[out->count++]=a.id;used|=UINT32_C(1)<<a.id;ExpMd_Count(a.flags,count);
     }
     return 1;
+}
+static inline int ExpMd_Build(const ExpMdCandidate *r,unsigned n,unsigned bench,ExpMdOrder *out)
+{
+    return ExpMd_BuildLimited(r,n,bench,NULL,out);
 }
 #endif

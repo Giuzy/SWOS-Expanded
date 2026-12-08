@@ -8613,5 +8613,1099 @@
       "assessment": "Not complete REC evidence. Cannot override 4 national/27 top state divisions, immediate lower pools or general-rule policy. Complete export flag is not full rule or club coverage."
     },
     "next": "User latest BRA instruction only finish rules; preserve archive for later club phase. Continue movement/qualification/cup/calendar gaps, no native activation."
+  },
+  "nationalCalendarBaseDVerdeCdB20261208": {
+    "scope": "2026 nominal official schedules only; no roster or postSTART outcomes; do not promote to actual calendar",
+    "sources": {
+      "D": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_Serie_D_2026_9cf67e076d.pdf",
+      "Verde": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_COPA_VERDE_2026_8e3dd33f20.pdf",
+      "CdB": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_Copa_do_Brasil_2026_77efe8f233.pdf",
+      "CdBMay": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/barcelona-de-ilheus-x-uniao-atletico-clube/sorteio-da-copa-do-brasil-define-confrontos-da-5-fase",
+      "CdBMayCorroboration": "https://ge.globo.com/pa/futebol/copa-do-brasil/noticia/2026/03/23/cbf-sorteia-confrontos-da-quinta-fase-da-copa-do-brasil-confira-adversarios-de-remo-e-paysandu.ghtml",
+      "CdBSF": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/semis-da-copa-do-brasil-galo-e-vasco-decidem-em-casa-gremio-e-palmeiras-sao-mandantes-do-jogo-de-ida"
+    },
+    "D": {
+      "issued": "2026-02-24",
+      "groupWindows": [
+        [
+          "04-04",
+          "04-05"
+        ],
+        [
+          "04-11",
+          "04-12"
+        ],
+        [
+          "04-18",
+          "04-19"
+        ],
+        [
+          "04-25",
+          "04-26"
+        ],
+        [
+          "05-02",
+          "05-03"
+        ],
+        [
+          "05-09",
+          "05-10"
+        ],
+        [
+          "05-16",
+          "05-17"
+        ],
+        [
+          "05-23",
+          "05-24"
+        ],
+        [
+          "05-30",
+          "05-31"
+        ],
+        [
+          "06-13",
+          "06-14"
+        ]
+      ],
+      "groupMatchesPerRound": 48,
+      "ko": [
+        {
+          "phase": 2,
+          "windows": [
+            [
+              "06-20",
+              "06-21"
+            ],
+            [
+              "06-27",
+              "06-28"
+            ]
+          ],
+          "matches": 64
+        },
+        {
+          "phase": 3,
+          "windows": [
+            [
+              "07-04",
+              "07-05"
+            ],
+            [
+              "07-11",
+              "07-12"
+            ]
+          ],
+          "matches": 32
+        },
+        {
+          "phase": 4,
+          "windows": [
+            [
+              "07-17",
+              "07-18"
+            ],
+            [
+              "07-25",
+              "07-26"
+            ]
+          ],
+          "matches": 16
+        },
+        {
+          "phase": 5,
+          "windows": [
+            [
+              "08-08",
+              "08-09"
+            ],
+            [
+              "08-15",
+              "08-16"
+            ]
+          ],
+          "matches": 8
+        },
+        {
+          "phase": 6,
+          "windows": [
+            [
+              "08-23",
+              "08-23"
+            ],
+            [
+              "08-30",
+              "08-30"
+            ]
+          ],
+          "matches": 4
+        },
+        {
+          "phase": "promotion playoff",
+          "windows": [
+            [
+              "08-26",
+              "08-26"
+            ],
+            [
+              "09-02",
+              "09-02"
+            ]
+          ],
+          "matches": 4
+        },
+        {
+          "phase": 7,
+          "windows": [
+            [
+              "09-06",
+              "09-06"
+            ],
+            [
+              "09-13",
+              "09-13"
+            ]
+          ],
+          "matches": 2
+        }
+      ],
+      "matches": 610,
+      "cutoffNominalSlots": 544,
+      "cutoffLimit": "Nominal only; actual results/dates/qualification not reconstructed; at least one R2 return reported 29 June earlier dossier. No future outcomes."
+    },
+    "Verde": {
+      "issued": "2026-02-11",
+      "eachRegion": {
+        "groupWindows": [
+          [
+            "03-25",
+            "03-26"
+          ],
+          [
+            "03-28",
+            "03-29"
+          ],
+          [
+            "04-08",
+            "04-09"
+          ],
+          [
+            "04-15",
+            "04-16"
+          ],
+          [
+            "04-29",
+            "04-30"
+          ]
+        ],
+        "matchesPerRound": 6,
+        "semi": "05-06",
+        "semiLegs": 1,
+        "final": [
+          "05-20",
+          "05-27"
+        ],
+        "matches": 34
+      },
+      "overallFinal": [
+        "06-03",
+        "06-07"
+      ],
+      "matches": 70,
+      "notes": "Base schedule repeats reference numbers for regional blocks; namespace by region+phase+ref, not global ref. Text source says at least six matches for 12 teams inconsistent with five group matches; exact REC and base 60+4+4+2=70 prevail. No new scores."
+    },
+    "CdB": {
+      "issued": "2026-01-06",
+      "phases": [
+        {
+          "n": 1,
+          "windows": [
+            [
+              "02-18",
+              "02-19"
+            ]
+          ],
+          "matches": 14
+        },
+        {
+          "n": 2,
+          "windows": [
+            [
+              "02-25",
+              "02-26"
+            ],
+            [
+              "03-04",
+              "03-05"
+            ]
+          ],
+          "matches": 44
+        },
+        {
+          "n": 3,
+          "windows": [
+            [
+              "03-11",
+              "03-12"
+            ]
+          ],
+          "matches": 24
+        },
+        {
+          "n": 4,
+          "windows": [
+            [
+              "03-18",
+              "03-19"
+            ]
+          ],
+          "matches": 12
+        },
+        {
+          "n": 5,
+          "windows": [
+            [
+              "04-22",
+              "04-23"
+            ],
+            [
+              "05-13",
+              "05-14"
+            ]
+          ],
+          "matches": 32
+        },
+        {
+          "n": 6,
+          "windows": [
+            [
+              "08-01",
+              "08-02"
+            ],
+            [
+              "08-05",
+              "08-06"
+            ]
+          ],
+          "matches": 16
+        },
+        {
+          "n": 7,
+          "windows": [
+            [
+              "08-26",
+              "08-27"
+            ],
+            [
+              "09-02",
+              "09-03"
+            ]
+          ],
+          "matches": 8
+        },
+        {
+          "n": 8,
+          "windows": [
+            [
+              "11-01",
+              "11-01"
+            ],
+            [
+              "11-08",
+              "11-08"
+            ]
+          ],
+          "matches": 4
+        },
+        {
+          "n": 9,
+          "windows": [
+            [
+              "12-06",
+              "12-06"
+            ]
+          ],
+          "matches": 1
+        }
+      ],
+      "matches": 155,
+      "nominalPreStartMatches": 126,
+      "corrections": "PDF p4 literal 14/04 for fifth return inconsistent with 13/05, Thursday label, first leg22/04; March23 CBF confirms return base13 May and GE confirms 13/14 May. PDF p5 screenshot confirms 01/11 semifinal first leg (text extraction corrupt 24/08), 08/11 return. Phase4 actual scheduling starts March17 per GE, not imported as base. Keep base vs detailed separate."
+    },
+    "matrix": {
+      "fields": [
+        "D nominal dates",
+        "Verde nominal dates",
+        "CdB nominal dates",
+        "D actual calendar",
+        "Verde actual calendar",
+        "CdB actual calendar"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "P",
+        "P",
+        "P"
+      ],
+      "counts": {
+        "V": 3,
+        "P": 3,
+        "I": 0
+      },
+      "note": "Bounded calendar fields, not complete country"
+    },
+    "tests": {
+      "Dcount": true,
+      "VerdeCount": true,
+      "CdBcount": true,
+      "visual": "CdB pages3–5 SI, pages1–2 and D/Verde screenshot failed; text SI",
+      "runtime": "NP"
+    },
+    "next": "B, Nordeste, Sul-Sudeste base windows and state access gaps; then exact calendars/rescheduling; no new club research"
+  },
+  "nationalCalendarBaseBNordesteSulSudeste20261208": {
+    "status": "GAME_TEMPLATE_2026; nominal dates only, not dated actual fixtures; no postSTART results",
+    "sources": {
+      "B": "https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-b-superbet-cbf-divulga-tabela-base-da-serie-b-2026-competicao-comeca-em-marco/6DJhjOUh/",
+      "Bplayoffs": "https://ge.globo.com/sp/ribeirao-preto-e-regiao/futebol/brasileirao-serie-b/noticia/2026/03/08/serie-b-veja-datas-e-horarios-das-cinco-primeiras-rodadas.ghtml",
+      "Nordeste": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_Copa_do_Nordeste_2026_0f4a40b05a.pdf",
+      "SulSudeste": "https://ge.globo.com/sc/futebol/noticia/2026/02/12/copa-sul-sudeste-2026-veja-datas-formato-e-clubes-participantes.ghtml"
+    },
+    "B": {
+      "regularRoundWindows": [
+        "03-20/03-22",
+        "03-31/04-01",
+        "04-03/04-05",
+        "04-10/04-12",
+        "04-17/04-19",
+        "04-24/04-26",
+        "05-01/05-03",
+        "05-08/05-10",
+        "05-15/05-17",
+        "05-22/05-24",
+        "05-29/05-31",
+        "06-09/06-10",
+        "06-12/06-14",
+        "06-19/06-21",
+        "06-26/06-28",
+        "07-03/07-05",
+        "07-10/07-12",
+        "07-17/07-19",
+        "07-21/07-22",
+        "07-24/07-26",
+        "08-07/08-09",
+        "08-14/08-16",
+        "08-18/08-19",
+        "08-21/08-23",
+        "08-28/08-30",
+        "09-04/09-06",
+        "09-08/09-09",
+        "09-11/09-13",
+        "09-18/09-20",
+        "09-25/09-27",
+        "10-02/10-04",
+        "10-06/10-07",
+        "10-09/10-11",
+        "10-16/10-18",
+        "10-23/10-25",
+        "10-30/11-01",
+        "11-06/11-08",
+        "11-14/11-14"
+      ],
+      "playoffDates": [
+        "11-21",
+        "11-28"
+      ],
+      "matches": 384,
+      "preStartNominalRegularMatches": 150,
+      "limits": "CBF PDF inaccessible; published reproduction supports nominal windows, actual dates and results not inferred."
+    },
+    "Nordeste": {
+      "groupRoundWindows": [
+        "03-25/03-26",
+        "03-28/03-29",
+        "04-08/04-09",
+        "04-15/04-16",
+        "04-29/04-30"
+      ],
+      "quarterfinalWindow": "05-06/05-07",
+      "semifinalDates": [
+        "05-20",
+        "05-27"
+      ],
+      "finalDates": [
+        "06-03",
+        "06-07"
+      ],
+      "crossGroupSlotsAB": [
+        [
+          "A1-B3",
+          "A2-B5",
+          "A3-B4",
+          "A4-B2",
+          "A5-B1"
+        ],
+        [
+          "B1-A4",
+          "B2-A1",
+          "B3-A2",
+          "B4-A5",
+          "B5-A3"
+        ],
+        [
+          "A1-B1",
+          "A2-B2",
+          "A3-B3",
+          "A4-B4",
+          "A5-B5"
+        ],
+        [
+          "A1-B5",
+          "A2-B4",
+          "A3-B1",
+          "A4-B3",
+          "A5-B2"
+        ],
+        [
+          "B1-A2",
+          "B2-A3",
+          "B3-A5",
+          "B4-A1",
+          "B5-A4"
+        ]
+      ],
+      "CD": "replace A with C and B with D, same slot pattern",
+      "matches": 60,
+      "limits": "Official PDF text read; screenshot pages 0/1 failed. Detailed revision can alter dates; no actual entrants/results copied."
+    },
+    "SulSudeste": {
+      "groupRoundWindows": [
+        "03-25/03-26",
+        "03-28/03-29",
+        "04-08/04-09",
+        "04-15/04-16",
+        "04-29/04-30",
+        "05-06/05-07"
+      ],
+      "semifinalDates": [
+        "05-20",
+        "05-27"
+      ],
+      "finalDates": [
+        "06-03",
+        "06-07"
+      ],
+      "matches": 42,
+      "limits": "Official PDF unavailable; GE published windows, not actual fixture dates."
+    },
+    "matrix": {
+      "nominalRoundWindows": {
+        "V": 3,
+        "P": 0,
+        "I": 0
+      },
+      "actualFixtureDates": {
+        "V": 0,
+        "P": 3,
+        "I": 0
+      },
+      "total": {
+        "V": 3,
+        "P": 3,
+        "I": 0
+      }
+    },
+    "tests": "38 B rounds; 25 unique cross group pairs; each A slot 3H, B slot 2H; 384/60/42 arithmetic checked; no runtime."
+  },
+  "stateAccessResidualAndCupRenewal20261208": {
+    "scope": "Only rule evidence; no club/roster research or imported results; freeze 2026 game template",
+    "rows": [
+      {
+        "uf": "AP",
+        "field": "SF/final",
+        "status": "V",
+        "value": {
+          "sfLegs": 2,
+          "sfAggregateTie": "higher regular rank",
+          "finalLegs": 1,
+          "finalTie": "penalties",
+          "matches": 33,
+          "finalDate": "2026-03-28"
+        },
+        "sources": [
+          "https://www.futebolinterior.com.br/campeonato/amapaense-2026/",
+          "https://ge.globo.com/ap/noticia/2026/03/25/santos-vence-de-virada-garante-vaga-e-vai-enfrentar-sao-jose-na-final.ghtml"
+        ],
+        "limit": "Press match coverage and format; no winner/result copied; generic bracket search snippet rejected as not proof of two-leg final."
+      },
+      {
+        "uf": "AP",
+        "field": "relegation",
+        "status": "P",
+        "value": "2 reported, ranks 7/8; last available relegation decided in final round",
+        "sources": [
+          "https://www.futebolinterior.com.br/campeonato/amapaense-2026/",
+          "https://ge.globo.com/ap/noticia/2026/03/14/amapazao-veja-o-que-esta-em-jogo-na-ultima-rodada.ghtml"
+        ],
+        "limit": "2026 primary REC not retrieved; GE reports one remaining relegation, not total count; do not certify until clarified."
+      },
+      {
+        "uf": "AM",
+        "field": "access ordering",
+        "status": "V",
+        "value": "Champion takes first state berth for CdB/D/Norte; runner-up then overall ranking until authorized quota is filled, subject to national regulation",
+        "sources": [
+          "https://fafamazonas.com.br/site/arquivos/download/arqeditor/REG.pdf#page=4"
+        ],
+        "limit": "Art5 actual REC edition; no fixed additional quota inferred."
+      },
+      {
+        "uf": "PI",
+        "field": "access ordering",
+        "status": "V",
+        "value": "Champion CdB/D/Nordeste; runner-up CdB/D; other slots CBF criteria; third state CdB rank established under 2026 quota logic (not guaranteed for all future editions). Nordeste runner-up under CBF regional REC subject to eligibility.",
+        "sources": [
+          "https://ffp-pi.com.br/assets/uploads/176765942680.pdf#page=4",
+          "https://ge.globo.com/pi/futebol/times/atletico-pi/noticia/2026/03/04/copa-do-brasil-atletico-pi-garante-vaga-na-edicao-de-2027-do-torneio-entenda.ghtml"
+        ],
+        "limit": "REC typo in ranking year 2025, edition and access 2026/27 explicit."
+      },
+      {
+        "uf": "MA",
+        "field": "access ordering",
+        "status": "P",
+        "value": "2026 state 3 CdB, 2 D, 2 Nordeste reported; champion/runner-up direct national routes subject to CBF eligibility; third CdB from state ranking. Exact cascade after duplicate not certified.",
+        "sources": [
+          "https://www.futebolmaranhense.com.br/assets/uploads/17651550147.pdf?v=177021254136#page=3",
+          "https://ge.globo.com/ma/futebol/campeonato-maranhense/noticia/2026/01/09/guia-do-maranhense-2026-saiba-tudo-sobre-o-campeonato-e-como-chegam-os-times.ghtml"
+        ],
+        "limit": "REC indexed text only; open failed; no adoption of 2027 state REC."
+      },
+      {
+        "uf": "RR",
+        "field": "access ordering",
+        "status": "P",
+        "value": "Finalists both CdB, D and Norte subject to CBF eligibility; third CdB berth not directly confirmed for next edition in source. Lower-tier exchange remains blocked.",
+        "sources": [
+          "https://ge.globo.com/google/amp/rr/futebol/campeonato-roraimense/noticia/2026/03/23/gas-bare-calendario-nacional-2027.ghtml",
+          "https://ge.globo.com/rr/futebol/noticia/2025/10/01/roraima-tres-clubes-copa-do-brasil.ghtml"
+        ],
+        "limit": "Second source for entry 2026 only; no next quota inference."
+      },
+      {
+        "uf": "GO",
+        "field": "access quotas",
+        "status": "V",
+        "value": "4 CdB state berths, 3 D; 5th placement playoff relevant for duplicate cascade and D eligibility; retain already verified REC format and national eligibility",
+        "sources": [
+          "https://ge.globo.com/go/futebol/campeonato-goiano/noticia/2026/01/09/goianao-2026-comeca-neste-sabado-veja-as-novidades-e-a-formula-de-disputa.ghtml",
+          "https://ge.globo.com/go/futebol/campeonato-goiano/noticia/2026/02/18/goianao-tera-playoff-para-definir-o-quinto-colocado-entenda.ghtml"
+        ],
+        "limit": "No future club winners; exact ranking cascade remains separate."
+      },
+      {
+        "uf": "MG",
+        "field": "access ordering",
+        "status": "V",
+        "value": "Serie D state nominees in final ranking order excluding A/B/C, subject to CBF; five CdB state berths with eligible duplicate cascade",
+        "sources": [
+          "https://esumula.fmf.com.br/Arquivos/ArquivosCompeticao/1899/Arquivo_18992870.pdf#page=25",
+          "https://ge.globo.com/mg/triangulo-mineiro/futebol/times/urt/noticia/2026/09/21/urt-se-garante-na-copa-do-brasil-de-2027-com-ajuda-do-cruzeiro-entenda.ghtml"
+        ],
+        "limit": "REC art72 literal 2026 despite 2026 competition; ordering verified, not exact next D quota or final participants."
+      }
+    ],
+    "cup": {
+      "status": "V_SOURCE_P_GAME_DECISION",
+      "source": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2026_66989a5426.pdf#page=6",
+      "article": "2 §17",
+      "entry2026": {
+        "A": 20,
+        "champions": 4,
+        "states": 102,
+        "total": 126
+      },
+      "entry2027RealRule": {
+        "A": 20,
+        "champions": 6,
+        "states": 102,
+        "total": 128,
+        "championRoutes": [
+          "Nordeste",
+          "Norte",
+          "Centro-Oeste",
+          "Sul-Sudeste",
+          "Serie C",
+          "Serie D"
+        ]
+      },
+      "duplicatePriority": "A berth before champion; regional champion before C/D; pass unused champion berth down relevant final ranking; redistribute state quota via state rank per REC",
+      "conflict": "2026 game template fixed 126 versus all six approved champion routes; do not drop two routes, invent allocations, or apply 128 automatically. Await user decision. Official regulation explicitly provides successor change; 2027 real participants not imported."
+    },
+    "matrix": {
+      "stateFields": {
+        "V": 5,
+        "P": 3,
+        "I": 0
+      },
+      "cupRenewalRule": {
+        "V": 1,
+        "P": 1
+      },
+      "note": "Cup source rule V and game decision P counted separately; not whole country"
+    },
+    "limits": "PDF PI/AM/MG/CdB text accessible; screenshot attempts failed; MA primary open failed. No actual 2027 qualifiers or scores; no runtime."
+  },
+  "stateDefinitiveRECResidual20261208": {
+    "scope": "2026 men's state top leagues; primary REC residuals; no club identities or actual scores; retain original evidence",
+    "RS": {
+      "source": "https://www.fgf.com.br/public/uploads/noticias/693caa950a28d-Gaucha%CC%83o%20SUPERBET%202026%20-%20REC_251212_205059.pdf",
+      "articles": "5–8,14–21",
+      "access": {
+        "CdB": "ranks 1–4 and Farroupilha champion (rank5); duplicates advance in final ranking",
+        "D": "two eligible final ranks excluding national ABCD if CBF grants RS three overall slots",
+        "SulSudeste": "champion or next ranked eligible/willing club"
+      },
+      "rankTie": [
+        "W",
+        "GD",
+        "GF",
+        "fewest red",
+        "fewest yellow",
+        "draw"
+      ],
+      "KO": [
+        "phase points",
+        "GD",
+        "penalties"
+      ],
+      "finalRank": "1/2 final; 3/4 SF losers cumulative regular+QF+SF; 5/6 Farroupilha finalists; 7/8 Farroupilha SF losers by cumulative campaign; 9–12 quadrangular only",
+      "farroupilha": "QF losers ordered by regular+QF, semifinals 4v1/3v2 two legs, finals two legs, best campaign returns home",
+      "relegation": {
+        "rounds": 6,
+        "reset": true,
+        "down": 2,
+        "pairs": [
+          [
+            "6b-5a",
+            "6a-5b"
+          ],
+          [
+            "5a-6a",
+            "5b-6b"
+          ],
+          [
+            "6b-6a",
+            "5b-5a"
+          ],
+          [
+            "6a-6b",
+            "5a-5b"
+          ],
+          [
+            "6b-5b",
+            "6a-5a"
+          ],
+          [
+            "5b-6a",
+            "5a-6b"
+          ]
+        ],
+        "slotKey": "5a/5b best/second-best fifth; 6a/6b best/second-best sixth"
+      },
+      "bench": 12,
+      "status": "V definitive REC text; prior provisional retained",
+      "limits": "Actual match dates not extracted, art16 redundant main-SF wording for Farroupilha finalists; no additional main-SF games assigned."
+    },
+    "DF": {
+      "source": "https://www.ffdf.com.br/assets/uploads/176245464195.pdf?v=177089200497",
+      "articles": "12–22",
+      "regularTie": [
+        "W",
+        "GD",
+        "GF",
+        "fewest red",
+        "fewest yellow",
+        "H2H",
+        "single playoff assigned by federation"
+      ],
+      "regularDays": [
+        "Sat",
+        "Sun",
+        "Wed",
+        "Thu"
+      ],
+      "lastRound": "simultaneous relevant qualification/relegation games",
+      "SF": {
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "legs": 2,
+        "returnHost": [
+          1,
+          2
+        ],
+        "aggregateTie": "higher regular rank",
+        "baseDates": [
+          "03-07/03-08",
+          "03-14/03-15"
+        ]
+      },
+      "final": {
+        "legs": 1,
+        "tie": "penalties",
+        "baseDate": "03-21",
+        "venue": "Arena BRB Mane Garrincha"
+      },
+      "pointsResetEachPhase": true,
+      "access": "champion D/CdB/Verde; runner-up same if quota allows; extra or redistributed slots by final rank, CBF eligibility",
+      "down": 2,
+      "limits": "Actual match calendar P; playoff hosting/federation designation and multiway unresolved H2H implementation, no invented fallback."
+    },
+    "CE": {
+      "source": "https://www.futebolcearense.com.br/2010/downloads/arquivos/arquivo_10301.pdf",
+      "articles": "12,17,18",
+      "movement": {
+        "down": 2,
+        "up": 2,
+        "downRanks": [
+          9,
+          10
+        ],
+        "upFrom": "state Serie B",
+        "quadrangular": {
+          "teams": 4,
+          "pointsReset": true,
+          "rounds": 3,
+          "matches": 6,
+          "homeGames": {
+            "priorFourth": 2,
+            "priorFifth": 1
+          }
+        }
+      },
+      "status": "V source confirms and makes movement explicit; no change to 2026 format",
+      "limits": "No simulated lower league; pool entry selection game decision separate."
+    },
+    "PE": {
+      "source": "https://www.fpf-pe.com.br/assets/uploads/176499150263.pdf?v=177028969792",
+      "evolutionSource": "https://fpf-pe.com.br/pt/noticias/view.php?q=12867",
+      "articles": "11–16",
+      "nominalMatches": 38,
+      "SF": [
+        [
+          1,
+          "winner4v5"
+        ],
+        [
+          2,
+          "winner3v6"
+        ]
+      ],
+      "movement": "2026 rank8 to first turn of 2027 edition; rank7 remains in second turn",
+      "successorActual": "Federation confirms 10-club second turn, 9 round regular phase + knockouts; not adopted under freeze; no actual entrants imported",
+      "status": "V source rules; P game transition",
+      "limits": "Real first turn outside approved top-only simulation; cannot equate with fixed 8-club reciprocal exchange."
+    },
+    "matrix": {
+      "RS": {
+        "access": "V",
+        "rankingKO": "V",
+        "relegationPairing": "V"
+      },
+      "DF": {
+        "access": "V",
+        "rankingKO": "V",
+        "nominalCalendar": "V"
+      },
+      "CE": {
+        "movement": "V"
+      },
+      "PE": {
+        "successorSource": "V",
+        "gameTransition": "P"
+      },
+      "total": {
+        "V": 8,
+        "P": 1,
+        "I": 0
+      },
+      "note": "9 targeted fields, not complete country; CE confirmation of existing evidence distinct from new fields"
+    },
+    "tests": {
+      "RSquadrangularUniqueDirected": 12,
+      "reversePairs": true,
+      "PEcount": 38,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    },
+    "limits": "All four PDF text accessible; screenshot attempts failed, recorded. No roster or actual match result imports; general profile unchanged."
+  },
+  "stateSelectorResidualREC20261208": {
+    "scope": "Senior state selectors, 2026 profile; no roster, actual outcomes or invented entrant imports.",
+    "AL": {
+      "name": "Copa Alagoas",
+      "source": "https://www.futeboldealagoas.net/assets/uploads/177326005939.pdf",
+      "officialIndex": "https://www.futeboldealagoas.net/pt/competicoes/tabela.php?ID=1642",
+      "articles": "5–8,12; REC amended 11 March",
+      "nominal": {
+        "teams": 12,
+        "groups": [
+          6,
+          6
+        ],
+        "rounds": 5,
+        "matches": 33,
+        "semifinal": [
+          [
+            "A1",
+            "B2"
+          ],
+          [
+            "B1",
+            "A2"
+          ]
+        ],
+        "semifinalLegs": 1,
+        "finalLegs": 1
+      },
+      "ranking": [
+        "W",
+        "GD",
+        "GF",
+        "H2H if exactly two tied",
+        "fewer red",
+        "fewer yellow",
+        "draw"
+      ],
+      "KO": "single games; penalties on draw; SF group winners host; final best cumulative campaign hosts",
+      "access": "Winner CdB; pass down final ranking on duplicate/ineligibility; winner must participate in state A or B in corresponding edition; lower-tier winner needs entry in B.",
+      "editionException": {
+        "status": "P",
+        "act": "003/2026, 27 January",
+        "actSource": "https://www.futeboldealagoas.net/assets/uploads/176962499217.pdf",
+        "finalDate": "2026-04-01",
+        "plannedFinal": "2026-03-28/29",
+        "actualTable": "https://www.futeboldealagoas.net/assets/uploads/178302486921.pdf",
+        "limit": "Official index confirms elimination and changed final date; act, amended REC and detailed final table inaccessible on re-open; earlier REC text read, screenshot failed. Do not equate 33 nominal slots with played fixtures; actual ledger P. No administrative simulated score."
+      }
+    },
+    "SE": {
+      "name": "Copa Lotese",
+      "source": "https://fsf-se.com.br/reuniao-entre-fsf-e-clubes-define-detalhes-da-copa-lotese-2026/",
+      "sourceDate": "2026-05-20",
+      "teams": 6,
+      "regularRounds": 5,
+      "legs": 1,
+      "semifinal": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "semifinalLegs": 1,
+      "semifinalHost": "higher regular rank",
+      "semifinalTie": "higher regular rank advances without penalties",
+      "supersedes": "stateCupRegulationBlock2_20261208.SE.sfTie (direct penalties)",
+      "finalLegs": 2,
+      "finalReturnHost": "higher campaign",
+      "finalTie": "aggregate then penalties",
+      "matches": 19,
+      "access": "Winner D next edition",
+      "start": "2026-07-25",
+      "limit": "Complete actual fixture dates not checked; no outcomes imported."
+    },
+    "matrix": {
+      "fields": [
+        "AL format and nominal count",
+        "AL ranking and KO",
+        "AL access",
+        "AL actual calendar and elimination handling",
+        "SE semifinal tiebreak",
+        "SE final and D route"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "P",
+        "V",
+        "V"
+      ],
+      "counts": {
+        "V": 5,
+        "P": 1,
+        "I": 0
+      },
+      "note": "Targeted fields only; source text availability and PDF visual limitations recorded. Not complete country matrix."
+    },
+    "tests": {
+      "ALcount": true,
+      "SEcount": true,
+      "noFutureResults": true,
+      "preservation": true,
+      "runtime": "NP"
+    },
+    "next": "Complete actual calendars, preSTART snapshots and unresolved access cascade; settle frozen renewal cardinality and pool eligibility with explicit user decisions before implementation."
+  },
+  "stateResidualRankingAndMovement20261208": {
+    "scope": "Senior state top leagues; 2026 rules only; no new club or player data, no actual postSTART scores.",
+    "AC": {
+      "source": "https://ffac.com.br/competicoes/regulamento/43#page=6",
+      "articles": "3,6–10",
+      "regularTie": [
+        "wins",
+        "goal difference",
+        "goals scored",
+        "fewest goals conceded",
+        "head-to-head",
+        "fewest red",
+        "fewest yellow",
+        "one extra match, penalties if drawn"
+      ],
+      "semifinal": {
+        "pairs": [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "legs": 2,
+        "tie": "points across two legs then higher first-phase ranking; GD not used"
+      },
+      "final": {
+        "legs": 1,
+        "tie": "penalties"
+      },
+      "third": {
+        "legs": 1,
+        "tie": "penalties"
+      },
+      "relegation": {
+        "count": 2,
+        "ranks": [
+          7,
+          8
+        ]
+      },
+      "accessReplacement": "overall technical ranking from all matches if finalist unavailable; additional berths same order",
+      "matches": 34,
+      "limit": "Extra match multiway case and venue for final/third not specified in articles; source PDF text accessible, screenshots pages6–7 failed; no invented fallback."
+    },
+    "AP": {
+      "sources": [
+        "https://www.futebolinterior.com.br/campeonato/amapaense-2026/",
+        "https://ge.globo.com/ap/noticia/2026/03/16/santos-goleia-e-garante-classificacao-a-semifinal-do-amapazao.ghtml"
+      ],
+      "down": 2,
+      "ranks": [
+        7,
+        8
+      ],
+      "status": "V corroborated 2026 format and preSTART relegation report; do not use 2025 REC or future reform",
+      "limit": "2026 primary REC still unavailable; no actual club names recorded in this block."
+    },
+    "PB": {
+      "source": "https://paraibaja.com.br/fpf-define-datas-e-horarios-das-semifinais-do-paraibano/",
+      "corroboration": "https://tribunapb.com.br/2026/02/23/federacao-paraibana-de-futebol-define-datas-das-semifinais-do-paraibano-2026/",
+      "semifinalTie": "aggregate then penalties; no ranking advantage in score",
+      "status": "V SF only; final tie and precise dates remain separate."
+    },
+    "PI": {
+      "source": "https://ne45.com.br/2025/11/26/piauiense-2026-tabela-jogos-detalhada/",
+      "corroboration": "https://destaquespiaui.com.br/conheca-o-regulamento-do-campeonato-piauiense-de-2026/",
+      "semifinalTie": "aggregate GD then penalties",
+      "finalTie": "points then GD then penalties",
+      "status": "V bounded KO; official full REC not accessible."
+    },
+    "RR": {
+      "source": "https://www.folhabv.com.br/esporte/campeonato-roraimense-2027-comeca-em-janeiro-com-a-presenca-de-sete-clubes/?seox_ads=1&seox_ads_abrir=1",
+      "date": "2026-12-04",
+      "fact": "2026 first edition of second tier postponed per federation director; 2027 announced seven top-tier teams instead of nine",
+      "status": "V real postponement; P game pool and successor rule, no real lower league played in 2026 to source promotion from; no adopted 2027 profile."
+    },
+    "PBcup": {
+      "source": "https://futdaparaiba.com.br/2026/09/23/fpf-divulga-regulamento-e-tabela-detalhada-da-copa-paraiba-2026/",
+      "finalReturnHost": "best campaign regular+SF",
+      "finalTie": "points, GD, penalties",
+      "status": "V host rule; no later winners imported"
+    },
+    "archive": {
+      "source": "https://rsssfbrasil.com/current.htm",
+      "status": "P index only",
+      "firstLevelLinks": 27,
+      "attempted": [
+        "AC",
+        "AL",
+        "AP",
+        "AM"
+      ],
+      "failed": 4,
+      "limit": "Index links exist but linked pages inaccessible in this session; no claimed date or historical fixture extraction."
+    },
+    "matrix": {
+      "fields": [
+        "AC KO ties",
+        "AC regular ranking",
+        "AC replacement",
+        "AP relegation",
+        "PB semifinal",
+        "PI KO",
+        "RR lower tier postponement",
+        "RR game solution",
+        "PB cup host",
+        "archive fixture access"
+      ],
+      "statuses": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "V",
+        "V",
+        "V",
+        "P",
+        "V",
+        "P"
+      ],
+      "counts": {
+        "V": 8,
+        "P": 2,
+        "I": 0
+      },
+      "note": "bounded subset, not entire Brazil"
+    },
+    "tests": {
+      "ACmatches": true,
+      "JSON": true,
+      "preservation": true,
+      "runtime": "NP"
+    }
   }
 }

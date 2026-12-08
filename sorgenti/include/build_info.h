@@ -400,7 +400,11 @@
  * opt-in rolling average reader, no active ARG definitions. */
 /* v407: preserve the verified first-edition joint slot order; real LPF
  * 255-match START history regression. No active ARG family or cup change. */
-#define SWOS_EXPANDED_VERSION "00.13.407"
+/* v00.13.408: Bolivia 2026/27 in the Competition Engine (Division Profesional,
+ * Copa Simon Bolivar by department, Copa Pacena, promotion play-off, pool by
+ * area); OG league shell capped at 64 rows; league zones on the match board.
+ * Argentina and the TEST-club/administrative-result removal in the same tree. */
+#define SWOS_EXPANDED_VERSION "00.13.408"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

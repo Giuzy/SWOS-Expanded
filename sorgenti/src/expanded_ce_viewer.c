@@ -637,7 +637,13 @@ static uint32_t cv_qualifiers(const ExpCeDef *d,const ExpCeDef **out,uint32_t ca
     if(!d)return 0u;
     if(d->origin==EXP_CE_ORIGIN_LEAGUE) {
         const ExpCeDef *top=ExpCe_Definition(ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u));
-        if(!top || !top->xch_nbr)return 0u;
+        if(!top)return 0u;
+        {   /* the promotion play-off between two divisions played by area */
+            extern uint32_t ExpCe_AreaPlayoff(uint32_t);
+            const uint32_t po=ExpCe_AreaPlayoff(top->id);
+            if(po)return cv_add_related(out,0u,cap,po);
+        }
+        if(!top->xch_nbr)return 0u;
         for(i=0u;i<2u;++i) {
             const ExpCeDef *b=ExpCe_Definition(top->xch_br[i]);
             int mine=d==top;
@@ -1030,6 +1036,18 @@ int ExpCeViewer_OpenRules(ExpandedEditionKey key)
     }
     if(d->missing[0]) {
         cv_add("DEFINITION RULES","NO DATA",CV_COLOR_NORMAL);return cv_show();
+    }
+    /* A second tier played by area (league_calendar.json "area_exchange"): the area
+     * qualifying below it is not played (user text, 08/12/2026). */
+    {
+        extern uint32_t ExpCe_PickerAreas(uint8_t,uint8_t,const char **,uint32_t);
+        if(d->origin==EXP_CE_ORIGIN_LEAGUE && d->division==1u &&
+           ExpCe_PickerAreas(d->country,1u,NULL,0u)) {
+            cv_add("DEPARTMENTAL QUALIFYING COMPETITIONS","",CV_COLOR_HEAD);
+            cv_add("ARE NOT SIMULATED. QUALIFICATION IS","",CV_COLOR_HEAD);
+            cv_add("REPLACED BY REGIONAL CLUB POOL","",CV_COLOR_HEAD);
+            cv_add("SELECTION.","",CV_COLOR_HEAD);
+        }
     }
     cv_add("DEFINITION SOURCE",d->source_file,CV_COLOR_NORMAL);
     if(e->state>=EXP_CE_ED_SCHEDULED && e->expiry_day>=key.start_day)

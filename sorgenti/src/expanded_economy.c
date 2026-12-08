@@ -2755,6 +2755,7 @@ static void ui_ce_round_text(const ExpandedUniversalRegistry *reg,const Expanded
                (!ExpandedClubKey_Equal(x->home,club) && !ExpandedClubKey_Equal(x->away,club)))continue;
             if(x->day_index<f->day_index || (x->day_index==f->day_index && x->event_id<=f->event_id))++cnt;
         }
+        if(ExpCe_FixtureRound(f))cnt=ExpCe_FixtureRound(f);   /* real programme: the official matchday */
         if(f->competition_type!=0u && (f->key.stage&0xffu)>=1u && (f->key.stage&0xffu)<=26u)
             snprintf(out,n,"GROUP %c R%u",(char)('A'+(f->key.stage&0xffu)-1u),(unsigned)cnt);
         else snprintf(out,n,"ROUND %u",(unsigned)cnt);

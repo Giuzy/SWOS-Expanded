@@ -2690,6 +2690,12 @@ extern uint16_t _chooseTeamsFriendly_numTeamsInLeagueList;
 extern uint8_t _lastLoadedExtNumber;
 extern uint8_t _teamFileBuffer[];
 
+#ifdef SWOS_SDL_BUILD
+static uint8_t s_pickArea;
+extern uint32_t ExpCe_PickerAreas(uint8_t country, uint8_t division, const char **names, uint32_t cap);
+extern uint32_t ExpCe_PickerClubArea(uint8_t country, uint16_t slot);
+#endif
+
 __attribute__((used, externally_visible))
 void ChooseTeamsFriendlyInitFinish(void)
 {
@@ -2734,6 +2740,13 @@ void ChooseTeamsFriendlyInitFinish(void)
 #if SWOS_WORLDS
         if (i == numTeamsInFile)
             teamRecord = (TeamFileEx *)(second + 2);
+#endif
+#ifdef SWOS_SDL_BUILD
+        if (s_pickArea && ExpCe_PickerClubArea(World_FileCountry(teamRecord->team.countryNumber),
+                World_Slot(teamRecord->team.countryNumber, teamRecord->team.teamOrdinal)) != s_pickArea) {
+            teamRecord++;
+            continue;
+        }
 #endif
         if (teamRecord->team.league == league && count < 100) {    /* (_teamsPtrTable[100]) */
             /* selNum is BE-packed (country<<8 | ordinal); compare via
@@ -3215,9 +3228,14 @@ void SelectTeamsInit(void)
  * the division (`_leagueNumber = d7`); picking a level of groups lists its groups, a
  * level deeper on the picker's stack. -1: the country's rows. */
 static int16_t s_groupLevel = -1;
+/* World 2026-27 second tier played by area (user decision 08/12/2026): choosing it to pick a club lists the
+ * areas (the nine Bolivian departments) first, then that area's clubs. */
+static int16_t s_areaDivision = -1;     /* the division whose areas are listed */
+/* s_pickArea (declared above): the chosen area, 1.. ; 0: no filter */
+#define AREA_ROW 0x4000
 #define LEVEL_ROW 0x8000        /* _leagueNumbersTable: a level of groups, not a division */
 /* The depth of a country's league rows: 2, a level's groups one deeper. */
-#define COUNTRY_DEPTH (2 + (s_groupLevel >= 0))
+#define COUNTRY_DEPTH (2 + (s_groupLevel >= 0 || s_areaDivision >= 0))
 #ifdef SWOS_SDL_BUILD
 const char *Expanded_CompetitionPickerEngine(unsigned ordinal)
 {
@@ -3298,7 +3316,8 @@ static void Expanded_LayoutPickerLevels(void)
         const uint8_t *comp=(const uint8_t *)_leaguesPtrTable[row];
         level[row]=0;
         if(division==0xFFFFu || (uintptr_t)comp<256u ||
-           ((const Competition *)comp)->type!=0)continue;
+           ((const Competition *)comp)->type!=0 ||
+           (!(division&LEVEL_ROW) && (division&AREA_ROW)))continue;   /* an area is not a league level */
         if(division&LEVEL_ROW)level[row]=(uint8_t)((division&0xffu)+1u);
         else if(s_groupLevel>=0)level[row]=(uint8_t)(s_groupLevel+1);
         else level[row]=division<count?levels[division]:(uint8_t)(division+1u);
@@ -3483,6 +3502,8 @@ void SelectTeamsFinalMenu(uint16_t mode)
 
     _leagueNumber = 0;
     s_groupLevel = -1;
+    s_areaDivision = -1;
+    s_pickArea = 0;
 #ifdef SWOS_SDL_BUILD
     s_expNationalPickerMode=0;
 #endif
@@ -3751,6 +3772,20 @@ skip_continental_check:
                 goto loc_E086;
             }
         }
+#ifdef SWOS_SDL_BUILD
+        if (s_areaDivision >= 0 && (void *)compEntry == compList[0]) {
+            const char *area[10];
+            const uint32_t areas = ExpCe_PickerAreas((uint8_t)d7, (uint8_t)s_areaDivision, area, 10u);
+            for (uint32_t k = 0; k < areas; k++) {
+                *teamNamesPtr++ = (void *)area[k];
+                *leaguesPtrOut++ = compEntry;
+                *leagueNumsOut++ = (uint16_t)(AREA_ROW | (k + 1u));
+                d1++;
+            }
+            _numberOfLeagues = (int8_t)league->divisionsCount;
+            goto loc_E2D0;      /* the areas: only they */
+        }
+#endif
         divIdx = 0;
 loc_E246:
 #ifdef SWOS_SDL_BUILD
@@ -4021,6 +4056,8 @@ show_team_picker:
             goto exit_return;
         _isCountryNumber = 0;
         s_groupLevel = -1;      /* from a level's groups back to the country's rows */
+        s_areaDivision = -1;
+        s_pickArea = 0;
         d7 = PopContinent();
         goto loc_E012;
     }
@@ -4035,6 +4072,21 @@ show_team_picker:
         d7 = d6;
         goto loc_E012;
     }
+
+#ifdef SWOS_SDL_BUILD
+    if (_loadTeam != 0 && !Expanded_OfferPickerActive() && _leagueNumbersTable[d7] != 0xFFFF) {
+        if (_leagueNumbersTable[d7] & AREA_ROW) {
+            s_pickArea = (uint8_t)(_leagueNumbersTable[d7] & 0xFF);
+        } else if (s_areaDivision < 0 && s_groupLevel < 0 &&
+                   ExpCe_PickerAreas((uint8_t)d6, (uint8_t)d7, NULL, 0u)) {
+            s_areaDivision = (int16_t)d7;
+            PushContinent(d6);
+            SetSelectedTeamsStackTop();
+            d7 = d6;
+            goto loc_E012;
+        }
+    }
+#endif
 
     if (_loadTeam != 0)
         goto loc_E6E4;
@@ -4244,7 +4296,8 @@ loc_E65A:
 
 loc_E6E4:
     /* Load team file for selected league (a group: its division, not its row) */
-    _leagueNumber = s_groupLevel >= 0 ? _leagueNumbersTable[d7] : d7;
+    _leagueNumber = s_areaDivision >= 0 ? (uint16_t)s_areaDivision
+                  : s_groupLevel >= 0 ? _leagueNumbersTable[d7] : d7;
     if (LoadTeamFile((uint8_t)d6) != 0)
         goto exit_clear;
 

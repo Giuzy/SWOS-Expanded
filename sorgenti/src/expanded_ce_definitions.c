@@ -15,10 +15,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "expanded_ce_geo.h"
+#include "mjson.h"
 
-/* TEST clubs + administrative-result policy (optional test_clubs.json). Also called
- * BEFORE the roster import so TEST clubs outside every league still get a catalog
- * roster. Idempotent. Returns the club count, -1 malformed, 0 no file. */
+/* Real-club roster coverage metadata (optional test_clubs.json). Called
+ * before roster import for real cup clubs outside every league. Idempotent.
+ * Returns 0 on success/absence, -1 malformed. No administrative results. */
 int ExpCe_LoadTestClubs(uint16_t world)
 {
     int n=0;
@@ -40,7 +41,7 @@ int ExpCe_LoadTestClubs(uint16_t world)
             free(bytes);fclose(file);
             fprintf(stderr,"[ce-engine] TEST_CLUBS world=%s clubs=%d %s\n",
                 world==WORLD_2627?"2627":"9697",n,
-                n<0?"MALFORMED_NO_ADMIN_RESULTS":"administrative-results=ON");
+                n<0?"MALFORMED_NO_ADMIN_RESULTS":"metadata-only administrative-results=OFF");
         }
     return n;
 }
@@ -74,6 +75,63 @@ int ExpCe_LoadClubLocations(uint16_t world)
 /* Definitions: one per league division (leagues.json + league_calendar.json,
  * OG native rules) + data_json/worlds/2627/competitions/ce_competitions.json
  * (cups / multi-phase). Same builder at START and at CONTINUE. */
+/* The areas of a country's second tier ("area_exchange" of its league_calendar row), for the club picker that
+ * runs before any career exists. Reads the same file the engine loads; no second source of truth. */
+static struct { int country; uint32_t areas,n; char name[16][17]; uint16_t slot[256]; uint8_t area[256]; } s_pick={-1,0,0,{{0}},{0},{0}};
+static void picker_load(uint8_t country)
+{
+    char path[1024],*buf=NULL,key[96];
+    const char *arr=NULL;
+    int al=0,off=0,k,kl,v,vl,t;
+    long len=0;
+    double x;
+    FILE *f;
+    if(s_pick.country==(int)country)return;
+    s_pick.country=country;s_pick.areas=s_pick.n=0u;
+    f=fopen(swos_data_path("data_json/worlds/2627/competitions/league_calendar.json",path,(uint32_t)sizeof path),"rb");
+    if(!f)return;
+    if(!fseek(f,0,SEEK_END) && (len=ftell(f))>0 && len<0x7fffffffL && !fseek(f,0,SEEK_SET) &&
+       (buf=(char *)malloc((size_t)len+1u))!=NULL && fread(buf,1,(size_t)len,f)==(size_t)len &&
+       mjson_find(buf,(int)len,"$.leagues",&arr,&al)==MJSON_TOK_ARRAY) {
+        while((off=mjson_next(arr,al,off,&k,&kl,&v,&vl,&t))>0) {
+            const char *o=NULL,*list=NULL;
+            int ol=0,ll=0,ro=0,rk,rkl,rv,rvl,rt;
+            if(mjson_find(arr+v,vl,"$.area_exchange",&o,&ol)!=MJSON_TOK_OBJECT ||
+               mjson_get_number(arr+v,vl,"$.team_number",&x)<=0 || (int)x!=(int)country)continue;
+            while(s_pick.areas<16u) {
+                snprintf(key,sizeof key,"$.names[%u]",(unsigned)s_pick.areas);
+                if(mjson_get_string(o,ol,key,s_pick.name[s_pick.areas],(int)sizeof s_pick.name[0])<=0)break;
+                ++s_pick.areas;
+            }
+            if(mjson_find(o,ol,"$.clubs",&list,&ll)!=MJSON_TOK_ARRAY)break;
+            while((ro=mjson_next(list,ll,ro,&rk,&rkl,&rv,&rvl,&rt))>0 && s_pick.n<256u) {
+                char club[24];
+                unsigned c=0u,slot=0u;
+                if(mjson_get_string(list+rv,rvl,"$.club",club,(int)sizeof club)<=0 ||
+                   sscanf(club,"%u:%u",&c,&slot)!=2 || !slot ||
+                   mjson_get_number(list+rv,rvl,"$.area",&x)<=0)continue;
+                s_pick.slot[s_pick.n]=(uint16_t)(slot-1u);s_pick.area[s_pick.n++]=(uint8_t)x;
+            }
+            break;
+        }
+    }
+    free(buf);fclose(f);
+}
+uint32_t ExpCe_PickerAreas(uint8_t country,uint8_t division,const char **names,uint32_t cap)
+{
+    uint32_t i;
+    if(World_Current()!=WORLD_2627 || division!=1u)return 0u;
+    picker_load(country);
+    for(i=0u;names && i<s_pick.areas && i<cap;++i)names[i]=s_pick.name[i];
+    return s_pick.areas;
+}
+uint32_t ExpCe_PickerClubArea(uint8_t country,uint16_t slot)
+{
+    uint32_t i;
+    picker_load(country);
+    for(i=0u;i<s_pick.n;++i)if(s_pick.slot[i]==slot)return s_pick.area[i];
+    return 0u;
+}
 int ExpCe_BuildWorldDefinitions(uint16_t world)
 {
     uint32_t i,leagues=0u;

@@ -1,0 +1,5113 @@
+{
+ "schema": "SWOS_COUNTRY_STRUCTURE_1",
+ "world": "2627",
+ "country": "ENG",
+ "number": 8,
+ "parts": {
+  "leagues.json": [
+   {
+    "id": "_englishLeague",
+    "comp": {
+     "comp_id": 46,
+     "type": 0,
+     "team_number": 8,
+     "begin_month": 56,
+     "end_month": 32,
+     "name_table_offset": 33,
+     "reserved": 0,
+     "team_list_offset": 0,
+     "seed_reorder_flag": 0
+    },
+    "divisions_count": 5,
+    "rounds": 2,
+    "points_for_win": 3,
+    "substitutes": 3,
+    "max_subs": 3,
+    "divisions": [
+     {
+      "teams": 20,
+      "promoted": 0,
+      "promoted_po": 0,
+      "relegated": 3,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     },
+     {
+      "teams": 24,
+      "promoted": 3,
+      "promoted_po": 0,
+      "relegated": 3,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     },
+     {
+      "teams": 24,
+      "promoted": 3,
+      "promoted_po": 0,
+      "relegated": 4,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     },
+     {
+      "teams": 24,
+      "promoted": 4,
+      "promoted_po": 0,
+      "relegated": 2,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     },
+     {
+      "teams": 24,
+      "promoted": 2,
+      "promoted_po": 0,
+      "relegated": 0,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     }
+    ],
+    "reserved1": 0,
+    "name": [
+     "PREMIER LEAGUE",
+     "PREMIER LEAGUE",
+     "EFL CHAMPIONSHIP",
+     "CHAMPIONSHIP",
+     "EFL LEAGUE ONE",
+     "LEAGUE ONE",
+     "EFL LEAGUE TWO",
+     "LEAGUE TWO",
+     "NATIONAL LEAGUE",
+     "NATIONAL LEAGUE"
+    ],
+    "season_start_date": null,
+    "season_expiry_date": null,
+    "season_dates_runtime_connected": false
+   }
+  ],
+  "league_calendar.json": [
+   {
+    "id": "_englishLeague",
+    "team_number": 8,
+    "comp_id": 46,
+    "first_match": "08-21",
+    "last_match": "05-30",
+    "last_match_year_offset": 1,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "international_breaks": "FIFA,UEFA",
+    "breaks": [],
+    "division": 0,
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 6
+       },
+       {
+        "day": "SAT",
+        "weight": 265
+       },
+       {
+        "day": "SUN",
+        "weight": 53
+       },
+       {
+        "day": "MON",
+        "weight": 6
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 8
+       },
+       {
+        "day": "WED",
+        "weight": 41
+       },
+       {
+        "day": "THU",
+        "weight": 1
+       }
+      ]
+     },
+     "round_template": {
+      "year": 2026,
+      "rounds": [
+       {
+        "date": "2026-08-22",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-29",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-10",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-17",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-25",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-07",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-21",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-02",
+        "midweek": true
+       },
+       {
+        "date": "2026-12-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-30",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-02",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-05",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-16",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-30",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-10",
+        "midweek": true
+       },
+       {
+        "date": "2027-02-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-03",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-10",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-17",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-24",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-01",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-08",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-15",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-30",
+        "midweek": false
+       }
+      ]
+     },
+     "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+    },
+    "match_override": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 0,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_AWAY_GOALS",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        1
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        32,
+        38,
+        38
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   },
+   {
+    "id": "_englishLeague",
+    "team_number": 8,
+    "comp_id": 46,
+    "first_match": "08-14",
+    "last_match": "05-01",
+    "last_match_year_offset": 1,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "international_breaks": "FIFA,UEFA",
+    "breaks": [],
+    "division": 1,
+    "finals": {
+     "promotion_playoff": true,
+     "qualify": 8,
+     "qualify_from": 3,
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         4
+        ]
+       },
+       "byes": 2
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 2,
+       "match": {
+        "legs": 2,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         8,
+         11
+        ]
+       }
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SEEDED",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         21
+        ]
+       }
+      }
+     ]
+    },
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 25
+       },
+       {
+        "day": "SAT",
+        "weight": 359
+       },
+       {
+        "day": "SUN",
+        "weight": 11
+       },
+       {
+        "day": "MON",
+        "weight": 1
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 110
+       },
+       {
+        "day": "WED",
+        "weight": 46
+       }
+      ]
+     },
+     "round_template": {
+      "year": 2026,
+      "rounds": [
+       {
+        "date": "2026-08-15",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-22",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-29",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-01",
+        "midweek": true
+       },
+       {
+        "date": "2026-09-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-08",
+        "midweek": true
+       },
+       {
+        "date": "2026-09-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-10",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-13",
+        "midweek": true
+       },
+       {
+        "date": "2026-10-17",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-24",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-03",
+        "midweek": true
+       },
+       {
+        "date": "2026-11-07",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-21",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-24",
+        "midweek": true
+       },
+       {
+        "date": "2026-11-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-08",
+        "midweek": true
+       },
+       {
+        "date": "2026-12-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-29",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-01",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-16",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-26",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-30",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-16",
+        "midweek": true
+       },
+       {
+        "date": "2027-02-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-02",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-16",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-03",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-06",
+        "midweek": true
+       },
+       {
+        "date": "2027-04-10",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-17",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-20",
+        "midweek": true
+       },
+       {
+        "date": "2027-04-24",
+        "midweek": false
+       },
+       {
+        "date": "2027-05-01",
+        "midweek": false
+       }
+      ]
+     },
+     "source": "OpenFootball 2026/27 fixture list (research sheet block126Research): main date per round, weekday counts"
+    },
+    "match_override": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        4
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   },
+   {
+    "id": "_englishLeague",
+    "team_number": 8,
+    "comp_id": 46,
+    "first_match": "08-15",
+    "last_match": "05-08",
+    "last_match_year_offset": 1,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "international_breaks": "",
+    "breaks": [],
+    "division": 2,
+    "finals": {
+     "promotion_playoff": true,
+     "qualify": 6,
+     "qualify_from": 3,
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 2,
+       "match": {
+        "legs": 2,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         7,
+         11
+        ]
+       }
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SEEDED",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         22
+        ]
+       }
+      }
+     ]
+    },
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 2
+       },
+       {
+        "day": "SAT",
+        "weight": 279
+       },
+       {
+        "day": "SUN",
+        "weight": 6
+       },
+       {
+        "day": "MON",
+        "weight": 2
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 58
+       },
+       {
+        "day": "WED",
+        "weight": 14
+       },
+       {
+        "day": "THU",
+        "weight": 9
+       }
+      ]
+     },
+     "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+    },
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   },
+   {
+    "id": "_englishLeague",
+    "team_number": 8,
+    "comp_id": 46,
+    "first_match": "08-15",
+    "last_match": "05-08",
+    "last_match_year_offset": 1,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "international_breaks": "",
+    "breaks": [],
+    "division": 3,
+    "finals": {
+     "promotion_playoff": true,
+     "qualify": 7,
+     "qualify_from": 4,
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 2,
+       "match": {
+        "legs": 2,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         7,
+         11
+        ]
+       }
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SEEDED",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         23
+        ]
+       }
+      }
+     ]
+    },
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 2
+       },
+       {
+        "day": "SAT",
+        "weight": 328
+       },
+       {
+        "day": "MON",
+        "weight": 2
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 56
+       }
+      ]
+     },
+     "source": "football-data.co.uk 2026/27 played dates: weekday counts; round dates not available"
+    },
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "source": "IFAB/FA Law 3 2026/27; Premier League 9 named (secondary guides); EFL statement: Championship 5 of 9, League One and Two 5 of 7; extra substitute in play-off extra time (EFL Cup Rules 8.2 and secondary Championship play-off guide)"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "WINS",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 season pages, rules for classification"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    }
+   },
+   {
+    "id": "_englishLeague",
+    "team_number": 8,
+    "comp_id": 46,
+    "first_match": "08-08",
+    "last_match": "04-24",
+    "last_match_year_offset": 1,
+    "match_weekdays": "SAT",
+    "extra_weekdays": "TUE",
+    "min_rest_days": 2,
+    "international_breaks": "",
+    "breaks": [],
+    "division": 4,
+    "match_override": {
+     "bench": 7,
+     "subs": 5,
+     "windows": 5,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 0,
+     "provenance": "VERIFIED",
+     "source": "The Non-League Football Paper (Step 1: 7 named, 5 used, from 2024/25); Enterprise National League 2025 promotion final preview (one additional substitute in extra time); extra-time additional occasion not confirmed"
+    },
+    "table_override": {
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "WINS",
+      "H2H_POINTS",
+      "DISCIPLINE",
+      "LOT"
+     ],
+     "provenance": "VERIFIED",
+     "source": "en.wikipedia 2026-27 National League table (class rules); last two are the game template"
+    },
+    "player_discipline": {
+     "red_matches": 1,
+     "rules": [
+      {
+       "phases": [
+        1,
+        3
+       ],
+       "thresholds": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "bans": [
+        1,
+        2,
+        3,
+        3
+       ],
+       "cutoffs": [
+        19,
+        37,
+        46,
+        46
+       ]
+      }
+     ],
+     "red_direct": 2,
+     "red_pool": 8
+    },
+    "pool": {
+     "direct": 4,
+     "playoff": 0,
+     "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)",
+     "regions": 2
+    },
+    "finals": {
+     "promotion_playoff": true,
+     "qualify": 7,
+     "qualify_from": 2,
+     "phases": [
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         4
+        ]
+       },
+       "byes": 2
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "RESEED_TABLE",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         8
+        ]
+       }
+      },
+      {
+       "kind": "KNOCKOUT",
+       "pairing": "SEEDED",
+       "higher_home": 1,
+       "match": {
+        "legs": 1,
+        "extra_time": 1,
+        "penalties": 1,
+        "rank_tiebreak": 0,
+        "away_goals": 0
+       },
+       "after_phase_end": {
+        "phase": 0,
+        "days": [
+         15
+        ]
+       }
+      }
+     ]
+    },
+    "calendar_rules": {
+     "return_order": "ASYMMETRIC",
+     "calendar_draw": "EDITION",
+     "provenance": "VERIFIED",
+     "weekday_weights": {
+      "ordinary": [
+       {
+        "day": "FRI",
+        "weight": 18
+       },
+       {
+        "day": "SAT",
+        "weight": 156
+       },
+       {
+        "day": "MON",
+        "weight": 11
+       }
+      ],
+      "midweek": [
+       {
+        "day": "TUE",
+        "weight": 38
+       },
+       {
+        "day": "WED",
+        "weight": 11
+       },
+       {
+        "day": "THU",
+        "weight": 1
+       }
+      ]
+     },
+     "round_template": {
+      "year": 2026,
+      "rounds": [
+       {
+        "date": "2026-08-08",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-15",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-22",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-08-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-15",
+        "midweek": true
+       },
+       {
+        "date": "2026-09-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-09-29",
+        "midweek": true
+       },
+       {
+        "date": "2026-10-03",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-10",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-24",
+        "midweek": false
+       },
+       {
+        "date": "2026-10-27",
+        "midweek": true
+       },
+       {
+        "date": "2026-10-31",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-14",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-21",
+        "midweek": false
+       },
+       {
+        "date": "2026-11-24",
+        "midweek": true
+       },
+       {
+        "date": "2026-11-28",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-05",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-12",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-19",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-26",
+        "midweek": false
+       },
+       {
+        "date": "2026-12-29",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-02",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-09",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-16",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-23",
+        "midweek": false
+       },
+       {
+        "date": "2027-01-26",
+        "midweek": true
+       },
+       {
+        "date": "2027-01-30",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-16",
+        "midweek": true
+       },
+       {
+        "date": "2027-02-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-02-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-06",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-09",
+        "midweek": true
+       },
+       {
+        "date": "2027-03-13",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-20",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-27",
+        "midweek": false
+       },
+       {
+        "date": "2027-03-29",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-03",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-10",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-17",
+        "midweek": false
+       },
+       {
+        "date": "2027-04-24",
+        "midweek": false
+       }
+      ]
+     },
+     "source": "football-data.co.uk EC.csv 2026/27: weekday counts and the 20 round dates played to 2026-11-28; later rounds derived (every Saturday to 04-24, Easter Monday, Tuesdays 12-29 01-26 02-16 03-09), not the official fixture list"
+    }
+   }
+  ],
+  "ce_competitions.json": [
+   {
+    "id": 575490,
+    "packet_key": "2627:ENG:NATIONAL_CUP:_englishCup",
+    "name": "FA CUP",
+    "country": 8,
+    "type": 1,
+    "source": "answers given to the inserter",
+    "match": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "discipline": 1
+    },
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "10-17",
+       "last": "10-19",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "4TH QUALIFYING ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "11-06",
+       "last": "11-09",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FIRST ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "12-04",
+       "last": "12-07",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "SECOND ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "01-08",
+       "last": "01-11",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "THIRD ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "02-12",
+       "last": "02-15",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FOURTH ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "03-05",
+       "last": "03-08",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FIFTH ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "04-02",
+       "last": "04-05",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "QUARTER-FINALS"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "04-24",
+       "last": "04-25",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "SEMI-FINALS"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "05-22",
+       "last": "05-22",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FINAL"
+     }
+    ],
+    "expiry": {
+     "date": "10-16",
+     "year_offset": 1
+    },
+    "first_edition": {
+     "year": 2026,
+     "entrants": [
+      {
+       "club": "8:289",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:290",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:291",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:292",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:293",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:294",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:295",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:264",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:296",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:297",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:298",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:299",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:300",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:266",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:301",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:302",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:303",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:304",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:305",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:306",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:259",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:307",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:308",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:309",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:257",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:258",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:260",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:261",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:262",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:263",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:265",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:267",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:268",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:269",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:270",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:271",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:272",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:273",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:274",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:275",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:276",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:277",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:278",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:279",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:280",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:281",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:282",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:283",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:284",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:285",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:286",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:287",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:288",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:93",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:94",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:95",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:96",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:97",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:98",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:99",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:100",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:101",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:102",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:103",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:56",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:54",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:46",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:65",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:58",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:67",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:55",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:50",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:63",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:61",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:48",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:51",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:66",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:68",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:62",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:59",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:49",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:53",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:64",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:47",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:45",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:57",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:60",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:52",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:80",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:72",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:78",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:82",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:70",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:76",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:86",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:75",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:87",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:79",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:81",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:71",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:84",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:90",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:74",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:88",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:92",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:89",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:69",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:83",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:73",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:85",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:77",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:91",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:1",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:4",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:6",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:9",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:8",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:10",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:18",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:15",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:13",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:11",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:20",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:19",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:14",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:5",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:3",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:2",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:12",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:16",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:7",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:17",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:27",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:37",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:44",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:29",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:40",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:43",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:36",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:25",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:42",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:23",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:21",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:26",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:35",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:31",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:32",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:30",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:22",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:34",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:28",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:33",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:38",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:39",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:41",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:24",
+       "source": "VERIFIED",
+       "join_phase": 3
+      }
+     ]
+    },
+    "next_entrants": [
+     {
+      "source": "LEAGUE_POOL",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 4
+      },
+      "count": 40,
+      "clubs": [
+       "8:257",
+       "8:258",
+       "8:260",
+       "8:261",
+       "8:262",
+       "8:263",
+       "8:265",
+       "8:267",
+       "8:268",
+       "8:269",
+       "8:270",
+       "8:271",
+       "8:272",
+       "8:273",
+       "8:274",
+       "8:275",
+       "8:276",
+       "8:277",
+       "8:278",
+       "8:279",
+       "8:280",
+       "8:281",
+       "8:282",
+       "8:283",
+       "8:284",
+       "8:285",
+       "8:286",
+       "8:287",
+       "8:288"
+      ],
+      "rotate": {
+       "step": 5,
+       "offset": 0
+      }
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 4
+      },
+      "skip_qualified": true
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 2
+      },
+      "skip_qualified": true,
+      "join_phase": 1
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 3
+      },
+      "skip_qualified": true,
+      "join_phase": 1
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 0
+      },
+      "skip_qualified": true,
+      "join_phase": 3
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 1
+      },
+      "skip_qualified": true,
+      "join_phase": 3
+     }
+    ],
+    "player_discipline": {
+     "red_matches": 1,
+     "red_direct": 2,
+     "red_pool": 8,
+     "rules": [
+      {
+       "phases": [
+        1,
+        6
+       ],
+       "thresholds": [
+        2,
+        4,
+        6
+       ]
+      },
+      {
+       "phases": [
+        7,
+        8
+       ],
+       "thresholds": []
+      }
+     ],
+     "resets": []
+    },
+    "viewer_button": true,
+    "viewer_native_comp_id": 118
+   },
+   {
+    "id": 575746,
+    "packet_key": "2627:ENG:LEAGUE_CUP:_englishLeagueCup",
+    "name": "EFL CUP",
+    "country": 8,
+    "type": 1,
+    "source": "answers given to the inserter",
+    "match": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 1,
+     "et_extra_windows": 1,
+     "provenance": "VERIFIED",
+     "discipline": 1
+    },
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "08-01",
+       "last": "08-03",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "PRELIMINARY ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "08-07",
+       "last": "08-10",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FIRST ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "08-25",
+       "last": "08-26",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "SECOND ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "DRAW",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "09-08",
+       "last": "09-17",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "THIRD ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "10-27",
+       "last": "10-29",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FOURTH ROUND"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "12-15",
+       "last": "12-17",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "QUARTER-FINALS"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 2,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "01-12",
+       "last": "02-04",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 14
+      },
+      "higher_home": 1,
+      "name": "SEMI-FINALS"
+     },
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "BRACKET",
+      "match": {
+       "legs": 1,
+       "extra_time": 1,
+       "penalties": 1
+      },
+      "window": {
+       "first": "03-21",
+       "last": "03-21",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "higher_home": 1,
+      "name": "FINAL"
+     }
+    ],
+    "expiry": {
+     "date": "08-01",
+     "year_offset": 1
+    },
+    "first_edition": {
+     "year": 2026,
+     "entrants": [
+      {
+       "club": "8:91",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:92",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:85",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:86",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:27",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:37",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:44",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:29",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:40",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:43",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:36",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:25",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:42",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:23",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:21",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:26",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:35",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:31",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:32",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:30",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:22",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:34",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:28",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:33",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:38",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:39",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:41",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:24",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:56",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:54",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:46",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:65",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:58",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:67",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:55",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:50",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:63",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:61",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:48",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:51",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:66",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:68",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:62",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:59",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:49",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:53",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:64",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:47",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:45",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:57",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:60",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:52",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:80",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:72",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:78",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:82",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:70",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:76",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:75",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:87",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:79",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:81",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:71",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:84",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:90",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:74",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:88",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:89",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:69",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:83",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:73",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:77",
+       "source": "VERIFIED",
+       "join_phase": 1
+      },
+      {
+       "club": "8:9",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:10",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:18",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:13",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:11",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:20",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:19",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:14",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:12",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:16",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:17",
+       "source": "VERIFIED",
+       "join_phase": 2
+      },
+      {
+       "club": "8:1",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:2",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:3",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:4",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:5",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:6",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:7",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:15",
+       "source": "VERIFIED",
+       "join_phase": 3
+      },
+      {
+       "club": "8:8",
+       "source": "VERIFIED",
+       "join_phase": 3
+      }
+     ]
+    },
+    "next_entrants": [
+     {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 3
+      },
+      "from": 19,
+      "to": 22,
+      "reallocate": true
+     },
+     {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 0
+      },
+      "from": 1,
+      "to": 9,
+      "reallocate": true,
+      "join_phase": 3
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 3
+      },
+      "skip_qualified": true,
+      "join_phase": 1
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 2
+      },
+      "skip_qualified": true,
+      "join_phase": 1
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 1
+      },
+      "skip_qualified": true,
+      "join_phase": 1
+     },
+     {
+      "source": "LEAGUE_MEMBERS",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 0
+      },
+      "skip_qualified": true,
+      "join_phase": 2
+     }
+    ],
+    "player_discipline": {
+     "red_matches": 1,
+     "red_direct": 2,
+     "red_pool": 8,
+     "rules": [
+      {
+       "phases": [
+        1,
+        6
+       ],
+       "thresholds": [
+        2,
+        4
+       ],
+       "bans": [
+        1,
+        2
+       ]
+      },
+      {
+       "phases": [
+        7,
+        8
+       ],
+       "thresholds": []
+      }
+     ],
+     "resets": []
+    },
+    "viewer_button": true,
+    "viewer_native_comp_id": 119
+   },
+   {
+    "id": 576002,
+    "packet_key": "2627:ENG:SUPER_CUP:_englishCommunityShield",
+    "name": "COMMUNITY SHIELD",
+    "country": 8,
+    "type": 1,
+    "source": "answers given to the inserter",
+    "match": {
+     "bench": 9,
+     "subs": 6,
+     "windows": 3,
+     "halftime_free": 1,
+     "et_extra_subs": 0,
+     "et_extra_windows": 0,
+     "provenance": "VERIFIED",
+     "discipline": 1
+    },
+    "phases": [
+     {
+      "kind": "KNOCKOUT",
+      "pairing": "LISTED",
+      "match": {
+       "legs": 1,
+       "extra_time": 0,
+       "penalties": 1
+      },
+      "window": {
+       "first": "08-16",
+       "last": "08-16",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      }
+     }
+    ],
+    "expiry": {
+     "date": "08-15",
+     "year_offset": 1
+    },
+    "first_edition": {
+     "year": 2026,
+     "entrants": [
+      {
+       "club": "8:1",
+       "source": "VERIFIED"
+      },
+      {
+       "club": "8:2",
+       "source": "VERIFIED"
+      }
+     ]
+    },
+    "next_entrants": [
+     {
+      "source": "CUP_WINNER",
+      "competition": 575490
+     },
+     {
+      "source": "LEAGUE_RANK",
+      "league": {
+       "country": 8,
+       "comp_id": 46,
+       "division": 0
+      },
+      "from": 1,
+      "to": 1,
+      "reallocate": true
+     }
+    ],
+    "player_discipline": {
+     "red_matches": 1,
+     "red_direct": 2,
+     "red_pool": 8,
+     "rules": [
+      {
+       "phases": [
+        1,
+        1
+       ],
+       "thresholds": []
+      }
+     ],
+     "resets": []
+    },
+    "viewer_button": true
+   }
+  ],
+  "team_files.json": [
+   {
+    "number": 101,
+    "name": "ENGLAND",
+    "file": "teams/ENGLAND_2.json",
+    "teams": 53,
+    "country": 8
+   }
+  ],
+  "bottom_pools.json": [
+   {
+    "key": "8:93",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 92,
+    "name": "Spennymoor Town",
+    "native_name": "SPENNYMOOR TOWN",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000142524144204a414d455300000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "0800024c4f554953205354455048454e534f4e00000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "08000344414e204a4f4e45530000000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800054652414e4b4945205748454c414e000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000642454e204245414c530000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "08000447454f5247452043414e5452494c4c0000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800084a41434b204a454e4b494e530000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000a524f422052414d53484157000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "0800114841524c455920444157534f4e00000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "080007414944454e204d41525348000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "080009474c454e205441594c4f52000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d4c594c4520524f42534f4e000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000e43414d5042454c4c204441524359000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "080014544f4d204d494c4c455200000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000b4a554e494f52204d4f4e44414c00000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001843414d45524f4e2053414c4b454c440000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       2,
+       1,
+       2,
+       1
+      ],
+      [
+       1,
+       3,
+       5,
+       5,
+       3
+      ]
+     ],
+     "coach": "PETER HARTLEY",
+     "extra_players": [
+      "08001042454e20504f4c4c4f434b000000000000000000000000600000000000000000000000",
+      "0800155a41432048414449000000000000000000000000000000000000000000000000000000",
+      "08001a5249434849452042454e4e455454000000000000000000e00000000000000000000000",
+      "08001b4a41434b20594f554e4700000000000000000000000000c00000000000000000000000",
+      "08001d4d41545448455720444f4c414e00000000000000000000c00000000000000000000000",
+      "08001e434f4c45205241494e4500000000000000000000000000e00000000000000000000000",
+      "08002744414e4e59204a4f484e534f4e00000000000000000000e00000000000000000000000",
+      "08000c53414d204d555252415900000000000000000000000000400000000000000000000000",
+      "08000f4d41545420555257494e00000000000000000000000000000000000000000000000000",
+      "08001244415252454e2050414c4d455200000000000000000000800000000000000000000000",
+      "0800134b524953544f5320434f46494e41530000000000000000a00000000000000000000000",
+      "080016455448414e20444f434845525459000000000000000000e00000000000000000000000",
+      "0800174c454e4e4f4e204b4e4f58000000000000000000000000c00000000000000000000000",
+      "08001948454e525920534d495448000000000000000000000000000000000000000000000000"
+     ]
+    },
+    "pool_id": 34,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:94",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 93,
+    "name": "Chorley",
+    "native_name": "CHORLEY",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014c492d4241552053544f57454c4c000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "2400024144414d2048454e4c4559000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800034d41524b20454c4c495300000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "08000453434f54542057494c534f4e0000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000548415256455920534d4954480000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "08000742494c4c59205748495445484f55534500000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800084d494b452043414c56454c455900000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000b57415252454e20434c41524b4500000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "18000c4d41582057494c534f4e00000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800094a41434b2053414d50534f4e0000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000a4c455749532053414c4d4f4e0000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "0800214b49455220424152525900000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "0800064d41582048554e54000000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08000e47454f52474520484f5242555259000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "3d00154b4f4c452048414c4c0000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001143414c4c554d20524f5745000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       2,
+       1,
+       2,
+       2
+      ],
+      [
+       0,
+       9,
+       9,
+       9,
+       9
+      ]
+     ],
+     "extra_players": [
+      "0800104144414d20424c414b454d414e00000000000000000000600000000000000000000000",
+      "08001253414d2042495244000000000000000000000000000000600000000000000000000000",
+      "0800134a41434b2048415a4c4548555253540000000000000000c00000000000000000000000",
+      "00001453544556454e2042414c41000000000000000000000000c00000000000000000000000",
+      "080016454c4c494f54205441594c4f5200000000000000000000e00000000000000000000000",
+      "08001953414d204649454c44494e470000000000000000000000c00000000000000000000000",
+      "08001a4a41434b204d4f4f524500000000000000000000000000600000000000000000000000",
+      "6b001b414e4a4f4c4120504f504f4f4c41000000000000000000e00000000000000000000000",
+      "08001c4f57454e204445564f4e504f5254000000000000000000e00000000000000000000000",
+      "08001d4a41434f422043554d4d494e5300000000000000000000e00000000000000000000000",
+      "08001f4a414b452044454e4e4554540000000000000000000000c00000000000000000000000",
+      "0800204a415944454e204b415900000000000000000000000000600000000000000000000000",
+      "08000d4e4f454c204252494e444c450000000000000000000000c00000000000000000000000",
+      "08000f46494e2044454e4e494e47000000000000000000000000c00000000000000000000000"
+     ]
+    },
+    "pool_id": 35,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:95",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 94,
+    "name": "South Shields",
+    "native_name": "SOUTH SHIELDS",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014a415350455220534845494b0000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "080002524f424249452054494e4b4c4552000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800034a4f5244414e204d41525348414c4c0000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800044341494e2053594b455300000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000544494c4c4f4e204d4f5253450000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "5100064b48414e5941204c4553484142454c4100000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "080008544f4259204f4e414e4159450000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "05000a4a41434b20524f4c455300000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "080015434144454e204b454c4c59000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800095041554c20424c41434b45545400000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000b5345414e204d434755524b000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08001857494c4c20414e444552534f4e00000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000e455448414e204d414e4e00000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08001c44414e2053415641474500000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "0800114b594c452043524f53534c455900000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001e444156494420434152534f4e0000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       6,
+       6,
+       1,
+       1
+      ],
+      [
+       0,
+       3,
+       3,
+       3,
+       7
+      ]
+     ],
+     "coach": "MIKE WILLIAMSON",
+     "extra_players": [
+      "08001343454457594e2053434f54540000000000000000000000e00000000000000000000000",
+      "08001453414d20415348464f5244000000000000000000000000e00000000000000000000000",
+      "0800164348494e4f4e534f204348494255455a45000000000000e00000000000000000000000",
+      "0800174556414e20424c414e4559000000000000000000000000600000000000000000000000",
+      "08001d44414e49454c20444f4444530000000000000000000000600000000000000000000000",
+      "0800074f57454e204a4f5244414e000000000000000000000000600000000000000000000000",
+      "18000c4a4f5244414e204a4f4e45530000000000000000000000a00000000000000000000000",
+      "08000d52494f20434c4547470000000000000000000000000000e00000000000000000000000",
+      "08000f4144414d2043414d5042454c4c00000000000000000000c00000000000000000000000",
+      "0800104d4144444f582045564954540000000000000000000000800000000000000000000000",
+      "0800124a4f4e414820464c455745525300000000000000000000e00000000000000000000000",
+      "0800194f4c4c49452057414c4b45520000000000000000000000000000000000000000000000",
+      "08001a4a4f45204841525249534f4e2d484f4741525448000000e00000000000000000000000",
+      "08001b5341554c204a5544534f4e000000000000000000000000e00000000000000000000000"
+     ]
+    },
+    "pool_id": 36,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:96",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 95,
+    "name": "Spalding United",
+    "native_name": "SPALDING UNITED",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000150455445522043524f4f4b000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "08000242524144204752414e5400000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "08000342454e20424c5954484500000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800044d41545448455720424f4e445357454c4c000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000542454e2048415254000000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "080006414c4649452042454e444c450000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "7400075955534946552043454553415900000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000844414e204c41574c4f5200000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "0800094a4f5244414e204e4943484f4c534f4e00000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "1a000a424152544f535a20435942554c534b4900000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "24000b414c455820524f42455254530000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000c44414e2057494c4b530000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000d4e415448414e20464f5800000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08000e4355525449532054484f4d50534f4e0000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000f4a41434b20524f42455254530000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "b300104d414e494348452053414e4f2d53414e49000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       1,
+       1,
+       5,
+       5,
+       5
+      ],
+      [
+       1,
+       5,
+       9,
+       9,
+       9
+      ]
+     ],
+     "coach": "JIMMY DEAN",
+     "extra_players": [
+      "080011434f4e4e4f52204a4f484e534f4e000000000000000000600000000000000000000000",
+      "0800124c49414d204d4f4f524500000000000000000000000000600000000000000000000000",
+      "2e0013544f53494e204f4c4f5041444500000000000000000000600000000000000000000000",
+      "0800144c45574953205748495445000000000000000000000000600000000000000000000000",
+      "08001544494f4e2053454d4249452d4645525249530000000000e00000000000000000000000",
+      "08001642454e20464f574b455300000000000000000000000000e00000000000000000000000",
+      "08001753414c454d20414b414e42490000000000000000000000e00000000000000000000000",
+      "08001844414e20424152544f4e00000000000000000000000000e00000000000000000000000",
+      "2e00195348414e45204259524e45000000000000000000000000c00000000000000000000000",
+      "24001a544f4d2050554748000000000000000000000000000000c00000000000000000000000",
+      "08001b44414e49454c204a415256495300000000000000000000c00000000000000000000000",
+      "1f001c4d49434841454c204b454c4c5900000000000000000000400000000000000000000000",
+      "08001d53414d2053545241554748414e2d42524f574e00000000c00000000000000000000000",
+      "08001e415348544f4e20464f5800000000000000000000000000600000000000000000000000"
+     ]
+    },
+    "pool_id": 37,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:97",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 96,
+    "name": "Morecambe",
+    "native_name": "MORECAMBE",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014a4f4520594f554e470000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "24000243414d45524f4e20434f58450000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "24000342454e2057494c4c49414d530000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800044c49414d20484f47414e00000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000557494c4c20534d49544800000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "0800084c45574953204c45494748000000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "08000a4d415454592044414c5900000000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000b454c4c494f54204e455742590000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "0800115041554c204c4557495300000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "080007544544445920434f4c4c49530000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "0800094a4f45204741524e455200000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d4d594c455320424f4e4559000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "0800064c45574953204241494e45530000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800125441454c4f52204f274b414e4500000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000e4953414143204255434b4c45592d5249434b4554545300e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "0800144a414b45204341494e0000000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       4,
+       4,
+       1,
+       4
+      ],
+      [
+       1,
+       2,
+       1,
+       2,
+       2
+      ]
+     ],
+     "coach": "ADAM LAKELAND",
+     "extra_players": [
+      "080013524f4e4e494520424c4f49530000000000000000000000e00000000000000000000000",
+      "680015414c455820434845524552410000000000000000000000e00000000000000000000000",
+      "080016525542454e204355524c45590000000000000000000000c00000000000000000000000",
+      "08001a4c454e4e4f4e20444f42534f4e00000000000000000000c00000000000000000000000",
+      "08001b4144414d2046414952434c4f5547480000000000000000c00000000000000000000000",
+      "08001c454c494a41482056494c4348455a000000000000000000c00000000000000000000000",
+      "08001d4f53434152205752494748540000000000000000000000e00000000000000000000000",
+      "08001e434f52455920474f4f4459454152000000000000000000c00000000000000000000000",
+      "08001f414c464945205343414c45530000000000000000000000000000000000000000000000",
+      "08000c4841524c455920494c4c494e47574f5254480000000000600000000000000000000000",
+      "1f000f434f4e414e204e4557414c4c0000000000000000000000800000000000000000000000",
+      "0800105241594841414e204d4f48414d45440000000000000000c00000000000000000000000",
+      "0800174b5952414e20544f4e4745000000000000000000000000000000000000000000000000",
+      "0800185a4941442048415353414e000000000000000000000000a00000000000000000000000"
+     ]
+    },
+    "pool_id": 38,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:98",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 97,
+    "name": "Truro City",
+    "native_name": "TRURO CITY",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000144414e204c41564552434f4d4245000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "2400025a41432042454c4c000000000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "080003434f4e4e4f522052494c45592d4c4f5745000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "080005544f4d204841525249534f4e0000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "2e0006534841554e20444f4e4e454c4c414e0000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "08000457494c4c204445414e0000000000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "2e000759415353494e4520454e2d4e4559414800000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000844414e20524f4f4e455900000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08000e4c4952414b20484153414e490000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "08000954594c4552204841525645590000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000a4f4d415220424f474c4500000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "080018414944414e2053544f4e45000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c43485249535449414e204f584c4144452d4348414d4200600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800134a41434b204e554e4e0000000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000b5a59414e20424c414b4500000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "6a001742454e20535441524b4945000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       1,
+       2,
+       4,
+       2,
+       4
+      ],
+      [
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "coach": "JOHN ASKEY",
+     "extra_players": [
+      "24000f4c554b45204a455048434f545400000000000000000000e00000000000000000000000",
+      "08001054594c4f52204c4f56452d484f4c4d4553000000000000600000000000000000000000",
+      "0800114c4557495320434f4c57454c4c00000000000000000000600000000000000000000000",
+      "0800124a41434b204d4154544845575300000000000000000000600000000000000000000000",
+      "0800145259414e204c4157000000000000000000000000000000600000000000000000000000",
+      "08001548415256455920475245454e534c414445000000000000e00000000000000000000000",
+      "0800164a41434b205354524554544f4e00000000000000000000e00000000000000000000000",
+      "08001a4d4158204b494e53455900000000000000000000000000600000000000000000000000",
+      "080021544f4d204445414e000000000000000000000000000000c00000000000000000000000",
+      "240025544f4d2054574545445900000000000000000000000000e00000000000000000000000",
+      "08000d42494c4c592050414c4652455900000000000000000000c00000000000000000000000",
+      "0800194c4f5549532044454e4e49530000000000000000000000e00000000000000000000000",
+      "08001b4d415857454c4c204b494e5345592d57454c4c494e4700600000000000000000000000"
+     ]
+    },
+    "pool_id": 39,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:99",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 98,
+    "name": "Chesham United",
+    "native_name": "CHESHAM UNITED",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000142454e20474f4f44450000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "080003414c4558204c41464c4555520000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "080004414c46494520594f554e47000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "08000553544556452042524f574e000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "080006434f4e4e4f522053544556454e53000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "08000847494f5247494f20524153554c4f000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "08000a4a415944454e2042454e4e455454530000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "2400104a4f4520414e4452455753000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "080012414c4558204241424f5300000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800074b41524c204f4c49594944450000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "0c000948495348414d204b4153494d5500000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d4b4149204d555353494c48590000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000f484152525920484f415448000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800135259414e20555057415244000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000b435241494720464153414e4d4144450000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001957494c4c20535420434c4149522d425552544f4e000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       6,
+       6,
+       6,
+       6
+      ],
+      [
+       0,
+       9,
+       9,
+       2,
+       9
+      ]
+     ],
+     "coach": "JAMES DUNCAN",
+     "extra_players": [
+      "08000e4d49544348454c4c205745495353000000000000000000e00000000000000000000000",
+      "08001143414c4c554d2041444542495949000000000000000000600000000000000000000000",
+      "080014434f4e4e4f5220524f4245525453000000000000000000600000000000000000000000",
+      "0800164a4f534550482041444557554e4d490000000000000000600000000000000000000000",
+      "08001a4c4f52444f4e20414b4f4c424952450000000000000000600000000000000000000000",
+      "08001c4d415454204c454e434800000000000000000000000000c00000000000000000000000",
+      "08001d53414d534f4e204553414e000000000000000000000000e00000000000000000000000",
+      "08001f414c4649452057494c4c49414d53000000000000000000c00000000000000000000000",
+      "080021434841524c4945204d4f52524953000000000000000000600000000000000000000000",
+      "080002445542454d20455a450000000000000000000000000000c00000000000000000000000",
+      "08000c4141524f4e204c41434559000000000000000000000000600000000000000000000000",
+      "0800154b4f4a4f20515541525445590000000000000000000000e00000000000000000000000",
+      "0800174a4f424520474f52535400000000000000000000000000c00000000000000000000000",
+      "08001842454e2042555254000000000000000000000000000000c00000000000000000000000"
+     ]
+    },
+    "pool_id": 40,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:100",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 99,
+    "name": "Bedford Town",
+    "native_name": "BEDFORD TOWN",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014c41555249452057414c4b455200000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "080002534f4e4e49452044415649530000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800034a4f45205041594e450000000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800045259414e20444f48455254590000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000547524547205441594c4f52000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "0800074a4f5348204341535449474c494f4e4500000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0d0008454457415244204759414d464900000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000a47454f524745204d4f4e43555200000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08000e5045544552204142494d424f4c41000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800094d49434841454c20475941534900000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000b46494e4c45592057494c4b494e534f4e00000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d4141524f4e20464c41484156414e000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "0d00064645535455532041525448555200000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08001142454e205745594d414e00000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "18000f5245454345204556414e53000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "0800135259414e20434f4c450000000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       7,
+       5,
+       5,
+       5
+      ],
+      [
+       0,
+       2,
+       2,
+       2,
+       2
+      ]
+     ],
+     "coach": "HARRY SMART",
+     "extra_players": [
+      "08000c4c45574953204652414e4b4c494e000000000000000000600000000000000000000000",
+      "dc0012414e54484f4e5920535445574152540000000000000000600000000000000000000000",
+      "0800144445434c414e205048494c4c4950530000000000000000c00000000000000000000000",
+      "0800154a4f4e4e59204544574152445300000000000000000000e00000000000000000000000",
+      "0800164e4f4148204d4f53414e59410000000000000000000000e00000000000000000000000",
+      "080017454e4f204e544f00000000000000000000000000000000e00000000000000000000000",
+      "08001843414c554d20444f594c45000000000000000000000000c00000000000000000000000",
+      "08001954524f5920504552455a2d445541480000000000000000c00000000000000000000000",
+      "08001c4441564944204849434b53000000000000000000000000c00000000000000000000000",
+      "1700104d414e4e592044554b5500000000000000000000000000e00000000000000000000000",
+      "08001a544152494b204749444152454500000000000000000000200000000000000000000000",
+      "0d001b4a554e494f52204759414d464900000000000000000000c00000000000000000000000",
+      "08001d4c4f554945204b55444941424f52000000000000000000e00000000000000000000000",
+      "de001e5427534841524e452047414c4c494d4f52450000000000c00000000000000000000000"
+     ]
+    },
+    "pool_id": 41,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:101",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 100,
+    "name": "Torquay United",
+    "native_name": "TORQUAY UNITED",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "080001544f425920534156494e00000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "080002444f4d204245524e415244000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "08000354594c45522048494c4c00000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800044a4f5244414e2044594552000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "de00055441594c4f522053434152464600000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "1f000a534f4e4e5920424c55204c4f2d45564552544f4e000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "08000b4a41434f4220424541554d4f4e542d434c41524b000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "a20011414e47454c4f2043415050454c4c4f0000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "0800124d41545420574f525448494e47544f4e00000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "080009434f445920434f4f4b4500000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "4e000e44454f4e204d4f4f524500000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d5a414b2042414b45520000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c484152525920534849454c440000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08001444414e204841594649454c440000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "080016544547414e2046494e4e00000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001b4d415454204a4159000000000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       2,
+       9,
+       5,
+       9
+      ],
+      [
+       0,
+       5,
+       5,
+       5,
+       5
+      ]
+     ],
+     "coach": "JIMMY BALL",
+     "extra_players": [
+      "24000f4b49414e204a454e4b494e530000000000000000000000600000000000000000000000",
+      "0800104a414b452057414e4e454c4c0000000000000000000000600000000000000000000000",
+      "0800154f4c5544415245204f4c5546554e574100000000000000600000000000000000000000",
+      "0800175345414e20524f42455254534f4e000000000000000000e00000000000000000000000",
+      "08001a434f4c45204d4347484545000000000000000000000000600000000000000000000000",
+      "08002743414c4c554d204d4f52544f4e00000000000000000000e00000000000000000000000",
+      "0800064c4f5549532044454e4e49530000000000000000000000e00000000000000000000000",
+      "6800074d554e415348452053554e444952450000000000000000c00000000000000000000000",
+      "08000849534141432057455354454e444f524600000000000000e00000000000000000000000",
+      "0800134a4f4e4148205348415700000000000000000000000000c00000000000000000000000",
+      "080018544f425920484152440000000000000000000000000000e00000000000000000000000",
+      "08001946494e2048455242455254000000000000000000000000e00000000000000000000000",
+      "08001c434f425920574849544500000000000000000000000000c00000000000000000000000"
+     ]
+    },
+    "pool_id": 42,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:102",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 101,
+    "name": "Chelmsford City",
+    "native_name": "CHELMSFORD CITY",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014144414d20484159544f4e000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "9f00024b49414e20524f4e414e00000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "08000348415252592042415242524f4f4b000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "08000442454e20544f4d504b494e530000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "0800054a4f45204752494d574f4f440000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "0800084348415920434f4f504552000000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "080011434156204d494c45590000000000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "0500134a41434b20524f4c455300000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "2e00144c4f5549532044554e4e45000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800074c454f2053455259000000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "0800094b414d414e49204d434641524c414e4500000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000c414c464945204d415252494f5454000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "0800064e415448414e2052414c50480000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800174a41434b20425249444745000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000a4a41434b2042415248414d000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001844454e5a454c4c45204f4c4f5041444500000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       3,
+       6,
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       10,
+       10,
+       10,
+       10
+      ]
+     ],
+     "coach": "MARK COOPER",
+     "extra_players": [
+      "08000b5249434b5920484f4c4d45530000000000000000000000e00000000000000000000000",
+      "08000d42494c4c592045415354574f4f44000000000000000000000000000000000000000000",
+      "ad000e524859532042524f574e45000000000000000000000000e00000000000000000000000",
+      "08000f43414d20475245454e0000000000000000000000000000600000000000000000000000",
+      "0800104144414d2043524f575448455200000000000000000000600000000000000000000000",
+      "0800124d414e44454c41204547424f0000000000000000000000600000000000000000000000",
+      "0800194a414d4945204f44454741480000000000000000000000e00000000000000000000000",
+      "08001a42454e20574f524d414e00000000000000000000000000c00000000000000000000000",
+      "08001b4153484c455920434c41524b4500000000000000000000e00000000000000000000000",
+      "b000214c594c45205441594c4f52000000000000000000000000e00000000000000000000000",
+      "0800154144414d204d4159000000000000000000000000000000c00000000000000000000000",
+      "080016414c45582050524f5453454e4b4f000000000000000000800000000000000000000000",
+      "08001c53554c49414d414e204241525249450000000000000000000000000000000000000000",
+      "08001d53414d20424c41434b0000000000000000000000000000400000000000000000000000"
+     ]
+    },
+    "pool_id": 43,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:103",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 102,
+    "name": "Dorking Wanderers",
+    "native_name": "DORKING WANDERERS",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "080001474c454e4e204d4f525249530000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "1f00024252454e4e414e2043414d500000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800054953414143205048494c504f5400000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "08001546454d4920494c4553414e4d4900000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08002a53414d2048415254000000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "24000648415252592050494e4348415244000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800074a494d4d59204d55495454000000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000b4a414d4553204d435348414e4500000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08000c5345422054415554412d434142414c4c45524f00000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "08000947454f524745204e494b414a0000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000a414c46494520525554484552464f524400000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08002253544556494520424155534f5200000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "9f002e4c4f55494520414e4e45534c4559000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800114a4f5348205441594c4f52000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "0800124a41434b20574f4f440000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "080013484152525920464f525354455200000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       1,
+       1,
+       5,
+       4
+      ],
+      [
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "coach": "MARC WHITE",
+     "extra_players": [
+      "08001444414e2047414c4c414748455200000000000000000000c00000000000000000000000",
+      "08001644494c4c4f4e2047524153530000000000000000000000c00000000000000000000000",
+      "0800175448454f205749444452494e47544f4e00000000000000c00000000000000000000000",
+      "08001c46494e204d43494e545952450000000000000000000000c00000000000000000000000",
+      "1a001e444157494420524f47414c534b49000000000000000000e00000000000000000000000",
+      "0800234b414920454e534c494e00000000000000000000000000c00000000000000000000000",
+      "08002547454f524745204652414e434f4d420000000000000000c00000000000000000000000",
+      "2e00274a4f534820424152524554540000000000000000000000c00000000000000000000000",
+      "0800284a41434b20504f57454c4c000000000000000000000000c00000000000000000000000",
+      "08002f524f4e4e49452048415256455900000000000000000000c00000000000000000000000",
+      "0800034141524f4e2057494c4c49414d53204645524e414e4400600000000000000000000000",
+      "18000444594c414e205354495454000000000000000000000000c00000000000000000000000",
+      "0800084652414e4b2056494e43454e5400000000000000000000c00000000000000000000000",
+      "08000d44454e4e4f4e204c455749530000000000000000000000a00000000000000000000000"
+     ]
+    },
+    "pool_id": 44,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:104",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 103,
+    "name": "Brackley Town",
+    "native_name": "BRACKLEY TOWN",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "0800014841525249534f4e2052484f4e45000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "0800024b494552414e20434f4154455300000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "08000347454f524745204841524d4f4e00000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800054b594c45204d4f525249534f4e00000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000657494c4c2041524d495441474500000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "080004434841524c494520434f4f504552000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800074b49414e2050454e4e414e540000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "0800084557414e2057494c4c49414d5300000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08000a4b414920594541524e0000000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "080009544148564f4e2043414d5042454c4c0000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000b4d415454204c4f57450000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "080014414c41535441495220574f524259000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c4a4f534820544f4d4c494e534f4e000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800104b4149204c495353494d4f524500000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "080012444a2043414d50544f4e2d535455525249444745000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "0800114f275348454120454c4c49530000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       1,
+       4,
+       1,
+       4
+      ],
+      [
+       0,
+       9,
+       9,
+       9,
+       9
+      ]
+     ],
+     "coach": "GARETH DEAN",
+     "extra_players": [
+      "18000e544f4d4d5920464f474152545900000000000000000000600000000000000000000000",
+      "080013492d4c414e492045445741524453000000000000000000c00000000000000000000000",
+      "08001546494e20524f4245525453000000000000000000000000c00000000000000000000000",
+      "0800164a4f5348554120544f4c5557414c4f4a55000000000000e00000000000000000000000",
+      "08000d4b4945524f4e204d4f5252495300000000000000000000800000000000000000000000",
+      "08000f414c45582057484954544c450000000000000000000000400000000000000000000000"
+     ]
+    },
+    "pool_id": 45,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:105",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 104,
+    "name": "Braintree Town",
+    "native_name": "BRAINTREE TOWN",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000153414d20484f5745530000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "08000249445245455353204e414d495349000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800035259414e20434c414d50494e0000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800054a41434f42204d454e5341480000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "0800064d49434841454c204f4c41524557414a55000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "08000452455542454e205357414e4e0000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "080007434f5552544e45592053454e494f520000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "0800084c4f554945204a4f484e534f4e00000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "1c000f414c455820424f4c4f56414e0000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "08000953414c45454d20414b414e424900000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000a414c464945204d41545448455753000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000b47454f5247452042415252455454000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c4a41434f4220474f524544454d41000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "080010414c464945204c45574953000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000d464c455443484552204855424241524400000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "240027454c4c494f542054484f52504500000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       3,
+       3,
+       5,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "coach": "STEVE PITT",
+     "extra_players": [
+      "0c0011414d494e45205341535349000000000000000000000000e00000000000000000000000",
+      "0800124c5549532042524f574e00000000000000000000000000600000000000000000000000",
+      "24001342454e204953414143534f4e0000000000000000000000600000000000000000000000",
+      "0800144a45542044594552000000000000000000000000000000600000000000000000000000",
+      "2e0015414649204144454241594f000000000000000000000000e00000000000000000000000",
+      "08000e46494e204144414d530000000000000000000000000000600000000000000000000000",
+      "080016414e474520444a41444a41000000000000000000000000600000000000000000000000",
+      "120017564c4144494d49522050415445524e4f53544552000000600000000000000000000000",
+      "0800184a4f534820424c554e4b454c4c00000000000000000000000000000000000000000000",
+      "08001947454f524745204f4b4f59450000000000000000000000c00000000000000000000000",
+      "08001a4a4f452048415244494e47000000000000000000000000600000000000000000000000",
+      "08001b434841524c4945204b454e540000000000000000000000a00000000000000000000000",
+      "28001c4e49434f4c41532043455350454445532050414c414300c00000000000000000000000",
+      "08001d4c4f554945204d414e534649454c440000000000000000600000000000000000000000"
+     ]
+    },
+    "pool_id": 46,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:106",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 105,
+    "name": "Maidstone United",
+    "native_name": "MAIDSTONE UNITED",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000d4c454e4e5920484f4c44454e0000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "0800024445524d49204c5553414c410000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800034c454f2048414d424c494e000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "0800045441594c4f5220464f52414e0000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000547454f52474520464f574c455200000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "0800074a415944454e2044415649530000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800085441524951205557414b57450000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000a52494c455920434f555254000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "080010414c4558205354455049454e2d4957554d454e45000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800094b454e20434841524c4553000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000b544f4d204c454148590000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "0800144c554341532042524f4f4b4d414e000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c4652414e4b494520485649440000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800174652414e4b2056494e43454e5400000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "08000e4d41524b20424f52554b00000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "0800195259414e2048414e534f4e000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       9,
+       9,
+       2,
+       2
+      ],
+      [
+       2,
+       7,
+       1,
+       1,
+       1
+      ]
+     ],
+     "coach": "CRAIG FAGAN",
+     "extra_players": [
+      "0800114e414e4120424f4154454e470000000000000000000000e00000000000000000000000",
+      "0800135354414e204c4545434800000000000000000000000000e00000000000000000000000",
+      "0800154c454f4e45204752415641544100000000000000000000e00000000000000000000000",
+      "08001a464152524f4e204348494d450000000000000000000000c00000000000000000000000",
+      "08001b54494d49204f4c414742454d4900000000000000000000600000000000000000000000",
+      "08001c4a55414e2053414e4348455a204d414e52495155450000c00000000000000000000000",
+      "08001d524f57414e2047524156454e454c4c0000000000000000e00000000000000000000000",
+      "240001414c464945205455434b00000000000000000000000000c00000000000000000000000",
+      "080006524f57414e2047524156454e454c4c2d4a414d45530000e00000000000000000000000",
+      "08000f5259414e204c4f56454a4f590000000000000000000000c00000000000000000000000",
+      "080012524f444e455920424f54554c4900000000000000000000e00000000000000000000000",
+      "0800164c4f47414e2057494c4b494e534f4e0000000000000000600000000000000000000000",
+      "08001853414d2052454553000000000000000000000000000000000000000000000000000000",
+      "08001e43454c4c414e2057454e48414d00000000000000000000600000000000000000000000"
+     ]
+    },
+    "pool_id": 47,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:107",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 106,
+    "name": "Ebbsfleet United",
+    "native_name": "EBBSFLEET UNITED",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "08000157494c4c20425553450000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "0800024a4f534820504153534c45590000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "0800034a414b4520564f4b494e53000000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "08000543414d524f4e204742414445424f000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "08000b434841524c4945205345414d414e000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "0800044a414b452048455353454e5448414c4552000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800064a414d45532056454e4e494e4753000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "080008544f425920454453455200000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08001047454e45204b454e4e4544590000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "08000744414e49454c204f47554e4c4559450000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "0800094152414d494445204f5445480000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "0800184d4154542048414c4c0000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c524f4e4e59204e454c534f4e0000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "0800144d415858204d414e4b54454c4f57000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "58000a4b57455349204150504941480000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "08001642454e20434841504d414e000000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       0,
+       4,
+       4,
+       1,
+       1
+      ],
+      [
+       2,
+       5,
+       1,
+       5,
+       5
+      ]
+     ],
+     "coach": "JOSH WRIGHT",
+     "extra_players": [
+      "08000e444f4d494e49432053414d55454c000000000000000000e00000000000000000000000",
+      "08000f57494c4c2054495a5a4152440000000000000000000000600000000000000000000000",
+      "0800114c454e4e4f4e205045414b450000000000000000000000e00000000000000000000000",
+      "0800124f4c4c5920424f58000000000000000000000000000000e00000000000000000000000",
+      "08001346494e4c4159204241524e455300000000000000000000e00000000000000000000000",
+      "0800194841525645592057414c4b455200000000000000000000e00000000000000000000000",
+      "08000d4652414e4b4945204241554748454e0000000000000000e00000000000000000000000",
+      "0800154a41534f4e20434f4f4b00000000000000000000000000600000000000000000000000",
+      "08001748415944454e20454d414e55454c000000000000000000400000000000000000000000",
+      "08001a5a414e45205241594649454c4400000000000000000000c00000000000000000000000",
+      "08001b4c554b4520424f57594552000000000000000000000000000000000000000000000000",
+      "6a001c4348524953544f50484552204a554e494f52204d574100a00000000000000000000000"
+     ]
+    },
+    "pool_id": 48,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   },
+   {
+    "key": "8:108",
+    "proposed_native_file": 8,
+    "proposed_native_ordinal": 107,
+    "name": "Darlington",
+    "native_name": "DARLINGTON",
+    "home_pyramid_division": 4,
+    "identity_status": "REAL_NAME_REAL_PLAYERS",
+    "administrative_test": true,
+    "roster": {
+     "template": "TEST_ZERO",
+     "base_slots": 16,
+     "real_players": [
+      {
+       "slot": 0,
+       "record": "2e0001424f424259204a4f4e4553000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 1,
+       "record": "08000242454e204845444c455900000000000000000000000000200000000000000000000000"
+      },
+      {
+       "slot": 2,
+       "record": "24000353434f545420424152524f570000000000000000000000400000000000000000000000"
+      },
+      {
+       "slot": 3,
+       "record": "080005544f4259204c4545530000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 4,
+       "record": "0800064d4158204b494c53425900000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 5,
+       "record": "080004544f4d20504c4154540000000000000000000000000000800000000000000000000000"
+      },
+      {
+       "slot": 6,
+       "record": "0800074d415820484f57454c4c53000000000000000000000000a00000000000000000000000"
+      },
+      {
+       "slot": 7,
+       "record": "08000857494c4c204841544649454c4400000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 8,
+       "record": "08000a454c4c4953205354414e544f4e00000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 9,
+       "record": "0800094d41524b204245434b0000000000000000000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 10,
+       "record": "08000b44594c414e205354455048454e534f4e00000000000000e00000000000000000000000"
+      },
+      {
+       "slot": 11,
+       "record": "08000d4c49414d204d41534f4e00000000000000000000000000000000000000000000000000"
+      },
+      {
+       "slot": 12,
+       "record": "08000c4c554b452042454c4c0000000000000000000000000000600000000000000000000000"
+      },
+      {
+       "slot": 13,
+       "record": "08000f425241442057414c4b4552000000000000000000000000c00000000000000000000000"
+      },
+      {
+       "slot": 14,
+       "record": "b600114a45535552554e20554348454742554c414d0000000000e00000000000000000000000"
+      },
+      {
+       "slot": 15,
+       "record": "0800104a41434f422052454e4445520000000000000000000000a00000000000000000000000"
+      }
+     ],
+     "kit": [
+      [
+       2,
+       2,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       7,
+       7,
+       7,
+       2
+      ]
+     ],
+     "coach": "CRAIG ELLIOTT",
+     "extra_players": [
+      "6800134a4f455920504855544849000000000000000000000000c00000000000000000000000",
+      "08001643494152414e2054484f4d50534f4e0000000000000000600000000000000000000000",
+      "080019414944414e205255544c45444745000000000000000000e00000000000000000000000",
+      "08001a484159444e20484f4c4c49530000000000000000000000600000000000000000000000",
+      "19001d5041444459204d434c415547484c494e00000000000000c00000000000000000000000",
+      "08001e44414e204a4f4e45530000000000000000000000000000600000000000000000000000",
+      "08002d5348454120434f4e4e4f52000000000000000000000000000000000000000000000000",
+      "2e000e455448414e204649545a48554748000000000000000000800000000000000000000000",
+      "08001253414d20484554484552494e47544f4e00000000000000c00000000000000000000000",
+      "240014544f4d2048454e534f4e00000000000000000000000000800000000000000000000000",
+      "0800154a45535345204e454c534f4e0000000000000000000000e00000000000000000000000",
+      "080017444f4d20464c4f4f440000000000000000000000000000000000000000000000000000",
+      "08001844594c414e2057494c4b494e534f4e0000000000000000600000000000000000000000",
+      "08001b4a414b452057494c4b494e534f4e000000000000000000a00000000000000000000000"
+     ]
+    },
+    "pool_id": 49,
+    "country": 8,
+    "storage": "SHARED_WORLD_POOL",
+    "native_mapping_status": "TAIL_SLOT_FROM_POOL_ID_PREPARED",
+    "provenance": "user 03/12/2026: National League played, real rules, pool below (everything like in reality). Real 2026/27 members; one champion + one play-off winner (2nd-7th, single legs) up, four down; pool of real National League North/South names (TEST players, game policy: CE result)"
+   }
+  ]
+ },
+ "testClubs": [
+  "8:257",
+  "8:258",
+  "8:259",
+  "8:260",
+  "8:261",
+  "8:262",
+  "8:263",
+  "8:264",
+  "8:265",
+  "8:266",
+  "8:267",
+  "8:268",
+  "8:269",
+  "8:270",
+  "8:271",
+  "8:272",
+  "8:273",
+  "8:274",
+  "8:275",
+  "8:276",
+  "8:277",
+  "8:278",
+  "8:279",
+  "8:280",
+  "8:281",
+  "8:282",
+  "8:283",
+  "8:284",
+  "8:285",
+  "8:286",
+  "8:287",
+  "8:288"
+ ]
+}

@@ -1,3 +1,7 @@
+## 08/12/2026 — Divieto assoluto di club TEST e risultati controllati (decisione utente, regola generale)
+
+Applicare tassativamente la regola root AGENTS/GAME_DESIGN: solo club reali con dati verificati, soli giocatori TEST fino a 30; nessuna eccezione di club fittizio e nessun risultato controllato per TEST. Eliminare i vecchi percorsi amministrativi in tutti i paesi, preservando risultati storici e CAR. Vedi RG-CE-REAL-CLUBS-TEST-PLAYERS.
+
 ## 04/12/2026 — EFEM: stime storiche solo con appartenenza corrente confermata
 
 Decisione nel root AGENTS.md: per giocatori dello stesso club confermato da fonti correnti, le lacune ammesse possono usare una stima EFEM storica compatibile, con versione e URL originali. Dati correnti prevalgono; età, stipendio, contratti e appartenenze vecchi non diventano fatti correnti. Nessuna attivazione nativa. Vedi RG-EFEM-SAME-CLUB-FALLBACK e ROSE_REALI_2627_IMPORT_20261117.md.

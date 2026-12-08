@@ -1,0 +1,1980 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "BOL",
+ "competitions": {},
+ "approvedBy": "user 08/12/2026: message cmsg_...8NLBpPbTfqUhaextAE1sqM (16/69/36 real clubs, TEST players to 30, three pre-START results, no lots for ties, pool fixed 2 down 2 up per department)",
+ "identities": {
+  "secondTier": [
+   {
+    "name": "NACIONAL SUCRE",
+    "sourceLabel": "Nacional Sucre",
+    "department": "Chuquisaca",
+    "group": "A"
+   },
+   {
+    "name": "FLAMENGO",
+    "sourceLabel": "Flamengo",
+    "department": "Chuquisaca",
+    "group": "A"
+   },
+   {
+    "name": "ATLETICO JUNIORS",
+    "sourceLabel": "Atlético Juniors",
+    "department": "Chuquisaca",
+    "group": "A"
+   },
+   {
+    "name": "UNIV. SUCRE",
+    "sourceLabel": "Universitario de Sucre",
+    "department": "Chuquisaca",
+    "group": "A"
+   },
+   {
+    "name": "FANCESA",
+    "sourceLabel": "Fancesa",
+    "department": "Chuquisaca",
+    "group": "B"
+   },
+   {
+    "name": "TOMINA LIONS",
+    "sourceLabel": "Tomina Lions",
+    "department": "Chuquisaca",
+    "group": "B"
+   },
+   {
+    "name": "ATLETICO SUCRE",
+    "sourceLabel": "Atlético Sucre",
+    "department": "Chuquisaca",
+    "group": "B"
+   },
+   {
+    "name": "IMPACTO DEP.",
+    "sourceLabel": "Impacto Deportivo",
+    "department": "Chuquisaca",
+    "group": "B"
+   },
+   {
+    "name": "TORREZ EL ALTO",
+    "sourceLabel": "Torrez El Alto",
+    "department": "La Paz",
+    "group": "A"
+   },
+   {
+    "name": "HISKA NACIONAL",
+    "sourceLabel": "Hiska Nacional",
+    "department": "La Paz",
+    "group": "A"
+   },
+   {
+    "name": "PUCARANI",
+    "sourceLabel": "Pucarani",
+    "department": "La Paz",
+    "group": "A"
+   },
+   {
+    "name": "CHACO PETROLERO",
+    "sourceLabel": "Chaco Petrolero",
+    "department": "La Paz",
+    "group": "A"
+   },
+   {
+    "name": "INGENIO",
+    "sourceLabel": "Ingenio",
+    "department": "La Paz",
+    "group": "B"
+   },
+   {
+    "name": "FATIC",
+    "sourceLabel": "FATIC",
+    "department": "La Paz",
+    "group": "B"
+   },
+   {
+    "name": "V. CHIJIPATA",
+    "sourceLabel": "Virgen de Chijipata",
+    "department": "La Paz",
+    "group": "B"
+   },
+   {
+    "name": "26 DE FEBRERO",
+    "sourceLabel": "26 de Febrero",
+    "department": "La Paz",
+    "group": "B"
+   },
+   {
+    "name": "22 DE OCTUBRE",
+    "sourceLabel": "22 de Octubre",
+    "department": "Oruro",
+    "group": "A"
+   },
+   {
+    "name": "INGENIEROS",
+    "sourceLabel": "Ingenieros",
+    "department": "Oruro",
+    "group": "A"
+   },
+   {
+    "name": "DEPORTIVO SHALON",
+    "sourceLabel": "Deportivo Shalón",
+    "department": "Oruro",
+    "group": "A"
+   },
+   {
+    "name": "ORURO ROYAL",
+    "sourceLabel": "Oruro Royal",
+    "department": "Oruro",
+    "group": "A"
+   },
+   {
+    "name": "AFIZ",
+    "sourceLabel": "AFIZ",
+    "department": "Oruro",
+    "group": "B"
+   },
+   {
+    "name": "GUADALAJARA",
+    "sourceLabel": "Guadalajara",
+    "department": "Oruro",
+    "group": "B"
+   },
+   {
+    "name": "ESCARA",
+    "sourceLabel": "Escara",
+    "department": "Oruro",
+    "group": "B"
+   },
+   {
+    "name": "EM HUANUNI",
+    "sourceLabel": "EM Huanuni",
+    "department": "Oruro",
+    "group": "B"
+   },
+   {
+    "name": "NUEVA S. CRUZ",
+    "sourceLabel": "Nueva Santa Cruz",
+    "department": "Santa Cruz",
+    "group": "A"
+   },
+   {
+    "name": "REAL SANTA CRUZ",
+    "sourceLabel": "Real Santa Cruz",
+    "department": "Santa Cruz",
+    "group": "A"
+   },
+   {
+    "name": "IN SAN JUAN FC",
+    "sourceLabel": "IN San Juan FC",
+    "department": "Santa Cruz",
+    "group": "A"
+   },
+   {
+    "name": "ROYAL PARI",
+    "sourceLabel": "Royal Pari",
+    "department": "Santa Cruz",
+    "group": "A"
+   },
+   {
+    "name": "ESPERANZA",
+    "sourceLabel": "Esperanza",
+    "department": "Santa Cruz",
+    "group": "B"
+   },
+   {
+    "name": "LOS ANGELES FC",
+    "sourceLabel": "Los Ángeles FC",
+    "department": "Santa Cruz",
+    "group": "B"
+   },
+   {
+    "name": "VIRGINIA USC",
+    "sourceLabel": "Virginia USC",
+    "department": "Santa Cruz",
+    "group": "B"
+   },
+   {
+    "name": "CIUDAD NUEVA SC",
+    "sourceLabel": "Ciudad Nueva Santa Cruz",
+    "department": "Santa Cruz",
+    "group": "B"
+   },
+   {
+    "name": "UNION TARIJA",
+    "sourceLabel": "Unión Tarija",
+    "department": "Tarija",
+    "group": "A"
+   },
+   {
+    "name": "UNIV. TARIJA",
+    "sourceLabel": "Universitario de Tarija",
+    "department": "Tarija",
+    "group": "A"
+   },
+   {
+    "name": "BILBAO RIOJA",
+    "sourceLabel": "Bilbao Rioja",
+    "department": "Tarija",
+    "group": "A"
+   },
+   {
+    "name": "NAC. LA PAMPA",
+    "sourceLabel": "Nacional La Pampa",
+    "department": "Tarija",
+    "group": "A"
+   },
+   {
+    "name": "DEP. SAN MARTIN",
+    "sourceLabel": "Deportivo San Martín",
+    "department": "Tarija",
+    "group": "B"
+   },
+   {
+    "name": "MUNICIPAL TARIJA",
+    "sourceLabel": "Municipal Tarija",
+    "department": "Tarija",
+    "group": "B"
+   },
+   {
+    "name": "NACIONAL SENAC",
+    "sourceLabel": "Nacional SENAC",
+    "department": "Tarija",
+    "group": "B"
+   },
+   {
+    "name": "GARCIA AGREDA",
+    "sourceLabel": "García Agreda",
+    "department": "Tarija",
+    "group": "B"
+   },
+   {
+    "name": "LIBERTAD",
+    "sourceLabel": "Libertad",
+    "department": "Cochabamba",
+    "group": "A"
+   },
+   {
+    "name": "TIQUIPAYA",
+    "sourceLabel": "Tiquipaya",
+    "department": "Cochabamba",
+    "group": "A"
+   },
+   {
+    "name": "OLYMPIC",
+    "sourceLabel": "Olympic",
+    "department": "Cochabamba",
+    "group": "A"
+   },
+   {
+    "name": "AMANECER",
+    "sourceLabel": "Amanecer",
+    "department": "Cochabamba",
+    "group": "A"
+   },
+   {
+    "name": "MI LLAJTA",
+    "sourceLabel": "Mi Llajta",
+    "department": "Cochabamba",
+    "group": "B"
+   },
+   {
+    "name": "IND. COCHABAMBA",
+    "sourceLabel": "Independiente Cochabamba",
+    "department": "Cochabamba",
+    "group": "B"
+   },
+   {
+    "name": "ISRAEL UNIV.",
+    "sourceLabel": "Israel University",
+    "department": "Cochabamba",
+    "group": "B"
+   },
+   {
+    "name": "DEPORTIVO TIGRES",
+    "sourceLabel": "Deportivo Tigres",
+    "department": "Cochabamba",
+    "group": "B"
+   },
+   {
+    "name": "IND. UNIFICADA",
+    "sourceLabel": "Independiente Unificada",
+    "department": "Potosí",
+    "group": "A"
+   },
+   {
+    "name": "RIO SAN JUAN",
+    "sourceLabel": "Río San Juan Humi",
+    "department": "Potosí",
+    "group": "A"
+   },
+   {
+    "name": "MINEROS POTOSI",
+    "sourceLabel": "Mineros Potosí",
+    "department": "Potosí",
+    "group": "A"
+   },
+   {
+    "name": "JUAN AURICH",
+    "sourceLabel": "Juan Aurich",
+    "department": "Potosí",
+    "group": "A"
+   },
+   {
+    "name": "HIGHLAND PLAYERS",
+    "sourceLabel": "Highland Players",
+    "department": "Potosí",
+    "group": "B"
+   },
+   {
+    "name": "M. AMAYAPAMPA",
+    "sourceLabel": "Atlético Minero Amayapampa",
+    "department": "Potosí",
+    "group": "B"
+   },
+   {
+    "name": "10 NOVIEMBRE WC",
+    "sourceLabel": "10 de Noviembre Wilstermann Cooperativas",
+    "department": "Potosí",
+    "group": "B"
+   },
+   {
+    "name": "GERMAN BUSCH",
+    "sourceLabel": "Germán Busch",
+    "department": "Beni",
+    "group": "A"
+   },
+   {
+    "name": "UNIV. DEL BENI",
+    "sourceLabel": "Universitario del Beni",
+    "department": "Beni",
+    "group": "A"
+   },
+   {
+    "name": "DEPORTIVO A Y B",
+    "sourceLabel": "Deportivo A y B",
+    "department": "Beni",
+    "group": "A"
+   },
+   {
+    "name": "STRONGEST GUAYA",
+    "sourceLabel": "The Strongest Guayaramerín",
+    "department": "Beni",
+    "group": "A"
+   },
+   {
+    "name": "PRIMERO DE MAYO",
+    "sourceLabel": "Primero de Mayo",
+    "department": "Beni",
+    "group": "B"
+   },
+   {
+    "name": "ATL. DEL BENI",
+    "sourceLabel": "Atlético del Beni",
+    "department": "Beni",
+    "group": "B"
+   },
+   {
+    "name": "DEPORTIVO KIVON",
+    "sourceLabel": "Deportivo Kivón",
+    "department": "Beni",
+    "group": "B"
+   },
+   {
+    "name": "EL SENA",
+    "sourceLabel": "El Sena",
+    "department": "Pando",
+    "group": "A"
+   },
+   {
+    "name": "ASTROS DE PANDO",
+    "sourceLabel": "Astros de Pando",
+    "department": "Pando",
+    "group": "A"
+   },
+   {
+    "name": "CHACO FC",
+    "sourceLabel": "Chaco FC",
+    "department": "Pando",
+    "group": "A"
+   },
+   {
+    "name": "UNIV. DE PANDO",
+    "sourceLabel": "Universitario de Pando",
+    "department": "Pando",
+    "group": "A"
+   },
+   {
+    "name": "NOROESTE SN",
+    "sourceLabel": "Noroeste Santa Nelly",
+    "department": "Pando",
+    "group": "B"
+   },
+   {
+    "name": "LIBERTAD FC",
+    "sourceLabel": "Libertad FC",
+    "department": "Pando",
+    "group": "B"
+   },
+   {
+    "name": "FILADELFIA",
+    "sourceLabel": "Filadelfia",
+    "department": "Pando",
+    "group": "B"
+   }
+  ],
+  "pool": {
+   "Chuquisaca": [
+    "REAL MONTEAGUDO",
+    "DEP. ALEMAN",
+    "CHURUQUELLA",
+    "IEPYM"
+   ],
+   "La Paz": [
+    "MARISCAL BRAUN",
+    "UNION MAESTRANZA",
+    "SPORTING COROICO",
+    "WHITE STAR"
+   ],
+   "Oruro": [
+    "POOPO",
+    "BOLIVAR ANTEQ.",
+    "MUN. CHALLAPATA",
+    "SAJAMA"
+   ],
+   "Santa Cruz": [
+    "SAN FELIPE",
+    "ARGENTINOS SC",
+    "DESTROYER'S",
+    "24 DE SEPTIEMBRE"
+   ],
+   "Tarija": [
+    "CICLON",
+    "INDUSTRIAL",
+    "ATL. BERMEJO",
+    "COMERCIO BERMEJO"
+   ],
+   "Cochabamba": [
+    "J. WILSTERMANN",
+    "PASION CELESTE",
+    "LEONES TUNARI",
+    "MUN. COLCAPIRHUA"
+   ],
+   "Potosí": [
+    "BOCA JRS TUPIZA",
+    "INTERFI",
+    "STORMERS S.L.",
+    "NAC. ROSARIO"
+   ],
+   "Beni": [
+    "AMIGOS RIBERALTA",
+    "ALIANZA BENI",
+    "GRAN MOXOS",
+    "REAL KATERI"
+   ],
+   "Pando": [
+    "VACA DIEZ",
+    "MOTO CLUB COBIJA",
+    "VENDAVAL",
+    "REAL MAPAJO"
+   ]
+  },
+  "poolSources": "FM Blog Bolivian Regional Leagues archive; poolComplementSortitoutsi20261208; es.wikipedia departmental association pages (Beni, Chuquisaca, Pando 2026), La Patria 2026 (Oruro), El Diario 2026 (La Paz), es.wikipedia Campeonato de Futbol de Potosi (2023 champion, 2022 affiliates)",
+  "firstTier": {
+   "Chuquisaca": [
+    "IND. PETROLERO"
+   ],
+   "La Paz": [
+    "ALWAYS READY",
+    "BOLIVAR PAZ",
+    "THE STRONGEST",
+    "A.B.B."
+   ],
+   "Oruro": [
+    "GV SAN JOSE",
+    "REAL ORURO"
+   ],
+   "Santa Cruz": [
+    "BLOOMING",
+    "GUABIRA",
+    "ORIENTE P."
+   ],
+   "Tarija": [
+    "REAL TOMAYAPO"
+   ],
+   "Cochabamba": [
+    "SA BULO BULO",
+    "AURORA",
+    "UNIV. DE VINTO"
+   ],
+   "Potosí": [
+    "NACIONAL POTOSI",
+    "REAL POTOSI"
+   ]
+  }
+ },
+ "preStartCorrections": [
+  {
+   "scope": "Beni A R5",
+   "date": "2026-05-29",
+   "raw": {
+    "home": "Universitario del Beni",
+    "away": "Deportivo The Strongest",
+    "score": [
+     8,
+     1
+    ]
+   },
+   "candidate": {
+    "home": "Universitario del Beni",
+    "away": "The Strongest Guayaramerín",
+    "score": [
+     8,
+     0
+    ]
+   },
+   "source": "https://www.sofascore.com/football/match/the-strongest-guayaramerin-universitario-del-beni/KKHcsxxPi",
+   "previousSecondary": "https://footballdatahub.net/competition/copa-simon-bolivar-fase-1-beni-zona-a/",
+   "status": "P candidate corroborates prior secondary, conflict with raw specialist blog; shared provider independence not certified, user approval required"
+  },
+  {
+   "scope": "Pando A R5",
+   "date": "2026-05-31",
+   "raw": {
+    "home": "Chaco FC",
+    "away": "Astros de Pando",
+    "score": [
+     8,
+     0
+    ]
+   },
+   "candidate": {
+    "home": "Chaco FC",
+    "away": "Astros de Pando",
+    "score": [
+     6,
+     0
+    ]
+   },
+   "source": "https://www.sofascore.com/football/match/astros-de-pando-fc-chaco-fc-pando/CaLisJKWi",
+   "previousSecondary": "https://footballdatahub.net/competition/copa-simon-bolivar-fase-1-pando-zona-a/",
+   "status": "P candidate corroborates prior secondary; no raw overwrite"
+  },
+  {
+   "scope": "Pando A R6",
+   "date": "2026-06-07",
+   "raw": {
+    "home": "Chaco FC",
+    "away": "Universitario de Pando",
+    "score": [
+     4,
+     0
+    ]
+   },
+   "candidate": {
+    "home": "Universitario de Pando",
+    "away": "Chaco FC",
+    "score": [
+     0,
+     4
+    ]
+   },
+   "source": "https://es.wikipedia.org/wiki/Copa_Sim%C3%B3n_Bol%C3%ADvar_2026_%28Bolivia%29",
+   "previousSecondary": "https://footballdatahub.net/competition/copa-simon-bolivar-fase-1-pando-zona-a/",
+   "status": "P candidate restores reciprocal pairing, consistent prior secondary, user approval required; local date not UTC"
+  }
+ ],
+ "viewerLinks": [{"country": 45, "comp_id": 89, "division": 1, "playoff": [3, 4, 5, 6]}],
+ "nativeLeagues": [
+  {
+   "row": "_bolivianLeague",
+   "division": 0,
+   "definition": {
+    "name": "Division Profesional",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "WINS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "H2H_GOALS_FOR",
+      "H2H_REAPPLY",
+      "NAME"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "LEAGUE",
+      "groups": 1,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "window": {
+       "first": "04-01",
+       "last": "12-31",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      }
+     }
+    ],
+    "expiry": {
+     "date": "01-14",
+     "year_offset": 1
+    }
+   },
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "prefixRounds": 10,
+    "results": {
+     "file": "docs/competition_research/SOUTH_AMERICA/BOL/2627/LEAGUE_DIVISION.json",
+     "path": [
+      0,
+      "block63Research",
+      "matches"
+     ]
+    },
+    "recovery": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/BOL.json",
+     "path": [
+      "residualCalendarAudit20261208",
+      "firstTier",
+      "recoveryDates"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/BOL.json",
+     "path": [
+      "calendarRoundTemplateClosure20261208",
+      "firstTier",
+      "rounds11to30"
+     ]
+    },
+    "names": {
+     "Always Ready": "ALWAYS READY",
+     "Bolívar": "BOLIVAR PAZ",
+     "The Strongest": "THE STRONGEST",
+     "San Antonio Bulo Bulo": "SA BULO BULO",
+     "Blooming": "BLOOMING",
+     "Independiente Petrolero": "IND. PETROLERO",
+     "Nacional Potosí": "NACIONAL POTOSI",
+     "Guabirá": "GUABIRA",
+     "Gualberto Villarroel San José": "GV SAN JOSE",
+     "Aurora": "AURORA",
+     "Real Tomayapo": "REAL TOMAYAPO",
+     "Oriente Petrolero": "ORIENTE P.",
+     "Real Oruro": "REAL ORURO",
+     "Universitario de Vinto": "UNIV. DE VINTO",
+     "ABB": "A.B.B.",
+     "Real Potosí": "REAL POTOSI"
+    }
+   }
+  },
+  {
+   "row": "_bolivianLeague",
+   "division": 1,
+   "definition": {
+    "name": "Copa Simon Bolivar",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "GAME_TEMPLATE"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "DISCIPLINE",
+      "H2H_POINTS",
+      "H2H_GOAL_DIFF",
+      "H2H_GOALS_FOR",
+      "H2H_REAPPLY",
+      "NAME"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "DEPARTMENT GROUPS",
+      "groups": 18,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "window": {
+       "first": "04-25",
+       "last": "06-18",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "qualify": 2
+     },
+     {
+      "kind": "TABLE",
+      "name": "QUADRANGULARS",
+      "meetings": 2,
+      "compose": {
+       "table_phase": 1,
+       "groups": [
+        [
+         {
+          "group": 1,
+          "rank": 1
+         },
+         {
+          "group": 2,
+          "rank": 2
+         },
+         {
+          "group": 2,
+          "rank": 1
+         },
+         {
+          "group": 1,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 3,
+          "rank": 1
+         },
+         {
+          "group": 4,
+          "rank": 2
+         },
+         {
+          "group": 4,
+          "rank": 1
+         },
+         {
+          "group": 3,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 5,
+          "rank": 1
+         },
+         {
+          "group": 6,
+          "rank": 2
+         },
+         {
+          "group": 6,
+          "rank": 1
+         },
+         {
+          "group": 5,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 7,
+          "rank": 1
+         },
+         {
+          "group": 8,
+          "rank": 2
+         },
+         {
+          "group": 8,
+          "rank": 1
+         },
+         {
+          "group": 7,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 9,
+          "rank": 1
+         },
+         {
+          "group": 10,
+          "rank": 2
+         },
+         {
+          "group": 10,
+          "rank": 1
+         },
+         {
+          "group": 9,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 11,
+          "rank": 1
+         },
+         {
+          "group": 12,
+          "rank": 2
+         },
+         {
+          "group": 12,
+          "rank": 1
+         },
+         {
+          "group": 11,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 13,
+          "rank": 1
+         },
+         {
+          "group": 14,
+          "rank": 2
+         },
+         {
+          "group": 14,
+          "rank": 1
+         },
+         {
+          "group": 13,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 15,
+          "rank": 1
+         },
+         {
+          "group": 16,
+          "rank": 2
+         },
+         {
+          "group": 16,
+          "rank": 1
+         },
+         {
+          "group": 15,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 17,
+          "rank": 1
+         },
+         {
+          "group": 18,
+          "rank": 2
+         },
+         {
+          "group": 18,
+          "rank": 1
+         },
+         {
+          "group": 17,
+          "rank": 2
+         }
+        ]
+       ]
+      },
+      "window": {
+       "first": "06-20",
+       "last": "08-09",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      },
+      "qualify": 2
+     },
+     {
+      "kind": "TABLE",
+      "name": "NATIONAL GROUPS",
+      "meetings": 2,
+      "compose": {
+       "table_phase": 2,
+       "draw": true,
+       "groups": [
+        [
+         {
+          "group": 1,
+          "rank": 1
+         },
+         {
+          "group": 7,
+          "rank": 1
+         },
+         {
+          "group": 4,
+          "rank": 2
+         },
+         {
+          "group": 1,
+          "rank": 3
+         }
+        ],
+        [
+         {
+          "group": 2,
+          "rank": 1
+         },
+         {
+          "group": 8,
+          "rank": 1
+         },
+         {
+          "group": 5,
+          "rank": 2
+         },
+         {
+          "group": 2,
+          "rank": 3
+         }
+        ],
+        [
+         {
+          "group": 3,
+          "rank": 1
+         },
+         {
+          "group": 9,
+          "rank": 1
+         },
+         {
+          "group": 6,
+          "rank": 2
+         },
+         {
+          "group": 3,
+          "rank": 3
+         }
+        ],
+        [
+         {
+          "group": 4,
+          "rank": 1
+         },
+         {
+          "group": 1,
+          "rank": 2
+         },
+         {
+          "group": 7,
+          "rank": 2
+         },
+         {
+          "group": 4,
+          "rank": 3
+         }
+        ],
+        [
+         {
+          "group": 5,
+          "rank": 1
+         },
+         {
+          "group": 2,
+          "rank": 2
+         },
+         {
+          "group": 8,
+          "rank": 2
+         },
+         {
+          "group": 5,
+          "rank": 3
+         }
+        ],
+        [
+         {
+          "group": 6,
+          "rank": 1
+         },
+         {
+          "group": 3,
+          "rank": 2
+         },
+         {
+          "group": 9,
+          "rank": 2
+         },
+         {
+          "group": 6,
+          "rank": 3
+         }
+        ]
+       ]
+      },
+      "qualify": 2,
+      "qualify_best": 4,
+      "window": {
+       "first": "08-20",
+       "last": "09-30",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "ROUND OF 16",
+      "pairing": "POT_PAIRS",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "window": {
+       "first": "10-08",
+       "last": "10-20",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "QUARTER-FINALS",
+      "pairing": "BRACKET",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "window": {
+       "first": "10-23",
+       "last": "11-03",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "SEMI-FINALS",
+      "pairing": "BRACKET",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "window": {
+       "first": "11-06",
+       "last": "11-17",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "FINAL",
+      "pairing": "BRACKET",
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "penalties": 1
+      },
+      "window": {
+       "first": "11-27",
+       "last": "12-06",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "01-14",
+     "year_offset": 1
+    }
+   },
+   "start": {
+    "kind": "departments",
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "departments": [
+     "Chuquisaca",
+     "La Paz",
+     "Oruro",
+     "Santa Cruz",
+     "Tarija",
+     "Cochabamba",
+     "Potosí",
+     "Beni",
+     "Pando"
+    ],
+    "groups": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/BOL.json",
+     "path": [
+      "simonBolivarCutoffResearch20261208",
+      "departments"
+     ]
+    },
+    "quadrangulars": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/BOL.json",
+     "path": [
+      "simonBolivarCutoffResearch20261208",
+      "quadrangulars"
+     ]
+    },
+    "quadrangularDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/BOL.json",
+     "path": [
+      "remainingCalendarAndConflictResearch20261208",
+      "calendar",
+      "postStart",
+      "quadrangular",
+      "rounds"
+     ]
+    }
+   }
+  }
+ ],
+ "completeSquads": true,
+ "ceCompetitions": [
+  {
+   "id": 2949378,
+   "packet_key": "2627:ADOPTED:2949378",
+   "name": "COPA PACENA",
+   "country": 45,
+   "type": 2,
+   "source": "FBF 2026 format (fbf.com.bo/copa-pacena-2026). GAME_RULE: groups drawn by the game with derby rivals apart; semifinal route reconstructed from the 2026 bracket; return leg of semifinals and final to the better group-stage record.",
+   "match": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "WINS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "DISCIPLINE",
+     "H2H_POINTS",
+     "H2H_GOAL_DIFF",
+     "H2H_GOALS_FOR",
+     "H2H_REAPPLY",
+     "NAME"
+    ],
+    "provenance": "GAME_TEMPLATE"
+   },
+   "expiry": {
+    "date": "01-14",
+    "year_offset": 1
+   },
+   "phases": [
+    {
+     "name": "GROUPS",
+     "kind": "TABLE",
+     "groups": 4,
+     "meetings": 2,
+     "pairing": "POTS",
+     "qualify": 2,
+     "cross_rivals": {
+      "pairs": [
+       [
+        "45:1",
+        "45:15"
+       ],
+       [
+        "45:10",
+        "45:14"
+       ],
+       [
+        "45:5",
+        "45:12"
+       ],
+       [
+        "45:2",
+        "45:3"
+       ],
+       [
+        "45:4",
+        "45:8"
+       ],
+       [
+        "45:6",
+        "45:11"
+       ],
+       [
+        "45:16",
+        "45:7"
+       ],
+       [
+        "45:9",
+        "45:13"
+       ]
+      ],
+      "rounds": [
+       2,
+       4
+      ]
+     },
+     "window": {
+      "first": "08-18",
+      "last": "10-08",
+      "weekdays": "TUE,WED,THU",
+      "rest": 2
+     }
+    },
+    {
+     "name": "QUARTER-FINALS",
+     "kind": "KNOCKOUT",
+     "pairing": "SOURCES",
+     "source_table_phase": 1,
+     "ties": [
+      {
+       "home": {
+        "group": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         4,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         4,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         2,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         3,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "penalties": 1
+     },
+     "window": {
+      "first": "10-20",
+      "last": "11-05",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "higher_home": 2
+    },
+    {
+     "name": "SEMI-FINALS",
+     "kind": "KNOCKOUT",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         1,
+         4
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         2
+        ]
+       },
+       "away": {
+        "winner": [
+         1,
+         3
+        ]
+       }
+      }
+     ],
+     "seeding": {
+      "pairs": "LISTED",
+      "blocks": [
+       {
+        "size": 4,
+        "table_phase": 1,
+        "keys": [
+         "POINTS",
+         "GOAL_DIFF",
+         "GOALS_FOR",
+         "AWAY_GOALS_FOR"
+        ]
+       }
+      ]
+     },
+     "match": {
+      "legs": 2,
+      "penalties": 1
+     },
+     "window": {
+      "first": "11-08",
+      "last": "11-15",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    },
+    {
+     "name": "FINAL",
+     "kind": "KNOCKOUT",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         2,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "seeding": {
+      "pairs": "LISTED",
+      "blocks": [
+       {
+        "size": 2,
+        "table_phase": 1,
+        "keys": [
+         "POINTS",
+         "GOAL_DIFF",
+         "GOALS_FOR",
+         "AWAY_GOALS_FOR"
+        ]
+       }
+      ]
+     },
+     "match": {
+      "legs": 2,
+      "penalties": 1
+     },
+     "window": {
+      "first": "11-18",
+      "last": "11-25",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
+   ],
+   "first_edition": {
+    "year": 2026,
+    "entrants": [
+     {
+      "club": "45:1",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:2",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:3",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:4",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:5",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:6",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:7",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:8",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:9",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:10",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:11",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:12",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:13",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:14",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:15",
+      "source": "VERIFIED"
+     },
+     {
+      "club": "45:16",
+      "source": "VERIFIED"
+     }
+    ]
+   },
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 777584897
+    }
+   ],
+   "viewer_button": true,
+   "viewer_native_comp_id": 164
+  },
+  {
+   "id": 2949634,
+   "name": "BOL LIBERTADORES",
+   "country": 45,
+   "type": 1,
+   "register_only": true,
+   "match": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "source": "FBF 2026 access rules (fbf.com.bo/temporada-2026-de-la-division-profesional). Only the Bolivian qualifiers are recorded; the continental competition is not played yet.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 1
+     },
+     "window": {
+      "first": "01-23",
+      "last": "01-31",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "LEAGUE_RANK",
+     "competition": 777584897,
+     "season_offset": 1,
+     "from": 1,
+     "to": 2
+    },
+    {
+     "source": "CUP_WINNER",
+     "competition": 2949378,
+     "season_offset": 1,
+     "skip_qualified": true
+    },
+    {
+     "source": "LEAGUE_RANK",
+     "competition": 777584897,
+     "season_offset": 1,
+     "from": 1,
+     "to": 1,
+     "fill_to": 4,
+     "only_members_of": [
+      {
+       "country": 45,
+       "comp_id": 89,
+       "division": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2949890,
+   "name": "BOL SUDAMERICANA",
+   "country": 45,
+   "type": 1,
+   "register_only": true,
+   "match": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "source": "FBF 2026 access rules (fbf.com.bo/temporada-2026-de-la-division-profesional). Only the Bolivian qualifiers are recorded; the continental competition is not played yet.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 1,
+      "penalties": 1
+     },
+     "window": {
+      "first": "01-23",
+      "last": "01-31",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_RUNNER_UP",
+     "competition": 2949378,
+     "season_offset": 1,
+     "not_members_of": [
+      2949634
+     ]
+    },
+    {
+     "source": "LEAGUE_RANK",
+     "competition": 777584897,
+     "season_offset": 1,
+     "from": 1,
+     "to": 1,
+     "fill_to": 4,
+     "only_members_of": [
+      {
+       "country": 45,
+       "comp_id": 89,
+       "division": 0
+      }
+     ],
+     "not_members_of": [
+      2949634
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2950146,
+   "name": "ASCENSO BOLIVIA",
+   "country": 45,
+   "type": 1,
+   "match": {
+    "bench": 12,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "source": "User 08/12/2026: the 15th of the Division Profesional plays the runner-up of the Copa Simon Bolivar over two legs.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "PLAY-OFF",
+     "pairing": "LISTED",
+     "higher_home": 2,
+     "match": {
+      "legs": 2,
+      "penalties": 1
+     },
+     "window": {
+      "first": "12-14",
+      "last": "01-12",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
+   ],
+   "expiry": {
+    "date": "01-14",
+    "year_offset": 1
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "LEAGUE_RANK",
+     "competition": 777584897,
+     "season_offset": 0,
+     "from": 15,
+     "to": 15
+    },
+    {
+     "source": "CUP_RUNNER_UP",
+     "competition": 777585153,
+     "season_offset": 0
+    }
+   ]
+  }
+ ],
+ "newDivisions": [
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "clubs": [
+    "NACIONAL SUCRE",
+    "FLAMENGO",
+    "ATLETICO JUNIORS",
+    "UNIV. SUCRE",
+    "FANCESA",
+    "TOMINA LIONS",
+    "ATLETICO SUCRE",
+    "IMPACTO DEP.",
+    "TORREZ EL ALTO",
+    "HISKA NACIONAL",
+    "PUCARANI",
+    "CHACO PETROLERO",
+    "INGENIO",
+    "FATIC",
+    "V. CHIJIPATA",
+    "26 DE FEBRERO",
+    "22 DE OCTUBRE",
+    "INGENIEROS",
+    "DEPORTIVO SHALON",
+    "ORURO ROYAL",
+    "AFIZ",
+    "GUADALAJARA",
+    "ESCARA",
+    "EM HUANUNI",
+    "NUEVA S. CRUZ",
+    "REAL SANTA CRUZ",
+    "IN SAN JUAN FC",
+    "ROYAL PARI",
+    "ESPERANZA",
+    "LOS ANGELES FC",
+    "VIRGINIA USC",
+    "CIUDAD NUEVA SC",
+    "UNION TARIJA",
+    "UNIV. TARIJA",
+    "BILBAO RIOJA",
+    "NAC. LA PAMPA",
+    "DEP. SAN MARTIN",
+    "MUNICIPAL TARIJA",
+    "NACIONAL SENAC",
+    "GARCIA AGREDA",
+    "LIBERTAD",
+    "TIQUIPAYA",
+    "OLYMPIC",
+    "AMANECER",
+    "MI LLAJTA",
+    "IND. COCHABAMBA",
+    "ISRAEL UNIV.",
+    "DEPORTIVO TIGRES",
+    "IND. UNIFICADA",
+    "RIO SAN JUAN",
+    "MINEROS POTOSI",
+    "JUAN AURICH",
+    "HIGHLAND PLAYERS",
+    "M. AMAYAPAMPA",
+    "10 NOVIEMBRE WC",
+    "GERMAN BUSCH",
+    "UNIV. DEL BENI",
+    "DEPORTIVO A Y B",
+    "STRONGEST GUAYA",
+    "PRIMERO DE MAYO",
+    "ATL. DEL BENI",
+    "DEPORTIVO KIVON",
+    "EL SENA",
+    "ASTROS DE PANDO",
+    "CHACO FC",
+    "UNIV. DE PANDO",
+    "NOROESTE SN",
+    "LIBERTAD FC",
+    "FILADELFIA"
+   ],
+   "promoted": 1,
+   "upperRelegated": 1,
+   "name": [
+    "COPA SIMON BOLIVAR",
+    "SIMON BOLIVAR"
+   ],
+   "row": {},
+   "homonyms": [
+    "FLAMENGO",
+    "LIBERTAD",
+    "OLYMPIC"
+   ]
+  }
+ ],
+ "bottomPools": [
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "REAL MONTEAGUDO",
+    "DEP. ALEMAN",
+    "CHURUQUELLA",
+    "IEPYM"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Chuquisaca)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "MARISCAL BRAUN",
+    "UNION MAESTRANZA",
+    "SPORTING COROICO",
+    "WHITE STAR"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (La Paz)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "POOPO",
+    "BOLIVAR ANTEQ.",
+    "MUN. CHALLAPATA",
+    "SAJAMA"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Oruro)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "SAN FELIPE",
+    "ARGENTINOS SC",
+    "DESTROYER'S",
+    "24 DE SEPTIEMBRE"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Santa Cruz)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "CICLON",
+    "INDUSTRIAL",
+    "ATL. BERMEJO",
+    "COMERCIO BERMEJO"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Tarija)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "J. WILSTERMANN",
+    "PASION CELESTE",
+    "LEONES TUNARI",
+    "MUN. COLCAPIRHUA"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Cochabamba)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "BOCA JRS TUPIZA",
+    "INTERFI",
+    "STORMERS S.L.",
+    "NAC. ROSARIO"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Potosí)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "AMIGOS RIBERALTA",
+    "ALIANZA BENI",
+    "GRAN MOXOS",
+    "REAL KATERI"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Beni)"
+  },
+  {
+   "country": 45,
+   "compId": 89,
+   "division": 1,
+   "direct": 2,
+   "clubs": [
+    "VACA DIEZ",
+    "MOTO CLUB COBIJA",
+    "VENDAVAL",
+    "REAL MAPAJO"
+   ],
+   "registerOnly": true,
+   "firstOrdinal": 16,
+   "administrativeResults": false,
+   "provenance": "User 08/12/2026: real departmental clubs, pool fixed at four per department (Pando)"
+  }
+ ],
+ "areaExchange": {
+  "row": "_bolivianLeague",
+  "playoff": 2950146,
+  "departments": [
+   "Chuquisaca",
+   "La Paz",
+   "Oruro",
+   "Santa Cruz",
+   "Tarija",
+   "Cochabamba",
+   "Potosí",
+   "Beni",
+   "Pando"
+  ],
+  "clubs": 121
+ },
+ "coachArchives": {
+  "files": [
+   "docs/swos rose/Bolivia National.json.gz",
+   "docs/swos rose/BoliviaRegional.json.gz"
+  ],
+  "aliases": {
+   "SA BULO BULO": "San Antonio Bulo Bulo",
+   "GUADALAJARA": "Guadalajara (Qaqachaca)",
+   "NAC. LA PAMPA": "Nacional La Pampa S.C.",
+   "DEP. SAN MARTIN": "San Martín (Yacuíba)",
+   "UNION TARIJA": "Unión Central Tarija",
+   "TIQUIPAYA": "Tiquipaya F.C.",
+   "MI LLAJTA": "Mi Llajta F.C",
+   "10 NOVIEMBRE WC": "10 de Noviembre WC",
+   "DEPORTIVO TIGRES": "Tigres F.C.",
+   "DEPORTIVO A Y B": "Deportivo A&B"
+  }
+ }
+}

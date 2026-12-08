@@ -76,6 +76,13 @@
       "file": "teams/ARGENTINA_2.json",
       "teams": 59,
       "country": 43
+    },
+    {
+      "number": 105,
+      "name": "BOLIVIA",
+      "file": "teams/BOLIVIA_2.json",
+      "teams": 69,
+      "country": 45
     }
   ],
   "aliases": [

@@ -10108,6 +10108,22 @@ void InitDIYCompetitionFromTableEntry(uint16_t idx, uint8_t *table)
     a6s->numRounds = (int16_t)d1;      /* 0x5A */
 
     int16_t numTeams = (int8_t)div->teams;
+    /* The OG league record holds 64 rows. A 26/27 division past that (the 69 of the
+     * Copa Simon Bolivar) keeps 64 in this OG shell, the career club among them: the
+     * whole field, its fixtures and tables are the Competition Engine's. */
+    if (World_Current() == WORLD_2627 && numTeams > 64) {
+        extern uint16_t _selTeamNumber;
+        uint16_t *ids = ((DIYCompetitionEx *)a6)->matchData.league.leagueTeamIds;
+        for (int16_t i = 64; i < numTeams; i++) {
+            if (BE_READ_U16(&ids[i]) == _selTeamNumber) {
+                const uint16_t swapped = ids[63];
+                ids[63] = ids[i];
+                ids[i] = swapped;
+                break;
+            }
+        }
+        numTeams = 64;
+    }
     a6s->numTeams = numTeams;           /* 0x32 */
 
     a6s->matchPairsPerRound = 1;                /* 0x50 */
@@ -11349,7 +11365,13 @@ static int ce_board_project_once(const ExpandedUniversalFixture *f,
        !ExpCe_FixturePhase(f,&fkind,NULL) || fkind!=EXP_CE_PHASE_TABLE)return 0;
     /* v342 (user 27/11/2026): a TABLE phase of a cup/tournament (groups) uses the
      * same OG league board, restricted to the fixture's own group (stage). */
-    const int grouped=f->competition_type!=0u;
+    /* A league phase played in zones is the same case: the board is the zone's
+     * (the whole field of the Copa Simon Bolivar is past its 64 rows). */
+    const ExpCeDef *def=ExpCe_Definition(f->key.edition.competition.stable_competition);
+    const unsigned stagePhase=EXP_CE_STAGE_PHASE(f->key.stage);
+    const int zoned=def && stagePhase<def->nphases && def->phases[stagePhase].groups>1u &&
+                    (f->key.stage&0xffu)!=EXP_CE_CROSS_GROUP;
+    const int grouped=f->competition_type!=0u || zoned;
     /* Do not fabricate a native cup/tournament bracket. Those are gated
      * pending verified generic CE bracket phase and action projection. */
     for(i=0u;i<r->fixture_count;++i) {
@@ -11618,6 +11640,9 @@ int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key)
         if(!ExpandedFixtureKey_Equal(f->key,r->ledger.entries[i].key) ||
            !ExpCe_FixturePhase(f,&kind,NULL) ||
            (kind!=EXP_CE_PHASE_TABLE && kind!=EXP_CE_PHASE_KNOCKOUT))return 0;
+        /* Cross-group matches (derbies, interzone) have no table of their own:
+         * their points already count in the group tables. */
+        if(kind==EXP_CE_PHASE_TABLE && (f->key.stage&0xffu)==EXP_CE_CROSS_GROUP)continue;
         for(j=0u;j<n;++j)if(stages[j]==f->key.stage)break;
         if(j<n)continue;
         if(n>=64u)return 0; /* OG picker has finite capacity: never silently truncate. */
@@ -11832,6 +11857,13 @@ int ExpandedUniversal_OGBoardViewLeague(uint8_t country,
     }
     const char *label=comp_name_at((Competition *)comp,
                                    (size_t)division*2u);
+    /* A league in zones opens on the career club's own zone and current phase. */
+    {
+        const ExpCeDef *zones=ExpCe_Definition(best->key.edition.competition.stable_competition);
+        if(zones && zones->nphases && zones->phases[0].kind==EXP_CE_PHASE_TABLE &&
+           zones->phases[0].groups>1u && ExpCeViewer_OpenNativeManagerTable(best->key.edition))
+            return 1;
+    }
     fprintf(stderr,"[ce-world-view] OPEN country=%u comp=%u div=%u "
         "year-start-day=%d matches-source=CE_LEDGER readonly=1\n",
         (unsigned)country,(unsigned)comp->compId,(unsigned)division,

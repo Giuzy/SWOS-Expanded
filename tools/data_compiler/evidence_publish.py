@@ -152,7 +152,11 @@ def club_packet(country, club, research, db, provisional, notes):
     if not kit:
         notes.append('BLOCCATO %s: divisa assente' % name)
         return None
-    rec, _ = coaches.ensure(db, coach_name, None, club_key=key)
+    # a placeholder is derived from the club name: a new run reuses it instead of adding one more record
+    rec = next((c for c in db['coaches'] if c['name']['full'] == coach_name
+                and (c.get('current') or {}).get('club') in (None, key)), None)         if coach_name.startswith('COACH TBD ') else None
+    if rec is None:
+        rec, _ = coaches.ensure(db, coach_name, None, club_key=key)
     fields = {'name': name, 'identity': {'country': country, 'name': name}, 'kit': kit,
               'coach': {'name': coach_name, 'coachId': rec['id']}, 'roster': {'players': squad}}
     return {'schema': 'swos-packet-1', 'domain': 'club', 'world': '2627', 'season': '2026-27',
@@ -170,6 +174,61 @@ def drop_unknown_nationalities(packet, table, notes):
         notes.append('%s: %d giocatori senza nazionalita rappresentabile restano solo nella ricerca' % (
             packet['identity']['name'], len(players) - len(keep)))
         packet['fields']['roster']['value'] = {'players': keep}
+
+
+def archive_managers(approval, root):
+    """approval["coachArchives"]: {files: [club archives .json.gz], aliases: {game name: archive name}}.
+    -> {game name: manager} only where the archive shows a manager for that very club."""
+    import gzip
+    import unicodedata
+    rule = approval.get('coachArchives')
+    if not rule:
+        return {}
+
+    def norm(text):
+        text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+        return ''.join(c for c in text if c.isalnum())
+
+    wanted = {}
+    for club in (approval.get('identities') or {}).get('secondTier') or []:
+        wanted[norm(club['name'])] = wanted[norm(club['sourceLabel'])] = club['name']
+    for game, other in (rule.get('aliases') or {}).items():
+        wanted[norm(other)] = game
+    out = {}
+    for name in rule['files']:
+        data = json.load(gzip.open(root / name, 'rt', encoding='utf-8'))
+        managers = {c['clubUid']: c for c in data.get('coaches') or [] if c.get('role') == 'Manager'}
+        for comp in data.get('competitions') or []:
+            for club in comp.get('clubs') or []:
+                game, coach = wanted.get(norm(club['name'])), managers.get(club['uid'])
+                if game and coach:      # the page address carries the person's name without the nationality
+                    person = coach['sourceUrl'].rstrip('/').rsplit('/', 1)[-1].split('-', 1)[-1].replace('-', ' ')
+                    out[game] = native_clubs.ascii_upper(person, 22)
+    return out
+
+
+def placeholder_coaches(work, country, country_name, managers, db, notes):
+    """A club already in the game keeps its record: only a missing coach (placeholder) is filled. -> filled"""
+    filled = []
+    for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        if native_clubs.norm_country(doc.get('country_name')) != native_clubs.norm_country(country_name):
+            continue
+        dirty = False
+        for t in doc['teams']:
+            team = t['team']
+            old, new = team.get('coach_name') or '', managers.get(team['team_name'])
+            if new and (old.startswith('COACH TBD ') or old == country_name.upper() or not old):
+                team['coach_name'] = new
+                coaches.ensure(db, new, None, club_key='2627:%s:CLUB:%s' % (
+                    country, native_clubs.file_stem(team['team_name'])))
+                filled.append(team['team_name'])
+                dirty = True
+        if dirty:
+            f.write_bytes(native_clubs.encode(doc))
+    if filled:
+        notes.append('ALLENATORI %s: %d completati dagli archivi (%s)' % (country, len(filled), ', '.join(filled)))
+    return len(filled)
 
 
 def new_divisions(approval):
@@ -212,7 +271,7 @@ def register_test_clubs(work, approval, keys, notes):
             notes.append('BLOCCATO test_clubs.json: elenco real_clubs_with_test_players non trovato')
             return
         path.write_bytes(text.encode('utf-8'))
-        notes.append('SQUADRE TEST: %d aggiunte a test_clubs.json (%s)' % (len(missing), ', '.join(missing)))
+        notes.append('CLUB REALI CON GIOCATORI TEST: %d aggiunti a test_clubs.json (%s)' % (len(missing), ', '.join(missing)))
 
 
 def new_division(work, approval, keys, notes):
@@ -300,7 +359,8 @@ def one_division(work, nd, approval, keys, notes):
         path.write_bytes(dp.render_array_update(raw, cal, {dp.selector(new): new}, dp.selector))
         changed += 1
     if division not in rows:
-        new = {k: v for k, v in above.items() if k not in ('pool', 'finals', 'calendar_rules', 'playout')}
+        new = {k: v for k, v in above.items() if k not in ('pool', 'finals', 'calendar_rules', 'playout',
+                                                           'native_ce_definition', 'area_exchange')}
         new.update(division=division, **nd['row'])
         text = path.read_bytes().decode('utf-8')
         decoder = json.JSONDecoder()
@@ -427,7 +487,11 @@ def activation_ids(approval, before, after):
     changed = {i for i, d in new.items() if old.get(i) != d}
     for i in selected | changed:
         d = new[i]
-        if not (d.get('viewer_button') or d.get('viewer_region') in range(80, 86)):
+        # a hidden qualifier is reached from the screen of the competition it feeds (viewer cv_qualifiers)
+        hidden_qualifier = d.get('viewer_button') is False and (d.get('regional_rank') or any(
+            src.get('competition') == i for o in new.values() for src in o.get('sources') or []) or any(
+            (new.get(src.get('competition')) or {}).get('regional_rank') for src in d.get('next_entrants') or []))
+        if not (d.get('viewer_button') or d.get('viewer_region') in range(80, 86) or hidden_qualifier):
             raise ValueError('missing declared menu route: %d' % i)
     return selected, changed
 
@@ -571,6 +635,7 @@ def build(country, work, root=ROOT):
     research = Research(country, root)
     db = coaches.load('2627', work / 'data_json/coaches/2627.json')
     notes, packets = [], {}
+    managers = archive_managers(approval, root)
     old_catalogue = catalogue_only_check(work, approval, wps.country_name(country))
     present = keys_by_name(work, wps.country_name(country))      # already in the country's files: nothing to build again
     for comp in approval['competitions'].values():
@@ -602,9 +667,12 @@ def build(country, work, root=ROOT):
         if native_clubs.ascii_upper(name, 16) not in present and name not in present and name not in packets:
             places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
             roster = [{'no': None, 'pos': q, 'nat': country, 'name': 'TEST'} for q in places]
-            p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
+            p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster,
+                                      'coachName': managers.get(name)}, research, db, True, notes)
             if p:      # TEST until the "clubSquads" step writes the real squad, coach and kit
                 p['distinctName'] = True
+                if any(name in (nd.get('homonyms') or []) for nd in new_divisions(approval)):
+                    p['homonym'] = True     # same exact name as a club of another country: declared a different club
                 packets[name] = p
     for club in approval.get('leagueClubs') or []:
         name = club['name']
@@ -623,6 +691,7 @@ def build(country, work, root=ROOT):
     finally:
         native_clubs.ROOT = old_root
     notes += [l for l in lines if l.startswith(('BLOCKED', 'SKIP', 'ADD', 'MIGRATE', 'NEW', 'MANIFEST'))]
+    filled_coaches = placeholder_coaches(work, country, wps.country_name(country), managers, db, notes)
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
     register_test_clubs(work, approval, keys, notes)
@@ -635,7 +704,7 @@ def build(country, work, root=ROOT):
         n = len(approval['catalogueBindings']['newClubs']) + len(approval['catalogueBindings']['pools'])
         notes.append('CATALOGO: %d identita reali, nessuna nuova definizione sportiva' % n)
         return notes, n
-    divided = new_division(work, approval, keys, notes)
+    divided = new_division(work, approval, keys, notes) + filled_coaches
     league_clubs(work, approval, keys, notes)
     entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
     resolved = evidence_links.resolve(country, research.audits, evidence_links.load(root, country))
@@ -704,6 +773,14 @@ def build(country, work, root=ROOT):
     for rule in approval.get('bottomPools') or [approval.get('bottomPool')]:      # before the cups: entrants can be pool clubs
         built += bottom_pool(work, dict(approval, bottomPool=rule), notes)
     built += apply_club_locations(work, country, wps.country_name(country), approval, root, notes)
+    if approval.get('areaExchange'):        # native two-tier family: definitions and exchange enter in one gate
+        import adopt
+        built += adopt.native_leagues(work, country, approval, notes, root)
+        built += adopt.area_exchange(work, country, approval, notes)
+        if adopt.ce_definitions(work, country, approval, notes):
+            built += 1
+            raw_ce = ce_path.read_bytes()
+            doc = json.loads(raw_ce)
     movement(doc, approval, entries, actions, notes)
     explicit_successors(doc, approval, actions, notes, keys)
     n = knockouts(doc, approval, entries, keys, actions, notes, work)
@@ -1510,10 +1587,13 @@ def bottom_pool(work, approval, notes):
     if not 1 <= rule['direct'] <= len(rule['clubs']) <= 16:
         raise ValueError('bottomPool: direct 1..15 e al massimo 16 squadre')
     register_only = rule.get('registerOnly', False)
+    # TEST roster coverage can never authorize a controlled sporting result.
+    if rule.get('administrativeResults', False) is not False:
+        raise ValueError('bottomPool: administrative results forbidden')
+    if register_only and rule.get('administrativeResults') is not False:
+        raise ValueError('catalogue pool: explicit non-administrative approval required')
     if not register_only:
         division_rows(work, country, comp_id, notes)
-    elif rule.get('administrativeResults') is not False:
-        raise ValueError('catalogue pool: administrative results forbidden')
     base = work / 'data_json/worlds/2627'
     path = base / 'competitions/bottom_pools.json'
     doc = json.loads(path.read_text(encoding='utf-8'))
@@ -1537,7 +1617,7 @@ def bottom_pool(work, approval, notes):
         doc['clubs'].append({'key': '%d:%d' % (country, end + 1), 'proposed_native_file': country,
                              'proposed_native_ordinal': end, 'name': name, 'native_name': native,
                              'home_pyramid_division': division, 'identity_status': 'REAL_NAME_TEST_PLAYERS',
-                             'administrative_test': bool(rule.get('administrativeResults', True)),
+                             'administrative_test': False,
                              'roster': {'template': 'TEST_ZERO', 'base_slots': 16},
                              'pool_id': pool_id, 'country': country, 'storage': 'SHARED_WORLD_POOL',
                              'native_mapping_status': 'TAIL_SLOT_FROM_POOL_ID_PREPARED',
@@ -2294,6 +2374,14 @@ def apply_country_menu(work, country, country_name, approval, entries, ce_defs=(
     return notes
 
 
+def _same_json(a, b):
+    """Only the layout differs: not a change, the file in the game stays as it is."""
+    try:
+        return json.loads(a.read_text(encoding='utf-8-sig')) == json.loads(b.read_text(encoding='utf-8-sig'))
+    except ValueError:
+        return False
+
+
 def changed_files(work, root=ROOT):
     out = {}
     for f in (work / 'data_json').rglob('*.json'):
@@ -2301,13 +2389,108 @@ def changed_files(work, root=ROOT):
         if '.compiler_backups' in rel.parts:
             continue
         real = root / rel
-        if not real.exists() or real.read_bytes() != f.read_bytes():
+        if not real.exists() or (real.read_bytes() != f.read_bytes() and not _same_json(real, f)):
             out[rel.as_posix()] = f.read_bytes()
     return out
 
 
+def country_number(country, root=ROOT):
+    """The logical team number of a country, from its team files."""
+    import wikipedia_seasons as wps
+    world = root / 'data_json/worlds/2627'
+    manifest = json.loads((world / 'competitions/team_files.json').read_text(encoding='utf-8-sig'))
+    segment = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
+    keys = keys_by_name(root, wps.country_name(country))
+    numbers = [int(str(k).split(':')[0]) for k in keys.values() if ':' in str(k)]
+    return segment.get(numbers[0], numbers[0]) if numbers else None
+
+
+def structure_run(country, apply=False, years=2, root=ROOT):
+    """Second step of every country (08/12/2026): what its structure file has and the game lacks (leagues,
+    calendars, CE competitions, play-off buttons, files, pools), the internal league list of the game and
+    TEST reserves up to 30 for every club with TEST players. Same gate and atomic publisher."""
+    import adopt
+    import publish_files
+    if not load_approval(country, root):
+        return []
+    number = country_number(country, root)
+    if number is None:
+        return ['STRUTTURA %s: paese non ancora presente nei file squadre' % country]
+    notes = []
+    with tempfile.TemporaryDirectory(prefix='swos_structure_') as td:
+        work = Path(td)
+        shutil.copytree(root / 'data_json', work / 'data_json')
+        added = adopt.apply_structure(work, country, notes, root)
+        added += adopt.viewer_links(work, country, load_approval(country, root), notes)
+        if not load_approval(country, root).get('areaExchange'):    # a two-tier native family enters with its clubs
+            added += adopt.native_leagues(work, country, load_approval(country, root), notes, root)
+            added += adopt.ce_definitions(work, country, load_approval(country, root), notes)
+        clubs, players = adopt.fill_test_squads(
+            work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
+        if clubs:
+            notes.append('ROSE TEST %s: %d club portati a 30 giocatori (+%d TEST)' % (country, clubs, players))
+        files = changed_files(work, root)
+        if files:
+            world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
+            report = gate.run(world, years=years)
+            if not report.get('ok'):
+                return notes + ['ESITO %s struttura: VERIFICA NON SUPERATA (%s), nessuna scrittura' % (country, report.get('error'))]
+            base = gate.baseline(years)
+            ce = json.loads((work / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
+            old = json.loads((root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
+            # a qualification register is never played, so it is not expected to complete
+            new_ids = ({c['id'] for c in ce['competitions'] if not c.get('register_only')}
+                       - {c['id'] for c in old['competitions']}) if added else set()
+            if not base.get('ok') or gate.regressions(base, report, new_ids, years):
+                return notes + ['ESITO %s struttura: REGRESSIONI o baseline non valida, nessuna scrittura' % country]
+            if not apply:
+                notes.append('ESITO %s struttura: verificata, sola lettura (%d file cambierebbero)' % (country, len(files)))
+            elif Path(root).resolve() != publish_files.ROOT.resolve() or Path(root).resolve() != gate.ROOT.resolve():
+                return notes + ['ESITO %s struttura: root diverso, nessuna scrittura' % country]
+            else:
+                notes.append('ESITO %s struttura: INSERITA (%d file)' % (country, publish_files.publish(files)))
+        else:
+            notes.append('ESITO %s struttura: gia completa, nessuna modifica' % country)
+    src = adopt.structure_path(country, root)
+    ce_owns = src.is_file() and json.loads(src.read_text(encoding='utf-8-sig')).get('ceOwnsCompetitions') is True
+    return notes + adopt.sync_internal(number, root, apply=apply, ce_owns=ce_owns)
+
+
 def run(country, apply=False, years=2, root=ROOT):
+    """Both steps: the approved research build, then the country structure."""
+    out = run_approval(country, apply=apply, years=years, root=root)
+    return out + structure_run(country, apply=apply, years=years, root=root)
+
+
+def catalogue_activated(country, root=ROOT):
+    """A catalogue-only approval whose league family has since been activated: its job is done. Only the
+    identities are checked; the live family is described by the country structure. -> report lines or None"""
+    import wikipedia_seasons as wps
+    approval = load_approval(country, root) or {}
+    if not approval.get('catalogueOnly'):
+        return None
+    base = root / 'data_json/worlds/2627'
+    fam = approval['catalogueFamily']
+    leagues = json.loads((base / 'competitions/leagues.json').read_text(encoding='utf-8-sig'))['leagues']
+    sizes = [[d['teams'] for d in x['divisions']] for x in leagues
+             if (x['comp']['team_number'], x['comp']['comp_id']) == (fam['country'], fam['compId'])]
+    import adopt
+    if sizes == [fam['divisions']] or not adopt.structure_path(country, root).is_file():
+        return None
+    keys = keys_by_name(root, wps.country_name(country))
+    pools = json.loads((base / 'competitions/bottom_pools.json').read_text(encoding='utf-8-sig'))['clubs']
+    spec = approval['catalogueBindings']
+    lost = [r['name'] for r in spec['newClubs'] if r['name'] not in keys]
+    lost += [r['name'] for r in spec['pools'] if r['key'] not in {p['key'] for p in pools}]
+    return ['CATALOGO %s: gia attivato in un campionato (%d identita controllate, %d mancanti%s)' % (
+        country, len(spec['newClubs']) + len(spec['pools']), len(lost), (': ' + ', '.join(lost[:5])) if lost else '')]
+
+
+def run_approval(country, apply=False, years=2, root=ROOT):
     """-> report lines. apply=True copies into the repository only after the CE gate accepts the new definitions."""
+    done = catalogue_activated(country, root)
+    if done:
+        return done
     with tempfile.TemporaryDirectory(prefix='swos_evidence_') as td:
         work = Path(td)
         try:
@@ -2353,6 +2536,8 @@ def run(country, apply=False, years=2, root=ROOT):
                     raise ValueError('empty CE verification set')
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 return notes + ['ESITO %s: BINDING NON VALIDO (%s), nessuna scrittura' % (country, exc)]
+        # a qualification register is never played, so it is not expected to complete
+        ids -= {c['id'] for c in json.loads(ce)['competitions'] if c.get('register_only')}
         if not ids:
             return notes + ['ESITO %s: insieme CE da verificare vuoto, nessuna scrittura' % country]
         if report.get('ok'):
@@ -2449,6 +2634,16 @@ def catalogue_only_selftest():
         register_test_clubs(root, approval, keys_by_name(root, 'TESTLAND'), notes)
         rule = {'country':43,'compId':87,'division':2,'direct':1,'clubs':['Reserve FC'],
                 'firstOrdinal':125,'administrativeResults':False,'registerOnly':True,'provenance':'test'}
+        before_pool = (comp/'bottom_pools.json').read_bytes()
+        for register_only in (True, False):
+            forbidden = dict(rule, administrativeResults=True, registerOnly=register_only)
+            try:
+                bottom_pool(root, dict(approval,bottomPool=forbidden), notes)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('administrative result approval accepted')
+            assert (comp/'bottom_pools.json').read_bytes() == before_pool
         assert bottom_pool(root, dict(approval,bottomPool=rule), notes) == 1
         assert bottom_pool(root, dict(approval,bottomPool=rule), notes) == 0
         after = catalogue_only_check(root, approval, 'TESTLAND', after=True)

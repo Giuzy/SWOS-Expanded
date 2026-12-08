@@ -24,7 +24,8 @@
 #include "expanded_universal_fixture_registry.h"
 
 #define EXP_CE_MAX_PHASES 12u   /* 08/12/2026: 12 (ARG Federal A 11 fasi); maschere viewer a 16 bit */
-#define EXP_CE_MAX_GROUPS 16u
+#define EXP_CE_MAX_GROUPS 24u   /* 08/12/2026: Bolivia second tier, 18 opening groups */
+#define EXP_CE_MAX_COMPOSE 40u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
@@ -153,7 +154,15 @@ typedef struct ExpCePhaseDef {
     uint8_t groups;               /* TABLE: number of groups (>=1) */
     uint8_t meetings;             /* TABLE: round robin meetings 1..4 */
     ExpPairExtras extras;
+    /* JSON "cross_rivals" (TABLE phase with drawn groups): each pair is drawn in two different groups and also
+     * meets twice, on matchday cross_at[0] (first named at home) and cross_at[1]; both results count in the
+     * table of each club's own group (stage EXP_CE_CROSS_GROUP). 0 pairs = none. */
+    uint8_t ncross, cross_at[2];
+    uint32_t cross[8][2];
     uint8_t qualify;              /* TABLE: qualifiers per group to next */
+    /* JSON "qualify_best": that many more clubs of the next rank, best across groups; each rank is then
+     * listed by record (points, goal difference, goals, away goals). compose "draw": places drawn. */
+    uint8_t qualify_best,compose_draw;
     uint8_t qualify_groups;       /* v00.13.355: only the first N groups qualify (0 = all),
                                      e.g. Nations League League A = groups 1..4 */
     uint8_t qualify_from;         /* v309: first qualifying rank (0/1 = from the top);
@@ -266,7 +275,7 @@ typedef struct ExpCePhaseDef {
     uint16_t best_mask;
     /* extra_home: in an even group playing a single round robin these places get one more home match.
      * 1 = always; 2 = only the best club among the places marked 2. */
-    struct { uint8_t to,kind,group,rank,extra_home; } compose[32];
+    struct { uint8_t to,kind,group,rank,extra_home; } compose[EXP_CE_MAX_COMPOSE];
     /* bottom places of a TABLE phase (JSON "bottom"): each group is ordered worst first on this phase plus the
      * TABLE phase bottom_with (1-based), by points per game (1) or points (2). The first bottom_count clubs of a
      * group are out: an "eligible" group source skips them. Movement selectors "BOTTOM" read the same order. */
@@ -430,6 +439,7 @@ typedef struct ExpCeDef {
             playout_extra_lo[EXP_CE_MAX_PLAYOUT_PAIRS-1u];
     ExpCePhaseDef playout;
     uint8_t title_regular;        /* league finals that award nothing: the champion stays the regular leader */
+    uint8_t renew_same;           /* native only division with no movement: next edition, same clubs */
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
                                      champion remains the regular-season leader */
@@ -659,6 +669,7 @@ int ExpCe_PlayoutLoser(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
 /* Phase shape of a fixture: kind (TABLE/KNOCKOUT) and meetings (OG quick
  * scorer: a single-meeting table is played without home advantage, as OG
  * does for playEachTeam==1). 1 ok. */
+uint32_t ExpCe_FixtureRound(const ExpandedUniversalFixture *f); /* official matchday, 0: unknown */
 int ExpCe_FixturePhase(const ExpandedUniversalFixture *f,uint8_t *kind,
                        uint8_t *meetings);
 /* FIFA ranking eligibility of a fixture: national edition, both sides

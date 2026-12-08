@@ -20,7 +20,7 @@ typedef struct ExpCeSharedPoolRow {
     uint32_t id, key;
     uint16_t raw,global;
     uint8_t country,division;
-    uint8_t admin;          /* v00.13.387 administrative_test: result assigned by the CE policy, no OG match */
+    uint8_t admin;          /* retired compatibility field, always zero; no result policy */
     char name[18];
     uint16_t real_mask;
     PlayerFile real_players[16];
@@ -192,7 +192,7 @@ static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
         if(strcmp(key,expect) ||
            !ExpCePool_GlobalSlot(EXP_CE_POOL_SAVED_CAPACITY,World_NativeEnd(),id,&x.global))
             goto done;
-        x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=(flen==4);
+        x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=0u; /* legacy true read but never activated */
         if(!ExpCeSharedPool_ReadReal(j,vl,&x) || !ExpCeSharedPool_ReadLook(j,vl,&x) ||
            !ExpCeSharedPool_ReadExtra(j,vl,&x))goto done;
         for(i=0;i<p.n;++i)

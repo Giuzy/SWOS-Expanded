@@ -10842,5 +10842,41 @@
       "assessment": "Internally inconsistent cardinality 24 vs 36; not official 2026 B69/Paceña rules; preserve approved 16/69/36 and 726 nominal schedule slots. No automatic correction."
     },
     "next": "Use archive only within approved source policy when club/roster phase resumes; resolve B rules, three preSTART conflicts, pool identities and K/R/C separately. Partial archive not proof of 36 complete pool clubs."
+  },
+  "realClubTestPlayerPolicy20261208": {
+    "status": "USER_APPROVED_MANDATORY_GENERAL_POLICY_NOT_IMPLEMENTED",
+    "sourceUser": "aggiorna bene la regola nessun club TEST in se, solo club con informazioni. ci possno essere rose TEST ma comunque con clun con info. Le squadre con giccaotori TEST non hanno piu risultati controllati che son tutti da eliminare, ma giocano normalemnte secondo algortimo (regola ggiungi)",
+    "scope": "all country imports, leagues, cups, pools; BOL 2627 fixed 16/69/36",
+    "clubIdentity": "Only real verified clubs with information, including identity/name/country/real affiliation and stable ID. Absolute prohibition of fictional or administrative TEST clubs, no exceptions to fill cardinalities. Missing real eligible identity blocks publication until resolved.",
+    "roster": "Preserve valid OG and real archive data, fill empty real club with 30 TEST players; partial real roster fill only missing places up to30. No duplicate or deleted real player; replace TEST on verified real data using existing importer and TEAM/EXTRA/pool mechanisms.",
+    "admin": "All real clubs play normally via same OG match algorithm on every CPU/DEBUG/VIEW RESULT and PLAY/COACH path, regardless of partial or full TEST roster. Remove all controlled results for TEST: fixed 3-0, fixed 1-0, PAIR_HASH and any other artificially decided winner. Real club can win, qualify, promote and relegate. Coverage metadata real_clubs_with_test_players never affects sporting outcomes.",
+    "limits": "Rule documented only; no runtime, active data, save or UI change in this preparation. Migration required, not yet performed.",
+    "tests": {
+      "documentation": "ST source/config read, counts and preservation SI",
+      "runtime": "NP"
+    },
+    "supersedes": "Earlier conditional no-TEST-club wording and 25/11 administrative TEST score policy, 02/12 administrative pools.",
+    "migration": {
+      "required": true,
+      "scope": "All countries, all leagues/cups/pools and all active match paths; preserve valid data and stable identity, replace fictional placeholders only with verified eligible real clubs via existing importer.",
+      "evidence": {
+        "head": "87964252f4ec3a41f531d1905ed56f2ee60627bd",
+        "adminSource": "b03dca82f7184c70bb222fc27abced3014542120",
+        "poolBlob": "194fe9ada304b8fc6ae4f4548f4ee9bfa37f483e",
+        "poolFlaggedRecords": 56,
+        "poolAdministrativeTrue": 28,
+        "poolAdministrativeFalse": 28,
+        "engTrue": 16,
+        "ausTrue": 12,
+        "importerBlob": "fa3043a3dcd2361c17ffe409698b0d461896d597",
+        "writerDefault": "bool(rule.get('administrativeResults', True))",
+        "clubsList": "empty but old policy remains in test_clubs.json"
+      },
+      "requiredChanges": [
+        "Eliminate all live administrative TEST score branches and pool flags/defaults; audit all callers, approvals, loaders and gates.",
+        "Retain reading existing save/ledger scores and historical ADMIN_TEST flags, never rewrite or replay valid historical fixtures.",
+        "Keep authentic sporting disciplinary decisions separate from removed TEST policy."
+      ]
+    }
   }
 }

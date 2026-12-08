@@ -829,14 +829,13 @@ static int cat_import_shared_pool(void)
     TeamFileEx *stage=NULL;
     uint32_t i,j,old=s_catalog.nclubs;
     int ok=0;
-    ExpCeAdmin_PoolTestSet((uint16_t)WORLD_2627,NULL,0u);   /* rebuilt below */
     if(!ExpCeSharedPool_Load(&p))goto done;
     if(!p.n){ok=1;goto done;}
     stage=(TeamFileEx *)calloc(p.n,sizeof *stage);
     if(!stage)goto done;
     for(i=0;i<p.n;++i) {
         ExpandedClubKey k={(uint16_t)WORLD_2627,p.rows[i].key,EXP_PARTICIPANT_CLUB};
-        if(s_catalog.native_raw_seen[p.rows[i].raw] || ExpCeAdmin_IsListedTest(k))goto done;
+        if(s_catalog.native_raw_seen[p.rows[i].raw])goto done;
         for(j=0;j<old;++j)
             if(s_catalog.clubs[j].key.stable_club==k.stable_club ||
                (uint16_t)s_catalog.clubs[j].roster->team.globalTeamNumber==p.rows[i].global)
@@ -845,13 +844,6 @@ static int cat_import_shared_pool(void)
     }
     for(i=0;i<p.n;++i)
         if(!ExpandedUniversalCatalog_AddClub(&stage[i]))goto done;
-    {   /* v00.13.387 pool clubs flagged administrative_test: result assigned by the CE policy */
-        uint32_t *tk=(uint32_t *)malloc(((size_t)p.n+1u)*sizeof *tk),nt=0u;
-        if(!tk)goto done;
-        for(i=0;i<p.n;++i)if(p.rows[i].admin)tk[nt++]=p.rows[i].key;
-        ExpCeAdmin_PoolTestSet((uint16_t)WORLD_2627,tk,nt);
-        free(tk);
-    }
     ok=1;
 done:
     if(!ok) {

@@ -166,8 +166,9 @@ static void joint_reset(void)
  * evidence; the CE registry remains the only fixture/result authority. */
 typedef struct CeOrdMatch {
     ExpandedClubKey home,away;
-    int32_t day; /* nonzero only for an actual pre-START result */
+    int32_t day; /* result or published date; 0 = dated by the CE */
     uint16_t hg,ag;
+    uint8_t played; /* 1 only for an actual pre-START result */
 } CeOrdMatch;
 typedef struct CeOrdGroup {
     uint32_t size,rounds,prefix,per_round;
@@ -176,6 +177,7 @@ typedef struct CeOrdGroup {
 typedef struct CeOrdSeed {
     uint32_t def,ngroups;
     uint16_t year;
+    uint8_t phase; /* TABLE phase the programme belongs to (a later one: played before START too) */
     int32_t cutoff;
     uint64_t deduction_hash;
     CeOrdGroup groups[EXP_CE_MAX_GROUPS];
@@ -193,18 +195,20 @@ static void ord_reset(void)
     for(i=0u;i<s_nord;++i)ord_free(&s_ord[i]);
     free(s_ord);s_ord=NULL;s_nord=0u;
 }
-static const CeOrdSeed *ord_find(uint32_t def,uint16_t year)
+static const CeOrdSeed *ord_find_phase(uint32_t def,uint16_t year,uint32_t phase)
 {
     uint32_t i;
-    for(i=0u;i<s_nord;++i)if(s_ord[i].def==def && s_ord[i].year==year)return &s_ord[i];
+    for(i=0u;i<s_nord;++i)
+        if(s_ord[i].def==def && s_ord[i].year==year && s_ord[i].phase==phase)return &s_ord[i];
     return NULL;
 }
+static const CeOrdSeed *ord_find(uint32_t def,uint16_t year){return ord_find_phase(def,year,0u);}
 static const CeOrdMatch *ord_match(const CeOrdSeed *x,const ExpandedUniversalFixture *f)
 {
     uint32_t g;
     const CeOrdGroup *gr;
     const CeOrdMatch *m;
-    if(!x || !f || EXP_CE_STAGE_PHASE(f->key.stage) || f->key.leg || f->key.replay ||
+    if(!x || !f || EXP_CE_STAGE_PHASE(f->key.stage)!=x->phase || f->key.leg || f->key.replay ||
        f->competition_type!=0u || !f->key.tie)return NULL;
     g=EXP_CE_STAGE_GROUP(f->key.stage);
     if(!g || g>x->ngroups)return NULL;
@@ -212,7 +216,8 @@ static const CeOrdMatch *ord_match(const CeOrdSeed *x,const ExpandedUniversalFix
     if(f->key.tie>gr->rounds*gr->per_round)return NULL;
     m=&gr->matches[f->key.tie-1u];
     if(!ExpandedClubKey_Equal(m->home,f->home) || !ExpandedClubKey_Equal(m->away,f->away))return NULL;
-    if(m->day ? f->day_index!=m->day : f->day_index<=x->cutoff)return NULL;
+    if(m->played ? f->day_index!=m->day :
+       m->day ? f->day_index<x->cutoff : f->day_index<=x->cutoff)return NULL;
     return m;
 }
 static int ord_ledger_valid(const CeOrdSeed *x,const ExpandedUniversalRegistry *r,
@@ -224,10 +229,10 @@ static int ord_ledger_valid(const CeOrdSeed *x,const ExpandedUniversalRegistry *
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
         const CeOrdMatch *m;
-        if(!ExpandedEditionKey_Equal(f->key.edition,ed) || EXP_CE_STAGE_PHASE(f->key.stage))continue;
+        if(!ExpandedEditionKey_Equal(f->key.edition,ed) || EXP_CE_STAGE_PHASE(f->key.stage)!=x->phase)continue;
         m=ord_match(x,f);
         if(!m || !ExpandedFixtureKey_Equal(f->key,l->key))return 0;
-        if(m->day) {
+        if(m->played) {
             if(l->state!=EXP_FIXTURE_PLAYED || l->score.home!=m->hg || l->score.away!=m->ag ||
                l->score.penalties_home || l->score.penalties_away ||
                l->score.flags!=(EXP_CE_SCORE_START_HISTORY|EXP_CE_SCORE_HISTORICAL|EXP_CE_SCORE_HISTORICAL_PRE))return 0;
@@ -235,6 +240,24 @@ static int ord_ledger_valid(const CeOrdSeed *x,const ExpandedUniversalRegistry *
         ++seen[EXP_CE_STAGE_GROUP(f->key.stage)-1u];
     }
     for(i=0u;i<x->ngroups;++i)if(seen[i]!=x->groups[i].rounds*x->groups[i].per_round)return 0;
+    return 1;
+}
+/* Every seeded phase of an edition: a phase not generated yet has nothing to check. */
+static int ord_edition_valid(const CeOrdSeed *all,uint32_t n,uint32_t def,uint16_t year,
+                             const ExpandedUniversalRegistry *r,ExpandedEditionKey ed)
+{
+    uint32_t i,k;
+    for(i=0u;i<n;++i) {
+        const CeOrdSeed *x=&all[i];
+        if(x->def!=def || x->year!=year)continue;
+        if(x->phase) {
+            for(k=0u;k<r->fixture_count;++k)
+                if(ExpandedEditionKey_Equal(r->fixtures[k].key.edition,ed) &&
+                   EXP_CE_STAGE_PHASE(r->fixtures[k].key.stage)==x->phase)break;
+            if(k==r->fixture_count)continue;
+        }
+        if(!ord_ledger_valid(x,r,ed))return 0;
+    }
     return 1;
 }
 static void ExpCe_AllocReset(void);
@@ -322,10 +345,38 @@ static int pyramid_home(void *u,uint32_t club,uint32_t *out)
     for(i=0u;i<cfg->nroutes;++i)if(cfg->routes[i].club==club){*out=cfg->routes[i].home;return 1;}
     return 0;
 }
+/* Two native divisions fed by one reserve pool split by area (league_calendar row "area_exchange"):
+ * every club belongs to an area, the second tier opens with two groups per area, the last of each of those
+ * groups goes to the pool and as many pool clubs of the same area are drawn back. The pool never changes size. */
+#define CE_AREA_CLUBS 256u
+typedef struct CeArea {
+    uint32_t family,playoff,areas,n,club[CE_AREA_CLUBS];
+    uint8_t area[CE_AREA_CLUBS];
+} CeArea;
+static CeArea *s_area;
+static uint32_t s_narea,s_caparea;
+static const CeArea *area_find(uint32_t family)
+{
+    uint32_t i;
+    for(i=0u;i<s_narea;++i)if(s_area[i].family==family)return &s_area[i];
+    return NULL;
+}
+uint32_t ExpCe_AreaPlayoff(uint32_t family)
+{
+    const CeArea *a=area_find(family);
+    return a?a->playoff:0u;
+}
+static uint32_t area_of(const CeArea *a,uint32_t club)
+{
+    uint32_t i;
+    for(i=0u;i<a->n;++i)if(a->club[i]==club)return a->area[i];
+    return 0u;
+}
 static int32_t *s_busy;
 static uint32_t s_busy_n,s_busy_cap;
 void ExpCe_Reset(void)
 {
+    free(s_area);s_area=NULL;s_narea=s_caparea=0u;
     free(s_busy);s_busy=NULL;s_busy_n=s_busy_cap=0u;
     regional_free(s_regional,s_nregional);s_regional=NULL;s_nregional=0u;
     pyramid_reset();
@@ -456,9 +507,12 @@ static uint64_t def_hash(const ExpCeDef *d)
     if(d->native_graph){h^=0x4E4154u;h*=UINT64_C(1099511628211);}
     /* Opt-in ordinary seed: include exact keys, dates, scores and sanctions. */
     {
-        const CeOrdSeed *s=ord_find(d->id,d->first_year);
-        if(s) {
+        uint32_t q;
+        for(q=0u;q<EXP_CE_MAX_PHASES;++q) {
+            const CeOrdSeed *s=ord_find_phase(d->id,d->first_year,q);
             uint32_t g,i,j;
+            if(!s)continue;
+            if(q){h^=0x4F5000u+q;h*=UINT64_C(1099511628211);}
             h^=0x4F5244u;h*=UINT64_C(1099511628211);
             h^=(uint32_t)s->cutoff;h*=UINT64_C(1099511628211);
             h^=s->deduction_hash;h*=UINT64_C(1099511628211);
@@ -470,6 +524,7 @@ static uint64_t def_hash(const ExpCeDef *d)
                     const CeOrdMatch *m=&gr->matches[i];
                     const uint32_t v[]={m->home.stable_club,m->away.stable_club,(uint32_t)m->day,m->hg,m->ag};
                     for(j=0u;j<sizeof v/sizeof v[0];++j){h^=v[j];h*=UINT64_C(1099511628211);}
+                    if(m->day && !m->played){h^=0x505354u;h*=UINT64_C(1099511628211);}
                 }
             }
         }
@@ -548,6 +603,8 @@ static uint64_t def_hash(const ExpCeDef *d)
         b[0]=ph->kind;b[1]=ph->groups;b[2]=ph->meetings;b[3]=ph->qualify;
         b[4]=ph->pairing;b[5]=ph->byes;b[6]=ph->higher_home;b[7]=(uint8_t)p;
         if(ph->qualify_from>1u){h^=0xC3u;h*=UINT64_C(1099511628211);h^=ph->qualify_from;h*=UINT64_C(1099511628211);}
+        if(ph->qualify_best || ph->compose_draw){h^=0xB5u;h*=UINT64_C(1099511628211);
+            h^=ph->qualify_best;h*=UINT64_C(1099511628211);h^=ph->compose_draw;h*=UINT64_C(1099511628211);}
         for(i=0;i<8u;++i){h^=b[i];h*=UINT64_C(1099511628211);}
         for(i=0;i<8u;++i){h^=(uint8_t)(r>>(8u*i));h*=UINT64_C(1099511628211);}
         for(i=0;i<4u;++i){h^=(uint8_t)(ph->host_nonmember_comp>>(8u*i));h*=UINT64_C(1099511628211);}
@@ -634,6 +691,15 @@ static uint64_t def_hash(const ExpCeDef *d)
             for(i=0;i<ph->nrel;++i){h^=(uint8_t)ph->rel[i];h*=UINT64_C(1099511628211);
                 h^=(uint8_t)(ph->rel[i]>>8);h*=UINT64_C(1099511628211);}
         }
+        if(ph->ncross) {
+            uint32_t k;
+            const uint32_t w[]={0x435253u,ph->ncross,ph->cross_at[0],ph->cross_at[1]};
+            for(k=0u;k<4u;++k){h^=w[k];h*=UINT64_C(1099511628211);}
+            for(k=0u;k<ph->ncross;++k) {
+                h^=ph->cross[k][0];h*=UINT64_C(1099511628211);
+                h^=ph->cross[k][1];h*=UINT64_C(1099511628211);
+            }
+        }
         if(ph->extras.rounds || ph->extras.nrivalries) {
             uint32_t k,j,z;
             h^=ph->extras.rounds;h*=UINT64_C(1099511628211);
@@ -663,6 +729,7 @@ static uint64_t def_hash(const ExpCeDef *d)
     if(d->regional_exchange_hash){unsigned i;h^=0xE4u;h*=UINT64_C(1099511628211);
         for(i=0u;i<8u;++i){h^=(uint8_t)(d->regional_exchange_hash>>(8u*i));h*=UINT64_C(1099511628211);}}
     if(d->promotion_playoff){h^=0x77u;h*=UINT64_C(1099511628211);}
+    if(d->renew_same){h^=0x5253u;h*=UINT64_C(1099511628211);}
     if(d->title_regular){h^=0x78u;h*=UINT64_C(1099511628211);}
     if(d->fin_gap_min||d->playout_gap_min){h^=0x91u;h*=UINT64_C(1099511628211);
         h^=d->fin_gap_hi;h*=UINT64_C(1099511628211);h^=d->fin_gap_lo;h*=UINT64_C(1099511628211);
@@ -887,6 +954,14 @@ static int def_check(ExpCeDef *d)
             if(!ExpCeRules_ValidateTable(&ph->table,&err)) {
                 snprintf(d->missing,sizeof d->missing,"phase %u %.24s: %.48s",
                          (unsigned)p,err.field,err.reason);return 0;
+            }
+            if(ph->ncross) {
+                if(ph->groups<2u || ph->pairing!=EXP_CE_PAIR_POTS || ph->joint_rounds || ph->gspec ||
+                   ph->ntpl_rounds || ph->extras.rounds || ph->split_n ||
+                   (ph->table.carry_stage && ph->table.carry_stage!=EXP_CE_STAGE(p,EXP_CE_CROSS_GROUP))) {
+                    snprintf(d->missing,sizeof d->missing,"cross_rivals: needs drawn groups only");return 0;
+                }
+                ph->table.carry_stage=EXP_CE_STAGE(p,EXP_CE_CROSS_GROUP);
             }
             if((ph->extras.rounds||ph->extras.nrivalries) &&
                (ph->groups!=1u || !ExpPair_ValidExtras(d->clubs,ph->meetings,&ph->extras))) {
@@ -1886,6 +1961,10 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                    !ExpandedFixtureKey_Equal(f->key,r->ledger.entries[pos].key))return 0;
                 ++counts[which];
             }
+            if(ph->ncross && g==EXP_CE_CROSS_GROUP) {
+                if(r->ledger.entries[pos].state!=EXP_FIXTURE_PLAYED)return 0;
+                ++counts[2];
+            }
             if(!g || g>ph->groups)continue;
             if(r->ledger.entries[pos].state!=EXP_FIXTURE_PLAYED)return 0;
             if(!present[g]){present[g]=1u;++seen;}
@@ -1896,10 +1975,9 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                    counts[2]==joint->size*joint->cross;
         }
         if(!phase) {
-            const CeOrdSeed *s=ord_find(d->id,e->year);
-            if(s && !ord_ledger_valid(s,r,e->key))return 0;
+            if(!ord_edition_valid(s_ord,s_nord,d->id,e->year,r,e->key))return 0;
         }
-        return seen==ph->groups;
+        return seen==ph->groups && (!ph->ncross || counts[2]==2u*ph->ncross);
     }
     if(!phase_generated(r,e->key,phase))return 0;
     if(ph->kind==EXP_CE_PHASE_TABLE) {
@@ -1923,6 +2001,38 @@ static int phase_entrants(const ExpandedUniversalRegistry *r,
                           const ExpCeHost *host,uint32_t phase,
                           ExpCeEntrant *out,uint32_t *n);
 /* qualifiers of phase p (to p+1), byes of p included */
+static int cross_group_better(const ExpCeTableRow *x,uint64_t lot,const ExpCeTableRow *y,uint64_t ylot);
+/* The qualifiers of a group phase with "qualify_best": winners, runners-up ... then the best of the next
+ * rank, every rank ordered by its record. A level record falls back to the club key: no lot. */
+static int best_qualifiers(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e,
+                           const ExpCeHost *host,uint32_t phase,ExpCeEntrant *out,uint32_t *n)
+{
+    const ExpCePhaseDef *ph=&d->phases[phase];
+    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS],at[EXP_CE_MAX_GROUPS];
+    uint8_t group[EXP_CE_MAX_GROUPS];
+    uint32_t rank,g,i,used=0u,k=0u;
+    *n=0u;
+    if(ph->qualify_best>ph->groups)return 0;
+    for(rank=1u;rank<=(uint32_t)ph->qualify+1u;++rank) {
+        const uint32_t take=rank<=ph->qualify?ph->groups:ph->qualify_best;
+        for(g=1u;g<=ph->groups;++g) {
+            if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(phase,g),&ph->table,host?host->name_cmp:NULL,
+                   host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used) || used<rank)return 0;
+            for(i=g-1u;i && cross_group_better(&rows[rank-1u],rows[rank-1u].club.stable_club,
+                                                &at[i-1u],at[i-1u].club.stable_club);--i) {
+                at[i]=at[i-1u];group[i]=group[i-1u];
+            }
+            at[i]=rows[rank-1u];group[i]=(uint8_t)g;
+        }
+        for(i=0u;i<take;++i,++k) {
+            if(k>=EXP_CE_MAX_ENTRANTS)return 0;
+            out[k]=(ExpCeEntrant){at[i].club,EXP_CE_SRC_PHASE_RANK,(uint8_t)rank,group[i],(uint8_t)(k+1u),0u,
+                e->key.competition.stable_competition,e->key.start_day};
+        }
+    }
+    *n=k;
+    return 1;
+}
 static int phase_qualifiers(const ExpandedUniversalRegistry *r,
                             const ExpCeDef *d,const ExpCeEdition *e,
                             const ExpCeHost *host,uint32_t phase,
@@ -1934,6 +2044,7 @@ static int phase_qualifiers(const ExpandedUniversalRegistry *r,
     if(ph->kind==EXP_CE_PHASE_TABLE) {
         ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
         uint32_t used=0u,rank;
+        if(ph->qualify_best)return best_qualifiers(r,d,e,host,phase,out,n);
         /* rank-major order: all group winners first, then runners-up */
         for(rank=ph->qualify_from?ph->qualify_from:1u;rank<=ph->qualify;++rank)
             for(g=1u;g<=(ph->qualify_groups?ph->qualify_groups:ph->groups);++g) {
@@ -2646,7 +2757,7 @@ static int composed_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *
 {
     const ExpCePhaseDef *ph=&d->phases[phase];
     ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS],best={0},host_row={0};
-    ExpandedClubKey picked[32]={{0}};
+    ExpandedClubKey picked[EXP_CE_MAX_COMPOSE]={{0}};
     uint32_t used=0u,g,i,k=0u,tp,have=0u,have_host=0u;
     uint64_t best_lot=0u,host_lot=0u;
     *n=0u;
@@ -2691,6 +2802,15 @@ static int composed_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *
         if(extra_home && nextra && (ph->compose[i].extra_home==1u ||
            (ph->compose[i].extra_home==2u && have_host && ExpandedClubKey_Equal(c,host_row.club))))
             extra_home[(*nextra)++]=c;
+    }
+    if(ph->compose_draw) {   /* the places stay, the clubs are drawn into them */
+        uint64_t seed=draw_seed(e,phase);
+        for(i=k;i>1u;--i) {
+            const uint32_t j2=(uint32_t)(draw_next(&seed)%i);
+            const ExpCeEntrant x=out[i-1u],y=out[j2];
+            out[i-1u].club=y.club;out[i-1u].rank=y.rank;
+            out[j2].club=x.club;out[j2].rank=x.rank;
+        }
     }
     *n=k;
     return 1;
@@ -2874,7 +2994,7 @@ static int ko_pairs_raw(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
                     return 0;
                 }
             }
-            for(g=1u;g<=16u;++g) {
+            for(g=1u;g<=EXP_CE_MAX_GROUPS;++g) {
                 const uint32_t base=out;
                 for(k=0;k<m;++k)if(pool[k].group==g)tmp[out++]=pool[k];
                 cnt=out-base;
@@ -3450,6 +3570,46 @@ static int form_groups(const ExpCeDef *d,const ExpCeEdition *e,uint32_t phase,
                 draw_shuffle(pe,bg*pg,&seed);
                 for(i=0;i<bg*pg;++i)groups[b*bg+i/pg][size[b*bg+i/pg]++]=pe[i].club;
             }
+    } else if(ph->pairing==EXP_CE_PAIR_POTS && ph->ncross) {
+        /* drawn groups of equal size with each rival pair in two different groups */
+        uint64_t seed=draw_seed(e,phase);
+        const uint32_t cap=n/ph->groups;
+        uint8_t used[EXP_CE_MAX_ENTRANTS]={0};
+        uint32_t k,q,side;
+        if(n%ph->groups) {
+            snprintf(why,whylen,"phase %u: %lu entrants not divisible by %u groups",
+                     (unsigned)phase,(unsigned long)n,(unsigned)ph->groups);
+            return 0;
+        }
+        draw_shuffle(ent,n,&seed);
+        for(k=0u;k<ph->ncross;++k) {
+            uint32_t at[2]={n,n},first=EXP_CE_MAX_GROUPS,second=EXP_CE_MAX_GROUPS;
+            for(i=0u;i<n;++i)for(side=0u;side<2u;++side)
+                if(ent[i].club.stable_club==ph->cross[k][side])at[side]=i;
+            if(at[0]==n && at[1]==n)continue;      /* neither rival is in this edition */
+            /* the two groups with most room; the first free one follows the shuffled entrant order */
+            for(q=0u;q<ph->groups;++q) {
+                g=(uint32_t)((q+at[0]+at[1])%ph->groups);
+                if(size[g]>=cap)continue;
+                if(first==EXP_CE_MAX_GROUPS || size[g]<size[first]){second=first;first=g;}
+                else if(second==EXP_CE_MAX_GROUPS || size[g]<size[second])second=g;
+            }
+            for(side=0u;side<2u;++side) {
+                if(at[side]==n)continue;
+                g=side?second:first;
+                if(g==EXP_CE_MAX_GROUPS) {
+                    snprintf(why,whylen,"phase %u: rivals cannot be separated",(unsigned)phase);
+                    return 0;
+                }
+                groups[g][size[g]++]=ent[at[side]].club;used[at[side]]=1u;
+            }
+        }
+        for(i=0u,g=0u;i<n;++i) {
+            if(used[i])continue;
+            while(g<ph->groups && size[g]>=cap)++g;
+            if(g==ph->groups)return 0;
+            groups[g][size[g]++]=ent[i].club;
+        }
     } else if(ph->pairing==EXP_CE_PAIR_POTS) {
         uint64_t seed=draw_seed(e,phase);
         if(n%ph->groups) {
@@ -3790,15 +3950,17 @@ int ExpCe_HistoricalResult(const ExpandedUniversalFixture *f,ExpandedFixtureScor
     uint32_t q,phase;
     if(!f || !sc || !(e=ed_find(f->key.edition)))return 0;
     phase=EXP_CE_STAGE_PHASE(f->key.stage);
-    if(!phase) {
-        const CeOrdSeed *s=ord_find(e->def_id,e->year);
+    {
+        const CeOrdSeed *s=ord_find_phase(e->def_id,e->year,phase);
         const CeOrdMatch *m=ord_match(s,f);
-        if(m && m->day) {
+        if(m && m->played) {
             memset(sc,0,sizeof *sc);sc->home=m->hg;sc->away=m->ag;
             sc->flags=EXP_CE_SCORE_START_HISTORY|EXP_CE_SCORE_HISTORICAL|EXP_CE_SCORE_HISTORICAL_PRE;
             return 1;
         }
-        if(s)return 0; /* an ordinary seed has no other phase-0 history */
+        if(s)return 0; /* an ordinary seed has no other history in its phase */
+    }
+    if(!phase) {
         const ExpCeDef *d=def_find(e->def_id);
         const CeJoint *j=d?joint_find(d->phases[0].joint_rounds):NULL;
         if(j && j->seed && e->year==d->first_year && f->key.tie &&
@@ -3949,17 +4111,35 @@ static int ranked_source(const ExpCeDef *d,const ExpCeEdition *e,uint32_t id,
 /* The ordinary prefix and its remaining slot rounds are inserted in the
  * same CE transaction as any other generated phase. Existing planner owns
  * every future civil date, existing historical result reader owns the seed. */
+/* The official matchday of a fixture that comes from a real programme (0: the competition was not seeded from
+ * one). The programme is stored round by round, so a recovered match keeps the round it belongs to. */
+uint32_t ExpCe_FixtureRound(const ExpandedUniversalFixture *f)
+{
+    const ExpCeEdition *e=NULL;
+    const CeOrdSeed *s;
+    uint32_t i,g;
+    if(!f)return 0u;
+    for(i=0u;i<s_ce.neds && !e;++i)
+        if(ExpandedEditionKey_Equal(s_ce.eds[i].key,f->key.edition))e=&s_ce.eds[i];
+    if(!e)return 0u;
+    s=ord_find_phase(e->def_id,e->year,EXP_CE_STAGE_PHASE(f->key.stage));
+    g=EXP_CE_STAGE_GROUP(f->key.stage);
+    if(!s || !g || g>s->ngroups || !f->key.tie || !s->groups[g-1u].per_round ||
+       f->key.tie>s->groups[g-1u].rounds*s->groups[g-1u].per_round)return 0u;
+    return (f->key.tie-1u)/s->groups[g-1u].per_round+1u;
+}
 static int generate_ord_start(const CeOrdSeed *s,const ExpCeDef *d,ExpCeEdition *e,
                              ExpCeEntrant *ent,uint32_t n,int32_t today,GenBuf *g,
                              uint8_t *block,char *why,size_t whylen)
 {
-    const ExpCePhaseDef *ph=&d->phases[0];
+    const uint32_t phase=s->phase;
+    const ExpCePhaseDef *ph=&d->phases[phase];
     static ExpandedClubKey clubs[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
     uint32_t sizes[EXP_CE_MAX_GROUPS],gi,i,j,needed=0u;
     int32_t days[2048];
     ExpCevReport report;
-    if(today!=s->cutoff || s->ngroups!=ph->groups ||
-       !form_groups(d,e,0u,ent,n,clubs,sizes,why,whylen))return 0;
+    if((phase?today<s->cutoff:today!=s->cutoff) || s->ngroups!=ph->groups ||
+       !form_groups(d,e,phase,ent,n,clubs,sizes,why,whylen))return 0;
     for(gi=0u;gi<s->ngroups;++gi) {
         const CeOrdGroup *gr=&s->groups[gi];
         if(sizes[gi]!=gr->size)return 0;
@@ -3972,7 +4152,11 @@ static int generate_ord_start(const CeOrdSeed *s,const ExpCeDef *d,ExpCeEdition 
             }
             if(!h || !a)return 0;
         }
-        if(gr->rounds-gr->prefix>needed)needed=gr->rounds-gr->prefix;
+        for(i=gr->prefix*gr->per_round;i<gr->rounds*gr->per_round;++i)
+            if(!gr->matches[i].day) {
+                if(gr->rounds-gr->prefix>needed)needed=gr->rounds-gr->prefix;
+                break;
+            }
     }
     if(needed>2048u || (needed && !plan_with_priority(d,e,ph,today+1,needed,days))) {
         *block=EXP_CE_BLOCK_DATE_PLAN;return 0;
@@ -3985,7 +4169,7 @@ static int generate_ord_start(const CeOrdSeed *s,const ExpCeDef *d,ExpCeEdition 
             ExpandedUniversalFixture f;
             fixture_base(d,e,&f);f.home=m->home;f.away=m->away;
             f.day_index=m->day?m->day:days[round-gr->prefix];
-            f.key.stage=EXP_CE_STAGE(0u,gi+1u);f.key.tie=i+1u;
+            f.key.stage=EXP_CE_STAGE(phase,gi+1u);f.key.tie=i+1u;
             f.event_id=fixture_event_id(&f.key);
             if(!gen_push(g,&f)){*block=EXP_CE_BLOCK_CAPACITY;return 0;}
         }
@@ -4099,8 +4283,8 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         snprintf(why,whylen,"phase %u: busy-day index allocation failed",(unsigned)phase);
         *block=EXP_CE_BLOCK_CAPACITY;goto done;
     }
-    if(!phase && ord_find(d->id,e->year)) {
-        if(!generate_ord_start(ord_find(d->id,e->year),d,e,ent,n,today,&g,block,why,whylen)) {
+    if(ord_find_phase(d->id,e->year,phase)) {
+        if(!generate_ord_start(ord_find_phase(d->id,e->year,phase),d,e,ent,n,today,&g,block,why,whylen)) {
             snprintf(why,whylen,"ordinary START history: membership or calendar witness failed");goto done;
         }
     } else if(start_ko_count(d,phase,e->year)) {
@@ -4160,6 +4344,12 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 ((size[gi]&1u)?size[gi]:size[gi]-1u)*ph->meetings+ph->extras.rounds;
             if(rr>rounds)rounds=rr;
         }
+        if(ph->ncross) {
+            rounds+=2u;
+            if(ph->cross_at[1]>rounds) {
+                snprintf(why,whylen,"cross_rivals: matchday outside the programme");goto done;
+            }
+        }
         const int seeded=joint && joint->seed && e->year==d->first_year;
         int32_t recovery_day=0;
         if(seeded && joint->pending)for(uint32_t q=0u;q<joint->prefix*joint->size;++q)
@@ -4203,6 +4393,59 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                 f.key.tie=rr*joint->size+mm+1u;
                 f.event_id=fixture_event_id(&f.key);
                 if(!gen_push(&g,&f)){*block=EXP_CE_BLOCK_CAPACITY;goto done;}
+            }
+        } else if(ph->ncross) {   /* the group matchdays are the planned days not taken by the rivals */
+            int32_t own[2048];
+            uint32_t k,leg,no=0u;
+            for(k=0u;k<rounds;++k)
+                if(k+1u!=ph->cross_at[0] && k+1u!=ph->cross_at[1])own[no++]=days[k];
+            for(gi=0;gi<ph->groups;++gi) {
+                RrCtx c;
+                memset(&c,0,sizeof c);
+                c.g=&g;c.d=d;c.e=e;c.clubs=groups[gi];c.n=size[gi];
+                c.rounds_per_cycle=(size[gi]&1u)?size[gi]:size[gi]-1u;
+                c.group=gi+1u;c.phase=phase;c.days=own;c.cycles=ph->meetings;
+                if(!ExpandedUniversal_GenerateLeague(size[gi],ph->meetings,NULL,&ph->extras,
+                     ExpPair_Seed(d->id,e->key.start_day),rr_emit,&c)) {
+                    snprintf(why,whylen,"phase %u: round robin failed",(unsigned)phase);
+                    *block=EXP_CE_BLOCK_CAPACITY;goto done;
+                }
+            }
+            {
+                /* Rivals still both in the field keep their derby. A club whose rival left meets another
+                 * club in the same position (another group first), so everyone plays the same number. */
+                ExpandedClubKey pr[sizeof ph->cross/sizeof ph->cross[0]][2];
+                ExpandedClubKey odd[EXP_CE_MAX_ENTRANTS];
+                uint8_t at[EXP_CE_MAX_ENTRANTS],taken[EXP_CE_MAX_ENTRANTS]={0};
+                uint32_t np=0u,no=0u,q,side,x,y;
+                for(k=0u;k<ph->ncross;++k) {
+                    uint32_t found=0u;
+                    for(gi=0u;gi<ph->groups;++gi)for(q=0u;q<size[gi];++q)for(side=0u;side<2u;++side)
+                        if(groups[gi][q].stable_club==ph->cross[k][side]){pr[np][side]=groups[gi][q];++found;}
+                    if(found==2u)++np;
+                }
+                for(gi=0u;gi<ph->groups;++gi)for(q=0u;q<size[gi];++q) {
+                    for(x=0u;x<np && !ExpandedClubKey_Equal(pr[x][0],groups[gi][q]) &&
+                             !ExpandedClubKey_Equal(pr[x][1],groups[gi][q]);++x){}
+                    if(x==np && no<EXP_CE_MAX_ENTRANTS){odd[no]=groups[gi][q];at[no++]=(uint8_t)gi;}
+                }
+                for(x=0u;x<no && np<ph->ncross;++x) {
+                    if(taken[x])continue;
+                    for(y=x+1u;y<no && (taken[y] || at[y]==at[x]);++y){}
+                    if(y==no)for(y=x+1u;y<no && taken[y];++y){}
+                    if(y==no)break;
+                    taken[x]=taken[y]=1u;pr[np][0]=odd[x];pr[np++][1]=odd[y];
+                }
+                for(leg=0u;leg<2u;++leg)for(k=0u;k<np;++k) {
+                    ExpandedUniversalFixture f;
+                    fixture_base(d,e,&f);
+                    f.home=pr[k][leg];f.away=pr[k][1u-leg];
+                    f.day_index=days[ph->cross_at[leg]-1u];
+                    f.key.stage=EXP_CE_STAGE(phase,EXP_CE_CROSS_GROUP);
+                    f.key.tie=leg*ph->ncross+k+1u;
+                    f.event_id=fixture_event_id(&f.key);
+                    if(!gen_push(&g,&f)){*block=EXP_CE_BLOCK_CAPACITY;goto done;}
+                }
             }
         } else for(gi=0;gi<ph->groups;++gi) {
             RrCtx c;
@@ -6169,6 +6412,8 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             rank=sp->source==EXP_CE_SRC_CUP_WINNER?1u:2u;
             want=1u;
         }
+        /* "fill_to": this table completes the list up to that many places, passing over clubs already in */
+        if(league && sp->fill_to)want=sp->fill_to>k?sp->fill_to-k:0u;
         while(taken<want) {
             ExpandedClubKey c;
             uint32_t xi;
@@ -6209,6 +6454,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                 }
                 if(!found){snprintf(why,wl,"no free replacement for a club qualified twice");return -1;}
             }
+            if(entrant_has(e->entrants,k,c) && league && sp->fill_to){++rank;continue;} /* next in the table */
             if(entrant_has(e->entrants,k,c) && sp->skip_qualified){++duplicates;++rank;if(want>taken)--want;continue;}
             if(entrant_has(e->entrants,k,c)) {
                 if(!sp->reallocate) {
@@ -6839,6 +7085,19 @@ int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t
        d->origin!=EXP_CE_ORIGIN_LEAGUE || d->missing[0] ||
        ed->block || ed->successor || !ed->nentrants ||
        ed!=latest_edition_of(d->id))return 0;
+    if(d->native_graph && area_find(ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u))){
+        const CeArea *a=area_find(ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u));
+        const ExpCeEdition *cur[2];uint32_t i;
+        if(d->division!=1u)return 0;
+        for(i=0u;i<2u;++i)
+            if(!(cur[i]=latest_edition_of(ExpCe_LeagueCompetitionId(d->country,d->comp_id,(uint8_t)i))) ||
+               !cur[i]->nentrants)return 0;
+        for(i=0u;i<a->n;++i)if(!ed_has_club(cur[0],a->club[i]) && !ed_has_club(cur[1],a->club[i])) {
+            if(n>=cap)return 0;
+            out[n++]=a->club[i];
+        }
+        *used=n;return 1;
+    }
     if(d->native_graph){
         const CePyramid *cfg=pyramid_find(ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u));
         const ExpCeEdition *cur[4];uint32_t i,offset;
@@ -7201,6 +7460,148 @@ static int pyramid_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,
 fail:
     free(next);return -1;
 }
+/* A native league definition that is the only division of its family has no movement to decide: the next
+ * edition keeps the same clubs. */
+static int native_single_rollover(ExpandedUniversalRegistry *r,const ExpCeDef *d)
+{
+    const ExpCeEdition *cur=latest_edition_of(d->id);
+    ExpCeEdition *n;
+    uint32_t old,j;
+    if(!cur || cur->successor || cur->block || cur->partial || cur->state<EXP_CE_ED_COMPLETED ||
+       cur->year==UINT16_MAX || r->scheduler.clock.day_index<cur->expiry_day ||
+       cur->nentrants!=d->clubs)return 0;
+    old=(uint32_t)(cur-s_ce.eds);
+    n=(ExpCeEdition *)calloc(1u,sizeof *n);if(!n)return -1;
+    n->year=(uint16_t)(cur->year+1u);n->key.competition=(ExpandedCompetitionKey){d->world,d->id};
+    if(!edition_start_day(d,n->year,&n->key.start_day) || ed_find(n->key) ||
+       n->key.start_day<=r->scheduler.clock.day_index ||
+       !edition_expiry_day(d,n->year,n->key.start_day,&n->expiry_day) ||
+       !ce_grow((void **)&s_ce.eds,&s_ce.ceds,s_ce.neds+1u,sizeof *s_ce.eds)){free(n);return -1;}
+    cur=&s_ce.eds[old];
+    n->def_id=d->id;n->rules_hash=d->rules_hash;n->participant_kind=EXP_PARTICIPANT_CLUB;
+    n->nentrants=cur->nentrants;n->state=EXP_CE_ED_PARTICIPANTS;
+    for(j=0u;j<n->nentrants;++j)
+        n->entrants[j]=(ExpCeEntrant){cur->entrants[j].club,EXP_CE_SRC_RETAINED,0u,cur->entrants[j].group,
+            (uint8_t)(j+1u),0u,d->id,cur->key.start_day};
+    s_ce.eds[s_ce.neds++]=*n;free(n);
+    s_ce.eds[old].successor=1u;
+    ed_log("EDITION_PARTICIPANTS",&s_ce.eds[s_ce.neds-1u],"native single league: same clubs");
+    return 1;
+}
+static uint64_t area_lot(const ExpCeEdition *e,uint32_t club)
+{
+    uint64_t s=draw_seed(e,0u)^((uint64_t)club*UINT64_C(0x9E3779B97F4A7C15));
+    return draw_next(&s);
+}
+/* The last tie of a competition that ends in a final: its two clubs. */
+static int final_result(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e,
+                        ExpandedClubKey *w,ExpandedClubKey *l)
+{
+    const uint32_t p=d->nphases-1u;
+    return d->nphases && d->phases[p].kind==EXP_CE_PHASE_KNOCKOUT &&
+           ExpCeTie_Resolve(r,e->key,EXP_CE_STAGE(p,EXP_CE_KO_GROUP),1u,&d->phases[p].match,w,l)==EXP_CE_TIE_DECIDED;
+}
+/* Both divisions and the play-off are over: the two next editions are built together or not at all.
+ * First tier: the last goes down, the champion below goes up; the next to last and the runner-up below play
+ * for one more place. Second tier: the last of every opening group leaves for the pool, replaced by a draw
+ * among the pool clubs of that area that were there before this change. */
+static int area_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,const CeArea *a)
+{
+    const ExpCeDef *d[2],*pd=def_find(a->playoff);
+    const ExpCeEdition *cur[2],*po;
+    ExpCeEdition *next;
+    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+    ExpandedClubKey champion={0},runner={0},winner={0},loser={0};
+    uint32_t old[2],list[2][EXP_CE_MAX_ENTRANTS],from[2][EXP_CE_MAX_ENTRANTS],n[2]={0,0};
+    uint32_t lasts[EXP_CE_MAX_GROUPS],picks[EXP_CE_MAX_GROUPS],nl=0u,np=0u,used=0u,down,decider,i,j,k,g,area;
+    int swap;
+    for(i=0u;i<2u;++i) {
+        const ExpCeDef *dd=def_find(i?ExpCe_LeagueCompetitionId(def_find(a->family)->country,
+                                    def_find(a->family)->comp_id,1u):a->family);
+        d[i]=dd;
+        if(!dd || !(cur[i]=latest_edition_of(dd->id)))return -1;
+        if(cur[i]->successor)return 0;
+        if(cur[i]->block)return -1;
+        if(cur[i]->partial || cur[i]->state<EXP_CE_ED_COMPLETED || cur[i]->year==UINT16_MAX ||
+           r->scheduler.clock.day_index<cur[i]->expiry_day || cur[i]->nentrants!=dd->clubs)return 0;
+        old[i]=(uint32_t)(cur[i]-s_ce.eds);
+    }
+    if(!pd || cur[0]->year!=cur[1]->year)return -1;
+    po=same_season_edition(a->playoff,cur[0]->year);
+    if(!po || po->state<EXP_CE_ED_COMPLETED)return 0;
+    if(!final_result(r,d[1],cur[1],&champion,&runner) || !final_result(r,pd,po,&winner,&loser))return 0;
+    if(!ExpCeTable_Compute(r,cur[0]->key,EXP_CE_STAGE(0u,1u),&d[0]->phases[0].table,host?host->name_cmp:NULL,
+           host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used) || used!=d[0]->clubs || used<3u)return -1;
+    down=rows[used-1u].club.stable_club;
+    decider=rows[used-2u].club.stable_club;
+    swap=winner.stable_club==runner.stable_club && loser.stable_club==decider;
+    if(!swap && !(winner.stable_club==decider && loser.stable_club==runner.stable_club))return -1;
+    for(g=1u;g<=d[1]->phases[0].groups;++g) {
+        if(!ExpCeTable_Compute(r,cur[1]->key,EXP_CE_STAGE(0u,g),&d[1]->phases[0].table,host?host->name_cmp:NULL,
+               host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used) || !used)return -1;
+        lasts[nl++]=rows[used-1u].club.stable_club;
+    }
+    for(area=1u;area<=a->areas;++area) {
+        uint32_t want=0u;
+        for(i=0u;i<nl;++i)if(area_of(a,lasts[i])==area)++want;
+        for(j=0u;j<want;++j) {
+            uint32_t best=0u;
+            for(i=0u;i<a->n;++i) {
+                const uint32_t c=a->club[i];
+                if(a->area[i]!=area || ed_has_club(cur[0],c) || ed_has_club(cur[1],c))continue;
+                for(k=0u;k<np && picks[k]!=c;++k){}
+                if(k<np)continue;
+                if(!best || area_lot(cur[1],c)<area_lot(cur[1],best))best=c;
+            }
+            if(!best)return -1;   /* an area without enough pool clubs */
+            picks[np++]=best;
+        }
+    }
+    if(np!=nl)return -1;
+    for(i=0u;i<2u;++i)for(j=0u;j<cur[i]->nentrants;++j) {
+        const uint32_t c=cur[i]->entrants[j].club.stable_club;
+        if(i==0u && (c==down || (swap && c==decider)))continue;
+        if(i==1u && (c==champion.stable_club || (swap && c==runner.stable_club)))continue;
+        if(i==1u){for(k=0u;k<nl && lasts[k]!=c;++k){}if(k<nl)continue;}
+        list[i][n[i]]=c;from[i][n[i]++]=i;
+    }
+    list[0][n[0]]=champion.stable_club;from[0][n[0]++]=1u;
+    if(swap){list[0][n[0]]=runner.stable_club;from[0][n[0]++]=1u;}
+    list[1][n[1]]=down;from[1][n[1]++]=0u;
+    if(swap){list[1][n[1]]=decider;from[1][n[1]++]=0u;}
+    for(i=0u;i<np;++i){list[1][n[1]]=picks[i];from[1][n[1]++]=2u;}
+    if(n[0]!=d[0]->clubs || n[1]!=d[1]->clubs)return -1;
+    next=(ExpCeEdition *)calloc(2u,sizeof *next);
+    if(!next)return -1;
+    for(i=0u;i<2u;++i) {
+        ExpCeEdition *e=&next[i];
+        e->year=(uint16_t)(cur[i]->year+1u);e->key.competition=(ExpandedCompetitionKey){d[i]->world,d[i]->id};
+        if(!edition_start_day(d[i],e->year,&e->key.start_day) || ed_find(e->key) ||
+           e->key.start_day<=r->scheduler.clock.day_index ||
+           !edition_expiry_day(d[i],e->year,e->key.start_day,&e->expiry_day)){free(next);return -1;}
+        e->def_id=d[i]->id;e->rules_hash=d[i]->rules_hash;e->participant_kind=EXP_PARTICIPANT_CLUB;
+        e->nentrants=n[i];e->state=EXP_CE_ED_PARTICIPANTS;
+        for(j=0u;j<n[i];++j)
+            e->entrants[j]=(ExpCeEntrant){(ExpandedClubKey){d[i]->world,list[i][j],EXP_PARTICIPANT_CLUB},
+                from[i][j]==i?EXP_CE_SRC_RETAINED:from[i][j]<i?EXP_CE_SRC_RELEGATED:EXP_CE_SRC_PROMOTED,
+                0u,0u,(uint8_t)(j+1u),0u,d[from[i][j]==2u?1u:from[i][j]]->id,
+                cur[from[i][j]==2u?1u:from[i][j]]->key.start_day};
+    }
+    for(area=1u;area<=a->areas;++area) {   /* two groups per area, the first one the larger when odd */
+        uint32_t members[EXP_CE_MAX_ENTRANTS],m=0u;
+        for(j=0u;j<n[1];++j)if(area_of(a,list[1][j])==area) {
+            for(k=m;k && area_lot(cur[1],list[1][j])<area_lot(cur[1],list[1][members[k-1u]]);--k)members[k]=members[k-1u];
+            members[k]=j;++m;
+        }
+        if(m<4u){free(next);return -1;}
+        for(k=0u;k<m;++k)next[1].entrants[members[k]].group=(uint8_t)(2u*area-(k<(m+1u)/2u?1u:0u));
+    }
+    for(j=0u;j<n[1];++j)if(!next[1].entrants[j].group){free(next);return -1;}
+    if(!ce_grow((void **)&s_ce.eds,&s_ce.ceds,s_ce.neds+2u,sizeof *s_ce.eds)){free(next);return -1;}
+    k=s_ce.neds;memcpy(s_ce.eds+k,next,2u*sizeof *next);s_ce.neds+=2u;free(next);
+    for(i=0u;i<2u;++i){s_ce.eds[old[i]].successor=1u;ed_log("EDITION_PARTICIPANTS",&s_ce.eds[k+i],"area exchange");}
+    return 1;
+}
 static int league_family_rollover(ExpandedUniversalRegistry *r,
                                   const ExpCeHost *host,const ExpCeDef *d0)
 {
@@ -7217,6 +7618,8 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
     /* Do not send an explicit multi-phase family through the legacy simple
      * rank exchange while its cross-pyramid/annual movement rules are absent.
      * Its complete movement graph must be wired before publishing data. */
+    if(d0->native_graph && nd==1u && d0->renew_same)return native_single_rollover(r,d0);
+    if(d0->native_graph && area_find(d0->id))return area_rollover(r,host,area_find(d0->id));
     if(d0->native_graph)return pyramid_rollover(r,host,d0,pyramid_find(d0->id));
     for(i=0;i<nd;++i) {
         uint32_t best=UINT32_MAX;
@@ -8822,10 +9225,10 @@ fail:
 static int parse_ord_start(const char *json,int len,ExpCeDef *d)
 {
     CeOrdSeed x={0},*next;
-    const ExpCePhaseDef *ph=&d->phases[0];
+    const ExpCePhaseDef *ph;
     const char *arr=NULL,*fa=NULL,*da=NULL;
     int al=0,fl=0,dl=0,off=0,k,kl,v,vl,t;
-    uint32_t ng=0u,i,j,played[EXP_CE_MAX_GROUPS]={0},nd[EXP_CE_MAX_GROUPS]={0};
+    uint32_t phase=0u,ng=0u,i,j,played[EXP_CE_MAX_GROUPS]={0},nd[EXP_CE_MAX_GROUPS]={0};
     ExpCeInitialDeduction ded[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
     const ExpCeInitialDeduction *dp[EXP_CE_MAX_GROUPS];
     ExpandedClubKey members[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
@@ -8833,20 +9236,26 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
     ExpandedEditionKey ed={0};
     int32_t start=0,expected=0;
     double z;
+    if(mjson_get_number(json,len,"$.phase",&z)>0) {
+        /* a later phase already under way at START; the first phase must be seeded before it */
+        if(z<1 || z>=d->nphases || z!=(double)(uint32_t)z || !ord_find(d->id,d->first_year))return 0;
+        phase=(uint32_t)z;
+    }
+    ph=&d->phases[phase];
     if(d->world!=WORLD_2627 || d->origin!=EXP_CE_ORIGIN_JSON || d->type!=0u ||
        ph->kind!=EXP_CE_PHASE_TABLE || !ph->groups || ph->groups>EXP_CE_MAX_GROUPS ||
-       (ph->groups>1u && ph->pairing!=EXP_CE_PAIR_LISTED) ||
+       (ph->groups>1u && ph->pairing!=EXP_CE_PAIR_LISTED && !(phase && ph->ncompose)) ||
        (ph->meetings!=1u && ph->meetings!=2u) || ph->joint_rounds || ph->gspec ||
        ph->ntpl_rounds || ph->extras.rounds || ph->ndays || ph->table.carry_stage ||
        ph->table.draw_penalties || d->first_from_sources || !d->nfirst ||
-       ord_find(d->id,d->first_year) || (!d->native_graph && def_find(d->id)) ||
+       ord_find_phase(d->id,d->first_year,phase) || (!d->native_graph && def_find(d->id)) ||
        !ExpandedWorld_DateToIndex((ExpandedWorldDate){d->first_year,7u,1u},&expected) ||
        !ExpCeHistory_DateOf(json,len,"$.cutoff",&x.cutoff) || x.cutoff!=expected ||
        !edition_start_day(d,d->first_year,&start) || start>=x.cutoff ||
        mjson_find(json,len,"$.groups",&arr,&al)!=MJSON_TOK_ARRAY)return 0;
-    x.def=d->id;x.year=d->first_year;x.ngroups=ph->groups;
+    x.def=d->id;x.year=d->first_year;x.ngroups=ph->groups;x.phase=(uint8_t)phase;
     x.deduction_hash=UINT64_C(14695981039346656037);
-    for(i=0u;i<d->nfirst;++i) {
+    for(i=0u;!phase && i<d->nfirst;++i) {
         const ExpCeEntrant *a=&d->first[i];
         const uint32_t g=ph->groups==1u?0u:(uint32_t)a->group-1u;
         if(g>=x.ngroups || a->club.kind!=EXP_PARTICIPANT_CLUB ||
@@ -8861,7 +9270,26 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
         int fo=0,fk,fkl,fv,fvl,ft,doo=0,dk,dkl,dv,dvl,dt;
         uint8_t pairs[EXP_CE_MAX_ENTRANTS][EXP_CE_MAX_ENTRANTS]={{0}};
         uint8_t used[EXP_CE_MAX_ENTRANTS]={0};
-        if(t!=MJSON_TOK_OBJECT || ng>=x.ngroups || sizes[ng]<2u)goto fail;
+        if(t!=MJSON_TOK_OBJECT || ng>=x.ngroups)goto fail;
+        if(phase) {   /* the groups of a later phase come from results: its programme names them */
+            int mo=0,mk,mkl,mv,mvl,mt;
+            const char *ma=NULL;int ml=0;
+            if(mjson_find(o,vl,"$.fixtures",&ma,&ml)!=MJSON_TOK_ARRAY)goto fail;
+            while((mo=mjson_next(ma,ml,mo,&mk,&mkl,&mv,&mvl,&mt))>0) {
+                static const char *const side[]={"$.home","$.away"};
+                char a[24];ExpandedClubKey c={0};
+                for(j=0u;j<2u;++j) {
+                    if(mt!=MJSON_TOK_OBJECT || !json_str(ma+mv,mvl,side[j],a,sizeof a) ||
+                       !parse_club(a,d->world,&c))goto fail;
+                    for(i=0u;i<sizes[ng] && !ExpandedClubKey_Equal(members[ng][i],c);++i){}
+                    if(i==sizes[ng]) {
+                        if(sizes[ng]>=EXP_CE_MAX_ENTRANTS)goto fail;
+                        members[ng][sizes[ng]++]=c;
+                    }
+                }
+            }
+        }
+        if(sizes[ng]<2u)goto fail;
         g=&x.groups[ng];g->size=sizes[ng];g->per_round=g->size/2u;
         cycle=(g->size&1u)?g->size:g->size-1u;g->rounds=cycle*ph->meetings;
         if(mjson_get_number(o,vl,"$.prefix_rounds",&z)<=0 || z<1 || z>g->rounds ||
@@ -8886,24 +9314,33 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
             for(aw=0u;aw<g->size && !ExpandedClubKey_Equal(members[ng][aw],r->away);++aw){}
             if(h==g->size || aw==g->size || h==aw || used[h] || used[aw] || pairs[h][aw])goto fail;
             used[h]=used[aw]=1u;pairs[h][aw]=1u;
-            if(round<g->prefix) {
-                if(!ExpCeHistory_DateOf(m,fvl,"$.date",&r->day) || r->day<start || r->day>=x.cutoff ||
-                   !r->day || mjson_get_number(m,fvl,"$.hg",&z)<=0 || z<0 || z>31 || z!=(double)(uint32_t)z)goto fail;
-                r->hg=(uint16_t)z;
-                if(mjson_get_number(m,fvl,"$.ag",&z)<=0 || z<0 || z>31 || z!=(double)(uint32_t)z)goto fail;
-                r->ag=(uint16_t)z;++played[ng];
-                for(i=0u;i<count;++i) {
+            {
+                const int dated=mjson_find(m,fvl,"$.date",&unused,&ul)!=MJSON_TOK_INVALID;
+                const int scored=mjson_find(m,fvl,"$.hg",&unused,&ul)!=MJSON_TOK_INVALID ||
+                                 mjson_find(m,fvl,"$.ag",&unused,&ul)!=MJSON_TOK_INVALID;
+                int postponed=0;
+                if(mjson_find(m,fvl,"$.postponed",&unused,&ul)!=MJSON_TOK_INVALID &&
+                   (mjson_get_bool(m,fvl,"$.postponed",&postponed)<=0 || !postponed ||
+                    round>=g->prefix))goto fail;
+                if(dated && (!ExpCeHistory_DateOf(m,fvl,"$.date",&r->day) || !r->day ||
+                             r->day<start))goto fail;
+                if(round<g->prefix && !postponed) {
+                    if(!dated || r->day>=x.cutoff ||
+                       mjson_get_number(m,fvl,"$.hg",&z)<=0 || z<0 || z>31 || z!=(double)(uint32_t)z)goto fail;
+                    r->hg=(uint16_t)z;
+                    if(mjson_get_number(m,fvl,"$.ag",&z)<=0 || z<0 || z>31 || z!=(double)(uint32_t)z)goto fail;
+                    r->ag=(uint16_t)z;r->played=1u;++played[ng];
+                } else if(scored || (postponed && !dated) || (dated && r->day<x.cutoff))goto fail;
+                if(r->day)for(i=0u;i<count;++i) {
                     const CeOrdMatch *p=&g->matches[i];
                     if(p->day==r->day && (ExpandedClubKey_Equal(p->home,r->home) ||
                        ExpandedClubKey_Equal(p->away,r->home) || ExpandedClubKey_Equal(p->home,r->away) ||
                        ExpandedClubKey_Equal(p->away,r->away)))goto fail;
                 }
-            } else if(mjson_find(m,fvl,"$.date",&unused,&ul)!=MJSON_TOK_INVALID ||
-                      mjson_find(m,fvl,"$.hg",&unused,&ul)!=MJSON_TOK_INVALID ||
-                      mjson_find(m,fvl,"$.ag",&unused,&ul)!=MJSON_TOK_INVALID)goto fail;
+            }
             ++count;
         }
-        if(fo<0 || count!=total || played[ng]!=g->prefix*g->per_round)goto fail;
+        if(fo<0 || count!=total || !played[ng])goto fail;
         for(i=0u;i<g->size;++i)for(j=i+1u;j<g->size;++j)
             if((uint32_t)pairs[i][j]+pairs[j][i]!=ph->meetings)goto fail;
         if(mjson_find(o,vl,"$.deductions",&da,&dl)!=MJSON_TOK_ARRAY)goto fail;
@@ -8929,7 +9366,10 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
     if(!next)goto fail;
     s_ord=next;
     ed.competition=(ExpandedCompetitionKey){d->world,d->id};ed.start_day=start;
-    if(!ExpCeTable_HistoryAddGroups(ed,x.ngroups,played,dp,nd))goto fail;
+    if(!phase) {
+        if(!ExpCeTable_HistoryAddGroups(ed,x.ngroups,played,dp,nd))goto fail;
+    } else for(i=0u;i<x.ngroups;++i)
+        if(!ExpCeTable_HistoryAddStage(ed,EXP_CE_STAGE(phase,i+1u),0u,played[i],dp[i],nd[i]))goto fail;
     s_ord[s_nord++]=x;return 1;
 fail:
     ord_free(&x);return 0;
@@ -9064,13 +9504,14 @@ static int parse_compose(const char *j,int len,ExpCePhaseDef *ph)
         }
         if(!ph->best_mask)return 0;
     }
+    {int dr=0;if(mjson_get_bool(j,len,"$.draw",&dr)>0)ph->compose_draw=(uint8_t)(dr!=0);}
     if(mjson_find(j,len,"$.groups",&a,&al)!=MJSON_TOK_ARRAY)return 0;
     while((off=mjson_next(a,al,off,&ko,&kl,&vo,&vl,&vt))>0) {
         const char *g=a+vo;int at=0,k2,l2,v2,n2,t2;
         if(vt!=MJSON_TOK_ARRAY || ++out_groups>EXP_CE_MAX_GROUPS)return 0;
         while((at=mjson_next(g,vl,at,&k2,&l2,&v2,&n2,&t2))>0) {
             int flag=0;double gr=0,rk=0;
-            if(t2!=MJSON_TOK_OBJECT || ph->ncompose>=32u)return 0;
+            if(t2!=MJSON_TOK_OBJECT || ph->ncompose>=EXP_CE_MAX_COMPOSE)return 0;
             ph->compose[ph->ncompose].to=(uint8_t)out_groups;
             if(mjson_get_bool(g+v2,n2,"$.best",&flag)>0 && flag) {
                 if(!ph->best_rank)return 0;
@@ -9171,6 +9612,32 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
         }
     }
     NUM("$.meetings",meetings,1,4);
+    {   const char *co=NULL,*pa=NULL,*ra=NULL;int cl=0,pl=0,rl=0;
+        const int ct=mjson_find(j,l,"$.cross_rivals",&co,&cl);
+        if(ct!=MJSON_TOK_INVALID) {
+            int off=0,k,kl,v,vl,t,ok=ct==MJSON_TOK_OBJECT &&
+                mjson_find(co,cl,"$.pairs",&pa,&pl)==MJSON_TOK_ARRAY &&
+                mjson_find(co,cl,"$.rounds",&ra,&rl)==MJSON_TOK_ARRAY;
+            double x=0,y=0;
+            while(ok && (off=mjson_next(pa,pl,off,&k,&kl,&v,&vl,&t))>0) {
+                char a[24],b[24];unsigned ac,ao,bc,bo,q;
+                if(ph->ncross>=8u || t!=MJSON_TOK_ARRAY ||
+                   mjson_get_string(pa+v,vl,"$[0]",a,sizeof a)<=0 || mjson_get_string(pa+v,vl,"$[1]",b,sizeof b)<=0 ||
+                   sscanf(a,"%u:%u",&ac,&ao)!=2 || sscanf(b,"%u:%u",&bc,&bo)!=2 ||
+                   ac>255u || bc>255u || !ao || !bo || ao>65535u || bo>65535u){ok=0;break;}
+                ph->cross[ph->ncross][0]=(ac<<16)|ao;ph->cross[ph->ncross][1]=(bc<<16)|bo;
+                if(ph->cross[ph->ncross][0]==ph->cross[ph->ncross][1])ok=0;
+                for(q=0u;q<ph->ncross;++q)
+                    if(ph->cross[q][0]==ph->cross[ph->ncross][0] || ph->cross[q][0]==ph->cross[ph->ncross][1] ||
+                       ph->cross[q][1]==ph->cross[ph->ncross][0] || ph->cross[q][1]==ph->cross[ph->ncross][1])ok=0;
+                ++ph->ncross;
+            }
+            if(ok && mjson_get_number(ra,rl,"$[0]",&x)>0 && mjson_get_number(ra,rl,"$[1]",&y)>0 &&
+               x>=1 && y>x && y<=64) {ph->cross_at[0]=(uint8_t)x;ph->cross_at[1]=(uint8_t)y;}
+            else ok=0;
+            if(!ok || !ph->ncross){snprintf(ph->missing,sizeof ph->missing,"cross_rivals: pairs and rounds");return 0;}
+        }
+    }
     {   const char *jo=NULL;int jl=0;
         const int jt=mjson_find(j,l,"$.joint_rounds",&jo,&jl);
         if(jt!=MJSON_TOK_INVALID && (jt!=MJSON_TOK_OBJECT || !parse_joint_rounds(jo,jl,ph))) {
@@ -9179,6 +9646,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     }
     NUM("$.qualify",qualify,0,64);
     NUM("$.qualify_groups",qualify_groups,0,EXP_CE_MAX_GROUPS);
+    NUM("$.qualify_best",qualify_best,0,EXP_CE_MAX_GROUPS);
     NUM("$.source_phase",source_phase_p1,0,EXP_CE_MAX_PHASES);   /* 1-based phase */
     {   int pb=0;
         if(mjson_get_bool(j,l,"$.parallel",&pb)>0)ph->parallel=(uint8_t)(pb!=0);
@@ -10562,7 +11030,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                     }
                     x->source=EXP_CE_SRC_LISTED;
                     x->seed=(uint8_t)(d->nfirst+1u);
-                    if(mjson_get_number(ea+ev,evl,"$.group",&v)>0 && v>=1 && v<=16)
+                    if(mjson_get_number(ea+ev,evl,"$.group",&v)>0 && v>=1 && v<=EXP_CE_MAX_GROUPS)
                         x->group=(uint8_t)v;
                     if(mjson_get_number(ea+ev,evl,"$.join_phase",&v)>0 && v>=0 && v<8)
                         x->join_phase=(uint8_t)v;
@@ -10823,9 +11291,17 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
             (jt!=MJSON_TOK_OBJECT || !def_check(d) || !parse_joint_start(o,ol,d)))
              if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"joint_start_history: invalid witness");}
         {const int ot=mjson_find(c,vl,"$.table_start_history",&o,&ol);
-         if(ot!=MJSON_TOK_INVALID && !d->missing[0] &&
-            (ot!=MJSON_TOK_OBJECT || !def_check(d) || !parse_ord_start(o,ol,d)))
-             if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"table_start_history: invalid witness");}
+         if(ot!=MJSON_TOK_INVALID && !d->missing[0]) {
+             int good=(ot==MJSON_TOK_OBJECT || ot==MJSON_TOK_ARRAY) && def_check(d);
+             if(good && ot==MJSON_TOK_OBJECT)good=parse_ord_start(o,ol,d);
+             else if(good) {
+                 int ao=0,ak,akl,av,avl,at;
+                 while(good && (ao=mjson_next(o,ol,ao,&ak,&akl,&av,&avl,&at))>0)
+                     good=at==MJSON_TOK_OBJECT && parse_ord_start(o+av,avl,d);
+             }
+             if(!good && !d->missing[0])
+                 snprintf(d->missing,sizeof d->missing,"table_start_history: invalid witness");
+         }}
         if(native) {
             int pp=0,tr=0;
             /* The native graph replaces the existing definition, never
@@ -10841,6 +11317,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
             d->division=native->division;d->divisions=native->divisions;
             d->clubs=native->clubs;d->promoted=native->promoted;d->relegated=native->relegated;
             if(mjson_get_bool(c,vl,"$.promotion_playoff",&pp)>0)d->promotion_playoff=(uint8_t)(pp!=0);
+            { int rs=0;if(mjson_get_bool(c,vl,"$.renew_same_clubs",&rs)>0)d->renew_same=(uint8_t)(rs!=0); }
             if(mjson_get_bool(c,vl,"$.title_regular",&tr)>0)d->title_regular=(uint8_t)(tr!=0);
             if(d->promotion_playoff && (!d->promoted || d->nphases<2u || !d->title_regular)) {
                 free(d);return -1;
@@ -10888,6 +11365,56 @@ static int pyramid_parse_picks(const char *j,int len,const char *path,const ExpC
     }
     if(off<0)return 0;
     *count=(uint8_t)n;return 1;
+}
+static int area_load(const char *arr,int al,uint16_t world)
+{
+    int off=0,k,kl,v,vl,t;
+    while((off=mjson_next(arr,al,off,&k,&kl,&v,&vl,&t))>0) {
+        const char *row=arr+v,*o=NULL,*list=NULL;
+        int ol=0,ll=0,ro=0,rk,rkl,rv,rvl,rt;
+        uint32_t country,comp,i,j,x,pool[32]={0};
+        ExpCeDef *d[2];
+        CeArea *a;
+        uint64_t h=UINT64_C(14695981039346656037);
+        if(mjson_find(row,vl,"$.area_exchange",&o,&ol)==MJSON_TOK_INVALID)continue;
+        if(t!=MJSON_TOK_OBJECT || !ranked_number(row,vl,"$.team_number",0,255,&country) ||
+           !ranked_number(row,vl,"$.comp_id",0,255,&comp) || !ranked_number(row,vl,"$.division",0,0,&x))return -1;
+        for(i=0u;i<2u;++i) {
+            d[i]=def_find(ExpCe_LeagueCompetitionId((uint8_t)country,(uint8_t)comp,(uint8_t)i));
+            if(!d[i] || !d[i]->native_graph || d[i]->world!=world || d[i]->divisions!=2u || d[i]->missing[0])return -1;
+        }
+        if(area_find(d[0]->id) || !ce_grow((void **)&s_area,&s_caparea,s_narea+1u,sizeof *s_area))return -1;
+        a=&s_area[s_narea];memset(a,0,sizeof *a);a->family=d[0]->id;
+        if(!ranked_number(o,ol,"$.playoff",1u,UINT32_MAX,&a->playoff) ||
+           !ranked_number(o,ol,"$.areas",1u,EXP_CE_MAX_GROUPS/2u,&a->areas) ||
+           d[1]->phases[0].groups!=2u*a->areas || d[1]->phases[0].pairing!=EXP_CE_PAIR_LISTED ||
+           d[0]->phases[0].groups!=1u || mjson_find(o,ol,"$.clubs",&list,&ll)!=MJSON_TOK_ARRAY)return -1;
+        while((ro=mjson_next(list,ll,ro,&rk,&rkl,&rv,&rvl,&rt))>0) {
+            char key[24];ExpandedClubKey c={0};
+            if(rt!=MJSON_TOK_OBJECT || a->n>=CE_AREA_CLUBS ||
+               mjson_get_string(list+rv,rvl,"$.club",key,sizeof key)<=0 || !parse_club(key,world,&c) ||
+               area_of(a,c.stable_club) || !ranked_number(list+rv,rvl,"$.area",1u,a->areas,&x))return -1;
+            a->club[a->n]=c.stable_club;a->area[a->n++]=(uint8_t)x;
+        }
+        if(ro<0)return -1;
+        /* every opening club has an area, the opening groups are the areas' own, the pool is even */
+        for(i=0u;i<2u;++i)for(j=0u;j<d[i]->nfirst;++j) {
+            const uint32_t ar=area_of(a,d[i]->first[j].club.stable_club);
+            if(!ar)return -1;
+            if(i && ((uint32_t)d[i]->first[j].group+1u)/2u!=ar)return -1;
+        }
+        for(j=0u;j<a->n;++j) {
+            uint32_t in=0u,q;
+            for(i=0u;i<2u;++i)for(q=0u;q<d[i]->nfirst;++q)in|=d[i]->first[q].club.stable_club==a->club[j];
+            if(!in)++pool[a->area[j]];
+        }
+        for(i=1u;i<=a->areas;++i)if(pool[i]<2u || pool[i]!=pool[1])return -1;
+        h=regional_hash_value(h,a->playoff);h=regional_hash_value(h,a->areas);
+        for(j=0u;j<a->n;++j){h=regional_hash_value(h,a->club[j]);h=regional_hash_value(h,a->area[j]);}
+        ++s_narea;
+        for(i=0u;i<2u;++i){d[i]->regional_exchange_hash=h;d[i]->rules_hash=def_hash(d[i]);}
+    }
+    return off<0?-1:0;
 }
 static int pyramid_load(const char *arr,int al,uint16_t world)
 {
@@ -11040,7 +11567,7 @@ int ExpCe_LoadNativeGraphs(const char *json,int len,uint16_t world)
                 return -1;
         }
     }
-    if(pyramid_load(arr,al,world)<0)return -1;
+    if(pyramid_load(arr,al,world)<0 || area_load(arr,al,world)<0)return -1;
     return added;
 }
 
@@ -11616,8 +12143,7 @@ int ExpCe_ValidateAfterRestore(ExpandedUniversalRegistry *r,const ExpCeHost *hos
             }
         }
         if(e->state>=EXP_CE_ED_SCHEDULED && e->phase_ready!=2u && e->rules_hash==d->rules_hash) {
-            const CeOrdSeed *ord=ord_find(d->id,e->year);
-            if(ord && !ord_ledger_valid(ord,r,e->key)) {
+            if(!ord_edition_valid(s_ord,s_nord,d->id,e->year,r,e->key)) {
                 ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,"ordinary START history: restored ledger mismatch");
                 ++changed;continue;
             }

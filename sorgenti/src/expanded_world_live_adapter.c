@@ -13,6 +13,7 @@
 #include "expanded_universal_world_catalog.h"
 #include "world_manifest.h"
 #include "expanded_ce_admin.h"
+#include "team_pool.h"
 #ifdef SWOS_SDL_BUILD
 #include <stdio.h>
 #include <string.h>
@@ -143,15 +144,15 @@ static unsigned import_file(uint8_t file, uint8_t country,
             continue;
         }
         if(Team_IsOutsideLeague(&t->team)) {
-            /* Temporary TEST clubs (test_clubs.json) sit outside every league
-             * on purpose: they enter ONLY the universal catalog (roster +
-             * stable key) so cups can field them; never the league world. */
+            /* Verified real clubs with incomplete player coverage may sit
+             * outside every league; register their real identities for cups.
+             * The roster coverage metadata never authorizes a result. */
             const ExpandedClubKey tk={(uint16_t)WORLD_2627,
                 ((uint32_t)World_FileCountry(file)<<16)|
                 ((uint32_t)World_Slot(file,t->team.teamOrdinal)+1u),
                 EXP_PARTICIPANT_CLUB};
             if(World_Current()==WORLD_2627 &&
-               (ExpCeAdmin_IsTest(tk) || ExpCeAdmin_IsRealWithTestPlayers(tk))) {
+               ExpCeAdmin_IsRealWithTestPlayers(tk)) {
                 if(ExpandedUniversalCatalog_AddClub(t)) {
                     ++s_import_runtime.ce_only;++catalog_ok;
                 }
@@ -409,6 +410,25 @@ void ExpandedWorldLive_LoadOfferCountries(void) {
                 return;
             }
         }
+    }
+    /* The off-file pool clubs (team_pool.h, e.g. ITALY_POOL.json): the regional exchange can promote
+     * them into a CE division, so their squads must be in the catalogue like any other club's. */
+    if(World_Current()==WORLD_2627) {
+        extern int DataJson_LoadWorldTeamFile(const char *,unsigned char *,int);
+        int32_t npools=0;
+        const TeamPool *pools=World_TeamPools(&npools);
+        unsigned added=0,rejected=0;
+        for(int32_t p=0;p<npools;++p) {
+            _teamsLoaded=0;
+            const int count=DataJson_LoadWorldTeamFile(pools[p].json,_teamFileBuffer,pools[p].count);
+            if(count<=0){fprintf(stderr,"[universal-catalog] POOL_FILE_FAILED %s\n",pools[p].json);continue;}
+            for(int i=0;i<count;++i) {
+                const TeamFileEx *t=&((const TeamFileEx*)(_teamFileBuffer+2))[i];
+                if(t->team.countryNumber==pools[p].file && ExpandedUniversalCatalog_AddClub(t))++added;
+                else ++rejected;
+            }
+        }
+        fprintf(stderr,"[universal-catalog] POOL_FILE_CLUBS added=%u rejected=%u\n",added,rejected);
     }
     _teamsLoaded=0;
     s_import_runtime.rows=s_import_rows_seen;

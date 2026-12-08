@@ -262,12 +262,11 @@ static int exp_native_prepare_inner(
             context->away->team.teamControls=savedAway;
         if(_exitGameFlag)return 0;
     }
-    /* Reject a truly unavailable XI before any durable claim. Historical
-     * and administrative fixtures do not require a playable lineup. */
+    /* Reject a truly unavailable XI before any durable claim. Only a verified
+     * historical fixture can bypass OG lineup planning. */
     {
-        ExpandedFixtureScore admin;
-        const char *why=NULL;
-        if(!ExpCe_HistoricalResult(fixture,&admin) && !ExpCeAdmin_Decide(fixture,&admin,&why)) {
+        ExpandedFixtureScore historical;
+        if(!ExpCe_HistoricalResult(fixture,&historical)) {
             int ok=MatchSim_BeginMatchday(context->home,context->away,
                 (unsigned)context->maximum_substitutes,(int16_t)context->match_parameters);
             /* v00.13.376: an unattended match runs right after this preparation with
@@ -896,34 +895,19 @@ static int exp_native_run_inner(
     oldCareer=_isCareer;
     homeControls=c->home->team.teamControls;
     awayControls=c->away->team.teamControls;
-    {   /* TEST clubs (placeholder rosters), EVERY path: CPU quick, VIEW RESULT,
-         * DEBUG, and the manager's PLAY MATCH / COACH MATCH. The result is
-         * assigned by the data-driven administrative policy, so no
-         * interactive OG match is started; it travels through this SAME
-         * witness, ledger and CAR. OG is not asked and scores nothing. */
-        ExpandedFixtureScore admin;
-        const char *why=NULL;
+    {   /* Verified historical results only. Every future match uses OG,
+         * including clubs with partial or all-TEST rosters. */
+        ExpandedFixtureScore historical;
         /* v00.13.360 approved historical edition (World Cup 2026): the
          * verified result is revealed on its date, OG is not asked */
-        if(ExpCe_HistoricalResult(fixture,&admin)) {
+        if(ExpCe_HistoricalResult(fixture,&historical)) {
             witness->key=fixture->key;witness->home=fixture->home;
             witness->away=fixture->away;witness->day_index=fixture->day_index;
-            witness->score=admin;witness->valid=1u;
+            witness->score=historical;witness->valid=1u;
             fprintf(stderr,"[universal-native] HISTORICAL_RESULT event=%llu score=%u:%u "
                 "pen=%u:%u pre_start=%u og-played=NO\n",(unsigned long long)fixture->event_id,
-                (unsigned)admin.home,(unsigned)admin.away,(unsigned)admin.penalties_home,
-                (unsigned)admin.penalties_away,(unsigned)((admin.flags&EXP_CE_SCORE_HISTORICAL_PRE)!=0u));
-            return 1;
-        }
-        if(ExpCeAdmin_Decide(fixture,&admin,&why)) {
-            witness->ps_complete=1u; /* no OG player scored an administrative goal */
-            witness->key=fixture->key;witness->home=fixture->home;
-            witness->away=fixture->away;witness->day_index=fixture->day_index;
-            witness->score=admin;witness->valid=1u;
-            fprintf(stderr,"[universal-native] ADMIN_TEST_RESULT event=%llu "
-                "score=%u:%u rule=%s og-played=NO CAR_ONE_WITNESS=1\n",
-                (unsigned long long)fixture->event_id,(unsigned)admin.home,
-                (unsigned)admin.away,why?why:"?");
+                (unsigned)historical.home,(unsigned)historical.away,(unsigned)historical.penalties_home,
+                (unsigned)historical.penalties_away,(unsigned)((historical.flags&EXP_CE_SCORE_HISTORICAL_PRE)!=0u));
             return 1;
         }
     }

@@ -91,6 +91,17 @@
       "division": 1,
       "playoff": [],
       "playout": []
+    },
+    {
+      "country": 45,
+      "comp_id": 89,
+      "division": 1,
+      "playoff": [
+        3,
+        4,
+        5,
+        6
+      ]
     }
   ],
   "notes": "Empty stage list means the approved phase is not yet linked to the CE. Never infer a sporting phase from the order of unrelated fixtures. POOL comes from bottom_pools.json, not this file. Replace pending bindings only with the final CE stage/edition identities."

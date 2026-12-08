@@ -700,7 +700,7 @@
         "team_list_offset": 0,
         "seed_reorder_flag": 0
       },
-      "divisions_count": 1,
+      "divisions_count": 2,
       "rounds": 2,
       "points_for_win": 3,
       "substitutes": 3,
@@ -710,6 +710,14 @@
           "teams": 16,
           "promoted": 0,
           "promoted_po": 0,
+          "relegated": 1,
+          "relegated_po": 0,
+          "qualifier_link_offset": 0
+        },
+        {
+          "teams": 69,
+          "promoted": 1,
+          "promoted_po": 0,
           "relegated": 0,
           "relegated_po": 0,
           "qualifier_link_offset": 0
@@ -718,7 +726,9 @@
       "reserved1": 0,
       "name": [
         "DIVISION PROFESIONAL",
-        "DIV. PROFESIONAL"
+        "DIV. PROFESIONAL",
+        "COPA SIMON BOLIVAR",
+        "SIMON BOLIVAR"
       ],
       "season_start_date": "2026-04-03",
       "season_expiry_date": "2027-01-14",

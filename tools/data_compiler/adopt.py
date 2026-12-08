@@ -16,6 +16,7 @@ packet records that approval, it does not upgrade the research state to V.
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -142,6 +143,699 @@ def selftest():
     for r in res:
         print('ADOPT', 'OK  ' if r[2] else 'FAIL', r[0], r[1], '-', r[3])
     return res
+
+
+# ------------------------------------------------------------- country structure (08/12/2026)
+# Everything of one country that is not derived from research rows: leagues, calendar rows (native CE
+# definitions, pyramid exchange, zones, play-offs), CE competitions, play-off buttons, extra team files,
+# pool clubs, TEST club list, the game's internal league list and the TEST players up to 30.
+# The file is the input of a new country and the adoption of one already in the game. Rule: what is
+# missing is added, what is identical is left, what differs is reported and never overwritten.
+STRUCTURE_SCHEMA = 'SWOS_COUNTRY_STRUCTURE_1'
+PARTS = (   # file, list key, country of a record, identity of a record
+    ('leagues.json', 'leagues', lambda r: r['comp']['team_number'], lambda r: r['id']),
+    ('league_calendar.json', 'leagues', lambda r: r.get('team_number'),
+     lambda r: (r.get('team_number'), r.get('comp_id'), r.get('division'))),
+    ('ce_competitions.json', 'competitions', lambda r: r.get('country'), lambda r: r['id']),
+    ('ce_viewer_links.json', 'leagues', lambda r: r.get('country'),
+     lambda r: (r.get('country'), r.get('comp_id'), r.get('division'))),
+    ('team_files.json', 'files', lambda r: r.get('country', r.get('number')), lambda r: r['number']),
+    ('bottom_pools.json', 'clubs', lambda r: r.get('country'), lambda r: r['key']),
+)
+
+
+def structure_path(country, root=ROOT):
+    return root / 'docs/competition_research/structures/2627' / ('%s.json' % country)
+
+
+def competitions_dir(root):
+    return root / 'data_json/worlds/2627/competitions'
+
+
+def _load(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def _write(path, doc):
+    data = path.read_bytes()
+    first = re.search(rb'\n( +)', data)                 # keep the file's own indentation: no whole-file rewrite
+    text = json.dumps(doc, ensure_ascii=False, indent=len(first.group(1)) if first else 2) + '\n'
+    if b'\r\n' in data:
+        text = text.replace('\n', '\r\n')
+    path.write_bytes(text.encode('utf-8'))
+
+
+def snapshot(country, number, root=ROOT):
+    """The structure of a country as it is in the game now."""
+    out = {'schema': STRUCTURE_SCHEMA, 'world': '2627', 'country': country, 'number': number, 'parts': {}}
+    for name, key, owner, _ in PARTS:
+        path = competitions_dir(root) / name
+        rows = [r for r in _load(path).get(key, []) if owner(r) == number] if path.is_file() else []
+        if rows:
+            out['parts'][name] = rows
+    tc = competitions_dir(root) / 'test_clubs.json'
+    if tc.is_file():
+        keys = [k for k in _load(tc).get('real_clubs_with_test_players', []) if str(k).split(':')[0] == str(number)]
+        if keys:
+            out['testClubs'] = keys
+    return out
+
+
+def apply_structure(work, country, notes, root=ROOT):
+    """Add to the working copy what the country's structure has and the game lacks. -> records added"""
+    src = structure_path(country, root)
+    if not src.is_file():
+        return 0
+    s = _load(src)
+    if s.get('schema') != STRUCTURE_SCHEMA or s.get('country') != country:
+        notes.append('BLOCCATO struttura %s: schema o paese errato' % country)
+        return 0
+    added = 0
+    for name, key, _, ident in PARTS:
+        rows = s['parts'].get(name)
+        if not rows:
+            continue
+        path = competitions_dir(work) / name
+        doc = _load(path)
+        have = {ident(r): r for r in doc.setdefault(key, [])}
+        new = []
+        for r in rows:
+            old = have.get(ident(r))
+            if old is None:
+                new.append(r)
+            elif old != r:
+                notes.append('STRUTTURA %s: %s %s diverso nel gioco, NON sovrascritto' % (country, name, ident(r)))
+        if new:
+            doc[key] = doc[key] + new
+            if isinstance(doc.get('count'), int):
+                doc['count'] = len(doc[key])
+            _write(path, doc)
+            added += len(new)
+            notes.append('STRUTTURA %s: %d record aggiunti a %s' % (country, len(new), name))
+    keys = s.get('testClubs') or []
+    if keys:
+        path = competitions_dir(work) / 'test_clubs.json'
+        doc = _load(path)
+        missing = [k for k in keys if k not in doc.get('real_clubs_with_test_players', [])]
+        if missing:
+            doc['real_clubs_with_test_players'] = doc.get('real_clubs_with_test_players', []) + missing
+            _write(path, doc)
+            added += len(missing)
+    return added
+
+
+# ------------------------------------------------------------- league programme with real pre-START results
+def _pointer(root, ref):
+    node = _load(root / ref['file'])
+    for part in ref['path']:
+        node = node[part]
+    return node
+
+
+def complete_round_robin(n, played, tries=400):
+    """played: {round index: [(home, away)]} of the first leg (n-1 rounds), clubs 0..n-1. Completes the single
+    round robin keeping every played pairing in its round; deterministic. -> list of rounds of (home, away)."""
+    import random
+    done = {frozenset(m) for ms in played.values() for m in ms}
+    if len(done) != sum(len(ms) for ms in played.values()):
+        raise ValueError('same pairing twice in the first leg')
+    for attempt in range(tries):
+        rng = random.Random(attempt)
+        left = {frozenset((a, b)) for a in range(n) for b in range(a + 1, n)} - done
+        free = []
+        for r in range(n - 1):
+            busy = [c for m in played.get(r, []) for c in m]
+            if len(busy) != len(set(busy)):
+                raise ValueError('club twice in round %d' % (r + 1))
+            free.append(set(range(n)) - set(busy))
+        extra = [[] for _ in range(n - 1)]
+        budget = [200000]
+
+        def fill():
+            # most constrained (round, club) first
+            best = None
+            for r, clubs in enumerate(free):
+                for c in clubs:
+                    opts = [o for o in clubs if o != c and frozenset((c, o)) in left]
+                    if best is None or len(opts) < len(best[2]):
+                        best = (r, c, opts)
+                        if not opts:
+                            return False
+            if best is None:
+                return True
+            budget[0] -= 1
+            if budget[0] < 0:
+                return False
+            r, c, opts = best
+            rng.shuffle(opts)
+            for o in opts:
+                pair = frozenset((c, o))
+                left.discard(pair)
+                free[r] -= {c, o}
+                extra[r].append((c, o))
+                if fill():
+                    return True
+                extra[r].pop()
+                free[r] |= {c, o}
+                left.add(pair)
+            return False
+
+        if fill():
+            homes = [0] * n
+            last = [None] * n
+            rounds = []
+            for r in range(n - 1):
+                out = list(played.get(r, []))
+                for h, a in out:
+                    homes[h] += 1
+                    last[h], last[a] = 'H', 'A'
+                for a, b in sorted(tuple(sorted(m)) for m in extra[r]):
+                    swap = (homes[a], last[a] == 'H') > (homes[b], last[b] == 'H')
+                    h, w = (b, a) if swap else (a, b)
+                    out.append((h, w))
+                    homes[h] += 1
+                    last[h], last[w] = 'H', 'A'
+                rounds.append(out)
+            return rounds
+    raise ValueError('round robin cannot be completed')
+
+
+def _assign_days(matches, dates, last):
+    """Give the dates of one round to its matches: nobody twice on a day, the longest shortest rest."""
+    import itertools
+    best, best_gap = None, -1
+    for perm in itertools.permutations(sorted(dates)) if len(dates) <= 8 else [sorted(dates)]:
+        gap = 10 ** 6
+        for (h, a), day in zip(matches, perm):
+            for c in (h, a):
+                for old in last[c]:
+                    gap = min(gap, abs((day - old).days))
+        if gap > best_gap:
+            best, best_gap = perm, gap
+            if gap >= 4:
+                break
+    if best_gap < 1:
+        raise ValueError('two matches of a club on the same day')
+    return list(best)
+
+
+def league_programme(root, number, start, notes):
+    """table_start_history of a double round robin: real results before the cutoff, the postponed matches on
+    their published recovery dates, the other rounds on their round dates (pairings completed by the rules of
+    the round robin, second leg mirrored). -> (entrant keys, history)"""
+    import datetime
+    day = datetime.date.fromisoformat
+    teams = _load(next(p for p in (root / 'data_json/worlds/2627/teams').glob('*.json')
+                       if _load(p).get('country') == number))['teams']
+    by_name = {t['team']['team_name']: t['team']['team_ordinal'] for t in teams}
+    n = len(teams)
+    ordinal = {src: by_name[dst] for src, dst in start['names'].items()}
+    if len(ordinal) != n or len(set(ordinal.values())) != n:
+        raise ValueError('name map must cover the %d clubs once' % n)
+    cutoff = day(start['cutoff'])
+    results = {}
+    scores = {}
+    for m in _pointer(root, start['results']):
+        r = int(m['phase']) - 1
+        h, a = ordinal[m['home']], ordinal[m['away']]
+        if day(m['date']) >= cutoff:
+            raise ValueError('result on or after the cutoff')
+        results.setdefault(r, []).append((h, a))
+        scores[(r, h, a)] = (m['date'], int(m['homeGoals']), int(m['awayGoals']))
+    first = complete_round_robin(n, results)
+    rounds = first + [[(a, h) for h, a in ms] for ms in first]
+    prefix = start['prefixRounds']
+    recovery = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['recovery'])}
+    template = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['roundDates'])}
+    last = [[] for _ in range(n)]
+    for (r, h, a), (d, _, _) in scores.items():
+        last[h].append(day(d))
+        last[a].append(day(d))
+    programme = {}
+    pending = []
+    for r, matches in enumerate(rounds):
+        if r < prefix:
+            todo = [m for m in matches if (r, m[0], m[1]) not in scores]
+            dates = recovery.get(r + 1, [])
+            if todo:
+                pending.append((min(dates), r, todo, dates))
+        else:
+            pending.append((min(template[r + 1]), r, matches, template[r + 1]))
+    for _, r, todo, dates in sorted(pending, key=lambda x: (x[0], x[1])):
+        if len(todo) != len(dates):
+            raise ValueError('round %d: %d matches, %d dates' % (r + 1, len(todo), len(dates)))
+        for (h, a), d in zip(todo, _assign_days(todo, dates, last)):
+            programme[(r, h, a)] = d.isoformat()
+            last[h].append(d)
+            last[a].append(d)
+    fixtures = []
+    for r, matches in enumerate(rounds):
+        for h, a in matches:
+            row = {'round': r + 1, 'home': '%d:%d' % (number, h + 1), 'away': '%d:%d' % (number, a + 1)}
+            if (r, h, a) in scores:
+                row['date'], row['hg'], row['ag'] = scores[(r, h, a)]
+            else:
+                row['date'] = programme[(r, h, a)]
+                if r < prefix:
+                    row['postponed'] = True
+            fixtures.append(row)
+    notes.append('CAMPIONATO %d: %d risultati reali, %d recuperi, %d gare successive' % (
+        number, len(scores), sum(1 for f in fixtures if f.get('postponed')),
+        sum(1 for f in fixtures if f['round'] > prefix)))
+    keys = ['%d:%d' % (number, i + 1) for i in range(n)]
+    return keys, {'cutoff': start['cutoff'], 'groups': [
+        {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}]}
+
+
+def department_programme(root, work, number, spec, approval, notes):
+    """table_start_history of a two-tier-of-groups tournament played by area: the opening groups (every match
+    already played) and the area quadrangulars under way at the cutoff. Source: the dossier groups; the user's
+    corrections replace the conflicting rows. The quadrangular matches not yet played are completed by the
+    rules of a double round robin (second leg mirrored) on the published round dates.
+    -> (entrants [(key, group)], [history of phase 0, history of phase 1])"""
+    import datetime
+    import evidence_publish
+    import wikipedia_seasons as wps
+    day = datetime.date.fromisoformat
+    cutoff = day(spec['cutoff'])
+    keys = evidence_publish.keys_by_name(work, wps.country_name(approval['country']))
+    names = {c['sourceLabel']: c['name'] for c in approval['identities']['secondTier']}
+    club = lambda label: keys[names[label]]
+    groups = _pointer(root, spec['groups'])
+    quads = _pointer(root, spec['quadrangulars'])
+    dated = {row['department']: {r['round']: [day(d) for d in r['dates']] for r in row['rounds']}
+             for row in _pointer(root, spec['quadrangularDates'])}
+    fixes = {}
+    for c in approval.get('preStartCorrections') or []:
+        fixes[(c['date'], frozenset((c['raw']['home'], c['candidate']['home'])), c['raw']['score'][0])] = c['candidate']
+    entrants, phase0, phase1, last, filled = [], [], [], {}, 0
+
+    def used(c, d):
+        last.setdefault(c, []).append(d)
+
+    for a, dept in enumerate(spec['departments'], 1):
+        table = {g['group']: g for g in groups[dept]['groups']}
+        if sorted(table) != ['A', 'B']:
+            raise ValueError('%s: two groups expected' % dept)
+        sibling = {m['round']: m['date'] for g in table.values() for m in g['matches'] if m.get('date')}
+        for gi, letter in enumerate(('A', 'B')):
+            g = table[letter]
+            number_of_group = 2 * a - 1 + gi
+            entrants += [(club(c), number_of_group) for c in g['clubs']]
+            per = len(g['clubs']) // 2
+            fixtures = []
+            for i, m in enumerate(sorted(g['matches'], key=lambda x: (x['round'], x.get('date') or '', x['home']))):
+                home, away, hg, ag = m['home'], m['away'], m['homeGoals'], m['awayGoals']
+                date = m.get('date')
+                if not date:
+                    date = sibling[m['round']]
+                    filled += 1
+                for (fd, pair, goals), cand in fixes.items():
+                    if fd == date and goals == hg and home in pair:
+                        home, away = cand['home'], cand['away']
+                        hg, ag = cand['score']
+                home = home if home in names else m['home']
+                away = away if away in names else m['away']
+                if day(date) >= cutoff or m['round'] != i // per + 1:
+                    raise ValueError('%s %s: round or date out of order' % (dept, letter))
+                fixtures.append({'round': m['round'], 'home': club(home), 'away': club(away), 'date': date,
+                                 'hg': hg, 'ag': ag})
+                used(club(home), day(date))
+                used(club(away), day(date))
+            phase0.append({'prefix_rounds': 6, 'fixtures': fixtures, 'deductions': []})
+    for dept in spec['departments']:
+        q = quads[dept]
+        order = [club(c) for c in q['clubs']]
+        played = {}
+        scores = {}
+        for m in q['matches']:
+            r, h, w = m['round'] - 1, order.index(club(m['home'])), order.index(club(m['away']))
+            if day(m['date']) >= cutoff:
+                raise ValueError('%s: quadrangular result after the cutoff' % dept)
+            played.setdefault(r, []).append((h, w))
+            scores[(r, h, w)] = (m['date'], m['homeGoals'], m['awayGoals'])
+            used(order[h], day(m['date']))
+            used(order[w], day(m['date']))
+        if sorted(played) != [0, 1]:
+            raise ValueError('%s: two quadrangular rounds expected before the cutoff' % dept)
+        first = complete_round_robin(4, played)
+        rounds = first + [[(w, h) for h, w in ms] for ms in first]
+        fixtures = []
+        for r, matches in enumerate(rounds):
+            if r < 2:
+                for h, w in matches:
+                    date, hg, ag = scores[(r, h, w)]
+                    fixtures.append({'round': r + 1, 'home': order[h], 'away': order[w], 'date': date,
+                                     'hg': hg, 'ag': ag})
+                continue
+            pairs = [(order[h], order[w]) for h, w in matches]
+            for (h, w), d in zip(pairs, _assign_days(pairs, dated[dept][r + 1], _Days(last))):
+                fixtures.append({'round': r + 1, 'home': h, 'away': w, 'date': d.isoformat()})
+                used(h, d)
+                used(w, d)
+        phase1.append({'prefix_rounds': 2, 'fixtures': fixtures, 'deductions': []})
+    notes.append('CAMPIONATO %d: %d gare di girone e %d di quadrangolare gia giocate, %d da giocare%s' % (
+        number, sum(len(g['fixtures']) for g in phase0), 2 * 2 * len(phase1), 8 * len(phase1),
+        ', %d date mancanti prese dal girone gemello' % filled if filled else ''))
+    return entrants, [{'cutoff': spec['cutoff'], 'groups': phase0},
+                      {'phase': 1, 'cutoff': spec['cutoff'], 'groups': phase1}]
+
+
+class _Days(dict):
+    def __getitem__(self, key):
+        return self.get(key, [])
+
+
+def area_exchange(work, country, approval, notes):
+    """approval['areaExchange']: every club of the two divisions and of the pool with its area, on the first
+    tier's calendar row. -> rows written"""
+    import evidence_publish
+    import native_clubs
+    import wikipedia_seasons as wps
+    spec = (approval or {}).get('areaExchange')
+    if not spec:
+        return 0
+    path = competitions_dir(work) / 'league_calendar.json'
+    row = next(r for r in _load(path)['leagues'] if r['id'] == spec['row'])
+    names = spec.get('names') or [native_clubs.ascii_upper(d, 16) for d in spec['departments']]
+    if row.get('area_exchange'):
+        if row['area_exchange'].get('names'):
+            return 0
+        row['area_exchange']['names'] = names          # only the missing data
+        _replace_row(path, row)
+        notes.append('SCAMBIO %s: nomi delle %d aree aggiunti' % (country, len(names)))
+        return 1
+    ident = approval['identities']
+    keys = evidence_publish.keys_by_name(work, wps.country_name(country))
+    pool = {p['native_name']: p['key'] for p in _load(competitions_dir(work) / 'bottom_pools.json')['clubs']
+            if p['country'] == row['team_number']}
+    clubs = []
+    for a, dept in enumerate(spec['departments'], 1):
+        clubs += [{'club': keys[n], 'area': a} for n in ident['firstTier'][dept]] if dept in ident['firstTier'] else []
+        clubs += [{'club': keys[c['name']], 'area': a} for c in ident['secondTier'] if c['department'] == dept]
+        clubs += [{'club': pool[n], 'area': a} for n in ident['pool'][dept]]
+    if len({c['club'] for c in clubs}) != len(clubs) or len(clubs) != spec['clubs']:
+        raise ValueError('areaExchange: %d clubs, %d expected' % (len(clubs), spec['clubs']))
+    row['area_exchange'] = {'playoff': spec['playoff'], 'areas': len(spec['departments']), 'names': names, 'clubs': clubs}
+    _replace_row(path, row)
+    notes.append('SCAMBIO %s: %d club in %d aree' % (country, len(clubs), len(spec['departments'])))
+    return 1
+
+
+def _replace_row(path, row):
+    """Rewrite one league row on one line; every other byte of the file stays as it is."""
+    text = path.read_bytes().decode('utf-8')
+    # the rows of a family split by division share their id: the division tells them apart
+    for found in re.finditer(r'"id"\s*:\s*"%s"' % re.escape(row['id']), text):
+        start = text.rfind('{', 0, found.start())
+        old, end = json.JSONDecoder().raw_decode(text, start)
+        if old.get('division') in (None, row.get('division')):
+            break
+    else:
+        raise ValueError('league row %s division %s not found' % (row['id'], row.get('division')))
+    text = text[:start] + json.dumps(row, ensure_ascii=False, separators=(',', ':')) + text[end:]
+    json.loads(text.lstrip('﻿'))
+    path.write_bytes(text.encode('utf-8'))
+
+
+def viewer_links(work, country, approval, notes):
+    """approval['viewerLinks']: the competition screen buttons of knockout phases (PLAYOFF, PLAYOUT...). A league
+    that already has its row is never overwritten. -> rows added"""
+    wanted = (approval or {}).get('viewerLinks') or []
+    if not wanted:
+        return 0
+    path = competitions_dir(work) / 'ce_viewer_links.json'
+    doc = _load(path)
+    have = {(r.get('country'), r.get('comp_id'), r.get('division')) for r in doc['leagues']}
+    new = [r for r in wanted if (r['country'], r['comp_id'], r['division']) not in have]
+    if not new:
+        return 0
+    doc['leagues'] += new
+    _write(path, doc)
+    notes.append('TASTI %s: %d righe di schermata competizione aggiunte' % (country, len(new)))
+    return len(new)
+
+
+def ce_definitions(work, country, approval, notes):
+    """approval['ceCompetitions']: complete CE definitions. A new id is appended; an id that is only a blocked
+    placeholder ("missing") is completed; a working definition is never overwritten. -> definitions written"""
+    wanted = (approval or {}).get('ceCompetitions') or []
+    if not wanted:
+        return 0
+    path = competitions_dir(work) / 'ce_competitions.json'
+    written = 0
+    for definition in wanted:
+        text = path.read_bytes().decode('utf-8')
+        doc = json.loads(text.lstrip('\ufeff'))
+        old = next((c for c in doc['competitions'] if c['id'] == definition['id']), None)
+        if old == definition:
+            continue
+        if old is not None and not old.get('missing'):
+            notes.append('STRUTTURA %s: competizione %d diversa nel gioco, NON sovrascritta' % (country, old['id']))
+            continue
+        crlf = '\r\n' in text
+        body = json.dumps(definition, ensure_ascii=False, indent=2).replace('\n', '\n    ')
+        if old is None:
+            end = text.rindex(']')
+            text = text[:end].rstrip() + ',\n    ' + body + '\n  ' + text[end:]
+        else:
+            at = re.search(r'"id"\s*:\s*%d\b' % old['id'], text).start()
+            start = text.rfind('{', 0, at)
+            _, end = json.JSONDecoder().raw_decode(text, start)
+            text = text[:start] + body + text[end:]
+        text = text.replace('\r\n', '\n')
+        if crlf:
+            text = text.replace('\n', '\r\n')
+        json.loads(text.lstrip('\ufeff'))
+        path.write_bytes(text.encode('utf-8'))
+        written += 1
+        notes.append('COMPETIZIONE %s: %s (%d) scritta' % (country, definition['name'], definition['id']))
+    return written
+
+
+def native_leagues(work, country, approval, notes, root=ROOT):
+    """approval['nativeLeagues']: the league row gets its CE definition. A row that already has one is never
+    overwritten. -> definitions added"""
+    rows = (approval or {}).get('nativeLeagues') or []
+    if not rows:
+        return 0
+    path = competitions_dir(work) / 'league_calendar.json'
+    doc = _load(path)
+    added = 0
+    for spec in rows:
+        row = next((r for r in doc['leagues'] if r['id'] == spec['row']
+                    and r.get('division', spec.get('division', 0)) == spec.get('division', 0)), None)
+        if row is None:
+            notes.append('BLOCCATO %s: riga campionato %s assente' % (country, spec['row']))
+            continue
+        if row.get('native_ce_definition'):
+            continue
+        number, division = row['team_number'], spec.get('division', 0)
+        try:
+            if spec['start'].get('kind') == 'departments':
+                entrants, history = department_programme(root, work, number, spec['start'], approval, notes)
+            else:
+                keys, history = league_programme(root, number, spec['start'], notes)
+                entrants = [(k, 0) for k in keys]
+        except (KeyError, ValueError, StopIteration, OSError) as err:
+            notes.append('BLOCCATO %s: programma %s non costruito (%s)' % (country, spec['row'], err))
+            continue
+        definition = {'id': ((number + 1) << 24) | (row['comp_id'] << 16) | ((division + 1) << 8) | 1,
+                      'country': number, 'type': 0}
+        definition.update(spec['definition'])
+        definition['first_edition'] = {'year': spec['start']['year'],
+                                       'entrants': [dict({'club': k, 'source': 'VERIFIED'},
+                                                         **({'group': g} if g else {})) for k, g in entrants]}
+        definition['table_start_history'] = history
+        row.update({'division': division, 'deferred_first_edition': True, 'native_ce_definition': definition})
+        row.update(spec.get('calendar') or {})
+        _replace_row(path, row)
+        added += 1
+        notes.append('CAMPIONATO %s: definizione CE di %s aggiunta' % (country, spec['row']))
+    return added
+
+
+# ------------------------------------------------------------- TEST players up to 30 (user rule 08/12/2026)
+EXTRA_ROLES = (0, 1, 2, 3, 3, 4, 5, 6, 6, 7, 7, 3, 6, 7)
+
+
+def _free_shirts(taken, n):
+    out, num = [], 1
+    while len(out) < n and num < 100:
+        if num not in taken:
+            out.append(num)
+        num += 1
+    return out
+
+
+def _test_player(uid, shirt, role):
+    return {'uuid': uid, 'nationality': 0, 'cached_match_value': 0, 'shirt_number': shirt, 'player_name': 'TEST',
+            'position': role, 'face': 0, 'flags': 0, 'cards': 0, 'injury': 0, 'status_bucket': 0, 'passing': 0,
+            'velocity': 0, 'heading': 0, 'tackling': 0, 'control': 0, 'speed': 0, 'finishing': 0, 'price': 0,
+            'goal_stats': [0, 0, 0, 0], 'form': 0}
+
+
+def fill_test_squads(root=ROOT, numbers=None, complete=()):
+    """Every club that has TEST players gets TEST reserves up to 30. Real players are never touched.
+    numbers: the logical countries to do (None: all). complete: countries whose real clubs are all filled,
+    also those whose real squad is only partial. -> (clubs filled, players added)"""
+    world = root / 'data_json/worlds/2627'
+    manifest = world / 'competitions/team_files.json'
+    segment = {e['number']: e['country'] for e in _load(manifest).get('files', []) if 'country' in e} \
+        if manifest.is_file() else {}
+    clubs = players = 0
+    for f in sorted((world / 'teams').glob('*.json')):
+        doc = _load(f)
+        number = segment.get(doc.get('country'), doc.get('country'))
+        if numbers is not None and number not in numbers:
+            continue
+        xp = world / 'squad_extras' / f.name
+        extra = _load(xp) if xp.is_file() else {'type': 'squad_extras', 'world': '2627', 'country': doc['country'],
+                                                'source_fingerprint': 'data-compiler', 'teams': []}
+        by = {e['uuid']: e for e in extra['teams']}
+        changed = False
+        for t in doc.get('teams', []):
+            if number not in complete and not any(p['player_name'] == 'TEST' for p in t['players']):
+                continue
+            old = by.get(t['uuid'], {}).get('extra_players', [])
+            need = 30 - len(t['players']) - len(old)
+            if need <= 0:
+                continue
+            taken = {p['shirt_number'] for p in t['players'] + old}
+            new = [_test_player(str(uuid.uuid5(uuid.UUID(t['uuid']), 'test30/%d' % (len(old) + i))), shirt,
+                                EXTRA_ROLES[(len(old) + i) % len(EXTRA_ROLES)])
+                   for i, shirt in enumerate(_free_shirts(taken, need))]
+            entry = by.get(t['uuid'])
+            if entry is None:
+                entry = {'uuid': t['uuid'], 'checksum': t['checksum'], 'team': {
+                    k: t['team'][k] for k in ('country_number', 'team_ordinal', 'team_name')}, 'extra_players': []}
+                extra['teams'].append(entry)
+                by[t['uuid']] = entry
+            entry['extra_players'] = old + new
+            changed = True
+            clubs += 1
+            players += len(new)
+        if changed:
+            compact = xp.is_file() and xp.read_bytes().count(b'\n') <= 1
+            xp.write_bytes(json.dumps(extra, ensure_ascii=False, separators=(',', ':')).encode('utf-8') if compact
+                           else (json.dumps(extra, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+    pool = world / 'competitions/bottom_pools.json'
+    if pool.is_file():
+        doc = _load(pool)
+        changed = False
+        for c in doc.get('clubs', []):
+            if numbers is not None and c.get('country') not in numbers:
+                continue
+            roster = c['roster']
+            real = [bytes.fromhex(p['record']) for p in roster.get('real_players', [])]
+            if len(real) >= 16:
+                continue
+            old = roster.get('extra_players', [])
+            need = 14 - len(old)
+            if need <= 0:
+                continue
+            taken = set(range(1, 17)) | {r[2] for r in real} | {bytes.fromhex(x)[2] for x in old}
+            new = [(bytes([0, 0, shirt]) + b'TEST'.ljust(23, bytes(1))
+                    + bytes([EXTRA_ROLES[(len(old) + i) % len(EXTRA_ROLES)] << 5])).ljust(38, bytes(1)).hex()
+                   for i, shirt in enumerate(_free_shirts(taken, need))]
+            roster['extra_players'] = old + new
+            changed = True
+            clubs += 1
+            players += len(new)
+        if changed:
+            _write(pool, doc)
+    return clubs, players
+
+
+# ------------------------------------------------------------- the game's internal league list (world_data.c)
+def _c_name(league):
+    return 'kWorld2627' + league['id']
+
+
+def _c_league(league):
+    c = league['comp']
+    head = [c[k] for k in ('comp_id', 'type', 'team_number', 'begin_month', 'end_month', 'name_table_offset',
+                           'reserved', 'team_list_offset', 'seed_reorder_flag')]
+    divs = ', '.join('{ %d, %d, %d, %d, %d, %d }' % tuple(d[k] for k in (
+        'teams', 'promoted', 'promoted_po', 'relegated', 'relegated_po', 'qualifier_link_offset'))
+        for d in league['divisions'])
+    names = ['%s_n%d' % (_c_name(league), i) for i in range(len(league['name']))]
+    strings = ','.join('%s[]=%s' % (n, json.dumps(v)) for n, v in zip(names, league['name']))
+    return ('static char %s;\n' % strings +
+            'static CompetitionLeague %s = {\n' % _c_name(league) +
+            '    { { %s }, %d, %d, %d, %d },\n' % (', '.join(map(str, head)), league['divisions_count'], league['rounds'],
+                                                  league['points_for_win'],
+                                                  (league['substitutes'] << 4) | league['max_subs']) +
+            '    { %s },\n' % divs +
+            '    %d,\n' % league.get('reserved1', 0) +
+            '    { %s }\n};\n' % ', '.join(names))
+
+
+def _c_block(source, league):
+    return re.search(r'static CompetitionLeague %s = \{\n(.*?)\n\};\n' % _c_name(league), source, re.S)
+
+
+def internal_league_state(source, league):
+    """'ABSENT', 'OK' or 'DIFFERENT': the division sizes the game's start screen shows against leagues.json."""
+    m = _c_block(source, league)
+    if not m:
+        return 'ABSENT'
+    line = m.group(1).split('\n')[1]
+    sizes = [int(x) for x in re.findall(r'\{ *(\d+),', line.strip()[1:])]
+    return 'OK' if sizes == [d['teams'] for d in league['divisions']] else 'DIFFERENT'
+
+
+def _levels_function(leagues):
+    rows = [(l['comp']['team_number'], l['division_levels']) for l in leagues if l.get('division_levels')]
+    body = ''.join('    static const uint8_t c%d[] = { %s };\n'
+                   '    if (World_Current() == WORLD_2627 && country == %du) { *count = (uint32_t)sizeof c%d; return c%d; }\n'
+                   % (n, ', '.join(map(str, v)), n, n, n) for n, v in rows)
+    return ('const uint8_t *World_DivisionLevels(uint16_t country, uint32_t *count)\n{\n#if SWOS_WORLDS\n' + body +
+            '#endif\n    (void)country;\n    *count = 0;\n    return 0;\n}\n')
+
+
+def sync_internal(number, root=ROOT, apply=False, ce_owns=False):
+    """Align the compiled league list and level table with leagues.json for one country. ce_owns also drops
+    the country's OG groups, play-offs and cups (the CE runs them). -> notes; a rebuild is needed after a change."""
+    path = root / 'sorgenti/src/world_data.c'
+    raw = path.read_bytes()
+    crlf = b'\r\n' in raw
+    source = raw.decode('utf-8', errors='surrogateescape').replace('\r\n', '\n')
+    before = source
+    leagues = _load(competitions_dir(root) / 'leagues.json')['leagues']
+    notes = []
+    for league in (l for l in leagues if l['comp']['team_number'] == number):
+        state = internal_league_state(source, league)
+        if state == 'ABSENT':
+            notes.append('ELENCO INTERNO %s: lega assente in world_data.c, serve la sua installazione' % league['id'])
+        elif state == 'DIFFERENT' and not ce_owns:
+            # England and Italy keep a compact internal block and extend it at run time (checked in game).
+            notes.append('ELENCO INTERNO %s: diverso da leagues.json, il gioco lo estende da se: non toccato' % league['id'])
+        elif state == 'DIFFERENT':
+            m = _c_block(source, league)
+            source = source[:m.start()] + _c_league(league) + source[m.end():]
+            notes.append('ELENCO INTERNO %s: aggiornato a %d divisioni' % (league['id'], len(league['divisions'])))
+    if ce_owns:
+        for table in ('kWorld2627Groups', 'kWorld2627Playoffs', 'kWorld2627Cups'):
+            m = re.search(r'static const \w+ %s\[\] = \{\n(.*?)\n\};' % table, source, re.S)
+            if m:
+                kept = [l for l in m.group(1).split('\n') if not re.match(r'    \{ %d,' % number, l)]
+                if len(kept) != len(m.group(1).split('\n')):
+                    source = source[:m.start(1)] + '\n'.join(kept) + source[m.end(1):]
+                    notes.append('ELENCO INTERNO: tolte le righe OG del paese %d da %s' % (number, table))
+    m = re.search(r'const uint8_t \*World_DivisionLevels\(uint16_t country, uint32_t \*count\)\n\{\n.*?\n\}\n', source, re.S)
+    if m and any(l['comp']['team_number'] == number and l.get('division_levels') for l in leagues):
+        want = _levels_function(leagues)
+        have_pairs = (sorted(re.findall(r'country == (\d+)u', m.group(0))), sorted(re.findall(r'\[\] = \{ ([\d, ]+) \}', m.group(0))))
+        want_pairs = (sorted(re.findall(r'country == (\d+)u', want)), sorted(re.findall(r'\[\] = \{ ([\d, ]+) \}', want)))
+        if have_pairs != want_pairs:
+            source = source[:m.start()] + want + source[m.end():]
+            notes.append('ELENCO INTERNO: livelli delle divisioni aggiornati')
+    if apply and source != before:
+        text = source.replace('\n', '\r\n') if crlf else source
+        path.write_bytes(text.encode('utf-8', errors='surrogateescape'))
+        notes.append('ELENCO INTERNO scritto: serve ricompilare il gioco')
+    return notes
 
 
 if __name__ == '__main__':

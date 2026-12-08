@@ -15,16 +15,17 @@
     {
       "id": 2949378,
       "packet_key": "2627:ADOPTED:2949378",
-      "name": "COPA BOLIVIA",
+      "name": "COPA PACENA",
       "country": 45,
       "type": 2,
-      "source": "copa_bolivia_2026_groups.json (fbf.com.bo, erbol.com.bo, vision360.bo)",
-      "missing": "16 interseries (clasico) fixtures not authenticated/dated; group->knockout pairing rule not verified; first-edition entrant slots not mapped to CE keys",
+      "source": "FBF 2026 format (fbf.com.bo/copa-pacena-2026). GAME_RULE: groups drawn by the game with derby rivals apart; semifinal route reconstructed from the 2026 bracket; return leg of semifinals and final to the better group-stage record.",
       "match": {
-        "bench": 5,
-        "subs": 3,
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
         "discipline": 1,
-        "provenance": "OG_NATIVE"
+        "provenance": "VERIFIED"
       },
       "table": {
         "points": [
@@ -34,11 +35,18 @@
         ],
         "tiebreak": [
           "POINTS",
+          "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
+          "AWAY_GOALS_FOR",
+          "DISCIPLINE",
+          "H2H_POINTS",
+          "H2H_GOAL_DIFF",
+          "H2H_GOALS_FOR",
+          "H2H_REAPPLY",
           "NAME"
         ],
-        "provenance": "OG_NATIVE"
+        "provenance": "GAME_TEMPLATE"
       },
       "expiry": {
         "date": "01-14",
@@ -46,48 +54,320 @@
       },
       "phases": [
         {
+          "name": "GROUPS",
           "kind": "TABLE",
           "groups": 4,
           "meetings": 2,
+          "pairing": "POTS",
           "qualify": 2,
-          "pairing": "LISTED",
-          "missing": "interseries fixtures"
+          "cross_rivals": {
+            "pairs": [
+              [
+                "45:1",
+                "45:15"
+              ],
+              [
+                "45:10",
+                "45:14"
+              ],
+              [
+                "45:5",
+                "45:12"
+              ],
+              [
+                "45:2",
+                "45:3"
+              ],
+              [
+                "45:4",
+                "45:8"
+              ],
+              [
+                "45:6",
+                "45:11"
+              ],
+              [
+                "45:16",
+                "45:7"
+              ],
+              [
+                "45:9",
+                "45:13"
+              ]
+            ],
+            "rounds": [
+              2,
+              4
+            ]
+          },
+          "window": {
+            "first": "08-18",
+            "last": "10-08",
+            "weekdays": "TUE,WED,THU",
+            "rest": 2
+          }
         },
         {
+          "name": "QUARTER-FINALS",
           "kind": "KNOCKOUT",
-          "pairing": "CROSS_GROUPS",
-          "higher_home": 2,
+          "pairing": "SOURCES",
+          "source_table_phase": 1,
+          "ties": [
+            {
+              "home": {
+                "group": [
+                  1,
+                  1
+                ]
+              },
+              "away": {
+                "group": [
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "group": [
+                  4,
+                  1
+                ]
+              },
+              "away": {
+                "group": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "group": [
+                  2,
+                  1
+                ]
+              },
+              "away": {
+                "group": [
+                  3,
+                  2
+                ]
+              }
+            },
+            {
+              "home": {
+                "group": [
+                  3,
+                  1
+                ]
+              },
+              "away": {
+                "group": [
+                  2,
+                  2
+                ]
+              }
+            }
+          ],
           "match": {
             "legs": 2,
             "penalties": 1
           },
-          "missing": "pairing rule and dates"
+          "window": {
+            "first": "10-20",
+            "last": "11-05",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          },
+          "higher_home": 2
         },
         {
+          "name": "SEMI-FINALS",
           "kind": "KNOCKOUT",
-          "pairing": "BRACKET",
+          "pairing": "SOURCES",
           "higher_home": 2,
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  1,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  4
+                ]
+              }
+            },
+            {
+              "home": {
+                "winner": [
+                  1,
+                  2
+                ]
+              },
+              "away": {
+                "winner": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ],
+          "seeding": {
+            "pairs": "LISTED",
+            "blocks": [
+              {
+                "size": 4,
+                "table_phase": 1,
+                "keys": [
+                  "POINTS",
+                  "GOAL_DIFF",
+                  "GOALS_FOR",
+                  "AWAY_GOALS_FOR"
+                ]
+              }
+            ]
+          },
           "match": {
             "legs": 2,
             "penalties": 1
           },
-          "missing": "dates"
+          "window": {
+            "first": "11-08",
+            "last": "11-15",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          }
         },
         {
+          "name": "FINAL",
           "kind": "KNOCKOUT",
-          "pairing": "BRACKET",
+          "pairing": "SOURCES",
           "higher_home": 2,
+          "ties": [
+            {
+              "home": {
+                "winner": [
+                  2,
+                  1
+                ]
+              },
+              "away": {
+                "winner": [
+                  2,
+                  2
+                ]
+              }
+            }
+          ],
+          "seeding": {
+            "pairs": "LISTED",
+            "blocks": [
+              {
+                "size": 2,
+                "table_phase": 1,
+                "keys": [
+                  "POINTS",
+                  "GOAL_DIFF",
+                  "GOALS_FOR",
+                  "AWAY_GOALS_FOR"
+                ]
+              }
+            ]
+          },
           "match": {
             "legs": 2,
             "penalties": 1
           },
-          "missing": "dates"
+          "window": {
+            "first": "11-18",
+            "last": "11-25",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          }
         }
       ],
       "first_edition": {
         "year": 2026,
-        "entrants": []
-      }
+        "entrants": [
+          {
+            "club": "45:1",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:2",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:3",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:4",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:5",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:6",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:7",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:8",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:9",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:10",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:11",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:12",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:13",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:14",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:15",
+            "source": "VERIFIED"
+          },
+          {
+            "club": "45:16",
+            "source": "VERIFIED"
+          }
+        ]
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_MEMBERS",
+          "competition": 777584897
+        }
+      ],
+      "viewer_button": true,
+      "viewer_native_comp_id": 164
     },
     {
       "id": 13107458,
@@ -10264,6 +10544,201 @@
     {"id":2925314,"name":"SUPERCOPA INTERNAC.","country":43,"viewer_button":true,"type":1,"match":{"bench":12,"subs":5,"windows":3,"halftime_free":1,"et_extra_windows":1,"discipline":1,"provenance":"GAME_TEMPLATE"},"source":"2026 pair known before START; date GAME_TEMPLATE_2026.","phases":[{"kind":"KNOCKOUT","name":"FINAL","pairing":"LISTED","match":{"legs":1,"extra_time":1,"penalties":1},"first_edition_days":["2026-09-26"],"window":{"first":"09-26","last":"09-26","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}}],"expiry":{"date":"12-31","year_offset":0},"first_edition":{"year":2026,"entrants":[{"club":"43:15","source":"VERIFIED"},{"club":"43:2","source":"VERIFIED"}]},"next_entrants":[{"source":"CUP_WINNER","competition":2924802,"season_offset":1},{"source":"INTERIM_RANK","competition":2905858,"season_offset":1,"from":1,"to":1,"reallocate":true,"only_members_of":[{"country":43,"comp_id":87,"division":0}]}]},
     {"id":2925570,"name":"RECOPA DE CAMPEONES","country":43,"viewer_button":true,"type":1,"layout":"THREE_CORNER","source":"First edition 2027; 3 points a win, 2 a shoot-out win, 1 a shoot-out loss; dates approved 10, 13 and 16 January.","match":{"bench":12,"subs":5,"windows":3,"halftime_free":1,"et_extra_windows":1,"discipline":1,"provenance":"GAME_TEMPLATE"},"table":{"points":[3,1,0],"draw_penalties":[2,1],"tiebreak":["POINTS","GOAL_DIFF","GOALS_FOR","DISCIPLINE","LOT"],"provenance":"GAME_TEMPLATE"},"phases":[{"kind":"KNOCKOUT","name":"MATCH 1","pairing":"LISTED","match":{"legs":1,"extra_time":0,"penalties":1},"first_edition_days":["2027-01-10"],"window":{"first":"01-10","last":"01-25","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}},{"kind":"KNOCKOUT","name":"MATCH 2","pairing":"LISTED","match":{"legs":1,"extra_time":0,"penalties":1},"first_edition_days":["2027-01-13"],"window":{"first":"01-13","last":"01-25","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}},{"kind":"KNOCKOUT","name":"MATCH 3","pairing":"LISTED","match":{"legs":1,"extra_time":0,"penalties":1},"first_edition_days":["2027-01-16"],"window":{"first":"01-16","last":"01-25","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}}],"expiry":{"date":"12-31","year_offset":0},"first_edition":{"year":2027,"from_sources":true},"next_entrants":[{"source":"CUP_WINNER","competition":2925058,"season_offset":1,"fallback":[{"competition":2925058,"rank":2},{"competition":2925314,"rank":2},{"competition":2924546,"rank":2}]},{"source":"CUP_WINNER","competition":2925314,"season_offset":1,"fallback":[{"competition":2925058,"rank":2},{"competition":2925314,"rank":2},{"competition":2924546,"rank":2}]},{"source":"CUP_WINNER","competition":2924546,"season_offset":1,"fallback":[{"competition":2925058,"rank":2},{"competition":2925314,"rank":2},{"competition":2924546,"rank":2}]}]},
     {"id":2925826,"name":"ARG LIBERTADORES","country":43,"type":1,"register_only":true,"match":{"bench":12,"subs":5,"windows":3,"halftime_free":1,"et_extra_windows":1,"discipline":1,"provenance":"GAME_TEMPLATE"},"source":"LPF 2026 regulation, art. 27: champions of Apertura, Clausura and Copa Argentina, then the annual table; first-division clubs. Extra places of continental title holders are not recorded yet.","phases":[{"kind":"KNOCKOUT","pairing":"LISTED","match":{"legs":1,"extra_time":1,"penalties":1},"window":{"first":"01-23","last":"01-31","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}}],"expiry":{"date":"12-31","year_offset":0},"first_edition":{"year":2027,"from_sources":true},"next_entrants":[{"source":"CUP_WINNER","competition":743899393,"season_offset":1},{"source":"CUP_WINNER","competition":2905858,"season_offset":1,"skip_qualified":true},{"source":"CUP_WINNER","competition":2924546,"season_offset":1,"else_next":true,"only_members_of":[{"country":43,"comp_id":87,"division":0}]},{"source":"INTERIM_RANK","competition":2905858,"season_offset":1,"from":1,"to":1,"fill_to":6,"only_members_of":[{"country":43,"comp_id":87,"division":0}]}]},
-    {"id":2926082,"name":"ARG SUDAMERICANA","country":43,"type":1,"register_only":true,"match":{"bench":12,"subs":5,"windows":3,"halftime_free":1,"et_extra_windows":1,"discipline":1,"provenance":"GAME_TEMPLATE"},"source":"LPF 2026 regulation, art. 27: champions of Apertura, Clausura and Copa Argentina, then the annual table; first-division clubs. Extra places of continental title holders are not recorded yet.","phases":[{"kind":"KNOCKOUT","pairing":"LISTED","match":{"legs":1,"extra_time":1,"penalties":1},"window":{"first":"01-23","last":"01-31","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}}],"expiry":{"date":"12-31","year_offset":0},"first_edition":{"year":2027,"from_sources":true},"next_entrants":[{"source":"INTERIM_RANK","competition":2905858,"season_offset":1,"from":1,"to":1,"fill_to":6,"only_members_of":[{"country":43,"comp_id":87,"division":0}],"not_members_of":[2925826]}]}
+    {"id":2926082,"name":"ARG SUDAMERICANA","country":43,"type":1,"register_only":true,"match":{"bench":12,"subs":5,"windows":3,"halftime_free":1,"et_extra_windows":1,"discipline":1,"provenance":"GAME_TEMPLATE"},"source":"LPF 2026 regulation, art. 27: champions of Apertura, Clausura and Copa Argentina, then the annual table; first-division clubs. Extra places of continental title holders are not recorded yet.","phases":[{"kind":"KNOCKOUT","pairing":"LISTED","match":{"legs":1,"extra_time":1,"penalties":1},"window":{"first":"01-23","last":"01-31","weekdays":"MON,TUE,WED,THU,FRI,SAT,SUN","rest":0}}],"expiry":{"date":"12-31","year_offset":0},"first_edition":{"year":2027,"from_sources":true},"next_entrants":[{"source":"INTERIM_RANK","competition":2905858,"season_offset":1,"from":1,"to":1,"fill_to":6,"only_members_of":[{"country":43,"comp_id":87,"division":0}],"not_members_of":[2925826]}]},
+    {
+      "id": 2949634,
+      "name": "BOL LIBERTADORES",
+      "country": 45,
+      "type": 1,
+      "register_only": true,
+      "match": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "source": "FBF 2026 access rules (fbf.com.bo/temporada-2026-de-la-division-profesional). Only the Bolivian qualifiers are recorded; the continental competition is not played yet.",
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "LISTED",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-23",
+            "last": "01-31",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          }
+        }
+      ],
+      "expiry": {
+        "date": "12-31",
+        "year_offset": 0
+      },
+      "first_edition": {
+        "year": 2027,
+        "from_sources": true
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 777584897,
+          "season_offset": 1,
+          "from": 1,
+          "to": 2
+        },
+        {
+          "source": "CUP_WINNER",
+          "competition": 2949378,
+          "season_offset": 1,
+          "skip_qualified": true
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 777584897,
+          "season_offset": 1,
+          "from": 1,
+          "to": 1,
+          "fill_to": 4,
+          "only_members_of": [
+            {
+              "country": 45,
+              "comp_id": 89,
+              "division": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2949890,
+      "name": "BOL SUDAMERICANA",
+      "country": 45,
+      "type": 1,
+      "register_only": true,
+      "match": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "source": "FBF 2026 access rules (fbf.com.bo/temporada-2026-de-la-division-profesional). Only the Bolivian qualifiers are recorded; the continental competition is not played yet.",
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "pairing": "LISTED",
+          "match": {
+            "legs": 1,
+            "extra_time": 1,
+            "penalties": 1
+          },
+          "window": {
+            "first": "01-23",
+            "last": "01-31",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 0
+          }
+        }
+      ],
+      "expiry": {
+        "date": "12-31",
+        "year_offset": 0
+      },
+      "first_edition": {
+        "year": 2027,
+        "from_sources": true
+      },
+      "next_entrants": [
+        {
+          "source": "CUP_RUNNER_UP",
+          "competition": 2949378,
+          "season_offset": 1,
+          "not_members_of": [
+            2949634
+          ]
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 777584897,
+          "season_offset": 1,
+          "from": 1,
+          "to": 1,
+          "fill_to": 4,
+          "only_members_of": [
+            {
+              "country": 45,
+              "comp_id": 89,
+              "division": 0
+            }
+          ],
+          "not_members_of": [
+            2949634
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2950146,
+      "name": "ASCENSO BOLIVIA",
+      "country": 45,
+      "type": 1,
+      "match": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "source": "User 08/12/2026: the 15th of the Division Profesional plays the runner-up of the Copa Simon Bolivar over two legs.",
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "name": "PLAY-OFF",
+          "pairing": "LISTED",
+          "higher_home": 2,
+          "match": {
+            "legs": 2,
+            "penalties": 1
+          },
+          "window": {
+            "first": "12-14",
+            "last": "01-12",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+            "rest": 2
+          }
+        }
+      ],
+      "expiry": {
+        "date": "01-14",
+        "year_offset": 1
+      },
+      "first_edition": {
+        "year": 2026,
+        "from_sources": true
+      },
+      "next_entrants": [
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 777584897,
+          "season_offset": 0,
+          "from": 15,
+          "to": 15
+        },
+        {
+          "source": "CUP_RUNNER_UP",
+          "competition": 777585153,
+          "season_offset": 0
+        }
+      ]
+    }
   ]
 }

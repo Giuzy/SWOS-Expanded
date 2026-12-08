@@ -1,33 +1,13 @@
 #!/usr/bin/env python3
-"""Bottom-division pools of TEST clubs (user decision 01/12/2026).
+"""Bind verified real lower-division reserve pools to existing CE exchanges.
 
-For every league family of leagues.json, the BOTTOM divisions of the game
-pyramid (native `relegated` == 0: nothing below them in the game) get a reserve
-pool: exactly as many TEST clubs as the division really relegates, with TEST
-players (roster template TEST_ZERO of bottom_pools.json). The real relegation
-count R comes only from the research row of that division with movement = V
-(operationalFields) and a numeric `relegated` in its reviewed evidence
-(ceDefinitionCompilerInput.movement.relegated, or a research rules block);
-otherwise NO DATA and no pool.
-At each edition change the CE swaps the relegated clubs with the pool clubs
-(ExpCe_LoadLeaguePools / ExpCePool_Transition, existing engine capability).
-
-Writes, only when planned and gated:
-  * league_calendar.json: "pool": {"direct": R, "playoff": 0, ...} on the
-    division's EXPLICIT calendar row (a family-wide row is never split here);
-  * bottom_pools.json: R new shared-pool clubs per division (append-only
-    pool_id, tail native ordinal after the country's TEAM file, TEST names),
-    plus the pool keys in countries[].pyramids.
-
-Limits reported, never worked around:
-  * the CE accepts 1..15 direct exchanges per division (v387) -> R > 15 is NOT CONNECTED;
-  * a relegation play-out (movement.playout == P pairs, 1..8, each against a pool
-    challenger, R + P pool clubs, at most 16) needs the division's `playout`
-    config in league_calendar.json with the same number of pairs (v387);
-  * the shared pool has a GLOBAL capacity (pool_id <= SAVED_CAPACITY - native
-    end - margin): clubs beyond it are NOT CONNECTED, never squeezed in;
-  * a full TEAM file (256 ordinals) has no free tail slot -> BLOCKED;
-  * no explicit calendar row for the division -> BLOCKED (calendar first).
+User decision 08/12/2026: only real clubs, TEST players only. This planner
+must never invent club names, reserve identities or administrative results.
+Named, approved real identities are registered through evidence_publish;
+this planner can attach already registered real clubs with reviewed movement
+evidence. Missing eligible identities => BLOCKED, no partial write.
+Preserve existing capacity, explicit row and play-out validations; never
+change pool_id, raw keys or national affiliation.
 """
 import copy
 import json
@@ -38,8 +18,7 @@ BASE = ROOT / 'data_json/worlds/2627/competitions'
 TEAMS = ROOT / 'data_json/worlds/2627/teams'
 POOL_CAPACITY_IDS = 2560 - 2313 - 128   # SAVED_CAPACITY - native end - margin; native end 2313 is the TESTS' value:
 # the game's real value is not in any log yet (see docs/DATA_COMPILER.md), so this is an assumption, reported as such
-ADMIN_RESULTS = True   # owner decision 01/12/2026: TEST pool clubs get the result assigned by the CE policy
-POLICY = 'USER_APPROVED_GAME_POLICY 01/12/2026: bottom division reserve pool, TEST clubs = relegations, TEST players'
+POLICY = 'USER_APPROVED_GAME_POLICY 08/12/2026: real reserve club identities only, TEST players permitted, normal OG results'
 
 
 def levels(divisions):
@@ -119,8 +98,6 @@ def relegations(row, docs_root):
 def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
     cal, bp = copy.deepcopy(calendar), copy.deepcopy(pools)
     report = []
-    used = {(c['proposed_native_file'], c['proposed_native_ordinal']) for c in bp['clubs']}
-    next_id = bp['storage']['next_pool_id']
     for lg in leagues['leagues']:
         comp = lg['comp']
         if comp.get('type') != 0:
@@ -166,32 +143,19 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
                 else:
                     report.append((tag, r, 'CONFLICT', 'existing pool config differs (hand-written), not replaced'))
                 continue
-            files = team_files(country)
-            if not files:
-                report.append((tag, r, 'BLOCKED', 'country TEAM file not found'))
+            # Do not generate TEST club identities to fill a deficit. Only the
+            # named, reviewed registration path can add real clubs to the pool.
+            eligible = [c for c in existing
+                        if c.get('identity_status') in ('REAL_NAME_REAL_PLAYERS', 'REAL_NAME_TEST_PLAYERS')
+                        and c.get('name') and c.get('native_name')
+                        and c.get('administrative_test') is False]
+            if len(eligible) != len(existing) or len({c['key'] for c in eligible}) != len(eligible):
+                report.append((tag, r, 'BLOCKED', 'pool contains unverified or non-eligible identities'))
                 continue
-            if next_id + (need_clubs - len(existing)) - 1 > POOL_CAPACITY_IDS:
-                report.append((tag, r, 'NOT_CONNECTED', 'global shared-pool capacity reached (pool_id max %d)' % POOL_CAPACITY_IDS))
-                continue
-            free = [(f, o) for f, _, end in files for o in range(end, 256) if (f, o) not in used]
-            if len(free) < need_clubs - len(existing):
-                report.append((tag, r, 'BLOCKED', 'no free raw key in %s' % ', '.join(n for _, n, _ in files)))
+            if len(eligible) < need_clubs:
+                report.append((tag, r, 'BLOCKED', 'real eligible pool identities %d/%d; register named real clubs first' % (len(eligible), need_clubs)))
                 continue
             code = code_of.get(country, str(country))
-            for k in range(len(existing), need_clubs):
-                f, o = free.pop(0)
-                used.add((f, o))
-                slot = o if f == country else 256 + o     # World_Slot: a second file continues after 256
-                nm = ('TEST %s %d-%d' % (code, d + 1, k + 1))[:17]
-                bp['clubs'].append({'key': '%d:%d' % (country, slot + 1), 'proposed_native_file': f,
-                                    'proposed_native_ordinal': o, 'name': nm, 'native_name': nm,
-                                    'home_pyramid_division': d, 'identity_status': 'TEST_POOL_CLUB',
-                                    'administrative_test': ADMIN_RESULTS,
-                                    'roster': {'template': 'TEST_ZERO', 'base_slots': 16},
-                                    'pool_id': next_id, 'country': country, 'storage': 'SHARED_WORLD_POOL',
-                                    'native_mapping_status': 'TAIL_SLOT_FROM_POOL_ID_PREPARED',
-                                    'provenance': POLICY})
-                next_id += 1
             row['pool'] = {'direct': r, 'playoff': pairs, 'provenance': POLICY}
             keys = [c['key'] for c in bp['clubs'] if c['country'] == country and c['home_pyramid_division'] == d]
             ce = [c for c in bp['countries'] if c.get('country') == country]
@@ -203,9 +167,8 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
                 pyr[0]['pool_keys'] = keys
             else:
                 ce[0]['pyramids'].append({'comp_id': cid, 'division': d, 'pool_keys': keys})
-            report.append((tag, r, 'PLANNED', '%d TEST clubs (%s)%s' % (need_clubs - len(existing), ', '.join(keys),
+            report.append((tag, r, 'PLANNED', '%d registered real pool clubs (%s)%s' % (len(keys), ', '.join(keys),
                                                                      ', play-out pair' if pairs else '')))
-    bp['storage']['next_pool_id'] = next_id
     return cal, bp, report
 
 
@@ -235,38 +198,35 @@ def selftest():
     leagues = {'leagues': [{'id': '_x', 'comp': {'type': 0, 'team_number': 99, 'comp_id': 7}, 'divisions': divs}]}
     cal = {'leagues': [{'id': '_x', 'team_number': 99, 'comp_id': 7, 'division': 2}]}
     bp = {'clubs': [], 'countries': [], 'storage': {'next_pool_id': 50}}
-    global team_files
-    real = team_files
-    team_files = lambda c: [(c, 'X.json', 10)]
-    try:
-        mv = lambda n: {'operationalFields': {'movement': 'V'}, 'ceDefinitionCompilerInput': {'movement': {'relegated': n}}}
-        c2, b2, rep = plan(leagues, cal, bp, {99: 'XXX'}, research_rows={('_x', 2): mv(3), ('_x', 3): mv(2)})
-    finally:
-        team_files = real
-    st = {r[0]: r[2] for r in rep}
-    assert st['_x div3'] == 'PLANNED' and st['_x div4'] == 'BLOCKED'
-    assert c2['leagues'][0]['pool']['direct'] == 3 and len(b2['clubs']) == 3 and b2['storage']['next_pool_id'] == 53
-    assert {c['proposed_native_ordinal'] for c in b2['clubs']} == {10, 11, 12}
-    assert all(c['roster']['template'] == 'TEST_ZERO' for c in b2['clubs'])
-    # 5 direct (was limited to 3), play-out pair, play-out without config, too many, capacity
-    def mv2(n, po=0):
+    def mv(n, po=0):
         return {'operationalFields': {'movement': 'V'}, 'ceDefinitionCompilerInput': {'movement': {'relegated': n, 'playout': po}}}
-    leagues['leagues'][0]['divisions'].append({'teams': 18, 'promoted': 1, 'relegated': 0})
-    cal['leagues'].append({'id': '_x', 'team_number': 99, 'comp_id': 7, 'division': 4, 'playout': {'x': 1}})
-    cal['leagues'].append({'id': '_x', 'team_number': 99, 'comp_id': 7, 'division': 3})
-    team_files = lambda c: [(c, 'X.json', 10)]
-    try:
-        _, b5, rep5 = plan(leagues, cal, {'clubs': [], 'countries': [], 'storage': {'next_pool_id': 1}}, {99: 'XXX'},
-                           research_rows={('_x', 2): mv2(5), ('_x', 3): mv2(16), ('_x', 4): mv2(2, 1)})
-        st5 = {r[0]: r[2] for r in rep5}
-        assert st5['_x div3'] == 'PLANNED' and st5['_x div4'] == 'NOT_CONNECTED' and st5['_x div5'] == 'PLANNED', st5
-        assert len([c for c in b5['clubs']]) == 5 + 3          # 5 direct + (2 direct + 1 play-out challenger)
-        _, _, rep6 = plan(leagues, cal, {'clubs': [], 'countries': [], 'storage': {'next_pool_id': POOL_CAPACITY_IDS}},
-                          {99: 'XXX'}, research_rows={('_x', 2): mv2(5)})
-        assert rep6[0][2] == 'NOT_CONNECTED' and 'capacity' in rep6[0][3]
-    finally:
-        team_files = real
-    print('PASS pools levels / plan / explicit row required / append-only ids / 5 direct / play-out pair / capacity')
+    rows = {('_x', 2): mv(3), ('_x', 3): mv(2)}
+    c2, b2, rep = plan(leagues, cal, bp, {99: 'XXX'}, research_rows=rows)
+    assert c2 == cal and b2 == bp and all(r[2] == 'BLOCKED' for r in rep)
+    # Test-only fixtures represent pre-registered named real club records;
+    # the planner itself must not create even one new record or slot.
+    bp['clubs'] = [{'country': 99, 'home_pyramid_division': 2, 'key': '99:%d' % (k+11),
+                   'name': 'Named club %d' % k, 'native_name': 'NAMED %d' % k,
+                   'pool_id': k+40, 'identity_status': 'REAL_NAME_TEST_PLAYERS',
+                   'administrative_test': False} for k in range(3)]
+    before = copy.deepcopy(bp)
+    c3, b3, rep3 = plan(leagues, cal, bp, {99: 'XXX'}, research_rows=rows)
+    assert rep3[0][2] == 'PLANNED' and rep3[1][2] == 'BLOCKED'
+    assert c3['leagues'][0]['pool']['direct'] == 3
+    assert b3['clubs'] == before['clubs'] and b3['storage'] == before['storage'] and bp == before
+    assert b3['countries'][0]['pyramids'][0]['pool_keys'] == ['99:11','99:12','99:13']
+    c4, b4, rep4 = plan(leagues, c3, b3, {99: 'XXX'}, research_rows=rows)
+    assert c4 == c3 and b4 == b3 and rep4[0][2] == 'ALREADY_CURRENT'
+    for field, value in (('administrative_test', True), ('identity_status', 'TEST_POOL_CLUB')):
+        bad = copy.deepcopy(before)
+        bad['clubs'][0][field] = value
+        c, b, rep = plan(leagues, cal, bad, {99: 'XXX'}, research_rows=rows)
+        assert c == cal and b == bad and rep[0][2] == 'BLOCKED'
+    c, b, rep = plan(leagues, cal, before, {99: 'XXX'}, research_rows={('_x',2):mv(16)})
+    assert c == cal and b == before and rep[0][2] == 'NOT_CONNECTED'
+    c, b, rep = plan(leagues, cal, before, {99: 'XXX'}, research_rows={('_x',2):mv(2,1)})
+    assert c == cal and b == before and rep[0][2] == 'NOT_CONNECTED'
+    print('PASS pools real identities only / no invented clubs / no admin flags / idempotent binding / existing limits')
 
 
 if __name__ == '__main__':

@@ -53323,5 +53323,2223 @@
       "limits": "official 2023 method consulted; no numerical specification from provider, no substitution with Euro Club Index or FIFA formula; exact reproducibility still blocked"
     },
     "tests": "ST 76/76 unresolved records, sourceId unique within nation, counts, unchanged previous fields; no player import, no sourceId reused as native UUID; runtime NP"
+  },
+  "concacafRosterFollowup20261210": {
+    "asOf": "2026-12-10",
+    "base": "03fe264fca6f38156b50b0b443b5fd6d3baf0952",
+    "status": "RESEARCH_ONLY_NOT_READY",
+    "records": [
+      {
+        "sourceClub": "Mazatlán FC",
+        "sourceImageFile": "125307.png",
+        "nation": "Mexico",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.mx/mazatlan-fc/kader/verein/82696/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "AD Municipal Liberia",
+        "sourceImageFile": "114535.png",
+        "nation": "Costa Rica",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/ad-municipal-liberia/kader/verein/18579/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Violette AC",
+        "sourceImageFile": "115435.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/violette-ac/15314/squad",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Diriagén FC",
+        "sourceImageFile": "115728.png",
+        "nation": "Nicaragua",
+        "status": "P_EXISTING_ARCHIVE_ALIAS",
+        "source": "SWOS_Roster_Research/results_2627/import_candidates/clubs/NCA.json",
+        "nominalCount": 25,
+        "sha": "84f9d9f5d513e1beead2436c1770dbcc8c0aa3c8",
+        "archiveName": "Diriangén FC",
+        "sourceId": "15748",
+        "reason": "spelling Diriagén vs Diriangén; same club, external source https://www.transfermarkt.co.uk/diriangen-fc/kader/verein/15748/saison_id/2025"
+      },
+      {
+        "sourceClub": "Defence Force FC",
+        "sourceImageFile": "114555.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_EXTRACTED_PRESTART_COMPETITION_ROSTER",
+        "source": "https://www.concacaf.com/media/gfsnvmhn/26_ccc_club-rosters.pdf#page=7",
+        "nominalCount": 19,
+        "players": [
+          {
+            "shirt": 1,
+            "role": "GK",
+            "name": "Isaiah Williams",
+            "dob": "2002-12-13",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 2,
+            "role": "DF",
+            "name": "Isaiah Garcia",
+            "dob": "1998-04-22",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 4,
+            "role": "DF",
+            "name": "Joshua Araujo-Wilson",
+            "dob": "1999-08-08",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 7,
+            "role": "DF",
+            "name": "Jelani Felix",
+            "dob": "1993-11-22",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 8,
+            "role": "DF",
+            "name": "Sheldon Bateau",
+            "dob": "1991-01-29",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 10,
+            "role": "MF",
+            "name": "Kevin Molino",
+            "dob": "1990-06-17",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 11,
+            "role": "MF",
+            "name": "Kaihim Thomas",
+            "dob": "2003-02-08",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 12,
+            "role": "FW",
+            "name": "Nicholas Dillon",
+            "dob": "1997-03-25",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 13,
+            "role": "MF",
+            "name": "Rivaldo Coryat",
+            "dob": "2001-04-20",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 15,
+            "role": "MF",
+            "name": "Shaquille Bertrand",
+            "dob": "1994-06-04",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 19,
+            "role": "MF",
+            "name": "Philip Tinto",
+            "dob": "2004-10-29",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 20,
+            "role": "MF",
+            "name": "Adriel George",
+            "dob": "2002-09-10",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 21,
+            "role": "MF",
+            "name": "Justin Sadoo",
+            "dob": "1997-08-11",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 22,
+            "role": "GK",
+            "name": "Christopher Biggette",
+            "dob": "1996-02-17",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 28,
+            "role": "DF",
+            "name": "Christian Bailey",
+            "dob": "2004-05-14",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 33,
+            "role": "DF",
+            "name": "Shirwin Noel",
+            "dob": "1998-05-10",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 45,
+            "role": "FW",
+            "name": "Tyrese Bailey",
+            "dob": "2001-05-06",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 77,
+            "role": "MF",
+            "name": "Kathon St. Hillaire",
+            "dob": "1997-11-05",
+            "nationality": "TRI"
+          },
+          {
+            "shirt": 80,
+            "role": "GK",
+            "name": "Jabari St. Hillaire",
+            "dob": "1999-11-19",
+            "nationality": "TRI"
+          }
+        ],
+        "scope": "2026 men's Champions Cup, registration list published before START, not July1 membership. Text read, visual page 7 screenshot failed."
+      },
+      {
+        "sourceClub": "Deportivo Mictlán",
+        "sourceImageFile": "115307.png",
+        "nation": "Guatemala",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.de/atletico-mictlan/kader/verein/19010/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Deportivo Achuapa",
+        "sourceImageFile": "125391.png",
+        "nation": "Guatemala",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/deportivo-achuapa/kader/verein/38141/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Guadalupe FC",
+        "sourceImageFile": "122776.png",
+        "nation": "Costa Rica",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.co/guadalupe-fc/kader/verein/18574/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Baltimore SC",
+        "sourceImageFile": "115426.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/baltimore-sc/15303",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Real Hope FA",
+        "sourceImageFile": "122028.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/real-hope-fa/26730/overview",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "AS Capoise",
+        "sourceImageFile": "115437.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/as-capoise/15296",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Club Atlético Pantoja",
+        "sourceImageFile": "116074.png",
+        "nation": "Dominican Republic",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/atletico-pantoja/kader/verein/34756",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "CD Victoria",
+        "sourceImageFile": "114642.png",
+        "nation": "Honduras",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/cd-victoria-la-ceiba/kader/verein/2445/saison_id/2025/plus/1",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Police FC",
+        "sourceImageFile": "114567.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Cavaly",
+        "sourceImageFile": "115429.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/cavaly-as/15297",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Tempête FC",
+        "sourceImageFile": "115433.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/tempete-fc/15310",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Racing des Gônaïves",
+        "sourceImageFile": "115434.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/racing-fc-gonaives/12975/",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "América des Cayes",
+        "sourceImageFile": "118869.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/america-fc-des-cayes/15295",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Club Sando FC",
+        "sourceImageFile": "121847.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Don Bosco FC",
+        "sourceImageFile": "115425.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/don-bosco-fc/15304/",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Cosmopolites SC",
+        "sourceImageFile": "123079.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/cosmopolites-sc/35065/matches",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Ouanaminthe FC",
+        "sourceImageFile": "121574.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/ouanaminthe-fc/21916/",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "FICA",
+        "sourceImageFile": "119285.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/fica/15306",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "AC Port of Spain",
+        "sourceImageFile": "114727.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/ac-port-of-spain/14022/squad",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Juventus des Cayes",
+        "sourceImageFile": "122027.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/fc-juventus-des-cayes/25058",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Racing Club Haïtien",
+        "sourceImageFile": "115428.png",
+        "nation": "Haiti",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/racing-club-haitien/15308/",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "CD Hércules",
+        "sourceImageFile": "132280.png",
+        "nation": "El Salvador",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.es/cd-hercules/kader/verein/131292/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "La Horquetta Rangers FC",
+        "sourceImageFile": "124185.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Zacatecoluca FC",
+        "sourceImageFile": "132472.png",
+        "nation": "El Salvador",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/zacatecoluca-fc/kader/verein/120637",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Harbour View FC",
+        "sourceImageFile": "103142.png",
+        "nation": "Jamaica",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.co.uk/harbour-view/spielplan/verein/1178",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Central FC",
+        "sourceImageFile": "120229.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "San Juan Jabloteh FC",
+        "sourceImageFile": "114552.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/san-juan-jabloteh-fc/14024/squad",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Prison Service FC",
+        "sourceImageFile": "126646.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_EXTRACTED_SEASON_ROSTER",
+        "source": "https://globalsportsarchive.com/en/soccer/team/prison-service-fc/35279/squad",
+        "nominalCount": 29,
+        "players": [
+          {
+            "role": "GK",
+            "name": "Jevon Bourne",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "GK",
+            "name": "Jabari Gray",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "GK",
+            "name": "Kahlil Oliver",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "GK",
+            "name": "Kelvin Henry",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "DF",
+            "name": "Ronell Paul",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "DF",
+            "name": "Perry Parris",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "DF",
+            "name": "Osei Clarke",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "DF",
+            "name": "Weslie John",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "DF",
+            "name": "Kenlon Roberts",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Kevon Williams",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Keyel Morris",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Jayson Joseph",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Josiah King",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Nathaniel Perouse",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Brendon Figuera",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Nicholas Dyett",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Emmanuel Bunting",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Ricardo Alleyne",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Jeremiah Vidale",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Israel Williams",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Aaron Peters",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "MF",
+            "name": "Anthony Parris",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "FW",
+            "name": "Ricardo John",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "FW",
+            "name": "Akieem Bibby-Bailey",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "FW",
+            "name": "Renaldo Francois",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "FW",
+            "name": "Omri Baird",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": "FW",
+            "name": "Josiah Joseph",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": null,
+            "name": "Levin Caballero",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          },
+          {
+            "role": null,
+            "name": "Seon Williams",
+            "nationality": "TTO",
+            "dob": null,
+            "shirt": null
+          }
+        ],
+        "scope": "2025/26 men's TT Premier Football League first displayed roster table; other seasons repeated below excluded, no shirt/DOB or cutoff claim."
+      },
+      {
+        "sourceClub": "FC Phoenix 1976",
+        "sourceImageFile": "127000.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/team/tobago-fc-phoenix-1976/15016/squad",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Morvant Caledonia United",
+        "sourceImageFile": "114580.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Spanish Town Police FC",
+        "sourceImageFile": "132700.png",
+        "nation": "Jamaica",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.zerozero.pt/squad_builder.php?edition=206444",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Real Madriz FC",
+        "sourceImageFile": "115729.png",
+        "nation": "Nicaragua",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com.ar/real-madriz-fc/kader/verein/42321/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Point Fortin Civic FC",
+        "sourceImageFile": "114558.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://globalsportsarchive.com/en/soccer/competition/tt-premier-football-league-2025-2026/77608",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Atlético San Cristóbal",
+        "sourceImageFile": "116070.png",
+        "nation": "Dominican Republic",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://www.transfermarkt.com/atletico-san-cristobal/kader/verein/18313/saison_id/2025",
+        "nominalCount": null
+      },
+      {
+        "sourceClub": "Cunupia FC",
+        "sourceImageFile": "124184.png",
+        "nation": "Trinidad & Tobago",
+        "status": "P_SOURCE_LEAD_ONLY",
+        "source": "https://thettfa.com/news/ttfa-members-register/",
+        "nominalCount": null
+      }
+    ],
+    "additional": [
+      {
+        "sourceClub": "Belmopan FC",
+        "source": "https://globalsportsarchive.com/en/soccer/team/belmopan-fc/15201/squad",
+        "status": "P_LEAD_ONLY",
+        "priorNominal": 0
+      }
+    ],
+    "counts": {
+      "prior73WithoutNative": 73,
+      "prior32With16Plus": 32,
+      "additional16Plus": 3,
+      "now35With16Plus": 35,
+      "identityOnly": 1,
+      "sourceLeadsWithoutRoster": 37,
+      "newlyExtractedPlayers": 48
+    },
+    "identityNotes": [
+      {
+        "club": "Cunupia FC",
+        "status": "V name change in 2023 to Eagles FC",
+        "source": "https://thettfa.com/news/ttfa-extends-condolenes-following-de-fours-passing/",
+        "corroboration": "https://thettfa.com/news/ttfa-members-register/",
+        "native": null,
+        "rule": "source label retained, do not add duplicate Eagles"
+      },
+      {
+        "club": "Guadalupe FC",
+        "status": "P native BELEN candidate; 2017 rename/franchise documented, 2026 Escorpiones de Belén separate; compare exact roster before binding",
+        "sources": [
+          "https://www.teletica.com/belen/guadalupe-fc-sera-el-nuevo-equipo-de-primera-division-y-ya-anuncio-sus-primeros-fichajes_162340",
+          "https://www.nacion.com/puro-deporte/futbol-nacional/guadalupe-fc-recibe-aval-para-cambio-de-nombre-en-la-unafut/6KU2ZTPMFJGTVOYYSKTTGNTLHQ/story/",
+          "https://www.fcrf.cr/2026/07/14/asi-se-jugara-el-partido-entre-escorpiones-de-belen-y-guadalupe-fc-por-el-ultimo-boleto-a-la-maxima-categoria/amp/"
+        ]
+      },
+      {
+        "club": "Zacatecoluca FC",
+        "status": "V announced rename Nacional FC; AD Nacional separate, no mapping to native NACIONAL solely by label",
+        "source": "https://www.diarioelsalvador.com/dedeportes/zacatecoluca-ya-tiene-nuevo-nombre-para-el-apertura-2026/781849"
+      },
+      {
+        "club": "Mazatlán FC",
+        "status": "P Atlante different club and franchise route; do not bind ranking to native ATLANTE without certified transfer rule",
+        "source": "https://www.jornada.com.mx/noticia/2026/07/16/deportes/atlante-regresa-a-la-liga-mx-tras-12-anos"
+      }
+    ],
+    "quarantine": [
+      {
+        "source": "https://www.liguehaitienne.com/en/teams/baltimore-sc",
+        "reason": "page explicitly labels content mock data for FHF demonstration; other pages not independently certified; no player or club attribute accepted from this site"
+      }
+    ],
+    "formula": {
+      "primary": "https://www.concacaf.com/news/how-does-the-concacaf-club-ranking-system-work",
+      "provider": "https://www.hypercube.nl/en/portfolio/concacaf-club-ranking/",
+      "legacy": "https://www.concacaf.com/news/concacaf-launches-new-ranking-index",
+      "verified": "2023 zero sum, actual score, weight and venue dependence; official page gives expected range only; older 2018 international-only ranking not transferable",
+      "expectedNumeric": null,
+      "homeNumeric": null,
+      "precision": null,
+      "leagueScale": null
+    },
+    "tests": "ST 40 distinct missing source keys with 40 source paths/leads, 19 official and 29 nominal names unique per club, Diriangén candidate 25 checked from archive, previous data preserved; no native or runtime change."
+  },
+  "concacafRosterDatedSources20261210": {
+    "status": "RESEARCH_ONLY_NOT_START_CERTIFIED",
+    "cutoff": "2026-07-01",
+    "sources": [
+      {
+        "club": "Belmopan FC",
+        "source": "https://globalsportsarchive.com/en/soccer/team/belmopan-fc/15201/squad",
+        "season": "2025/2026 Premier League of Belize",
+        "evidence": "first table lines 6171–7239; 38 unique name rows; next table starts at 7241; all appearance fields empty, exact registration dates unknown; last two positions missing; displayed ages not used",
+        "cutoffMembership": "P",
+        "players": [
+          {
+            "name": "Tevin Gamboa",
+            "pos": "GK",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1437
+          },
+          {
+            "name": "Brandon Anderson",
+            "pos": "GK",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1438
+          },
+          {
+            "name": "Elijah Pelayo",
+            "pos": "GK",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1439
+          },
+          {
+            "name": "Shane Moody-Orio",
+            "pos": "GK",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1440
+          },
+          {
+            "name": "Humberto Requena",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1441
+          },
+          {
+            "name": "Pele Martinez",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1442
+          },
+          {
+            "name": "Shamarl Flowers",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1443
+          },
+          {
+            "name": "Jordan Casanova",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1444
+          },
+          {
+            "name": "Blake Tejada",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1445
+          },
+          {
+            "name": "Jalen Budna",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1446
+          },
+          {
+            "name": "Tyrone Pandy",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1447
+          },
+          {
+            "name": "Dalton Eiley",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1448
+          },
+          {
+            "name": "Kahlil Velásquez",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1449
+          },
+          {
+            "name": "Stephen Martinez",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1450
+          },
+          {
+            "name": "Dale Pelayo",
+            "pos": "DF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1451
+          },
+          {
+            "name": "Raul Ruíz",
+            "pos": "MF",
+            "nat": "MEX",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1452
+          },
+          {
+            "name": "Izon Gill",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1453
+          },
+          {
+            "name": "Morvin Budna",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1454
+          },
+          {
+            "name": "Kenroy Wagner",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1455
+          },
+          {
+            "name": "Freybin Pagoada",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1456
+          },
+          {
+            "name": "Kevin Guevara",
+            "pos": "MF",
+            "nat": "HND",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1457
+          },
+          {
+            "name": "Dorwin Logan",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1458
+          },
+          {
+            "name": "Denmark Casey Jr.",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1459
+          },
+          {
+            "name": "Trevor Lennen",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1460
+          },
+          {
+            "name": "Jahlin Pelayo",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1461
+          },
+          {
+            "name": "Alexander Scott",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1462
+          },
+          {
+            "name": "Daniel Jiménez",
+            "pos": "MF",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1463
+          },
+          {
+            "name": "Jaheim Mena",
+            "pos": "FW",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1464
+          },
+          {
+            "name": "Adrien Graffin",
+            "pos": "FW",
+            "nat": "USA",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1465
+          },
+          {
+            "name": "Hector Martinez",
+            "pos": "FW",
+            "nat": "MEX",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1466
+          },
+          {
+            "name": "Steven Gentle",
+            "pos": "FW",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1467
+          },
+          {
+            "name": "Carlos Gonzalez",
+            "pos": "FW",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1468
+          },
+          {
+            "name": "Carlton Thomas",
+            "pos": "FW",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1469
+          },
+          {
+            "name": "Highking Roberts",
+            "pos": "FW",
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1470
+          },
+          {
+            "name": "Robertinho",
+            "pos": "FW",
+            "nat": "BRA",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1471
+          },
+          {
+            "name": "Carlos Utrilla",
+            "pos": "FW",
+            "nat": "MEX",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1472
+          },
+          {
+            "name": "Enfield Coleman",
+            "pos": null,
+            "nat": "BLZ",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1473
+          },
+          {
+            "name": "Jefrie James",
+            "pos": null,
+            "nat": "HND",
+            "shirt": null,
+            "dob": null,
+            "sourceRow": 1474
+          }
+        ]
+      },
+      {
+        "club": "Violette AC",
+        "source": "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+        "sourceDate": "2026-07-28",
+        "edition": "2026 Concacaf Caribbean Cup provisional roster",
+        "pdfVisualChecked": true,
+        "cutoffMembership": "UNVERIFIED_POST_CUTOFF",
+        "players": [
+          {
+            "name": "Dukens Pierre",
+            "shirt": 2,
+            "pos": "DF",
+            "dob": "2004-10-05",
+            "nat": "HAI"
+          },
+          {
+            "name": "Fernando Ciceron",
+            "shirt": 3,
+            "pos": "DF",
+            "dob": "2003-12-26",
+            "nat": "HAI"
+          },
+          {
+            "name": "Anis Jerry",
+            "shirt": 4,
+            "pos": "DF",
+            "dob": "2002-07-08",
+            "nat": "HAI"
+          },
+          {
+            "name": "Oliver Woodensky",
+            "shirt": 6,
+            "pos": "MF",
+            "dob": "2004-12-30",
+            "nat": "HAI"
+          },
+          {
+            "name": "Jean Simon Morisset",
+            "shirt": 8,
+            "pos": "MF",
+            "dob": "1998-07-11",
+            "nat": "HAI"
+          },
+          {
+            "name": "Jean Roberto",
+            "shirt": 9,
+            "pos": "FW",
+            "dob": "1998-11-24",
+            "nat": "HAI"
+          },
+          {
+            "name": "Jean Fabrice Vedrine",
+            "shirt": 10,
+            "pos": "MF",
+            "dob": "2002-05-08",
+            "nat": "HAI"
+          },
+          {
+            "name": "Raymonette Wensley",
+            "shirt": 13,
+            "pos": "GK",
+            "dob": "2006-11-03",
+            "nat": "HAI"
+          },
+          {
+            "name": "Mikenlove Jean Jules",
+            "shirt": 14,
+            "pos": "DF",
+            "dob": "2008-11-23",
+            "nat": "HAI"
+          },
+          {
+            "name": "Daison Norestant",
+            "shirt": 17,
+            "pos": "FW",
+            "dob": "2004-10-10",
+            "nat": "HAI"
+          },
+          {
+            "name": "Clavens Exantus",
+            "shirt": 18,
+            "pos": "FW",
+            "dob": "2008-06-21",
+            "nat": "HAI"
+          },
+          {
+            "name": "Plasimond Stay",
+            "shirt": 19,
+            "pos": "FW",
+            "dob": "1999-01-27",
+            "nat": "HAI"
+          },
+          {
+            "name": "Miche Naider Chery",
+            "shirt": 20,
+            "pos": "FW",
+            "dob": "1997-11-13",
+            "nat": "HAI"
+          },
+          {
+            "name": "Stanley Delille",
+            "shirt": 22,
+            "pos": "GK",
+            "dob": "2002-08-10",
+            "nat": "HAI"
+          },
+          {
+            "name": "Gandy Servius",
+            "shirt": 24,
+            "pos": "DF",
+            "dob": "2006-02-25",
+            "nat": "HAI"
+          },
+          {
+            "name": "Maxime Jeanty",
+            "shirt": 25,
+            "pos": "FW",
+            "dob": "2005-10-27",
+            "nat": "HAI"
+          },
+          {
+            "name": "Elyvens Dejean",
+            "shirt": 30,
+            "pos": "MF",
+            "dob": "1996-10-20",
+            "nat": "HAI"
+          },
+          {
+            "name": "Lorvensky Lebrun",
+            "shirt": 32,
+            "pos": "FW",
+            "dob": "2000-07-17",
+            "nat": "HAI"
+          },
+          {
+            "name": "Gouly Elien",
+            "shirt": 33,
+            "pos": "GK",
+            "dob": "2000-07-12",
+            "nat": "HAI"
+          },
+          {
+            "name": "Stevenson Germeille",
+            "shirt": 35,
+            "pos": "MF",
+            "dob": "1998-07-24",
+            "nat": "HAI"
+          },
+          {
+            "name": "Jean Leriche",
+            "shirt": 37,
+            "pos": "W",
+            "dob": "2003-01-27",
+            "nat": "HAI"
+          },
+          {
+            "name": "Bastacov Simeon",
+            "shirt": 39,
+            "pos": "MF",
+            "dob": "2003-10-03",
+            "nat": "HAI"
+          },
+          {
+            "name": "Marc Marcier",
+            "shirt": 40,
+            "pos": "MF",
+            "dob": "2004-05-26",
+            "nat": "HAI"
+          },
+          {
+            "name": "Kelly Clerge",
+            "shirt": 72,
+            "pos": "DF",
+            "dob": "2000-01-05",
+            "nat": "HAI"
+          },
+          {
+            "name": "Molensky Cima",
+            "shirt": 75,
+            "pos": "FW",
+            "dob": "2001-09-11",
+            "nat": "HAI"
+          },
+          {
+            "name": "Steeven Saba",
+            "shirt": 77,
+            "pos": "MF",
+            "dob": "1993-02-24",
+            "nat": "HAI"
+          },
+          {
+            "name": "Clivens Mezilice",
+            "shirt": 78,
+            "pos": "MF",
+            "dob": "2004-01-14",
+            "nat": "HAI"
+          },
+          {
+            "name": "Saintilus Bolensky",
+            "shirt": 95,
+            "pos": "FW",
+            "dob": "2002-03-29",
+            "nat": "HAI"
+          },
+          {
+            "name": "Jean Gardy Innocent",
+            "shirt": 96,
+            "pos": "DF",
+            "dob": "1998-02-18",
+            "nat": "HAI"
+          }
+        ]
+      },
+      {
+        "club": "Club Sando FC",
+        "source": "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+        "sourceDate": "2026-07-28",
+        "edition": "2026 Concacaf Caribbean Cup provisional roster",
+        "pdfVisualChecked": true,
+        "cutoffMembership": "UNVERIFIED_POST_CUTOFF",
+        "players": [
+          {
+            "name": "Teshorne Ragoo",
+            "shirt": 1,
+            "pos": "GK",
+            "dob": "2002-11-13",
+            "nat": "TRI"
+          },
+          {
+            "name": "Jaron Pascall",
+            "shirt": 4,
+            "pos": "DF",
+            "dob": "2004-01-21",
+            "nat": "TRI"
+          },
+          {
+            "name": "Elton John",
+            "shirt": 5,
+            "pos": "MF",
+            "dob": "1987-04-08",
+            "nat": "TRI"
+          },
+          {
+            "name": "Shackiel Henry",
+            "shirt": 6,
+            "pos": "FW",
+            "dob": "1994-04-02",
+            "nat": "TRI"
+          },
+          {
+            "name": "Justin Cornwall",
+            "shirt": 7,
+            "pos": "DF",
+            "dob": "2000-02-19",
+            "nat": "TRI"
+          },
+          {
+            "name": "Kassidy Davidson",
+            "shirt": 8,
+            "pos": "MF",
+            "dob": "2004-12-13",
+            "nat": "TRI"
+          },
+          {
+            "name": "Tarik Lee",
+            "shirt": 9,
+            "pos": "FW",
+            "dob": "2003-12-28",
+            "nat": "TRI"
+          },
+          {
+            "name": "Keron Cornwall",
+            "shirt": 10,
+            "pos": "FW",
+            "dob": "1993-04-21",
+            "nat": "TRI"
+          },
+          {
+            "name": "Luke Phillips",
+            "shirt": 11,
+            "pos": "MF",
+            "dob": "2004-08-21",
+            "nat": "TRI"
+          },
+          {
+            "name": "Marc Wharfe",
+            "shirt": 13,
+            "pos": "MF",
+            "dob": "2002-05-25",
+            "nat": "TRI"
+          },
+          {
+            "name": "Joshua Alexander",
+            "shirt": 14,
+            "pos": "DF",
+            "dob": "1998-01-31",
+            "nat": "TRI"
+          },
+          {
+            "name": "Andell Fraser",
+            "shirt": 17,
+            "pos": "FW",
+            "dob": "2006-05-09",
+            "nat": "TRI"
+          },
+          {
+            "name": "Shevohnez Hamilton",
+            "shirt": 19,
+            "pos": "MF",
+            "dob": "2003-11-16",
+            "nat": "TRI"
+          },
+          {
+            "name": "Jabarri Henry",
+            "shirt": 20,
+            "pos": "DF",
+            "dob": "2003-10-13",
+            "nat": "TRI"
+          },
+          {
+            "name": "Daniel David",
+            "shirt": 21,
+            "pos": "MF",
+            "dob": "2002-12-05",
+            "nat": "TRI"
+          },
+          {
+            "name": "Malik Mieres",
+            "shirt": 22,
+            "pos": "DF",
+            "dob": "2000-01-07",
+            "nat": "TRI"
+          },
+          {
+            "name": "Jaheim Joseph",
+            "shirt": 26,
+            "pos": "DF",
+            "dob": "2003-10-26",
+            "nat": "TRI"
+          },
+          {
+            "name": "Derron John",
+            "shirt": 27,
+            "pos": "DF",
+            "dob": "1999-04-03",
+            "nat": "TRI"
+          },
+          {
+            "name": "Josiah Cooper",
+            "shirt": 36,
+            "pos": "DF",
+            "dob": "2004-07-29",
+            "nat": "TRI"
+          },
+          {
+            "name": "Adah Barclay",
+            "shirt": 37,
+            "pos": "MF",
+            "dob": "2005-05-15",
+            "nat": "TRI"
+          },
+          {
+            "name": "Jabari Brice",
+            "shirt": 40,
+            "pos": "GK",
+            "dob": "1999-02-22",
+            "nat": "TRI"
+          },
+          {
+            "name": "Shemuel Cassimy",
+            "shirt": 50,
+            "pos": "GK",
+            "dob": "2006-08-14",
+            "nat": "TRI"
+          }
+        ]
+      }
+    ],
+    "leads": [
+      {
+        "club": "Ouanaminthe FC",
+        "source": "https://www.concacaf.com/media/eyppo230/24_cc_rosters.pdf#page=8",
+        "edition": 2024,
+        "status": "historical only; not extracted in this block; visual retrieval failed"
+      },
+      {
+        "club": "Spanish Town Police FC",
+        "source": "https://globalsportsarchive.com/en/soccer/team/spanish-town-police-fc/71136/squad"
+      },
+      {
+        "club": "Harbour View FC",
+        "source": "https://globalsportsarchive.com/en/soccer/team/harbour-view-fc/15494/squad"
+      },
+      {
+        "club": "Club Atlético Pantoja",
+        "source": "https://globalsportsarchive.com/en/soccer/team/club-atletico-pantoja/15006/squad"
+      },
+      {
+        "club": "Atlético San Cristóbal",
+        "source": "https://globalsportsarchive.com/en/soccer/team/atletico-san-cristobal-fc/15009/squad",
+        "identityWarning": "other GSA ID 35452 ambiguous; no merge"
+      }
+    ],
+    "formula": {
+      "official2023Expected": "P",
+      "homeAdvantageNumeric": "P",
+      "internalPrecision": "P",
+      "leagueAbsoluteScale": "P",
+      "note": "2018 expected probability of victory minus probability of defeat belongs to national-team ranking; not evidence of club expected function. Rounded club snapshots do not uniquely identify hidden parameters. No approximation approved."
+    },
+    "counts": {
+      "missingNativeClubIdentities": 73,
+      "seasonOrEarlierNominal16Plus": 36,
+      "postCutoffOnlyNominal16Plus": 2,
+      "withoutExtractedRoster": 35,
+      "emptyIdentityOnly": 0,
+      "newRows": 89
+    },
+    "tests": {
+      "uniqueNamesPerRoster": true,
+      "officialShirtUnique": true,
+      "counts": true,
+      "canonicalWrites": 0,
+      "build": "NP",
+      "gameplay": "NP",
+      "save": "NP"
+    }
+  },
+  "associationRulesFinalTargetedAudit20261210": {
+    "asOf": "2026-12-10",
+    "base": "03fe264fca6f38156b50b0b443b5fd6d3baf0952",
+    "status": "RESEARCH_EXHAUSTED_FOR_CURRENT_PUBLIC_SOURCES_NOT_READY",
+    "scope": "Rules only per user; no roster search or extraction. Preserve all prior evidence and roster preparations. No invented parameter, new implementation or automatic approval.",
+    "CONCACAF": {
+      "status": "P",
+      "seed": {
+        "date": "2026-06-29",
+        "clubs": 192,
+        "leagues": 15,
+        "status": "V published integer scores; not exact internal rating"
+      },
+      "publicFormula": {
+        "source": "https://www.concacaf.com/news/how-does-the-concacaf-club-ranking-system-work",
+        "date": "2023-05-16",
+        "update": "Rnew=Rold+F*(actual-expected)",
+        "weight": {
+          "champions": 10,
+          "regional": 5,
+          "domestic": 2.5
+        },
+        "actual": [
+          1,
+          0,
+          -1
+        ],
+        "expectedRange": [
+          -1,
+          1
+        ],
+        "home": "only actual home stadium",
+        "knockout": "50% round result; 25% per leg including extra time before penalties; do not infer missing single-leg policy",
+        "leagueBonusPercent": 10,
+        "league": "international matches only; Champions Cup twice regional weight",
+        "promotion": "promoted club inherits relegated rating slot; exact multi-club pairing not specified",
+        "nonProfessional": "shared nation score; domestic second-tier cup participants share division rating",
+        "clubWorldCupIncrement": {
+          "semifinal": 5,
+          "finalAdditional": 10,
+          "winnerAdditional": 15,
+          "max": 30,
+          "noDeduction": true
+        }
+      },
+      "nationalMethodComparison": {
+        "source": "https://www.concacaf.com/news/concacaf-launches-new-ranking-index",
+        "scope": "2018 senior national teams, not club algorithm",
+        "expected": "P(win)-P(loss); probabilities obtained by formula or lookup, not published numerically",
+        "status": "V national model only; I transfer to clubs"
+      },
+      "provider": "https://www.hypercube.nl/en/portfolio/concacaf-club-ranking/",
+      "unresolved": {
+        "expectedFunction": null,
+        "numericHomeAdvantage": null,
+        "internalPrecision": null,
+        "absoluteLeagueScale": null,
+        "sameDayOrder": null
+      },
+      "reason": "Official and provider descriptions do not disclose the values; no standard logistic divisor, ECI scale, rounding, numeric home bonus or national-team parameters imported."
+    },
+    "CAF": {
+      "status": "P exact current coefficient and full circular; V quota principle",
+      "existingSeed": "Preserve all 27 nonzero association rows and historical scoring evidence",
+      "additionalEvidence": [
+        {
+          "source": "https://libyaobserver.ly/inbrief/caf-confirms-only-al-sweihli-and-al-ahli-tripoli-to-participate-in-its-competitions-for-next-season",
+          "date": "2026-06-20",
+          "scope": "preSTART corroboration Mali replaced Libya in top12; not full numerical ranking"
+        },
+        {
+          "source": "https://www.cafonline.com/caf-champions-league/news/top-clubs-on-the-continent-set-to-represent-southern-africa-in-caf-interclub-competitions/",
+          "scope": "postSTART publication; official corroboration of two places per competition for South Africa and Angola; not importable club results"
+        },
+        {
+          "source": "https://www.cafonline.com/caf-champions-league/news/explainer-draw-procedures-for-totalenergies-caf-champions-league-202627-preliminary-rounds/",
+          "scope": "postSTART club draw ranking levels, not association score"
+        },
+        {
+          "source": "https://www.cafonline.com/caf-confederation-cup/news/explainer-draw-procedures-for-totalenergies-caf-confederation-cup-202627-preliminary-rounds/",
+          "scope": "postSTART club draw ranking exception Primeiro de Agosto based on earlier seasons; distinct from association rank"
+        }
+      ],
+      "excluded": "https://africanxi.com/caf-association-index/ explicitly unofficial match-results index, not five-year allocation ranking",
+      "octoberAmendment": "Official and Kawowo full pages inaccessible; indexed secondary descriptions refer to player registration changes; not enough to certify whole amendment or apply retrospectively.",
+      "primaryNumericalTable": null
+    },
+    "OFC": {
+      "status": "P numerical association method; V 2026 four lowest associations qualifying and separate Pro League FIFA route as existing",
+      "sources": [
+        "https://www.oceaniafootball.com/competition-regulations/",
+        "https://www.oceaniafootball.com/ofc-mens-champions-league-2026-team-profile-tupapa-maraerenga-fc/"
+      ],
+      "attempts": [
+        {
+          "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/08/MCL26-Regulations-EN-v2.pdf",
+          "result": "FAIL"
+        },
+        {
+          "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/08/MCL26-Regulations-FR-v2.pdf",
+          "result": "FAIL"
+        }
+      ],
+      "associationFormula": null,
+      "associationSeed": null,
+      "rule2027": null,
+      "noFallback": "No transfer of FIFA national rank, 2025 named access routes or Pro League rules to MCL."
+    },
+    "CopaAmerica2028": {
+      "status": "V qualification announcement; P full rules and adoption",
+      "source": "https://www.concacaf.com/competitions/gold-cup/news/concacaf-announces-qualification-criteria-for-its-representatives-at-the-conmebol-copa-america-2028",
+      "date": "2026-12-09",
+      "fullArticle12_15": null,
+      "access": "indexed official announcement; full page inaccessible, official regulations index still 2025",
+      "sourceIndex": "https://www.concacaf.com/competitions/gold-cup/regulations",
+      "preserve": "4+2 or 3+3 if Saudi Arabia semifinalist; only Concacaf members qualify; announced comparison points, GD, GF, wins, discipline, exact final tie rule and complete 2028 tournament regulations not found; no adoption decision inferred."
+    },
+    "matrix": {
+      "scope": "Residual CONCACAF parameters only",
+      "V": 0,
+      "P": 4,
+      "fields": [
+        "expectedFunction",
+        "numericHomeAdvantage",
+        "internalPrecision",
+        "absoluteLeagueScale"
+      ],
+      "priorEvidenceRetained": true
+    },
+    "validation": {
+      "ST": "SI: seed 192+15 unique ranks and cutoff, exact preservation of previous JSON fields including pending roster evidence, no future result or runtime mutation",
+      "K": "NP",
+      "R": "NP",
+      "C": "NP",
+      "Windows": "NP",
+      "GP": "NP",
+      "CAR": "NP"
+    },
+    "next": "No further roster search until requested. Exact parameters require primary technical specification or explicit user-approved game approximation; no runtime activation. Other research blocks remain pending."
+  },
+  "associationRulesDocumentRecovery20261210": {
+    "asOf": "2026-12-10",
+    "scope": "Rules only; no roster research, no new sporting assumption",
+    "status": "RESEARCH_ONLY_NOT_READY",
+    "CAF": {
+      "status": "P numeric 2026 table; V top12 allocation",
+      "circular": {
+        "date": "2026-06-19",
+        "document": "CAF letter to member associations",
+        "original": "not located publicly",
+        "reports": [
+          {
+            "url": "https://m.elbotola.com/en/article/2026-06-19-19-19-189.html",
+            "date": "2026-06-19",
+            "detail": "names 12 associations, rejects expansion to three clubs and extra CC preliminary playoff; 9 bench, 5 substitutions, season registration 40; separate source evidence, no canonical calendar change"
+          },
+          {
+            "url": "https://ghanamediahub.com/caf-release-12-highest-ranked-countries-for-2026-27-totalenergies-champions-league/",
+            "date": "2026-06-20",
+            "detail": "same 12 associations and 5 substitutions, 40 season registration"
+          }
+        ],
+        "top12": [
+          "ALG",
+          "ANG",
+          "CIV",
+          "COD",
+          "EGY",
+          "MLI",
+          "MAR",
+          "NGA",
+          "RSA",
+          "SDN",
+          "TAN",
+          "TUN"
+        ],
+        "order": "set only, not order or numeric ranking"
+      },
+      "historicalAssociationMethod": {
+        "source": "https://www.ghanafa.org/caf-announces-new-club-ranking-formula",
+        "scope": "Ghana FA reporting CAF statement for 2012 engagement, 2006-2010 weights 1-5, excludes running year; earlier scoring scale different from modern 6/5/4/3/2/1 and 5/4/3/2/1/0.5. Evidence of historical change, not usable as 2026 rule."
+      },
+      "currentSecondary": "https://en.wikipedia.org/wiki/CAF_5-year_ranking",
+      "primaryNumericalTable": null
+    },
+    "CONCACAF": {
+      "status": "P",
+      "source": "https://www.concacaf.com/news/how-does-the-concacaf-club-ranking-system-work",
+      "readFull": true,
+      "remaining": [
+        "expected function",
+        "numeric home advantage",
+        "internal precision",
+        "absolute league scale"
+      ],
+      "developer": "https://www.hypercube.nl/en/portfolio/concacaf-club-ranking/",
+      "contact": "https://www.hypercube.nl/en/about-hypercube/",
+      "noNewParameters": true
+    },
+    "OFC": {
+      "status": "P",
+      "index": "https://www.oceaniafootball.com/competition-regulations/",
+      "links": [
+        {
+          "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/08/MCL26-Regulations-EN-v2.pdf",
+          "result": "FAIL"
+        },
+        {
+          "url": "https://www.oceaniafootball.com/cms/wp-content/uploads/2026/08/MCL26-Regulations-FR-v2.pdf",
+          "result": "FAIL"
+        }
+      ],
+      "userRequestedToUpload": true
+    },
+    "GoldCup2027": {
+      "status": "P article 12.15 integral",
+      "announcement": "https://www.concacaf.com/competitions/gold-cup/news/concacaf-announces-qualification-criteria-for-its-representatives-at-the-conmebol-copa-america-2028",
+      "spanish": "https://es.concacaf.com/competitions/gold-cup/news/concacaf-anuncia-criterios-de-clasificacion-de-sus-representantes-para-la-conmebol-copa-america-2028",
+      "open": "FAIL both; indexed text cites available here link, target not recovered",
+      "userRequestedToUpload": true,
+      "Copa2028Regulation": "separate future document not found; no adoption decision"
+    },
+    "matrix": {
+      "V": 8,
+      "P": 4,
+      "scope": "same 12 user-selected rows; unchanged"
+    },
+    "test": "ST SI semantic preservation of all existing keys; no canonical changes, no runtime or roster edits; K/R/C/Windows/GP/CAR NP"
+  },
+  "officialRegulationsUserEvidence20261210": {
+    "asOf": "2026-12-10",
+    "status": "PRIMARY_DOCUMENTS_ACQUIRED_RESEARCH_ONLY_NOT_READY",
+    "scope": "Rules only, preserve prior research. No actual future results, no new roster search.",
+    "gold": {
+      "filename": "GC Regulations_2027_ENG.pdf",
+      "sha256": "9c9a28d53f24001e655138cb07a29eca85a01e89d17ef93a0426a7f3e9630230",
+      "pages": 63,
+      "approved": "2026-11-04",
+      "effective": "immediate, art30.7",
+      "status": "V primary 2027 rule; postcutoff adoption in game not presumed",
+      "prelims": {
+        "source": "art1.10,12.1–12.10 pp6,25–26",
+        "entrants": 14,
+        "pairs": [
+          [
+            1,
+            14
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "rankDate": "after November 2026 international window",
+        "legs": 2,
+        "resolve": [
+          "AGGREGATE",
+          "AWAY_GOALS_90",
+          "ET_2X15_NO_AWAY_GOAL_WEIGHT",
+          "PENALTIES"
+        ],
+        "entrantsSources": [
+          [
+            "CNL QF losers",
+            4
+          ],
+          [
+            "A third",
+            2
+          ],
+          [
+            "A fourth",
+            2
+          ],
+          [
+            "A/C play-in winners",
+            4
+          ],
+          [
+            "B best runners-up",
+            2
+          ]
+        ],
+        "finalListMin": 18,
+        "finalListMax": 23,
+        "benchMaxDerived": 12
+      },
+      "group": {
+        "source": "art12.11–12.16 pp26–27",
+        "direct8": [
+          "CNL QF winners 4",
+          "B winners 4"
+        ],
+        "prelimWinners": 7,
+        "guest": 1,
+        "groups": 2,
+        "size": 8,
+        "format": "predetermined Swiss, not dynamic pairing",
+        "pairColumns": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        ],
+        "actualMatchOrder": "Concacaf determines, art12.14; columns not certified dates/order",
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "tiebreak": [
+          "POINTS",
+          "GD",
+          "GF",
+          "WINS",
+          "DISCIPLINE_ASC",
+          "DRAW"
+        ],
+        "discipline": {
+          "yellow": 1,
+          "secondYellowRed": 3,
+          "directRed": 4,
+          "yellowAndDirectRed": 5,
+          "subjects": [
+            "players",
+            "team delegates"
+          ]
+        },
+        "qualifiersPerGroup": 4,
+        "rankBands": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      "knockout": {
+        "source": "art12.17–12.23 pp27–28",
+        "qf": [
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "sf": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "qfSf": "PENALTIES_AFTER_90",
+        "final": "ET_2X15_THEN_PENALTIES",
+        "thirdPlace": false
+      },
+      "rules": {
+        "source": "art6.6,10.3,10.5,11.1,12.10,12.23",
+        "finalSquad": 26,
+        "benchMax": 15,
+        "subs": 5,
+        "windows": 3,
+        "extraSubs": 1,
+        "extraWindows": 1
+      },
+      "copa2028": {
+        "source": "user supplied official announcement 2026-12-09",
+        "dates": [
+          "2028-06-09",
+          "2028-07-09"
+        ],
+        "entrants": 16,
+        "conmebol": 10,
+        "concacaf": 6,
+        "rankAt": "after QF",
+        "eligibility": "Concacaf members only; Saudi Arabia excluded",
+        "allocation": "4+2 or 3+3 if guest semifinalist",
+        "comparator": "combined group and QF, article12.15 full verified including drawing lots",
+        "remaining": "QF shootout points/win handling in combined table not explicitly defined; tournament-specific 2028 regulations and individual dates not supplied; adoption of postSTART announcement not presumed"
+      }
+    },
+    "caf": {
+      "approved": "2026-10-02",
+      "source": "both user PDFs, final approval clause; user pasted official release published 2026-10-03",
+      "files": [
+        {
+          "name": "caf-cl-regulations.pdf",
+          "pages": 56,
+          "sha256": "a94887349f03a8df6fd8f812d290b86a89bff69abfc8bec398d91a16e7110550"
+        },
+        {
+          "name": "caf-cc-regulations.pdf",
+          "pages": 55,
+          "sha256": "6bc87f22a50a9699da17b033bf1d60afe8f64ce3bafac5d8ac1c45c70a04f2af"
+        }
+      ],
+      "status": "V text; postcutoff temporal application P",
+      "shared": {
+        "source": "III.8–23 IV V VIII XXXIII",
+        "prelimRounds": 2,
+        "maxEntrants": 64,
+        "byes": "top club rank if <64; five previous editions",
+        "ko": [
+          "AGGREGATE",
+          "AWAY_GOALS",
+          "PENALTIES_NO_ET"
+        ],
+        "groups": [
+          4,
+          4
+        ],
+        "top": 2,
+        "qf": "group winners vs runner-up different group, runner-up home first",
+        "finalLegs": 2,
+        "groupTie2": [
+          "H2H_P",
+          "H2H_GD",
+          "H2H_AWAY_GF",
+          "GD",
+          "GF",
+          "DISC_ASC",
+          "DRAW"
+        ],
+        "groupTieMore": [
+          "H2H_P",
+          "H2H_GD",
+          "H2H_GF",
+          "H2H_AWAY_GF",
+          "H2H_DISC_ASC",
+          "REAPPLY_IF_TWO_REMAIN",
+          "GD",
+          "GF",
+          "AWAY_GF",
+          "DISC_ASC",
+          "DRAW"
+        ],
+        "typo": "III.17.6 incorrect references to 18.x, particularly CC; intended correspondence apparent but retain literal discrepancy",
+        "disciplineScore": {
+          "yellow": 1,
+          "red": 3,
+          "secondYellowRed": 3
+        },
+        "bench": 9,
+        "subs": 5,
+        "registeredMax": 40,
+        "minGK": 3,
+        "registrationPeriods": [
+          "PRE1",
+          "PRE2",
+          "GROUP",
+          "KO"
+        ],
+        "playerClubMax": 2,
+        "oneClubPerPhase": [
+          "PRE",
+          "GROUP",
+          "KO"
+        ],
+        "suspension": "3 cautions distinct matches 1 next interclub; 3 more or later red 2 next; unserved single cautions cleared after group; red at least 1; 3 red or 9 cautions in season remainder; official 2 cautions 1 match",
+        "supercup": "annual CL holder vs CC holder one match, penalties after 90, default CL holder capital or neutral/CC capital per CAF; 20 list"
+      },
+      "cl": {
+        "source": "IV.1–19",
+        "normal": [
+          "league champion"
+        ],
+        "top12Extra": "league runner-up",
+        "holder": "within cap, one quota holder alone; two quotas holder+champion if not domestic champion, otherwise holder+runner-up; third not eligible except CC title defense case IV.5",
+        "ccHolderDefends": "league champion chooses CC defense, CAF may accept runner-up; top12 may also enter third",
+        "entryDeadline": "06-30 text; actual season circular may differ"
+      },
+      "cc": {
+        "source": "IV.1–15",
+        "normal": [
+          "cup winner"
+        ],
+        "top12Extra": "league third",
+        "holder": "within cap, one quota holder alone; two quotas holder+cup winner; if same use league third; if holder in CL ignore holder for CC access",
+        "cupMissing": "highest league ranked not CL",
+        "cupWinnerIneligible": "cup runner-up subject approval; top12 both ineligible next ranked league priority",
+        "entryDeadline": "06-30 text; actual season circular may differ"
+      },
+      "conflict": {
+        "release": "maximum40 at any time, 4 replacements last window if not fielded; may play for more than one club; all disciplinary matters Board",
+        "pdf": "V.4 allows any number registered/deregistered/replaced each window; V.5 max2, one per phase; II/VIII responsibility clauses",
+        "decision": "do not silently reconcile final-window replacement contradiction; implementation pending explicit clarified circular or user decision; no retroactive rule change"
+      },
+      "associationNumerical": "no scoring weights or numerical table in both complete PDFs; top12 previous five years confirmed"
+    },
+    "ofc": {
+      "source": "user supplied extracted Regulations for OFC Men's Champions League 2026, printed pp8,10,21–24,27–35,49; source text received previous turn",
+      "status": "V 2026 access fixed named associations; numeric coefficient formula and approval date P",
+      "entry": "champion of each of 11 MAs subject eligibility; no replacement for nonadmitted; domestic minimum6 clubs/10 games unless approved",
+      "qualifier": {
+        "teams": [
+          "ASA",
+          "COK",
+          "SAM",
+          "TGA"
+        ],
+        "matches": 6,
+        "pairColumns": [
+          [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        ],
+        "winner": 1
+      },
+      "main": {
+        "direct": [
+          "FIJ",
+          "NCL",
+          "NZL",
+          "PNG",
+          "SOL",
+          "TAH",
+          "VAN"
+        ],
+        "groups": [
+          2,
+          4
+        ],
+        "matches": 12,
+        "semi": [
+          [
+            "A1",
+            "B2"
+          ],
+          [
+            "B1",
+            "A2"
+          ]
+        ],
+        "final": 1,
+        "ko": "ET_PEN",
+        "totalAll": 21
+      },
+      "tie": [
+        "P",
+        "GD",
+        "GF",
+        "H2H_P",
+        "H2H_GD",
+        "H2H_GF",
+        "DISC_DESC",
+        "DRAW"
+      ],
+      "discipline": {
+        "yellow": -1,
+        "secondYellowRed": -3,
+        "directRed": -4,
+        "yellowDirectRed": -5
+      },
+      "squad": {
+        "officialMax": 30,
+        "gk": 3,
+        "foreign": 3,
+        "extraOFCForeign": 1,
+        "qualifierList": 18,
+        "mainList": 23,
+        "benchQualDerived": 7,
+        "benchMain": 12,
+        "subs": 5,
+        "windows": 3,
+        "extraSubs": 1,
+        "extraWindows": 1
+      },
+      "suspensions": "2 yellows separate same stage next match; single qualifying cautions expire; pending bans carry main; single group caution expires KO; yellow suspensions expire end main, red carry next edition",
+      "approval": "art53.1 placeholder '(insert date)' retained; no exact approval/effective date certification",
+      "ranking": "no numerical formula in text; fixed access in art14 not proof of future ranking or method"
+    },
+    "concacafElo": "user supplied official 2023 and Hypercube texts confirm existing public formula; 4 numeric parameters still P",
+    "matrix": {
+      "prior12": {
+        "V": 8,
+        "P": 4
+      },
+      "unchanged": true,
+      "subfieldImprovements": [
+        "Gold Cup art12.15 V",
+        "Swiss pairs V",
+        "CAF detailed regulations V as text",
+        "OFC 2026 fixed access and sporting rules V"
+      ],
+      "reason": "Copa2028 own full regulation, CAF numeric seed, OFC numeric formula and CONCACAF exact Elo remain P"
+    },
+    "validation": {
+      "ST": "SI 16 unique pairings/group, 4 opponents/team, 4 complete pair columns, 32 group + 7 KO matches, 14 prelim games; 11 OFC entrants, 6+12+2+1=21; original JSON preservation",
+      "K": "NP",
+      "R": "NP",
+      "C": "NP",
+      "Windows": "NP",
+      "GP": "NP",
+      "CAR": "NP"
+    }
   }
 }

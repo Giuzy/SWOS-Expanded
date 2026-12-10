@@ -1,3 +1,7 @@
+## 09/12/2026 — REGOLA TASSATIVA UTENTE: REALTÀ PRIMA, deroghe esclusivamente autorizzate
+
+Applicare la regola del root AGENTS.md e docs/GAME_DESIGN.md: realtà della stagione/edizione pertinente sempre prioritaria; precedenti solo per lacune compatibili con provenienza; nessuna deroga senza impedimento concreto documentato e decisione esplicita dell'utente PRIMA dell'applicazione. Non sostituire modifiche reali adottate con piano superato, non inventare date/regole, non importare esiti futuri al cutoff. Vedi RG-REAL-RULES-FIRST-20261209.
+
 ## 08/12/2026 — Divieto assoluto di club TEST e risultati controllati (decisione utente, regola generale)
 
 Applicare tassativamente la regola root AGENTS/GAME_DESIGN: solo club reali con dati verificati, soli giocatori TEST fino a 30; nessuna eccezione di club fittizio e nessun risultato controllato per TEST. Eliminare i vecchi percorsi amministrativi in tutti i paesi, preservando risultati storici e CAR. Vedi RG-CE-REAL-CLUBS-TEST-PLAYERS.

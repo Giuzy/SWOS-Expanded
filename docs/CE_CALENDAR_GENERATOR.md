@@ -1,3 +1,15 @@
+## 10/12/2026 — Coefficienti federazioni e quote future
+
+Requisito approvato in GAME_DESIGN.md «Coefficienti federazioni per accesso alle coppe continentali». Riusare evidenze regionali già presenti; AFC Entry Regulations 2025/2026 per 2627/2728 distinti, CAF top12, CONCACAF Club/League ranking distinti, OFC criteri specifici. Formula/seed/lag/quote per edizione durante ranking; quote CONMEBOL e seed dicembre immutati. Nessun runtime.
+
+## 10/12/2026 — Evento sorteggio e visibilità progressiva
+
+Vedi GAME_DESIGN.md «Integrazione universale: data del prossimo sorteggio nel tabellone»: mostrare fase definita fino al limite, poi DRAW ON con data del prossimo evento CE dell'edizione, aggiornata al rinvio; estendere al completamento effettivo, non alla sola data. Nessun evento fittizio per grafo fisso, nessuna data inventata, persistenza/no reroll; viewer readonly. Requisito, non runtime.
+
+## 10/12/2026 — Tabelloni con slot di qualificazione (regola universale)
+
+Specificazione canonica: GAME_DESIGN.md, «Regola universale: tabelloni e calendari con posti di qualificazione non ancora risolti». Il CE espone al viewer/calendario anche le posizioni irrisolte di una struttura già definita, con provenienza sportiva e ID/dipendenza stabili; il binding effettivo non modifica il sorteggio già valido. Nessun nuovo sorteggio o data inventata, nessuna gara OG concreta con partecipante irrisolto. Conservare le regole esistenti di sorteggio supplementare, collisioni, eleggibilità, data ignota e CAR; non applicare una stessa urna o regola sportiva a tutte le competizioni. Modalità nomi+provenienza dopo binding ancora da decidere. Requisito approvato, non runtime; RG-CE-QUALIFICATION-SLOT-VISIBILITY.
+
 ## 01/12/2026 — Universal importer sport publication and compact field/link report (prepared, not integrated)
 
 See RG-CE-DEFINITION-IMPORT in REGRESSION_HISTORY_AND_DEPENDENCIES_PART_05.md for exact source blobs, proofs, limitations and regression tests. The same BAT/publisher accepts reviewed calendarCompilerInput + sportCompilerInput. Native simple-family counts are changed only for a complete balanced reviewed batch; special dependency graphs remain blocked, including Serie C–D and national playoff/cup slot. CE multi-pair playout and explicit winner source are prepared, not active. Per-field APPLIED only after publication/readback; NOT APPLICABLE only for explicit applicability evidence (e.g. no pre-START historical state or a sourced non-applicable sporting phase), not missing data or unimplemented links; conflicting NA is MATCHING ERROR. CONNECTED means static reader/route, never Windows/OG gameplay proof. First-match-minus-one boundary still candidate; no automatic change of edition lifecycle. User prohibits commit during concurrent CAR block-save work.

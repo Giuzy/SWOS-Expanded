@@ -1,3 +1,9 @@
+## 10/12/2026 — v413 common American regional map
+Same WORLD title kind2 ui_title 22 reference px at x832 y24; same focus full country name ui_form kind6 32 px and info kind7 28 px with width fit. Identical 48x34 flags; same 352x80 nameplate. South x1214 y348 and A+B (1476,755,176,96); North x12 y398 and mirrored A+B (12,755,176,96) in common 1664x936 coordinates. Native 1648x928 North artwork and its exact-size mask scale together to same full screen, no new font or baked title. Leader lines and focus colors are renderer only. SDL/Windows visual QA NP. See RG-WORLD-REGIONAL-MAP.
+
+## 10/12/2026 — SOUTH AMERICA map (approved source candidate)
+Title uses the exact WORLD adapter kind 2, ui_title 22 reference px, x832 y24 on 1664×936; no baked title. Right nameplate uses ui_form 32 reference px, full country name and flag (no abbreviation); enlarged statistics use the same WORLD ui_form atlas 28 reference px, only on focus; external affiliation line also ui_form. The A+B legend reuses assets/ui/legends/a_select_b_back.png at the existing WORLD reference rect 1476,755,176,96. Other WORLD font kinds unchanged. Windows/SDL visual validation pending. See RG-WORLD-REGIONAL-MAP.
+
 ## 05/12/2026 — v00.13.393 competition owner and round (user-approved)
 Existing competition buttons retain original names, hitboxes, controls and focus; render CE/OG (N/A if CE route missing) at right using native char table 0 and width guard. Cup viewer shows named round/leg and current/next-round caption when it fits, no clipping claimed. PROMOTION reuses readonly league action slot and existing CE qualifier viewer. No new layout geometry. Windows visual verification NP. See RG-CE-VIEW-393.
 

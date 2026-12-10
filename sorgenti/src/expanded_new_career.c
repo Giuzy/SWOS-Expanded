@@ -379,7 +379,7 @@ void Expanded_NewCareer_WorldMapText(SDL_Renderer*r,const char*s,float x,float y
   if(g->bearingY+g->rect.h>bottom)bottom=(float)(g->bearingY+g->rect.h);
  }
  if(total<=0.f||bottom<=top)return;
- float scale=(kind==2?22.f:(kind==1||kind==3)?16.f:14.f)/(bottom-top);
+ float scale=(kind==2?22.f:kind==6?32.f:kind==7?28.f:(kind==1||kind==3)?16.f:14.f)/(bottom-top);
  if(total*scale>maxw-4.f)scale=(maxw-4.f)/total;
  if(scale<=0.f)return;
  const int dx[5]={-1,1,0,0,0},dy[5]={0,0,-1,1,0};

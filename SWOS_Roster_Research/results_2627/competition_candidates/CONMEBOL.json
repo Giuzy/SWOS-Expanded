@@ -55541,5 +55541,166 @@
       "GP": "NP",
       "CAR": "NP"
     }
+  },
+  "associationRankingPrimaryContactAudit20261210": {
+    "asOf": "2026-12-10",
+    "base": "0ff082d0f23900bc285e06c3c67148ef00c07caf",
+    "status": "RESEARCH_ONLY_NOT_READY",
+    "scope": "Four residual fields, no roster research or outbound contact",
+    "OFC": {
+      "status": "P regular ranking method; V historical special decision",
+      "source": "https://www.oceaniafootball.com/ocl-qualifying-stage-cancelled-nikao-sokattak-fc-nominated-for-finals-stage/",
+      "date": "2022-06-07",
+      "decision": "After cancellation of 2022 qualifying, Executive Committee combined final placings of MA champions in qualifying stages 2016–2020 and selected Cook Islands champion Nikao Sokattak FC; four MA qualifying ASA,COK,SAM,TGA.",
+      "limits": "No points scale, tie-break, weighting or ordinary MA access rule stated; exceptional selection among four not proof of normal 2026 ranking across eleven.",
+      "contact": "https://www.oceaniafootball.com/about-ofc/contact-us/",
+      "request": "Official 2026 association ranking used to assign preliminary vs championship entry, underlying period/scoring/ties and future update cycle; whether access fixed by edition decision."
+    },
+    "CAF": {
+      "status": "P primary numerical table",
+      "corroboration": {
+        "source": "https://african.football/caf-rejects-proposed-expansion-of-interclub-competitions/",
+        "date": "2026-05-11",
+        "top12": [
+          "NGA",
+          "MAR",
+          "EGY",
+          "TUN",
+          "ALG",
+          "ANG",
+          "CIV",
+          "MLI",
+          "COD",
+          "RSA",
+          "SDN",
+          "TAN"
+        ],
+        "scope": "same set as June reports, not rank order or numerical coefficients"
+      },
+      "secondary": "https://en.wikipedia.org/wiki/CAF_5-year_ranking",
+      "confirmedExamples": {
+        "EGY": 190,
+        "MAR": 162,
+        "ALG": 140,
+        "MLI": 34,
+        "NGA": 19,
+        "LBY": 15
+      },
+      "limits": "27 rows remain secondary; no primary circular or full table located. French wiki current 2026/27 points refer to 2027/28 access, not 2026/27. AfricanXI excluded.",
+      "officialIndex": "https://www.cafonline.com/inside-caf/about-us/official-documents/competitions-regulations",
+      "contact": "info@cafonline.com",
+      "request": "19 June 2026 interclub engagement circular and official full association five-year ranking for 2026/27, exact points by season, ties and scoring weights."
+    },
+    "CONCACAF": {
+      "status": "P exact numeric formula",
+      "primary": "https://www.concacaf.com/news/how-does-the-concacaf-club-ranking-system-work",
+      "provider": "https://www.hypercube.nl/en/portfolio/concacaf-club-ranking/",
+      "launch": "https://www.concacaf.com/news/concacaf-launches-new-ranking-system-for-region-s-clubs-and-leagues",
+      "contact": "https://www.hypercube.nl/en/about-hypercube/",
+      "lead": "Official launch states clubs can know possible point changes before match; no public formula or accessible per-match prediction table located.",
+      "request": "Exact E function including rating scale, numeric venue/home advantage, internal decimal precision/rounding and league rating update/scaling. Any public technical note or worked examples."
+    },
+    "Copa2028": {
+      "status": "P tournament regulation",
+      "announcement": "https://copaamerica.com/en/news/conmebol-concacaf-extend-partnership-to-organize-copa-america-2028-in-the-united-states",
+      "limits": "Official-domain search returned 2024 rules and 2028 announcements, no tournament-specific full 2028 regulation. Gold Cup 2027 art12.15 already V from user PDF. No 2024 fallback authorized."
+    },
+    "matrix": {
+      "scope": "same four residual fields",
+      "V": 0,
+      "P": 4,
+      "macroV": 8,
+      "macroP": 4
+    },
+    "validation": {
+      "ST": "SI existing JSON exact semantic preservation; 12 CAF codes match prior June set; no future outcomes or roster changes",
+      "runtime": "NP",
+      "Windows": "NP",
+      "GP": "NP",
+      "CAR": "NP"
+    }
+  },
+  "rankingResearchDeferralUserDecision20261210": {
+    "date": "2026-12-10",
+    "base": "0ff082d0f23900bc285e06c3c67148ef00c07caf",
+    "status": "USER_ACCEPTS_CURRENT_RESEARCH_LIMITS_DEFER_RANKING_GAPS_NOT_READY",
+    "decision": "per ora va bene cosi e cerceheremo eventuali lacune qaundo faremo le classifiche relative",
+    "scope": "Defer missing coefficient evidence until work on respective rankings. Not approval of approximation, activation, or new sporting policy. No further roster research now.",
+    "OFC": {
+      "source": "https://www.oceaniafootball.com/ocl-qualifying-stage-cancelled-nikao-sokattak-fc-nominated-for-finals-stage/",
+      "userSuppliedFullText": true,
+      "confirmed": "Exceptional cancellation 2022; combine qualifying final placings 2016–2020 to choose Cook Islands Nikao Sokattak; six national playoff winners plus Auckland City and Nikao make eight finals entrants. Not ordinary 2026 coefficient method."
+    },
+    "deferred": [
+      "CAF primary numeric ranking",
+      "OFC ordinary association formula",
+      "CONCACAF exact expected/home/precision/league scale",
+      "Copa2028 full tournament regulation when available"
+    ],
+    "southAmerica": {
+      "countryDossiersPresent": [
+        "ARG",
+        "BOL",
+        "BRA",
+        "CHI",
+        "COL",
+        "ECU",
+        "PAR",
+        "PER",
+        "URU",
+        "VEN"
+      ],
+      "continentalClubSportingCore": "Libertadores, Sudamericana, Recopa research closed with documented limits; not runtime ready",
+      "publishedSeed": "308 rows official December 2025, approved initial ranking; 238 preSTART contributions retained; future calculation/components/binding validation remains",
+      "nationalTeam": "Copa2028 announced qualification 10+6 V; full tournament regulation and postSTART adoption not assumed",
+      "nationalResiduals": "country dossiers remain authoritative, including ARG policies/binding, BRA access and discipline, URU double eligible short winners, PER two undated administrative slots and Liga3 regulation, VEN B historical results and C/pool identities/CA/PA; COL/ECU/PAR/URU/PER closed research with limits, not certification",
+      "noNewCompletenessClaim": true
+    },
+    "matrix": {
+      "prior12": {
+        "V": 8,
+        "P": 4
+      },
+      "unchanged": true,
+      "continentalClubCoreResearchClosed": 3,
+      "continentalClubCoreResearchTotal": 3,
+      "countryDossiers": 10,
+      "countryTotal": 10
+    },
+    "test": "ST SI semantic preservation of earlier dossier; country file existence checked; runtime Windows GP CAR NP"
+  },
+  "southAmericaResearchHandoffUser20261210": {
+    "date": "2026-12-10",
+    "base": "0ff082d0f23900bc285e06c3c67148ef00c07caf",
+    "status": "USER_ACCEPTS_RESEARCH_HANDOFF_DEFER_MINOR_GAPS",
+    "userReport": {
+      "ARG": "implemented",
+      "BRA": "Claude finishing 47 competitions, final menu tests",
+      "next": "Chile after Brazil",
+      "target": "99% coverage desired; not measured or a certification threshold"
+    },
+    "repoVerification": {
+      "head": "0ff082d0f23900bc285e06c3c67148ef00c07caf",
+      "sourceVersion": "00.13.412 last documented",
+      "latestLocalClaudeWork": "not accessible or verified; no runtime claim",
+      "ARG": {
+        "dossierBlob": "83497813c9ea9808d8e324b574ceae2d75c706f8",
+        "confirmedDecisions": [
+          "leagueActivationDecisions20261208: Federal A A10 home fallback and best seventh, historical affiliation",
+          "deductionDecision20261208: PN/B/Federal empty deductions explicitly approved GAME_RULE; LPF net points verified",
+          "cupDecisions20261208: match rules, Recopa edge cases and dates, continental qualification handoff",
+          "leagueResearchConsolidation20261207: pool/movement/calendar/bench approvals"
+        ],
+        "disposition": "Do not reopen already approved research or label it unresolved. Historical source limitations remain recorded, implementation reported by user; no repeat QA unless concrete defect."
+      }
+    },
+    "policy": "Preserve all collected evidence; resolve small missing details at implementation as encountered; real sporting rules first, no unapproved fallback. No new roster search, no parallel edits to Claude runtime or UI. Ranking gaps deferred per previous decision. No measured 99% claim.",
+    "validation": {
+      "ST": "SI existing JSON exact semantic preservation and ARG decision keys verified; one read batch 404 (path not identified), retried targeted sources successfully",
+      "runtime": "NP",
+      "Windows": "NP",
+      "GP": "NP",
+      "CAR": "NP"
+    }
   }
 }

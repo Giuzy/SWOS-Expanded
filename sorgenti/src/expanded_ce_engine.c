@@ -7577,6 +7577,22 @@ static int pyramid_pools(const CePyramid *cfg,const ExpCeEdition *const *cur,
 /* Read-only projection of the SAME pool membership used by the rollover.
  * The current season must be identified, never reuse the initial JSON list
  * as the membership of a successor. Refuse unknown/incomplete families. */
+/* Read-only distinction: no configured pool vs a configured pool whose
+ * current membership could not be resolved. Same graph gates as CurrentPool. */
+int ExpCe_PoolConfigured(uint32_t def_id)
+{
+    const ExpCeDef *d=def_find(def_id);
+    if(!d||d->origin!=EXP_CE_ORIGIN_LEAGUE)return 0;
+    if(d->native_graph){
+        const uint32_t root=ExpCe_LeagueCompetitionId(d->country,d->comp_id,0u);
+        if(area_find(root))return d->division==1u;
+        return pyramid_find(root)!=NULL&&d->divisions==4u&&
+               d->division>=2u&&d->division<=3u;
+    }
+    if(!d->pool_n)return 0;
+    if(league_family_independent(d)||d->divisions==1u)return 1;
+    return d->divisions&&d->division+1u==d->divisions;
+}
 int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t *used)
 {
     const ExpCeDef *d=def_find(key.competition.stable_competition);

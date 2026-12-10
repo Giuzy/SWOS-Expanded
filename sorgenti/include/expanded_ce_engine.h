@@ -704,6 +704,8 @@ int ExpCe_PlayoutPairRanks(const ExpCeDef *d,uint32_t pair,uint8_t *hi,uint8_t *
 int ExpCe_FinalsSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e);
 int ExpCe_PlayoutSkipped(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e);
 int ExpCe_LoadParallelLevels(const char *json,int len,uint16_t world);
+/* Read-only: whether this definition owns a configured pool; zero is not a failed membership read. */
+int ExpCe_PoolConfigured(uint32_t def_id);
 /* Read-only current pool membership from the existing rollover helpers. */
 int ExpCe_CurrentPool(ExpandedEditionKey key,uint32_t *out,uint32_t cap,uint32_t *used);
 /* v311: bottom-pool config rows ("pool": {"direct":N,"playoff":0|1}) of league_calendar.json. */

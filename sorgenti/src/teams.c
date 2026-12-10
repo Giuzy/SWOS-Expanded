@@ -3537,6 +3537,7 @@ void SelectTeamsFinalMenu(uint16_t mode)
 #ifdef SWOS_SDL_BUILD
     union { void *alignment; uint8_t ids[65]; } worldClubCountries;
     const ExpNominalCountry *nominalCountry=NULL;
+    unsigned geographicChoice=0u;
     extern int Expanded_CtClubWorldPickerActive(void);
     const int nationalStart=Expanded_StartNationalPickerActive();
     const int modernClubPicker=ExpandedNational_ClubPickerEnabled(
@@ -4057,9 +4058,12 @@ show_team_picker:
 #ifdef SWOS_SDL_BUILD
     if(mapScope && d7==254u && _teamDepthLevel==0u)
         (void)Expanded_WorldMap_BeginRoot((const uint8_t *)a5,cnCount,_numLeaguesInCountry);
+    else if(mapScope && (d7==82u||d7==83u) && _teamDepthLevel==1u && !nominalCountry)
+        (void)Expanded_RegionMap_Begin(d7,cnCount,_numLeaguesInCountry);
 #endif
     ShowMenu(_selectTeamsMenu);
 #ifdef SWOS_SDL_BUILD
+    geographicChoice=Expanded_RegionMap_TakeSelection();
     Expanded_WorldMap_EndRoot();
 #endif
 
@@ -4069,6 +4073,50 @@ show_team_picker:
         goto exit_return;
 
 #ifdef SWOS_SDL_BUILD
+    /* Geographic extras never go through a foreign index in a5. Existing
+     * mapped rows retain the exact normal OG SELECT path below. */
+    if(geographicChoice && (d7==82u||d7==83u) && _teamDepthLevel==1u &&
+       !_exitSelectTeams && (_selectedTeamIndex<0 ||
+           Expanded_NationalWorldButtonInactive((unsigned)_selectedTeamIndex))){
+        const char *name=Expanded_RegionMap_Name(d7,geographicChoice);
+        uint16_t raw=Expanded_RegionMap_NationalRaw(d7,geographicChoice);
+        const ExpandedNationalRow *r=ExpandedNational_ByRaw(raw);
+        uint8_t home=Expanded_RegionMap_Home(d7,geographicChoice);
+        d6=d7;
+        if(s_expNationalPickerMode==4u && r){
+            if(Expanded_StartNationalRow(raw)){
+                _abortSelectTeams=1;_chooseTeamsResult=0;goto exit_return;
+            }
+            d7=d6;goto loc_E012;
+        }
+        if(s_expNationalPickerMode==2u && r &&
+           TeamDb_Team(r->og.countryNumber,r->og.teamOrdinal)){
+            Expanded_NationalWorldView(r);d7=d6;goto loc_E012;
+        }
+        if(s_expNationalPickerMode!=2u && s_expNationalPickerMode!=4u){
+            if(home!=255u){
+                PushLastSelectedTeam();
+                if(_showCupsAndOther!=0 || _playSeason!=0 || _teamsType!=0){
+                    PushContinent(d6);SetSelectedTeamsStackTop();d7=home;goto loc_E012;
+                }
+                countryByte=home;GetCountryName(home);_leagueNumber=0;
+                if(LoadTeamFile(home)==0)goto loc_E6F6;
+                d7=d6;goto loc_E012;
+            }
+            if(r && (nominalCountry=ExpNominalWorld_Find(raw))!=NULL){
+                PushLastSelectedTeam();PushContinent(d6);SetSelectedTeamsStackTop();
+                d7=d6;goto loc_E012;
+            }
+        }
+        /* No existing sport ID/roster: real geographic country remains
+         * enterable via the existing OG text-list screen, not a fake TEAM.
+         * A/B return to map; no change to employment, CE, calendar or CAR. */
+        if(name){
+            const char *status[]={"DATA UNAVAILABLE"};
+            (void)Expanded_PickFromList(name,status,1u);
+        }
+        d7=d6;goto loc_E012;
+    }
     if(nominalCountry){
         if(_exitSelectTeams || (_selectedTeamIndex<0 && _selectedLeagueIndex<0)){
             if(_teamDepthLevel<=(uint16_t)_topOfStackMark)goto exit_return;

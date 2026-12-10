@@ -409,7 +409,10 @@
 /* v00.13.410: career header shows the next league season once the last one is archived. */
 /* v00.13.411: Brazil Serie A and B in the Competition Engine; native pyramids can renew by final ranking. */
 /* v00.13.412: Brazil Serie C and D; two-legged knockout rounds already played, seeding by campaign. */
-#define SWOS_EXPANDED_VERSION "00.13.412"
+/* v00.13.413: exact WORLD masks and approved SOUTH/NORTH AMERICA
+ * regional CAREER picker artwork, flags, native routing and readonly
+ * CE/OG counts. Preserves BRA changes in parent; Windows/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.413"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

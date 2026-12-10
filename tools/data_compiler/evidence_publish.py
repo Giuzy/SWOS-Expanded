@@ -74,7 +74,7 @@ class Research:
     def __init__(self, country, root=ROOT):
         base = root / 'SWOS_Roster_Research/results_2627'
         p = base / 'competition_candidates' / (country + '.json')    # an original country may have no research file
-        self.audits = json.loads(p.read_text(encoding='utf-8'))['pilotResearchAudits'] if p.is_file() else []
+        self.audits = json.loads(p.read_text(encoding='utf-8')).get('pilotResearchAudits', []) if p.is_file() else []
         p = base / 'import_candidates/clubs' / (country + '.json')
         self.imported = {c['name']: c for c in json.loads(p.read_text(encoding='utf-8'))['clubs']} if p.is_file() else {}
         self.official, self.kits, self.appointments = {}, {}, {}
@@ -236,6 +236,11 @@ def new_divisions(approval):
     return approval.get('newDivisions') or ([approval['newDivision']] if approval.get('newDivision') else [])
 
 
+def native_in_build(approval):
+    """A family whose divisions are all CE definitions: a new division must come with its definition."""
+    return bool(approval.get('areaExchange') or approval.get('nativeLeagues') and new_divisions(approval))
+
+
 def register_test_clubs(work, approval, keys, notes):
     """The approval's "testClubs": outside every league (division 4) and listed in test_clubs.json as real clubs with
     TEST players, so the engine gives them a roster and their matches are really played."""
@@ -245,7 +250,7 @@ def register_test_clubs(work, approval, keys, notes):
     wanted = {keys.get(native_clubs.ascii_upper(n, 16)) or keys.get(n)
               for n in approval.get('testClubs') or []} - {None} - members
     if not wanted:
-        return
+        return 0
     manifest = json.loads((work / 'data_json/worlds/2627/competitions/team_files.json').read_text(encoding='utf-8'))
     segments = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
     for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
@@ -269,9 +274,11 @@ def register_test_clubs(work, approval, keys, notes):
                           lambda m: m.group(1) + json.dumps(have + missing), raw)
         if n != 1:
             notes.append('BLOCCATO test_clubs.json: elenco real_clubs_with_test_players non trovato')
-            return
+            return 0
         path.write_bytes(text.encode('utf-8'))
         notes.append('CLUB REALI CON GIOCATORI TEST: %d aggiunti a test_clubs.json (%s)' % (len(missing), ', '.join(missing)))
+        return len(missing)
+    return 0
 
 
 def new_division(work, approval, keys, notes):
@@ -674,7 +681,8 @@ def build(country, work, root=ROOT):
                 if any(name in (nd.get('homonyms') or []) for nd in new_divisions(approval)):
                     p['homonym'] = True     # same exact name as a club of another country: declared a different club
                 packets[name] = p
-    for club in approval.get('leagueClubs') or []:
+    # "poolClubs": real clubs of a played division that are in the country's reserve pool file: moved as they are
+    for club in (approval.get('leagueClubs') or []) + [{'name': n} for n in approval.get('poolClubs') or []]:
         name = club['name']
         if native_clubs.ascii_upper(name, 16) not in present:
             packets[name] = {'schema': 'swos-packet-1', 'domain': 'club', 'world': '2627', 'declaredNative': True,
@@ -694,7 +702,7 @@ def build(country, work, root=ROOT):
     filled_coaches = placeholder_coaches(work, country, wps.country_name(country), managers, db, notes)
     coaches.save(db, work / 'data_json/coaches/2627.json')
     keys = keys_by_name(work, wps.country_name(country))
-    register_test_clubs(work, approval, keys, notes)
+    registered = register_test_clubs(work, approval, keys, notes)
     if approval.get('catalogueOnly'):
         for rule in approval['cataloguePools']:
             bottom_pool(work, dict(approval, bottomPool=dict(rule, registerOnly=True)), notes)
@@ -712,7 +720,7 @@ def build(country, work, root=ROOT):
     raw_ce = ce_path.read_bytes()
     doc = json.loads(raw_ce)
     actions = {}      # only the competitions this run adds or changes are rewritten: the rest stays byte-identical
-    built = 0
+    built = registered if not approval.get('catalogueOnly') else 0
     for key, comp in approval['competitions'].items():
         entry = entries.get(key)
         if not entry:
@@ -773,10 +781,11 @@ def build(country, work, root=ROOT):
     for rule in approval.get('bottomPools') or [approval.get('bottomPool')]:      # before the cups: entrants can be pool clubs
         built += bottom_pool(work, dict(approval, bottomPool=rule), notes)
     built += apply_club_locations(work, country, wps.country_name(country), approval, root, notes)
-    if approval.get('areaExchange'):        # native two-tier family: definitions and exchange enter in one gate
+    if native_in_build(approval):           # native family: definitions (and exchange) enter in one gate with the clubs
         import adopt
         built += adopt.native_leagues(work, country, approval, notes, root)
-        built += adopt.area_exchange(work, country, approval, notes)
+        if approval.get('areaExchange'):
+            built += adopt.area_exchange(work, country, approval, notes)
         if adopt.ce_definitions(work, country, approval, notes):
             built += 1
             raw_ce = ce_path.read_bytes()
@@ -2422,10 +2431,10 @@ def structure_run(country, apply=False, years=2, root=ROOT):
         shutil.copytree(root / 'data_json', work / 'data_json')
         added = adopt.apply_structure(work, country, notes, root)
         added += adopt.viewer_links(work, country, load_approval(country, root), notes)
-        added += adopt.squad_limits(work, country, load_approval(country, root), notes)
-        if not load_approval(country, root).get('areaExchange'):    # a two-tier native family enters with its clubs
+        if not native_in_build(load_approval(country, root)):     # a native family with new clubs enters with them
             added += adopt.native_leagues(work, country, load_approval(country, root), notes, root)
             added += adopt.ce_definitions(work, country, load_approval(country, root), notes)
+        added += adopt.squad_limits(work, country, load_approval(country, root), notes)
         clubs, players = adopt.fill_test_squads(
             work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
         if clubs:

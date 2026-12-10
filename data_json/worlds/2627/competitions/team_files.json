@@ -83,6 +83,13 @@
       "file": "teams/BOLIVIA_2.json",
       "teams": 69,
       "country": 45
+    },
+    {
+      "number": 106,
+      "name": "BRAZIL",
+      "file": "teams/BRAZIL_2.json",
+      "teams": 200,
+      "country": 46
     }
   ],
   "aliases": [
@@ -121,6 +128,22 @@
     {
       "from": "187:29",
       "to": "103:1"
+    },
+    {
+      "from": "191:2",
+      "to": "106:52"
+    },
+    {
+      "from": "191:7",
+      "to": "106:53"
+    },
+    {
+      "from": "191:25",
+      "to": "106:54"
+    },
+    {
+      "from": "191:20",
+      "to": "106:55"
     }
   ]
 }

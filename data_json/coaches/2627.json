@@ -1,7 +1,7 @@
 {
  "schema": "swos-coaches-1",
  "world": "2627",
- "nextId": 3006,
+ "nextId": 3211,
  "coaches": [
   {
    "id": "K2627-000001",
@@ -214942,6 +214942,10674 @@
    },
    "identity": {
     "key": "edivaldorojas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003006",
+   "name": {
+    "full": "COACH TBD MARANHAO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmaranhao",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003007",
+   "name": {
+    "full": "COACH TBD BOTAFOGO P",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbotafogop",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003008",
+   "name": {
+    "full": "COACH TBD INTER DE L",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdinterdel",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003009",
+   "name": {
+    "full": "COACH TBD ITUANO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdituano",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003010",
+   "name": {
+    "full": "COACH TBD CONFIANCA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdconfianca",
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-003100"
+    ]
+   }
+  },
+  {
+   "id": "K2627-003011",
+   "name": {
+    "full": "COACH TBD AMAZONAS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdamazonas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003012",
+   "name": {
+    "full": "COACH TBD ITABAIANA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbditabaiana",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003013",
+   "name": {
+    "full": "COACH TBD MANAUARA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmanauara",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003014",
+   "name": {
+    "full": "COACH TBD NACIONAL A",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnacionala",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003015",
+   "name": {
+    "full": "COACH TBD SAO RAIMUN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaoraimun",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003016",
+   "name": {
+    "full": "COACH TBD MONTE RORA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmonterora",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003017",
+   "name": {
+    "full": "COACH TBD MANAUS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmanaus",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003018",
+   "name": {
+    "full": "COACH TBD GAS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003019",
+   "name": {
+    "full": "COACH TBD GUAPORE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdguapore",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003020",
+   "name": {
+    "full": "COACH TBD PORTO VELH",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdportovelh",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003021",
+   "name": {
+    "full": "COACH TBD ARAGUAINA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaraguaina",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003022",
+   "name": {
+    "full": "COACH TBD INDEPENDEN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdindependen",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003023",
+   "name": {
+    "full": "COACH TBD GALVEZ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgalvez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003024",
+   "name": {
+    "full": "COACH TBD HUMAITA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdhumaita",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003025",
+   "name": {
+    "full": "COACH TBD GAMA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgama",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003026",
+   "name": {
+    "full": "COACH TBD BRASILIENS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasiliens",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003027",
+   "name": {
+    "full": "COACH TBD CAPITAL DF",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcapitaldf",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003028",
+   "name": {
+    "full": "COACH TBD CEILANDIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdceilandia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003029",
+   "name": {
+    "full": "COACH TBD TREM",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdtrem",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003030",
+   "name": {
+    "full": "COACH TBD IMPERATRIZ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdimperatriz",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003031",
+   "name": {
+    "full": "COACH TBD TOCANTINOP",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdtocantinop",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003032",
+   "name": {
+    "full": "COACH TBD ORATORIO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdoratorio",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003033",
+   "name": {
+    "full": "COACH TBD PARNAHYBA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdparnahyba",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003034",
+   "name": {
+    "full": "COACH TBD SAMPAIO CO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsampaioco",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003035",
+   "name": {
+    "full": "COACH TBD MOTO CLUB",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmotoclub",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003036",
+   "name": {
+    "full": "COACH TBD IAPE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdiape",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003037",
+   "name": {
+    "full": "COACH TBD PIAUI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpiaui",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003038",
+   "name": {
+    "full": "COACH TBD FLUMINENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfluminense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003039",
+   "name": {
+    "full": "COACH TBD ALTOS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaltos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003040",
+   "name": {
+    "full": "COACH TBD ATLETICO C",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatleticoc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003041",
+   "name": {
+    "full": "COACH TBD ABC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdabc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003042",
+   "name": {
+    "full": "COACH TBD AMERICA RN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdamericarn",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003043",
+   "name": {
+    "full": "COACH TBD CENTRAL PE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcentralpe",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003044",
+   "name": {
+    "full": "COACH TBD SOUSA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsousa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003045",
+   "name": {
+    "full": "COACH TBD LAGUNA RN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlagunarn",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003046",
+   "name": {
+    "full": "COACH TBD TREZE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdtreze",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003047",
+   "name": {
+    "full": "COACH TBD SERGIPE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsergipe",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003048",
+   "name": {
+    "full": "COACH TBD SERRA BRAN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdserrabran",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003049",
+   "name": {
+    "full": "COACH TBD LAGARTO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlagarto",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003050",
+   "name": {
+    "full": "COACH TBD IVINHEMA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdivinhema",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003051",
+   "name": {
+    "full": "COACH TBD OPERARIO M",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdoperariom",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003052",
+   "name": {
+    "full": "COACH TBD VITORIA ES",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvitoriaes",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003053",
+   "name": {
+    "full": "COACH TBD RIO BRANCO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdriobranco",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003054",
+   "name": {
+    "full": "COACH TBD REAL NOROE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealnoroe",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003055",
+   "name": {
+    "full": "COACH TBD AGUA SANTA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaguasanta",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003056",
+   "name": {
+    "full": "COACH TBD XV DE PIRA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdxvdepira",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003057",
+   "name": {
+    "full": "COACH TBD FERROVIARI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdferroviari",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003058",
+   "name": {
+    "full": "COACH TBD AMERICA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdamerica",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003059",
+   "name": {
+    "full": "COACH TBD BLUMENAU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdblumenau",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003060",
+   "name": {
+    "full": "COACH TBD BRASIL PEL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasilpel",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003061",
+   "name": {
+    "full": "COACH TBD NORTH MG",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnorthmg",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003062",
+   "name": {
+    "full": "COACH TBD BAHIA FEIR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbahiafeir",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003063",
+   "name": {
+    "full": "COACH TBD GALICIA BA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgaliciaba",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003064",
+   "name": {
+    "full": "COACH TBD BARCELONA ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbarcelona",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003065",
+   "name": {
+    "full": "COACH TBD QUIXADA CE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdquixadace",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003066",
+   "name": {
+    "full": "COACH TBD MARANGUAPE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmaranguape",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003067",
+   "name": {
+    "full": "COACH TBD JAGUAR PE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdjaguarpe",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003068",
+   "name": {
+    "full": "COACH TBD MURICI AL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmuricial",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003069",
+   "name": {
+    "full": "COACH TBD ADESG",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdadesg",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003070",
+   "name": {
+    "full": "COACH TBD SANTA CRUZ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsantacruz",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003071",
+   "name": {
+    "full": "COACH TBD SAO FRANCI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaofranci",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003072",
+   "name": {
+    "full": "COACH TBD VASCO AC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvascoac",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003073",
+   "name": {
+    "full": "COACH TBD ATLETICO A",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatleticoa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003074",
+   "name": {
+    "full": "COACH TBD PLACIDO CA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdplacidoca",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003075",
+   "name": {
+    "full": "COACH TBD CRISTAL AP",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcristalap",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003076",
+   "name": {
+    "full": "COACH TBD MACAPA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmacapa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003077",
+   "name": {
+    "full": "COACH TBD SANTOS AP",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsantosap",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003078",
+   "name": {
+    "full": "COACH TBD SAO JOSE A",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaojosea",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003079",
+   "name": {
+    "full": "COACH TBD YPIRANGA A",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdypirangaa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003080",
+   "name": {
+    "full": "COACH TBD PORTUGUESA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdportuguesa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003081",
+   "name": {
+    "full": "COACH TBD RIO NORTE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrionorte",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003082",
+   "name": {
+    "full": "COACH TBD ARUC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaruc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003083",
+   "name": {
+    "full": "COACH TBD BRASILIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasilia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003084",
+   "name": {
+    "full": "COACH TBD PARANOA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdparanoa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003085",
+   "name": {
+    "full": "COACH TBD REAL BRASI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealbrasi",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003086",
+   "name": {
+    "full": "COACH TBD SAMAMBAIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsamambaia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003087",
+   "name": {
+    "full": "COACH TBD SOBRADINHO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsobradinho",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003088",
+   "name": {
+    "full": "COACH TBD CANAA DF",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcanaadf",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003089",
+   "name": {
+    "full": "COACH TBD TAGUATINGA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdtaguatinga",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003090",
+   "name": {
+    "full": "COACH TBD PORTO VITO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdportovito",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003091",
+   "name": {
+    "full": "COACH TBD DESPORTIVA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddesportiva",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003092",
+   "name": {
+    "full": "COACH TBD VILAVELHEN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvilavelhen",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003093",
+   "name": {
+    "full": "COACH TBD CAPIXABA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcapixaba",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003094",
+   "name": {
+    "full": "COACH TBD SERRA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdserra",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003095",
+   "name": {
+    "full": "COACH TBD FORTE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdforte",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003096",
+   "name": {
+    "full": "COACH TBD ESTRELA NO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdestrelano",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003097",
+   "name": {
+    "full": "COACH TBD LINHARES",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlinhares",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003098",
+   "name": {
+    "full": "COACH TBD ATLETICO P",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatleticop",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003099",
+   "name": {
+    "full": "COACH TBD CAMPINENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcampinense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003100",
+   "name": {
+    "full": "COACH TBD CONFIANCA ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdconfianca",
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-003010"
+    ]
+   }
+  },
+  {
+   "id": "K2627-003101",
+   "name": {
+    "full": "COACH TBD ESPORTE PA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdesportepa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003102",
+   "name": {
+    "full": "COACH TBD NACIONAL P",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnacionalp",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003103",
+   "name": {
+    "full": "COACH TBD POMBAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpombal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003104",
+   "name": {
+    "full": "COACH TBD CRUZEIRO P",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcruzeirop",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003105",
+   "name": {
+    "full": "COACH TBD SANTA RITA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsantarita",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003106",
+   "name": {
+    "full": "COACH TBD OEIRENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdoeirense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003107",
+   "name": {
+    "full": "COACH TBD CORISABBA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcorisabba",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003108",
+   "name": {
+    "full": "COACH TBD TERESINA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdteresina",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003109",
+   "name": {
+    "full": "COACH TBD RIVER PI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdriverpi",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003110",
+   "name": {
+    "full": "COACH TBD FLAMENGO P",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdflamengop",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003111",
+   "name": {
+    "full": "COACH TBD GLOBO FC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdglobofc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003112",
+   "name": {
+    "full": "COACH TBD POTIGUAR M",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpotiguarm",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003113",
+   "name": {
+    "full": "COACH TBD POTYGUAR S",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpotyguars",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003114",
+   "name": {
+    "full": "COACH TBD QFC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdqfc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003115",
+   "name": {
+    "full": "COACH TBD PALMEIRA R",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpalmeirar",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003116",
+   "name": {
+    "full": "COACH TBD ALECRIM",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdalecrim",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003117",
+   "name": {
+    "full": "COACH TBD GENUS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgenus",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003118",
+   "name": {
+    "full": "COACH TBD RONDONIENS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrondoniens",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003119",
+   "name": {
+    "full": "COACH TBD JI PARANA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdjiparana",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003120",
+   "name": {
+    "full": "COACH TBD UNIAO CACO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbduniaocaco",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003121",
+   "name": {
+    "full": "COACH TBD ROLIM DE M",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrolimdem",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003122",
+   "name": {
+    "full": "COACH TBD LUMINENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdluminense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003123",
+   "name": {
+    "full": "COACH TBD ITZ SPORT",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbditzsport",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003124",
+   "name": {
+    "full": "COACH TBD TUNTUM",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdtuntum",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003125",
+   "name": {
+    "full": "COACH TBD REAL RESEN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealresen",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003126",
+   "name": {
+    "full": "COACH TBD LAGO VERDE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlagoverde",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003127",
+   "name": {
+    "full": "COACH TBD BRASILIA D",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasiliad",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003128",
+   "name": {
+    "full": "COACH TBD URUMAJO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdurumajo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003129",
+   "name": {
+    "full": "COACH TBD IZABELENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdizabelense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003130",
+   "name": {
+    "full": "COACH TBD RIO VERDE ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrioverde",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003131",
+   "name": {
+    "full": "COACH TBD GOIANESIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgoianesia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003132",
+   "name": {
+    "full": "COACH TBD CACERENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcacerense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003133",
+   "name": {
+    "full": "COACH TBD ITAPIPOCA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbditapipoca",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003134",
+   "name": {
+    "full": "COACH TBD ICASA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdicasa",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003135",
+   "name": {
+    "full": "COACH TBD FREIPAULIS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfreipaulis",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003136",
+   "name": {
+    "full": "COACH TBD MARUINENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmaruinense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003137",
+   "name": {
+    "full": "COACH TBD FAST CLUBE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfastclube",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003138",
+   "name": {
+    "full": "COACH TBD ITACOATIAR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbditacoatiar",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003139",
+   "name": {
+    "full": "COACH TBD PARINTINS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdparintins",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003140",
+   "name": {
+    "full": "COACH TBD PRINC SOLI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdprincsoli",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003141",
+   "name": {
+    "full": "COACH TBD BATALHAO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbatalhao",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003142",
+   "name": {
+    "full": "COACH TBD BELA VISTA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbelavista",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003143",
+   "name": {
+    "full": "COACH TBD CAPITAL TO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcapitalto",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003144",
+   "name": {
+    "full": "COACH TBD GUARAI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdguarai",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003145",
+   "name": {
+    "full": "COACH TBD GURUPI",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgurupi",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003146",
+   "name": {
+    "full": "COACH TBD PALMAS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpalmas",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003147",
+   "name": {
+    "full": "COACH TBD UNIAO TO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbduniaoto",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003148",
+   "name": {
+    "full": "COACH TBD ATLETICO R",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatleticor",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003149",
+   "name": {
+    "full": "COACH TBD BARE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbare",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003150",
+   "name": {
+    "full": "COACH TBD PROGRESSO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdprogresso",
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-003173"
+    ]
+   }
+  },
+  {
+   "id": "K2627-003151",
+   "name": {
+    "full": "COACH TBD RIO NEGRO ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrionegro",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003152",
+   "name": {
+    "full": "COACH TBD RIVER RR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdriverrr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003153",
+   "name": {
+    "full": "COACH TBD NAUTICO RR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnauticorr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003154",
+   "name": {
+    "full": "COACH TBD AMERICA PR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdamericapr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003155",
+   "name": {
+    "full": "COACH TBD ATL GLORIE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdatlglorie",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003156",
+   "name": {
+    "full": "COACH TBD DORENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddorense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003157",
+   "name": {
+    "full": "COACH TBD FALCON",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfalcon",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003158",
+   "name": {
+    "full": "COACH TBD GUARANY",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdguarany",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003159",
+   "name": {
+    "full": "COACH TBD PANTANAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpantanal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003160",
+   "name": {
+    "full": "COACH TBD AGUIA NEGR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaguianegr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003161",
+   "name": {
+    "full": "COACH TBD DOURADOS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddourados",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003162",
+   "name": {
+    "full": "COACH TBD COSTA RICA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcostarica",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003163",
+   "name": {
+    "full": "COACH TBD NAVIRAIENS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnaviraiens",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003164",
+   "name": {
+    "full": "COACH TBD CORUMBAENS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcorumbaens",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003165",
+   "name": {
+    "full": "COACH TBD BATAGUASSU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbataguassu",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003166",
+   "name": {
+    "full": "COACH TBD AQUIDAUANA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaquidauana",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003167",
+   "name": {
+    "full": "COACH TBD MISTO MS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmistoms",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003168",
+   "name": {
+    "full": "COACH TBD REAL RR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealrr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003169",
+   "name": {
+    "full": "COACH TBD AQUIDAUANE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaquidauane",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003170",
+   "name": {
+    "full": "COACH TBD SINOP FC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsinopfc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003171",
+   "name": {
+    "full": "COACH TBD IBIS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdibis",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003172",
+   "name": {
+    "full": "COACH TBD PETROLINA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpetrolina",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003173",
+   "name": {
+    "full": "COACH TBD PROGRESSO ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdprogresso",
+    "status": "HOMONYM",
+    "homonyms": [
+     "K2627-003150"
+    ]
+   }
+  },
+  {
+   "id": "K2627-003174",
+   "name": {
+    "full": "COACH TBD ANAPOLINA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdanapolina",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003175",
+   "name": {
+    "full": "COACH TBD AGRO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdagro",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003176",
+   "name": {
+    "full": "COACH TBD UNIAO SAO ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbduniaosao",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003177",
+   "name": {
+    "full": "COACH TBD DESPORT AL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddesportal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003178",
+   "name": {
+    "full": "COACH TBD DIMENSAO S",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddimensaos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003179",
+   "name": {
+    "full": "COACH TBD GUARANI JU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdguaraniju",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003180",
+   "name": {
+    "full": "COACH TBD VILA REAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdvilareal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003181",
+   "name": {
+    "full": "COACH TBD PALMACIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpalmacia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003182",
+   "name": {
+    "full": "COACH TBD AUDAX SAO ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdaudaxsao",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003183",
+   "name": {
+    "full": "COACH TBD CAMPO NOVO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcamponovo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003184",
+   "name": {
+    "full": "COACH TBD ARARUAMA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdararuama",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003185",
+   "name": {
+    "full": "COACH TBD BELFORD RO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbelfordro",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003186",
+   "name": {
+    "full": "COACH TBD BONSUCESSO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbonsucesso",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003187",
+   "name": {
+    "full": "COACH TBD CABOFRIENS",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcabofriens",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003188",
+   "name": {
+    "full": "COACH TBD DUQUE DE C",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdduquedec",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003189",
+   "name": {
+    "full": "COACH TBD GOYTACAZ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgoytacaz",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003190",
+   "name": {
+    "full": "COACH TBD MACAE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmacae",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003191",
+   "name": {
+    "full": "COACH TBD OLARIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdolaria",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003192",
+   "name": {
+    "full": "COACH TBD PEROLAS NE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdperolasne",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003193",
+   "name": {
+    "full": "COACH TBD SAO CRISTO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaocristo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003194",
+   "name": {
+    "full": "COACH TBD SAO GONCAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaogoncal",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003195",
+   "name": {
+    "full": "COACH TBD SERRANO RJ",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdserranorj",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003196",
+   "name": {
+    "full": "COACH TBD BRASIL FAR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasilfar",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003197",
+   "name": {
+    "full": "COACH TBD GRAMADENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgramadense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003198",
+   "name": {
+    "full": "COACH TBD BAGE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbage",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003199",
+   "name": {
+    "full": "COACH TBD FARROUPILH",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdfarroupilh",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003200",
+   "name": {
+    "full": "COACH TBD NACAO ESPO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdnacaoespo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003201",
+   "name": {
+    "full": "COACH TBD BANDEIRANT",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbandeirant",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003202",
+   "name": {
+    "full": "COACH TBD GREMIO PRU",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdgremiopru",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003203",
+   "name": {
+    "full": "COACH TBD LINENSE",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdlinense",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003204",
+   "name": {
+    "full": "COACH TBD MARILIA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdmarilia",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003205",
+   "name": {
+    "full": "COACH TBD COMERCIAL",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcomercial",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003206",
+   "name": {
+    "full": "COACH TBD OSASCO SPO",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdosascospo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003207",
+   "name": {
+    "full": "COACH TBD PAULISTA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpaulista",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003208",
+   "name": {
+    "full": "COACH TBD SANTO ANDR",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsantoandr",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003209",
+   "name": {
+    "full": "COACH TBD SAO CAETAN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdsaocaetan",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003210",
+   "name": {
+    "full": "COACH TBD BRASIL CAP",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdbrasilcap",
     "status": "UNVERIFIED",
     "homonyms": []
    }

@@ -90,13 +90,16 @@ static int ExpCeRp_Select(const ExpCeRpSpec *s,const ExpCeRpRow *rows,uint32_t n
 
 /* Cross-region regular-table selection. Different group sizes are permitted.
  * These are disjoint leagues, so there is no applicable interregional H2H.
- * Compare rank, raw goal difference, raw goals scored. A residual tie is
- * unresolved, not broken by input order, club ID, points or a random draw.
+ * Compare rank, raw goal difference, raw goals scored, wins, away goals scored
+ * (user decision 09/12/2026). Disjoint leagues have no head-to-head. Last resort:
+ * a frozen deterministic lot supplied by the caller (never input order or club ID).
+ * A residual tie (equal lots) is unresolved.
  * Input rows contain ranks 1..per_group+1 from each complete source table.
  * Output is the selected global seed list; no writes on failure. */
 typedef struct ExpCeRegionalRankRow {
     uint32_t club,goals_for,goals_against;
     uint8_t group,rank;
+    uint32_t wins,away_goals,lot;
 } ExpCeRegionalRankRow;
 static inline int ExpCeRegionalRank_Cmp(const ExpCeRegionalRankRow *a,const ExpCeRegionalRankRow *b)
 {
@@ -105,6 +108,9 @@ static inline int ExpCeRegionalRank_Cmp(const ExpCeRegionalRankRow *a,const ExpC
     if(a->rank!=b->rank)return a->rank<b->rank?-1:1;
     if(ad!=bd)return ad>bd?-1:1;
     if(a->goals_for!=b->goals_for)return a->goals_for>b->goals_for?-1:1;
+    if(a->wins!=b->wins)return a->wins>b->wins?-1:1;
+    if(a->away_goals!=b->away_goals)return a->away_goals>b->away_goals?-1:1;
+    if(a->lot!=b->lot)return a->lot<b->lot?-1:1;
     return 0;
 }
 static inline int ExpCeRegionalRank_Select(const ExpCeRegionalRankRow *rows,uint32_t n,

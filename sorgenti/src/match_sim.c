@@ -129,9 +129,10 @@ void MatchSim_SetSquadLimits(const ExpMdLimits *limits,uint8_t (*flags)(const Pl
 static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out)
 {
     ExpMdCandidate r[EXP_MD_CAP];
+    uint8_t suspended[EXP_MD_CAP];
     const uint8_t *nums=team==&_careerTeam?_currentMatchPlayers:team->team.playerNumbers;
     const unsigned limit=team==&_careerTeam?(_careerNumPlayers<32u?_careerNumPlayers:32u):32u;
-    memset(r,0,sizeof r);
+    memset(r,0,sizeof r);memset(suspended,0,sizeof suspended);
     for(unsigned i=0;i<limit;++i) {
         int idx=quickSlotFile(team,nums,i);
         r[i].id=EXP_MD_EMPTY;
@@ -144,12 +145,27 @@ static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out
         r[i].flags=s_md_flags?s_md_flags(pf):0u;
 #ifdef SWOS_SDL_BUILD
         { extern int ExpandedUniversal_MatchdaySuspended(const TeamFileEx *,unsigned);
-          if(ExpandedUniversal_MatchdaySuspended(team,(unsigned)idx))r[i].available=0u; }
+          if(ExpandedUniversal_MatchdaySuspended(team,(unsigned)idx)){r[i].available=0u;suspended[i]=1u;} }
 #endif
     }
     /* A squad the limits cannot field still plays: they never block a fixture. */
-    return ExpMd_BuildLimited(r,limit,bench,s_md_limits,out) ||
-           (s_md_limits && ExpMd_Build(r,limit,bench,out));
+    if(ExpMd_BuildLimited(r,limit,bench,s_md_limits,out) ||
+       (s_md_limits && ExpMd_Build(r,limit,bench,out)))return 1;
+    /* Fewer than 11 available players (injuries, suspensions: a national team, a thin squad): the match is
+     * never blocked. First the injured are fielded (suspensions still respected), then, if even that is not
+     * enough, everyone who exists on the roster. */
+    for(unsigned pass=0;pass<2u;++pass) {
+        ExpMdCandidate q[EXP_MD_CAP];
+        memcpy(q,r,sizeof q);
+        for(unsigned i=0;i<limit;++i)
+            if(q[i].id!=EXP_MD_EMPTY && !q[i].available && (pass || !suspended[i]))q[i].available=1u;
+        if(ExpMd_Build(q,limit,bench,out)){
+            fprintf(stderr,"[matchday] SHORT_SQUAD team=%u/%u %s\n",(unsigned)team->team.countryNumber,
+                    (unsigned)team->team.teamOrdinal,pass?"suspended players fielded":"injured players fielded");
+            return 1;
+        }
+    }
+    return 0;
 }
 int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode)
 {

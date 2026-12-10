@@ -29,7 +29,7 @@
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
-#define EXP_CE_MAX_SOURCES 16u
+#define EXP_CE_MAX_SOURCES 40u
 #define EXP_CE_MAX_POOL 40u
 #define EXP_CE_MAX_EXCLUDE 8u
 #define EXP_CE_MAX_BREAKS 8u
@@ -163,6 +163,10 @@ typedef struct ExpCePhaseDef {
     /* JSON "qualify_best": that many more clubs of the next rank, best across groups; each rank is then
      * listed by record (points, goal difference, goals, away goals). compose "draw": places drawn. */
     uint8_t qualify_best,compose_draw;
+    uint8_t skip_same_club;       /* JSON "skip_same_club": KO SOURCES phase whose single tie, when both sides turn out to be
+                                     the SAME club (by stable id), is not played: that club passes (walkover without match) */
+    uint8_t qualify_overall;      /* JSON "qualify_overall": the N best clubs of ALL groups by record (points, goal
+                                     difference, goals, away goals), instead of rank-major per group */
     uint8_t qualify_groups;       /* v00.13.355: only the first N groups qualify (0 = all),
                                      e.g. Nations League League A = groups 1..4 */
     uint8_t qualify_from;         /* v309: first qualifying rank (0/1 = from the top);
@@ -185,6 +189,7 @@ typedef struct ExpCePhaseDef {
      * host_mode 2 LATE_ENTRANT_HOSTS: in a pair with exactly one club that joined THIS phase
      *   (join_phase == phase) that club hosts (single leg). 0 = none. */
     uint8_t draw_in_groups;
+    uint8_t nfixed_pairs,fixed_pairs[32][2];   /* DRAW: the real draw of the first edition (entry seeds, hi first) */
     uint8_t draw_group_count;   /* >0: groups are generated GEOGRAPHICALLY (balanced) when the edition has none */
     uint8_t host_mode;
     uint8_t first_host_order; /* opt-in first-edition explicit side order for seeded graph */
@@ -194,6 +199,10 @@ typedef struct ExpCePhaseDef {
     /* v311 SOURCES ties: side kind (1 table rank, 2 winner of tie, 3 loser of tie),
      * then rank | (phase,tie) */
     uint8_t nties,tsrc[EXP_CE_MAX_ENTRANTS/2u][2][3];
+    /* SOURCES rounds above 8 ties ("large_round"); "campaign_seed": the side with the better record in the
+     * edition so far (points, wins, goal difference, goals) is the higher seed. Tie sources 7/8 ("best",
+     * "best_loser": [phase,rank]) rank the winners/losers of a knockout phase by that record. */
+    uint8_t large_round,campaign_seed;
     uint8_t ngp,gp[8][4];         /* v311 GROUP_TABLE pairs: homeGroup,homeRank,awayGroup,awayRank */
     uint8_t nrel,rel_anchor;
     uint16_t rel[4];
@@ -236,7 +245,15 @@ typedef struct ExpCePhaseDef {
      * 0-based slots), e.g. 6 games / 5 opponents in groups of 6 */
     uint8_t band_size, band_groups, band_per_group;
     uint8_t ntpl_rounds, ntpl_matches;
-    uint8_t tpl[16][8][2];
+    /* JSON "cross_template":true with "round_template": drawn groups of equal size whose slots are numbered
+     * group by group (group*size+slot); the template holds ONLY matches between different groups (each club
+     * meets every club of the other groups once). Every result counts in the table of each club's own group. */
+    uint8_t cross_tpl;
+    uint8_t paired_pots;   /* cross_template: pots of 4 = 2 pairs of rivals (same state); each pair into one half {A,B}|{C,D} */
+    /* JSON "take":[from,to] on a TABLE phase fed by source_phase: only the qualifiers from..to (1-based, record order
+     * of the source) enter, e.g. the clubs ranked 5th and 6th of two groups play a separate relegation table. */
+    uint8_t take_from, take_to;
+    uint8_t tpl[16][16][2];
     uint32_t joint_rounds; /* 1-based immutable two-group template in definition pool */
     /* v00.13.357 CONSTRAINED_POTS data (pool entry, 1-based, 0 none);
      * draw_day: the first edition's draw is not made before this day */
@@ -371,7 +388,13 @@ typedef struct ExpCeDef {
      * Entrants/ranks/seed/join phase already persist in the existing edition. */
     /* Draw of a seeded bracket after the first edition: the entry seeds are shuffled inside consecutive
      * pots of these sizes (the draw is derived from the edition, so it survives SAVE/CONTINUE). */
-    uint8_t nentry_draw,entry_draw[4];
+    uint8_t nentry_draw,entry_draw[16];
+    uint8_t auto_split_size2,auto_split_to2;   /* optional second tier: the next size2 go to `to`, the rest to to2 */
+    uint8_t auto_split_on,auto_split_from,auto_split_size,auto_split_to; /* of the entrants marked join_phase=from, the `size` lowest-rated stay, the rest join at `to` */
+    uint8_t entry_draw_from;   /* seeds 1..entry_draw_from are never drawn (fixed order) */
+    /* frozen rating (CBF RNC points): inside each join_phase group the seeds follow it (high = seed 1) */
+    uint16_t nrating;
+    struct {uint32_t club;uint32_t points;} rating[256];
     /* Small cups whose pairings follow the results (EXP_CE_LAYOUT_*). Entrants keep their source order. */
     uint8_t layout;
     /* Only records who qualified (a competition not played yet in the game): no fixtures. */
@@ -380,6 +403,8 @@ typedef struct ExpCeDef {
      * by other competitions; 0 = no merged ranking. */
     uint8_t rank_phase;
     uint8_t seeded_bracket; /* opt-in strict SOURCES graph: entry seeds + preceding-round winners */
+    uint8_t first_start_phase; /* the FIRST edition (first_year) opens at this phase: the earlier rounds were played before START (0 = phase 0) */
+    uint8_t seeded_n;       /* with seeded_bracket: the graph covers only the first seeded_n phases, the rest are DRAW (0 = all) */
     /* Opt-in regional rank source for a seeded single-elimination path.
      * Explicit globally ranked slots; each path stores normal entrant provenance. */
     uint8_t regional_rank_n,regional_rank_each,regional_rank_extra,regional_rank_slots_n;
@@ -440,6 +465,7 @@ typedef struct ExpCeDef {
     ExpCePhaseDef playout;
     uint8_t title_regular;        /* league finals that award nothing: the champion stays the regular leader */
     uint8_t renew_same;           /* native only division with no movement: next edition, same clubs */
+    uint8_t renew_by_ranks;       /* native pyramid: next editions exchange clubs by final ranking */
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
                                      champion remains the regular-season leader */

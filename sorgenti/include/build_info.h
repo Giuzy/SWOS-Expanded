@@ -407,7 +407,9 @@
 /* v00.13.409: the off-file pool clubs (e.g. ITALY_POOL.json) are loaded in the CE
  * catalogue; Italian pool squads filled to 30 with TEST players. */
 /* v00.13.410: career header shows the next league season once the last one is archived. */
-#define SWOS_EXPANDED_VERSION "00.13.410"
+/* v00.13.411: Brazil Serie A and B in the Competition Engine; native pyramids can renew by final ranking. */
+/* v00.13.412: Brazil Serie C and D; two-legged knockout rounds already played, seeding by campaign. */
+#define SWOS_EXPANDED_VERSION "00.13.412"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

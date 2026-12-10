@@ -14,7 +14,7 @@
 /* The OG-only auxiliary registry must accept the 30-club Argentina/MLS
  * divisions. It stores membership only; native OG owns the real fixtures.
  * The retired LWE fixture generator remains separately limited to 24. */
-#define LIVE_MAX_LEAGUE_CLUBS 48u
+#define LIVE_MAX_LEAGUE_CLUBS 192u /* as the CE entrant limit: Brazil Serie D has 96 */
 #define NATIVE_FIXTURE_MAX_CLUBS 24u
 /* Canonical OpenSWOS pairing tables: also used by DIY league fixtures.
  * The odd-sized tables are installed by FixtureRounds_Install at startup. */

@@ -42,9 +42,10 @@ void *swos_io_alloc(uint32_t n){return malloc(n);}
 void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==45u && slot>=256u)return (uint16_t)((105u<<8)|(slot&255u));
+    if(c==46u && slot>=256u)return (uint16_t)((106u<<8)|(slot&255u));
     if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));

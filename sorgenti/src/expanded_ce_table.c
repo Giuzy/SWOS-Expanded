@@ -436,6 +436,28 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++historical;
     }
     tb_rows_free(&tr);}
+    if(!n && rules->carry_stage && EXP_CE_STAGE_GROUP(rules->carry_stage)==EXP_CE_CROSS_GROUP &&
+       EXP_CE_STAGE_GROUP(stage)>=1u && EXP_CE_STAGE_GROUP(stage)<EXP_CE_CROSS_GROUP) {
+        /* cross-only groups ("cross_template"): the group has no matches of its own stage; its members are
+         * the clubs whose group (1..) the cross fixtures carry in the top bytes of key.tie (home<<24, away<<16) */
+        TbRows tr;uint32_t z;
+        const uint32_t grp=EXP_CE_STAGE_GROUP(stage);
+        tb_rows(r,edition,rules->carry_stage,&tr);
+        for(z=0;z<TB_COUNT(tr,r);++z) {
+            const ExpandedUniversalFixture *f=&r->fixtures[TB_AT(tr,z)];
+            const uint32_t hg=(f->key.tie>>24)&0xFFu,ag=(f->key.tie>>16)&0xFFu;
+            if(f->key.stage!=rules->carry_stage || !ExpandedEditionKey_Equal(f->key.edition,edition))continue;
+            if(hg==grp && row_find(rows,n,f->home)<0) {
+                if(n==capacity){tb_rows_free(&tr);return 0;}
+                memset(&rows[n],0,sizeof rows[n]);rows[n++].club=f->home;
+            }
+            if(ag==grp && row_find(rows,n,f->away)<0) {
+                if(n==capacity){tb_rows_free(&tr);return 0;}
+                memset(&rows[n],0,sizeof rows[n]);rows[n++].club=f->away;
+            }
+        }
+        tb_rows_free(&tr);
+    }
     if(rules->carry_stage && rules->carry_stage!=stage && n) {   /* split league or shared inter-group stage */
         TbCtx cc=c;
         TbRows tr;uint32_t z;

@@ -78,9 +78,10 @@ void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 const char *World_Tag(void){return "2627";}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==45u && slot>=256u)return (uint16_t)((105u<<8)|(slot&255u));
+    if(c==46u && slot>=256u)return (uint16_t)((106u<<8)|(slot&255u));
     if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
@@ -188,6 +189,10 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
             if((v>>24)&1u){ph=5u;pa=4u;}else{ph=3u;pa=5u;}
         }
     }
+    if(f->key.edition.competition.stable_competition==3026434u && ((f->key.edition.start_day/365)&1)==0) {   /* Amazonense: the club with the highest id always wins -> same champion of both turns */
+        const int hw=f->home.stable_club>f->away.stable_club;
+        home=hw?2u:0u;away=hw?0u:2u;ph=pa=0u;flags=0u;
+    }
     w->score=(ExpandedFixtureScore){home,away,ph,pa,flags};
     w->valid=1u;
     return 1;
@@ -198,6 +203,41 @@ static int ok_done(void *u,const ExpandedUniversalRegistry *r,
                    const ExpandedUniversalFixture *f,const ExpandedUniversalCompletion *p)
 {(void)u;(void)r;(void)f;(void)p;return 1;}
 static const ExpandedUniversalOps OPS={ok_claim,og_mock,ok_done,NULL,NULL,NULL};
+static uint32_t s_am_walk,s_am_normal,s_am_seen[64],s_am_nseen;
+/* Amazonense (3026434): checked while the edition is COMPLETED (archiving prunes its fixtures). Same club winning both
+ * turns -> no fixture of the championship final (phase 8) and that club is champion; different clubs -> two-leg final. */
+static void am_check(void)
+{
+    uint32_t k;
+    for(k=0u;k<ExpCe_EditionCount();++k) {
+        const ExpCeEdition *x=ExpCe_EditionAt(k);
+        uint32_t q,top=0u,fin=0u,z,ph3=0xffffffffu;
+        ExpandedClubKey w3={0},l3,w7={0},l7;
+        ExpCeMatchRules mr;
+        const int biased=((x->key.start_day/365)&1)==0;
+        if(x->def_id!=3026434u || x->state!=EXP_CE_ED_COMPLETED)continue;
+        for(z=0u;z<s_am_nseen && s_am_seen[z]!=(uint32_t)x->key.start_day;++z){}
+        if(z<s_am_nseen)continue;
+        assert(s_am_nseen<64u);s_am_seen[s_am_nseen++]=(uint32_t)x->key.start_day;
+        for(q=0u;q<x->nentrants;++q)if(x->entrants[q].club.stable_club>top)top=x->entrants[q].club.stable_club;
+        for(q=0u;q<R()->fixture_count;++q) {
+            if(!ExpandedEditionKey_Equal(R()->fixtures[q].key.edition,x->key))continue;
+            if(EXP_CE_STAGE_PHASE(R()->fixtures[q].key.stage)==8u)++fin;
+            if(EXP_CE_STAGE_PHASE(R()->fixtures[q].key.stage)==3u)ph3=q;
+        }
+        assert(x->nfinal>=2u && ph3!=0xffffffffu && ExpCe_RulesForFixture(&R()->fixtures[ph3],&mr,NULL));
+        assert(ExpCeTie_Resolve(R(),x->key,EXP_CE_STAGE(3u,EXP_CE_KO_GROUP),1u,&mr,&w3,&l3)==EXP_CE_TIE_DECIDED);
+        assert(ExpCeTie_Resolve(R(),x->key,EXP_CE_STAGE(7u,EXP_CE_KO_GROUP),1u,&mr,&w7,&l7)==EXP_CE_TIE_DECIDED);
+        if(w3.stable_club==w7.stable_club) {
+            assert(fin==0u && x->final_order[0]==w3.stable_club);
+            if(biased)assert(x->final_order[0]==top);
+            ++s_am_walk;
+        } else {
+            assert(!biased && fin==2u && (x->final_order[0]==w3.stable_club || x->final_order[0]==w7.stable_club));
+            ++s_am_normal;
+        }
+    }
+}
 /* Same lifecycle policy as the game's FORWARD (expanded_universal_live.c): the CE
  * tick runs once at each civil day and once more when that day's results are in
  * (closes phases, may add same-day fixtures), NOT once per match (that made the
@@ -225,6 +265,7 @@ static void run_until(int32_t until)
             assert(changes>=0);
             if(changes>0)continue;       /* phase closed: new fixtures of the same day */
         }
+        am_check();
         if(today>=until)return;
         R()->scheduler.clock.day_index=today+1;
     }
@@ -276,8 +317,11 @@ static int load_clubs(void)
         bytes=(char *)malloc((size_t)size+1u);
         if(!bytes || fread(bytes,1,(size_t)size,f)!=(size_t)size){free(bytes);fclose(f);continue;}
         fclose(f);bytes[size]=0;
-        {   char cn[64];   /* club files only (country_name present); guest and pool files are not leagues */
-            if(mjson_get_string(bytes,(int)size,"$.country_name",cn,(int)sizeof cn)<=0 ||
+        {   char cn[64];   /* club files (country_name present) and the off-file pool files, as the runtime adapter */
+            int pool=0;
+            for(uint32_t q=0;q<sizeof s_test_pools/sizeof s_test_pools[0];++q)
+                if(!strcmp(de->d_name,s_test_pools[q].json))pool=1;
+            if((!pool && mjson_get_string(bytes,(int)size,"$.country_name",cn,(int)sizeof cn)<=0) ||
                mjson_find(bytes,(int)size,"$.teams",&arr,&al)!=MJSON_TOK_ARRAY){free(bytes);continue;}
         }
         (void)cname;
@@ -826,6 +870,8 @@ int main(void)
         }
     }
     check_argentina_cups();
+    printf("CE_AMAZONENSE_SAME_CLUB_WALKOVER walkover_editions=%u normal_editions=%u\n",(unsigned)s_am_walk,(unsigned)s_am_normal);
+    assert(s_am_walk>=1u && s_am_normal>=1u);
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

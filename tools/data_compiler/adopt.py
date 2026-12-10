@@ -339,34 +339,83 @@ def _assign_days(matches, dates, last):
     return list(best)
 
 
-def league_programme(root, number, start, notes):
-    """table_start_history of a double round robin: real results before the cutoff, the postponed matches on
+def country_clubs(root, number):
+    """{club name: club key} of every club of a logical country, also those in its extra team files."""
+    world = root / 'data_json/worlds/2627'
+    manifest = world / 'competitions/team_files.json'
+    segment = {e['number']: e['country'] for e in _load(manifest).get('files', []) if 'country' in e}         if manifest.is_file() else {}
+    out = {}
+    for f in sorted((world / 'teams').glob('*.json')):
+        doc = _load(f)
+        file_number = doc.get('country')
+        if segment.get(file_number, file_number) != number:
+            continue
+        for t in doc.get('teams', []):
+            ordinal = t['team']['team_ordinal'] + (256 if file_number in segment else 0)
+            out.setdefault(t['team']['team_name'], '%d:%d' % (number, ordinal + 1))
+    return out
+
+
+def spread_days(programme, scores):
+    """No club on two days in a row: two matches still to play of the same round exchange their dates when
+    that lowers the number of such cases. The dates and the results already played never change."""
+    import datetime
+
+    def close():
+        seen = {}
+        for (r, h, a), d in list(programme.items()) + [(k, v[0]) for k, v in scores.items()]:
+            for club in (h, a):
+                seen.setdefault(club, []).append(datetime.date.fromisoformat(d))
+        return sum(1 for days in seen.values() for x, y in zip(sorted(days), sorted(days)[1:]) if (y - x).days < 2)
+
+    best = close()
+    keys = sorted(programme)
+    for i, one in enumerate(keys):
+        for two in keys[i + 1:]:
+            if not best:
+                return
+            if one[0] != two[0] or programme[one] == programme[two]:
+                continue
+            programme[one], programme[two] = programme[two], programme[one]
+            now = close()
+            if now < best:
+                best = now
+            else:
+                programme[one], programme[two] = programme[two], programme[one]
+
+
+def league_programme(root, number, start, notes, work=None):
+    """table_start_history of a round robin (start["meetings"], 2 when absent): real results before the cutoff, the postponed matches on
     their published recovery dates, the other rounds on their round dates (pairings completed by the rules of
-    the round robin, second leg mirrored). -> (entrant keys, history)"""
+    the round robin, second leg mirrored). The clubs are those of the name map (one division of the country).
+    -> (entrant keys, history)"""
     import datetime
     day = datetime.date.fromisoformat
-    teams = _load(next(p for p in (root / 'data_json/worlds/2627/teams').glob('*.json')
-                       if _load(p).get('country') == number))['teams']
-    by_name = {t['team']['team_name']: t['team']['team_ordinal'] for t in teams}
-    n = len(teams)
-    ordinal = {src: by_name[dst] for src, dst in start['names'].items()}
-    if len(ordinal) != n or len(set(ordinal.values())) != n:
-        raise ValueError('name map must cover the %d clubs once' % n)
+    clubs = country_clubs(work or root, number)      # a new division's clubs exist in the work tree
+    n = len(start['names'])
+    keys = sorted((clubs[dst] for dst in start['names'].values()), key=lambda k: int(k.split(':')[1]))
+    if len(set(keys)) != n or n % 2:
+        raise ValueError('name map must give %d different clubs' % n)
+    ordinal = {src: keys.index(clubs[dst]) for src, dst in start['names'].items()}
     cutoff = day(start['cutoff'])
     results = {}
     scores = {}
     for m in _pointer(root, start['results']):
-        r = int(m['phase']) - 1
+        r = int(m.get('round', m.get('phase'))) - 1
         h, a = ordinal[m['home']], ordinal[m['away']]
+        hg, ag = m['score'] if 'score' in m else (m['homeGoals'], m['awayGoals'])
         if day(m['date']) >= cutoff:
             raise ValueError('result on or after the cutoff')
         results.setdefault(r, []).append((h, a))
-        scores[(r, h, a)] = (m['date'], int(m['homeGoals']), int(m['awayGoals']))
+        scores[(r, h, a)] = (m['date'], int(hg), int(ag))
     first = complete_round_robin(n, results)
-    rounds = first + [[(a, h) for h, a in ms] for ms in first]
+    rounds = first if start.get('meetings', 2) == 1 else first + [[(a, h) for h, a in ms] for ms in first]
     prefix = start['prefixRounds']
-    recovery = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['recovery'])}
     template = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['roundDates'])}
+    if 'recovery' in start:
+        recovery = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['recovery'])}
+    else:                          # a whole-season date list: what is not before the cutoff is still to play
+        recovery = {r: [d for d in dates if d >= cutoff] for r, dates in template.items()}
     last = [[] for _ in range(n)]
     for (r, h, a), (d, _, _) in scores.items():
         last[h].append(day(d))
@@ -388,10 +437,11 @@ def league_programme(root, number, start, notes):
             programme[(r, h, a)] = d.isoformat()
             last[h].append(d)
             last[a].append(d)
+    spread_days(programme, scores)
     fixtures = []
     for r, matches in enumerate(rounds):
         for h, a in matches:
-            row = {'round': r + 1, 'home': '%d:%d' % (number, h + 1), 'away': '%d:%d' % (number, a + 1)}
+            row = {'round': r + 1, 'home': keys[h], 'away': keys[a]}
             if (r, h, a) in scores:
                 row['date'], row['hg'], row['ag'] = scores[(r, h, a)]
             else:
@@ -402,7 +452,6 @@ def league_programme(root, number, start, notes):
     notes.append('CAMPIONATO %d: %d risultati reali, %d recuperi, %d gare successive' % (
         number, len(scores), sum(1 for f in fixtures if f.get('postponed')),
         sum(1 for f in fixtures if f['round'] > prefix)))
-    keys = ['%d:%d' % (number, i + 1) for i in range(n)]
     return keys, {'cutoff': start['cutoff'], 'groups': [
         {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}]}
 
@@ -613,6 +662,56 @@ def ce_definitions(work, country, approval, notes):
     return written
 
 
+def group_programme(root, work, number, definition, spec, notes):
+    """A first phase of groups completely played before the cutoff, optionally with the first knockout round
+    played too (spec["knockout"]: two-legged ties). -> (entrants [(key, group)], table history, KO witnesses)"""
+    clubs = country_clubs(work, number)
+    keys = {label: clubs[name] for label, name in spec['names'].items()}
+    if len(set(keys.values())) != len(keys):
+        raise ValueError('name map gives the same club twice')
+    cutoff = spec['cutoff']
+    groups = {}
+    for m in _pointer(root, spec['results']):
+        if m['date'] >= cutoff:
+            raise ValueError('result on or after the cutoff')
+        groups.setdefault(int(m['group']), []).append(m)
+    entrants, history = [], []
+    for g in sorted(groups):
+        members = sorted({keys[m[side]] for m in groups[g] for side in ('home', 'away')},
+                         key=lambda k: int(k.split(':')[1]))
+        entrants += [(k, g) for k in members]
+        matches = sorted(groups[g], key=lambda m: (m['round'], m['date'], m['home']))
+        history.append({'prefix_rounds': matches[-1]['round'], 'deductions': [], 'fixtures': [
+            {'round': m['round'], 'home': keys[m['home']], 'away': keys[m['away']], 'date': m['date'],
+             'hg': m['score'][0], 'ag': m['score'][1]} for m in matches]})
+    if sorted(groups) != list(range(1, len(groups) + 1)) or len(entrants) != len(keys):
+        raise ValueError('groups do not cover the %d clubs once' % len(keys))
+    witnesses = []
+    ko = spec.get('knockout')
+    if ko:
+        table = {t['group']: [keys[r['label']] for r in t['rows']] for t in _pointer(root, ko['standings'])}
+        ties = {frozenset(keys[leg[side]] for leg in t['legs'] for side in ('home', 'away')): t
+                for t in _pointer(root, ko['results'])}
+        for index, tie in enumerate(definition['phases'][ko['phase'] - 1]['ties'], 1):
+            pair = frozenset(table[tie[side]['group'][0]][tie[side]['group'][1] - 1] for side in ('home', 'away'))
+            real = ties.pop(pair)
+            for leg, m in enumerate(real['legs'], 1):
+                row = {'club_start': True, 'year': spec['year'], 'phase': ko['phase'], 'tie': index, 'leg': leg,
+                       'date': m['date'], 'home': keys[m['home']], 'away': keys[m['away']],
+                       'hg': m['score'][0], 'ag': m['score'][1], 'pre_start': True}
+                if leg == 2 and real.get('penalties'):
+                    pens = real['penalties']
+                    if isinstance(pens, dict):
+                        pens = pens['score'] if pens['home'] == m['home'] else pens['score'][::-1]
+                    row['pens'] = pens
+                witnesses.append(row)
+        if ties:
+            raise ValueError('%d played ties do not match the bracket' % len(ties))
+    notes.append('CAMPIONATO %d: %d gironi, %d risultati reali, %d gare di eliminazione gia giocate' % (
+        number, len(history), sum(len(h['fixtures']) for h in history), len(witnesses)))
+    return entrants, {'cutoff': cutoff, 'groups': history}, witnesses
+
+
 def native_leagues(work, country, approval, notes, root=ROOT):
     """approval['nativeLeagues']: the league row gets its CE definition. A row that already has one is never
     overwritten. -> definitions added"""
@@ -622,6 +721,12 @@ def native_leagues(work, country, approval, notes, root=ROOT):
     path = competitions_dir(work) / 'league_calendar.json'
     doc = _load(path)
     added = 0
+    for name in sorted({x['row'] for x in rows if x.get('division', 0)}):
+        family = [r for r in doc['leagues'] if r['id'] == name]
+        if len(family) == 1 and 'division' not in family[0]:
+            import evidence_publish          # one row for the whole pyramid: one row per division first
+            evidence_publish.division_rows(work, family[0]['team_number'], family[0]['comp_id'], notes)
+            doc = _load(path)
     for spec in rows:
         row = next((r for r in doc['leagues'] if r['id'] == spec['row']
                     and r.get('division', spec.get('division', 0)) == spec.get('division', 0)), None)
@@ -631,11 +736,15 @@ def native_leagues(work, country, approval, notes, root=ROOT):
         if row.get('native_ce_definition'):
             continue
         number, division = row['team_number'], spec.get('division', 0)
+        witnesses = []
         try:
-            if spec['start'].get('kind') == 'departments':
+            if spec['start'].get('kind') == 'groups':
+                entrants, history, witnesses = group_programme(root, work, number, spec['definition'],
+                                                               spec['start'], notes)
+            elif spec['start'].get('kind') == 'departments':
                 entrants, history = department_programme(root, work, number, spec['start'], approval, notes)
             else:
-                keys, history = league_programme(root, number, spec['start'], notes)
+                keys, history = league_programme(root, number, spec['start'], notes, work)
                 entrants = [(k, 0) for k in keys]
         except (KeyError, ValueError, StopIteration, OSError) as err:
             notes.append('BLOCCATO %s: programma %s non costruito (%s)' % (country, spec['row'], err))
@@ -647,6 +756,8 @@ def native_leagues(work, country, approval, notes, root=ROOT):
                                        'entrants': [dict({'club': k, 'source': 'VERIFIED'},
                                                          **({'group': g} if g else {})) for k, g in entrants]}
         definition['table_start_history'] = history
+        if witnesses:
+            definition['historical'] = witnesses
         row.update({'division': division, 'deferred_first_edition': True, 'native_ce_definition': definition})
         row.update(spec.get('calendar') or {})
         _replace_row(path, row)
@@ -695,8 +806,11 @@ def _test_player(uid, shirt, role):
             'goal_stats': [0, 0, 0, 0], 'form': 0}
 
 
+SQUAD_TARGET = 26      # user rule 09/12/2026: TEST players complete a squad only up to 26 (never remove or overwrite real players)
+
+
 def fill_test_squads(root=ROOT, numbers=None, complete=()):
-    """Every club that has TEST players gets TEST reserves up to 30. Real players are never touched.
+    """Every club that has TEST players gets TEST reserves up to SQUAD_TARGET (26: user rule 09/12/2026, was 30). Real players are never touched.
     numbers: the logical countries to do (None: all). complete: countries whose real clubs are all filled,
     also those whose real squad is only partial. -> (clubs filled, players added)"""
     world = root / 'data_json/worlds/2627'
@@ -718,7 +832,7 @@ def fill_test_squads(root=ROOT, numbers=None, complete=()):
             if number not in complete and not any(p['player_name'] == 'TEST' for p in t['players']):
                 continue
             old = by.get(t['uuid'], {}).get('extra_players', [])
-            need = 30 - len(t['players']) - len(old)
+            need = SQUAD_TARGET - len(t['players']) - len(old)
             if need <= 0:
                 continue
             taken = {p['shirt_number'] for p in t['players'] + old}
@@ -751,7 +865,7 @@ def fill_test_squads(root=ROOT, numbers=None, complete=()):
             if len(real) >= 16:
                 continue
             old = roster.get('extra_players', [])
-            need = 14 - len(old)
+            need = SQUAD_TARGET - 16 - len(old)
             if need <= 0:
                 continue
             taken = set(range(1, 17)) | {r[2] for r in real} | {bytes.fromhex(x)[2] for x in old}

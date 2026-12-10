@@ -26,6 +26,11 @@ static void regional_rank_test(void)
     rows[9].goals_for=rows[11].goals_for;
     assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));
     assert(!memcmp(saved,out,sizeof out));
+    /* tie on rank, GD, GF: wins, then away goals, then the lot decide */
+    rows[9].wins=5;assert(ExpCeRegionalRank_Select(rows,12,6,1,2,out,8) && out[7].club==rows[9].club);
+    rows[9].wins=0;rows[11].away_goals=3;assert(ExpCeRegionalRank_Select(rows,12,6,1,2,out,8) && out[7].club==rows[11].club);
+    rows[11].away_goals=0;rows[9].lot=7;rows[11].lot=9;assert(ExpCeRegionalRank_Select(rows,12,6,1,2,out,8) && out[7].club==rows[9].club);
+    rows[9].lot=0;rows[11].lot=0;
     rows[9].goals_for=44;
     rows[7].goals_for=44;
     assert(!ExpCeRegionalRank_Select(rows,12,6,1,2,out,8));

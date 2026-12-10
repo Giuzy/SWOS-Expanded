@@ -2129,3 +2129,14 @@ Schema finale scelto dall'utente il 10/12/2026 (sostituisce STATE LEAGUES con co
 - Provato: simulazione senza finestra di due stagioni (nessun blocco, nessun crash), test CE data/engine PASS. NON provati: SAVE/CONTINUE con queste edizioni, gioco a mano.
 - Finale Copa Espirito Santo: ospita la vincente della semifinale 2 (nel 2026 il Vitoria, richiesta utente 10/12). Nelle edizioni successive vale lo stesso posto nel tabellone.
 - Verificato nel gioco senza finestra: World e calendario/View Competition (carriera Vitoria ES), SAVE su EXIT, CONTINUE CAREER e avvio della finale.
+
+## 10/12/2026 — Brasile (6): regole che mancavano
+
+- `match.rank_tiebreak` 3: doppia sfida decisa sui punti, non sui gol; a pari punti passa il meglio classificato (Acreano, semifinali).
+- `match.rank_tiebreak` 4: spareggio sommato alla prima fase (punti, vittorie, differenza reti, gol); a parita' si salva il meglio classificato, ospite del ritorno (Goiano, 10a-11a). La partita ormai inutile viene comunque giocata: limite del motore, non cambia chi retrocede.
+- `seeded_bracket`: dopo le fasi del tabellone sono ammesse sfide fisse tra vincenti o perdenti (Copa Rio, finale 3o posto; `seeded_phases` 4).
+- Copa Sul-Sudeste: per il Rio Grande do Sul campione statale piu' seconda della Copa FGF.
+- Copa do Brasil: `entry_draw` sorteggia dentro le urne dal 2027; finestre sulle date base del calendario CBF 2027 del 09/10/2026 (le seconde finestre per alcuni club non sono modellate).
+- Paulistao 2027: `first_edition_days` con le 8 giornate della tabella FPF del 25/11/2026.
+- Copa do Nordeste: esclusione Libertadores/Sudamericana (`not_members_of`) e coppie dello stesso stato in A/B o C/D (`paired_pots`) erano gia' attive; la nota della scheda era superata.
+- Ancora mancanti: trofei onorifici di provincia (Mineiro, Cearense, Goiano) senza effetto sportivo confermato; format 2027 non pubblicati (Roraima, Pernambuco); accoppiamenti non documentati (Ceara', Amazonas, Mato Grosso do Sul, Sergipe, Rio Grande do Sul); date Amazonense e fasi finali Paulistao non pubblicate.

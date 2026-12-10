@@ -120,7 +120,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FPF 2026 format (dossier): 8 rounds, top 8, single QF and SF, two-leg final, 2 down. GAME_TEMPLATE calendar of the 8 rounds. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+   "regolamento": "FPF 2026 format (dossier): 8 rounds, top 8, single QF and SF, two-leg final, 2 down. The 8 round dates of 2027 are the FPF table published on 25/11/2026; knockout dates not published (game template). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -478,7 +478,7 @@
     "THIRD PLACE",
     "FINAL"
    ],
-   "regolamento": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (aggregate, then the better regular rank advances), single final and single third-place match decided by penalties, 2 down. NOT MODELLED: the REC compares semi-final points and does not use goal difference (the engine uses the aggregate score). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (points over the two legs, goal difference ignored; level on points the better regular rank advances), single final and single third-place match decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -1181,7 +1181,7 @@
     "FIFTH PLACE FINAL",
     "RELEGATION PLAY-OFF"
    ],
-   "regolamento": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. NOT MODELLED: the REC plays the 10th-11th play-off only if the gap in points is 6 or less (and stops after the first leg if the gap exceeds 3), the engine always plays it in full; interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). NOT MODELLED: when the 11th can no longer catch up the REC does not play the remaining match, the game plays it anyway (it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -1357,7 +1357,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF calendar 2027 (6 Jan-5 Dec; fifth phase 24/02, 03/03, 17/03, 21/04; round of 16 12/05, 02/06, 20/06, 23/06; the last five dates on weekends) - the dates of phases 1-4, quarter-finals and semi-finals are game approximations. CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fixed pot pairing (seed k v 81-k) instead of a random draw inside the pots; fifth phase pots by rank of the Serie A clubs; from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs (the regional-cup and prior-champion places will join with those cups).",
+   "regolamento": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12 (the second windows CBF reserves for some clubs are not modelled). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fifth phase pots by rank of the Serie A clubs; from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs (the regional-cup and prior-champion places will join with those cups). From 2027 the ties are drawn at random inside the pots.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "CUP_RUNNER_UP",
@@ -1367,12 +1367,13 @@
    ],
    "prima_edizione_in_gioco": 2026,
    "date": {
-    "prima": "01-06",
-    "ultima": "12-12"
+    "prima": "01-05",
+    "ultima": "12-10"
    },
    "giorni_di_gioco": [
-    "SAT,SUN",
-    "TUE,WED,THU"
+    "SUN",
+    "SUN,WED",
+    "WED"
    ],
    "evoluzione_1996_2026": "?",
    "cambio_stagione": {
@@ -1393,9 +1394,10 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF REC Copa Sul-Sudeste 2026 arts 2,5,12-19 (dossier regionalRegulationBlock3): 12 clubs, 2 groups of 6, each club plays the 6 clubs of the other group (3 home 3 away), top 2 of each group to two-leg semi-finals (A1-A2, B1-B2), two-leg final; the winner enters the third phase of the Copa do Brasil. 2027 dates: 24 March-13 June (CBF calendar). Places: the state champions of MG, PR, RJ, RS, SC, SP and the next eligible of the same state.",
+   "regolamento": "CBF REC Copa Sul-Sudeste 2026 arts 2,5,12-19 (dossier regionalRegulationBlock3): 12 clubs, 2 groups of 6, each club plays the 6 clubs of the other group (3 home 3 away), top 2 of each group to two-leg semi-finals (A1-A2, B1-B2), two-leg final; the winner enters the third phase of the Copa do Brasil. 2027 dates: 24 March-13 June (CBF calendar). Places: the state champions of MG, PR, RJ, RS, SC, SP and the next eligible of the same state. Rio Grande do Sul: the champion and the Copa FGF runner-up (FGF Copa FGF 2026 REC).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
+    "CUP_RUNNER_UP",
     "LEAGUE_RANK"
    ],
    "prima_edizione_in_gioco": 2027,
@@ -1430,7 +1432,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA); CONMEBOL exclusion and same-state opposite-group draw constraints are NOT modelled yet.",
+   "regolamento": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LEAGUE_RANK"
@@ -1638,7 +1640,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth (links to be closed with Serie D/regional cups). 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game.",
+   "regolamento": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth. 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1711,7 +1713,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FCF Copa Santa Catarina 2026: 9 clubs, single round robin (8 matches each), top 4 to two-leg semi-finals and a two-leg final. Winner: Copa do Brasil or Serie D (FCF choice procedure pending).",
+   "regolamento": "FCF Copa Santa Catarina 2026: 9 clubs, single round robin (8 matches each), top 4 to two-leg semi-finals and a two-leg final. Winner: Copa do Brasil or Serie D (game rule: the winner takes the Serie D place, the runner-up the Copa do Brasil one).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -2002,9 +2004,10 @@
     "ROUND OF 16",
     "QUARTER-FINALS",
     "SEMI-FINALS",
+    "THIRD PLACE",
     "FINAL"
    ],
-   "regolamento": "FERJ Copa Rio de Profissionais 2026: 24 clubs, all ties two legs (aggregate then penalties): 16 clubs in the first round, the 8 clubs of the state first division enter in the round of 16, then quarter-finals, semi-finals and a two-leg final. The third-place tie is not modelled. Winner and runner-up choose among Copa do Brasil, Serie D and Sul-Sudeste (links pending). 2026: real bracket; first-round matches before 1 July are loaded as real results (Goytacaz v America by walkover), the rest is played in the game.",
+   "regolamento": "FERJ Copa Rio de Profissionais 2026: 24 clubs, all ties two legs (aggregate then penalties): 16 clubs in the first round, the 8 clubs of the state first division enter in the round of 16, then quarter-finals, semi-finals and a two-leg final. A two-leg third-place tie is played by the beaten semi-finalists. Winner and runner-up choose among Copa do Brasil, Serie D and Sul-Sudeste (game rule: the winner takes the Serie D place, the runner-up the Copa do Brasil one). 2026: real bracket; first-round matches before 1 July are loaded as real results (Goytacaz v America by walkover), the rest is played in the game.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -2012,7 +2015,7 @@
    "prima_edizione_in_gioco": 2026,
    "date": {
     "prima": "06-17",
-    "ultima": "09-17"
+    "ultima": "09-27"
    },
    "giorni_di_gioco": {
     "weekdays": "TUE,WED",

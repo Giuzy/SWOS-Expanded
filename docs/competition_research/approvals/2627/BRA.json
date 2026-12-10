@@ -5800,671 +5800,672 @@
    "viewer_order": 25
   },
   {
-   "id": 3024130,
-   "name": "CAMPEONATO GAUCHO",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3 is a GAME RULE, the dossier does not give it); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
+    "id": 3024130,
+    "name": "CAMPEONATO GAUCHO",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3, as played in 2026); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
+    },
+    "table": {
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
+      {
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 2,
+        "meetings": 1,
+        "pairing": "POTS",
+        "window": {
+          "first": "01-10",
+          "last": "02-18",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 5,
+        "cross_template": true,
+        "round_template": [
+          [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              9,
+              5
+            ]
+          ],
+          [
+            [
+              7,
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          [
+            [
+              0,
+              8
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          [
+            [
+              9,
+              0
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          [
+            [
+              0,
+              10
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          [
+            [
+              11,
+              0
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        ],
+        "qualify_best": 2
+      },
+      {
+        "name": "RELEGATION GROUP",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 2,
+        "pairing": "LISTED",
+        "window": {
+          "first": "02-20",
+          "last": "03-10",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 1,
+        "source_phase": 1,
+        "take_from": 9,
+        "take_to": 12
+      },
+      {
+        "name": "QUARTER-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-12",
+          "last": "03-18",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
+      },
+      {
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "best": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "best": [
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "home": {
+              "best": [
+                2,
+                2
+              ]
+            },
+            "away": {
+              "best": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-20",
+          "last": "03-30",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true
+      },
+      {
+        "name": "FAROUPILHA SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "best_loser": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "best_loser": [
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "home": {
+              "best_loser": [
+                2,
+                2
+              ]
+            },
+            "away": {
+              "best_loser": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "04-01",
+          "last": "04-10",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true
+      },
+      {
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                3,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                3,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "04-12",
+          "last": "04-24",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
+      },
+      {
+        "name": "FAROUPILHA FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                4,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                4,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "04-26",
+          "last": "05-08",
+          "weekdays": "WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true
+      }
     ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 2,
-     "meetings": 1,
-     "pairing": "POTS",
-     "window": {
-      "first": "01-10",
-      "last": "02-18",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 5,
-     "cross_template": true,
-     "round_template": [
-      [
-       [
-        0,
-        6
-       ],
-       [
-        7,
-        1
-       ],
-       [
-        2,
-        10
-       ],
-       [
-        11,
-        3
-       ],
-       [
-        4,
-        8
-       ],
-       [
-        9,
-        5
-       ]
-      ],
-      [
-       [
-        7,
-        0
-       ],
-       [
-        1,
-        6
-       ],
-       [
-        11,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         2
-       ],
-       [
-        3,
-        10
-       ],
-       [
-        9,
-        4
-       ],
-       [
-        5,
-        8
-       ]
       ],
-      [
-       [
-        0,
-        8
-       ],
-       [
-        9,
-        1
-       ],
-       [
-        2,
-        6
-       ],
-       [
-        7,
-        3
-       ],
-       [
-        4,
-        10
-       ],
-       [
-        11,
-        5
-       ]
-      ],
-      [
-       [
-        9,
-        0
-       ],
-       [
-        1,
-        8
-       ],
-       [
-        7,
-        2
-       ],
-       [
-        3,
-        6
-       ],
-       [
-        11,
-        4
-       ],
-       [
-        5,
-        10
-       ]
-      ],
-      [
-       [
-        0,
-        10
-       ],
-       [
-        11,
-        1
-       ],
-       [
-        2,
-        8
-       ],
-       [
-        9,
-        3
-       ],
-       [
-        4,
-        6
-       ],
-       [
-        7,
-        5
-       ]
-      ],
-      [
-       [
-        11,
-        0
-       ],
-       [
-        1,
-        10
-       ],
-       [
-        9,
-        2
-       ],
-       [
-        3,
-        8
-       ],
-       [
-        7,
-        4
-       ],
-       [
-        5,
-        6
-       ]
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
       ]
-     ],
-     "qualify_best": 2
     },
-    {
-     "name": "RELEGATION GROUP",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 2,
-     "pairing": "LISTED",
-     "window": {
-      "first": "02-20",
-      "last": "03-10",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 1,
-     "source_phase": 1,
-     "take_from": 9,
-     "take_to": 12
-    },
-    {
-     "name": "QUARTER-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+    "final_ranking": [
       {
-       "home": {
-        "group": [
-         1,
-         1
+        "select": [
+          {
+            "winner": [
+              6,
+              1
+            ]
+          }
         ]
-       },
-       "away": {
-        "group": [
-         1,
-         4
-        ]
-       }
       },
       {
-       "home": {
-        "group": [
-         1,
-         2
+        "select": [
+          {
+            "loser": [
+              6,
+              1
+            ]
+          }
         ]
-       },
-       "away": {
-        "group": [
-         1,
-         3
-        ]
-       }
       },
       {
-       "home": {
-        "group": [
-         2,
-         1
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 4
+          }
         ]
-       },
-       "away": {
-        "group": [
-         2,
-         4
-        ]
-       }
       },
       {
-       "home": {
-        "group": [
-         2,
-         2
+        "select": [
+          {
+            "winner": [
+              7,
+              1
+            ]
+          }
         ]
-       },
-       "away": {
-        "group": [
-         2,
-         3
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-12",
-      "last": "03-18",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "best": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "best": [
-         2,
-         4
-        ]
-       }
       },
       {
-       "home": {
-        "best": [
-         2,
-         2
+        "select": [
+          {
+            "loser": [
+              7,
+              1
+            ]
+          }
         ]
-       },
-       "away": {
-        "best": [
-         2,
-         3
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-20",
-      "last": "03-30",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true
-    },
-    {
-     "name": "FAROUPILHA SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "best_loser": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "best_loser": [
-         2,
-         4
-        ]
-       }
       },
       {
-       "home": {
-        "best_loser": [
-         2,
-         2
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 5
+          }
         ]
-       },
-       "away": {
-        "best_loser": [
-         2,
-         3
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-01",
-      "last": "04-10",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+      },
       {
-       "home": {
-        "winner": [
-         3,
-         1
+        "select": [
+          {
+            "table": [
+              2,
+              1
+            ]
+          },
+          {
+            "table": [
+              2,
+              2
+            ]
+          },
+          {
+            "table": [
+              2,
+              3
+            ]
+          },
+          {
+            "table": [
+              2,
+              4
+            ]
+          }
         ]
-       },
-       "away": {
-        "winner": [
-         3,
-         2
-        ]
-       }
       }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-12",
-      "last": "04-24",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    },
-    {
-     "name": "FAROUPILHA FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         4,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         4,
-         2
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-26",
-      "last": "05-08",
-      "weekdays": "WED,THU,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     2
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        6,
-        1
-       ]
-      }
-     ]
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:79",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:81",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:82",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:84",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:85",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:86",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:87",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:9",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:16",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:35",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "191:18",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:311",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "select": [
+    "next_entrants": [
       {
-       "loser": [
-        6,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
-      {
-       "losers": 4
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "winner": [
-        7,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "loser": [
-        7,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
-      {
-       "losers": 5
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "table": [
-        2,
-        1
-       ]
+        "source": "LEAGUE_RANK",
+        "competition": 3024130,
+        "season_offset": 1,
+        "from": 1,
+        "to": 10
       },
       {
-       "table": [
-        2,
-        2
-       ]
-      },
-      {
-       "table": [
-        2,
-        3
-       ]
-      },
-      {
-       "table": [
-        2,
-        4
-       ]
+        "source": "LISTED",
+        "clubs": [
+          "46:83",
+          "46:80",
+          "46:79",
+          "46:81",
+          "46:82",
+          "46:84",
+          "46:85",
+          "46:86",
+          "46:87",
+          "46:9",
+          "46:16",
+          "46:35",
+          "191:18",
+          "46:311"
+        ],
+        "count": 2,
+        "rotate": {
+          "step": 2,
+          "offset": 0,
+          "random": 1
+        }
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:79",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:81",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:82",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:84",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:85",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:86",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:87",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:9",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:16",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:35",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "191:18",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:311",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3024130,
-     "season_offset": 1,
-     "from": 1,
-     "to": 10
-    },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:83",
-      "46:80",
-      "46:79",
-      "46:81",
-      "46:82",
-      "46:84",
-      "46:85",
-      "46:86",
-      "46:87",
-      "46:9",
-      "46:16",
-      "46:35",
-      "191:18",
-      "46:311"
-     ],
-     "count": 2,
-     "rotate": {
-      "step": 2,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "GAUCHO",
-   "viewer_order": 15
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "GAUCHO",
+    "viewer_order": 15
   },
   {
    "id": 3024386,
@@ -10985,932 +10986,935 @@
    "viewer_order": 37
   },
   {
-   "id": 3029250,
-   "name": "CAMPEONATO SERGIPANO",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. GAME RULE inferred from the 2026 edition (user information 09/12/2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "01-10",
-      "last": "02-21",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 7
+    "id": 3029250,
+    "name": "CAMPEONATO SERGIPANO",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. As played in 2026 (RSSSF Brasil se2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
     },
-    {
-     "name": "PLAY-IN",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+    "table": {
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
       {
-       "home": {
-        "group": [
-         1,
-         2
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         7
-        ]
-       }
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "01-10",
+          "last": "02-21",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 7
       },
       {
-       "home": {
-        "group": [
-         1,
-         3
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         6
-        ]
-       }
+        "name": "PLAY-IN",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                7
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                3
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                6
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                4
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                5
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "02-25",
+          "last": "02-28",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
       },
       {
-       "home": {
-        "group": [
-         1,
-         4
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         5
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "02-25",
-      "last": "02-28",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "best": [
-         1,
-         3
-        ]
-       }
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "best": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "home": {
+              "best": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "best": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-03",
+          "last": "03-10",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "source_table_phase": 1
       },
       {
-       "home": {
-        "best": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "best": [
-         1,
-         2
-        ]
-       }
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-14",
+          "last": "03-28",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
       }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-03",
-      "last": "03-10",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "source_table_phase": 1
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         2,
-         2
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-14",
-      "last": "03-28",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     1
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        4,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         1
-       ]
-      }
-     ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
+      ]
     },
-    {
-     "select": [
+    "final_ranking": [
       {
-       "loser": [
-        4,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "winner": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 3
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "loser": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 2
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 3
+          }
+        ]
+      },
       {
-       "rest": true
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 2
+          }
+        ]
+      },
+      {
+        "order": "INTERIM",
+        "select": [
+          {
+            "rest": true
+          }
+        ]
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:396",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:397",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:261",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:400",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:401",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:263",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:300",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:298",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:377",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:378",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3029250,
-     "season_offset": 1,
-     "from": 1,
-     "to": 8
+    ],
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:396",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:397",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:261",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:400",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:401",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:263",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:300",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:298",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:377",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:378",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:398",
-      "46:399",
-      "46:396",
-      "46:397",
-      "46:261",
-      "46:400",
-      "46:401",
-      "46:263",
-      "46:300",
-      "46:298",
-      "46:377",
-      "46:378"
-     ],
-     "count": 2,
-     "rotate": {
-      "step": 2,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "SERGIPANO",
-   "viewer_order": 34
+    "next_entrants": [
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3029250,
+        "season_offset": 1,
+        "from": 1,
+        "to": 8
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:398",
+          "46:399",
+          "46:396",
+          "46:397",
+          "46:261",
+          "46:400",
+          "46:401",
+          "46:263",
+          "46:300",
+          "46:298",
+          "46:377",
+          "46:378"
+        ],
+        "count": 2,
+        "rotate": {
+          "step": 2,
+          "offset": 0,
+          "random": 1
+        }
+      }
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "SERGIPANO",
+    "viewer_order": 34
   },
   {
-   "id": 3028994,
-   "name": "CAMPEONATO RORAIMENSE",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. NOT MODELLED: the 2027 format of 7 clubs is not published (the 2026 knockout structure is kept); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "01-23",
-      "last": "03-07",
-      "weekdays": "TUE,WED,SAT",
-      "rest": 1
-     },
-     "qualify": 4
+    "id": 3028994,
+    "name": "CAMPEONATO RORAIMENSE",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. The 2027 format of 7 clubs is not published: the 2026 one is used (user decision 10/12/2026); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
     },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+    "table": {
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
       {
-       "home": {
-        "group": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         4
-        ]
-       }
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "01-23",
+          "last": "03-07",
+          "weekdays": "TUE,WED,SAT",
+          "rest": 1
+        },
+        "qualify": 4
       },
       {
-       "home": {
-        "group": [
-         1,
-         2
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         3
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-11",
-      "last": "03-18",
-      "weekdays": "TUE,WED,SAT",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-11",
+          "last": "03-18",
+          "weekdays": "TUE,WED,SAT",
+          "rest": 1
+        },
+        "source_table_phase": 1
+      },
       {
-       "home": {
-        "winner": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         2
-        ]
-       }
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-21",
+          "last": "03-31",
+          "weekdays": "TUE,WED,SAT",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
       }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-21",
-      "last": "03-31",
-      "weekdays": "TUE,WED,SAT",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     1
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        3,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         1
-       ]
-      }
-     ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
+      ]
     },
-    {
-     "select": [
+    "final_ranking": [
       {
-       "loser": [
-        3,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "winner": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 2
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "loser": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "rest": true
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 2
+          }
+        ]
+      },
+      {
+        "order": "INTERIM",
+        "select": [
+          {
+            "rest": true
+          }
+        ]
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:411",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:391",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:392",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:269",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:267",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:395",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:266",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3028994,
-     "season_offset": 1,
-     "from": 1,
-     "to": 6
+    ],
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:411",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:391",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:392",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:269",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:267",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:395",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:266",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:393",
-      "46:394",
-      "46:411",
-      "46:391",
-      "46:392",
-      "46:269",
-      "46:267",
-      "46:395",
-      "46:266"
-     ],
-     "count": 1,
-     "rotate": {
-      "step": 1,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "RORAIMENSE",
-   "viewer_order": 33
+    "next_entrants": [
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3028994,
+        "season_offset": 1,
+        "from": 1,
+        "to": 6
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:393",
+          "46:394",
+          "46:411",
+          "46:391",
+          "46:392",
+          "46:269",
+          "46:267",
+          "46:395",
+          "46:266"
+        ],
+        "count": 1,
+        "rotate": {
+          "step": 1,
+          "offset": 0,
+          "random": 1
+        }
+      }
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "RORAIMENSE",
+    "viewer_order": 33
   },
   {
-   "id": 3027714,
-   "name": "CAMPEONATO SUL-MATO-GROSSENSE",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. GAME RULE: the semi-final bracket is not in the dossier, the 1st plays the winner of 4v5 and the 2nd the winner of 3v6 as in the other states with a quarter-final round. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "01-24",
-      "last": "03-07",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 6
+    "id": 3027714,
+    "name": "CAMPEONATO SUL-MATO-GROSSENSE",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. As played in 2026 (RSSSF Brasil ms2026): the 1st plays the winner of 4v5 and the 2nd the winner of 3v6. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
     },
-    {
-     "name": "QUARTER-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+    "table": {
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
       {
-       "home": {
-        "group": [
-         1,
-         3
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         6
-        ]
-       }
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "01-24",
+          "last": "03-07",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 6
       },
       {
-       "home": {
-        "group": [
-         1,
-         4
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         5
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-11",
-      "last": "03-18",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         2
-        ]
-       }
+        "name": "QUARTER-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                3
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                6
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                4
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                5
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-11",
+          "last": "03-18",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
       },
       {
-       "home": {
-        "group": [
-         1,
-         2
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         1
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-21",
-      "last": "03-28",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "source_table_phase": 1
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-21",
+          "last": "03-28",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "source_table_phase": 1
+      },
       {
-       "home": {
-        "winner": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         2,
-         2
-        ]
-       }
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "04-01",
+          "last": "04-12",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
       }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-01",
-      "last": "04-12",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     1
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        4,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         1
-       ]
-      }
-     ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
+      ]
     },
-    {
-     "select": [
+    "final_ranking": [
       {
-       "loser": [
-        4,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "winner": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 3
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "loser": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 2
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 3
+          }
+        ]
+      },
       {
-       "rest": true
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 2
+          }
+        ]
+      },
+      {
+        "order": "INTERIM",
+        "select": [
+          {
+            "rest": true
+          }
+        ]
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:302",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:301",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:402",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:404",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:406",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:407",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:408",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:409",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:412",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:410",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3027714,
-     "season_offset": 1,
-     "from": 1,
-     "to": 8
+    ],
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:302",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:301",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:402",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:404",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:406",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:407",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:408",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:409",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:412",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:410",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:403",
-      "46:405",
-      "46:302",
-      "46:301",
-      "46:402",
-      "46:404",
-      "46:406",
-      "46:407",
-      "46:408",
-      "46:409",
-      "46:412",
-      "46:410"
-     ],
-     "count": 2,
-     "rotate": {
-      "step": 2,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "SUL-MATOGROSSENSE",
-   "viewer_order": 36
+    "next_entrants": [
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3027714,
+        "season_offset": 1,
+        "from": 1,
+        "to": 8
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:403",
+          "46:405",
+          "46:302",
+          "46:301",
+          "46:402",
+          "46:404",
+          "46:406",
+          "46:407",
+          "46:408",
+          "46:409",
+          "46:412",
+          "46:410"
+        ],
+        "count": 2,
+        "rotate": {
+          "step": 2,
+          "offset": 0,
+          "random": 1
+        }
+      }
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "SUL-MATOGROSSENSE",
+    "viewer_order": 36
   },
   {
    "id": 3025922,
@@ -12242,333 +12246,334 @@
    "viewer_order": 19
   },
   {
-   "id": 3025410,
-   "name": "CAMPEONATO PERNAMBUCANO",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. GAME RULE: the 2027 knockout format and the number of relegated clubs are not published, the 2026 structure and 1 down are kept; Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "01-03",
-      "last": "02-28",
-      "weekdays": "WED,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 6
+    "id": 3025410,
+    "name": "CAMPEONATO PERNAMBUCANO",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. The 2027 knockout format and number of relegated clubs are not published: the 2026 ones are used (1 down, user decision 10/12/2026); Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
     },
-    {
-     "name": "PLAY-IN",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+    "table": {
+      "points": [
+        3,
+        1,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
       {
-       "home": {
-        "group": [
-         1,
-         3
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         6
-        ]
-       }
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "01-03",
+          "last": "02-28",
+          "weekdays": "WED,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 6
       },
       {
-       "home": {
-        "group": [
-         1,
-         4
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         5
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 0,
-      "away_goals": 0,
-      "rank_tiebreak": 1
-     },
-     "window": {
-      "first": "03-04",
-      "last": "03-11",
-      "weekdays": "WED,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         2
-        ]
-       }
+        "name": "PLAY-IN",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                3
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                6
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                4
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                5
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 0,
+          "away_goals": 0,
+          "rank_tiebreak": 1
+        },
+        "window": {
+          "first": "03-04",
+          "last": "03-11",
+          "weekdays": "WED,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
       },
       {
-       "home": {
-        "group": [
-         1,
-         2
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         1
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-14",
-      "last": "03-22",
-      "weekdays": "WED,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "source_table_phase": 1
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-14",
+          "last": "03-22",
+          "weekdays": "WED,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "source_table_phase": 1
+      },
       {
-       "home": {
-        "winner": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         2,
-         2
-        ]
-       }
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-25",
+          "last": "04-08",
+          "weekdays": "WED,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
       }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-25",
-      "last": "04-08",
-      "weekdays": "WED,FRI,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     1
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        4,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         1
-       ]
-      }
-     ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
+      ]
     },
-    {
-     "select": [
+    "final_ranking": [
       {
-       "loser": [
-        4,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "winner": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 3
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "select": [
+          {
+            "loser": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "losers": 2
-      }
-     ]
-    },
-    {
-     "order": "INTERIM",
-     "select": [
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 3
+          }
+        ]
+      },
       {
-       "rest": true
+        "order": "INTERIM",
+        "select": [
+          {
+            "losers": 2
+          }
+        ]
+      },
+      {
+        "order": "INTERIM",
+        "select": [
+          {
+            "rest": true
+          }
+        ]
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:114",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:115",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:116",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:117",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:118",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:36",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:40",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:294",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:414",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:415",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3025410,
-     "season_offset": 1,
-     "from": 1,
-     "to": 9
+    ],
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:114",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:115",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:116",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:117",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:118",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:36",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:40",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:294",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:414",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:415",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:119",
-      "46:114",
-      "46:115",
-      "46:116",
-      "46:117",
-      "46:118",
-      "46:36",
-      "46:40",
-      "46:294",
-      "46:414",
-      "46:415"
-     ],
-     "count": 1,
-     "rotate": {
-      "step": 1,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "PERNAMBUCANO",
-   "viewer_order": 29
+    "next_entrants": [
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3025410,
+        "season_offset": 1,
+        "from": 1,
+        "to": 9
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:119",
+          "46:114",
+          "46:115",
+          "46:116",
+          "46:117",
+          "46:118",
+          "46:36",
+          "46:40",
+          "46:294",
+          "46:414",
+          "46:415"
+        ],
+        "count": 1,
+        "rotate": {
+          "step": 1,
+          "offset": 0,
+          "random": 1
+        }
+      }
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "PERNAMBUCANO",
+    "viewer_order": 29
   },
   {
     "id": 3025154,
@@ -12576,7 +12581,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). NOT MODELLED: when the 11th can no longer catch up the REC does not play the remaining match, the game plays it anyway (it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). The play-off is not played when the gap is more than 6 points (the 11th goes down). NOT MODELLED: stopping after the first leg when the gap then exceeds 3 (the second leg is played, it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -13086,7 +13091,8 @@
           "weekdays": "MON,WED,THU,SAT,SUN",
           "rest": 1
         },
-        "source_table_phase": 1
+        "source_table_phase": 1,
+        "dead_gap": 6
       }
     ],
     "interim": {
@@ -13293,1023 +13299,1045 @@
     "viewer_order": 17
   },
   {
-   "id": 3024898,
-   "name": "CAMPEONATO CEARENSE",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches, ranked together as group C); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals 1v4, 2v3 of group C, a third-place match, a fifth-place match (5th against 6th of group C) and a two-leg final (43 matches). GAME RULE: the dossier writes the semi-finals as [C1,C2],[D1,D2] without explaining it, the usual cross 1v4, 2v3 of the six-club group is used (to be confirmed); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 2,
-     "meetings": 1,
-     "pairing": "POTS",
-     "window": {
-      "first": "01-06",
-      "last": "02-07",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 5
+    "id": 3024898,
+    "name": "CAMPEONATO CEARENSE",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches; each trio has its own table, groups C and D); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals C1 v C2 and D1 v D2, a third-place match, a fifth-place match (C3 v D3) and a two-leg final (43 matches). Pairings as played in 2026 (RSSSF Brasil ce2026); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
     },
-    {
-     "name": "SECOND PHASE GROUP C",
-     "kind": "TABLE",
-     "groups": 2,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "cross_template": true,
-     "round_template": [
-      [
-       [
-        0,
-        3
-       ],
-       [
-        5,
-        1
-       ],
-       [
-        2,
-        4
-       ]
-      ],
-      [
-       [
-        4,
-        0
-       ],
-       [
+    "table": {
+      "points": [
+        3,
         1,
-        3
-       ],
-       [
-        5,
-        2
-       ]
+        0
       ],
-      [
-       [
-        0,
-        5
-       ],
-       [
-        4,
-        1
-       ],
-       [
-        2,
-        3
-       ]
-      ]
-     ],
-     "window": {
-      "first": "02-10",
-      "last": "02-21",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 4,
-     "source_phase": 1,
-     "take_from": 1,
-     "take_to": 6
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
     },
-    {
-     "name": "RETENTION GROUP",
-     "kind": "TABLE",
-     "groups": 1,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "02-24",
-      "last": "03-07",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 1,
-     "source_phase": 1,
-     "take_from": 7,
-     "take_to": 10
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
     },
-    {
-     "name": "SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+    "phases": [
       {
-       "home": {
-        "overall": 1
-       },
-       "away": {
-        "overall": 4
-       }
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 2,
+        "meetings": 1,
+        "pairing": "POTS",
+        "window": {
+          "first": "01-06",
+          "last": "02-07",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 5
       },
       {
-       "home": {
-        "overall": 2
-       },
-       "away": {
-        "overall": 3
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-10",
-      "last": "03-18",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 2
-    },
-    {
-     "name": "THIRD PLACE",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+        "name": "SECOND PHASE",
+        "kind": "TABLE",
+        "groups": 2,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "cross_template": true,
+        "round_template": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "window": {
+          "first": "02-10",
+          "last": "02-21",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 4,
+        "source_phase": 1,
+        "take_from": 1,
+        "take_to": 6
+      },
       {
-       "home": {
-        "loser": [
-         3,
-         1
-        ]
-       },
-       "away": {
-        "loser": [
-         3,
-         2
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-21",
-      "last": "03-24",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     }
-    },
-    {
-     "name": "FIFTH PLACE",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+        "name": "RETENTION GROUP",
+        "kind": "TABLE",
+        "groups": 1,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "02-24",
+          "last": "03-07",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 1,
+        "source_phase": 1,
+        "take_from": 7,
+        "take_to": 10
+      },
       {
-       "home": {
-        "overall": 5
-       },
-       "away": {
-        "overall": 6
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-21",
-      "last": "03-24",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 2
-    },
-    {
-     "name": "FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
+        "name": "SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-10",
+          "last": "03-18",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 2
+      },
       {
-       "home": {
-        "winner": [
-         3,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         3,
-         2
-        ]
-       }
+        "name": "THIRD PLACE",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "loser": [
+                3,
+                1
+              ]
+            },
+            "away": {
+              "loser": [
+                3,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-21",
+          "last": "03-24",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        }
+      },
+      {
+        "name": "FIFTH PLACE",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                3
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-21",
+          "last": "03-24",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 2
+      },
+      {
+        "name": "FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 2,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                3,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                3,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 2,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-27",
+          "last": "04-08",
+          "weekdays": "MON,WED,THU,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true
       }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-27",
-      "last": "04-08",
-      "weekdays": "MON,WED,THU,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     2
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        7,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "loser": [
-        7,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "winner": [
-        5,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "loser": [
-        5,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "winner": [
-        6,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "loser": [
-        6,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "table": [
-        3,
-        1
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
-      {
-       "table": [
-        3,
+    "interim": {
+      "phase": 0,
+      "tiers": [
         2
-       ]
-      }
-     ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
+      ]
     },
-    {
-     "select": [
+    "final_ranking": [
       {
-       "table": [
-        3,
-        3
-       ]
-      }
-     ]
-    },
-    {
-     "select": [
+        "select": [
+          {
+            "winner": [
+              7,
+              1
+            ]
+          }
+        ]
+      },
       {
-       "table": [
-        3,
-        4
-       ]
+        "select": [
+          {
+            "loser": [
+              7,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "winner": [
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "loser": [
+              5,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "winner": [
+              6,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "loser": [
+              6,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "table": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "table": [
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "table": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "select": [
+          {
+            "table": [
+              3,
+              4
+            ]
+          }
+        ]
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:88",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:89",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:90",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:91",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:93",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:94",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:33",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:34",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "191:31",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "191:32",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3024898,
-     "season_offset": 1,
-     "from": 1,
-     "to": 8
+    ],
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:88",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:89",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:90",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:91",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:93",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:94",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:33",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:34",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "191:31",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "191:32",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:92",
-      "46:95",
-      "46:88",
-      "46:89",
-      "46:90",
-      "46:91",
-      "46:93",
-      "46:94",
-      "46:33",
-      "46:34",
-      "191:31",
-      "191:32"
-     ],
-     "count": 2,
-     "rotate": {
-      "step": 2,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "CEARENSE",
-   "viewer_order": 13
+    "next_entrants": [
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3024898,
+        "season_offset": 1,
+        "from": 1,
+        "to": 8
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:92",
+          "46:95",
+          "46:88",
+          "46:89",
+          "46:90",
+          "46:91",
+          "46:93",
+          "46:94",
+          "46:33",
+          "46:34",
+          "191:31",
+          "191:32"
+        ],
+        "count": 2,
+        "rotate": {
+          "step": 2,
+          "offset": 0,
+          "random": 1
+        }
+      }
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "CEARENSE",
+    "viewer_order": 13
   },
   {
-   "id": 3026434,
-   "name": "CAMPEONATO AMAZONENSE",
-   "country": 46,
-   "type": 2,
-   "viewer_button": true,
-   "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals, 2nd and 3rd of the two groups meet crossed in single-match play-offs (A2-B3, B2-A3), the group leader meets the winner of the play-off played by the other group; turn final between the two semi-final winners. The two turn champions play the championship final (two legs); if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). GAME RULES TO CONFIRM: single-match semi-finals and turn finals, two-leg championship final, dates (GAME_TEMPLATE); the 1 relegation and its pairing with the 2026 table are taken from the dossier (last of the first-turn table as placeholder: REC relegation criterion not found). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
-   "match": {
-    "bench": 12,
-    "subs": 5,
-    "windows": 3,
-    "halftime_free": 1,
-    "discipline": 1,
-    "provenance": "VERIFIED"
-   },
-   "table": {
-    "points": [
-     3,
-     1,
-     0
-    ],
-    "tiebreak": [
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR",
-     "H2H_POINTS",
-     "H2H_GOAL_DIFF",
-     "H2H_GOALS_FOR",
-     "H2H_REAPPLY",
-     "NAME"
-    ],
-    "provenance": "GAME_TEMPLATE"
-   },
-   "expiry": {
-    "date": "12-31",
-    "year_offset": 0
-   },
-   "phases": [
-    {
-     "name": "FIRST PHASE",
-     "kind": "TABLE",
-     "groups": 2,
-     "meetings": 1,
-     "pairing": "POTS",
-     "window": {
-      "first": "01-10",
-      "last": "02-14",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 4,
-     "cross_template": true,
-     "round_template": [
-      [
-       [
-        0,
-        4
-       ],
-       [
-        5,
-        1
-       ],
-       [
-        2,
-        6
-       ],
-       [
-        7,
-        3
-       ]
-      ],
-      [
-       [
-        5,
-        0
-       ],
-       [
-        1,
-        4
-       ],
-       [
-        7,
-        2
-       ],
-       [
+    "id": 3026434,
+    "name": "CAMPEONATO AMAZONENSE",
+    "country": 46,
+    "type": 2,
+    "viewer_button": true,
+    "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals; in the first turn 2nd and 3rd of the same group play a single match, in the second turn they are crossed (A2-B3, B2-A3); a drawn play-off goes to the better ranked club; the group A leader meets the winner of the first play-off in the first turn and of the second in the second turn; turn final between the two semi-final winners. The two turn champions play a single-match championship final; if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). Pairings, single matches and dates as played in 2026 (RSSSF Brasil am2026). The REC relegation criterion was not found: the last of the first-turn table goes down (in 2026 the relegated club was last in both turns). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "match": {
+      "bench": 12,
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "discipline": 1,
+      "provenance": "VERIFIED"
+    },
+    "table": {
+      "points": [
         3,
-        6
-       ]
-      ],
-      [
-       [
-        0,
-        6
-       ],
-       [
-        7,
-        1
-       ],
-       [
-        2,
-        4
-       ],
-       [
-        5,
-        3
-       ]
-      ],
-      [
-       [
-        7,
-        0
-       ],
-       [
         1,
-        6
-       ],
-       [
-        5,
+        0
+      ],
+      "tiebreak": [
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "H2H_POINTS",
+        "H2H_GOAL_DIFF",
+        "H2H_GOALS_FOR",
+        "H2H_REAPPLY",
+        "NAME"
+      ],
+      "provenance": "GAME_TEMPLATE"
+    },
+    "expiry": {
+      "date": "12-31",
+      "year_offset": 0
+    },
+    "phases": [
+      {
+        "name": "FIRST PHASE",
+        "kind": "TABLE",
+        "groups": 2,
+        "meetings": 1,
+        "pairing": "POTS",
+        "window": {
+          "first": "01-10",
+          "last": "01-28",
+          "weekdays": "WED,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 4,
+        "cross_template": true,
+        "round_template": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            [
+              5,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          [
+            [
+              7,
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "FIRST TURN PLAY-OFFS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 0,
+          "away_goals": 0,
+          "rank_tiebreak": 1
+        },
+        "window": {
+          "first": "01-30",
+          "last": "02-01",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
+      },
+      {
+        "name": "FIRST TURN SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                1,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "02-02",
+          "last": "02-04",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 1
+      },
+      {
+        "name": "FIRST TURN FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                2,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "02-06",
+          "last": "02-09",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true
+      },
+      {
+        "name": "SECOND TURN GROUPS",
+        "kind": "TABLE",
+        "groups": 2,
+        "meetings": 1,
+        "pairing": "LISTED",
+        "window": {
+          "first": "02-10",
+          "last": "03-01",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "qualify": 4,
+        "source_phase": 1
+      },
+      {
+        "name": "SECOND TURN PLAY-OFFS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                2
+              ]
+            },
+            "away": {
+              "group": [
+                1,
+                3
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 0,
+          "away_goals": 0,
+          "rank_tiebreak": 1
+        },
+        "window": {
+          "first": "03-03",
+          "last": "03-05",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 5
+      },
+      {
+        "name": "SECOND TURN SEMI-FINALS",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "group": [
+                1,
+                1,
+                5
+              ]
+            },
+            "away": {
+              "winner": [
+                5,
+                2
+              ]
+            }
+          },
+          {
+            "home": {
+              "group": [
+                2,
+                1,
+                5
+              ]
+            },
+            "away": {
+              "winner": [
+                5,
+                1
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-06",
+          "last": "03-08",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "source_table_phase": 5
+      },
+      {
+        "name": "SECOND TURN FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                6,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                6,
+                2
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-13",
+          "last": "03-15",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true
+      },
+      {
+        "name": "CHAMPIONSHIP FINAL",
+        "kind": "KNOCKOUT",
+        "pairing": "SOURCES",
+        "higher_home": 1,
+        "ties": [
+          {
+            "home": {
+              "winner": [
+                3,
+                1
+              ]
+            },
+            "away": {
+              "winner": [
+                7,
+                1
+              ]
+            }
+          }
+        ],
+        "match": {
+          "legs": 1,
+          "extra_time": 0,
+          "penalties": 1,
+          "away_goals": 0
+        },
+        "window": {
+          "first": "03-20",
+          "last": "03-22",
+          "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+          "rest": 1
+        },
+        "campaign_seed": true,
+        "title": true,
+        "skip_same_club": true
+      }
+    ],
+    "interim": {
+      "phase": 0,
+      "tiers": [
         2
-       ],
-       [
-        3,
-        4
-       ]
+      ],
+      "cross": [
+        "GROUP_POSITION",
+        "POINTS",
+        "WINS",
+        "GOAL_DIFF",
+        "GOALS_FOR"
       ]
-     ]
     },
-    {
-     "name": "FIRST TURN PLAY-OFFS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
+    "final_ranking": [
       {
-       "home": {
-        "group": [
-         1,
-         2
+        "select": [
+          {
+            "winner": [
+              9,
+              1
+            ]
+          }
         ]
-       },
-       "away": {
-        "group": [
-         2,
-         3
-        ]
-       }
       },
       {
-       "home": {
-        "group": [
-         2,
-         2
+        "order": "INTERIM",
+        "select": [
+          {
+            "rest": true
+          }
         ]
-       },
-       "away": {
-        "group": [
-         1,
-         3
-        ]
-       }
       }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "02-17",
-      "last": "02-20",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "FIRST TURN SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         1,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         2
-        ]
-       }
-      },
-      {
-       "home": {
-        "group": [
-         2,
-         1,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         1,
-         1
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "02-23",
-      "last": "02-27",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 1
-    },
-    {
-     "name": "FIRST TURN FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         2,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         2,
-         2
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "03-03",
-      "last": "03-08",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true
-    },
-    {
-     "name": "SECOND TURN GROUPS",
-     "kind": "TABLE",
-     "groups": 2,
-     "meetings": 1,
-     "pairing": "LISTED",
-     "window": {
-      "first": "03-12",
-      "last": "03-31",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "qualify": 4,
-     "source_phase": 1
-    },
-    {
-     "name": "SECOND TURN PLAY-OFFS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         2
-        ]
-       },
-       "away": {
-        "group": [
-         2,
-         3
-        ]
-       }
-      },
-      {
-       "home": {
-        "group": [
-         2,
-         2
-        ]
-       },
-       "away": {
-        "group": [
-         1,
-         3
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-01",
-      "last": "04-04",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 5
-    },
-    {
-     "name": "SECOND TURN SEMI-FINALS",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
-      {
-       "home": {
-        "group": [
-         1,
-         1,
-         5
-        ]
-       },
-       "away": {
-        "winner": [
-         5,
-         2
-        ]
-       }
-      },
-      {
-       "home": {
-        "group": [
-         2,
-         1,
-         5
-        ]
-       },
-       "away": {
-        "winner": [
-         5,
-         1
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-07",
-      "last": "04-11",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "source_table_phase": 5
-    },
-    {
-     "name": "SECOND TURN FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 1,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         6,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         6,
-         2
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 1,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-14",
-      "last": "04-19",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true
-    },
-    {
-     "name": "CHAMPIONSHIP FINAL",
-     "kind": "KNOCKOUT",
-     "pairing": "SOURCES",
-     "higher_home": 2,
-     "ties": [
-      {
-       "home": {
-        "winner": [
-         3,
-         1
-        ]
-       },
-       "away": {
-        "winner": [
-         7,
-         1
-        ]
-       }
-      }
-     ],
-     "match": {
-      "legs": 2,
-      "extra_time": 0,
-      "penalties": 1,
-      "away_goals": 0
-     },
-     "window": {
-      "first": "04-24",
-      "last": "05-09",
-      "weekdays": "WED,SAT,SUN",
-      "rest": 1
-     },
-     "campaign_seed": true,
-     "title": true,
-     "skip_same_club": true
-    }
-   ],
-   "interim": {
-    "phase": 0,
-    "tiers": [
-     2
     ],
-    "cross": [
-     "GROUP_POSITION",
-     "POINTS",
-     "WINS",
-     "GOAL_DIFF",
-     "GOALS_FOR"
-    ]
-   },
-   "final_ranking": [
-    {
-     "select": [
-      {
-       "winner": [
-        9,
-        1
-       ]
-      }
-     ]
+    "first_edition": {
+      "year": 2027,
+      "entrants": [
+        {
+          "club": "46:262",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:380",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:264",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:268",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:265",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:381",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:382",
+          "source": "VERIFIED"
+        },
+        {
+          "club": "46:379",
+          "source": "VERIFIED"
+        }
+      ]
     },
-    {
-     "order": "INTERIM",
-     "select": [
+    "next_entrants": [
       {
-       "rest": true
+        "source": "LEAGUE_RANK",
+        "competition": 3026434,
+        "season_offset": 1,
+        "from": 1,
+        "to": 7
+      },
+      {
+        "source": "LISTED",
+        "clubs": [
+          "46:383",
+          "46:262",
+          "46:380",
+          "46:264",
+          "46:268",
+          "46:265",
+          "46:381",
+          "46:382",
+          "46:379"
+        ],
+        "count": 1,
+        "rotate": {
+          "step": 1,
+          "offset": 0,
+          "random": 1
+        }
       }
-     ]
-    }
-   ],
-   "first_edition": {
-    "year": 2027,
-    "entrants": [
-     {
-      "club": "46:262",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:380",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:264",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:268",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:265",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:381",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:382",
-      "source": "VERIFIED"
-     },
-     {
-      "club": "46:379",
-      "source": "VERIFIED"
-     }
-    ]
-   },
-   "next_entrants": [
-    {
-     "source": "LEAGUE_RANK",
-     "competition": 3026434,
-     "season_offset": 1,
-     "from": 1,
-     "to": 7
-    },
-    {
-     "source": "LISTED",
-     "clubs": [
-      "46:383",
-      "46:262",
-      "46:380",
-      "46:264",
-      "46:268",
-      "46:265",
-      "46:381",
-      "46:382",
-      "46:379"
-     ],
-     "count": 1,
-     "rotate": {
-      "step": 1,
-      "offset": 0,
-      "random": 1
-     }
-    }
-   ],
-   "start_league": true, "viewer_group": "STATE LEAGUES",
-   "viewer_short": "AMAZONENSE",
-   "viewer_order": 4
+    ],
+    "start_league": true,
+    "viewer_group": "STATE LEAGUES",
+    "viewer_short": "AMAZONENSE",
+    "viewer_order": 4
   },
   {
    "id": 3031298,

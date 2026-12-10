@@ -611,6 +611,7 @@ static uint64_t def_hash(const ExpCeDef *d)
         b[4]=ph->pairing;b[5]=ph->byes;b[6]=ph->higher_home;b[7]=(uint8_t)p;
         if(ph->qualify_from>1u){h^=0xC3u;h*=UINT64_C(1099511628211);h^=ph->qualify_from;h*=UINT64_C(1099511628211);}
         if(ph->skip_same_club){h^=0xB9u;h*=UINT64_C(1099511628211);}
+        if(ph->dead_gap){h^=0xBAu^ph->dead_gap;h*=UINT64_C(1099511628211);}
         if(ph->qualify_overall){h^=0xB7u^((uint64_t)ph->qualify_overall<<8);h*=UINT64_C(1099511628211);}
         if(ph->qualify_best || ph->compose_draw){h^=0xB5u;h*=UINT64_C(1099511628211);
             h^=ph->qualify_best;h*=UINT64_C(1099511628211);h^=ph->compose_draw;h*=UINT64_C(1099511628211);}
@@ -1973,6 +1974,41 @@ static int entrant_has(const ExpCeEntrant *a,uint32_t n,ExpandedClubKey k)
 static int src_phase_entrants(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
                               const ExpCeEdition *e,const ExpCeHost *host,uint32_t phase,
                               ExpCeEntrant *out,uint32_t *n);
+/* "dead_gap": a one-tie relegation play-off is not played when the two clubs are separated by more than that many
+ * first-phase points: the better placed one stays up. 1 = not played (*w stays up, *l goes down). */
+static int ko_dead_gap(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const ExpCeEdition *e,
+                       const ExpCeHost *host,uint32_t phase,ExpandedClubKey *w,ExpandedClubKey *l)
+{
+    const ExpCePhaseDef *ph=&d->phases[phase];
+    ExpCeEntrant ent[EXP_CE_MAX_ENTRANTS];
+    uint32_t n=0u,i,j,played=0u,points[2]={0u,0u},better;
+    CeEditionRange range;
+    if(!ph->dead_gap || ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->pairing!=EXP_CE_PAIR_SOURCES || ph->nties!=1u ||
+       d->phases[0].kind!=EXP_CE_PHASE_TABLE || !r || !r->fixtures || r->fixture_count!=r->ledger.count)return 0;
+    if(!src_phase_entrants(r,d,e,host,phase,ent,&n) || n!=2u)return 0;
+    /* first-phase points of the two clubs (3 a win, 1 a draw), straight from the ledger */
+    range=edition_range(r,e->key);
+    for(i=range.first;i<range.end;++i) {
+        const uint32_t pos=edition_row(range,i);
+        const ExpandedUniversalFixture *f=&r->fixtures[pos];
+        const ExpandedFixtureLedgerEntry *x=&r->ledger.entries[pos];
+        if(!ExpandedEditionKey_Equal(f->key.edition,e->key) || EXP_CE_STAGE_PHASE(f->key.stage)!=0u ||
+           x->state!=EXP_FIXTURE_PLAYED)continue;
+        for(j=0;j<2u;++j) {
+            const int home=ExpandedClubKey_Equal(f->home,ent[j].club);
+            if(!home && !ExpandedClubKey_Equal(f->away,ent[j].club))continue;
+            if(x->score.home==x->score.away)points[j]+=1u;
+            else if(home==(x->score.home>x->score.away))points[j]+=3u;
+            ++played;
+        }
+    }
+    if(!played)return 0;
+    better=points[1]>points[0]?1u:0u;
+    if(points[better]-points[better^1u]<=ph->dead_gap)return 0;
+    if(w)*w=ent[better].club;
+    if(l)*l=ent[better^1u].club;
+    return 1;
+}
 /* A KO phase flagged "skip_same_club" with one tie whose two sides resolve to the SAME club (same stable id AND kind)
  * is a walkover: no fixture exists, that club passes. 1 = walkover (club in *c), 0 = not (also while the sources are
  * undecided). The two sides must name different sources, so a duplicated source cannot masquerade as a walkover. */
@@ -1982,6 +2018,7 @@ static int ko_walkover(const ExpandedUniversalRegistry *r,const ExpCeDef *d,cons
     const ExpCePhaseDef *ph=&d->phases[phase];
     ExpCeEntrant ent[EXP_CE_MAX_ENTRANTS];
     uint32_t n=0u;
+    if(ph->dead_gap)return ko_dead_gap(r,d,e,host,phase,c,NULL);
     if(!ph->skip_same_club || ph->kind!=EXP_CE_PHASE_KNOCKOUT || ph->pairing!=EXP_CE_PAIR_SOURCES || ph->nties!=1u ||
        !memcmp(ph->tsrc[0][0],ph->tsrc[0][1],sizeof ph->tsrc[0][0]))return 0;
     if(!src_phase_entrants(r,d,e,host,phase,ent,&n) || n!=2u)return 0;
@@ -2036,7 +2073,7 @@ static int phase_complete(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
         if(ph->cross_tpl)return counts[2]==(uint32_t)ph->ntpl_rounds*ph->ntpl_matches;
         return seen==ph->groups && (!ph->ncross || counts[2]==2u*ph->ncross);
     }
-    if(ph->kind==EXP_CE_PHASE_KNOCKOUT && ph->skip_same_club && !phase_generated(r,e->key,phase) &&
+    if(ph->kind==EXP_CE_PHASE_KNOCKOUT && (ph->skip_same_club || ph->dead_gap) && !phase_generated(r,e->key,phase) &&
        ko_walkover(r,d,e,NULL,phase,NULL))return 1;
     if(!phase_generated(r,e->key,phase))return 0;
     if(ph->kind==EXP_CE_PHASE_TABLE) {
@@ -5502,6 +5539,11 @@ static int ko_side(const ExpandedUniversalRegistry *r,const ExpCeDef *d,const Ex
                    uint32_t phase,uint32_t tie,int winner,ExpandedClubKey *out)
 {
     ExpandedClubKey w,l;
+    if(phase<d->nphases && tie==1u && d->phases[phase].dead_gap && !phase_generated(r,e->key,phase)) {
+        if(!ko_dead_gap(r,d,e,NULL,phase,&w,&l))return 0;
+        *out=winner?w:l;
+        return 1;
+    }
     if(phase<d->nphases && tie==1u && d->phases[phase].skip_same_club && !phase_generated(r,e->key,phase)) {
         if(!winner || !ko_walkover(r,d,e,NULL,phase,out))return 0;   /* walkover: only the winner exists */
         return 1;
@@ -8547,7 +8589,8 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                     if((uint32_t)e->phase+2u==d->nphases && ko_walkover(r,d,e,host,(uint32_t)e->phase+1u,NULL)) {
                         e=&s_ce.eds[idx];++e->phase;   /* same club on both sides: it passes without a match */
                         pd_enter(d,e,e->phase);
-                        ed_log("PHASE_WALKOVER",e,"same club on both sides of the final");
+                        ed_log("PHASE_WALKOVER",e,d->phases[e->phase].dead_gap?
+                               "play-off not played: points gap too large":"same club on both sides of the final");
                     } else if(!generate_phase(r,host,d,e,(uint32_t)e->phase+1u,today,
                                        &block,why,sizeof why)) {
                         e=&s_ce.eds[idx];ed_block(r,host,e,block,why);
@@ -10047,6 +10090,7 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
     NUM("$.qualify_best",qualify_best,0,EXP_CE_MAX_GROUPS);
     NUM("$.qualify_overall",qualify_overall,0,64);
     {int sc=0;if(mjson_get_bool(j,l,"$.skip_same_club",&sc)>0)ph->skip_same_club=(uint8_t)(sc!=0);}
+    {double dg=0;if(mjson_get_number(j,l,"$.dead_gap",&dg)>0 && dg>=1 && dg<200)ph->dead_gap=(uint8_t)dg;}
     NUM("$.source_phase",source_phase_p1,0,EXP_CE_MAX_PHASES);   /* 1-based phase */
     NUM("$.take_from",take_from,0,64);
     NUM("$.take_to",take_to,0,64);

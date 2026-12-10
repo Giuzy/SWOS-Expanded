@@ -165,6 +165,7 @@ typedef struct ExpCePhaseDef {
     uint8_t qualify_best,compose_draw;
     uint8_t skip_same_club;       /* JSON "skip_same_club": KO SOURCES phase whose single tie, when both sides turn out to be
                                      the SAME club (by stable id), is not played: that club passes (walkover without match) */
+    uint8_t dead_gap;      /* one-tie play-off not played when the first-phase points gap is larger */
     uint8_t qualify_overall;      /* JSON "qualify_overall": the N best clubs of ALL groups by record (points, goal
                                      difference, goals, away goals), instead of rank-major per group */
     uint8_t qualify_groups;       /* v00.13.355: only the first N groups qualify (0 = all),

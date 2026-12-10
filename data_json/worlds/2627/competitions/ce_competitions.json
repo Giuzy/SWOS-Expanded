@@ -23329,7 +23329,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3 is a GAME RULE, the dossier does not give it); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3, as played in 2026); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -27895,7 +27895,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. GAME RULE inferred from the 2026 edition (user information 09/12/2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. As played in 2026 (RSSSF Brasil se2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -28239,7 +28239,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. NOT MODELLED: the 2027 format of 7 clubs is not published (the 2026 knockout structure is kept); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. The 2027 format of 7 clubs is not published: the 2026 one is used (user decision 10/12/2026); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -28496,7 +28496,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. GAME RULE: the semi-final bracket is not in the dossier, the 1st plays the winner of 4v5 and the 2nd the winner of 3v6 as in the other states with a quarter-final round. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. As played in 2026 (RSSSF Brasil ms2026): the 1st plays the winner of 4v5 and the 2nd the winner of 3v6. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -29156,7 +29156,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. GAME RULE: the 2027 knockout format and the number of relegated clubs are not published, the 2026 structure and 1 down are kept; Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. The 2027 knockout format and number of relegated clubs are not published: the 2026 ones are used (1 down, user decision 10/12/2026); Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -30123,7 +30123,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). NOT MODELLED: when the 11th can no longer catch up the REC does not play the remaining match, the game plays it anyway (it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). The play-off is not played when the gap is more than 6 points (the 11th goes down). NOT MODELLED: stopping after the first leg when the gap then exceeds 3 (the second leg is played, it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -30633,7 +30633,8 @@
             "weekdays": "MON,WED,THU,SAT,SUN",
             "rest": 1
           },
-          "source_table_phase": 1
+          "source_table_phase": 1,
+          "dead_gap": 6
         }
       ],
       "interim": {
@@ -30845,7 +30846,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches, ranked together as group C); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals 1v4, 2v3 of group C, a third-place match, a fifth-place match (5th against 6th of group C) and a two-leg final (43 matches). GAME RULE: the dossier writes the semi-finals as [C1,C2],[D1,D2] without explaining it, the usual cross 1v4, 2v3 of the six-club group is used (to be confirmed); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches; each trio has its own table, groups C and D); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals C1 v C2 and D1 v D2, a third-place match, a fifth-place match (C3 v D3) and a two-leg final (43 matches). Pairings as played in 2026 (RSSSF Brasil ce2026); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -30893,7 +30894,7 @@
           "qualify": 5
         },
         {
-          "name": "SECOND PHASE GROUP C",
+          "name": "SECOND PHASE",
           "kind": "TABLE",
           "groups": 2,
           "meetings": 1,
@@ -30979,18 +30980,30 @@
           "ties": [
             {
               "home": {
-                "overall": 1
+                "group": [
+                  1,
+                  1
+                ]
               },
               "away": {
-                "overall": 4
+                "group": [
+                  1,
+                  2
+                ]
               }
             },
             {
               "home": {
-                "overall": 2
+                "group": [
+                  2,
+                  1
+                ]
               },
               "away": {
-                "overall": 3
+                "group": [
+                  2,
+                  2
+                ]
               }
             }
           ],
@@ -31050,10 +31063,16 @@
           "ties": [
             {
               "home": {
-                "overall": 5
+                "group": [
+                  1,
+                  3
+                ]
               },
               "away": {
-                "overall": 6
+                "group": [
+                  2,
+                  3
+                ]
               }
             }
           ],
@@ -31311,7 +31330,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals, 2nd and 3rd of the two groups meet crossed in single-match play-offs (A2-B3, B2-A3), the group leader meets the winner of the play-off played by the other group; turn final between the two semi-final winners. The two turn champions play the championship final (two legs); if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). GAME RULES TO CONFIRM: single-match semi-finals and turn finals, two-leg championship final, dates (GAME_TEMPLATE); the 1 relegation and its pairing with the 2026 table are taken from the dossier (last of the first-turn table as placeholder: REC relegation criterion not found). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals; in the first turn 2nd and 3rd of the same group play a single match, in the second turn they are crossed (A2-B3, B2-A3); a drawn play-off goes to the better ranked club; the group A leader meets the winner of the first play-off in the first turn and of the second in the second turn; turn final between the two semi-final winners. The two turn champions play a single-match championship final; if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). Pairings, single matches and dates as played in 2026 (RSSSF Brasil am2026). The REC relegation criterion was not found: the last of the first-turn table goes down (in 2026 the relegated club was last in both turns). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -31352,7 +31371,7 @@
           "pairing": "POTS",
           "window": {
             "first": "01-10",
-            "last": "02-14",
+            "last": "01-28",
             "weekdays": "WED,SAT,SUN",
             "rest": 1
           },
@@ -31448,7 +31467,7 @@
               },
               "away": {
                 "group": [
-                  2,
+                  1,
                   3
                 ]
               }
@@ -31462,7 +31481,7 @@
               },
               "away": {
                 "group": [
-                  1,
+                  2,
                   3
                 ]
               }
@@ -31471,13 +31490,14 @@
           "match": {
             "legs": 1,
             "extra_time": 0,
-            "penalties": 1,
-            "away_goals": 0
+            "penalties": 0,
+            "away_goals": 0,
+            "rank_tiebreak": 1
           },
           "window": {
-            "first": "02-17",
-            "last": "02-20",
-            "weekdays": "WED,SAT,SUN",
+            "first": "01-30",
+            "last": "02-01",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "source_table_phase": 1
@@ -31499,7 +31519,7 @@
               "away": {
                 "winner": [
                   1,
-                  2
+                  1
                 ]
               }
             },
@@ -31514,7 +31534,7 @@
               "away": {
                 "winner": [
                   1,
-                  1
+                  2
                 ]
               }
             }
@@ -31526,9 +31546,9 @@
             "away_goals": 0
           },
           "window": {
-            "first": "02-23",
-            "last": "02-27",
-            "weekdays": "WED,SAT,SUN",
+            "first": "02-02",
+            "last": "02-04",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "source_table_phase": 1
@@ -31561,9 +31581,9 @@
             "away_goals": 0
           },
           "window": {
-            "first": "03-03",
-            "last": "03-08",
-            "weekdays": "WED,SAT,SUN",
+            "first": "02-06",
+            "last": "02-09",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "campaign_seed": true
@@ -31575,9 +31595,9 @@
           "meetings": 1,
           "pairing": "LISTED",
           "window": {
-            "first": "03-12",
-            "last": "03-31",
-            "weekdays": "WED,SAT,SUN",
+            "first": "02-10",
+            "last": "03-01",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "qualify": 4,
@@ -31621,13 +31641,14 @@
           "match": {
             "legs": 1,
             "extra_time": 0,
-            "penalties": 1,
-            "away_goals": 0
+            "penalties": 0,
+            "away_goals": 0,
+            "rank_tiebreak": 1
           },
           "window": {
-            "first": "04-01",
-            "last": "04-04",
-            "weekdays": "WED,SAT,SUN",
+            "first": "03-03",
+            "last": "03-05",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "source_table_phase": 5
@@ -31676,9 +31697,9 @@
             "away_goals": 0
           },
           "window": {
-            "first": "04-07",
-            "last": "04-11",
-            "weekdays": "WED,SAT,SUN",
+            "first": "03-06",
+            "last": "03-08",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "source_table_phase": 5
@@ -31711,9 +31732,9 @@
             "away_goals": 0
           },
           "window": {
-            "first": "04-14",
-            "last": "04-19",
-            "weekdays": "WED,SAT,SUN",
+            "first": "03-13",
+            "last": "03-15",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "campaign_seed": true
@@ -31722,7 +31743,7 @@
           "name": "CHAMPIONSHIP FINAL",
           "kind": "KNOCKOUT",
           "pairing": "SOURCES",
-          "higher_home": 2,
+          "higher_home": 1,
           "ties": [
             {
               "home": {
@@ -31740,15 +31761,15 @@
             }
           ],
           "match": {
-            "legs": 2,
+            "legs": 1,
             "extra_time": 0,
             "penalties": 1,
             "away_goals": 0
           },
           "window": {
-            "first": "04-24",
-            "last": "05-09",
-            "weekdays": "WED,SAT,SUN",
+            "first": "03-20",
+            "last": "03-22",
+            "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
             "rest": 1
           },
           "campaign_seed": true,

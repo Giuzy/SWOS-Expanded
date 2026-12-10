@@ -658,8 +658,9 @@ static ExpandedUniversalResult run_match(
         ctx.first_leg_home=h1;ctx.first_leg_away=a1;
         ctx.sub_windows=mr.windows;ctx.halftime_free=mr.halftime_free;
         ctx.et_extra_subs=mr.et_extra_subs;ctx.et_extra_windows=mr.et_extra_windows;
-        /* OG: a single-meeting league is scored without home advantage */
-        ctx.og_mode_flag=(uint8_t)((kind==EXP_CE_PHASE_TABLE && meetings==1u)?0xffu:0u);
+        /* OG: a single-meeting league is scored without home advantage; same on neutral ground */
+        ctx.og_mode_flag=(uint8_t)(((kind==EXP_CE_PHASE_TABLE && meetings==1u) ||
+                                    ExpCe_FixtureNeutral(f))?0xffu:0u);
     }
     ctx.home=human && ExpandedClubKey_Equal(manager,f->home)?
         &_careerTeam:ExpandedUniversalCatalog_Roster(f->home);

@@ -19,6 +19,8 @@
 /* v00.13.355 cards assigned by the last CalculateViewResult (yellow 1,
  * suspension 3); 0 when a team's status pass did not run (unknown). */
 int MatchSim_QuickDiscipline(uint16_t *home, uint16_t *away);
+/* sendings-off of the same pass (valid when QuickDiscipline returns 1) */
+void MatchSim_QuickReds(uint16_t *home, uint16_t *away);
 /* v00.13.359 per-player cards of the last QUICK status pass; returns the count */
 int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap);
 /* v00.13.360 scorers of the last QUICK result (team record, player index) */

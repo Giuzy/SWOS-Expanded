@@ -150,6 +150,14 @@ static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
         }
         ++n;
     }
+    {
+        const ExpCePublicRanking *p=ExpCe_Ranking(country);
+        if(p && n<cap) {
+            ids[n]=p->def_id|0x40000000u;
+            snprintf(names[n],40u,"%s",p->button);cv_upper(names[n]);
+            ++n;
+        }
+    }
     return n;
 }
 static CvLine *cv_add(const char *left,const char *right,unsigned color)
@@ -931,7 +939,12 @@ static void cv_rule_phase(const ExpCePhaseDef *p,const char *heading)
     static const char *const ties[]={
         "END","POINTS","GOAL DIFFERENCE","GOALS FOR","WINS","AWAY GOALS FOR",
         "HEAD TO HEAD POINTS","HEAD TO HEAD GOAL DIFF","HEAD TO HEAD GOALS",
-        "HEAD TO HEAD AWAY GOALS","NAME","DRAW"
+        "HEAD TO HEAD AWAY GOALS","NAME","DRAW",
+        "HEAD TO HEAD AGAIN","AWAY WINS","DISCIPLINE","ACCESS LIST",
+        "OPPONENTS POINTS","OPPONENTS GOAL DIFF","OPPONENTS GOALS","FIFA RANKING",
+        "PENALTIES","OVERALL RANKING","HEAD TO HEAD GOAL DIFF",
+        "FEWEST RED CARDS","FEWEST YELLOW CARDS","FEWEST GOALS AGAINST",
+        "HEAD TO HEAD (TWO CLUBS)"
     };
     char t[48],l[40];
     cv_add(heading,p->kind==EXP_CE_PHASE_TABLE?"TABLE":
@@ -1289,6 +1302,43 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
         (void)ExpCeViewer_OpenBasicRules(key);
     }
 }
+/* Public ranking of a country (CBF): clubs best first, plus the states
+ * ranking, which is the sum of the points of the clubs of each state. */
+#define CV_RANK_ID 0x40000000u
+static void cv_build_ranking_states(const ExpCePublicRanking *p)
+{
+    uint32_t sum[32]={0},i,k,pos;
+    uint8_t done[32]={0};
+    char left[60],right[16];
+    if(!cv_begin("STATES RANKING"))return;
+    for(i=0u;i<p->n;++i)
+        for(k=0u;k<p->nstates;++k)
+            if(!strcmp(p->rows[i].uf,p->states[k].uf)){sum[k]+=p->rows[i].points;break;}
+    for(pos=0u;pos<p->nstates;++pos) {
+        uint32_t best=32u;
+        for(k=0u;k<p->nstates;++k)if(!done[k] && (best==32u || sum[k]>sum[best]))best=k;
+        if(best==32u)break;
+        done[best]=1u;
+        snprintf(left,sizeof left,"%u. %s",(unsigned)pos+1u,p->states[best].name);
+        snprintf(right,sizeof right,"%u",(unsigned)sum[best]);
+        cv_add(left,right,CV_COLOR_NORMAL);
+    }
+}
+static void cv_build_ranking_clubs(const ExpCePublicRanking *p)
+{
+    uint32_t i,rank=1u;
+    char left[60],right[16];
+    CvLine *line;
+    if(!cv_begin(p->title))return;
+    line=cv_add("STATES RANKING","",CV_COLOR_HEAD);
+    if(line){line->sel=1u;line->arg=1u;}
+    for(i=0u;i<p->n;++i) {
+        if(i && p->rows[i].points!=p->rows[i-1u].points)rank=i+1u;
+        snprintf(left,sizeof left,"%u. %s %s",(unsigned)rank,p->rows[i].name,p->rows[i].uf);
+        snprintf(right,sizeof right,"%u",(unsigned)p->rows[i].points);
+        cv_add(left,right,CV_COLOR_NORMAL);
+    }
+}
 /* The competitions of one group, in the OG list screen; a pick opens it. */
 static int cv_open_group(uint32_t member)
 {
@@ -1340,8 +1390,24 @@ static int cv_open_group(uint32_t member)
         (void)cv_open_edition(list[selected],cv_pick_edition(list[selected]->id));
     }
 }
+static int cv_open_ranking(uint32_t def_id)
+{
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    const ExpCePublicRanking *p=d?ExpCe_Ranking(d->country):NULL;
+    if(!p || !ExpCeViewer_Active())return 0;
+    for(;;) {
+        cv_build_ranking_clubs(p);
+        s_listMode=1;s_pick=-1;
+        if(!cv_show())return 0;
+        if(s_pick!=1)return 1;
+        cv_build_ranking_states(p);
+        s_listMode=0;s_pick=-1;
+        if(!cv_show())return 0;
+    }
+}
 int ExpCeViewer_OpenDefinition(uint32_t def_id)
 {
+    if(def_id&CV_RANK_ID)return cv_open_ranking(def_id&~CV_RANK_ID);
     if(def_id&CV_GROUP_ID)return cv_open_group(def_id&~CV_GROUP_ID);
     return cv_open_edition(ExpCe_Definition(def_id),cv_pick_edition(def_id));
 }
@@ -1412,7 +1478,7 @@ uint32_t ExpCeViewer_RecordDefinition(const void *rec)
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id)
 {
     CvButtonRecord *b;
-    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id&~CV_GROUP_ID))return NULL;
+    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id&~(CV_GROUP_ID|CV_RANK_ID)))return NULL;
     for(b=s_btnRec;b;b=b->next)if(b->id==def_id)return b->bytes;
     b=(CvButtonRecord *)calloc(1,sizeof *b);
     if(!b)return NULL;
@@ -1451,7 +1517,7 @@ const char *ExpCeViewer_DefinitionRulesTag(uint32_t id)
 {
     const ExpCeDef *d=ExpCe_Definition(id);
     const ExpCeEdition *e=cv_pick_edition(id);
-    if(id&CV_GROUP_ID)return "CE";
+    if(id&(CV_GROUP_ID|CV_RANK_ID))return "CE";
     if(!ExpCeViewer_Active() || !d || d->missing[0] || !d->nphases ||
        !e || e->block || e->state>=EXP_CE_ED_ARCHIVED)return "OG";
     for(unsigned i=0u;i<d->nphases;++i) {

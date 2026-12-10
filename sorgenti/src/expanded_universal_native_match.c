@@ -868,6 +868,7 @@ static int exp_universal_native_quick_result(
         witness->disc_known=0u;
         if(MatchSim_QuickDiscipline(&dh,&da)) {
             witness->disc_home=dh;witness->disc_away=da;witness->disc_known=1u;
+            MatchSim_QuickReds(&witness->red_home,&witness->red_away);
         }
     }
     exp_native_debug_result(c,&witness->score);
@@ -1149,7 +1150,9 @@ static int exp_native_run_inner(
         extern TeamStatisticsData _team1StatsData,_team2StatsData;
         const int h=_team1StatsData.bookings+3*_team1StatsData.sendingsOff;
         const int a=_team2StatsData.bookings+3*_team2StatsData.sendingsOff;
-        if(h>=0 && a>=0){witness->disc_home=(uint16_t)h;witness->disc_away=(uint16_t)a;witness->disc_known=1u;}
+        if(h>=0 && a>=0){witness->disc_home=(uint16_t)h;witness->disc_away=(uint16_t)a;witness->disc_known=1u;
+            witness->red_home=(uint16_t)_team1StatsData.sendingsOff;
+            witness->red_away=(uint16_t)_team2StatsData.sendingsOff;}
     }
     exp_native_debug_result(c,&witness->score);
     s_pd_path=2u;

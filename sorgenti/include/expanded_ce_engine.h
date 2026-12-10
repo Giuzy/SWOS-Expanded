@@ -166,6 +166,14 @@ typedef struct ExpCePhaseDef {
     uint8_t skip_same_club;       /* JSON "skip_same_club": KO SOURCES phase whose single tie, when both sides turn out to be
                                      the SAME club (by stable id), is not played: that club passes (walkover without match) */
     uint8_t dead_gap;      /* one-tie play-off not played when the first-phase points gap is larger */
+    uint8_t uneven_groups; /* JSON "uneven_groups": drawn groups may differ by one club (9 = 5+4) */
+    uint8_t neutral;       /* JSON "neutral": neutral ground, no home advantage */
+    /* JSON "alt_days": the federation's second dates of a knockout phase. A tie with one of the "clubs", or with a
+     * club at seed alt_from..alt_to of this season's "entrants_of" edition, plays its legs on "days" (MM-DD) */
+    uint8_t alt_on,alt_from,alt_to,alt_nclubs;
+    uint16_t alt_year;            /* 0 = every season */
+    uint16_t alt_md[2];           /* month*100+day of leg 1 and 2 */
+    uint32_t alt_of,alt_clubs[10];
     uint8_t qualify_overall;      /* JSON "qualify_overall": the N best clubs of ALL groups by record (points, goal
                                      difference, goals, away goals), instead of rank-major per group */
     uint8_t qualify_groups;       /* v00.13.355: only the first N groups qualify (0 = all),
@@ -194,6 +202,7 @@ typedef struct ExpCePhaseDef {
     uint8_t draw_group_count;   /* >0: groups are generated GEOGRAPHICALLY (balanced) when the edition has none */
     uint8_t host_mode;
     uint8_t first_host_order; /* opt-in first-edition explicit side order for seeded graph */
+    uint8_t rating_blocks;    /* seeded graph: top half of the rating drawn against the bottom half */
     /* v309: knockout round days RELATIVE to the actual last day of an earlier
      * phase of the same edition (e.g. Serie B play-offs: +4, +8/+11, +16/+21
      * days after the regular season really ended). One value per leg round. */
@@ -470,6 +479,8 @@ typedef struct ExpCeDef {
     uint8_t nrefill;              /* bottom division: places given again every season ("refill") */
     uint8_t refill_places[40];
     uint32_t refill_competition[40];
+    uint8_t refill_nfirst[40];    /* "first": clubs of a source already decided before the career starts, */
+    uint32_t refill_first[40][6]; /* best first; used only when that source has no edition in the first season */
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
                                      champion remains the regular-season leader */
@@ -619,6 +630,16 @@ typedef struct ExpCeHost {
 void ExpCe_Reset(void);
 int ExpCe_AddDefinition(const ExpCeDef *def);   /* validates, keeps a copy */
 uint32_t ExpCe_DefinitionCount(void);
+/* "public_ranking" of a country (Brazil: CBF club ranking), shown by the viewer; best first. */
+typedef struct ExpCeRankRow {char name[24];char uf[3];uint32_t points;} ExpCeRankRow;
+typedef struct ExpCePublicRanking {
+    uint32_t def_id,n,nstates;
+    char button[24],title[40];
+    ExpCeRankRow rows[256];
+    struct {char uf[3];char name[24];} states[32];
+    uint8_t country;
+} ExpCePublicRanking;
+const ExpCePublicRanking *ExpCe_Ranking(uint8_t country);
 const ExpCeDef *ExpCe_DefinitionAt(uint32_t i);
 const ExpCeDef *ExpCe_Definition(uint32_t id);
 uint32_t ExpCe_EditionCount(void);
@@ -712,6 +733,8 @@ int ExpCe_PlayoutLoser(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
  * scorer: a single-meeting table is played without home advantage, as OG
  * does for playEachTeam==1). 1 ok. */
 uint32_t ExpCe_FixtureRound(const ExpandedUniversalFixture *f); /* official matchday, 0: unknown */
+/* 1 = the phase of this fixture is played on neutral ground */
+int ExpCe_FixtureNeutral(const ExpandedUniversalFixture *f);
 int ExpCe_FixturePhase(const ExpandedUniversalFixture *f,uint8_t *kind,
                        uint8_t *meetings);
 /* FIFA ranking eligibility of a fixture: national edition, both sides

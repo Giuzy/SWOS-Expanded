@@ -90,6 +90,8 @@ int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[
 static ExpCeAccessRank s_access;
 static ExpCeDisciplineOf s_disc;
 static void *s_hook_user;
+static ExpCeDisciplineOf s_reds;
+void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds){s_reds=reds;}
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user)
 {s_access=access;s_disc=discipline;s_hook_user=user;}
 static ExpCeAccessRank s_interim;
@@ -227,12 +229,13 @@ static uint64_t lot_key(const TbCtx *c,ExpandedClubKey k)
 }
 /* discipline points of the segment's clubs in this stage; 0 = some played
  * fixture of them has no card data (criterion not decisive, never guessed) */
+/* what: 0 disciplinary points, EXP_CE_TB_RED_CARDS, EXP_CE_TB_YELLOW_CARDS */
 static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t from,
-                             uint32_t to,int64_t *values)
+                             uint32_t to,int64_t *values,uint8_t what)
 {
     const ExpandedUniversalRegistry *r=c->r;
     uint32_t i,k;
-    if(!s_disc)return 0;
+    if(!s_disc || (what && !s_reds))return 0;
     for(k=0;k<to-from;++k)values[k]=0;
     {   TbRows tr;uint32_t z;
     if(c->rules->carry_stage && EXP_CE_STAGE_GROUP(c->rules->carry_stage)==EXP_CE_CROSS_GROUP) {
@@ -254,6 +257,12 @@ static int discipline_values(const TbCtx *c,const ExpCeTableRow *rows,uint32_t f
         }
         if(hi<0 && ai<0)continue;
         if(!s_disc(s_hook_user,f->event_id,&ph,&pa)){tb_rows_free(&tr);return 0;}
+        if(what) {
+            uint32_t rh=0,ra=0;
+            if(!s_reds(s_hook_user,f->event_id,&rh,&ra)){tb_rows_free(&tr);return 0;}
+            if(what==EXP_CE_TB_RED_CARDS){ph=rh;pa=ra;}
+            else {ph=ph>=3u*rh?ph-3u*rh:0u;pa=pa>=3u*ra?pa-3u*ra:0u;}
+        }
         if(hi>=0)values[hi]-=(int64_t)ph;  /* fewer points ranks higher */
         if(ai>=0)values[ai]-=(int64_t)pa;
     }
@@ -304,8 +313,21 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
         }
         for(i=0;i<n;++i)values[i]=all[from-h2h_from+i];
         free(all);
-    } else if(tb==EXP_CE_TB_DISCIPLINE) {
-        if(!discipline_values(c,rows,from,to,values)) {
+    } else if(tb==EXP_CE_TB_GOALS_AGAINST) {
+        uint32_t k;
+        for(k=0;k<n;++k)values[k]=-(int64_t)rows[from+k].goals_against;
+    } else if(tb==EXP_CE_TB_H2H_TWO) {
+        uint32_t k;
+        int64_t gd[2];
+        if(n!=2u) {
+            for(k=0;k<n;++k)values[k]=0;
+        } else {
+            if(!mini_values(c,rows,from,to,EXP_CE_TB_H2H_POINTS,values) ||
+               !mini_values(c,rows,from,to,EXP_CE_TB_H2H_GOAL_DIFF,gd)){free(values);return 0;}
+            for(k=0;k<2u;++k)values[k]=values[k]*1000+gd[k];
+        }
+    } else if(tb==EXP_CE_TB_DISCIPLINE || tb==EXP_CE_TB_RED_CARDS || tb==EXP_CE_TB_YELLOW_CARDS) {
+        if(!discipline_values(c,rows,from,to,values,tb==EXP_CE_TB_DISCIPLINE?0u:tb)) {
             /* unknown card data: not decisive (next criterion), logged */
             uint32_t k;
             for(k=0;k<n;++k)values[k]=0;
@@ -765,7 +787,7 @@ ExpCeTieResult ExpCeTie_Resolve(const ExpandedUniversalRegistry *r,
         else {*winner=b;*loser=a;}
         return EXP_CE_TIE_DECIDED;
     }
-    if(rules->rank_tiebreak==4u) {
+    if(rules->rank_tiebreak==4u || rules->rank_tiebreak==5u) {
         /* relegation play-off added to the first-phase campaign: points, wins, goal difference, goals;
          * still level = the better ranked side (b, host of the second leg) */
         int v[2][4]={{0,0,0,0},{0,0,0,0}};
@@ -783,9 +805,25 @@ ExpCeTieResult ExpCeTie_Resolve(const ExpandedUniversalRegistry *r,
             }
             tb_rows_free(&tr);
         }
+        if(rules->rank_tiebreak==5u && EXP_CE_STAGE_PHASE(stage)) {
+            /* second leg played as its own phase: the first leg is the phase before */
+            const uint32_t prev=EXP_CE_STAGE(EXP_CE_STAGE_PHASE(stage)-1u,EXP_CE_KO_GROUP);
+            TbRows tr;
+            tb_rows(r,edition,prev,&tr);
+            for(z=0;z<TB_COUNT(tr,r);++z) {
+                const ExpandedUniversalFixture *f;
+                const ExpandedFixtureLedgerEntry *l;
+                i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
+                if(!ExpandedEditionKey_Equal(f->key.edition,edition) ||
+                   f->key.stage!=prev || l->state!=EXP_FIXTURE_PLAYED)continue;
+                campaign_add(v[0],a,f,l);campaign_add(v[1],b,f,l);
+            }
+            tb_rows_free(&tr);
+        }
         for(i=0;i<legs;++i){campaign_add(v[0],a,leg[i],led[i]);campaign_add(v[1],b,leg[i],led[i]);}
         for(i=0;i<4u && v[0][i]==v[1][i];++i){}
-        if(i<4u && v[0][i]>v[1][i]){*winner=a;*loser=b;}
+        /* still level: the better ranked side, host of the second leg (4: b; 5: a) */
+        if(i<4u?v[0][i]>v[1][i]:rules->rank_tiebreak==5u){*winner=a;*loser=b;}
         else {*winner=b;*loser=a;}
         return EXP_CE_TIE_DECIDED;
     }

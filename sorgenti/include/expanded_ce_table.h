@@ -90,6 +90,8 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
 typedef uint32_t (*ExpCeAccessRank)(void *user,ExpandedEditionKey edition,ExpandedClubKey club);
 typedef int (*ExpCeDisciplineOf)(void *user,uint64_t event_id,uint32_t *home,uint32_t *away);
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user);
+/* sendings-off per fixture (RED_CARDS / YELLOW_CARDS) */
+void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds);
 /* v00.13.357 rank of a club in the edition's interim snapshot (INTERIM_RANK) */
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
 /* v00.13.358 FIFA ranking position of a national team (FIFA_RANK criterion) */

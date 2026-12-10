@@ -72,6 +72,11 @@ typedef enum ExpCeTieBreak {
                                   snapshot (e.g. EURO qualifying overall ranking
                                   in the final tournament): total order */
     EXP_CE_TB_H2H_GROUP_GOAL_DIFF, /* GD against original points-tied group */
+    EXP_CE_TB_RED_CARDS,       /* fewer sendings-off first */
+    EXP_CE_TB_YELLOW_CARDS,    /* fewer bookings first */
+    EXP_CE_TB_GOALS_AGAINST,   /* fewer goals conceded first */
+    EXP_CE_TB_H2H_TWO,         /* head to head (points, then goal difference)
+                                  only when exactly two clubs are level */
     EXP_CE_TB_COUNT
 } ExpCeTieBreak;
 

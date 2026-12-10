@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct DiscRow {uint64_t id;uint16_t h,a;} DiscRow;
+typedef struct DiscRow {uint64_t id;uint16_t h,a,rh,ra;} DiscRow;
 static DiscRow *s_rows;
 static uint32_t s_n,s_cap;
 
@@ -18,10 +18,21 @@ static uint32_t find_pos(uint64_t id,int *hit)
     return lo;
 }
 int ExpCeDisc_Record(uint64_t id,uint32_t h,uint32_t a)
+{return ExpCeDisc_RecordCards(id,h,a,0u,0u);}
+int ExpCeDisc_GetReds(uint64_t id,uint32_t *h,uint32_t *a)
+{
+    int hit;
+    const uint32_t p=find_pos(id,&hit);
+    if(!hit)return 0;
+    if(h)*h=s_rows[p].rh;
+    if(a)*a=s_rows[p].ra;
+    return 1;
+}
+int ExpCeDisc_RecordCards(uint64_t id,uint32_t h,uint32_t a,uint32_t rh,uint32_t ra)
 {
     int hit;
     uint32_t p;
-    if(!id || h>0xffffu || a>0xffffu)return 0;
+    if(!id || h>0xffffu || a>0xffffu || rh>h/3u || ra>a/3u)return 0;
     p=find_pos(id,&hit);
     if(hit)return 0;                          /* never twice */
     if(s_n==s_cap){
@@ -31,7 +42,7 @@ int ExpCeDisc_Record(uint64_t id,uint32_t h,uint32_t a)
         s_rows=r;s_cap=cap;
     }
     memmove(s_rows+p+1u,s_rows+p,(size_t)(s_n-p)*sizeof *s_rows);
-    s_rows[p]=(DiscRow){id,(uint16_t)h,(uint16_t)a};
+    s_rows[p]=(DiscRow){id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra};
     ++s_n;
     return 1;
 }
@@ -60,13 +71,16 @@ char *ExpCeDisc_Encode(void)
     size_t cap,len=0;
     uint32_t i;
     if(!s_n)return NULL;
-    cap=16u+(size_t)s_n*32u;
+    cap=16u+(size_t)s_n*48u;
     t=(char *)malloc(cap);
     if(!t)return NULL;
     len=(size_t)snprintf(t,cap,"DS01;%lu",(unsigned long)s_n);
-    for(i=0;i<s_n;++i)
+    for(i=0;i<s_n;++i) {
         len+=(size_t)snprintf(t+len,cap-len,";%llx,%u,%u",(unsigned long long)s_rows[i].id,
                               (unsigned)s_rows[i].h,(unsigned)s_rows[i].a);
+        if(s_rows[i].rh || s_rows[i].ra)   /* optional: only with a sending-off */
+            len+=(size_t)snprintf(t+len,cap-len,",%u,%u",(unsigned)s_rows[i].rh,(unsigned)s_rows[i].ra);
+    }
     return t;
 }
 static int decode(const char *t,DiscRow **out,uint32_t *n)
@@ -85,14 +99,19 @@ static int decode(const char *t,DiscRow **out,uint32_t *n)
     if(!rows)return 0;
     for(i=0;i<cnt;++i) {
         unsigned long long id;
-        unsigned long h,a;
+        unsigned long h,a,rh=0u,ra=0u;
         if(*t!=';'){free(rows);return 0;}
         ++t;
         id=strtoull(t,&e,16);if(e==t||*e!=','){free(rows);return 0;}t=e+1;
         h=strtoul(t,&e,10);if(e==t||*e!=','||h>0xffffu){free(rows);return 0;}t=e+1;
         a=strtoul(t,&e,10);if(e==t||a>0xffffu){free(rows);return 0;}t=e;
+        if(*t==','){
+            ++t;
+            rh=strtoul(t,&e,10);if(e==t||*e!=','||rh>h/3u){free(rows);return 0;}t=e+1;
+            ra=strtoul(t,&e,10);if(e==t||ra>a/3u){free(rows);return 0;}t=e;
+        }
         if(!id || (i && id<=rows[i-1u].id)){free(rows);return 0;}
-        rows[i]=(DiscRow){(uint64_t)id,(uint16_t)h,(uint16_t)a};
+        rows[i]=(DiscRow){(uint64_t)id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra};
     }
     if(*t){free(rows);return 0;}
     *out=rows;*n=(uint32_t)cnt;

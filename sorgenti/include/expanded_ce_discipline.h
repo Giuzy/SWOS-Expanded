@@ -10,6 +10,11 @@
 #include <stdint.h>
 
 int ExpCeDisc_Record(uint64_t event_id, uint32_t home_points, uint32_t away_points);
+/* same, with the sendings-off kept apart (Brazil: fewest red, then fewest
+ * yellow cards; yellows = points - 3 x reds) */
+int ExpCeDisc_RecordCards(uint64_t event_id, uint32_t home_points, uint32_t away_points,
+                          uint32_t home_reds, uint32_t away_reds);
+int ExpCeDisc_GetReds(uint64_t event_id, uint32_t *home_reds, uint32_t *away_reds);
 int ExpCeDisc_Get(uint64_t event_id, uint32_t *home_points, uint32_t *away_points);
 void ExpCeDisc_Undo(uint64_t event_id);
 void ExpCeDisc_Reset(void);

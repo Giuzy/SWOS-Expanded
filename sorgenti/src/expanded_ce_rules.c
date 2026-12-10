@@ -17,7 +17,8 @@ static const char *const k_tb_names[EXP_CE_TB_COUNT]={
     "END","POINTS","GOAL_DIFF","GOALS_FOR","WINS","AWAY_GOALS_FOR",
     "H2H_POINTS","H2H_GOAL_DIFF","H2H_GOALS_FOR","H2H_AWAY_GOALS",
     "NAME","LOT",
-    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST","OPP_POINTS","OPP_GOAL_DIFF","OPP_GOALS_FOR","FIFA_RANK","MATCH_PENALTIES","INTERIM_RANK","H2H_GROUP_GOAL_DIFF"
+    "H2H_REAPPLY","AWAY_WINS","DISCIPLINE","ACCESS_LIST","OPP_POINTS","OPP_GOAL_DIFF","OPP_GOALS_FOR","FIFA_RANK","MATCH_PENALTIES","INTERIM_RANK","H2H_GROUP_GOAL_DIFF",
+    "RED_CARDS","YELLOW_CARDS","GOALS_AGAINST","H2H_TWO"
 };
 const char *ExpCeRules_TieBreakName(uint8_t tb)
 {
@@ -247,7 +248,7 @@ int ExpCeRules_ParseMatch(const char *json,int len,const ExpCeMatchRules *base,
     U8("$.extra_time",0,1,extra_time,"match.extra_time");
     U8("$.penalties",0,1,penalties,"match.penalties");
     U8("$.away_goals",0,1,away_goals,"match.away_goals");
-    U8("$.rank_tiebreak",0,4,rank_tiebreak,"match.rank_tiebreak");
+    U8("$.rank_tiebreak",0,5,rank_tiebreak,"match.rank_tiebreak");
     U8("$.bench",0,255,bench,"match.bench");
     U8("$.subs",0,255,subs,"match.subs");
     U8("$.windows",0,255,windows,"match.windows");

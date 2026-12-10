@@ -20961,7 +20961,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FPF 2026 format (dossier): 8 rounds, top 8, single QF and SF, two-leg final, 2 down. The 8 round dates of 2027 are the FPF table published on 25/11/2026; knockout dates not published (game template). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FPF 2026 format (dossier): 8 rounds, top 8, single QF and SF, two-leg final, 2 down. The 8 round dates of 2027 are the FPF table published on 25/11/2026; knockout dates not published (game template). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -20981,13 +20981,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -21638,7 +21636,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FBF 2026 format (dossier): single round robin, single-match semi-finals and final, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FBF 2026 format (dossier): single round robin, single-match semi-finals and final, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -21660,11 +21658,11 @@
         "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -21912,7 +21910,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FAF 2026 format (dossier): single round robin, two-leg semi-finals and final, 1 down; promoted Sporting = 2026 second division champion. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FAF 2026 format (dossier): single round robin, two-leg semi-finals and final, 1 down; promoted Sporting = 2026 second division champion. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (en.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -21932,13 +21930,12 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "H2H_TWO",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -22175,7 +22172,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FPF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to two-leg quarter-finals (A1-A4, A2-A3, B1-B4, B2-B3), SF between the quarter-final winners of the same group, two-leg final; the four clubs ranked 5th and 6th play a two-leg relegation play-off (1v4, 2v3 by regular rank), the two losers go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FPF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to two-leg quarter-finals (A1-A4, A2-A3, B1-B4, B2-B3), SF between the quarter-final winners of the same group, two-leg final; the four clubs ranked 5th and 6th play a two-leg relegation play-off (1v4, 2v3 by regular rank), the two losers go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -22197,11 +22194,11 @@
         "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -22747,7 +22744,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FMF 2026 format (dossier): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), 3 group winners + best runner-up (rank order: group position, then record) to two-leg semi-finals 1v4, 2v3 and a single final; ranks 5-8 play the Taca Inconfidencia (two-leg semi-finals 5v8, 6v7, two-leg final); the two lowest-ranked group fourths go down. NOT MODELLED: interior-club access rules. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FMF 2026 format (dossier): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), 3 group winners + best runner-up (rank order: group position, then record) to two-leg semi-finals 1v4, 2v3 and a single final; ranks 5-8 play the Taca Inconfidencia (two-leg semi-finals 5v8, 6v7, two-leg final); the two lowest-ranked group fourths go down. NOT MODELLED: interior-club access rules. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -22767,13 +22764,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -23329,7 +23324,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3, as played in 2026); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FGF 2026 format (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals within the group, reseeded two-leg semi-finals by cumulative campaign, two-leg final; the four quarter-final losers play the Taca Farroupilha (two-leg semi-finals, two-leg final; pairing by campaign 1v4, 2v3, as played in 2026); the 3rd-last and last of each group (4 clubs) play a double round robin with points reset and the last two go down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -23349,13 +23344,12 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "H2H_TWO",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -23997,7 +23991,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FERJ 2026 REC (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals, two-leg semi-finals between the quarter-final winners of the same group, single final; the quarter-final losers of the same group play the Taca Rio (two-leg semi-finals, single final); the 5th and 6th of each group (4 clubs) play a double round robin with points reset and the last goes down (the 2026 REC has no repechage: the 2027 reform is not the base, user decision 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FERJ 2026 REC (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals, two-leg semi-finals between the quarter-final winners of the same group, single final; the quarter-final losers of the same group play the Taca Rio (two-leg semi-finals, single final); the 5th and 6th of each group (4 clubs) play a double round robin with points reset and the last goes down (the 2026 REC has no repechage: the 2027 reform is not the base, user decision 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -24017,10 +24011,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -24665,7 +24657,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FCF 2027 format (NSC Total 23/11/2026, user choice A of 09/12/2026): 10 clubs, single round robin, last 2 relegated, top 4 to single-match semi-finals, third-place match, two-leg final. 2027 members: 2026 minus Figueirense, Joinville, Carlos Renaux plus Hercilio Luz (promoted). NOT MODELLED: Taca ACESC (ended in 2027). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+    "source": "FCF 2027 format (NSC Total 23/11/2026, user choice A of 09/12/2026): 10 clubs, single round robin, last 2 relegated, top 4 to single-match semi-finals, third-place match, two-leg final. 2027 members: 2026 minus Figueirense, Joinville, Carlos Renaux plus Hercilio Luz (promoted). Copa do Brasil places: the two finalists and the winner of the third-place match. The Taca ACESC existed only in 2026 (third 2027 place, won by Criciuma before the career start). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -24687,11 +24679,11 @@
         "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -24987,7 +24979,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (points over the two legs, goal difference ignored; level on points the better regular rank advances), single final and single third-place match decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (points over the two legs, goal difference ignored; level on points the better regular rank advances), single final and single third-place match decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -25007,10 +24999,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -25296,7 +25286,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FAF-AP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals (aggregate, then the higher regular rank advances), single final decided by penalties, 2 down (2026 REC not retrieved, relegation count corroborated by press). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FAF-AP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals (aggregate, then the higher regular rank advances), single final decided by penalties, 2 down (2026 REC not retrieved, relegation count corroborated by press). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -25316,10 +25306,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -25559,7 +25547,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FES 2026 format (dossier arts 5-15): 10 clubs, single round robin, top 8 to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (winner of 4v5 against winner of 1v8, winner of 3v6 against winner of 2v7, penalties), two-leg final, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FES 2026 format (dossier arts 5-15): 10 clubs, single round robin, top 8 to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (winner of 4v5 against winner of 1v8, winner of 3v6 against winner of 2v7, penalties), two-leg final, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (en.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -25581,11 +25569,10 @@
         "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "DISCIPLINE",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -25917,7 +25904,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FPF-PB 2026 format (dossier): 10 clubs, single round robin, two-leg semi-finals (aggregate, then penalties) and two-leg final, 2 down (51 matches). NOT MODELLED: Copa Paraiba (ranks 3-8) is a separate competition. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FPF-PB 2026 format (dossier): 10 clubs, single round robin, two-leg semi-finals (aggregate, then penalties) and two-leg final, 2 down (51 matches). NOT MODELLED: Copa Paraiba (ranks 3-8) is a separate competition. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -25937,13 +25924,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -26189,7 +26174,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FFP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down; second promoted by rule only. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FFP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down; second promoted by rule only. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -26209,10 +26194,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -26451,7 +26434,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FNF 2026 format (dossier): 8 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5, two-leg semi-finals (1st against the lowest-ranked survivor, 2nd against the other), two-leg final (38 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FNF 2026 format (dossier): 8 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5, two-leg semi-finals (1st against the lowest-ranked survivor, 2nd against the other), two-leg final (38 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -26471,10 +26454,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -26771,7 +26752,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FFER 2026 format (REC arts 2-17) widened to the 8 clubs FFER confirmed for 2027 (Rondonia Dinamica, 09/2026): double round robin (14 matches each), top 4 to two-leg semi-finals 1v4, 2v3 and two-leg final (62 matches), 1 down. 2027: Rolim de Moura and Vilhena both come up (approved in the thread 10/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FFER 2026 format (REC arts 2-17) widened to the 8 clubs FFER confirmed for 2027 (Rondonia Dinamica, 09/2026): double round robin (14 matches each), top 4 to two-leg semi-finals 1v4, 2v3 and two-leg final (62 matches), 1 down. 2027: Rolim de Moura and Vilhena both come up (approved in the thread 10/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -26791,10 +26772,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -27032,7 +27011,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FMF-MA 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final, the 8th goes down directly and the 6th and 7th play a two-leg play-off whose loser goes down (36 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FMF-MA 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final, the 8th goes down directly and the 6th and 7th play a two-leg play-off whose loser goes down (36 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (FMF-MA REC); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -27054,11 +27033,11 @@
         "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -27361,7 +27340,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FBF-DF 2026 format (REC arts 12-22): 10 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (aggregate, then the higher regular rank advances, the 1st and 2nd host the return), single final decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FBF-DF 2026 format (REC arts 12-22): 10 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (aggregate, then the higher regular rank advances, the 1st and 2nd host the return), single final decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -27381,10 +27360,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -27634,7 +27611,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FTF 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down. 2027: Palmas relegated, Guarai relegated and promoted again (2026 second division champion), Batalhao promoted (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FTF 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down. 2027: Palmas relegated, Guarai relegated and promoted again (2026 second division champion), Batalhao promoted (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -27654,10 +27631,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -27895,7 +27870,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. As played in 2026 (RSSSF Brasil se2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FSF 2026 format (dossier): 10 clubs, single round robin, 1st bye, single-match play-in 2v7, 3v6, 4v5 (penalties), two-leg semi-finals, two-leg final (54 matches), 2 down. As played in 2026 (RSSSF Brasil se2026): the semi-finals pair the 1st with the lowest-ranked play-in winner and the other two winners together. 2027: Falcon and Dorense relegated, Atletico Gloriense saved on the pitch. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -27915,13 +27890,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -28239,7 +28212,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. The 2027 format of 7 clubs is not published: the 2026 one is used (user decision 10/12/2026); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FRF 2026 format (dossier): single round robin, single-match semi-finals 1v4, 2v3 and single final decided by penalties, 1 down. 2027 members (user information 09/12/2026, official list of 7): Real, Atletico Roraima, Bare, GAS, Monte Roraima, Nautico, Sao Raimundo; Rio Negro and River (2026 members left out, Progresso is registered as PROGRESSO RR after this import) are the pool candidates. The 2027 format of 7 clubs is not published: the 2026 one is used (user decision 10/12/2026); the second division was postponed. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -28256,16 +28229,16 @@
       ],
       "tiebreak": [
         "POINTS",
-        "WINS",
-        "GOAL_DIFF",
-        "GOALS_FOR",
         "H2H_POINTS",
         "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "WINS",
+        "GOALS_AGAINST",
+        "GOALS_FOR",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -28496,7 +28469,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. As played in 2026 (RSSSF Brasil ms2026): the 1st plays the winner of 4v5 and the 2nd the winner of 3v6. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FFMS 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5 (aggregate, then penalties), two-leg semi-finals, two-leg final (55 matches), 2 down. As played in 2026 (RSSSF Brasil ms2026): the 1st plays the winner of 4v5 and the 2nd the winner of 3v6. 2027: Aquidauana (CR) stays, Aquidauanense is the promoted club of the dossier (a user note says it gave up its place to Comercial, not verified). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2025 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -28516,13 +28489,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -28826,7 +28797,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FMF-MT 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, single-match play-in 3v6, 4v5 decided by penalties, two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner) and two-leg final (53 matches), 2 down. 2027: Sport Sinop (CS Sinop) stays, Sinop FC is the promoted club (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FMF-MT 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, single-match play-in 3v6, 4v5 decided by penalties, two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner) and two-leg final (53 matches), 2 down. 2027: Sport Sinop (CS Sinop) stays, Sinop FC is the promoted club (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -28846,10 +28817,8 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
       "provenance": "GAME_TEMPLATE"
@@ -29156,7 +29125,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. The 2027 knockout format and number of relegated clubs are not published: the 2026 ones are used (1 down, user decision 10/12/2026); Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+    "source": "FPF 2026 knockout structure (REC arts 8, 11-16) on the 10-club 2027 field (user information 09/12/2026: 7 confirmed clubs plus Central, Ibis and Petrolina from the preliminary phase): single round robin, 1st and 2nd bye, two-leg play-in 3v6, 4v5 (aggregate, then the better regular rank), two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner), two-leg final. The 2027 knockout format and number of relegated clubs are not published: the 2026 ones are used (1 down, user decision 10/12/2026); Jaguar (8th in 2026) is the pool candidate. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -29176,13 +29145,11 @@
         "WINS",
         "GOAL_DIFF",
         "GOALS_FOR",
-        "H2H_POINTS",
-        "H2H_GOAL_DIFF",
-        "H2H_GOALS_FOR",
-        "H2H_REAPPLY",
+        "RED_CARDS",
+        "YELLOW_CARDS",
         "NAME"
       ],
-      "provenance": "GAME_TEMPLATE"
+      "provenance": "VERIFIED"
     },
     "expiry": {
       "date": "12-31",
@@ -29486,7 +29453,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FPF-PA 2026 format (REC arts 11-14, 25-37): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), the 8 best clubs of both groups together (overall table, REC) to single-match quarter-finals 1v8, 2v7, 3v6, 4v5, single-match semi-finals (1v8 winner against 4v5 winner, 2v7 winner against 3v6 winner) and a two-leg final; the four quarter-final losers (paired best against worst by campaign) and the two semi-final losers play the Taca Grao-Para: single-match first round, second round against the semi-final losers (best against the 6v7 winner), single final; the two last clubs go down. NOT MODELLED: federation venue of the finals. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FPF-PA 2026 format (REC arts 11-14, 25-37): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), the 8 best clubs of both groups together (overall table, REC) to single-match quarter-finals 1v8, 2v7, 3v6, 4v5, single-match semi-finals (1v8 winner against 4v5 winner, 2v7 winner against 3v6 winner) and a two-leg final; the four quarter-final losers (paired best against worst by campaign) and the two semi-final losers play the Taca Grao-Para: single-match first round, second round against the semi-final losers (best against the 6v7 winner), single final; the two last clubs go down. The final is on neutral ground chosen by the federation (user decision 10/12/2026: neutral, no home advantage). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -29508,11 +29475,11 @@
           "GOALS_FOR",
           "H2H_POINTS",
           "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "expiry": {
         "date": "12-31",
@@ -29928,7 +29895,8 @@
             "rest": 1
           },
           "campaign_seed": true,
-          "title": true
+          "title": true,
+          "neutral": true
         },
         {
           "name": "GRAO PARA FINAL",
@@ -30123,7 +30091,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). The play-off is not played when the gap is more than 6 points (the 11th goes down). NOT MODELLED: stopping after the first leg when the gap then exceeds 3 (the second leg is played, it cannot change who goes down); interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FGF-GO 2026 format (REC arts 10-26): 12 clubs in 3 groups of 4, each club plays only the other groups (8 matches), the 8 best clubs over all groups to two-leg quarter-finals 1v8, 2v7, 3v6, 4v5, two-leg semi-finals reseeded by campaign 1v4, 2v3 and two-leg final; the four quarter-final losers play two-leg semi-finals reseeded by campaign and a two-leg final for the 5th place (winner 5th, runner-up 6th, semi-final losers 7th and 8th); the 12th goes down directly and the 10th and 11th of the overall table play a two-leg play-off (the 11th hosts the first leg), whose loser goes down. The play-off results are added to the first-phase campaign (points, wins, goal difference, goals; still level the 10th stays up). The play-off is not played when the gap is more than 6 points (the 11th goes down). The second leg is not played when after the first one the gap exceeds 3 points. NOT MODELLED: interior-club trophy. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -30143,13 +30111,11 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "expiry": {
         "date": "12-31",
@@ -30606,10 +30572,9 @@
           "campaign_seed": true
         },
         {
-          "name": "RELEGATION PLAY-OFF",
+          "name": "RELEGATION PLAY-OFF 1ST LEG",
           "kind": "KNOCKOUT",
           "pairing": "SOURCES",
-          "higher_home": 2,
           "ties": [
             {
               "home": {
@@ -30621,7 +30586,7 @@
             }
           ],
           "match": {
-            "legs": 2,
+            "legs": 1,
             "extra_time": 0,
             "penalties": 0,
             "away_goals": 0,
@@ -30629,12 +30594,44 @@
           },
           "window": {
             "first": "04-24",
+            "last": "04-28",
+            "weekdays": "MON,WED,THU,SAT,SUN",
+            "rest": 1
+          },
+          "source_table_phase": 1,
+          "dead_gap": 6,
+          "higher_home": 2
+        },
+        {
+          "name": "RELEGATION PLAY-OFF 2ND LEG",
+          "kind": "KNOCKOUT",
+          "pairing": "SOURCES",
+          "higher_home": 1,
+          "ties": [
+            {
+              "home": {
+                "overall": 10
+              },
+              "away": {
+                "overall": 11
+              }
+            }
+          ],
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 0,
+            "away_goals": 0,
+            "rank_tiebreak": 5
+          },
+          "window": {
+            "first": "05-01",
             "last": "05-04",
             "weekdays": "MON,WED,THU,SAT,SUN",
             "rest": 1
           },
           "source_table_phase": 1,
-          "dead_gap": 6
+          "dead_gap": 3
         }
       ],
       "interim": {
@@ -30721,7 +30718,7 @@
           "select": [
             {
               "winner": [
-                7,
+                8,
                 1
               ]
             }
@@ -30731,7 +30728,7 @@
           "select": [
             {
               "loser": [
-                7,
+                8,
                 1
               ]
             }
@@ -30846,7 +30843,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches; each trio has its own table, groups C and D); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals C1 v C2 and D1 v D2, a third-place match, a fifth-place match (C3 v D3) and a two-leg final (43 matches). Pairings as played in 2026 (RSSSF Brasil ce2026); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FCF 2026 format (REC arts 4-18): 10 clubs in 2 groups of 5 (single round robin inside the group, 4 matches each); the top 3 of each group (6 clubs) play a second phase in which each club meets only the 3 clubs of the other group (3 matches; each trio has its own table, groups C and D); the 4th and 5th of each group (4 clubs) play a single round robin with the points reset (3 matches) whose last two go down; two-leg semi-finals C1 v C2 and D1 v D2, a third-place match, a fifth-place match (C3 v D3) and a two-leg final (43 matches). Pairings as played in 2026 (RSSSF Brasil ce2026); trophy for the best club outside the capital and Taca Fares Lopes are not modelled. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -30866,13 +30863,11 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "expiry": {
         "date": "12-31",
@@ -31088,7 +31083,8 @@
             "weekdays": "MON,WED,THU,SAT,SUN",
             "rest": 1
           },
-          "source_table_phase": 2
+          "source_table_phase": 2,
+          "parallel": true
         },
         {
           "name": "FINAL",
@@ -31330,7 +31326,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals; in the first turn 2nd and 3rd of the same group play a single match, in the second turn they are crossed (A2-B3, B2-A3); a drawn play-off goes to the better ranked club; the group A leader meets the winner of the first play-off in the first turn and of the second in the second turn; turn final between the two semi-final winners. The two turn champions play a single-match championship final; if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). Pairings, single matches and dates as played in 2026 (RSSSF Brasil am2026). The REC relegation criterion was not found: the last of the first-turn table goes down (in 2026 the relegated club was last in both turns). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+      "source": "FAF-AM 2026 format (REC, user text 09/12/2026): 8 clubs in 2 groups of 4. First turn: each club plays only the 4 clubs of the other group; second turn: only the 3 of its own group; points do not carry over. In each turn the top 3 of each group qualify: leaders go straight to the semi-finals; in the first turn 2nd and 3rd of the same group play a single match, in the second turn they are crossed (A2-B3, B2-A3); a drawn play-off goes to the better ranked club; the group A leader meets the winner of the first play-off in the first turn and of the second in the second turn; turn final between the two semi-final winners. The two turn champions play a single-match championship final; if the SAME club wins both turns it is champion without a final (walkover by stable club id, general engine rule skip_same_club). Pairings, single matches and dates as played in 2026 (RSSSF Brasil am2026). The REC relegation criterion was not found: the last of the first-turn table goes down (in 2026 the relegated club was last in both turns). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -31352,11 +31348,11 @@
           "GOALS_FOR",
           "H2H_POINTS",
           "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "YELLOW_CARDS",
+          "RED_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "expiry": {
         "date": "12-31",
@@ -31895,7 +31891,7 @@
       "seeded_bracket": true,
       "seeded_phases": 5,
       "first_edition_phase": 5,
-      "source": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12 (the second windows CBF reserves for some clubs are not modelled). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fifth phase pots by rank of the Serie A clubs; from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs (the regional-cup and prior-champion places will join with those cups). From 2027 the ties are drawn at random inside the pots.",
+      "source": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12; second dates (CBF 09/10/2026): fifth phase 17/03 and 21/04 for the ties with a Pre-Libertadores club (24/02 and 03/03 clash); 2027 round of 16 on 12/05 and 02/06 for the ties of the clubs whose stadium is ceded to the Women World Cup (Maracana, Itaquera, Mineirao, Beira-Rio, Fonte Nova, Castelao). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fifth phase as art. 17 of the 2026 regulation (the 32 clubs ranked by RNC, block I drawn against block II, home order drawn); from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs. From 2027 the ties are drawn at random inside the pots.",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -33624,7 +33620,17 @@
                 ]
               }
             }
-          ]
+          ],
+          "alt_days": {
+            "days": [
+              "03-17",
+              "04-21"
+            ],
+            "entrants_of": 3032834,
+            "seed_from": 6,
+            "seed_to": 7
+          },
+          "rating_blocks": true
         },
         {
           "name": "ROUND OF 16",
@@ -33680,7 +33686,24 @@
               16,
               15
             ]
-          ]
+          ],
+          "alt_days": {
+            "year": 2027,
+            "days": [
+              "05-12",
+              "06-02"
+            ],
+            "clubs": [
+              "46:1",
+              "46:5",
+              "46:13",
+              "46:16",
+              "46:3",
+              "46:7",
+              "46:34",
+              "46:33"
+            ]
+          }
         },
         {
           "name": "QUARTER-FINALS",
@@ -34394,7 +34417,1354 @@
         8,
         16,
         4
-      ]
+      ],
+      "public_ranking": {
+        "button": "CBF RANKING",
+        "title": "CBF RANKING 2027",
+        "source": "CBF Ranking Nacional dos Clubes and das Federacoes 2027, published 07/12/2026",
+        "states": [
+          [
+            "SP",
+            "SAO PAULO"
+          ],
+          [
+            "RJ",
+            "RIO DE JANEIRO"
+          ],
+          [
+            "MG",
+            "MINAS GERAIS"
+          ],
+          [
+            "RS",
+            "RIO GRANDE DO SUL"
+          ],
+          [
+            "PR",
+            "PARANA"
+          ],
+          [
+            "SC",
+            "SANTA CATARINA"
+          ],
+          [
+            "BA",
+            "BAHIA"
+          ],
+          [
+            "GO",
+            "GOIAS"
+          ],
+          [
+            "CE",
+            "CEARA"
+          ],
+          [
+            "PE",
+            "PERNAMBUCO"
+          ],
+          [
+            "PA",
+            "PARA"
+          ],
+          [
+            "AL",
+            "ALAGOAS"
+          ],
+          [
+            "MT",
+            "MATO GROSSO"
+          ],
+          [
+            "AM",
+            "AMAZONAS"
+          ],
+          [
+            "SE",
+            "SERGIPE"
+          ],
+          [
+            "PB",
+            "PARAIBA"
+          ],
+          [
+            "MA",
+            "MARANHAO"
+          ],
+          [
+            "RN",
+            "RIO GRANDE DO NORTE"
+          ],
+          [
+            "DF",
+            "DISTRITO FEDERAL"
+          ],
+          [
+            "PI",
+            "PIAUI"
+          ],
+          [
+            "ES",
+            "ESPIRITO SANTO"
+          ],
+          [
+            "AC",
+            "ACRE"
+          ],
+          [
+            "TO",
+            "TOCANTINS"
+          ],
+          [
+            "RO",
+            "RONDONIA"
+          ],
+          [
+            "RR",
+            "RORAIMA"
+          ],
+          [
+            "MS",
+            "MATO GROSSO DO SUL"
+          ],
+          [
+            "AP",
+            "AMAPA"
+          ]
+        ],
+        "rows": [
+          [
+            "FLAMENGO",
+            "RJ",
+            15832
+          ],
+          [
+            "PALMEIRAS",
+            "SP",
+            15480
+          ],
+          [
+            "CORINTHIANS",
+            "SP",
+            14206
+          ],
+          [
+            "ATLETICO",
+            "MG",
+            13690
+          ],
+          [
+            "VASCO DA GAMA",
+            "RJ",
+            12950
+          ],
+          [
+            "FLUMINENSE",
+            "RJ",
+            12894
+          ],
+          [
+            "CRUZEIRO",
+            "MG",
+            12795
+          ],
+          [
+            "BAHIA",
+            "BA",
+            12516
+          ],
+          [
+            "ATHLETICO",
+            "PR",
+            12468
+          ],
+          [
+            "SAO PAULO",
+            "SP",
+            12442
+          ],
+          [
+            "BOTAFOGO",
+            "RJ",
+            12264
+          ],
+          [
+            "GREMIO",
+            "RS",
+            11765
+          ],
+          [
+            "INTERNACIONAL",
+            "RS",
+            10957
+          ],
+          [
+            "SANTOS",
+            "SP",
+            10272
+          ],
+          [
+            "RED BULL BRAGANTINO",
+            "SP",
+            10248
+          ],
+          [
+            "FORTALEZA",
+            "CE",
+            9424
+          ],
+          [
+            "VITORIA",
+            "BA",
+            9390
+          ],
+          [
+            "JUVENTUDE",
+            "RS",
+            8798
+          ],
+          [
+            "MIRASSOL",
+            "SP",
+            7854
+          ],
+          [
+            "CORITIBA",
+            "PR",
+            7611
+          ],
+          [
+            "ATLETICO",
+            "GO",
+            6996
+          ],
+          [
+            "CEARA",
+            "CE",
+            6784
+          ],
+          [
+            "GOIAS",
+            "GO",
+            6508
+          ],
+          [
+            "CRB",
+            "AL",
+            6489
+          ],
+          [
+            "CHAPECOENSE",
+            "SC",
+            6347
+          ],
+          [
+            "REMO",
+            "PA",
+            6191
+          ],
+          [
+            "SPORT",
+            "PE",
+            6057
+          ],
+          [
+            "AMERICA",
+            "MG",
+            5853
+          ],
+          [
+            "CUIABA",
+            "MT",
+            5651
+          ],
+          [
+            "NOVORIZONTINO",
+            "SP",
+            5609
+          ],
+          [
+            "CRICIUMA",
+            "SC",
+            5542
+          ],
+          [
+            "OPERARIO",
+            "PR",
+            5371
+          ],
+          [
+            "VILA NOVA",
+            "GO",
+            5128
+          ],
+          [
+            "PAYSANDU",
+            "PA",
+            4472
+          ],
+          [
+            "AVAI",
+            "SC",
+            4226
+          ],
+          [
+            "ATHLETIC",
+            "MG",
+            4194
+          ],
+          [
+            "BOTAFOGO",
+            "SP",
+            4059
+          ],
+          [
+            "PONTE PRETA",
+            "SP",
+            4009
+          ],
+          [
+            "LONDRINA",
+            "PR",
+            3431
+          ],
+          [
+            "AMAZONAS",
+            "AM",
+            3387
+          ],
+          [
+            "VOLTA REDONDA",
+            "RJ",
+            3270
+          ],
+          [
+            "NAUTICO",
+            "PE",
+            3267
+          ],
+          [
+            "SAO BERNARDO FC",
+            "SP",
+            3266
+          ],
+          [
+            "BRUSQUE",
+            "SC",
+            3238
+          ],
+          [
+            "MARINGA",
+            "PR",
+            3083
+          ],
+          [
+            "CONFIANCA",
+            "SE",
+            3081
+          ],
+          [
+            "CSA",
+            "AL",
+            2876
+          ],
+          [
+            "ITUANO",
+            "SP",
+            2785
+          ],
+          [
+            "GUARANI",
+            "SP",
+            2767
+          ],
+          [
+            "YPIRANGA",
+            "RS",
+            2686
+          ],
+          [
+            "TOMBENSE",
+            "MG",
+            2568
+          ],
+          [
+            "BOTAFOGO",
+            "PB",
+            2551
+          ],
+          [
+            "FIGUEIRENSE",
+            "SC",
+            2408
+          ],
+          [
+            "FERROVIARIA",
+            "SP",
+            2398
+          ],
+          [
+            "ABC",
+            "RN",
+            2375
+          ],
+          [
+            "RETRO",
+            "PE",
+            2355
+          ],
+          [
+            "CAXIAS",
+            "RS",
+            2190
+          ],
+          [
+            "BARRA",
+            "SC",
+            2123
+          ],
+          [
+            "SAMPAIO CORREA",
+            "MA",
+            2033
+          ],
+          [
+            "FLORESTA",
+            "CE",
+            1904
+          ],
+          [
+            "NOVA IGUACU",
+            "RJ",
+            1879
+          ],
+          [
+            "ANAPOLIS",
+            "GO",
+            1850
+          ],
+          [
+            "AGUIA DE MARABA",
+            "PA",
+            1829
+          ],
+          [
+            "AMERICA",
+            "RN",
+            1789
+          ],
+          [
+            "APARECIDENSE",
+            "GO",
+            1694
+          ],
+          [
+            "JACUIPENSE",
+            "BA",
+            1692
+          ],
+          [
+            "MARANHAO",
+            "MA",
+            1628
+          ],
+          [
+            "MANAUS",
+            "AM",
+            1545
+          ],
+          [
+            "FERROVIARIO",
+            "CE",
+            1529
+          ],
+          [
+            "SOUSA",
+            "PB",
+            1476
+          ],
+          [
+            "SAO JOSE",
+            "RS",
+            1472
+          ],
+          [
+            "SANTA CRUZ",
+            "PE",
+            1455
+          ],
+          [
+            "INTER DE LIMEIRA",
+            "SP",
+            1451
+          ],
+          [
+            "ITABAIANA",
+            "SE",
+            1424
+          ],
+          [
+            "ASA",
+            "AL",
+            1374
+          ],
+          [
+            "ALTOS",
+            "PI",
+            1358
+          ],
+          [
+            "PORTO VELHO",
+            "RO",
+            1329
+          ],
+          [
+            "PORTUGUESA",
+            "RJ",
+            1237
+          ],
+          [
+            "TOCANTINOPOLIS",
+            "TO",
+            1231
+          ],
+          [
+            "TUNA LUSO",
+            "PA",
+            1194
+          ],
+          [
+            "CEILANDIA",
+            "DF",
+            1159
+          ],
+          [
+            "TREM",
+            "AP",
+            1150
+          ],
+          [
+            "PORTUGUESA",
+            "SP",
+            1148
+          ],
+          [
+            "CAPITAL",
+            "DF",
+            1139
+          ],
+          [
+            "MARACANA",
+            "CE",
+            1137
+          ],
+          [
+            "FC CASCAVEL",
+            "PR",
+            1092
+          ],
+          [
+            "OPERARIO",
+            "MS",
+            1086
+          ],
+          [
+            "BRASIL",
+            "RS",
+            1075
+          ],
+          [
+            "POUSO ALEGRE",
+            "MG",
+            1058
+          ],
+          [
+            "MANAUARA",
+            "AM",
+            1044
+          ],
+          [
+            "HUMAITA",
+            "AC",
+            1015
+          ],
+          [
+            "CIANORTE",
+            "PR",
+            997
+          ],
+          [
+            "IGUATU",
+            "CE",
+            997
+          ],
+          [
+            "FLUMINENSE",
+            "PI",
+            986
+          ],
+          [
+            "BRASILIENSE",
+            "DF",
+            970
+          ],
+          [
+            "UBERLANDIA",
+            "MG",
+            954
+          ],
+          [
+            "SERGIPE",
+            "SE",
+            944
+          ],
+          [
+            "SAO LUIZ",
+            "RS",
+            920
+          ],
+          [
+            "GUARANY DE BAGE",
+            "RS",
+            909
+          ],
+          [
+            "MIXTO",
+            "MT",
+            890
+          ],
+          [
+            "JUAZEIRENSE",
+            "BA",
+            888
+          ],
+          [
+            "SAO RAIMUNDO",
+            "RR",
+            861
+          ],
+          [
+            "OPERARIO",
+            "MT",
+            841
+          ],
+          [
+            "TREZE",
+            "PB",
+            788
+          ],
+          [
+            "AGUA SANTA",
+            "SP",
+            762
+          ],
+          [
+            "UNIAO",
+            "MT",
+            760
+          ],
+          [
+            "GAS",
+            "RR",
+            759
+          ],
+          [
+            "REAL NOROESTE",
+            "ES",
+            746
+          ],
+          [
+            "AZURIZ",
+            "PR",
+            736
+          ],
+          [
+            "RIO BRANCO",
+            "ES",
+            728
+          ],
+          [
+            "PARNAHYBA",
+            "PI",
+            711
+          ],
+          [
+            "JOINVILLE",
+            "SC",
+            709
+          ],
+          [
+            "MARCILIO DIAS",
+            "SC",
+            685
+          ],
+          [
+            "INDEPENDENCIA",
+            "AC",
+            684
+          ],
+          [
+            "LAGARTO",
+            "SE",
+            674
+          ],
+          [
+            "ATLETICO",
+            "CE",
+            640
+          ],
+          [
+            "IMPERATRIZ",
+            "MA",
+            616
+          ],
+          [
+            "GOIATUBA",
+            "GO",
+            609
+          ],
+          [
+            "ATLETICO",
+            "BA",
+            608
+          ],
+          [
+            "MOTO CLUB",
+            "MA",
+            596
+          ],
+          [
+            "NACIONAL",
+            "AM",
+            595
+          ],
+          [
+            "CSE",
+            "AL",
+            559
+          ],
+          [
+            "CRAC",
+            "GO",
+            513
+          ],
+          [
+            "LUVERDENSE",
+            "MT",
+            512
+          ],
+          [
+            "MADUREIRA",
+            "RJ",
+            505
+          ],
+          [
+            "SANTA CATARINA",
+            "SC",
+            505
+          ],
+          [
+            "GAMA",
+            "DF",
+            500
+          ],
+          [
+            "CENTRAL",
+            "PE",
+            495
+          ],
+          [
+            "MARICA",
+            "RJ",
+            484
+          ],
+          [
+            "ORATORIO",
+            "AP",
+            480
+          ],
+          [
+            "SANTA CRUZ",
+            "RN",
+            457
+          ],
+          [
+            "CONCORDIA",
+            "SC",
+            455
+          ],
+          [
+            "BOAVISTA",
+            "RJ",
+            429
+          ],
+          [
+            "CAPITAL",
+            "TO",
+            428
+          ],
+          [
+            "DEMOCRATA GV",
+            "MG",
+            411
+          ],
+          [
+            "VITORIA",
+            "ES",
+            407
+          ],
+          [
+            "UNIAO",
+            "TO",
+            404
+          ],
+          [
+            "GUAPORE",
+            "RO",
+            400
+          ],
+          [
+            "VELO CLUBE",
+            "SP",
+            380
+          ],
+          [
+            "BETIM",
+            "MG",
+            380
+          ],
+          [
+            "PORTO",
+            "BA",
+            380
+          ],
+          [
+            "TIROL",
+            "CE",
+            380
+          ],
+          [
+            "MAGUARY",
+            "PE",
+            380
+          ],
+          [
+            "PRIMAVERA",
+            "MT",
+            380
+          ],
+          [
+            "IVINHEMA",
+            "MS",
+            380
+          ],
+          [
+            "XV DE PIRACICABA",
+            "SP",
+            357
+          ],
+          [
+            "SAO JOSEENSE",
+            "PR",
+            357
+          ],
+          [
+            "PENEDENSE",
+            "AL",
+            329
+          ],
+          [
+            "PORTO VITORIA",
+            "ES",
+            329
+          ],
+          [
+            "CASTANHAL",
+            "PA",
+            326
+          ],
+          [
+            "PRINCESA DO SOLIMOES",
+            "AM",
+            317
+          ],
+          [
+            "RIO BRANCO",
+            "AC",
+            317
+          ],
+          [
+            "SANTO ANDRE",
+            "SP",
+            306
+          ],
+          [
+            "IPORA",
+            "GO",
+            306
+          ],
+          [
+            "SAMPAIO CORREA",
+            "RJ",
+            305
+          ],
+          [
+            "SERRA BRANCA",
+            "PB",
+            305
+          ],
+          [
+            "IAPE",
+            "MA",
+            305
+          ],
+          [
+            "LAGUNA",
+            "RN",
+            305
+          ],
+          [
+            "PIAUI",
+            "PI",
+            305
+          ],
+          [
+            "GALVEZ",
+            "AC",
+            305
+          ],
+          [
+            "ARAGUAINA",
+            "TO",
+            305
+          ],
+          [
+            "MONTE RORAIMA",
+            "RR",
+            305
+          ],
+          [
+            "BARCELONA",
+            "BA",
+            304
+          ],
+          [
+            "JEQUIE",
+            "BA",
+            304
+          ],
+          [
+            "COSTA RICA",
+            "MS",
+            304
+          ],
+          [
+            "PETROLINA",
+            "PE",
+            303
+          ],
+          [
+            "REAL BRASILIA",
+            "DF",
+            303
+          ],
+          [
+            "CAMPINENSE",
+            "PB",
+            285
+          ],
+          [
+            "OLARIA",
+            "RJ",
+            275
+          ],
+          [
+            "PATROCINENSE",
+            "MG",
+            275
+          ],
+          [
+            "BAHIA DE FEIRA",
+            "BA",
+            271
+          ],
+          [
+            "HERCILIO LUZ",
+            "SC",
+            265
+          ],
+          [
+            "POTIGUAR",
+            "RN",
+            261
+          ],
+          [
+            "NOROESTE",
+            "SP",
+            255
+          ],
+          [
+            "AMERICA",
+            "RJ",
+            255
+          ],
+          [
+            "NOVO HAMBURGO",
+            "RS",
+            255
+          ],
+          [
+            "BLUMENAU",
+            "SC",
+            255
+          ],
+          [
+            "AGRO",
+            "GO",
+            255
+          ],
+          [
+            "INHUMAS",
+            "GO",
+            255
+          ],
+          [
+            "DECISAO",
+            "PE",
+            255
+          ],
+          [
+            "ITABUNA",
+            "BA",
+            237
+          ],
+          [
+            "AUDAX-RIO",
+            "RJ",
+            228
+          ],
+          [
+            "RIVER",
+            "PI",
+            228
+          ],
+          [
+            "CAMBORIU",
+            "SC",
+            216
+          ],
+          [
+            "MONTE AZUL",
+            "SP",
+            204
+          ],
+          [
+            "ITABIRITO",
+            "MG",
+            204
+          ],
+          [
+            "GOIANESIA",
+            "GO",
+            204
+          ],
+          [
+            "GOIANIA",
+            "GO",
+            204
+          ],
+          [
+            "HORIZONTE",
+            "CE",
+            204
+          ],
+          [
+            "GLOBO",
+            "RN",
+            203
+          ],
+          [
+            "RIO BRANCO VN",
+            "ES",
+            200
+          ],
+          [
+            "JI-PARANA",
+            "RO",
+            200
+          ],
+          [
+            "NOVA VENECIA",
+            "ES",
+            185
+          ],
+          [
+            "AIMORE",
+            "RS",
+            157
+          ],
+          [
+            "SAO JOSE",
+            "SP",
+            153
+          ],
+          [
+            "DEMOCRATA SL",
+            "MG",
+            153
+          ],
+          [
+            "IPATINGA",
+            "MG",
+            153
+          ],
+          [
+            "AVENIDA",
+            "RS",
+            153
+          ],
+          [
+            "PACAJUS",
+            "CE",
+            153
+          ],
+          [
+            "CAMETA",
+            "PA",
+            153
+          ],
+          [
+            "SERRA",
+            "ES",
+            153
+          ],
+          [
+            "RESENDE",
+            "RJ",
+            152
+          ],
+          [
+            "CAUCAIA",
+            "CE",
+            152
+          ],
+          [
+            "FALCON",
+            "SE",
+            152
+          ],
+          [
+            "CORDINO",
+            "MA",
+            152
+          ],
+          [
+            "SAO FRANCISCO",
+            "AC",
+            152
+          ],
+          [
+            "REAL ARIQUEMES",
+            "RO",
+            152
+          ],
+          [
+            "VILLA NOVA",
+            "MG",
+            150
+          ],
+          [
+            "MURICI",
+            "AL",
+            150
+          ],
+          [
+            "PRIMAVERA",
+            "SP",
+            125
+          ],
+          [
+            "DESPORTIVA",
+            "ES",
+            125
+          ],
+          [
+            "INDEPENDENTE",
+            "AP",
+            125
+          ],
+          [
+            "NACIONAL",
+            "PB",
+            120
+          ],
+          [
+            "CRUZEIRO",
+            "AL",
+            102
+          ],
+          [
+            "INTERPORTO",
+            "TO",
+            102
+          ],
+          [
+            "CALDENSE",
+            "MG",
+            101
+          ],
+          [
+            "VOTUPORANGUENSE",
+            "SP",
+            100
+          ],
+          [
+            "NOVA MUTUM",
+            "MT",
+            100
+          ],
+          [
+            "TUNTUM",
+            "MA",
+            100
+          ],
+          [
+            "BARCELONA",
+            "RO",
+            100
+          ],
+          [
+            "DOURADOS",
+            "MS",
+            100
+          ],
+          [
+            "PARANA",
+            "PR",
+            84
+          ],
+          [
+            "OESTE",
+            "SP",
+            76
+          ],
+          [
+            "URT",
+            "MG",
+            76
+          ],
+          [
+            "GREMIO ANAPOLIS",
+            "GO",
+            76
+          ],
+          [
+            "ICASA",
+            "CE",
+            76
+          ],
+          [
+            "SAO RAIMUNDO",
+            "AM",
+            76
+          ],
+          [
+            "PORTUGUESA SANTISTA",
+            "SP",
+            75
+          ],
+          [
+            "PEROLAS NEGRAS",
+            "RJ",
+            51
+          ],
+          [
+            "JUVENTUS",
+            "SC",
+            51
+          ],
+          [
+            "PROSPERA",
+            "SC",
+            51
+          ],
+          [
+            "CRATO",
+            "CE",
+            51
+          ],
+          [
+            "AFOGADOS",
+            "PE",
+            51
+          ],
+          [
+            "ACAO",
+            "MT",
+            51
+          ],
+          [
+            "SAO PAULO CRYSTAL",
+            "PB",
+            51
+          ],
+          [
+            "JUVENTUDE",
+            "MA",
+            51
+          ],
+          [
+            "QUATRO DE JULHO",
+            "PI",
+            51
+          ],
+          [
+            "NAUTICO",
+            "RR",
+            51
+          ],
+          [
+            "MARILIA",
+            "SP",
+            50
+          ],
+          [
+            "GLORIA",
+            "RS",
+            50
+          ],
+          [
+            "BRAGANTINO",
+            "PA",
+            50
+          ],
+          [
+            "AMERICA",
+            "SE",
+            50
+          ],
+          [
+            "VASCO",
+            "AC",
+            50
+          ],
+          [
+            "BARE",
+            "RR",
+            50
+          ],
+          [
+            "FC PANTANAL",
+            "MS",
+            50
+          ],
+          [
+            "SALGUEIRO",
+            "PE",
+            25
+          ]
+        ]
+      }
     },
     {
       "id": 3031298,
@@ -34478,7 +35848,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "CBF REC Copa Sul-Sudeste 2026 arts 2,5,12-19 (dossier regionalRegulationBlock3): 12 clubs, 2 groups of 6, each club plays the 6 clubs of the other group (3 home 3 away), top 2 of each group to two-leg semi-finals (A1-A2, B1-B2), two-leg final; the winner enters the third phase of the Copa do Brasil. 2027 dates: 24 March-13 June (CBF calendar). Places: the state champions of MG, PR, RJ, RS, SC, SP and the next eligible of the same state. Rio Grande do Sul: the champion and the Copa FGF runner-up (FGF Copa FGF 2026 REC).",
+      "source": "CBF REC Copa Sul-Sudeste 2026 arts 2,5,12-19 (dossier regionalRegulationBlock3): 12 clubs, 2 groups of 6, each club plays the 6 clubs of the other group (3 home 3 away), top 2 of each group to two-leg semi-finals (A1-A2, B1-B2), two-leg final; the winner enters the third phase of the Copa do Brasil. 2027 dates: 24 March-13 June (CBF calendar). Places: the state champions of MG, PR, RJ, RS, SC, SP and the next eligible of the same state. Rio Grande do Sul: the champion and the Copa FGF runner-up (FGF Copa FGF 2026 REC). Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -34498,13 +35868,11 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -34834,6 +36202,17 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:2",
+            "46:23",
+            "46:8",
+            "46:13",
+            "46:44",
+            "46:10",
+            "46:46",
+            "46:12"
           ]
         },
         {
@@ -34846,6 +36225,16 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:1",
+            "46:5",
+            "46:6",
+            "46:14",
+            "46:50",
+            "46:51",
+            "46:49"
           ]
         },
         {
@@ -34858,6 +36247,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:3",
+            "46:11",
+            "46:30",
+            "46:55",
+            "46:59",
+            "46:61"
           ]
         },
         {
@@ -34870,13 +36268,22 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:9",
+            "46:16",
+            "46:35",
+            "46:84",
+            "46:86",
+            "46:82",
+            "46:79"
           ]
         },
         {
           "source": "CUP_RUNNER_UP",
           "competition": 3034626,
           "skip_qualified": true,
-          "successor": "LATER",
           "not_members_of": [
             3032834,
             3033090
@@ -34892,6 +36299,17 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:28",
+            "46:38",
+            "46:18",
+            "46:17",
+            "46:69",
+            "46:64",
+            "46:68",
+            "46:67"
           ]
         },
         {
@@ -34904,6 +36322,16 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:99",
+            "46:19",
+            "46:96",
+            "46:98",
+            "46:100",
+            "46:25",
+            "46:21"
           ]
         }
       ],
@@ -34918,7 +36346,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026.",
+      "source": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -34938,13 +36366,11 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -35413,6 +36839,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:34",
+            "46:33",
+            "46:89",
+            "46:88",
+            "46:90",
+            "46:93"
           ]
         },
         {
@@ -35425,6 +36860,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:7",
+            "46:15",
+            "46:74",
+            "46:73",
+            "46:76",
+            "46:77"
           ]
         },
         {
@@ -35437,6 +36881,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:36",
+            "46:40",
+            "46:118",
+            "46:115",
+            "46:117"
           ]
         },
         {
@@ -35449,6 +36901,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:24",
+            "46:134",
+            "46:133",
+            "46:132"
           ]
         },
         {
@@ -35461,6 +36920,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:295",
+            "46:258",
+            "46:299",
+            "46:297"
           ]
         },
         {
@@ -35473,6 +36939,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:293",
+            "46:292",
+            "46:358",
+            "46:296"
           ]
         },
         {
@@ -35485,6 +36958,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:287",
+            "46:257",
+            "46:285",
+            "46:286"
           ]
         },
         {
@@ -35497,6 +36977,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:298",
+            "46:261",
+            "46:263",
+            "46:396"
           ]
         },
         {
@@ -35509,6 +36996,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:288",
+            "46:354",
+            "46:290",
+            "46:289"
           ]
         },
         {
@@ -35521,6 +37015,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:34",
+            "46:33",
+            "46:89",
+            "46:88",
+            "46:90",
+            "46:93"
           ]
         },
         {
@@ -35533,6 +37036,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:7",
+            "46:15",
+            "46:74",
+            "46:73",
+            "46:76",
+            "46:77"
           ]
         },
         {
@@ -35546,6 +37058,15 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:34",
+            "46:33",
+            "46:89",
+            "46:88",
+            "46:90",
+            "46:93"
           ]
         }
       ],
@@ -35560,7 +37081,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará.",
+      "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -35580,13 +37101,12 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "H2H_TWO",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -35756,6 +37276,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:120",
+            "46:20",
+            "46:125",
+            "46:121",
+            "46:122"
           ]
         },
         {
@@ -35768,6 +37296,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:265",
+            "46:262",
+            "46:264",
+            "46:268"
           ]
         },
         {
@@ -35780,6 +37315,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:314",
+            "46:313",
+            "46:274",
+            "46:275"
           ]
         },
         {
@@ -35792,6 +37334,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:270",
+            "46:366",
+            "46:271",
+            "46:367"
           ]
         },
         {
@@ -35804,6 +37353,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:269",
+            "46:392",
+            "46:266",
+            "46:267"
           ]
         },
         {
@@ -35816,6 +37372,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:322",
+            "46:323",
+            "46:283",
+            "46:280"
           ]
         },
         {
@@ -35828,6 +37391,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:120",
+            "46:20",
+            "46:125",
+            "46:121",
+            "46:122"
           ]
         },
         {
@@ -35840,6 +37411,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:265",
+            "46:262",
+            "46:264",
+            "46:268"
           ]
         },
         {
@@ -35852,6 +37430,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:314",
+            "46:313",
+            "46:274",
+            "46:275"
           ]
         },
         {
@@ -35864,6 +37449,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:270",
+            "46:366",
+            "46:271",
+            "46:367"
           ]
         },
         {
@@ -35876,6 +37468,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:269",
+            "46:392",
+            "46:266",
+            "46:267"
           ]
         },
         {
@@ -35888,6 +37487,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:120",
+            "46:20",
+            "46:125",
+            "46:121",
+            "46:122"
           ]
         },
         {
@@ -35901,6 +37508,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:120",
+            "46:20",
+            "46:125",
+            "46:121",
+            "46:122"
           ]
         }
       ],
@@ -35915,7 +37530,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás.",
+      "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -35935,13 +37550,12 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "H2H_TWO",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -36111,6 +37725,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:22",
+            "46:27",
+            "46:29",
+            "46:417",
+            "46:113"
           ]
         },
         {
@@ -36123,6 +37745,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:276",
+            "46:331",
+            "46:330",
+            "46:279"
           ]
         },
         {
@@ -36135,6 +37764,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:140",
+            "46:141",
+            "46:142",
+            "46:144"
           ]
         },
         {
@@ -36147,6 +37783,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:302",
+            "46:408",
+            "46:301",
+            "46:406"
           ]
         },
         {
@@ -36159,6 +37802,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:282",
+            "46:390",
+            "46:272",
+            "46:388"
           ]
         },
         {
@@ -36171,6 +37821,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:334",
+            "46:339",
+            "46:304",
+            "46:303"
           ]
         },
         {
@@ -36183,6 +37840,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:22",
+            "46:27",
+            "46:29",
+            "46:417",
+            "46:113"
           ]
         },
         {
@@ -36195,6 +37860,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:276",
+            "46:331",
+            "46:330",
+            "46:279"
           ]
         },
         {
@@ -36207,6 +37879,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:140",
+            "46:141",
+            "46:142",
+            "46:144"
           ]
         },
         {
@@ -36219,6 +37898,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:282",
+            "46:390",
+            "46:272",
+            "46:388"
           ]
         },
         {
@@ -36231,6 +37917,13 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:334",
+            "46:339",
+            "46:304",
+            "46:303"
           ]
         },
         {
@@ -36243,6 +37936,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:22",
+            "46:27",
+            "46:29",
+            "46:417",
+            "46:113"
           ]
         },
         {
@@ -36256,6 +37957,14 @@
           "not_members_of": [
             3032834,
             3033090
+          ],
+          "season_offset": 1,
+          "clubs": [
+            "46:22",
+            "46:27",
+            "46:29",
+            "46:417",
+            "46:113"
           ]
         }
       ],
@@ -36504,7 +38213,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth. 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game.",
+      "source": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth. 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -36524,10 +38233,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -36997,7 +38704,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FPF Copa Parana 2026 (formerly Taca FPF): single round robin, top 6, the first two skip the quarter-finals (3v6, 4v5, one match), two-leg semi-finals and two-leg final. 2026 had 8 clubs after a withdrawal (9 listed); the list is kept as announced.",
+      "source": "FPF Copa Parana 2026 (formerly Taca FPF): single round robin, top 6, the first two skip the quarter-finals (3v6, 4v5, one match), two-leg semi-finals and two-leg final. 2026 had 8 clubs after a withdrawal (9 listed); the list is kept as announced. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -37017,10 +38724,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -37249,7 +38954,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FCF Copa Santa Catarina 2026: 9 clubs, single round robin (8 matches each), top 4 to two-leg semi-finals and a two-leg final. Winner: Copa do Brasil or Serie D (game rule: the winner takes the Serie D place, the runner-up the Copa do Brasil one).",
+      "source": "FCF Copa Santa Catarina 2026: 9 clubs, single round robin (8 matches each), top 4 to two-leg semi-finals and a two-leg final. Winner: Copa do Brasil or Serie D (game rule: the winner takes the Serie D place, the runner-up the Copa do Brasil one). Tie-breaks: 2025 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -37271,11 +38976,11 @@
           "GOALS_FOR",
           "H2H_POINTS",
           "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -37452,7 +39157,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FPF Copa Paulista 2026 (REC): 16 clubs, 4 groups of 4 home and away (6 rounds); the 4 group leaders go straight to the quarter-finals, the 8 second and third placed clubs ranked 5-12 play two-leg play-ins (5v12, 6v11, 7v10, 8v9); two-leg quarter-finals, semi-finals and final, aggregate then penalties. Winner chooses Copa do Brasil or Serie D next edition.",
+      "source": "FPF Copa Paulista 2026 (REC): 16 clubs, 4 groups of 4 home and away (6 rounds); the 4 group leaders go straight to the quarter-finals, the 8 second and third placed clubs ranked 5-12 play two-leg play-ins (5v12, 6v11, 7v10, 8v9); two-leg quarter-finals, semi-finals and final, aggregate then penalties. Winner chooses Copa do Brasil or Serie D next edition. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -37472,10 +39177,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -37808,7 +39511,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FGF REC Copa FGF 2026 - Trofeu Carlos Caetano Verri (Dunga): 8 clubs in 2 groups of 4 home and away (6 rounds), top 2 of each group to two-leg semi-finals (A1-B2, B1-A2, group winner hosts the return) and a two-leg final. Winner: Serie D place (CBF ratification) and Recopa Gaucha; runner-up: Sul-Sudeste. 2026: real groups, group results and semi-final first legs loaded; the rest is played in the game. From 2027 the groups are drawn by the CE.",
+      "source": "FGF REC Copa FGF 2026 - Trofeu Carlos Caetano Verri (Dunga): 8 clubs in 2 groups of 4 home and away (6 rounds), top 2 of each group to two-leg semi-finals (A1-B2, B1-A2, group winner hosts the return) and a two-leg final. Winner: Serie D place (CBF ratification) and Recopa Gaucha; runner-up: Sul-Sudeste. 2026: real groups, group results and semi-final first legs loaded; the rest is played in the game. From 2027 the groups are drawn by the CE. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -37828,10 +39531,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -38261,7 +39962,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FCF Taca Fares Lopes 2026 arts 4-21: 9 clubs in 3 groups of 3 home and away (6 rounds); the 6 qualifiers (top 2 per group) are ranked irrespective of group (here: the best 6 by record across groups), 1st and 2nd skip the quarter-finals (3v6, 4v5, one match, penalties), one-match semi-finals and final. Winner: Copa do Brasil place.",
+      "source": "FCF Taca Fares Lopes 2026 arts 4-21: 9 clubs in 3 groups of 3 home and away (6 rounds); the 6 qualifiers (top 2 per group) are ranked irrespective of group (here: the best 6 by record across groups), 1st and 2nd skip the quarter-finals (3v6, 4v5, one match, penalties), one-match semi-finals and final. Winner: Copa do Brasil place. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -38281,10 +39982,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -38495,7 +40194,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FMF Copa FMF 2026: groups of 5 and 4 home and away inside the group, top 2 of each group to two-leg semi-finals and a one-match final (Arena Pantanal). The engine cannot form groups of 5 and 4: the 9 clubs of 2026 are completed by one more real Mato Grosso club (Mixto) into two groups of 5 (declared). Winner: fourth Mato Grosso Copa do Brasil berth.",
+      "source": "FMF Copa FMF 2026: groups of 5 and 4 home and away inside the group, top 2 of each group to two-leg semi-finals and a one-match final (Arena Pantanal). The 9 clubs of 2026, drawn into one group of 5 and one of 4. Winner: fourth Mato Grosso Copa do Brasil berth. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -38515,10 +40214,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -38536,7 +40233,8 @@
             "weekdays": "WED,SAT,SUN",
             "rest": 0
           },
-          "qualify": 2
+          "qualify": 2,
+          "uneven_groups": true
         },
         {
           "name": "SEMI-FINALS",
@@ -38666,10 +40364,6 @@
           {
             "club": "191:40",
             "source": "VERIFIED"
-          },
-          {
-            "club": "46:140",
-            "source": "VERIFIED"
           }
         ]
       },
@@ -38685,10 +40379,9 @@
             "191:38",
             "46:427",
             "46:26",
-            "191:40",
-            "46:140"
+            "191:40"
           ],
-          "count": 10
+          "count": 9
         }
       ],
       "viewer_parent": 3025922,
@@ -38703,7 +40396,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FAF Copa Alagoas 2026: 12 clubs in 2 groups of 6, 5 rounds one leg inside the group, top 2 of each group to one-match semi-finals (A1-B2, B1-A2, group winners host) and a one-match final (better campaign hosts), drawn matches decided on penalties; no Seletiva. Winner: third Alagoas Copa do Brasil berth. (Desportivo Alianca was excluded in 2026; it stays listed for 2027.)",
+      "source": "FAF Copa Alagoas 2026: 12 clubs in 2 groups of 6, 5 rounds one leg inside the group, top 2 of each group to one-match semi-finals (A1-B2, B1-A2, group winners host) and a one-match final (better campaign hosts), drawn matches decided on penalties; no Seletiva. Winner: third Alagoas Copa do Brasil berth. (Desportivo Alianca was excluded in 2026; it stays listed for 2027.) Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -38723,10 +40416,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -38921,7 +40612,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FPF Copa Paraiba 2026: 6 clubs (3rd-8th of the state league), single round robin (5 rounds), top 4 to one-match semi-finals (1v4, 2v3, direct penalties) and a two-leg final. Winner: Copa do Brasil next edition.",
+      "source": "FPF Copa Paraiba 2026: 6 clubs (3rd-8th of the state league), single round robin (5 rounds), top 4 to one-match semi-finals (1v4, 2v3, direct penalties) and a two-leg final. Winner: Copa do Brasil next edition. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -38941,10 +40632,8 @@
           "WINS",
           "GOAL_DIFF",
           "GOALS_FOR",
-          "H2H_POINTS",
-          "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
         "provenance": "GAME_TEMPLATE"
@@ -39109,7 +40798,7 @@
       "country": 46,
       "type": 2,
       "viewer_button": true,
-      "source": "FSF Copa Governo do Estado (Copa Lotese) 2026: 6 clubs, single round robin (5 rounds), top 4 to one-match semi-finals (better rank hosts, direct penalties) and a two-leg final (aggregate then penalties). Winner: Serie D place, not the Copa do Brasil.",
+      "source": "FSF Copa Governo do Estado (Copa Lotese) 2026: 6 clubs, single round robin (5 rounds), top 4 to one-match semi-finals (better rank hosts, direct penalties) and a two-leg final (aggregate then penalties). Winner: Serie D place, not the Copa do Brasil. Tie-breaks: 2025 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
       "match": {
         "bench": 12,
         "subs": 5,
@@ -39131,11 +40820,11 @@
           "GOALS_FOR",
           "H2H_POINTS",
           "H2H_GOAL_DIFF",
-          "H2H_GOALS_FOR",
-          "H2H_REAPPLY",
+          "RED_CARDS",
+          "YELLOW_CARDS",
           "NAME"
         ],
-        "provenance": "GAME_TEMPLATE"
+        "provenance": "VERIFIED"
       },
       "phases": [
         {
@@ -40084,6 +41773,72 @@
           "hg": 8,
           "ag": 1,
           "pre_start": true
+        }
+      ]
+    },
+    {
+      "id": 3036674,
+      "packet_key": "2627:BRA:SUPERCUP_OR_INTERCONTINENTAL:recopa gaucha",
+      "name": "RECOPA GAUCHA",
+      "country": 46,
+      "type": 1,
+      "viewer_group": "CUPS",
+      "viewer_short": "RECOPA GAUCHA",
+      "viewer_order": 27,
+      "viewer_parent": 3024130,
+      "viewer_button": true,
+      "source": "FGF REC Recopa Gaucha 2026 (arts 2-4, 12): the Campeonato Gaucho champion v the Copa FGF champion of the previous season, single match, direct penalties, 12 on the bench, 5 substitutions in 3 windows. The Copa FGF champion hosts (as in 2024 and 2026). Date: 06/05 (2026). First edition in the game 2027 (the 2026 one was played before the start): Gremio, champion 2026. If one club wins both, the Gauchao runner-up plays (user decision 10/12/2026).",
+      "match": {
+        "bench": 12,
+        "subs": 5,
+        "windows": 3,
+        "halftime_free": 1,
+        "discipline": 1,
+        "provenance": "VERIFIED"
+      },
+      "phases": [
+        {
+          "kind": "KNOCKOUT",
+          "name": "FINAL",
+          "pairing": "LISTED",
+          "match": {
+            "legs": 1,
+            "extra_time": 0,
+            "penalties": 1
+          },
+          "window": {
+            "first": "05-05",
+            "last": "05-12",
+            "weekdays": "WED",
+            "rest": 0
+          }
+        }
+      ],
+      "expiry": {
+        "date": "12-31",
+        "year_offset": 0
+      },
+      "first_edition": {
+        "year": 2027,
+        "from_sources": true
+      },
+      "next_entrants": [
+        {
+          "source": "CUP_WINNER",
+          "competition": 3034626,
+          "season_offset": 1
+        },
+        {
+          "source": "LEAGUE_RANK",
+          "competition": 3024130,
+          "from": 1,
+          "to": 2,
+          "season_offset": 1,
+          "clubs": [
+            "46:9",
+            "46:16"
+          ],
+          "fill_to": 2
         }
       ]
     }

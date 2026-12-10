@@ -205,7 +205,7 @@ static int ok_done(void *u,const ExpandedUniversalRegistry *r,
 static const ExpandedUniversalOps OPS={ok_claim,og_mock,ok_done,NULL,NULL,NULL};
 static uint32_t s_am_walk,s_am_normal,s_am_seen[64],s_am_nseen;
 /* Amazonense (3026434): checked while the edition is COMPLETED (archiving prunes its fixtures). Same club winning both
- * turns -> no fixture of the championship final (phase 8) and that club is champion; different clubs -> two-leg final. */
+ * turns -> no fixture of the championship final (phase 8) and that club is champion; different clubs -> single-match final (2026 rules). */
 static void am_check(void)
 {
     uint32_t k;
@@ -233,7 +233,7 @@ static void am_check(void)
             if(biased)assert(x->final_order[0]==top);
             ++s_am_walk;
         } else {
-            assert(!biased && fin==2u && (x->final_order[0]==w3.stable_club || x->final_order[0]==w7.stable_club));
+            assert(!biased && fin==1u && (x->final_order[0]==w3.stable_club || x->final_order[0]==w7.stable_club));
             ++s_am_normal;
         }
     }

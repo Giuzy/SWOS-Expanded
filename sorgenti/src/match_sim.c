@@ -571,6 +571,7 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
  * skipped team (training, user-controlled, testers' rule) stays UNKNOWN and
  * never gets an artificial clean record. */
 static uint16_t s_quickDisc[2];
+static uint16_t s_quickRed[2];
 /* v00.13.359 per-player cards of the QUICK status pass (side, file index) */
 static uint8_t s_qpcN,s_qpcSide[24],s_qpcYellow[24],s_qpcRed[24];
 int MatchSim_QuickScorers(TeamFileEx **team,uint8_t *idx,unsigned cap)
@@ -605,6 +606,11 @@ int MatchSim_QuickDiscipline(uint16_t *home, uint16_t *away)
     if (home) *home = s_quickDisc[0];
     if (away) *away = s_quickDisc[1];
     return 1;
+}
+void MatchSim_QuickReds(uint16_t *home, uint16_t *away)
+{
+    if (home) *home = s_quickRed[0];
+    if (away) *away = s_quickRed[1];
 }
 
 /* ================================================================
@@ -763,7 +769,10 @@ static void ApplyRandomPlayerStatusAfterSim(TeamFileEx *team, uint8_t *remapTabl
                 const unsigned oldY = (unsigned)(val & 0x1C) >> 2, newY = (unsigned)(d1 & 0x1C) >> 2;
                 const int y = newY > oldY, rd = (val & 0x03) != 2 && (cardBits & 0x03) == 2;
                 if (y) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + (newY - oldY));
-                if (rd) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + 3u);
+                if (rd) {
+                    s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + 3u);
+                    ++s_quickRed[discSide];
+                }
                 if ((y || rd) && s_qpcN < 24u) {
                     s_qpcSide[s_qpcN] = (uint8_t)discSide; s_qpcPlayer[s_qpcN] = d2;
                     s_qpcYellow[s_qpcN] = (uint8_t)(y && !rd ? 1u : 0u); s_qpcRed[s_qpcN] = (uint8_t)rd; ++s_qpcN;
@@ -1151,6 +1160,7 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     viewResultTeam1Ptr = team1;
     viewResultTeam2Ptr = team2;
     s_quickDisc[0] = s_quickDisc[1] = 0;
+    s_quickRed[0] = s_quickRed[1] = 0;
     s_qpcN = 0;
     s_qgN = 0;
     s_quickDiscSeen[0] = s_quickDiscSeen[1] = 0;

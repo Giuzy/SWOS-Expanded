@@ -1712,7 +1712,7 @@ int ExpandedUniversal_DisciplineRecord(const ExpandedUniversalFixture *f,
                                        const ExpandedUniversalMatchWitness *w)
 {
     if(!f || !w || !w->disc_known)return 0;
-    return ExpCeDisc_Record(f->event_id,w->disc_home,w->disc_away);
+    return ExpCeDisc_RecordCards(f->event_id,w->disc_home,w->disc_away,w->red_home,w->red_away);
 }
 char *ExpandedUniversal_CarTakeFifa(void)
 {

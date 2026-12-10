@@ -58,6 +58,7 @@ typedef struct ExpandedUniversalMatchWitness {
     /* v00.13.355 team disciplinary points of a real 50 Hz match (OG team
      * statistics), disc_known 0 for OG QUICK results (no cards) */
     uint16_t disc_home, disc_away;
+    uint16_t red_home, red_away;   /* sendings-off included in disc_* (3 points each) */
     uint8_t disc_known;
     /* v00.13.359 per-player cards of the match (player index in the team file) */
     uint8_t npcards;

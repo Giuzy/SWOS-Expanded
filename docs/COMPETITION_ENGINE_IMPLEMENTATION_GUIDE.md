@@ -2140,3 +2140,54 @@ Schema finale scelto dall'utente il 10/12/2026 (sostituisce STATE LEAGUES con co
 - Paulistao 2027: `first_edition_days` con le 8 giornate della tabella FPF del 25/11/2026.
 - Copa do Nordeste: esclusione Libertadores/Sudamericana (`not_members_of`) e coppie dello stesso stato in A/B o C/D (`paired_pots`) erano gia' attive; la nota della scheda era superata.
 - Ancora mancanti: trofei onorifici di provincia (Mineiro, Cearense, Goiano) senza effetto sportivo confermato; format 2027 non pubblicati (Roraima, Pernambuco); accoppiamenti non documentati (Ceara', Amazonas, Mato Grosso do Sul, Sergipe, Rio Grande do Sul); date Amazonense e fasi finali Paulistao non pubblicate.
+
+## 10/12/2026 — Brasile (7): riferimenti 2026 e spareggio non giocato
+
+- Decisione utente: format, accoppiamenti e date 2027 non pubblicati usano il 2026 reale.
+- Fase KO `dead_gap`: ultima fase con una sola sfida, non giocata se il distacco in punti nella prima fase supera il valore (Goiano, 6). Passa il meglio classificato, nessuna partita creata. Provato in gioco forzando il valore a 1. La fermata dopo l'andata (distacco oltre 3) resta non modellata.
+- Cearense: semifinali C1-C2 e D1-D2, 5o posto C3-D3 (RSSSF Brasil ce2026).
+- Amazonense: primo turno spareggi dentro il girone, secondo turno incrociati, spareggio pari al meglio classificato, finale campionato in gara secca, date 2026 (RSSSF Brasil am2026).
+- Roraima, Pernambuco, Mato Grosso do Sul, Sergipe, Rio Grande do Sul: confrontati col 2026, gia' conformi.
+- Trofei di provincia (Mineiro, Cearense, Goiano): titoli onorifici senza effetto sulle qualificazioni; mostrarli richiede una voce nuova nelle schermate, in attesa di decisione utente.
+
+## 10/12/2026 — Brasile (8): Serie D 2027 con le qualificate reali degli statali 2026
+
+- Errore trovato su domanda utente: i campionati statali 2026 finiti prima del 1 luglio non esistono come edizioni, quindi `refill` assegnava solo i 6 posti delle coppe e teneva 84 club della Serie D 2026.
+- `refill[].first` (fino a 6 club in ordine di classifica reale 2026): usato solo nella prima stagione quando la fonte non ha un'edizione. I club gia' in divisioni superiori sono saltati e il posto passa al successivo. Dati in `league_calendar.json` e scheda BRA.
+- Fonti: centraldaseried.com.br/2027/integrantes, Diario do Nordeste 30/07/2026, RSSSF Brasil 2026 per l'ordine. L'ordine oltre i posti reali (riserve) e' ricavato dalla classifica statale, non ufficiale.
+- Verifica in gioco: 64/64 posti assegnati, nessun blocco. I restanti posti vengono da Serie C e Serie D simulate.
+- Aperto: le coppe regionali 2027 usano ancora gli statali 2027 invece dei 2026 (CBF non ha pubblicato le liste). Secondo fonti stampa del 16/11/2026 la CBF ha annullato la Copa Sul-Sudeste 2027: decisione utente in attesa.
+
+## Brasile (9) - coppe regionali dagli statali dell'anno prima (10/12/2026)
+
+- Nordeste (3031810), Norte (3032066), Centro-Oeste (3032322), Sul-Sudeste (3031554): ogni LEAGUE_RANK ha `season_offset: 1`, quindi usa lo statale dell'anno precedente.
+- Prima edizione 2027: `first_edition.from_sources`; ogni fonte ha `clubs` = ordine finale reale 2026. Motore: se lo statale non esisteva ancora, `resolve_sources` legge `clubs` con le stesse regole (esclusi Libertadores/Sudamericana, doppioni saltati).
+- Sotto le finaliste l'ordine di Sao Paulo, Rio, Parana e il terzo di Para e Goias non sono verificati.
+- Copa Sul-Sudeste: la stampa (16/11/2026) la dava annullata per il 2027; l'utente ha deciso di tenerla.
+- Cearense: FIFTH PLACE ora `parallel` (nel 2028 non entrava nella finestra e bloccava anche la Copa do Nordeste).
+- Gate 2 anni: tutte le competizioni BRA CE_PASS, 0 duplicati. Test data/engine PASS.
+
+## Brasile (10) - cinque regole come nella realta (10/12/2026)
+
+Campi di fase nuovi nel CE:
+- `uneven_groups`: gironi sorteggiati con una squadra di differenza. Copa FMF (3035138) torna ai 9 club veri (tolto il Mixto), gironi 5+4.
+- `neutral`: campo neutro, il QUICK OG non da il vantaggio casa (`og_mode_flag` 0xff). Finale del Paraense. Il gioco non ha ancora stadi con nome.
+- `dead_gap` + `match.rank_tiebreak: 5`: lo spareggio salvezza del Goiano (3025154) e ora due fasi (andata, ritorno); il ritorno non si gioca se dopo l'andata il distacco supera 3 punti. Il 5 somma anche l'andata (fase precedente).
+- `alt_days`: seconde date CBF. Copa do Brasil quinta fase 17/03 e 21/04 per gli accoppiamenti con un club di Pre-Libertadores (posti 6-7 di BRA LIBERTADORES); ottavi 2027 il 12/05 e 02/06 per Flamengo, Fluminense, Corinthians, Internacional, Cruzeiro, Bahia, Fortaleza, Ceara (stadi ceduti al Mondiale femminile; l'abbinamento club-stadio e dedotto dallo stadio di casa). Log `SECOND_DATE`.
+
+Recopa Gaucha (3036674, nuova): campione Copa FGF (in casa) contro campione Gauchao dell'anno prima, gara secca e rigori (REC FGF 2026). Se lo stesso club vince entrambe, gioca la seconda del Gauchao (decisione utente 10/12; `fill_to: 2`).
+Taca ACESC: solo 2026, abolita dal 2027, non inserita (decisione utente 10/12); dal 2027 il terzo posto in Copa do Brasil lo assegna la finale 3o posto, gia presente.
+
+## Brasile (11) - parita vere e urne della quinta fase di Copa do Brasil (10/12/2026)
+
+Criteri nuovi del motore (`table.tiebreak`): `RED_CARDS`, `YELLOW_CARDS`, `GOALS_AGAINST`, `H2H_TWO` (scontro diretto solo se le squadre alla pari sono due). I rossi sono salvati accanto ai punti disciplinari (`ExpCeDisc_RecordCards`, campi opzionali nella riga `DS01`); gialli = punti - 3 x rossi, sia in 50 Hz sia in QUICK.
+
+Applicati a 24 competizioni BRA con il regolamento 2026 (o 2025, dichiarato nel campo `source`). Il sorteggio finale e sostituito dall'ordine per nome (regola utente: niente sorteggi). Restano con il vecchio ordine, perche il regolamento non e stato trovato: Carioca, Acreano, Amapaense, Brasiliense, Piauiense, Potiguar, Rondoniense, Tocantinense, Mato-Grossense, Copa Paulista, Copa Espirito Santo, Copa Parana, Copa FGF, Taca Fares Lopes, Copa FMF, Copa Alagoas, Copa Paraiba.
+
+Copa do Brasil, quinta fase (`rating_blocks`): REC 2026 art. 17. Le 32 squadre sono ordinate per RNC, il blocco 1-16 e sorteggiato contro il blocco 17-32, anche il campo e sorteggiato.
+
+Ancora aperto: il RNC resta quello 2027 per tutti gli anni. Convenzione punti CBF (letta dal PDF ufficiale): Serie A 800, B 400, C 200, D 100 al campione, 80/75/70% a 2o/3o/4o; Copa do Brasil dal 2026: 600, 480, 450, 400, 300 (ottavi), 200, 100, 50, 25, 10; pesi 5-4-3-2-1 sugli ultimi cinque anni. Per aggiornarlo servono i punti per singolo anno 2023-2026 di ogni club, che la CBF pubblica solo come totale.
+
+## Brasile (12) - pulsante CBF RANKING in VIEW COMPETITION (richiesta utente 10/12/2026)
+
+Dati in `public_ranking` della Copa do Brasil: RNC 2027 ufficiale (246 club) e nomi dei 27 stati; la classifica degli stati e la somma dei punti dei club (coincide con il RNF ufficiale). Lettura: `ExpCe_Ranking(country)`; viewer: `cv_open_ranking`. Non ancora aggiornato durante la stagione (servono i punti per anno 2023-2026). Provato nel gioco senza finestra.

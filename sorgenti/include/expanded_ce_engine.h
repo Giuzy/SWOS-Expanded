@@ -405,6 +405,11 @@ typedef struct ExpCeDef {
     /* frozen rating (CBF RNC points): inside each join_phase group the seeds follow it (high = seed 1) */
     uint16_t nrating;
     struct {uint32_t club;uint32_t points;} rating[256];
+    /* "federations":[[state championship id,"UF"],..]: next_entrants name them in the order of the base
+     * ranking of the states; every season the places follow the live one (k-th source = k-th best). */
+    uint8_t nfed;
+    uint32_t fed[10];
+    char fed_uf[10][3];
     /* Small cups whose pairings follow the results (EXP_CE_LAYOUT_*). Entrants keep their source order. */
     uint8_t layout;
     /* Only records who qualified (a competition not played yet in the game): no fixtures. */
@@ -631,15 +636,26 @@ void ExpCe_Reset(void);
 int ExpCe_AddDefinition(const ExpCeDef *def);   /* validates, keeps a copy */
 uint32_t ExpCe_DefinitionCount(void);
 /* "public_ranking" of a country (Brazil: CBF club ranking), shown by the viewer; best first. */
-typedef struct ExpCeRankRow {char name[24];char uf[3];uint32_t points;} ExpCeRankRow;
+#define EXP_CE_RANK_ROWS 512u
+/* move: places gained (>0) or lost since the previous published ranking, 0 = same or no reference. */
+typedef struct ExpCeRankRow {char name[24];char uf[3];uint32_t points,club;int16_t move;} ExpCeRankRow;
 typedef struct ExpCePublicRanking {
     uint32_t def_id,n,nstates;
+    uint16_t year;                  /* the ranking of this season: it counts the five seasons before it */
+    uint8_t live;                   /* 1: the season before it is still being played */
     char button[24],title[40];
-    ExpCeRankRow rows[256];
+    ExpCeRankRow rows[EXP_CE_RANK_ROWS];
     struct {char uf[3];char name[24];} states[32];
     uint8_t country;
 } ExpCePublicRanking;
-const ExpCePublicRanking *ExpCe_Ranking(uint8_t country);
+/* NULL = the country has no ranking. Rebuilt on every call from the closed editions and, for the
+ * running season, from the current tables and the cup round reached (r may be NULL: closed only). */
+const ExpCePublicRanking *ExpCe_Ranking(const ExpandedUniversalRegistry *r,uint8_t country);
+int ExpCe_HasRanking(uint8_t country);
+const char *ExpCe_RankingButton(uint8_t country);
+uint32_t ExpCe_RankingDefinition(uint8_t country);
+/* points of a club in the published ranking of a season (what the draws of that season use) */
+uint32_t ExpCe_RankingPoints(uint16_t year,uint32_t club);
 const ExpCeDef *ExpCe_DefinitionAt(uint32_t i);
 const ExpCeDef *ExpCe_Definition(uint32_t id);
 uint32_t ExpCe_EditionCount(void);

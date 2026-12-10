@@ -2714,7 +2714,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "losers": 7
@@ -2722,7 +2722,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "winners": 6
@@ -2730,7 +2730,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "losers": 6
@@ -2738,7 +2738,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "losers": 4
@@ -2746,7 +2746,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "losers": 3
@@ -2754,7 +2754,7 @@
       ]
      },
      {
-      "order": "INTERIM",
+      "order": "CAMPAIGN",
       "select": [
        {
         "losers": 2
@@ -2766,7 +2766,8 @@
        {
         "rest": true
        }
-      ]
+      ],
+      "order": "CAMPAIGN"
      }
     ],
     "refill": [
@@ -2776,7 +2777,15 @@
      },
      {
       "competition": 3022850,
-      "places": 3, "first": ["46:44", "46:46", "46:45", "46:43", "46:42", "46:307"]
+      "places": 3,
+      "first": [
+       "46:44",
+       "46:46",
+       "46:45",
+       "46:43",
+       "46:42",
+       "46:307"
+      ]
      },
      {
       "competition": 3036418,
@@ -2784,11 +2793,23 @@
      },
      {
       "competition": 3024386,
-      "places": 2, "first": ["46:50", "46:51", "46:49", "46:53"]
+      "places": 2,
+      "first": [
+       "46:50",
+       "46:51",
+       "46:49",
+       "46:53"
+      ]
      },
      {
       "competition": 3023618,
-      "places": 3, "first": ["46:57", "46:55", "46:58", "46:61"]
+      "places": 3,
+      "first": [
+       "46:57",
+       "46:55",
+       "46:58",
+       "46:61"
+      ]
      },
      {
       "competition": 3034626,
@@ -2796,11 +2817,23 @@
      },
      {
       "competition": 3024130,
-      "places": 2, "first": ["46:86", "46:82", "46:81", "46:85"]
+      "places": 2,
+      "first": [
+       "46:86",
+       "46:82",
+       "46:81",
+       "46:85"
+      ]
      },
      {
       "competition": 3023874,
-      "places": 3, "first": ["46:64", "46:68", "46:69", "46:65"]
+      "places": 3,
+      "first": [
+       "46:64",
+       "46:68",
+       "46:69",
+       "46:65"
+      ]
      },
      {
       "competition": 3034114,
@@ -2808,39 +2841,95 @@
      },
      {
       "competition": 3024642,
-      "places": 2, "first": ["46:98", "46:100", "46:102", "46:103"]
+      "places": 2,
+      "first": [
+       "46:98",
+       "46:100",
+       "46:102",
+       "46:103"
+      ]
      },
      {
       "competition": 3023106,
-      "places": 3, "first": ["46:74", "46:76", "46:73", "46:77"]
+      "places": 3,
+      "first": [
+       "46:74",
+       "46:76",
+       "46:73",
+       "46:77"
+      ]
      },
      {
       "competition": 3025154,
-      "places": 3, "first": ["46:105", "46:110", "46:113", "46:417"]
+      "places": 3,
+      "first": [
+       "46:105",
+       "46:110",
+       "46:113",
+       "46:417"
+      ]
      },
      {
       "competition": 3024898,
-      "places": 3, "first": ["46:89", "46:93", "46:90", "46:91", "46:94", "46:92"]
+      "places": 3,
+      "first": [
+       "46:89",
+       "46:93",
+       "46:90",
+       "46:91",
+       "46:94",
+       "46:92"
+      ]
      },
      {
       "competition": 3025410,
-      "places": 2, "first": ["46:118", "46:117", "46:114", "46:116"]
+      "places": 2,
+      "first": [
+       "46:118",
+       "46:117",
+       "46:114",
+       "46:116"
+      ]
      },
      {
       "competition": 3025666,
-      "places": 2, "first": ["46:121", "46:125", "46:122", "46:123"]
+      "places": 2,
+      "first": [
+       "46:121",
+       "46:125",
+       "46:122",
+       "46:123"
+      ]
      },
      {
       "competition": 3023362,
-      "places": 2, "first": ["46:134", "46:133", "46:132", "46:137"]
+      "places": 2,
+      "first": [
+       "46:134",
+       "46:133",
+       "46:132",
+       "46:137"
+      ]
      },
      {
       "competition": 3025922,
-      "places": 2, "first": ["46:140", "46:141", "46:142", "46:143"]
+      "places": 2,
+      "first": [
+       "46:140",
+       "46:141",
+       "46:142",
+       "46:143"
+      ]
      },
      {
       "competition": 3026434,
-      "places": 2, "first": ["46:265", "46:264", "46:268", "46:262"]
+      "places": 2,
+      "first": [
+       "46:265",
+       "46:264",
+       "46:268",
+       "46:262"
+      ]
      },
      {
       "competition": 3036162,
@@ -2848,27 +2937,62 @@
      },
      {
       "competition": 3029250,
-      "places": 1, "first": ["46:298", "46:396", "46:300"]
+      "places": 1,
+      "first": [
+       "46:298",
+       "46:396",
+       "46:300"
+      ]
      },
      {
       "competition": 3027970,
-      "places": 2, "first": ["46:295", "46:344", "46:299", "46:297"]
+      "places": 2,
+      "first": [
+       "46:295",
+       "46:344",
+       "46:299",
+       "46:297"
+      ]
      },
      {
       "competition": 3027458,
-      "places": 2, "first": ["46:287", "46:257", "46:286", "46:285"]
+      "places": 2,
+      "first": [
+       "46:287",
+       "46:257",
+       "46:286",
+       "46:285"
+      ]
      },
      {
       "competition": 3028482,
-      "places": 2, "first": ["46:292", "46:293", "46:358", "46:296"]
+      "places": 2,
+      "first": [
+       "46:292",
+       "46:293",
+       "46:358",
+       "46:296"
+      ]
      },
      {
       "competition": 3026946,
-      "places": 2, "first": ["46:276", "46:331", "46:278", "46:279"]
+      "places": 2,
+      "first": [
+       "46:276",
+       "46:331",
+       "46:278",
+       "46:279"
+      ]
      },
      {
       "competition": 3028226,
-      "places": 2, "first": ["46:288", "46:354", "46:290", "46:289"]
+      "places": 2,
+      "first": [
+       "46:288",
+       "46:354",
+       "46:290",
+       "46:289"
+      ]
      },
      {
       "competition": 3033602,
@@ -2876,31 +3000,72 @@
      },
      {
       "competition": 3027202,
-      "places": 1, "first": ["46:334", "46:304", "46:303"]
+      "places": 1,
+      "first": [
+       "46:334",
+       "46:304",
+       "46:303"
+      ]
      },
      {
       "competition": 3026178,
-      "places": 2, "first": ["46:314", "46:313", "46:275", "46:274"]
+      "places": 2,
+      "first": [
+       "46:314",
+       "46:313",
+       "46:275",
+       "46:274"
+      ]
      },
      {
       "competition": 3029506,
-      "places": 2, "first": ["46:282", "46:390", "46:272", "46:388"]
+      "places": 2,
+      "first": [
+       "46:282",
+       "46:390",
+       "46:272",
+       "46:388"
+      ]
      },
      {
       "competition": 3028738,
-      "places": 2, "first": ["46:366", "46:270", "46:271", "46:367"]
+      "places": 2,
+      "first": [
+       "46:366",
+       "46:270",
+       "46:271",
+       "46:367"
+      ]
      },
      {
       "competition": 3028994,
-      "places": 2, "first": ["46:269", "46:392", "46:266", "46:267"]
+      "places": 2,
+      "first": [
+       "46:269",
+       "46:392",
+       "46:266",
+       "46:267"
+      ]
      },
      {
       "competition": 3027714,
-      "places": 2, "first": ["46:302", "46:408", "46:301", "46:406"]
+      "places": 2,
+      "first": [
+       "46:302",
+       "46:408",
+       "46:301",
+       "46:406"
+      ]
      },
      {
       "competition": 3026690,
-      "places": 2, "first": ["46:322", "46:323", "46:280", "46:283"]
+      "places": 2,
+      "first": [
+       "46:322",
+       "46:323",
+       "46:280",
+       "46:283"
+      ]
      }
     ]
    },
@@ -14443,7 +14608,7 @@
     "seeded_bracket": true,
     "seeded_phases": 5,
     "first_edition_phase": 5,
-    "source": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12; second dates (CBF 09/10/2026): fifth phase 17/03 and 21/04 for the ties with a Pre-Libertadores club (24/02 and 03/03 clash); 2027 round of 16 on 12/05 and 02/06 for the ties of the clubs whose stadium is ceded to the Women World Cup (Maracana, Itaquera, Mineirao, Beira-Rio, Fonte Nova, Castelao). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fifth phase as art. 17 of the 2026 regulation (the 32 clubs ranked by RNC, block I drawn against block II, home order drawn); from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs. From 2027 the ties are drawn at random inside the pots.",
+    "source": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12; second dates (CBF 09/10/2026): fifth phase 17/03 and 21/04 for the ties with a Pre-Libertadores club (24/02 and 03/03 clash); 2027 round of 16 on 12/05 and 02/06 for the ties of the clubs whose stadium is ceded to the Women World Cup (Maracana, Itaquera, Mineirao, Beira-Rio, Fonte Nova, Castelao). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. From 2027 (REC 2026 arts 13-14, 22-23): first phase ranking block I v block II in order (best v worst), host drawn; second phase eight pots of ten, A x H, B x G (H, G = first phase winners in match order), C x F, D x E, drawn inside the pots, host drawn. Ranking = CBF club ranking of the season, computed from the career results.",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -15068,7 +15233,8 @@
               "entry_seed": 21
             }
           }
-        ]
+        ],
+        "host_draw": true
       },
       {
         "name": "SECOND PHASE",
@@ -15468,7 +15634,8 @@
               "entry_seed": 81
             }
           }
-        ]
+        ],
+        "host_draw": true
       },
       {
         "name": "THIRD PHASE",
@@ -15800,7 +15967,8 @@
               ]
             }
           }
-        ]
+        ],
+        "host_draw": true
       },
       {
         "name": "FOURTH PHASE",
@@ -15988,7 +16156,8 @@
               ]
             }
           }
-        ]
+        ],
+        "host_draw": true
       },
       {
         "name": "FIFTH PHASE",
@@ -16641,6 +16810,69 @@
         "successor": "LATER"
       },
       {
+        "source": "CUP_WINNER",
+        "competition": 3034882,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_WINNER",
+        "competition": 3035394,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_WINNER",
+        "competition": 3035138,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_WINNER",
+        "competition": 3035906,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_RUNNER_UP",
+        "competition": 3034370,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_RUNNER_UP",
+        "competition": 3036418,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_RUNNER_UP",
+        "competition": 3034114,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_RUNNER_UP",
+        "competition": 3033602,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
+        "source": "CUP_WINNER",
+        "competition": 3033858,
+        "skip_qualified": true,
+        "join_phase": 0,
+        "successor": "LATER"
+      },
+      {
         "source": "LEAGUE_RANK",
         "competition": 3022850,
         "from": 1,
@@ -16884,69 +17116,6 @@
         "successor": "LATER"
       },
       {
-        "source": "CUP_WINNER",
-        "competition": 3034882,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_WINNER",
-        "competition": 3035394,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_WINNER",
-        "competition": 3035138,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_WINNER",
-        "competition": 3035906,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_RUNNER_UP",
-        "competition": 3034370,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_RUNNER_UP",
-        "competition": 3036418,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_RUNNER_UP",
-        "competition": 3034114,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_RUNNER_UP",
-        "competition": 3033602,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
-        "source": "CUP_WINNER",
-        "competition": 3033858,
-        "skip_qualified": true,
-        "join_phase": 0,
-        "successor": "LATER"
-      },
-      {
         "source": "LEAGUE_RANK",
         "league": {
           "country": 46,
@@ -16961,19 +17130,33 @@
       }
     ],
     "entry_draw": [
-      20,
-      20,
-      20,
-      20,
-      20,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
       8,
       16,
       4
     ],
     "public_ranking": {
       "button": "CBF RANKING",
-      "title": "CBF RANKING 2027",
-      "source": "CBF Ranking Nacional dos Clubes and das Federacoes 2027, published 07/12/2026",
+      "title": "CBF RANKING",
+      "comp_id": 90,
+      "cup_points": [
+        600,
+        480,
+        450,
+        400,
+        300,
+        200,
+        100,
+        50,
+        25,
+        10
+      ],
+      "source": "CBF RNC 2027 (official totals) and Convencao de Pontos; points of each season 2023-2026 computed from the final tables of Serie A-D and the Copa do Brasil (pt.wikipedia), 2022 = official total minus them. From the first season played in the career the points come from its own results.",
       "states": [
         [
           "SP",
@@ -17084,1239 +17267,4282 @@
           "AMAPA"
         ]
       ],
+      "cup_places": [
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          27,
+          3
+        ]
+      ],
+      "division_places": [
+        [
+          1,
+          4
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          27,
+          2
+        ]
+      ],
+      "state_competitions": [
+        [
+          3022850,
+          "SP",
+          0
+        ],
+        [
+          3024386,
+          "RJ",
+          0
+        ],
+        [
+          3023618,
+          "MG",
+          0
+        ],
+        [
+          3024130,
+          "RS",
+          0
+        ],
+        [
+          3023874,
+          "PR",
+          0
+        ],
+        [
+          3024642,
+          "SC",
+          0
+        ],
+        [
+          3023106,
+          "BA",
+          0
+        ],
+        [
+          3025154,
+          "GO",
+          0
+        ],
+        [
+          3024898,
+          "CE",
+          0
+        ],
+        [
+          3025410,
+          "PE",
+          0
+        ],
+        [
+          3025666,
+          "PA",
+          0
+        ],
+        [
+          3023362,
+          "AL",
+          0
+        ],
+        [
+          3025922,
+          "MT",
+          0
+        ],
+        [
+          3026434,
+          "AM",
+          0
+        ],
+        [
+          3029250,
+          "SE",
+          0
+        ],
+        [
+          3027970,
+          "PB",
+          0
+        ],
+        [
+          3027458,
+          "MA",
+          0
+        ],
+        [
+          3028482,
+          "RN",
+          0
+        ],
+        [
+          3026946,
+          "DF",
+          0
+        ],
+        [
+          3028226,
+          "PI",
+          0
+        ],
+        [
+          3027202,
+          "ES",
+          0
+        ],
+        [
+          3026178,
+          "AC",
+          0
+        ],
+        [
+          3029506,
+          "TO",
+          0
+        ],
+        [
+          3028738,
+          "RO",
+          0
+        ],
+        [
+          3028994,
+          "RR",
+          0
+        ],
+        [
+          3027714,
+          "MS",
+          0
+        ],
+        [
+          3026690,
+          "AP",
+          0
+        ],
+        [
+          3034882,
+          "CE",
+          1
+        ],
+        [
+          3035394,
+          "AL",
+          1
+        ],
+        [
+          3035138,
+          "MT",
+          1
+        ],
+        [
+          3035906,
+          "PB",
+          1
+        ],
+        [
+          3033858,
+          "PR",
+          1
+        ],
+        [
+          3034370,
+          "SP",
+          1
+        ],
+        [
+          3036418,
+          "RJ",
+          1
+        ],
+        [
+          3034114,
+          "SC",
+          1
+        ],
+        [
+          3033602,
+          "ES",
+          1
+        ],
+        [
+          3034626,
+          "RS",
+          1
+        ],
+        [
+          3036162,
+          "SE",
+          1
+        ]
+      ],
       "rows": [
         [
           "FLAMENGO",
           "RJ",
-          15832
+          "46:1",
+          1152,
+          1040,
+          1200,
+          1000,
+          800,
+          200
         ],
         [
           "PALMEIRAS",
           "SP",
-          15480
+          "46:2",
+          1000,
+          1200,
+          840,
+          840,
+          640,
+          600
         ],
         [
           "CORINTHIANS",
           "SP",
-          14206
+          "46:13",
+          1040,
+          938,
+          986,
+          1088,
+          496,
+          300
         ],
         [
           "ATLETICO",
           "MG",
-          13690
+          "46:11",
+          736,
+          800,
+          976,
+          904,
+          512,
+          450
         ],
         [
           "VASCO DA GAMA",
           "RJ",
-          12950
+          "46:14",
+          330,
+          522,
+          962,
+          960,
+          520,
+          450
         ],
         [
           "FLUMINENSE",
           "RJ",
-          12894
+          "46:5",
+          1050,
+          736,
+          688,
+          1002,
+          560,
+          300
         ],
         [
           "CRUZEIRO",
           "MG",
-          12795
+          "46:3",
+          600,
+          680,
+          545,
+          1050,
+          600,
+          400
         ],
         [
           "BAHIA",
           "BA",
-          12516
+          "46:7",
+          500,
+          864,
+          928,
+          936,
+          552,
+          200
         ],
         [
           "ATHLETICO",
           "PR",
-          12468
+          "46:18",
+          944,
+          928,
+          856,
+          720,
+          544,
+          300
         ],
         [
           "SAO PAULO",
           "SP",
-          12442
+          "46:8",
+          970,
+          1104,
+          944,
+          728,
+          504,
+          200
         ],
         [
           "BOTAFOGO",
           "RJ",
-          12264
+          "46:6",
+          704,
+          752,
+          1000,
+          944,
+          456,
+          200
         ],
         [
           "GREMIO",
           "RS",
-          11765
+          "46:9",
+          345,
+          1090,
+          680,
+          620,
+          464,
+          480
         ],
         [
           "INTERNACIONAL",
           "RS",
-          10957
+          "46:16",
+          665,
+          720,
+          652,
+          664,
+          448,
+          400
         ],
         [
           "SANTOS",
           "SP",
-          10272
+          "46:12",
+          696,
+          656,
+          400,
+          596,
+          536,
+          400
         ],
         [
           "RED BULL BRAGANTINO",
           "SP",
-          10248
+          "46:10",
+          580,
+          594,
+          664,
+          712,
+          528,
+          200
         ],
         [
           "FORTALEZA",
           "CE",
-          9424
+          "46:34",
+          928,
+          712,
+          660,
+          548,
+          280,
+          300
         ],
         [
           "VITORIA",
           "BA",
-          9390
+          "46:15",
+          240,
+          425,
+          604,
+          522,
+          480,
+          400
         ],
         [
           "JUVENTUDE",
           "RS",
-          8798
+          "46:35",
+          532,
+          345,
+          872,
+          465,
+          320,
+          300
         ],
         [
           "MIRASSOL",
           "SP",
-          7854
+          "46:4",
+          250,
+          272,
+          320,
+          560,
+          472,
+          300
         ],
         [
           "CORITIBA",
           "PR",
-          7611
+          "46:17",
+          572,
+          540,
+          273,
+          425,
+          488,
+          200
         ],
         [
           "ATLETICO",
           "GO",
-          6996
+          "46:27",
+          848,
+          330,
+          640,
+          302,
+          272,
+          200
         ],
         [
           "CEARA",
           "CE",
-          6784
+          "46:33",
+          656,
+          302,
+          380,
+          556,
+          232,
+          200
         ],
         [
           "GOIAS",
           "GO",
-          6508
+          "46:22",
+          688,
+          498,
+          472,
+          272,
+          264,
+          200
         ],
         [
           "CRB",
           "AL",
-          6489
+          "46:24",
+          277,
+          360,
+          432,
+          464,
+          268,
+          200
         ],
         [
           "CHAPECOENSE",
           "SC",
-          6347
+          "46:19",
+          265,
+          257,
+          236,
+          300,
+          432,
+          300
         ],
         [
           "REMO",
           "PA",
-          6191
+          "46:20",
+          224,
+          226,
+          165,
+          330,
+          440,
+          300
         ],
         [
           "SPORT",
           "PE",
-          6057
+          "46:36",
+          293,
+          468,
+          400,
+          457,
+          260,
+          100
         ],
         [
           "AMERICA",
           "MG",
-          5853
+          "46:30",
+          912,
+          832,
+          289,
+          265,
+          220,
+          50
         ],
         [
           "CUIABA",
           "MT",
-          5651
+          "46:26",
+          564,
+          521,
+          532,
+          281,
+          240,
+          25
         ],
         [
           "NOVORIZONTINO",
           "SP",
-          5609
+          "46:23",
+          257,
+          276,
+          276,
+          368,
+          400,
+          100
         ],
         [
           "CRICIUMA",
           "SC",
-          5542
+          "46:21",
+          314,
+          350,
+          548,
+          376,
+          276,
+          0
         ],
         [
           "OPERARIO",
           "PR",
-          5371
+          "46:28",
+          245,
+          175,
+          368,
+          348,
+          256,
+          200
         ],
         [
           "VILA NOVA",
           "GO",
-          5128
+          "46:29",
+          344,
+          314,
+          260,
+          344,
+          300,
+          100
         ],
         [
           "PAYSANDU",
           "PA",
-          4472
+          "46:120",
+          186,
+          240,
+          294,
+          316,
+          132,
+          200
         ],
         [
           "AVAI",
           "SC",
-          4226
+          "46:25",
+          490,
+          269,
+          256,
+          260,
+          228,
+          50
         ],
         [
           "ATHLETIC",
           "MG",
-          4194
+          "46:31",
+          150,
+          100,
+          160,
+          286,
+          244,
+          200
         ],
         [
           "BOTAFOGO",
           "SP",
-          4059
+          "46:32",
+          175,
+          348,
+          340,
+          232,
+          248,
+          0
         ],
         [
           "PONTE PRETA",
           "SP",
-          4009
+          "46:39",
+          273,
+          286,
+          228,
+          225,
+          216,
+          100
         ],
         [
           "LONDRINA",
           "PR",
-          3431
+          "46:38",
+          285,
+          245,
+          132,
+          160,
+          224,
+          100
         ],
         [
           "AMAZONAS",
           "AM",
-          3387
+          "46:262",
+          75,
+          200,
+          352,
+          249,
+          122,
+          50
         ],
         [
           "VOLTA REDONDA",
           "RJ",
-          3270
+          "46:48",
+          159,
+          238,
+          225,
+          220,
+          116,
+          100
         ],
         [
           "NAUTICO",
           "PE",
-          3267
+          "46:40",
+          241,
+          228,
+          130,
+          250,
+          236,
+          0
         ],
         [
           "SAO BERNARDO FC",
           "SP",
-          3266
+          "46:37",
+          70,
+          159,
+          186,
+          140,
+          252,
+          100
         ],
         [
           "BRUSQUE",
           "SC",
-          3238
+          "46:96",
+          224,
+          210,
+          320,
+          236,
+          138,
+          0
         ],
         [
           "MARINGA",
           "PR",
-          3083
+          "46:63",
+          0,
+          152,
+          125,
+          226,
+          200,
+          100
         ],
         [
           "CONFIANCA",
           "SE",
-          3081
+          "46:261",
+          120,
+          130,
+          147,
+          180,
+          108,
+          200
         ],
         [
           "CSA",
           "AL",
-          2876
+          "46:133",
+          328,
+          224,
+          128,
+          314,
+          67,
+          25
         ],
         [
           "ITUANO",
           "SP",
-          2785
+          "46:260",
+          272,
+          340,
+          249,
+          124,
+          118,
+          0
         ],
         [
           "GUARANI",
           "SP",
-          2767
+          "46:41",
+          306,
+          256,
+          216,
+          134,
+          128,
+          25
         ],
         [
           "YPIRANGA",
           "RS",
-          2686
+          "46:84",
+          128,
+          222,
+          234,
+          128,
+          130,
+          50
         ],
         [
           "TOMBENSE",
           "MG",
-          2568
+          "46:59",
+          336,
+          324,
+          149,
+          158,
+          51,
+          50
         ],
         [
           "BOTAFOGO",
           "PB",
-          2551
+          "46:258",
+          130,
+          157,
+          138,
+          222,
+          136,
+          25
         ],
         [
           "FIGUEIRENSE",
           "SC",
-          2408
+          "46:97",
+          188,
+          116,
+          126,
+          120,
+          126,
+          100
         ],
         [
           "FERROVIARIA",
           "SP",
-          2398
+          "46:308",
+          76,
+          80,
+          150,
+          228,
+          160,
+          0
         ],
         [
           "ABC",
           "RN",
-          2375
+          "46:292",
+          210,
+          316,
+          170,
+          137,
+          70,
+          25
         ],
         [
           "RETRO",
           "PE",
-          2355
+          "46:118",
+          57,
+          114,
+          150,
+          310,
+          51,
+          25
         ],
         [
           "CAXIAS",
           "RS",
-          2190
+          "46:79",
+          69,
+          70,
+          168,
+          188,
+          120,
+          25
         ],
         [
           "BARRA",
           "SC",
-          2123
+          "46:99",
+          0,
+          0,
+          51,
+          100,
+          114,
+          200
         ],
         [
           "SAMPAIO CORREA",
           "MA",
-          2033
+          "46:285",
+          326,
+          253,
+          214,
+          76,
+          51,
+          0
         ],
         [
           "FLORESTA",
           "CE",
-          1904
+          "46:88",
+          118,
+          120,
+          116,
+          132,
+          134,
+          0
         ],
         [
           "NOVA IGUACU",
           "RJ",
-          1879
+          "46:52",
+          76,
+          151,
+          114,
+          101,
+          51,
+          100
         ],
         [
           "ANAPOLIS",
           "GO",
-          1850
+          "46:108",
+          54,
+          62,
+          130,
+          118,
+          112,
+          50
         ],
         [
           "AGUIA DE MARABA",
           "PA",
-          1829
+          "46:123",
+          0,
+          151,
+          151,
+          76,
+          54,
+          100
         ],
         [
           "AMERICA",
           "RN",
-          1789
+          "46:293",
+          100,
+          137,
+          156,
+          93,
+          65,
+          50
         ],
         [
           "APARECIDENSE",
           "GO",
-          1694
+          "46:109",
+          132,
+          118,
+          137,
+          165,
+          51,
+          0
         ],
         [
           "JACUIPENSE",
           "BA",
-          1692
+          "46:74",
+          51,
+          76,
+          78,
+          0,
+          51,
+          200
         ],
         [
           "MARANHAO",
           "MA",
-          1628
+          "46:257",
+          0,
+          66,
+          82,
+          95,
+          124,
+          50
         ],
         [
           "MANAUS",
           "AM",
-          1545
+          "46:268",
+          172,
+          139,
+          58,
+          104,
+          51,
+          50
         ],
         [
           "FERROVIARIO",
           "CE",
-          1529
+          "46:89",
+          135,
+          150,
+          160,
+          76,
+          62,
+          0
         ],
         [
           "SOUSA",
           "PB",
-          1476
+          "46:295",
+          76,
+          69,
+          151,
+          76,
+          51,
+          50
         ],
         [
           "SAO JOSE",
           "RS",
-          1472
+          "46:81",
+          126,
+          136,
+          108,
+          105,
+          66,
+          0
         ],
         [
           "SANTA CRUZ",
           "PE",
-          1455
+          "46:115",
+          58,
+          101,
+          0,
+          80,
+          150,
+          25
         ],
         [
           "INTER DE LIMEIRA",
           "SP",
-          1451
+          "46:259",
+          51,
+          51,
+          66,
+          100,
+          140,
+          0
         ],
         [
           "ITABAIANA",
           "SE",
-          1424
+          "46:263",
+          0,
+          0,
+          95,
+          116,
+          110,
+          25
         ],
         [
           "ASA",
           "AL",
-          1374
+          "46:134",
+          93,
+          76,
+          76,
+          94,
+          80,
+          25
         ],
         [
           "ALTOS",
           "PI",
-          1358
+          "46:290",
+          216,
+          110,
+          62,
+          89,
+          51,
+          25
         ],
         [
           "PORTO VELHO",
           "RO",
-          1329
+          "46:271",
+          76,
+          0,
+          113,
+          101,
+          52,
+          50
         ],
         [
           "PORTUGUESA",
           "RJ",
-          1237
+          "46:53",
+          166,
+          68,
+          110,
+          25,
+          51,
+          50
         ],
         [
           "TOCANTINOPOLIS",
           "TO",
-          1231
+          "46:282",
+          167,
+          76,
+          76,
+          76,
+          51,
+          25
         ],
         [
           "TUNA LUSO",
           "PA",
-          1194
+          "46:122",
+          101,
+          82,
+          0,
+          106,
+          51,
+          50
         ],
         [
           "CEILANDIA",
           "DF",
-          1159
+          "46:279",
+          151,
+          88,
+          0,
+          113,
+          51,
+          25
         ],
         [
           "TREM",
           "AP",
-          1150
+          "46:280",
+          76,
+          76,
+          76,
+          76,
+          53,
+          25
         ],
         [
           "PORTUGUESA",
           "SP",
-          1148
+          "46:44",
+          0,
+          0,
+          0,
+          82,
+          64,
+          100
         ],
         [
           "CAPITAL",
           "DF",
-          1139
+          "46:278",
+          0,
+          0,
+          0,
+          151,
+          57,
+          50
         ],
         [
           "MARACANA",
           "CE",
-          1137
+          "46:91",
+          0,
+          0,
+          51,
+          151,
+          51,
+          25
         ],
         [
           "FC CASCAVEL",
           "PR",
-          1092
+          "46:67",
+          103,
+          51,
+          76,
+          101,
+          51,
+          0
         ],
         [
           "OPERARIO",
           "MS",
-          1086
+          "46:302",
+          0,
+          101,
+          25,
+          76,
+          51,
+          50
         ],
         [
           "BRASIL",
           "RS",
-          1075
+          "46:311",
+          137,
+          151,
+          59,
+          51,
+          51,
+          0
         ],
         [
           "POUSO ALEGRE",
           "MG",
-          1058
+          "46:55",
+          130,
+          108,
+          51,
+          76,
+          51,
+          0
         ],
         [
           "MANAUARA",
           "AM",
-          1044
+          "46:264",
+          0,
+          0,
+          90,
+          61,
+          56,
+          50
         ],
         [
           "HUMAITA",
           "AC",
-          1015
+          "46:275",
+          76,
+          76,
+          76,
+          76,
+          51,
+          0
         ],
         [
           "CIANORTE",
           "PR",
-          997
+          "46:65",
+          51,
+          0,
+          86,
+          67,
+          59,
+          25
         ],
         [
           "IGUATU",
           "CE",
-          997
+          "46:93",
+          0,
+          101,
+          92,
+          51,
+          63,
+          0
         ],
         [
           "FLUMINENSE",
           "PI",
-          986
+          "46:289",
+          101,
+          76,
+          76,
+          0,
+          51,
+          50
         ],
         [
           "BRASILIENSE",
           "DF",
-          970
+          "46:277",
+          156,
+          101,
+          119,
+          0,
+          51,
+          0
         ],
         [
           "UBERLANDIA",
           "MG",
-          954
+          "46:57",
+          0,
+          0,
+          0,
+          51,
+          100,
+          50
         ],
         [
           "SERGIPE",
           "SE",
-          944
+          "46:298",
+          76,
+          76,
+          51,
+          77,
+          51,
+          0
         ],
         [
           "SAO LUIZ",
           "RS",
-          920
+          "46:86",
+          51,
+          50,
+          50,
+          51,
+          58,
+          25
         ],
         [
           "GUARANY DE BAGE",
           "RS",
-          909
+          "46:85",
+          0,
+          0,
+          0,
+          101,
+          51,
+          50
         ],
         [
           "MIXTO",
           "MT",
-          890
+          "46:140",
+          0,
+          0,
+          51,
+          58,
+          51,
+          50
         ],
         [
           "JUAZEIRENSE",
           "BA",
-          888
+          "46:73",
+          151,
+          0,
+          51,
+          51,
+          51,
+          25
         ],
         [
           "SAO RAIMUNDO",
           "RR",
-          861
+          "46:266",
+          76,
+          101,
+          76,
+          25,
+          51,
+          0
         ],
         [
           "OPERARIO",
           "MT",
-          841
+          "46:142",
+          76,
+          55,
+          25,
+          50,
+          51,
+          25
         ],
         [
           "TREZE",
           "PB",
-          788
+          "46:297",
+          0,
+          0,
+          93,
+          51,
+          61,
+          0
         ],
         [
           "AGUA SANTA",
           "SP",
-          762
+          "46:306",
+          0,
+          0,
+          101,
+          51,
+          51,
+          0
         ],
         [
           "UNIAO",
           "MT",
-          760
+          "46:139",
+          25,
+          76,
+          76,
+          25,
+          51,
+          0
         ],
         [
           "GAS",
           "RR",
-          759
+          "46:269",
+          0,
+          0,
+          25,
+          76,
+          51,
+          25
         ],
         [
           "REAL NOROESTE",
           "ES",
-          746
+          "46:305",
+          111,
+          76,
+          76,
+          0,
+          51,
+          0
         ],
         [
           "AZURIZ",
           "PR",
-          736
+          "46:64",
+          152,
+          0,
+          0,
+          51,
+          51,
+          25
         ],
         [
           "RIO BRANCO",
           "ES",
-          728
+          "46:304",
+          0,
+          0,
+          0,
+          87,
+          51,
+          25
         ],
         [
           "PARNAHYBA",
           "PI",
-          711
+          "46:284",
+          0,
+          76,
+          0,
+          76,
+          51,
+          0
         ],
         [
           "JOINVILLE",
           "SC",
-          709
+          "46:101",
+          0,
+          0,
+          0,
+          51,
+          51,
+          50
         ],
         [
           "MARCILIO DIAS",
           "SC",
-          685
+          "46:102",
+          51,
+          50,
+          25,
+          51,
+          51,
+          0
         ],
         [
           "INDEPENDENCIA",
           "AC",
-          684
+          "46:273",
+          0,
+          0,
+          0,
+          76,
+          51,
+          25
         ],
         [
           "LAGARTO",
           "SE",
-          674
+          "46:300",
+          90,
+          0,
+          0,
+          51,
+          51,
+          25
         ],
         [
           "ATLETICO",
           "CE",
-          640
+          "46:291",
+          114,
+          59,
+          51,
+          0,
+          51,
+          0
         ],
         [
           "IMPERATRIZ",
           "MA",
-          616
+          "46:281",
+          0,
+          0,
+          0,
+          59,
+          51,
+          25
         ],
         [
           "GOIATUBA",
           "GO",
-          609
+          "46:105",
+          0,
+          0,
+          0,
+          66,
+          69,
+          0
         ],
         [
           "ATLETICO",
           "BA",
-          608
+          "46:71",
+          76,
+          76,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "MOTO CLUB",
           "MA",
-          596
+          "46:286",
+          113,
+          0,
+          76,
+          0,
+          51,
+          0
         ],
         [
           "NACIONAL",
           "AM",
-          595
+          "46:265",
+          0,
+          65,
+          0,
+          0,
+          68,
+          25
         ],
         [
           "CSE",
           "AL",
-          559
+          "46:135",
+          51,
+          0,
+          51,
+          25,
+          51,
+          0
         ],
         [
           "CRAC",
           "GO",
-          513
+          "46:107",
+          0,
+          51,
+          52,
+          0,
+          51,
+          0
         ],
         [
           "LUVERDENSE",
           "MT",
-          512
+          "46:141",
+          0,
+          0,
+          0,
+          53,
+          60,
+          0
         ],
         [
           "MADUREIRA",
           "RJ",
-          505
+          "46:50",
+          0,
+          0,
+          0,
+          0,
+          51,
+          50
         ],
         [
           "SANTA CATARINA",
           "SC",
-          505
+          "46:98",
+          0,
+          0,
+          0,
+          0,
+          51,
+          50
         ],
         [
           "GAMA",
           "DF",
-          500
+          "46:276",
+          0,
+          0,
+          0,
+          0,
+          75,
+          25
         ],
         [
           "CENTRAL",
           "PE",
-          495
+          "46:294",
+          0,
+          0,
+          0,
+          60,
+          51,
+          0
         ],
         [
           "MARICA",
           "RJ",
-          484
+          "46:54",
+          25,
+          0,
+          0,
+          51,
+          51,
+          0
         ],
         [
           "ORATORIO",
           "AP",
-          480
+          "46:283",
+          0,
+          0,
+          0,
+          25,
+          51,
+          25
         ],
         [
           "SANTA CRUZ",
           "RN",
-          457
+          "46:361",
+          0,
+          0,
+          51,
+          76,
+          0,
+          0
         ],
         [
           "CONCORDIA",
           "SC",
-          455
+          "46:103",
+          0,
+          51,
+          51,
+          50,
+          0,
+          0
         ],
         [
           "BOAVISTA",
           "RJ",
-          429
+          "46:51",
+          0,
+          0,
+          0,
+          76,
+          0,
+          25
         ],
         [
           "CAPITAL",
           "TO",
-          428
+          "46:386",
+          0,
+          0,
+          101,
+          0,
+          0,
+          25
         ],
         [
           "DEMOCRATA GV",
           "MG",
-          411
+          "191:9",
+          0,
+          78,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "VITORIA",
           "ES",
-          407
+          "46:303",
+          0,
+          76,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "UNIAO",
           "TO",
-          404
+          "46:390",
+          0,
+          0,
+          0,
+          101,
+          0,
+          0
         ],
         [
           "GUAPORE",
           "RO",
-          400
+          "46:270",
+          0,
+          0,
+          0,
+          0,
+          55,
+          25
         ],
         [
           "VELO CLUBE",
           "SP",
-          380
+          "46:43",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "BETIM",
           "MG",
-          380
+          "46:56",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "PORTO",
           "BA",
-          380
+          "46:78",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "TIROL",
           "CE",
-          380
+          "46:95",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "MAGUARY",
           "PE",
-          380
+          "46:114",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "PRIMAVERA",
           "MT",
-          380
+          "46:145",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "IVINHEMA",
           "MS",
-          380
+          "46:301",
+          0,
+          0,
+          0,
+          0,
+          51,
+          25
         ],
         [
           "XV DE PIRACICABA",
           "SP",
-          357
+          "46:307",
+          0,
+          51,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "SAO JOSEENSE",
           "PR",
-          357
+          "46:69",
+          0,
+          51,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "PENEDENSE",
           "AL",
-          329
+          "46:136",
+          0,
+          0,
+          0,
+          51,
+          0,
+          25
         ],
         [
           "PORTO VITORIA",
           "ES",
-          329
+          "46:334",
+          0,
+          0,
+          0,
+          51,
+          0,
+          25
         ],
         [
           "CASTANHAL",
           "PA",
-          326
+          "46:121",
+          76,
+          0,
+          0,
+          0,
+          0,
+          50
         ],
         [
           "PRINCESA DO SOLIMOES",
           "AM",
-          317
+          "46:382",
+          0,
+          76,
+          55,
+          0,
+          0,
+          0
         ],
         [
           "RIO BRANCO",
           "AC",
-          317
+          "46:313",
+          89,
+          0,
+          76,
+          0,
+          0,
+          0
         ],
         [
           "SANTO ANDRE",
           "SP",
-          306
+          "46:454",
+          51,
+          51,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "IPORA",
           "GO",
-          306
+          "",
+          51,
+          51,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "SAMPAIO CORREA",
           "RJ",
-          305
+          "46:47",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "SERRA BRANCA",
           "PB",
-          305
+          "46:299",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "IAPE",
           "MA",
-          305
+          "46:287",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "LAGUNA",
           "RN",
-          305
+          "46:296",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "PIAUI",
           "PI",
-          305
+          "46:288",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "GALVEZ",
           "AC",
-          305
+          "46:274",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "ARAGUAINA",
           "TO",
-          305
+          "46:272",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "MONTE RORAIMA",
           "RR",
-          305
+          "46:267",
+          0,
+          0,
+          0,
+          0,
+          51,
+          10
         ],
         [
           "BARCELONA",
           "BA",
-          304
+          "46:77",
+          0,
+          0,
+          0,
+          76,
+          0,
+          0
         ],
         [
           "JEQUIE",
           "BA",
-          304
+          "46:76",
+          0,
+          0,
+          0,
+          76,
+          0,
+          0
         ],
         [
           "COSTA RICA",
           "MS",
-          304
+          "46:405",
+          76,
+          0,
+          76,
+          0,
+          0,
+          0
         ],
         [
           "PETROLINA",
           "PE",
-          303
+          "46:415",
+          0,
+          0,
+          101,
+          0,
+          0,
+          0
         ],
         [
           "REAL BRASILIA",
           "DF",
-          303
+          "46:329",
+          0,
+          0,
+          101,
+          0,
+          0,
+          0
         ],
         [
           "CAMPINENSE",
           "PB",
-          285
+          "46:344",
+          133,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "OLARIA",
           "RJ",
-          275
+          "46:435",
+          0,
+          0,
+          25,
+          50,
+          0,
+          0
         ],
         [
           "PATROCINENSE",
           "MG",
-          275
+          "",
+          0,
+          61,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "BAHIA DE FEIRA",
           "BA",
-          271
+          "46:72",
+          87,
+          92,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "HERCILIO LUZ",
           "SC",
-          265
+          "191:22",
+          0,
+          56,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "POTIGUAR",
           "RN",
-          261
+          "46:358",
+          0,
+          54,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "NOROESTE",
           "SP",
-          255
+          "46:42",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "AMERICA",
           "RJ",
-          255
+          "",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "NOVO HAMBURGO",
           "RS",
-          255
+          "46:82",
+          0,
+          51,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "BLUMENAU",
           "SC",
-          255
+          "46:310",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "AGRO",
           "GO",
-          255
+          "46:418",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "INHUMAS",
           "GO",
-          255
+          "46:111",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "DECISAO",
           "PE",
-          255
+          "46:117",
+          0,
+          0,
+          0,
+          0,
+          51,
+          0
         ],
         [
           "ITABUNA",
           "BA",
-          237
+          "",
+          0,
+          0,
+          79,
+          0,
+          0,
+          0
         ],
         [
           "AUDAX-RIO",
           "RJ",
-          228
+          "",
+          0,
+          0,
+          76,
+          0,
+          0,
+          0
         ],
         [
           "RIVER",
           "PI",
-          228
+          "46:355",
+          0,
+          0,
+          76,
+          0,
+          0,
+          0
         ],
         [
           "CAMBORIU",
           "SC",
-          216
+          "46:100",
+          0,
+          108,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "MONTE AZUL",
           "SP",
-          204
+          "",
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
         ],
         [
           "ITABIRITO",
           "MG",
-          204
+          "46:62",
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
         ],
         [
           "GOIANESIA",
           "GO",
-          204
+          "191:27",
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
         ],
         [
           "GOIANIA",
           "GO",
-          204
+          "",
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
         ],
         [
           "HORIZONTE",
           "CE",
-          204
+          "46:90",
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
         ],
         [
           "GLOBO",
           "RN",
-          203
+          "46:357",
+          101,
+          51,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "RIO BRANCO VN",
           "ES",
-          200
+          "46:336",
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
         ],
         [
           "JI-PARANA",
           "RO",
-          200
+          "46:367",
+          0,
+          0,
+          25,
+          0,
+          0,
+          25
         ],
         [
           "NOVA VENECIA",
           "ES",
-          185
+          "",
+          110,
+          0,
+          25,
+          0,
+          0,
+          0
         ],
         [
           "AIMORE",
           "RS",
-          157
+          "",
+          55,
+          51,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "SAO JOSE",
           "SP",
-          153
+          "191:3",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "DEMOCRATA SL",
           "MG",
-          153
+          "",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "IPATINGA",
           "MG",
-          153
+          "",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "AVENIDA",
           "RS",
-          153
+          "46:83",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "PACAJUS",
           "CE",
-          153
+          "",
+          51,
+          51,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CAMETA",
           "PA",
-          153
+          "46:125",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "SERRA",
           "ES",
-          153
+          "46:339",
+          0,
+          0,
+          51,
+          0,
+          0,
+          0
         ],
         [
           "RESENDE",
           "RJ",
-          152
+          "191:6",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CAUCAIA",
           "CE",
-          152
+          "",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "FALCON",
           "SE",
-          152
+          "46:400",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CORDINO",
           "MA",
-          152
+          "",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "SAO FRANCISCO",
           "AC",
-          152
+          "46:315",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "REAL ARIQUEMES",
           "RO",
-          152
+          "",
+          0,
+          76,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "VILLA NOVA",
           "MG",
-          150
+          "191:8",
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
         ],
         [
           "MURICI",
           "AL",
-          150
+          "46:132",
+          0,
+          0,
+          50,
+          0,
+          0,
+          0
         ],
         [
           "PRIMAVERA",
           "SP",
-          125
+          "46:45",
+          0,
+          0,
+          0,
+          0,
+          0,
+          25
         ],
         [
           "DESPORTIVA",
           "ES",
-          125
+          "46:335",
+          0,
+          0,
+          0,
+          0,
+          0,
+          25
         ],
         [
           "INDEPENDENTE",
           "AP",
-          125
+          "46:321",
+          0,
+          0,
+          25,
+          0,
+          0,
+          10
         ],
         [
           "NACIONAL",
           "PB",
-          120
+          "46:347",
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CRUZEIRO",
           "AL",
-          102
+          "46:137",
+          0,
+          51,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "INTERPORTO",
           "TO",
-          102
+          "",
+          0,
+          51,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CALDENSE",
           "MG",
-          101
+          "",
+          51,
+          25,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "VOTUPORANGUENSE",
           "SP",
-          100
+          "",
+          0,
+          0,
+          0,
+          25,
+          0,
+          0
         ],
         [
           "NOVA MUTUM",
           "MT",
-          100
+          "46:143",
+          0,
+          50,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "TUNTUM",
           "MA",
-          100
+          "46:372",
+          50,
+          25,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "BARCELONA",
           "RO",
-          100
+          "46:364",
+          0,
+          0,
+          0,
+          25,
+          0,
+          0
         ],
         [
           "DOURADOS",
           "MS",
-          100
+          "46:404",
+          0,
+          0,
+          0,
+          25,
+          0,
+          0
         ],
         [
           "PARANA",
           "PR",
-          84
+          "191:13",
+          84,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "OESTE",
           "SP",
-          76
+          "",
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "URT",
           "MG",
-          76
+          "",
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "GREMIO ANAPOLIS",
           "GO",
-          76
+          "",
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "ICASA",
           "CE",
-          76
+          "191:32",
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "SAO RAIMUNDO",
           "AM",
-          76
+          "46:383",
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "PORTUGUESA SANTISTA",
           "SP",
-          75
+          "",
+          0,
+          0,
+          25,
+          0,
+          0,
+          0
         ],
         [
           "PEROLAS NEGRAS",
           "RJ",
-          51
+          "46:436",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "JUVENTUS",
           "SC",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "PROSPERA",
           "SC",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "CRATO",
           "CE",
-          51
+          "191:33",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "AFOGADOS",
           "PE",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "ACAO",
           "MT",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "SAO PAULO CRYSTAL",
           "PB",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "JUVENTUDE",
           "MA",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "QUATRO DE JULHO",
           "PI",
-          51
+          "",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "NAUTICO",
           "RR",
-          51
+          "46:395",
+          51,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "MARILIA",
           "SP",
-          50
+          "46:450",
+          0,
+          25,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "GLORIA",
           "RS",
-          50
+          "",
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         [
           "BRAGANTINO",
           "PA",
-          50
+          "46:127",
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
         ],
         [
           "AMERICA",
           "SE",
-          50
+          "46:396",
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
         ],
         [
           "VASCO",
           "AC",
-          50
+          "46:316",
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
         ],
         [
           "BARE",
           "RR",
-          50
+          "46:392",
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
         ],
         [
           "FC PANTANAL",
           "MS",
-          50
+          "46:402",
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
         ],
         [
           "SALGUEIRO",
           "PE",
-          25
+          "",
+          25,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CAPIVARIANO",
+          "SP",
+          "46:46",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BANGU ATLETICO",
+          "RJ",
+          "46:49",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "NORTH (MG)",
+          "MG",
+          "46:58",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "EC DEMOCRATA",
+          "MG",
+          "46:60",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "UNIAO RECREATIVA",
+          "MG",
+          "46:61",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ANDRAUS BRASIL",
+          "PR",
+          "46:66",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FOZ IGUACU",
+          "PR",
+          "46:68",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GALO MARINGA",
+          "PR",
+          "46:70",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GALICIA (BA)",
+          "BA",
+          "46:75",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "INTERNACIONAL 2",
+          "RS",
+          "46:80",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MONSOON",
+          "RS",
+          "46:87",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "QUIXADA (CE)",
+          "CE",
+          "46:92",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MARANGUAPE (CE)",
+          "CE",
+          "46:94",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CARLOS RENAUX",
+          "SC",
+          "46:104",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATLETICA 2",
+          "GO",
+          "46:106",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AE JATAIENSE",
+          "GO",
+          "46:110",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CENTRO OESTE",
+          "GO",
+          "46:112",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ABECAT",
+          "GO",
+          "46:113",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AAD VITORIA DAS",
+          "PE",
+          "46:116",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "JAGUAR (PE)",
+          "PE",
+          "46:119",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SAO RAIMUNDO",
+          "PA",
+          "46:124",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SAO FRANCISCO",
+          "PA",
+          "46:126",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "INDEPENDENTE",
+          "PA",
+          "46:128",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SANTA ROSA",
+          "PA",
+          "46:129",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CAPITAO POCO",
+          "PA",
+          "46:130",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CORURIPE",
+          "AL",
+          "46:131",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "VARZEA GRANDE",
+          "MT",
+          "46:138",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CS SINOP",
+          "MT",
+          "46:144",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CHAPADA",
+          "MT",
+          "46:146",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ADESG",
+          "AC",
+          "46:312",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SANTA CRUZ AC",
+          "AC",
+          "46:314",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATLETICO ACREANO",
+          "AC",
+          "46:317",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PLACIDO CASTRO",
+          "AC",
+          "46:318",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CRISTAL AP",
+          "AP",
+          "46:319",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MACAPA",
+          "AP",
+          "46:320",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SANTOS AP",
+          "AP",
+          "46:322",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SAO JOSE AP",
+          "AP",
+          "46:323",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "YPIRANGA AP",
+          "AP",
+          "46:324",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PORTUGUESA AP",
+          "AP",
+          "46:325",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "RIO NORTE",
+          "AP",
+          "46:326",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ARUC",
+          "DF",
+          "46:327",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PARANOA",
+          "DF",
+          "46:328",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SAMAMBAIA",
+          "DF",
+          "46:330",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SOBRADINHO",
+          "DF",
+          "46:331",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CANAA DF",
+          "DF",
+          "46:332",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "TAGUATINGA",
+          "DF",
+          "46:333",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "VILAVELHENSE",
+          "ES",
+          "46:337",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CAPIXABA",
+          "ES",
+          "46:338",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FORTE",
+          "ES",
+          "46:340",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ESTRELA NORTE",
+          "ES",
+          "46:341",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "LINHARES",
+          "ES",
+          "46:342",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATLETICO PB",
+          "PB",
+          "46:343",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CONFIANCA PB",
+          "PB",
+          "46:345",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ESPORTE PATOS",
+          "PB",
+          "46:346",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "POMBAL",
+          "PB",
+          "46:348",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CRUZEIRO PB",
+          "PB",
+          "46:349",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SANTA RITA PB",
+          "PB",
+          "46:350",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "OEIRENSE",
+          "PI",
+          "46:351",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CORISABBA",
+          "PI",
+          "46:352",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "TERESINA",
+          "PI",
+          "46:353",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATLETICO PI",
+          "PI",
+          "46:354",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FLAMENGO PI",
+          "PI",
+          "46:356",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "POTYGUAR SERIDO",
+          "RN",
+          "46:359",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "QFC",
+          "RN",
+          "46:360",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PALMEIRA RN",
+          "RN",
+          "46:362",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ALECRIM",
+          "RN",
+          "46:363",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GENUS",
+          "RO",
+          "46:365",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "RONDONIENSE",
+          "RO",
+          "46:366",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "UNIAO CACOALENSE",
+          "RO",
+          "46:368",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ROLIM DE MOURA",
+          "RO",
+          "46:369",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "LUMINENSE",
+          "MA",
+          "46:370",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ITZ SPORT",
+          "MA",
+          "46:371",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "REAL RESENHA",
+          "MA",
+          "46:373",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "LAGO VERDE",
+          "MA",
+          "46:374",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BRASILIA DF",
+          "DF",
+          "46:375",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "RIO VERDE GO",
+          "GO",
+          "46:376",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FREIPAULISTANO",
+          "SE",
+          "46:377",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MARUINENSE",
+          "SE",
+          "46:378",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FAST CLUBE",
+          "AM",
+          "46:379",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ITACOATIARA",
+          "AM",
+          "46:380",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PARINTINS",
+          "AM",
+          "46:381",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BATALHAO",
+          "TO",
+          "46:384",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BELA VISTA",
+          "TO",
+          "46:385",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GUARAI",
+          "TO",
+          "46:387",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GURUPI",
+          "TO",
+          "46:388",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PALMAS",
+          "TO",
+          "46:389",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATLETICO RORAIMA",
+          "RR",
+          "46:391",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "RIO NEGRO RR",
+          "RR",
+          "46:393",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "RIVER RR",
+          "RR",
+          "46:394",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ATL GLORIENSE",
+          "SE",
+          "46:397",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "DESPORTIVA ARAC",
+          "SE",
+          "46:398",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "DORENSE",
+          "SE",
+          "46:399",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "GUARANY",
+          "SE",
+          "46:401",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AGUIA NEGRA",
+          "MS",
+          "46:403",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "NAVIRAIENSE",
+          "MS",
+          "46:406",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CORUMBAENSE",
+          "MS",
+          "46:407",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BATAGUASSU",
+          "MS",
+          "46:408",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AQUIDAUANA",
+          "MS",
+          "46:409",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MISTO MS",
+          "MS",
+          "46:410",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "REAL RR",
+          "RR",
+          "46:411",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AQUIDAUANENSE",
+          "MS",
+          "46:412",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SINOP FC",
+          "MT",
+          "46:413",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "IBIS",
+          "PE",
+          "46:414",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "VILHENA RO",
+          "RO",
+          "46:457",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "JUVENTUS",
+          "SP",
+          "191:1",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SERTAOZINHO",
+          "SP",
+          "191:4",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "AMERICANO",
+          "RJ",
+          "191:5",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PARANAVAI",
+          "PR",
+          "191:12",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FLUMINENSE FEIRA",
+          "BA",
+          "191:14",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SSA",
+          "BA",
+          "191:15",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "BARREIRAS",
+          "BA",
+          "191:16",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "FEIRA",
+          "BA",
+          "191:17",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "PASSO FUNDO",
+          "RS",
+          "191:18",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "METROPOLITANO",
+          "SC",
+          "191:23",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CARAVAGGIO",
+          "SC",
+          "191:24",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "URUMAJO",
+          "PA",
+          "191:29",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "IZABELENSE",
+          "PA",
+          "191:30",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ITAPIPOCA",
+          "CE",
+          "191:31",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "SPORTING",
+          "AL",
+          "191:34",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ZUMBI",
+          "AL",
+          "191:35",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "MIGUELENSE",
+          "AL",
+          "191:36",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "CACERENSE",
+          "MT",
+          "191:38",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       ]
-    }
+    },
+    "entry_draw_from": 40
   },
   {
     "id": 3031554,
@@ -18823,7 +22049,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+    "source": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -19308,27 +22534,6 @@
     "next_entrants": [
       {
         "source": "LEAGUE_RANK",
-        "competition": 3024898,
-        "from": 1,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:34",
-          "46:33",
-          "46:89",
-          "46:88",
-          "46:90",
-          "46:93"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
         "competition": 3023106,
         "from": 1,
         "to": 2,
@@ -19346,6 +22551,27 @@
           "46:73",
           "46:76",
           "46:77"
+        ]
+      },
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3024898,
+        "from": 1,
+        "to": 2,
+        "reallocate": true,
+        "skip_qualified": true,
+        "not_members_of": [
+          3032834,
+          3033090
+        ],
+        "season_offset": 1,
+        "clubs": [
+          "46:34",
+          "46:33",
+          "46:89",
+          "46:88",
+          "46:90",
+          "46:93"
         ]
       },
       {
@@ -19389,6 +22615,25 @@
       },
       {
         "source": "LEAGUE_RANK",
+        "competition": 3029250,
+        "from": 1,
+        "to": 2,
+        "reallocate": true,
+        "skip_qualified": true,
+        "not_members_of": [
+          3032834,
+          3033090
+        ],
+        "season_offset": 1,
+        "clubs": [
+          "46:298",
+          "46:261",
+          "46:263",
+          "46:396"
+        ]
+      },
+      {
+        "source": "LEAGUE_RANK",
         "competition": 3027970,
         "from": 1,
         "to": 2,
@@ -19404,25 +22649,6 @@
           "46:258",
           "46:299",
           "46:297"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3028482,
-        "from": 1,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:293",
-          "46:292",
-          "46:358",
-          "46:296"
         ]
       },
       {
@@ -19446,7 +22672,7 @@
       },
       {
         "source": "LEAGUE_RANK",
-        "competition": 3029250,
+        "competition": 3028482,
         "from": 1,
         "to": 2,
         "reallocate": true,
@@ -19457,10 +22683,10 @@
         ],
         "season_offset": 1,
         "clubs": [
-          "46:298",
-          "46:261",
-          "46:263",
-          "46:396"
+          "46:293",
+          "46:292",
+          "46:358",
+          "46:296"
         ]
       },
       {
@@ -19480,27 +22706,6 @@
           "46:354",
           "46:290",
           "46:289"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3024898,
-        "from": 3,
-        "to": 3,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:34",
-          "46:33",
-          "46:89",
-          "46:88",
-          "46:90",
-          "46:93"
         ]
       },
       {
@@ -19527,11 +22732,10 @@
       {
         "source": "LEAGUE_RANK",
         "competition": 3024898,
-        "from": 1,
-        "to": 1,
+        "from": 3,
+        "to": 3,
         "reallocate": true,
         "skip_qualified": true,
-        "fill_to": 20,
         "not_members_of": [
           3032834,
           3033090
@@ -19545,11 +22749,71 @@
           "46:90",
           "46:93"
         ]
+      },
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3023106,
+        "from": 1,
+        "to": 1,
+        "reallocate": true,
+        "skip_qualified": true,
+        "not_members_of": [
+          3032834,
+          3033090
+        ],
+        "season_offset": 1,
+        "clubs": [
+          "46:7",
+          "46:15",
+          "46:74",
+          "46:73",
+          "46:76",
+          "46:77"
+        ],
+        "fill_to": 20
       }
     ],
     "viewer_group": "CUPS",
     "viewer_short": "COPA DO NORDESTE",
-    "viewer_order": 2
+    "viewer_order": 2,
+    "federations": [
+      [
+        3023106,
+        "BA"
+      ],
+      [
+        3024898,
+        "CE"
+      ],
+      [
+        3025410,
+        "PE"
+      ],
+      [
+        3023362,
+        "AL"
+      ],
+      [
+        3029250,
+        "SE"
+      ],
+      [
+        3027970,
+        "PB"
+      ],
+      [
+        3027458,
+        "MA"
+      ],
+      [
+        3028482,
+        "RN"
+      ],
+      [
+        3028226,
+        "PI"
+      ]
+    ]
   },
   {
     "id": 3032066,
@@ -19558,7 +22822,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+    "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -19747,7 +23011,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3025666,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -19767,7 +23031,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3026434,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -19786,7 +23050,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3026178,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -19805,7 +23069,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3028738,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -19824,7 +23088,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3028994,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -19861,102 +23125,6 @@
       {
         "source": "LEAGUE_RANK",
         "competition": 3025666,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:120",
-          "46:20",
-          "46:125",
-          "46:121",
-          "46:122"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3026434,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:265",
-          "46:262",
-          "46:264",
-          "46:268"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3026178,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:314",
-          "46:313",
-          "46:274",
-          "46:275"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3028738,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:270",
-          "46:366",
-          "46:271",
-          "46:367"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3028994,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:269",
-          "46:392",
-          "46:266",
-          "46:267"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3025666,
         "from": 3,
         "to": 3,
         "reallocate": true,
@@ -19981,7 +23149,6 @@
         "to": 1,
         "reallocate": true,
         "skip_qualified": true,
-        "fill_to": 12,
         "not_members_of": [
           3032834,
           3033090
@@ -19993,12 +23160,39 @@
           "46:125",
           "46:121",
           "46:122"
-        ]
+        ],
+        "fill_to": 12
       }
     ],
     "viewer_group": "CUPS",
     "viewer_short": "COPA NORTE",
-    "viewer_order": 3
+    "viewer_order": 3,
+    "federations": [
+      [
+        3025666,
+        "PA"
+      ],
+      [
+        3026434,
+        "AM"
+      ],
+      [
+        3026178,
+        "AC"
+      ],
+      [
+        3028738,
+        "RO"
+      ],
+      [
+        3028994,
+        "RR"
+      ],
+      [
+        3026690,
+        "AP"
+      ]
+    ]
   },
   {
     "id": 3032322,
@@ -20007,7 +23201,7 @@
     "country": 46,
     "type": 2,
     "viewer_button": true,
-    "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+    "source": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
     "match": {
       "bench": 12,
       "subs": 5,
@@ -20196,7 +23390,7 @@
         "source": "LEAGUE_RANK",
         "competition": 3025154,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -20214,9 +23408,28 @@
       },
       {
         "source": "LEAGUE_RANK",
+        "competition": 3025922,
+        "from": 1,
+        "to": 2,
+        "reallocate": true,
+        "skip_qualified": true,
+        "not_members_of": [
+          3032834,
+          3033090
+        ],
+        "season_offset": 1,
+        "clubs": [
+          "46:140",
+          "46:141",
+          "46:142",
+          "46:144"
+        ]
+      },
+      {
+        "source": "LEAGUE_RANK",
         "competition": 3026946,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -20233,9 +23446,9 @@
       },
       {
         "source": "LEAGUE_RANK",
-        "competition": 3025922,
+        "competition": 3027202,
         "from": 1,
-        "to": 1,
+        "to": 2,
         "reallocate": true,
         "skip_qualified": true,
         "not_members_of": [
@@ -20244,10 +23457,29 @@
         ],
         "season_offset": 1,
         "clubs": [
-          "46:140",
-          "46:141",
-          "46:142",
-          "46:144"
+          "46:334",
+          "46:339",
+          "46:304",
+          "46:303"
+        ]
+      },
+      {
+        "source": "LEAGUE_RANK",
+        "competition": 3029506,
+        "from": 1,
+        "to": 2,
+        "reallocate": true,
+        "skip_qualified": true,
+        "not_members_of": [
+          3032834,
+          3033090
+        ],
+        "season_offset": 1,
+        "clubs": [
+          "46:282",
+          "46:390",
+          "46:272",
+          "46:388"
         ]
       },
       {
@@ -20267,140 +23499,6 @@
           "46:408",
           "46:301",
           "46:406"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3029506,
-        "from": 1,
-        "to": 1,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:282",
-          "46:390",
-          "46:272",
-          "46:388"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3027202,
-        "from": 1,
-        "to": 1,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:334",
-          "46:339",
-          "46:304",
-          "46:303"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3025154,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:22",
-          "46:27",
-          "46:29",
-          "46:417",
-          "46:113"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3026946,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:276",
-          "46:331",
-          "46:330",
-          "46:279"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3025922,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:140",
-          "46:141",
-          "46:142",
-          "46:144"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3029506,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:282",
-          "46:390",
-          "46:272",
-          "46:388"
-        ]
-      },
-      {
-        "source": "LEAGUE_RANK",
-        "competition": 3027202,
-        "from": 2,
-        "to": 2,
-        "reallocate": true,
-        "skip_qualified": true,
-        "not_members_of": [
-          3032834,
-          3033090
-        ],
-        "season_offset": 1,
-        "clubs": [
-          "46:334",
-          "46:339",
-          "46:304",
-          "46:303"
         ]
       },
       {
@@ -20430,7 +23528,6 @@
         "to": 1,
         "reallocate": true,
         "skip_qualified": true,
-        "fill_to": 12,
         "not_members_of": [
           3032834,
           3033090
@@ -20442,12 +23539,39 @@
           "46:29",
           "46:417",
           "46:113"
-        ]
+        ],
+        "fill_to": 12
       }
     ],
     "viewer_group": "CUPS",
     "viewer_short": "COPA CENTRO-OESTE",
-    "viewer_order": 4
+    "viewer_order": 4,
+    "federations": [
+      [
+        3025154,
+        "GO"
+      ],
+      [
+        3025922,
+        "MT"
+      ],
+      [
+        3026946,
+        "DF"
+      ],
+      [
+        3027202,
+        "ES"
+      ],
+      [
+        3029506,
+        "TO"
+      ],
+      [
+        3027714,
+        "MS"
+      ]
+    ]
   },
   {
    "id": 3032578,

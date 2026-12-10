@@ -390,7 +390,7 @@
     "FINAL",
     "TACA RIO FINAL"
    ],
-   "regolamento": "FERJ 2026 REC (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals, two-leg semi-finals between the quarter-final winners of the same group, single final; the quarter-final losers of the same group play the Taca Rio (two-leg semi-finals, single final); the 5th and 6th of each group (4 clubs) play a double round robin with points reset and the last goes down (the 2026 REC has no repechage: the 2027 reform is not the base, user decision 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short.",
+   "regolamento": "FERJ 2026 REC (dossier): 12 clubs in 2 groups of 6, each club plays only the other group (6 matches), top 4 of each group to single-match quarter-finals, two-leg semi-finals between the quarter-final winners of the same group, single final; the quarter-final losers of the same group play the Taca Rio (two-leg semi-finals, single final); the 5th and 6th of each group (4 clubs) play a double round robin with points reset and the last goes down (the 2026 REC has no repechage: the 2027 reform is not the base, user decision 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026), others if the pool is short. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -478,7 +478,7 @@
     "THIRD PLACE",
     "FINAL"
    ],
-   "regolamento": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (points over the two legs, goal difference ignored; level on points the better regular rank advances), single final and single third-place match decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FFAC 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (points over the two legs, goal difference ignored; level on points the better regular rank advances), single final and single third-place match decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -521,7 +521,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FAF-AP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals (aggregate, then the higher regular rank advances), single final decided by penalties, 2 down (2026 REC not retrieved, relegation count corroborated by press). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FAF-AP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals (aggregate, then the higher regular rank advances), single final decided by penalties, 2 down (2026 REC not retrieved, relegation count corroborated by press). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -564,7 +564,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FBF-DF 2026 format (REC arts 12-22): 10 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (aggregate, then the higher regular rank advances, the 1st and 2nd host the return), single final decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FBF-DF 2026 format (REC arts 12-22): 10 clubs, single round robin, two-leg semi-finals 1v4, 2v3 (aggregate, then the higher regular rank advances, the 1st and 2nd host the return), single final decided by penalties, 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -694,7 +694,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FFP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down; second promoted by rule only. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FFP 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down; second promoted by rule only. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -738,7 +738,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FNF 2026 format (dossier): 8 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5, two-leg semi-finals (1st against the lowest-ranked survivor, 2nd against the other), two-leg final (38 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FNF 2026 format (dossier): 8 clubs, single round robin, 1st and 2nd bye, two-leg quarter-finals 3v6, 4v5, two-leg semi-finals (1st against the lowest-ranked survivor, 2nd against the other), two-leg final (38 matches), 2 down. 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -781,7 +781,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FFER 2026 format (REC arts 2-17) widened to the 8 clubs FFER confirmed for 2027 (Rondonia Dinamica, 09/2026): double round robin (14 matches each), top 4 to two-leg semi-finals 1v4, 2v3 and two-leg final (62 matches), 1 down. 2027: Rolim de Moura and Vilhena both come up (approved in the thread 10/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FFER 2026 format (REC arts 2-17) widened to the 8 clubs FFER confirmed for 2027 (Rondonia Dinamica, 09/2026): double round robin (14 matches each), top 4 to two-leg semi-finals 1v4, 2v3 and two-leg final (62 matches), 1 down. 2027: Rolim de Moura and Vilhena both come up (approved in the thread 10/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -915,7 +915,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FTF 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down. 2027: Palmas relegated, Guarai relegated and promoted again (2026 second division champion), Batalhao promoted (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FTF 2026 format (dossier): 8 clubs, single round robin, two-leg semi-finals and two-leg final (34 matches), 2 down. 2027: Palmas relegated, Guarai relegated and promoted again (2026 second division champion), Batalhao promoted (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -1090,7 +1090,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FMF-MT 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, single-match play-in 3v6, 4v5 decided by penalties, two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner) and two-leg final (53 matches), 2 down. 2027: Sport Sinop (CS Sinop) stays, Sinop FC is the promoted club (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026).",
+   "regolamento": "FMF-MT 2026 format (dossier): 10 clubs, single round robin, 1st and 2nd bye, single-match play-in 3v6, 4v5 decided by penalties, two-leg semi-finals (1st against the 4v5 winner, 2nd against the 3v6 winner) and two-leg final (53 matches), 2 down. 2027: Sport Sinop (CS Sinop) stays, Sinop FC is the promoted club (user information 09/12/2026). 2027 members: 2026 clubs minus the relegated plus the promoted (pt.wikipedia 2026 pages / ge.globo.com 27/11/2026). From 2028 the relegated are replaced at random from the pool of the same state (user decision 08/12/2026). Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "scambio con le squadre di riserva (next_entrants LISTED)",
    "qualificazioni": [
     "LEAGUE_RANK",
@@ -1358,7 +1358,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12; second dates (CBF 09/10/2026): fifth phase 17/03 and 21/04 for the ties with a Pre-Libertadores club (24/02 and 03/03 clash); 2027 round of 16 on 12/05 and 02/06 for the ties of the clubs whose stadium is ceded to the Women World Cup (Maracana, Itaquera, Mineirao, Beira-Rio, Fonte Nova, Castelao). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. APPROXIMATIONS: RNC frozen at 2027 for all years; fifth phase as art. 17 of the 2026 regulation (the 32 clubs ranked by RNC, block I drawn against block II, home order drawn); from 2028 the participants follow the state quotas of the 2027 RNF (2-1-... slots) by the state tables, completed by the best Serie B clubs. From 2027 the ties are drawn at random inside the pots.",
+   "regolamento": "CBF calendar 2027 of 09/10/2026, base dates: phases 1-4 on 06/01, 27/01, 03/02, 10/02; fifth phase 24/02 and 03/03; round of 16 20/06 and 23/06; quarter-finals 22/08 and 29/08; semi-finals 31/10 and 07/11; final 05/12; second dates (CBF 09/10/2026): fifth phase 17/03 and 21/04 for the ties with a Pre-Libertadores club (24/02 and 03/03 clash); 2027 round of 16 on 12/05 and 02/06 for the ties of the clubs whose stadium is ceded to the Women World Cup (Maracana, Itaquera, Mineirao, Beira-Rio, Fonte Nova, Castelao). CBF REC 2026 and the 2026/2027 draws (CBF, pt.wikipedia, RNC 2027 published 07/12/2026). 2026: the 16 clubs of the round of 16 and the real draw already made on 26/05/2026; 2027: the 128 real participants, the 40 lowest ranked by RNC play the first phase, the next 60 enter in the second, the next 8 in the third, the 20 Serie A clubs in the fifth. From 2027 (REC 2026 arts 13-14, 22-23): first phase ranking block I v block II in order (best v worst), host drawn; second phase eight pots of ten, A x H, B x G (H, G = first phase winners in match order), C x F, D x E, drawn inside the pots, host drawn. Ranking = CBF club ranking of the season, computed from the career results.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "CUP_RUNNER_UP",
@@ -1433,7 +1433,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+   "regolamento": "CBF REC Copa do Nordeste 2026 arts 2,4,5-7,10-22: 20 clubs in 4 groups of 5, groups A-B and C-D play each other (5 matches), top 2 of each group to single-match quarter-finals (A1-C2, D1-B2, B1-D2, C1-A2, at the group winner), two-leg semi-finals (E-H, F-G) and two-leg final; the winner enters the third phase of the Copa do Brasil. Places: champion and runner-up of the nine state championships plus the third of the two best federations (CE, BA). Clubs in the Libertadores or Sudamericana are excluded; the two clubs of a state in one pot go to the two crossing groups (A and B, or C and D), as in the CBF draw of 03/03/2026. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LEAGUE_RANK"
@@ -1469,7 +1469,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+   "regolamento": "CBF REC Copa Verde 2026 arts 2-6,13-24 (northern half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals (1st of a group v 2nd of the other), two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of AC, AM, AP, PA, RO, RR, the runners-up (AP excluded) and the third of Pará. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LEAGUE_RANK"
@@ -1507,7 +1507,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots).",
+   "regolamento": "CBF REC Copa Verde 2026 arts 2-6,13-24 (central half): 12 clubs in 2 groups of 6 (single round robin), top 2 to single-match semi-finals, two-leg final; the winner enters the Copa Verde final and the third phase of the Copa do Brasil. Places: state champions of DF, ES, GO, MT, MS, TO, the runners-up (MS excluded) and the third of Goiás. Places go to the state championships of the PREVIOUS season. 2027: the real 2026 final order (\"clubs\" of each source; state finals RSSSF Brasil 2026 and Wikipedia, order below the finalists partly unverified). Tie-breaks: 2026 regulation (pt.wikipedia); the final draw of lots is replaced by the name order (user rule 08/12/2026: no lots). Pots (CBF draw articles of 03/03/2026) follow the CBF ranking of the state federations of the season, computed from the club ranking: the places and pots move with it.",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LEAGUE_RANK"
@@ -1641,7 +1641,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth. 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game.",
+   "regolamento": "Regulamento Copa Espirito Santo 2026 (FES) arts 6-13,16,19,20,45: 8 clubs, one round robin (7 rounds), top 4 to two-leg semi-finals (1v4, 2v3, 1st and 2nd host the return), one-match final decided on penalties. Winner: Serie D place; runner-up regional berth. 2026: group phase and semi-finals played before 1 July are loaded as real results; the final of 01/07 is played in the game. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1678,7 +1678,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FPF Copa Parana 2026 (formerly Taca FPF): single round robin, top 6, the first two skip the quarter-finals (3v6, 4v5, one match), two-leg semi-finals and two-leg final. 2026 had 8 clubs after a withdrawal (9 listed); the list is kept as announced.",
+   "regolamento": "FPF Copa Parana 2026 (formerly Taca FPF): single round robin, top 6, the first two skip the quarter-finals (3v6, 4v5, one match), two-leg semi-finals and two-leg final. 2026 had 8 clubs after a withdrawal (9 listed); the list is kept as announced. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1752,7 +1752,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FPF Copa Paulista 2026 (REC): 16 clubs, 4 groups of 4 home and away (6 rounds); the 4 group leaders go straight to the quarter-finals, the 8 second and third placed clubs ranked 5-12 play two-leg play-ins (5v12, 6v11, 7v10, 8v9); two-leg quarter-finals, semi-finals and final, aggregate then penalties. Winner chooses Copa do Brasil or Serie D next edition.",
+   "regolamento": "FPF Copa Paulista 2026 (REC): 16 clubs, 4 groups of 4 home and away (6 rounds); the 4 group leaders go straight to the quarter-finals, the 8 second and third placed clubs ranked 5-12 play two-leg play-ins (5v12, 6v11, 7v10, 8v9); two-leg quarter-finals, semi-finals and final, aggregate then penalties. Winner chooses Copa do Brasil or Serie D next edition. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1788,7 +1788,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FGF REC Copa FGF 2026 - Trofeu Carlos Caetano Verri (Dunga): 8 clubs in 2 groups of 4 home and away (6 rounds), top 2 of each group to two-leg semi-finals (A1-B2, B1-A2, group winner hosts the return) and a two-leg final. Winner: Serie D place (CBF ratification) and Recopa Gaucha; runner-up: Sul-Sudeste. 2026: real groups, group results and semi-final first legs loaded; the rest is played in the game. From 2027 the groups are drawn by the CE.",
+   "regolamento": "FGF REC Copa FGF 2026 - Trofeu Carlos Caetano Verri (Dunga): 8 clubs in 2 groups of 4 home and away (6 rounds), top 2 of each group to two-leg semi-finals (A1-B2, B1-A2, group winner hosts the return) and a two-leg final. Winner: Serie D place (CBF ratification) and Recopa Gaucha; runner-up: Sul-Sudeste. 2026: real groups, group results and semi-final first legs loaded; the rest is played in the game. From 2027 the groups are drawn by the CE. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1825,7 +1825,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FCF Taca Fares Lopes 2026 arts 4-21: 9 clubs in 3 groups of 3 home and away (6 rounds); the 6 qualifiers (top 2 per group) are ranked irrespective of group (here: the best 6 by record across groups), 1st and 2nd skip the quarter-finals (3v6, 4v5, one match, penalties), one-match semi-finals and final. Winner: Copa do Brasil place.",
+   "regolamento": "FCF Taca Fares Lopes 2026 arts 4-21: 9 clubs in 3 groups of 3 home and away (6 rounds); the 6 qualifiers (top 2 per group) are ranked irrespective of group (here: the best 6 by record across groups), 1st and 2nd skip the quarter-finals (3v6, 4v5, one match, penalties), one-match semi-finals and final. Winner: Copa do Brasil place. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1861,7 +1861,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FMF Copa FMF 2026: groups of 5 and 4 home and away inside the group, top 2 of each group to two-leg semi-finals and a one-match final (Arena Pantanal). The 9 clubs of 2026, drawn into one group of 5 and one of 4. Winner: fourth Mato Grosso Copa do Brasil berth.",
+   "regolamento": "FMF Copa FMF 2026: groups of 5 and 4 home and away inside the group, top 2 of each group to two-leg semi-finals and a one-match final (Arena Pantanal). The 9 clubs of 2026, drawn into one group of 5 and one of 4. Winner: fourth Mato Grosso Copa do Brasil berth. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1897,7 +1897,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FAF Copa Alagoas 2026: 12 clubs in 2 groups of 6, 5 rounds one leg inside the group, top 2 of each group to one-match semi-finals (A1-B2, B1-A2, group winners host) and a one-match final (better campaign hosts), drawn matches decided on penalties; no Seletiva. Winner: third Alagoas Copa do Brasil berth. (Desportivo Alianca was excluded in 2026; it stays listed for 2027.)",
+   "regolamento": "FAF Copa Alagoas 2026: 12 clubs in 2 groups of 6, 5 rounds one leg inside the group, top 2 of each group to one-match semi-finals (A1-B2, B1-A2, group winners host) and a one-match final (better campaign hosts), drawn matches decided on penalties; no Seletiva. Winner: third Alagoas Copa do Brasil berth. (Desportivo Alianca was excluded in 2026; it stays listed for 2027.) Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"
@@ -1933,7 +1933,7 @@
     "SEMI-FINALS",
     "FINAL"
    ],
-   "regolamento": "FPF Copa Paraiba 2026: 6 clubs (3rd-8th of the state league), single round robin (5 rounds), top 4 to one-match semi-finals (1v4, 2v3, direct penalties) and a two-leg final. Winner: Copa do Brasil next edition.",
+   "regolamento": "FPF Copa Paraiba 2026: 6 clubs (3rd-8th of the state league), single round robin (5 rounds), top 4 to one-match semi-finals (1v4, 2v3, direct penalties) and a two-leg final. Winner: Copa do Brasil next edition. Tie-breaks: regulation not found; most common order of the other Brazilian competitions, approved by the user 10/12/2026 (GAME_TEMPLATE).",
    "promozioni_retrocessioni": "NA",
    "qualificazioni": [
     "LISTED"

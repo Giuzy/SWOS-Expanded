@@ -151,10 +151,9 @@ static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
         ++n;
     }
     {
-        const ExpCePublicRanking *p=ExpCe_Ranking(country);
-        if(p && n<cap) {
-            ids[n]=p->def_id|0x40000000u;
-            snprintf(names[n],40u,"%s",p->button);cv_upper(names[n]);
+        if(ExpCe_HasRanking(country) && n<cap) {
+            ids[n]=ExpCe_RankingDefinition(country)|0x40000000u;
+            snprintf(names[n],40u,"%s",ExpCe_RankingButton(country));cv_upper(names[n]);
             ++n;
         }
     }
@@ -1302,43 +1301,7 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
         (void)ExpCeViewer_OpenBasicRules(key);
     }
 }
-/* Public ranking of a country (CBF): clubs best first, plus the states
- * ranking, which is the sum of the points of the clubs of each state. */
 #define CV_RANK_ID 0x40000000u
-static void cv_build_ranking_states(const ExpCePublicRanking *p)
-{
-    uint32_t sum[32]={0},i,k,pos;
-    uint8_t done[32]={0};
-    char left[60],right[16];
-    if(!cv_begin("STATES RANKING"))return;
-    for(i=0u;i<p->n;++i)
-        for(k=0u;k<p->nstates;++k)
-            if(!strcmp(p->rows[i].uf,p->states[k].uf)){sum[k]+=p->rows[i].points;break;}
-    for(pos=0u;pos<p->nstates;++pos) {
-        uint32_t best=32u;
-        for(k=0u;k<p->nstates;++k)if(!done[k] && (best==32u || sum[k]>sum[best]))best=k;
-        if(best==32u)break;
-        done[best]=1u;
-        snprintf(left,sizeof left,"%u. %s",(unsigned)pos+1u,p->states[best].name);
-        snprintf(right,sizeof right,"%u",(unsigned)sum[best]);
-        cv_add(left,right,CV_COLOR_NORMAL);
-    }
-}
-static void cv_build_ranking_clubs(const ExpCePublicRanking *p)
-{
-    uint32_t i,rank=1u;
-    char left[60],right[16];
-    CvLine *line;
-    if(!cv_begin(p->title))return;
-    line=cv_add("STATES RANKING","",CV_COLOR_HEAD);
-    if(line){line->sel=1u;line->arg=1u;}
-    for(i=0u;i<p->n;++i) {
-        if(i && p->rows[i].points!=p->rows[i-1u].points)rank=i+1u;
-        snprintf(left,sizeof left,"%u. %s %s",(unsigned)rank,p->rows[i].name,p->rows[i].uf);
-        snprintf(right,sizeof right,"%u",(unsigned)p->rows[i].points);
-        cv_add(left,right,CV_COLOR_NORMAL);
-    }
-}
 /* The competitions of one group, in the OG list screen; a pick opens it. */
 static int cv_open_group(uint32_t member)
 {
@@ -1392,18 +1355,11 @@ static int cv_open_group(uint32_t member)
 }
 static int cv_open_ranking(uint32_t def_id)
 {
+    extern void Expanded_ClubRankingOpen(uint8_t country);
     const ExpCeDef *d=ExpCe_Definition(def_id);
-    const ExpCePublicRanking *p=d?ExpCe_Ranking(d->country):NULL;
-    if(!p || !ExpCeViewer_Active())return 0;
-    for(;;) {
-        cv_build_ranking_clubs(p);
-        s_listMode=1;s_pick=-1;
-        if(!cv_show())return 0;
-        if(s_pick!=1)return 1;
-        cv_build_ranking_states(p);
-        s_listMode=0;s_pick=-1;
-        if(!cv_show())return 0;
-    }
+    if(!d || !ExpCe_HasRanking(d->country) || !ExpCeViewer_Active())return 0;
+    Expanded_ClubRankingOpen(d->country);
+    return 1;
 }
 int ExpCeViewer_OpenDefinition(uint32_t def_id)
 {

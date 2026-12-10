@@ -7,6 +7,7 @@
 #include "team_db.h"
 #include "squad_extras.h"
 #include "expanded_ct_roster.h"
+#include "expanded_ce_engine.h"
 #include <stdlib.h>
 #include "expanded_universal_car.h"
 #include "menu_system.h"
@@ -129,6 +130,18 @@ static void ct_suggest_title(void)
     _menuEntries[0].fg=(uintptr_t)s_ct_title;
 }
 
+/* Same screen for the club ranking of a country (CBF): clubs, and the states
+ * (sum of the points of their clubs). LEFT/RIGHT switches. */
+static const ExpCePublicRanking *s_club;
+static int s_club_states,s_nstates;
+static struct {const char *name;uint32_t points;} s_state[32];
+static char s_club_title[48];
+static void club_title(void)
+{
+    snprintf(s_club_title,sizeof s_club_title,"%.40s%s",s_club->title,s_club_states?" STATES":"");
+    _menuEntries[0].fg=(uintptr_t)s_club_title;
+}
+
 int Expanded_NationRanking_Active(void)
 {
     return s_nr_open && _currentMenuPtr==(uintptr_t)_expandedNationRankingMenu;
@@ -228,6 +241,38 @@ void Expanded_NationRankingDraw(void)
         nr_text(12,217,white,s_ct_message?s_ct_message:"LEFT/RIGHT ROLE  UP/DOWN SELECT  B BACK");
         return;
     }
+    if(s_club){
+        nr_text(NR_X0+4,NR_Y0-10,white,s_club_states?"":"MOV");
+        nr_right(NR_X0+56,NR_Y0-10,white,"POS");
+        nr_text(NR_X0+76,NR_Y0-10,white,s_club_states?"STATE":"CLUB");
+        if(!s_club_states)nr_text(NR_X0+222,NR_Y0-10,white,"STATE");
+        nr_right(NR_X0+298,NR_Y0-10,white,"POINTS");
+        for(i=0;i<NR_ROWS;++i){
+            const int at=s_nr_top+i,y=NR_Y0+i*NR_STEP,ty=y+1;
+            char buf[32];
+            if(at>=(s_club_states?s_nstates:(int)s_club->n))break;
+            snprintf(buf,sizeof buf,"%d",at+1);nr_right(NR_X0+56,ty,white,buf);
+            if(s_club_states){
+                nr_text(NR_X0+76,ty,white,s_state[at].name);
+                snprintf(buf,sizeof buf,"%u",(unsigned)s_state[at].points);
+            }else{
+                const ExpCeRankRow *v=&s_club->rows[at];
+                if(v->move>0){
+                    nr_arrow(NR_X0+4,y+3,1,(uint16_t)green);
+                    snprintf(buf,sizeof buf,"%d",(int)v->move);nr_text(NR_X0+11,ty,(uint16_t)green,buf);
+                }else if(v->move<0){
+                    nr_arrow(NR_X0+4,y+3,0,(uint16_t)red);
+                    snprintf(buf,sizeof buf,"%d",-(int)v->move);nr_text(NR_X0+11,ty,(uint16_t)red,buf);
+                }else FillRectangle(NR_X0+4,(uint16_t)(y+4),6,1,(uint16_t)grey);
+                nr_text(NR_X0+76,ty,white,v->name);
+                nr_text(NR_X0+228,ty,white,v->uf);
+                snprintf(buf,sizeof buf,"%u",(unsigned)v->points);
+            }
+            nr_right(NR_X0+298,ty,white,buf);
+        }
+        nr_text(12,217,white,s_club_states?"L/R CLUBS":"L/R STATES");
+        return;
+    }
     /* column header (on the native header strip) */
     nr_text(NR_X0+4,NR_Y0-10,white,"MOV");
     nr_right(NR_X0+56,NR_Y0-10,white,"POS");
@@ -275,10 +320,12 @@ void Expanded_NationRankingInit(void)
     back->controlMask=(1u<<5)|(1u<<3)|(1u<<4);
     if(s_ct_suggest){back->controlMask|=(1u<<1)|(1u<<2);
         ct_suggest_action_label();ct_suggest_title();}
+    if(s_club){back->controlMask|=(1u<<1)|(1u<<2);club_title();}
 }
 void Expanded_NationRankingControl(void)
 {
-    const int n=s_ct_suggest?(int)(s_ct_start[s_ct_role+1]-s_ct_start[s_ct_role]):(int)ExpFifa_Count();
+    const int n=s_ct_suggest?(int)(s_ct_start[s_ct_role+1]-s_ct_start[s_ct_role]):
+        s_club?(s_club_states?s_nstates:(int)s_club->n):(int)ExpFifa_Count();
     const int max_top=n>NR_ROWS?n-NR_ROWS:0;
     if(_controlMask&(1u<<5)) {
         if(!s_ct_suggest){SetExitMenuFlag();return;}
@@ -319,6 +366,13 @@ void Expanded_NationRankingControl(void)
         last=now;s_ct_role=(s_ct_role+((_controlMask&(1u<<1))?7:1))%8;
         s_nr_top=0;s_ct_cursor=0;s_ct_message=NULL;ct_suggest_title();ct_suggest_action_label();DrawMenu();return;
     }
+    if(s_club && (_controlMask&((1u<<1)|(1u<<2)))){
+        static uint32_t last;
+        const uint32_t now=SDL_GetTicks();
+        if(now-last<250u)return;
+        last=now;s_club_states=!s_club_states;
+        s_nr_top=0;club_title();DrawMenu();return;
+    }
     if(_controlMask&((1u<<3)|(1u<<4))) {
         /* UP/DOWN are HELD states (every frame): one row on press, then
          * auto-repeat after 300 ms every 60 ms, like a held cursor key */
@@ -348,6 +402,26 @@ void Expanded_NationRankingOpen(void)
     s_nr_top=0;s_nr_open=1;
     ShowMenu(_expandedNationRankingMenu);
     s_nr_open=0;
+}
+/* Button of the competitions screen of a country with a club ranking. */
+void Expanded_ClubRankingOpen(uint8_t country)
+{
+    const ExpCePublicRanking *p;
+    uint32_t i,k;
+    int j;
+    if(s_nr_open)return;
+    p=ExpCe_Ranking(ExpandedUniversal_CarRegistry(),country);
+    if(!p)return;
+    s_nstates=0;
+    for(k=0u;k<p->nstates;++k){
+        uint32_t sum=0u;
+        for(i=0u;i<p->n;++i)if(!strcmp(p->rows[i].uf,p->states[k].uf))sum+=p->rows[i].points;
+        for(j=s_nstates;j && s_state[j-1].points<sum;--j)s_state[j]=s_state[j-1];
+        s_state[j].name=p->states[k].name;s_state[j].points=sum;++s_nstates;
+    }
+    s_club=p;s_club_states=0;s_nr_top=0;s_nr_open=1;
+    ShowMenu(_expandedNationRankingMenu);
+    s_nr_open=0;s_club=NULL;
 }
 /* The WORLD -> regions screen of a 2026/27 career (club or unemployed). */
 int Expanded_NationRankingButtonWanted(uint16_t country,uint16_t depth)

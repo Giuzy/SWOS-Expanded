@@ -2191,3 +2191,19 @@ Ancora aperto: il RNC resta quello 2027 per tutti gli anni. Convenzione punti CB
 ## Brasile (12) - pulsante CBF RANKING in VIEW COMPETITION (richiesta utente 10/12/2026)
 
 Dati in `public_ranking` della Copa do Brasil: RNC 2027 ufficiale (246 club) e nomi dei 27 stati; la classifica degli stati e la somma dei punti dei club (coincide con il RNF ufficiale). Lettura: `ExpCe_Ranking(country)`; viewer: `cv_open_ranking`. Non ancora aggiornato durante la stagione (servono i punti per anno 2023-2026). Provato nel gioco senza finestra.
+
+## Brasile (13) - ranking CBF vivo, urne reali (richiesta utente 10/12/2026)
+
+**Verifica regolamenti 2026.** Copa do Brasil: le urne seguono il ranking dei club (REC 2026 artt. 13-14). Copa do Nordeste, Copa Norte e Centro-Oeste: urne secondo il ranking delle federazioni statali (articoli CBF sui sorteggi del 03/03/2026). Nessun vantaggio sportivo al piu quotato: campo sorteggiato, parita ai rigori.
+
+**Dati** (`public_ranking` della Copa do Brasil 3031042): righe `[nome, UF, club o "", 2022, 2023, 2024, 2025, campionato 2026, coppa 2026]`; `comp_id` 90 (Serie A-D); `cup_points` dalla Convenzione dei punti. Punti 2023-2026 calcolati dalle classifiche finali, 2022 = totale ufficiale RNC 2027 meno quelli. I club del gioco senza punti hanno riga a zero. Alcuni club del ranking non esistono nel gioco: restano per i totali degli stati.
+
+**Motore.** Ranking della stagione N = cinque stagioni precedenti, pesi 5,4,3,2,1. Fino al 2026 dati reali, sostituiti club per club quando l'edizione viene giocata in carriera (non `partial`); dal 2027 solo risultati della carriera, ricalcolati dalle edizioni conservate (nessuna nuova sezione CAR). Sorteggi: `ExpCe_RankingPoints(anno)` (solo stagioni chiuse). Schermata: `ExpCe_Ranking(r,paese)` aggiunge la stagione in corso con le classifiche di oggi (titolo "LIVE").
+
+**Urne.** Copa do Brasil: `entry_draw_from` 40 (prima fase 1-40, 2-39...), urne di dieci nella seconda, `host_draw` fasi 1-4. Regionali: campo `federations` nell'ordine RNF 2027; la k-esima fonte va alla k-esima federazione del ranking della stagione (posti, terzi e urne si spostano). Norte e Centro-Oeste: i due club di uno stato sono adiacenti e finiscono in gironi diversi, come nel sorteggio reale.
+
+**Schermata.** Stessa di NATION RANKING (`_expandedNationRankingMenu`), `Expanded_ClubRankingOpen`; sinistra/destra: club e stati.
+
+**Posti per stato** (richiesta utente 10/12/2026): seguono la posizione dello stato nel ranking della stagione. Copa do Brasil (REC 2026 art. 3): 1-2 = 6, 3-5 = 5, 6-14 = 4, 15-27 = 3. Serie D: 1 = 4, 2-9 = 3, 10-27 = 2. In `public_ranking`: `cup_places`, `division_places` e `state_competitions` [competizione, UF, 1 se coppa statale]. La coppa statale che qualifica occupa uno dei posti e va elencata prima del campionato (fonti e `refill`); il campionato prende il resto. Coppa e regionali di una stagione aspettano la chiusura della stagione precedente, cosi il ranking e completo.
+
+**Classifica finale di Serie D:** tra chi esce allo stesso turno (e tra gli eliminati nei gironi) conta il rendimento in tutta la competizione: punti, vittorie, differenza reti, gol fatti. Verificato sulla classifica generale 2026. In `final_ranking`: `"order":"CAMPAIGN"`.

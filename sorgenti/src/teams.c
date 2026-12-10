@@ -2345,6 +2345,10 @@ void ChooseTeamsFriendlyCommon(MenuEntry *entry)
     CallDrawMenuItem(entry);
 }
 
+#ifdef SWOS_SDL_BUILD
+static uint8_t s_pickRegional;        /* START: the chosen state league, 1.. ; 0: none */
+#endif
+
 /* ---- Chunk 221: ChooseTeamsFriendlyCommon2 ---- */
 
 extern uint8_t _teamsIndex[];
@@ -2692,6 +2696,8 @@ extern uint8_t _teamFileBuffer[];
 
 #ifdef SWOS_SDL_BUILD
 static uint8_t s_pickArea;
+extern uint32_t ExpCe_StartLeagues(uint8_t country, const char **names, uint32_t cap, const char **title);
+extern int ExpCe_StartLeagueHas(uint8_t country, uint32_t league, uint16_t slot);
 extern uint32_t ExpCe_PickerAreas(uint8_t country, uint8_t division, const char **names, uint32_t cap);
 extern uint32_t ExpCe_PickerClubArea(uint8_t country, uint16_t slot);
 #endif
@@ -2746,6 +2752,16 @@ void ChooseTeamsFriendlyInitFinish(void)
                 World_Slot(teamRecord->team.countryNumber, teamRecord->team.teamOrdinal)) != s_pickArea) {
             teamRecord++;
             continue;
+        }
+#endif
+#ifdef SWOS_SDL_BUILD
+        if (s_pickRegional) {          /* a state league lists its clubs, whatever their division */
+            if (!ExpCe_StartLeagueHas(World_FileCountry(teamRecord->team.countryNumber), s_pickRegional - 1u,
+                    World_Slot(teamRecord->team.countryNumber, teamRecord->team.teamOrdinal))) {
+                teamRecord++;
+                continue;
+            }
+            league = teamRecord->team.league;
         }
 #endif
         if (teamRecord->team.league == league && count < 100) {    /* (_teamsPtrTable[100]) */
@@ -3233,6 +3249,7 @@ static int16_t s_groupLevel = -1;
 static int16_t s_areaDivision = -1;     /* the division whose areas are listed */
 /* s_pickArea (declared above): the chosen area, 1.. ; 0: no filter */
 #define AREA_ROW 0x4000
+#define REGIONAL_ROW 0x4F00     /* START: the row that opens the state leagues */
 #define LEVEL_ROW 0x8000        /* _leagueNumbersTable: a level of groups, not a division */
 /* The depth of a country's league rows: 2, a level's groups one deeper. */
 #define COUNTRY_DEPTH (2 + (s_groupLevel >= 0 || s_areaDivision >= 0))
@@ -3258,6 +3275,39 @@ const char *Expanded_CompetitionPickerEngine(unsigned ordinal)
         return "CE";
     }
     return ExpCeViewer_CompetitionEngine(country,_leaguesPtrTable[row],division);
+}
+#endif
+
+#ifdef SWOS_SDL_BUILD
+/* The OG list screen on a plain list of names; the chosen index, >= n: left. */
+static uint16_t Expanded_PickFromList(const char *title,const char **names,uint32_t n)
+{
+    void *savedNames[64];uint8_t savedIndex[64];
+    extern uintptr_t _chooseTeamMenuName;
+    extern uint16_t _numTeamsCountryBuffer,_teamSelected;
+    extern uint16_t _selTeamsColumn1,_selTeamsColumn2,_selTeamsColumn3;
+    extern uint16_t _selTeamsListTopY,_selTeamsListBottomY;
+    extern void *_dwArrayCountries[];
+    extern uint8_t _indexCountries[],_selectTeamsForTacticsMenu[];
+    const uintptr_t oldTitle=_chooseTeamMenuName;
+    const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
+    const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
+    const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
+    uint16_t selected;
+    if(!n || n>64u)return 0xffffu;
+    memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
+    memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
+    for(uint32_t i=0u;i<n;++i){_dwArrayCountries[i]=(void *)names[i];_indexCountries[i]=(uint8_t)i;}
+    _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+    _teamSelected=0xffffu;
+    ShowMenu(_selectTeamsForTacticsMenu);
+    selected=_teamSelected;
+    memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
+    memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
+    _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
+    _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
+    _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
+    return selected;
 }
 #endif
 
@@ -3505,6 +3555,7 @@ void SelectTeamsFinalMenu(uint16_t mode)
     s_areaDivision = -1;
     s_pickArea = 0;
 #ifdef SWOS_SDL_BUILD
+    s_pickRegional = 0;
     s_expNationalPickerMode=0;
 #endif
     HLOG("SelectTeamsFinalMenu enter mode=%u\n", (unsigned)mode);
@@ -3842,6 +3893,18 @@ loc_E246:
 
 loc_E2D0:
 #ifdef SWOS_SDL_BUILD
+    /* START (club career): leagues only. A country with state leagues gets one
+     * more row that lists them (user 10/12/2026). */
+    if(Expanded_StartClubPickerActive() && !_chooseCompetitionOnly && _loadTeam &&
+       s_groupLevel<0 && s_areaDivision<0 && _isCountryNumber==0 && d1>0 && d1<10 && d7<80u) {
+        const char *title=NULL;
+        if(ExpCe_StartLeagues((uint8_t)d7,NULL,0u,&title) && title && title[0]) {
+            *teamNamesPtr++=(void *)title;
+            *leaguesPtrOut++=_leaguesPtrTable[0];
+            *leagueNumsOut++=REGIONAL_ROW;
+            d1++;
+        }
+    }
     {
         /* v305: one extra row (same layout, same list) for a competition that
          * has no OG slot (JSON "viewer_button", e.g. SUPERCOPPA ITALIANA).
@@ -3856,6 +3919,19 @@ loc_E2D0:
            s_groupLevel<0 && (d7<80u || WorldManifest_DivisionCompetition((uint8_t)d7,0u)) &&
            _isCountryNumber==0 &&
            (ceN=ExpCeViewer_WorldButtons((uint8_t)d7,ceIds,ceBtnName,10u))>0u) {
+            extern int ExpCeViewer_GroupedNative(uint8_t,const void *);
+            uint32_t from,kept=0u;
+            for(from=0u;from<(uint32_t)d1;++from) {
+                if(ExpCeViewer_GroupedNative((uint8_t)d7,_leaguesPtrTable[from]))continue;
+                _teamNames[kept]=_teamNames[from];
+                _leaguesPtrTable[kept]=_leaguesPtrTable[from];
+                _leagueNumbersTable[kept]=_leagueNumbersTable[from];
+                ++kept;
+            }
+            teamNamesPtr-=(uint32_t)d1-kept;
+            leaguesPtrOut-=(uint32_t)d1-kept;
+            leagueNumsOut-=(uint32_t)d1-kept;
+            d1=(__typeof__(d1))kept;
             for(k=0u;k<ceN;++k) {
                 uint32_t j;
                 const void *rec=ExpCeViewer_ButtonRecord(ceIds[k]);
@@ -4074,6 +4150,20 @@ show_team_picker:
     }
 
 #ifdef SWOS_SDL_BUILD
+    if (_loadTeam != 0 && _leagueNumbersTable[d7] == REGIONAL_ROW) {
+        const char *names[40], *title = NULL;
+        const uint32_t n = ExpCe_StartLeagues((uint8_t)d6, names, 40u, &title);
+        const uint16_t pick = Expanded_PickFromList(title, names, n);
+        if (pick >= n) {
+            d7 = d6;
+            goto loc_E012;
+        }
+        s_pickRegional = (uint8_t)(pick + 1u);
+        _leagueNumber = 0;
+        if (LoadTeamFile((uint8_t)d6) != 0)
+            goto exit_clear;
+        goto loc_E6F6;
+    }
     if (_loadTeam != 0 && !Expanded_OfferPickerActive() && _leagueNumbersTable[d7] != 0xFFFF) {
         if (_leagueNumbersTable[d7] & AREA_ROW) {
             s_pickArea = (uint8_t)(_leagueNumbersTable[d7] & 0xFF);
@@ -4314,6 +4404,9 @@ loc_E6F6:
         goto exit_return;
 
     /* loc_13E734: */
+#ifdef SWOS_SDL_BUILD
+    s_pickRegional = 0;
+#endif
     d7 = d6;
     goto loc_E012;
 
@@ -4342,6 +4435,9 @@ loc_E73A:
         goto loc_E6F6;
 
     /* loc_13E734: */
+#ifdef SWOS_SDL_BUILD
+    s_pickRegional = 0;
+#endif
     d7 = d6;
     goto loc_E012;
 

@@ -697,6 +697,20 @@ int ExpCeTable_StageComplete(const ExpandedUniversalRegistry *r,
     if(fixtures)*fixtures=n;
     return n>0u;
 }
+/* adds one played match to a club's {points, wins, goal difference, goals for} */
+static void campaign_add(int *v,ExpandedClubKey c,const ExpandedUniversalFixture *f,
+                         const ExpandedFixtureLedgerEntry *l)
+{
+    const int home=ExpandedClubKey_Equal(f->home,c);
+    int mine,other;
+    if(!home && !ExpandedClubKey_Equal(f->away,c))return;
+    mine=home?l->score.home:l->score.away;
+    other=home?l->score.away:l->score.home;
+    v[0]+=mine>other?3:mine==other?1:0;
+    v[1]+=mine>other;
+    v[2]+=mine-other;
+    v[3]+=mine;
+}
 ExpCeTieResult ExpCeTie_Resolve(const ExpandedUniversalRegistry *r,
                                 ExpandedEditionKey edition,uint32_t stage,
                                 uint32_t tie,const ExpCeMatchRules *rules,
@@ -742,6 +756,39 @@ ExpCeTieResult ExpCeTie_Resolve(const ExpandedUniversalRegistry *r,
         a_away=led[1]->score.away;
     }
     last=led[legs-1u];
+    if(rules->rank_tiebreak==3u && legs==2u) {
+        /* points over the two legs only (goals do not count): level = better regular rank below */
+        const int one=led[0]->score.home>led[0]->score.away?1:led[0]->score.home<led[0]->score.away?-1:0;
+        const int two=led[1]->score.away>led[1]->score.home?1:led[1]->score.away<led[1]->score.home?-1:0;
+        const int pa=3*((one>0)+(two>0))+(one==0)+(two==0),pb=3*((one<0)+(two<0))+(one==0)+(two==0);
+        if(pa!=pb){*winner=pa>pb?a:b;*loser=pa>pb?b:a;}
+        else {*winner=b;*loser=a;}
+        return EXP_CE_TIE_DECIDED;
+    }
+    if(rules->rank_tiebreak==4u) {
+        /* relegation play-off added to the first-phase campaign: points, wins, goal difference, goals;
+         * still level = the better ranked side (b, host of the second leg) */
+        int v[2][4]={{0,0,0,0},{0,0,0,0}};
+        uint32_t g,z;
+        for(g=1u;g<=24u;++g) {   /* every first-phase group (EXP_CE_MAX_GROUPS) */
+            TbRows tr;
+            tb_rows(r,edition,EXP_CE_STAGE(0u,g),&tr);
+            for(z=0;z<TB_COUNT(tr,r);++z) {
+                const ExpandedUniversalFixture *f;
+                const ExpandedFixtureLedgerEntry *l;
+                i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
+                if(!ExpandedEditionKey_Equal(f->key.edition,edition) ||
+                   f->key.stage!=EXP_CE_STAGE(0u,g) || l->state!=EXP_FIXTURE_PLAYED)continue;
+                campaign_add(v[0],a,f,l);campaign_add(v[1],b,f,l);
+            }
+            tb_rows_free(&tr);
+        }
+        for(i=0;i<legs;++i){campaign_add(v[0],a,leg[i],led[i]);campaign_add(v[1],b,leg[i],led[i]);}
+        for(i=0;i<4u && v[0][i]==v[1][i];++i){}
+        if(i<4u && v[0][i]>v[1][i]){*winner=a;*loser=b;}
+        else {*winner=b;*loser=a;}
+        return EXP_CE_TIE_DECIDED;
+    }
     if(a_goals!=b_goals) {
         *winner=a_goals>b_goals?a:b;*loser=a_goals>b_goals?b:a;
         return EXP_CE_TIE_DECIDED;

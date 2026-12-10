@@ -247,7 +247,7 @@ int ExpCeRules_ParseMatch(const char *json,int len,const ExpCeMatchRules *base,
     U8("$.extra_time",0,1,extra_time,"match.extra_time");
     U8("$.penalties",0,1,penalties,"match.penalties");
     U8("$.away_goals",0,1,away_goals,"match.away_goals");
-    U8("$.rank_tiebreak",0,2,rank_tiebreak,"match.rank_tiebreak");
+    U8("$.rank_tiebreak",0,4,rank_tiebreak,"match.rank_tiebreak");
     U8("$.bench",0,255,bench,"match.bench");
     U8("$.subs",0,255,subs,"match.subs");
     U8("$.windows",0,255,windows,"match.windows");

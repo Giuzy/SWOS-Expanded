@@ -3628,6 +3628,22 @@ void Expanded_InitializeClubSeasonState(void)
     int16_t divIdx = (int16_t)diyLeagueState + (int16_t)_careerTeamLeague;
     _currentDivisionIndex = (uint16_t)divIdx;
     teamFile->team.league = (uint8_t)divIdx;
+#ifdef SWOS_SDL_BUILD
+    /* A club of a state league only (BRA): no national division. The OG league
+     * slot is bound to the bottom division, which InitCareer needs, and the club
+     * stays outside it; its matches are the CE competitions it is entered in. */
+    if (World_Current() == WORLD_2627 && (_selTeamNumber >> 8) < 80u) {
+        const CompetitionLeague *nat = (const CompetitionLeague *)
+            *(void **)_competitionsTable[_selTeamNumber >> 8];
+        if (nat && nat->header.comp.type == 0 && nat->header.divisionsCount > 0 &&
+            divIdx >= (int16_t)nat->header.divisionsCount) {
+            _currentDivisionIndex = (uint16_t)(nat->header.divisionsCount - 1);
+            fprintf(stderr, "[career-init-audit] CLUB_WITHOUT_NATIONAL_DIVISION team=%04x "
+                    "league=%d og-slot-division=%u\n", (unsigned)_selTeamNumber, (int)divIdx,
+                    (unsigned)_currentDivisionIndex);
+        }
+    }
+#endif
 
     _contractNegotiationActive = 0;
     _removedPlayerStatAccum = 0;

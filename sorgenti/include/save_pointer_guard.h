@@ -7,8 +7,10 @@ static inline int SavePointer_IsInvalidHostString(const void *p)
 {
 #if defined(SWOS_SDL_BUILD) && UINTPTR_MAX > 0xFFFFFFFFu
     const uintptr_t addr=(uintptr_t)p;
-    return p && (addr<0x10000u || addr==UINTPTR_MAX ||
-                 addr==(uintptr_t)0xFFFFFFFFu);
+    /* Above the x64 user space is stale data too (10/12/2026: a new BRA
+     * Serie D career halted in the first autosave, reading such a "string"). */
+    return p && (addr<0x10000u || addr==(uintptr_t)0xFFFFFFFFu ||
+                 addr>(uintptr_t)0x00007FFFFFFFFFFFull);
 #else
     (void)p;
     return 0;

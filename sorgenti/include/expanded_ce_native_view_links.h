@@ -169,6 +169,9 @@ static void ce_board_extra_load(ExpandedEditionKey key,const char *label)
         uint32_t members[64],used=0u;
         if(ExpCe_CurrentPool(key,members,64u,&used) && used)tmp.visible[CE_X_POOL]=1u;
     }
+    /* A division refilled from other leagues (BRA Serie D): its relegated
+     * clubs go back to their state league, it has no pool (user 10/12/2026). */
+    if(d->nrefill)tmp.visible[CE_X_POOL]=0u;
     /* CE-declared play-out uses reserved stage 7, not a phase array index. */
     if(ExpCe_PlayoutActive(d)) {
         tmp.visible[CE_X_PLAYOUT]=1u;
@@ -718,6 +721,93 @@ int ExpCeViewer_OpenNativeCup(ExpandedEditionKey key)
             (unsigned)d->id,(unsigned)ed->year);
     ce_native_cup_open(key,mask,title,NULL);
     return 1;
+}
+/* A list of clubs on the OG team list screen; the chosen index, >= n: left. */
+static uint32_t ce_x_pick(const char *title,char (*names)[18],uint32_t n)
+{
+    void *savedNames[64];uint8_t savedIndex[64];
+    extern uintptr_t _chooseTeamMenuName;
+    extern uint16_t _numTeamsCountryBuffer,_teamSelected;
+    extern uint16_t _selTeamsColumn1,_selTeamsColumn2,_selTeamsColumn3;
+    extern uint16_t _selTeamsListTopY,_selTeamsListBottomY;
+    extern void *_dwArrayCountries[];
+    extern uint8_t _indexCountries[],_selectTeamsForTacticsMenu[];
+    const uintptr_t oldTitle=_chooseTeamMenuName;
+    const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
+    const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
+    const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
+    uint32_t selected,i;
+    if(!n || n>64u)return 64u;
+    memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
+    memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
+    for(i=0u;i<n;++i){_dwArrayCountries[i]=names[i];_indexCountries[i]=(uint8_t)i;}
+    _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+    _teamSelected=0xffffu;
+    ShowMenu(_selectTeamsForTacticsMenu);
+    selected=_teamSelected;
+    memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
+    memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
+    _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
+    _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
+    _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
+    return selected;
+}
+/* The clubs a competition can bring in: its listed replacement clubs
+ * (next_entrants LISTED) that are not playing the current edition. */
+static uint32_t ce_x_reserves(const ExpCeDef *d,const ExpCeEdition *ed,uint32_t *out,uint32_t cap)
+{
+    uint32_t n=0u;
+    for(unsigned s=0u;d && s<d->nsources;++s) {
+        const ExpCeSourceSpec *sp=&d->sources[s];
+        if(sp->source!=EXP_CE_SRC_LISTED)continue;
+        for(unsigned c=0u;c<sp->nclubs && n<cap;++c) {
+            uint32_t k;
+            int in=0;
+            for(k=0u;ed && k<ed->nentrants && !in;++k)in=ed->entrants[k].club.stable_club==sp->clubs[c];
+            for(k=0u;k<n && !in;++k)in=out[k]==sp->clubs[c];
+            if(!in)out[n++]=sp->clubs[c];
+        }
+    }
+    return n;
+}
+uint32_t ExpCeViewer_ReserveCount(uint32_t def_id,const ExpandedEditionKey *key)
+{
+    uint32_t clubs[64];
+    return ce_x_reserves(ExpCe_Definition(def_id),key?ExpCe_Edition(*key):NULL,clubs,64u);
+}
+/* Names, then the read-only squad of the chosen club. */
+static void ce_x_clubs_screen(const char *title,uint16_t world,const uint32_t *clubs,uint32_t n)
+{
+    char names[64][18];
+    uint32_t i,m=0u,have[64];
+    extern void Expanded_ShowOfferSquadReadOnly(TeamFileEx *);
+    for(i=0u;i<n && m<64u;++i) {
+        const ExpandedClubKey key={.world=world,.stable_club=clubs[i],.kind=EXP_PARTICIPANT_CLUB};
+        const TeamFileEx *t=ExpandedUniversalCatalog_Roster(key);
+        if(!t)continue;
+        snprintf(names[m],sizeof names[m],"%.17s",(const char *)t->team.teamName);
+        have[m++]=clubs[i];
+    }
+    if(!m){ce_x_error("NO CLUBS IN THE POOL");return;}
+    for(;;) {
+        const uint32_t pick=ce_x_pick(title,names,m);
+        if(pick>=m)return;
+        const ExpandedClubKey key={.world=world,.stable_club=have[pick],.kind=EXP_PARTICIPANT_CLUB};
+        TeamFileEx *team=ExpandedUniversalCatalog_Roster(key);
+        if(team)Expanded_ShowOfferSquadReadOnly(team);
+        else ce_x_error("SQUAD DATA UNAVAILABLE");
+    }
+}
+void ExpCeViewer_OpenReserves(uint32_t def_id,const ExpandedEditionKey *key)
+{
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    uint32_t clubs[64];
+    char title[48],defName[40];
+    if(!d)return;
+    const uint32_t n=ce_x_reserves(d,key?ExpCe_Edition(*key):NULL,clubs,64u);
+    ExpCeViewer_DefName(def_id,defName,sizeof defName);
+    snprintf(title,sizeof title,"%.35s POOL",defName);
+    ce_x_clubs_screen(title,d->world,clubs,n);
 }
 static void ce_x_pool_open(void)
 {

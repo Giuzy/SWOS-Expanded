@@ -6325,8 +6325,21 @@ void ViewCompetitionsOnReturn(void)
         _menuEntries[3].y = _menuEntries[2].y;
     }
 
-    /* If tertiary competition is null/tour/friendly, hide entry 3 and shift */
-    if (_tertiaryCompetitionPtr == 0
+    /* If tertiary competition is null/tour/friendly, hide entry 3 and shift.
+     * Also when it is the OG state championship the CE now runs (the CE button
+     * for it is added below: no duplicate row, user prompt 09/12/2026 p.13). */
+    int ogStateOwnedByCe=0;
+#ifdef SWOS_SDL_BUILD
+    {   extern int ExpCeViewer_OwnsNamed(uint8_t,const char *);
+        if(_gameType==GAME_TYPE_CAREER && ExpandedUniversalLive_Active() &&
+           _tertiaryCompetitionPtr &&
+           comp_id((void *)_tertiaryCompetitionPtr)==(uint8_t)COMPID_stateContest)
+            ogStateOwnedByCe=ExpCeViewer_OwnsNamed(
+                World_FileCountry(_careerTeam.team.countryNumber),
+                (const char *)_tertiaryCompetitionContextBuf.tourn.header.competitionName);
+    }
+#endif
+    if (ogStateOwnedByCe || _tertiaryCompetitionPtr == 0
         || comp_is_tour_or_friendly(comp_id((void *)_tertiaryCompetitionPtr)))
     {
         _menuEntries[3].isInvisible = 1;

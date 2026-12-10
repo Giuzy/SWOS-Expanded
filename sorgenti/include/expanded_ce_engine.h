@@ -29,7 +29,7 @@
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
-#define EXP_CE_MAX_SOURCES 40u
+#define EXP_CE_MAX_SOURCES 64u   /* Copa do Brasil: 47 entry rules */
 #define EXP_CE_MAX_POOL 40u
 #define EXP_CE_MAX_EXCLUDE 8u
 #define EXP_CE_MAX_BREAKS 8u
@@ -466,6 +466,9 @@ typedef struct ExpCeDef {
     uint8_t title_regular;        /* league finals that award nothing: the champion stays the regular leader */
     uint8_t renew_same;           /* native only division with no movement: next edition, same clubs */
     uint8_t renew_by_ranks;       /* native pyramid: next editions exchange clubs by final ranking */
+    uint8_t nrefill;              /* bottom division: places given again every season ("refill") */
+    uint8_t refill_places[40];
+    uint32_t refill_competition[40];
     uint8_t promotion_playoff;    /* v309: league with finals whose WINNER is promoted in
                                      addition to the first promoted-1 table ranks, and whose
                                      champion remains the regular-season leader */
@@ -477,6 +480,13 @@ typedef struct ExpCeDef {
     uint8_t viewer_region_slot;   /* v00.13.360 0 bottom-right (entry 89), 1 bottom-left (entry 87) */
     uint8_t ct_gate;              /* v00.13.360 no national-team coach appointment while an edition is live */
     uint16_t viewer_native_id_plus_one; /* optional original menu alias, not a sporting ID */
+    /* Presentation only (not in the rules hash): competitions with the same
+     * viewer_group share one button in the WORLD list, which opens their list
+     * (user 10/12/2026: STATE LEAGUES). */
+    char viewer_group[20];
+    char viewer_short[18];        /* name inside that list */
+    uint16_t viewer_order;        /* position inside that list */
+    uint32_t viewer_parent;       /* a cup shown on this competition's screen, not in the list */
     char name[40];
     /* league family link (origin LEAGUE) */
     uint8_t comp_id, division, divisions, promoted, relegated;

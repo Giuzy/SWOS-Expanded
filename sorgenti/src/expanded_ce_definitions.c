@@ -132,6 +132,84 @@ uint32_t ExpCe_PickerClubArea(uint8_t country,uint16_t slot)
     for(i=0u;i<s_pick.n;++i)if(s_pick.slot[i]==slot)return s_pick.area[i];
     return 0u;
 }
+/* START: the regional leagues of a country ("start_league" competitions of
+ * ce_competitions.json, user 10/12/2026: STATE LEAGUES; cups never), for the
+ * club picker that runs before any career exists. */
+#define EXP_START_LEAGUES 40u
+static struct { int country; uint32_t n; char title[20];
+    struct { char name[18]; unsigned order,nclubs; uint16_t slot[64]; } l[EXP_START_LEAGUES]; } s_start={-1,0,{0},{{{0},0,0,{0}}}};
+/* The next {...} of a JSON array, in one pass: mjson_next restarts from the top
+ * each time, seconds on a file this size. */
+static const char *start_object(const char *p,const char *end,int *len)
+{
+    const char *from;
+    int depth=0,quoted=0;
+    while(p<end && *p!='{') { if(*p==']')return NULL;++p; }
+    for(from=p;p<end;++p) {
+        if(quoted) { if(*p=='\\')++p;else if(*p=='"')quoted=0; }
+        else if(*p=='"')quoted=1;
+        else if(*p=='{')++depth;
+        else if(*p=='}' && !--depth) { *len=(int)(p-from)+1;return from; }
+    }
+    return NULL;
+}
+static void start_load(uint8_t country)
+{
+    char path[1024],*buf=NULL;
+    const char *p,*end,*c;
+    int vl=0,flag;
+    long len=0;
+    double x;
+    FILE *f;
+    if(s_start.country==(int)country)return;
+    s_start.country=country;s_start.n=0u;s_start.title[0]=0;
+    f=fopen(swos_data_path("data_json/worlds/2627/competitions/ce_competitions.json",path,(uint32_t)sizeof path),"rb");
+    if(!f)return;
+    if(!fseek(f,0,SEEK_END) && (len=ftell(f))>0 && len<0x7fffffffL && !fseek(f,0,SEEK_SET) &&
+       (buf=(char *)malloc((size_t)len+1u))!=NULL && fread(buf,1,(size_t)len,f)==(size_t)len &&
+       (buf[len]=0,(p=strstr(buf,"\"competitions\""))!=NULL) && (p=strchr(p,'['))!=NULL) {
+        for(end=buf+len,++p;s_start.n<EXP_START_LEAGUES && (c=start_object(p,end,&vl))!=NULL;p=c+vl) {
+            const char *list=NULL;
+            int ll=0,ro=0,rk,rkl,rv,rvl,rt;
+            unsigned order=0u,at;
+            flag=0;
+            if(mjson_get_bool(c,vl,"$.start_league",&flag)<=0 || !flag ||
+               mjson_get_number(c,vl,"$.country",&x)<=0 || (int)x!=(int)country)continue;
+            if(mjson_get_number(c,vl,"$.viewer_order",&x)>0)order=(unsigned)x;
+            for(at=s_start.n;at && s_start.l[at-1u].order>order;--at)s_start.l[at]=s_start.l[at-1u];
+            memset(&s_start.l[at],0,sizeof s_start.l[at]);
+            s_start.l[at].order=order;++s_start.n;
+            (void)mjson_get_string(c,vl,"$.viewer_short",s_start.l[at].name,(int)sizeof s_start.l[at].name);
+            (void)mjson_get_string(c,vl,"$.viewer_group",s_start.title,(int)sizeof s_start.title);
+            if(mjson_find(c,vl,"$.first_edition.entrants",&list,&ll)!=MJSON_TOK_ARRAY)continue;
+            while((ro=mjson_next(list,ll,ro,&rk,&rkl,&rv,&rvl,&rt))>0 && s_start.l[at].nclubs<64u) {
+                char club[24];
+                unsigned cc=0u,slot=0u;
+                if(mjson_get_string(list+rv,rvl,"$.club",club,(int)sizeof club)<=0 ||
+                   sscanf(club,"%u:%u",&cc,&slot)!=2 || cc!=country || !slot)continue;
+                s_start.l[at].slot[s_start.l[at].nclubs++]=(uint16_t)(slot-1u);
+            }
+        }
+    }
+    free(buf);fclose(f);
+}
+uint32_t ExpCe_StartLeagues(uint8_t country,const char **names,uint32_t cap,const char **title)
+{
+    uint32_t i;
+    if(World_Current()!=WORLD_2627)return 0u;
+    start_load(country);
+    for(i=0u;names && i<s_start.n && i<cap;++i)names[i]=s_start.l[i].name;
+    if(title)*title=s_start.title;
+    return s_start.n;
+}
+int ExpCe_StartLeagueHas(uint8_t country,uint32_t league,uint16_t slot)
+{
+    start_load(country);
+    if(league>=s_start.n)return 0;
+    for(unsigned i=0u;i<s_start.l[league].nclubs;++i)
+        if(s_start.l[league].slot[i]==slot)return 1;
+    return 0;
+}
 int ExpCe_BuildWorldDefinitions(uint16_t world)
 {
     uint32_t i,leagues=0u;

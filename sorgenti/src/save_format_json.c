@@ -663,14 +663,18 @@ static void emit_season_informations(mjson_print_fn_t fn, void *fnd)
         mjson_printf(fn, fnd, ",%Q:%u,",
                      "trophy_flags", (unsigned)e->trophyFlags);
 
-        /* Four per-season comp-name strings. */
-        emit_str_pool_field(fn, fnd, "league_str", e->leagueStrPtr);
+        /* Four per-season comp-name strings. Only seasons reached have them:
+         * past those, never follow a pointer (10/12/2026: a new BRA Serie D
+         * career finds stray fixture bytes in entry 42 and halted here). */
+        extern uint16_t _currentSeasonShowing,_currentSeasonNumber;
+        const int reached = i <= _currentSeasonShowing || i <= _currentSeasonNumber;
+        emit_str_pool_field(fn, fnd, "league_str", reached ? e->leagueStrPtr : NULL);
         sfj_lit(fn, fnd, ",");
-        emit_str_pool_field(fn, fnd, "str_1", e->strPtr1);
+        emit_str_pool_field(fn, fnd, "str_1", reached ? e->strPtr1 : NULL);
         sfj_lit(fn, fnd, ",");
-        emit_str_pool_field(fn, fnd, "str_2", e->strPtr2);
+        emit_str_pool_field(fn, fnd, "str_2", reached ? e->strPtr2 : NULL);
         sfj_lit(fn, fnd, ",");
-        emit_str_pool_field(fn, fnd, "str_3", e->strPtr3);
+        emit_str_pool_field(fn, fnd, "str_3", reached ? e->strPtr3 : NULL);
 
         mjson_printf(fn, fnd, ",%Q:%u,",
                      "best_scorer_goals", (unsigned)e->bestScorerNumGoals);

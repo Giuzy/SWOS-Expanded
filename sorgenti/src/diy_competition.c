@@ -3585,6 +3585,9 @@ process_fixtures:
         }
 
         /* Check if team1 is human-controlled (category == 1) */
+        if (0x0Au + (((TeamSelectionKeyCacheEntry *)cacheEntry)->totalElements + 1u) * 0x0Cu >
+            ((TeamSelectionKeyCacheEntry *)cacheEntry)->entryStride)
+            goto next_fixture;   /* the entry is full */
         if (team1[4] == 1) {
             /* team2 must also be human for pair to be skipped */
             if (team2[4] == 1)
@@ -3885,6 +3888,11 @@ process_next:
      * league competitions where playEachTeam is 2 (home + away). That's
      * why the career main screen showed (H)/(A) only on Coppa /
      * European Cup rows and never on Serie A — tester report. */
+    /* A career entry holds one match. A second one (BRA Serie D: 96 clubs in
+     * an OG table of 64) would overwrite the next entry and halt (0x8889). */
+    if (0x0Au + (((TeamSelectionKeyCacheEntry *)cache)->totalElements + 1u) * 0x0Cu >
+        ((TeamSelectionKeyCacheEntry *)cache)->entryStride)
+        goto check_continue;
     if (sel1[4] == 1) {
         if (sel2[4] == 1) {
             /* Both human — skip recording */
@@ -11649,6 +11657,16 @@ int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key)
         stages[n++]=f->key.stage;
     }
     if(!n)return 0;
+    /* The competition's own cup is the last button of this screen. */
+    extern uint32_t ExpCeViewer_ChildCup(uint32_t,char *,size_t);
+    char cupName[18];
+    const uint32_t cup=n<64u?ExpCeViewer_ChildCup(d->id,cupName,sizeof cupName):0u;
+    extern uint32_t ExpCeViewer_ReserveCount(uint32_t,const ExpandedEditionKey *);
+    extern void ExpCeViewer_OpenReserves(uint32_t,const ExpandedEditionKey *);
+    static char poolName[]="POOL";
+    const uint32_t extra=n+(cup?1u:0u);
+    const int pool=extra<64u && ExpCeViewer_ReserveCount(d->id,&key)>0u;
+    const uint32_t shown=extra+(pool?1u:0u);
     for(i=1u;i<n;++i) {
         const uint32_t x=stages[i];j=i;
         while(j && stages[j-1u]>x){stages[j]=stages[j-1u];--j;}stages[j]=x;
@@ -11676,25 +11694,31 @@ int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key)
     }
     for(;;) {
         uint16_t selected=0u;
-        if(n>1u) {
+        if(shown>1u) {
             void *savedNames[64];uint8_t savedIndex[64];
             const uintptr_t oldTitle=_chooseTeamMenuName;
             const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
             const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
             const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
-            memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
-            memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
-            for(i=0u;i<n;++i){_dwArrayCountries[i]=names[i];_indexCountries[i]=(uint8_t)i;}
-            _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+            memcpy(savedNames,_dwArrayCountries,shown*sizeof *savedNames);
+            memcpy(savedIndex,_indexCountries,shown*sizeof *savedIndex);
+            for(i=0u;i<shown;++i){_dwArrayCountries[i]=i<n?names[i]:(i<extra?cupName:poolName);_indexCountries[i]=(uint8_t)i;}
+            _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)shown;
             _teamSelected=0xffffu;
             ShowMenu(_selectTeamsForTacticsMenu);
             selected=_teamSelected;
-            memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
-            memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
+            memcpy(_dwArrayCountries,savedNames,shown*sizeof *savedNames);
+            memcpy(_indexCountries,savedIndex,shown*sizeof *savedIndex);
             _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
             _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
             _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
-            if(selected>=n)return 1;
+            if(selected>=shown)return 1;
+            if(selected>=extra){ExpCeViewer_OpenReserves(d->id,&key);continue;}
+            if(selected>=n) {
+                extern int ExpCeViewer_OpenDefinition(uint32_t);
+                (void)ExpCeViewer_OpenDefinition(cup);
+                continue;
+            }
         }
         const uint32_t stage=stages[selected];
         const unsigned phase=EXP_CE_STAGE_PHASE(stage);
@@ -11710,7 +11734,7 @@ int ExpCeViewer_OpenNativePhases(ExpandedEditionKey key)
                 ce_x_error("TABLE DATA UNAVAILABLE");
         } else if(phase<16u)ce_native_cup_open(key,(uint16_t)(1u<<phase),label,NULL);
         else ce_x_error("PHASE DATA UNAVAILABLE");
-        if(n==1u)return 1;
+        if(shown==1u)return 1;
     }
 }
 

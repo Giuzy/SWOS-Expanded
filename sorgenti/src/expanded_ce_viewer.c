@@ -124,6 +124,8 @@ uint32_t ExpCeViewer_ResolveNative(uint8_t country,uint8_t type,uint8_t native_i
     }
     return id;
 }
+/* A WORLD button that stands for a whole viewer_group: any member id + flag. */
+#define CV_GROUP_ID 0x80000000u
 static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
                                   char (*names)[40],uint32_t cap)
 {
@@ -133,9 +135,19 @@ static uint32_t cv_world_buttons(uint8_t country,uint32_t *ids,
         const ExpCeDef *d=ExpCe_DefinitionAt(i);
         if(!d || !d->viewer_button || d->country!=country || CV_HAS_ROW(d->id) ||
            d->world!=(uint16_t)World_Current())continue;
-        ids[n]=d->id;
-        snprintf(names[n],40u,"%s",d->name);
-        cv_upper(names[n]);
+        if(d->viewer_group[0]) {   /* one row per group, where its first member is */
+            uint32_t k;
+            char g[40];
+            snprintf(g,sizeof g,"%s",d->viewer_group);cv_upper(g);
+            for(k=0u;k<n;++k)if((ids[k]&CV_GROUP_ID) && !strcmp(names[k],g))break;
+            if(k<n)continue;
+            ids[n]=d->id|CV_GROUP_ID;
+            snprintf(names[n],40u,"%s",g);
+        } else {
+            ids[n]=d->id;
+            snprintf(names[n],40u,"%s",d->name);
+            cv_upper(names[n]);
+        }
         ++n;
     }
     return n;
@@ -959,7 +971,8 @@ static void cv_rule_phase(const ExpCePhaseDef *p,const char *heading)
         cv_add("EXTRA TIME / PENS / AWAY GOALS",t,CV_COLOR_NORMAL);
         if(p->match.rank_tiebreak)
             cv_add("REGULAR RANK TIE BREAK",p->match.rank_tiebreak==2u?
-                   "UNLESS LEVEL ON POINTS":"YES",CV_COLOR_NORMAL);
+                   "UNLESS LEVEL ON POINTS":p->match.rank_tiebreak==3u?"LEVEL ON POINTS":
+                   p->match.rank_tiebreak==4u?"SEASON TOTAL":"YES",CV_COLOR_NORMAL);
     }
     cv_add("MATCH RULES SOURCE",cv_rule_provenance(p->match.provenance),CV_COLOR_NORMAL);
     snprintf(t,sizeof t,"%u FROM %u",(unsigned)p->match.subs,
@@ -1192,6 +1205,27 @@ int ExpCeViewer_OpenManagerDefinition(uint32_t def_id)
     if(e && ExpCeViewer_OpenNativeManagerTable(e->key))return 1;
     return ExpCeViewer_OpenDefinition(def_id);
 }
+/* The cup that lives on this competition's screen (a state cup on its state
+ * championship, user 10/12/2026), or NULL. */
+static const ExpCeDef *cv_child(uint32_t def_id)
+{
+    for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        if(d && d->viewer_button && d->viewer_parent==def_id)return d;
+    }
+    return NULL;
+}
+/* Its name as one button of a list; 0: this competition has none. */
+uint32_t ExpCeViewer_ChildCup(uint32_t def_id,char *name,size_t n)
+{
+    const ExpCeDef *c=cv_child(def_id);
+    if(!c)return 0u;
+    if(name && n) {
+        snprintf(name,n,"%s",c->viewer_short[0]?c->viewer_short:c->name);
+        cv_upper(name);
+    }
+    return c->id;
+}
 static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
 {
     if(!d || !ExpCeViewer_Active())return 0;
@@ -1230,16 +1264,85 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
             snprintf(line->left,sizeof line->left,"STATS");
             line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=3u;
         }
+        const ExpCeDef *cup=cv_child(def_id);
+        if(cup && s_lines && s_n<CV_MAX_LINES) {
+            memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
+            ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
+            snprintf(line->left,sizeof line->left,"%.39s",cup->name);
+            line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=4u;
+        }
+        extern uint32_t ExpCeViewer_ReserveCount(uint32_t,const ExpandedEditionKey *);
+        extern void ExpCeViewer_OpenReserves(uint32_t,const ExpandedEditionKey *);
+        if(d->viewer_group[0] && ExpCeViewer_ReserveCount(def_id,e?&key:NULL) && s_lines && s_n<CV_MAX_LINES) {
+            memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
+            ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
+            snprintf(line->left,sizeof line->left,"POOL");
+            line->color=CV_COLOR_HEAD;line->sel=1u;line->arg=5u;
+        }
         s_listMode=1;s_pick=-1;
         if(!cv_show())return 0;
+        if(s_pick==5){ExpCeViewer_OpenReserves(def_id,e?&key:NULL);continue;}
+        if(s_pick==4 && cup){(void)ExpCeViewer_OpenDefinition(cup->id);continue;}
         if(s_pick==3){(void)ExpCeViewer_OpenEditionStats(key);continue;}
         if(s_pick==2){(void)ExpCeViewer_OpenQualifiers(def_id);continue;}
         if(s_pick!=1)return 1;
         (void)ExpCeViewer_OpenBasicRules(key);
     }
 }
+/* The competitions of one group, in the OG list screen; a pick opens it. */
+static int cv_open_group(uint32_t member)
+{
+    const ExpCeDef *g=ExpCe_Definition(member);
+    const ExpCeDef *list[64];
+    char names[64][18],title[40];
+    uint32_t n=0u,i,j;
+    void *savedNames[64];uint8_t savedIndex[64];
+    extern uintptr_t _chooseTeamMenuName;
+    extern uint16_t _numTeamsCountryBuffer,_teamSelected;
+    extern uint16_t _selTeamsColumn1,_selTeamsColumn2,_selTeamsColumn3;
+    extern uint16_t _selTeamsListTopY,_selTeamsListBottomY;
+    extern void *_dwArrayCountries[];
+    extern uint8_t _indexCountries[],_selectTeamsForTacticsMenu[];
+    if(!g || !g->viewer_group[0])return 0;
+    for(i=0u;i<ExpCe_DefinitionCount() && n<64u;++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        if(!d || !d->viewer_button || d->country!=g->country || d->world!=g->world ||
+           strcmp(d->viewer_group,g->viewer_group))continue;
+        for(j=n;j && list[j-1u]->viewer_order>d->viewer_order;--j)list[j]=list[j-1u];
+        list[j]=d;++n;
+    }
+    if(!n)return 0;
+    for(i=0u;i<n;++i) {
+        snprintf(names[i],sizeof names[i],"%.17s",
+                 list[i]->viewer_short[0]?list[i]->viewer_short:list[i]->name);
+        cv_upper(names[i]);
+    }
+    snprintf(title,sizeof title,"%s",g->viewer_group);cv_upper(title);
+    for(;;) {
+        const uintptr_t oldTitle=_chooseTeamMenuName;
+        const uint16_t oldCount=_numTeamsCountryBuffer,oldSelected=_teamSelected;
+        const uint16_t old1=_selTeamsColumn1,old2=_selTeamsColumn2,old3=_selTeamsColumn3;
+        const uint16_t oldTop=_selTeamsListTopY,oldBottom=_selTeamsListBottomY;
+        uint16_t selected;
+        memcpy(savedNames,_dwArrayCountries,n*sizeof *savedNames);
+        memcpy(savedIndex,_indexCountries,n*sizeof *savedIndex);
+        for(i=0u;i<n;++i){_dwArrayCountries[i]=names[i];_indexCountries[i]=(uint8_t)i;}
+        _chooseTeamMenuName=(uintptr_t)title;_numTeamsCountryBuffer=(uint16_t)n;
+        _teamSelected=0xffffu;
+        ShowMenu(_selectTeamsForTacticsMenu);
+        selected=_teamSelected;
+        memcpy(_dwArrayCountries,savedNames,n*sizeof *savedNames);
+        memcpy(_indexCountries,savedIndex,n*sizeof *savedIndex);
+        _chooseTeamMenuName=oldTitle;_numTeamsCountryBuffer=oldCount;_teamSelected=oldSelected;
+        _selTeamsColumn1=old1;_selTeamsColumn2=old2;_selTeamsColumn3=old3;
+        _selTeamsListTopY=oldTop;_selTeamsListBottomY=oldBottom;
+        if(selected>=n)return 1;
+        (void)cv_open_edition(list[selected],cv_pick_edition(list[selected]->id));
+    }
+}
 int ExpCeViewer_OpenDefinition(uint32_t def_id)
 {
+    if(def_id&CV_GROUP_ID)return cv_open_group(def_id&~CV_GROUP_ID);
     return cv_open_edition(ExpCe_Definition(def_id),cv_pick_edition(def_id));
 }
 static const ExpCeEdition *cv_club_edition(uint32_t def_id,ExpandedClubKey club)
@@ -1309,7 +1412,7 @@ uint32_t ExpCeViewer_RecordDefinition(const void *rec)
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id)
 {
     CvButtonRecord *b;
-    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id))return NULL;
+    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id&~CV_GROUP_ID))return NULL;
     for(b=s_btnRec;b;b=b->next)if(b->id==def_id)return b->bytes;
     b=(CvButtonRecord *)calloc(1,sizeof *b);
     if(!b)return NULL;
@@ -1348,6 +1451,7 @@ const char *ExpCeViewer_DefinitionRulesTag(uint32_t id)
 {
     const ExpCeDef *d=ExpCe_Definition(id);
     const ExpCeEdition *e=cv_pick_edition(id);
+    if(id&CV_GROUP_ID)return "CE";
     if(!ExpCeViewer_Active() || !d || d->missing[0] || !d->nphases ||
        !e || e->block || e->state>=EXP_CE_ED_ARCHIVED)return "OG";
     for(unsigned i=0u;i<d->nphases;++i) {
@@ -1371,6 +1475,17 @@ const char *ExpCeViewer_CompetitionEngine(uint8_t country,const void *rec,uint16
     id=ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,division);
     return id?ExpCeViewer_DefinitionRulesTag(id):"OG";
 }
+int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec);
+/* An OG row whose competition now sits inside a group button (Copa do Brasil
+ * in CUPS): the WORLD list drops the row. */
+int ExpCeViewer_GroupedNative(uint8_t country,const void *rec)
+{
+    for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        if(d && d->viewer_group[0] && ExpCeViewer_MatchesNative(d->id,country,rec))return 1;
+    }
+    return 0;
+}
 int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec)
 {
     const ExpCeDef *d=ExpCe_Definition(def_id);
@@ -1381,6 +1496,22 @@ int ExpCeViewer_MatchesNative(uint32_t def_id,uint8_t country,const void *rec)
        rec==(const void *)(uintptr_t)-1 || rec==(const void *)(uintptr_t)-2)return 0;
     return (c->type==1 || c->type==2) &&
         ExpCeViewer_ResolveNative(country,(uint8_t)c->type,(uint8_t)c->compId,0xffffu)==def_id;
+}
+/* Does the CE own a competition of this country with this official name? Used
+ * to drop an OG row of the same competition (OG state championship). */
+int ExpCeViewer_OwnsNamed(uint8_t country,const char *name)
+{
+    if(!ExpCeViewer_Active() || !name || !name[0])return 0;
+    for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        char a[40],b[40];
+        if(!d || !d->viewer_button || d->country!=country ||
+           d->world!=(uint16_t)World_Current())continue;
+        snprintf(a,sizeof a,"%s",d->name);cv_upper(a);
+        snprintf(b,sizeof b,"%s",name);cv_upper(b);
+        if(!strcmp(a,b))return 1;
+    }
+    return 0;
 }
 /* Competitions of a country with a CE button; replace an original row if
  * the definition declares its explicit native menu alias, else append. */

@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags v425
+Regional rm_flag only uses explicit rectangle, black alpha-outline offsets with restored texture colour mod and selected-last draw; generic Shiny aspect-fit and atlas unchanged. Log actual renderer geometry, output/target/logical/viewport/scale; v424 screenshot ratio discrepancy root cause unknown. rm_load validates selected bounding box and selected/inactive pair spacing before use; 11 Europe flag centres in expanded_world_map_europe.h moved, land_x/y and ordered identity untouched, no new sporting writer. ST 217 anchors/4783 pairs clear, previously 12 Europe overlaps; actual SDL rendering NP. RG PART_07.
+
 ## 11/12/2026 — Regional renderer v424
 `rm_draw_index` uniform fit, `rm_flag` centres 40x30; generic Shiny draw unchanged. `rm_texture_land` uses pinned SA patch for Europe and Asia for Africa. `rm_raise_europe` translates base/mask together after validation; `rm_focus_texture` reads translated mask with existing historical union. Regional aggregate reader removed from draw and Begin; root `refresh_counts` retained. No sporting writer. RG PART_07.
 

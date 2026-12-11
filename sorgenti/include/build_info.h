@@ -443,7 +443,10 @@
 /* v424: regional flags larger, true aspect fit; Europe map raised,
  * South America land texture, selected-country panel only.
  * Static geometry/source checks; Windows/SDL/gameplay NP. */
-#define SWOS_EXPANDED_VERSION "00.13.424"
+/* v425: regional C flag rectangles, +25% focus, black outline and grey inactive;
+ * 11 European display centres adjusted; selected bounds/spacing static audit SI.
+ * Actual SDL pixel geometry and Windows/gameplay/CAR not yet proven. */
+#define SWOS_EXPANDED_VERSION "00.13.425"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

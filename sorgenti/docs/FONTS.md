@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flag visibility v425
+No fonts, text or baseline changes. Regional flag box 40x30 and 50x37.5 selected, black outline inside box; nameplate centre and generic Shiny fit unchanged. Eleven crowded European display centres moved by at most 6 reference pixels per axis with user approval, no land anchor change. Static selected/inactive clearance verified, actual SDL/4K pixel geometry NP. RG PART_07.
+
 ## 11/12/2026 — Regional flags and Europe v424
 All map and nameplate flags fit uniformly within 40x30 reference px, original cropped sprite aspect preserved. Generic atlas draw dimensions in CAREER/ranking/native unchanged. Europe title y18, art and anchors up28, plate y360 (counts keep same relative baselines), no UEFA ratios; WORLD fonts/ratios unchanged. Two flag x centres adjusted for spacing; no new font. ST geometry SI; SDL/4K visual NP. RG PART_07.
 

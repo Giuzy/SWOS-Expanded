@@ -264,6 +264,7 @@ int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id)
     return 1;
 }
 enum { RM_MAP_FW=40, RM_MAP_FH=30, RM_EU_RAISE=28, RM_EU_MAP_LEFT=360 };
+#define RM_MAP_FOCUS_SCALE 1.25f /* regional only; generic Shiny draw unchanged */
 static uint16_t rm_flag_slots[EXP_REGION_MAP_MAX];
 static SDL_Renderer *rm_flags_owner;
 static SDL_Rect rm_flag_rect[SHINY_COUNT];
@@ -578,8 +579,10 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         rm_flag_slots[i]=(uint16_t)slot;
         why="FLAG_POSITION";
         const int display_y=e->flag_y-(art->region==80u?RM_EU_RAISE:0);
-        if(e->flag_x<RM_MAP_FW/2||e->flag_x>1664-RM_MAP_FW/2||
-           display_y<RM_MAP_FH/2||display_y>936-RM_MAP_FH/2||e->leader_n>4u)goto fail;
+        const float half_w=RM_MAP_FW*RM_MAP_FOCUS_SCALE*.5f;
+        const float half_h=RM_MAP_FH*RM_MAP_FOCUS_SCALE*.5f;
+        if(e->flag_x<half_w||e->flag_x>1664-half_w||
+           display_y<half_h||display_y>936-half_h||e->leader_n>4u)goto fail;
         why="MASK_ANCHOR";
         if(e->land_x<0||e->land_y<0){
             const int external=(art->region==83u&&(!strcmp(e->code,"GUY")||!strcmp(e->code,"SUR")))||
@@ -592,7 +595,9 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         why="FLAG_OVERLAP";
         for(unsigned j=0;j<i;++j){
             const ExpRegionMapEntry *a=&art->entries[j];
-            if(abs(e->flag_x-a->flag_x)<RM_MAP_FW&&abs(e->flag_y-a->flag_y)<RM_MAP_FH)
+            /* One selected flag at a time: selected half-size + inactive half-size. */
+            if(abs(e->flag_x-a->flag_x)<RM_MAP_FW*(1.f+RM_MAP_FOCUS_SCALE)*.5f&&
+               abs(e->flag_y-a->flag_y)<RM_MAP_FH*(1.f+RM_MAP_FOCUS_SCALE)*.5f)
                 goto fail;
         }
     }
@@ -661,11 +666,54 @@ int Expanded_ShinyFlag_Draw(SDL_Renderer *r,const char *code,float x,float y,flo
     int index=rm_flag_slot(code);
     return index>=0&&rm_draw_index(r,(unsigned)index,focused,x,y,w,h);
 }
+/* Regional-only trial: force the approved fuller destination rectangle.
+ * The one-reference-pixel black alpha outline is INSIDE that rectangle.
+ * Keep generic Shiny aspect fit and immutable atlas separate. */
 static int rm_flag(SDL_Renderer *r,unsigned i,int focused,float x,float y,float sx,float sy)
 {
-    return rm_draw_index(r,rm_flag_slots[i],focused,
-                         (x-RM_MAP_FW*.5f)*sx,(y-RM_MAP_FH*.5f)*sy,
-                         RM_MAP_FW*sx,RM_MAP_FH*sy);
+    const unsigned slot=rm_flag_cell(rm_flag_slots[i],World_Current()==WORLD_2627);
+    if(slot>=SHINY_COUNT||!rm_load_flags(r,SHINY_ATLAS_PATH))return 0;
+    SDL_Texture *tex=focused?rm_flags:rm_flags_dim;
+    SDL_Rect src=rm_flag_rect[slot];
+    const float k=focused?RM_MAP_FOCUS_SCALE:1.f;
+    const float w=RM_MAP_FW*k*sx,h=RM_MAP_FH*k*sy;
+    SDL_FRect dst={x*sx-w*.5f+sx,y*sy-h*.5f+sy,w-2.f*sx,h-2.f*sy};
+    Uint8 oldr,oldg,oldb;
+    if(SDL_GetTextureColorMod(tex,&oldr,&oldg,&oldb)<0||
+       SDL_SetTextureColorMod(tex,0,0,0)<0)return 0;
+    int ok=1;
+    for(int dy=-1;dy<=1;++dy)for(int dx=-1;dx<=1;++dx){
+        if(!dx&&!dy)continue;
+        SDL_FRect edge=dst;edge.x+=dx*sx;edge.y+=dy*sy;
+        if(SDL_RenderCopyF(r,tex,&src,&edge)<0)ok=0;
+    }
+    if(SDL_SetTextureColorMod(tex,oldr,oldg,oldb)<0)return 0;
+    return ok&&SDL_RenderCopyF(r,tex,&src,&dst)==0;
+}
+/* Log once per geometry/region change, not per flag/frame. The Windows
+ * screenshot's actual aspect is not explained by source inspection alone. */
+static void rm_log_flag_geometry(SDL_Renderer *r,const ExpRegionMapArt *art,
+                                  float w,float h,float sx,float sy)
+{
+    static unsigned last_region;
+    static float last_w,last_h,last_rx,last_ry;
+    static int last_ow,last_oh,last_vw,last_vh,last_tw,last_th;
+    int ow=0,oh=0,lw=0,lh=0,tw=0,th=0;
+    float rx=1.f,ry=1.f;
+    SDL_Rect vp={0,0,0,0};
+    SDL_GetRendererOutputSize(r,&ow,&oh);
+    SDL_RenderGetLogicalSize(r,&lw,&lh);
+    SDL_RenderGetScale(r,&rx,&ry);
+    SDL_RenderGetViewport(r,&vp);
+    SDL_Texture *target=SDL_GetRenderTarget(r);
+    if(target)SDL_QueryTexture(target,NULL,NULL,&tw,&th);
+    if(last_region==art->region&&last_w==w&&last_h==h&&last_rx==rx&&last_ry==ry&&
+       last_ow==ow&&last_oh==oh&&last_vw==vp.w&&last_vh==vp.h&&last_tw==tw&&last_th==th)return;
+    last_region=art->region;last_w=w;last_h=h;last_rx=rx;last_ry=ry;
+    last_ow=ow;last_oh=oh;last_vw=vp.w;last_vh=vp.h;last_tw=tw;last_th=th;
+    fprintf(stderr,"[region-map] flag geometry region=%u canvas=%.2fx%.2f refscale=%.4f,%.4f output=%dx%d logical=%dx%d viewport=%d,%d,%d,%d render-scale=%.4f,%.4f target=%dx%d inactive=%.2fx%.2f selected=%.2fx%.2f\n",
+            art->region,w,h,sx,sy,ow,oh,lw,lh,vp.x,vp.y,vp.w,vp.h,rx,ry,tw,th,
+            RM_MAP_FW*sx,RM_MAP_FH*sy,RM_MAP_FW*sx*RM_MAP_FOCUS_SCALE,RM_MAP_FH*sy*RM_MAP_FOCUS_SCALE);
 }
 static void rm_nameplate(SDL_Renderer *r,int x,int y,float sx,float sy)
 {
@@ -728,14 +776,18 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
     if(Expanded_RegionMap_IsSelectable(region,focus)&&art->entries[focus-1u].land_x>=0){
         if(!rm_focus_texture(art,focus)||SDL_RenderCopyF(r,rm_highlight,NULL,&full)<0)return 0;
     }
-    for(unsigned i=0;i<art->n;++i){
+    rm_log_flag_geometry(r,art,w,h,sx,sy);
+    /* Selected flag is rendered last, centred on its audited display anchor.
+     * Only crowded European flag centres were adjusted; land anchors stay fixed. */
+    for(unsigned pass=0;pass<2u;++pass)for(unsigned i=0;i<art->n;++i){
         const ExpRegionMapEntry *e=&art->entries[i];
-        if(!Expanded_RegionMap_IsSelectable(region,i+1u))continue;
+        const int selected=focus==i+1u;
+        if(selected!=(int)pass||!Expanded_RegionMap_IsSelectable(region,i+1u))continue;
         if(region==84u&&e->land_x<0)continue; /* selector-only external flag */
-        if(!rm_flag(r,i,focus==i+1u,e->flag_x,
+        if(!rm_flag(r,i,selected,e->flag_x,
                     e->flag_y-(region==80u?RM_EU_RAISE:0),sx,sy))return 0;
     }
-    /* Same WORLD font; regional flag aspect is preserved. */
+    /* Same WORLD font; only regional flag geometry changed. */
     (void)region_counts; /* WORLD alone displays the aggregate ratios. */
     text(r,art->title,832.f,region==80u?18.f:24.f,430.f,sx,sy,2);
     if(north)text(r,"SOUTH AMERICA",188.f,326.f,224.f,sx,sy,0);

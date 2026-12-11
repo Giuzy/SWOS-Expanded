@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags v425 QA
+User approved spacing; ST JS on final source 217 anchors/4783 pairs SI, zero nominal overlap. Run `python sorgenti/tests/test_regional_flag_focus_geometry.py` and existing Europe asset test (not executed here). Official Windows build only; compare [region-map] flag geometry, actual EXE and screenshot dimensions; test all six maps/eras, nameplate, inset, selected outline, generic Shiny, root WORLD, navigation and legacy. RG-T04/05/10/14/16/19/20, RG PART_07; no build/gameplay/CAR proof.
+
 ## 11/12/2026 — Regional maps v424 QA
 Official Windows build only. Verify v424 actual EXE, raised EU map and matched highlight/flags, darker land, left selected-state-only panel, no new ocean seam; all six region flags true proportions and larger, no overlap, 9697/2627 and root WORLD unchanged. RG-T04/05/10/14/16/19/20; ST 217 anchors/4783 pairs and decoded source FNV/bbox SI, full Python PNG test and C/SDL/WIN/GP/CAR NP. No save touched.
 

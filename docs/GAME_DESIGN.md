@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags v425 decision
+User selects mockup C: fuller flags with black outline, inactive grey and focused full colour enlarged 25% about the display centre. Target screenshot 48x36 / 60x45, reference 40x30 / 50x37.5; actual output unverified. User authorizes small European flag centre adjustments where needed; no change to mask, borders, land anchors, country navigation, selected state panel or generic Shiny. Eleven centres adjusted, other five regions unchanged; static nominal overlaps zero. RG PART_07.
+
 ## 11/12/2026 — Regional appearance v424 (supersedes v423 stretch and UEFA ratios)
 User approves larger regional flags retaining original proportions; selected colour and inactive grey retained. European map and state name/counts raised; no aggregate counts in the region. Use existing South America land texture, keep original map geometry, crest, masks, borders and controls. WORLD root ratios, other region layouts and temporary international selector gate unchanged. RG PART_07.
 

@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags v00.13.425 (source, not built)
+Approved C and +25% selection: 40x30/50x37.5 reference boxes, black outline, grey/full colour, selected last. User authorizes small European spacing corrections and commit. Eleven display centres move by at most 6 reference pixels per axis; mask/land anchors and native identity unchanged. ST JS 217 anchors/4783 pairs in six regions SI, all selected/inactive bounds clear, previous 12 nominal overlap pairs resolved. Runtime rm_load guard uses selected bounds and selected/inactive spacing. Python asset/geometry scripts, Windows/SDL/GP/CAR and physical target 48x36/60x45 NP. See RG PART_07.
+
 ## 11/12/2026 — Regional maps v00.13.424
 Europe only: map raised, darker existing South America texture, selected-state panel raised and UEFA aggregate ratios removed (WORLD unchanged). All regional flags use larger 40x30 aspect-fit bounds, not stretched. ST geometry 217/4783 SI; actual Windows/SDL/GP/CAR and full PNG test NP. RG PART_07 v424.
 

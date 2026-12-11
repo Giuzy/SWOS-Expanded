@@ -1,3 +1,27 @@
+## 11/12/2026 — WORLD regional menus v00.13.419 — complete source/asset integration
+All approved v415–419 menu changes and exact CAF/OFC/AFC runtime base, mask and flag PNGs included together on parent eb4bbc2271b17e92390fc3721b28f494ca1ab866 (CHI preserved). 54 CAF/12 OFC/45 AFC territorial masks, 111/111 anchors, zero sea pixels, all 114 flag tiles; six output PNGs match expected SHA256 and Git blobs, no partial release. ASIA 46/31 choices, OFC 12/4, CAF 54/34, Americas v416 changes retained. Europe native numbered list remains pending separate map art. This is source and asset verification only: C/SDL/Windows build, gameplay, SAVE/CONTINUE and complete UI QA NOT PROVEN. See RG PART_07 v419 complete exact assets; previous candidate status below superseded.
+
+## 11/12/2026 — ASIA common regional menu v419 candidate
+Approved exact PNG and 45 masks integrated in shared source; 46 modern choices (AUS selector-only), 31 original (MRI/PNG selector-only, historic TAIWAN). OFC modern AUS geographic reference IN AFC, 12 UI choices vs 11 actual members; original 4 unchanged. Offline exact asset preparation SI twice; local approved docs PNG required, compressed exact mask included in prepared tree. Runtime PNGs must be generated and included with other regional PNGs after Claude reconciliation before authorized single commit. Source/static and offline tests only; Windows/SDL/gameplay/CAR NP. RG PART_07 v419, Issue #2. Europe next.
+
+## 11/12/2026 — ASIA corrected internal border and mask candidate (ART ONLY)
+User authorized corrections on exact attached PNG. 45/45 nonempty exclusive green-only art masks SI offline, 46 catalogue identities incl AUS external. 9448 internal land pixels changed, logo/coast/sea/alpha identical; no runtime binding, no build. Stylized geography not certified, notably Levant/Gulf and ambiguous northern islands; exact assets and source hashes in RG PART_07. Await image review and shared picker integration; v418 runtime unchanged.
+
+## 11/12/2026 — ASIA art audit (NOT READY)
+Exact local PNG asia_confini_interni.png audit: 46/46 catalogue identities accounted for (45 geographical, AUS external); 12 visual candidate anchors, 33 needing individual boundary/group review, 0/45 runtime masks certified. User requires same common selector, AUS via AFC and IN AFC geographical reference in OFC; Russia visible only, Turkey/other UEFA not selectable. No art/runtime modifications or version bump. See RG PART_07 ASIA audit for source SHA, evidence and next gate. v418 prepared runtime remains unchanged.
+
+## 11/12/2026 — AFRICA common regional menu v418 candidate
+Base dev/0.10 43f356bb v414, preserves v417. Region81 source prepared, shared UI (no state list), 54/34 countries; source ST and actual PNG generator tests SI, 63 seeds, no flag overlap. Exact original local docs PNG required. Before authorized single commit reconcile Claude and generate all three CAF plus all three OFC runtime PNGs; not a build or playable release. Windows SDL/GP/CAR and full mask/flag visual QA NP. See RG PART_07 v418 and Issue #2 for pending tree. No competition/save writer change.
+
+## 11/12/2026 — OCEANIA common regional menu v417 candidate
+Final approved PNG recovered locally, exact SHA in RG PART_07. Common selector prepared for region85, 11 modern/4 original, AUS geographic-only modern. Asset generator locally tested, runtime PNGs not yet remote; integrate after Claude and before any authorized commit. Windows/GP/CAR NP.
+
+## 11/12/2026 — WORLD alphabetical numbered countries (v416 candidate)
+Source candidate: SOUTH 11 selectable, NORTH 35, GUY/SUR North only, flag outlines and horizontal arrows, no leader lines, selected flags and real territory highlighted. Native four regions alphabetical rank, country maps not yet implemented. v415 preserved. RG PART_07 exact SHAs/tests; Windows visual/build/gameplay NP. No commit.
+
+## 11/12/2026 — v00.13.415 candidate (not built)
+Scoped START club-list BACK and native BACK consumption, child area reset, regional map state rebound with diagnostics. Source and seven JS scope-model checks only; NORTH repeated-entry root cause still unknown, WORLD visual and SOUTH redesign open. Base 43f356bb v414, pending import guide preserved. See RG PART_07 v415. No commit, build, gameplay or CAR claim.
+
 ## 11/12/2026 — v00.13.414 candidate, Windows FAIL v413 / new runtime not tested
 User visual FAIL WORLD/NORTH/BOL BACK; targeted candidate fixes in RG-WORLD-REGIONAL-MAP, source/ST only. South design rejected; requires new approved preview. No EXE/build/gameplay claim or commit. Base b5f2d8f64902e28f6630e9b8d468be497e956a9a preserves intervening BRA work.
 

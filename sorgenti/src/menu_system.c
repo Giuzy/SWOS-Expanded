@@ -913,7 +913,7 @@ fg_text_common:
         extern const char *Expanded_RegionCountryShortName(unsigned);
         const unsigned n=Expanded_RegionCountryNumber(entry->ordinal);
         if(n && n<=64u && entry->dwWidth>4u){
-            uint8_t digits[3]={(uint8_t)('0'+n/10u),(uint8_t)('0'+n%10u),0};
+            uint8_t digits[5]={(uint8_t)('0'+n/10u),(uint8_t)('0'+n%10u),' ','-',0};
             uint8_t *num=digits+(n<10u),*name=textPtr;
             const unsigned nw=GetTextWidth(num,charTable),space=entry->dwWidth-4u;
             unsigned tw=GetTextWidth(name,charTable);
@@ -2061,9 +2061,17 @@ void MenuProc(void)
              * only _selectTeamsMenu loses BACK during nested navigation. */
             const int back=InputSDL_ConsumeDebugWorldPickerBack();
             if(back || _currentKey==27 || _currentKey==127 || _currentKey==8) {
-                extern void ExitSelectTeams(void);
-                ExitSelectTeams();
+                extern void ExitSelectTeams(void),ExitChooseTeams2(void);
+                extern uint8_t _chooseTeamsFriendlyMenu[];
+                /* START's club-list EXIT already owns the native unwind. */
+                if(Expanded_WorldMap_PickerScope()&&
+                   _currentMenuPtr==(uintptr_t)_chooseTeamsFriendlyMenu)
+                    ExitChooseTeams2();
+                else
+                    ExitSelectTeams();
                 _fire=_shortFire=_pl1Fire=0;
+                _currentKey=0;
+                _fireResetFlag=1;
                 return;
             }
         }

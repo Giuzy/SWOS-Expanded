@@ -15,7 +15,7 @@
 #include <string.h>
 
 extern void *_competitionsTable[], *_teamNames[], *_countryNames[];
-extern uint8_t _selectTeamsMenu[];
+extern uint8_t _selectTeamsMenu[],_chooseTeamsFriendlyMenu[];
 extern uintptr_t _currentMenuPtr,_selectedTeamText;
 extern uint16_t _gameType,_teamDepthLevel,g_expSelectTeamsCountry;
 extern uint16_t _chooseTeamsResult,_viewSelectedTeams,_changeTeams,_abortSelectTeams,_exitSelectTeams;
@@ -226,19 +226,26 @@ static void refresh_counts(void)
 static const ExpRegionMapArt *rm_art;
 static int16_t rm_rows[EXP_REGION_MAP_MAX];
 static unsigned rm_region,rm_focus,rm_previous,rm_choice,rm_global_n,rm_opt,rm_nopt;
-static unsigned rm_saved[2]={8u,14u};
+static unsigned rm_saved[6]; /* indexed by actual region 80..85 */
 static unsigned rm_options[12]; /* 10 native league rows + two native CE region callbacks */
 static int rm_armed,rm_ready,rm_release,rm_cooldown;
 static ExpRegionMapInfo rm_info,rm_cached[EXP_REGION_MAP_MAX];
 static uint8_t rm_cached_valid[EXP_REGION_MAP_MAX];
 extern void *_countriesTable[];
 extern int Expanded_StartNationalPickerActive(void);
+extern int Expanded_StartClubPickerActive(void);
 extern int Expanded_NationalWorldButtonInactive(unsigned);
 extern uint32_t ExpCeViewer_RegionButton(uint8_t,uint8_t,char *,size_t);
 const char *Expanded_RegionMap_Name(unsigned region,unsigned id)
 {
     const ExpRegionMapArt *a=Expanded_RegionMap_Art(region);
-    return a&&id>=1u&&id<=a->n?a->entries[id-1u].name:NULL;
+    if(!a||id<1u||id>a->n)return NULL;
+    const ExpRegionMapEntry *e=&a->entries[id-1u];
+    if(World_Current()!=WORLD_2627){
+        if(region==81u&&!strcmp(e->code,"SWZ"))return "SWAZILAND";
+        if(region==84u&&!strcmp(e->code,"TPE"))return "TAIWAN";
+    }
+    return e->name;
 }
 static unsigned rm_find_name(const ExpRegionMapArt *a,const char *s)
 {
@@ -422,7 +429,9 @@ static void rm_refresh(void)
 {
     unsigned f=rm_focus;
     rm_info=(ExpRegionMapInfo){Expanded_RegionMap_Name(rm_region,f),
-        rm_region==82u&&f>=3u&&f<=5u?"IN CONCACAF":NULL,-1,-1,-1};
+        rm_region==82u&&f>=3u&&f<=5u?"IN CONCACAF":
+        rm_region==85u&&World_Current()==WORLD_2627&&f&&
+          !strcmp(rm_art->entries[f-1u].code,"AUS")?"IN AFC":NULL,-1,-1,-1};
     if(!f)return;
     if(rm_cached_valid[f-1u]){rm_info=rm_cached[f-1u];return;}
     uint8_t home=Expanded_RegionMap_Home(rm_region,f);
@@ -434,19 +443,27 @@ static void rm_refresh(void)
 }
 static int rm_active(void)
 {
-    return Expanded_WorldMap_PickerScope()&&rm_armed&&
+    return scope&&_currentMenuPtr==(uintptr_t)_selectTeamsMenu&&rm_armed&&
            _teamDepthLevel==1u&&g_expSelectTeamsCountry==rm_region;
 }
+static void rm_end(void);
 int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
 {
+    /* Every visit is a new binding to the current native rows. Never carry
+     * a previous armed/ready/selection state through a failed rebind. */
+    rm_end();
     const ExpRegionMapArt *a=Expanded_RegionMap_Art(region);
-    if(!scope||!a||n>64u||globals>10u)return 0;
+    if(!scope||!a||n>64u||globals>10u){
+        fprintf(stderr,"[region-map] BEGIN_REJECT region=%u scope=%d rows=%u globals=%u\n",region,scope,n,globals);
+        return 0;
+    }
     for(unsigned i=0;i<a->n;++i)rm_rows[i]=-1;
     for(unsigned i=0;i<n;++i){
         unsigned id=rm_find_name(a,(const char *)_countryNames[i]);
         /* Never hide an unmatched real native row or map it to another
          * nation. Leave existing OG screen intact on a catalogue mismatch. */
-        if(!id||rm_rows[id-1u]>=0){
+        if(!id||rm_rows[id-1u]>=0||
+           ((region==81u||region==84u||region==85u)&&!Expanded_RegionMap_IsSelectable(region,id))){
             fprintf(stderr,"[region-map] native row mismatch region=%u row=%u name=%s id=%u\n",
                     region,i,_countryNames[i]?(const char *)_countryNames[i]:"(null)",id);
             return 0;
@@ -454,12 +471,25 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
         rm_rows[id-1u]=(int16_t)i;
     }
     rm_art=a;rm_region=region;
-    rm_focus=rm_previous=rm_saved[region-82u];
-    if(!rm_focus||rm_focus>a->n)rm_focus=rm_previous=a->initial;
+    rm_focus=rm_previous=rm_saved[region-80u];
+    if(!Expanded_RegionMap_IsSelectable(region,rm_focus)){
+        rm_focus=rm_previous=a->initial;
+        if(!Expanded_RegionMap_IsSelectable(region,rm_focus)){
+            /* Initial modern AFG does not exist in original ASIA. Pick
+             * the first selectable alphabetically, never a foreign row. */
+            rm_focus=0;
+            for(unsigned id=1;id<=a->n;++id)
+                if(Expanded_RegionMap_IsSelectable(region,id)&&(!rm_focus||
+                   strcmp(Expanded_RegionMap_Name(region,id),Expanded_RegionMap_Name(region,rm_focus))<0))rm_focus=id;
+            rm_previous=rm_focus;
+        }
+    }
     rm_global_n=globals;rm_nopt=rm_opt=rm_choice=0;
     rm_armed=1;rm_ready=0;rm_release=1;rm_cooldown=0;
     memset(rm_cached_valid,0,sizeof rm_cached_valid);
-    init_counts();rm_refresh();InputSDL_ClearDebugWorldPickerBack();return 1;
+    init_counts();rm_refresh();InputSDL_ClearDebugWorldPickerBack();
+    fprintf(stderr,"[region-map] BEGIN region=%u rows=%u globals=%u focus=%u\n",region,n,globals,rm_focus);
+    return 1;
 }
 unsigned Expanded_RegionMap_TakeSelection(void)
 {
@@ -467,8 +497,8 @@ unsigned Expanded_RegionMap_TakeSelection(void)
 }
 static void rm_end(void)
 {
-    if(rm_armed&&rm_region>=82u&&rm_region<=83u)
-        rm_saved[rm_region-82u]=rm_focus?rm_focus:rm_previous;
+    if(rm_armed&&Expanded_RegionMap_Art(rm_region))
+        rm_saved[rm_region-80u]=rm_focus?rm_focus:rm_previous;
     rm_armed=rm_ready=0;rm_choice=0;
 }
 static void rm_collect_options(void)
@@ -493,10 +523,13 @@ static int rm_draw(SDL_Renderer *r,float w,float h)
 {
     if(!Expanded_RegionMap_Draw(r,w,h,rm_region,rm_focus,&rm_info,
                                 Expanded_NewCareer_WorldMapText)){
-        fprintf(stderr,"[region-map] region %u render failed; native picker retained\n",rm_region);
+        fprintf(stderr,"[region-map] region %u render failed (ready=%d focus=%u SDL=%s); native picker retained\n",rm_region,rm_ready,rm_focus,SDL_GetError());
         rm_end();return 0;
     }
-    if(!rm_ready)rm_collect_options();
+    if(!rm_ready){
+        rm_collect_options();
+        fprintf(stderr,"[region-map] READY region=%u focus=%u options=%u\n",rm_region,rm_focus,rm_nopt);
+    }
     rm_ready=1;
     /* Same existing WORLD bottom strip, only for actual OG region choices. */
     const unsigned cols=rm_region==83u?(rm_nopt>2u?2u:rm_nopt):(rm_nopt>5u?6u:rm_nopt);
@@ -517,21 +550,24 @@ static int rm_draw(SDL_Renderer *r,float w,float h)
     }
     return 1;
 }
-/* Directional geometry only; no second event loop or sport mapping. */
+/* Horizontal alphabetical UI cycle only; stable art/native IDs. */
 static unsigned rm_move(unsigned f,int d)
 {
-    unsigned best=f;long score=0x7fffffffl;
+    if(!Expanded_RegionMap_IsSelectable(rm_region,f)||(d!=2&&d!=6))return f;
+    const char *name=Expanded_RegionMap_Name(rm_region,f);
+    unsigned next=0,wrap=f;
     for(unsigned i=1u;i<=rm_art->n;++i){
-        if(i==f)continue;
-        int dx=rm_art->entries[i-1u].flag_x-rm_art->entries[f-1u].flag_x;
-        int dy=rm_art->entries[i-1u].flag_y-rm_art->entries[f-1u].flag_y;
-        int a=d==0?-dy:d==4?dy:d==2?dx:-dx;
-        int b=(d==0||d==4)?dx:dy;
-        if(a<=0)continue;
-        long s=(long)a*a+4l*b*b;
-        if(s<score){score=s;best=i;}
+        if(!Expanded_RegionMap_IsSelectable(rm_region,i))continue;
+        const char *candidate=Expanded_RegionMap_Name(rm_region,i);
+        int cmp=strcmp(candidate,name);
+        int edge=strcmp(candidate,Expanded_RegionMap_Name(rm_region,wrap));
+        if((d==2&&edge<0)||(d==6&&edge>0))wrap=i;
+        if((d==2&&cmp>0)||(d==6&&cmp<0)){
+            int order=next?strcmp(candidate,Expanded_RegionMap_Name(rm_region,next)):0;
+            if(!next||(d==2?order<0:order>0))next=i;
+        }
     }
-    return best;
+    return next?next:wrap;
 }
 static void rm_select(void)
 {
@@ -586,9 +622,10 @@ static int rm_proc(void)
             else if(d==2&&rm_nopt)rm_opt=(rm_opt+1u)%rm_nopt;
             else if(d==6&&rm_nopt)rm_opt=(rm_opt+rm_nopt-1u)%rm_nopt;
         }else{
-            unsigned next=rm_move(rm_focus,d);
-            if(next==rm_focus&&d==4&&rm_nopt){rm_previous=rm_focus;rm_focus=0;}
-            else rm_focus=next;
+            /* Vertical input never changes countries; the existing
+             * continent competition strip remains separately accessible. */
+            if(d==4&&rm_nopt){rm_previous=rm_focus;rm_focus=0;}
+            else if(d==2||d==6)rm_focus=rm_move(rm_focus,d);
         }
         if(rm_focus!=before)rm_refresh();
         rm_cooldown=6;
@@ -599,17 +636,21 @@ static int rm_proc(void)
 void Expanded_WorldMap_SetScope(int enabled)
 {
     scope=!!enabled;armed=ready=0;focus=previous_region=80;global_index=global_count=0;
-    rm_end();rm_art=NULL;rm_region=0u;rm_saved[0]=8u;rm_saved[1]=14u;
+    rm_end();rm_art=NULL;rm_region=0u;memset(rm_saved,0,sizeof rm_saved);
     rm_focus=rm_previous=rm_opt=rm_nopt=rm_global_n=0;
     InputSDL_ClearDebugWorldPickerBack();
 }
 int Expanded_WorldMap_PickerScope(void)
 {
-    return scope&&_currentMenuPtr==(uintptr_t)_selectTeamsMenu;
+    /* START's native club list is part of the same modal for BACK input,
+     * but must never activate the WORLD artwork renderer. */
+    return scope&&(_currentMenuPtr==(uintptr_t)_selectTeamsMenu||
+        (Expanded_StartClubPickerActive()&&_currentMenuPtr==(uintptr_t)_chooseTeamsFriendlyMenu));
 }
 int Expanded_WorldMap_RootActive(void)
 {
-    return Expanded_WorldMap_PickerScope()&&armed&&_teamDepthLevel==0u&&g_expSelectTeamsCountry==254u;
+    return scope&&_currentMenuPtr==(uintptr_t)_selectTeamsMenu&&armed&&
+        _teamDepthLevel==0u&&g_expSelectTeamsCountry==254u;
 }
 int Expanded_WorldMap_BeginRoot(const uint8_t *ids,unsigned n,unsigned globals)
 {

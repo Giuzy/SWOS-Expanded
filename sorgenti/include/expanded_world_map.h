@@ -8,7 +8,8 @@ typedef struct ExpWorldMapCounts {
     int clubs_total, nationals_total; /* distinct families in game catalogue */
 } ExpWorldMapCounts;
 /* Regional indices describe artwork, not a FIFA code. Full name only. */
-enum { EXP_REGION_MAP_MAX=35 };
+/* Same upper bound as the existing native 64-country region selector. */
+enum { EXP_REGION_MAP_MAX=64 };
 typedef struct ExpRegionMapEntry {
     const char *name,*code,*alias;
     int16_t flag_x,flag_y,land_x,land_y;
@@ -21,6 +22,7 @@ typedef struct ExpRegionMapArt {
     const ExpRegionMapEntry *entries;
 } ExpRegionMapArt;
 const ExpRegionMapArt *Expanded_RegionMap_Art(unsigned region);
+int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id);
 typedef struct ExpRegionMapInfo {
     const char *name,*confederation; /* optional already formatted IN ... */
     int leagues,cups,clubs;          /* -1 unavailable; read-only caller */

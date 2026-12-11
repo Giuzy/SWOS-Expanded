@@ -3408,7 +3408,16 @@ static const ExpandedNationalRow *s_expNationalPickerRows[64];
 static uint16_t s_expStartNationalRaw[64];
 static unsigned s_expRegionalListCount;
 unsigned Expanded_RegionalPickerNumber(unsigned idx)
-{return idx<s_expRegionalListCount?idx+1u:0u;}
+{
+    if(idx>=s_expRegionalListCount||!_countryNames[idx])return 0u;
+    unsigned rank=1u;
+    for(unsigned j=0;j<s_expRegionalListCount;++j){
+        if(!_countryNames[j])continue;
+        int c=strcmp((const char *)_countryNames[j],(const char *)_countryNames[idx]);
+        if(c<0||(c==0&&j<idx))++rank;
+    }
+    return rank;
+}
 const char *Expanded_RegionalPickerShortName(unsigned idx)
 {
     if(!Expanded_RegionalPickerNumber(idx) || !ExpandedNational_Active() ||
@@ -4058,7 +4067,7 @@ show_team_picker:
 #ifdef SWOS_SDL_BUILD
     if(mapScope && d7==254u && _teamDepthLevel==0u)
         (void)Expanded_WorldMap_BeginRoot((const uint8_t *)a5,cnCount,_numLeaguesInCountry);
-    else if(mapScope && (d7==82u||d7==83u) && _teamDepthLevel==1u && !nominalCountry)
+    else if(mapScope && Expanded_RegionMap_Art(d7) && _teamDepthLevel==1u && !nominalCountry)
         (void)Expanded_RegionMap_Begin(d7,cnCount,_numLeaguesInCountry);
 #endif
     ShowMenu(_selectTeamsMenu);
@@ -4075,7 +4084,7 @@ show_team_picker:
 #ifdef SWOS_SDL_BUILD
     /* Geographic extras never go through a foreign index in a5. Existing
      * mapped rows retain the exact normal OG SELECT path below. */
-    if(geographicChoice && (d7==82u||d7==83u) && _teamDepthLevel==1u &&
+    if(geographicChoice && Expanded_RegionMap_Art(d7) && _teamDepthLevel==1u &&
        !_exitSelectTeams && (_selectedTeamIndex<0 ||
            Expanded_NationalWorldButtonInactive((unsigned)_selectedTeamIndex))){
         const char *name=Expanded_RegionMap_Name(d7,geographicChoice);
@@ -4458,6 +4467,9 @@ loc_E6F6:
     /* loc_13E734: */
 #ifdef SWOS_SDL_BUILD
     s_pickRegional = 0;
+    /* Returning from the actual club list keeps its parent area menu, but
+     * the selected child area's filter must not survive the BACK. */
+    if(mapScope)s_pickArea=0;
 #endif
     d7 = d6;
     goto loc_E012;

@@ -1,3 +1,21 @@
+## 11/12/2026 — WORLD v419 asset integration evidence
+Exact original CAF/OFC/AFC base blobs and six runtime mask/flag PNGs now included with the existing shared rm_load/art table/picker. 111 territorial masks and all anchors, 114 flag tiles, exact expected SHA256 byte match; source FNV and Asian mask FNV match runtime guards. No new writer or code path introduced in asset recovery; existing native A/B/routing and read-only CE/OG counts unchanged. Stylized cartography limits and RG-T/NP gates in RG PART_07 (v419 complete exact runtime assets). C/SDL/Windows/GP/CAR NOT PROVEN.
+
+## 11/12/2026 — ASIA common regional menu v419 candidate
+Shared art lookup region84, exact 45 mask IDs in verified AFC registry order; 46 AUS, 47 MRI, 48 PNG are art-only external rows (legacy/modern eligibility). Renderer 371d8d362ed7f955b4b5ad822e385dba6732f100 loads exact base+mask hashes and checks anchors, no map flag/land for external Asia entries; picker f9d0ec80060bccb02c79b43955643e1b83bff2f3 era-name sorting and first valid default, IN AFC for OFC AUS modern reference. Existing OG routing, native identity and CE count readers retained. Offline generator e8574d27c974b54b9fbc7b6bfc117389154ee747 and exact compressed mask 1788a35258573747bcc4251beb920b2d395678b7 verified; no runtime/Windows/GP claim. See RG PART_07 v419.
+
+## 11/12/2026 — AFRICA common regional menu v418 candidate
+V shared renderer expanded_world_map.c 9bc60fcc21911200db61c61e99ff4dedf71c3d53 rm_arts/IsSelectable/rm_load/rm_number; cap64 matches native rows, 54/34 catalogue IDs art-only, verified MRI physical84 sport81. Picker 0bcb3e72c653e726511276094d06ecb07bdfca7e Name/rm_find_name/rm_move/rm_begin retains native rows, exact aliases, era sort/rank; teams.c and menu_system.c v417 generic routing unchanged, existing CE/OG readers only. No new UI event loop or sport writer. Offline generator 57358e0d638a9fa500b0addafba3cc5ff972f598 (same rank flag helper as OFC); approved PNG hash, mask limitations and ST/NP in RG PART_07. No runtime certification.
+
+## 11/12/2026 — OCEANIA common regional menu v417 candidate
+Use one shared regional art lookup and saved focus keyed by actual region; existing native SelectTeamsFinalMenu routes supported regions, no new event loop or sport writer. OFC 2627 actual PNG in region85 though file84; AUS in AFC, 9697 original four preserved. Asset generation and validation, exact source and tests RG PART_07.
+
+## 11/12/2026 — WORLD alphabetical numbered countries (v416 candidate)
+Regional rm_focus remains one source for SELECT/highlight/info; alphabetical step excludes GUY/SUR on South via shared IsSelectable and preserves art ID and native rows. Selected flag frame and real land only, no leader renderer. Native rank computed from actual names, no pointer/index rewrite. See RG PART_07. No sport/save writes.
+
+## 11/12/2026 — RG-WORLD-REGIONAL-MAP / START club BACK
+V: PickerScope only covered _selectTeamsMenu while input_sdl B polling may become FIRE in the native club list; native EXIT is ExitChooseTeams2. Native picker MenuProc BACK left _currentKey uncleared, teams loc_E6F6 retained s_pickArea. Candidate scopes input only, keeps renderer exact, consumes BACK and clears child area selection, rebuilds regional row binding each visit. NORTH second-entry cause unknown; BEGIN/READY/SDL logs distinguish gates. No layout or sporting changes. See RG PART_07 v415 for SHA and static checks; Windows/CAR NP.
+
 ## 11/12/2026 — RG-WORLD-REGIONAL-MAP: native alias and area BACK regression
 V rm_find_name rejects the entire region on one unmatched label; native U.S.A. and existing ST. VINCENT short label need exact aliases, not fuzzy matching. V scoped SelectTeamsFinalMenu BACK failed to clear area state used by COUNTRY_DEPTH; proposed fix matches ordinary OG BACK reset. See RG PART_07 v414 for exact source, witnesses and limits. No sporting writer changes.
 

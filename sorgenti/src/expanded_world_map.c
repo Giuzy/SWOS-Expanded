@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "expanded_png.h"
+#include "world.h"
 #include "expanded_world_map_mask.h"
 
 enum { WM_W=1536, WM_H=1024, WM_FIRST=80, WM_N=6 };
@@ -46,14 +47,14 @@ static const ExpRegionMapEntry rm_north[]={
     {"COSTA RICA","CRC",NULL,782,897,840,860,2,{{848,867},{806,886}}},
     {"EL SALVADOR","SLV",NULL,729,897,797,827,2,{{805,834},{750,880}}},
     {"GUATEMALA","GUA",NULL,729,858,775,807,2,{{783,814},{750,841}}},
-    {"GUYANA","GUY",NULL,90,686,-1,-1,0,{{0,0}}},
+    {"GUYANA","GUY",NULL,155,374,-1,-1,0,{{0,0}}},
     {"HONDURAS","HON",NULL,941,819,828,812,2,{{836,819},{917,819}}},
     {"JAMAICA","JAM",NULL,1292,808,1308,774,2,{{1321,781},{1310,791}}},
     {"MEXICO","MEX",NULL,670,720,664,714,0,{{0,0}}},
     {"NICARAGUA","NCA",NULL,941,858,843,838,2,{{851,845},{917,855}}},
     {"PANAMA","PAN",NULL,941,897,870,865,2,{{878,872},{917,887}}},
     {"ST VINCENT AND THE GRENADINES","VIN",NULL,1504,730,1529,845,2,{{1544,852},{1510,747}}},
-    {"SURINAME","SUR","SURINAM",155,686,-1,-1,0,{{0,0}}},
+    {"SURINAME","SUR","SURINAM",221,374,-1,-1,0,{{0,0}}},
     {"UNITED STATES","USA","USA",850,579,842,574,0,{{0,0}}},
     {"ANGUILLA","AIA","ANGUILLA",1557,652,1504,772,3,{{1519,779},{1530,749},{1552,669}}},
     {"ARUBA","ARU","ARUBA",1345,847,1409,856,2,{{1423,863},{1369,852}}},
@@ -77,20 +78,185 @@ static const ExpRegionMapEntry rm_north[]={
     {"BRITISH VIRGIN ISLANDS","VGB","BRITISH VIRGIN",1610,691,1482,769,2,{{1496,776},{1587,708}}},
     {"US VIRGIN ISLANDS","VIR","US VIRGIN IS.",1504,691,1478,771,4,{{1492,778},{1478,749},{1478,711},{1502,708}}},
 };
+/* Approved original OFC PNG, 1671x941. Art IDs are local to the
+ * mask, never packed national IDs. AUS modern is a geographic reference. */
+static const ExpRegionMapEntry rm_oceania[]={
+    {"AMERICAN SAMOA","ASA",NULL,1395,350,1401,390,0,{{0,0}}},
+    {"AUSTRALIA","AUS",NULL,690,555,790,578,0,{{0,0}}},
+    {"COOK ISLANDS","COK",NULL,1435,395,1422,457,0,{{0,0}}},
+    {"FIJI","FIJ",NULL,1185,414,1185,483,0,{{0,0}}},
+    {"NEW CALEDONIA","NCL",NULL,975,478,1006,523,0,{{0,0}}},
+    {"NEW ZEALAND","NZL",NULL,1140,745,1033,780,0,{{0,0}}},
+    {"PAPUA NEW GUINEA","PNG",NULL,840,300,826,297,0,{{0,0}}},
+    {"SAMOA","SAM",NULL,1304,309,1299,354,0,{{0,0}}},
+    {"SOLOMON ISLANDS","SOL",NULL,1094,263,1127,362,0,{{0,0}}},
+    {"TAHITI","TAH",NULL,1532,420,1545,484,0,{{0,0}}},
+    {"TONGA","TGA",NULL,1335,552,1290,568,0,{{0,0}}},
+    {"VANUATU","VAN",NULL,997,399,1040,423,0,{{0,0}}},
+};
+/* CAF artwork IDs follow the 54 sporting CAF registry rows. The first
+ * 34 are exactly the original TEAM.081 ordinals 0..33; Mauritius is CAF
+ * even though its modern packed storage remains TEAM.084. */
+static const ExpRegionMapEntry rm_africa[]={
+    {"ALGERIA","ALG",NULL,745,187,740,185,0,{{0,0}}},
+    {"ANGOLA","ANG",NULL,807,550,800,550,0,{{0,0}}},
+    {"BENIN","BEN",NULL,716,371,704,360,0,{{0,0}}},
+    {"BOTSWANA","BOT",NULL,880,669,888,672,0,{{0,0}}},
+    {"BURKINA FASO","BFA",NULL,668,322,675,325,0,{{0,0}}},
+    {"BURUNDI","BDI",NULL,1019,483,1025,459,0,{{0,0}}},
+    {"CAMEROON","CMR",NULL,789,394,784,394,0,{{0,0}}},
+    {"CONGO","CGO",NULL,815,449,809,443,0,{{0,0}}},
+    {"EGYPT","EGY",NULL,1060,179,1065,180,0,{{0,0}}},
+    {"ETHIOPIA","ETH",NULL,1150,348,1156,349,0,{{0,0}}},
+    {"GABON","GAB",NULL,762,489,761,460,0,{{0,0}}},
+    {"GHANA","GHA",NULL,650,419,659,365,0,{{0,0}}},
+    {"GUINEA","GUI",NULL,567,337,571,345,0,{{0,0}}},
+    {"IVORY COAST","CIV",NULL,625,380,637,377,0,{{0,0}}},
+    {"KENYA","KEN",NULL,1140,425,1136,430,0,{{0,0}}},
+    {"LESOTHO","LES",NULL,952,811,936,782,0,{{0,0}}},
+    {"LIBERIA","LBR",NULL,590,450,578,396,0,{{0,0}}},
+    {"MALAWI","MWI",NULL,1095,582,1044,586,0,{{0,0}}},
+    {"MALI","MLI",NULL,675,274,667,276,0,{{0,0}}},
+    {"MOROCCO","MAR",NULL,680,122,686,130,0,{{0,0}}},
+    {"MOZAMBIQUE","MOZ",NULL,1080,644,1048,644,0,{{0,0}}},
+    {"NIGER","NIG",NULL,812,266,815,268,0,{{0,0}}},
+    {"NIGERIA","NGA",NULL,770,346,764,347,0,{{0,0}}},
+    {"SENEGAL","SEN",NULL,520,267,539,306,0,{{0,0}}},
+    {"SIERRA LEONE","SLE",NULL,541,405,556,367,0,{{0,0}}},
+    {"SOUTH AFRICA","RSA",NULL,861,803,887,799,0,{{0,0}}},
+    {"SUDAN","SDN",NULL,1050,272,1060,265,0,{{0,0}}},
+    {"ESWATINI","SWZ","SWAZILAND",1024,751,985,752,0,{{0,0}}},
+    {"TANZANIA","TAN",NULL,1095,507,1091,506,0,{{0,0}}},
+    {"TOGO","TOG",NULL,705,424,685,371,0,{{0,0}}},
+    {"TUNISIA","TUN",NULL,861,80,844,112,0,{{0,0}}},
+    {"UGANDA","UGA",NULL,1071,402,1073,410,0,{{0,0}}},
+    {"ZAMBIA","ZAM",NULL,950,568,955,570,0,{{0,0}}},
+    {"ZIMBABWE","ZIM",NULL,968,646,968,647,0,{{0,0}}},
+    {"CHAD","CHA",NULL,930,291,930,291,0,{{0,0}}},
+    {"DR CONGO","COD",NULL,930,452,936,454,0,{{0,0}}},
+    {"COMOROS","COM",NULL,1190,518,1183,544,0,{{0,0}}},
+    {"CABO VERDE","CPV",NULL,447,239,448,281,0,{{0,0}}},
+    {"CENTRAL AFRICAN REPUBLIC","CTA","CENTRAL AFR. REP",920,365,918,366,0,{{0,0}}},
+    {"DJIBOUTI","DJI",NULL,1200,297,1174,310,0,{{0,0}}},
+    {"EQUATORIAL GUINEA","EQG","EQUAT. GUINEA",706,501,743,445,0,{{0,0}}},
+    {"ERITREA","ERI",NULL,1156,248,1151,280,0,{{0,0}}},
+    {"GAMBIA","GAM",NULL,469,326,533,321,0,{{0,0}}},
+    {"GUINEA-BISSAU","GNB",NULL,505,365,535,331,0,{{0,0}}},
+    {"LIBYA","LBY",NULL,937,174,924,185,0,{{0,0}}},
+    {"MADAGASCAR","MAD",NULL,1202,631,1204,631,0,{{0,0}}},
+    {"MAURITANIA","MTN",NULL,595,250,602,251,0,{{0,0}}},
+    {"NAMIBIA","NAM",NULL,798,674,808,674,0,{{0,0}}},
+    {"RWANDA","RWA",NULL,990,442,1031,444,0,{{0,0}}},
+    {"SEYCHELLES","SEY",NULL,1342,447,1339,482,0,{{0,0}}},
+    {"SOMALIA","SOM",NULL,1241,365,1219,389,0,{{0,0}}},
+    {"SOUTH SUDAN","SSD",NULL,1030,343,1035,349,0,{{0,0}}},
+    {"SAO TOME AND PRINCIPE","STP","SAO TOME & PRIN.",650,479,691,462,0,{{0,0}}},
+    {"MAURITIUS","MRI",NULL,1350,640,1308,643,0,{{0,0}}},
+};
+enum { RM_AFRICA_LEGACY_N=34, RM_AFRICA_N=54 };
+_Static_assert(sizeof rm_africa/sizeof rm_africa[0]==RM_AFRICA_N,"CAF art count");
+_Static_assert(RM_AFRICA_N<=EXP_REGION_MAP_MAX,"CAF art capacity");
+/* Art IDs 1..45 are the exact approved mask order, 46 is AUS in
+ * 2627, 47/48 preserve the historical Asian file's MRI/PNG entries.
+ * External choices have a flag in the nameplate only, never fake land. */
+static const ExpRegionMapEntry rm_asia[]={
+    {"BAHRAIN","BHR",NULL,725,562,744,546,0,{{0,0}}},
+    {"BANGLADESH","BAN",NULL,990,562,1004,573,0,{{0,0}}},
+    {"BRUNEI","BRU",NULL,1202,718,1189,732,0,{{0,0}}},
+    {"CHINA","CHN",NULL,1149,484,1134,486,0,{{0,0}}},
+    {"HONG KONG","HKG",NULL,1202,601,1209,604,0,{{0,0}}},
+    {"INDIA","IND",NULL,937,562,922,573,0,{{0,0}}},
+    {"INDONESIA","IDN",NULL,1149,757,1171,774,0,{{0,0}}},
+    {"IRAN","IRN",NULL,778,484,767,478,0,{{0,0}}},
+    {"IRAQ","IRQ",NULL,672,484,669,502,0,{{0,0}}},
+    {"JAPAN","JPN",NULL,1361,484,1367,477,0,{{0,0}}},
+    {"JORDAN","JOR",NULL,566,562,537,554,0,{{0,0}}},
+    {"KUWAIT","KUW",NULL,725,523,723,532,0,{{0,0}}},
+    {"LAOS","LAO",NULL,1096,601,1095,591,0,{{0,0}}},
+    {"MALAYSIA","MAS",NULL,1096,718,1080,737,0,{{0,0}}},
+    {"MYANMAR","MYA",NULL,1043,601,1047,618,0,{{0,0}}},
+    {"NORTH KOREA","PRK",NULL,1255,445,1268,455,0,{{0,0}}},
+    {"OMAN","OMA",NULL,725,601,714,619,0,{{0,0}}},
+    {"PAKISTAN","PAK",NULL,778,523,794,533,0,{{0,0}}},
+    {"PHILIPPINES","PHI",NULL,1255,718,1271,720,0,{{0,0}}},
+    {"QATAR","QAT",NULL,778,562,757,568,0,{{0,0}}},
+    {"SAUDI ARABIA","KSA",NULL,566,601,588,595,0,{{0,0}}},
+    {"SINGAPORE","SGP",NULL,1096,757,1090,760,0,{{0,0}}},
+    {"SOUTH KOREA","KOR",NULL,1308,484,1284,478,0,{{0,0}}},
+    {"SRI LANKA","SRI",NULL,937,718,929,714,0,{{0,0}}},
+    {"SYRIA","SYR",NULL,513,523,537,525,0,{{0,0}}},
+    {"CHINESE TAIPEI","TPE","TAIWAN",1255,601,1244,600,0,{{0,0}}},
+    {"UNITED ARAB EMIRATES","UAE","UNITED ARAB EMIS",778,601,764,589,0,{{0,0}}},
+    {"VIETNAM","VIE",NULL,1149,679,1133,679,0,{{0,0}}},
+    {"YEMEN","YEM",NULL,619,718,606,731,0,{{0,0}}},
+    {"AFGHANISTAN","AFG",NULL,831,523,838,518,0,{{0,0}}},
+    {"BHUTAN","BHU",NULL,990,523,1006,518,0,{{0,0}}},
+    {"CAMBODIA","CAM",NULL,1096,679,1107,662,0,{{0,0}}},
+    {"GUAM","GUM",NULL,1414,679,1424,685,0,{{0,0}}},
+    {"KYRGYZSTAN","KGZ",NULL,884,406,907,416,0,{{0,0}}},
+    {"LEBANON","LBN",NULL,460,562,494,557,0,{{0,0}}},
+    {"MACAU","MAC",NULL,1202,640,1197,608,0,{{0,0}}},
+    {"MALDIVES","MDV",NULL,884,718,872,731,0,{{0,0}}},
+    {"MONGOLIA","MNG",NULL,1043,367,1049,368,0,{{0,0}}},
+    {"NEPAL","NEP",NULL,937,523,941,511,0,{{0,0}}},
+    {"PALESTINE","PLE",NULL,513,562,524,566,0,{{0,0}}},
+    {"THAILAND","THA",NULL,1096,640,1083,625,0,{{0,0}}},
+    {"TAJIKISTAN","TJK",NULL,884,445,865,440,0,{{0,0}}},
+    {"TURKMENISTAN","TKM",NULL,831,445,810,429,0,{{0,0}}},
+    {"TIMOR-LESTE","TLS",NULL,1255,835,1259,837,0,{{0,0}}},
+    {"UZBEKISTAN","UZB",NULL,831,406,856,400,0,{{0,0}}},
+    {"AUSTRALIA","AUS",NULL,70,300,-1,-1,0,{{0,0}}},
+    {"MAURITIUS","MRI",NULL,130,300,-1,-1,0,{{0,0}}},
+    {"PAPUA NEW GUINEA","PNG","PAPUA N. GUINEA",190,300,-1,-1,0,{{0,0}}},
+};
+enum { RM_ASIA_MASK_N=45, RM_ASIA_MODERN_N=46, RM_ASIA_N=48 };
+_Static_assert(sizeof rm_asia/sizeof rm_asia[0]==RM_ASIA_N,"Asia art count");
+_Static_assert(RM_ASIA_N<=EXP_REGION_MAP_MAX,"Asia art capacity");
 static const ExpRegionMapArt rm_arts[]={
+    {84u,1664u,936u,RM_ASIA_N,30u,"ASIA",
+     "assets/ui/world/asia.png","assets/ui/world/asia_mask.png",
+     "assets/ui/world/asia_flags.png",rm_asia},
+    {81u,1670u,942u,RM_AFRICA_N,1u,"AFRICA",
+     "assets/ui/world/africa.png","assets/ui/world/africa_mask.png",
+     "assets/ui/world/africa_flags.png",rm_africa},
     {82u,1664u,936u,13u,8u,"SOUTH AMERICA",
      "assets/ui/world/south_america.png","assets/ui/world/south_america_mask.png",
      "assets/ui/world/south_america_flags.png",rm_south},
     {83u,1648u,928u,35u,14u,"NORTH AMERICA",
      "assets/ui/world/north_america.png","assets/ui/world/north_america_mask.png",
-     "assets/ui/world/north_america_flags.png",rm_north}
+     "assets/ui/world/north_america_flags.png",rm_north},
+    {85u,1671u,941u,12u,6u,"OCEANIA",
+     "assets/ui/world/oceania.png","assets/ui/world/oceania_mask.png",
+     "assets/ui/world/oceania_flags.png",rm_oceania}
 };
 const ExpRegionMapArt *Expanded_RegionMap_Art(unsigned region)
 {
-    if(region<82u||region>83u)return NULL;
-    return &rm_arts[region-82u];
+    for(unsigned i=0;i<sizeof rm_arts/sizeof rm_arts[0];++i)
+        if(rm_arts[i].region==region)return &rm_arts[i];
+    return NULL;
 }
-enum { RM_FW=48,RM_FH=34 };
+/* Display-only eligibility; never renumber art masks or native rows. */
+int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id)
+{
+    const ExpRegionMapArt *art=Expanded_RegionMap_Art(region);
+    if(!art||!id||id>art->n)return 0;
+    const char *code=art->entries[id-1u].code;
+    if(region==81u)return World_Current()==WORLD_2627||id<=RM_AFRICA_LEGACY_N;
+    if(region==82u)return strcmp(code,"GUY")&&strcmp(code,"SUR");
+    if(region==84u){
+        if(World_Current()==WORLD_2627)return id<=RM_ASIA_MODERN_N;
+        return id<=29u||id>=47u; /* original 29 mapped + 2 external */
+    }
+    if(region==85u){
+        /* AUS is a geographic reference, not an additional OFC member. */
+        if(World_Current()==WORLD_2627)return 1;
+        /* Original 9697 OCEANIA TEAM file: AUS, FIJ, NZL, SOL only. */
+        return !strcmp(code,"AUS")||!strcmp(code,"FIJ")||
+               !strcmp(code,"NZL")||!strcmp(code,"SOL");
+    }
+    return 1;
+}
+enum { RM_FW=48,RM_FH=34,RM_OUTLINE=1 };
 static SDL_Texture *rm_base,*rm_flags,*rm_flags_dim,*rm_highlight;
 static unsigned char *rm_rgba,*rm_mask,*rm_pixels;
 static unsigned rm_loaded_region,rm_highlight_id;
@@ -258,6 +424,33 @@ int Expanded_WorldMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
 /* Regional assets use one common full-canvas highlight texture. Identical
  * destination rectangle/nearest sampling avoids fractional crop seams.
  * Load immutable PNGs once per region; refresh the overlay only on focus. */
+/* SOUTH black alpha silhouette at load, one padded tile per flag. */
+static unsigned char *rm_outline_flags(const unsigned char *src,unsigned n)
+{
+    const unsigned tw=RM_FW+2u*RM_OUTLINE,th=RM_FH+2u*RM_OUTLINE;
+    const unsigned sw=n*RM_FW,dw=n*tw;
+    unsigned char *dst=(unsigned char *)calloc((size_t)dw*th,4u);
+    if(!dst)return NULL;
+    for(unsigned i=0;i<n;++i)
+        for(unsigned y=0;y<RM_FH;++y)
+            for(unsigned x=0;x<RM_FW;++x){
+                const unsigned char a=src[((size_t)y*sw+i*RM_FW+x)*4u+3u];
+                if(!a)continue;
+                for(unsigned dy=0;dy<=2u*RM_OUTLINE;++dy)
+                    for(unsigned dx=0;dx<=2u*RM_OUTLINE;++dx){
+                        unsigned char *q=dst+((size_t)(y+dy)*dw+i*tw+x+dx)*4u;
+                        if(q[3]<a)q[3]=a;
+                    }
+            }
+    for(unsigned i=0;i<n;++i)
+        for(unsigned y=0;y<RM_FH;++y)
+            for(unsigned x=0;x<RM_FW;++x){
+                const unsigned char *q=src+((size_t)y*sw+i*RM_FW+x)*4u;
+                unsigned char *d=dst+((size_t)(y+RM_OUTLINE)*dw+i*tw+x+RM_OUTLINE)*4u;
+                if(q[3])memcpy(d,q,4u);
+            }
+    return dst;
+}
 static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
 {
     unsigned w=0,h=0,mw=0,mh=0,fw=0,fh=0;
@@ -274,6 +467,17 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
        mw!=w||mh!=h||art->n>EXP_REGION_MAP_MAX||fw!=art->n*RM_FW||fh!=RM_FH)
         goto fail;
     const size_t bytes=(size_t)w*h*4u;
+    if(art->region==81u||art->region==84u||art->region==85u){
+        /* Fail closed if a different local image was used for the mask. */
+        uint32_t hash=2166136261u;
+        for(size_t p=0;p<bytes;++p)hash=(hash^rm_rgba[p])*16777619u;
+        if(hash!=(art->region==81u?0x2643e90du:art->region==84u?0xfb806405u:0x7e0a38c8u))goto fail;
+        if(art->region==84u){
+            uint32_t mask_hash=2166136261u;
+            for(size_t p=0;p<bytes;++p)mask_hash=(mask_hash^rm_mask[p])*16777619u;
+            if(mask_hash!=0xb2f7deb6u)goto fail;
+        }
+    }
     for(size_t p=0;p<bytes;p+=4u){
         unsigned id=rm_mask[p];
         if(id>art->n||rm_mask[p+1]!=id||rm_mask[p+2]!=id||rm_mask[p+3]!=255u)
@@ -289,8 +493,10 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         if(e->land_x<0||e->land_y<0){
             /* Only genuine geographical external references have no local
              * land mask; never manufacture a rectangle of selectable sea. */
-            if(pixels[i]||e->land_x!=-1||e->land_y!=-1||
-               art->region!=83u||(strcmp(e->code,"GUY")&&strcmp(e->code,"SUR")))goto fail;
+            const int external=(art->region==83u&&(!strcmp(e->code,"GUY")||!strcmp(e->code,"SUR")))||
+                (art->region==84u&&i>=RM_ASIA_MASK_N&&
+                 (!strcmp(e->code,"AUS")||!strcmp(e->code,"MRI")||!strcmp(e->code,"PNG")));
+            if(pixels[i]||e->land_x!=-1||e->land_y!=-1||!external)goto fail;
         }else if(!pixels[i]||(unsigned)e->land_x>=w||(unsigned)e->land_y>=h||
                  rm_mask[((size_t)e->land_y*w+(unsigned)e->land_x)*4u]!=i+1u)
             goto fail;
@@ -299,6 +505,12 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
             if(abs(e->flag_x-a->flag_x)<RM_FW&&abs(e->flag_y-a->flag_y)<RM_FH)
                 goto fail;
         }
+    }
+    if(art->region!=83u){
+        unsigned char *outlined=rm_outline_flags(flags,art->n);
+        if(!outlined)goto fail;
+        free(flags);flags=outlined;
+        fw=art->n*(RM_FW+2u*RM_OUTLINE);fh=RM_FH+2u*RM_OUTLINE;
     }
     rm_base=wm_tex(r,rm_rgba,(int)w,(int)h);
     rm_flags=wm_tex(r,flags,(int)fw,(int)fh);
@@ -337,27 +549,11 @@ static int rm_focus_texture(const ExpRegionMapArt *art,unsigned focus)
 }
 static int rm_flag(SDL_Renderer *r,unsigned i,int focused,float x,float y,float sx,float sy)
 {
-    SDL_Rect src={(int)i*RM_FW,0,RM_FW,RM_FH};
-    SDL_FRect dst={x*sx,y*sy,RM_FW*sx,RM_FH*sy};
+    const int pad=rm_loaded_region!=83u?RM_OUTLINE:0;
+    const int fw=RM_FW+2*pad,fh=RM_FH+2*pad;
+    SDL_Rect src={(int)i*fw,0,fw,fh};
+    SDL_FRect dst={(x-pad)*sx,(y-pad)*sy,fw*sx,fh*sy};
     return SDL_RenderCopyF(r,focused?rm_flags:rm_flags_dim,&src,&dst)==0;
-}
-static void rm_leaders(SDL_Renderer *r,const ExpRegionMapArt *art,unsigned focus,float sx,float sy)
-{
-    Uint8 rr,gg,bb,aa;SDL_GetRenderDrawColor(r,&rr,&gg,&bb,&aa);
-    /* Selected leader last and yellow, other links subtle. Coordinates
-     * derived from real island anchors, not a second selection hitbox. */
-    for(unsigned pass=0;pass<2u;++pass)for(unsigned i=0;i<art->n;++i){
-        const ExpRegionMapEntry *e=&art->entries[i];
-        int selected=focus==i+1u;
-        if(selected!=(int)pass||e->leader_n<2u)continue;
-        SDL_FPoint line[4];
-        for(unsigned j=0;j<e->leader_n;++j){
-            line[j].x=e->leader[j][0]*sx;line[j].y=e->leader[j][1]*sy;
-        }
-        SDL_SetRenderDrawColor(r,selected?255:105,selected?228:151,selected?32:208,255);
-        SDL_RenderDrawLinesF(r,line,e->leader_n);
-    }
-    SDL_SetRenderDrawColor(r,rr,gg,bb,aa);
 }
 static void rm_nameplate(SDL_Renderer *r,int x,int y,float sx,float sy)
 {
@@ -374,6 +570,48 @@ static void rm_nameplate(SDL_Renderer *r,int x,int y,float sx,float sy)
     }
     SDL_SetRenderDrawColor(r,rr,gg,bb,aa);
 }
+/* Pixel-stepped yellow arrows; not separate controls or mouse targets. */
+static void rm_arrow(SDL_Renderer *r,int cx,int cy,int right,float sx,float sy)
+{
+    Uint8 rr,gg,bb,aa;SDL_GetRenderDrawColor(r,&rr,&gg,&bb,&aa);
+    for(int pass=0;pass<2;++pass){
+        const int border=pass?0:1;
+        SDL_SetRenderDrawColor(r,pass?255:0,pass?219:0,pass?43:0,255);
+        for(int j=-7;j<=7;++j){
+            int span=15-2*abs(j);
+            int left=right?cx-7:cx+8-span;
+            SDL_FRect row={(left-border)*sx,(cy+j-border)*sy,
+                          (span+2*border)*sx,(1+2*border)*sy};
+            SDL_RenderFillRectF(r,&row);
+        }
+    }
+    SDL_SetRenderDrawColor(r,rr,gg,bb,aa);
+}
+static unsigned rm_number(const ExpRegionMapArt *art,unsigned i)
+{
+    unsigned rank=1;
+    for(unsigned j=0;j<art->n;++j)
+        if(Expanded_RegionMap_IsSelectable(art->region,j+1u)&&
+           strcmp(Expanded_RegionMap_Name(art->region,j+1u),
+                  Expanded_RegionMap_Name(art->region,i+1u))<0)++rank;
+    return rank;
+}
+static void rm_flag_focus(SDL_Renderer *r,float x,float y,float sx,float sy)
+{
+    Uint8 rr,gg,bb,aa;SDL_GetRenderDrawColor(r,&rr,&gg,&bb,&aa);
+    SDL_SetRenderDrawColor(r,255,219,43,255);
+    /* One reference pixel outside the flag silhouette; tight islands
+     * retain their own genuine territorial mask, not a sea highlight. */
+    const float pad=rm_loaded_region!=83u?2.f:1.f;
+    SDL_FRect top={(x-RM_FW*.5f-pad)*sx,(y-RM_FH*.5f-pad)*sy,
+                  (RM_FW+2*pad)*sx,sy};
+    SDL_FRect bottom=top;bottom.y=(y+RM_FH*.5f+pad-1.f)*sy;
+    SDL_FRect left={top.x,top.y,sx,(RM_FH+2*pad)*sy};
+    SDL_FRect right=left;right.x=(x+RM_FW*.5f+pad-1.f)*sx;
+    SDL_RenderFillRectF(r,&top);SDL_RenderFillRectF(r,&bottom);
+    SDL_RenderFillRectF(r,&left);SDL_RenderFillRectF(r,&right);
+    SDL_SetRenderDrawColor(r,rr,gg,bb,aa);
+}
 static void rm_stat(SDL_Renderer *r,ExpWorldMapText text,const char *label,int count,
                     float x,float y,float sx,float sy)
 {
@@ -388,27 +626,33 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
     const ExpRegionMapArt *art=Expanded_RegionMap_Art(region);
     if(!r||!text||!art||focus>art->n||w<=0.f||h<=0.f||!rm_load(r,art))return 0;
     const float sx=w/1664.f,sy=h/936.f;
-    const int north=region==83u;
-    SDL_FRect full={0,0,w,h},legend={(north?12.f:1476.f)*sx,755.f*sy,176.f*sx,96.f*sy};
+    const int north=region==83u,left_panel=region!=82u;
+    SDL_FRect full={0,0,w,h},legend={(left_panel?12.f:1476.f)*sx,755.f*sy,176.f*sx,96.f*sy};
     if(SDL_RenderCopyF(r,rm_base,NULL,&full)<0)return 0;
-    if(focus&&art->entries[focus-1u].land_x>=0){
+    if(Expanded_RegionMap_IsSelectable(region,focus)&&art->entries[focus-1u].land_x>=0){
         if(!rm_focus_texture(art,focus)||SDL_RenderCopyF(r,rm_highlight,NULL,&full)<0)return 0;
     }
-    rm_leaders(r,art,focus,sx,sy);
     for(unsigned i=0;i<art->n;++i){
         const ExpRegionMapEntry *e=&art->entries[i];
+        if(!Expanded_RegionMap_IsSelectable(region,i+1u))continue;
+        if(region==84u&&e->land_x<0)continue; /* selector-only external flag */
         if(!rm_flag(r,i,focus==i+1u,e->flag_x-RM_FW*.5f,e->flag_y-RM_FH*.5f,sx,sy))return 0;
+        if(focus==i+1u)rm_flag_focus(r,e->flag_x,e->flag_y,sx,sy);
     }
     /* Exact same WORLD font, title baseline, sprite size and statistics
      * in both regional screens; the background contains no baked UI. */
     text(r,art->title,832.f,24.f,430.f,sx,sy,2);
-    if(north)text(r,"SOUTH AMERICA",122.5f,640.f,224.f,sx,sy,0);
-    if(focus&&info&&info->name){
-        const int px=north?12:1214,py=north?398:348;
+    if(north)text(r,"SOUTH AMERICA",188.f,326.f,224.f,sx,sy,0);
+    if(Expanded_RegionMap_IsSelectable(region,focus)&&info&&info->name){
+        const int px=left_panel?12:1214,py=left_panel?421:348;
         const float tx=(float)px+176.f;
+        char numbered[96];
+        snprintf(numbered,sizeof numbered,"%u - %s",rm_number(art,focus-1u),info->name);
         rm_nameplate(r,px,py,sx,sy);
-        if(!rm_flag(r,focus-1u,1,px+18.f,py+23.f,sx,sy))return 0;
-        text(r,info->name,px+206.f,py+23.f,276.f,sx,sy,6);
+        rm_arrow(r,px+20,py+39,0,sx,sy);
+        rm_arrow(r,px+332,py+39,1,sx,sy);
+        if(!rm_flag(r,focus-1u,1,px+42.f,py+23.f,sx,sy))return 0;
+        text(r,numbered,px+204.f,py+23.f,212.f,sx,sy,6);
         rm_stat(r,text,"LEAGUES",info->leagues,tx,py+92.f,sx,sy);
         rm_stat(r,text,"CUPS",info->cups,tx,py+128.f,sx,sy);
         rm_stat(r,text,"CLUBS",info->clubs,tx,py+164.f,sx,sy);

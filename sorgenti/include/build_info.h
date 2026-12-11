@@ -414,7 +414,22 @@
  * CE/OG counts. Preserves BRA changes in parent; Windows/gameplay NP. */
 /* v00.13.414: correct reported WORLD geography, exact native regional
  * aliases and clear area-filter state on scoped native BACK. Windows NP. */
-#define SWOS_EXPANDED_VERSION "00.13.414"
+/* v00.13.415: scoped START club BACK, consume native picker BACK key,
+ * reset child area filter and rebind regional map state on every visit.
+ * Windows/SDL repeated-entry reproduction pending. */
+/* v416 candidate: horizontal numbered regional country selection,
+ * South flag outlines, North external flags, no leaders, selected flag
+ * and real land highlight, alphabetical native ordinals. Windows NP. */
+/* v417 candidate: approved OCEANIA art, same regional picker, native
+ * country identity and era-specific AUS membership. Assets require
+ * verified local PNG preparation; Windows build/visual/gameplay NP. */
+/* v418 candidate: approved AFRICA art, shared horizontal numbered picker,
+ * 54 modern / 34 original national choices; local exact PNG generation
+ * required. Windows build/visual/gameplay NOT PROVEN. */
+/* v419 candidate: approved ASIA art and exact mask, 46 modern choices
+ * (AUS selector-only), 31 original; OFC modern AUS geographic IN AFC
+ * reference. Local asset preparation required. Windows/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.419"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -1,3 +1,18 @@
+## 11/12/2026 — WORLD v419 exact regional asset integration
+All CAF/OFC/AFC flags reproduced from existing ranking pixel art and exact mask PNGs included, same 48x34 sprites, black outline and yellow selection frame, common font adapters and baselines unchanged. Static crop/asset checks SI; actual SDL rendering, long-name fit, focus and font scale on Windows NP. No new font or layout. See RG PART_07 v419.
+
+## 11/12/2026 — ASIA common regional menu v419 candidate
+Same v418 common font adapter and title kind2 x832/y24, left nameplate x12/y421 352x80, yellow arrows, numbered full country name kind6, LEAGUES/CUPS/CLUBS kind7 same baselines, A/B legend x12/y755. No text baked into PNG beyond original AFC emblem. Flag sprite 48x34 + shared black outline, 45 map positions/three selector-only entries; all 48 anchors padded separation checked, long-name and actual SDL scale NP. OFC AUS modern IN AFC uses existing confederation text kind7. No new font or layout. RG PART_07 v419.
+
+## 11/12/2026 — AFRICA common regional menu v418 candidate
+Reuse exact v417 renderer and font adapter, no new fonts or baked UI: AFRICA title kind2 x832/y24, left nameplate x12/y421 352x80, same arrow geometry, numbered full country name kind6, LEAGUES/CUPS/CLUBS kind7 same baselines, A/B legend x12/y755, existing continent strip. No visible list. 48x34 base flags with common black outline and selected yellow frame; 54 positions and padded separation statically tested. Fit for long names and actual SDL scale NP; do not shrink global font/change layout to hide an error. See RG PART_07 v418.
+
+## 11/12/2026 — OCEANIA common regional menu v417 candidate
+Same WORLD adapter title kind2 ui_title 22 reference px x832 y24; focus name ui_form kind6 32 px fitted in width212; stats kind7 28 px; left plate x12 y421 size352x80, same yellow arrows/48x34 flags/black outline and A+B legend x12 y755. Scale exact 1671x941 original and mask to common 1664x936 coordinates. Flags sourced from existing ranking pixels and enlarged with subtle wave; visual equivalence not proven. RG PART_07.
+
+## 11/12/2026 — WORLD alphabetical numbered countries (v416 candidate)
+Same WORLD font/fitter; yellow pixel arrow at plate x+20/+332, flag x+42, full numbered name width212; South content 48x34 +1px black outline. North heading y326/flags y374/plate y421. Selected flag yellow frame. Native menu prefix number + dash, existing width/alias guard retained. Visual/long-name readability NP; RG PART_07.
+
 ## 10/12/2026 — v413 common American regional map
 Same WORLD title kind2 ui_title 22 reference px at x832 y24; same focus full country name ui_form kind6 32 px and info kind7 28 px with width fit. Identical 48x34 flags; same 352x80 nameplate. South x1214 y348 and A+B (1476,755,176,96); North x12 y398 and mirrored A+B (12,755,176,96) in common 1664x936 coordinates. Native 1648x928 North artwork and its exact-size mask scale together to same full screen, no new font or baked title. Leader lines and focus colors are renderer only. SDL/Windows visual QA NP. See RG-WORLD-REGIONAL-MAP.
 

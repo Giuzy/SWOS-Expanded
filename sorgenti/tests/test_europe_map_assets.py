@@ -23,10 +23,12 @@ def verify(base, mask, header, source):
     assert [r[1] for r in rows] == CODES
     count = [0]*56
     changed = 0
-    for p, q, original in zip(a.getdata(), m.getdata(), s.getdata()):
+    for idx, (p, q, original) in enumerate(zip(a.getdata(), m.getdata(), s.getdata())):
         rid = q[0]
         assert rid <= 55 and q == (rid, rid, rid, 255)
         if rid:
+            y, x = divmod(idx, 1671)
+            assert x >= 360 and 28 <= y < 941-28  # lossless display translation
             assert p[1] > p[0] and p[1] > p[2]
             assert original[1] > original[0]+25 and original[1] > original[2]+40
         count[rid] += 1
@@ -39,10 +41,10 @@ def verify(base, mask, header, source):
         _, _, fx, fy, x, y = row
         fx, fy, x, y = map(int, (fx, fy, x, y))
         assert m.getpixel((x,y))[0] == i
-        assert 18 <= fx <= 1646 and 54 <= fy <= 875
-        assert not (fx < 383 and 405 < fy < 642)
-        assert not (fx > 1457 and 737 < fy < 870)
-        assert all(abs(fx-u)>=32 or abs(fy-v)>=32 for u,v in positions)
+        assert 20 <= fx <= 1644 and 15 <= fy-28 <= 921
+        assert not (fx < 384 and 345 < fy-28 < 579)
+        assert not (fx > 1456 and 740 < fy-28 < 866)
+        assert all(abs(fx-u)>=40 or abs(fy-v)>=30 for u,v in positions)
         positions.append((fx,fy))
     assert count[49]+count[54]+count[55] == 3456
     print(f'PASS: 55 masks / 49 historic identities, {sum(count[1:])} green pixels, {changed} local border pixels, 55 anchors, 1485 flag pairs, historical union 3456 pixels')

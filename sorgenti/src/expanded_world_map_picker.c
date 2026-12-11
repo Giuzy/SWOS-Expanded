@@ -555,7 +555,6 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
     rm_global_n=globals;rm_nopt=rm_opt=rm_choice=0;
     rm_armed=1;rm_ready=0;rm_release=1;rm_cooldown=0;
     memset(rm_cached_valid,0,sizeof rm_cached_valid);
-    if(region==80u)refresh_counts();else init_counts();
     rm_refresh();InputSDL_ClearDebugWorldPickerBack();
     fprintf(stderr,"[region-map] BEGIN region=%u rows=%u globals=%u focus=%u\n",region,n,globals,rm_focus);
     return 1;
@@ -596,7 +595,7 @@ static void rm_collect_options(void)
 static int rm_draw(SDL_Renderer *r,float w,float h)
 {
     if(!Expanded_RegionMap_Draw(r,w,h,rm_region,rm_focus,&rm_info,
-                                rm_region==80u?&counts[0]:NULL,
+                                NULL,
                                 Expanded_NewCareer_WorldMapText)){
         fprintf(stderr,"[region-map] region %u render failed (ready=%d focus=%u SDL=%s); native picker retained\n",rm_region,rm_ready,rm_focus,SDL_GetError());
         rm_end();return 0;

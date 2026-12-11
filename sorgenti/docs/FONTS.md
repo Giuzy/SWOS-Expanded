@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags and Europe v424
+All map and nameplate flags fit uniformly within 40x30 reference px, original cropped sprite aspect preserved. Generic atlas draw dimensions in CAREER/ranking/native unchanged. Europe title y18, art and anchors up28, plate y360 (counts keep same relative baselines), no UEFA ratios; WORLD fonts/ratios unchanged. Two flag x centres adjusted for spacing; no new font. ST geometry SI; SDL/4K visual NP. RG PART_07.
+
 ## 11/12/2026 — Regional flags v423
 Regional map only: retain actual fitted width, stretch actual height 4/3 around the same centre (maximum reference rectangle 32x32); full-colour focus and grey inactive texture, no yellow flag rectangle. Generic atlas drawing dimensions in CAREER/ranking/native list unchanged. Six European flag anchors adjusted for spacing; same bitmap font, add existing WORLD ratio labels at x188 y294/326/358. 4K rendering and legibility NP; RG PART_07.
 

@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional appearance v424 (supersedes v423 stretch and UEFA ratios)
+User approves larger regional flags retaining original proportions; selected colour and inactive grey retained. European map and state name/counts raised; no aggregate counts in the region. Use existing South America land texture, keep original map geometry, crest, masks, borders and controls. WORLD root ratios, other region layouts and temporary international selector gate unchanged. RG PART_07.
+
 ## 11/12/2026 — Regional appearance v423 (supersedes prior flag frame/continent options)
 User: regional flags retain fitted width, actual height +1/3, selected full colour without yellow rectangle, all others greyed out; selected territory remains highlighted. Europe/Africa use Asian terrain texture; Africa yellow inner coastal outline removed, black coastline remains. UEFA summary on left beneath badge, followed by existing selected-country name and counts. Temporarily remove all international competition entry points from WORLD and geographic regional menus; competitions and other viewers are not disabled. Existing horizontal country navigation, A/B, IDs and masks remain. See RG PART_07 v423; visual QA NP.
 

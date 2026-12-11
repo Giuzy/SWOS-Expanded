@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional maps v424 QA
+Official Windows build only. Verify v424 actual EXE, raised EU map and matched highlight/flags, darker land, left selected-state-only panel, no new ocean seam; all six region flags true proportions and larger, no overlap, 9697/2627 and root WORLD unchanged. RG-T04/05/10/14/16/19/20; ST 217 anchors/4783 pairs and decoded source FNV/bbox SI, full Python PNG test and C/SDL/WIN/GP/CAR NP. No save touched.
+
 ## 11/12/2026 — Regional maps v423 QA
 Use official Windows build workflow only. Verify v423 source/EXE identity, all six maps in both worlds, 4K flag size/colour/spacing, UEFA left ratios, Africa coastal bevel and Europe/Africa terrain. Check horizontal country cycles, back/re-entry, domestic access, no international entry points or hidden focus targets in WORLD/region maps; actual competitions and other viewers remain active. Run existing Europe asset test with updated 32x32 overlap geometry and RG-T04/05/10/14/16/19/20. ST geometry 217/4783 SI; full PNG test and Windows/SDL/GP/CAR NP. No save touched.
 

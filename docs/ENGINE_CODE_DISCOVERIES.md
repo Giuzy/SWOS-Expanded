@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional renderer v424
+`rm_draw_index` uniform fit, `rm_flag` centres 40x30; generic Shiny draw unchanged. `rm_texture_land` uses pinned SA patch for Europe and Asia for Africa. `rm_raise_europe` translates base/mask together after validation; `rm_focus_texture` reads translated mask with existing historical union. Regional aggregate reader removed from draw and Begin; root `refresh_counts` retained. No sporting writer. RG PART_07.
+
 ## 11/12/2026 — Regional map v423 renderer/picker
 V `rm_flag` stretches fitted flag height only; `rm_draw_index` generic sizing unchanged. `rm_load` verifies source PNG/mask then applies `rm_texture_land` only to regions 80/81 using the verified Asian patch; existing territory masks/cache unaffected. `rm_collect_options` and root `global_count` obey one temporary UI gate; no hidden international target in graphical maps. UEFA counts reuse `refresh_counts` and `wm_ratio`; no new writer or sporting ID. Six Europe flag centres shifted, land anchors unchanged. ST geometry pass, visual/runtime NP; see RG PART_07.
 

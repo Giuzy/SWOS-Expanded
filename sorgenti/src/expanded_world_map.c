@@ -263,7 +263,7 @@ int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id)
     }
     return 1;
 }
-enum { RM_MAP_FH=RM_FH*4/3 }; /* max stretched flag height */
+enum { RM_MAP_FW=40, RM_MAP_FH=30, RM_EU_RAISE=28, RM_EU_MAP_LEFT=360 };
 static uint16_t rm_flag_slots[EXP_REGION_MAP_MAX];
 static SDL_Renderer *rm_flags_owner;
 static SDL_Rect rm_flag_rect[SHINY_COUNT];
@@ -484,15 +484,16 @@ fail:
             path,fw,fh,(unsigned)hash,SDL_GetError());
     free(flags);rm_destroy_flags();return 0;
 }
-/* Use the exact existing Asian land texture. The source PNGs and masks
- * stay immutable and are checked before this presentation-only transform. */
+/* Europe uses the existing South American land texture; Africa retains
+ * the Asian texture. Pinned original PNGs and masks remain immutable. */
 static int rm_texture_land(unsigned char *rgba,unsigned w,unsigned h,unsigned region)
 {
     if(region!=80u&&region!=81u)return 1;
     unsigned tw=0,th=0;
-    unsigned char *sample=Expanded_PNG_LoadRGBA("assets/ui/world/asia.png",&tw,&th);
+    const int europe=region==80u;
+    unsigned char *sample=Expanded_PNG_LoadRGBA(europe?"assets/ui/world/south_america.png":"assets/ui/world/asia.png",&tw,&th);
     if(!sample||tw!=1664u||th!=936u||
-       rm_hash(sample,(size_t)tw*th*4u)!=0xfb806405u){
+       rm_hash(sample,(size_t)tw*th*4u)!=(europe?0x8f13c523u:0xfb806405u)){
         free(sample);return 0;
     }
     for(unsigned y=0;y<h;++y)for(unsigned x=380u;x<w;++x){
@@ -503,10 +504,29 @@ static int rm_texture_land(unsigned char *rgba,unsigned w,unsigned h,unsigned re
         const int rim=region==81u&&r>=100u&&g>=140u&&b<110u&&
                       r*5u>=g*3u&&r<=g+35u;
         if(!interior&&!rim)continue;
-        const unsigned char *t=sample+((size_t)(176u+(y%64u))*tw+1056u+(x%64u))*4u;
+        const unsigned char *t=sample+((size_t)((europe?380u:176u)+(y%64u))*tw+(europe?900u:1056u)+(x%64u))*4u;
         p[0]=t[0];p[1]=t[1];p[2]=t[2];
     }
     free(sample);return 1;
+}
+/* Lift the European map and its exact selection mask together, keeping
+ * the left crest and panel background stationary. Only ocean is discarded;
+ * original asset/anchor validation happens before this display transform. */
+static int rm_raise_europe(unsigned char *rgba,unsigned char *mask,unsigned w,unsigned h)
+{
+    if(w!=1671u||h!=941u)return 0;
+    for(unsigned y=0;y<h;++y)for(unsigned x=0;x<w;++x)
+        if(mask[((size_t)y*w+x)*4u]&&
+           (x<RM_EU_MAP_LEFT||y<RM_EU_RAISE||y>=h-RM_EU_RAISE))return 0;
+    const size_t row=(w-RM_EU_MAP_LEFT)*4u;
+    for(unsigned y=0;y<h-RM_EU_RAISE;++y){
+        const size_t dst=((size_t)y*w+RM_EU_MAP_LEFT)*4u;
+        const size_t src=((size_t)(y+RM_EU_RAISE)*w+RM_EU_MAP_LEFT)*4u;
+        memmove(rgba+dst,rgba+src,row);
+        memmove(mask+dst,mask+src,row);
+    }
+    /* The untouched bottom rows are ocean (mask preflight above). */
+    return 1;
 }
 static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
 {
@@ -557,8 +577,9 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         why="FLAG_CODE";if(slot<0)goto fail;
         rm_flag_slots[i]=(uint16_t)slot;
         why="FLAG_POSITION";
-        if(e->flag_x<RM_FW/2||e->flag_x>1664-RM_FW/2||
-           e->flag_y<RM_MAP_FH/2||e->flag_y>936-RM_MAP_FH/2||e->leader_n>4u)goto fail;
+        const int display_y=e->flag_y-(art->region==80u?RM_EU_RAISE:0);
+        if(e->flag_x<RM_MAP_FW/2||e->flag_x>1664-RM_MAP_FW/2||
+           display_y<RM_MAP_FH/2||display_y>936-RM_MAP_FH/2||e->leader_n>4u)goto fail;
         why="MASK_ANCHOR";
         if(e->land_x<0||e->land_y<0){
             const int external=(art->region==83u&&(!strcmp(e->code,"GUY")||!strcmp(e->code,"SUR")))||
@@ -571,7 +592,7 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         why="FLAG_OVERLAP";
         for(unsigned j=0;j<i;++j){
             const ExpRegionMapEntry *a=&art->entries[j];
-            if(abs(e->flag_x-a->flag_x)<RM_FW&&abs(e->flag_y-a->flag_y)<RM_MAP_FH)
+            if(abs(e->flag_x-a->flag_x)<RM_MAP_FW&&abs(e->flag_y-a->flag_y)<RM_MAP_FH)
                 goto fail;
         }
     }
@@ -589,6 +610,9 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
     bad_id=0;
     why="COMMON_FLAGS";if(!rm_load_flags(r,art->flags))goto fail;
     why="LAND_TEXTURE";if(!rm_texture_land(rm_rgba,w,h,art->region))goto fail;
+    if(art->region==80u){
+        why="EUROPE_RAISE";if(!rm_raise_europe(rm_rgba,rm_mask,w,h))goto fail;
+    }
     why="BASE_TEXTURE";rm_base=wm_tex(r,rm_rgba,(int)w,(int)h);
     why="BASE_TEXTURE";if(!rm_base)goto fail;
     rm_highlight=SDL_CreateTexture(r,SDL_PIXELFORMAT_ABGR8888,SDL_TEXTUREACCESS_STREAMING,
@@ -621,25 +645,27 @@ static int rm_focus_texture(const ExpRegionMapArt *art,unsigned focus)
     if(SDL_UpdateTexture(rm_highlight,NULL,rm_pixels,(int)art->w*4)<0)return 0;
     rm_highlight_id=focus;rm_highlight_legacy=legacy;return 1;
 }
-static int rm_draw_index(SDL_Renderer *r,unsigned index,int focused,float x,float y,float w,float h,float stretch_y)
+static int rm_draw_index(SDL_Renderer *r,unsigned index,int focused,float x,float y,float w,float h)
 {
     unsigned slot=rm_flag_cell(index,World_Current()==WORLD_2627);
     if(slot>=SHINY_COUNT||w<=0||h<=0||!rm_load_flags(r,SHINY_ATLAS_PATH))return 0;
     SDL_Rect src=rm_flag_rect[slot];
     float scale=w/src.w;
     if(h/src.h<scale)scale=h/src.h;
-    float dw=src.w*scale,dh=src.h*scale*stretch_y;
+    float dw=src.w*scale,dh=src.h*scale;
     SDL_FRect dst={x+(w-dw)*.5f,y+(h-dh)*.5f,dw,dh};
     return SDL_RenderCopyF(r,focused?rm_flags:rm_flags_dim,&src,&dst)==0;
 }
 int Expanded_ShinyFlag_Draw(SDL_Renderer *r,const char *code,float x,float y,float w,float h,int focused)
 {
     int index=rm_flag_slot(code);
-    return index>=0&&rm_draw_index(r,(unsigned)index,focused,x,y,w,h,1.f);
+    return index>=0&&rm_draw_index(r,(unsigned)index,focused,x,y,w,h);
 }
 static int rm_flag(SDL_Renderer *r,unsigned i,int focused,float x,float y,float sx,float sy)
 {
-    return rm_draw_index(r,rm_flag_slots[i],focused,x*sx,y*sy,RM_FW*sx,RM_FH*sy,4.f/3.f);
+    return rm_draw_index(r,rm_flag_slots[i],focused,
+                         (x-RM_MAP_FW*.5f)*sx,(y-RM_MAP_FH*.5f)*sy,
+                         RM_MAP_FW*sx,RM_MAP_FH*sy);
 }
 static void rm_nameplate(SDL_Renderer *r,int x,int y,float sx,float sy)
 {
@@ -706,26 +732,22 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
         const ExpRegionMapEntry *e=&art->entries[i];
         if(!Expanded_RegionMap_IsSelectable(region,i+1u))continue;
         if(region==84u&&e->land_x<0)continue; /* selector-only external flag */
-        if(!rm_flag(r,i,focus==i+1u,e->flag_x-RM_FW*.5f,e->flag_y-RM_FH*.5f,sx,sy))return 0;
+        if(!rm_flag(r,i,focus==i+1u,e->flag_x,
+                    e->flag_y-(region==80u?RM_EU_RAISE:0),sx,sy))return 0;
     }
-    /* Same approved WORLD font and title/statistics baselines; shared
-     * smaller sprite atlas in every region. North alone mirrors A/B. */
-    text(r,art->title,832.f,24.f,430.f,sx,sy,2);
+    /* Same WORLD font; regional flag aspect is preserved. */
+    (void)region_counts; /* WORLD alone displays the aggregate ratios. */
+    text(r,art->title,832.f,region==80u?18.f:24.f,430.f,sx,sy,2);
     if(north)text(r,"SOUTH AMERICA",188.f,326.f,224.f,sx,sy,0);
-    if(region==80u&&region_counts){
-        wm_ratio(r,text,"FEDERATIONS:",region_counts->federations,region_counts->official,188.f,294.f,340.f,sx,sy);
-        wm_ratio(r,text,"COMPETITIONS CLUB:",region_counts->clubs,region_counts->clubs_total,188.f,326.f,340.f,sx,sy);
-        wm_ratio(r,text,"COMPETITIONS NATIONALS:",region_counts->nationals,region_counts->nationals_total,188.f,358.f,340.f,sx,sy);
-    }
     if(Expanded_RegionMap_IsSelectable(region,focus)&&info&&info->name){
-        const int px=left_panel?12:1214,py=left_panel?421:348;
+        const int px=left_panel?12:1214,py=region==80u?360:(left_panel?421:348);
         const float tx=(float)px+176.f;
         char numbered[96];
         snprintf(numbered,sizeof numbered,"%u - %s",rm_number(art,focus-1u),info->name);
         rm_nameplate(r,px,py,sx,sy);
         rm_arrow(r,px+20,py+39,0,sx,sy);
         rm_arrow(r,px+332,py+39,1,sx,sy);
-        if(!rm_flag(r,focus-1u,1,px+50.f,py+28.f,sx,sy))return 0;
+        if(!rm_flag(r,focus-1u,1,px+66.f,py+40.f,sx,sy))return 0;
         text(r,numbered,px+204.f,py+23.f,212.f,sx,sy,6);
         rm_stat(r,text,"LEAGUES",info->leagues,tx,py+92.f,sx,sy);
         rm_stat(r,text,"CUPS",info->cups,tx,py+128.f,sx,sy);

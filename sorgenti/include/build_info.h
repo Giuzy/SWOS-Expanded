@@ -440,7 +440,10 @@
  * Europe/Africa Asian land texture, no Africa yellow rim, Europe summary,
  * temporary WORLD/region international option suppression.
  * Static geometry/source checks; Windows/SDL/gameplay NP. */
-#define SWOS_EXPANDED_VERSION "00.13.423"
+/* v424: regional flags larger, true aspect fit; Europe map raised,
+ * South America land texture, selected-country panel only.
+ * Static geometry/source checks; Windows/SDL/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.424"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

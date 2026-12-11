@@ -8,7 +8,7 @@ enum { RM_EUROPE_LEGACY_N=49, RM_EUROPE_N=55,
 #define RM_EUROPE_BASE_FNV 0x63f8fba9u
 #define RM_EUROPE_MASK_FNV 0x38f020bfu
 static const ExpRegionMapEntry rm_europe[]={
-    {"ALBANIA","ALB",NULL,964,750,968,754,0,{{0,0}}},
+    {"ALBANIA","ALB",NULL,959,750,968,754,0,{{0,0}}},
     {"ARMENIA","ARM",NULL,1294,677,1299,681,0,{{0,0}}},
     {"AUSTRIA","AUT",NULL,885,606,889,609,0,{{0,0}}},
     {"AZERBAIJAN","AZE",NULL,1374,688,1380,692,0,{{0,0}}},
@@ -52,7 +52,7 @@ static const ExpRegionMapEntry rm_europe[]={
     {"SLOVENIA","SVN",NULL,874,643,878,646,0,{{0,0}}},
     {"SPAIN","ESP",NULL,508,740,510,744,0,{{0,0}}},
     {"SWEDEN","SWE",NULL,964,275,968,276,0,{{0,0}}},
-    {"SWITZERLAND","SUI",NULL,784,612,787,615,0,{{0,0}}},
+    {"SWITZERLAND","SUI",NULL,779,612,787,615,0,{{0,0}}},
     {"TURKEY","TUR",NULL,1197,761,1202,765,0,{{0,0}}},
     {"UKRAINE","UKR",NULL,1166,564,1171,567,0,{{0,0}}},
     {"WALES","WAL",NULL,575,483,577,486,0,{{0,0}}},

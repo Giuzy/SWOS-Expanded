@@ -14,6 +14,7 @@ enum { WM_W=1536, WM_H=1024, WM_FIRST=80, WM_N=6 };
 #include "expanded_world_map.h"
 #include "expanded_world_flag_atlas.h"
 #include "expanded_world_map_north_inset.h"
+#include "expanded_world_map_europe.h"
 /* Shared existing bitmap-font renderer adapter: x is centred; y is top;
  * max_width and x/y are 1664x936 reference units, sx/sy are output scales.
  * kind: 0 info, 1 small yellow focus name, 2 small white WORLD title.
@@ -215,6 +216,9 @@ enum { RM_ASIA_MASK_N=45, RM_ASIA_MODERN_N=46, RM_ASIA_N=48 };
 _Static_assert(sizeof rm_asia/sizeof rm_asia[0]==RM_ASIA_N,"Asia art count");
 _Static_assert(RM_ASIA_N<=EXP_REGION_MAP_MAX,"Asia art capacity");
 static const ExpRegionMapArt rm_arts[]={
+    {80u,1671u,941u,RM_EUROPE_N,1u,"EUROPE",
+     "assets/ui/world/europe.png","assets/ui/world/europe_mask.png",
+     SHINY_ATLAS_PATH,rm_europe},
     {84u,1664u,936u,RM_ASIA_N,30u,"ASIA",
      "assets/ui/world/asia.png","assets/ui/world/asia_mask.png",
      SHINY_ATLAS_PATH,rm_asia},
@@ -243,6 +247,7 @@ int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id)
     const ExpRegionMapArt *art=Expanded_RegionMap_Art(region);
     if(!art||!id||id>art->n)return 0;
     const char *code=art->entries[id-1u].code;
+    if(region==80u)return World_Current()==WORLD_2627||id<=RM_EUROPE_LEGACY_N;
     if(region==81u)return World_Current()==WORLD_2627||id<=RM_AFRICA_LEGACY_N;
     if(region==82u)return strcmp(code,"GUY")&&strcmp(code,"SUR");
     if(region==84u){
@@ -264,6 +269,7 @@ static SDL_Rect rm_flag_rect[SHINY_COUNT];
 static SDL_Texture *rm_base,*rm_flags,*rm_flags_dim,*rm_highlight;
 static unsigned char *rm_rgba,*rm_mask,*rm_pixels;
 static unsigned rm_loaded_region,rm_highlight_id;
+static int rm_highlight_legacy;
 static void rm_destroy(void)
 {
     if(rm_base)SDL_DestroyTexture(rm_base);
@@ -272,6 +278,7 @@ static void rm_destroy(void)
     free(rm_rgba);free(rm_mask);free(rm_pixels);
     rm_rgba=rm_mask=rm_pixels=NULL;
     rm_loaded_region=rm_highlight_id=0u;
+    rm_highlight_legacy=0;
 }
 
 /* The common flag textures belong to the renderer, not to one region. */
@@ -492,6 +499,11 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
     why="ASSET_DIMENSIONS";if(w!=art->w||h!=art->h||mw!=w||mh!=h||
                             art->n>EXP_REGION_MAP_MAX)goto fail;
     const size_t bytes=(size_t)w*h*4u;
+    if(art->region==80u){
+        hash=rm_hash(rm_rgba,bytes);mask_hash=rm_hash(rm_mask,bytes);
+        why="BASE_HASH";if(hash!=RM_EUROPE_BASE_FNV)goto fail;
+        why="MASK_HASH";if(mask_hash!=RM_EUROPE_MASK_FNV)goto fail;
+    }
     if(art->region==81u||art->region==83u||art->region==84u||art->region==85u){
         /* Exact originals, before the approved North inset-only transform. */
         const uint32_t expected=art->region==81u?0x2643e90du:
@@ -567,18 +579,20 @@ fail:
 }
 static int rm_focus_texture(const ExpRegionMapArt *art,unsigned focus)
 {
-    if(rm_highlight_id==focus)return 1;
+    const int legacy=art->region==80u&&World_Current()!=WORLD_2627;
+    if(rm_highlight_id==focus&&rm_highlight_legacy==legacy)return 1;
     const size_t bytes=(size_t)art->w*art->h*4u;
     memset(rm_pixels,0,bytes);
     for(size_t p=0;p<bytes;p+=4u){
         unsigned g=rm_rgba[p+1];
-        if(rm_mask[p]!=focus)continue;
+        if(art->region==80u ? !rm_europe_mask_matches(focus,rm_mask[p],legacy) :
+                            rm_mask[p]!=focus)continue;
         rm_pixels[p]=wm_clamp(g*123u/100u+12u);
         rm_pixels[p+1]=wm_clamp(g*108u/100u+5u);
         rm_pixels[p+2]=rm_rgba[p+2]/4u;rm_pixels[p+3]=255u;
     }
     if(SDL_UpdateTexture(rm_highlight,NULL,rm_pixels,(int)art->w*4)<0)return 0;
-    rm_highlight_id=focus;return 1;
+    rm_highlight_id=focus;rm_highlight_legacy=legacy;return 1;
 }
 static int rm_draw_index(SDL_Renderer *r,unsigned index,int focused,float x,float y,float w,float h)
 {

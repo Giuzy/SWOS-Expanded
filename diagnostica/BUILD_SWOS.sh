@@ -55,7 +55,7 @@ done
 }
 # The regional renderer uses one common atlas and the exact base/mask pair.
 # In particular, fail the build early if an Asia PNG was not deployed.
-for region in south_america north_america africa asia oceania; do
+for region in europe south_america north_america africa asia oceania; do
   for art in "$region.png" "${region}_mask.png"; do
     [[ -s "$game/assets/ui/world/$art" ]] || {
       echo "ERRORE: manca asset regionale assets/ui/world/$art" >&2; exit 1

@@ -1,3 +1,6 @@
+## 11/12/2026 — EUROPE v422 asset gate
+Official BUILD_SWOS.sh now requires six base/mask pairs and common Shiny atlas. Offline `python sorgenti/tests/test_europe_map_assets.py` verifies pinned source, actual PNGs, all 55 IDs/anchors, flag geometry and 80-pixel local edit. This does not substitute for Windows build/gameplay. RG PART_07.
+
 ## 11/12/2026 — WORLD regional asset gate v420 candidate
 BUILD_SWOS.sh checks all five regional base/mask pairs and shared region_flags.png exist before compile (exact decoded guard in rm_load); missing Asia asset no longer silently passes the build gate. For a regional render refusal capture [region-map] reason/path/dim/hash/id/xy and native row mismatch; never bypass the guard. Offline atlas generator accepts the pinned MIT source sheet, no download at runtime. ST/ISO evidence and limitations RG PART_07; no Windows build or gameplay done here. Preserve Claude COL and reconcile build stamp before authorized commit.
 

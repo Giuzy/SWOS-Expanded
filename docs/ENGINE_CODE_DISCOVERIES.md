@@ -1,3 +1,6 @@
+## 11/12/2026 — EUROPE geographic menu v422
+Shared rm_arts region80, exact 55 FIFA/legacy ordinal mapping and RGBA FNV guards; existing native picker path and readonly counts reused. rm_europe_mask_matches projects SRB/KOS/MNE as one historical YUG highlight, era-aware cache; no new IDs/writer. Offline tests SI; full C/SDL/WIN/GP/CAR NP. RG PART_07.
+
 ## 11/12/2026 — WORLD regional v420 candidate: shared sprite cache, inset transform and diagnostics
 Single compact code-indexed atlas (212 x 32x24 sprites incl UEFA) cached per renderer, dim texture generated once; no runtime network/new deps. rm_load validates exact regional base/mask and shared atlas, fails with specific reason and paths/hashes. NA exact old inset transform in expanded_world_map_north_inset.h moves detail/base+mask +30px without scale, preflight before write, anchor check after; 33/33 anchors and all mask counts retained in actual asset model, ISO helper PASS. rm_find_native_row uses actual packed country pointer/FIFA only when exact label missing; Asia failure root cause still unknown (repo base/mask verified), no fabricated fix certification. No CE/OG/legacy writer changes or WORLD root graph/Draw change. See RG PART_07 v420 for hashes, asset source/license, tests and limits. Windows/SDL/GP/CAR NP.
 

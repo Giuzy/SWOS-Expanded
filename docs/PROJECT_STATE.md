@@ -1,3 +1,6 @@
+## 11/12/2026 — EUROPE v00.13.422
+Sixth geographic selector uses approved art and 55 disjoint validated masks, 49 original 9697 choices, YUGOSLAVIA union and common Shiny flags/controls/native routing. Exact PNGs included; offline asset and isolated helper tests SI. Full C/SDL/Windows/GP/CAR NOT PROVEN. RG PART_07 v422.
+
 ## 11/12/2026 — v00.13.421 menu source candidate reconciled after COL
 Shared Shiny64 atlas, five geographic region selectors, CAREER nationality and FIFA ranking, North inset and approved native routing fixes reconciled on COL v420 1aef0dcf. All 28 prepared paths verified; COL regression additions preserved. Europe remains native menu until its approved art has verified 55 masks/anchors and native mapping; no geographic runtime activation. C/SDL/Windows build, gameplay and CAR NOT PROVEN. See RG PART_07 and deposit #2.
 

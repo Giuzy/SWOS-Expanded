@@ -272,6 +272,9 @@ const char *Expanded_RegionMap_Name(unsigned region,unsigned id)
     if(!a||id<1u||id>a->n)return NULL;
     const ExpRegionMapEntry *e=&a->entries[id-1u];
     if(World_Current()!=WORLD_2627){
+        if(region==80u&&!strcmp(e->code,"SRB"))return "YUGOSLAVIA";
+        if(region==80u&&!strcmp(e->code,"CZE"))return "CZECH REPUBLIC";
+        if(region==80u&&!strcmp(e->code,"MKD"))return "MACEDONIA";
         if(region==81u&&!strcmp(e->code,"SWZ"))return "SWAZILAND";
         if(region==84u&&!strcmp(e->code,"TPE"))return "TAIWAN";
     }
@@ -284,6 +287,11 @@ static unsigned rm_find_name(const ExpRegionMapArt *a,const char *s)
         const ExpRegionMapEntry *e=&a->entries[i];
         if(!strcmp(s,e->name)||(e->alias&&!strcmp(s,e->alias)))return i+1u;
         /* Exact existing OG labels, not fuzzy country-name inference. */
+        if(a->region==80u){
+            if(!strcmp(e->code,"CZE")&&!strcmp(s,"CZECH REPUBLIC"))return i+1u;
+            if(!strcmp(e->code,"MKD")&&!strcmp(s,"MACEDONIA"))return i+1u;
+            if(!strcmp(e->code,"IRL")&&!strcmp(s,"IRELAND"))return i+1u;
+        }
         if(!strcmp(e->code,"USA")&&!strcmp(s,"U.S.A."))return i+1u;
         if(!strcmp(e->code,"VIN")&&!strcmp(s,"ST. VINCENT"))return i+1u;
     }
@@ -520,7 +528,7 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
         /* Never hide an unmatched real native row or map it to another
          * nation. Leave existing OG screen intact on a catalogue mismatch. */
         if(!id||rm_rows[id-1u]>=0||
-           ((region==81u||region==84u||region==85u)&&!Expanded_RegionMap_IsSelectable(region,id))){
+           ((region==80u||region==81u||region==84u||region==85u)&&!Expanded_RegionMap_IsSelectable(region,id))){
             fprintf(stderr,"[region-map] native row mismatch region=%u row=%u name=%s id=%u\n",
                     region,i,_countryNames[i]?(const char *)_countryNames[i]:"(null)",id);
             return 0;

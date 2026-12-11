@@ -1,3 +1,6 @@
+## 11/12/2026 — EUROPE approved regional menu
+Same common geographic screen (title, left nameplate, yellow horizontal arrows, counts, Shiny 32x24, A/B bottom right, continent options), 55 modern and 49 historical national choices. Local border corrections only; stylized geometry is presentation, not sporting data. Historic YUG group uses original native identity. No WORLD root or OG flow change. RG PART_07 v422.
+
 ## 11/12/2026 — Europe regional silhouette: source constraint
 User requires extracting the existing WORLD Europe silhouette pixel-for-pixel. Use authoritative region80 mask, uniform nearest-neighbor enlargement only; no new drawing of visible coast or change to WORLD. UEFA crest and plaque obscure land in the original; closed-hole fill is only a preview, the open plaque/coast section needs review before reconstruction. No new layout, control, sporting membership or boundary decision. Exact crop and tests in RG PART_07; no new Europe runtime menu yet.
 

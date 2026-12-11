@@ -433,7 +433,10 @@
  * five regional maps, North exact inset shift/bevel, A/B positions and native
  * routing/asset diagnostics; COL v420 preserved. Europe geographic UI pending.
  * Windows/SDL/gameplay/CAR NOT PROVEN. */
-#define SWOS_EXPANDED_VERSION "00.13.421"
+/* v422: shared EUROPE geographic selector (55 modern / 49 historic), exact
+ * audited art and mask, native routing, era-specific Yugoslavia union.
+ * Offline asset/isolated helper tests PASS; Windows/SDL/gameplay/CAR NP. */
+#define SWOS_EXPANDED_VERSION "00.13.422"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

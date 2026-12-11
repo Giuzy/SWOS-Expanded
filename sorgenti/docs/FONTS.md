@@ -1,3 +1,6 @@
+## 11/12/2026 — WORLD regional corrections v420 candidate
+All flags use one 32x24 tile incl dark outline, shared atlas source/slot mapping, yellow focus frame 1px beyond tile, same nameplate center for smaller sprite. No new font or text changes. A/B legend reference x1476/y755 176x96 as WORLD for SA/CAF/AFC/OFC; NA only x12. North inset x1188..1637 native (1648x928), 6px dark/cyan bevel, no island scaling and 22 flag centers padded from frame. Root WORLD exact renderer unchanged. ST/ISO crop geometry verified; actual SDL rendering/long-name fit/Windows GP NP. RG PART_07 v420.
+
 ## 11/12/2026 — WORLD v419 exact regional asset integration
 All CAF/OFC/AFC flags reproduced from existing ranking pixel art and exact mask PNGs included, same 48x34 sprites, black outline and yellow selection frame, common font adapters and baselines unchanged. Static crop/asset checks SI; actual SDL rendering, long-name fit, focus and font scale on Windows NP. No new font or layout. See RG PART_07 v419.
 

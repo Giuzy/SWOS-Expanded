@@ -3,6 +3,7 @@
  * the CE civil day. Native packed menu (_expandedNationRankingMenu) with the
  * original SWOS font and menu palette; rows painted after the entries. */
 #include "expanded_fifa_ranking.h"
+#include "expanded_world_map.h"
 #include "expanded_universal_world_catalog.h"
 #include "team_db.h"
 #include "squad_extras.h"
@@ -161,29 +162,6 @@ static uint8_t nr_nearest(unsigned r,unsigned g,unsigned b)
     }
     return best;
 }
-/* flag colour letters -> nearest menu palette index (same table as the
- * generator tools/fifa_ranking/build_fifa_nations.py) */
-static int nr_flag_colour(char c)
-{
-    static const struct {char c;uint8_t r,g,b;} k[]={
-        {'R',200,16,46},{'W',255,255,255},{'B',0,36,125},{'U',0,87,183},
-        {'L',100,170,230},{'G',0,130,60},{'Y',250,205,0},{'K',0,0,0},
-        {'O',240,120,0},{'M',130,20,45},{'N',140,90,40},{'S',160,160,160}};
-    static int cache[16],ready;
-    unsigned i;
-    if(!ready){for(i=0;i<sizeof k/sizeof k[0];++i)cache[i]=nr_nearest(k[i].r,k[i].g,k[i].b);ready=1;}
-    for(i=0;i<sizeof k/sizeof k[0];++i)if(k[i].c==c)return cache[i];
-    return -1;                 /* 'T' transparent: the OG row box shows */
-}
-static void nr_flag(int x,int y,const char *px)
-{
-    int r,c;
-    for(r=0;r<EXP_FIFA_FLAG_H;++r)
-        for(c=0;c<EXP_FIFA_FLAG_W;++c) {
-            const int col=nr_flag_colour(px[r*EXP_FIFA_FLAG_W+c]);
-            if(col>=0)FillRectangle((uint16_t)(x+c),(uint16_t)(y+r),1,1,(uint16_t)col);
-        }
-}
 /* small 5x3 triangle: up (gained) or down (lost) */
 static void nr_arrow(int x,int y,int up,uint16_t col)
 {
@@ -207,6 +185,17 @@ static int32_t nr_today(void)
     return r?r->scheduler.clock.day_index:INT32_MIN;
 }
 
+void Expanded_NationRanking_DrawShiny(SDL_Renderer *r,float sx,float sy)
+{
+    if(!Expanded_NationRanking_Active()||s_ct_suggest||s_club)return;
+    const int32_t today=nr_today();
+    for(unsigned i=0;i<NR_ROWS;++i){
+        ExpFifaViewRow v;
+        if(!ExpFifa_ViewRow((uint32_t)(s_nr_top+i),today,&v))break;
+        Expanded_ShinyFlag_Draw(r,v.nation->code,(NR_X0+61)*sx,
+            (NR_Y0+i*NR_STEP)*sy,12.f*sx,8.f*sy,1);
+    }
+}
 void Expanded_NationRankingDraw(void)
 {
     const uint16_t white=2;
@@ -296,7 +285,7 @@ void Expanded_NationRankingDraw(void)
         /* 2. position */
         snprintf(buf,sizeof buf,"%u",(unsigned)v.pos);nr_right(NR_X0+56,ty,white,buf);
         /* 3. flag, 4. name */
-        nr_flag(NR_X0+61,y,v.nation->flag);
+        /* Shiny RGBA flag is composited at presentation time. */
         nr_text(NR_X0+76,ty,white,v.nation->name);
         /* 5. weekly points change, 2 decimals (internal precision kept) */
         c=llround(v.week_delta*100.0);

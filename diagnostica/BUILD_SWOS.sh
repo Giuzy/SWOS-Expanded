@@ -53,6 +53,18 @@ done
 [[ -s "$game/assets/Pixel-Art World Football Map.png" ]] || {
   echo "ERRORE: manca lo sfondo WORLD approvato." >&2; exit 1
 }
+# The regional renderer uses one common atlas and the exact base/mask pair.
+# In particular, fail the build early if an Asia PNG was not deployed.
+for region in south_america north_america africa asia oceania; do
+  for art in "$region.png" "${region}_mask.png"; do
+    [[ -s "$game/assets/ui/world/$art" ]] || {
+      echo "ERRORE: manca asset regionale assets/ui/world/$art" >&2; exit 1
+    }
+  done
+done
+[[ -s "$game/assets/ui/world/shiny64_atlas.png" ]] || {
+  echo "ERRORE: manca atlas comune assets/ui/world/shiny64_atlas.png" >&2; exit 1
+}
 [[ -s "$src/tools/patch_title_ui_01065.sh" && -s "$src/include/expanded_title_ui_01065.h" ]] || {
   echo 'ERRORE: manca la patch di integrazione Title 0.10.65.' >&2
   exit 1
@@ -123,7 +135,7 @@ echo 'Controllo sintattico delle schermate e dei menu modificati...'
 gcc -std=gnu11 -fsyntax-only -DSWOS_SDL_BUILD=1 -D_FILE_OFFSET_BITS=64 -include include/debug_no_audio_01060.h -include include/swos_platform.h \
   -Isrc -Iinclude $(pkg-config --cflags sdl2) \
   src/menu_data.c src/menu_system.c src/menus.c src/input_sdl.c src/expanded_career.c \
-  src/statistics.c src/teams.c src/expanded_economy.c src/platform_sdl.c src/game_loop.c src/career_init.c src/career_status.c src/career_teams.c src/transfer_market.c src/chairman_memo.c src/save_format_json.c src/expanded_world_live.c src/input_text.c src/blitter.c src/build_info.c src/expanded_new_career.c src/expanded_title_overlay.c
+  src/statistics.c src/teams.c src/expanded_economy.c src/platform_sdl.c src/game_loop.c src/career_init.c src/career_status.c src/career_teams.c src/transfer_market.c src/chairman_memo.c src/save_format_json.c src/expanded_world_live.c src/input_text.c src/blitter.c src/build_info.c src/expanded_new_career.c src/expanded_title_overlay.c src/expanded_world_map.c src/expanded_world_map_picker.c src/expanded_fifa_ranking_ui.c
 echo 'Compilo il gioco... AUDIO DISABILITATO PER DEBUG (fino a nuovo ordine)'
 # Silent debugging: force-include debug_no_audio_01060.h before the
 # Makefile's swos_platform.h. The header overrides its audio=0 default.

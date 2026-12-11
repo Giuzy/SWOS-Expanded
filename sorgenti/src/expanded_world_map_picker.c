@@ -36,6 +36,36 @@ static uint8_t home_region[256];
 static unsigned focus=80,global_index,previous_region=80,global_count;
 static uint8_t region_indices[6];
 static int scope,armed,ready,release_fire,cooldown;
+typedef struct { char code[4]; uintptr_t fg; unsigned x,y,region; } NativeShinyRow;
+static NativeShinyRow native_shiny[66];
+static int native_region(void)
+{
+    return scope&&_currentMenuPtr==(uintptr_t)_selectTeamsMenu&&_teamDepthLevel==1u&&
+        g_expSelectTeamsCountry>=80u&&g_expSelectTeamsCountry<=85u;
+}
+void Expanded_RegionMap_SetNativeFlag(unsigned ord,const char *code,unsigned x,unsigned y)
+{
+    if(!native_region()||ord<21u||ord>=87u)return;
+    NativeShinyRow *v=&native_shiny[ord-21u];
+    memset(v,0,sizeof *v);
+    if(!code||strlen(code)!=3u)return;
+    memcpy(v->code,code,3);v->fg=_menuEntries[ord].fg;
+    v->x=x;v->y=y;v->region=g_expSelectTeamsCountry;
+}
+void Expanded_RegionMap_DrawNativeFlags(SDL_Renderer *r,float sx,float sy)
+{
+    if(!native_region())return;
+    extern const char *Expanded_RegionCountryFlagCode(unsigned);
+    for(unsigned ord=21;ord<87;++ord){
+        const NativeShinyRow *v=&native_shiny[ord-21u];
+        const MenuEntry *e=&_menuEntries[ord];
+        if(!v->code[0]||v->region!=g_expSelectTeamsCountry||v->fg!=e->fg||e->isInvisible||
+           v->y!=e->y||v->x+14u!=e->x+e->dwWidth)continue;
+        const char *code=Expanded_RegionCountryFlagCode(ord);
+        if(code&&!strcmp(code,v->code))
+            Expanded_ShinyFlag_Draw(r,code,v->x*sx,v->y*sy,12.f*sx,8.f*sy,1);
+    }
+}
 static unsigned option_count(void){return global_count;}
 
 static const uint8_t *region_countries(unsigned region)
@@ -259,6 +289,33 @@ static unsigned rm_find_name(const ExpRegionMapArt *a,const char *s)
     }
     return 0;
 }
+/* Native club rows point at the authoritative country table, whose
+ * packed display names may be truncated. Resolve a missing exact label
+ * through its actual FIFA identity, never fuzzy name matching. */
+static unsigned rm_find_native_row(const ExpRegionMapArt *a,const char *s)
+{
+    unsigned id=rm_find_name(a,s);
+    if(id||!a||!s||World_Current()!=WORLD_2627)return id;
+    const char *code=NULL;
+    for(uint32_t j=0;j<WorldManifest_CountryCount();++j){
+        const WorldManifestCountry *m=WorldManifest_Country(j);
+        if(m&&m->number!=255u&&_countriesTable[m->number]&&
+           s==(const char *)_countriesTable[m->number]+1){
+            code=m->fifa;break;
+        }
+    }
+    if(!code)for(unsigned j=0;j<EXP_NATIONAL_COUNT;++j){
+        const ExpandedNationalRow *r=&kExpandedNational2627[j];
+        unsigned home=r->og.teamFileId;
+        if(home!=255u&&_countriesTable[home]&&s==(const char *)_countriesTable[home]+1){
+            code=r->fifa;break;
+        }
+    }
+    if(!code)return 0;
+    for(unsigned j=0;j<a->n;++j)
+        if(!strcmp(code,a->entries[j].code))return j+1u;
+    return 0;
+}
 uint8_t Expanded_RegionMap_Home(unsigned region,unsigned id)
 {
     const ExpRegionMapArt *a=Expanded_RegionMap_Art(region);
@@ -459,7 +516,7 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
     }
     for(unsigned i=0;i<a->n;++i)rm_rows[i]=-1;
     for(unsigned i=0;i<n;++i){
-        unsigned id=rm_find_name(a,(const char *)_countryNames[i]);
+        unsigned id=rm_find_native_row(a,(const char *)_countryNames[i]);
         /* Never hide an unmatched real native row or map it to another
          * nation. Leave existing OG screen intact on a catalogue mismatch. */
         if(!id||rm_rows[id-1u]>=0||
@@ -635,6 +692,7 @@ static int rm_proc(void)
 
 void Expanded_WorldMap_SetScope(int enabled)
 {
+    memset(native_shiny,0,sizeof native_shiny);
     scope=!!enabled;armed=ready=0;focus=previous_region=80;global_index=global_count=0;
     rm_end();rm_art=NULL;rm_region=0u;memset(rm_saved,0,sizeof rm_saved);
     rm_focus=rm_previous=rm_opt=rm_nopt=rm_global_n=0;

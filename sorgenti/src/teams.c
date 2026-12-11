@@ -3426,6 +3426,43 @@ const char *Expanded_RegionalPickerShortName(unsigned idx)
         s_expNationalPickerMode!=4u))return NULL;
     return ExpandedNational_RegionShortName(s_expNationalPickerRows[idx]);
 }
+/* Display-only identity for native region rows, not their selection IDs. */
+const char *Expanded_RegionalPickerFlagCode(unsigned idx)
+{
+    if(idx>=s_expRegionalListCount||!_countryNames[idx])return NULL;
+    const char *name=(const char *)_countryNames[idx];
+    if(ExpandedNational_Active()&&idx>=s_expNationalPickerBase&&idx<s_expNationalPickerCount&&
+        (s_expNationalPickerMode==1u||s_expNationalPickerMode==2u||s_expNationalPickerMode==4u)){
+        const ExpandedNationalRow *r=s_expNationalPickerRows[idx];
+        if(r&&name==r->name)return r->fifa;
+    }
+    for(unsigned i=0;i<WorldManifest_CountryCount()&&ExpandedNational_Active();++i){
+        const WorldManifestCountry *c=WorldManifest_Country(i);
+        if(c&&_countriesTable[c->number]&&name==(const char *)_countriesTable[c->number]+1&&c->fifa[0])
+            return c->fifa;
+    }
+    for(unsigned i=0;i<EXP_NATIONAL_COUNT;++i){
+        const ExpandedNationalRow *r=&kExpandedNational2627[i];
+        unsigned home=r->og.teamFileId;
+        if(home<80u&&_countriesTable[home]&&name==(const char *)_countriesTable[home]+1)return r->fifa;
+    }
+    static const struct {const char *name,*code;} aliases[]={
+        {"YUGOSLAVIA","SRB"},{"ZAIRE","COD"},{"SWAZILAND","SWZ"},
+        {"TAIWAN","TPE"},{"MACEDONIA","MKD"},{"CZECH REPUBLIC","CZE"},
+        {"HOLLAND","NED"},{"REPUBLIC OF IRELAND","IRL"},{"REPUBLIC IRELAND","IRL"}
+    };
+    for(unsigned i=0;i<sizeof aliases/sizeof aliases[0];++i)
+        if(!strcmp(name,aliases[i].name))return aliases[i].code;
+    const char *found=NULL;
+    for(unsigned i=0;i<EXP_NATIONAL_COUNT;++i){
+        const ExpandedNationalRow *r=&kExpandedNational2627[i];
+        if(!strcmp(name,r->name)||(r->native_name[0]&&!strcmp(name,r->native_name))){
+            if(found&&strcmp(found,r->fifa))return NULL;
+            found=r->fifa;
+        }
+    }
+    return found;
+}
 /* The real TEAM file/ordinal owns selection; the confederation is a view. */
 static int Expanded_StartNationalRow(uint16_t raw)
 {

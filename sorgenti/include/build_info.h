@@ -429,7 +429,11 @@
 /* v419 candidate: approved ASIA art and exact mask, 46 modern choices
  * (AUS selector-only), 31 original; OFC modern AUS geographic IN AFC
  * reference. Local asset preparation required. Windows/gameplay NP. */
-#define SWOS_EXPANDED_VERSION "00.13.420"
+/* v421: shared Shiny64 flags, CAREER manager nationality picker, FIFA ranking,
+ * five regional maps, North exact inset shift/bevel, A/B positions and native
+ * routing/asset diagnostics; COL v420 preserved. Europe geographic UI pending.
+ * Windows/SDL/gameplay/CAR NOT PROVEN. */
+#define SWOS_EXPANDED_VERSION "00.13.421"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

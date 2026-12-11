@@ -29,6 +29,10 @@ typedef struct ExpRegionMapInfo {
 } ExpRegionMapInfo;
 typedef void (*ExpWorldMapText)(SDL_Renderer *,const char *,float,float,
                                 float,float,float,int);
+int Expanded_ShinyFlag_Draw(SDL_Renderer *,const char *,float,float,float,float,int);
+void Expanded_NewCareer_DrawNationalityFlags(SDL_Renderer *,float,float);
+void Expanded_NationRanking_DrawShiny(SDL_Renderer *,float,float);
+void Expanded_RegionMap_DrawNativeFlags(SDL_Renderer *,float,float);
 int Expanded_WorldMap_Load(SDL_Renderer *);
 void Expanded_WorldMap_Destroy(void);
 unsigned Expanded_WorldMap_Move(unsigned region,unsigned direction);

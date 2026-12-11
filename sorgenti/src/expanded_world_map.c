@@ -12,6 +12,8 @@
 
 enum { WM_W=1536, WM_H=1024, WM_FIRST=80, WM_N=6 };
 #include "expanded_world_map.h"
+#include "expanded_world_flag_atlas.h"
+#include "expanded_world_map_north_inset.h"
 /* Shared existing bitmap-font renderer adapter: x is centred; y is top;
  * max_width and x/y are 1664x936 reference units, sx/sy are output scales.
  * kind: 0 info, 1 small yellow focus name, 2 small white WORLD title.
@@ -42,41 +44,41 @@ static const ExpRegionMapEntry rm_south[]={
     {"URUGUAY","URU",NULL,833,646,833,646,0,{{0,0}}},
 };
 static const ExpRegionMapEntry rm_north[]={
-    {"BERMUDA","BER",NULL,1451,574,1480,565,2,{{1494,570},{1475,572}}},
+    {"BERMUDA","BER",NULL,1481,582,1480,565,2,{{1494,570},{1475,572}}},
     {"CANADA","CAN",NULL,880,341,872,338,0,{{0,0}}},
     {"COSTA RICA","CRC",NULL,782,897,840,860,2,{{848,867},{806,886}}},
     {"EL SALVADOR","SLV",NULL,729,897,797,827,2,{{805,834},{750,880}}},
     {"GUATEMALA","GUA",NULL,729,858,775,807,2,{{783,814},{750,841}}},
     {"GUYANA","GUY",NULL,155,374,-1,-1,0,{{0,0}}},
     {"HONDURAS","HON",NULL,941,819,828,812,2,{{836,819},{917,819}}},
-    {"JAMAICA","JAM",NULL,1292,808,1308,774,2,{{1321,781},{1310,791}}},
+    {"JAMAICA","JAM",NULL,1322,808,1308,774,2,{{1321,781},{1310,791}}},
     {"MEXICO","MEX",NULL,670,720,664,714,0,{{0,0}}},
     {"NICARAGUA","NCA",NULL,941,858,843,838,2,{{851,845},{917,855}}},
     {"PANAMA","PAN",NULL,941,897,870,865,2,{{878,872},{917,887}}},
-    {"ST VINCENT AND THE GRENADINES","VIN",NULL,1504,730,1529,845,2,{{1544,852},{1510,747}}},
+    {"ST VINCENT AND THE GRENADINES","VIN",NULL,1534,730,1529,845,2,{{1544,852},{1510,747}}},
     {"SURINAME","SUR","SURINAM",221,374,-1,-1,0,{{0,0}}},
     {"UNITED STATES","USA","USA",850,579,842,574,0,{{0,0}}},
-    {"ANGUILLA","AIA","ANGUILLA",1557,652,1504,772,3,{{1519,779},{1530,749},{1552,669}}},
+    {"ANGUILLA","AIA","ANGUILLA",1587,652,1504,772,3,{{1519,779},{1530,749},{1552,669}}},
     {"ARUBA","ARU","ARUBA",1345,847,1409,856,2,{{1423,863},{1369,852}}},
-    {"ANTIGUA AND BARBUDA","ATG","ANTIGUA & BARB.",1610,613,1521,789,3,{{1536,796},{1584,672},{1603,630}}},
-    {"BAHAMAS","BAH","BAHAMAS",1345,613,1306,672,2,{{1319,678},{1338,630}}},
+    {"ANTIGUA AND BARBUDA","ATG","ANTIGUA & BARB.",1623,613,1521,789,3,{{1536,796},{1584,672},{1603,630}}},
+    {"BAHAMAS","BAH","BAHAMAS",1375,613,1306,672,2,{{1319,678},{1338,630}}},
     {"BELIZE","BLZ","BELIZE",676,858,804,788,3,{{812,795},{703,839},{700,847}}},
-    {"BARBADOS","BRB","BARBADOS",1610,847,1552,846,2,{{1567,853},{1586,850}}},
-    {"CAYMAN ISLANDS","CAY","CAYMAN ISLANDS",1186,769,1254,756,2,{{1266,763},{1210,767}}},
-    {"CUBA","CUB","CUBA",1186,730,1278,720,2,{{1290,726},{1210,729}}},
-    {"CURACAO","CUW","CURACAO",1398,886,1422,861,2,{{1436,868},{1422,875}}},
-    {"DOMINICA","DMA","DOMINICA",1610,769,1527,813,2,{{1542,820},{1587,786}}},
-    {"DOMINICAN REPUBLIC","DOM","DOMINICAN REP.",1345,808,1401,761,2,{{1415,768},{1369,794}}},
-    {"GRENADA","GRN","GRENADA",1504,847,1522,862,2,{{1537,869},{1528,863}}},
-    {"HAITI","HAI","HAITI",1398,652,1377,761,2,{{1390,768},{1397,669}}},
-    {"ST LUCIA","LCA","ST LUCIA",1610,808,1532,836,2,{{1547,843},{1586,821}}},
-    {"MONTSERRAT","MSR","MONTSERRAT",1610,730,1515,793,3,{{1530,800},{1584,750},{1591,747}}},
-    {"PUERTO RICO","PUR","PUERTO RICO",1451,730,1457,772,2,{{1471,779},{1458,747}}},
-    {"ST KITTS AND NEVIS","SKN","ST KITTS & NEVIS",1451,808,1508,786,2,{{1523,793},{1475,803}}},
-    {"TURKS AND CAICOS ISLANDS","TCA","TURKS & CAICOS",1451,691,1384,720,2,{{1397,726},{1427,707}}},
-    {"TRINIDAD AND TOBAGO","TRI","TRINIDAD & TOB.",1610,886,1528,886,2,{{1543,894},{1586,889}}},
-    {"BRITISH VIRGIN ISLANDS","VGB","BRITISH VIRGIN",1610,691,1482,769,2,{{1496,776},{1587,708}}},
-    {"US VIRGIN ISLANDS","VIR","US VIRGIN IS.",1504,691,1478,771,4,{{1492,778},{1478,749},{1478,711},{1502,708}}},
+    {"BARBADOS","BRB","BARBADOS",1623,847,1552,846,2,{{1567,853},{1586,850}}},
+    {"CAYMAN ISLANDS","CAY","CAYMAN ISLANDS",1232,769,1254,756,2,{{1266,763},{1210,767}}},
+    {"CUBA","CUB","CUBA",1232,730,1278,720,2,{{1290,726},{1210,729}}},
+    {"CURACAO","CUW","CURACAO",1428,886,1422,861,2,{{1436,868},{1422,875}}},
+    {"DOMINICA","DMA","DOMINICA",1623,769,1527,813,2,{{1542,820},{1587,786}}},
+    {"DOMINICAN REPUBLIC","DOM","DOMINICAN REP.",1375,808,1401,761,2,{{1415,768},{1369,794}}},
+    {"GRENADA","GRN","GRENADA",1534,847,1522,862,2,{{1537,869},{1528,863}}},
+    {"HAITI","HAI","HAITI",1428,652,1377,761,2,{{1390,768},{1397,669}}},
+    {"ST LUCIA","LCA","ST LUCIA",1623,808,1532,836,2,{{1547,843},{1586,821}}},
+    {"MONTSERRAT","MSR","MONTSERRAT",1623,730,1515,793,3,{{1530,800},{1584,750},{1591,747}}},
+    {"PUERTO RICO","PUR","PUERTO RICO",1481,730,1457,772,2,{{1471,779},{1458,747}}},
+    {"ST KITTS AND NEVIS","SKN","ST KITTS & NEVIS",1481,808,1508,786,2,{{1523,793},{1475,803}}},
+    {"TURKS AND CAICOS ISLANDS","TCA","TURKS & CAICOS",1481,691,1384,720,2,{{1397,726},{1427,707}}},
+    {"TRINIDAD AND TOBAGO","TRI","TRINIDAD & TOB.",1623,886,1528,886,2,{{1543,894},{1586,889}}},
+    {"BRITISH VIRGIN ISLANDS","VGB","BRITISH VIRGIN",1623,691,1482,769,2,{{1496,776},{1587,708}}},
+    {"US VIRGIN ISLANDS","VIR","US VIRGIN IS.",1534,691,1478,771,4,{{1492,778},{1478,749},{1478,711},{1502,708}}},
 };
 /* Approved original OFC PNG, 1671x941. Art IDs are local to the
  * mask, never packed national IDs. AUS modern is a geographic reference. */
@@ -215,19 +217,19 @@ _Static_assert(RM_ASIA_N<=EXP_REGION_MAP_MAX,"Asia art capacity");
 static const ExpRegionMapArt rm_arts[]={
     {84u,1664u,936u,RM_ASIA_N,30u,"ASIA",
      "assets/ui/world/asia.png","assets/ui/world/asia_mask.png",
-     "assets/ui/world/asia_flags.png",rm_asia},
+     SHINY_ATLAS_PATH,rm_asia},
     {81u,1670u,942u,RM_AFRICA_N,1u,"AFRICA",
      "assets/ui/world/africa.png","assets/ui/world/africa_mask.png",
-     "assets/ui/world/africa_flags.png",rm_africa},
+     SHINY_ATLAS_PATH,rm_africa},
     {82u,1664u,936u,13u,8u,"SOUTH AMERICA",
      "assets/ui/world/south_america.png","assets/ui/world/south_america_mask.png",
-     "assets/ui/world/south_america_flags.png",rm_south},
+     SHINY_ATLAS_PATH,rm_south},
     {83u,1648u,928u,35u,14u,"NORTH AMERICA",
      "assets/ui/world/north_america.png","assets/ui/world/north_america_mask.png",
-     "assets/ui/world/north_america_flags.png",rm_north},
+     SHINY_ATLAS_PATH,rm_north},
     {85u,1671u,941u,12u,6u,"OCEANIA",
      "assets/ui/world/oceania.png","assets/ui/world/oceania_mask.png",
-     "assets/ui/world/oceania_flags.png",rm_oceania}
+     SHINY_ATLAS_PATH,rm_oceania}
 };
 const ExpRegionMapArt *Expanded_RegionMap_Art(unsigned region)
 {
@@ -256,22 +258,29 @@ int Expanded_RegionMap_IsSelectable(unsigned region,unsigned id)
     }
     return 1;
 }
-enum { RM_FW=48,RM_FH=34,RM_OUTLINE=1 };
+static uint16_t rm_flag_slots[EXP_REGION_MAP_MAX];
+static SDL_Renderer *rm_flags_owner;
+static SDL_Rect rm_flag_rect[SHINY_COUNT];
 static SDL_Texture *rm_base,*rm_flags,*rm_flags_dim,*rm_highlight;
 static unsigned char *rm_rgba,*rm_mask,*rm_pixels;
 static unsigned rm_loaded_region,rm_highlight_id;
 static void rm_destroy(void)
 {
     if(rm_base)SDL_DestroyTexture(rm_base);
-    if(rm_flags)SDL_DestroyTexture(rm_flags);
-    if(rm_flags_dim)SDL_DestroyTexture(rm_flags_dim);
     if(rm_highlight)SDL_DestroyTexture(rm_highlight);
-    rm_base=rm_flags=rm_flags_dim=rm_highlight=NULL;
+    rm_base=rm_highlight=NULL;
     free(rm_rgba);free(rm_mask);free(rm_pixels);
     rm_rgba=rm_mask=rm_pixels=NULL;
     rm_loaded_region=rm_highlight_id=0u;
 }
 
+/* The common flag textures belong to the renderer, not to one region. */
+static void rm_destroy_flags(void)
+{
+    if(rm_flags)SDL_DestroyTexture(rm_flags);
+    if(rm_flags_dim)SDL_DestroyTexture(rm_flags_dim);
+    rm_flags=rm_flags_dim=NULL;rm_flags_owner=NULL;
+}
 static const char *const wm_names[WM_N]={
     "EUROPE","AFRICA","SOUTH AMERICA","NORTH & CENTRAL AMERICA","ASIA","OCEANIA"};
 /* Artwork positions, NOT country/confederation membership. Native region
@@ -283,7 +292,7 @@ static const float wm_max_width[WM_N]={260,248,270,330,260,224};
 void Expanded_WorldMap_Destroy(void)
 {
     unsigned k;
-    rm_destroy();
+    rm_destroy();rm_destroy_flags();
     if(wm_base)SDL_DestroyTexture(wm_base);
     if(wm_legend)SDL_DestroyTexture(wm_legend);
     for(k=0;k<WM_N;++k)if(wm_layer[k].t)SDL_DestroyTexture(wm_layer[k].t);
@@ -424,75 +433,96 @@ int Expanded_WorldMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
 /* Regional assets use one common full-canvas highlight texture. Identical
  * destination rectangle/nearest sampling avoids fractional crop seams.
  * Load immutable PNGs once per region; refresh the overlay only on focus. */
-/* SOUTH black alpha silhouette at load, one padded tile per flag. */
-static unsigned char *rm_outline_flags(const unsigned char *src,unsigned n)
+static uint32_t rm_hash(const unsigned char *p,size_t n)
 {
-    const unsigned tw=RM_FW+2u*RM_OUTLINE,th=RM_FH+2u*RM_OUTLINE;
-    const unsigned sw=n*RM_FW,dw=n*tw;
-    unsigned char *dst=(unsigned char *)calloc((size_t)dw*th,4u);
-    if(!dst)return NULL;
-    for(unsigned i=0;i<n;++i)
-        for(unsigned y=0;y<RM_FH;++y)
-            for(unsigned x=0;x<RM_FW;++x){
-                const unsigned char a=src[((size_t)y*sw+i*RM_FW+x)*4u+3u];
-                if(!a)continue;
-                for(unsigned dy=0;dy<=2u*RM_OUTLINE;++dy)
-                    for(unsigned dx=0;dx<=2u*RM_OUTLINE;++dx){
-                        unsigned char *q=dst+((size_t)(y+dy)*dw+i*tw+x+dx)*4u;
-                        if(q[3]<a)q[3]=a;
-                    }
+    uint32_t hash=2166136261u;
+    for(size_t i=0;i<n;++i)hash=(hash^p[i])*16777619u;
+    return hash;
+}
+static int rm_load_flags(SDL_Renderer *r,const char *path)
+{
+    if(rm_flags&&rm_flags_dim&&rm_flags_owner==r)return 1;
+    rm_destroy_flags();
+    unsigned fw=0,fh=0;
+    uint32_t hash=0;
+    unsigned char *flags=Expanded_PNG_LoadRGBA(path,&fw,&fh);
+    if(!flags||fw!=SHINY_TILE*RM_FLAG_COLS||fh!=SHINY_TILE*RM_FLAG_ROWS)goto fail;
+    const size_t bytes=(size_t)fw*fh*4u;
+    hash=rm_hash(flags,bytes);
+    if(hash!=RM_FLAG_RGBA_FNV)goto fail;
+    for(unsigned i=0;i<SHINY_COUNT;++i){
+        unsigned x0=(i%RM_FLAG_COLS)*SHINY_TILE,y0=(i/RM_FLAG_COLS)*SHINY_TILE;
+        unsigned l=SHINY_TILE,t=SHINY_TILE,rr=0,b=0;
+        for(unsigned y=0;y<SHINY_TILE;++y)for(unsigned x=0;x<SHINY_TILE;++x)
+            if(flags[((size_t)(y0+y)*fw+x0+x)*4u+3u]){
+                if(x<l)l=x;if(y<t)t=y;if(x+1u>rr)rr=x+1u;if(y+1u>b)b=y+1u;
             }
-    for(unsigned i=0;i<n;++i)
-        for(unsigned y=0;y<RM_FH;++y)
-            for(unsigned x=0;x<RM_FW;++x){
-                const unsigned char *q=src+((size_t)y*sw+i*RM_FW+x)*4u;
-                unsigned char *d=dst+((size_t)(y+RM_OUTLINE)*dw+i*tw+x+RM_OUTLINE)*4u;
-                if(q[3])memcpy(d,q,4u);
-            }
-    return dst;
+        if(l>=rr||t>=b)goto fail;
+        rm_flag_rect[i]=(SDL_Rect){(int)(x0+l),(int)(y0+t),(int)(rr-l),(int)(b-t)};
+    }
+    rm_flags=wm_tex(r,flags,(int)fw,(int)fh);
+    if(!rm_flags)goto fail;
+    /* Preserve the previous selected/unselected contrast, once per renderer. */
+    for(size_t z=0;z<bytes;z+=4u){
+        unsigned grey=(77u*flags[z]+150u*flags[z+1]+29u*flags[z+2])/256u;
+        for(unsigned j=0;j<3u;++j)flags[z+j]=(unsigned char)((82u*flags[z+j]+18u*grey)/100u);
+    }
+    rm_flags_dim=wm_tex(r,flags,(int)fw,(int)fh);
+    if(!rm_flags_dim)goto fail;
+    rm_flags_owner=r;free(flags);return 1;
+fail:
+    fprintf(stderr,"[region-map] COMMON_FLAGS_INVALID path=%s size=%ux%u hash=%08x SDL=%s\n",
+            path,fw,fh,(unsigned)hash,SDL_GetError());
+    free(flags);rm_destroy_flags();return 0;
 }
 static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
 {
-    unsigned w=0,h=0,mw=0,mh=0,fw=0,fh=0;
-    unsigned char *flags=NULL;
+    unsigned w=0,h=0,mw=0,mh=0,bad_id=0,bad_x=0,bad_y=0;
+    uint32_t hash=0,mask_hash=0;
     unsigned pixels[EXP_REGION_MAP_MAX]={0};
+    const char *why="UNKNOWN";
     if(!art||!Expanded_WorldMap_Load(r))return 0;
     if(rm_loaded_region==art->region&&rm_base&&rm_flags&&rm_flags_dim&&rm_highlight)
         return 1;
     rm_destroy();
     rm_rgba=Expanded_PNG_LoadRGBA(art->base,&w,&h);
     rm_mask=Expanded_PNG_LoadRGBA(art->mask,&mw,&mh);
-    flags=Expanded_PNG_LoadRGBA(art->flags,&fw,&fh);
-    if(!rm_rgba||!rm_mask||!flags||w!=art->w||h!=art->h||
-       mw!=w||mh!=h||art->n>EXP_REGION_MAP_MAX||fw!=art->n*RM_FW||fh!=RM_FH)
-        goto fail;
+    why="BASE_PNG_MISSING_OR_INVALID";if(!rm_rgba)goto fail;
+    why="MASK_PNG_MISSING_OR_INVALID";if(!rm_mask)goto fail;
+    why="ASSET_DIMENSIONS";if(w!=art->w||h!=art->h||mw!=w||mh!=h||
+                            art->n>EXP_REGION_MAP_MAX)goto fail;
     const size_t bytes=(size_t)w*h*4u;
-    if(art->region==81u||art->region==84u||art->region==85u){
-        /* Fail closed if a different local image was used for the mask. */
-        uint32_t hash=2166136261u;
-        for(size_t p=0;p<bytes;++p)hash=(hash^rm_rgba[p])*16777619u;
-        if(hash!=(art->region==81u?0x2643e90du:art->region==84u?0xfb806405u:0x7e0a38c8u))goto fail;
-        if(art->region==84u){
-            uint32_t mask_hash=2166136261u;
-            for(size_t p=0;p<bytes;++p)mask_hash=(mask_hash^rm_mask[p])*16777619u;
-            if(mask_hash!=0xb2f7deb6u)goto fail;
+    if(art->region==81u||art->region==83u||art->region==84u||art->region==85u){
+        /* Exact originals, before the approved North inset-only transform. */
+        const uint32_t expected=art->region==81u?0x2643e90du:
+            art->region==83u?0xd5a2d4c7u:art->region==84u?0xfb806405u:0x7e0a38c8u;
+        hash=rm_hash(rm_rgba,bytes);
+        why="BASE_HASH";if(hash!=expected)goto fail;
+        if(art->region==83u||art->region==84u){
+            mask_hash=rm_hash(rm_mask,bytes);
+            why="MASK_HASH";if(mask_hash!=(art->region==83u?0x76ad107du:0xb2f7deb6u))goto fail;
         }
     }
     for(size_t p=0;p<bytes;p+=4u){
         unsigned id=rm_mask[p];
-        if(id>art->n||rm_mask[p+1]!=id||rm_mask[p+2]!=id||rm_mask[p+3]!=255u)
+        if(id>art->n||rm_mask[p+1]!=id||rm_mask[p+2]!=id||rm_mask[p+3]!=255u||
+           (id&&(rm_rgba[p+1]<=rm_rgba[p]||rm_rgba[p+1]<=rm_rgba[p+2]))){
+            why="MASK_PIXEL";bad_id=id;bad_x=(unsigned)((p/4u)%w);bad_y=(unsigned)((p/4u)/w);
             goto fail;
-        if(!id)continue;
-        if(rm_rgba[p+1]<=rm_rgba[p]||rm_rgba[p+1]<=rm_rgba[p+2])goto fail;
-        ++pixels[id-1u];
+        }
+        if(id)++pixels[id-1u];
     }
     for(unsigned i=0;i<art->n;++i){
         const ExpRegionMapEntry *e=&art->entries[i];
+        bad_id=i+1u;
+        const int slot=rm_flag_slot(e->code);
+        why="FLAG_CODE";if(slot<0)goto fail;
+        rm_flag_slots[i]=(uint16_t)slot;
+        why="FLAG_POSITION";
         if(e->flag_x<RM_FW/2||e->flag_x>1664-RM_FW/2||
            e->flag_y<RM_FH/2||e->flag_y>936-RM_FH/2||e->leader_n>4u)goto fail;
+        why="MASK_ANCHOR";
         if(e->land_x<0||e->land_y<0){
-            /* Only genuine geographical external references have no local
-             * land mask; never manufacture a rectangle of selectable sea. */
             const int external=(art->region==83u&&(!strcmp(e->code,"GUY")||!strcmp(e->code,"SUR")))||
                 (art->region==84u&&i>=RM_ASIA_MASK_N&&
                  (!strcmp(e->code,"AUS")||!strcmp(e->code,"MRI")||!strcmp(e->code,"PNG")));
@@ -500,37 +530,40 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         }else if(!pixels[i]||(unsigned)e->land_x>=w||(unsigned)e->land_y>=h||
                  rm_mask[((size_t)e->land_y*w+(unsigned)e->land_x)*4u]!=i+1u)
             goto fail;
+        why="FLAG_OVERLAP";
         for(unsigned j=0;j<i;++j){
             const ExpRegionMapEntry *a=&art->entries[j];
             if(abs(e->flag_x-a->flag_x)<RM_FW&&abs(e->flag_y-a->flag_y)<RM_FH)
                 goto fail;
         }
     }
-    if(art->region!=83u){
-        unsigned char *outlined=rm_outline_flags(flags,art->n);
-        if(!outlined)goto fail;
-        free(flags);flags=outlined;
-        fw=art->n*(RM_FW+2u*RM_OUTLINE);fh=RM_FH+2u*RM_OUTLINE;
+    if(art->region==83u){
+        why="NORTH_INSET_PREFLIGHT";
+        if(!rm_north_reframe(rm_rgba,rm_mask,w,h))goto fail;
+        for(unsigned i=0;i<art->n;++i){
+            const ExpRegionMapEntry *e=&art->entries[i];
+            if(e->land_x<0)continue;
+            const int x=e->land_x+(rm_na_old_inset(e->land_x,e->land_y)?RM_NA_DX:0);
+            why="NORTH_INSET_ANCHOR";bad_id=i+1u;
+            if((unsigned)x>=w||rm_mask[((size_t)e->land_y*w+(unsigned)x)*4u]!=i+1u)goto fail;
+        }
     }
+    bad_id=0;
+    why="COMMON_FLAGS";if(!rm_load_flags(r,art->flags))goto fail;
     rm_base=wm_tex(r,rm_rgba,(int)w,(int)h);
-    rm_flags=wm_tex(r,flags,(int)fw,(int)fh);
-    if(!rm_base||!rm_flags)goto fail;
-    for(size_t z=0;z<(size_t)fw*fh*4u;z+=4u){
-        unsigned grey=(77u*flags[z]+150u*flags[z+1]+29u*flags[z+2])/256u;
-        for(unsigned j=0;j<3u;++j)flags[z+j]=(unsigned char)((82u*flags[z+j]+18u*grey)/100u);
-    }
-    rm_flags_dim=wm_tex(r,flags,(int)fw,(int)fh);
+    why="BASE_TEXTURE";if(!rm_base)goto fail;
     rm_highlight=SDL_CreateTexture(r,SDL_PIXELFORMAT_ABGR8888,SDL_TEXTUREACCESS_STREAMING,
                                     (int)w,(int)h);
     rm_pixels=(unsigned char*)malloc(bytes);
-    if(!rm_flags_dim||!rm_highlight||!rm_pixels)goto fail;
+    why="HIGHLIGHT_TEXTURE";if(!rm_highlight||!rm_pixels)goto fail;
     SDL_SetTextureBlendMode(rm_highlight,SDL_BLENDMODE_BLEND);
     SDL_SetTextureScaleMode(rm_highlight,SDL_ScaleModeNearest);
-    free(flags);rm_loaded_region=art->region;return 1;
+    rm_loaded_region=art->region;return 1;
 fail:
-    free(flags);rm_destroy();
-    fprintf(stderr,"[region-map] region %u asset/mask/flags invalid\n",art->region);
-    return 0;
+    fprintf(stderr,"[region-map] region=%u reason=%s base=%s %ux%u mask=%s %ux%u hashes=%08x/%08x id=%u xy=%u,%u SDL=%s\n",
+            art->region,why,art->base,w,h,art->mask,mw,mh,(unsigned)hash,(unsigned)mask_hash,
+            bad_id,bad_x,bad_y,SDL_GetError());
+    rm_destroy();return 0;
 }
 static int rm_focus_texture(const ExpRegionMapArt *art,unsigned focus)
 {
@@ -547,13 +580,25 @@ static int rm_focus_texture(const ExpRegionMapArt *art,unsigned focus)
     if(SDL_UpdateTexture(rm_highlight,NULL,rm_pixels,(int)art->w*4)<0)return 0;
     rm_highlight_id=focus;return 1;
 }
+static int rm_draw_index(SDL_Renderer *r,unsigned index,int focused,float x,float y,float w,float h)
+{
+    unsigned slot=rm_flag_cell(index,World_Current()==WORLD_2627);
+    if(slot>=SHINY_COUNT||w<=0||h<=0||!rm_load_flags(r,SHINY_ATLAS_PATH))return 0;
+    SDL_Rect src=rm_flag_rect[slot];
+    float scale=w/src.w;
+    if(h/src.h<scale)scale=h/src.h;
+    float dw=src.w*scale,dh=src.h*scale;
+    SDL_FRect dst={x+(w-dw)*.5f,y+(h-dh)*.5f,dw,dh};
+    return SDL_RenderCopyF(r,focused?rm_flags:rm_flags_dim,&src,&dst)==0;
+}
+int Expanded_ShinyFlag_Draw(SDL_Renderer *r,const char *code,float x,float y,float w,float h,int focused)
+{
+    int index=rm_flag_slot(code);
+    return index>=0&&rm_draw_index(r,(unsigned)index,focused,x,y,w,h);
+}
 static int rm_flag(SDL_Renderer *r,unsigned i,int focused,float x,float y,float sx,float sy)
 {
-    const int pad=rm_loaded_region!=83u?RM_OUTLINE:0;
-    const int fw=RM_FW+2*pad,fh=RM_FH+2*pad;
-    SDL_Rect src={(int)i*fw,0,fw,fh};
-    SDL_FRect dst={(x-pad)*sx,(y-pad)*sy,fw*sx,fh*sy};
-    return SDL_RenderCopyF(r,focused?rm_flags:rm_flags_dim,&src,&dst)==0;
+    return rm_draw_index(r,rm_flag_slots[i],focused,x*sx,y*sy,RM_FW*sx,RM_FH*sy);
 }
 static void rm_nameplate(SDL_Renderer *r,int x,int y,float sx,float sy)
 {
@@ -602,7 +647,7 @@ static void rm_flag_focus(SDL_Renderer *r,float x,float y,float sx,float sy)
     SDL_SetRenderDrawColor(r,255,219,43,255);
     /* One reference pixel outside the flag silhouette; tight islands
      * retain their own genuine territorial mask, not a sea highlight. */
-    const float pad=rm_loaded_region!=83u?2.f:1.f;
+    const float pad=1.f;
     SDL_FRect top={(x-RM_FW*.5f-pad)*sx,(y-RM_FH*.5f-pad)*sy,
                   (RM_FW+2*pad)*sx,sy};
     SDL_FRect bottom=top;bottom.y=(y+RM_FH*.5f+pad-1.f)*sy;
@@ -627,7 +672,7 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
     if(!r||!text||!art||focus>art->n||w<=0.f||h<=0.f||!rm_load(r,art))return 0;
     const float sx=w/1664.f,sy=h/936.f;
     const int north=region==83u,left_panel=region!=82u;
-    SDL_FRect full={0,0,w,h},legend={(left_panel?12.f:1476.f)*sx,755.f*sy,176.f*sx,96.f*sy};
+    SDL_FRect full={0,0,w,h},legend={(north?12.f:1476.f)*sx,755.f*sy,176.f*sx,96.f*sy};
     if(SDL_RenderCopyF(r,rm_base,NULL,&full)<0)return 0;
     if(Expanded_RegionMap_IsSelectable(region,focus)&&art->entries[focus-1u].land_x>=0){
         if(!rm_focus_texture(art,focus)||SDL_RenderCopyF(r,rm_highlight,NULL,&full)<0)return 0;
@@ -639,8 +684,8 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
         if(!rm_flag(r,i,focus==i+1u,e->flag_x-RM_FW*.5f,e->flag_y-RM_FH*.5f,sx,sy))return 0;
         if(focus==i+1u)rm_flag_focus(r,e->flag_x,e->flag_y,sx,sy);
     }
-    /* Exact same WORLD font, title baseline, sprite size and statistics
-     * in both regional screens; the background contains no baked UI. */
+    /* Same approved WORLD font and title/statistics baselines; shared
+     * smaller sprite atlas in every region. North alone mirrors A/B. */
     text(r,art->title,832.f,24.f,430.f,sx,sy,2);
     if(north)text(r,"SOUTH AMERICA",188.f,326.f,224.f,sx,sy,0);
     if(Expanded_RegionMap_IsSelectable(region,focus)&&info&&info->name){
@@ -651,7 +696,7 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
         rm_nameplate(r,px,py,sx,sy);
         rm_arrow(r,px+20,py+39,0,sx,sy);
         rm_arrow(r,px+332,py+39,1,sx,sy);
-        if(!rm_flag(r,focus-1u,1,px+42.f,py+23.f,sx,sy))return 0;
+        if(!rm_flag(r,focus-1u,1,px+50.f,py+28.f,sx,sy))return 0;
         text(r,numbered,px+204.f,py+23.f,212.f,sx,sy,6);
         rm_stat(r,text,"LEAGUES",info->leagues,tx,py+92.f,sx,sy);
         rm_stat(r,text,"CUPS",info->cups,tx,py+128.f,sx,sy);

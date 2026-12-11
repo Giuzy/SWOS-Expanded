@@ -1,3 +1,12 @@
+## 11/12/2026 — Europe regional silhouette: source constraint
+User requires extracting the existing WORLD Europe silhouette pixel-for-pixel. Use authoritative region80 mask, uniform nearest-neighbor enlargement only; no new drawing of visible coast or change to WORLD. UEFA crest and plaque obscure land in the original; closed-hole fill is only a preview, the open plaque/coast section needs review before reconstruction. No new layout, control, sporting membership or boundary decision. Exact crop and tests in RG PART_07; no new Europe runtime menu yet.
+
+## 11/12/2026 — Manager nationality and Shiny artwork
+User chooses complete GoSquared Shiny64 source and smaller regional flags, same approved layout/controls, all existing manager nationality identities. Missing historic/territorial artwork must be separate, no substitute country. Native IDs and CAR unchanged. Manager-only expanded list prepared, artwork not yet integrated; see RG-MANAGER-NATIONALITY.
+
+## 11/12/2026 — WORLD regional corrections, user-approved v420 candidate
+Uniform smaller regional pixel-art flags, including future Europe, same 32x24 outlined waving sprite style; preserve country identities and selected yellow frame/territory. CAF/AFC/OFC A/B bottom-right as WORLD; SA already right; NA left exception for inset. Move NA Caribbean detail right without deforming islands, thicker blue/cyan frame and internal flag padding. Main WORLD unchanged. No new Europa map or other UI/control decisions. Asia display bug reported; actual cause/runtime fix not yet certified. Source variants' historical accuracy not certified. RG PART_07 v420.
+
 ## 11/12/2026 — WORLD v419 menu decisions retained
 Complete exact assets for CAF/OFC/AFC and previous approved menu changes integrated as one source change; no new layout/control/focus decisions. Asia selector-only AUS and historical MRI/PNG, OFC modern AUS IN AFC reference, CAF modern/legacy membership retained. Europe map separate next step. Geographic mask seams are graphic approximations, not changes to sporting affiliation. See RG PART_07 v419 complete exact runtime assets; Windows visual/gameplay QA pending.
 

@@ -1,0 +1,1559 @@
+{
+  "schema": "swos-gosquared-shiny64-source-audit-v1",
+  "source": {
+    "repository": "gosquared/flags",
+    "commit": "1d382a9ea87667ac59c493b8fd771f49ce837e6a",
+    "directory": "flags/flags-iso/shiny/64",
+    "license": "MIT; Copyright (c) 2017 Go Squared Ltd.",
+    "files": {
+      "AD.png": {
+        "gitBlob": "f7f544dd904ab515b182b2b52d920f9d85bbea99",
+        "size": 2678
+      },
+      "AE.png": {
+        "gitBlob": "1a7bc79a7c816ea73dec056dda4851b40b429ae1",
+        "size": 1459
+      },
+      "AF.png": {
+        "gitBlob": "c454d0225fe4458417ce7480c6d22744ba0ac37a",
+        "size": 2404
+      },
+      "AG.png": {
+        "gitBlob": "7204156c32df2d0afa26e22cb359cc5a68ae9c92",
+        "size": 2840
+      },
+      "AI.png": {
+        "gitBlob": "1b8306fa4b235fba0058f0d523b2bbeafddebbdf",
+        "size": 3656
+      },
+      "AL.png": {
+        "gitBlob": "c9718dab641de0e1ffeca26a6a2b317c21c64db5",
+        "size": 3146
+      },
+      "AM.png": {
+        "gitBlob": "c4474a4692faf998e8f73a840f6b81b23850a92b",
+        "size": 1489
+      },
+      "AN.png": {
+        "gitBlob": "8ca75ce5c799f7a224169b0bb2ca90a8899ab89c",
+        "size": 1446
+      },
+      "AO.png": {
+        "gitBlob": "ecd1112015886a097d3afd3ec71b63cbc75b07c1",
+        "size": 2233
+      },
+      "AQ.png": {
+        "gitBlob": "7bb02f8c0f556a3d0fefc796aa59f81f66a27249",
+        "size": 2717
+      },
+      "AR.png": {
+        "gitBlob": "d6b51896cd6f25af1de7e6bb7a28b7b1b91fb718",
+        "size": 1827
+      },
+      "AS.png": {
+        "gitBlob": "9fa4ce86d16f891b898378d62b9194155dd03270",
+        "size": 3601
+      },
+      "AT.png": {
+        "gitBlob": "ddabd31bd26d6d27e4d232e7d0c5d838792cdcbd",
+        "size": 1451
+      },
+      "AU.png": {
+        "gitBlob": "50fb678038d24cd2c236cd224153510f3cd2ff49",
+        "size": 3533
+      },
+      "AW.png": {
+        "gitBlob": "7289894c44991baaf3443ac50d1a7d9ea0ab76c6",
+        "size": 2002
+      },
+      "AX.png": {
+        "gitBlob": "2824c2e39663ccd7a9f47597f0ef9a7c5d1aefab",
+        "size": 1989
+      },
+      "AZ.png": {
+        "gitBlob": "cf4fd8ed8666f993bd075dec3ef6fab5838b9e40",
+        "size": 2213
+      },
+      "BA.png": {
+        "gitBlob": "104d45a1a51f98e7baaa5eb49ba3f0030c72e138",
+        "size": 3404
+      },
+      "BB.png": {
+        "gitBlob": "fac3025dc18ee96ca1158b063e2a730a5695fd1f",
+        "size": 2233
+      },
+      "BD.png": {
+        "gitBlob": "d9b46116f7879ccfac52671c51acdc642da57cc6",
+        "size": 2058
+      },
+      "BE.png": {
+        "gitBlob": "e36ff7f4b55365cd40a0519177b3cf8ab9cb64d7",
+        "size": 1441
+      },
+      "BF.png": {
+        "gitBlob": "ed53cbe60c590e290c96db5aeefd51ced0f2d4b1",
+        "size": 1949
+      },
+      "BG.png": {
+        "gitBlob": "9d05465d8203d42475b63221bb9b1e7137e6aa99",
+        "size": 1450
+      },
+      "BH.png": {
+        "gitBlob": "7e3d75d854b8cd768029539ddecc31d0b62cca77",
+        "size": 1917
+      },
+      "BI.png": {
+        "gitBlob": "1dd48d9bd29f40762d8326b1fa1bc12b4851bdde",
+        "size": 3380
+      },
+      "BJ.png": {
+        "gitBlob": "18a0475197dfea43d2638b189f1a012fc44c1a0d",
+        "size": 1627
+      },
+      "BL.png": {
+        "gitBlob": "dbe3337bfb1ac6cfc2902a6f009d9c3bb525be72",
+        "size": 4508
+      },
+      "BM.png": {
+        "gitBlob": "e2fa88fb6da7fdc9763910d39eb8fcf0376610fa",
+        "size": 3713
+      },
+      "BN.png": {
+        "gitBlob": "04e7fd73257618805ae12c616d4c9838c51dda9c",
+        "size": 3692
+      },
+      "BO.png": {
+        "gitBlob": "83a9efbd9f40b43a76aad1327d380dc674a41e88",
+        "size": 2073
+      },
+      "BR.png": {
+        "gitBlob": "0b1da29d64aa334f26c617cd87961e5f9243b820",
+        "size": 3759
+      },
+      "BS.png": {
+        "gitBlob": "c7eebff6a2b395cda28c5882a92e9ff9c6b4fbab",
+        "size": 1873
+      },
+      "BT.png": {
+        "gitBlob": "da747193ca309d010f573d09172dda1be5dc0b16",
+        "size": 3718
+      },
+      "BW.png": {
+        "gitBlob": "7789fa66110125e7d0e9dc69043be0d40b322348",
+        "size": 1470
+      },
+      "BY.png": {
+        "gitBlob": "f5e8da7428e81af9b00c2059dd8c897bacbe87f3",
+        "size": 2555
+      },
+      "BZ.png": {
+        "gitBlob": "c99c488943de46e2a1fb7cb66a1ba0e7e6b297a8",
+        "size": 4348
+      },
+      "CA.png": {
+        "gitBlob": "4c68c8c3a9e3d8d9a901613891bb71a9645ada7d",
+        "size": 2101
+      },
+      "CC.png": {
+        "gitBlob": "26b7bd2036a57f211cbb805b9b7573e4bc24c041",
+        "size": 2581
+      },
+      "CD.png": {
+        "gitBlob": "dbd5795ca30f423cfc1e3cf3d341abc4f7224c29",
+        "size": 3331
+      },
+      "CF.png": {
+        "gitBlob": "78cc880e8784a3dd7c0e831a78505be896adaa7c",
+        "size": 2016
+      },
+      "CG.png": {
+        "gitBlob": "6abb441c696c07d53842f92149270e965b002aee",
+        "size": 2062
+      },
+      "CH.png": {
+        "gitBlob": "cb910837bd7af5c421c43e4b40bb63fc2567355a",
+        "size": 1357
+      },
+      "CI.png": {
+        "gitBlob": "e94f7910dc0ff75b260a7c374a5f9b89b0f90f5d",
+        "size": 1580
+      },
+      "CK.png": {
+        "gitBlob": "96dc4d8a06460a101c22db837345ee7c67bc35d8",
+        "size": 3902
+      },
+      "CL.png": {
+        "gitBlob": "2a9b34247592c769b8350ed1e8fa94633716c970",
+        "size": 1713
+      },
+      "CM.png": {
+        "gitBlob": "b2355fb0c46a0fc3ef84e72bf149dc67264ba36b",
+        "size": 2025
+      },
+      "CN.png": {
+        "gitBlob": "30496b0d9edad0fce9e64914cf18b6766daca03b",
+        "size": 2109
+      },
+      "CO.png": {
+        "gitBlob": "896af29bb326dff09af7b6376947854fe08aec15",
+        "size": 1528
+      },
+      "CR.png": {
+        "gitBlob": "95206cfb57cfd55a3e10b7ea06e3e16869b65a71",
+        "size": 1523
+      },
+      "CT.png": {
+        "gitBlob": "dd9d323af94af4a935e78475cd1972aff67d605d",
+        "size": 1776
+      },
+      "CU.png": {
+        "gitBlob": "e51a780aabb7a7ad4476c4b5a3a3273d21df02fa",
+        "size": 2382
+      },
+      "CV.png": {
+        "gitBlob": "39f0e637f03495999eeca65b24104152faef02c7",
+        "size": 2011
+      },
+      "CW.png": {
+        "gitBlob": "7d2847c1486186fa22d5695780865a9986ae98b8",
+        "size": 1936
+      },
+      "CX.png": {
+        "gitBlob": "3fb679b7198dd0e13a9f53e4cad2970eff9f5ec5",
+        "size": 3317
+      },
+      "CY.png": {
+        "gitBlob": "dc5a119a315c9d181132238ec09b6b5f5f31db50",
+        "size": 1905
+      },
+      "CZ.png": {
+        "gitBlob": "261635503b0f83f472a0843738d988d2e149a729",
+        "size": 1989
+      },
+      "DE.png": {
+        "gitBlob": "b28cfd98af517823106ec899c69bc78b7e4a8335",
+        "size": 1430
+      },
+      "DJ.png": {
+        "gitBlob": "336cccd7ee734ed5d549fc1999c4b5b708c32d95",
+        "size": 2002
+      },
+      "DK.png": {
+        "gitBlob": "ae650dd4b5455829367528faa7c67e566a8970fa",
+        "size": 1569
+      },
+      "DM.png": {
+        "gitBlob": "55800b760cad3a9bb2b48c6d7aa7cb8ceaae37d4",
+        "size": 2830
+      },
+      "DO.png": {
+        "gitBlob": "ebb32b6d65357ad2728aebd6f159509c8812809a",
+        "size": 2034
+      },
+      "DZ.png": {
+        "gitBlob": "241584ff20c63422bc4302c779a8ea14bcd9aff9",
+        "size": 2206
+      },
+      "EC.png": {
+        "gitBlob": "c69d1a00dd375e4d06199c34a6d99fab3f2977af",
+        "size": 2716
+      },
+      "EE.png": {
+        "gitBlob": "120ee25d91c198160c9ef3f734fdb3e9e70a247b",
+        "size": 983
+      },
+      "EG.png": {
+        "gitBlob": "bd282ebb9d290d949d42c637d99731a0cbf956ea",
+        "size": 1633
+      },
+      "EH.png": {
+        "gitBlob": "6461b347ac43b70c14639164fd1e6c841a8735bd",
+        "size": 2103
+      },
+      "ER.png": {
+        "gitBlob": "8bfc48c7276f5476a9b0de6ed4c1b9198c2696ef",
+        "size": 3309
+      },
+      "ES.png": {
+        "gitBlob": "bef0a4563bf05e700c3659390a73c1c60879a388",
+        "size": 2354
+      },
+      "ET.png": {
+        "gitBlob": "ec683e1c3ff149d073ffe62772c711b159e63db4",
+        "size": 3477
+      },
+      "EU.png": {
+        "gitBlob": "fe942d448bb5ba1a71802f6d720231f55023e9ac",
+        "size": 2947
+      },
+      "FI.png": {
+        "gitBlob": "310002178af51e0d05d2454a21dd54a64b86cd93",
+        "size": 1190
+      },
+      "FJ.png": {
+        "gitBlob": "ff4ce5c509f2b7112ac7f156e806938d6b25664f",
+        "size": 3792
+      },
+      "FK.png": {
+        "gitBlob": "a0f1f0601c946d125a8deeeef9fd59574146d5cf",
+        "size": 4075
+      },
+      "FM.png": {
+        "gitBlob": "50f5504190a2d041a834bdc0c644ae693ecfeb6f",
+        "size": 2220
+      },
+      "FO.png": {
+        "gitBlob": "73a76d517a815b7a8b256b3cf17bae35135d60c0",
+        "size": 1501
+      },
+      "FR.png": {
+        "gitBlob": "a2b2de6e93f4cc36e9083a34addfcf4addc7919f",
+        "size": 1563
+      },
+      "GA.png": {
+        "gitBlob": "05254727901632458a3340b960d02b6fcf672175",
+        "size": 1556
+      },
+      "GB.png": {
+        "gitBlob": "c029aa7a9c802593f78d4bda1afcf92b1d1c7b21",
+        "size": 3833
+      },
+      "GD.png": {
+        "gitBlob": "5d4df8fa519e813f541dc01e9e76cdc96829a30e",
+        "size": 3092
+      },
+      "GE.png": {
+        "gitBlob": "b3a56a2c4c42677b48a0e4900004f11fcfb72226",
+        "size": 1538
+      },
+      "GG.png": {
+        "gitBlob": "f0e14b914d1620cbbf8e131d7df127820f63bb78",
+        "size": 1478
+      },
+      "GH.png": {
+        "gitBlob": "9653c86c252e0cebf8bf2d8dfe6a7cc0e25e06b5",
+        "size": 1984
+      },
+      "GI.png": {
+        "gitBlob": "93eb1af51a1d31813a28002927402445f9c96d98",
+        "size": 2643
+      },
+      "GL.png": {
+        "gitBlob": "6f18ea09d11d38438be37243165471b0af201d17",
+        "size": 2066
+      },
+      "GM.png": {
+        "gitBlob": "3b1027c200d2bb23eac7d4e64103c4658d8d2592",
+        "size": 1572
+      },
+      "GN.png": {
+        "gitBlob": "65e0dfb8f133f947f1dd919f6a9fc2e54dd02b57",
+        "size": 1669
+      },
+      "GQ.png": {
+        "gitBlob": "8429dc98739453f0773ea3fd9f25f9ddd31d09ab",
+        "size": 2334
+      },
+      "GR.png": {
+        "gitBlob": "f64bd39faa4e9e09c1638a9b3f4c95e16968cddb",
+        "size": 1518
+      },
+      "GS.png": {
+        "gitBlob": "f87776692737416d7c019542fc1b297431a39dd0",
+        "size": 4715
+      },
+      "GT.png": {
+        "gitBlob": "79848dedf680296f330edc75e8dd7a56fbd0300b",
+        "size": 2168
+      },
+      "GU.png": {
+        "gitBlob": "18e708635769c913cf08178a0511736b2fd95a8c",
+        "size": 2743
+      },
+      "GW.png": {
+        "gitBlob": "d378f47dba7b17887f68bcf17d015b7003effcc7",
+        "size": 1891
+      },
+      "GY.png": {
+        "gitBlob": "f78e34cfe8b3baf6178c07df90bb38eb9f96a938",
+        "size": 3244
+      },
+      "HK.png": {
+        "gitBlob": "9e86deeff31212ec16d739a4813e2530327c1438",
+        "size": 2911
+      },
+      "HN.png": {
+        "gitBlob": "669cd4d0606b2993a6fa6fa3ec9103a7842209b2",
+        "size": 1849
+      },
+      "HR.png": {
+        "gitBlob": "d2dd0e365effc3fcfb1aac068d6a781404e2bc2c",
+        "size": 2652
+      },
+      "HT.png": {
+        "gitBlob": "3e0db8d97c26444728eb4fa7949a79b2f366584d",
+        "size": 1979
+      },
+      "HU.png": {
+        "gitBlob": "d115bc38ffbcb235cb7c957f4b7cbaee57dbd24e",
+        "size": 1484
+      },
+      "IC.png": {
+        "gitBlob": "13057c3a163fdd6aaf39f86bc259ae22e33118f7",
+        "size": 2073
+      },
+      "ID.png": {
+        "gitBlob": "f44ee9e4d7a546de7641163fa383edafa5dc1511",
+        "size": 1041
+      },
+      "IE.png": {
+        "gitBlob": "f26d2a435ed0265a3f2a0e6e976e30b9a8989e33",
+        "size": 1537
+      },
+      "IL.png": {
+        "gitBlob": "2e0443f121db6b589efa9c3fd9c09e6938443193",
+        "size": 1882
+      },
+      "IM.png": {
+        "gitBlob": "7b3508f39e3bedd2dc7f4ca8db763c8537464320",
+        "size": 2704
+      },
+      "IN.png": {
+        "gitBlob": "ee348e81d573d2a3241f4b78d6b4e6ab43cf28cc",
+        "size": 1992
+      },
+      "IQ.png": {
+        "gitBlob": "1c7191b4c82cc13ddaaeee8158a4b0724d5dbdc3",
+        "size": 1851
+      },
+      "IR.png": {
+        "gitBlob": "09daca1dcda82ae5e7fbeded0eb85e28b851233f",
+        "size": 2672
+      },
+      "IS.png": {
+        "gitBlob": "3875477a18d1a8fea7e2118350bb6629e056c2a3",
+        "size": 1836
+      },
+      "IT.png": {
+        "gitBlob": "70d488f2c46f9650a44334a224093ef96956172f",
+        "size": 1571
+      },
+      "JE.png": {
+        "gitBlob": "e9bb2f8f66fbd97d76e1c7c3f90ec35a054af64e",
+        "size": 3124
+      },
+      "JM.png": {
+        "gitBlob": "490d3f69b70dcf5ef68dc34fe10e19b34a479421",
+        "size": 2818
+      },
+      "JO.png": {
+        "gitBlob": "94f959d3d3f21f04e1f17612d0097a5a4cb22a82",
+        "size": 2160
+      },
+      "JP.png": {
+        "gitBlob": "9907ce0b1a2ba11dee99128a0e250f15c6dfb59c",
+        "size": 1417
+      },
+      "KE.png": {
+        "gitBlob": "966feb992c678d62a8e4cde2881df80103f36d23",
+        "size": 2397
+      },
+      "KG.png": {
+        "gitBlob": "7d7f93032cadad770a5d85878be765dfcf8887eb",
+        "size": 3070
+      },
+      "KH.png": {
+        "gitBlob": "7cb4b231de94e42cb11fccf1af22004d46417665",
+        "size": 2537
+      },
+      "KI.png": {
+        "gitBlob": "8e10c784daf4a93392cad06d811fd1288e2465b1",
+        "size": 4028
+      },
+      "KM.png": {
+        "gitBlob": "7b0cb90220b7274777f9645b9498ffba272907c4",
+        "size": 2462
+      },
+      "KN.png": {
+        "gitBlob": "7f558d726c13c293c950daaf5e58b947bfed33d3",
+        "size": 3226
+      },
+      "KP.png": {
+        "gitBlob": "58874f626e553802d96d4a34ef36e68cd0b70180",
+        "size": 2257
+      },
+      "KR.png": {
+        "gitBlob": "f3c12d8c11a9165ff7f2504848192959d5f20878",
+        "size": 2899
+      },
+      "KW.png": {
+        "gitBlob": "93ff3d98053303dee36d9873089a5ed189865375",
+        "size": 1639
+      },
+      "KY.png": {
+        "gitBlob": "83f287038d4313d6511c05c6e2b10784507bd85c",
+        "size": 4029
+      },
+      "KZ.png": {
+        "gitBlob": "37bda096e272117ac588f8169509012141de52d3",
+        "size": 3351
+      },
+      "LA.png": {
+        "gitBlob": "bce6687a05423c82ae3be52074c04801bacbead3",
+        "size": 1982
+      },
+      "LB.png": {
+        "gitBlob": "5a18341b49b892f6cfe42092a1a6ffb0ea08a06c",
+        "size": 2467
+      },
+      "LC.png": {
+        "gitBlob": "e521ac88af07f0cf23bb6cbec47030f1ab2d9eb4",
+        "size": 2248
+      },
+      "LI.png": {
+        "gitBlob": "a866dd0093a302e088aa14ea651426e2f6504a4d",
+        "size": 2039
+      },
+      "LK.png": {
+        "gitBlob": "a9fc5aafe20e7f03c7028314b11312ca1d751359",
+        "size": 3692
+      },
+      "LR.png": {
+        "gitBlob": "d26416790ffa097f4e2cedb3394c328931428db9",
+        "size": 1870
+      },
+      "LS.png": {
+        "gitBlob": "39edfaa84ee25b96ce12d9174f985d010468e810",
+        "size": 1955
+      },
+      "LT.png": {
+        "gitBlob": "db17b65b264fb1a84a3ab6885bdfeb10f8bf5ef5",
+        "size": 1496
+      },
+      "LU.png": {
+        "gitBlob": "e87ddc78e6c6a2cd4bd8f7a2b2dadc18e537657c",
+        "size": 1480
+      },
+      "LV.png": {
+        "gitBlob": "81179069af248aa05fea73929c3b68d15bd8eaa4",
+        "size": 1499
+      },
+      "LY.png": {
+        "gitBlob": "d3b605e97c2ed532896ff632db1c921a284af7ef",
+        "size": 1918
+      },
+      "MA.png": {
+        "gitBlob": "6ef3c74f9220ebd9efb0354077bd689b515cae25",
+        "size": 2344
+      },
+      "MC.png": {
+        "gitBlob": "f44ee9e4d7a546de7641163fa383edafa5dc1511",
+        "size": 1041
+      },
+      "MD.png": {
+        "gitBlob": "0a4af81a7f69b10971fe25e88fa79e823ba16b6f",
+        "size": 2316
+      },
+      "ME.png": {
+        "gitBlob": "f0c2644a1f4c005dacac4e48f79fb80fa1e49d85",
+        "size": 2825
+      },
+      "MF.png": {
+        "gitBlob": "71d9fd15011f4462e53f3e7ff85ef9a8153343f0",
+        "size": 2190
+      },
+      "MG.png": {
+        "gitBlob": "34188515c4b9324e095c0f590a5e74bd146272ad",
+        "size": 1342
+      },
+      "MH.png": {
+        "gitBlob": "6687fc02eca87ea157cddaccb14263035ae8e6b6",
+        "size": 3170
+      },
+      "MK.png": {
+        "gitBlob": "eb30d9b56a0e265c5a8b8fd760b8395cd1edd33d",
+        "size": 3177
+      },
+      "ML.png": {
+        "gitBlob": "1457695fc4449a5ee3e078b55f843786478327d7",
+        "size": 1688
+      },
+      "MM.png": {
+        "gitBlob": "a96807b18e93a3e47eb49be9da2d30428ad620a6",
+        "size": 2279
+      },
+      "MN.png": {
+        "gitBlob": "d406fbbf7fa650420879059429e072a620851a98",
+        "size": 2239
+      },
+      "MO.png": {
+        "gitBlob": "9379034a7dd21ab46ddced84cf5f21b312c5d042",
+        "size": 2958
+      },
+      "MP.png": {
+        "gitBlob": "e8cbb1c16428ded90cf4c506c7f8b5bd986cb8ca",
+        "size": 4767
+      },
+      "MQ.png": {
+        "gitBlob": "79ddf76f6083d7994dc27b612a2c5d554f2ef3e1",
+        "size": 2675
+      },
+      "MR.png": {
+        "gitBlob": "4e3255580508d03c6e9b633c776f91721ab8a08d",
+        "size": 2440
+      },
+      "MS.png": {
+        "gitBlob": "addb87f4c85ef66b1d91fae685a21c5e9d0e1db1",
+        "size": 3709
+      },
+      "MT.png": {
+        "gitBlob": "1b2b4f550cd9c0ae52a882c8341cf94d579fb30b",
+        "size": 1605
+      },
+      "MU.png": {
+        "gitBlob": "9b2508bc9742e48c364dadeffb842a8cca3c73f7",
+        "size": 1597
+      },
+      "MV.png": {
+        "gitBlob": "19581fc3fdc7671eac30915442d6df2991a03d8c",
+        "size": 2038
+      },
+      "MW.png": {
+        "gitBlob": "574baacf86ceed7a72ace8152466f37e83ce7c30",
+        "size": 2078
+      },
+      "MX.png": {
+        "gitBlob": "2b73aedae972bf6a31afd1bfea1fb955438e74ed",
+        "size": 2269
+      },
+      "MY.png": {
+        "gitBlob": "9280e983e534917f4ce629465dd00c50eb37d88c",
+        "size": 2566
+      },
+      "MZ.png": {
+        "gitBlob": "ef9646aac84c807415d3d7a904534f5032971c41",
+        "size": 2470
+      },
+      "NA.png": {
+        "gitBlob": "edcd8c57d3c6f29f8d27b659d5474ee46049bc66",
+        "size": 3239
+      },
+      "NC.png": {
+        "gitBlob": "db6b1ef86fb86b5092f614b659e142e047d20e6e",
+        "size": 2831
+      },
+      "NE.png": {
+        "gitBlob": "6d192b4003263b69df73a2e2341e5a724b86c86b",
+        "size": 1800
+      },
+      "NF.png": {
+        "gitBlob": "1a356e421f760187c2ffb32dadbe618dbeb0f5a7",
+        "size": 3001
+      },
+      "NG.png": {
+        "gitBlob": "600a9788c578574f2d3c5a19899fab6a62a5900c",
+        "size": 1567
+      },
+      "NI.png": {
+        "gitBlob": "1fd2b4b75959ddca37b47e7a4e33f0c868954d80",
+        "size": 2004
+      },
+      "NL.png": {
+        "gitBlob": "dbb2c2c4663425ba550758c88c725f10d490c904",
+        "size": 1445
+      },
+      "NO.png": {
+        "gitBlob": "89b8c2164dc8550b7f34c22bf616edbc2da8d519",
+        "size": 1794
+      },
+      "NP.png": {
+        "gitBlob": "763c21671a47f367ba42d4c2283e76ebb047fd58",
+        "size": 3515
+      },
+      "NR.png": {
+        "gitBlob": "1bb178e9686feafc611d2a774a1c571c10ee23ac",
+        "size": 2021
+      },
+      "NU.png": {
+        "gitBlob": "c92483f066292e3d5a8800fedf741bd7027323bd",
+        "size": 3063
+      },
+      "NZ.png": {
+        "gitBlob": "0bdf72fc7ca1936e6e56d7369754bbb49fb8dda8",
+        "size": 3161
+      },
+      "OM.png": {
+        "gitBlob": "8f9a173275bdbfe793b542012bf60ecb9878bee5",
+        "size": 2116
+      },
+      "PA.png": {
+        "gitBlob": "830eaa07f46c046776a40e05255a53028b6f0fac",
+        "size": 1807
+      },
+      "PE.png": {
+        "gitBlob": "b8df43164a1c941270ce8ffbf3e9cd4efbbd64f5",
+        "size": 1565
+      },
+      "PF.png": {
+        "gitBlob": "df5883e602e57ebcb4ac7f75d7b58372b9ce79a7",
+        "size": 2355
+      },
+      "PG.png": {
+        "gitBlob": "c9e18c3e77f7226cb0ddf13738918f92b67e84ad",
+        "size": 3114
+      },
+      "PH.png": {
+        "gitBlob": "d4212b938ebcf45051589caeb8825dbbe8bc10cc",
+        "size": 2669
+      },
+      "PK.png": {
+        "gitBlob": "ad9e59d4e6d7c4669154eb15434d98e0ad6fa6eb",
+        "size": 2357
+      },
+      "PL.png": {
+        "gitBlob": "99a2c7bb324f3983025f9f900ef149be21b0e312",
+        "size": 1486
+      },
+      "PN.png": {
+        "gitBlob": "fe7328342e3517421151fae437b0e9f55d18254b",
+        "size": 4675
+      },
+      "PR.png": {
+        "gitBlob": "e2c9342223f70c08e6152c64df3068bf773bb2ed",
+        "size": 2391
+      },
+      "PS.png": {
+        "gitBlob": "8098092e120513312518c70774e61a3daf8d48bd",
+        "size": 1789
+      },
+      "PT.png": {
+        "gitBlob": "ff40fe16a85bb269ea7e300b17b9596a44adbda8",
+        "size": 2764
+      },
+      "PW.png": {
+        "gitBlob": "56c11cd12f9dd59e3715b4e39fb9ce00ba4d1ff1",
+        "size": 2134
+      },
+      "PY.png": {
+        "gitBlob": "097f9e2ac5479b10001cecf2ff31ae0c844d07ac",
+        "size": 1990
+      },
+      "QA.png": {
+        "gitBlob": "2bef4adbbeb3fa423c6b8ccf6d571c6078310e90",
+        "size": 2211
+      },
+      "RE.png": {
+        "gitBlob": "5fa000f915b6d815503a0a439b6355f5b160760a",
+        "size": 4103
+      },
+      "RO.png": {
+        "gitBlob": "5665f06c8c2ea321dc321408e33cd1b25f2870b2",
+        "size": 1681
+      },
+      "RS.png": {
+        "gitBlob": "0b08c7729e2604487d3606c889535d14f67922de",
+        "size": 2438
+      },
+      "RU.png": {
+        "gitBlob": "69f32bbd3217199c0e48b5455f606efee238b72b",
+        "size": 1328
+      },
+      "RW.png": {
+        "gitBlob": "e5e181c183d24522724faad1d661ddbfe5bba0f5",
+        "size": 2024
+      },
+      "SA.png": {
+        "gitBlob": "8ea72267e6d0b1adaf9512a93b1217a5bd065ca5",
+        "size": 3172
+      },
+      "SB.png": {
+        "gitBlob": "97a55d8f8b9174ec05a5bd79e198c37ad0dfbca4",
+        "size": 2822
+      },
+      "SC.png": {
+        "gitBlob": "b07a589b7e8d87c940203f666ac73b729ca93951",
+        "size": 2493
+      },
+      "SD.png": {
+        "gitBlob": "2a0a134c96b866142350bdc2053967c1f5c1e305",
+        "size": 1848
+      },
+      "SE.png": {
+        "gitBlob": "c9435577d64489151bcb36861819aae32950aa1a",
+        "size": 1758
+      },
+      "SG.png": {
+        "gitBlob": "37e9609be90ad45d48577c836d56d0ea9cb420d5",
+        "size": 1810
+      },
+      "SH.png": {
+        "gitBlob": "4d5b2b55dea402f4146b36df2bbd8d266b646ab7",
+        "size": 3747
+      },
+      "SI.png": {
+        "gitBlob": "9d1330ca253731d714dfeb53a74b1a8a45891d9b",
+        "size": 1937
+      },
+      "SK.png": {
+        "gitBlob": "6264388b1026972b68b509c0ddd6a6e162c6aa5f",
+        "size": 2258
+      },
+      "SL.png": {
+        "gitBlob": "684be94bf8c82f9a2cab05b40f49ef869c0979ca",
+        "size": 1505
+      },
+      "SM.png": {
+        "gitBlob": "a34392d6ce9adfe81e990f3395abbf71d55a2f19",
+        "size": 2398
+      },
+      "SN.png": {
+        "gitBlob": "616967cd9519601f98544b2af3f76bef37f53726",
+        "size": 1973
+      },
+      "SO.png": {
+        "gitBlob": "462b1d890372dc198cb9dc08a067cc45a4769e1f",
+        "size": 1951
+      },
+      "SR.png": {
+        "gitBlob": "68953b8fe1f21c1fcdd7acf39eddb7f8f9625d91",
+        "size": 1989
+      },
+      "SS.png": {
+        "gitBlob": "cef26fe6e3d3152d8902c25a114b84ea9fb9ada2",
+        "size": 2336
+      },
+      "ST.png": {
+        "gitBlob": "307dae7e2acaa3aee14c0a77e8cb725ccd05f3f6",
+        "size": 2153
+      },
+      "SV.png": {
+        "gitBlob": "7b4598cac2ac436873b450291d1faaacc4a9e2ee",
+        "size": 2030
+      },
+      "SX.png": {
+        "gitBlob": "9a665f6fbdc4b375aefb5cfc328f98d52c4ca14c",
+        "size": 2834
+      },
+      "SY.png": {
+        "gitBlob": "2ff9f7b3baa4ee80ec3152492bea17f9bd4c11d6",
+        "size": 1439
+      },
+      "SZ.png": {
+        "gitBlob": "ac61b2657dd1ef2a866d995f956390229a3deecd",
+        "size": 3208
+      },
+      "TC.png": {
+        "gitBlob": "f668ad274b39f8a40ac4df8c09aca6d1ac639809",
+        "size": 3634
+      },
+      "TD.png": {
+        "gitBlob": "9f9581d6afed3f9e52eb9ab21ba586eac294c98b",
+        "size": 1684
+      },
+      "TF.png": {
+        "gitBlob": "5990d4abe719076006575f636aada2a9c806bb31",
+        "size": 2546
+      },
+      "TG.png": {
+        "gitBlob": "cd1b4b41424e0035ac7518154924e63055a491b7",
+        "size": 2052
+      },
+      "TH.png": {
+        "gitBlob": "cb98c4f4dafa75adc70b1b3e915dfb08b6889fae",
+        "size": 1468
+      },
+      "TJ.png": {
+        "gitBlob": "b64cb3cc189abb9b8b7368164dfa4f27386ad6e4",
+        "size": 1944
+      },
+      "TK.png": {
+        "gitBlob": "8622cbb8ad4a3a6f9ea889c4b3b080bbb08d6c8e",
+        "size": 2521
+      },
+      "TL.png": {
+        "gitBlob": "7bd71ce04dfefb43798971550af64d28d452de36",
+        "size": 2569
+      },
+      "TM.png": {
+        "gitBlob": "ff0a6fbd5983b43e2bbbc90d1baa8f44fdf163d8",
+        "size": 3322
+      },
+      "TN.png": {
+        "gitBlob": "a9d4d167ba960380a4bfe6d4a322194fa2a7e794",
+        "size": 2790
+      },
+      "TO.png": {
+        "gitBlob": "4529f17f00a1491562e8587c84290fe8ad0e21e0",
+        "size": 1484
+      },
+      "TR.png": {
+        "gitBlob": "640e7e8bab9c6ff7eb21d28c6d06e157c074f16d",
+        "size": 2454
+      },
+      "TT.png": {
+        "gitBlob": "08ca8a060c984aae7c1c722b3fab130f12624a9a",
+        "size": 2749
+      },
+      "TV.png": {
+        "gitBlob": "8937d427a7362c1fdcc88cac34ce734249fe9b2f",
+        "size": 3883
+      },
+      "TW.png": {
+        "gitBlob": "98bb9fb188ab71467bd8da9494ca6db10c731759",
+        "size": 2046
+      },
+      "TZ.png": {
+        "gitBlob": "2766dd51973a3c482599da031953805730fbe721",
+        "size": 2821
+      },
+      "UA.png": {
+        "gitBlob": "143d7db49f3abb0211b1460daca56aa1ce2dc559",
+        "size": 1452
+      },
+      "UG.png": {
+        "gitBlob": "cffccb6696005923aa358b952d293e2bf1c929ca",
+        "size": 2036
+      },
+      "US.png": {
+        "gitBlob": "c75043cd9a9c72dd9c19cafa70276be3c2a4ab8b",
+        "size": 2066
+      },
+      "UY.png": {
+        "gitBlob": "01b67b0df0af20a874d9a2c5f6ee22f946266131",
+        "size": 2227
+      },
+      "UZ.png": {
+        "gitBlob": "3d7cfeec7c007d60cfedbe4eb742790a2346ed64",
+        "size": 2228
+      },
+      "VA.png": {
+        "gitBlob": "f8f7bf76d53f36f6f833bb4cd504e93d98f65fc8",
+        "size": 1816
+      },
+      "VC.png": {
+        "gitBlob": "73de64f07f581c74e858e061ddd4b92d7a773c02",
+        "size": 2614
+      },
+      "VE.png": {
+        "gitBlob": "da42902212ba60b5fc36576b501a8c9ac2702b2f",
+        "size": 2591
+      },
+      "VG.png": {
+        "gitBlob": "fa997e0816a292199597d74bc61d23b4a2d10d71",
+        "size": 4093
+      },
+      "VI.png": {
+        "gitBlob": "558b1ad123f9a7410e601e348ba54d5aba225cf7",
+        "size": 4125
+      },
+      "VN.png": {
+        "gitBlob": "454cf428c5c1316657661e00f648788fd3852bb3",
+        "size": 2024
+      },
+      "VU.png": {
+        "gitBlob": "49889e2134762f95a0c7bb55419044d25bbde835",
+        "size": 2985
+      },
+      "WF.png": {
+        "gitBlob": "e5806b9f58e11fbea1cbc13bf2e36ffd5569b326",
+        "size": 2206
+      },
+      "WS.png": {
+        "gitBlob": "3d7900b7bc8e91d917c6e7879d6c1453c0c0490a",
+        "size": 2160
+      },
+      "YE.png": {
+        "gitBlob": "73dd33dbe68af193397f0745e6fc9717cbca8069",
+        "size": 1170
+      },
+      "YT.png": {
+        "gitBlob": "af947fdd5c520b5134034292937ecce9956d3209",
+        "size": 3660
+      },
+      "ZA.png": {
+        "gitBlob": "6fffc66f384c8b1a9e83319abe746d273022c6f0",
+        "size": 2916
+      },
+      "ZM.png": {
+        "gitBlob": "62087247cd50a688b90301203b4ce423fa433aec",
+        "size": 2046
+      },
+      "ZW.png": {
+        "gitBlob": "baa8851d2fc89a87db47244e4b56e9955f1c99ac",
+        "size": 2731
+      },
+      "_abkhazia.png": {
+        "gitBlob": "fea70f50a8869c0f87cca7938018bbb2a96d6e32",
+        "size": 2267
+      },
+      "_basque-country.png": {
+        "gitBlob": "6a695b237d8bf8cdcfcdcdecfae3eebc79d02251",
+        "size": 3099
+      },
+      "_british-antarctic-territory.png": {
+        "gitBlob": "50fa45d3273583ff2e411718e13215186d162252",
+        "size": 3841
+      },
+      "_commonwealth.png": {
+        "gitBlob": "6aba76c7113871e66d773407959069bfdc442835",
+        "size": 3656
+      },
+      "_england.png": {
+        "gitBlob": "a21e16c8a16a7e4be3b10a8c97d5e4cf0cf9bf3d",
+        "size": 1099
+      },
+      "_gosquared.png": {
+        "gitBlob": "17895f1c3a461247c1bead8bea81952bc7951089",
+        "size": 2267
+      },
+      "_kosovo.png": {
+        "gitBlob": "43660fd7b85710e71bf4e7955f5c7369128de24c",
+        "size": 3106
+      },
+      "_mars.png": {
+        "gitBlob": "3d6587cf2bdfa35be7c386c29766ccbdb69cc9aa",
+        "size": 1739
+      },
+      "_nagorno-karabakh.png": {
+        "gitBlob": "a2f67d407304e19d64554f4c52f61042dd57eaf4",
+        "size": 1676
+      },
+      "_nato.png": {
+        "gitBlob": "81b720bcbd8629a149d81ba73cac2814d94575b6",
+        "size": 3073
+      },
+      "_northern-cyprus.png": {
+        "gitBlob": "589b62a8b933c01552f547449ebd18aca0b91f80",
+        "size": 1990
+      },
+      "_olympics.png": {
+        "gitBlob": "25c9fc00c291d9c8a68a78f579b434c9e289687e",
+        "size": 2867
+      },
+      "_red-cross.png": {
+        "gitBlob": "f824705f73d0e6e31c3da71a1b87e4819c93bae0",
+        "size": 964
+      },
+      "_scotland.png": {
+        "gitBlob": "925ddca9f7c248f4fb3e059d42207d03706eeb4e",
+        "size": 2987
+      },
+      "_somaliland.png": {
+        "gitBlob": "299383d0061204cc56c76224f9beb1e6c2aad6ac",
+        "size": 2981
+      },
+      "_south-ossetia.png": {
+        "gitBlob": "eb301e270c798637ba21631cbb17adfb0541905d",
+        "size": 1317
+      },
+      "_united-nations.png": {
+        "gitBlob": "4fe1bfec6f9b90c80cc90dfeddbff6a1d111e0d9",
+        "size": 3036
+      },
+      "_unknown.png": {
+        "gitBlob": "d26ae5e19ee3d8509576b3c2a8ca010017cc7cbb",
+        "size": 1800
+      },
+      "_wales.png": {
+        "gitBlob": "ba86125c3c61ee62aa4fc8647949ba34916443aa",
+        "size": 5133
+      }
+    }
+  },
+  "regionalDirectCoverage": {
+    "required": 212,
+    "matched": 210,
+    "absent": [
+      "GUF",
+      "NIR"
+    ]
+  },
+  "modern": {
+    "AFG": "AF.png",
+    "AIA": "AI.png",
+    "ALB": "AL.png",
+    "ALG": "DZ.png",
+    "AND": "AD.png",
+    "ANG": "AO.png",
+    "ARG": "AR.png",
+    "ARM": "AM.png",
+    "ARU": "AW.png",
+    "ASA": "AS.png",
+    "ATG": "AG.png",
+    "AUS": "AU.png",
+    "AUT": "AT.png",
+    "AZE": "AZ.png",
+    "BAH": "BS.png",
+    "BAN": "BD.png",
+    "BDI": "BI.png",
+    "BEL": "BE.png",
+    "BEN": "BJ.png",
+    "BER": "BM.png",
+    "BFA": "BF.png",
+    "BHR": "BH.png",
+    "BHU": "BT.png",
+    "BIH": "BA.png",
+    "BLR": "BY.png",
+    "BLZ": "BZ.png",
+    "BOL": "BO.png",
+    "BOT": "BW.png",
+    "BRA": "BR.png",
+    "BRB": "BB.png",
+    "BRU": "BN.png",
+    "BUL": "BG.png",
+    "CAM": "KH.png",
+    "CAN": "CA.png",
+    "CAY": "KY.png",
+    "CGO": "CG.png",
+    "CHA": "TD.png",
+    "CHI": "CL.png",
+    "CHN": "CN.png",
+    "CIV": "CI.png",
+    "CMR": "CM.png",
+    "COD": "CD.png",
+    "COK": "CK.png",
+    "COL": "CO.png",
+    "COM": "KM.png",
+    "CPV": "CV.png",
+    "CRC": "CR.png",
+    "CRO": "HR.png",
+    "CTA": "CF.png",
+    "CUB": "CU.png",
+    "CUW": "CW.png",
+    "CYP": "CY.png",
+    "CZE": "CZ.png",
+    "DEN": "DK.png",
+    "DJI": "DJ.png",
+    "DMA": "DM.png",
+    "DOM": "DO.png",
+    "ECU": "EC.png",
+    "EGY": "EG.png",
+    "ENG": "_england.png",
+    "EQG": "GQ.png",
+    "ERI": "ER.png",
+    "ESP": "ES.png",
+    "EST": "EE.png",
+    "ETH": "ET.png",
+    "FIJ": "FJ.png",
+    "FIN": "FI.png",
+    "FRA": "FR.png",
+    "FRO": "FO.png",
+    "GAB": "GA.png",
+    "GAM": "GM.png",
+    "GEO": "GE.png",
+    "GER": "DE.png",
+    "GHA": "GH.png",
+    "GIB": "GI.png",
+    "GNB": "GW.png",
+    "GRE": "GR.png",
+    "GRN": "GD.png",
+    "GUA": "GT.png",
+    "GUF": "custom/GUF.png",
+    "GUI": "GN.png",
+    "GUM": "GU.png",
+    "GUY": "GY.png",
+    "HAI": "HT.png",
+    "HKG": "HK.png",
+    "HON": "custom/HON_2627.png",
+    "HUN": "HU.png",
+    "IDN": "ID.png",
+    "IND": "IN.png",
+    "IRL": "IE.png",
+    "IRN": "IR.png",
+    "IRQ": "IQ.png",
+    "ISL": "IS.png",
+    "ISR": "IL.png",
+    "ITA": "IT.png",
+    "JAM": "JM.png",
+    "JOR": "JO.png",
+    "JPN": "JP.png",
+    "KAZ": "KZ.png",
+    "KEN": "KE.png",
+    "KGZ": "custom/KGZ_2627.png",
+    "KOR": "KR.png",
+    "KOS": "_kosovo.png",
+    "KSA": "SA.png",
+    "KUW": "KW.png",
+    "LAO": "LA.png",
+    "LBN": "LB.png",
+    "LBR": "LR.png",
+    "LBY": "LY.png",
+    "LCA": "LC.png",
+    "LES": "LS.png",
+    "LIE": "LI.png",
+    "LTU": "LT.png",
+    "LUX": "LU.png",
+    "LVA": "LV.png",
+    "MAC": "MO.png",
+    "MAD": "MG.png",
+    "MAR": "MA.png",
+    "MAS": "MY.png",
+    "MDA": "MD.png",
+    "MDV": "MV.png",
+    "MEX": "MX.png",
+    "MKD": "MK.png",
+    "MLI": "ML.png",
+    "MLT": "MT.png",
+    "MNE": "ME.png",
+    "MNG": "MN.png",
+    "MOZ": "MZ.png",
+    "MRI": "MU.png",
+    "MSR": "MS.png",
+    "MTN": "custom/MTN_2627.png",
+    "MWI": "MW.png",
+    "MYA": "MM.png",
+    "NAM": "NA.png",
+    "NCA": "NI.png",
+    "NCL": "NC.png",
+    "NED": "NL.png",
+    "NEP": "NP.png",
+    "NGA": "NG.png",
+    "NIG": "NE.png",
+    "NIR": "custom/NIR.png",
+    "NOR": "NO.png",
+    "NZL": "NZ.png",
+    "OMA": "OM.png",
+    "PAK": "PK.png",
+    "PAN": "PA.png",
+    "PAR": "PY.png",
+    "PER": "PE.png",
+    "PHI": "PH.png",
+    "PLE": "PS.png",
+    "PNG": "PG.png",
+    "POL": "PL.png",
+    "POR": "PT.png",
+    "PRK": "KP.png",
+    "PUR": "PR.png",
+    "QAT": "QA.png",
+    "ROU": "RO.png",
+    "RSA": "ZA.png",
+    "RUS": "RU.png",
+    "RWA": "RW.png",
+    "SAM": "WS.png",
+    "SCO": "_scotland.png",
+    "SDN": "SD.png",
+    "SEN": "SN.png",
+    "SEY": "SC.png",
+    "SGP": "SG.png",
+    "SKN": "KN.png",
+    "SLE": "SL.png",
+    "SLV": "SV.png",
+    "SMR": "SM.png",
+    "SOL": "SB.png",
+    "SOM": "SO.png",
+    "SRB": "RS.png",
+    "SRI": "LK.png",
+    "SSD": "SS.png",
+    "STP": "ST.png",
+    "SUI": "CH.png",
+    "SUR": "SR.png",
+    "SVK": "SK.png",
+    "SVN": "SI.png",
+    "SWE": "SE.png",
+    "SWZ": "SZ.png",
+    "SYR": "custom/SYR_2627.png",
+    "TAH": "PF.png",
+    "TAN": "TZ.png",
+    "TCA": "TC.png",
+    "TGA": "TO.png",
+    "THA": "TH.png",
+    "TJK": "TJ.png",
+    "TKM": "TM.png",
+    "TLS": "TL.png",
+    "TOG": "TG.png",
+    "TPE": "TW.png",
+    "TRI": "TT.png",
+    "TUN": "TN.png",
+    "TUR": "TR.png",
+    "UAE": "AE.png",
+    "UGA": "UG.png",
+    "UKR": "UA.png",
+    "URU": "UY.png",
+    "USA": "US.png",
+    "UZB": "UZ.png",
+    "VAN": "VU.png",
+    "VEN": "VE.png",
+    "VGB": "VG.png",
+    "VIE": "VN.png",
+    "VIN": "VC.png",
+    "VIR": "VI.png",
+    "WAL": "_wales.png",
+    "YEM": "YE.png",
+    "ZAM": "ZM.png",
+    "ZIM": "ZW.png",
+    "GLP": "custom/GLP.png",
+    "MTQ": "custom/MTQ_2627.png",
+    "REU": "RE.png",
+    "MYT": "YT.png",
+    "GDR": "custom/GDR.png",
+    "URS": "custom/URS.png",
+    "FRG": "DE.png",
+    "OTH": "_unknown.png"
+  },
+  "legacy": {
+    "AFG": "AF.png",
+    "AIA": "AI.png",
+    "ALB": "AL.png",
+    "ALG": "DZ.png",
+    "AND": "AD.png",
+    "ANG": "AO.png",
+    "ARG": "AR.png",
+    "ARM": "AM.png",
+    "ARU": "AW.png",
+    "ASA": "AS.png",
+    "ATG": "AG.png",
+    "AUS": "AU.png",
+    "AUT": "AT.png",
+    "AZE": "AZ.png",
+    "BAH": "BS.png",
+    "BAN": "BD.png",
+    "BDI": "BI.png",
+    "BEL": "BE.png",
+    "BEN": "BJ.png",
+    "BER": "BM.png",
+    "BFA": "BF.png",
+    "BHR": "custom/BHR_9697.png",
+    "BHU": "BT.png",
+    "BIH": "custom/BIH_9697.png",
+    "BLR": "BY.png",
+    "BLZ": "BZ.png",
+    "BOL": "BO.png",
+    "BOT": "BW.png",
+    "BRA": "BR.png",
+    "BRB": "BB.png",
+    "BRU": "BN.png",
+    "BUL": "BG.png",
+    "CAM": "KH.png",
+    "CAN": "CA.png",
+    "CAY": "KY.png",
+    "CGO": "CG.png",
+    "CHA": "TD.png",
+    "CHI": "CL.png",
+    "CHN": "CN.png",
+    "CIV": "CI.png",
+    "CMR": "CM.png",
+    "COD": "custom/ZAI_9697.png",
+    "COK": "CK.png",
+    "COL": "CO.png",
+    "COM": "custom/COM_9697.png",
+    "CPV": "CV.png",
+    "CRC": "CR.png",
+    "CRO": "HR.png",
+    "CTA": "CF.png",
+    "CUB": "CU.png",
+    "CUW": "CW.png",
+    "CYP": "CY.png",
+    "CZE": "CZ.png",
+    "DEN": "DK.png",
+    "DJI": "DJ.png",
+    "DMA": "DM.png",
+    "DOM": "DO.png",
+    "ECU": "EC.png",
+    "EGY": "EG.png",
+    "ENG": "_england.png",
+    "EQG": "GQ.png",
+    "ERI": "ER.png",
+    "ESP": "ES.png",
+    "EST": "EE.png",
+    "ETH": "ET.png",
+    "FIJ": "FJ.png",
+    "FIN": "FI.png",
+    "FRA": "FR.png",
+    "FRO": "FO.png",
+    "GAB": "GA.png",
+    "GAM": "GM.png",
+    "GEO": "custom/GEO_9697.png",
+    "GER": "DE.png",
+    "GHA": "GH.png",
+    "GIB": "GI.png",
+    "GNB": "GW.png",
+    "GRE": "GR.png",
+    "GRN": "GD.png",
+    "GUA": "GT.png",
+    "GUF": "custom/GUF.png",
+    "GUI": "GN.png",
+    "GUM": "GU.png",
+    "GUY": "GY.png",
+    "HAI": "HT.png",
+    "HKG": "custom/HKG_9697.png",
+    "HON": "HN.png",
+    "HUN": "HU.png",
+    "IDN": "ID.png",
+    "IND": "IN.png",
+    "IRL": "IE.png",
+    "IRN": "IR.png",
+    "IRQ": "custom/IRQ_9697.png",
+    "ISL": "IS.png",
+    "ISR": "IL.png",
+    "ITA": "IT.png",
+    "JAM": "JM.png",
+    "JOR": "JO.png",
+    "JPN": "JP.png",
+    "KAZ": "KZ.png",
+    "KEN": "KE.png",
+    "KGZ": "KG.png",
+    "KOR": "KR.png",
+    "KOS": "_kosovo.png",
+    "KSA": "SA.png",
+    "KUW": "KW.png",
+    "LAO": "LA.png",
+    "LBN": "LB.png",
+    "LBR": "LR.png",
+    "LBY": "custom/LBY_9697.png",
+    "LCA": "LC.png",
+    "LES": "custom/LES_9697.png",
+    "LIE": "LI.png",
+    "LTU": "LT.png",
+    "LUX": "LU.png",
+    "LVA": "LV.png",
+    "MAC": "custom/MAC_9697.png",
+    "MAD": "MG.png",
+    "MAR": "MA.png",
+    "MAS": "MY.png",
+    "MDA": "MD.png",
+    "MDV": "MV.png",
+    "MEX": "MX.png",
+    "MKD": "MK.png",
+    "MLI": "ML.png",
+    "MLT": "MT.png",
+    "MNE": "ME.png",
+    "MNG": "MN.png",
+    "MOZ": "MZ.png",
+    "MRI": "MU.png",
+    "MSR": "MS.png",
+    "MTN": "MR.png",
+    "MWI": "MW.png",
+    "MYA": "custom/MYA_9697.png",
+    "NAM": "NA.png",
+    "NCA": "NI.png",
+    "NCL": "NC.png",
+    "NED": "NL.png",
+    "NEP": "NP.png",
+    "NGA": "NG.png",
+    "NIG": "NE.png",
+    "NIR": "custom/NIR.png",
+    "NOR": "NO.png",
+    "NZL": "NZ.png",
+    "OMA": "OM.png",
+    "PAK": "PK.png",
+    "PAN": "PA.png",
+    "PAR": "PY.png",
+    "PER": "PE.png",
+    "PHI": "PH.png",
+    "PLE": "PS.png",
+    "PNG": "PG.png",
+    "POL": "PL.png",
+    "POR": "PT.png",
+    "PRK": "KP.png",
+    "PUR": "PR.png",
+    "QAT": "QA.png",
+    "ROU": "RO.png",
+    "RSA": "ZA.png",
+    "RUS": "RU.png",
+    "RWA": "custom/RWA_9697.png",
+    "SAM": "WS.png",
+    "SCO": "_scotland.png",
+    "SDN": "SD.png",
+    "SEN": "SN.png",
+    "SEY": "SC.png",
+    "SGP": "SG.png",
+    "SKN": "KN.png",
+    "SLE": "SL.png",
+    "SLV": "SV.png",
+    "SMR": "SM.png",
+    "SOL": "SB.png",
+    "SOM": "SO.png",
+    "SRB": "custom/YUG_9697.png",
+    "SRI": "LK.png",
+    "SSD": "SS.png",
+    "STP": "ST.png",
+    "SUI": "CH.png",
+    "SUR": "SR.png",
+    "SVK": "SK.png",
+    "SVN": "SI.png",
+    "SWE": "SE.png",
+    "SWZ": "SZ.png",
+    "SYR": "SY.png",
+    "TAH": "PF.png",
+    "TAN": "TZ.png",
+    "TCA": "TC.png",
+    "TGA": "TO.png",
+    "THA": "TH.png",
+    "TJK": "TJ.png",
+    "TKM": "TM.png",
+    "TLS": "TL.png",
+    "TOG": "TG.png",
+    "TPE": "TW.png",
+    "TRI": "TT.png",
+    "TUN": "TN.png",
+    "TUR": "TR.png",
+    "UAE": "AE.png",
+    "UGA": "UG.png",
+    "UKR": "UA.png",
+    "URU": "UY.png",
+    "USA": "US.png",
+    "UZB": "UZ.png",
+    "VAN": "VU.png",
+    "VEN": "custom/VEN_9697.png",
+    "VGB": "VG.png",
+    "VIE": "VN.png",
+    "VIN": "VC.png",
+    "VIR": "VI.png",
+    "WAL": "_wales.png",
+    "YEM": "YE.png",
+    "ZAM": "ZM.png",
+    "ZIM": "ZW.png",
+    "GLP": "custom/GLP.png",
+    "MTQ": "MQ.png",
+    "REU": "RE.png",
+    "MYT": "YT.png",
+    "GDR": "custom/GDR.png",
+    "URS": "custom/URS.png",
+    "FRG": "DE.png",
+    "OTH": "_unknown.png"
+  },
+  "customRequired": [
+    "custom/BHR_9697.png",
+    "custom/BIH_9697.png",
+    "custom/COM_9697.png",
+    "custom/GDR.png",
+    "custom/GEO_9697.png",
+    "custom/GLP.png",
+    "custom/GUF.png",
+    "custom/HKG_9697.png",
+    "custom/HON_2627.png",
+    "custom/IRQ_9697.png",
+    "custom/KGZ_2627.png",
+    "custom/LBY_9697.png",
+    "custom/LES_9697.png",
+    "custom/MAC_9697.png",
+    "custom/MTN_2627.png",
+    "custom/MTQ_2627.png",
+    "custom/MYA_9697.png",
+    "custom/NIR.png",
+    "custom/RWA_9697.png",
+    "custom/SYR_2627.png",
+    "custom/URS.png",
+    "custom/VEN_9697.png",
+    "custom/YUG_9697.png",
+    "custom/ZAI_9697.png"
+  ],
+  "notes": [
+    "263 exact originals verified against GitHub source manifest, 24 separately drawn candidates with original GoSquared overlay. Historical artwork and local sporting choices remain subject to visual/era verification. No sporting IDs altered."
+  ],
+  "atlas": {
+    "path": "assets/ui/world/shiny64_atlas.png",
+    "gitBlob": "6667b181cef387762c0f6c3c1c4e0fa30abcad6f",
+    "rgbaFNV32": "60bade77",
+    "size": [
+      1024,
+      1152
+    ],
+    "cells": 287
+  },
+  "sourceArchive": {
+    "path": "docs/GoSquared_Shiny64_source.zip",
+    "gitBlob": "3cc2f775fa6a1b92406c5a14b1514a7443acf31d",
+    "sha256": "2a769bf07322b2a1358036f16295b92963e176de85f7a03e02b1e7ddfe4b9362"
+  }
+}

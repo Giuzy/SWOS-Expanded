@@ -37,6 +37,7 @@
 #include "world.h"
 #ifdef SWOS_SDL_BUILD
 #include "expanded_national_2627.h"
+#include "expanded_manager_nationalities.h"
 #include "expanded_nominal_world_2627.h"
 #include "expanded_ct_scroll.h"
 #endif
@@ -5908,6 +5909,15 @@ unsigned Expanded_RegionCountryNumber(unsigned ordinal)
     if(_currentMenuPtr!=(uintptr_t)_selectTeamsMenu || ordinal<21u || ordinal>=87u)return 0;
     return Expanded_RegionalPickerNumber(SelectTeamsFlatIndex((uint16_t)ordinal));
 }
+const char *Expanded_RegionCountryFlagCode(unsigned ordinal)
+{
+    extern uint16_t g_expSelectTeamsCountry;
+    extern int Expanded_WorldMap_PickerScope(void);
+    extern const char *Expanded_RegionalPickerFlagCode(unsigned);
+    if(_teamDepthLevel!=1u||g_expSelectTeamsCountry<80u||g_expSelectTeamsCountry>85u||
+       !Expanded_WorldMap_PickerScope()||!Expanded_RegionCountryNumber(ordinal))return NULL;
+    return Expanded_RegionalPickerFlagCode(SelectTeamsFlatIndex((uint16_t)ordinal));
+}
 const char *Expanded_RegionCountryShortName(unsigned ordinal)
 {
     extern const char *Expanded_RegionalPickerShortName(unsigned);
@@ -6007,32 +6017,19 @@ extern uint8_t  _plNationality;
 extern uint8_t  _nationalityOrdinal;
 extern uint8_t  _nationalityOrdinalsArray[];
 
-/* The career menu's nationalities: the game's 63 and OTHER (0xFF); a world's own adds the SWOS 96/97
- * Mod's four before OTHER (careerworld.py MENU_NATS: East Germany 153, the USSR 154, West Germany
- * 155, Yugoslavia 37 -- a coach can be one). */
+/* Manager nationality choices, not club/national team IDs. Keep the
+ * non-SDL native picker untouched and retain the original first 63 order. */
 static const uint8_t *career_nationalities(int32_t *count)
 {
     static uint8_t world[256];
-    if (World_Current() == WORLD_9697) {
-        *count = 64;
-        return _nationalityOrdinalsArray;
-    }
-    for (int32_t i = 0; i < 63; i++)
-        world[i] = _nationalityOrdinalsArray[i];
-    world[63] = 153; world[64] = 154; world[65] = 155; world[66] = 37;
-    unsigned n=67;
 #ifdef SWOS_SDL_BUILD
-    if(ExpandedNational_Active()){
-        for(unsigned i=0;i<EXP_NATIONAL_COUNT;i++){
-            uint8_t nat=kExpandedNational2627[i].og.nationalityCode;
-            unsigned j=0;while(j<n && world[j]!=nat)j++;
-            if(j==n)world[n++]=nat;
-        }
-    }
+    int n=ExpManagerNat_List(World_Current()==WORLD_2627,_nationalityOrdinalsArray,world);
+    if(n>0){*count=n;return world;}
 #endif
-    world[n++]=0xffu;
-    *count=(int32_t)n;
-    return world;
+    if(World_Current()==WORLD_9697){*count=64;return _nationalityOrdinalsArray;}
+    for(unsigned i=0;i<63;i++)world[i]=_nationalityOrdinalsArray[i];
+    world[63]=153;world[64]=154;world[65]=155;world[66]=37;world[67]=255;
+    *count=68;return world;
 }
 extern uint8_t  _shortCountryNames[];
 extern uint8_t  _aOther[];               /* "OTHER" */
@@ -6566,6 +6563,9 @@ void ChangeNationality(MenuEntry *entry)
     int16_t ord;
     int32_t count;
     const uint8_t *table = career_nationalities(&count);
+#ifdef SWOS_SDL_BUILD
+    _nationalityOrdinal=(uint8_t)ExpManagerNat_Index(table,(unsigned)count,_plNationality);
+#endif
 
     /* SDL controller may combine FIRE/SHORT_FIRE with a direction.
      * Give LEFT priority so LEFT+FIRE does not accidentally increment. */
@@ -6674,6 +6674,9 @@ void Expanded_ShowNationalityPicker(void)
     int32_t count;
     const uint8_t *table = career_nationalities(&count);
     s_nationalityPickerTotal = count;
+#ifdef SWOS_SDL_BUILD
+    _nationalityOrdinal=(uint8_t)ExpManagerNat_Index(table,(unsigned)count,_plNationality);
+#endif
     _expandedNationalityPage = (uint8_t)(_nationalityOrdinal / 10u);
     _expandedNationalityAbsoluteChoice = -1;
     _expandedNationalityAction = 0;

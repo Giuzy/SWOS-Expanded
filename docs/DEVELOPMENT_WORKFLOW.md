@@ -1,3 +1,6 @@
+## 11/12/2026 — WORLD regional asset gate v420 candidate
+BUILD_SWOS.sh checks all five regional base/mask pairs and shared region_flags.png exist before compile (exact decoded guard in rm_load); missing Asia asset no longer silently passes the build gate. For a regional render refusal capture [region-map] reason/path/dim/hash/id/xy and native row mismatch; never bypass the guard. Offline atlas generator accepts the pinned MIT source sheet, no download at runtime. ST/ISO evidence and limitations RG PART_07; no Windows build or gameplay done here. Preserve Claude COL and reconcile build stamp before authorized commit.
+
 ## 08/12/2026 — RG-FMB-PAGINATION-FRESH-RUN: v1.8 tracking URL e diagnostica
 
 Importare direttamente il preferito v1.8 completo, chiudere pannello precedente, stesso paese/patch, raccolte IDB conservate. Correzione UTM/q e test Node in RG PART_06. Se ancora incompleto, acquisire console [FM CLUB EXPORT] Nessun Next valido con URL e candidati; non rimuovere gate. Edge end-to-end NP.

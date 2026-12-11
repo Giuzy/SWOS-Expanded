@@ -9,6 +9,7 @@
 #include "project_identity.h"
 #ifdef SWOS_SDL_BUILD
 #include "expanded_national_2627.h"
+#include "expanded_manager_nationalities.h"
 #endif
 
 extern void MultiplayerMenuSelected(void);
@@ -10667,8 +10668,8 @@ static const struct { uint8_t code; const char *name; } s_natNames[] = {
 };
 static const char *nationality_name(uint8_t code) {
 #ifdef SWOS_SDL_BUILD
-    const ExpandedNationalRow *r=ExpandedNational_ByNationality(code);
-    if(r)return r->name;
+    const char *name=ExpManagerNat_Name(code,World_Current()==WORLD_2627);
+    if(name)return name;
 #endif
     for (unsigned i=0;i<sizeof s_natNames/sizeof s_natNames[0];i++)
         if (s_natNames[i].code==code) return s_natNames[i].name;

@@ -4,6 +4,7 @@
 #include "expanded_new_career.h"
 #include "expanded_start_perf.h" /* v00.13.376 START phase timing */
 #include "expanded_world_map.h"
+#include "expanded_manager_nationalities.h"
 #include "expanded_png.h"
 #include "expanded_club_font.h" /* fallback only: runtime uses existing bitmap atlas */
 #include "mjson.h"
@@ -40,17 +41,9 @@ static const int ord[]={3,4,5,7,9,15,13,10,11};
 typedef struct {SDL_Rect rect; int advance,bearingX,bearingY;} CareerGlyph;
 typedef struct {SDL_Texture *texture;CareerGlyph glyph[128];} CareerFont;
 static CareerFont s_fonts[3]; /* form, button, title */
-static SDL_Texture *s_focus_toggle,*s_focus_start,*s_flags,*s_legend_ab;
+static SDL_Texture *s_focus_toggle,*s_focus_start,*s_legend_ab;
 static SDL_Texture *s_bg,*s_panel,*s_toggle[2],*s_start[2],*s_check[2];
 static int s_loaded;
-/* Exact nationality code order from the active s_natNames in menu_data.c.
- * Not TEAM.nnn indexes! Historical 96/97 names have their own atlas tiles. */
-static const uint8_t s_flag_codes[]={
- 8,31,36,24,46,0,1,2,38,3,4,5,7,40,9,10,11,12,13,14,
- 23,15,16,17,18,19,20,21,22,25,26,27,28,29,32,30,45,39,33,6,
- 34,35,56,52,68,69,70,71,72,73,74,79,75,76,77,80,88,81,120,118,
- 119,148,149,153,154,155,37,255
-};
 int Expanded_NewCareer_Active(void){return _currentMenuPtr==(uintptr_t)_careerMenu;}
 int Expanded_NewCareer_InputActive(void){
  return Expanded_NewCareer_Active() || _currentMenuPtr==(uintptr_t)_expandedNationalityPickerMenu || _currentMenuPtr==(uintptr_t)_expandedFamePickerMenu;
@@ -217,7 +210,6 @@ static void load(SDL_Renderer*r){
  /* No separate focus PNG: follows each button's own original alpha. */
  snprintf(path,sizeof path,"%stoggle_runtime.png",base);s_focus_toggle=alpha_focus(r,path,7,5);
  snprintf(path,sizeof path,"%sstart_runtime.png",base);s_focus_start=alpha_focus(r,path,6,3);
- TEX(s_flags,"nationality_flags.png",0);
  s_legend_ab=texture(r,"assets/ui/legends/a_select_b_back.png",0);
  #undef TEX
  load_font(r,0,"form");load_font(r,1,"button");load_font(r,2,"title");
@@ -229,9 +221,9 @@ void Expanded_NewCareer_Destroy(void){
   SDL_DestroyTexture(s_toggle[i]);SDL_DestroyTexture(s_start[i]);SDL_DestroyTexture(s_check[i]);
   s_toggle[i]=s_start[i]=s_check[i]=NULL;
  }
- SDL_DestroyTexture(s_focus_toggle);SDL_DestroyTexture(s_focus_start);SDL_DestroyTexture(s_flags);
+ SDL_DestroyTexture(s_focus_toggle);SDL_DestroyTexture(s_focus_start);
  SDL_DestroyTexture(s_legend_ab);
- s_focus_toggle=s_focus_start=s_flags=s_legend_ab=NULL;
+ s_focus_toggle=s_focus_start=s_legend_ab=NULL;
  for(int i=0;i<3;i++){
   SDL_DestroyTexture(s_fonts[i].texture);
   memset(&s_fonts[i],0,sizeof s_fonts[i]);
@@ -246,14 +238,20 @@ static void copy(SDL_Renderer*r,SDL_Texture*t,float x,float y,float w,float h,fl
  if(t){SDL_FRect d=rect(x,y,w,h,sx,sy);SDL_RenderCopyF(r,t,NULL,&d);}
 }
 static void draw_flag(SDL_Renderer*r,float x,float y,float sx,float sy){
- if(!s_flags)return;
- int idx=-1;
- for(unsigned i=0;i<sizeof s_flag_codes/sizeof s_flag_codes[0];i++)
-  if(s_flag_codes[i]==_plNationality){idx=(int)i;break;}
- if(idx<0)return;
- SDL_Rect src={(idx%8)*48,(idx/8)*32,48,32};
- SDL_FRect dst=rect(x,y,48,32,sx,sy);
- SDL_RenderCopyF(r,s_flags,&src,&dst);
+ SDL_FRect d=rect(x,y,48,32,sx,sy);
+ Expanded_ShinyFlag_Draw(r,ExpManagerNat_FlagCode(_plNationality),d.x,d.y,d.w,d.h,1);
+}
+extern int _expandedNationalityRowCount;
+extern uint8_t Expanded_NationalityCodeAtRow(int);
+void Expanded_NewCareer_DrawNationalityFlags(SDL_Renderer *r,float sx,float sy)
+{
+ if(_currentMenuPtr!=(uintptr_t)_expandedNationalityPickerMenu)return;
+ for(int i=0;i<_expandedNationalityRowCount&&i<10;++i){
+    const MenuEntry *e=&_menuEntries[1+i];
+    if(e->isInvisible||e->x<15u)continue;
+    Expanded_ShinyFlag_Draw(r,ExpManagerNat_FlagCode(Expanded_NationalityCodeAtRow(i)),
+        (e->x-15u)*sx,(e->y+2u)*sy,12.f*sx,8.f*sy,1);
+ }
 }
 /* Kerning is applied to BOTH measurement and placement, so center alignment remains stable.
  * New pixel-art PNG atlases and metric JSON provide outlined glyphs at native size. */

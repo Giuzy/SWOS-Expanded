@@ -2443,6 +2443,9 @@ static void draw_world_and_hud(SDL_Texture *tex, int n, float qx, float qy)
             SDL_FRect menuDst = { 0.0f, 0.0f, w, h };
             SDL_RenderCopyF(s_renderer, tex, &menuSrc, &menuDst);
         }
+        Expanded_NewCareer_DrawNationalityFlags(s_renderer,w/320.f,h/256.f);
+        Expanded_NationRanking_DrawShiny(s_renderer,w/320.f,h/256.f);
+        Expanded_RegionMap_DrawNativeFlags(s_renderer,w/320.f,h/256.f);
         return; /* no old HUD or scrolling fringe over menu artwork */
     }
 
@@ -2454,6 +2457,9 @@ static void draw_world_and_hud(SDL_Texture *tex, int n, float qx, float qy)
             SDL_RenderCopyF(s_renderer, tex, &worldSrc, &d);
         }
         present_hud_strip(tex, n);
+        Expanded_NewCareer_DrawNationalityFlags(s_renderer,(float)n,(float)n);
+        Expanded_NationRanking_DrawShiny(s_renderer,(float)n,(float)n);
+        Expanded_RegionMap_DrawNativeFlags(s_renderer,(float)n,(float)n);
         return;
     }
 

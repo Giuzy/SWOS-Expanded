@@ -911,11 +911,17 @@ fg_text_common:
     if(content==ENTRY_STRING){
         extern unsigned Expanded_RegionCountryNumber(unsigned);
         extern const char *Expanded_RegionCountryShortName(unsigned);
+        extern const char *Expanded_RegionCountryFlagCode(unsigned);
+        extern void Expanded_RegionMap_SetNativeFlag(unsigned,const char *,unsigned,unsigned);
+        Expanded_RegionMap_SetNativeFlag(entry->ordinal,NULL,0,0);
         const unsigned n=Expanded_RegionCountryNumber(entry->ordinal);
         if(n && n<=64u && entry->dwWidth>4u){
             uint8_t digits[5]={(uint8_t)('0'+n/10u),(uint8_t)('0'+n%10u),' ','-',0};
             uint8_t *num=digits+(n<10u),*name=textPtr;
-            const unsigned nw=GetTextWidth(num,charTable),space=entry->dwWidth-4u;
+            const char *flag=Expanded_RegionCountryFlagCode(entry->ordinal);
+            unsigned reserve=flag&&entry->dwWidth>18u?14u:0u;
+            const unsigned nw=GetTextWidth(num,charTable);
+            unsigned space=entry->dwWidth-4u-reserve;
             unsigned tw=GetTextWidth(name,charTable);
             if(nw+1u+tw>space){
                 const char *alias=Expanded_RegionCountryShortName(entry->ordinal);
@@ -923,13 +929,18 @@ fg_text_common:
                     name=(uint8_t *)alias;tw=GetTextWidth(name,charTable);
                 }
             }
+            if(reserve&&nw+1u+tw>space){
+                reserve=0;space=entry->dwWidth-4u;
+            }
             if(nw+1u+tw<=space){
                 const unsigned left=entry->x+2u+nw+1u;
-                unsigned nx=entry->x+(entry->dwWidth-tw)/2u;
+                unsigned nx=entry->x+(entry->dwWidth-reserve-tw)/2u;
                 if(nx<left)nx=left;
                 const uint16_t color=textColor?textColor:2u;
                 DrawMenuText(entry->x+2u,textY,color,num,charTable);
                 DrawMenuText((uint16_t)nx,textY,color,name,charTable);
+                if(reserve)Expanded_RegionMap_SetNativeFlag(entry->ordinal,flag,
+                    entry->x+entry->dwWidth-14u,entry->y);
                 goto post_draw_callback;
             }
             /* Preserve the label rather than overlap it. This case needs

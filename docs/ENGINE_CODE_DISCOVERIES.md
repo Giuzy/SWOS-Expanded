@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional map v423 renderer/picker
+V `rm_flag` stretches fitted flag height only; `rm_draw_index` generic sizing unchanged. `rm_load` verifies source PNG/mask then applies `rm_texture_land` only to regions 80/81 using the verified Asian patch; existing territory masks/cache unaffected. `rm_collect_options` and root `global_count` obey one temporary UI gate; no hidden international target in graphical maps. UEFA counts reuse `refresh_counts` and `wm_ratio`; no new writer or sporting ID. Six Europe flag centres shifted, land anchors unchanged. ST geometry pass, visual/runtime NP; see RG PART_07.
+
 ## 11/12/2026 — EUROPE geographic menu v422
 Shared rm_arts region80, exact 55 FIFA/legacy ordinal mapping and RGBA FNV guards; existing native picker path and readonly counts reused. rm_europe_mask_matches projects SRB/KOS/MNE as one historical YUG highlight, era-aware cache; no new IDs/writer. Offline tests SI; full C/SDL/WIN/GP/CAR NP. RG PART_07.
 

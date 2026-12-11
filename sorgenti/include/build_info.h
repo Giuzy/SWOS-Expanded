@@ -436,7 +436,11 @@
 /* v422: shared EUROPE geographic selector (55 modern / 49 historic), exact
  * audited art and mask, native routing, era-specific Yugoslavia union.
  * Offline asset/isolated helper tests PASS; Windows/SDL/gameplay/CAR NP. */
-#define SWOS_EXPANDED_VERSION "00.13.422"
+/* v423: regional flag stretch, grey inactive / full-colour focus,
+ * Europe/Africa Asian land texture, no Africa yellow rim, Europe summary,
+ * temporary WORLD/region international option suppression.
+ * Static geometry/source checks; Windows/SDL/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.423"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

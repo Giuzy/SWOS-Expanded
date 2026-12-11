@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional appearance v423 (supersedes prior flag frame/continent options)
+User: regional flags retain fitted width, actual height +1/3, selected full colour without yellow rectangle, all others greyed out; selected territory remains highlighted. Europe/Africa use Asian terrain texture; Africa yellow inner coastal outline removed, black coastline remains. UEFA summary on left beneath badge, followed by existing selected-country name and counts. Temporarily remove all international competition entry points from WORLD and geographic regional menus; competitions and other viewers are not disabled. Existing horizontal country navigation, A/B, IDs and masks remain. See RG PART_07 v423; visual QA NP.
+
 ## 11/12/2026 — EUROPE approved regional menu
 Same common geographic screen (title, left nameplate, yellow horizontal arrows, counts, Shiny 32x24, A/B bottom right, continent options), 55 modern and 49 historical national choices. Local border corrections only; stylized geometry is presentation, not sporting data. Historic YUG group uses original native identity. No WORLD root or OG flow change. RG PART_07 v422.
 

@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional maps v423 QA
+Use official Windows build workflow only. Verify v423 source/EXE identity, all six maps in both worlds, 4K flag size/colour/spacing, UEFA left ratios, Africa coastal bevel and Europe/Africa terrain. Check horizontal country cycles, back/re-entry, domestic access, no international entry points or hidden focus targets in WORLD/region maps; actual competitions and other viewers remain active. Run existing Europe asset test with updated 32x32 overlap geometry and RG-T04/05/10/14/16/19/20. ST geometry 217/4783 SI; full PNG test and Windows/SDL/GP/CAR NP. No save touched.
+
 ## 11/12/2026 — EUROPE v422 asset gate
 Official BUILD_SWOS.sh now requires six base/mask pairs and common Shiny atlas. Offline `python sorgenti/tests/test_europe_map_assets.py` verifies pinned source, actual PNGs, all 55 IDs/anchors, flag geometry and 80-pixel local edit. This does not substitute for Windows build/gameplay. RG PART_07.
 

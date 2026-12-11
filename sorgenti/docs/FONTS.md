@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional flags v423
+Regional map only: retain actual fitted width, stretch actual height 4/3 around the same centre (maximum reference rectangle 32x32); full-colour focus and grey inactive texture, no yellow flag rectangle. Generic atlas drawing dimensions in CAREER/ranking/native list unchanged. Six European flag anchors adjusted for spacing; same bitmap font, add existing WORLD ratio labels at x188 y294/326/358. 4K rendering and legibility NP; RG PART_07.
+
 ## 11/12/2026 — EUROPE v422
 Same common WORLD title/nameplate/count adapters and Shiny32x24 flags. 55 padded flag positions checked, no overlaps, no text baked into backdrop beyond crest; long-name fit and 4K SDL render NP. RG PART_07.
 

@@ -66,6 +66,9 @@ void Expanded_RegionMap_DrawNativeFlags(SDL_Renderer *r,float sx,float sy)
             Expanded_ShinyFlag_Draw(r,code,v->x*sx,v->y*sy,12.f*sx,8.f*sy,1);
     }
 }
+/* Temporarily hide international competition entry points from WORLD
+ * and all geographic regions; no change to the tournaments themselves. */
+enum { MAP_INTERNATIONAL_OPTIONS_ENABLED=0 };
 static unsigned option_count(void){return global_count;}
 
 static const uint8_t *region_countries(unsigned region)
@@ -552,7 +555,8 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
     rm_global_n=globals;rm_nopt=rm_opt=rm_choice=0;
     rm_armed=1;rm_ready=0;rm_release=1;rm_cooldown=0;
     memset(rm_cached_valid,0,sizeof rm_cached_valid);
-    init_counts();rm_refresh();InputSDL_ClearDebugWorldPickerBack();
+    if(region==80u)refresh_counts();else init_counts();
+    rm_refresh();InputSDL_ClearDebugWorldPickerBack();
     fprintf(stderr,"[region-map] BEGIN region=%u rows=%u globals=%u focus=%u\n",region,n,globals,rm_focus);
     return 1;
 }
@@ -569,6 +573,11 @@ static void rm_end(void)
 static void rm_collect_options(void)
 {
     rm_nopt=0;
+    if(!MAP_INTERNATIONAL_OPTIONS_ENABLED){
+        rm_opt=0;
+        if(!rm_focus){rm_focus=rm_previous;rm_refresh();}
+        return;
+    }
     for(unsigned i=0;i<rm_global_n;++i)if(_teamNames[i])rm_options[rm_nopt++]=i;
     /* Preserve already existing region competition callbacks 87/89;
      * never create another competition, new ID or viewer. */
@@ -587,6 +596,7 @@ static void rm_collect_options(void)
 static int rm_draw(SDL_Renderer *r,float w,float h)
 {
     if(!Expanded_RegionMap_Draw(r,w,h,rm_region,rm_focus,&rm_info,
+                                rm_region==80u?&counts[0]:NULL,
                                 Expanded_NewCareer_WorldMapText)){
         fprintf(stderr,"[region-map] region %u render failed (ready=%d focus=%u SDL=%s); native picker retained\n",rm_region,rm_ready,rm_focus,SDL_GetError());
         rm_end();return 0;
@@ -727,7 +737,7 @@ int Expanded_WorldMap_BeginRoot(const uint8_t *ids,unsigned n,unsigned globals)
         if(r<80u||r>85u||(seen&(1u<<(r-80u))))return 0;
         seen|=(uint8_t)(1u<<(r-80u));region_indices[r-80u]=(uint8_t)i;
     }
-    global_count=globals;
+    global_count=MAP_INTERNATIONAL_OPTIONS_ENABLED?globals:0u;
     if(!option_count()&&!focus)focus=previous_region;
     if(global_index>=option_count())global_index=0;
     refresh_counts();armed=1;ready=0;release_fire=1;cooldown=0;

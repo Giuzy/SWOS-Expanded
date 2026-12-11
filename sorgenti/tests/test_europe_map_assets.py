@@ -42,7 +42,7 @@ def verify(base, mask, header, source):
         assert 18 <= fx <= 1646 and 54 <= fy <= 875
         assert not (fx < 383 and 405 < fy < 642)
         assert not (fx > 1457 and 737 < fy < 870)
-        assert all(abs(fx-u)>=34 or abs(fy-v)>=26 for u,v in positions)
+        assert all(abs(fx-u)>=32 or abs(fy-v)>=32 for u,v in positions)
         positions.append((fx,fy))
     assert count[49]+count[54]+count[55] == 3456
     print(f'PASS: 55 masks / 49 historic identities, {sum(count[1:])} green pixels, {changed} local border pixels, 55 anchors, 1485 flag pairs, historical union 3456 pixels')

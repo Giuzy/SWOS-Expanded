@@ -26,8 +26,8 @@ static const ExpRegionMapEntry rm_europe[]={
     {"FRANCE","FRA",NULL,666,618,669,621,0,{{0,0}}},
     {"GEORGIA","GEO",NULL,1277,645,1282,648,0,{{0,0}}},
     {"GERMANY","GER",NULL,814,528,817,531,0,{{0,0}}},
-    {"GREECE","GRE",NULL,988,778,992,782,0,{{0,0}}},
-    {"NETHERLANDS","NED","HOLLAND",748,496,751,499,0,{{0,0}}},
+    {"GREECE","GRE",NULL,988,782,992,782,0,{{0,0}}},
+    {"NETHERLANDS","NED","HOLLAND",748,490,751,499,0,{{0,0}}},
     {"HUNGARY","HUN",NULL,984,619,988,622,0,{{0,0}}},
     {"ICELAND","ISL",NULL,578,224,580,225,0,{{0,0}}},
     {"ISRAEL","ISR",NULL,1254,872,1259,881,0,{{0,0}}},
@@ -35,8 +35,8 @@ static const ExpRegionMapEntry rm_europe[]={
     {"LATVIA","LVA",NULL,1077,430,1082,432,0,{{0,0}}},
     {"LIECHTENSTEIN","LIE",NULL,819,607,814,610,0,{{0,0}}},
     {"LITHUANIA","LTU",NULL,1043,461,1047,463,0,{{0,0}}},
-    {"LUXEMBOURG","LUX",NULL,761,551,764,554,0,{{0,0}}},
-    {"NORTH MACEDONIA","MKD","FYR MACEDONIA",999,734,995,738,0,{{0,0}}},
+    {"LUXEMBOURG","LUX",NULL,761,554,764,554,0,{{0,0}}},
+    {"NORTH MACEDONIA","MKD","FYR MACEDONIA",999,740,995,738,0,{{0,0}}},
     {"MALTA","MLT",NULL,843,870,847,875,0,{{0,0}}},
     {"MOLDOVA","MDA",NULL,1110,603,1115,606,0,{{0,0}}},
     {"NORTHERN IRELAND","NIR",NULL,530,404,532,406,0,{{0,0}}},
@@ -61,8 +61,8 @@ static const ExpRegionMapEntry rm_europe[]={
     {"BOSNIA AND HERZEGOVINA","BIH","BOSNIA-HERZ.",933,684,937,688,0,{{0,0}}},
     {"GIBRALTAR","GIB",NULL,452,822,454,826,0,{{0,0}}},
     {"KAZAKHSTAN","KAZ",NULL,1323,521,1329,524,0,{{0,0}}},
-    {"KOSOVO","KOS",NULL,989,708,993,712,0,{{0,0}}},
-    {"MONTENEGRO","MNE",NULL,952,713,956,717,0,{{0,0}}},
+    {"KOSOVO","KOS",NULL,1017,708,993,712,0,{{0,0}}},
+    {"MONTENEGRO","MNE",NULL,952,716,956,717,0,{{0,0}}},
 };
 _Static_assert(sizeof rm_europe/sizeof rm_europe[0]==RM_EUROPE_N,"Europe art count");
 _Static_assert((unsigned)RM_EUROPE_N<=(unsigned)EXP_REGION_MAP_MAX,"Europe art capacity");

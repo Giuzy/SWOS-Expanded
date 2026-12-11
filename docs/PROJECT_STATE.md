@@ -1,3 +1,6 @@
+## 11/12/2026 — Regional maps v00.13.423
+All six map pickers share taller flags, full-colour selection and grey inactive flags with no yellow flag rectangle. Europe and Africa terrain recoloured at load using the existing Asian land texture; Africa yellow inner coastal bevel removed. Europe left summary reuses readonly WORLD federation/club/national competition ratios. Temporary international competition entry-point gate off in WORLD and all six geographical region pickers; no tournament, native fallback or sporting data changed. ST geometry 217 anchors / 4783 pairs SI; C/SDL/WIN/GP/CAR and full PNG test NP. RG PART_07 v423.
+
 ## 11/12/2026 — EUROPE v00.13.422
 Sixth geographic selector uses approved art and 55 disjoint validated masks, 49 original 9697 choices, YUGOSLAVIA union and common Shiny flags/controls/native routing. Exact PNGs included; offline asset and isolated helper tests SI. Full C/SDL/Windows/GP/CAR NOT PROVEN. RG PART_07 v422.
 

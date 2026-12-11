@@ -39,7 +39,7 @@ unsigned Expanded_WorldMap_Move(unsigned region,unsigned direction);
 int Expanded_WorldMap_Draw(SDL_Renderer *,float,float,unsigned,
                           const ExpWorldMapCounts *,ExpWorldMapText);
 int Expanded_RegionMap_Draw(SDL_Renderer *,float,float,unsigned,unsigned,
-                           const ExpRegionMapInfo *,ExpWorldMapText);
+                           const ExpRegionMapInfo *,const ExpWorldMapCounts *,ExpWorldMapText);
 int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals);
 unsigned Expanded_RegionMap_TakeSelection(void);
 const char *Expanded_RegionMap_Name(unsigned region,unsigned id);

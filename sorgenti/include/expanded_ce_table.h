@@ -48,6 +48,7 @@ typedef struct ExpCeTableRow {
     uint32_t played,wins,draws,losses,goals_for,goals_against,away_goals_for;
     uint32_t away_wins;            /* v00.13.355 */
     uint32_t points;
+    uint32_t away_goals_against;
     /* v00.13.358 sums over the opponents met in the stage (UCL 2026/27 art 18
      * comparator): their points, goal difference and goals for */
     int64_t opp_points, opp_goal_diff, opp_goals_for;
@@ -94,6 +95,9 @@ void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,voi
 void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds);
 /* v00.13.357 rank of a club in the edition's interim snapshot (INTERIM_RANK) */
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
+/* rules of the opening table of an edition, for EXP_CE_TB_OPENING_RANK */
+typedef const ExpCeTableRules *(*ExpCeOpeningRules)(ExpandedEditionKey edition);
+void ExpCeTable_SetOpeningHook(ExpCeOpeningRules rules);
 /* v00.13.358 FIFA ranking position of a national team (FIFA_RANK criterion) */
 void ExpCeTable_SetFifaHook(ExpCeAccessRank fifa);
 /* v00.13.376 derived stage index (RG-CE-FORWARD-PERF): positions of the

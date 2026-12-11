@@ -1,0 +1,3727 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "COL",
+ "competitions": {},
+ "approvedBy": "user 11/12/2026, project thread (work in progress: leagues; cups still missing)",
+ "newDivisions": [
+  {
+   "country": 49,
+   "compId": 92,
+   "division": 1,
+   "clubs": [
+    "INTER PALMIRA",
+    "REAL CARTAGENA",
+    "BOGOTA FC",
+    "BARRANQUILLA FC",
+    "TIGRES FC",
+    "INDEP. YUMBO",
+    "ORSOMARSO",
+    "PATRIOTAS",
+    "BOCA JRS CALI",
+    "R. CUNDINAMARCA",
+    "ITAGUI LEONES",
+    "ATLETICO FC",
+    "REAL SANTANDER",
+    "UNION MAGDALENA",
+    "DEP. QUINDIO",
+    "ENVIGADO FC"
+   ],
+   "promoted": 2,
+   "upperRelegated": 2,
+   "name": [
+    "TORNEO BETPLAY",
+    "TORNEO"
+   ],
+   "row": {
+    "first_match": "01-24",
+    "last_match": "12-12",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU,FRI",
+    "min_rest_days": 2
+   },
+   "homonyms": []
+  }
+ ],
+ "testClubs": [
+  "DEPORCAUCA",
+  "OROS PACIFICO",
+  "REAL ABOGADOS",
+  "PITALITO NEY",
+  "CD SUAN",
+  "CODAZZI FC"
+ ],
+ "clubDetails": {
+  "INTER PALMIRA": {
+   "sourceName": "Internacional de Palmira",
+   "city": "Palmira",
+   "president": "Óscar Arturo Martán",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000326587",
+   "archiveName": "Internacional Palmira",
+   "reputation": 64,
+   "ca": 52,
+   "pa": 61,
+   "stadium": "Estadio Municipal Francisco Rivera Escobar",
+   "stadiumCapacity": 15000,
+   "coachName": "Nelson Flórez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "REAL CARTAGENA": {
+   "sourceName": "Real Cartagena",
+   "city": "Cartagena",
+   "president": "Renato Damiani",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 8,
+     "socks": 9
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "130801",
+   "archiveName": "Real Cartagena",
+   "reputation": 65,
+   "ca": 54,
+   "pa": 62,
+   "stadium": "Estadio Olímpico Jaime Morón León",
+   "stadiumCapacity": 20000,
+   "coachName": "Álvaro Hernández",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "BOGOTA FC": {
+   "sourceName": "Bogotá FC",
+   "city": "Bogotá",
+   "president": "Ferney Perdomo",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 4,
+     "basic": 9,
+     "shorts": 2,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 3,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "309353",
+   "archiveName": "Bogotá FC",
+   "reputation": 63,
+   "ca": 49,
+   "pa": 59,
+   "stadium": "Estadio Metropolitano de Techo",
+   "stadiumCapacity": 10000,
+   "coachName": "Sebastián Botero",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "BARRANQUILLA FC": {
+   "sourceName": "Barranquilla FC",
+   "city": "Barranquilla",
+   "president": "Ernesto Herrera Díaz",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "5261738",
+   "archiveName": "Barranquilla FC",
+   "reputation": 63,
+   "ca": 49,
+   "pa": 60,
+   "stadium": "Estadio Olímpico Romelio Martínez",
+   "stadiumCapacity": 20000,
+   "coachName": "Dayron Pérez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "TIGRES FC": {
+   "sourceName": "Tigres FC",
+   "city": "Bogotá",
+   "president": "Andrea Páez Rodríguez",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "5261737",
+   "archiveName": "Expreso Rojo",
+   "reputation": 63,
+   "ca": 49,
+   "pa": 58,
+   "stadium": "Estadio Metropolitano de Techo",
+   "stadiumCapacity": 10000,
+   "coachName": "Rafael Rodríguez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "INDEP. YUMBO": {
+   "sourceName": "Independiente Yumbo",
+   "city": "Yumbo",
+   "president": "Maruan David Issa",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 5,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000521377",
+   "archiveName": "Independiente VdC",
+   "reputation": 64,
+   "ca": 50,
+   "pa": 60,
+   "stadium": "Estadio Municipal Francisco Rivera Escobar",
+   "stadiumCapacity": 15000,
+   "coachName": "Andrés Serrano",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "ORSOMARSO": {
+   "sourceName": "Orsomarso SC",
+   "city": "Palmira",
+   "president": "José Gabriel Sangiovanni",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 4,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "76045729",
+   "archiveName": "Orsomarso S.C.",
+   "reputation": 63,
+   "ca": 50,
+   "pa": 60,
+   "stadium": "Estadio Municipal Francisco Rivera Escobar",
+   "stadiumCapacity": 15000,
+   "coachName": "Mauricio Árquez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "PATRIOTAS": {
+   "sourceName": "Patriotas FC",
+   "city": "Sogamoso",
+   "president": "César Guzmán",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "5261740",
+   "archiveName": "Patriotas FC",
+   "reputation": 64,
+   "ca": 50,
+   "pa": 59,
+   "stadium": "Estadio Olímpico del Sol",
+   "stadiumCapacity": 5170,
+   "coachName": "Juan Andrés Giménez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "BOCA JRS CALI": {
+   "sourceName": "Boca Juniors de Cali",
+   "city": "Cali",
+   "president": "Alexander Otero Polanco",
+   "kits": {
+    "primary": {
+     "shirt_type": 3,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 3,
+     "stripes": 5,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "5260969",
+   "archiveName": "Boca Juniors de Cali F.C.",
+   "reputation": 63,
+   "ca": 48,
+   "pa": 58,
+   "stadium": "Estadio Olímpico Pascual Guerrero",
+   "stadiumCapacity": 38648,
+   "coachName": "José Manuel Rodríguez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "R. CUNDINAMARCA": {
+   "sourceName": "Real Cundinamarca",
+   "city": "Mosquera",
+   "president": "Nicolás Baena Fernández de Soto",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000273045",
+   "archiveName": "Real Cundinamarca F.C.",
+   "reputation": 63,
+   "ca": 49,
+   "pa": 59,
+   "stadium": "Estadio Municipal de Mosquera",
+   "stadiumCapacity": 5256,
+   "coachName": "Diego Mazo",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "ITAGUI LEONES": {
+   "sourceName": "Itagüí Leones",
+   "city": "Itagüí",
+   "president": "Carlos Alberto Murillo",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 2,
+     "basic": 9,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "309348",
+   "archiveName": "Leones F.C.",
+   "reputation": 63,
+   "ca": 48,
+   "pa": 58,
+   "stadium": "Estadio Metropolitano Ciudad de Itagüí",
+   "stadiumCapacity": 12000,
+   "coachName": "Alejandro Arboleda",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "ATLETICO FC": {
+   "sourceName": "Atlético FC",
+   "city": "Cali",
+   "president": "Gustavo Moreno Arango",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2200063",
+   "archiveName": "Depor FC",
+   "reputation": 63,
+   "ca": 48,
+   "pa": 57,
+   "stadium": "Estadio Olímpico Pascual Guerrero",
+   "stadiumCapacity": 38648,
+   "coachName": "Andrés Sicachá",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "REAL SANTANDER": {
+   "sourceName": "Real Santander",
+   "city": "Piedecuesta",
+   "president": "Roberto Rodríguez",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 7,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 7,
+     "shorts": 7,
+     "socks": 7
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "76003535",
+   "archiveName": "Real Santander",
+   "reputation": 63,
+   "ca": 48,
+   "pa": 58,
+   "stadium": "Estadio Villa Concha",
+   "stadiumCapacity": 5500,
+   "coachName": "Óscar Álvarez",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "DEPORCAUCA": {
+   "sourceName": "Deporcauca",
+   "city": "Popayán",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "stadium": "Estadio Ciro López",
+   "stadiumCapacity": 5000
+  },
+  "OROS PACIFICO": {
+   "sourceName": "Oros del Pacífico",
+   "city": "Buenaventura",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 8,
+     "socks": 9
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000107712",
+   "archiveName": "Oros del Pacífico",
+   "reputation": 42,
+   "ca": 40,
+   "pa": 53,
+   "stadium": "Complejo Deportivo Barrio La Independencia",
+   "stadiumCapacity": 2500
+  },
+  "REAL ABOGADOS": {
+   "sourceName": "Real Abogados",
+   "city": "Villavicencio",
+   "president": "Fabián Martínez",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000541911",
+   "archiveName": "Real Abogados F.C.",
+   "reputation": 37,
+   "ca": 40,
+   "pa": 53,
+   "stadium": "Estadio Bello Horizonte \"Rey Pelé\"",
+   "stadiumCapacity": 15000
+  },
+  "PITALITO NEY": {
+   "sourceName": "Pitalito Ney Sport",
+   "city": "Pitalito",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000470359",
+   "archiveName": "Pitalito F.C.",
+   "reputation": 39,
+   "ca": 43,
+   "pa": 58,
+   "stadium": "Ney Sport Complejo Deportivo Pitalito",
+   "stadiumCapacity": 3500
+  },
+  "CD SUAN": {
+   "sourceName": "CD Suan",
+   "city": "Suan",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000460750",
+   "archiveName": "Deportivo Suan",
+   "reputation": 38,
+   "ca": 40,
+   "pa": 54,
+   "stadium": "Estadio Municipal Víctor Danilo Pacheco",
+   "stadiumCapacity": 2500
+  },
+  "CODAZZI FC": {
+   "sourceName": "Club Codazzi FC",
+   "city": "Agustín Codazzi",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 1,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 8,
+     "socks": 1
+    }
+   },
+   "kitSource": "user table 11/12/2026",
+   "archiveUid": "2000257405",
+   "archiveName": "Codazzi F.C.",
+   "reputation": 37,
+   "ca": 41,
+   "pa": 53,
+   "stadium": "Villa Olímpica Agustín Codazzi",
+   "stadiumCapacity": 5000
+  },
+  "UNION MAGDALENA": {
+   "sourceName": "Unión Magdalena",
+   "city": "Santa Marta",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 1,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 4
+    }
+   },
+   "kitSource": "OG data_json/teams/COLOMBIA.json",
+   "archiveUid": "104386",
+   "archiveName": "Unión Magdalena",
+   "reputation": 66,
+   "ca": 53,
+   "pa": 61,
+   "stadium": "Estadio Sierra Nevada",
+   "stadiumCapacity": 16000,
+   "coachName": "Carlos Silva",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "DEP. QUINDIO": {
+   "sourceName": "Deportes Quindío",
+   "city": "Armenia",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "OG data_json/teams/COLOMBIA.json",
+   "archiveUid": "130803",
+   "archiveName": "Deportes Quindío",
+   "reputation": 64,
+   "ca": 53,
+   "pa": 59,
+   "stadium": "Estadio Centenario de Armenia",
+   "stadiumCapacity": 21800,
+   "coachName": "Harold Rivera",
+   "coachSource": "FM Blog 27.1.1"
+  },
+  "ENVIGADO FC": {
+   "sourceName": "Envigado",
+   "city": "Envigado",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 3,
+     "basic": 3,
+     "shorts": 1,
+     "socks": 3
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "kitSource": "OG data_json/teams/COLOMBIA.json",
+   "archiveUid": "120936",
+   "archiveName": "Envigado",
+   "reputation": 66,
+   "ca": 52,
+   "pa": 63,
+   "stadium": "Estadio Polideportivo Sur",
+   "stadiumCapacity": 11000,
+   "coachName": "Juan Manuel López",
+   "coachSource": "FM Blog 27.1.1"
+  }
+ },
+ "completeSquads": true,
+ "nativeLeagues": [
+  {
+   "row": "_colombianLeague",
+   "division": 0,
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "meetings": 1,
+    "prefixRounds": 19,
+    "results": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/COL.json",
+     "path": [
+      "aperturaARegularCalendarAndRulesFollowup20261209",
+      "A",
+      "regularMatches"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/COL.json",
+     "path": [
+      "finalResidualQualificationCalendarMembership20261209",
+      "calendar",
+      "original",
+      "AregularRoundAnchors"
+     ]
+    },
+    "names": {
+     "Alianza Valledupar": "ALIANZA",
+     "América de Cali": "AMERICA CALI",
+     "Atlético Bucaramanga": "A. BUCARAMANGA",
+     "Atlético Nacional": "ATL. NACIONAL",
+     "Boyacá Chicó": "BOYACA CHICO",
+     "Cúcuta Deportivo": "CUCUTA DEPORTIVO",
+     "Deportes Tolima": "DEPORTES TOLIMA",
+     "Deportivo Cali": "DEPORTIVO CALI",
+     "Deportivo Pasto": "DEPORTIVO PASTO",
+     "Deportivo Pereira": "PEREIRA",
+     "Fortaleza": "FORTALEZA CEIF",
+     "Independiente Medellín": "INDEP. MEDELLIN",
+     "Internacional de Bogotá": "LA EQUIDAD",
+     "Jaguares": "JAGUARES CORDOBA",
+     "Junior": "JUNIOR",
+     "Llaneros": "LLANEROS",
+     "Millonarios": "MILLONARIOS",
+     "Once Caldas": "ONCE CALDAS",
+     "Santa Fe": "INDEP. SANTA FE",
+     "Águilas Doradas": "RIONEGRO AGUILAS"
+    },
+    "witnesses": [
+     {
+      "phase": 2,
+      "tie": 1,
+      "leg": 1,
+      "date": "2026-05-09",
+      "home": "LA EQUIDAD",
+      "away": "ATL. NACIONAL",
+      "hg": 1,
+      "ag": 2
+     },
+     {
+      "phase": 2,
+      "tie": 2,
+      "leg": 1,
+      "date": "2026-05-09",
+      "home": "DEPORTES TOLIMA",
+      "away": "DEPORTIVO PASTO",
+      "hg": 1,
+      "ag": 0
+     },
+     {
+      "phase": 2,
+      "tie": 3,
+      "leg": 1,
+      "date": "2026-05-09",
+      "home": "AMERICA CALI",
+      "away": "INDEP. SANTA FE",
+      "hg": 1,
+      "ag": 1
+     },
+     {
+      "phase": 2,
+      "tie": 4,
+      "leg": 1,
+      "date": "2026-05-10",
+      "home": "ONCE CALDAS",
+      "away": "JUNIOR",
+      "hg": 0,
+      "ag": 1
+     },
+     {
+      "phase": 2,
+      "tie": 1,
+      "leg": 2,
+      "date": "2026-05-12",
+      "home": "ATL. NACIONAL",
+      "away": "LA EQUIDAD",
+      "hg": 7,
+      "ag": 1
+     },
+     {
+      "phase": 2,
+      "tie": 3,
+      "leg": 2,
+      "date": "2026-05-12",
+      "home": "INDEP. SANTA FE",
+      "away": "AMERICA CALI",
+      "hg": 4,
+      "ag": 0
+     },
+     {
+      "phase": 2,
+      "tie": 2,
+      "leg": 2,
+      "date": "2026-05-13",
+      "home": "DEPORTIVO PASTO",
+      "away": "DEPORTES TOLIMA",
+      "hg": 0,
+      "ag": 2
+     },
+     {
+      "phase": 2,
+      "tie": 4,
+      "leg": 2,
+      "date": "2026-05-13",
+      "home": "JUNIOR",
+      "away": "ONCE CALDAS",
+      "hg": 2,
+      "ag": 2
+     },
+     {
+      "phase": 3,
+      "tie": 1,
+      "leg": 1,
+      "date": "2026-05-16",
+      "home": "DEPORTES TOLIMA",
+      "away": "ATL. NACIONAL",
+      "hg": 0,
+      "ag": 1
+     },
+     {
+      "phase": 3,
+      "tie": 2,
+      "leg": 1,
+      "date": "2026-05-16",
+      "home": "INDEP. SANTA FE",
+      "away": "JUNIOR",
+      "hg": 1,
+      "ag": 1
+     },
+     {
+      "phase": 3,
+      "tie": 1,
+      "leg": 2,
+      "date": "2026-05-23",
+      "home": "ATL. NACIONAL",
+      "away": "DEPORTES TOLIMA",
+      "hg": 3,
+      "ag": 1
+     },
+     {
+      "phase": 3,
+      "tie": 2,
+      "leg": 2,
+      "date": "2026-05-23",
+      "home": "JUNIOR",
+      "away": "INDEP. SANTA FE",
+      "hg": 0,
+      "ag": 0,
+      "pens": [
+       5,
+       4
+      ]
+     },
+     {
+      "phase": 4,
+      "tie": 1,
+      "leg": 1,
+      "date": "2026-06-02",
+      "home": "JUNIOR",
+      "away": "ATL. NACIONAL",
+      "hg": 3,
+      "ag": 0
+     },
+     {
+      "phase": 4,
+      "tie": 1,
+      "leg": 2,
+      "date": "2026-06-08",
+      "home": "ATL. NACIONAL",
+      "away": "JUNIOR",
+      "hg": 1,
+      "ag": 0
+     }
+    ]
+   },
+   "calendar": {
+    "first_match": "01-16",
+    "last_match": "06-08",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU,FRI",
+    "min_rest_days": 2
+   },
+   "definition": {
+    "match": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "AWAY_GOALS_AGAINST",
+      "RED_CARDS",
+      "YELLOW_CARDS",
+      "LOT"
+     ],
+     "provenance": "VERIFIED"
+    },
+    "name": "Liga BetPlay Apertura",
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "TODOS CONTRA TODOS",
+      "groups": 1,
+      "meetings": 1,
+      "pairing": "LISTED",
+      "qualify": 8,
+      "window": {
+       "first": "01-16",
+       "last": "05-04",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "QUARTERFINALS",
+      "pairing": "DRAW",
+      "head_ties": [
+       1,
+       4
+      ],
+      "first_year_pairs": [
+       [
+        1,
+        8
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "higher_home": 2,
+      "match": {
+       "legs": 2,
+       "extra_time": 0,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "window": {
+       "first": "05-09",
+       "last": "05-13",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "SEMIFINALS",
+      "pairing": "SOURCES",
+      "higher_home": 2,
+      "campaign_seed": true,
+      "ties": [
+       {
+        "home": {
+         "winner": [
+          1,
+          1
+         ]
+        },
+        "away": {
+         "winner": [
+          1,
+          2
+         ]
+        }
+       },
+       {
+        "home": {
+         "winner": [
+          1,
+          3
+         ]
+        },
+        "away": {
+         "winner": [
+          1,
+          4
+         ]
+        }
+       }
+      ],
+      "match": {
+       "legs": 2,
+       "extra_time": 0,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "window": {
+       "first": "05-16",
+       "last": "05-23",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 3
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "FINAL",
+      "pairing": "SOURCES",
+      "higher_home": 2,
+      "campaign_seed": true,
+      "ties": [
+       {
+        "home": {
+         "winner": [
+          2,
+          1
+         ]
+        },
+        "away": {
+         "winner": [
+          2,
+          2
+         ]
+        }
+       }
+      ],
+      "match": {
+       "legs": 2,
+       "extra_time": 0,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "window": {
+       "first": "06-02",
+       "last": "06-08",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 3
+      },
+      "title": true
+     }
+    ],
+    "expiry": {
+     "date": "06-30",
+     "year_offset": 0
+    },
+    "renew_by_ranks": true,
+    "interim": {
+     "phase": 0,
+     "tiers": [
+      1
+     ],
+     "cross": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR"
+     ]
+    }
+   },
+   "semesterExchange": {
+    "annual": [
+     3211522,
+     3211778
+    ],
+    "grand_final": 3212034,
+    "playoff": 3212290,
+    "seed": [
+     [
+      {
+       "club": "CUCUTA DEPORTIVO",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "CUCUTA DEPORTIVO",
+       "year": 2025,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "JAGUARES CORDOBA",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "JAGUARES CORDOBA",
+       "year": 2025,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "BOYACA CHICO",
+       "year": 2024,
+       "points": 33,
+       "played": 38
+      },
+      {
+       "club": "BOYACA CHICO",
+       "year": 2025,
+       "points": 36,
+       "played": 40
+      },
+      {
+       "club": "LA EQUIDAD",
+       "year": 2024,
+       "points": 55,
+       "played": 38
+      },
+      {
+       "club": "LA EQUIDAD",
+       "year": 2025,
+       "points": 24,
+       "played": 40
+      },
+      {
+       "club": "DEPORTIVO CALI",
+       "year": 2024,
+       "points": 38,
+       "played": 38
+      },
+      {
+       "club": "DEPORTIVO CALI",
+       "year": 2025,
+       "points": 45,
+       "played": 40
+      },
+      {
+       "club": "LLANEROS",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "LLANEROS",
+       "year": 2025,
+       "points": 45,
+       "played": 40
+      },
+      {
+       "club": "ALIANZA",
+       "year": 2024,
+       "points": 33,
+       "played": 38
+      },
+      {
+       "club": "ALIANZA",
+       "year": 2025,
+       "points": 58,
+       "played": 40
+      },
+      {
+       "club": "RIONEGRO AGUILAS",
+       "year": 2024,
+       "points": 46,
+       "played": 38
+      },
+      {
+       "club": "RIONEGRO AGUILAS",
+       "year": 2025,
+       "points": 48,
+       "played": 40
+      },
+      {
+       "club": "DEPORTIVO PASTO",
+       "year": 2024,
+       "points": 49,
+       "played": 38
+      },
+      {
+       "club": "DEPORTIVO PASTO",
+       "year": 2025,
+       "points": 48,
+       "played": 40
+      },
+      {
+       "club": "FORTALEZA CEIF",
+       "year": 2024,
+       "points": 51,
+       "played": 38
+      },
+      {
+       "club": "FORTALEZA CEIF",
+       "year": 2025,
+       "points": 55,
+       "played": 40
+      },
+      {
+       "club": "PEREIRA",
+       "year": 2024,
+       "points": 61,
+       "played": 38
+      },
+      {
+       "club": "PEREIRA",
+       "year": 2025,
+       "points": 46,
+       "played": 40
+      },
+      {
+       "club": "ONCE CALDAS",
+       "year": 2024,
+       "points": 60,
+       "played": 38
+      },
+      {
+       "club": "ONCE CALDAS",
+       "year": 2025,
+       "points": 60,
+       "played": 40
+      },
+      {
+       "club": "ATL. NACIONAL",
+       "year": 2024,
+       "points": 56,
+       "played": 38
+      },
+      {
+       "club": "ATL. NACIONAL",
+       "year": 2025,
+       "points": 72,
+       "played": 40
+      },
+      {
+       "club": "INDEP. MEDELLIN",
+       "year": 2024,
+       "points": 58,
+       "played": 38
+      },
+      {
+       "club": "INDEP. MEDELLIN",
+       "year": 2025,
+       "points": 72,
+       "played": 40
+      },
+      {
+       "club": "MILLONARIOS",
+       "year": 2024,
+       "points": 66,
+       "played": 38
+      },
+      {
+       "club": "MILLONARIOS",
+       "year": 2025,
+       "points": 64,
+       "played": 40
+      },
+      {
+       "club": "AMERICA CALI",
+       "year": 2024,
+       "points": 62,
+       "played": 38
+      },
+      {
+       "club": "AMERICA CALI",
+       "year": 2025,
+       "points": 68,
+       "played": 40
+      },
+      {
+       "club": "JUNIOR",
+       "year": 2024,
+       "points": 60,
+       "played": 38
+      },
+      {
+       "club": "JUNIOR",
+       "year": 2025,
+       "points": 72,
+       "played": 40
+      },
+      {
+       "club": "A. BUCARAMANGA",
+       "year": 2024,
+       "points": 66,
+       "played": 38
+      },
+      {
+       "club": "A. BUCARAMANGA",
+       "year": 2025,
+       "points": 66,
+       "played": 40
+      },
+      {
+       "club": "INDEP. SANTA FE",
+       "year": 2024,
+       "points": 71,
+       "played": 38
+      },
+      {
+       "club": "INDEP. SANTA FE",
+       "year": 2025,
+       "points": 64,
+       "played": 40
+      },
+      {
+       "club": "DEPORTES TOLIMA",
+       "year": 2024,
+       "points": 72,
+       "played": 38
+      },
+      {
+       "club": "DEPORTES TOLIMA",
+       "year": 2025,
+       "points": 74,
+       "played": 40
+      }
+     ],
+     [
+      {
+       "club": "INDEP. YUMBO",
+       "year": 2024,
+       "points": 67,
+       "played": 32
+      },
+      {
+       "club": "INDEP. YUMBO",
+       "year": 2025,
+       "points": 53,
+       "played": 32
+      },
+      {
+       "club": "REAL CARTAGENA",
+       "year": 2024,
+       "points": 58,
+       "played": 32
+      },
+      {
+       "club": "REAL CARTAGENA",
+       "year": 2025,
+       "points": 52,
+       "played": 32
+      },
+      {
+       "club": "INTER PALMIRA",
+       "year": 2024,
+       "points": 44,
+       "played": 32
+      },
+      {
+       "club": "INTER PALMIRA",
+       "year": 2025,
+       "points": 60,
+       "played": 32
+      },
+      {
+       "club": "R. CUNDINAMARCA",
+       "year": 2024,
+       "points": 44,
+       "played": 32
+      },
+      {
+       "club": "R. CUNDINAMARCA",
+       "year": 2025,
+       "points": 57,
+       "played": 32
+      },
+      {
+       "club": "DEP. QUINDIO",
+       "year": 2024,
+       "points": 46,
+       "played": 32
+      },
+      {
+       "club": "DEP. QUINDIO",
+       "year": 2025,
+       "points": 37,
+       "played": 32
+      },
+      {
+       "club": "TIGRES FC",
+       "year": 2024,
+       "points": 45,
+       "played": 32
+      },
+      {
+       "club": "TIGRES FC",
+       "year": 2025,
+       "points": 38,
+       "played": 32
+      },
+      {
+       "club": "ORSOMARSO",
+       "year": 2024,
+       "points": 49,
+       "played": 32
+      },
+      {
+       "club": "ORSOMARSO",
+       "year": 2025,
+       "points": 33,
+       "played": 32
+      },
+      {
+       "club": "BOCA JRS CALI",
+       "year": 2024,
+       "points": 39,
+       "played": 32
+      },
+      {
+       "club": "BOCA JRS CALI",
+       "year": 2025,
+       "points": 31,
+       "played": 32
+      },
+      {
+       "club": "PATRIOTAS",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "PATRIOTAS",
+       "year": 2025,
+       "points": 68,
+       "played": 32
+      },
+      {
+       "club": "BARRANQUILLA FC",
+       "year": 2024,
+       "points": 40,
+       "played": 32
+      },
+      {
+       "club": "BARRANQUILLA FC",
+       "year": 2025,
+       "points": 22,
+       "played": 32
+      },
+      {
+       "club": "UNION MAGDALENA",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "UNION MAGDALENA",
+       "year": 2025,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "ITAGUI LEONES",
+       "year": 2024,
+       "points": 32,
+       "played": 32
+      },
+      {
+       "club": "ITAGUI LEONES",
+       "year": 2025,
+       "points": 28,
+       "played": 32
+      },
+      {
+       "club": "BOGOTA FC",
+       "year": 2024,
+       "points": 29,
+       "played": 32
+      },
+      {
+       "club": "BOGOTA FC",
+       "year": 2025,
+       "points": 29,
+       "played": 32
+      },
+      {
+       "club": "REAL SANTANDER",
+       "year": 2024,
+       "points": 18,
+       "played": 32
+      },
+      {
+       "club": "REAL SANTANDER",
+       "year": 2025,
+       "points": 35,
+       "played": 32
+      },
+      {
+       "club": "ATLETICO FC",
+       "year": 2024,
+       "points": 18,
+       "played": 32
+      },
+      {
+       "club": "ATLETICO FC",
+       "year": 2025,
+       "points": 27,
+       "played": 32
+      },
+      {
+       "club": "ENVIGADO FC",
+       "year": 2024,
+       "points": 0,
+       "played": 0
+      },
+      {
+       "club": "ENVIGADO FC",
+       "year": 2025,
+       "points": 0,
+       "played": 0
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "row": "_colombianLeague",
+   "division": 1,
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "meetings": 1,
+    "prefixRounds": 15,
+    "results": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/COL.json",
+     "path": [
+      "regularBLedger20261209",
+      "regularMatches"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/COL.json",
+     "path": [
+      "finalResidualQualificationCalendarMembership20261209",
+      "calendar",
+      "original",
+      "BregularRoundAnchors"
+     ]
+    },
+    "names": {
+     "Atlético FC": "ATLETICO FC",
+     "Barranquilla FC": "BARRANQUILLA FC",
+     "Boca Juniors de Cali": "BOCA JRS CALI",
+     "Bogotá FC": "BOGOTA FC",
+     "Deportes Quindío": "DEP. QUINDIO",
+     "Envigado": "ENVIGADO FC",
+     "Independiente Yumbo": "INDEP. YUMBO",
+     "Inter de Palmira": "INTER PALMIRA",
+     "Itagüí Leones": "ITAGUI LEONES",
+     "Orsomarso": "ORSOMARSO",
+     "Patriotas": "PATRIOTAS",
+     "Real Cartagena": "REAL CARTAGENA",
+     "Real Cundinamarca": "R. CUNDINAMARCA",
+     "Real Santander": "REAL SANTANDER",
+     "Tigres FC": "TIGRES FC",
+     "Unión Magdalena": "UNION MAGDALENA"
+    },
+    "laterTables": [
+     {
+      "phase": 1,
+      "groups": [
+       {
+        "prefix_rounds": 6,
+        "fixtures": [
+         {
+          "home": "TIGRES FC",
+          "away": "INTER PALMIRA",
+          "date": "2026-04-24",
+          "hg": 1,
+          "ag": 0,
+          "round": 1
+         },
+         {
+          "home": "DEP. QUINDIO",
+          "away": "ENVIGADO FC",
+          "date": "2026-04-24",
+          "hg": 2,
+          "ag": 1,
+          "round": 1
+         },
+         {
+          "home": "ENVIGADO FC",
+          "away": "TIGRES FC",
+          "date": "2026-04-29",
+          "hg": 2,
+          "ag": 0,
+          "round": 2
+         },
+         {
+          "home": "INTER PALMIRA",
+          "away": "DEP. QUINDIO",
+          "date": "2026-04-29",
+          "hg": 0,
+          "ag": 0,
+          "round": 2
+         },
+         {
+          "home": "ENVIGADO FC",
+          "away": "INTER PALMIRA",
+          "date": "2026-05-04",
+          "hg": 0,
+          "ag": 0,
+          "round": 3
+         },
+         {
+          "home": "DEP. QUINDIO",
+          "away": "TIGRES FC",
+          "date": "2026-05-04",
+          "hg": 1,
+          "ag": 0,
+          "round": 3
+         },
+         {
+          "home": "TIGRES FC",
+          "away": "DEP. QUINDIO",
+          "date": "2026-05-10",
+          "hg": 0,
+          "ag": 1,
+          "round": 4
+         },
+         {
+          "home": "INTER PALMIRA",
+          "away": "ENVIGADO FC",
+          "date": "2026-05-10",
+          "hg": 0,
+          "ag": 0,
+          "round": 4
+         },
+         {
+          "home": "TIGRES FC",
+          "away": "ENVIGADO FC",
+          "date": "2026-05-14",
+          "hg": 1,
+          "ag": 2,
+          "round": 5
+         },
+         {
+          "home": "DEP. QUINDIO",
+          "away": "INTER PALMIRA",
+          "date": "2026-05-14",
+          "hg": 0,
+          "ag": 1,
+          "round": 5
+         },
+         {
+          "home": "ENVIGADO FC",
+          "away": "DEP. QUINDIO",
+          "date": "2026-05-18",
+          "hg": 1,
+          "ag": 0,
+          "round": 6
+         },
+         {
+          "home": "INTER PALMIRA",
+          "away": "TIGRES FC",
+          "date": "2026-05-18",
+          "hg": 2,
+          "ag": 2,
+          "round": 6
+         }
+        ]
+       },
+       {
+        "prefix_rounds": 6,
+        "fixtures": [
+         {
+          "home": "BARRANQUILLA FC",
+          "away": "REAL CARTAGENA",
+          "date": "2026-04-26",
+          "hg": 0,
+          "ag": 0,
+          "round": 1
+         },
+         {
+          "home": "BOGOTA FC",
+          "away": "UNION MAGDALENA",
+          "date": "2026-04-27",
+          "hg": 1,
+          "ag": 1,
+          "round": 1
+         },
+         {
+          "home": "REAL CARTAGENA",
+          "away": "BOGOTA FC",
+          "date": "2026-05-02",
+          "hg": 2,
+          "ag": 0,
+          "round": 2
+         },
+         {
+          "home": "UNION MAGDALENA",
+          "away": "BARRANQUILLA FC",
+          "date": "2026-05-04",
+          "hg": 2,
+          "ag": 0,
+          "round": 2
+         },
+         {
+          "home": "BARRANQUILLA FC",
+          "away": "BOGOTA FC",
+          "date": "2026-05-08",
+          "hg": 2,
+          "ag": 0,
+          "round": 3
+         },
+         {
+          "home": "REAL CARTAGENA",
+          "away": "UNION MAGDALENA",
+          "date": "2026-05-08",
+          "hg": 2,
+          "ag": 1,
+          "round": 3
+         },
+         {
+          "home": "UNION MAGDALENA",
+          "away": "REAL CARTAGENA",
+          "date": "2026-05-12",
+          "hg": 3,
+          "ag": 0,
+          "round": 4
+         },
+         {
+          "home": "BOGOTA FC",
+          "away": "BARRANQUILLA FC",
+          "date": "2026-05-13",
+          "hg": 1,
+          "ag": 1,
+          "round": 4
+         },
+         {
+          "home": "BARRANQUILLA FC",
+          "away": "UNION MAGDALENA",
+          "date": "2026-05-17",
+          "hg": 1,
+          "ag": 1,
+          "round": 5
+         },
+         {
+          "home": "BOGOTA FC",
+          "away": "REAL CARTAGENA",
+          "date": "2026-05-17",
+          "hg": 1,
+          "ag": 2,
+          "round": 5
+         },
+         {
+          "home": "UNION MAGDALENA",
+          "away": "BOGOTA FC",
+          "date": "2026-05-21",
+          "hg": 0,
+          "ag": 0,
+          "round": 6
+         },
+         {
+          "home": "REAL CARTAGENA",
+          "away": "BARRANQUILLA FC",
+          "date": "2026-05-21",
+          "hg": 2,
+          "ag": 1,
+          "round": 6
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "witnesses": [
+     {
+      "home": "REAL CARTAGENA",
+      "away": "ENVIGADO FC",
+      "date": "2026-05-25",
+      "hg": 2,
+      "ag": 3,
+      "phase": 3,
+      "tie": 1,
+      "leg": 1
+     },
+     {
+      "home": "ENVIGADO FC",
+      "away": "REAL CARTAGENA",
+      "date": "2026-05-29",
+      "hg": 1,
+      "ag": 1,
+      "phase": 3,
+      "tie": 1,
+      "leg": 2
+     }
+    ]
+   },
+   "calendar": {
+    "first_match": "01-23",
+    "last_match": "05-29",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU,FRI",
+    "min_rest_days": 2
+   },
+   "definition": {
+    "match": {
+     "bench": 9,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "VERIFIED"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "AWAY_GOALS_AGAINST",
+      "RED_CARDS",
+      "YELLOW_CARDS",
+      "LOT"
+     ],
+     "provenance": "VERIFIED"
+    },
+    "name": "Torneo BetPlay I",
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "TODOS CONTRA TODOS",
+      "groups": 1,
+      "meetings": 1,
+      "pairing": "LISTED",
+      "qualify": 8,
+      "window": {
+       "first": "01-23",
+       "last": "04-19",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 1
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "CUADRANGULARES",
+      "groups": 2,
+      "meetings": 2,
+      "pairing": "POTS",
+      "group_heads": true,
+      "qualify": 1,
+      "table": {
+       "points": [
+        3,
+        1,
+        0
+       ],
+       "tiebreak": [
+        "POINTS",
+        "OPENING_RANK"
+       ],
+       "provenance": "VERIFIED"
+      },
+      "window": {
+       "first": "04-24",
+       "last": "05-18",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "KNOCKOUT",
+      "name": "FINAL",
+      "pairing": "SOURCES",
+      "higher_home": 2,
+      "campaign_seed": true,
+      "ties": [
+       {
+        "home": {
+         "group": [
+          1,
+          1
+         ]
+        },
+        "away": {
+         "group": [
+          2,
+          1
+         ]
+        }
+       }
+      ],
+      "match": {
+       "legs": 2,
+       "extra_time": 0,
+       "penalties": 1,
+       "away_goals": 0
+      },
+      "window": {
+       "first": "05-25",
+       "last": "05-29",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 3
+      },
+      "title": true,
+      "source_table_phase": 2
+     }
+    ],
+    "expiry": {
+     "date": "06-30",
+     "year_offset": 0
+    },
+    "renew_by_ranks": true,
+    "interim": {
+     "phase": 0,
+     "tiers": [
+      1
+     ],
+     "cross": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR"
+     ]
+    }
+   }
+  }
+ ],
+ "ceCompetitions": [
+  {
+   "id": 3211522,
+   "name": "Liga BetPlay Finalizacion",
+   "country": 49,
+   "type": 0,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "AWAY_GOALS_AGAINST",
+     "RED_CARDS",
+     "YELLOW_CARDS",
+     "LOT"
+    ],
+    "provenance": "VERIFIED"
+   },
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "GOALS_AGAINST",
+     "AWAY_GOALS_AGAINST",
+     "WINS",
+     "LOT"
+    ],
+    "provenance": "VERIFIED"
+   },
+   "annual_average_years": 3,
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "TODOS CONTRA TODOS",
+     "groups": 1,
+     "meetings": 1,
+     "pairing": "LISTED",
+     "qualify": 8,
+     "window": {
+      "first": "07-24",
+      "last": "11-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "first_edition_days": [
+      "2026-07-26",
+      "2026-08-02",
+      "2026-08-05",
+      "2026-08-09",
+      "2026-08-16",
+      "2026-08-23",
+      "2026-08-26",
+      "2026-08-30",
+      "2026-09-06",
+      "2026-09-13",
+      "2026-09-20",
+      "2026-09-27",
+      "2026-10-04",
+      "2026-10-11",
+      "2026-10-18",
+      "2026-10-25",
+      "2026-11-01",
+      "2026-11-04",
+      "2026-11-08"
+     ]
+    },
+    {
+     "kind": "TABLE",
+     "name": "CUADRANGULARES",
+     "groups": 2,
+     "meetings": 2,
+     "pairing": "POTS",
+     "group_heads": true,
+     "qualify": 1,
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "tiebreak": [
+       "POINTS",
+       "OPENING_RANK"
+      ],
+      "provenance": "VERIFIED"
+     },
+     "window": {
+      "first": "11-14",
+      "last": "12-02",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "first_edition_days": [
+      "2026-11-14",
+      "2026-11-18",
+      "2026-11-22",
+      "2026-11-26",
+      "2026-11-29",
+      "2026-12-02"
+     ]
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "campaign_seed": true,
+     "ties": [
+      {
+       "home": {
+        "group": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-08",
+      "last": "12-12",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 3
+     },
+     "title": true,
+     "source_table_phase": 2
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 844890369,
+     "expected_count": 20,
+     "after_closed": true
+    }
+   ],
+   "viewer_button": true
+  },
+  {
+   "id": 3211778,
+   "name": "Torneo BetPlay II",
+   "country": 49,
+   "type": 0,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "AWAY_GOALS_AGAINST",
+     "RED_CARDS",
+     "YELLOW_CARDS",
+     "LOT"
+    ],
+    "provenance": "VERIFIED"
+   },
+   "annual_table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "GOALS_AGAINST",
+     "AWAY_GOALS_AGAINST",
+     "WINS",
+     "LOT"
+    ],
+    "provenance": "VERIFIED"
+   },
+   "annual_average_years": 3,
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "TODOS CONTRA TODOS",
+     "groups": 1,
+     "meetings": 1,
+     "pairing": "LISTED",
+     "qualify": 8,
+     "window": {
+      "first": "07-25",
+      "last": "10-17",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "first_edition_days": [
+      "2026-07-25",
+      "2026-08-01",
+      "2026-08-04",
+      "2026-08-08",
+      "2026-08-15",
+      "2026-08-22",
+      "2026-08-29",
+      "2026-09-05",
+      "2026-09-12",
+      "2026-09-19",
+      "2026-09-26",
+      "2026-10-03",
+      "2026-10-07",
+      "2026-10-10",
+      "2026-10-17"
+     ]
+    },
+    {
+     "kind": "TABLE",
+     "name": "CUADRANGULARES",
+     "groups": 2,
+     "meetings": 2,
+     "pairing": "POTS",
+     "group_heads": true,
+     "qualify": 1,
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "tiebreak": [
+       "POINTS",
+       "OPENING_RANK"
+      ],
+      "provenance": "VERIFIED"
+     },
+     "window": {
+      "first": "10-24",
+      "last": "11-15",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "first_edition_days": [
+      "2026-10-24",
+      "2026-10-29",
+      "2026-11-02",
+      "2026-11-07",
+      "2026-11-11",
+      "2026-11-15"
+     ]
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "campaign_seed": true,
+     "ties": [
+      {
+       "home": {
+        "group": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-20",
+      "last": "11-24",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 3
+     },
+     "title": true,
+     "source_table_phase": 2
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "LEAGUE_MEMBERS",
+     "competition": 844890625,
+     "expected_count": 16,
+     "after_closed": true
+    }
+   ],
+   "viewer_button": true
+  },
+  {
+   "id": 3212034,
+   "name": "Gran Final Primera B",
+   "country": 49,
+   "type": 1,
+   "on_demand": true,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "LISTED",
+     "higher_home": 2,
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-28",
+      "last": "12-03",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 3212290,
+   "name": "Repechaje de Ascenso",
+   "country": 49,
+   "type": 1,
+   "on_demand": true,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "LISTED",
+     "higher_home": 2,
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-06",
+      "last": "12-11",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 3212546,
+   "name": "Copa Colombia",
+   "country": 49,
+   "type": 2,
+   "viewer_button": true,
+   "viewer_native_comp_id": 234,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "table": {
+    "points": [
+     3,
+     1,
+     0
+    ],
+    "tiebreak": [
+     "POINTS",
+     "GOAL_DIFF",
+     "GOALS_FOR",
+     "AWAY_GOALS_FOR",
+     "GOALS_AGAINST",
+     "AWAY_GOALS_AGAINST",
+     "LOT"
+    ],
+    "provenance": "VERIFIED"
+   },
+   "source": "DIMAYOR Copa BetPlay 2026, dossier COL NATIONAL_CUP rules; phase 1B pairs and drawn quarter-finals from the user 11/12/2026; 86 matches every year (user).",
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "GROUPS",
+     "groups": 4,
+     "meetings": 1,
+     "pairing": "POTS",
+     "qualify": 2,
+     "group_slots": [
+      [
+       25,
+       29,
+       33,
+       12,
+       16
+      ],
+      [
+       26,
+       30,
+       34,
+       11,
+       15
+      ],
+      [
+       27,
+       31,
+       35,
+       10,
+       14
+      ],
+      [
+       28,
+       32,
+       36,
+       9,
+       13
+      ]
+     ],
+     "round_template": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     ],
+     "window": {
+      "first": "05-06",
+      "last": "06-14",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "PHASE 1B",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "home_by": "ENTRY_SEED",
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "07-21",
+      "last": "07-30",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "ties": [
+      {
+       "home": {
+        "entry_seed": 24
+       },
+       "away": {
+        "entry_seed": 1
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 22
+       },
+       "away": {
+        "entry_seed": 3
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 20
+       },
+       "away": {
+        "entry_seed": 5
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 18
+       },
+       "away": {
+        "entry_seed": 7
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 17
+       },
+       "away": {
+        "entry_seed": 8
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 19
+       },
+       "away": {
+        "entry_seed": 6
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 21
+       },
+       "away": {
+        "entry_seed": 4
+       }
+      },
+      {
+       "home": {
+        "entry_seed": 23
+       },
+       "away": {
+        "entry_seed": 2
+       }
+      }
+     ],
+     "entry_ties": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "ROUND OF 16",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "home_by": "ENTRY_SEED",
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "08-11",
+      "last": "08-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         1,
+         1
+        ]
+       },
+       "away": {
+        "group": [
+         4,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         2
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         3
+        ]
+       },
+       "away": {
+        "group": [
+         4,
+         1
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         4
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         1
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         5
+        ]
+       },
+       "away": {
+        "group": [
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         6
+        ]
+       },
+       "away": {
+        "group": [
+         3,
+         1
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         7
+        ]
+       },
+       "away": {
+        "group": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         1,
+         8
+        ]
+       },
+       "away": {
+        "group": [
+         3,
+         2
+        ]
+       }
+      }
+     ],
+     "source_table_phase": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "QUARTERFINALS",
+     "pairing": "DRAW",
+     "higher_home": 2,
+     "home_by": "ENTRY_SEED",
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "09-08",
+      "last": "09-17",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINALS",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "home_by": "ENTRY_SEED",
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "09-22",
+      "last": "10-01",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         3,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         3,
+         3
+        ]
+       },
+       "away": {
+        "winner": [
+         3,
+         4
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "home_by": "ENTRY_SEED",
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "10-13",
+      "last": "10-22",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 1
+     },
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         4,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         4,
+         2
+        ]
+       }
+      }
+     ],
+     "title": true
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2026,
+    "entrants": [
+     {
+      "club": "49:263",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:276",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:277",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:278",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:264",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:265",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:266",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:267",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:268",
+      "source": "VERIFIED",
+      "group": 4,
+      "join_phase": 0
+     },
+     {
+      "club": "49:269",
+      "source": "VERIFIED",
+      "group": 3,
+      "join_phase": 0
+     },
+     {
+      "club": "49:270",
+      "source": "VERIFIED",
+      "group": 2,
+      "join_phase": 0
+     },
+     {
+      "club": "49:271",
+      "source": "VERIFIED",
+      "group": 1,
+      "join_phase": 0
+     },
+     {
+      "club": "49:272",
+      "source": "VERIFIED",
+      "group": 4,
+      "join_phase": 0
+     },
+     {
+      "club": "49:273",
+      "source": "VERIFIED",
+      "group": 3,
+      "join_phase": 0
+     },
+     {
+      "club": "49:274",
+      "source": "VERIFIED",
+      "group": 2,
+      "join_phase": 0
+     },
+     {
+      "club": "49:275",
+      "source": "VERIFIED",
+      "group": 1,
+      "join_phase": 0
+     },
+     {
+      "club": "49:3",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:5",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:15",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:8",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:11",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:2",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:7",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:18",
+      "source": "VERIFIED",
+      "join_phase": 1
+     },
+     {
+      "club": "49:14",
+      "source": "VERIFIED",
+      "group": 1,
+      "join_phase": 0
+     },
+     {
+      "club": "49:12",
+      "source": "VERIFIED",
+      "group": 2,
+      "join_phase": 0
+     },
+     {
+      "club": "49:1",
+      "source": "VERIFIED",
+      "group": 3,
+      "join_phase": 0
+     },
+     {
+      "club": "49:10",
+      "source": "VERIFIED",
+      "group": 4,
+      "join_phase": 0
+     },
+     {
+      "club": "49:4",
+      "source": "VERIFIED",
+      "group": 1,
+      "join_phase": 0
+     },
+     {
+      "club": "49:13",
+      "source": "VERIFIED",
+      "group": 2,
+      "join_phase": 0
+     },
+     {
+      "club": "49:6",
+      "source": "VERIFIED",
+      "group": 3,
+      "join_phase": 0
+     },
+     {
+      "club": "49:20",
+      "source": "VERIFIED",
+      "group": 4,
+      "join_phase": 0
+     },
+     {
+      "club": "49:9",
+      "source": "VERIFIED",
+      "group": 1,
+      "join_phase": 0
+     },
+     {
+      "club": "49:17",
+      "source": "VERIFIED",
+      "group": 2,
+      "join_phase": 0
+     },
+     {
+      "club": "49:19",
+      "source": "VERIFIED",
+      "group": 3,
+      "join_phase": 0
+     },
+     {
+      "club": "49:16",
+      "source": "VERIFIED",
+      "group": 4,
+      "join_phase": 0
+     }
+    ]
+   },
+   "table_start_history": {
+    "cutoff": "2026-07-01",
+    "groups": [
+     {
+      "prefix_rounds": 5,
+      "deductions": [],
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "49:4",
+        "away": "49:275",
+        "date": "2026-05-07",
+        "hg": 5,
+        "ag": 0
+       },
+       {
+        "round": 1,
+        "home": "49:271",
+        "away": "49:9",
+        "date": "2026-05-08",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "49:14",
+        "away": "49:4",
+        "date": "2026-05-11",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "49:275",
+        "away": "49:271",
+        "date": "2026-05-12",
+        "hg": 0,
+        "ag": 3
+       },
+       {
+        "round": 3,
+        "home": "49:271",
+        "away": "49:14",
+        "date": "2026-05-15",
+        "hg": 1,
+        "ag": 5
+       },
+       {
+        "round": 3,
+        "home": "49:9",
+        "away": "49:275",
+        "date": "2026-05-16",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "49:4",
+        "away": "49:271",
+        "date": "2026-05-20",
+        "hg": 2,
+        "ag": 3
+       },
+       {
+        "round": 4,
+        "home": "49:14",
+        "away": "49:9",
+        "date": "2026-05-20",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "49:275",
+        "away": "49:14",
+        "date": "2026-05-24",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "49:9",
+        "away": "49:4",
+        "date": "2026-05-24",
+        "hg": 2,
+        "ag": 1
+       }
+      ]
+     },
+     {
+      "prefix_rounds": 5,
+      "deductions": [],
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "49:270",
+        "away": "49:17",
+        "date": "2026-05-06",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 1,
+        "home": "49:13",
+        "away": "49:274",
+        "date": "2026-05-07",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "49:274",
+        "away": "49:270",
+        "date": "2026-05-11",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "49:12",
+        "away": "49:13",
+        "date": "2026-05-11",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "49:270",
+        "away": "49:12",
+        "date": "2026-05-15",
+        "hg": 2,
+        "ag": 3
+       },
+       {
+        "round": 3,
+        "home": "49:17",
+        "away": "49:274",
+        "date": "2026-05-16",
+        "hg": 4,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "49:13",
+        "away": "49:270",
+        "date": "2026-05-20",
+        "hg": 3,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "49:12",
+        "away": "49:17",
+        "date": "2026-05-23",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "49:17",
+        "away": "49:13",
+        "date": "2026-05-27",
+        "hg": 0,
+        "ag": 1
+       },
+       {
+        "round": 5,
+        "home": "49:274",
+        "away": "49:12",
+        "date": "2026-05-29",
+        "hg": 1,
+        "ag": 8
+       }
+      ]
+     },
+     {
+      "prefix_rounds": 5,
+      "deductions": [],
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "49:6",
+        "away": "49:273",
+        "date": "2026-05-08",
+        "hg": 4,
+        "ag": 1
+       },
+       {
+        "round": 1,
+        "home": "49:269",
+        "away": "49:19",
+        "date": "2026-05-09",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "49:1",
+        "away": "49:6",
+        "date": "2026-05-11",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "49:273",
+        "away": "49:269",
+        "date": "2026-05-12",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "49:269",
+        "away": "49:1",
+        "date": "2026-05-15",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 3,
+        "home": "49:19",
+        "away": "49:273",
+        "date": "2026-05-16",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 4,
+        "home": "49:6",
+        "away": "49:269",
+        "date": "2026-05-20",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "49:1",
+        "away": "49:19",
+        "date": "2026-06-02",
+        "hg": 2,
+        "ag": 1
+       },
+       {
+        "round": 5,
+        "home": "49:19",
+        "away": "49:6",
+        "date": "2026-05-29",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "49:273",
+        "away": "49:1",
+        "date": "2026-05-29",
+        "hg": 1,
+        "ag": 1
+       }
+      ]
+     },
+     {
+      "prefix_rounds": 5,
+      "deductions": [],
+      "fixtures": [
+       {
+        "round": 1,
+        "home": "49:20",
+        "away": "49:272",
+        "date": "2026-05-07",
+        "hg": 1,
+        "ag": 2
+       },
+       {
+        "round": 1,
+        "home": "49:268",
+        "away": "49:16",
+        "date": "2026-05-07",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 2,
+        "home": "49:10",
+        "away": "49:20",
+        "date": "2026-05-10",
+        "hg": 0,
+        "ag": 0
+       },
+       {
+        "round": 2,
+        "home": "49:272",
+        "away": "49:268",
+        "date": "2026-05-13",
+        "hg": 2,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "49:16",
+        "away": "49:272",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 0
+       },
+       {
+        "round": 3,
+        "home": "49:268",
+        "away": "49:10",
+        "date": "2026-05-17",
+        "hg": 1,
+        "ag": 4
+       },
+       {
+        "round": 4,
+        "home": "49:10",
+        "away": "49:16",
+        "date": "2026-05-21",
+        "hg": 1,
+        "ag": 1
+       },
+       {
+        "round": 4,
+        "home": "49:20",
+        "away": "49:268",
+        "date": "2026-05-21",
+        "hg": 3,
+        "ag": 0
+       },
+       {
+        "round": 5,
+        "home": "49:272",
+        "away": "49:10",
+        "date": "2026-05-26",
+        "hg": 2,
+        "ag": 2
+       },
+       {
+        "round": 5,
+        "home": "49:16",
+        "away": "49:20",
+        "date": "2026-05-26",
+        "hg": 1,
+        "ag": 0
+       }
+      ]
+     }
+    ]
+   },
+   "next_entrants": [
+    {
+     "source": "INTERIM_RANK",
+     "competition": 844890625,
+     "from": 1,
+     "to": 8,
+     "join_phase": 1
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 844890625,
+     "from": 9,
+     "to": 16,
+     "join_phase": 0
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 844890369,
+     "from": 1,
+     "to": 8,
+     "join_phase": 1
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 844890369,
+     "from": 9,
+     "to": 20,
+     "join_phase": 0
+    }
+   ]
+  },
+  {
+   "id": 3212802,
+   "name": "Superliga de Colombia",
+   "country": 49,
+   "type": 1,
+   "viewer_button": true,
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "VERIFIED"
+   },
+   "source": "Two Primera A champions of the previous year (same club: best annual non-champion), two legs, return at the better annual place. The 2026 edition ended before START and is not replayed.",
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "LISTED",
+     "higher_home": 2,
+     "home_by": {
+      "rank_of": 3211522
+     },
+     "title": true,
+     "match": {
+      "legs": 2,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "01-13",
+      "last": "01-22",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
+   ],
+   "expiry": {
+    "date": "01-12",
+    "year_offset": 1
+   },
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_WINNER",
+     "competition": 844890369,
+     "season_offset": 1
+    },
+    {
+     "source": "CUP_WINNER",
+     "competition": 3211522,
+     "season_offset": 1,
+     "reallocate": true
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 3211522,
+     "season_offset": 1,
+     "fill_to": 2
+    }
+   ]
+  },
+  {
+   "id": 3213058,
+   "name": "COL LIBERTADORES",
+   "country": 49,
+   "type": 1,
+   "register_only": true,
+   "source": "Apertura champion, Finalizacion champion (group stage), then the two best annual places; same or relegated champion is replaced from the annual table.",
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "01-23",
+      "last": "01-31",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_WINNER",
+     "competition": 844890369,
+     "season_offset": 1,
+     "else_next": true,
+     "to": 1,
+     "reallocate": true,
+     "only_members_of": [
+      {
+       "country": 49,
+       "comp_id": 92,
+       "division": 0
+      }
+     ]
+    },
+    {
+     "source": "CUP_WINNER",
+     "competition": 3211522,
+     "season_offset": 1,
+     "else_next": true,
+     "to": 1,
+     "reallocate": true,
+     "only_members_of": [
+      {
+       "country": 49,
+       "comp_id": 92,
+       "division": 0
+      }
+     ]
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 3211522,
+     "season_offset": 1,
+     "only_members_of": [
+      {
+       "country": 49,
+       "comp_id": 92,
+       "division": 0
+      }
+     ],
+     "fill_to": 4
+    }
+   ]
+  },
+  {
+   "id": 3213314,
+   "name": "COL SUDAMERICANA",
+   "country": 49,
+   "type": 1,
+   "register_only": true,
+   "source": "Copa Colombia winner if in Primera A next season, then the best annual places without a Libertadores berth; never the cup runner-up.",
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 1,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "phases": [
+    {
+     "kind": "KNOCKOUT",
+     "pairing": "LISTED",
+     "match": {
+      "legs": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "01-23",
+      "last": "01-31",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 0
+     }
+    }
+   ],
+   "expiry": {
+    "date": "12-31",
+    "year_offset": 0
+   },
+   "first_edition": {
+    "year": 2027,
+    "from_sources": true
+   },
+   "next_entrants": [
+    {
+     "source": "CUP_WINNER",
+     "competition": 3212546,
+     "season_offset": 1,
+     "else_next": true,
+     "to": 1,
+     "reallocate": true,
+     "only_members_of": [
+      {
+       "country": 49,
+       "comp_id": 92,
+       "division": 0
+      }
+     ],
+     "not_members_of": [
+      3213058
+     ]
+    },
+    {
+     "source": "INTERIM_RANK",
+     "competition": 3211522,
+     "season_offset": 1,
+     "only_members_of": [
+      {
+       "country": 49,
+       "comp_id": 92,
+       "division": 0
+      }
+     ],
+     "fill_to": 4,
+     "not_members_of": [
+      3213058
+     ]
+    }
+   ]
+  }
+ ],
+ "bottomPool": {
+  "country": 49,
+  "compId": 92,
+  "division": 1,
+  "clubs": [],
+  "nativeClubs": [
+   "49:257",
+   "49:258",
+   "49:259",
+   "49:260",
+   "49:261",
+   "49:262"
+  ],
+  "direct": 2,
+  "administrativeResults": false,
+  "provenance": "Six real clubs below Primera B (user 11/12/2026). Two go down by the three-year average and two come up at random."
+ },
+ "squadLimits": [
+  {
+   "team_number": 49,
+   "comp_id": 92,
+   "division": 0,
+   "limits": {
+    "max_foreign": 255,
+    "max_over_age": 255,
+    "min_young": 0,
+    "home_nationality": 0,
+    "young_age": 0,
+    "over_age": 255,
+    "squad_young_age": 20,
+    "bench_young_only": 2,
+    "also": [
+     3211522,
+     3212546,
+     3212802
+    ]
+   }
+  },
+  {
+   "team_number": 49,
+   "comp_id": 92,
+   "division": 1,
+   "limits": {
+    "max_foreign": 255,
+    "max_over_age": 255,
+    "min_young": 0,
+    "home_nationality": 0,
+    "young_age": 0,
+    "over_age": 255,
+    "squad_young_age": 20,
+    "bench_young_only": 2,
+    "also": [
+     3211778,
+     3212034,
+     3212290
+    ]
+   }
+  }
+ ]
+}

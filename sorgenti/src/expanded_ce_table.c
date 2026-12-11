@@ -2,6 +2,8 @@
 #include "expanded_ce_table.h"
 #include <stdlib.h>
 #include <string.h>
+#define EXP_CE_OPENING_STAGE EXP_CE_STAGE(0u,1u)
+#define EXP_CE_OPENING_CAP 64u
 
 typedef struct HistoryRule {
     ExpandedEditionKey edition;
@@ -90,6 +92,8 @@ int ExpCeTable_HistoryAddJoint(ExpandedEditionKey edition,const uint32_t played[
 static ExpCeAccessRank s_access;
 static ExpCeDisciplineOf s_disc;
 static void *s_hook_user;
+static ExpCeOpeningRules s_opening;
+void ExpCeTable_SetOpeningHook(ExpCeOpeningRules rules){s_opening=rules;}
 static ExpCeDisciplineOf s_reds;
 void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds){s_reds=reds;}
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user)
@@ -167,6 +171,7 @@ static void row_apply(ExpCeTableRow *h,ExpCeTableRow *a,
     h->goals_for+=s->home;h->goals_against+=s->away;
     a->goals_for+=s->away;a->goals_against+=s->home;
     a->away_goals_for+=s->away;
+    a->away_goals_against+=s->home;
     if(s->home>s->away){++h->wins;++a->losses;h->points+=t->win;a->points+=t->loss;}
     else if(s->home<s->away){++a->wins;++a->away_wins;++h->losses;a->points+=t->win;h->points+=t->loss;}
     else if(t->draw_penalties && s->pen && s->pen_home!=s->pen_away) {
@@ -316,6 +321,24 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     } else if(tb==EXP_CE_TB_GOALS_AGAINST) {
         uint32_t k;
         for(k=0;k<n;++k)values[k]=-(int64_t)rows[from+k].goals_against;
+    } else if(tb==EXP_CE_TB_AWAY_GOALS_AGAINST) {
+        uint32_t k;
+        for(k=0;k<n;++k)values[k]=-(int64_t)rows[from+k].away_goals_against;
+    } else if(tb==EXP_CE_TB_OPENING_RANK) {
+        /* the opening table is computed with its own rules, which never use
+         * this criterion */
+        const ExpCeTableRules *op=s_opening?s_opening(c->edition):NULL;
+        ExpCeTableRow *all=(ExpCeTableRow *)malloc(EXP_CE_OPENING_CAP*sizeof *all);
+        uint32_t k,j2,na=0u;
+        if(!all || !op || c->sources ||
+           !ExpCeTable_Compute(c->r,c->edition,EXP_CE_OPENING_STAGE,op,NULL,NULL,
+                               all,EXP_CE_OPENING_CAP,&na)){free(all);free(values);return 0;}
+        for(k=0;k<n;++k) {
+            values[k]=INT64_MIN/2;
+            for(j2=0;j2<na;++j2)
+                if(ExpandedClubKey_Equal(all[j2].club,rows[from+k].club))values[k]=-(int64_t)j2;
+        }
+        free(all);
     } else if(tb==EXP_CE_TB_H2H_TWO) {
         uint32_t k;
         int64_t gd[2];
@@ -555,6 +578,7 @@ static int aggregate_add_row(ExpCeTableRow *dst,const ExpCeTableRow *src)
 #define ADD_COUNTER(x) do { if(dst->x>UINT32_MAX-src->x)return 0;dst->x+=src->x; } while(0)
     ADD_COUNTER(played);ADD_COUNTER(wins);ADD_COUNTER(draws);ADD_COUNTER(losses);
     ADD_COUNTER(goals_for);ADD_COUNTER(goals_against);ADD_COUNTER(away_goals_for);
+    ADD_COUNTER(away_goals_against);
     ADD_COUNTER(away_wins);ADD_COUNTER(points);
 #undef ADD_COUNTER
     return 1;
@@ -590,7 +614,8 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
     for(i=0u;i<rules->ntb;++i)
         if(rules->tiebreak[i]==EXP_CE_TB_ACCESS_LIST ||
            rules->tiebreak[i]==EXP_CE_TB_INTERIM_RANK ||
-           rules->tiebreak[i]==EXP_CE_TB_FIFA_RANK)return 0;
+           rules->tiebreak[i]==EXP_CE_TB_FIFA_RANK ||
+           rules->tiebreak[i]==EXP_CE_TB_OPENING_RANK)return 0;
     for(i=0u;i<nsources;++i) {
         const ExpCeTableSource *x=&sources[i],*a=&sources[anchor];
         if(!x->fixtures || !x->edition.competition.stable_competition ||

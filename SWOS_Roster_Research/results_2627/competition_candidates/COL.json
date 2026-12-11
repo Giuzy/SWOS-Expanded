@@ -11226,5 +11226,934 @@
       "gameplay": "NP",
       "CAR": "NP"
     }
+  },
+  "userAnswers20261211": {
+    "status": "USER_PROVIDED_NOT_IMPORTED",
+    "source": "Giuzy, project thread 11/12/2026 (two messages)",
+    "decisions": {
+      "regularTableTiebreak": [
+        "GOAL_DIFF",
+        "GOALS_FOR",
+        "AWAY_GOALS_FOR",
+        "fewest away goals against",
+        "fair play",
+        "lot"
+      ],
+      "aperturaPlayoffs": "ranks 1-4 seeded and at home in the return leg, 5-8 drawn against them; SF and F return leg at the club with more points in the semester aggregate",
+      "quadrangulars": "rank 1 heads group A, rank 2 heads group B, ranks 3-8 drawn freely (three per group); level on points: the head of group first, then better Fase I rank",
+      "bSemesterFinal": "two legs, return at more semester aggregate points, no extra time, no away goals, penalties",
+      "copaFormat": "86 matches every edition",
+      "copaQuarterFinalsOn": "draw, fixed bracket",
+      "copaReturnLegHost": "dossier rule (tier 2 club, else better annual rank)",
+      "poolPromotion": "2 drawn at random from the pool",
+      "poolRelegation": "2 from B with the same format used by the division above for relegation (3-year points average)",
+      "bench": "7 plus 2 reserved for players born 2006 or later; no concussion substitution",
+      "poolCoaches": "provisional names accepted",
+      "identities": "Expreso Rojo=Tigres FC, Depor FC=Atletico FC, Pitalito FC Ney Sport, Deportivo Suan=CD Suan, Codazzi FC confirmed"
+    },
+    "openQuestions": [
+      "B promotion: the user text plays the Gran Final whenever the two champions differ; dossier art.19-25 skips it when a champion is top 2 of the annual table"
+    ],
+    "clubs": {
+      "INTER PALMIRA": {
+        "sourceName": "Internacional de Palmira",
+        "level": "B",
+        "city": "Palmira",
+        "president": "Óscar Arturo Martán",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000326587",
+        "archiveName": "Internacional Palmira",
+        "reputation": 64,
+        "ca": 52,
+        "pa": 61,
+        "stadium": "Estadio Municipal Francisco Rivera Escobar",
+        "stadiumCapacity": 15000,
+        "coachName": "Nelson Flórez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "REAL CARTAGENA": {
+        "sourceName": "Real Cartagena",
+        "level": "B",
+        "city": "Cartagena",
+        "president": "Renato Damiani",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 9,
+            "shorts": 8,
+            "socks": 9
+          },
+          "secondary": {
+            "shirt_type": 1,
+            "stripes": 9,
+            "basic": 2,
+            "shorts": 2,
+            "socks": 2
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "130801",
+        "archiveName": "Real Cartagena",
+        "reputation": 65,
+        "ca": 54,
+        "pa": 62,
+        "stadium": "Estadio Olímpico Jaime Morón León",
+        "stadiumCapacity": 20000,
+        "coachName": "Álvaro Hernández",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "BOGOTA FC": {
+        "sourceName": "Bogotá FC",
+        "level": "B",
+        "city": "Bogotá",
+        "president": "Ferney Perdomo",
+        "kits": {
+          "primary": {
+            "shirt_type": 2,
+            "stripes": 4,
+            "basic": 9,
+            "shorts": 2,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 3,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "309353",
+        "archiveName": "Bogotá FC",
+        "reputation": 63,
+        "ca": 49,
+        "pa": 59,
+        "stadium": "Estadio Metropolitano de Techo",
+        "stadiumCapacity": 10000,
+        "coachName": "Sebastián Botero",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "BARRANQUILLA FC": {
+        "sourceName": "Barranquilla FC",
+        "level": "B",
+        "city": "Barranquilla",
+        "president": "Ernesto Herrera Díaz",
+        "kits": {
+          "primary": {
+            "shirt_type": 2,
+            "stripes": 1,
+            "basic": 4,
+            "shorts": 5,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "5261738",
+        "archiveName": "Barranquilla FC",
+        "reputation": 63,
+        "ca": 49,
+        "pa": 60,
+        "stadium": "Estadio Olímpico Romelio Martínez",
+        "stadiumCapacity": 20000,
+        "coachName": "Dayron Pérez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "TIGRES FC": {
+        "sourceName": "Tigres FC",
+        "level": "B",
+        "city": "Bogotá",
+        "president": "Andrea Páez Rodríguez",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 4,
+            "shorts": 4,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 4,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "5261737",
+        "archiveName": "Expreso Rojo",
+        "reputation": 63,
+        "ca": 49,
+        "pa": 58,
+        "stadium": "Estadio Metropolitano de Techo",
+        "stadiumCapacity": 10000,
+        "coachName": "Rafael Rodríguez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "INDEP. YUMBO": {
+        "sourceName": "Independiente Yumbo",
+        "level": "B",
+        "city": "Yumbo",
+        "president": "Maruan David Issa",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 2,
+            "basic": 5,
+            "shorts": 2,
+            "socks": 2
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 5,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000521377",
+        "archiveName": "Independiente VdC",
+        "reputation": 64,
+        "ca": 50,
+        "pa": 60,
+        "stadium": "Estadio Municipal Francisco Rivera Escobar",
+        "stadiumCapacity": 15000,
+        "coachName": "Andrés Serrano",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "ORSOMARSO": {
+        "sourceName": "Orsomarso SC",
+        "level": "B",
+        "city": "Palmira",
+        "president": "José Gabriel Sangiovanni",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 4,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 5,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "76045729",
+        "archiveName": "Orsomarso S.C.",
+        "reputation": 63,
+        "ca": 50,
+        "pa": 60,
+        "stadium": "Estadio Municipal Francisco Rivera Escobar",
+        "stadiumCapacity": 15000,
+        "coachName": "Mauricio Árquez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "PATRIOTAS": {
+        "sourceName": "Patriotas FC",
+        "level": "B",
+        "city": "Sogamoso",
+        "president": "César Guzmán",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 4,
+            "shorts": 4,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "5261740",
+        "archiveName": "Patriotas FC",
+        "reputation": 64,
+        "ca": 50,
+        "pa": 59,
+        "stadium": "Estadio Olímpico del Sol",
+        "stadiumCapacity": 5170,
+        "coachName": "Juan Andrés Giménez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "BOCA JRS CALI": {
+        "sourceName": "Boca Juniors de Cali",
+        "level": "B",
+        "city": "Cali",
+        "president": "Alexander Otero Polanco",
+        "kits": {
+          "primary": {
+            "shirt_type": 3,
+            "stripes": 9,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          },
+          "secondary": {
+            "shirt_type": 3,
+            "stripes": 5,
+            "basic": 9,
+            "shorts": 9,
+            "socks": 9
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "5260969",
+        "archiveName": "Boca Juniors de Cali F.C.",
+        "reputation": 63,
+        "ca": 48,
+        "pa": 58,
+        "stadium": "Estadio Olímpico Pascual Guerrero",
+        "stadiumCapacity": 38648,
+        "coachName": "José Manuel Rodríguez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "R. CUNDINAMARCA": {
+        "sourceName": "Real Cundinamarca",
+        "level": "B",
+        "city": "Mosquera",
+        "president": "Nicolás Baena Fernández de Soto",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000273045",
+        "archiveName": "Real Cundinamarca F.C.",
+        "reputation": 63,
+        "ca": 49,
+        "pa": 59,
+        "stadium": "Estadio Municipal de Mosquera",
+        "stadiumCapacity": 5256,
+        "coachName": "Diego Mazo",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "ITAGUI LEONES": {
+        "sourceName": "Itagüí Leones",
+        "level": "B",
+        "city": "Itagüí",
+        "president": "Carlos Alberto Murillo",
+        "kits": {
+          "primary": {
+            "shirt_type": 2,
+            "stripes": 2,
+            "basic": 9,
+            "shorts": 2,
+            "socks": 2
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 2,
+            "shorts": 2,
+            "socks": 2
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "309348",
+        "archiveName": "Leones F.C.",
+        "reputation": 63,
+        "ca": 48,
+        "pa": 58,
+        "stadium": "Estadio Metropolitano Ciudad de Itagüí",
+        "stadiumCapacity": 12000,
+        "coachName": "Alejandro Arboleda",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "ATLETICO FC": {
+        "sourceName": "Atlético FC",
+        "level": "B",
+        "city": "Cali",
+        "president": "Gustavo Moreno Arango",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 5,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2200063",
+        "archiveName": "Depor FC",
+        "reputation": 63,
+        "ca": 48,
+        "pa": 57,
+        "stadium": "Estadio Olímpico Pascual Guerrero",
+        "stadiumCapacity": 38648,
+        "coachName": "Andrés Sicachá",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "REAL SANTANDER": {
+        "sourceName": "Real Santander",
+        "level": "B",
+        "city": "Piedecuesta",
+        "president": "Roberto Rodríguez",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 7,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 7,
+            "shorts": 7,
+            "socks": 7
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "76003535",
+        "archiveName": "Real Santander",
+        "reputation": 63,
+        "ca": 48,
+        "pa": 58,
+        "stadium": "Estadio Villa Concha",
+        "stadiumCapacity": 5500,
+        "coachName": "Óscar Álvarez",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "DEPORCAUCA": {
+        "sourceName": "Deporcauca",
+        "level": "POOL",
+        "city": "Popayán",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "stadium": "Estadio Ciro López",
+        "stadiumCapacity": 5000
+      },
+      "OROS PACIFICO": {
+        "sourceName": "Oros del Pacífico",
+        "level": "POOL",
+        "city": "Buenaventura",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 9,
+            "shorts": 8,
+            "socks": 9
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000107712",
+        "archiveName": "Oros del Pacífico",
+        "reputation": 42,
+        "ca": 40,
+        "pa": 53,
+        "stadium": "Complejo Deportivo Barrio La Independencia",
+        "stadiumCapacity": 2500
+      },
+      "REAL ABOGADOS": {
+        "sourceName": "Real Abogados",
+        "level": "POOL",
+        "city": "Villavicencio",
+        "president": "Fabián Martínez",
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 4,
+            "shorts": 4,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 4,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000541911",
+        "archiveName": "Real Abogados F.C.",
+        "reputation": 37,
+        "ca": 40,
+        "pa": 53,
+        "stadium": "Estadio Bello Horizonte \"Rey Pelé\"",
+        "stadiumCapacity": 15000
+      },
+      "PITALITO NEY": {
+        "sourceName": "Pitalito Ney Sport",
+        "level": "POOL",
+        "city": "Pitalito",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 9,
+            "basic": 5,
+            "shorts": 5,
+            "socks": 5
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000470359",
+        "archiveName": "Pitalito F.C.",
+        "reputation": 39,
+        "ca": 43,
+        "pa": 58,
+        "stadium": "Ney Sport Complejo Deportivo Pitalito",
+        "stadiumCapacity": 3500
+      },
+      "CD SUAN": {
+        "sourceName": "CD Suan",
+        "level": "POOL",
+        "city": "Suan",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 8,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000460750",
+        "archiveName": "Deportivo Suan",
+        "reputation": 38,
+        "ca": 40,
+        "pa": 54,
+        "stadium": "Estadio Municipal Víctor Danilo Pacheco",
+        "stadiumCapacity": 2500
+      },
+      "CODAZZI FC": {
+        "sourceName": "Club Codazzi FC",
+        "level": "POOL",
+        "city": "Agustín Codazzi",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 8,
+            "shorts": 1,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 8,
+            "basic": 1,
+            "shorts": 8,
+            "socks": 1
+          }
+        },
+        "kitSource": "user table 11/12/2026",
+        "archiveUid": "2000257405",
+        "archiveName": "Codazzi F.C.",
+        "reputation": 37,
+        "ca": 41,
+        "pa": 53,
+        "stadium": "Villa Olímpica Agustín Codazzi",
+        "stadiumCapacity": 5000
+      },
+      "UNION MAGDALENA": {
+        "sourceName": "Unión Magdalena",
+        "level": "B",
+        "city": "Santa Marta",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 2,
+            "stripes": 5,
+            "basic": 4,
+            "shorts": 1,
+            "socks": 4
+          },
+          "secondary": {
+            "shirt_type": 1,
+            "stripes": 1,
+            "basic": 4,
+            "shorts": 5,
+            "socks": 4
+          }
+        },
+        "kitSource": "OG data_json/teams/COLOMBIA.json",
+        "archiveUid": "104386",
+        "archiveName": "Unión Magdalena",
+        "reputation": 66,
+        "ca": 53,
+        "pa": 61,
+        "stadium": "Estadio Sierra Nevada",
+        "stadiumCapacity": 16000,
+        "coachName": "Carlos Silva",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "DEP. QUINDIO": {
+        "sourceName": "Deportes Quindío",
+        "level": "B",
+        "city": "Armenia",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 1,
+            "stripes": 8,
+            "basic": 9,
+            "shorts": 9,
+            "socks": 8
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 1,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "OG data_json/teams/COLOMBIA.json",
+        "archiveUid": "130803",
+        "archiveName": "Deportes Quindío",
+        "reputation": 64,
+        "ca": 53,
+        "pa": 59,
+        "stadium": "Estadio Centenario de Armenia",
+        "stadiumCapacity": 21800,
+        "coachName": "Harold Rivera",
+        "coachSource": "FM Blog 27.1.1"
+      },
+      "ENVIGADO FC": {
+        "sourceName": "Envigado",
+        "level": "B",
+        "city": "Envigado",
+        "president": null,
+        "kits": {
+          "primary": {
+            "shirt_type": 0,
+            "stripes": 3,
+            "basic": 3,
+            "shorts": 1,
+            "socks": 3
+          },
+          "secondary": {
+            "shirt_type": 0,
+            "stripes": 1,
+            "basic": 4,
+            "shorts": 1,
+            "socks": 1
+          }
+        },
+        "kitSource": "OG data_json/teams/COLOMBIA.json",
+        "archiveUid": "120936",
+        "archiveName": "Envigado",
+        "reputation": 66,
+        "ca": 52,
+        "pa": 63,
+        "stadium": "Estadio Polideportivo Sur",
+        "stadiumCapacity": 11000,
+        "coachName": "Juan Manuel López",
+        "coachSource": "FM Blog 27.1.1"
+      }
+    }
+  },
+  "userBAverageHistory20261211": {
+    "status": "USER_PROVIDED_NOT_IMPORTED",
+    "source": "Giuzy, project thread 11/12/2026 14:21 UTC",
+    "bGrandFinal": "user confirms the dossier art.19-25 rule (closes userAnswers20261211.openQuestions)",
+    "scope": "regular phase only, as in Primera A",
+    "spellRule": "only the seasons since the club last arrived in the division count, as the Primera A rows do: Union Magdalena (in A 2025) and Envigado start from zero, Patriotas counts 2025 only",
+    "rows": [
+      {
+        "club": "INDEP. YUMBO",
+        "2024": {
+          "played": 32,
+          "points": 67
+        },
+        "2025": {
+          "played": 32,
+          "points": 53
+        }
+      },
+      {
+        "club": "REAL CARTAGENA",
+        "2024": {
+          "played": 32,
+          "points": 58
+        },
+        "2025": {
+          "played": 32,
+          "points": 52
+        }
+      },
+      {
+        "club": "INTER PALMIRA",
+        "2024": {
+          "played": 32,
+          "points": 44
+        },
+        "2025": {
+          "played": 32,
+          "points": 60
+        }
+      },
+      {
+        "club": "R. CUNDINAMARCA",
+        "2024": {
+          "played": 32,
+          "points": 44
+        },
+        "2025": {
+          "played": 32,
+          "points": 57
+        }
+      },
+      {
+        "club": "DEP. QUINDIO",
+        "2024": {
+          "played": 32,
+          "points": 46
+        },
+        "2025": {
+          "played": 32,
+          "points": 37
+        }
+      },
+      {
+        "club": "TIGRES FC",
+        "2024": {
+          "played": 32,
+          "points": 45
+        },
+        "2025": {
+          "played": 32,
+          "points": 38
+        }
+      },
+      {
+        "club": "ORSOMARSO",
+        "2024": {
+          "played": 32,
+          "points": 49
+        },
+        "2025": {
+          "played": 32,
+          "points": 33
+        }
+      },
+      {
+        "club": "BOCA JRS CALI",
+        "2024": {
+          "played": 32,
+          "points": 39
+        },
+        "2025": {
+          "played": 32,
+          "points": 31
+        }
+      },
+      {
+        "club": "PATRIOTAS",
+        "2024": null,
+        "2025": {
+          "played": 32,
+          "points": 68
+        }
+      },
+      {
+        "club": "BARRANQUILLA FC",
+        "2024": {
+          "played": 32,
+          "points": 40
+        },
+        "2025": {
+          "played": 32,
+          "points": 22
+        }
+      },
+      {
+        "club": "UNION MAGDALENA",
+        "2024": {
+          "played": 32,
+          "points": 61
+        },
+        "2025": null
+      },
+      {
+        "club": "ITAGUI LEONES",
+        "2024": {
+          "played": 32,
+          "points": 32
+        },
+        "2025": {
+          "played": 32,
+          "points": 28
+        }
+      },
+      {
+        "club": "BOGOTA FC",
+        "2024": {
+          "played": 32,
+          "points": 29
+        },
+        "2025": {
+          "played": 32,
+          "points": 29
+        }
+      },
+      {
+        "club": "REAL SANTANDER",
+        "2024": {
+          "played": 32,
+          "points": 18
+        },
+        "2025": {
+          "played": 32,
+          "points": 35
+        }
+      },
+      {
+        "club": "ATLETICO FC",
+        "2024": {
+          "played": 32,
+          "points": 18
+        },
+        "2025": {
+          "played": 32,
+          "points": 27
+        }
+      },
+      {
+        "club": "ENVIGADO FC",
+        "2024": null,
+        "2025": null
+      }
+    ]
+  },
+  "userCupAnswers20261211": {
+    "phase1B2026": [
+      [
+        "Internacional de Bogotá",
+        "Inter de Palmira"
+      ],
+      [
+        "Deportes Tolima",
+        "Deportes Quindío"
+      ],
+      [
+        "América de Cali",
+        "Real Cartagena"
+      ],
+      [
+        "Junior",
+        "Barranquilla FC"
+      ],
+      [
+        "Atlético Nacional",
+        "Tigres FC"
+      ],
+      [
+        "Deportivo Pasto",
+        "Bogotá FC"
+      ],
+      [
+        "Once Caldas",
+        "Envigado"
+      ],
+      [
+        "Santa Fe",
+        "Unión Magdalena"
+      ]
+    ],
+    "order": "keys A..H, Primera A club hosts the first leg",
+    "seeding": "regular phase of Liga I and Torneo I of the same year; A ranks 9-20 and B ranks 9-16 play the groups; first number of the regulation pairs is the Primera A club",
+    "source": "user, project thread 11/12/2026"
   }
 }

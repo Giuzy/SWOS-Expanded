@@ -1,7 +1,7 @@
 {
  "schema": "swos-coaches-1",
  "world": "2627",
- "nextId": 3256,
+ "nextId": 3278,
  "coaches": [
   {
    "id": "K2627-000001",
@@ -227950,6 +227950,1150 @@
    },
    "identity": {
     "key": "renatoramos",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003256",
+   "name": {
+    "full": "COACH TBD DEPORCAUCA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbddeporcauca",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003257",
+   "name": {
+    "full": "COACH TBD OROS PACIF",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdorospacif",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003258",
+   "name": {
+    "full": "COACH TBD REAL ABOGA",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdrealaboga",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003259",
+   "name": {
+    "full": "COACH TBD PITALITO N",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdpitaliton",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003260",
+   "name": {
+    "full": "COACH TBD CD SUAN",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcdsuan",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003261",
+   "name": {
+    "full": "COACH TBD CODAZZI FC",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "coachtbdcodazzifc",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003262",
+   "name": {
+    "full": "Nelson Flórez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "nelsonflorez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003263",
+   "name": {
+    "full": "Álvaro Hernández",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "alvarohernandez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003264",
+   "name": {
+    "full": "Sebastián Botero",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "sebastianbotero",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003265",
+   "name": {
+    "full": "Dayron Pérez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "dayronperez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003266",
+   "name": {
+    "full": "Rafael Rodríguez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "rafaelrodriguez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003267",
+   "name": {
+    "full": "Andrés Serrano",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "andresserrano",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003268",
+   "name": {
+    "full": "Mauricio Árquez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "mauricioarquez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003269",
+   "name": {
+    "full": "Juan Andrés Giménez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "juanandresgimenez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003270",
+   "name": {
+    "full": "José Manuel Rodríguez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "josemanuelrodriguez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003271",
+   "name": {
+    "full": "Diego Mazo",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "diegomazo",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003272",
+   "name": {
+    "full": "Alejandro Arboleda",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "alejandroarboleda",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003273",
+   "name": {
+    "full": "Andrés Sicachá",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "andressicacha",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003274",
+   "name": {
+    "full": "Óscar Álvarez",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "oscaralvarez",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003275",
+   "name": {
+    "full": "Carlos Silva",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "carlossilva",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003276",
+   "name": {
+    "full": "Harold Rivera",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "haroldrivera",
+    "status": "UNVERIFIED",
+    "homonyms": []
+   }
+  },
+  {
+   "id": "K2627-003277",
+   "name": {
+    "full": "Juan Manuel López",
+    "given": null,
+    "family": null,
+    "state": "V",
+    "sources": []
+   },
+   "birth": {
+    "date": null,
+    "place": null,
+    "state": "?",
+    "sources": []
+   },
+   "nationality": {
+    "value": [],
+    "state": "?",
+    "sources": []
+   },
+   "current": {
+    "club": null,
+    "since": null,
+    "status": "UNKNOWN",
+    "state": "?",
+    "sources": []
+   },
+   "career": [],
+   "tactics": {
+    "preferred": [],
+    "used": [],
+    "state": "?",
+    "sources": []
+   },
+   "honours": [],
+   "future": {
+    "stats": null,
+    "reputation": null,
+    "abilities": null,
+    "contracts": null,
+    "careerRecord": null
+   },
+   "playerLink": {
+    "playerId": null,
+    "note": null
+   },
+   "identity": {
+    "key": "juanmanuellopez",
     "status": "UNVERIFIED",
     "homonyms": []
    }

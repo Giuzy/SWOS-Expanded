@@ -181,3 +181,36 @@ Sintomo: Brasile Série D (96 club) in carriera non partiva (BEGIN_FAILED, nessu
 - Corretti col collaudo nel gioco: (1) le coppe cilene incorporate in `world_data.c` (id 165 Copa Chile, 166 Copa de la Liga) restavano accanto a quelle CE in VIEW COMPETITIONS: collegate con `viewer_native_comp_id`; (2) tasto POOL "DATA UNAVAILABLE" per un graph nativo con `pool_direct`: `ExpCe_PoolConfigured`/`ExpCe_CurrentPool` ora lo leggono come catena ordinaria. I gate CE non coprono né l'uno né l'altro.
 - Prove 11/12: gate CE 2 anni senza regressioni (7 competizioni CHI PASS); test engine, data, table_criteria, discipline, calendar_validator, draw, italy_cycle PASS; build Windows OK. Nel gioco (harness): scelta squadra 3 leghe, nuova carriera Primera e Segunda, calendario, classifiche, gironi Copa Chile, rosa TEST, STATS, POOL e rosa di un club del pool, partita con RESULT, SAVE/CONTINUE, un FORWARD. NON provati nel gioco: PLAY/COACH 50 Hz, cambio stagione, offerte da disoccupato, marcatori, VIEW WORLD, play-off/finali.
 - Limiti: Libertadores/Sudamericana/Recopa non giocabili (definizione CE incompleta per tutti i paesi), quindi posto extra del campione non attivabile; presidente/stadio/città/stemma/finanze solo nella scheda (il gioco non ha quei campi); FUTURO FC senza allenatore; TEST senza data di nascita, quindi le soglie d'età agiscono solo sui giocatori reali.
+
+## 11/12/2026 — RG-COL-2627 / RG-MATCHDAY-RESERVED-BENCH: posti in panchina riservati ai giovani (v00.13.420, locale)
+
+HEAD 1d510a3f, non committato. Regola reale DIMAYOR (Liga art51, Torneo art42, Copa art22): 7 in panchina più 2 solo per nati dal 2006. Utente 11/12: riusare il criterio per età del Cile. Il minimo del Cile non riservava posti, quindi estensione universale: `squad_limits.bench_young_only` (con `squad_young_age`), match bench 9. Writer parser `ExpCe_LoadLeagueSquadLimits`, reader `begin_matchday` -> `ExpMd_BuildLimited` (expanded_matchday.h); campo 0 = comportamento invariato; nessun campo CAR, ABI o UI. Giocatori TEST senza età non occupano i posti riservati. Limite: squad_limits oggi si legge solo dalle righe di league_calendar.json, quindi Copa Colombia e Superliga richiedono ancora il collegamento per le definizioni CE. Prove: test isolato 5/5 PASS (panchina 9/7/8/9/9), build Windows ufficiale PASS; gameplay e CAR NON PROVATI, nessun dato lo usa ancora.
+
+## 11/12/2026 — RG-COL-2627: estensioni universali per quadrangolari e playoff (v00.13.420, locale)
+
+- Motivo: regole reali colombiane non esprimibili. Nessun ramo per Stato.
+- `group_heads` (fase TABLE, pairing POTS): le migliori N teste guidano i gruppi 1..N, le altre sono sorteggiate liberamente. `head_ties` (fase KNOCKOUT, pairing DRAW, art.10 Liga I-2026): la 1ª e la 2ª sono teste fisse delle sfide indicate, le altre sorteggiate; nel primo anno `first_year_pairs` prevale; il ritorno è in casa del meglio piazzato. Entrano nell'hash della definizione solo se presenti.
+- Criteri `AWAY_GOALS_AGAINST` e `OPENING_RANK` (posizione nella tabella della prima fase della stessa edizione, ordine totale, solo ultimo; non ammesso nelle aggregate). `ExpCeTableRow.away_goals_against` aggiunto (struttura calcolata, non salvata).
+- File: expanded_ce_rules.{c,h}, expanded_ce_table.{c,h}, expanded_ce_engine.{c,h}.
+- Prove: make PASS; run_test_expanded_ce_table_criteria / engine / draw PASS prima dell'aggiunta di `seeds_in_order`. NON PROVATE le quattro funzioni nuove con dati reali, gioco, CAR.
+- Gotcha: gli script di test vanno lanciati con `C:/msys64/usr/bin/bash.exe` esportando TMP/TEMP, altrimenti gcc scrive in C:\WINDOWS.
+
+### RG-COL-2627: campionati e fine anno (11/12/2026)
+
+- Dati: Apertura e Torneo I nativi con storia pre-START (`laterTables`, `witnesses` in `adopt.later_stages`), Finalización e Torneo II come CE `annual_table`; `first_edition_days` fino a 40.
+- Motore: i witness KO valgono anche su una fase DRAW con `first_year_pairs`; i gironi di una fase successiva già giocata si ricavano dalle gare elencate (`form_groups`).
+- Fine anno `row.semester_exchange` (`semester_load`, `semester_moves`): attende il secondo torneo; retrocesse = 2 peggiori medie punti/gare su 3 anni (A e B); promozioni B secondo art.19-25 con classifica annuale di tutte le gare; Gran Final e Repechaje sono CE `on_demand`, giocate prima che finisca la A. Scambio B/pool: bottomPool esistente, 2 estratte.
+- Causa corretta: senza questo la famiglia rinnovava a giugno con la classifica dell'Apertura.
+- Test che usano stub dei file squadre: aggiungere il file 108 (Colombia, segmento 2).
+- Limiti: parità esatta dopo tutti i criteri della media decisa a LOT (il regolamento prevede uno spareggio, da chiedere all'utente); criteri della classifica annuale non presenti nel dossier (usati differenza reti, gol, gol fuori, meno subiti, vittorie).
+- Prove: gate mondo 2 anni su albero temporaneo con i dati COL PASS (SAVE/CONTINUE digest, nessun doppione); table_criteria, engine, draw, euro PASS; make PASS. NON PROVATI: gioco, CAR reale, menu. Copa, Superliga e qualificazioni non implementate.
+
+### RG-COL-2627: Copa Colombia, Superliga, posti continentali (11/12/2026)
+
+- Decisione utente: gironi e Fase 1B si compongono con la fase regolare di Liga I e Torneo I dello stesso anno (`interim` sulle due leghe native, sorgenti INTERIM_RANK). Controllo: le classifiche regolari 2026 calcolate dal dossier danno esattamente le 8 sfide 1B comunicate dall'utente, prima cifra delle coppie = Serie A.
+- Motore (opzioni universali, entrano nell'hash solo se presenti): `group_slots` (gironi fissi per numero d'ingresso), `entry_ties` (sfida SOURCES che nomina un iscritto di quella fase), `home_by` "ENTRY_SEED" o {"rank_of": comp} per chi ospita il ritorno.
+- Bug corretti: la sorgente INTERIM_RANK ignorava `join_phase` (nessun dato esistente lo usava); `table_start_history` rifiutava iscritti che entrano in fasi successive e un `round_template` con gironi fissi. `interim` richiede `cross` non vuoto, altrimenti NATIVE_GRAPHS=-1.
+- La finestra della prima fase deve iniziare non dopo la prima gara storica (06/05/2026).
+- Superliga 2026 e posti continentali 2026 sono precedenti allo START: non rigiocati. Casi con detentori continentali non modellati perché le coppe CONMEBOL non generano campioni: da dichiarare all'utente.
+- Prove: gate mondo 1 anno su albero temporaneo: Copa 2026 completata con 86 gare, Copa 2027 e liste continentali con partecipanti confermati, Superliga 2027 completata, nessun blocco colombiano (unico assert: Amazonense, richiede 2 anni).
+

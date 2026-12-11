@@ -777,6 +777,29 @@ def group_programme(root, work, number, definition, spec, notes):
     return entrants, {'cutoff': cutoff, 'groups': history}, witnesses
 
 
+def later_stages(work, number, start, history, notes):
+    """What was also played before the cutoff after the first table: start["laterTables"] (a later group phase,
+    clubs named as in the game) and start["witnesses"] (knockout matches, one row per leg).
+    -> (table history, KO witnesses)"""
+    clubs = country_clubs(work, number)
+
+    def row(m, extra):
+        if m['date'] >= start['cutoff']:
+            raise ValueError('result on or after the cutoff')
+        return dict(m, home=clubs[m['home']], away=clubs[m['away']], **extra)
+
+    tables = [history]
+    for later in start.get('laterTables') or []:
+        tables.append({'phase': later['phase'], 'cutoff': start['cutoff'], 'groups': [
+            {'prefix_rounds': g['prefix_rounds'], 'deductions': [], 'fixtures': [row(m, {}) for m in g['fixtures']]}
+            for g in later['groups']]})
+    witnesses = [row(m, {'club_start': True, 'year': start['year'], 'pre_start': True})
+                 for m in start.get('witnesses') or []]
+    notes.append('CAMPIONATO %d: %d gironi successivi e %d gare di eliminazione gia giocati' % (
+        number, sum(len(t['groups']) for t in tables[1:]), len(witnesses)))
+    return (tables if len(tables) > 1 else history), witnesses
+
+
 def native_leagues(work, country, approval, notes, root=ROOT):
     """approval['nativeLeagues']: the league row gets its CE definition. A row that already has one is never
     overwritten. -> definitions added"""
@@ -813,6 +836,8 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             else:
                 keys, history = league_programme(root, number, spec['start'], notes, work)
                 entrants = [(k, 0) for k in keys]
+                if spec['start'].get('laterTables') or spec['start'].get('witnesses'):
+                    history, witnesses = later_stages(work, number, spec['start'], history, notes)
         except (KeyError, ValueError, StopIteration, OSError) as err:
             notes.append('BLOCCATO %s: programma %s non costruito (%s)' % (country, spec['row'], err))
             continue
@@ -827,6 +852,11 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             definition['historical'] = witnesses
         row.update({'division': division, 'deferred_first_edition': True, 'native_ce_definition': definition})
         row.update(spec.get('calendar') or {})
+        if spec.get('semesterExchange'):
+            clubs = country_clubs(work, number)
+            exchange = dict(spec['semesterExchange'])
+            exchange['seed'] = [[dict(x, club=clubs[x['club']]) for x in rows_of] for rows_of in exchange['seed']]
+            row['semester_exchange'] = exchange
         _replace_row(path, row)
         added += 1
         notes.append('CAMPIONATO %s: definizione CE di %s aggiunta' % (country, spec['row']))

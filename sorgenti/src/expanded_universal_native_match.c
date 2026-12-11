@@ -275,7 +275,7 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
         birth_load();
         s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
                                      l.young_age,l.veteran_age,l.squad_min_young,l.squad_young_age,
-                                     l.squad_min_junior,l.junior_age};
+                                     l.squad_min_junior,l.junior_age,l.bench_young_only};
         s_squad_season=start.year;
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
     }

@@ -215,6 +215,12 @@ typedef struct ExpCePhaseDef {
      * edition so far (points, wins, goal difference, goals) is the higher seed. Tie sources 7/8 ("best",
      * "best_loser": [phase,rank]) rank the winners/losers of a knockout phase by that record. */
     uint8_t large_round,campaign_seed;
+    /* 11/12/2026 (Colombia, universal): "group_slots" = fixed groups by entry seed; "entry_ties" = SOURCES ties may name an entrant
+     * joining this phase ({"entry_seed":n}); "home_by" = the higher side is the better entry seed, or the better place in the
+     * previous season's ranking of another competition. */
+    uint8_t ngslot,gslot_size,gslot[8][8];
+    uint8_t entry_ties,home_entry_seed;
+    uint32_t home_rank_comp;
     uint8_t ngp,gp[8][4];         /* v311 GROUP_TABLE pairs: homeGroup,homeRank,awayGroup,awayRank */
     uint8_t nrel,rel_anchor;
     uint16_t rel[4];
@@ -232,7 +238,7 @@ typedef struct ExpCePhaseDef {
     /* verified real round days of the FIRST edition (take precedence over
      * the window for that edition only; later editions use the window) */
     uint8_t ndays;
-    int32_t days[16];
+    int32_t days[40];              /* a 38-round league can list every date */
     /* v00.13.355 verified day of each GROUP in each round of the first
      * edition, as an offset (-7..7) from days[round] (JSON
      * "first_edition_group_days"); has_gdays 0 = every group on days[] */
@@ -310,6 +316,14 @@ typedef struct ExpCePhaseDef {
     uint8_t compose_ranked;
     /* POTS without a draw: the seeds fill the groups in serpentine order (A B C D D C B A ...) */
     uint8_t snake;
+    /* POTS: the best `groups` seeds head groups 1..n in order, all the others
+     * are drawn freely and dealt evenly (Colombian quadrangulars) */
+    uint8_t group_heads;
+    /* DRAW: the best seed is placed in tie head_tie[0] and the second in tie
+     * head_tie[1] (1-based); every other entrant is drawn freely into the open
+     * places. The better seed of each tie is the "hi" side (Colombian Liga
+     * art.10: fixed bracket with 1st and 2nd at its two ends) */
+    uint8_t head_tie[2];
     /* "zone_groups":Z on a TABLE phase: the clubs of each source league are sorted north to south by their
      * verified position and cut into Z zones; nearby clubs share a group, the same number from every league;
      * the two best seeds of a league never share one. The first zone takes the first groups. */
@@ -754,7 +768,8 @@ int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
 /* 1 = this definition limits the nominated squad. */
 struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
-    squad_min_young,squad_young_age,squad_min_junior,junior_age; };  /* the last four are optional: minima of the nomination */
+    squad_min_young,squad_young_age,squad_min_junior,junior_age,
+    bench_young_only; };  /* the last five are optional: minima of the nomination, reserved young bench places */
 int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);

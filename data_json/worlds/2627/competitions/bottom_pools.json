@@ -6738,6 +6738,25 @@
      "native_pool": true
     }
    ]
+  },
+  {
+   "country": 49,
+   "code": "COL",
+   "pyramids": [
+    {
+     "comp_id": 92,
+     "division": 1,
+     "pool_keys": [
+      "49:257",
+      "49:258",
+      "49:259",
+      "49:260",
+      "49:261",
+      "49:262"
+     ],
+     "native_pool": true
+    }
+   ]
   }
  ]
 }

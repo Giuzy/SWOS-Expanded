@@ -77,6 +77,9 @@ typedef enum ExpCeTieBreak {
     EXP_CE_TB_GOALS_AGAINST,   /* fewer goals conceded first */
     EXP_CE_TB_H2H_TWO,         /* head to head (points, then goal difference)
                                   only when exactly two clubs are level */
+    EXP_CE_TB_AWAY_GOALS_AGAINST, /* fewer goals conceded away first */
+    EXP_CE_TB_OPENING_RANK,    /* better rank in the opening table (phase 1) of
+                                  the same edition: total order */
     EXP_CE_TB_COUNT
 } ExpCeTieBreak;
 

@@ -97,6 +97,13 @@
       "file": "teams/CHILE_2.json",
       "teams": 44,
       "country": 48
+    },
+    {
+      "number": 108,
+      "name": "COLOMBIA",
+      "file": "teams/COLOMBIA_2.json",
+      "teams": 22,
+      "country": 49
     }
   ],
   "aliases": [

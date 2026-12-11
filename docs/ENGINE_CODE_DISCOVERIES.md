@@ -1,3 +1,6 @@
+## 11/12/2026 — RG-WORLD-REGIONAL-MAP: native alias and area BACK regression
+V rm_find_name rejects the entire region on one unmatched label; native U.S.A. and existing ST. VINCENT short label need exact aliases, not fuzzy matching. V scoped SelectTeamsFinalMenu BACK failed to clear area state used by COUNTRY_DEPTH; proposed fix matches ordinary OG BACK reset. See RG PART_07 v414 for exact source, witnesses and limits. No sporting writer changes.
+
 ## 10/12/2026 — RG-WORLD-REGIONAL-MAP: shared native picker and full-canvas masks
 V region82/83 maps are presentation over the same SelectTeamsFinalMenu country indices and stack; art indices never become FIFA/raw/home IDs. One active regional base/mask/flags cache, one full-canvas highlight texture refreshed on focus, same destination rectangle prevents sampling seams. North island leader geometry is tied to actual mask pixels; external flags have no fake mask. ExpCe_PoolConfigured is a reader paired with existing CurrentPool gates, inserted without replacing Claude's CE engine changes. See RG-WORLD-REGIONAL-MAP for source hashes, failed boundary test, asset verification, limits and QA.
 

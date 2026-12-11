@@ -4154,6 +4154,10 @@ show_team_picker:
             const uint16_t before=_teamDepthLevel;
             _isCountryNumber=0;
             s_groupLevel=-1;
+            /* Match the native BACK path below: COUNTRY_DEPTH depends on
+             * s_areaDivision, so stale area state hides the parent rows. */
+            s_areaDivision=-1;
+            s_pickArea=0;
             d7=PopContinent();
             _exitSelectTeams=0;
             fprintf(stderr,"[og-world-picker] POP depth=%u -> %u country=%u\n",

@@ -412,7 +412,9 @@
 /* v00.13.413: exact WORLD masks and approved SOUTH/NORTH AMERICA
  * regional CAREER picker artwork, flags, native routing and readonly
  * CE/OG counts. Preserves BRA changes in parent; Windows/gameplay NP. */
-#define SWOS_EXPANDED_VERSION "00.13.413"
+/* v00.13.414: correct reported WORLD geography, exact native regional
+ * aliases and clear area-filter state on scoped native BACK. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.414"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

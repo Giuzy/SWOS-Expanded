@@ -246,6 +246,9 @@ static unsigned rm_find_name(const ExpRegionMapArt *a,const char *s)
     for(unsigned i=0;i<a->n;++i){
         const ExpRegionMapEntry *e=&a->entries[i];
         if(!strcmp(s,e->name)||(e->alias&&!strcmp(s,e->alias)))return i+1u;
+        /* Exact existing OG labels, not fuzzy country-name inference. */
+        if(!strcmp(e->code,"USA")&&!strcmp(s,"U.S.A."))return i+1u;
+        if(!strcmp(e->code,"VIN")&&!strcmp(s,"ST. VINCENT"))return i+1u;
     }
     return 0;
 }
@@ -444,7 +447,8 @@ int Expanded_RegionMap_Begin(unsigned region,unsigned n,unsigned globals)
         /* Never hide an unmatched real native row or map it to another
          * nation. Leave existing OG screen intact on a catalogue mismatch. */
         if(!id||rm_rows[id-1u]>=0){
-            fprintf(stderr,"[region-map] native row mismatch region=%u row=%u\n",region,i);
+            fprintf(stderr,"[region-map] native row mismatch region=%u row=%u name=%s id=%u\n",
+                    region,i,_countryNames[i]?(const char *)_countryNames[i]:"(null)",id);
             return 0;
         }
         rm_rows[id-1u]=(int16_t)i;

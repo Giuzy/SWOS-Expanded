@@ -1,3 +1,6 @@
+## 11/12/2026 — v00.13.414 candidate, Windows FAIL v413 / new runtime not tested
+User visual FAIL WORLD/NORTH/BOL BACK; targeted candidate fixes in RG-WORLD-REGIONAL-MAP, source/ST only. South design rejected; requires new approved preview. No EXE/build/gameplay claim or commit. Base b5f2d8f64902e28f6630e9b8d468be497e956a9a preserves intervening BRA work.
+
 ## 10/12/2026 — v00.13.413 source consolidation (Windows/gameplay NOT PROVEN)
 Parent 8611b5dac41190398f405b515440d92d5b73a53d includes Claude's BRA work. WORLD exact selection mask and both approved American regional CAREER menus with six runtime PNGs, shared OG routing and readonly CE/OG counts. Three pending CONMEBOL research blocks preserved exactly, no loss of current dossier or Claude files. Source/asset/static checks SI; C/SDL/Windows/GP/CAR NP. See RG-WORLD-REGIONAL-MAP and GAME_DESIGN. Remaining ranking/competition research and country QA unchanged.
 

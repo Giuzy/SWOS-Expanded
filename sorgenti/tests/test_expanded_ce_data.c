@@ -24,10 +24,11 @@ WorldId World_Current(void){return WORLD_2627;}
 /* v311: definitions.c loads the shared pool (identity helpers of the native world) */
 /* v317 START regression: actual baked native end, not an all-zero mock. */
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u?256u:0u)+o);}
+uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f==107u?48u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
+uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u||f==107u?256u:0u)+o);}
 uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==45u && slot>=256u)return (uint16_t)((105u<<8)|(slot&255u));
     if(c==46u && slot>=256u)return (uint16_t)((106u<<8)|(slot&255u));
+    if(c==48u && slot>=256u)return (uint16_t)((107u<<8)|(slot&255u));
     if(c==20u && slot>=256u)return (uint16_t)((100u<<8)|(slot&255u));
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
@@ -144,7 +145,7 @@ int main(void)
            (unsigned long)ExpCe_DefinitionCount(),(unsigned long)leagues,
            (unsigned long)json,(unsigned long)ready,(unsigned long)missing,
            (unsigned long)chain_ok,(unsigned long)chain_bad);
-    assert(leagues==142u);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
+    assert(leagues==144u /* + Chile Ascenso and Segunda (11/12) */);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
     {   /* v309: the REAL Serie B definition: play-off for the 3rd promotion from the data */
         const ExpCeDef *sb=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,1u));
         const ExpCeDef *sa=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,0u));
@@ -200,7 +201,7 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==102u /* + 11 Brazilian state cups (10/12: ES, PR, SC, Paulista, FGF, Fares Lopes, FMF, Alagoas, Paraiba, Lotese, Rio) + Supercopa Rei, Nordeste, Norte, Centro-Oeste, Verde, Sul-Sudeste, BRA Libertadores/Sudamericana registers (09/12) + Copa do Brasil (09/12) + Paulista, Baiano, Alagoano, Mineiro, Paranaense, Gaucho, Carioca and Catarinense state championships (09/12) + Bolivian promotion play-off,  Libertadores and Sudamericana qualifier registers (08/12) + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
+    assert(json==109u /* + Chile Copa Chile, Supercopa, Chile 4 play-off, 3 continental registers (11/12) + Chile Copa de la Liga (11/12) + 11 Brazilian state cups (10/12: ES, PR, SC, Paulista, FGF, Fares Lopes, FMF, Alagoas, Paraiba, Lotese, Rio) + Supercopa Rei, Nordeste, Norte, Centro-Oeste, Verde, Sul-Sudeste, BRA Libertadores/Sudamericana registers (09/12) + Copa do Brasil (09/12) + Paulista, Baiano, Alagoano, Mineiro, Paranaense, Gaucho, Carioca and Catarinense state championships (09/12) + Bolivian promotion play-off,  Libertadores and Sudamericana qualifier registers (08/12) + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
     assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;

@@ -211,6 +211,56 @@ done:
     if(!ok)ExpCeSharedPool_Free(&p);
     free(bytes);fclose(f);return ok;
 }
+/* A pyramid marked "native_pool" lists pool clubs that are ordinary team records (the shared pool has a
+ * limited number of places): its "pool_keys" are appended, in that order, to keys[0..*n). 0 = malformed. */
+static inline int ExpCeSharedPool_NativeKeys(uint32_t country,uint32_t comp_id,uint32_t division,
+                                             uint32_t *keys,uint32_t *n,uint32_t cap)
+{
+    char path[1024],*bytes=NULL;
+    FILE *f=fopen(swos_data_path("data_json/worlds/2627/competitions/bottom_pools.json",
+        path,(uint32_t)sizeof path),"rb");
+    const char *arr=NULL;
+    long size=0;
+    int alen=0,off=0,ko,kl,vo,vl,vt,ok=0;
+    if(!f)return 1;
+    if(fseek(f,0,SEEK_END)!=0 || (size=ftell(f))<=0 || size>INT_MAX || fseek(f,0,SEEK_SET)!=0)goto done;
+    bytes=(char *)malloc((size_t)size+1u);
+    if(!bytes || fread(bytes,1,(size_t)size,f)!=(size_t)size)goto done;
+    bytes[size]=0;
+    ok=1;
+    if(mjson_find(bytes,(int)size,"$.countries",&arr,&alen)!=MJSON_TOK_ARRAY)goto done;
+    while(ok && (off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
+        const char *py=NULL;
+        int plen=0,po=0,pk,pkl,pv,pvl,pt;
+        double c=-1;
+        if(mjson_get_number(arr+vo,vl,"$.country",&c)<=0 || c!=(double)country ||
+           mjson_find(arr+vo,vl,"$.pyramids",&py,&plen)!=MJSON_TOK_ARRAY)continue;
+        while(ok && (po=mjson_next(py,plen,po,&pk,&pkl,&pv,&pvl,&pt))>0) {
+            const char *row=py+pv,*list=NULL;
+            int llen=0,lo=0,lk,lkl,lv,lvl,lt,flag=0;
+            double ci=-1,dv=-1;
+            if(mjson_get_bool(row,pvl,"$.native_pool",&flag)<=0 || !flag ||
+               mjson_get_number(row,pvl,"$.comp_id",&ci)<=0 || ci!=(double)comp_id ||
+               mjson_get_number(row,pvl,"$.division",&dv)<=0 || dv!=(double)division)continue;
+            if(mjson_find(row,pvl,"$.pool_keys",&list,&llen)!=MJSON_TOK_ARRAY){ok=0;break;}
+            while((lo=mjson_next(list,llen,lo,&lk,&lkl,&lv,&lvl,&lt))>0) {
+                char text[16];
+                unsigned kc=0,slot=0;
+                uint32_t key,i;
+                if(lt!=MJSON_TOK_STRING || lvl<3 || lvl-2>=(int)sizeof text){ok=0;break;}
+                memcpy(text,list+lv+1,(size_t)lvl-2u);text[lvl-2]=0;
+                if(sscanf(text,"%u:%u",&kc,&slot)!=2 || kc!=country || !slot || slot>65535u){ok=0;break;}
+                key=(kc<<16)|slot;
+                for(i=0u;i<*n && keys[i]!=key;++i){}
+                if(i<*n)continue;
+                if(*n>=cap){ok=0;break;}
+                keys[(*n)++]=key;
+            }
+        }
+    }
+done:
+    free(bytes);fclose(f);return ok;
+}
 static inline const ExpCeSharedPoolRow *ExpCeSharedPool_Find(const ExpCeSharedPoolData *p,
     uint16_t raw)
 {

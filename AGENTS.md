@@ -1,3 +1,7 @@
+## 11/12/2026 — REGOLA TASSATIVA UTENTE: IMPORTAZIONE, DATI MANCANTI E COLLAUDO
+
+Per ChatGPT e Claude, in fase di importazione di qualsiasi Stato/competizione: consultare prima matrice, poi dossier JSON e archivi già raccolti; se manca un dato necessario o una regola non è esprimibile, chiedere SEMPRE PRIMA all'utente. Vietati ricerca autonoma di nuove fonti, omissioni, dati inventati e workaround senza approvazione. Ricerca esterna solo su autorizzazione separata. Usare l'importatore ufficiale e riusare i moduli universali. Solo club reali con dati completi; TEST esclusivamente giocatori fino a 26 (prevale sulle precedenti soglie di riempimento, senza troncare rose reali); TEAM B selezionabile in SQUAD e prepartita per ogni squadra controllata. Gameplay solo al termine dell'implementazione, mantenendo precheck RG e validazioni tecniche. Requisiti completi dei menu e importazione nella checklist permanente in docs/COMPETITION_ENGINE_IMPLEMENTATION_GUIDE.md, unica copia canonica. Nessuna deroga OG implicita.
+
 ## 10/12/2026 — REGOLA TASSATIVA UTENTE: CHIEDERE SEMPRE PRIMA DI APPROSSIMARE O LASCIARE FUORI UNA REGOLA
 
 «d'ora in avanti chiedi sempre sempre sempre». Se al motore manca una funzione, un dato non si trova o si pensa di sostituire, semplificare, saltare o rimandare una regola reale: chiedere PRIMA all'utente, con la proposta. Vietato usare la funzione più simile e scrivere «non modellato» in una nota. Implementare la regola reale così com'è non richiede domanda.

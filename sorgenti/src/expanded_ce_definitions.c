@@ -282,7 +282,8 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                                 for(ri=0u;ri<sp.n && kn<16u;++ri)
                                     if(sp.rows[ri].country==dd->country && sp.rows[ri].division==dd->division)
                                         keys[kn++]=sp.rows[ri].key;
-                                if(!ExpCe_SetPoolClubs(dd->country,dd->comp_id,dd->division,keys,kn))po=-1;
+                                if(!ExpCeSharedPool_NativeKeys(dd->country,dd->comp_id,dd->division,keys,&kn,16u) ||
+                                   !ExpCe_SetPoolClubs(dd->country,dd->comp_id,dd->division,keys,kn))po=-1;
                             }
                         }
                         ExpCeSharedPool_Free(&sp);

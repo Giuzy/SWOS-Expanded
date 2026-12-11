@@ -90,6 +90,13 @@
       "file": "teams/BRAZIL_2.json",
       "teams": 201,
       "country": 46
+    },
+    {
+      "number": 107,
+      "name": "CHILE",
+      "file": "teams/CHILE_2.json",
+      "teams": 44,
+      "country": 48
     }
   ],
   "aliases": [

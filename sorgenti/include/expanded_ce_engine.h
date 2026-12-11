@@ -26,6 +26,8 @@
 #define EXP_CE_MAX_PHASES 12u   /* 08/12/2026: 12 (ARG Federal A 11 fasi); maschere viewer a 16 bit */
 #define EXP_CE_MAX_GROUPS 24u   /* 08/12/2026: Bolivia second tier, 18 opening groups */
 #define EXP_CE_MAX_COMPOSE 40u
+/* "only_if_level": a one-tie decider played only when the two clubs finish level on points */
+#define EXP_CE_DEAD_ONLY_IF_LEVEL 255u
 #define EXP_CE_EDRAW_RESERVED 0xFFFFFFFEu
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
@@ -303,6 +305,15 @@ typedef struct ExpCePhaseDef {
     /* extra_home: in an even group playing a single round robin these places get one more home match.
      * 1 = always; 2 = only the best club among the places marked 2. */
     struct { uint8_t to,kind,group,rank,extra_home; } compose[EXP_CE_MAX_COMPOSE];
+    /* compose kind 4/5: winner / loser of tie `rank` of the knockout phase `group` (0-based).
+     * compose "ranked_groups": in the final order the whole first group ranks above the whole second one. */
+    uint8_t compose_ranked;
+    /* POTS without a draw: the seeds fill the groups in serpentine order (A B C D D C B A ...) */
+    uint8_t snake;
+    /* "zone_groups":Z on a TABLE phase: the clubs of each source league are sorted north to south by their
+     * verified position and cut into Z zones; nearby clubs share a group, the same number from every league;
+     * the two best seeds of a league never share one. The first zone takes the first groups. */
+    uint8_t zone_groups;
     /* bottom places of a TABLE phase (JSON "bottom"): each group is ordered worst first on this phase plus the
      * TABLE phase bottom_with (1-based), by points per game (1) or points (2). The first bottom_count clubs of a
      * group are out: an "eligible" group source skips them. Movement selectors "BOTTOM" read the same order. */
@@ -354,6 +365,11 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint32_t fallback[3];
     uint8_t nmembers_of;
     uint32_t members_of[4];
+    /* "only_ranks":[{"competition":id,"from":a,"to":b},..]: a club qualifies only if it finished in one of these
+     * places of last season (edition year - 1), e.g. "will be in the top division next season" when that
+     * has to be known before the new season is made up */
+    uint8_t nonly_ranks,only_from[3],only_to[3];
+    uint32_t only_comp[3];
     /* "rotate":{"step":s,"offset":o} on LISTED / LEAGUE_POOL: the candidates are walked from
      * (edition year - first year) * s + o, so the places move every season; 0 step = no rotation */
     uint8_t rotate_step;
@@ -370,6 +386,9 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
      * membership when known, phase 0 only after the earlier edition closes.
      * Optional listed groups survive in the ordinary CE entrant record. */
     uint8_t after_closed,preserve_groups;
+    /* LEAGUE_MEMBERS "order":"LAST_SEASON": clubs relegated into the league first (they finished higher),
+     * then the clubs that stayed, in last season's order, then the promoted ones */
+    uint8_t order_last_season;
 } ExpCeSourceSpec;
 
 typedef enum ExpCeOrigin {
@@ -453,6 +472,7 @@ typedef struct ExpCeDef {
      * configured pool clubs) in the current membership: no new persistent state. Roles
      * (direct entrants vs challenger) come from a deterministic CE draw. */
     uint8_t pool_direct,pool_playoff,pool_n;
+    uint8_t pool_first_listed;   /* the first season takes the pool clubs in listed order, later ones by draw */
     uint8_t pool_regions;      /* "pool": {"regions": 2}: half of the direct entrants come from the northern
                                 * half of the free pool (by club latitude), half from the southern one */
     uint32_t pool_clubs[16];   /* v00.13.387: 16 (was 8): up to 15 direct exchanges per bottom division */
@@ -733,7 +753,8 @@ int ExpCe_LoadLeagueMatchOverrides(const char *json,int len,uint16_t world);
 /* "squad_limits" on a league_calendar.json row -> definitions loaded, -1 on a malformed block. */
 int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
 /* 1 = this definition limits the nominated squad. */
-struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age; };
+struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
+    squad_min_young,squad_young_age,squad_min_junior,junior_age; };  /* the last four are optional: minima of the nomination */
 int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);

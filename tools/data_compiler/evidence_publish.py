@@ -114,7 +114,7 @@ class Research:
         return [p for p in out if p['pos']]
 
 
-def kit_of(research, club, provisional, notes, name):
+def kit_of(research, club, provisional, notes, name, given=False):
     row = research.kits.get(club) if club else None
     out = []
     for i, side in enumerate(('home', 'away')):
@@ -123,7 +123,8 @@ def kit_of(research, club, provisional, notes, name):
             if not provisional:
                 return None
             t = [PROVISIONAL_KIT[i]['basic'], PROVISIONAL_KIT[i]['stripes'], PROVISIONAL_KIT[i]['shirt_type']]
-            notes.append('PROVVISORIO %s: divisa %s non presente nella ricerca' % (name, side))
+            if not given:    # "given": the approval supplies both kits, nothing provisional remains
+                notes.append('PROVVISORIO %s: divisa %s non presente nella ricerca' % (name, side))
         out.append({'basic': t[0], 'stripes': t[1], 'shirt_type': t[2], 'shorts': t[0], 'socks': t[0]})
     return {'primary': out[0], 'secondary': out[1]}
 
@@ -137,10 +138,12 @@ def club_packet(country, club, research, db, provisional, notes):
     added = {p['name'] for p in club.get('addPlayers') or []}          # typed or completed by the user: they win
     squad = [p for p in squad if p['name'] not in added] + list(club.get('addPlayers') or [])
     over = club.get('kitOverride') or {}
-    kit = kit_of(research, club.get('kit'), provisional or bool(over), notes, name)
+    kit = kit_of(research, club.get('kit'), provisional or bool(over), notes, name, bool(club.get('kits')))
     if kit:
         for side, (basic, stripes, kind) in over.items():
             kit[side] = {'basic': basic, 'stripes': stripes, 'shirt_type': kind, 'shorts': basic, 'socks': basic}
+    if club.get('kits'):            # both kits given by the approval ("clubDetails")
+        kit = club['kits']
     appointment = research.appointments.get(club.get('coach') or '')
     coach_name = club.get('coachName') or (appointment['coachNameRef'] if appointment else None)
     if not coach_name or not native_clubs.ascii_upper(coach_name, 22):
@@ -664,7 +667,10 @@ def build(country, work, root=ROOT):
     for name in test_names:      # real clubs outside every league that only have TEST players (cup entrants)
         places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
         roster = [{'no': None, 'pos': q, 'nat': country, 'name': 'TEST'} for q in places]
-        p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster}, research, db, True, notes)
+        detail = (approval.get('clubDetails') or {}).get(name) or {}
+        p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster,
+                                  'coachName': detail.get('coachName'), 'kits': detail.get('kits')},
+                        research, db, True, notes)
         if p:      # the user's list of real clubs: only the exact name is the same club ("Cray Wanderers" is not
             p['distinctName'] = True        # the "Wanderers" already in the game)
             if any(r.get('homonym') and r['name'] == name for r in (approval.get('catalogueBindings') or {}).get('newClubs', [])):
@@ -674,8 +680,10 @@ def build(country, work, root=ROOT):
         if native_clubs.ascii_upper(name, 16) not in present and name not in present and name not in packets:
             places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
             roster = [{'no': None, 'pos': q, 'nat': country, 'name': 'TEST'} for q in places]
+            detail = (approval.get('clubDetails') or {}).get(name) or {}
             p = club_packet(country, {'name': name, 'squad': {'from': 'typed'}, 'addPlayers': roster,
-                                      'coachName': managers.get(name)}, research, db, True, notes)
+                                      'coachName': detail.get('coachName') or managers.get(name),
+                                      'kits': detail.get('kits')}, research, db, True, notes)
             if p:      # TEST until the "clubSquads" step writes the real squad, coach and kit
                 p['distinctName'] = True
                 if any(name in (nd.get('homonyms') or []) for nd in new_divisions(approval)):
@@ -1593,7 +1601,8 @@ def bottom_pool(work, approval, notes):
     if not rule:
         return 0
     country, comp_id, division = rule['country'], rule['compId'], rule['division']
-    if not 1 <= rule['direct'] <= len(rule['clubs']) <= 16:
+    # "nativeClubs": pool clubs that are ordinary team records ("testClubs"), for when the shared pool is full
+    if not (1 <= rule['direct'] <= len(rule['clubs']) + len(rule.get('nativeClubs') or []) <= 16):
         raise ValueError('bottomPool: direct 1..15 e al massimo 16 squadre')
     register_only = rule.get('registerOnly', False)
     # TEST roster coverage can never authorize a controlled sporting result.
@@ -1631,6 +1640,13 @@ def bottom_pool(work, approval, notes):
                              'pool_id': pool_id, 'country': country, 'storage': 'SHARED_WORLD_POOL',
                              'native_mapping_status': 'TAIL_SLOT_FROM_POOL_ID_PREPARED',
                              'provenance': rule['provenance']})
+        detail = (approval.get('clubDetails') or {}).get(native) or {}     # real coach and kits, when approved
+        if detail.get('coachName'):
+            doc['clubs'][-1]['roster']['coach'] = native_clubs.ascii_upper(detail['coachName'], 22)
+        if detail.get('kits'):
+            doc['clubs'][-1]['roster']['kit'] = [[detail['kits'][side][k] for k in
+                                                  ('shirt_type', 'stripes', 'basic', 'shorts', 'socks')]
+                                                 for side in ('primary', 'secondary')]
         doc['storage']['next_pool_id'] = pool_id + 1
         end += 1
         added += 1
@@ -1652,11 +1668,15 @@ def bottom_pool(work, approval, notes):
         entry['pyramids'].append({'comp_id': comp_id, 'division': division, 'pool_keys': keys})
     else:
         pyramid['pool_keys'] = keys
+    if rule.get('nativeClubs'):
+        next(p for p in entry['pyramids']
+             if (p.get('comp_id'), p.get('division')) == (comp_id, division))['native_pool'] = True
     if added:
         import publish_files
         path.write_bytes(publish_files.encode(doc))
     rows = set_rows(work, country, comp_id, [division],
                     {'pool': dict({'direct': rule['direct'], 'playoff': 0, 'provenance': rule['provenance']},
+                                  **({'first_listed': True} if rule.get('firstListed') else {}),
                                   **({'regions': rule['regions']} if rule.get('regions') else {}))})
     if added or rows:
         notes.append('POOL: %d squadre aggiunte, %d retrocessioni nel pool' % (added, rule['direct']))
@@ -2438,7 +2458,7 @@ def structure_run(country, apply=False, years=2, root=ROOT):
         clubs, players = adopt.fill_test_squads(
             work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
         if clubs:
-            notes.append('ROSE TEST %s: %d club portati a 30 giocatori (+%d TEST)' % (country, clubs, players))
+            notes.append('ROSE TEST %s: %d club portati a %d giocatori (+%d TEST)' % (country, clubs, adopt.SQUAD_TARGET, players))
         files = changed_files(work, root)
         if files:
             world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}

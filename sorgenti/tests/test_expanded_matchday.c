@@ -17,7 +17,7 @@ int main(void) {
     for(unsigned i=11;i<32;i++)r[i].available=0;
     assert(ExpMd_Build(r,32,15,&o)&&o.count==11);
     /* squad limits: 4 foreigners and 3 over age in the nomination, 2 young starters */
-    const ExpMdLimits lim={4,3,2,69,20,28};
+    const ExpMdLimits lim={4,3,2,69,20,28,0,0,0,0};
     for(unsigned i=0;i<32;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
     for(unsigned i=1;i<=7;i++)r[i].flags=EXP_MD_FOREIGN;
     for(unsigned i=8;i<=12;i++)r[i].flags=EXP_MD_VETERAN;
@@ -31,5 +31,16 @@ int main(void) {
     /* too few eligible players: the limited build refuses, the caller plays without limits */
     for(unsigned i=0;i<30;i++)r[i].flags=EXP_MD_FOREIGN;
     assert(!ExpMd_BuildLimited(r,30,12,&lim,&o) && ExpMd_Build(r,30,12,&o));
+    /* Chile Segunda: the nomination of 18 holds 4 under 25, one of them under 21 */
+    {const ExpMdLimits seg={EXP_MD_NO_MAX,EXP_MD_NO_MAX,0,71,0,255,4,25,1,21};
+     for(unsigned i=0;i<30;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
+     r[2].flags=EXP_MD_SQUAD_YOUNG;
+     r[24].flags=r[25].flags=r[26].flags=r[27].flags=EXP_MD_SQUAD_YOUNG;
+     r[29].flags=EXP_MD_SQUAD_YOUNG|EXP_MD_JUNIOR;
+     assert(ExpMd_BuildLimited(r,30,7,&seg,&o)&&o.count==18);
+     unsigned y=0,j=0;
+     for(unsigned i=0;i<o.count;i++){const uint8_t g=r[o.order[i]].flags;
+         if(g&EXP_MD_SQUAD_YOUNG)++y;if(g&EXP_MD_JUNIOR)++j;}
+     assert(y==4 && j==1);}
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

@@ -402,7 +402,7 @@ def league_programme(root, number, start, notes, work=None):
     scores = {}
     for m in _pointer(root, start['results']):
         r = int(m.get('round', m.get('phase'))) - 1
-        h, a = ordinal[m['home']], ordinal[m['away']]
+        h, a = ordinal[str(m['home'])], ordinal[str(m['away'])]      # a source may name clubs by number
         hg, ag = m['score'] if 'score' in m else (m['homeGoals'], m['awayGoals'])
         if day(m['date']) >= cutoff:
             raise ValueError('result on or after the cutoff')
@@ -411,7 +411,10 @@ def league_programme(root, number, start, notes, work=None):
     first = complete_round_robin(n, results)
     rounds = first if start.get('meetings', 2) == 1 else first + [[(a, h) for h, a in ms] for ms in first]
     prefix = start['prefixRounds']
-    template = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['roundDates'])}
+    rows = _pointer(root, start['roundDates'])
+    if rows and isinstance(rows[0], str):      # one published date per round, from round 1: the whole round on it
+        rows = [{'round': i + 1, 'dates': [d] * (n // 2)} for i, d in enumerate(rows)]
+    template = {row['round']: [day(d) for d in row['dates']] for row in rows}
     if 'recovery' in start:
         recovery = {row['round']: [day(d) for d in row['dates']] for row in _pointer(root, start['recovery'])}
     else:                          # a whole-season date list: what is not before the cutoff is still to play
@@ -454,6 +457,68 @@ def league_programme(root, number, start, notes, work=None):
         sum(1 for f in fixtures if f['round'] > prefix)))
     return keys, {'cutoff': start['cutoff'], 'groups': [
         {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}]}
+
+
+def groups_in_progress(root, work, number, spec, notes):
+    """Groups of a double round robin under way at the cutoff: spec["groups"] lists the source names of each group,
+    spec["results"] the matches played (with their round), spec["roundDates"] one date per round. The matches still
+    to play are the missing home/away pairs, spread over the rounds left (a group of odd size rests one club).
+    -> (entrants [(key, group)], history)"""
+    clubs = country_clubs(work, number)
+    keys = {str(label): clubs[name] for label, name in spec['names'].items()}
+    cutoff = spec['cutoff']
+    played = _pointer(root, spec['results'])
+    dates = _pointer(root, spec['roundDates'])
+    if any(m['date'] >= cutoff for m in played):
+        raise ValueError('result on or after the cutoff')
+    entrants, history = [], []
+    for g, labels in enumerate(spec['groups'], 1):
+        members = [keys[str(x)] for x in labels]
+        rows = [{'round': int(m['round']), 'home': keys[str(m['home'])], 'away': keys[str(m['away'])],
+                 'date': m['date'], 'hg': int(m['score'][0]), 'ag': int(m['score'][1])}
+                for m in played if keys[str(m['home'])] in members]
+        prefix = max(r['round'] for r in rows)
+        size = len(members)
+        total = 2 * (size - 1 if size % 2 == 0 else size)
+        per_round = size // 2
+        done = {(r['home'], r['away']) for r in rows}
+        if len(done) != len(rows) or len(rows) != prefix * per_round:
+            raise ValueError('group %d: %d results for %d rounds' % (g, len(rows), prefix))
+        missing = [(h, a) for h in members for a in members if h != a and (h, a) not in done]
+
+        def split(left, rounds):
+            if not rounds:
+                return [] if not left else None
+            first = left[0]
+
+            def grow(chosen, busy, at):
+                if len(chosen) == per_round:
+                    rest = split([m for m in left if m not in chosen], rounds - 1)
+                    return None if rest is None else [chosen] + rest
+                for i in range(at, len(left)):
+                    h, a = left[i]
+                    if h not in busy and a not in busy:
+                        found = grow(chosen + [left[i]], busy | {h, a}, i + 1)
+                        if found is not None:
+                            return found
+                return None
+            return grow([first], set(first), 1)
+        rest = split(missing, total - prefix)
+        if rest is None or len(missing) != (total - prefix) * per_round:
+            raise ValueError('group %d: the matches left do not fill the rounds left' % g)
+        for i, matches in enumerate(rest):
+            when = dates[prefix + i]
+            if when < cutoff:
+                raise ValueError('round %d still to play is dated before the cutoff' % (prefix + i + 1))
+            rows += [{'round': prefix + i + 1, 'home': h, 'away': a, 'date': when} for h, a in matches]
+        entrants += [(k, g) for k in sorted(members, key=lambda k: int(k.split(':')[1]))]
+        history.append({'prefix_rounds': prefix, 'deductions': [],
+                        'fixtures': sorted(rows, key=lambda r: (r['round'], r['date'], r['home']))})
+    if len({k for k, _ in entrants}) != len(keys):
+        raise ValueError('groups do not cover the %d clubs once' % len(keys))
+    notes.append('CAMPIONATO %d: %d gironi in corso, %d risultati reali, %d gare da giocare' % (
+        number, len(history), len(played), sum(1 for h in history for f in h['fixtures'] if 'hg' not in f)))
+    return entrants, {'cutoff': cutoff, 'groups': history}
 
 
 def department_programme(root, work, number, spec, approval, notes):
@@ -741,6 +806,8 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             if spec['start'].get('kind') == 'groups':
                 entrants, history, witnesses = group_programme(root, work, number, spec['definition'],
                                                                spec['start'], notes)
+            elif spec['start'].get('kind') == 'groups_in_progress':
+                entrants, history = groups_in_progress(root, work, number, spec['start'], notes)
             elif spec['start'].get('kind') == 'departments':
                 entrants, history = department_programme(root, work, number, spec['start'], approval, notes)
             else:
@@ -781,7 +848,7 @@ def _free_shirts(taken, n):
 
 def squad_limits(work, country, approval, notes):
     """approval['squadLimits']: foreigners / ages allowed in a league's match squad, on its calendar row.
-    A row that already has them is never overwritten. -> rows added"""
+    A value already on the row is never overwritten; only missing ones are added. -> rows changed"""
     wanted = approval.get('squadLimits') or []
     if not wanted:
         return 0
@@ -790,8 +857,12 @@ def squad_limits(work, country, approval, notes):
     added = 0
     for spec in wanted:
         for row in doc.get('leagues', []):
-            if all(row.get(k) == spec[k] for k in ('team_number', 'comp_id', 'division'))                     and not row.get('squad_limits'):
-                row['squad_limits'] = spec['limits']
+            if not all(row.get(k) == spec[k] for k in ('team_number', 'comp_id', 'division')):
+                continue
+            have = row.get('squad_limits') or {}
+            missing = {k: v for k, v in spec['limits'].items() if k not in have}
+            if missing:
+                row['squad_limits'] = dict(have, **missing)
                 _replace_row(path, row)
                 added += 1
     if added:

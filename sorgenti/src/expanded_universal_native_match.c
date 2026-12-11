@@ -257,6 +257,8 @@ static uint8_t squad_flags(const PlayerFile *pf)
     for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key) {
         const unsigned age=s_squad_season>s_births[i].year?(unsigned)(s_squad_season-s_births[i].year):0u;
         if(age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
+        if(age<=s_squad_limits.squad_young_age)flags|=EXP_MD_SQUAD_YOUNG;
+        if(age<=s_squad_limits.junior_age)flags|=EXP_MD_JUNIOR;
         if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
         break;
     }
@@ -272,7 +274,8 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
        ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
         birth_load();
         s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
-                                     l.young_age,l.veteran_age};
+                                     l.young_age,l.veteran_age,l.squad_min_young,l.squad_young_age,
+                                     l.squad_min_junior,l.junior_age};
         s_squad_season=start.year;
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
     }

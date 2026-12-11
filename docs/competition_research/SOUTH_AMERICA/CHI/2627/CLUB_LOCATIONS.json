@@ -1,0 +1,425 @@
+{
+ "purpose": "Home towns for the north/south Copa Chile groups (ANFP art.78)",
+ "clubs": [
+  {
+   "club": "COQUIMBO UNIDO",
+   "town": "Coquimbo",
+   "lat_e6": -29953200,
+   "lon_e6": -71338000,
+   "source": "es.wikipedia coordinates of the town \"Coquimbo\", read 11/12/2026"
+  },
+  {
+   "club": "U. CATOLICA",
+   "town": "Las Condes",
+   "lat_e6": -33416667,
+   "lon_e6": -70583333,
+   "source": "es.wikipedia coordinates of the town \"Las Condes\", read 11/12/2026"
+  },
+  {
+   "club": "SANTIAGO CITY",
+   "town": "Las Condes",
+   "lat_e6": -33416667,
+   "lon_e6": -70583333,
+   "source": "es.wikipedia coordinates of the town \"Las Condes\", read 11/12/2026"
+  },
+  {
+   "club": "O'HIGGINS",
+   "town": "Rancagua",
+   "lat_e6": -34165389,
+   "lon_e6": -70739806,
+   "source": "es.wikipedia coordinates of the town \"Rancagua\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. RANCAGUA",
+   "town": "Rancagua",
+   "lat_e6": -34165389,
+   "lon_e6": -70739806,
+   "source": "es.wikipedia coordinates of the town \"Rancagua\", read 11/12/2026"
+  },
+  {
+   "club": "U. DE CHILE",
+   "town": "Ñuñoa",
+   "lat_e6": -33466667,
+   "lon_e6": -70600000,
+   "source": "es.wikipedia coordinates of the town \"Ñuñoa\", read 11/12/2026"
+  },
+  {
+   "club": "AUDAX ITALIANO",
+   "town": "La Florida (Chile)",
+   "lat_e6": -33550000,
+   "lon_e6": -70566667,
+   "source": "es.wikipedia coordinates of the town \"La Florida (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "PALESTINO",
+   "town": "La Cisterna",
+   "lat_e6": -33534833,
+   "lon_e6": -70664056,
+   "source": "es.wikipedia coordinates of the town \"La Cisterna\", read 11/12/2026"
+  },
+  {
+   "club": "COBRESAL",
+   "town": "El Salvador (Chile)",
+   "lat_e6": -26246300,
+   "lon_e6": -69625900,
+   "source": "es.wikipedia coordinates of the town \"El Salvador (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "COLO-COLO",
+   "town": "Macul",
+   "lat_e6": -33487630,
+   "lon_e6": -70599541,
+   "source": "es.wikipedia coordinates of the town \"Macul\", read 11/12/2026"
+  },
+  {
+   "club": "HUACHIPATO",
+   "town": "Talcahuano",
+   "lat_e6": -36714500,
+   "lon_e6": -73114100,
+   "source": "es.wikipedia coordinates of the town \"Talcahuano\", read 11/12/2026"
+  },
+  {
+   "club": "NAVAL",
+   "town": "Talcahuano",
+   "lat_e6": -36714500,
+   "lon_e6": -73114100,
+   "source": "es.wikipedia coordinates of the town \"Talcahuano\", read 11/12/2026"
+  },
+  {
+   "club": "NUBLENSE",
+   "town": "Chillán",
+   "lat_e6": -36606700,
+   "lon_e6": -72103300,
+   "source": "es.wikipedia coordinates of the town \"Chillán\", read 11/12/2026"
+  },
+  {
+   "club": "DEPORTES LIMACHE",
+   "town": "Limache",
+   "lat_e6": -32983333,
+   "lon_e6": -71283333,
+   "source": "es.wikipedia coordinates of the town \"Limache\", read 11/12/2026"
+  },
+  {
+   "club": "UNION CALERA",
+   "town": "La Calera (Chile)",
+   "lat_e6": -32783333,
+   "lon_e6": -71216667,
+   "source": "es.wikipedia coordinates of the town \"La Calera (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "DEPORTES SERENA",
+   "town": "La Serena (Chile)",
+   "lat_e6": -29902700,
+   "lon_e6": -71252000,
+   "source": "es.wikipedia coordinates of the town \"La Serena\", read 11/12/2026"
+  },
+  {
+   "club": "EVERTON",
+   "town": "Viña del Mar",
+   "lat_e6": -33024500,
+   "lon_e6": -71551800,
+   "source": "es.wikipedia coordinates of the town \"Viña del Mar\", read 11/12/2026"
+  },
+  {
+   "club": "CONCEPCION",
+   "town": "Concepción (Chile)",
+   "lat_e6": -36826944,
+   "lon_e6": -73050278,
+   "source": "es.wikipedia coordinates of the town \"Concepción (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "CONCEPCION 2",
+   "town": "Concepción (Chile)",
+   "lat_e6": -36826944,
+   "lon_e6": -73050278,
+   "source": "es.wikipedia coordinates of the town \"Concepción (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "SAN MARCOS ARICA",
+   "town": "Arica",
+   "lat_e6": -18478389,
+   "lon_e6": -70321222,
+   "source": "es.wikipedia coordinates of the town \"Arica\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. IQUIQUE",
+   "town": "Iquique",
+   "lat_e6": -20214100,
+   "lon_e6": -70152400,
+   "source": "es.wikipedia coordinates of the town \"Iquique\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. COPIAPO",
+   "town": "Copiapó",
+   "lat_e6": -27366500,
+   "lon_e6": -70332300,
+   "source": "es.wikipedia coordinates of the town \"Copiapó\", read 11/12/2026"
+  },
+  {
+   "club": "SAN LUIS",
+   "town": "Quillota",
+   "lat_e6": -32879900,
+   "lon_e6": -71247400,
+   "source": "es.wikipedia coordinates of the town \"Quillota\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. ANTOFAGASTA",
+   "town": "Antofagasta",
+   "lat_e6": -23646389,
+   "lon_e6": -70398056,
+   "source": "es.wikipedia coordinates of the town \"Antofagasta\", read 11/12/2026"
+  },
+  {
+   "club": "COBRELOA",
+   "town": "Calama",
+   "lat_e6": -22462400,
+   "lon_e6": -68927200,
+   "source": "es.wikipedia coordinates of the town \"Calama\", read 11/12/2026"
+  },
+  {
+   "club": "UNION SAN FELIPE",
+   "town": "San Felipe (Chile)",
+   "lat_e6": -32750700,
+   "lon_e6": -70725100,
+   "source": "es.wikipedia coordinates of the town \"San Felipe (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "S. WANDERERS",
+   "town": "Valparaíso",
+   "lat_e6": -33046111,
+   "lon_e6": -71619722,
+   "source": "es.wikipedia coordinates of the town \"Valparaíso\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. RECOLETA",
+   "town": "Recoleta (Chile)",
+   "lat_e6": -33416667,
+   "lon_e6": -70650000,
+   "source": "es.wikipedia coordinates of the town \"Recoleta (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "UNION ESPANOLA",
+   "town": "Independencia (Chile)",
+   "lat_e6": -33414622,
+   "lon_e6": -70664517,
+   "source": "es.wikipedia coordinates of the town \"Independencia (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "RANGERS TALCA",
+   "town": "Talca",
+   "lat_e6": -35426944,
+   "lon_e6": -71665556,
+   "source": "es.wikipedia coordinates of the town \"Talca\", read 11/12/2026"
+  },
+  {
+   "club": "CURICO UNIDO",
+   "town": "Curicó",
+   "lat_e6": -34985400,
+   "lon_e6": -71239400,
+   "source": "es.wikipedia coordinates of the town \"Curicó\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. SANTA CRUZ",
+   "town": "Santa Cruz (Chile)",
+   "lat_e6": -34633333,
+   "lon_e6": -71366667,
+   "source": "es.wikipedia coordinates of the town \"Santa Cruz (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "MAGALLANES",
+   "town": "San Bernardo (Chile)",
+   "lat_e6": -33600000,
+   "lon_e6": -70716667,
+   "source": "es.wikipedia coordinates of the town \"San Bernardo (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. TEMUCO",
+   "town": "Temuco",
+   "lat_e6": -38739900,
+   "lon_e6": -72590100,
+   "source": "es.wikipedia coordinates of the town \"Temuco\", read 11/12/2026"
+  },
+  {
+   "club": "PUERTO MONTT",
+   "town": "Puerto Montt",
+   "lat_e6": -41471800,
+   "lon_e6": -72939600,
+   "source": "es.wikipedia coordinates of the town \"Puerto Montt\", read 11/12/2026"
+  },
+  {
+   "club": "ATLETICO COLINA",
+   "town": "Colina (Chile)",
+   "lat_e6": -33202278,
+   "lon_e6": -70674889,
+   "source": "es.wikipedia coordinates of the town \"Colina (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "BRUJAS SALAMANCA",
+   "town": "Salamanca (Chile)",
+   "lat_e6": -31766667,
+   "lon_e6": -70966667,
+   "source": "es.wikipedia coordinates of the town \"Salamanca (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "CONCON NATIONAL",
+   "town": "Concón",
+   "lat_e6": -32916667,
+   "lon_e6": -71516667,
+   "source": "es.wikipedia coordinates of the town \"Concón\", read 11/12/2026"
+  },
+  {
+   "club": "PROV. OVALLE",
+   "town": "Ovalle",
+   "lat_e6": -30603100,
+   "lon_e6": -71203000,
+   "source": "es.wikipedia coordinates of the town \"Ovalle\", read 11/12/2026"
+  },
+  {
+   "club": "REAL SAN JOAQUIN",
+   "town": "San Joaquín (Chile)",
+   "lat_e6": -33500000,
+   "lon_e6": -70616667,
+   "source": "es.wikipedia coordinates of the town \"San Joaquín (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "RODELINDO ROMAN",
+   "town": "San Joaquín (Chile)",
+   "lat_e6": -33500000,
+   "lon_e6": -70616667,
+   "source": "es.wikipedia coordinates of the town \"San Joaquín (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "TRASANDINO",
+   "town": "Los Andes (Chile)",
+   "lat_e6": -32833700,
+   "lon_e6": -70598200,
+   "source": "es.wikipedia coordinates of the town \"Los Andes (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "COLCHAGUA",
+   "town": "San Fernando (Chile)",
+   "lat_e6": -34583900,
+   "lon_e6": -70989100,
+   "source": "es.wikipedia coordinates of the town \"San Fernando (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. LINARES",
+   "town": "Linares (Chile)",
+   "lat_e6": -35845400,
+   "lon_e6": -71597900,
+   "source": "es.wikipedia coordinates of the town \"Linares (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "DEP. RENGO",
+   "town": "Rengo",
+   "lat_e6": -34406944,
+   "lon_e6": -70862500,
+   "source": "es.wikipedia coordinates of the town \"Rengo\", read 11/12/2026"
+  },
+  {
+   "club": "GEN. VELASQUEZ",
+   "town": "San Vicente de Tagua Tagua",
+   "lat_e6": -34438590,
+   "lon_e6": -71077510,
+   "source": "es.wikipedia coordinates of the town \"San Vicente de Tagua Tagua\", read 11/12/2026"
+  },
+  {
+   "club": "PROV. OSORNO",
+   "town": "Osorno (Chile)",
+   "lat_e6": -40566667,
+   "lon_e6": -73150000,
+   "source": "es.wikipedia coordinates of the town \"Osorno\", read 11/12/2026"
+  },
+  {
+   "club": "SANTIAGO MORNING",
+   "town": "La Pintana",
+   "lat_e6": -33583333,
+   "lon_e6": -70616667,
+   "source": "es.wikipedia coordinates of the town \"La Pintana\", read 11/12/2026"
+  },
+  {
+   "club": "LOTA SCHWAGER",
+   "town": "Coronel (Chile)",
+   "lat_e6": -37016667,
+   "lon_e6": -73133333,
+   "source": "es.wikipedia coordinates of the town \"Coronel (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "COMUNAL CABRERO",
+   "town": "Cabrero (Chile)",
+   "lat_e6": -37033333,
+   "lon_e6": -72400000,
+   "source": "es.wikipedia coordinates of the town \"Cabrero (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "IMPERIAL UNIDO",
+   "town": "Nueva Imperial",
+   "lat_e6": -38733333,
+   "lon_e6": -72950000,
+   "source": "es.wikipedia coordinates of the town \"Nueva Imperial\", read 11/12/2026"
+  },
+  {
+   "club": "MALLECO UNIDO",
+   "town": "Angol",
+   "lat_e6": -37798800,
+   "lon_e6": -72708600,
+   "source": "es.wikipedia coordinates of the town \"Angol\", read 11/12/2026"
+  },
+  {
+   "club": "LAUTARO DE BUIN",
+   "town": "Buin (Chile)",
+   "lat_e6": -33733333,
+   "lon_e6": -70750000,
+   "source": "es.wikipedia coordinates of the town \"Buin (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "AGUARA",
+   "town": "La Reina",
+   "lat_e6": -33450000,
+   "lon_e6": -70550000,
+   "source": "es.wikipedia coordinates of the town \"La Reina\", read 11/12/2026"
+  },
+  {
+   "club": "MUN. PUENTE ALTO",
+   "town": "Puente Alto",
+   "lat_e6": -33616667,
+   "lon_e6": -70583333,
+   "source": "es.wikipedia coordinates of the town \"Puente Alto\", read 11/12/2026"
+  },
+  {
+   "club": "CONSTITUCION U.",
+   "town": "Constitución (Chile)",
+   "lat_e6": -35333333,
+   "lon_e6": -72416667,
+   "source": "es.wikipedia coordinates of the town \"Constitución (Chile)\", read 11/12/2026"
+  },
+  {
+   "club": "QUINTERO UNIDO",
+   "town": "Quintero",
+   "lat_e6": -32783333,
+   "lon_e6": -71533333,
+   "source": "es.wikipedia coordinates of the town \"Quintero\", read 11/12/2026"
+  },
+  {
+   "club": "CHIMBARONGO FC",
+   "town": "Chimbarongo",
+   "lat_e6": -34708889,
+   "lon_e6": -71040278,
+   "source": "es.wikipedia coordinates of the town \"Chimbarongo\", read 11/12/2026"
+  },
+  {
+   "club": "ATLETICO ORIENTE",
+   "town": "Lo Barnechea",
+   "lat_e6": -33350000,
+   "lon_e6": -70516667,
+   "source": "es.wikipedia coordinates of the town \"Lo Barnechea\", read 11/12/2026"
+  },
+  {
+   "club": "FUTURO FC",
+   "town": "Peñalolén",
+   "lat_e6": -33483333,
+   "lon_e6": -70533333,
+   "source": "es.wikipedia coordinates of the town \"Peñalolén\", read 11/12/2026"
+  }
+ ]
+}

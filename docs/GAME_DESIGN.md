@@ -1,3 +1,6 @@
+## 12/12/2026 — CAF v427
+Utente autorizza il nuovo sfondo Africa e riuso delle maschere territoriali. Stessi 54 ID e confini logici, maschera riallineata al disegno e limitata ai pixel verdi. Flag traslati insieme al disegno, dimensioni/outline, selezione, menu e altri sfondi invariati. Discrepanze visive dei margini stilizzati da collaudare. RG v427.
+
 ## 12/12/2026 — sfondi regionali v426
 Decisione utente: sostituire solo Nord/Sud America, Oceania, Asia con i PNG del push docs; Europa ancora in lavorazione, Africa non richiesta. Preservare menu, controlli, colori/dimensioni flag v425, elenco e identità. Adattamento tecnico: OFC 4:3 ritagliato nel solo oceano a 16:9 senza stirare; stessi pixel source per evidenziazione. SA separazione SUR/GUF in maschera stilizzata, il confine non è esplicito nel nuovo PNG. Nessun cambio sportivo.
 

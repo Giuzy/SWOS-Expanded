@@ -1,3 +1,6 @@
+## 12/12/2026 — QA v427 CAF
+Eseguire gli stessi test asset/flag di v426, ora con CAF originale esatto e gate maschera/54 ancore. JS PNG/ID/ancore e geometria CAF SI, suite Python e Windows NP. Dopo pull a BAT chiusi, compilare con COMPILA_SWOS.bat, collaudare CAF 9697/2627 e isole, A/B e child/re-entry, resto regioni, RG-T04/05/10/14/16/19/20. Aggiornare guide dopo build.
+
 ## 12/12/2026 — QA v426 regional backgrounds
 Verifica offline: `python sorgenti/tests/test_regional_background_assets.py`, `python sorgenti/tests/test_regional_flag_focus_geometry.py`, `python sorgenti/tests/test_europe_map_assets.py` (ultimo usa blob storico della fonte UE approvata; checkout con storia o `--source` locale). JS asset/geometry audit SI, Python integrale NP. BUILD_SWOS.sh richiede anche i due sample 64x64. Dopo pull, compilare/diagnostica Windows ufficiale, provare quattro regioni ed UE/CAF in 9697/2627; A/B, wrap, focus bandiere, evidenziazione isole, ritorno/reingresso e log [region-map]; RG-T04/05/10/14/16/19/20. Non dichiarare EXE o gameplay PASS senza evidenza.
 

@@ -1,3 +1,6 @@
+## 12/12/2026 — v427 CAF (sorgente, non build)
+Nuovo sfondo CAF approvato, 54 ID maschera precedente riallineati al PNG, tutte le ancore e geometria flag CAF verificate staticamente. Europa e altre regioni invariate. Margini/linee stilizzate da verificare visivamente; Windows/SDL/gameplay/CAR NP. RG PART_07 v427.
+
 ## 12/12/2026 — v426: quattro sfondi regionali (sorgente, non build)
 Autorizzati NA, SA, OFC, AFC: PNG originali del push utente febb439, maschere riallineate e gate hash; UE e CAF non aggiornate, campioni texture precedenti preservati esattamente. 103 ID territoriali non vuoti (33/13/12/45), identità e menu invariati. ST JS PNG/ancore e 217 flag/4783 coppie SI; build Windows/SDL/gameplay/CAR NP. Vedi RG v426.
 

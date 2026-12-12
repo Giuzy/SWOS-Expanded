@@ -449,7 +449,9 @@
 /* v426: approved NA/SA/OFC/AFC backgrounds, aligned masks/anchors;
  * preserve Europe/Africa pixels via exact prior texture samples.
  * Static asset/geometry verification; Windows/SDL/gameplay NP. */
-#define SWOS_EXPANDED_VERSION "00.13.426"
+/* v427: approved CAF artwork, same territorial IDs with aligned mask,
+ * flag positions and hash gates; other regions unchanged. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.427"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

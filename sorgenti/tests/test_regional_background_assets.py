@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline v426 regional asset/anchor regression. Requires Pillow; not SDL."""
+"""Offline v427 regional asset/anchor regression. Requires Pillow; not SDL."""
 import hashlib
 import re
 from pathlib import Path
@@ -10,6 +10,8 @@ ART = ROOT / 'assets/ui/world'
 SRC = (ROOT / 'sorgenti/src/expanded_world_map.c').read_text(encoding='utf-8')
 ROW = re.compile(r'\{"[^"]+","([A-Z]{3})",(?:NULL|"[^"]*"),(-?\d+),(-?\d+),(-?\d+),(-?\d+),\d+,\{\{')
 REGIONS = [
+    ('africa', 'africa', 'Retro CAF Africa Map Screen.png', (1670, 942), 0xb1854edf, 0x1280c83b,
+     [18101,11252,768,7962,1828,285,4991,3049,8097,7413,1891,1931,2067,3101,5497,332,978,1629,10127,4682,10791,11091,7728,1415,858,17068,10336,339,13190,603,1287,1926,10647,4903,13163,26605,144,275,6768,27,147,789,142,329,16794,8695,10020,10971,312,172,6120,6645,180,189]),
     ('south_america', 'south', 'SouthAmerica.png', (1670, 942), 0xd80d1d54, 0xfeb03197,
      [19366,14224,2436,1225,1132,3189,14523,94188,13037,5553,8806,29755,2242]),
     ('north_america', 'north', 'america2.png', (1648, 928), 0xdfed475d, 0x65608a3d,
@@ -66,10 +68,8 @@ for name, expected in [('europe_land_texture.png', 0x2bcc89b3),
 
 for name, expected in [
     ('europe.png','0b41537167311c198608b873eb814bb7268768f6'),
-    ('europe_mask.png','45afbb8eadcb90b7624cc7e6e5cdfbce48a2ce89'),
-    ('africa.png','40ede2a679f04b633a8c4fb3553ac3bd9ac80ee1'),
-    ('africa_mask.png','199d0456205096448717827f1e11fc74c7eaaeb6')]:
+    ('europe_mask.png','45afbb8eadcb90b7624cc7e6e5cdfbce48a2ce89')]:
     assert git_blob(ART / name) == expected
 assert 'rm_north_reframe(' not in SRC
 assert 'rm_base,map_source,&full' in SRC and 'rm_highlight,map_source,&full' in SRC
-print('PASS: unchanged Europe/Africa assets, pinned samples, shared OFC crop, no double NA inset')
+print('PASS: unchanged Europe assets, pinned samples, shared OFC crop, no double NA inset')

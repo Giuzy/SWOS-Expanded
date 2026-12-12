@@ -1,3 +1,6 @@
+## 12/12/2026 — v427 CAF
+Nessun cambio font/testo/pannelli o dimensioni flag. Centri CAF traslati uniformemente +14,+15; 54 bounds e 1431 coppie statiche SI. Altri centri invariati; SDL/4K NP. RG v427.
+
 ## 12/12/2026 — v426 regional backgrounds
 Nessuna variazione font, testo, baseline, layout pannelli o dimensioni flag v425. Solo centri SA/OFC riallineati alle nuove sagome; NA flag invariati (solo land anchor inset), AFC invariati. ST 217 centri / 4783 coppie SI, SDL/4K NP. RG PART_07 v426.
 

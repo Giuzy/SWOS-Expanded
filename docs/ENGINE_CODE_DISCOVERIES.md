@@ -1,3 +1,6 @@
+## 12/12/2026 — v427 CAF: maschera precedente riallineata
+`rm_africa` mantiene ordine e routing; land anchors derivati dalla stessa trasformazione applicata alla maschera, flag traslati uniformemente. `rm_load` verifica ora anche hash CAF mask prima di qualsiasi texture SDL, oltre a pixel verdi/ID/ancore e geometria. `rm_texture_land` e campioni congelati invariati. Nessun writer sportivo. Vedi RG v427 per prove e limiti.
+
 ## 12/12/2026 — v426: separazione artwork/texture regionali
 `expanded_world_map.c` rm_load valida hash, dimensioni, ID e land anchor prima di texture SDL; rm_texture_land legge solo i campioni 64x64 congelati della precedente SA/AFC, preservando resa UE/CAF. Il nuovo NA incorpora già inset +30x: eliminata la seconda trasformazione runtime, non la logica di selezione. OFC usa stessa SDL source rect per base e highlight, maschera nativa intera. Nessun writer CE/OG/CAR o cambio ID. Dettagli e limiti in RG v426.
 

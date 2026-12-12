@@ -1,3 +1,6 @@
+## 12/12/2026 — v426 regional backgrounds
+Nessuna variazione font, testo, baseline, layout pannelli o dimensioni flag v425. Solo centri SA/OFC riallineati alle nuove sagome; NA flag invariati (solo land anchor inset), AFC invariati. ST 217 centri / 4783 coppie SI, SDL/4K NP. RG PART_07 v426.
+
 ## 11/12/2026 — Regional flag visibility v425
 No fonts, text or baseline changes. Regional flag box 40x30 and 50x37.5 selected, black outline inside box; nameplate centre and generic Shiny fit unchanged. Eleven crowded European display centres moved by at most 6 reference pixels per axis with user approval, no land anchor change. Static selected/inactive clearance verified, actual SDL/4K pixel geometry NP. RG PART_07.
 

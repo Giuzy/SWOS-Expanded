@@ -13,7 +13,6 @@
 enum { WM_W=1536, WM_H=1024, WM_FIRST=80, WM_N=6 };
 #include "expanded_world_map.h"
 #include "expanded_world_flag_atlas.h"
-#include "expanded_world_map_north_inset.h"
 #include "expanded_world_map_europe.h"
 /* Shared existing bitmap-font renderer adapter: x is centred; y is top;
  * max_width and x/y are 1664x936 reference units, sx/sy are output scales.
@@ -32,70 +31,70 @@ static WmLayer wm_layer[WM_N];
 static const ExpRegionMapEntry rm_south[]={
     {"COLOMBIA","COL",NULL,679,253,679,253,0,{{0,0}}},
     {"VENEZUELA","VEN",NULL,819,194,819,194,0,{{0,0}}},
-    {"GUYANA","GUY",NULL,900,207,900,207,0,{{0,0}}},
-    {"SURINAME","SUR","SURINAM",951,241,951,241,0,{{0,0}}},
-    {"FRENCH GUIANA","GUF",NULL,1002,260,1002,260,0,{{0,0}}},
-    {"ECUADOR","ECU",NULL,574,365,574,365,0,{{0,0}}},
+    {"GUYANA","GUY",NULL,924,207,924,229,0,{{0,0}}},
+    {"SURINAME","SUR","SURINAM",974,253,974,253,0,{{0,0}}},
+    {"FRENCH GUIANA","GUF",NULL,1032,269,1032,269,0,{{0,0}}},
+    {"ECUADOR","ECU",NULL,573,283,580,280,0,{{0,0}}},
     {"PERU","PER",NULL,662,447,662,447,0,{{0,0}}},
     {"BRAZIL","BRA",NULL,916,402,916,402,0,{{0,0}}},
-    {"BOLIVIA","BOL",NULL,755,531,755,531,0,{{0,0}}},
+    {"BOLIVIA","BOL",NULL,747,446,747,446,0,{{0,0}}},
     {"PARAGUAY","PAR",NULL,829,575,829,575,0,{{0,0}}},
     {"CHILE","CHI",NULL,665,663,665,663,0,{{0,0}}},
     {"ARGENTINA","ARG",NULL,743,652,743,652,0,{{0,0}}},
     {"URUGUAY","URU",NULL,833,646,833,646,0,{{0,0}}},
 };
 static const ExpRegionMapEntry rm_north[]={
-    {"BERMUDA","BER",NULL,1481,582,1480,565,2,{{1494,570},{1475,572}}},
+    {"BERMUDA","BER",NULL,1481,582,1510,565,2,{{1494,570},{1475,572}}},
     {"CANADA","CAN",NULL,880,341,872,338,0,{{0,0}}},
     {"COSTA RICA","CRC",NULL,782,897,840,860,2,{{848,867},{806,886}}},
     {"EL SALVADOR","SLV",NULL,729,897,797,827,2,{{805,834},{750,880}}},
     {"GUATEMALA","GUA",NULL,729,858,775,807,2,{{783,814},{750,841}}},
     {"GUYANA","GUY",NULL,155,374,-1,-1,0,{{0,0}}},
     {"HONDURAS","HON",NULL,941,819,828,812,2,{{836,819},{917,819}}},
-    {"JAMAICA","JAM",NULL,1322,808,1308,774,2,{{1321,781},{1310,791}}},
+    {"JAMAICA","JAM",NULL,1322,808,1338,774,2,{{1321,781},{1310,791}}},
     {"MEXICO","MEX",NULL,670,720,664,714,0,{{0,0}}},
     {"NICARAGUA","NCA",NULL,941,858,843,838,2,{{851,845},{917,855}}},
     {"PANAMA","PAN",NULL,941,897,870,865,2,{{878,872},{917,887}}},
-    {"ST VINCENT AND THE GRENADINES","VIN",NULL,1534,730,1529,845,2,{{1544,852},{1510,747}}},
+    {"ST VINCENT AND THE GRENADINES","VIN",NULL,1534,730,1559,845,2,{{1544,852},{1510,747}}},
     {"SURINAME","SUR","SURINAM",221,374,-1,-1,0,{{0,0}}},
     {"UNITED STATES","USA","USA",850,579,842,574,0,{{0,0}}},
-    {"ANGUILLA","AIA","ANGUILLA",1587,652,1504,772,3,{{1519,779},{1530,749},{1552,669}}},
-    {"ARUBA","ARU","ARUBA",1345,847,1409,856,2,{{1423,863},{1369,852}}},
-    {"ANTIGUA AND BARBUDA","ATG","ANTIGUA & BARB.",1623,613,1521,789,3,{{1536,796},{1584,672},{1603,630}}},
-    {"BAHAMAS","BAH","BAHAMAS",1375,613,1306,672,2,{{1319,678},{1338,630}}},
+    {"ANGUILLA","AIA","ANGUILLA",1587,652,1534,772,3,{{1519,779},{1530,749},{1552,669}}},
+    {"ARUBA","ARU","ARUBA",1345,847,1439,856,2,{{1423,863},{1369,852}}},
+    {"ANTIGUA AND BARBUDA","ATG","ANTIGUA & BARB.",1623,613,1551,789,3,{{1536,796},{1584,672},{1603,630}}},
+    {"BAHAMAS","BAH","BAHAMAS",1375,613,1336,672,2,{{1319,678},{1338,630}}},
     {"BELIZE","BLZ","BELIZE",676,858,804,788,3,{{812,795},{703,839},{700,847}}},
-    {"BARBADOS","BRB","BARBADOS",1623,847,1552,846,2,{{1567,853},{1586,850}}},
-    {"CAYMAN ISLANDS","CAY","CAYMAN ISLANDS",1232,769,1254,756,2,{{1266,763},{1210,767}}},
-    {"CUBA","CUB","CUBA",1232,730,1278,720,2,{{1290,726},{1210,729}}},
-    {"CURACAO","CUW","CURACAO",1428,886,1422,861,2,{{1436,868},{1422,875}}},
-    {"DOMINICA","DMA","DOMINICA",1623,769,1527,813,2,{{1542,820},{1587,786}}},
-    {"DOMINICAN REPUBLIC","DOM","DOMINICAN REP.",1375,808,1401,761,2,{{1415,768},{1369,794}}},
-    {"GRENADA","GRN","GRENADA",1534,847,1522,862,2,{{1537,869},{1528,863}}},
-    {"HAITI","HAI","HAITI",1428,652,1377,761,2,{{1390,768},{1397,669}}},
-    {"ST LUCIA","LCA","ST LUCIA",1623,808,1532,836,2,{{1547,843},{1586,821}}},
-    {"MONTSERRAT","MSR","MONTSERRAT",1623,730,1515,793,3,{{1530,800},{1584,750},{1591,747}}},
-    {"PUERTO RICO","PUR","PUERTO RICO",1481,730,1457,772,2,{{1471,779},{1458,747}}},
-    {"ST KITTS AND NEVIS","SKN","ST KITTS & NEVIS",1481,808,1508,786,2,{{1523,793},{1475,803}}},
-    {"TURKS AND CAICOS ISLANDS","TCA","TURKS & CAICOS",1481,691,1384,720,2,{{1397,726},{1427,707}}},
-    {"TRINIDAD AND TOBAGO","TRI","TRINIDAD & TOB.",1623,886,1528,886,2,{{1543,894},{1586,889}}},
-    {"BRITISH VIRGIN ISLANDS","VGB","BRITISH VIRGIN",1623,691,1482,769,2,{{1496,776},{1587,708}}},
-    {"US VIRGIN ISLANDS","VIR","US VIRGIN IS.",1534,691,1478,771,4,{{1492,778},{1478,749},{1478,711},{1502,708}}},
+    {"BARBADOS","BRB","BARBADOS",1623,847,1582,846,2,{{1567,853},{1586,850}}},
+    {"CAYMAN ISLANDS","CAY","CAYMAN ISLANDS",1232,769,1284,756,2,{{1266,763},{1210,767}}},
+    {"CUBA","CUB","CUBA",1232,730,1308,720,2,{{1290,726},{1210,729}}},
+    {"CURACAO","CUW","CURACAO",1428,886,1452,861,2,{{1436,868},{1422,875}}},
+    {"DOMINICA","DMA","DOMINICA",1623,769,1557,813,2,{{1542,820},{1587,786}}},
+    {"DOMINICAN REPUBLIC","DOM","DOMINICAN REP.",1375,808,1431,761,2,{{1415,768},{1369,794}}},
+    {"GRENADA","GRN","GRENADA",1534,847,1552,862,2,{{1537,869},{1528,863}}},
+    {"HAITI","HAI","HAITI",1428,652,1407,761,2,{{1390,768},{1397,669}}},
+    {"ST LUCIA","LCA","ST LUCIA",1623,808,1562,836,2,{{1547,843},{1586,821}}},
+    {"MONTSERRAT","MSR","MONTSERRAT",1623,730,1545,793,3,{{1530,800},{1584,750},{1591,747}}},
+    {"PUERTO RICO","PUR","PUERTO RICO",1481,730,1487,772,2,{{1471,779},{1458,747}}},
+    {"ST KITTS AND NEVIS","SKN","ST KITTS & NEVIS",1481,808,1538,786,2,{{1523,793},{1475,803}}},
+    {"TURKS AND CAICOS ISLANDS","TCA","TURKS & CAICOS",1481,691,1414,720,2,{{1397,726},{1427,707}}},
+    {"TRINIDAD AND TOBAGO","TRI","TRINIDAD & TOB.",1623,886,1558,886,2,{{1543,894},{1586,889}}},
+    {"BRITISH VIRGIN ISLANDS","VGB","BRITISH VIRGIN",1623,691,1512,769,2,{{1496,776},{1587,708}}},
+    {"US VIRGIN ISLANDS","VIR","US VIRGIN IS.",1534,691,1508,771,4,{{1492,778},{1478,749},{1478,711},{1502,708}}},
 };
-/* Approved original OFC PNG, 1671x941. Art IDs are local to the
+/* Approved OFC PNG, 1448x1086. Art IDs are local to the
  * mask, never packed national IDs. AUS modern is a geographic reference. */
 static const ExpRegionMapEntry rm_oceania[]={
-    {"AMERICAN SAMOA","ASA",NULL,1395,350,1401,390,0,{{0,0}}},
-    {"AUSTRALIA","AUS",NULL,690,555,790,578,0,{{0,0}}},
-    {"COOK ISLANDS","COK",NULL,1435,395,1422,457,0,{{0,0}}},
-    {"FIJI","FIJ",NULL,1185,414,1185,483,0,{{0,0}}},
-    {"NEW CALEDONIA","NCL",NULL,975,478,1006,523,0,{{0,0}}},
-    {"NEW ZEALAND","NZL",NULL,1140,745,1033,780,0,{{0,0}}},
-    {"PAPUA NEW GUINEA","PNG",NULL,840,300,826,297,0,{{0,0}}},
-    {"SAMOA","SAM",NULL,1304,309,1299,354,0,{{0,0}}},
-    {"SOLOMON ISLANDS","SOL",NULL,1094,263,1127,362,0,{{0,0}}},
-    {"TAHITI","TAH",NULL,1532,420,1545,484,0,{{0,0}}},
-    {"TONGA","TGA",NULL,1335,552,1290,568,0,{{0,0}}},
-    {"VANUATU","VAN",NULL,997,399,1040,423,0,{{0,0}}},
+    {"AMERICAN SAMOA","ASA",NULL,1373,392,1195,401,0,{{0,0}}},
+    {"AUSTRALIA","AUS",NULL,630,616,637,579,0,{{0,0}}},
+    {"COOK ISLANDS","COK",NULL,1415,441,1214,465,0,{{0,0}}},
+    {"FIJI","FIJ",NULL,1152,462,998,489,0,{{0,0}}},
+    {"NEW CALEDONIA","NCL",NULL,930,532,834,527,0,{{0,0}}},
+    {"NEW ZEALAND","NZL",NULL,1104,823,859,770,0,{{0,0}}},
+    {"PAPUA NEW GUINEA","PNG",NULL,788,338,670,314,0,{{0,0}}},
+    {"SAMOA","SAM",NULL,1277,347,1102,367,0,{{0,0}}},
+    {"SOLOMON ISLANDS","SOL",NULL,1056,297,945,375,0,{{0,0}}},
+    {"TAHITI","TAH",NULL,1517,468,1326,490,0,{{0,0}}},
+    {"TONGA","TGA",NULL,1310,612,1093,569,0,{{0,0}}},
+    {"VANUATU","VAN",NULL,953,446,865,433,0,{{0,0}}},
 };
 /* CAF artwork IDs follow the 54 sporting CAF registry rows. The first
  * 34 are exactly the original TEAM.081 ordinals 0..33; Mauritius is CAF
@@ -215,6 +214,8 @@ static const ExpRegionMapEntry rm_asia[]={
 enum { RM_ASIA_MASK_N=45, RM_ASIA_MODERN_N=46, RM_ASIA_N=48 };
 _Static_assert(sizeof rm_asia/sizeof rm_asia[0]==RM_ASIA_N,"Asia art count");
 _Static_assert(RM_ASIA_N<=EXP_REGION_MAP_MAX,"Asia art capacity");
+/* OFC source is 4:3; crop only ocean, identically for base and highlight. */
+enum { RM_OFC_CROP_Y=24, RM_OFC_CROP_H=815 };
 static const ExpRegionMapArt rm_arts[]={
     {80u,1671u,941u,RM_EUROPE_N,1u,"EUROPE",
      "assets/ui/world/europe.png","assets/ui/world/europe_mask.png",
@@ -225,13 +226,13 @@ static const ExpRegionMapArt rm_arts[]={
     {81u,1670u,942u,RM_AFRICA_N,1u,"AFRICA",
      "assets/ui/world/africa.png","assets/ui/world/africa_mask.png",
      SHINY_ATLAS_PATH,rm_africa},
-    {82u,1664u,936u,13u,8u,"SOUTH AMERICA",
+    {82u,1670u,942u,13u,8u,"SOUTH AMERICA",
      "assets/ui/world/south_america.png","assets/ui/world/south_america_mask.png",
      SHINY_ATLAS_PATH,rm_south},
     {83u,1648u,928u,35u,14u,"NORTH AMERICA",
      "assets/ui/world/north_america.png","assets/ui/world/north_america_mask.png",
      SHINY_ATLAS_PATH,rm_north},
-    {85u,1671u,941u,12u,6u,"OCEANIA",
+    {85u,1448u,1086u,12u,6u,"OCEANIA",
      "assets/ui/world/oceania.png","assets/ui/world/oceania_mask.png",
      SHINY_ATLAS_PATH,rm_oceania}
 };
@@ -485,16 +486,16 @@ fail:
             path,fw,fh,(unsigned)hash,SDL_GetError());
     free(flags);rm_destroy_flags();return 0;
 }
-/* Europe uses the existing South American land texture; Africa retains
- * the Asian texture. Pinned original PNGs and masks remain immutable. */
+/* Exact 64x64 samples from the previous SA/AFC artwork: preserve the
+ * existing European and African presentation independently of new maps. */
 static int rm_texture_land(unsigned char *rgba,unsigned w,unsigned h,unsigned region)
 {
     if(region!=80u&&region!=81u)return 1;
     unsigned tw=0,th=0;
     const int europe=region==80u;
-    unsigned char *sample=Expanded_PNG_LoadRGBA(europe?"assets/ui/world/south_america.png":"assets/ui/world/asia.png",&tw,&th);
-    if(!sample||tw!=1664u||th!=936u||
-       rm_hash(sample,(size_t)tw*th*4u)!=(europe?0x8f13c523u:0xfb806405u)){
+    unsigned char *sample=Expanded_PNG_LoadRGBA(europe?"assets/ui/world/europe_land_texture.png":"assets/ui/world/africa_land_texture.png",&tw,&th);
+    if(!sample||tw!=64u||th!=64u||
+       rm_hash(sample,(size_t)tw*th*4u)!=(europe?0x2bcc89b3u:0xb2c4bfd5u)){
         free(sample);return 0;
     }
     for(unsigned y=0;y<h;++y)for(unsigned x=380u;x<w;++x){
@@ -505,7 +506,7 @@ static int rm_texture_land(unsigned char *rgba,unsigned w,unsigned h,unsigned re
         const int rim=region==81u&&r>=100u&&g>=140u&&b<110u&&
                       r*5u>=g*3u&&r<=g+35u;
         if(!interior&&!rim)continue;
-        const unsigned char *t=sample+((size_t)((europe?380u:176u)+(y%64u))*tw+(europe?900u:1056u)+(x%64u))*4u;
+        const unsigned char *t=sample+((size_t)(y%64u)*tw+(x%64u))*4u;
         p[0]=t[0];p[1]=t[1];p[2]=t[2];
     }
     free(sample);return 1;
@@ -551,15 +552,17 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         why="BASE_HASH";if(hash!=RM_EUROPE_BASE_FNV)goto fail;
         why="MASK_HASH";if(mask_hash!=RM_EUROPE_MASK_FNV)goto fail;
     }
-    if(art->region==81u||art->region==83u||art->region==84u||art->region==85u){
-        /* Exact originals, before the approved North inset-only transform. */
-        const uint32_t expected=art->region==81u?0x2643e90du:
-            art->region==83u?0xd5a2d4c7u:art->region==84u?0xfb806405u:0x7e0a38c8u;
+    if(art->region>=81u&&art->region<=85u){
+        /* Exact approved artwork; the North inset is already in the PNG. */
+        const uint32_t expected=art->region==81u?0x2643e90du:art->region==82u?0xd80d1d54u:
+            art->region==83u?0xdfed475du:art->region==84u?0xe98cd19fu:0x8c490e9fu;
         hash=rm_hash(rm_rgba,bytes);
         why="BASE_HASH";if(hash!=expected)goto fail;
-        if(art->region==83u||art->region==84u){
+        if(art->region!=81u){
+            const uint32_t expected_mask=art->region==82u?0xfeb03197u:
+                art->region==83u?0x65608a3du:art->region==84u?0xb2f7deb6u:0xdf231558u;
             mask_hash=rm_hash(rm_mask,bytes);
-            why="MASK_HASH";if(mask_hash!=(art->region==83u?0x76ad107du:0xb2f7deb6u))goto fail;
+            why="MASK_HASH";if(mask_hash!=expected_mask)goto fail;
         }
     }
     for(size_t p=0;p<bytes;p+=4u){
@@ -567,6 +570,11 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         if(id>art->n||rm_mask[p+1]!=id||rm_mask[p+2]!=id||rm_mask[p+3]!=255u||
            (id&&(rm_rgba[p+1]<=rm_rgba[p]||rm_rgba[p+1]<=rm_rgba[p+2]))){
             why="MASK_PIXEL";bad_id=id;bad_x=(unsigned)((p/4u)%w);bad_y=(unsigned)((p/4u)/w);
+            goto fail;
+        }
+        if(art->region==85u&&id&&
+           (p/4u/w<RM_OFC_CROP_Y||p/4u/w>=RM_OFC_CROP_Y+RM_OFC_CROP_H)){
+            why="OCEANIA_CROP_MASK";bad_id=id;bad_x=(unsigned)((p/4u)%w);bad_y=(unsigned)((p/4u)/w);
             goto fail;
         }
         if(id)++pixels[id-1u];
@@ -599,17 +607,6 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
             if(abs(e->flag_x-a->flag_x)<RM_MAP_FW*(1.f+RM_MAP_FOCUS_SCALE)*.5f&&
                abs(e->flag_y-a->flag_y)<RM_MAP_FH*(1.f+RM_MAP_FOCUS_SCALE)*.5f)
                 goto fail;
-        }
-    }
-    if(art->region==83u){
-        why="NORTH_INSET_PREFLIGHT";
-        if(!rm_north_reframe(rm_rgba,rm_mask,w,h))goto fail;
-        for(unsigned i=0;i<art->n;++i){
-            const ExpRegionMapEntry *e=&art->entries[i];
-            if(e->land_x<0)continue;
-            const int x=e->land_x+(rm_na_old_inset(e->land_x,e->land_y)?RM_NA_DX:0);
-            why="NORTH_INSET_ANCHOR";bad_id=i+1u;
-            if((unsigned)x>=w||rm_mask[((size_t)e->land_y*w+(unsigned)x)*4u]!=i+1u)goto fail;
         }
     }
     bad_id=0;
@@ -772,13 +769,15 @@ int Expanded_RegionMap_Draw(SDL_Renderer *r,float w,float h,unsigned region,
     const float sx=w/1664.f,sy=h/936.f;
     const int north=region==83u,left_panel=region!=82u;
     SDL_FRect full={0,0,w,h},legend={(north?12.f:1476.f)*sx,755.f*sy,176.f*sx,96.f*sy};
-    if(SDL_RenderCopyF(r,rm_base,NULL,&full)<0)return 0;
+    SDL_Rect ofc_source={0,RM_OFC_CROP_Y,(int)art->w,RM_OFC_CROP_H};
+    const SDL_Rect *map_source=region==85u?&ofc_source:NULL;
+    if(SDL_RenderCopyF(r,rm_base,map_source,&full)<0)return 0;
     if(Expanded_RegionMap_IsSelectable(region,focus)&&art->entries[focus-1u].land_x>=0){
-        if(!rm_focus_texture(art,focus)||SDL_RenderCopyF(r,rm_highlight,NULL,&full)<0)return 0;
+        if(!rm_focus_texture(art,focus)||SDL_RenderCopyF(r,rm_highlight,map_source,&full)<0)return 0;
     }
     rm_log_flag_geometry(r,art,w,h,sx,sy);
     /* Selected flag is rendered last, centred on its audited display anchor.
-     * Only crowded European flag centres were adjusted; land anchors stay fixed. */
+     * Each native land anchor is validated separately from its flag centre. */
     for(unsigned pass=0;pass<2u;++pass)for(unsigned i=0;i<art->n;++i){
         const ExpRegionMapEntry *e=&art->entries[i];
         const int selected=focus==i+1u;

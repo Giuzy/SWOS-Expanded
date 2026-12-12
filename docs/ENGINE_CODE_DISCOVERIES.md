@@ -1,3 +1,6 @@
+## 12/12/2026 — v426: separazione artwork/texture regionali
+`expanded_world_map.c` rm_load valida hash, dimensioni, ID e land anchor prima di texture SDL; rm_texture_land legge solo i campioni 64x64 congelati della precedente SA/AFC, preservando resa UE/CAF. Il nuovo NA incorpora già inset +30x: eliminata la seconda trasformazione runtime, non la logica di selezione. OFC usa stessa SDL source rect per base e highlight, maschera nativa intera. Nessun writer CE/OG/CAR o cambio ID. Dettagli e limiti in RG v426.
+
 ## 11/12/2026 — Regional flags v425
 Regional rm_flag only uses explicit rectangle, black alpha-outline offsets with restored texture colour mod and selected-last draw; generic Shiny aspect-fit and atlas unchanged. Log actual renderer geometry, output/target/logical/viewport/scale; v424 screenshot ratio discrepancy root cause unknown. rm_load validates selected bounding box and selected/inactive pair spacing before use; 11 Europe flag centres in expanded_world_map_europe.h moved, land_x/y and ordered identity untouched, no new sporting writer. ST 217 anchors/4783 pairs clear, previously 12 Europe overlaps; actual SDL rendering NP. RG PART_07.
 

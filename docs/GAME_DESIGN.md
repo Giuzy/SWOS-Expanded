@@ -1,3 +1,6 @@
+## 12/12/2026 — sfondi regionali v426
+Decisione utente: sostituire solo Nord/Sud America, Oceania, Asia con i PNG del push docs; Europa ancora in lavorazione, Africa non richiesta. Preservare menu, controlli, colori/dimensioni flag v425, elenco e identità. Adattamento tecnico: OFC 4:3 ritagliato nel solo oceano a 16:9 senza stirare; stessi pixel source per evidenziazione. SA separazione SUR/GUF in maschera stilizzata, il confine non è esplicito nel nuovo PNG. Nessun cambio sportivo.
+
 ## 11/12/2026 — Regional flags v425 decision
 User selects mockup C: fuller flags with black outline, inactive grey and focused full colour enlarged 25% about the display centre. Target screenshot 48x36 / 60x45, reference 40x30 / 50x37.5; actual output unverified. User authorizes small European flag centre adjustments where needed; no change to mask, borders, land anchors, country navigation, selected state panel or generic Shiny. Eleven centres adjusted, other five regions unchanged; static nominal overlaps zero. RG PART_07.
 

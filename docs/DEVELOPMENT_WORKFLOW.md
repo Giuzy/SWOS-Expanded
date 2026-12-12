@@ -1,3 +1,6 @@
+## 12/12/2026 — QA v426 regional backgrounds
+Verifica offline: `python sorgenti/tests/test_regional_background_assets.py`, `python sorgenti/tests/test_regional_flag_focus_geometry.py`, `python sorgenti/tests/test_europe_map_assets.py` (ultimo usa blob storico della fonte UE approvata; checkout con storia o `--source` locale). JS asset/geometry audit SI, Python integrale NP. BUILD_SWOS.sh richiede anche i due sample 64x64. Dopo pull, compilare/diagnostica Windows ufficiale, provare quattro regioni ed UE/CAF in 9697/2627; A/B, wrap, focus bandiere, evidenziazione isole, ritorno/reingresso e log [region-map]; RG-T04/05/10/14/16/19/20. Non dichiarare EXE o gameplay PASS senza evidenza.
+
 ## 11/12/2026 — Regional flags v425 QA
 User approved spacing; ST JS on final source 217 anchors/4783 pairs SI, zero nominal overlap. Run `python sorgenti/tests/test_regional_flag_focus_geometry.py` and existing Europe asset test (not executed here). Official Windows build only; compare [region-map] flag geometry, actual EXE and screenshot dimensions; test all six maps/eras, nameplate, inset, selected outline, generic Shiny, root WORLD, navigation and legacy. RG-T04/05/10/14/16/19/20, RG PART_07; no build/gameplay/CAR proof.
 

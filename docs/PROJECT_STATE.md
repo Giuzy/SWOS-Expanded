@@ -1,3 +1,6 @@
+## 12/12/2026 — v426: quattro sfondi regionali (sorgente, non build)
+Autorizzati NA, SA, OFC, AFC: PNG originali del push utente febb439, maschere riallineate e gate hash; UE e CAF non aggiornate, campioni texture precedenti preservati esattamente. 103 ID territoriali non vuoti (33/13/12/45), identità e menu invariati. ST JS PNG/ancore e 217 flag/4783 coppie SI; build Windows/SDL/gameplay/CAR NP. Vedi RG v426.
+
 ## 11/12/2026 — Regional flags v00.13.425 (source, not built)
 Approved C and +25% selection: 40x30/50x37.5 reference boxes, black outline, grey/full colour, selected last. User authorizes small European spacing corrections and commit. Eleven display centres move by at most 6 reference pixels per axis; mask/land anchors and native identity unchanged. ST JS 217 anchors/4783 pairs in six regions SI, all selected/inactive bounds clear, previous 12 nominal overlap pairs resolved. Runtime rm_load guard uses selected bounds and selected/inactive spacing. Python asset/geometry scripts, Windows/SDL/GP/CAR and physical target 48x36/60x45 NP. See RG PART_07.
 

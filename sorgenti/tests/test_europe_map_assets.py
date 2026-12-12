@@ -2,6 +2,8 @@
 """Offline asset verification, not SDL/gameplay. Requires Pillow."""
 import argparse
 import hashlib
+import io
+import subprocess
 import re
 from pathlib import Path
 from PIL import Image
@@ -16,8 +18,13 @@ def sha(path):
 
 def verify(base, mask, header, source):
     assert sha(base) == BASE_SHA and sha(mask) == MASK_SHA
-    assert sha(source) == SOURCE_SHA
-    a, m, s = [Image.open(p).convert('RGBA') for p in (base, mask, source)]
+    # The editable docs PNG is now an unfinished replacement, not v425 art.
+    source_data = source.read_bytes() if source is not None else subprocess.check_output(
+        ['git', '-C', str(Path(__file__).resolve().parents[2]), 'cat-file', 'blob',
+         '4018fe9b7be03e800f31668b3947ea8460e6a607'])
+    assert hashlib.sha256(source_data).hexdigest() == SOURCE_SHA
+    a, m = [Image.open(p).convert('RGBA') for p in (base, mask)]
+    s = Image.open(io.BytesIO(source_data)).convert('RGBA')
     assert a.size == m.size == s.size == (1671, 941)
     rows = re.findall(r'\{"([^"]+)","([A-Z]{3})",(?:NULL|"[^"]*"),(\d+),(\d+),(\d+),(\d+),0,\{\{0,0\}\}\}', header.read_text(encoding='utf-8'))
     assert [r[1] for r in rows] == CODES
@@ -55,6 +62,6 @@ if __name__ == '__main__':
     p.add_argument('--base', type=Path, default=root/'assets/ui/world/europe.png')
     p.add_argument('--mask', type=Path, default=root/'assets/ui/world/europe_mask.png')
     p.add_argument('--header', type=Path, default=root/'sorgenti/include/expanded_world_map_europe.h')
-    p.add_argument('--source', type=Path, default=root/'docs/SWOS_EUROPA_sfondo_base.png')
+    p.add_argument('--source', type=Path, default=None, help='Override pinned original source with a local PNG')
     a = p.parse_args()
     verify(a.base, a.mask, a.header, a.source)

@@ -62,6 +62,11 @@ for region in europe south_america north_america africa asia oceania; do
     }
   done
 done
+for art in europe_land_texture.png africa_land_texture.png; do
+  [[ -s "$game/assets/ui/world/$art" ]] || {
+    echo "ERRORE: manca campione texture assets/ui/world/$art" >&2; exit 1
+  }
+done
 [[ -s "$game/assets/ui/world/shiny64_atlas.png" ]] || {
   echo "ERRORE: manca atlas comune assets/ui/world/shiny64_atlas.png" >&2; exit 1
 }

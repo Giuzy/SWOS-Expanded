@@ -446,7 +446,10 @@
 /* v425: regional C flag rectangles, +25% focus, black outline and grey inactive;
  * 11 European display centres adjusted; selected bounds/spacing static audit SI.
  * Actual SDL pixel geometry and Windows/gameplay/CAR not yet proven. */
-#define SWOS_EXPANDED_VERSION "00.13.425"
+/* v426: approved NA/SA/OFC/AFC backgrounds, aligned masks/anchors;
+ * preserve Europe/Africa pixels via exact prior texture samples.
+ * Static asset/geometry verification; Windows/SDL/gameplay NP. */
+#define SWOS_EXPANDED_VERSION "00.13.426"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

@@ -1,3 +1,6 @@
+## 12/12/2026 — v428 CAF renderer
+`rm_texture_land` era la causa della perdita dell'inline CAF: ora applicata soltanto all'Europa. `rm_caf_complete_borders` verifica e colora soltanto 578 pixel di separazione non selezionabili sulla base originale; gate hash post-render, maschera ricostruita, ancore aggiornate. `rm_focus_texture` continua a leggere lo stesso ID canvas. Nessun writer sportivo. RG PART_07 v428.
+
 ## 12/12/2026 — v427 CAF: maschera precedente riallineata
 `rm_africa` mantiene ordine e routing; land anchors derivati dalla stessa trasformazione applicata alla maschera, flag traslati uniformemente. `rm_load` verifica ora anche hash CAF mask prima di qualsiasi texture SDL, oltre a pixel verdi/ID/ancore e geometria. `rm_texture_land` e campioni congelati invariati. Nessun writer sportivo. Vedi RG v427 per prove e limiti.
 

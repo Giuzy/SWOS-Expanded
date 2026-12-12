@@ -451,7 +451,9 @@
  * Static asset/geometry verification; Windows/SDL/gameplay NP. */
 /* v427: approved CAF artwork, same territorial IDs with aligned mask,
  * flag positions and hash gates; other regions unchanged. Windows NP. */
-#define SWOS_EXPANDED_VERSION "00.13.427"
+/* v428: CAF original yellow inline restored; 54 rebuilt masks, verified
+ * missing-border pixels and anchors, other regions unchanged. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.428"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

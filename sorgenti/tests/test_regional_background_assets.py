@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline v427 regional asset/anchor regression. Requires Pillow; not SDL."""
+"""Offline v428 regional asset/anchor regression. Requires Pillow; not SDL."""
 import hashlib
 import re
 from pathlib import Path
@@ -10,8 +10,8 @@ ART = ROOT / 'assets/ui/world'
 SRC = (ROOT / 'sorgenti/src/expanded_world_map.c').read_text(encoding='utf-8')
 ROW = re.compile(r'\{"[^"]+","([A-Z]{3})",(?:NULL|"[^"]*"),(-?\d+),(-?\d+),(-?\d+),(-?\d+),\d+,\{\{')
 REGIONS = [
-    ('africa', 'africa', 'Retro CAF Africa Map Screen.png', (1670, 942), 0xb1854edf, 0x1280c83b,
-     [18101,11252,768,7962,1828,285,4991,3049,8097,7413,1891,1931,2067,3101,5497,332,978,1629,10127,4682,10791,11091,7728,1415,858,17068,10336,339,13190,603,1287,1926,10647,4903,13163,26605,144,275,6768,27,147,789,142,329,16794,8695,10020,10971,312,172,6120,6645,180,189]),
+    ('africa', 'africa', 'Retro CAF Africa Map Screen.png', (1670, 942), 0xb1854edf, 0x85499c2e,
+     [18286,11073,682,7608,1685,201,4929,2879,8279,7080,1846,1616,1734,2998,5185,322,833,1543,10082,5016,10033,11022,7481,1483,1017,16624,9727,387,12694,581,1339,1621,10271,4441,12825,26142,350,580,6372,120,266,783,190,374,17203,8653,9794,10946,274,327,6031,6857,351,243]),
     ('south_america', 'south', 'SouthAmerica.png', (1670, 942), 0xd80d1d54, 0xfeb03197,
      [19366,14224,2436,1225,1132,3189,14523,94188,13037,5553,8806,29755,2242]),
     ('north_america', 'north', 'america2.png', (1648, 928), 0xdfed475d, 0x65608a3d,
@@ -59,6 +59,31 @@ for name, group, doc, dims, base_hash, mask_hash, expected in REGIONS:
             assert mask.getpixel((x,y))[0] == rid, (name, code, x, y)
         else:
             assert (x,y) == (-1,-1)
+    if name == 'africa':
+        # The approved original PNG retains the yellow inline; only verified
+        # unselectable bright-interior seam pixels are drawn at load time.
+        patch = re.search(r'rm_caf_border_pixels\[\]=\{([\s\S]*?)\n\};', SRC)[1]
+        pixels = [int(x) for x in re.findall(r'(\d+)u', patch)]
+        assert len(pixels) == 578 and pixels == sorted(set(pixels))
+        ids = mask.getchannel('R').tobytes()
+        w, h = dims
+        for i, rid in enumerate(ids):
+            if rid:
+                if i % w + 1 < w:
+                    assert ids[i+1] in (0, rid), ('CAF horizontal seam', i)
+                if i + w < len(ids):
+                    assert ids[i+w] in (0, rid), ('CAF vertical seam', i)
+        for i in pixels:
+            assert 0 <= i < w*h and ids[i] == 0
+            x, y = i % w, i // w
+            r, g, b, alpha = base.getpixel((x, y))
+            assert g > 145 and g > r+25 and g > b+40
+            assert not (r >= 100 and g >= 140 and b < 110 and r*5 >= g*3 and r <= g+35)
+            base.putpixel((x, y), (22,111,8,alpha))
+        assert fnv(base.tobytes()) == 0x76f9356d
+        assert 'if(region!=80u)return 1;' in SRC
+        assert 'rm_caf_complete_borders(rm_rgba,rm_mask)' in SRC
+        print('PASS CAF: 54 separated masks, 578 exact missing-border pixels; inline preserved')
     print(f'PASS {name}: {sum(v>0 for v in expected)} masks, {sum(expected)} pixels, exact approved base')
 
 for name, expected in [('europe_land_texture.png', 0x2bcc89b3),

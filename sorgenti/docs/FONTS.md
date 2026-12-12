@@ -1,3 +1,6 @@
+## 12/12/2026 — v428 CAF
+Nessun cambio font, dimensione bandiere, posizioni bandiere, pannelli o testo. Corrette solo tre ancore territoriali. ST JS 54 flag / 1431 coppie SI; SDL/4K NP. RG PART_07 v428.
+
 ## 12/12/2026 — v427 CAF
 Nessun cambio font/testo/pannelli o dimensioni flag. Centri CAF traslati uniformemente +14,+15; 54 bounds e 1431 coppie statiche SI. Altri centri invariati; SDL/4K NP. RG v427.
 

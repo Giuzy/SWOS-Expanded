@@ -1,3 +1,6 @@
+## 12/12/2026 — CAF v428
+Decisione utente: usare la nuova Africa con inline giallo, non la versione ricolorata; ricostruire tutte le maschere e completare i confini mancanti, incluso Sudan/Sud Sudan. Stile, bandiere, disposizione, navigazione e identità invariate. Geometria stilizzata da verificare visivamente. RG PART_07 v428.
+
 ## 12/12/2026 — CAF v427
 Utente autorizza il nuovo sfondo Africa e riuso delle maschere territoriali. Stessi 54 ID e confini logici, maschera riallineata al disegno e limitata ai pixel verdi. Flag traslati insieme al disegno, dimensioni/outline, selezione, menu e altri sfondi invariati. Discrepanze visive dei margini stilizzati da collaudare. RG v427.
 

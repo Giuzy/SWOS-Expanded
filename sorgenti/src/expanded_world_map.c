@@ -111,7 +111,7 @@ static const ExpRegionMapEntry rm_africa[]={
     {"EGYPT","EGY",NULL,1074,194,1079,201,0,{{0,0}}},
     {"ETHIOPIA","ETH",NULL,1164,363,1170,365,0,{{0,0}}},
     {"GABON","GAB",NULL,776,504,775,474,0,{{0,0}}},
-    {"GHANA","GHA",NULL,664,434,673,381,0,{{0,0}}},
+    {"GHANA","GHA",NULL,664,434,674,381,0,{{0,0}}},
     {"GUINEA","GUI",NULL,581,352,585,361,0,{{0,0}}},
     {"IVORY COAST","CIV",NULL,639,395,651,393,0,{{0,0}}},
     {"KENYA","KEN",NULL,1154,440,1150,444,0,{{0,0}}},
@@ -129,7 +129,7 @@ static const ExpRegionMapEntry rm_africa[]={
     {"SUDAN","SDN",NULL,1064,287,1074,283,0,{{0,0}}},
     {"ESWATINI","SWZ","SWAZILAND",1038,766,999,758,0,{{0,0}}},
     {"TANZANIA","TAN",NULL,1109,522,1105,518,0,{{0,0}}},
-    {"TOGO","TOG",NULL,719,439,699,387,0,{{0,0}}},
+    {"TOGO","TOG",NULL,719,439,698,387,0,{{0,0}}},
     {"TUNISIA","TUN",NULL,875,95,858,134,0,{{0,0}}},
     {"UGANDA","UGA",NULL,1085,417,1087,425,0,{{0,0}}},
     {"ZAMBIA","ZAM",NULL,964,583,969,581,0,{{0,0}}},
@@ -148,7 +148,7 @@ static const ExpRegionMapEntry rm_africa[]={
     {"MADAGASCAR","MAD",NULL,1216,646,1218,640,0,{{0,0}}},
     {"MAURITANIA","MTN",NULL,609,265,616,270,0,{{0,0}}},
     {"NAMIBIA","NAM",NULL,812,689,822,682,0,{{0,0}}},
-    {"RWANDA","RWA",NULL,1004,457,1045,458,0,{{0,0}}},
+    {"RWANDA","RWA",NULL,1004,457,1046,459,0,{{0,0}}},
     {"SEYCHELLES","SEY",NULL,1356,462,1353,495,0,{{0,0}}},
     {"SOMALIA","SOM",NULL,1255,380,1233,404,0,{{0,0}}},
     {"SOUTH SUDAN","SSD",NULL,1044,358,1049,365,0,{{0,0}}},
@@ -486,30 +486,102 @@ fail:
             path,fw,fh,(unsigned)hash,SDL_GetError());
     free(flags);rm_destroy_flags();return 0;
 }
-/* Exact 64x64 samples from the previous SA/AFC artwork: preserve the
- * existing European and African presentation independently of new maps. */
+/* Preserve the approved European texture only. CAF uses its original art. */
 static int rm_texture_land(unsigned char *rgba,unsigned w,unsigned h,unsigned region)
 {
-    if(region!=80u&&region!=81u)return 1;
+    if(region!=80u)return 1;
     unsigned tw=0,th=0;
-    const int europe=region==80u;
-    unsigned char *sample=Expanded_PNG_LoadRGBA(europe?"assets/ui/world/europe_land_texture.png":"assets/ui/world/africa_land_texture.png",&tw,&th);
+    unsigned char *sample=Expanded_PNG_LoadRGBA("assets/ui/world/europe_land_texture.png",&tw,&th);
     if(!sample||tw!=64u||th!=64u||
-       rm_hash(sample,(size_t)tw*th*4u)!=(europe?0x2bcc89b3u:0xb2c4bfd5u)){
+       rm_hash(sample,(size_t)tw*th*4u)!=0x2bcc89b3u){
         free(sample);return 0;
     }
     for(unsigned y=0;y<h;++y)for(unsigned x=380u;x<w;++x){
         unsigned char *p=rgba+((size_t)y*w+x)*4u;
         const unsigned r=p[0],g=p[1],b=p[2];
         const int interior=g>145u&&g>r+25u&&g>b+40u;
-        /* Remove Africa's bright yellow inner bevel, not its black rim. */
-        const int rim=region==81u&&r>=100u&&g>=140u&&b<110u&&
-                      r*5u>=g*3u&&r<=g+35u;
-        if(!interior&&!rim)continue;
+        if(!interior)continue;
         const unsigned char *t=sample+((size_t)(y%64u)*tw+(x%64u))*4u;
         p[0]=t[0];p[1]=t[1];p[2]=t[2];
     }
     free(sample);return 1;
+}
+/* CAF v428: exact, offline-reconstructed one-pixel seams in the approved
+ * 1670x942 source; the original art and yellow inline stay untouched on disk.
+ * These offsets are exclusively unselectable pixels of africa_mask.png. */
+static const uint32_t rm_caf_border_pixels[]={
+    184547u,214515u,216186u,216187u,216188u,217859u,217981u,219529u,219650u,221199u,
+    221319u,222869u,222988u,224539u,224657u,226209u,226326u,227878u,227995u,229664u,
+    231334u,233003u,234672u,236341u,238011u,239680u,241349u,243016u,243017u,243018u,
+    263199u,264869u,266539u,268210u,269881u,271552u,273223u,274894u,276564u,278234u,
+    279903u,281572u,283241u,284912u,286583u,288254u,289925u,291596u,293267u,294938u,
+    294939u,294940u,347954u,349625u,351295u,352966u,354637u,356308u,357979u,359650u,
+    361321u,362992u,364662u,366333u,368004u,369674u,371344u,373015u,406950u,408619u,
+    462082u,462083u,462084u,462085u,462086u,463751u,504894u,520561u,522230u,523899u,
+    525568u,527237u,528906u,537079u,537253u,538750u,538923u,540421u,540439u,540440u,
+    540441u,540442u,540443u,540444u,540445u,540446u,540594u,542092u,542102u,542103u,
+    542104u,542105u,542106u,542107u,542108u,542117u,542118u,542264u,543763u,543764u,
+    543765u,543766u,543767u,543768u,543769u,543770u,543771u,543789u,543790u,543935u,
+    545461u,545462u,545605u,547133u,547134u,547135u,547274u,548806u,548807u,548830u,
+    548831u,548832u,548833u,548834u,548945u,549978u,550478u,550479u,550495u,550496u,
+    550497u,550498u,550499u,550505u,550616u,551643u,551644u,551645u,551646u,551647u,
+    551649u,551650u,552150u,552151u,552160u,552161u,552162u,552163u,552164u,552176u,
+    552177u,552287u,552288u,552289u,552290u,552291u,552292u,552293u,552294u,553312u,
+    553822u,553823u,553824u,553825u,553826u,553827u,553828u,553829u,553848u,554981u,
+    555519u,556651u,557190u,558319u,558320u,558861u,559985u,559986u,559987u,559988u,
+    560532u,561654u,562203u,563323u,563874u,563910u,564993u,565545u,565546u,565575u,
+    565576u,565577u,565578u,565579u,565581u,566658u,566663u,566863u,567217u,567241u,
+    567242u,567243u,567244u,567252u,567253u,568329u,568330u,568333u,568534u,568888u,
+    568906u,568907u,568908u,568909u,568910u,568924u,568925u,568926u,570559u,570572u,
+    570573u,570574u,570575u,570675u,572230u,572237u,572238u,572239u,572240u,572241u,
+    572344u,573345u,573901u,573902u,573903u,573904u,573905u,573906u,574013u,575016u,
+    575682u,577351u,600075u,600225u,601744u,601896u,603413u,603567u,605082u,605238u,
+    606752u,606908u,608422u,608578u,610247u,611917u,613587u,615257u,616927u,618597u,
+    620268u,620283u,621938u,621953u,623609u,623623u,625132u,625293u,626801u,626962u,
+    628632u,630302u,631972u,633641u,635311u,636968u,636981u,638637u,638651u,640306u,
+    640321u,641976u,641991u,643645u,643660u,645315u,645330u,646984u,647000u,648654u,
+    650324u,651994u,653665u,655335u,655350u,657006u,657020u,658690u,660360u,662030u,
+    663700u,665370u,667040u,668694u,668710u,670363u,670380u,672032u,672050u,673702u,
+    673720u,673731u,673778u,673779u,673780u,675371u,675390u,675400u,675447u,677041u,
+    677060u,677069u,677116u,678711u,678731u,678738u,678785u,680407u,680454u,681939u,
+    682016u,682123u,683687u,683721u,683741u,683791u,683792u,685358u,685460u,687029u,
+    687130u,688700u,688800u,690370u,692040u,693710u,695380u,697050u,697144u,697145u,
+    697146u,698720u,698813u,700390u,700483u,702061u,702152u,703731u,703821u,705401u,
+    705490u,707071u,707159u,708741u,708828u,710363u,710411u,710497u,712034u,712081u,
+    712166u,713704u,713751u,713837u,715374u,715421u,715508u,717044u,717091u,717179u,
+    718714u,718761u,749207u,749214u,749215u,749216u,750876u,750883u,750887u,752255u,
+    752256u,752257u,752545u,752558u,753928u,754214u,754228u,755598u,755601u,755602u,
+    755603u,755604u,755882u,755883u,757268u,757270u,757275u,757550u,757551u,758938u,
+    758939u,759218u,759219u,760607u,760886u,760887u,762555u,764224u,765893u,767562u,
+    769231u,770900u,772569u,772726u,772727u,774239u,774398u,775908u,776069u,776070u,
+    776071u,777577u,777742u,777743u,779246u,779247u,779414u,780915u,780918u,780928u,
+    781085u,782315u,782316u,782317u,782318u,782585u,782597u,782756u,783989u,784254u,
+    785924u,787594u,789264u,824133u,840790u,840791u,844156u,845827u,847498u,849169u,
+    850840u,852511u,859169u,859170u,860839u,860840u,862509u,862511u,864180u,865852u,
+    865853u,865854u,865855u,867522u,869192u,870862u,872532u,874201u,969759u,971424u,
+    971429u,973094u,973099u,974764u,974769u,976435u,976436u,976437u,976438u,1031167u,
+    1031168u,1032835u,1032836u,1032839u,1032840u,1032841u,1034504u,1034512u,1221659u,1245154u,
+    1246824u,1248494u,1250149u,1250164u,1251818u,1251835u,1253488u,1253506u,1255157u,1255177u,
+    1256827u,1256848u,1256849u,1256850u,1258497u,1258521u,1260167u,1260191u,1260192u,1260193u,
+    1260194u,1260195u,1260198u,1260199u,1260200u,1260201u,1260202u,1260203u,1261837u,1261867u,
+    1263507u,1263537u,1265177u,1265207u,1266847u,1266874u,1266875u,1266876u,1268517u,1268544u,
+    1270188u,1270214u,1271859u,1271884u,1273530u,1273554u,1275201u,1275224u,1276872u,1276873u,
+    1276894u,1278544u,1278545u,1278546u,1278548u,1278564u,1280219u,1280220u,1280221u,1280222u,
+    1280223u,1280231u,1280234u,1281902u,1281903u,1291729u,1291730u,1291731u,
+};
+static int rm_caf_complete_borders(unsigned char *rgba,const unsigned char *mask)
+{
+    const size_t count=sizeof(rm_caf_border_pixels)/sizeof(rm_caf_border_pixels[0]);
+    for(size_t i=0;i<count;++i){
+        const size_t pixel=rm_caf_border_pixels[i];
+        if(pixel>=1670u*942u||mask[pixel*4u])return 0;
+        unsigned char *p=rgba+pixel*4u;
+        const unsigned r=p[0],g=p[1],b=p[2];
+        if(!(g>145u&&g>r+25u&&g>b+40u)||
+           (r>=100u&&g>=140u&&b<110u&&r*5u>=g*3u&&r<=g+35u))return 0;
+        p[0]=22u;p[1]=111u;p[2]=8u;
+    }
+    return rm_hash(rgba,1670u*942u*4u)==0x76f9356du;
 }
 /* Lift the European map and its exact selection mask together, keeping
  * the left crest and panel background stationary. Only ocean is discarded;
@@ -559,7 +631,7 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
         hash=rm_hash(rm_rgba,bytes);
         why="BASE_HASH";if(hash!=expected)goto fail;
         {
-            const uint32_t expected_mask=art->region==81u?0x1280c83bu:art->region==82u?0xfeb03197u:
+            const uint32_t expected_mask=art->region==81u?0x85499c2eu:art->region==82u?0xfeb03197u:
                 art->region==83u?0x65608a3du:art->region==84u?0xb2f7deb6u:0xdf231558u;
             mask_hash=rm_hash(rm_mask,bytes);
             why="MASK_HASH";if(mask_hash!=expected_mask)goto fail;
@@ -612,6 +684,9 @@ static int rm_load(SDL_Renderer *r,const ExpRegionMapArt *art)
     bad_id=0;
     why="COMMON_FLAGS";if(!rm_load_flags(r,art->flags))goto fail;
     why="LAND_TEXTURE";if(!rm_texture_land(rm_rgba,w,h,art->region))goto fail;
+    if(art->region==81u){
+        why="CAF_BORDER_ART";if(!rm_caf_complete_borders(rm_rgba,rm_mask))goto fail;
+    }
     if(art->region==80u){
         why="EUROPE_RAISE";if(!rm_raise_europe(rm_rgba,rm_mask,w,h))goto fail;
     }

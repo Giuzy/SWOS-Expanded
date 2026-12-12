@@ -1,3 +1,6 @@
+## 12/12/2026 — v428 CAF inline e maschere (sorgente, non build)
+Sfondo originale con inline giallo ripristinato, 54 maschere ricostruite e confini mancanti completati sullo stesso canvas; bandiere, altre regioni e percorso nativo invariati. ST JS SI, QA visivo/Windows/SDL/gameplay/CAR NP. Dettagli, prove e limiti in RG PART_07 v428.
+
 ## 12/12/2026 — v427 CAF (sorgente, non build)
 Nuovo sfondo CAF approvato, 54 ID maschera precedente riallineati al PNG, tutte le ancore e geometria flag CAF verificate staticamente. Europa e altre regioni invariate. Margini/linee stilizzate da verificare visivamente; Windows/SDL/gameplay/CAR NP. RG PART_07 v427.
 

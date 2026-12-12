@@ -569,19 +569,36 @@ static const uint32_t rm_caf_border_pixels[]={
     1276894u,1278544u,1278545u,1278546u,1278548u,1278564u,1280219u,1280220u,1280221u,1280222u,
     1280223u,1280231u,1280234u,1281902u,1281903u,1291729u,1291730u,1291731u,
 };
-static int rm_caf_complete_borders(unsigned char *rgba,const unsigned char *mask)
+/* CAF v429: thicken only the v428 seam centreline, preserving the approved
+ * PNG and ID mask on disk. Remove painted pixels from the display mask so
+ * the selected country cannot cover the dark-green stroke. */
+static int rm_caf_border_interior(const unsigned char *p)
+{
+    const unsigned r=p[0],g=p[1],b=p[2];
+    return g>145u&&g>r+25u&&g>b+40u&&
+           !(r>=100u&&g>=140u&&b<110u&&r*5u>=g*3u&&r<=g+35u);
+}
+static int rm_caf_complete_borders(unsigned char *rgba,unsigned char *mask)
 {
     const size_t count=sizeof(rm_caf_border_pixels)/sizeof(rm_caf_border_pixels[0]);
     for(size_t i=0;i<count;++i){
         const size_t pixel=rm_caf_border_pixels[i];
-        if(pixel>=1670u*942u||mask[pixel*4u])return 0;
-        unsigned char *p=rgba+pixel*4u;
-        const unsigned r=p[0],g=p[1],b=p[2];
-        if(!(g>145u&&g>r+25u&&g>b+40u)||
-           (r>=100u&&g>=140u&&b<110u&&r*5u>=g*3u&&r<=g+35u))return 0;
-        p[0]=22u;p[1]=111u;p[2]=8u;
+        if(pixel>=1670u*942u||mask[pixel*4u]||
+           !rm_caf_border_interior(rgba+pixel*4u))return 0;
     }
-    return rm_hash(rgba,1670u*942u*4u)==0x76f9356du;
+    for(size_t i=0;i<count;++i){
+        const int x=(int)(rm_caf_border_pixels[i]%1670u);
+        const int y=(int)(rm_caf_border_pixels[i]/1670u);
+        for(int dy=-2;dy<=2;++dy)for(int dx=-2;dx<=2;++dx){
+            if(dx*dx+dy*dy>5||x+dx<0||x+dx>=1670||y+dy<0||y+dy>=942)continue;
+            const size_t p=((size_t)(y+dy)*1670u+(unsigned)(x+dx))*4u;
+            if(!rm_caf_border_interior(rgba+p))continue;
+            rgba[p]=1u;rgba[p+1]=114u;rgba[p+2]=1u;
+            mask[p]=mask[p+1]=mask[p+2]=0u;
+        }
+    }
+    return rm_hash(rgba,1670u*942u*4u)==0x0633e90au&&
+           rm_hash(mask,1670u*942u*4u)==0xf565f605u;
 }
 /* Lift the European map and its exact selection mask together, keeping
  * the left crest and panel background stationary. Only ocean is discarded;

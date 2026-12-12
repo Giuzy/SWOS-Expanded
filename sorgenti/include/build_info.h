@@ -453,7 +453,8 @@
  * flag positions and hash gates; other regions unchanged. Windows NP. */
 /* v428: CAF original yellow inline restored; 54 rebuilt masks, verified
  * missing-border pixels and anchors, other regions unchanged. Windows NP. */
-#define SWOS_EXPANDED_VERSION "00.13.428"
+/* v429: CAF reconstructed seams widened and excluded from display focus. Windows NP. */
+#define SWOS_EXPANDED_VERSION "00.13.429"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

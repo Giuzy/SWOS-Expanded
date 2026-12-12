@@ -1,3 +1,6 @@
+## 12/12/2026 — QA v429 CAF
+Eseguire `python sorgenti/tests/test_regional_background_assets.py` e `python sorgenti/tests/test_regional_flag_focus_geometry.py`, quindi COMPILA_SWOS.bat e QA visivo Sudan/Sud Sudan selezionati e non, tutti i 54/34 Stati, inline e isole, altre regioni, entrambe le ere, A/B e child/re-entry. ST JS SI; Python completo e Windows NP. RG PART_07 v429.
+
 ## 12/12/2026 — QA v428 CAF
 Eseguire `python sorgenti/tests/test_regional_background_assets.py` e `python sorgenti/tests/test_regional_flag_focus_geometry.py`, quindi compilazione Windows ufficiale e QA CAF 54/34 tutti gli Stati, isole, inline, separazione Sudan/Sud Sudan, altre regioni, entrambe le ere, A/B e child/re-entry. ST JS SI; Python completo, C/SDL/WIN/GP/CAR NP. Vedi RG PART_07 v428.
 

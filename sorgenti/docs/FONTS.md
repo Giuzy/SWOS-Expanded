@@ -1,3 +1,6 @@
+## 12/12/2026 — v429 CAF
+Nessun cambio font, testo, flag, posizioni, pannelli o controlli. Solo tratti di confine aggiunti, larghezza nominale 5 px sorgente. Corrispondenza visiva SDL/4K NP. RG PART_07 v429.
+
 ## 12/12/2026 — v428 CAF
 Nessun cambio font, dimensione bandiere, posizioni bandiere, pannelli o testo. Corrette solo tre ancore territoriali. ST JS 54 flag / 1431 coppie SI; SDL/4K NP. RG PART_07 v428.
 

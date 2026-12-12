@@ -1,3 +1,6 @@
+## 12/12/2026 — v429 CAF renderer
+`rm_caf_complete_borders` preflight separato dei 578 centri, espansione locale solo sul verde interno, campione RGB 1/114/1. Esclude 2824 pixel ID dalla sola maschera RAM prima di `rm_focus_texture`; doppio hash display. Nessun writer sportivo. RG PART_07 v429.
+
 ## 12/12/2026 — v428 CAF renderer
 `rm_texture_land` era la causa della perdita dell'inline CAF: ora applicata soltanto all'Europa. `rm_caf_complete_borders` verifica e colora soltanto 578 pixel di separazione non selezionabili sulla base originale; gate hash post-render, maschera ricostruita, ancore aggiornate. `rm_focus_texture` continua a leggere lo stesso ID canvas. Nessun writer sportivo. RG PART_07 v428.
 

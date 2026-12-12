@@ -2,7 +2,7 @@
 
 **Mandatory precheck:** read the matching RG and RG-T sections, dependencies, prior fixes and failed attempts across all parts before modifications. The index alone is not the regression guide. Search all `docs/REGRESSION_HISTORY_AND_DEPENDENCIES_PART_*.md` for the relevant RG identifiers. Original sequence and content are retained. New entries go at the top of the current part (PART_07); when it approaches 450 KB, create another bounded part and update this index. Do not duplicate history or discard evidence.
 
-- [Part 7 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_07.md) — 130477 bytes; begins: v428 CAF inline and masks (source, not built)
+- [Part 7 — current](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_07.md) — 132442 bytes; begins: v429 CAF border thickness (source, not built)
 - [Part 6](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_06.md) — 449632 bytes; begins: ## 10/12/2026 — RG-CONMEBOL-2627 / RG-CE-NATIONAL-CATALOG: Copa América
 - [Part 5](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_05.md) — 447746 bytes; begins: ### ARG 2627 — verifica giorni di gara (blocchi 21–25)
 - [Part 1](REGRESSION_HISTORY_AND_DEPENDENCIES_PART_01.md) — 448808 bytes; begins: ## 01/12/2026 — RG-CE-DEFINITION-IMPORT / RG-CE-CALENDAR-UPGRADE-354: importer v1 read-only candidate

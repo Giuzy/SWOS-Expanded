@@ -1,3 +1,6 @@
+## 12/12/2026 — CAF v429
+Decisione utente: confini ricostruiti con stesso spessore e colore degli esistenti, visibili anche in selezione. Restano identici inline, grafica restante, flag e navigazione. RG PART_07 v429; corrispondenza visiva da collaudare.
+
 ## 12/12/2026 — CAF v428
 Decisione utente: usare la nuova Africa con inline giallo, non la versione ricolorata; ricostruire tutte le maschere e completare i confini mancanti, incluso Sudan/Sud Sudan. Stile, bandiere, disposizione, navigazione e identità invariate. Geometria stilizzata da verificare visivamente. RG PART_07 v428.
 

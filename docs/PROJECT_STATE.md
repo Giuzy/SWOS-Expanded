@@ -1,3 +1,6 @@
+## 12/12/2026 — v429 CAF border thickness (sorgente, non build)
+I soli tratti aggiunti in v428 sono ora nominalmente 5 px, verde scuro campionato dai confini nativi. La selezione non copre il tratto; 54/54 ID e ancore preservati, PNG originali intatti. ST JS SI, Windows/SDL/gameplay/CAR e Python end-to-end NP. RG PART_07 v429.
+
 ## 12/12/2026 — v428 CAF inline e maschere (sorgente, non build)
 Sfondo originale con inline giallo ripristinato, 54 maschere ricostruite e confini mancanti completati sullo stesso canvas; bandiere, altre regioni e percorso nativo invariati. ST JS SI, QA visivo/Windows/SDL/gameplay/CAR NP. Dettagli, prove e limiti in RG PART_07 v428.
 

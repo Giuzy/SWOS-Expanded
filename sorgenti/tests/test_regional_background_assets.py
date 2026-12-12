@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline v428 regional asset/anchor regression. Requires Pillow; not SDL."""
+"""Offline v429 regional asset/anchor regression. Requires Pillow; not SDL."""
 import hashlib
 import re
 from pathlib import Path
@@ -73,17 +73,35 @@ for name, group, doc, dims, base_hash, mask_hash, expected in REGIONS:
                     assert ids[i+1] in (0, rid), ('CAF horizontal seam', i)
                 if i + w < len(ids):
                     assert ids[i+w] in (0, rid), ('CAF vertical seam', i)
+        def eligible(p):
+            r, g, b, _ = p
+            return (g > 145 and g > r+25 and g > b+40 and
+                    not (r >= 100 and g >= 140 and b < 110 and r*5 >= g*3 and r <= g+35))
+        stroke = set()
         for i in pixels:
             assert 0 <= i < w*h and ids[i] == 0
             x, y = i % w, i // w
-            r, g, b, alpha = base.getpixel((x, y))
-            assert g > 145 and g > r+25 and g > b+40
-            assert not (r >= 100 and g >= 140 and b < 110 and r*5 >= g*3 and r <= g+35)
-            base.putpixel((x, y), (22,111,8,alpha))
-        assert fnv(base.tobytes()) == 0x76f9356d
+            assert eligible(base.getpixel((x, y)))
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    if dx*dx+dy*dy <= 5 and 0 <= x+dx < w and 0 <= y+dy < h:
+                        if eligible(base.getpixel((x+dx, y+dy))):
+                            stroke.add((x+dx, y+dy))
+        assert len(stroke) == 3402
+        display_mask = mask.copy()
+        for xy in stroke:
+            base.putpixel(xy, (1,114,1,255))
+            display_mask.putpixel(xy, (0,0,0,255))
+        assert fnv(base.tobytes()) == 0x0633e90a
+        assert fnv(display_mask.tobytes()) == 0xf565f605
+        display_ids = display_mask.getchannel('R').tobytes()
+        assert all(display_ids.count(i) > 0 for i in range(1,55))
+        for i, row in enumerate(ROW.findall(re.search(r'static const ExpRegionMapEntry rm_africa\[\]=\{([\s\S]*?)\n\};', SRC)[1]), 1):
+            assert display_mask.getpixel((int(row[3]), int(row[4])))[0] == i
+        assert all(display_mask.getpixel(xy)[0] == 0 for xy in stroke)
         assert 'if(region!=80u)return 1;' in SRC
         assert 'rm_caf_complete_borders(rm_rgba,rm_mask)' in SRC
-        print('PASS CAF: 54 separated masks, 578 exact missing-border pixels; inline preserved')
+        print('PASS CAF: 54 separated masks, 3402 thickened border pixels; inline and all anchors preserved')
     print(f'PASS {name}: {sum(v>0 for v in expected)} masks, {sum(expected)} pixels, exact approved base')
 
 for name, expected in [('europe_land_texture.png', 0x2bcc89b3),

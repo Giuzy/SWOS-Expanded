@@ -7,6 +7,7 @@ MENU = ('1 - INSERISCI TUTTO IL VERIFICATO\n'
         '4 - RICERCA MIRATA PER CAMPO\n'
         '5 - VISUALIZZA SOLTANTO I BLOCCHI\n'
         '6 - IMPORTA FILE PREFERITI / CREA LACUNE PER PAESE\n'
+        '7 - LOTTO PAESI 2627 / QA WINDOWS\n'
         '0 - ESCI')
 POST_CHECK = ('1 - INSERISCI IL VERIFICATO NELLA STESSA SELEZIONE\n'
               '2 - VISUALIZZA I BLOCCHI (C, K, R, S)\n'
@@ -15,7 +16,7 @@ POST_CHECK = ('1 - INSERISCI IL VERIFICATO NELLA STESSA SELEZIONE\n'
               '0 - MENU PRINCIPALE')
 
 
-def session(prompt, select, execute, research, blockers, bookmarks=None):
+def session(prompt, select, execute, research, blockers, bookmarks=None, batch=None):
     """Only explicit main-menu exit ends a successful interactive session.
     A fatal exception is not swallowed: the runner retains its diagnostic.
     Re-execution uses a fresh plan from the same predicate, not old output.
@@ -33,6 +34,9 @@ def session(prompt, select, execute, research, blockers, bookmarks=None):
             continue
         if mode == '6' and bookmarks is not None:
             bookmarks()
+            continue
+        if mode == '7' and batch is not None:
+            batch()
             continue
         if mode not in ('1', '2', '3'):
             ui('SCELTA NON VALIDA.')
@@ -77,4 +81,9 @@ def selftest():
         assert session(lambda _:next(answers),lambda m:None,lambda m,c:None,
                        lambda:None,lambda c=None:None,lambda:events.append('bookmarks'))==0
     assert events[-1]=='bookmarks'
+    answers=iter(('7','0'))
+    with redirect_stdout(StringIO()):
+        assert session(lambda _:next(answers),lambda m:None,lambda m,c:None,
+                       lambda:None,lambda c=None:None,batch=lambda:events.append('batch'))==0
+    assert events[-1]=='batch'
     print('PASS persistent inserter menu / same-scope apply / repeat / cancel / explicit exit / bookmark workflow')

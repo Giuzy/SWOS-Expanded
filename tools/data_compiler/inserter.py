@@ -769,6 +769,8 @@ def main():
     evidence_ask.selftest()
     evidence_publish.selftest()
     country_operational.selftest()
+    import country_batch
+    country_batch.selftest()
     catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules
@@ -797,7 +799,39 @@ def main():
                                     targeted_research,
                                     lambda choice=None: operator_blockers.show(
                                         ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs),
-                                    lambda: bookmark_workflow(a))
+                                    lambda: bookmark_workflow(a),
+                                    lambda: batch_workflow(a))
+
+
+def batch_workflow(a):
+    import country_batch
+    from matrix_storage import read_matrix
+    from operator_ui import group
+    matrix = read_matrix(ROOT / 'docs/competition_research/closure/AUTOMATIC_INSERTION.json')
+    valid = {group(r) for r in matrix['rows'] + matrix.get('ceOnlyEntries', []) if r['world'] == '2627'}
+    valid = {c for c in valid if c and re.fullmatch(r'[A-Z]{3}',c)}
+    heading('LOTTO PAESI 2627 - SOLO DATI GIA VERIFICATI')
+    ui('SIGLE: '+', '.join(sorted(valid)))
+    raw = prompt('SIGLE SEPARATE DA VIRGOLA / T = TUTTI / 0 = INDIETRO')
+    if raw.strip() == '0':
+        return 0
+    try:
+        codes = country_batch.countries(raw, valid)
+    except ValueError as exc:
+        ui(str(exc))
+        return 2
+    execute = lambda mode, choice: execute_operation(mode, choice, a)
+    country_batch.run(codes, execute, notify=ui)
+    ui('Anteprima: nessuna certificazione di pubblicazione; controllare blocchi nel log.')
+    if prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
+        return 0
+    result = country_batch.run(codes, execute, apply=True, notify=ui)
+    heading('QA WINDOWS - SUITE ISOLATA ESISTENTE')
+    qa = country_batch.windows_qa(ROOT)
+    ui(qa)
+    ui('GAMEPLAY / CAR REALE: NON CERTIFICATI DALLA SUITE ISOLATA.')
+    ui('LOTTO: '+str(result))
+    return 0 if qa == 'PASS_ISOLATED_ONLY' and not any(v.startswith('ERRORE') for v in result.values()) else 2
 
 
 def bookmark_workflow(a=None):

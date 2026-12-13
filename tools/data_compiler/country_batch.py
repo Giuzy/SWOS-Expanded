@@ -2,6 +2,7 @@
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 
 
@@ -22,11 +23,22 @@ def run(codes, execute, apply=False, notify=print):
         def match(**k):
             return k.get('world') == '2627' and k.get('country') == country
         try:
-            for domains in (('K', 'R'), ('C',)):
-                rc = execute('1' if apply else '3', (domains, match, 'paese '+country))
+            issues = []
+            for domains in (('K',), ('R',), ('C',)):
+                started = time.monotonic()
+                outcome = execute('1' if apply else '3', (domains, match, 'paese '+country))
+                rc = outcome.get('rc') if isinstance(outcome, dict) else outcome
                 if rc not in (0, None):
                     raise ValueError('esito %s %s' % (''.join(domains), rc))
-            results[country] = 'ELABORATO_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CONTROLLARE_LOG'
+                gaps = outcome.get('issues', []) if isinstance(outcome, dict) else []
+                issues.extend(gaps)
+                notify('TEMPO %s %s: %.3f s; lacune/blocchi=%d' %
+                       (country, ''.join(domains), time.monotonic()-started, len(gaps)))
+                if gaps:
+                    for gap in gaps:
+                        notify('  %s' % gap)
+            results[country] = ('PARZIALE_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CON_LACUNE') if issues else (
+                'ELABORATO_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CONTROLLARE_LOG')
         except (ValueError, KeyError, TypeError, OSError) as exc:
             results[country] = 'ERRORE_O_LOTTO_PARZIALE: ' + str(exc)
         notify('%s: %s' % (country, results[country]))
@@ -66,12 +78,14 @@ def selftest():
         assert not match(world='9697', country=cc)
         assert not match(world='2627', country='OTHER')
         seen.append((mode, cc, domains))
-        if cc == 'ECU' and domains == ('K','R'):
+        if cc == 'ECU' and domains == ('K',):
             raise ValueError('synthetic blocked input')
         return 0
     result = run(['ECU', 'ITA'], execute, apply=True, notify=lambda _:None)
-    assert seen == [('1','ECU',('K','R')),('1','ITA',('K','R')),('1','ITA',('C',))]
+    assert seen == [('1','ECU',('K',)),('1','ITA',('K',)),('1','ITA',('R',)),('1','ITA',('C',))]
     assert result['ECU'].startswith('ERRORE') and result['ITA'] == 'ELABORATO_CONTROLLARE_LOG'
+    gaps = run(['ITA'], lambda mode,choice: {'rc':0,'issues':['unverified']}, apply=True, notify=lambda _:None)
+    assert gaps['ITA'] == 'PARZIALE_CONTROLLARE_LOG'
     with TemporaryDirectory() as d:
         root = Path(d)
         assert windows_qa(root, platform='posix') == 'WINDOWS_NON_DISPONIBILE'

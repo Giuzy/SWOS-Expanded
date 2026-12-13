@@ -30,6 +30,8 @@ def write_delta(root,year,*,scope):
     before=a/"candidates.json";after=b/"candidates.json"
     if scope=='rosters' and before.exists() and after.exists():
         previous_data=load_snapshot(before);current_data=load_snapshot(after)
+        if previous_data.get("researchYear",2026)!=year-1 or current_data.get("researchYear",2026)!=year:
+            raise ValueError("Annual roster delta source year mismatch")
         old={t["fifa"]:t for t in previous_data["targets"]}
         new={t["fifa"]:t for t in current_data["targets"]}
         for country in sorted(set(new)-set(old)):

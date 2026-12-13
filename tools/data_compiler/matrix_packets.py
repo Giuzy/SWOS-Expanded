@@ -131,12 +131,14 @@ def embedded_packet(row, emb):
             '_upperDivision': emb['extra'].get('upperDivision')}
 
 
-def all_packets():
+def all_packets(countries=None):
     from matrix_storage import raw, read_country
     m = raw(MATRIX)
     out = []
     seen = set()
     for country in m['rowShards']:
+        if countries is not None and country not in countries:
+            continue
         for row in read_country(MATRIX, country):
             p = from_row(row, country)
             if p:

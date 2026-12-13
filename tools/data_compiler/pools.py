@@ -95,7 +95,7 @@ def relegations(row, docs_root):
     return None, 'no single numeric relegation in the evidence' if not found else 'conflicting relegation values'
 
 
-def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
+def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, select=None):
     cal, bp = copy.deepcopy(calendar), copy.deepcopy(pools)
     report = []
     for lg in leagues['leagues']:
@@ -108,6 +108,8 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
             if dv['relegated'] or dv.get('relegated_po', 0):
                 continue          # something below it in the game: not a bottom division
             tag = '%s div%d' % (name, d + 1)
+            if select is not None and not select(country, tag):
+                continue
             r, why = relegations((research_rows or {}).get((name, d)), docs_root)
             if r is None:
                 report.append((tag, '?', 'NO DATA', why))
@@ -172,7 +174,7 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None):
     return cal, bp, report
 
 
-def load():
+def load(countries=None):
     """leagues, calendar, pools, {team_number: FIFA code}, {(league id, division): matrix row}."""
     import sys
     sys.path.insert(0, str(ROOT / 'tools/competition_research'))
@@ -183,6 +185,8 @@ def load():
     leagues = rd('leagues.json')
     by_id = {l['id']: l['comp']['team_number'] for l in leagues['leagues']}
     for c in raw(matrix)['rowShards']:
+        if countries is not None and c not in countries:
+            continue
         for r in read_country(matrix, c):
             t = r.get('technicalIdentity', {})
             if r['world'] == '2627' and t.get('category') == 'LEAGUE_DIVISION' and str(t.get('detail', '')).startswith('div'):
@@ -215,6 +219,10 @@ def selftest():
     assert c3['leagues'][0]['pool']['direct'] == 3
     assert b3['clubs'] == before['clubs'] and b3['storage'] == before['storage'] and bp == before
     assert b3['countries'][0]['pyramids'][0]['pool_keys'] == ['99:11','99:12','99:13']
+    cs, bs, rs = plan(leagues, cal, bp, {99:'XXX'}, research_rows=rows, select=lambda cc,tag: False)
+    assert cs == cal and bs == bp and rs == []
+    cs, bs, rs = plan(leagues, cal, bp, {99:'XXX'}, research_rows=rows, select=lambda cc,tag: tag.endswith('div3'))
+    assert cs == c3 and bs == b3 and rs == rep3[:1]
     c4, b4, rep4 = plan(leagues, c3, b3, {99: 'XXX'}, research_rows=rows)
     assert c4 == c3 and b4 == b3 and rep4[0][2] == 'ALREADY_CURRENT'
     for field, value in (('administrative_test', True), ('identity_status', 'TEST_POOL_CLUB')):

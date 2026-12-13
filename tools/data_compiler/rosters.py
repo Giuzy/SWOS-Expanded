@@ -26,6 +26,7 @@ CANDIDATES = ROOT / 'SWOS_Roster_Research/results_2627/import_candidates/extras'
 VERIFIED = ROOT / 'docs/competition_research/packets/2627/players'
 sys.path.insert(0, str(HERE))
 import packets  # noqa: E402
+import verified_inputs
 
 STATE_IDENTITY = {'NOMINAL_CANDIDATE': '?', 'CURRENT_SQUAD_REVIEW': '?', 'IDENTITY_REVIEW': '?'}
 STATE_POSITION = {'ROLE_CANDIDATE': 'P', 'GROUP_ONLY': '?', 'IDENTITY_REVIEW': '?'}
@@ -67,7 +68,7 @@ def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None
     if club_keys is None:
         for c in candidate_packets() if candidates is None else candidates:
             associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
-    ok, bad = packets.load_dir(VERIFIED) if VERIFIED.is_dir() else ([], [])
+    ok, bad = verified_inputs.load(ROOT, 'player')
     if only_player_key is None:
         rejected += ['%s: %s' % (p.name, e) for p, e in bad]
     for path, p in ok:
@@ -75,17 +76,15 @@ def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None
             continue
         if only_player_key is not None and p['identity']['key'] != only_player_key:
             continue
-        st = packets.field_status(p)
         need = ('identity', 'club', 'name', 'position', 'shirt')
-        if any(st.get(k) != 'PUBLISHABLE' for k in need):
-            rejected.append('%s: %s' % (path.name, ', '.join('%s=%s' % (k, st.get(k)) for k in need)))
+        try:
+            proof = verified_inputs.proof_values(p, need)
+        except ValueError as exc:
+            rejected.append('%s: %s' % (path.name, exc))
             continue
-        proof = {}
-        for k in need:
-            v = p['fields'][k]['value']
-            if isinstance(v, dict):
-                proof.update(v)
-        proof['sources'] = sorted({s.get('url') for k in need for s in p['fields'][k]['sources'] if s.get('url')})
+        if p['identity'].get('nationality') not in ('?', proof.get('fifa')):
+            rejected.append('%s: nationality identity/proof conflict' % path.name)
+            continue
         miss = [k for k in PROOF_FIELDS if k not in proof]
         if miss:
             rejected.append('%s: proof incomplete (%s)' % (path.name, ', '.join(miss)))
@@ -121,7 +120,7 @@ def prepare_for_clubs(club_keys, out):
     return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
 
 
-def report(match, apply):
+def report(match, apply, audit=None):
     lines = []
     candidates = candidate_packets()
     cands = [p for p in candidates if match(world='2627', country=p['_country'], confederation=None,
@@ -130,6 +129,8 @@ def report(match, apply):
     lines.append('ROSE candidati dalla ricerca=%d (%s); nessuno è V: restano candidati, non importati'
                  % (len(cands), ', '.join('%s=%d' % kv for kv in sorted(st.items()))))
     proofs, rejected = verified_proofs(match, candidates=candidates)
+    if audit is not None:
+        audit.extend(rejected)
     for r in rejected[:30]:
         lines.append('ROSE non pubblicabile ' + r)
     if not proofs:
@@ -138,6 +139,9 @@ def report(match, apply):
     sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
     import verified_extra_batch as veb
     docs, outcomes = veb.prepare(ROOT, proofs)
+    if audit is not None:
+        audit.extend('%s: %s' % (key, status) for key, status in outcomes if status not in
+                     ('APPEND_PREPARED', 'BASE_TEST_REPLACED', 'EXTRA_TEST_REPLACED', 'SOURCE_ALREADY_PRESENT'))
     lines.append('ROSE piano TEAM/EXTRA: file=%d esiti=%s' % (len(docs), json.dumps(outcomes, ensure_ascii=False)[:800]))
     written = 0
     if apply:

@@ -135,7 +135,9 @@ def compile_packet(p, contract, approved_partial=()):
     f = p['fields']
     # A verified researched rule which has no CE representation is a real
     # dependency, not an optional decoration. Never silently omit it.
-    pending = [name for name in ('regulation','qualification','seasonChange')
+    pending = [name for name in ('identity', 'participants', 'format', 'regulation', 'table',
+                                'calendar', 'roundDates', 'competitionDays', 'movement', 'qualification',
+                                'draw', 'july1', 'evolution', 'seasonChange')
                if f.get(name,{}).get('unmapped')]
     if pending:
         res.update(status='BLOCKED', reason='sporting dependencies not normalized: ' + ', '.join(pending))

@@ -330,6 +330,15 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
         if {k:v for k,v in previous.items() if k!="extrasRefreshed"}=={k:v for k,v in index.items() if k!="extrasRefreshed"}:
             index=previous
     atomic(index_path,index)
+    if only and (output/"INDEX.json").is_file():
+        global_index=json.loads((output/"INDEX.json").read_text(encoding="utf-8-sig"))
+        if global_index.get("schema")!="SWOS_NOMINAL_IMPORT_INDEX_1" or global_index.get("researchYear")!=year:
+            raise ValueError("Global candidate index year/schema mismatch")
+        global_index["countries"]=sorted([r for r in global_index["countries"] if r["country"]!=only]+summary,key=lambda r:r["country"])
+        global_index["extras"]=retained_extra_summary(output)
+        global_index["extrasIncluded"]=bool(global_index["extras"])
+        global_index["extrasRefreshed"]=False
+        atomic(output/"INDEX.json",global_index)
     return summary
 def selftest():
     import tempfile

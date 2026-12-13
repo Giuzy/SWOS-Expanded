@@ -49,6 +49,7 @@ import evidence_ce
 import evidence_ask
 import evidence_publish
 import country_operational
+import verified_inputs
 import evidence_links
 
 PACKETS = ROOT / 'docs/competition_research/packets'
@@ -94,14 +95,14 @@ def selection(mode):
 
 
 # ------------------------------------------------------------- competitions
-def ce_packets(match):
+def ce_packets(match, country_scope=None):
     ok, bad = packets.load_dir(PACKETS) if PACKETS.is_dir() else ([], [])
     # whole catalogue: every non-league matrix row is a packet too (states only
     # unless the row carries a reviewed ceDefinitionCompilerInput); an explicit
     # packet file with the same key takes precedence
     import matrix_packets
     have = {p['identity']['key'] for _, p in ok}
-    for mp in matrix_packets.all_packets():
+    for mp in matrix_packets.all_packets({country_scope} if country_scope else None):
         if mp['identity']['key'] not in have:
             for f in mp['fields'].values():
                 f.pop('matrixState', None)
@@ -304,7 +305,7 @@ def conversion_report(e, approved=()):
     return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
 
 
-def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None):
+def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None):
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
     plan, registered = candidate_registration.register(ROOT, match, apply=apply)
     out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
@@ -365,7 +366,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     if apply:
         ce_contract.write(contract)
     ui('ANALISI PACCHETTI CE...')
-    chosen, bad = ce_packets(match)
+    chosen, bad = ce_packets(match, country_scope=country_scope)
     for path, err in bad:
         out.append('PACCHETTO NON VALIDO %s: %s' % (path.relative_to(ROOT), err))
     results = []
@@ -528,8 +529,17 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     # league divisions: the reviewed league route, same selection
     ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
-    league = run_leagues(mode, match, apply, out, years, audit=league_audit)
-    league += ' | ' + run_pools(match, apply, years, out)
+    league_checks = league_audit if league_audit is not None else []
+    league = run_leagues(mode, match, apply, out, years, audit=league_checks)
+    league += ' | ' + run_pools(match, apply, years, out, audit=audit, country_scope=country_scope)
+    if audit is not None:
+        audit.extend('country gate: ' + cc for cc in sorted(blocked_countries))
+        audit.extend('%s: %s' % (r['key'], r.get('reason') or actions.get(r['key']) or r['status'])
+                     for r in results if r['status'] != 'READY' or (r['key'] not in post_keys and
+                     actions.get(r['key']) not in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT')))
+        audit.extend('league: %s' % x.get('reason', x['status']) for x in league_checks
+                     if x['status'] not in ('READY','ALREADY_CURRENT','PUBLISHED_FIELDS','PUBLISHED_CALENDAR_FIELDS'))
+        audit.extend(l for l in out if l.startswith(('NON PUBBLICATO:', 'PACCHETTO NON VALIDO', 'Campionati: percorso non disponibile')))
     out.append('RESULT COMPETIZIONI | pacchetti CE=%d | ready=%d | bloccati=%d | not connected=%d | pubblicati=%d | %s'
                % (len(results), sum(r['status'] == 'READY' for r in results),
                   sum(r['status'] == 'BLOCKED' for r in results), sum(r['status'] == 'NOT_CONNECTED' for r in results),
@@ -664,15 +674,16 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
     return 'campionati selezionati=%d pubblicati=%d' % (len(results), pub)
 
 
-def run_pools(match, apply, years, out):
+def run_pools(match, apply, years, out, audit=None, country_scope=None):
     """Bottom-division TEST pools (user decision 01/12/2026), gated by the real CE."""
     import pools
     import publish_files
-    lg, cal, bp, codes, rows = pools.load()
-    new_cal, new_bp, rep = pools.plan(lg, cal, bp, codes, rows, ROOT / 'docs/competition_research')
-    sel = [r for r in rep if match(world='2627', country=codes.get(
-        next((l['comp']['team_number'] for l in lg['leagues'] if l['id'] == r[0].split(' ')[0]), None)),
-        confederation=None, key=r[0], name=r[0])]
+    lg, cal, bp, codes, rows = pools.load(countries={country_scope} if country_scope else None)
+    new_cal, new_bp, sel = pools.plan(lg, cal, bp, codes, rows, ROOT / 'docs/competition_research',
+        select=lambda number, tag: match(world='2627', country=codes.get(number),
+                                         confederation=None, key=tag, name=tag))
+    if audit is not None:
+        audit.extend('pool %s: %s' % (r[0], r[3]) for r in sel if r[2] not in ('PLANNED','ALREADY_CURRENT','NOT_APPLICABLE'))
     for r in sel:
         if r[2] != 'NO DATA' or len(sel) <= 40:
             out.append('POOL %s R=%s %s %s' % r)
@@ -680,8 +691,6 @@ def run_pools(match, apply, years, out):
     nodata = sum(r[2] == 'NO DATA' for r in sel)
     if not (apply and planned):
         return 'pool: pianificabili=%d senza dati=%d' % (len(planned), nodata)
-    if len(planned) != sum(r[2] == 'PLANNED' for r in rep):
-        return 'pool: selezione parziale non pubblicata (il piano dei pool è globale: usare modo 1)'
     files = {'competitions/league_calendar.json': publish_files.encode(new_cal),
              'competitions/bottom_pools.json': publish_files.encode(new_bp)}
     rep_g = gate.run(files, years=years)
@@ -690,6 +699,8 @@ def run_pools(match, apply, years, out):
     if not rep_g.get('ok') or not base.get('ok') or worse:
         out.append('POOL NON PUBBLICATI: cancello CE (%s)' % (rep_g.get('error') or base.get('error') or
                                                              ', '.join('%s %s' % x for x in worse)))
+        if audit is not None:
+            audit.append('pool gate failed')
         return 'pool: pubblicati=0 (cancello CE)'
     n = publish_files.publish({'data_json/worlds/2627/competitions/league_calendar.json': new_cal,
                                'data_json/worlds/2627/competitions/bottom_pools.json': new_bp})
@@ -697,18 +708,21 @@ def run_pools(match, apply, years, out):
 
 
 # ------------------------------------------------------------- rosters / stats
-def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None):
+def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None):
     """Domain K: the clubs of the confirmed (V) club packets that are not native yet go into the native guest team
     files. Only clubs whose name, identity, kit, coach and squad were confirmed in 'Rivedi bozze'; nothing else."""
     import coaches
     import native_clubs
     cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
-    ok, bad = packets.load_dir(cdir) if cdir.is_dir() else ([], [])
+    ok, bad = (packets.load_dir(cdir) if cdir.is_dir() else ([], [])) if club_dir else verified_inputs.load(ROOT, 'club')
     chosen = [(pth, p) for pth, p in ok if p['domain'] == 'club' and
+              p['world'] == '2627' and p['season'] == '2026-27' and
               match(world=p['world'], country=p['identity'].get('country'), confederation=None,
                     key=p['identity']['key'], name=p['identity'].get('name'))]
     for pth, err in bad:
         out.append('PACCHETTO CLUB NON VALIDO %s: %s' % (pth, err))
+        if audit is not None:
+            audit.append('invalid club packet: %s: %s' % (pth, err))
     db = coaches.load('2627', coach_path)
     lines, written = native_clubs.plan_and_apply('2627', chosen, db, apply and mode in ('1', '2'), files=files)
     if apply and written:
@@ -717,6 +731,8 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
         len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
     out.extend('    ' + l for l in lines)
+    if audit is not None:
+        audit.extend(l for l in lines if l.startswith('BLOCKED') or l.startswith('SKIP') and not l.endswith('already native'))
     miss = {}                                # what is MISSING, counted by reason (the lines above name each club / player)
     for l in lines:
         m = re.match(r'(BLOCKED|SKIP) [^:]*: (.*)', l)
@@ -729,9 +745,9 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         out.append('    MANCANTI/ESCLUSI: ' + '; '.join('%s x%d: %s' % (k[0], v, k[1]) for k, v in sorted(miss.items(), key=lambda kv: -kv[1])))
 
 
-def run_rosters(mode, match, apply, out):
+def run_rosters(mode, match, apply, out, audit=None):
     import rosters
-    out.extend(rosters.report(match, apply))
+    out.extend(rosters.report(match, apply, audit=audit))
 
 
 def run_stats(mode, match, apply, out):
@@ -771,6 +787,7 @@ def main():
     country_operational.selftest()
     import country_batch
     country_batch.selftest()
+    verified_inputs.selftest()
     catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules
@@ -820,7 +837,10 @@ def batch_workflow(a):
     except ValueError as exc:
         ui(str(exc))
         return 2
-    execute = lambda mode, choice: execute_operation(mode, choice, a)
+    def execute(mode, choice):
+        audit = []
+        rc = execute_operation(mode, choice, a, audit=audit)
+        return {'rc':rc,'issues':audit}
     country_batch.run(codes, execute, notify=ui)
     ui('Anteprima: nessuna certificazione di pubblicazione; controllare blocchi nel log.')
     if prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
@@ -831,7 +851,7 @@ def batch_workflow(a):
     ui(qa)
     ui('GAMEPLAY / CAR REALE: NON CERTIFICATI DALLA SUITE ISOLATA.')
     ui('LOTTO: '+str(result))
-    return 0 if qa == 'PASS_ISOLATED_ONLY' and not any(v.startswith('ERRORE') for v in result.values()) else 2
+    return 0 if qa == 'PASS_ISOLATED_ONLY' and all(v == 'ELABORATO_CONTROLLARE_LOG' for v in result.values()) else 2
 
 
 def bookmark_workflow(a=None):
@@ -952,8 +972,10 @@ def catalogue_selection_selftest():
     assert approved_catalogue_selection('2', ('C',), 'paese GLOBAL_2627', load) is None
 
 
-def execute_operation(mode, choice, a):
+def execute_operation(mode, choice, a, audit=None):
     domains, match, label = choice
+    exact = re.fullmatch(r'paese ([A-Z]{3})', label)
+    country_scope = exact.group(1) if exact else None
     apply = mode in ('1', '2')
     approved = tuple(x for x in a.approve_partial.split(',') if x)
     out = ['INSERIMENTO domini=%s modo=%s selezione=%s scrittura=%s' % (''.join(domains), mode, label, 'SI' if apply else 'NO')]
@@ -963,19 +985,25 @@ def execute_operation(mode, choice, a):
     if catalogue:
         # The existing approval authorizes identities only, not sporting definitions.
         # Keep the existing publisher and its gate; no cup questions or second K batch.
-        out.extend(evidence_publish.run(catalogue, apply=apply, years=max(2, min(a.years, 70))))
+        outcome = {}
+        out.extend(evidence_publish.run(catalogue, apply=apply, years=max(2, min(a.years, 70)), outcome=outcome))
+        if audit is not None and not outcome.get('ok'):
+            audit.append('catalogue gate failed: ' + catalogue)
     elif 'C' in domains:
-        comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out)
+        comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
+                                     country_scope=country_scope)
+    if 'K' in domains and 'C' not in domains and not catalogue:
+        run_new_clubs(mode, match, apply, out, audit=audit)
     if 'R' in domains and 'C' not in domains:
-        run_rosters(mode, match, apply, out)
+        run_rosters(mode, match, apply, out, audit=audit)
     elif 'R' in domains:
         out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:
         run_stats(mode, match, apply, out)
-    if 'K' in domains and not catalogue:
+    if 'K' in domains and 'C' in domains and not catalogue:
         # New K packets do not yet bind a planned native UUID to a verified CE participant.
         # With C never publish an independent club batch after a failed competition gate.
-        run_new_clubs(mode, match, apply and 'C' not in domains, out)
+        run_new_clubs(mode, match, False, out, audit=audit)
         if 'C' in domains:
             ui('CLUB NUOVI: SOLO VERIFICA IN C+K; SERVE IDENTITA CE ESATTA PRIMA DELLA PUBBLICAZIONE.')
     for line in out:

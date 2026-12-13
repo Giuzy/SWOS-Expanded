@@ -297,6 +297,114 @@ static int ecu_has(const ExpCeEdition *e,uint32_t id)
     for(i=0u;e && i<e->nentrants;++i)if(e->entrants[i].club.stable_club==id)return 1;
     return 0;
 }
+/* v431: independent ledger witness, not a second runtime ranking. */
+static unsigned ecu_b_start,ecu_b_carry,ecu_c_rank;
+static int ecu_v431(void)
+{
+    const ExpCeDef *d=ExpCe_Definition(ecu_ids[2]);
+    return d && d->nbuckets==4u && d->buckets[1].sel[0].kind==11u;
+}
+static uint32_t ecu_deduction(uint32_t club)
+{
+    if(club==((50u<<16)|285u) || club==((50u<<16)|291u))return 6u;
+    if(club==((50u<<16)|290u) || club==((50u<<16)|295u))return 3u;
+    return 0u;
+}
+static void ecu_start_check(void)
+{
+    const ExpCeDef *d=ExpCe_Definition(ecu_ids[1]);
+    const ExpCeEdition *e=ecu_year(ecu_ids[1],2026u);
+    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+    uint32_t n=0u,i,total=0u,found=0u;
+    if(!ecu_v431())return;
+    assert(d && e && ExpCeTable_Compute(R(),e->key,EXP_CE_STAGE(0u,1u),
+        &d->phases[0].table,NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) && n==12u);
+    for(i=0u;i<n;++i){
+        uint32_t club=rows[i].club.stable_club;
+        assert(rows[i].played==14u);total+=rows[i].points;
+        if(club==((50u<<16)|285u)){assert(rows[i].points==6u);found|=1u;}
+        if(club==((50u<<16)|290u)){assert(rows[i].points==1u);found|=2u;}
+        if(club==((50u<<16)|291u)){assert(rows[i].points==14u);found|=4u;}
+        if(club==((50u<<16)|295u)){assert(rows[i].points==15u);found|=8u;}
+    }
+    assert(total==203u && found==15u);ecu_b_start=1u;
+}
+typedef struct {uint32_t played,points,gf,ga,phase;} EcuWitnessRow;
+static EcuWitnessRow ecu_stats(const ExpCeEdition *e,uint32_t club)
+{
+    EcuWitnessRow w={0};uint32_t i;
+    for(i=0u;i<R()->fixture_count;++i){
+        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        const ExpandedFixtureLedgerEntry *l=&R()->ledger.entries[i];
+        uint32_t a,b,p;
+        if(!ExpandedEditionKey_Equal(f->key.edition,e->key))continue;
+        if(f->home.stable_club==club){a=l->score.home;b=l->score.away;}
+        else if(f->away.stable_club==club){a=l->score.away;b=l->score.home;}
+        else continue;
+        assert(l->state==EXP_FIXTURE_PLAYED);
+        ++w.played;w.points+=a>b?3u:a==b?1u:0u;w.gf+=a;w.ga+=b;
+        p=EXP_CE_STAGE_PHASE(f->key.stage);if(p>w.phase)w.phase=p;
+    }
+    return w;
+}
+static uint64_t ecu_lot(const ExpCeEdition *e,uint32_t phase,uint32_t club)
+{
+    uint32_t v[4]={e->key.competition.stable_competition,(uint32_t)e->key.start_day,e->key.sequence,phase};
+    uint64_t h=UINT64_C(14695981039346656037);unsigned i;
+    for(i=0u;i<sizeof v;++i){h^=((const uint8_t *)v)[i];h*=UINT64_C(1099511628211);}
+    h=(h?h:1u)^UINT64_C(0x50504743414D5041)^((uint64_t)club*UINT64_C(0x9E3779B97F4A7C15));
+    h^=h<<13;h^=h>>7;h^=h<<17;return h;
+}
+static void ecu_rules_before_archive(ExpandedEditionKey key)
+{
+    const ExpCeEdition *e;const ExpCeDef *d;uint32_t i,g,n;
+    ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
+    if(!ecu_v431())return;
+    if(key.competition.stable_competition==ecu_ids[1] && !ecu_b_carry){
+        e=ecu_year(ecu_ids[1],2026u);d=ExpCe_Definition(ecu_ids[1]);
+        if(e && ExpandedEditionKey_Equal(e->key,key)){
+            uint32_t seen=0u;
+            assert(e->state==EXP_CE_ED_COMPLETED);
+            for(g=1u;g<=2u;++g){
+                assert(ExpCeTable_Compute(R(),key,EXP_CE_STAGE(1u,g),&d->phases[1].table,
+                    NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) && n==6u);
+                for(i=0u;i<n;++i){
+                    EcuWitnessRow w=ecu_stats(e,rows[i].club.stable_club);
+                    uint32_t ded=ecu_deduction(rows[i].club.stable_club);
+                    assert(w.played==32u && w.points>=ded && rows[i].played==w.played &&
+                        rows[i].points==w.points-ded && rows[i].goals_for==w.gf && rows[i].goals_against==w.ga);
+                    seen+=ded;
+                }
+            }
+            assert(seen==18u);ecu_b_carry=1u;
+        }
+    }
+    if(key.competition.stable_competition==ecu_ids[2]){
+        unsigned year;
+        d=ExpCe_Definition(ecu_ids[2]);
+        for(year=2026u;year<=2027u;++year){
+            EcuWitnessRow prev={0};
+            e=ecu_year(ecu_ids[2],(uint16_t)year);
+            if(!e || !ExpandedEditionKey_Equal(e->key,key) || (ecu_c_rank&(1u<<(year-2026u))))continue;
+            assert(e->state==EXP_CE_ED_COMPLETED && e->nfinal==48u);
+            assert(ExpCeTable_Compute(R(),key,EXP_CE_STAGE(2u,1u),&d->phases[2].table,
+                NULL,NULL,rows,EXP_CE_MAX_ENTRANTS,&n) && n==4u);
+            assert(e->final_order[0]==rows[0].club.stable_club && e->final_order[1]==rows[1].club.stable_club);
+            for(i=0u;i<48u;++i){
+                EcuWitnessRow w=ecu_stats(e,e->final_order[i]);
+                assert(w.phase==(i<4u?2u:i<16u?1u:0u) && w.played==(i<4u?22u:i<16u?16u:10u));
+                if(i==3u || (i>4u && i!=16u)){
+                    uint64_t a=(uint64_t)prev.points*w.played,b=(uint64_t)w.points*prev.played;
+                    int64_t da=(int64_t)prev.gf-prev.ga,db=(int64_t)w.gf-w.ga;
+                    assert(a>b || (a==b && (da>db || (da==db && (prev.gf>w.gf ||
+                        (prev.gf==w.gf && ecu_lot(e,w.phase,e->final_order[i-1u])<ecu_lot(e,w.phase,e->final_order[i])))))));
+                }
+                prev=w;
+            }
+            ecu_c_rank|=1u<<(year-2026u);
+        }
+    }
+}
 static void ecu_check(void)
 {
     static const uint32_t expected_clubs[5]={16u,12u,48u,51u,2u};
@@ -373,6 +481,7 @@ static void ecu_check(void)
 static void ecu_before_archive(ExpandedEditionKey key)
 {
     uint32_t c;
+    ecu_rules_before_archive(key);
     if(!ExpCe_Definition(ecu_ids[3]) || ecu_seen==31u)return;
     for(c=0u;c<5u;++c) {
         const ExpCeEdition *e;
@@ -859,6 +968,7 @@ static void setup(void)
     assert(s_leagues>0u);
     /* ExpandedUniversalLive_Start already began the CE world exactly as the runtime does (no second begin) */
     verify_first_season();
+    ecu_start_check();
 }
 #define SUPERCOPPA 1310978u
 static uint32_t it_comp(uint32_t div){return ExpCe_LeagueCompetitionId(20u,61u,(uint8_t)div);}
@@ -1173,6 +1283,8 @@ int main(void)
                         break;
                     }
                 }
+                if(end_y>=2028u && d->id==ecu_ids[1])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_b_start && ecu_b_carry?1u:0u);
+                if(end_y>=2028u && d->id==ecu_ids[2])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_c_rank==3u?1u:0u);
                 fputs("}",o);
                 ++done;
             }
@@ -1217,7 +1329,7 @@ int main(void)
          * comparison gate reports it per ID so a known incomplete baseline
          * can be compared with the corrected candidate, never passed as ECU. */
         const char *rp=getenv("SWOS_CE_GATE_REPORT");
-        if(!rp || !rp[0])assert(ecu_seen==31u);
+        if(!rp || !rp[0]){assert(ecu_seen==31u);if(ecu_v431())assert(ecu_b_start && ecu_b_carry && ecu_c_rank==3u);}
     }
     printf("CE_AMAZONENSE_SAME_CLUB_WALKOVER walkover_editions=%u normal_editions=%u\n",(unsigned)s_am_walk,(unsigned)s_am_normal);
     assert(s_am_walk>=1u && s_am_normal>=1u);

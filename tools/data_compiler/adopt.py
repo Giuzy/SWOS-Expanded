@@ -385,6 +385,19 @@ def spread_days(programme, scores):
                 programme[one], programme[two] = programme[two], programme[one]
 
 
+def start_deductions(start, clubs):
+    """Only explicit, verified cutoff deductions; never infer a sanction from results."""
+    out, seen = [], set()
+    for item in start.get('deductions', []):
+        club = clubs[start['names'][item['club']]]
+        points = item['points']
+        if type(points) is not int or not 0 < points <= 0xffffffff or club in seen:
+            raise ValueError('invalid or duplicate START deduction')
+        seen.add(club)
+        out.append({'club': club, 'points': points})
+    return out
+
+
 def league_programme(root, number, start, notes, work=None):
     """table_start_history of a round robin (start["meetings"], 2 when absent): real results before the cutoff, the postponed matches on
     their published recovery dates, the other rounds on their round dates (pairings completed by the rules of
@@ -525,7 +538,7 @@ def league_programme(root, number, start, notes, work=None):
         number, len(scores), sum(1 for f in fixtures if f.get('postponed')),
         sum(1 for f in fixtures if f['round'] > prefix)))
     return keys, {'cutoff': start['cutoff'], 'groups': [
-        {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}]}
+        {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': start_deductions(start, clubs)}]}
 
 
 def groups_listed(work, number, spec, notes):
@@ -891,8 +904,8 @@ def later_stages(work, number, start, history, notes):
 
 
 def native_leagues(work, country, approval, notes, root=ROOT):
-    """approval['nativeLeagues']: the league row gets its CE definition. A row that already has one is never
-    overwritten. -> definitions added"""
+    """approval['nativeLeagues']: add a CE definition; existing definitions stay
+    unchanged except explicit compare-and-replace ranking or START deduction migrations. -> rows changed"""
     rows = (approval or {}).get('nativeLeagues') or []
     if not rows:
         return 0
@@ -912,6 +925,42 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             notes.append('BLOCCATO %s: riga campionato %s assente' % (country, spec['row']))
             continue
         if row.get('native_ce_definition'):
+            if 'replaceStartDeductionsFrom' in spec:
+                current = row['native_ce_definition']
+                history = current['table_start_history']
+                if len(history['groups']) != 1 or history['cutoff'] != spec['start']['cutoff']:
+                    raise ValueError('native deductions migration: unexpected START shape')
+                group = history['groups'][0]
+                wanted = start_deductions(spec['start'], country_clubs(work, row['team_number']))
+                if group['deductions'] != wanted:
+                    if group['deductions'] != spec['replaceStartDeductionsFrom']:
+                        raise ValueError('native deductions migration: unexpected existing deductions')
+                    if any(d['club'] not in {e['club'] for e in current['first_edition']['entrants']}
+                           for d in wanted):
+                        raise ValueError('native deductions migration: club not in edition')
+                    new_group = dict(group, deductions=wanted)
+                    new_history = dict(history, groups=[new_group])
+                    new_row = dict(row, native_ce_definition=dict(current, table_start_history=new_history))
+                    _replace_row(path, new_row)
+                    row.update(new_row)
+                    added += 1
+                    notes.append('CAMPIONATO %s: penalita START CE aggiornate %s divisione %s' %
+                                 (country, spec['row'], spec.get('division', 0)))
+            # Explicit, owner-approved migration of just the final ranking.
+            # Never replace fixtures, historic scores, club bindings or other rules.
+            if 'replaceFinalRankingFrom' in spec:
+                current = row['native_ce_definition']
+                wanted = spec['definition']['final_ranking']
+                if current.get('final_ranking') == wanted:
+                    continue
+                if current.get('final_ranking') != spec['replaceFinalRankingFrom']:
+                    raise ValueError('native ranking migration: unexpected existing ranking')
+                new_row = dict(row, native_ce_definition=dict(current, final_ranking=wanted))
+                _replace_row(path, new_row)
+                row.update(new_row)
+                added += 1
+                notes.append('CAMPIONATO %s: ranking CE aggiornato %s divisione %s' %
+                             (country, spec['row'], spec.get('division', 0)))
             continue
         number, division = row['team_number'], spec.get('division', 0)
         witnesses = []

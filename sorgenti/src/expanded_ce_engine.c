@@ -628,6 +628,21 @@ static uint64_t def_hash(const ExpCeDef *d)
     if(d->first_start_phase){h^=0xEDu^d->first_start_phase;h*=UINT64_C(1099511628211);}
     if(d->auto_split_on){h^=0xF7u^d->auto_split_from^((uint32_t)d->auto_split_size<<8)^((uint32_t)d->auto_split_to<<16)^((uint32_t)d->auto_split_size2<<24)^((uint64_t)d->auto_split_to2<<32);h*=UINT64_C(1099511628211);}
     if(d->entry_draw_from){h^=0xF5u^d->entry_draw_from;h*=UINT64_C(1099511628211);}
+    /* Opt-in campaign ranking: include the entire bucket contract only when used.
+     * Do not change hashes of historical definitions without this selector. */
+    {uint32_t b,z,active=0u;
+     for(b=0u;b<d->nbuckets;++b)for(z=0u;z<d->buckets[b].nsel;++z)
+         if(d->buckets[b].sel[z].kind==11u)active=1u;
+     if(active){h^=UINT64_C(0x50504743414D5041);h*=UINT64_C(1099511628211);
+         h^=d->nbuckets;h*=UINT64_C(1099511628211);
+         for(b=0u;b<d->nbuckets;++b){
+             h^=((uint32_t)d->buckets[b].nsel<<8)|d->buckets[b].by_interim;h*=UINT64_C(1099511628211);
+             for(z=0u;z<d->buckets[b].nsel;++z){
+                 h^=((uint32_t)d->buckets[b].sel[z].kind<<16)|((uint32_t)d->buckets[b].sel[z].a<<8)|d->buckets[b].sel[z].b;
+                 h*=UINT64_C(1099511628211);
+             }
+         }
+     }}
     if(d->nsuccessor_seed_order){unsigned z;h^=UINT64_C(0x5355434353454544);h*=UINT64_C(1099511628211);
         h^=d->nsuccessor_seed_order;h*=UINT64_C(1099511628211);
         for(z=0;z<d->nsuccessor_seed_order;++z){h^=d->successor_seed_order[z];h*=UINT64_C(1099511628211);}}
@@ -1153,6 +1168,20 @@ static int def_check(ExpCeDef *d)
     if(!annual_definition_valid(d)) {
         snprintf(d->missing,sizeof d->missing,"annual_table: invalid paired regular phases/rules");return 0;
     }
+    {uint32_t b,z,q;
+     for(b=0u;b<d->nbuckets;++b)for(z=0u;z<d->buckets[b].nsel;++z)
+         if(d->buckets[b].sel[z].kind==11u){
+             const uint32_t last=d->buckets[b].sel[z].a;
+             int ok=last<d->nphases && d->buckets[b].nsel==1u && !d->buckets[b].by_interim;
+             for(q=0u;ok && q<=last;++q){
+                 const ExpCePhaseDef *ph=&d->phases[q];
+                 ok=ph->kind==EXP_CE_PHASE_TABLE && ph->groups && !ph->table.carry_stage &&
+                    !ph->joint_rounds && !ph->ncross && !ph->cross_tpl &&
+                    annual_points_equal(&ph->table,&d->phases[0].table);
+             }
+             if(!ok){snprintf(d->missing,sizeof d->missing,"phase_campaign_rest: ordinary non-carry tables required");return 0;}
+         }}
+
     if(d->nsuccessor_seed_order) {
         uint8_t joins[EXP_CE_MAX_ENTRANTS+1u],seen[EXP_CE_MAX_ENTRANTS+1u]={0};
         const uint32_t n=seeded_bracket_joins(d,joins);
@@ -6260,6 +6289,57 @@ static int phase_perf_better(const ExpCeTableRow *a,const ExpCeTableRow *b)
     if(a->goals_for!=b->goals_for)return a->goals_for>b->goals_for;
     return a->club.stable_club<b->club.stable_club;
 }
+/* Qualification order within the same reached phase. Exact PPG, then cumulative
+ * GD/GF. CE edition lot (same established draw mechanism); completed final_order
+ * is already serialized. Distinct club keys yield distinct xorshift inputs. */
+static uint64_t campaign_lot(const ExpCeEdition *e,uint32_t phase,uint32_t club)
+{
+    uint64_t s=draw_seed(e,phase)^UINT64_C(0x50504743414D5041)^
+        ((uint64_t)club*UINT64_C(0x9E3779B97F4A7C15));
+    return draw_next(&s);
+}
+static int campaign_ppg_better(const ExpCeEdition *e,uint32_t phase,
+                               const ExpCeTableRow *a,const ExpCeTableRow *b)
+{
+    const uint64_t x=(uint64_t)a->points*b->played,y=(uint64_t)b->points*a->played;
+    const int64_t da=(int64_t)a->goals_for-a->goals_against;
+    const int64_t db=(int64_t)b->goals_for-b->goals_against;
+    if(x!=y)return x>y;
+    if(da!=db)return da>db;
+    if(a->goals_for!=b->goals_for)return a->goals_for>b->goals_for;
+    return campaign_lot(e,phase,a->club.stable_club)<campaign_lot(e,phase,b->club.stable_club);
+}
+/* Add earlier ordinary stages once per candidate. Only candidates from the
+ * last reached phase enter this bucket; missing/duplicate membership fails closed. */
+static int campaign_add_previous(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
+                                 const ExpCeEdition *e,const ExpCeHost *host,
+                                 uint32_t phase,ExpCeTableRow *all,uint32_t n)
+{
+    uint32_t p,g,i,j;
+    for(i=0u;i<n;++i) {
+        if(!all[i].played)return 0;
+        for(j=0u;j<i;++j)if(ExpandedClubKey_Equal(all[i].club,all[j].club))return 0;
+    }
+    for(p=0u;p<phase;++p) {
+        uint8_t seen[EXP_CE_MAX_ENTRANTS]={0};
+        const ExpCePhaseDef *ph=&d->phases[p];
+        if(phase_complete(r,d,e,p)!=1)return 0;
+        for(g=1u;g<=ph->groups;++g) {
+            ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];uint32_t used=0u;
+            if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(p,g),&ph->table,
+                host?host->name_cmp:NULL,host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used))return 0;
+            for(i=0u;i<n;++i)for(j=0u;j<used;++j)if(ExpandedClubKey_Equal(all[i].club,rows[j].club)){
+                if(seen[i]++ || !rows[j].played ||
+                   UINT32_MAX-all[i].played<rows[j].played || UINT32_MAX-all[i].points<rows[j].points ||
+                   UINT32_MAX-all[i].goals_for<rows[j].goals_for || UINT32_MAX-all[i].goals_against<rows[j].goals_against)return 0;
+                all[i].played+=rows[j].played;all[i].points+=rows[j].points;
+                all[i].goals_for+=rows[j].goals_for;all[i].goals_against+=rows[j].goals_against;
+            }
+        }
+        for(i=0u;i<n;++i)if(seen[i]!=1u)return 0;
+    }
+    return 1;
+}
 static int bucket_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,ExpCeEdition *e,
                         const ExpCeHost *host)
 {
@@ -6313,7 +6393,7 @@ static int bucket_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,Exp
                     for(z=0;z<ns;++z)if(ExpandedClubKey_Equal(set[z],ir[q]))placed=1;
                     if(!placed){if(ns>=EXP_CE_MAX_ENTRANTS)return 0;set[ns++]=ir[q];}
                 }
-            } else if(kind==10u) {  /* v430 every club of TABLE phase a not placed: points per match, GD, GF */
+            } else if(kind==10u || kind==11u) {  /* phase rest: single-phase or cumulative PPG/GD/GF/lot */
                 const ExpCePhaseDef *ph=(a<d->nphases)?&d->phases[a]:NULL;
                 ExpCeTableRow all[EXP_CE_MAX_ENTRANTS],tmp;
                 uint32_t na=0u,g2,r2,z2,w;
@@ -6322,7 +6402,8 @@ static int bucket_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,Exp
                     ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];uint32_t used=0u;
                     if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(a,g2+1u),&ph->table,
                            host?host->name_cmp:NULL,host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&used))return 0;
-                    for(r2=0u;r2<used && na<EXP_CE_MAX_ENTRANTS;++r2)all[na++]=rows[r2];
+                    if(used>EXP_CE_MAX_ENTRANTS-na)return 0;
+                    for(r2=0u;r2<used;++r2)all[na++]=rows[r2];
                 }
                 w=0u;
                 for(r2=0u;r2<na;++r2) {
@@ -6332,9 +6413,12 @@ static int bucket_order(const ExpandedUniversalRegistry *r,const ExpCeDef *d,Exp
                     if(!placed)all[w++]=all[r2];
                 }
                 na=w;
+                if(kind==11u && (!na || phase_complete(r,d,e,a)!=1 ||
+                   !campaign_add_previous(r,d,e,host,a,all,na)))return 0;
                 for(r2=1u;r2<na;++r2) {
                     tmp=all[r2];z2=r2;
-                    while(z2>0u && phase_perf_better(&tmp,&all[z2-1u])) {all[z2]=all[z2-1u];--z2;}
+                    while(z2>0u && (kind==11u?campaign_ppg_better(e,a,&tmp,&all[z2-1u]):
+                       phase_perf_better(&tmp,&all[z2-1u]))) {all[z2]=all[z2-1u];--z2;}
                     all[z2]=tmp;
                 }
                 for(r2=0u;r2<na;++r2) {
@@ -12836,6 +12920,8 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                         else if(mjson_get_number(o2,svl,"$.interim[0]",&x)>0 && mjson_get_number(o2,svl,"$.interim[1]",&y)>0)kind=5;
                         else if(mjson_get_number(o2,svl,"$.table[0]",&x)>0 && mjson_get_number(o2,svl,"$.table[1]",&y)>0)kind=8;   /* rank y of the single-group TABLE phase x */
                         else if(mjson_get_number(o2,svl,"$.overall[0]",&x)>0 && mjson_get_number(o2,svl,"$.overall[1]",&y)>0)kind=9;   /* rank y over all groups of the TABLE phase x */
+                        else if(mjson_get_number(o2,svl,"$.phase_campaign_rest",&x)>0 &&
+                                x>=1 && x<=EXP_CE_MAX_PHASES && x==(uint32_t)x)kind=11;
                         else if(mjson_get_number(o2,svl,"$.phase_rest",&x)>0 && x>=1 && x<=EXP_CE_MAX_PHASES)kind=10;   /* every club of TABLE phase x not placed: points per match, GD, GF */
                         else {int rb=0;if(mjson_get_bool(o2,svl,"$.rest",&rb)>0 && rb){kind=6;x=0;}   /* v00.13.357 */
                             else if(mjson_get_bool(o2,svl,"$.qualified",&rb)>0 && rb){kind=7;x=0;}}   /* v00.13.360 */

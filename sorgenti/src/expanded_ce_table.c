@@ -506,7 +506,11 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
     if(rules->carry_stage && rules->carry_stage!=stage && n) {   /* split league or shared inter-group stage */
         TbCtx cc=c;
         TbRows tr;uint32_t z;
+        const HistoryRule *carried=NULL;
+        uint32_t carried_count=0u;
         cc.stage=rules->carry_stage;
+        if(EXP_CE_STAGE_GROUP(cc.stage)!=EXP_CE_CROSS_GROUP)
+            carried=history_find(edition,cc.stage);
         tb_rows(r,edition,cc.stage,&tr);
         for(z=0;z<TB_COUNT(tr,r);++z) {
             const ExpandedUniversalFixture *f;
@@ -516,6 +520,11 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             int hi,ai;
             i=TB_AT(tr,z);f=&r->fixtures[i];l=&r->ledger.entries[i];
             if(!fixture_in(&cc,f))continue;
+            if(carried && carried->count) {
+                if(!ExpandedFixtureKey_Equal(f->key,l->key) || f->key.replay ||
+                   l->state!=EXP_FIXTURE_PLAYED){tb_rows_free(&tr);return 0;}
+                if(l->score.flags&EXP_CE_SCORE_START_HISTORY)++carried_count;
+            }
             hi=row_find(rows,n,f->home);ai=row_find(rows,n,f->away);
             if(hi<0 && ai<0)continue;
             if(EXP_CE_STAGE_GROUP(cc.stage)==EXP_CE_CROSS_GROUP &&
@@ -531,6 +540,18 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
             row_apply(hi<0?&other[0]:&rows[hi],ai<0?&other[1]:&rows[ai],&s,rules);
         }
         tb_rows_free(&tr);
+        /* Split final groups carry the regular results AND their deductions.
+         * A deduction belongs to one source club; skip clubs in other groups. */
+        if(carried && carried->count) {
+            uint32_t j,k;
+            if(carried_count!=carried->played || carried->carry_stage)return 0;
+            for(j=0u;j<carried->count;++j){
+                for(k=0u;k<n && rows[k].club.stable_club!=carried->deductions[j].club;++k){}
+                if(k==n)continue;
+                if(rows[k].points<carried->deductions[j].points)return 0;
+                rows[k].points-=carried->deductions[j].points;
+            }
+        }
     }
     if(rules->carry_stage && EXP_CE_STAGE_GROUP(rules->carry_stage)==EXP_CE_CROSS_GROUP){
         const HistoryRule *x=history_find(edition,rules->carry_stage);

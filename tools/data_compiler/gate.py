@@ -157,6 +157,12 @@ def verdict(rep, comp_id, horizon_years, required_years=(), min_started=0):
                     return 'GATE_ERROR:missing/invalid format witness 2027'
                 if witness != 1:
                     return 'NOT_COMPLETED_FORMAT_WITNESS_2027'
+            if horizon_years >= 2 and comp_id in (861733377, 861733633):
+                witness = c.get('rules_witness_2026_2027')
+                if type(witness) is not int or witness not in (0, 1):
+                    return 'GATE_ERROR:missing/invalid Ecuador rules witness'
+                if witness != 1:
+                    return 'NOT_COMPLETED_RULES_WITNESS_2026_2027'
             if required_years or min_started:
                 rows = edition_evidence(c)
                 if rows is None:
@@ -390,6 +396,17 @@ def selftest():
     assert not report_cycle_ok(dict(cycle, seasons=1), 2)
     assert not report_cycle_ok(dict(cycle, definitions=2), 2)
     assert not report_cycle_ok(dict(cycle, dupes=False), 2)
+    for cid in (861733377, 861733633):
+        record = {'id': cid, 'editions': 2, 'completed': 2, 'archived': 2,
+                  'blocked': 0, 'format_witness_2027': 1}
+        doc = {'ok': True, 'competitions': [record]}
+        assert verdict(doc, cid, 2).startswith('GATE_ERROR')
+        record['rules_witness_2026_2027'] = 0
+        assert verdict(doc, cid, 2) == 'NOT_COMPLETED_RULES_WITNESS_2026_2027'
+        record['rules_witness_2026_2027'] = True
+        assert verdict(doc, cid, 2).startswith('GATE_ERROR')
+        record['rules_witness_2026_2027'] = 1
+        assert verdict(doc, cid, 2).startswith('CE_PASS')
     print('PASS gate verdicts / changed league IDs / per-edition witnesses / negative successor / baseline regressions / shared route report / format witness / full horizon')
 
 

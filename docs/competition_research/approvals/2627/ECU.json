@@ -243,7 +243,7 @@
   {
    "row": "_ecuadorLeague",
    "division": 1,
-   "definition": {
+   "replaceStartDeductionsFrom": [], "definition": {
     "name": "LigaPro Serie B",
     "match": {
      "bench": 12,
@@ -317,7 +317,7 @@
     "year": 2026,
     "cutoff": "2026-07-01",
     "prefixRounds": 14,
-    "results": {
+    "deductions": [{"club":"22 de Julio","points":6},{"club":"El Nacional","points":3},{"club":"Gualaceo","points":6},{"club":"Santo Domingo","points":3}], "results": {
      "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
      "path": [
       "leagueCutoffLedger20261209",
@@ -362,7 +362,7 @@
   {
    "row": "_ecuadorLeague",
    "division": 2,
-   "definition": {
+   "replaceFinalRankingFrom": [{"order":"FIXED","select":[{"table":[3,1]},{"table":[3,2]},{"table":[3,3]},{"table":[3,4]}]},{"order":"FIXED","select":[{"phase_rest":2}]},{"order":"FIXED","select":[{"phase_rest":1}]}], "definition": {
     "name": "Ascenso Nacional",
     "match": {
      "bench": 12,
@@ -532,53 +532,7 @@
       "MIGUEL ITURRALDE"
      ]
     },
-    "final_ranking": [
-     {
-      "order": "FIXED",
-      "select": [
-       {
-        "table": [
-         3,
-         1
-        ]
-       },
-       {
-        "table": [
-         3,
-         2
-        ]
-       },
-       {
-        "table": [
-         3,
-         3
-        ]
-       },
-       {
-        "table": [
-         3,
-         4
-        ]
-       }
-      ]
-     },
-     {
-      "order": "FIXED",
-      "select": [
-       {
-        "phase_rest": 2
-       }
-      ]
-     },
-     {
-      "order": "FIXED",
-      "select": [
-       {
-        "phase_rest": 1
-       }
-      ]
-     }
-    ]
+    "final_ranking": [{"order":"FIXED","select":[{"table":[3,1]},{"table":[3,2]}]},{"order":"FIXED","select":[{"phase_campaign_rest":3}]},{"order":"FIXED","select":[{"phase_campaign_rest":2}]},{"order":"FIXED","select":[{"phase_campaign_rest":1}]}]
    },
    "start": {
     "kind": "groups_listed",

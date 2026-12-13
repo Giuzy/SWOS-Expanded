@@ -17,7 +17,7 @@ int main(void) {
     for(unsigned i=11;i<32;i++)r[i].available=0;
     assert(ExpMd_Build(r,32,15,&o)&&o.count==11);
     /* squad limits: 4 foreigners and 3 over age in the nomination, 2 young starters */
-    const ExpMdLimits lim={4,3,2,69,20,28,0,0,0,0};
+    const ExpMdLimits lim={4,3,2,69,20,28,0,0,0,0,0,0,0,0};
     for(unsigned i=0;i<32;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
     for(unsigned i=1;i<=7;i++)r[i].flags=EXP_MD_FOREIGN;
     for(unsigned i=8;i<=12;i++)r[i].flags=EXP_MD_VETERAN;
@@ -32,7 +32,7 @@ int main(void) {
     for(unsigned i=0;i<30;i++)r[i].flags=EXP_MD_FOREIGN;
     assert(!ExpMd_BuildLimited(r,30,12,&lim,&o) && ExpMd_Build(r,30,12,&o));
     /* Chile Segunda: the nomination of 18 holds 4 under 25, one of them under 21 */
-    {const ExpMdLimits seg={EXP_MD_NO_MAX,EXP_MD_NO_MAX,0,71,0,255,4,25,1,21};
+    {const ExpMdLimits seg={EXP_MD_NO_MAX,EXP_MD_NO_MAX,0,71,0,255,4,25,1,21,0,0,0,0};
      for(unsigned i=0;i<30;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
      r[2].flags=EXP_MD_SQUAD_YOUNG;
      r[24].flags=r[25].flags=r[26].flags=r[27].flags=EXP_MD_SQUAD_YOUNG;
@@ -42,5 +42,28 @@ int main(void) {
      for(unsigned i=0;i<o.count;i++){const uint8_t g=r[o.order[i]].flags;
          if(g&EXP_MD_SQUAD_YOUNG)++y;if(g&EXP_MD_JUNIOR)++j;}
      assert(y==4 && j==1);}
+    {const ExpMdLimits strict={.max_foreign=2,.max_veteran=EXP_MD_NO_MAX,.min_young=3,
+                               .strict_limits=1,.young_birth_from=2006};
+     for(unsigned i=0;i<30;i++)r[i]=(ExpMdCandidate){(uint8_t)i,(uint8_t)(i==0||i==17?0:6),1,0};
+     r[1].flags=r[2].flags=r[3].flags=EXP_MD_FOREIGN;
+     r[24].flags=r[25].flags=r[26].flags=EXP_MD_YOUNG;
+     r[29].flags=EXP_MD_FOREIGN_UNKNOWN|EXP_MD_AGE_UNKNOWN;
+     assert(ExpMd_BuildLimited(r,30,12,&strict,&o));
+     unsigned f=0,y=0;
+     for(unsigned i=0;i<o.count;i++){unsigned g=r[o.order[i]].flags;assert(!(g&EXP_MD_FOREIGN_UNKNOWN));
+         if(g&EXP_MD_FOREIGN)++f;if(i<11&&(g&EXP_MD_YOUNG))++y;}
+     assert(f==2 && y==3);
+     r[26].available=0;assert(!ExpMd_BuildLimited(r,30,12,&strict,&o));
+     r[26].available=1;r[26].flags=EXP_MD_AGE_UNKNOWN;assert(!ExpMd_BuildLimited(r,30,12,&strict,&o));
+     assert(ExpMd_YouthEligible(&strict,2006,2026) && ExpMd_YouthEligible(&strict,2007,2026));
+     assert(!ExpMd_YouthEligible(&strict,2005,2026) && !ExpMd_YouthEligible(&strict,0,2026));
+     assert(!ExpMd_YouthEligible(&strict,2027,2026));
+     assert(ExpMd_YouthChangeAllowed(3,3,1,1,0));
+     assert(!ExpMd_YouthChangeAllowed(3,3,1,0,0));
+     assert(ExpMd_YouthChangeAllowed(3,4,1,0,0));
+     assert(ExpMd_YouthChangeAllowed(3,3,0,0,0));
+     assert(ExpMd_YouthChangeAllowed(3,2,1,0,1));
+     assert(!ExpMd_YouthChangeAllowed(3,2,1,0,0));
+     assert(!ExpMd_YouthChangeAllowed(3,0,1,0,1));}
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

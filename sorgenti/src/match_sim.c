@@ -148,9 +148,12 @@ static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out
           if(ExpandedUniversal_MatchdaySuspended(team,(unsigned)idx)){r[i].available=0u;suspended[i]=1u;} }
 #endif
     }
-    /* A squad the limits cannot field still plays: they never block a fixture. */
-    if(ExpMd_BuildLimited(r,limit,bench,s_md_limits,out) ||
-       (s_md_limits && ExpMd_Build(r,limit,bench,out)))return 1;
+    /* A strict profile never silently drops its rules or reinstates unavailable
+     * players. Legacy profiles keep their current behavior. No strict profile
+     * may be activated without validated identity data and a legal XI policy. */
+    if(ExpMd_BuildLimited(r,limit,bench,s_md_limits,out))return 1;
+    if(s_md_limits && s_md_limits->strict_limits)return 0;
+    if(s_md_limits && ExpMd_Build(r,limit,bench,out))return 1;
     /* Fewer than 11 available players (injuries, suspensions: a national team, a thin squad): the match is
      * never blocked. First the injured are fielded (suspensions still respected), then, if even that is not
      * enough, everyone who exists on the roster. */
@@ -564,16 +567,7 @@ static void AssignSimulatedGoalsToScorers(TeamFileEx *team, uint8_t *remapTable,
     }
 }
 
-/* v00.13.355 read-only witness of the cards the ORIGINAL QUICK routine below
- * assigns (no change to the OG behaviour): per team, new yellow bookings
- * (accumulation bits 2-4 raised) count 1, a new suspension (bits 0-1 set to 2)
- * counts 3. s_quickDiscSeen marks a team whose status pass really ran, so a
- * skipped team (training, user-controlled, testers' rule) stays UNKNOWN and
- * never gets an artificial clean record. */
-static uint16_t s_quickDisc[2];
-static uint16_t s_quickRed[2];
-/* v00.13.359 per-player cards of the QUICK status pass (side, file index) */
-static uint8_t s_qpcN,s_qpcSide[24],s_qpcYellow[24],s_qpcRed[24];
+/* QUICK exposes original scorer events, but status deltas are not card events. */
 int MatchSim_QuickScorers(TeamFileEx **team,uint8_t *idx,unsigned cap)
 {
     unsigned i;
@@ -585,12 +579,10 @@ uint8_t MatchSim_QuickGoalCount(unsigned side,unsigned file_slot)
     if(side>1u || file_slot>=32u)return 0u;
     return (side?_team2GoalCounterByPlayer:_team1GoalCounterByPlayer)[file_slot];
 }
-static uint16_t s_qpcPlayer[24];
 int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uint8_t *red,unsigned cap)
 {
-    unsigned i;
-    for(i=0;i<s_qpcN && i<cap;++i){side[i]=s_qpcSide[i];player[i]=s_qpcPlayer[i];yellow[i]=s_qpcYellow[i];red[i]=s_qpcRed[i];}
-    return (int)i;
+    (void)side;(void)player;(void)yellow;(void)red;(void)cap;
+    return 0; /* no certified card events from the original QUICK status pass */
 }
 /* v00.13.355 (user 28/11/2026): set ONLY by the universal 2627 QUICK path.
  * The OG status passes (injuries / cards / their decay, injured-player
@@ -599,18 +591,16 @@ int MatchSim_QuickPlayerCards(uint8_t *side,uint16_t *player,uint8_t *yellow,uin
  * advantage for the CPU. 0 everywhere else: OG behaviour unchanged. */
 uint8_t g_expQuickStatusComputer;
 #define EXP_SKIP_STATUS(t) ((t)->team.teamControls == 1 && !g_expQuickStatusComputer)
-static uint8_t s_quickDiscSeen[2];
+/* Injury severity and a suspension status are not a yellow/red event log.
+ * UNKNOWN is not a clean record. Keep the existing API and original OG RNG,
+ * statuses, results and scorer behavior unchanged. */
 int MatchSim_QuickDiscipline(uint16_t *home, uint16_t *away)
 {
-    if (!s_quickDiscSeen[0] || !s_quickDiscSeen[1]) return 0;
-    if (home) *home = s_quickDisc[0];
-    if (away) *away = s_quickDisc[1];
-    return 1;
+    (void)home;(void)away;return 0;
 }
 void MatchSim_QuickReds(uint16_t *home, uint16_t *away)
 {
-    if (home) *home = s_quickRed[0];
-    if (away) *away = s_quickRed[1];
+    (void)home;(void)away; /* valid only when QuickDiscipline reports known */
 }
 
 /* ================================================================
@@ -618,14 +608,12 @@ void MatchSim_QuickReds(uint16_t *home, uint16_t *away)
  * Applies random injury/card/status changes to players after simulation.
  * ================================================================ */
 static void ApplyRandomPlayerStatusAfterSim(TeamFileEx *team, uint8_t *remapTable) {
-    const int discSide = team == viewResultTeam1Ptr ? 0 : 1;
     if (_trainingGame) return;
     if (EXP_SKIP_STATUS(team)) return;
     /* The testers' rule (test_rules.h): never assign post-match injuries / cards, so
      * the tester can VIEW RESULT through a season without substitution prompts. */
     if (TestRules_NoInjuriesCards())
         return;
-    s_quickDiscSeen[discSide] = 1;
 
     /* Get number of available players */
     uint32_t result = GetNumberOfAvailablePlayers((uint8_t *)team, -1, 0);
@@ -765,19 +753,6 @@ static void ApplyRandomPlayerStatusAfterSim(TeamFileEx *team, uint8_t *remapTabl
         /* Apply new injury bits (loc_122396) */
         {
             uint8_t val = playerRec->cardsInjuries;
-            {   /* v00.13.355 discipline witness (read-only) */
-                const unsigned oldY = (unsigned)(val & 0x1C) >> 2, newY = (unsigned)(d1 & 0x1C) >> 2;
-                const int y = newY > oldY, rd = (val & 0x03) != 2 && (cardBits & 0x03) == 2;
-                if (y) s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + (newY - oldY));
-                if (rd) {
-                    s_quickDisc[discSide] = (uint16_t)(s_quickDisc[discSide] + 3u);
-                    ++s_quickRed[discSide];
-                }
-                if ((y || rd) && s_qpcN < 24u) {
-                    s_qpcSide[s_qpcN] = (uint8_t)discSide; s_qpcPlayer[s_qpcN] = d2;
-                    s_qpcYellow[s_qpcN] = (uint8_t)(y && !rd ? 1u : 0u); s_qpcRed[s_qpcN] = (uint8_t)rd; ++s_qpcN;
-                }
-            }
             val = (val & ~0x1C) | (uint8_t)(d1 & 0x1C);
             playerRec->cardsInjuries = val;
 
@@ -1159,11 +1134,7 @@ void CalculateViewResult(DIYCompetition *ctx, uint16_t modeFlag,
     viewResultStatColumnIndex = statColumnIndex;
     viewResultTeam1Ptr = team1;
     viewResultTeam2Ptr = team2;
-    s_quickDisc[0] = s_quickDisc[1] = 0;
-    s_quickRed[0] = s_quickRed[1] = 0;
-    s_qpcN = 0;
     s_qgN = 0;
-    s_quickDiscSeen[0] = s_quickDiscSeen[1] = 0;
 
     /* Clear goal counters (32 bytes each) — longword stores to avoid
      * GCC generating memset calls (no libc). */

@@ -251,18 +251,21 @@ static uint8_t squad_flags(const PlayerFile *pf)
     uint8_t flags=0u;
     uint32_t key;
     /* a TEST player is not a person: never a foreigner, never an age */
-    if(!strncmp((const char *)pf->playerName,"TEST",5))return 0u;
+    if(!strncmp((const char *)pf->playerName,"TEST",5))return s_squad_limits.strict_limits?
+        (EXP_MD_FOREIGN_UNKNOWN|EXP_MD_AGE_UNKNOWN):0u;
     if(nationality!=s_squad_limits.home_nationality)flags|=EXP_MD_FOREIGN;
     key=birth_key((const char *)pf->playerName,nationality);
     for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key) {
         const unsigned age=s_squad_season>s_births[i].year?(unsigned)(s_squad_season-s_births[i].year):0u;
-        if(age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
+        if(s_squad_limits.strict_limits && s_births[i].year>s_squad_season)return flags|EXP_MD_AGE_UNKNOWN;
+        if(s_squad_limits.strict_limits?ExpMd_YouthEligible(&s_squad_limits,s_births[i].year,s_squad_season):
+           age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
         if(age<=s_squad_limits.squad_young_age)flags|=EXP_MD_SQUAD_YOUNG;
         if(age<=s_squad_limits.junior_age)flags|=EXP_MD_JUNIOR;
         if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
-        break;
+        return flags;
     }
-    return flags;
+    return flags|(s_squad_limits.strict_limits?EXP_MD_AGE_UNKNOWN:0u);
 }
 static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *home,TeamFileEx *away,
                           unsigned bench,int16_t mode)
@@ -275,7 +278,8 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
         birth_load();
         s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
                                      l.young_age,l.veteran_age,l.squad_min_young,l.squad_young_age,
-                                     l.squad_min_junior,l.junior_age,l.bench_young_only};
+                                     l.squad_min_junior,l.junior_age,l.bench_young_only,l.strict_limits,
+                                     l.young_birth_from,l.young_birth_to};
         s_squad_season=start.year;
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
     }
@@ -710,13 +714,9 @@ static void pd_mark(const ExpandedUniversalFixture *f,TeamFileEx *home,TeamFileE
 static uint8_t s_pd_path;   /* 0 no OG match, 1 QUICK, 2 50 Hz (cards source) */
 static void pd_witness_quick(ExpandedUniversalMatchWitness *w)
 {
-    uint16_t pl[EXP_WITNESS_MAX_PCARDS];
-    unsigned i;
-    w->npcards=(uint8_t)MatchSim_QuickPlayerCards(w->pc_side,pl,w->pc_yellow,w->pc_red,EXP_WITNESS_MAX_PCARDS);
-    for(i=0;i<w->npcards;++i) {
-        w->pc_player[i]=pl[i];
-        if(w->pc_red[i])w->pc_red[i]=2u;   /* the OG quick dismissal has no type: a red card */
-    }
+    /* The original QUICK status pass does not certify individual cards or
+     * dismissal type. OG status changes still take place in match_sim.c. */
+    w->npcards=0u;
 }
 static void pd_witness_50hz(ExpandedUniversalMatchWitness *w)
 {

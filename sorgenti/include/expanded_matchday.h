@@ -9,10 +9,10 @@ typedef struct { uint8_t id,role,available,flags; } ExpMdCandidate;
  * substitutions; the minimum is asked of the XI. 255 = no maximum. */
 /* Chile Segunda (user 11/12/2026): two minima asked of the whole nomination, e.g. 3 under 25
  * plus 1 under 21 = squad_min_young 4 (age <= squad_young_age) of which squad_min_junior 1. */
-enum { EXP_MD_FOREIGN=1, EXP_MD_VETERAN=2, EXP_MD_YOUNG=4, EXP_MD_SQUAD_YOUNG=8, EXP_MD_JUNIOR=16, EXP_MD_NO_MAX=255 };
+enum { EXP_MD_FOREIGN=1, EXP_MD_VETERAN=2, EXP_MD_YOUNG=4, EXP_MD_SQUAD_YOUNG=8, EXP_MD_JUNIOR=16, EXP_MD_FOREIGN_UNKNOWN=32, EXP_MD_AGE_UNKNOWN=64, EXP_MD_NO_MAX=255 };
 typedef struct { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
                  squad_min_young,squad_young_age,squad_min_junior,junior_age,
-                 bench_young_only; } ExpMdLimits;   /* Colombia 7+2: bench places only a player of
+                 bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; } ExpMdLimits;   /* Colombia 7+2: bench places only a player of
                                                      * age <= squad_young_age may take; else empty */
 typedef struct { uint8_t order[EXP_MD_CAP],count; } ExpMdOrder;
 /* The order of the candidates is the nominated roster order. Keep every
@@ -20,6 +20,9 @@ typedef struct { uint8_t order[EXP_MD_CAP],count; } ExpMdOrder;
  * role first. Only one goalkeeper in the XI. A shorter bench is legal. */
 static inline int ExpMd_Fits(const ExpMdLimits *l,uint8_t flags,const unsigned *count)
 {
+    if(l && l->strict_limits &&
+       ((l->max_foreign!=EXP_MD_NO_MAX && (flags&EXP_MD_FOREIGN_UNKNOWN)) ||
+        (l->max_veteran!=EXP_MD_NO_MAX && (flags&EXP_MD_AGE_UNKNOWN))))return 0;
     return !l || ((!(flags&EXP_MD_FOREIGN) || count[0]<l->max_foreign) &&
                   (!(flags&EXP_MD_VETERAN) || count[1]<l->max_veteran));
 }
@@ -108,7 +111,36 @@ static inline int ExpMd_BuildLimited(const ExpMdCandidate *r,unsigned n,unsigned
         }
         out->order[out->count++]=a.id;used|=UINT32_C(1)<<a.id;ExpMd_Count(a.flags,count);
     }
+    if(l && l->strict_limits) {
+        unsigned young=0,sy=0,junior=0;
+        for(unsigned j=0;j<n;++j) {
+            if(r[j].id>=EXP_MD_CAP || !(used&(UINT32_C(1)<<r[j].id)))continue;
+            if(r[j].flags&EXP_MD_SQUAD_YOUNG)++sy;
+            if(r[j].flags&EXP_MD_JUNIOR)++junior;
+        }
+        for(unsigned i=0;i<EXP_MD_XI;++i)if(r[xi[i]].flags&EXP_MD_YOUNG)++young;
+        if(young<l->min_young || sy<l->squad_min_young || junior<l->squad_min_junior)return 0;
+    }
     return 1;
+}
+/* An edition may specify an explicit birth-year interval instead of an age.
+ * Unknown or future birth years never prove eligibility. */
+static inline int ExpMd_YouthEligible(const ExpMdLimits *l,unsigned birth,unsigned edition)
+{
+    if(!l || birth<1900u || birth>edition)return 0;
+    if(l->young_birth_from || l->young_birth_to)
+        return (!l->young_birth_from || birth>=l->young_birth_from) &&
+               (!l->young_birth_to || birth<=l->young_birth_to);
+    return edition-birth<=l->young_age;
+}
+/* Pure rule for a proposed change, not a match-event generator. A caller
+ * must establish the actual XI and any regulation-defined exemption. */
+static inline int ExpMd_YouthChangeAllowed(unsigned minimum,unsigned on_pitch,
+                                           unsigned outgoing,unsigned incoming,unsigned released)
+{
+    if(minimum>EXP_MD_XI || on_pitch>EXP_MD_XI || outgoing>1u || incoming>1u ||
+       outgoing>on_pitch || released>1u)return 0;
+    return released || !minimum || on_pitch-outgoing+incoming>=minimum;
 }
 static inline int ExpMd_Build(const ExpMdCandidate *r,unsigned n,unsigned bench,ExpMdOrder *out)
 {

@@ -790,7 +790,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
 /* 1 = this definition limits the nominated squad. */
 struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
     squad_min_young,squad_young_age,squad_min_junior,junior_age,
-    bench_young_only; };  /* the last five are optional: minima of the nomination, reserved young bench places */
+    bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; }; /* opt-in strict nomination and explicit birth cohort */
 int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);

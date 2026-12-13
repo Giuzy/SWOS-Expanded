@@ -12127,7 +12127,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
         if(d->world!=world || s_nsquad_limits>=64u)return -1;
         s_squad_limits[s_nsquad_limits].def=d->id;
         s_squad_limits[s_nsquad_limits].limits=(struct ExpCeSquadLimits){(uint8_t)v[0],(uint8_t)v[1],
-            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u};
+            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u,0u,0u,0u};
         {   double m[5]={0,0,0,0,0};
             for(i=0u;i<5u;++i)
                 if(mjson_get_number(o,ol,s_squad_minima[i],&m[i])>0 && (m[i]<0 || m[i]>255))return -1;
@@ -12136,6 +12136,24 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
             s_squad_limits[s_nsquad_limits].limits.squad_min_junior=(uint8_t)m[2];
             s_squad_limits[s_nsquad_limits].limits.junior_age=(uint8_t)m[3];
             s_squad_limits[s_nsquad_limits].limits.bench_young_only=(uint8_t)m[4];
+        }
+        {   /* Opt-in, never silently applied to legacy profiles. */
+            uint32_t strict=0u,from=0u,to=0u;
+            const char *x=NULL;int xl=0;
+            if(mjson_find(o,ol,"$.strict_limits",&x,&xl)!=MJSON_TOK_INVALID &&
+               !ranked_number(o,ol,"$.strict_limits",0u,1u,&strict))return -1;
+            if(mjson_find(o,ol,"$.young_birth_from",&x,&xl)!=MJSON_TOK_INVALID &&
+               !ranked_number(o,ol,"$.young_birth_from",1900u,2200u,&from))return -1;
+            if(mjson_find(o,ol,"$.young_birth_to",&x,&xl)!=MJSON_TOK_INVALID &&
+               !ranked_number(o,ol,"$.young_birth_to",1900u,2200u,&to))return -1;
+            if((from && to && from>to) || ((from || to) && !strict))return -1;
+            if(strict) {
+                if(v[2]>11.0)return -1;
+                for(i=0u;i<6u;++i)if(v[i]!=(double)(uint8_t)v[i])return -1;
+            }
+            s_squad_limits[s_nsquad_limits].limits.strict_limits=(uint8_t)strict;
+            s_squad_limits[s_nsquad_limits].limits.young_birth_from=(uint16_t)from;
+            s_squad_limits[s_nsquad_limits].limits.young_birth_to=(uint16_t)to;
         }
         ++s_nsquad_limits;
         {   /* "also": cups and second tournaments of the same regulation use the league's limits */
@@ -12843,12 +12861,24 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                 if(mjson_find(c,vl,"$.promotion_exclude",&pe,&pel)!=MJSON_TOK_ARRAY) {
                     if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"promotion_exclude");
                 } else
-                    while((off3=mjson_next(pe,pel,off3,&k3,&kl3,&v3,&vl3,&t3))>0 && d->promo_excl_n<8u) {
-                        char ck[24];ExpandedClubKey kk;
-                        if(t3!=MJSON_TOK_STRING || vl3<5 || vl3>=26)continue;
+                    while((off3=mjson_next(pe,pel,off3,&k3,&kl3,&v3,&vl3,&t3))>0) {
+                        char ck[24],canonical[24];ExpandedClubKey kk;
+                        unsigned q;
+                        if(d->promo_excl_n>=sizeof d->promo_excl/sizeof d->promo_excl[0] ||
+                           t3!=MJSON_TOK_STRING || vl3<5 || vl3>=26){off3=-1;break;}
                         memcpy(ck,pe+v3+1,(size_t)vl3-2u);ck[vl3-2]=0;
-                        if(parse_club(ck,world,&kk))d->promo_excl[d->promo_excl_n++]=(uint32_t)kk.stable_club;
+                        if(!parse_club(ck,world,&kk)){off3=-1;break;}
+                        snprintf(canonical,sizeof canonical,"%u:%u",(unsigned)(kk.stable_club>>16),
+                                 (unsigned)(kk.stable_club&65535u));
+                        if(strcmp(ck,canonical)){off3=-1;break;}
+                        for(q=0u;q<d->promo_excl_n;++q)if(d->promo_excl[q]==kk.stable_club)break;
+                        if(q<d->promo_excl_n){off3=-1;break;}
+                        d->promo_excl[d->promo_excl_n++]=(uint32_t)kk.stable_club;
                     }
+                if(off3<0) {
+                    d->promo_excl_n=0u;
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"promotion_exclude: invalid, duplicate or capacity");
+                }
             }
         }
         if(!d->nphases && !d->missing[0])

@@ -456,7 +456,8 @@
 /* v429: CAF reconstructed seams widened and excluded from display focus. Windows NP. */
 /* v430 candidate: explicit successor seed permutation; preserve first edition and existing CAR entrant fields. */
 /* v431: opt-in cumulative campaign qualification order, persistent edition lot. Windows NP. */
-#define SWOS_EXPANDED_VERSION "00.13.431"
+/* v432: strict squad-rule preparation; QUICK card evidence and affiliate compensation kernel. */
+#define SWOS_EXPANDED_VERSION "00.13.432"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

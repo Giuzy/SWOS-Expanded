@@ -78,9 +78,38 @@ void swos_io_free(void *p){free(p);}
 WorldId World_Current(void){return WORLD_2627;}
 const char *World_Tag(void){return "2627";}
 uint16_t _teamsCountryNumbers[256]={[255]=2313u};
-uint8_t World_FileCountry(uint8_t f){return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f==107u?48u:f==108u?49u:f;}   /* 101 = England, 102 = Australia */   /* file 100 = Italy's second team file */
-uint16_t World_Slot(uint8_t f,uint8_t o){return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u||f==107u||f==108u?256u:0u)+o);}
-uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==45u && slot>=256u)return (uint16_t)((105u<<8)|(slot&255u));
+/* world_manifest.c registers ranges through world.c; these isolated tests own that registry. A manifest
+ * segment (any country, any file number) is registered here, so the key of its clubs is the country's
+ * 256*segment + ordinal as in the runtime: no per-country table to extend. */
+static uint8_t s_gateSegOwner[256],s_gateSegIndex[256],s_gateSegCount[256];
+int World_ExtRegister(uint8_t f,uint16_t n){(void)f;(void)n;return 1;}
+int World_SegRegister(uint8_t c,uint8_t f,uint16_t n)
+{
+    (void)n;
+    if(f==c || s_gateSegOwner[f] || s_gateSegCount[c]>=255u)return 0;
+    s_gateSegOwner[f]=(uint8_t)(c+1u);
+    s_gateSegIndex[f]=++s_gateSegCount[c];
+    return 1;
+}
+uint8_t World_FileCountry(uint8_t f)
+{
+    if(s_gateSegOwner[f])return (uint8_t)(s_gateSegOwner[f]-1u);
+    return f==100u?20u:f==101u?8u:f==102u?44u:f==104u?43u:f==105u?45u:f==106u?46u:f==107u?48u:f==108u?49u:f;
+}
+uint16_t World_Slot(uint8_t f,uint8_t o)
+{
+    if(s_gateSegOwner[f])return (uint16_t)(256u*s_gateSegIndex[f]+o);
+    return (uint16_t)((f==100u||f==101u||f==102u||f==104u||f==105u||f==106u||f==107u||f==108u?256u:0u)+o);
+}
+uint16_t World_SlotTeam(uint8_t c,uint16_t slot)
+{
+    uint32_t f;
+    if(slot>=256u)
+        for(f=0u;f<256u;++f)
+            if(s_gateSegOwner[f] && (uint8_t)(s_gateSegOwner[f]-1u)==c &&
+               s_gateSegIndex[f]==(uint8_t)(slot>>8))
+                return (uint16_t)((f<<8)|(slot&255u));
+    if(c==45u && slot>=256u)return (uint16_t)((105u<<8)|(slot&255u));
     if(c==46u && slot>=256u)return (uint16_t)((106u<<8)|(slot&255u));
     if(c==48u && slot>=256u)return (uint16_t)((107u<<8)|(slot&255u));
     if(c==49u && slot>=256u)return (uint16_t)((108u<<8)|(slot&255u));
@@ -88,7 +117,8 @@ uint16_t World_SlotTeam(uint8_t c,uint16_t slot){if(c==45u && slot>=256u)return 
     if(c==8u && slot>=256u)return (uint16_t)((101u<<8)|(slot&255u));
     if(c==44u && slot>=256u)return (uint16_t)((102u<<8)|(slot&255u));
     if(c==43u && slot>=256u)return (uint16_t)((104u<<8)|(slot&255u));
-    return (uint16_t)(((uint16_t)c<<8)|slot);}
+    return (uint16_t)(((uint16_t)c<<8)|slot);
+}
 uint16_t World_FirstYear(void){return 2026u;}
 /* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a
  * candidate data tree (default: the repository root, as before). */
@@ -442,12 +472,17 @@ static void verify_first_season(void)
     free(cd);
     for(k=0;k<ExpandedUniversalJsonLeagues_Count();++k) {
         ExpandedUniversalJsonLeague L;
-        const uint32_t comp=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
-        uint32_t count=0u,per[512]={0};
-        uint32_t clubs[512],nc=0u,j;
-        int32_t last=INT32_MIN,wlast;
+        uint32_t comp=0u;
+        const ExpCeDef *ldef;
+        uint32_t count=0u,per[512]={0},per0[512]={0},cgrp[512]={0};
+        uint32_t clubs[512],nc=0u,j,g,gsz[EXP_CE_MAX_GROUPS]={0},gfix[EXP_CE_MAX_GROUPS]={0},before0=0u,sbad=0u;
+        uint64_t *pk=malloc((size_t)n*sizeof *pk);uint32_t pkn=0u;
+        assert(pk);
+        int32_t last=INT32_MIN,last0=INT32_MIN,wlast;
+        int special_case=0;
         ExpandedWorldDate wd;
-        if(!ExpandedUniversalJsonLeagues_At(k,&L) || !L.has_calendar)continue;
+        if(!ExpandedUniversalJsonLeagues_At(k,&L) || !L.has_calendar){free(pk);continue;}
+        comp=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
         {   const uint32_t cid=ExpCe_LeagueCompetitionId(L.country,L.comp_id,L.division);
             for(i=0;i<n;++i) {
                 const ExpandedUniversalFixture *f=&R()->fixtures[i];
@@ -458,13 +493,28 @@ static void verify_first_season(void)
                 for(q=0;q<2u;++q) {
                     const uint32_t c=q?f->away.stable_club:f->home.stable_club;
                     for(j=0;j<nc && clubs[j]!=c;++j){}
-                    if(j==nc){assert(nc<512u);clubs[nc++]=c;}
+                    if(j==nc){assert(nc<512u);clubs[nc++]=c;per[j]=per0[j]=cgrp[j]=0;}
                     ++per[j];
+                    if(EXP_CE_STAGE_PHASE(f->key.stage)==0u) {          /* first phase: its own format */
+                        const uint32_t gg=EXP_CE_STAGE_GROUP(f->key.stage)?EXP_CE_STAGE_GROUP(f->key.stage):1u;
+                        if(gg<=EXP_CE_MAX_GROUPS) {
+                            if(!per0[j]){cgrp[j]=gg;++gsz[gg-1u];}
+                        }
+                        ++per0[j];
+                    }
+                }
+                if(EXP_CE_STAGE_PHASE(f->key.stage)==0u) {              /* one fixture once, not once per club */
+                    const uint32_t gg=EXP_CE_STAGE_GROUP(f->key.stage)?EXP_CE_STAGE_GROUP(f->key.stage):1u;
+                    if(gg<=EXP_CE_MAX_GROUPS)++gfix[gg-1u];
+                    if(f->day_index<D(2026,7,1))++before0;
+                    if(f->day_index>last0)last0=f->day_index;
+                    {   const uint64_t a=f->home.stable_club,b=f->away.stable_club;
+                        if(pkn<n)pk[pkn++]=a<b?(a<<32)|b:(b<<32)|a;}
                 }
             }
         }
         (void)comp;
-        if(!count)continue;
+        if(!count){free(pk);continue;}
         ++leagues;
         {   /* the edition window that starts on/after START; seasons already under way at START (or with extra
              * rounds / regional rules) are reported, not asserted: part of their games are in the past */
@@ -475,29 +525,99 @@ static void verify_first_season(void)
                 fd=(ExpandedWorldDate){yy,L.first_month,L.first_day};
                 if(ExpandedWorld_DateToIndex(fd,&fidx) && fidx>=D(2026,7,2))break;
             }
-            if(yy>2027u || L.extras.rounds || yy!=2026u) {++special;--leagues;continue;}
+            special_case = (yy>2027u || L.extras.rounds || yy!=2026u);
             wd=(ExpandedWorldDate){(uint16_t)(yy+L.last_year_offset),L.last_month,L.last_day};
         }
         assert(ExpandedWorld_DateToIndex(wd,&wlast));
-        if(nc!=L.declared_clubs || count!=nc*(nc-1u)*(L.meetings?L.meetings:2u)/2u || last>wlast) {
-            static unsigned shown;
+        ldef=ExpCe_Definition(comp);
+        const uint32_t bad_before=bad;
+        if(!ldef) {
             ++bad;
-            if(shown++<8u) {
-                ExpandedWorldDate ld={0};
-                (void)ExpandedWorld_IndexToDate(last,&ld);
-                printf("[first-season] VIOLATION country=%u comp=%u div=%u clubs=%u declared=%u games=%u expected=%u meetings=%u last=%04u-%02u-%02u window_last=%04u-%02u-%02u\n",
-                       (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division,(unsigned)nc,(unsigned)L.declared_clubs,
-                       (unsigned)count,(unsigned)(nc*(nc-1u)*(L.meetings?L.meetings:2u)/2u),(unsigned)L.meetings,
-                       (unsigned)ld.year,(unsigned)ld.month,(unsigned)ld.day,(unsigned)wd.year,(unsigned)wd.month,(unsigned)wd.day);
+            fprintf(stderr,"[first-season] VIOLATION country=%u comp=%u div=%u definition missing\n",
+                    (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division);
+            continue;
+        }
+        {   /* the FIRST phase's own format: a single table, a grouped stage or the regular stage of a split.
+             * These assertions replace the single-round-robin arithmetic that does not apply to grouped/split
+             * seasons; the whole-season check (last date, declared clubs, total games) remains only for a
+             * plain single-phase league starting with the season. */
+            const ExpCePhaseDef *ph0=&ldef->phases[0];
+            const uint32_t groups=ph0->groups?ph0->groups:1u;
+            const uint32_t meetings=ph0->meetings?ph0->meetings:(L.meetings?L.meetings:1u);
+            uint32_t expected=0u,maxsz=nc;
+            if(special_case) {
+                /* season already under way at START (or extra rounds): the first season is only the part the
+                 * planner can still schedule. Assert what the format still requires: no fixture before START,
+                 * every declared club present, never more games than its format allows. */
+                /* the part still generated can never ask a club for more than a full round robin */
+                const uint32_t bound=(nc?nc-1u:0u)*meetings+(L.extras.rounds?8u:0u);
+                if(nc!=L.declared_clubs)sbad|=2u;
+                for(j=0;j<nc;++j)
+                    if(!per0[j] || per0[j]>bound)sbad|=4u;
+                {   /* no pairing more often than the format asks, even in the part already played */
+                    uint32_t q2,run=1u;
+                    qsort(pk,pkn,sizeof *pk,cmp_u64);
+                    for(q2=1u;q2<pkn;++q2) {
+                        if(pk[q2]==pk[q2-1u])++run;
+                        else run=1u;
+                        if(run>(uint32_t)meetings){sbad|=16u;break;}
+                    }
+                }
+                if(sbad)++bad;
+                ++special;
+            } else {
+                if(groups==1u) {
+                    expected=nc*(nc-1u)/2u*meetings;
+                    for(j=0;j<nc;++j)if(per0[j]!=(nc-1u)*meetings)++bad;
+                } else {
+                    for(g=0;g<groups && g<EXP_CE_MAX_GROUPS;++g) {
+                        if(gsz[g]<2u)continue;
+                        expected+=gsz[g]*(gsz[g]-1u)/2u*meetings;
+                    }
+                    for(j=0;j<nc;++j) {
+                        const uint32_t gg=cgrp[j]?cgrp[j]-1u:0u;
+                        if(!cgrp[j] || gsz[gg]<2u || per0[j]!=(gsz[gg]-1u)*meetings)++bad;
+                    }
+                }
+                if(!L.extras.rounds && expected) {   /* exact phase-0 games of the stated format */
+                    uint32_t sum=0u;
+                    for(g=0;g<groups && g<EXP_CE_MAX_GROUPS;++g)sum+=gfix[g];
+                    if(sum!=expected)++bad;
+                } else if(L.extras.rounds) {        /* extra rounds: equal club counts, every pair within the limit */
+                    uint32_t first_count=per0[0];int equal=1;
+                    for(j=1;j<nc;++j)if(per0[j]!=first_count)equal=0;
+                    if(!equal || count!=nc*first_count/2u)++bad;
+                }
+                if(ph0->has_window && last0!=INT32_MIN) {
+                    ExpandedWorldDate ld0={0};
+                    (void)ExpandedWorld_IndexToDate(last0,&ld0);
+                    if(ld0.month>ph0->window.last_m ||
+                       (ld0.month==ph0->window.last_m && ld0.day>ph0->window.last_d))++bad;
+                }
+                if(ldef->nphases==1u && !ph0->split_n) {
+                    if(nc!=L.declared_clubs || count!=nc*(nc-1u)*meetings/2u || last>wlast)++bad;
+                } else ++special;
+                if(groups==1u && nc!=L.declared_clubs)++bad;
+            }
+            if(nc!=L.declared_clubs || bad!=bad_before) {
+                static unsigned shown;
+                if(shown++<60u)
+                    fprintf(stderr,"[first-season] FORMAT country=%u comp=%u div=%u clubs=%u declared=%u "
+                            "phase0_games=%u expected=%u groups=%u special=%d sbad=%u before=%u\n",
+                            (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division,(unsigned)nc,
+                            (unsigned)L.declared_clubs,(unsigned)gfix[0],(unsigned)expected,(unsigned)groups,
+                            special_case,(unsigned)sbad,(unsigned)before0);
             }
         }
-        for(j=0;j<nc;++j)if(per[j]!=(nc-1u)*(L.meetings?L.meetings:2u))++bad;
         if(L.country==20u && L.comp_id==61u && L.division>=2u && L.division<=4u) {   /* Serie C: official 2026/27 reference */
-            assert(count==380u && nc==20u && last==D(2027,4,25));
-            for(j=0;j<nc;++j)assert(per[j]==38u);
+            assert(nc==20u);
+            for(j=0;j<nc;++j)assert(per0[j]==38u);
+            assert(count==380u*(ldef->phases[0].groups?ldef->phases[0].groups:1u));
+            assert(last==D(2027,4,25));
         }
+        free(pk);
     }
-    printf("[first-season] real catalog planner: leagues asserted=%u violations=%u; special (under way at START / extra rounds) reported only=%u; Serie C 380 games/group, 38/club, ends 2027-04-25\n",
+    fprintf(stderr,"[first-season] real catalog planner: leagues asserted=%u violations=%u; grouped/split or under-way first seasons asserted by their own format=%u; Serie C 380 games/group, 38/club, ends 2027-04-25\n",
            (unsigned)leagues,(unsigned)bad,(unsigned)special);
     assert(leagues>0u && bad==0u);
 }
@@ -879,6 +999,3 @@ int main(void)
     return 0;
 }
 
-/* world_manifest.c registers ranges through world.c; these isolated tests mock the registry */
-int World_ExtRegister(uint8_t f,uint16_t n){(void)f;(void)n;return 1;}
-int World_SegRegister(uint8_t c,uint8_t f,uint16_t n){(void)c;(void)f;(void)n;return 1;}

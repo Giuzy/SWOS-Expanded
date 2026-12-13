@@ -104,6 +104,13 @@
       "file": "teams/COLOMBIA_2.json",
       "teams": 22,
       "country": 49
+    },
+    {
+      "number": 109,
+      "name": "ECUADOR",
+      "file": "teams/ECUADOR_2.json",
+      "teams": 88,
+      "country": 50
     }
   ],
   "aliases": [

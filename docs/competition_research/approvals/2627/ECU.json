@@ -1,0 +1,3532 @@
+{
+ "schema": "SWOS_USER_APPROVALS_1",
+ "world": "2627",
+ "country": "ECU",
+ "approvedBy": "user 13/12/2026: gironi effettivi Ascenso 2026; 33 risultati reali Copa (rigori inclusi); designazioni preliminare; nessun sorteggio; nessun risultato dopo il 1/7/2026",
+ "competitions": {},
+ "newDivisions": [
+  {
+   "country": 50,
+   "compId": 93,
+   "division": 1,
+   "clubs": [
+    "22 de Julio FC",
+    "AD 9 de Octubre",
+    "Atlético Rojiblanco",
+    "CD Cuenca Juniors",
+    "Cumbaya FC",
+    "CD El Nacional",
+    "Gualaceo SC",
+    "Independiente Juniors",
+    "LDU Portoviejo",
+    "San Antonio FC",
+    "SD Santo Domingo",
+    "Vinotinto Ecuador"
+   ],
+   "promoted": 2,
+   "upperRelegated": 2,
+   "name": [
+    "LIGAPRO SERIE B",
+    "SERIE B"
+   ],
+   "row": {
+    "first_match": "03-18",
+    "last_match": "12-20",
+    "last_match_year_offset": 0,
+    "match_weekdays": "FRI,SAT,SUN",
+    "extra_weekdays": "TUE,WED,THU",
+    "min_rest_days": 2
+   },
+   "homonyms": []
+  },
+  {
+   "country": 50,
+   "compId": 93,
+   "division": 2,
+   "clubs": [
+    "Astillero FC",
+    "Joga Bonito Zaruma",
+    "Corinthian's de Los Ríos",
+    "C.D. Grecia",
+    "Pacífico FC",
+    "C.S. Patria",
+    "SD Deportivo Quito",
+    "CD Dunamis 04",
+    "Santa Fe S.C.",
+    "Firesystem FC",
+    "Pelileo SC",
+    "Inter de Quito",
+    "11 de Mayo FC",
+    "Milagro FC",
+    "Cobras FC",
+    "Club Patria de Los Ríos",
+    "CD Politecnico de Manabi",
+    "CD Santo Domingo (Ascenso)",
+    "CD San Pedro del Pongo",
+    "Independiente Azogues",
+    "La Castellana FC",
+    "Ciudad de Yantzaza",
+    "Huaquillas FC",
+    "Buhos ULVR FC",
+    "Luz Valdivia FC",
+    "Liga Deportiva de Cuenca",
+    "Santa Ana FC",
+    "La Troncal FC",
+    "Aviced FC",
+    "Guaranda FC",
+    "F.C. Insutec",
+    "San Luis del Valle F.C.",
+    "C.S.D. Alianza (Alianza de Guano)",
+    "Imbabura SC",
+    "Sagrado Corazón F.C.",
+    "FC Real Puerto Quito",
+    "CD La Union",
+    "Daquilema FC",
+    "Banos Ciudad de Fuego",
+    "CD Espoli",
+    "Club Colorados",
+    "Mineros SC",
+    "Anaconda FC",
+    "Vicentino Dragons SC",
+    "Rio Aguarico FC",
+    "Ciudad Canela",
+    "Atenas FC",
+    "Nazareno S.C."
+   ],
+   "promoted": 2,
+   "upperRelegated": 2,
+   "name": [
+    "ASCENSO NACIONAL",
+    "ASCENSO"
+   ],
+   "row": {
+    "first_match": "08-08",
+    "last_match": "12-20",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "WED,FRI",
+    "min_rest_days": 2
+   },
+   "homonyms": []
+  }
+ ],
+ "nativeLeagues": [
+  {
+   "row": "_ecuadorLeague",
+   "division": 0,
+   "definition": {
+    "name": "LigaPro Serie A",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "GAME_TEMPLATE"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "H2H_POINTS",
+      "ACCESS_LIST"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE REGULAR",
+      "groups": 1,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "qualify": 16,
+      "window": {
+       "first": "02-20",
+       "last": "09-14",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "GRUPOS FINALES",
+      "split": {
+       "sizes": [
+        6,
+        4,
+        6
+       ],
+       "carry": true
+      },
+      "meetings": 2,
+      "window": {
+       "first": "10-03",
+       "last": "12-06",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "02-19",
+     "year_offset": 1
+    },
+    "renew_by_ranks": true
+   },
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "prefixRounds": 16,
+    "results": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "leagueCutoffLedger20261209",
+      "A",
+      "matches"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "calendarIndividualDates20261209",
+      "A",
+      "regular",
+      "rounds17to30"
+     ]
+    },
+    "roundDatesStartRound": 17,
+    "names": {
+     "Independiente del Valle": "INDEPENDIENTE",
+     "Barcelona": "BARCELONA SC",
+     "Liga de Quito": "LDU QUITO",
+     "Universidad Católica": "UNI. CATOLICA",
+     "Orense": "ORENSE",
+     "Libertad": "LIBERTAD",
+     "Deportivo Cuenca": "DEPORTIVO CUENCA",
+     "Emelec": "EMELEC",
+     "Aucas": "AUCAS",
+     "Macará": "MACARA",
+     "Delfín": "DELFIN",
+     "Técnico Universitario": "TECNICO U.",
+     "Mushuc Runa": "MUSHUC RUNA",
+     "Manta": "MANTA",
+     "Guayaquil City": "GUAYAQUIL CITY",
+     "Leones": "LEONES"
+    },
+    "postponed": [
+     {
+      "round": 16,
+      "home": "Liga de Quito",
+      "away": "Orense",
+      "date": "2026-07-01"
+     }
+    ]
+   },
+   "calendar": {
+    "first_match": "02-20",
+    "last_match": "12-06",
+    "last_match_year_offset": 0,
+    "match_weekdays": "FRI,SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU",
+    "min_rest_days": 2
+   }
+  },
+  {
+   "row": "_ecuadorLeague",
+   "division": 1,
+   "definition": {
+    "name": "LigaPro Serie B",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "GAME_TEMPLATE"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "AWAY_GOALS_FOR",
+      "H2H_POINTS",
+      "ACCESS_LIST"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE REGULAR",
+      "groups": 1,
+      "meetings": 2,
+      "pairing": "LISTED",
+      "qualify": 12,
+      "window": {
+       "first": "03-18",
+       "last": "10-29",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "GRUPOS FINALES",
+      "split": {
+       "sizes": [
+        6,
+        6
+       ],
+       "carry": true
+      },
+      "meetings": 2,
+      "window": {
+       "first": "10-31",
+       "last": "12-20",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "03-17",
+     "year_offset": 1
+    },
+    "renew_by_ranks": true,
+    "promotion_excludeNames": [
+     "Independiente Juniors",
+     "San Antonio FC"
+    ]
+   },
+   "start": {
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "prefixRounds": 14,
+    "results": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "leagueCutoffLedger20261209",
+      "B",
+      "matches"
+     ]
+    },
+    "roundDates": {
+     "file": "SWOS_Roster_Research/results_2627/competition_candidates/ECU.json",
+     "path": [
+      "calendarIndividualDates20261209",
+      "B",
+      "regular",
+      "rounds15to22"
+     ]
+    },
+    "roundDatesStartRound": 15,
+    "names": {
+     "22 de Julio": "22 DE JULIO FC",
+     "9 de Octubre": "AD 9 DE OCTUBRE",
+     "Atlético Rojiblanco": "ATLETICO ROJIBLA",
+     "Cuenca Juniors": "CD CUENCA JUNIOR",
+     "Cumbayá": "CUMBAYA FC",
+     "El Nacional": "CD EL NACIONAL",
+     "Gualaceo": "GUALACEO SC",
+     "Independiente Juniors": "INDEPENDIENTE JU",
+     "Liga de Portoviejo": "LDU PORTOVIEJO",
+     "San Antonio": "SAN ANTONIO FC",
+     "Santo Domingo": "SD SANTO DOMINGO",
+     "Vinotinto Ecuador": "VINOTINTO ECUADO"
+    }
+   },
+   "calendar": {
+    "first_match": "03-18",
+    "last_match": "12-20",
+    "last_match_year_offset": 0,
+    "match_weekdays": "FRI,SAT,SUN",
+    "extra_weekdays": "MON,TUE,WED,THU",
+    "min_rest_days": 2
+   }
+  },
+  {
+   "row": "_ecuadorLeague",
+   "division": 2,
+   "definition": {
+    "name": "Ascenso Nacional",
+    "match": {
+     "bench": 12,
+     "subs": 5,
+     "windows": 3,
+     "halftime_free": 1,
+     "discipline": 1,
+     "provenance": "GAME_TEMPLATE"
+    },
+    "table": {
+     "points": [
+      3,
+      1,
+      0
+     ],
+     "tiebreak": [
+      "POINTS",
+      "GOAL_DIFF",
+      "GOALS_FOR",
+      "H2H_POINTS",
+      "ACCESS_LIST"
+     ],
+     "provenance": "GAME_TEMPLATE"
+    },
+    "phases": [
+     {
+      "kind": "TABLE",
+      "name": "FASE DE GRUPOS",
+      "groups": 8,
+      "meetings": 2,
+      "pairing": "POTS",
+      "qualify": 2,
+      "window": {
+       "first": "08-08",
+       "last": "09-26",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "SEGUNDA FASE",
+      "groups": 4,
+      "meetings": 2,
+      "qualify": 1,
+      "compose": {
+       "table_phase": 1,
+       "groups": [
+        [
+         {
+          "group": 1,
+          "rank": 1
+         },
+         {
+          "group": 2,
+          "rank": 2
+         },
+         {
+          "group": 5,
+          "rank": 1
+         },
+         {
+          "group": 6,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 2,
+          "rank": 1
+         },
+         {
+          "group": 1,
+          "rank": 2
+         },
+         {
+          "group": 6,
+          "rank": 1
+         },
+         {
+          "group": 5,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 3,
+          "rank": 1
+         },
+         {
+          "group": 4,
+          "rank": 2
+         },
+         {
+          "group": 7,
+          "rank": 1
+         },
+         {
+          "group": 8,
+          "rank": 2
+         }
+        ],
+        [
+         {
+          "group": 4,
+          "rank": 1
+         },
+         {
+          "group": 3,
+          "rank": 2
+         },
+         {
+          "group": 8,
+          "rank": 1
+         },
+         {
+          "group": 7,
+          "rank": 2
+         }
+        ]
+       ]
+      },
+      "window": {
+       "first": "10-03",
+       "last": "11-07",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     },
+     {
+      "kind": "TABLE",
+      "name": "CUADRANGULAR FINAL",
+      "groups": 1,
+      "meetings": 2,
+      "window": {
+       "first": "11-14",
+       "last": "12-20",
+       "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+       "rest": 2
+      }
+     }
+    ],
+    "expiry": {
+     "date": "12-31",
+     "year_offset": 0
+    },
+    "renew_by_ranks": true,
+    "pool_draw": {
+     "count": 46,
+     "above": 1,
+     "poolNames": [
+      "CD AAMPETRA",
+      "CD AMERICA DE QU",
+      "AUSSIE FC",
+      "CD MERIDIANO",
+      "CD EVEREST",
+      "ROCAFUERTE FC",
+      "TOREROS FC",
+      "NARANJA MECANICA",
+      "CD OLMEDO",
+      "DEPORTIVO QUEVED",
+      "BONITA BANANA SC",
+      "BALDO BERMEO CAB",
+      "CS 3 DE JULIO",
+      "CHACARITAS FC",
+      "CIMARRON FURIA V",
+      "MIGUEL ITURRALDE"
+     ]
+    },
+    "final_ranking": [
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "table": [
+         3,
+         1
+        ]
+       },
+       {
+        "table": [
+         3,
+         2
+        ]
+       },
+       {
+        "table": [
+         3,
+         3
+        ]
+       },
+       {
+        "table": [
+         3,
+         4
+        ]
+       }
+      ]
+     },
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "phase_rest": 2
+       }
+      ]
+     },
+     {
+      "order": "FIXED",
+      "select": [
+       {
+        "phase_rest": 1
+       }
+      ]
+     }
+    ]
+   },
+   "start": {
+    "kind": "groups_listed",
+    "year": 2026,
+    "cutoff": "2026-07-01",
+    "groups": {
+     "A": [
+      "ASTILLERO FC",
+      "JOGA BONITO ZARU",
+      "CORINTHIAN'S DE",
+      "C.D. GRECIA",
+      "PACIFICO FC",
+      "C.S. PATRIA"
+     ],
+     "B": [
+      "SD DEPORTIVO QUI",
+      "CD DUNAMIS 04",
+      "SANTA FE S.C.",
+      "FIRESYSTEM FC",
+      "PELILEO SC",
+      "INTER DE QUITO"
+     ],
+     "C": [
+      "11 DE MAYO FC",
+      "MILAGRO FC",
+      "COBRAS FC",
+      "CLUB PATRIA DE L",
+      "CD POLITECNICO D",
+      "CD SANTO DOMINGO"
+     ],
+     "D": [
+      "CD SAN PEDRO DEL",
+      "INDEPENDIENTE AZ",
+      "LA CASTELLANA FC",
+      "CIUDAD DE YANTZA",
+      "HUAQUILLAS FC",
+      "BUHOS ULVR FC"
+     ],
+     "E": [
+      "LUZ VALDIVIA FC",
+      "LIGA DEPORTIVA D",
+      "SANTA ANA FC",
+      "LA TRONCAL FC",
+      "AVICED FC",
+      "GUARANDA FC"
+     ],
+     "F": [
+      "F.C. INSUTEC",
+      "SAN LUIS DEL VAL",
+      "C.S.D. ALIANZA A",
+      "IMBABURA SC",
+      "SAGRADO CORAZON",
+      "FC REAL PUERTO Q"
+     ],
+     "G": [
+      "CD LA UNION",
+      "DAQUILEMA FC",
+      "BANOS CIUDAD DE",
+      "CD ESPOLI",
+      "CLUB COLORADOS",
+      "MINEROS SC"
+     ],
+     "H": [
+      "ANACONDA FC",
+      "VICENTINO DRAGON",
+      "RIO AGUARICO FC",
+      "CIUDAD CANELA",
+      "ATENAS FC",
+      "NAZARENO S.C."
+     ]
+    },
+    "count": 48
+   },
+   "calendar": {
+    "first_match": "08-08",
+    "last_match": "12-20",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SAT,SUN",
+    "extra_weekdays": "WED,FRI",
+    "min_rest_days": 2
+   }
+  }
+ ],
+ "testClubs": [
+  "CD Aampetra",
+  "CD America de Quito",
+  "Aussie FC",
+  "CD Meridiano",
+  "CD Everest",
+  "Rocafuerte FC",
+  "Toreros FC",
+  "Naranja Mecanica FC",
+  "CD Olmedo",
+  "Deportivo Quevedo",
+  "Bonita Banana SC",
+  "Baldo Bermeo Cabrera",
+  "CS 3 de Julio",
+  "Chacaritas FC",
+  "Cimarron Furia Verde",
+  "Miguel Iturralde",
+  "Quito FC",
+  "7 de Febrero",
+  "Bejucal Sport",
+  "C.D. Pereira",
+  "Cumandá Agua Lluvia F.C.",
+  "Grupo 7",
+  "Africando SC",
+  "Club Deportivo Ibarra",
+  "Club Juventud Italiana",
+  "Club Primero de Mayo",
+  "Loja City FC",
+  "UDJ de Quinindé"
+ ],
+ "clubDetails": {
+  "Club Patria de Los Ríos": {
+   "sourceName": "Club Patria de Los Ríos",
+   "city": "Quevedo / Buena Fe",
+   "stadium": "Estadio 7 de Octubre / LDC Buena Fe",
+   "capacity": 15200,
+   "colors": "rosso e bianco",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "San Antonio FC": {
+   "sourceName": "San Antonio FC",
+   "city": "Ibarra",
+   "stadium": "Estadio Olímpico de Ibarra",
+   "capacity": 18600,
+   "colors": "azzurro/celeste e bianco"
+  },
+  "CD San Pedro del Pongo": {
+   "sourceName": "CD San Pedro del Pongo",
+   "city": "Giron",
+   "stadium": "Estadio Municipal de Giron",
+   "capacity": null,
+   "colors": "verde e bianca; trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Ciudad Canela": {
+   "sourceName": "Ciudad Canela",
+   "city": "Shell / Mera",
+   "stadium": "Estadio Municipal de Shell",
+   "capacity": null,
+   "colors": "giallo e blu/nero",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Alex Montes"
+  },
+  "Luz Valdivia FC": {
+   "sourceName": "Luz Valdivia FC",
+   "city": "Valdivia / Santa Elena",
+   "stadium": "Estadio Camilo Gallegos",
+   "capacity": 2000,
+   "colors": "gialla con inserti verdi; trasferta verde/bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   }
+  },
+  "CD La Union": {
+   "sourceName": "CD La Union",
+   "city": "Pujili / Latacunga",
+   "stadium": "Estadio Municipal La Cocha",
+   "capacity": 14220,
+   "colors": "verde e oro/gialla (inserti); trasferta bianca/oro con dettagli verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Emanuel Landazuri"
+  },
+  "Deportivo Quevedo": {
+   "sourceName": "Deportivo Quevedo",
+   "city": "Quevedo",
+   "stadium": "Estadio 7 de Octubre",
+   "capacity": 15200,
+   "colors": "blu con inserti rossi; trasferta rossa/bianca con inserti blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    }
+   }
+  },
+  "Pacífico FC": {
+   "sourceName": "Pacífico FC",
+   "city": "Santa Elena",
+   "stadium": "Estadio Alejandro Ponce Noboa / Daring",
+   "capacity": 3500,
+   "colors": "verde e bianco / blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Cumandá Agua Lluvia F.C.": {
+   "sourceName": "Cumandá Agua Lluvia F.C.",
+   "city": "Cumandá",
+   "stadium": "Estadio Municipal de Cumandá",
+   "capacity": null,
+   "colors": "verde e bianco"
+  },
+  "Miguel Iturralde": {
+   "sourceName": "Miguel Iturralde",
+   "city": "Quito",
+   "stadium": "Estadio General Ruminahui",
+   "capacity": 7500,
+   "colors": "blu navy e celeste; trasferta bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 7,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Pelileo SC": {
+   "sourceName": "Pelileo SC",
+   "city": "Pelileo",
+   "stadium": "Estadio Ciudad de Pelileo",
+   "capacity": 8000,
+   "colors": "strisce verticali biancazzurre; trasferta blu scuro/bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 7,
+     "basic": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "coachName": "Gabriel"
+  },
+  "Africando SC": {
+   "sourceName": "Africando SC",
+   "city": "Salinas",
+   "stadium": "Estadio El Dorado / Daring",
+   "capacity": null,
+   "colors": "rosso e giallo",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Carlos Bohórquez"
+  },
+  "Astillero FC": {
+   "sourceName": "Astillero FC",
+   "city": "Guayaquil",
+   "stadium": "Estadio Alejandro Ponce Noboa",
+   "capacity": 3500,
+   "colors": "strisce verticali biancazzurre; trasferta blu scuro/bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 7,
+     "basic": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   }
+  },
+  "Santa Ana FC": {
+   "sourceName": "Santa Ana FC",
+   "city": "Calceta / Santa Ana",
+   "stadium": "Estadio Juan Manuel Álava (Calceta)",
+   "capacity": 4000,
+   "colors": "verde e giallo (strisce verticali / tinta unita)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "C.D. Pereira": {
+   "sourceName": "C.D. Pereira",
+   "city": "Esmeraldas / Folke Anderson",
+   "stadium": "Estadio Folke Anderson",
+   "capacity": 14000,
+   "colors": null
+  },
+  "LDU Portoviejo": {
+   "sourceName": "LDU Portoviejo",
+   "city": "Portoviejo",
+   "stadium": "Estadio Reales Tamarindos",
+   "capacity": 18000,
+   "colors": "bianca con banda/inserti verdi; trasferta verde scuro/nera",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   },
+   "coachName": "Javier Carvajal"
+  },
+  "Chacaritas FC": {
+   "sourceName": "Chacaritas FC",
+   "city": "Pelileo",
+   "stadium": "Estadio Ciudad de Pelileo",
+   "capacity": 8000,
+   "colors": "rossa con inserti blu/bianchi; trasferta bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD America de Quito": {
+   "sourceName": "CD America de Quito",
+   "city": "Quito",
+   "stadium": "Estadio Olimpico Atahualpa",
+   "capacity": 35258,
+   "colors": "bianca con inserti verdi; trasferta verde con inserti bianchi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   }
+  },
+  "CD Espoli": {
+   "sourceName": "CD Espoli",
+   "city": "Quito / Cayambe",
+   "stadium": "Estadio Olimpico Guillermo Albornoz",
+   "capacity": 12000,
+   "colors": "blu con inserti bianchi/rossi; trasferta bianca con inserti blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Pedro Martinez"
+  },
+  "11 de Mayo FC": {
+   "sourceName": "11 de Mayo FC",
+   "city": "Chone / Portoviejo",
+   "stadium": "Estadio Los Chonanas",
+   "capacity": 3000,
+   "colors": "blu con inserti bianchi; trasferta bianca con inserti blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Miguel Parrales"
+  },
+  "F.C. Insutec": {
+   "sourceName": "F.C. Insutec",
+   "city": "Quevedo",
+   "stadium": "Arena La Victoria",
+   "capacity": 3000,
+   "colors": "strisce verticali rossonere; trasferta bianca con inserti rossoneri",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 2,
+     "basic": 4,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Lisandro De Caroli"
+  },
+  "Nazareno S.C.": {
+   "sourceName": "Nazareno S.C.",
+   "city": "Puyo",
+   "stadium": "Estadio Víctor Hugo Georgis",
+   "capacity": 4000,
+   "colors": "blu/celeste e bianco",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Guaranda FC": {
+   "sourceName": "Guaranda FC",
+   "city": "Guaranda",
+   "stadium": "Estadio Federativo de Guaranda",
+   "capacity": 3000,
+   "colors": "rosso-blu (a meta/inserti); trasferta bianca con inserti rosso-blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Rio Aguarico FC": {
+   "sourceName": "Rio Aguarico FC",
+   "city": "Nueva Loja / Lago Agrio",
+   "stadium": "Estadio Carlos Vernaza",
+   "capacity": 8000,
+   "colors": "verde con inserti gialli; trasferta gialla con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    }
+   },
+   "coachName": "Jairo Stacio"
+  },
+  "Inter de Quito": {
+   "sourceName": "Inter de Quito",
+   "city": "Quito",
+   "stadium": "Estadio Olímpico Atahualpa / Rumiñahui",
+   "capacity": 35258,
+   "colors": "nero e azzurro (strisce verticali)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 2,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Loja City FC": {
+   "sourceName": "Loja City FC",
+   "city": "Loja",
+   "stadium": "Estadio Federativo Reina del Cisne",
+   "capacity": 14935,
+   "colors": "blu, giallo e bianco",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Quito FC": {
+   "sourceName": "Quito FC",
+   "city": "Quito",
+   "stadium": "Campi FEF / Ministero del Deporte",
+   "capacity": null,
+   "colors": "blu navy e rosso/bianco"
+  },
+  "7 de Febrero": {
+   "sourceName": "7 de Febrero",
+   "city": "Baba / Puebloviejo",
+   "stadium": "Estadio Julio Salinas Rizzo (Baba) / LDC Puebloviejo",
+   "capacity": null,
+   "colors": "rosso e bianco / verde"
+  },
+  "Club Juventud Italiana": {
+   "sourceName": "Club Juventud Italiana",
+   "city": "Manta",
+   "stadium": "Estadio Jocay",
+   "capacity": 21000,
+   "colors": "azzurra con inserti bianchi; trasferta bianca con inserti azzurri",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 7,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 7,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Carlos Castro"
+  },
+  "Banos Ciudad de Fuego": {
+   "sourceName": "Banos Ciudad de Fuego",
+   "city": "Banos",
+   "stadium": "Estadio Coronel Jose Silva Romo",
+   "capacity": 4000,
+   "colors": "rossa/arancione con inserti neri; trasferta bianca/nera con dettagli rosso-arancio",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 3,
+     "basic": 4,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Independiente Azogues": {
+   "sourceName": "Independiente Azogues",
+   "city": "Azogues",
+   "stadium": "Estadio Jorge Andrade Cantos",
+   "capacity": 14000,
+   "colors": "rossa con inserti bianchi/blu; trasferta bianca con inserti rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD El Nacional": {
+   "sourceName": "CD El Nacional",
+   "city": "Quito",
+   "stadium": "Estadio Olimpico Atahualpa",
+   "capacity": 35258,
+   "colors": "rossa, pantaloncini blu navy; trasferta bianca/azzurra con inserti rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 4,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Juan Carlos Perez"
+  },
+  "Atlético Rojiblanco": {
+   "sourceName": "Atlético Rojiblanco",
+   "city": "Guayaquil",
+   "stadium": "Ciudad Deportiva Carlos Pérez Perasso",
+   "capacity": 1500,
+   "colors": "rosso e bianco (strisce verticali, stile Atlético Madrid; trasferta blu)",
+   "coachName": "Carlos Santamarina"
+  },
+  "Toreros FC": {
+   "sourceName": "Toreros FC",
+   "city": "Guayaquil",
+   "stadium": "Estadio Monumental Banco Pichincha (cancha alterna)",
+   "capacity": 2000,
+   "colors": "gialla con inserti neri; trasferta nera con inserti gialli",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 9,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    }
+   }
+  },
+  "Bonita Banana SC": {
+   "sourceName": "Bonita Banana SC",
+   "city": "Pasaje / Machala",
+   "stadium": "Estadio Carlos Falquez Batallas",
+   "capacity": 5000,
+   "colors": "gialla con inserti neri/verdi; trasferta nera",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 9,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    }
+   }
+  },
+  "CS 3 de Julio": {
+   "sourceName": "CS 3 de Julio",
+   "city": "Santo Domingo",
+   "stadium": "Estadio Olimpico Etho Vega",
+   "capacity": 10172,
+   "colors": "rosso-verde; trasferta bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 4,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD Politecnico de Manabi": {
+   "sourceName": "CD Politecnico de Manabi",
+   "city": "Calceta",
+   "stadium": "Estadio Juan Manuel Alava",
+   "capacity": 4000,
+   "colors": "verde e bianca (inserti); trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Aussie FC": {
+   "sourceName": "Aussie FC",
+   "city": "Quito",
+   "stadium": "Estadio Olimpico Guillermo Albornoz",
+   "capacity": 12000,
+   "colors": "gialla e verde (inserti); trasferta verde scuro",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   }
+  },
+  "Joga Bonito Zaruma": {
+   "sourceName": "Joga Bonito Zaruma",
+   "city": "Zaruma",
+   "stadium": "Estadio Municipal de Zaruma",
+   "capacity": null,
+   "colors": "nero e oro/giallo / verde",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Enoch de Souza (mar. 2026) → Orly García (set. 2026)"
+  },
+  "Vinotinto Ecuador": {
+   "sourceName": "Vinotinto Ecuador",
+   "city": "Quito / Cayambe",
+   "stadium": "Estadio Olímpico Atahualpa",
+   "capacity": 35258,
+   "colors": "granata e bianco/oro",
+   "coachName": "Juan Grabowski"
+  },
+  "UDJ de Quinindé": {
+   "sourceName": "UDJ de Quinindé",
+   "city": "Rosa Zárate / Quinindé",
+   "stadium": "Estadio Pascual Mina",
+   "capacity": 4000,
+   "colors": "verde e bianco (strisce verticali)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Humberto Mina"
+  },
+  "Ciudad de Yantzaza": {
+   "sourceName": "Ciudad de Yantzaza",
+   "city": "Yantzaza",
+   "stadium": "Estadio Municipal de Yantzaza",
+   "capacity": 3000,
+   "colors": "strisce verticali biancoverdi; trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Aviced FC": {
+   "sourceName": "Aviced FC",
+   "city": "Cuenca",
+   "stadium": "Estadio Alejandro Serrano Aguilar",
+   "capacity": 18549,
+   "colors": "blu con inserti gialli; trasferta gialla/bianca con inserti blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    }
+   }
+  },
+  "La Castellana FC": {
+   "sourceName": "La Castellana FC",
+   "city": "Loja",
+   "stadium": "Estadio Federativo Reina del Cisne",
+   "capacity": 14935,
+   "colors": "bianca/blu con inserti oro/rossi; trasferta blu scuro",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   }
+  },
+  "C.D. Grecia": {
+   "sourceName": "C.D. Grecia",
+   "city": "Chone",
+   "stadium": "Estadio Los Chonanas",
+   "capacity": 3000,
+   "colors": "strisce verticali biancazzurre; trasferta blu navy/bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 7,
+     "basic": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   }
+  },
+  "Santa Fe S.C.": {
+   "sourceName": "Santa Fe S.C.",
+   "city": "Ibarra",
+   "stadium": "Estadio Olimpico de Ibarra",
+   "capacity": 17300,
+   "colors": "rossa con inserti bianchi; trasferta bianca con dettagli rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Cobras FC": {
+   "sourceName": "Cobras FC",
+   "city": "Salinas / Santa Elena",
+   "stadium": "Estadio Daring (Salinas) / Alejandro Ponce Noboa",
+   "capacity": 3500,
+   "colors": "nero e arancione / rosso",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "C.S. Patria": {
+   "sourceName": "C.S. Patria",
+   "city": "Samborondon",
+   "stadium": "Arenas de Samborondon",
+   "capacity": 1500,
+   "colors": "strisce verticali biancorosse; trasferta blu navy/nera",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "coachName": "Freddy Navarro"
+  },
+  "FC Real Puerto Quito": {
+   "sourceName": "FC Real Puerto Quito",
+   "city": "Puerto Quito",
+   "stadium": "Estadio LDC de Puerto Quito / Francisco Reinoso",
+   "capacity": null,
+   "colors": "blu e verde / rosso",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Hamilton Calderón (mar. 2026) / Russel Munguía (ago. 2026)"
+  },
+  "Naranja Mecanica FC": {
+   "sourceName": "Naranja Mecanica FC",
+   "city": "Guayaquil",
+   "stadium": "Estadio Alejandro Ponce Noboa",
+   "capacity": 3500,
+   "colors": "arancione con inserti neri; trasferta nera con inserti arancioni",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 3,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 3,
+     "basic": 2,
+     "shorts": 2,
+     "socks": 2
+    }
+   }
+  },
+  "Milagro FC": {
+   "sourceName": "Milagro FC",
+   "city": "Milagro",
+   "stadium": "Estadio Los Chirijos",
+   "capacity": 15000,
+   "colors": "verde e bianco",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Juan Andrés García Tamayo"
+  },
+  "Huaquillas FC": {
+   "sourceName": "Huaquillas FC",
+   "city": "Huaquillas",
+   "stadium": "Estadio Humberto Arteta",
+   "capacity": 5000,
+   "colors": "strisce verticali giallo-verdi; trasferta bianca con inserti giallo-verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 8,
+     "basic": 9,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Anaconda FC": {
+   "sourceName": "Anaconda FC",
+   "city": "La Joya de los Sachas",
+   "stadium": "Estadio Julio César Vega / LDC Joya de los Sachas",
+   "capacity": 3000,
+   "colors": "verde e giallo (strisce verticali / tinta unita)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Hugo Galeano"
+  },
+  "Atenas FC": {
+   "sourceName": "Atenas FC",
+   "city": "Cuenca",
+   "stadium": "Estadio Alejandro Serrano Aguilar",
+   "capacity": 18549,
+   "colors": "giallo e nero / turchese",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 9,
+     "shorts": 9,
+     "socks": 9
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Daniel Segarra"
+  },
+  "CD Aampetra": {
+   "sourceName": "CD Aampetra",
+   "city": "Quito",
+   "stadium": "Estadio General Ruminahui",
+   "capacity": 7500,
+   "colors": "verde; trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 8,
+     "basic": 8,
+     "shorts": 1,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Rocafuerte FC": {
+   "sourceName": "Rocafuerte FC",
+   "city": "Guayaquil",
+   "stadium": "Estadio Alejandro Ponce Noboa",
+   "capacity": 3500,
+   "colors": "celeste; trasferta blu navy",
+   "kits": {
+    "primary": {
+     "shirt_type": 0,
+     "stripes": 7,
+     "basic": 7,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 5,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   }
+  },
+  "Corinthian's de Los Ríos": {
+   "sourceName": "Corinthian's de Los Ríos",
+   "city": "El Empalme / Vinces",
+   "stadium": "Estadio 14 de Junio (Vinces) / LDC El Empalme",
+   "capacity": 3000,
+   "colors": "bianco e nero",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "SD Deportivo Quito": {
+   "sourceName": "SD Deportivo Quito",
+   "city": "Quito",
+   "stadium": "Estadio Olimpico Atahualpa",
+   "capacity": 35258,
+   "colors": "strisce verticali blu e rosse; trasferta bianca/celeste con dettagli rossoblu",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 4,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Jonathan Mendoza"
+  },
+  "Cumbaya FC": {
+   "sourceName": "Cumbaya FC",
+   "city": "Quito / Cayambe",
+   "stadium": "Estadio Olimpico Guillermo Albornoz",
+   "capacity": 12000,
+   "colors": "bianca con inserti blu/rossi; trasferta blu scuro/rosso",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "coachName": "Luis Espinel"
+  },
+  "CD Meridiano": {
+   "sourceName": "CD Meridiano",
+   "city": "Quito",
+   "stadium": "Estadio General Ruminahui",
+   "capacity": 7500,
+   "colors": "blu scuro con inserti azzurri/oro; trasferta bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 7,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Mineros SC": {
+   "sourceName": "Mineros SC",
+   "city": "Las Naves / Guaranda",
+   "stadium": "Estadio Federativo de Guaranda",
+   "capacity": 3000,
+   "colors": "strisce verticali giallo-nere; trasferta bianca con inserti giallo-neri",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 2,
+     "basic": 9,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD Cuenca Juniors": {
+   "sourceName": "CD Cuenca Juniors",
+   "city": "Cuenca",
+   "stadium": "Estadio Alejandro Serrano Aguilar",
+   "capacity": 18549,
+   "colors": "blu scuro con inserti oro; trasferta bianca con dettagli oro/blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Leonardo Vanegas"
+  },
+  "Grupo 7": {
+   "sourceName": "Grupo 7",
+   "city": "Portoviejo / Manta",
+   "stadium": null,
+   "capacity": null,
+   "colors": "nero e giallo/oro"
+  },
+  "Liga Deportiva de Cuenca": {
+   "sourceName": "Liga Deportiva de Cuenca",
+   "city": "Cuenca",
+   "stadium": "Estadio Alejandro Serrano Aguilar / Eduardo Crespo Malo (Paute)",
+   "capacity": 18549,
+   "colors": "bianco e rosso/blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "La Troncal FC": {
+   "sourceName": "La Troncal FC",
+   "city": "La Troncal",
+   "stadium": "Estadio Municipal de La Troncal",
+   "capacity": 7000,
+   "colors": "giallo e verde (strisce verticali)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "SD Santo Domingo": {
+   "sourceName": "SD Santo Domingo",
+   "city": "Santo Domingo",
+   "stadium": "Estadio Olimpico Etho Vega",
+   "capacity": 10172,
+   "colors": "rosso-verde (o bianca con inserti verde-rossi); trasferta verde scuro/nero",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 4,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    }
+   },
+   "coachName": "Juan Manuel Llop"
+  },
+  "CD Dunamis 04": {
+   "sourceName": "CD Dunamis 04",
+   "city": "Tulcan",
+   "stadium": "Estadio Olimpico de Tulcan",
+   "capacity": 10000,
+   "colors": "verde e bianca (inserti); trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "San Luis del Valle F.C.": {
+   "sourceName": "San Luis del Valle F.C.",
+   "city": "Latacunga",
+   "stadium": "Estadio Municipal La Cocha / Poaló",
+   "capacity": 14220,
+   "colors": "blu e giallo/bianco",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Carlos Morocho"
+  },
+  "C.S.D. Alianza (Alianza de Guano)": {
+   "sourceName": "C.S.D. Alianza (Alianza de Guano)",
+   "city": "Guano",
+   "stadium": "Estadio Timoteo Machado",
+   "capacity": 4000,
+   "colors": "bianco e verde (strisce verticali / tinta unita)",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 1,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Paúl Alarcón"
+  },
+  "Baldo Bermeo Cabrera": {
+   "sourceName": "Baldo Bermeo Cabrera",
+   "city": "Ponce Enriquez",
+   "stadium": "Estadio Alejandro Serrano Aguilar",
+   "capacity": 18549,
+   "colors": "verde e gialla; trasferta bianca",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 1,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Club Primero de Mayo": {
+   "sourceName": "Club Primero de Mayo",
+   "city": "Yantzaza",
+   "stadium": "Estadio Municipal de Yantzaza",
+   "capacity": 3000,
+   "colors": "verde e gialla/bianca (inserti); trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Firesystem FC": {
+   "sourceName": "Firesystem FC",
+   "city": "Latacunga",
+   "stadium": "Estadio Municipal La Cocha",
+   "capacity": 14220,
+   "colors": "rosso, bianco e blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Franklin Chicaiza"
+  },
+  "Imbabura SC": {
+   "sourceName": "Imbabura SC",
+   "city": "Atuntaqui / Ibarra",
+   "stadium": "Estadio Olimpico de Ibarra",
+   "capacity": 17300,
+   "colors": "blu con inserti bianchi e rossi; trasferta bianca con inserti blu-rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Luis Fernando Espinel"
+  },
+  "CD Olmedo": {
+   "sourceName": "CD Olmedo",
+   "city": "Riobamba",
+   "stadium": "Estadio Olimpico de Riobamba",
+   "capacity": 14400,
+   "colors": "rossa e blu (a meta/inserti); trasferta bianca con inserti rossoblu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Sixto Vizuete"
+  },
+  "Club Colorados": {
+   "sourceName": "Club Colorados",
+   "city": "Santo Domingo",
+   "stadium": "Estadio Olímpico Etho Vega",
+   "capacity": 10172,
+   "colors": "rosso e nero",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Club Deportivo Ibarra": {
+   "sourceName": "Club Deportivo Ibarra",
+   "city": "Ibarra",
+   "stadium": "Estadio Olimpico de Ibarra",
+   "capacity": 17300,
+   "colors": "bianca con inserti blu e rossi; trasferta blu navy con inserti rossi/bianchi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   }
+  },
+  "Vicentino Dragons SC": {
+   "sourceName": "Vicentino Dragons SC",
+   "city": "Palora",
+   "stadium": "Estadio Coronel Jose Silva Romo",
+   "capacity": 4000,
+   "colors": "verde/nera con inserti gialli; trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 8,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD Santo Domingo (Ascenso)": {
+   "sourceName": "CD Santo Domingo (Ascenso)",
+   "city": "Santo Domingo",
+   "stadium": "Estadio Olimpico Etho Vega",
+   "capacity": 10172,
+   "colors": "verde e rossa/bianca (inserti); trasferta bianca con inserti verde-rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "CD Everest": {
+   "sourceName": "CD Everest",
+   "city": "Guayaquil",
+   "stadium": "Estadio Modelo Alberto Spencer",
+   "capacity": 42000,
+   "colors": "rossa con banda/inserti bianchi; trasferta bianca con inserti rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Bejucal Sport": {
+   "sourceName": "Bejucal Sport",
+   "city": "Isla de Bejucal, Baba",
+   "stadium": "Estadio Polideportivo Bejucal",
+   "capacity": null,
+   "colors": "verde e bianco"
+  },
+  "Sagrado Corazón F.C.": {
+   "sourceName": "Sagrado Corazón F.C.",
+   "city": "Esmeraldas",
+   "stadium": "Estadio Folke Anderson",
+   "capacity": 14000,
+   "colors": "giallo e blu",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 5,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Luis González"
+  },
+  "Independiente Juniors": {
+   "sourceName": "Independiente Juniors",
+   "city": "Sangolquí, Rumiñahui",
+   "stadium": "Estadio Banco Guayaquil / La Cocha",
+   "capacity": 12000,
+   "colors": "blu scuro/nero e rosa/azzurro",
+   "coachName": "Facundo González"
+  },
+  "Buhos ULVR FC": {
+   "sourceName": "Buhos ULVR FC",
+   "city": "Guayaquil",
+   "stadium": "Estadio Modelo Alberto Spencer",
+   "capacity": 42000,
+   "colors": "rossa con inserti bianchi; trasferta bianca con inserti rossi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 1,
+     "basic": 4,
+     "shorts": 4,
+     "socks": 4
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Daquilema FC": {
+   "sourceName": "Daquilema FC",
+   "city": "Riobamba",
+   "stadium": "Estadio Olimpico de Riobamba",
+   "capacity": 14400,
+   "colors": "rosso-giallo-blu (inserti); trasferta bianca con inserti tricolori",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 9,
+     "basic": 4,
+     "shorts": 5,
+     "socks": 5
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 4,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "AD 9 de Octubre": {
+   "sourceName": "AD 9 de Octubre",
+   "city": "La Troncal",
+   "stadium": "Estadio Municipal de La Troncal",
+   "capacity": 4000,
+   "colors": "celeste a strisce bianche; trasferta blu navy/nero",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 1,
+     "basic": 7,
+     "shorts": 1,
+     "socks": 1
+    },
+    "secondary": {
+     "shirt_type": 0,
+     "stripes": 2,
+     "basic": 5,
+     "shorts": 5,
+     "socks": 5
+    }
+   },
+   "coachName": "Walter Aristizabal"
+  },
+  "Cimarron Furia Verde": {
+   "sourceName": "Cimarron Furia Verde",
+   "city": "Esmeraldas",
+   "stadium": "Estadio Folke Anderson",
+   "capacity": 14000,
+   "colors": "verde con inserti neri; trasferta bianca con inserti verdi",
+   "kits": {
+    "primary": {
+     "shirt_type": 1,
+     "stripes": 2,
+     "basic": 8,
+     "shorts": 2,
+     "socks": 2
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   }
+  },
+  "Gualaceo SC": {
+   "sourceName": "Gualaceo SC",
+   "city": "Gualaceo",
+   "stadium": "Estadio Gerardo Leon Pozo",
+   "capacity": 3171,
+   "colors": "verde e gialla (strisce/inserti); trasferta bianca/blu con dettagli verde-gialli",
+   "kits": {
+    "primary": {
+     "shirt_type": 2,
+     "stripes": 9,
+     "basic": 8,
+     "shorts": 8,
+     "socks": 8
+    },
+    "secondary": {
+     "shirt_type": 1,
+     "stripes": 8,
+     "basic": 1,
+     "shorts": 1,
+     "socks": 1
+    }
+   },
+   "coachName": "Carlos Borja"
+  }
+ },
+ "provisionalValues": true,
+ "bracketCups": {
+  "2627:ECU:NATIONAL_CUP:copa ecuador": {
+   "id": 3328002,
+   "name": "COPA ECUADOR",
+   "country": 50,
+   "firstYear": 2026,
+   "leagueCompId": 93,
+   "expiry": {
+    "date": "12-20",
+    "year_offset": 0
+   },
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "user 13/12/2026: Copa Ecuador 2026 real entrants/rounds; 33 pre-cutoff results with penalties in NATIONAL_CUP.json row 348 block110Research.cutoff.scores; two round-of-32 ties on 8 July; future C performance/amateur selection pending implementation",
+   "clubs": [
+    [
+     "Bejucal Sport",
+     1
+    ],
+    [
+     "7 de Febrero",
+     1
+    ],
+    [
+     "Club Primero de Mayo",
+     1
+    ],
+    [
+     "Loja City FC",
+     1
+    ],
+    [
+     "Guaranda FC",
+     3
+    ],
+    [
+     "San Antonio FC",
+     3
+    ],
+    [
+     "UDJ de Quinindé",
+     3
+    ],
+    [
+     "Daquilema FC",
+     3
+    ],
+    [
+     "F.C. Insutec",
+     3
+    ],
+    [
+     "Club Deportivo Ibarra",
+     3
+    ],
+    [
+     "Huaquillas FC",
+     3
+    ],
+    [
+     "Rio Aguarico FC",
+     3
+    ],
+    [
+     "Quito FC",
+     3
+    ],
+    [
+     "CD Cuenca Juniors",
+     3
+    ],
+    [
+     "Club Juventud Italiana",
+     3
+    ],
+    [
+     "Atlético Rojiblanco",
+     3
+    ],
+    [
+     "CD La Union",
+     3
+    ],
+    [
+     "Cumbaya FC",
+     3
+    ],
+    [
+     "SD Santo Domingo",
+     3
+    ],
+    [
+     "Nazareno S.C.",
+     3
+    ],
+    [
+     "AD 9 de Octubre",
+     3
+    ],
+    [
+     "Africando SC",
+     3
+    ],
+    [
+     "Independiente Juniors",
+     3
+    ],
+    [
+     "Astillero FC",
+     3
+    ],
+    [
+     "22 de Julio FC",
+     3
+    ],
+    [
+     "CD Dunamis 04",
+     3
+    ],
+    [
+     "CD El Nacional",
+     3
+    ],
+    [
+     "CD Santo Domingo (Ascenso)",
+     3
+    ],
+    [
+     "Vinotinto Ecuador",
+     3
+    ],
+    [
+     "Banos Ciudad de Fuego",
+     3
+    ],
+    [
+     "Anaconda FC",
+     3
+    ],
+    [
+     "SD Deportivo Quito",
+     3
+    ],
+    [
+     "Gualaceo SC",
+     3
+    ],
+    [
+     "Independiente Azogues",
+     3
+    ],
+    [
+     "LDU Portoviejo",
+     3
+    ],
+    [
+     "INDEPENDIENTE",
+     4
+    ],
+    [
+     "BARCELONA SC",
+     4
+    ],
+    [
+     "LDU QUITO",
+     4
+    ],
+    [
+     "UNI. CATOLICA",
+     4
+    ],
+    [
+     "ORENSE",
+     4
+    ],
+    [
+     "LIBERTAD",
+     4
+    ],
+    [
+     "DEPORTIVO CUENCA",
+     4
+    ],
+    [
+     "EMELEC",
+     4
+    ],
+    [
+     "AUCAS",
+     4
+    ],
+    [
+     "MACARA",
+     4
+    ],
+    [
+     "DELFIN",
+     4
+    ],
+    [
+     "TECNICO U.",
+     4
+    ],
+    [
+     "MUSHUC RUNA",
+     4
+    ],
+    [
+     "MANTA",
+     4
+    ],
+    [
+     "GUAYAQUIL CITY",
+     4
+    ],
+    [
+     "LEONES",
+     4
+    ]
+   ],
+   "rounds": [
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "03-28",
+     "last": "03-28",
+     "ties": [
+      [
+       "Bejucal Sport",
+       "Club Primero de Mayo"
+      ],
+      [
+       "7 de Febrero",
+       "Loja City FC"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "03-31",
+     "last": "03-31",
+     "ties": [
+      [
+       "W1.1",
+       "W1.2"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "04-07",
+     "last": "04-24",
+     "ties": [
+      [
+       "Guaranda FC",
+       "San Antonio FC"
+      ],
+      [
+       "UDJ de Quinindé",
+       "Daquilema FC"
+      ],
+      [
+       "F.C. Insutec",
+       "Club Deportivo Ibarra"
+      ],
+      [
+       "Huaquillas FC",
+       "Rio Aguarico FC"
+      ],
+      [
+       "Quito FC",
+       "CD Cuenca Juniors"
+      ],
+      [
+       "Club Juventud Italiana",
+       "Atlético Rojiblanco"
+      ],
+      [
+       "CD La Union",
+       "Cumbaya FC"
+      ],
+      [
+       "W2.1",
+       "SD Santo Domingo"
+      ],
+      [
+       "Nazareno S.C.",
+       "AD 9 de Octubre"
+      ],
+      [
+       "Africando SC",
+       "Independiente Juniors"
+      ],
+      [
+       "Astillero FC",
+       "22 de Julio FC"
+      ],
+      [
+       "CD Dunamis 04",
+       "CD El Nacional"
+      ],
+      [
+       "CD Santo Domingo (Ascenso)",
+       "Vinotinto Ecuador"
+      ],
+      [
+       "Banos Ciudad de Fuego",
+       "Anaconda FC"
+      ],
+      [
+       "SD Deportivo Quito",
+       "Gualaceo SC"
+      ],
+      [
+       "Independiente Azogues",
+       "LDU Portoviejo"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "05-12",
+     "last": "07-08",
+     "ties": [
+      [
+       "W3.3",
+       "BARCELONA SC"
+      ],
+      [
+       "W3.14",
+       "DELFIN"
+      ],
+      [
+       "W3.11",
+       "GUAYAQUIL CITY"
+      ],
+      [
+       "W3.16",
+       "LIBERTAD"
+      ],
+      [
+       "W3.2",
+       "EMELEC"
+      ],
+      [
+       "W3.1",
+       "AUCAS"
+      ],
+      [
+       "W3.9",
+       "MANTA"
+      ],
+      [
+       "W3.13",
+       "ORENSE"
+      ],
+      [
+       "W3.12",
+       "UNI. CATOLICA"
+      ],
+      [
+       "W3.6",
+       "TECNICO U."
+      ],
+      [
+       "W3.4",
+       "LEONES"
+      ],
+      [
+       "W3.7",
+       "DEPORTIVO CUENCA"
+      ],
+      [
+       "W3.15",
+       "MUSHUC RUNA"
+      ],
+      [
+       "W3.5",
+       "MACARA"
+      ],
+      [
+       "W3.8",
+       "INDEPENDIENTE"
+      ],
+      [
+       "W3.10",
+       "LDU QUITO"
+      ]
+     ],
+     "tieDays": [
+      "2026-05-12",
+      "2026-05-12",
+      "2026-05-14",
+      "2026-05-19",
+      "2026-05-20",
+      "2026-05-21",
+      "2026-05-22",
+      "2026-05-27",
+      "2026-05-28",
+      "2026-05-29",
+      "2026-05-29",
+      "2026-06-02",
+      "2026-06-03",
+      "2026-06-04",
+      "2026-07-08",
+      "2026-07-08"
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "07-29",
+     "last": "08-20",
+     "ties": [
+      [
+       "W4.1",
+       "W4.16"
+      ],
+      [
+       "W4.8",
+       "W4.9"
+      ],
+      [
+       "W4.4",
+       "W4.13"
+      ],
+      [
+       "W4.5",
+       "W4.12"
+      ],
+      [
+       "W4.2",
+       "W4.15"
+      ],
+      [
+       "W4.7",
+       "W4.10"
+      ],
+      [
+       "W4.3",
+       "W4.14"
+      ],
+      [
+       "W4.6",
+       "W4.11"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "09-16",
+     "last": "10-04",
+     "ties": [
+      [
+       "W5.1",
+       "W5.2"
+      ],
+      [
+       "W5.3",
+       "W5.4"
+      ],
+      [
+       "W5.5",
+       "W5.6"
+      ],
+      [
+       "W5.7",
+       "W5.8"
+      ]
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 2,
+     "extraTime": 1,
+     "first": "10-28",
+     "last": "11-05",
+     "ties": [
+      [
+       "W6.1",
+       "W6.2"
+      ],
+      [
+       "W6.3",
+       "W6.4"
+      ]
+     ],
+     "tieDays": [
+      "2026-10-28",
+      "2026-11-04",
+      "2026-10-29",
+      "2026-11-05"
+     ]
+    },
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 1,
+     "first": "12-10",
+     "last": "12-10",
+     "ties": [
+      [
+       "W7.1",
+       "W7.2"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "round": 1,
+     "tie": 1,
+     "date": "2026-03-28",
+     "home": "Bejucal Sport",
+     "away": "Club Primero de Mayo",
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "round": 1,
+     "tie": 2,
+     "date": "2026-03-28",
+     "home": "7 de Febrero",
+     "away": "Loja City FC",
+     "hg": 1,
+     "ag": 0
+    },
+    {
+     "round": 2,
+     "tie": 1,
+     "date": "2026-03-31",
+     "home": "7 de Febrero",
+     "away": "Club Primero de Mayo",
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "tie": 1,
+     "date": "2026-04-07",
+     "home": "Guaranda FC",
+     "away": "San Antonio FC",
+     "hg": 0,
+     "ag": 0,
+     "pens": [
+      3,
+      4
+     ]
+    },
+    {
+     "round": 3,
+     "tie": 2,
+     "date": "2026-04-08",
+     "home": "UDJ de Quinindé",
+     "away": "Daquilema FC",
+     "hg": 0,
+     "ag": 2
+    },
+    {
+     "round": 3,
+     "tie": 3,
+     "date": "2026-04-11",
+     "home": "F.C. Insutec",
+     "away": "Club Deportivo Ibarra",
+     "hg": 3,
+     "ag": 3,
+     "pens": [
+      8,
+      7
+     ]
+    },
+    {
+     "round": 3,
+     "tie": 4,
+     "date": "2026-04-11",
+     "home": "Huaquillas FC",
+     "away": "Rio Aguarico FC",
+     "hg": 1,
+     "ag": 0
+    },
+    {
+     "round": 3,
+     "tie": 5,
+     "date": "2026-04-12",
+     "home": "Quito FC",
+     "away": "CD Cuenca Juniors",
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "round": 3,
+     "tie": 6,
+     "date": "2026-04-12",
+     "home": "Club Juventud Italiana",
+     "away": "Atlético Rojiblanco",
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "tie": 7,
+     "date": "2026-04-12",
+     "home": "CD La Union",
+     "away": "Cumbaya FC",
+     "hg": 0,
+     "ag": 0,
+     "pens": [
+      5,
+      3
+     ]
+    },
+    {
+     "round": 3,
+     "tie": 8,
+     "date": "2026-04-13",
+     "home": "Club Primero de Mayo",
+     "away": "SD Santo Domingo",
+     "hg": 0,
+     "ag": 2
+    },
+    {
+     "round": 3,
+     "tie": 9,
+     "date": "2026-04-14",
+     "home": "Nazareno S.C.",
+     "away": "AD 9 de Octubre",
+     "hg": 0,
+     "ag": 4
+    },
+    {
+     "round": 3,
+     "tie": 10,
+     "date": "2026-04-19",
+     "home": "Africando SC",
+     "away": "Independiente Juniors",
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "round": 3,
+     "tie": 11,
+     "date": "2026-04-20",
+     "home": "Astillero FC",
+     "away": "22 de Julio FC",
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "tie": 12,
+     "date": "2026-04-21",
+     "home": "CD Dunamis 04",
+     "away": "CD El Nacional",
+     "hg": 1,
+     "ag": 5
+    },
+    {
+     "round": 3,
+     "tie": 13,
+     "date": "2026-04-22",
+     "home": "CD Santo Domingo (Ascenso)",
+     "away": "Vinotinto Ecuador",
+     "hg": 1,
+     "ag": 2
+    },
+    {
+     "round": 3,
+     "tie": 14,
+     "date": "2026-04-22",
+     "home": "Banos Ciudad de Fuego",
+     "away": "Anaconda FC",
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "tie": 15,
+     "date": "2026-04-23",
+     "home": "SD Deportivo Quito",
+     "away": "Gualaceo SC",
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "tie": 16,
+     "date": "2026-04-24",
+     "home": "Independiente Azogues",
+     "away": "LDU Portoviejo",
+     "hg": 0,
+     "ag": 5
+    },
+    {
+     "round": 4,
+     "tie": 1,
+     "date": "2026-05-12",
+     "home": "F.C. Insutec",
+     "away": "BARCELONA SC",
+     "hg": 2,
+     "ag": 4
+    },
+    {
+     "round": 4,
+     "tie": 2,
+     "date": "2026-05-12",
+     "home": "Banos Ciudad de Fuego",
+     "away": "DELFIN",
+     "hg": 0,
+     "ag": 2
+    },
+    {
+     "round": 4,
+     "tie": 3,
+     "date": "2026-05-14",
+     "home": "Astillero FC",
+     "away": "GUAYAQUIL CITY",
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "round": 4,
+     "tie": 4,
+     "date": "2026-05-19",
+     "home": "LDU Portoviejo",
+     "away": "LIBERTAD",
+     "hg": 1,
+     "ag": 1,
+     "pens": [
+      4,
+      2
+     ]
+    },
+    {
+     "round": 4,
+     "tie": 5,
+     "date": "2026-05-20",
+     "home": "Daquilema FC",
+     "away": "EMELEC",
+     "hg": 0,
+     "ag": 0,
+     "pens": [
+      10,
+      9
+     ]
+    },
+    {
+     "round": 4,
+     "tie": 6,
+     "date": "2026-05-21",
+     "home": "San Antonio FC",
+     "away": "AUCAS",
+     "hg": 0,
+     "ag": 3
+    },
+    {
+     "round": 4,
+     "tie": 7,
+     "date": "2026-05-22",
+     "home": "AD 9 de Octubre",
+     "away": "MANTA",
+     "hg": 0,
+     "ag": 0,
+     "pens": [
+      3,
+      5
+     ]
+    },
+    {
+     "round": 4,
+     "tie": 8,
+     "date": "2026-05-27",
+     "home": "Vinotinto Ecuador",
+     "away": "ORENSE",
+     "hg": 2,
+     "ag": 1
+    },
+    {
+     "round": 4,
+     "tie": 9,
+     "date": "2026-05-28",
+     "home": "CD El Nacional",
+     "away": "UNI. CATOLICA",
+     "hg": 1,
+     "ag": 4
+    },
+    {
+     "round": 4,
+     "tie": 10,
+     "date": "2026-05-29",
+     "home": "Club Juventud Italiana",
+     "away": "TECNICO U.",
+     "hg": 2,
+     "ag": 0
+    },
+    {
+     "round": 4,
+     "tie": 11,
+     "date": "2026-05-29",
+     "home": "Huaquillas FC",
+     "away": "LEONES",
+     "hg": 0,
+     "ag": 1
+    },
+    {
+     "round": 4,
+     "tie": 12,
+     "date": "2026-06-02",
+     "home": "CD La Union",
+     "away": "DEPORTIVO CUENCA",
+     "hg": 0,
+     "ag": 0,
+     "pens": [
+      8,
+      7
+     ]
+    },
+    {
+     "round": 4,
+     "tie": 13,
+     "date": "2026-06-03",
+     "home": "Gualaceo SC",
+     "away": "MUSHUC RUNA",
+     "hg": 1,
+     "ag": 0
+    },
+    {
+     "round": 4,
+     "tie": 14,
+     "date": "2026-06-04",
+     "home": "CD Cuenca Juniors",
+     "away": "MACARA",
+     "hg": 0,
+     "ag": 1
+    }
+   ],
+   "next": [
+    {
+     "members": 0,
+     "join": 4
+    },
+    {
+     "members": 1,
+     "join": 3
+    },
+    {
+     "rank": 2,
+     "from": 3,
+     "to": 20,
+     "join": 3
+    },
+    {
+     "rank": 2,
+     "from": 21,
+     "to": 22,
+     "join": 1
+    },
+    {
+     "listed": [
+      "Quito FC",
+      "7 de Febrero",
+      "Bejucal Sport",
+      "C.D. Pereira",
+      "Cumandá Agua Lluvia F.C.",
+      "Grupo 7"
+     ],
+     "count": 3,
+     "draw": true,
+     "drawPhases": [
+      3,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "2627:ECU:SUPERCUP:supercopa ecuador": {
+   "id": 3328258,
+   "name": "SUPERCOPA ECUADOR",
+   "country": 50,
+   "firstYear": 2026,
+   "leagueCompId": 93,
+   "expiry": {
+    "date": "06-30",
+    "year_offset": 0
+   },
+   "match": {
+    "bench": 9,
+    "subs": 5,
+    "windows": 3,
+    "halftime_free": 1,
+    "discipline": 0,
+    "provenance": "GAME_TEMPLATE"
+   },
+   "source": "user 13/12/2026: 2026 historical 13/05 Universidad Catolica-Independiente del Valle 0-3; same-winner rule: league champion vs cup winner, cup runner-up when the same club won both",
+   "clubs": [
+    [
+     "UNI. CATOLICA",
+     1
+    ],
+    [
+     "INDEPENDIENTE",
+     1
+    ]
+   ],
+   "rounds": [
+    {
+     "higherHome": 1,
+     "legs": 1,
+     "extraTime": 0,
+     "first": "05-13",
+     "last": "05-13",
+     "ties": [
+      [
+       "UNI. CATOLICA",
+       "INDEPENDIENTE"
+      ]
+     ]
+    }
+   ],
+   "history": [
+    {
+     "round": 1,
+     "tie": 1,
+     "date": "2026-05-13",
+     "home": "UNI. CATOLICA",
+     "away": "INDEPENDIENTE",
+     "hg": 0,
+     "ag": 3
+    }
+   ],
+   "next": [
+    {
+     "rank": 0,
+     "from": 1,
+     "to": 1,
+     "seasonOffset": 1
+    },
+    {
+     "winner": "2627:ECU:NATIONAL_CUP:copa ecuador",
+     "elseNext": true,
+     "seasonOffset": 1
+    }
+   ]
+  }
+ }
+}

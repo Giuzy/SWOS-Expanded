@@ -1351,6 +1351,21 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
             return {'country': country, 'comp_id': comp_id, 'division': division}
         out = []
         for q in rows:
+            if 'raw' in q:         # a source written exactly as the CE reads it (e.g. LISTED with a drawn order)
+                s = dict(q['raw'])
+                out.append(s)
+                continue
+            if 'listed' in q:      # a listed pool; with draw the order is drawn, with drawPhases each drawn club enters there
+                ids = [keys.get(native_clubs.ascii_upper(n, 16)) for n in q['listed']]
+                s = {'source': 'LISTED', 'count': q.get('count') or len(ids), 'clubs': ids}
+                if q.get('draw'):
+                    s['draw_sample'] = 1
+                if q.get('drawPhases'):
+                    s['draw_phases'] = [p - 1 for p in q['drawPhases']]
+                if q.get('join'):
+                    s['join_phase'] = q['join'] - 1
+                out.append(s)
+                continue
             if 'access' in q:      # every club of the member leagues, split into preliminary and first round
                 a = q['access']
                 out.append({'source': 'CUP_ACCESS', 'members': [league(d) for d in a['members']],
@@ -1417,6 +1432,10 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
                 phase['match'].update(penalties=0, rank_tiebreak=1)
             if r.get('seedHosts'):
                 phase['host_rule'] = {'type': 'ENTRY_SEED_HOSTS'}
+            if r.get('tieDays'):        # a partly played round: one full date per tie (and leg), historical or still to play
+                if len(r['tieDays']) != len(r['ties']) * r['legs']:
+                    raise ValueError('tieDays: one date per tie and leg')
+                phase['first_edition_tie_days'] = list(r['tieDays'])
             phases.append(phase)
         entrants = []
         for ident, (_, join) in zip(ids, c.get('clubs') or []):
@@ -1431,6 +1450,24 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
                'first_edition': ({'year': c['firstYear'], 'entrants': entrants} if entrants
                                  else {'year': c['firstYear'], 'from_sources': True}),
                'next_entrants': sources(c['next'], c['id'], c['leagueCompId'])}
+        if c.get('history'):    # the real results of the first edition already played before the cutoff
+            hist = []
+            for h in c['history']:
+                hm = keys.get(native_clubs.ascii_upper(h['home'], 16))
+                am = keys.get(native_clubs.ascii_upper(h['away'], 16))
+                if not hm or not am or hm == am:
+                    notes.append('BLOCCATA %s: risultato storico con squadre mancanti (%s-%s)' % (
+                        c['name'], h['home'], h['away']))
+                    continue
+                e = {'club_start': True, 'year': c['firstYear'], 'phase': h['round'], 'tie': h['tie'],
+                     'date': h['date'], 'home': hm, 'away': am, 'hg': h['hg'], 'ag': h['ag'], 'pre_start': True}
+                if h.get('et'):
+                    e['et'] = True
+                if h.get('pens'):
+                    e['pens'] = h['pens']
+                hist.append(e)
+            if hist:
+                cup['historical'] = hist
         if c.get('orderByRegionalRank'):
             cup['order_by_regional_rank'] = True
         if 'regionalRank' in c:

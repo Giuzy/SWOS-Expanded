@@ -1,3 +1,6 @@
+## 13/12/2026 — Ecuador 2627: decisioni e dati acquisiti (pre-implementazione)
+Dossier ECU aggiornato con le chiavi `*20261213` e `corrections20261213`: pool64 (48+16, dal 2027 2 retrocesse automatiche e 46 estratte su 62), pool dilettanti 6 (sorteggio annuale 3 su 6), Copa 2026/futura per rendimento effettivo del CE, Supercopa, continentale 2026 per 2027+, calendario/P, Macará, B 84 risultati con penalità candidate -18, affiliazioni, dati club e problemi aperti. HEAD bd33f7a1..., v00.13.429, ramo dev/0.10; nessuna modifica di codice, build, salvataggi o commit. Matrice 229/348 resta I; approval `approvals/2627/ECU.json` da creare. Aperti: slot16, criteri rendimento Copa e sorteggio dilettanti, CD Santo Domingo Ascenso, coach/capienze N/D, penalità B 30/06, compensazioni affiliate, sorteggio 2027 persistente. Prossimo: risposte ai 3 criteri, precheck RG-ECU-2627, approval, import club, definizioni CE, pool, menu, test finali.
+
 ## 12/12/2026 — v429 CAF border thickness (sorgente, non build)
 I soli tratti aggiunti in v428 sono ora nominalmente 5 px, verde scuro campionato dai confini nativi. La selezione non copre il tratto; 54/54 ID e ancore preservati, PNG originali intatti. ST JS SI, Windows/SDL/gameplay/CAR e Python end-to-end NP. RG PART_07 v429.
 

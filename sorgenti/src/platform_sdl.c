@@ -13,6 +13,8 @@
 #include <stdint.h>
 #include "project_identity.h"
 #include "platform_sdl.h"
+#include "swos_io.h"
+#include "test_driver.h"
 #include "crt_effects.h"   /* CRT mask / vignette / curved corners */
 #include "display.h"
 #include "game_types.h"
@@ -2010,6 +2012,37 @@ static void capture_debug_presented_png(void)
     free(pixels);
 }
 
+/* Test driver screenshot: the presented frame, taken under the render mutex so
+ * it is safe from the main thread and the timer thread alike. */
+int Platform_TestScreenshot(const char *name)
+{
+    int w = 0, h = 0, ok = 0;
+    uint8_t *px;
+    char path[768];
+    const char *dir = getenv("SWOS_TEST_SHOT_DIR");
+    if (!s_renderer) return 0;
+    SDL_LockMutex(s_render_mtx);
+    if (SDL_GetRendererOutputSize(s_renderer, &w, &h) != 0 || w <= 0 || h <= 0 ||
+        (size_t)w > SIZE_MAX / (size_t)h / 4u) {
+        SDL_UnlockMutex(s_render_mtx);
+        return 0;
+    }
+    px = (uint8_t *)malloc((size_t)w * (size_t)h * 4u);
+    if (!px) { SDL_UnlockMutex(s_render_mtx); return 0; }
+    ok = SDL_RenderReadPixels(s_renderer, NULL, SDL_PIXELFORMAT_ABGR8888, px, w * 4) == 0;
+    SDL_UnlockMutex(s_render_mtx);
+    if (ok) {
+        if (!dir || !*dir) dir = swos_save_dir();
+        snprintf(path, sizeof path, "%s/%s.png", dir, name);
+        ok = stbi_write_png(path, w, h, 4, px, w * 4);
+        fprintf(stderr, "[test-driver] %s %s (%dx%d)\n", ok ? "shot" : "SHOT FAILED", path, w, h);
+    } else {
+        fprintf(stderr, "[test-driver] SDL_RenderReadPixels failed: %s\n", SDL_GetError());
+    }
+    free(px);
+    return ok;
+}
+
 static void maybe_dump_frame(const uint32_t *argb)
 {
     if (!s_dump_frames) return;
@@ -2057,6 +2090,7 @@ static uint8_t s_forward_suppressed_repeat[SDL_NUM_SCANCODES];
 static void pump_events_any_thread(void)
 {
     SDL_Event ev;
+    TestDriver_Pump();               /* no-op unless SWOS_TEST_DRIVER is set */
     while (SDL_PollEvent(&ev)) {
         switch (ev.type) {
         case SDL_QUIT:

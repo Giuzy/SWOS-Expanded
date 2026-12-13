@@ -3094,6 +3094,103 @@ int main(void)
         assert(!s_dupes && ExpandedUniversal_ValidateRestore(R()));
         puts("BOTTOM_POOL_EXCHANGE_PLAYOUT_VS_POOL_CHALLENGER_THREE_SEASONS_UNIVERSE_CONSTANT=PASS");
     }
+    /* v430: native family with a POOL DRAW on the bottom division (Ecuador Ascenso):
+     * 16 pool clubs are drawn 4 of 8 = union of family members + pool minus the divisions above;
+     * promotion of the division above skips its "promotion_exclude" clubs (reserve sides). */
+    {
+        const uint8_t country=35u;
+        const ExpCeWindow wA2={8,10,2,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+        const ExpCeWindow wB2={9,5,3,10,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
+        const ExpCeWindow wC2={7,15,1,31,1,(1u<<6)|(1u<<5),0,3,0,{{0}},0,{0},0};
+        const uint32_t idA=ExpCe_LeagueCompetitionId(country,1u,0u),
+                       idB=ExpCe_LeagueCompetitionId(country,1u,1u),
+                       idC=ExpCe_LeagueCompetitionId(country,1u,2u);
+        uint32_t div,k,q;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        s_ran_n=s_et=s_pens=s_dupes=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},1024u));
+        for(div=0u;div<3u;++div) {
+            ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
+            static ExpandedUniversalFixture fx[64];
+            Rr8 u;
+            const uint32_t clubs=div==2u?6u:4u;
+            assert(d && ExpCe_LeagueDefinition(WORLD_2627,country,1u,(uint8_t)div,3u,
+                    (uint16_t)clubs,2u,3u,3u,5u,div==2u?1u:(div==1u?1u:0u),
+                    div==0u?1u:(div==1u?1u:0u),0u,0u,
+                    div==0u?&wA2:(div==1u?&wB2:&wC2),d));
+            if(div==1u) {   /* only the fourth B club can go up */
+                d->promo_excl[0]=C(country,17).stable_club;
+                d->promo_excl[1]=C(country,18).stable_club;
+                d->promo_excl[2]=C(country,19).stable_club;
+                d->promo_excl_n=3u;
+            }
+            if(div==2u) {   /* 4 of the free pyramid clubs: 6 current + 2 pool - the 4 in A/B */
+                d->pool_draw=1u;d->pool_draw_count=5u;d->pool_draw_above=1u;
+                d->pool_clubs[0]=C(country,49).stable_club;
+                d->pool_clubs[1]=C(country,50).stable_club;
+                d->pool_n=2u;
+            }
+            assert(ExpCe_AddDefinition(d));free(d);
+            memset(&u,0,sizeof u);u.out=fx;u.country=country;u.div=(uint8_t)div;
+            u.comp=ExpCe_LeagueCompetitionId(country,1u,(uint8_t)div);
+            u.start=div==0u?D(2026,8,10):(div==1u?D(2026,9,5):D(2026,7,15));
+            u.day0=div==0u?D(2026,8,11):(div==1u?D(2026,9,6):D(2026,7,16));
+            for(k=0u;k<clubs;++k)u.c[k]=C(country,(div==0u?1u:(div==1u?17u:33u))+k);
+            assert(ExpandedUniversal_GenerateRoundRobin(clubs,2u,rr8,&u) && u.n==clubs*(clubs-1u));
+            assert(ExpandedUniversal_CarInsertFixtures(fx,u.n));
+        }
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+        run_until(D(2027,4,5));
+        {
+            const ExpCeEdition *a26=edition_of(idA,2026),*b26=edition_of(idB,2026),*c26=edition_of(idC,2026);
+            const ExpCeEdition *a27=edition_of(idA,2027),*b27=edition_of(idB,2027),*c27=edition_of(idC,2027);
+            uint32_t ra=0u,rb=0u;
+            assert(a26&&b26&&c26&&a27&&b27&&c27);
+            assert(a26->state>=EXP_CE_ED_COMPLETED && b26->state>=EXP_CE_ED_COMPLETED &&
+                   c26->state>=EXP_CE_ED_COMPLETED);
+            assert(a27->nentrants==4u && b27->nentrants==4u && c27->nentrants==6u);
+            /* promotion_exclude: the three excluded B clubs never take the only promotion place */
+            for(k=0u;k<a27->nentrants;++k)
+                if(a27->entrants[k].source==EXP_CE_SRC_PROMOTED)
+                    assert(a27->entrants[k].club.stable_club==C(country,20).stable_club);
+            /* B: the A relegated club and the C promoted club; nobody twice in the family */
+            for(k=0u;k<b27->nentrants;++k) {
+                if(b27->entrants[k].source==EXP_CE_SRC_RELEGATED){
+                    int ina=0;
+                    for(q=0u;q<a26->nentrants;++q)
+                        if(a26->entrants[q].club.stable_club==b27->entrants[k].club.stable_club)ina=1;
+                    assert(ina);++rb;}
+            }
+            assert(rb==1u);
+            /* C: one relegated from B + exactly 4 drawn from the family pyramid, no duplicate */
+            for(k=0u;k<c27->nentrants;++k) {
+                if(c27->entrants[k].source==EXP_CE_SRC_RELEGATED)++ra;
+                if(c27->entrants[k].source==EXP_CE_SRC_LEAGUE_POOL) {
+                    int member=0,inab=0;
+                    for(q=0u;q<c26->nentrants;++q)if(c26->entrants[q].club.stable_club==
+                        c27->entrants[k].club.stable_club)member=1;
+                    if(c27->entrants[k].club.stable_club==C(country,49).stable_club ||
+                       c27->entrants[k].club.stable_club==C(country,50).stable_club)member=1;
+                    assert(member);          /* dilettanti and cup-only clubs are never in this universe */
+                    for(q=0u;q<a27->nentrants;++q)if(a27->entrants[q].club.stable_club==
+                        c27->entrants[k].club.stable_club)inab=1;
+                    for(q=0u;q<b27->nentrants;++q)if(b27->entrants[q].club.stable_club==
+                        c27->entrants[k].club.stable_club)inab=1;
+                    assert(!inab);           /* the 28 A/B clubs are excluded from the draw */
+                    ++ra;
+                }
+            }
+            assert(ra==6u);   /* 1 relegated + 5 drawn */
+            for(k=0u;k<c27->nentrants;++k)
+                for(q=k+1u;q<c27->nentrants;++q)
+                    assert(c27->entrants[k].club.stable_club!=c27->entrants[q].club.stable_club);
+            for(k=0u;k<b27->nentrants;++k)
+                for(q=k+1u;q<b27->nentrants;++q)
+                    assert(b27->entrants[k].club.stable_club!=b27->entrants[q].club.stable_club);
+        }
+        assert(!s_dupes && ExpandedUniversal_ValidateRestore(R()));
+        puts("NATIVE_FAMILY_POOL_DRAW_4_OF_8_AND_PROMOTION_EXCLUDE=PASS");
+    }
 
     /* ===== v340 league exchange: promotion of the Australian-Championship-like winner, relegation of the
      * 12th-like club, region sizes kept through the pool, multi-year, save/continue ===== */

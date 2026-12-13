@@ -55,11 +55,17 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
                                   capture_output=True, text=True, timeout=timeout)
         except (OSError, subprocess.TimeoutExpired) as e:
             return {'ok': False, 'error': 'gate not runnable: ' + str(e)}
+        dbg = os.environ.get("SWOS_GATE_LOG")
+        if dbg:
+            try:
+                Path(dbg).write_text(proc.stdout + proc.stderr, encoding="utf-8", errors="replace")
+            except OSError:
+                pass
         if log is not None:
             log.write(proc.stdout[-log_chars:])
             log.write(proc.stderr[-log_chars:])
         if proc.returncode != 0 or not report.is_file():
-            tail = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
+            tail = (proc.stdout + proc.stderr).strip().splitlines()[-220:]
             return {'ok': False, 'error': 'CE gate failed (exit %d): %s' % (proc.returncode, ' | '.join(tail))}
         rep = json.loads(report.read_text(encoding='utf-8', errors='replace'))
         rep['ok'] = (rep.get('dupes') == 0 and type(rep.get('checks')) is int

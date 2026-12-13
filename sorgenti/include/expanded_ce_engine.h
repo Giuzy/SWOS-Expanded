@@ -32,7 +32,7 @@
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
 #define EXP_CE_MAX_SOURCES 64u   /* Copa do Brasil: 47 entry rules */
-#define EXP_CE_MAX_POOL 40u
+#define EXP_CE_MAX_POOL 96u   /* v00.13.430: was 40; Ecuador pool64 draws 46 of 62, LISTED pools up to 96 */
 #define EXP_CE_MAX_EXCLUDE 8u
 #define EXP_CE_MAX_BREAKS 8u
 /* v310: stage phase index reserved for the league PLAY-OUT (a parallel relegation
@@ -355,6 +355,10 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
                                      waited for; 0 = default choice by end date */
     uint8_t nclubs;               /* LISTED: pool size */
     uint8_t nexclude;
+    /* v00.13.430 LISTED draw: the drawn order may enter at different phases (e.g. 1st direct, 2nd/3rd
+     * through the preliminary). draw_phase[t] is the 0-based phase of the t-th club drawn; when absent
+     * every drawn club uses join_phase. Generic: any competition can list a pool and its entry order. */
+    uint8_t draw_phase_n, draw_phase[16];
     uint32_t clubs[EXP_CE_MAX_POOL];
     uint32_t exclude[EXP_CE_MAX_EXCLUDE];
     uint32_t alt_competition;     /* v00.13.355: used while `competition` has
@@ -389,6 +393,10 @@ typedef struct ExpCeSourceSpec {  /* participants of the NEXT editions */
     uint8_t rotate_step;
     uint8_t rotate_offset;
     uint8_t rotate_random;   /* "random":1: the start is drawn every season instead of walking */
+    /* v00.13.430 "draw_sample":1 on LEAGUE_POOL: a real sampling WITHOUT replacement over the
+     * eligible candidates (deterministic per definition/year, written into the edition, so no
+     * new draw on CONTINUE). Off = the existing rotation/block behaviour, unchanged. */
+    uint8_t draw_sample;
     /* "successor":"FIRST" / "LATER": the source holds only for the edition that follows the first one, or only for
      * the ones after it (a regulation that changes the number of relegations once); 0 = every edition */
     uint8_t successor_only;
@@ -490,6 +498,16 @@ typedef struct ExpCeDef {
     uint8_t pool_regions;      /* "pool": {"regions": 2}: half of the direct entrants come from the northern
                                 * half of the free pool (by club latitude), half from the southern one */
     uint32_t pool_clubs[16];   /* v00.13.387: 16 (was 8): up to 15 direct exchanges per bottom division */
+    /* v00.13.430 "pool_draw":{count,above} on the bottom division of a native family: its next entrants
+     * are the clubs relegated from the division above plus `count` clubs DRAWN from the family's immutable
+     * universe (every club that ever played any division of the family + this division's pool clubs) minus
+     * the members of divisions 0..above (e.g. Ecuador Ascenso: 46 of the 64 = 92 - 28). The draw is derived
+     * from the edition year and the definition id, so SAVE/CONTINUE never draws again; no extra CAR state. */
+    uint8_t pool_draw,pool_draw_count,pool_draw_above;
+    /* v00.13.430 "promotion_exclude":["50:5",...]: these clubs are skipped when the division's top
+     * `promoted` ranks are collected (first eligible in ranking order, e.g. a reserve team). */
+    uint8_t promo_excl_n;
+    uint32_t promo_excl[8];
     /* v340 LEAGUE EXCHANGE (row `exchange` of league_calendar.json): the winner of competition
      * `xch_champ` (same edition year) that is not already a member replaces the club ranked
      * `xch_rank` of this league at rollover; the relegated club returns to the region (league

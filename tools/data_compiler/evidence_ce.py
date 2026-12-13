@@ -69,22 +69,28 @@ def _weekdays(sections):
 
 
 def _split(sections, teams):
-    """A second stage that cuts the table by rank into groups (format.stage2 with top/bottom). -> (split, missing)."""
-    top = _pick(sections, ('format.stage2.top',))
-    bottom = _pick(sections, ('format.stage2.bottom',))
+    """A second stage that cuts the table by rank into groups. The generic form is format.stage2.groups: a list of
+    {clubs, meetings} (2..6 groups, any sizes); the older top/bottom pair is read as two groups. -> (split, missing)."""
     if not _pick(sections, ('format.stage2', 'format.splitStage')):
         return None, []
-    if not isinstance(top, dict) or not isinstance(bottom, dict):
-        return None, ['format: seconda fase presente ma senza i due gironi (top/bottom)']
-    sizes = [g.get('clubs', g.get('teams')) for g in (top, bottom)]
-    meetings = [g.get('meetings') for g in (top, bottom)]
+    groups = _pick(sections, ('format.stage2.groups',))
+    if groups is None:
+        top = _pick(sections, ('format.stage2.top',))
+        bottom = _pick(sections, ('format.stage2.bottom',))
+        if not isinstance(top, dict) or not isinstance(bottom, dict):
+            return None, ['format: seconda fase presente ma senza i gironi']
+        groups = [top, bottom]
+    if not isinstance(groups, list) or not 2 <= len(groups) <= 6 or not all(isinstance(g, dict) for g in groups):
+        return None, ['format: gironi della seconda fase mancanti o non validi']
+    sizes = [g.get('clubs', g.get('teams')) for g in groups]
+    meetings = [g.get('meetings') for g in groups]
     carry = _pick(sections, ('format.stage2.carryStage1Results',))
     missing = []
     if not all(isinstance(x, int) and x >= 2 for x in sizes) or (isinstance(teams, int) and all(
             isinstance(x, int) for x in sizes) and sum(sizes) != teams):
-        missing.append('format: le squadre dei due gironi della seconda fase non tornano')
-    if meetings[0] != meetings[1] or not isinstance(meetings[0], int):
-        missing.append('format: incontri della seconda fase assenti o diversi fra i due gironi')
+        missing.append('format: le squadre dei gironi della seconda fase non tornano')
+    if len(set(meetings)) != 1 or not isinstance(meetings[0], int):
+        missing.append('format: incontri della seconda fase assenti o diversi fra i gironi')
     if not isinstance(carry, bool):
         missing.append('format: non e indicato se i punti della prima fase si portano nella seconda')
     return (None, missing) if missing else ({'sizes': sizes, 'meetings': meetings[0], 'carry': carry}, [])
@@ -217,6 +223,12 @@ def selftest():
                                              'bottom': {'clubs': 2, 'meetings': 2}}}}
     split = dict(entry, auditPayloads=entry['auditPayloads'] + [two])
     assert 'prima fase' in convert(split, clubs, 777)[1][0]
+    three = {'format': {'stage2': {'carryStage1Results': True,
+                                   'groups': [{'clubs': 2, 'meetings': 2}] * 3}}}
+    assert _split([three], 6)[0] == {'sizes': [2, 2, 2], 'meetings': 2, 'carry': True}
+    assert _split([dict(three, format={'stage2': {'carryStage1Results': True, 'groups': [{'clubs': 3, 'meetings': 2},
+                                                                                         {'clubs': 2, 'meetings': 1}]}})],
+                  6)[1]
     split['auditPayloads'].append({'regularStage': {'dates': [{'date': '2027-03-01'}]}})
     d3 = convert(split, clubs, 777)[0]
     assert d3['phases'][1]['split'] == {'sizes': [2, 2], 'carry': True} and d3['phases'][0]['window']['last'] == '03-01'

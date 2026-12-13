@@ -62,6 +62,7 @@ static LONG WINAPI SWOSFix05_Exception(EXCEPTION_POINTERS *ep)
 #include "swos_settings.h"
 #include "assets_check.h"
 #include "swos_io.h"            /* swos_save_dir_init() — macOS-writable save dir */
+#include "test_driver.h"        /* diagnostic SDL test driver (flag only) */
 #include "save_format_json.h"   /* DataJson_SelfTest */
 #include "dos_mode.h"   /* gDosGraphics/gDosGameplay — defined in dos_graphics.c */
 #include "display.h"    /* _screen_width, WIDESCREEN_WIDTH, SCREEN_WIDTH */
@@ -424,6 +425,7 @@ int main(int argc, char **argv)
      * folder if missing; if it can't be resolved, falls back to the exe dir.
      * (Was called later, after SDL_Init — moved up so the ini lookup uses it.) */
     swos_save_dir_init();
+    TestDriver_Init();   /* no-op unless SWOS_TEST_DRIVER names a scenario */
 
 #ifdef SWOS_SDL_BUILD
     /* Data-file JSON loader self-test (docs/DATA_INTERNAL_JSON.md). Runs before

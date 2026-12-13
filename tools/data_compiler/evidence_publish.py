@@ -1450,6 +1450,14 @@ def bracket_cups(doc, approval, keys, actions, notes, league_types=None):
                'first_edition': ({'year': c['firstYear'], 'entrants': entrants} if entrants
                                  else {'year': c['firstYear'], 'from_sources': True}),
                'next_entrants': sources(c['next'], c['id'], c['leagueCompId'])}
+        if 'successorSeedOrder' in c:
+            order = c['successorSeedOrder']
+            expected = len(entrants)
+            if (not isinstance(order, list) or not expected or len(order) != expected or
+                    any(type(x) is not int for x in order) or sorted(order) != list(range(1, expected + 1))):
+                notes.append('BLOCCATA %s: successorSeedOrder non è una permutazione del tabellone' % c['name'])
+                continue
+            cup['successor_seed_order'] = order
         if c.get('history'):    # the real results of the first edition already played before the cutoff
             hist = []
             for h in c['history']:
@@ -2569,11 +2577,15 @@ def run_approval(country, apply=False, years=2, root=ROOT):
         if not built:
             return notes + ['ESITO %s: nessuna competizione costruita, nessuna scrittura' % country]
         files = changed_files(work, root)
-        if not files:
+        approval = load_approval(country, root) or {}
+        try:
+            required = gate.completed_year_requirements(approval)
+        except ValueError as exc:
+            return notes + ['ESITO %s: attese gate non valide (%s), nessuna scrittura' % (country, exc)]
+        if not files and not required:
             return notes + ['ESITO %s: gia inserito, nessuna modifica' % country]
         world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
-        report = gate.run(world, years=years)
-        approval = load_approval(country, root) or {}
+        report = gate.run(world, years=years) if files else gate.baseline(years)
         if approval.get('catalogueOnly'):
             return catalogue_only_publish(country, files, report, years, root, apply, notes)
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
@@ -2603,8 +2615,13 @@ def run_approval(country, apply=False, years=2, root=ROOT):
                     raise ValueError('empty CE verification set')
             except (ValueError, KeyError, TypeError, OSError) as exc:
                 return notes + ['ESITO %s: BINDING NON VALIDO (%s), nessuna scrittura' % (country, exc)]
+        # Explicit expected years also verify already-published native leagues when there is no data diff.
+        ids |= set(required)
         # a qualification register is never played, so it is not expected to complete
-        ids -= {c['id'] for c in json.loads(ce)['competitions'] if c.get('register_only')}
+        registers = {c['id'] for c in json.loads(ce)['competitions'] if c.get('register_only')}
+        if registers & set(required):
+            return notes + ['ESITO %s: attese gate incompatibili con registro qualificazioni, nessuna scrittura' % country]
+        ids -= registers
         if not ids:
             return notes + ['ESITO %s: insieme CE da verificare vuoto, nessuna scrittura' % country]
         if report.get('ok'):
@@ -2613,17 +2630,22 @@ def run_approval(country, apply=False, years=2, root=ROOT):
                 return notes + ['COLLEGAMENTO id %d: %s' % item for item in failed_routes] + [
                     'ESITO %s: collegamento CE non verificato, nessuna scrittura' % country]
             notes.append('GATE menu: resolver e contenuto viewer verificati; callback SDL/gameplay NON PROVATI')
-        verdicts = {i: gate.verdict(report, i, years) for i in ids} if report.get('ok') else {}
-        # a cup, supercup or play-off that never starts its second edition has qualifications that do not add up
-        for c in json.loads(ce)['competitions']:
-            if c['id'] in verdicts and c.get('type') == 1 and years >= 2 and 'editions=1,' in verdicts[c['id']]:
-                verdicts[c['id']] = 'BLOCCATA_DAL_SECONDO_ANNO'
-                notes.append('QUALIFICAZIONI id %d: dal secondo anno non ci sono le squadre giuste, ricontrollale' % c['id'])
+        # Annual cups already in the 2026 world must actually schedule a successor, not merely create it.
+        # Nonannual/ceased/later-first-year cups need their own declared expected years.
+        annual = {c['id'] for c in json.loads(ce)['competitions']
+                  if c.get('type') == 1 and c.get('cycle_years', 1) <= 1
+                  and c.get('first_edition', {}).get('year', 2026) <= 2026
+                  and c.get('last_year', 9999) >= 2027}
+        verdicts = {i: gate.verdict(report, i, years, required_years=required.get(i, ()),
+                                   min_started=2 if years >= 2 and i in annual else 0)
+                    for i in ids} if report.get('ok') else {}
         notes += ['VERIFICA MOTORE id %d: %s' % kv for kv in sorted(verdicts.items())]
         if not report.get('ok') or any(not v.startswith('CE_PASS') for v in verdicts.values()):
-            notes += ['NON GIOCATA id %d: controlla le DATE (una squadra ha gia una altra partita quel giorno)' % i
+            notes += ['EDIZIONE NON VERIFICATA id %d: %s' % (i, v)
                       for i, v in sorted(verdicts.items()) if v.startswith('NOT_')]
             return notes + ['ESITO %s: VERIFICA NON SUPERATA (%s), nessuna scrittura' % (country, report.get('error') or 'competizione non accettata')]
+        if not files:
+            return notes + ['ESITO %s: gia inserito e verificato per le edizioni attese, nessuna modifica' % country]
         if Path(root).resolve() != gate.ROOT.resolve():
             return notes + ['ESITO %s: root diverso da quello di gate, nessuna scrittura' % country]
         base = gate.baseline(years)

@@ -1557,8 +1557,41 @@ static void test_arg_lpf_history(void)
     s_arg43=0;ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
     puts("ARG_LPF_2026_REAL_255_HISTORICAL_NO_REPLAY=PASS");
 }
+static void test_successor_seed_order(void)
+{
+    static const char *const js[]={
+        "{\"schema\":1,\"competitions\":[{\"id\":1508866,\"name\":\"SUCCESSOR SEED ORDER TEST\",\"country\":23,\"type\":1,\"seeded_bracket\":true,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-10\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"entry_seed\":1},\"away\":{\"entry_seed\":2}}]},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"winner\":[0,1]},\"away\":{\"entry_seed\":3}}]}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"join_phase\":1}]},\"next_entrants\":[{\"source\":\"LISTED\",\"count\":3,\"clubs\":[\"23:1\",\"23:2\",\"23:3\"],\"draw_sample\":1,\"draw_phases\":[1,0,0]}],\"successor_seed_order\":[3,1,2]}]}",
+        "{\"schema\":1,\"competitions\":[{\"id\":1508866,\"name\":\"SUCCESSOR SEED ORDER TEST\",\"country\":23,\"type\":1,\"seeded_bracket\":true,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-10\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"entry_seed\":1},\"away\":{\"entry_seed\":2}}]},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"winner\":[0,1]},\"away\":{\"entry_seed\":3}}]}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"join_phase\":1}]},\"next_entrants\":[{\"source\":\"LISTED\",\"count\":3,\"clubs\":[\"23:1\",\"23:2\",\"23:3\"],\"draw_sample\":1,\"draw_phases\":[1,0,0]}],\"successor_seed_order\":[1,1,3]}]}",
+        "{\"schema\":1,\"competitions\":[{\"id\":1508866,\"name\":\"SUCCESSOR SEED ORDER TEST\",\"country\":23,\"type\":1,\"seeded_bracket\":true,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-10\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"entry_seed\":1},\"away\":{\"entry_seed\":2}}]},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SOURCES\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-20\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"ties\":[{\"home\":{\"winner\":[0,1]},\"away\":{\"entry_seed\":3}}]}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"join_phase\":1}]},\"next_entrants\":[{\"source\":\"LISTED\",\"count\":3,\"clubs\":[\"23:1\",\"23:2\",\"23:3\"],\"draw_sample\":1,\"draw_phases\":[1,0,0]}],\"successor_seed_order\":[1,2,3]}]}"
+    };
+    uint32_t k,j;
+    for(k=0u;k<3u;++k) {
+        const ExpCeDef *d;
+        const ExpCeEdition *e;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();s_ran_n=s_dupes=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+        assert(ExpCe_LoadJsonDefinitions(js[k],(int)strlen(js[k]),WORLD_2627,"successor-seed-order.json")==1);
+        d=ExpCe_Definition(1508866u);assert(d);
+        if(k==1u) {assert(d->missing[0]);continue;}
+        assert(!d->missing[0] && ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+        run_until(D(2027,8,1));
+        e=edition_of(1508866u,2026);
+        assert(e && !e->block && e->nfinal==3u);
+        e=edition_of(1508866u,2027);
+        assert(e);
+        if(k==2u) {assert(e->block);continue;}
+        assert(!e->block && e->state>=EXP_CE_ED_COMPLETED && e->nentrants==3u && e->nfinal==3u);
+        for(j=0u;j<3u;++j)
+            assert((e->entrants[j].seed==3u)==(e->entrants[j].join_phase==1u));
+        assert(!s_dupes);
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("SUCCESSOR_SEED_ORDER_VALID_DUPLICATE_WRONG_PHASE=PASS");
+}
+
 int main(void)
 {
+    test_successor_seed_order();
     test_seeded_zone_playoff();
     test_arg_lpf_history();
     rank_qualification();
@@ -3097,7 +3130,7 @@ int main(void)
     /* v430: native family with a POOL DRAW on the bottom division (Ecuador Ascenso):
      * 16 pool clubs are drawn 4 of 8 = union of family members + pool minus the divisions above;
      * promotion of the division above skips its "promotion_exclude" clubs (reserve sides). */
-    {
+    for(uint32_t variant=0u;variant<2u;++variant) {
         const uint8_t country=35u;
         const ExpCeWindow wA2={8,10,2,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const ExpCeWindow wB2={9,5,3,10,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
@@ -3128,7 +3161,7 @@ int main(void)
                 d->pool_draw=1u;d->pool_draw_count=5u;d->pool_draw_above=1u;
                 d->pool_clubs[0]=C(country,49).stable_club;
                 d->pool_clubs[1]=C(country,50).stable_club;
-                d->pool_n=2u;
+                d->pool_n=variant?0u:2u; /* second case draws ALL five eligible C clubs */
             }
             assert(ExpCe_AddDefinition(d));free(d);
             memset(&u,0,sizeof u);u.out=fx;u.country=country;u.div=(uint8_t)div;
@@ -3162,6 +3195,24 @@ int main(void)
                     assert(ina);++rb;}
             }
             assert(rb==1u);
+            if(variant) {
+                /* No provincial reserves in this scenario: C has exactly five
+                 * eligible old clubs after its one promotion. All five must
+                 * be drawn, and the promoted club must be in B, not C. */
+                const uint32_t promoted=c26->final_order[0];
+                uint32_t found=0u;
+                for(k=0u;k<b27->nentrants;++k)
+                    if(b27->entrants[k].club.stable_club==promoted &&
+                       b27->entrants[k].source==EXP_CE_SRC_PROMOTED)++found;
+                assert(found==1u);
+                for(k=0u;k<c26->nentrants;++k) {
+                    const uint32_t club=c26->entrants[k].club.stable_club;
+                    uint32_t hits=0u;
+                    for(q=0u;q<c27->nentrants;++q)
+                        if(c27->entrants[q].club.stable_club==club)++hits;
+                    assert(hits==(club==promoted?0u:1u));
+                }
+            }
             /* C: one relegated from B + exactly 4 drawn from the family pyramid, no duplicate */
             for(k=0u;k<c27->nentrants;++k) {
                 if(c27->entrants[k].source==EXP_CE_SRC_RELEGATED)++ra;

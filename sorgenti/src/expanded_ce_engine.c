@@ -628,6 +628,9 @@ static uint64_t def_hash(const ExpCeDef *d)
     if(d->first_start_phase){h^=0xEDu^d->first_start_phase;h*=UINT64_C(1099511628211);}
     if(d->auto_split_on){h^=0xF7u^d->auto_split_from^((uint32_t)d->auto_split_size<<8)^((uint32_t)d->auto_split_to<<16)^((uint32_t)d->auto_split_size2<<24)^((uint64_t)d->auto_split_to2<<32);h*=UINT64_C(1099511628211);}
     if(d->entry_draw_from){h^=0xF5u^d->entry_draw_from;h*=UINT64_C(1099511628211);}
+    if(d->nsuccessor_seed_order){unsigned z;h^=UINT64_C(0x5355434353454544);h*=UINT64_C(1099511628211);
+        h^=d->nsuccessor_seed_order;h*=UINT64_C(1099511628211);
+        for(z=0;z<d->nsuccessor_seed_order;++z){h^=d->successor_seed_order[z];h*=UINT64_C(1099511628211);}}
     if(d->nrating){unsigned z;h^=0xF6u;h*=UINT64_C(1099511628211);
         for(z=0;z<d->nrating;++z){h^=d->rating[z].club;h*=UINT64_C(1099511628211);h^=d->rating[z].points;h*=UINT64_C(1099511628211);}}
     if(d->nfed){unsigned z;h^=0xF8u;h*=UINT64_C(1099511628211);
@@ -1149,6 +1152,23 @@ static int def_check(ExpCeDef *d)
     }
     if(!annual_definition_valid(d)) {
         snprintf(d->missing,sizeof d->missing,"annual_table: invalid paired regular phases/rules");return 0;
+    }
+    if(d->nsuccessor_seed_order) {
+        uint8_t joins[EXP_CE_MAX_ENTRANTS+1u],seen[EXP_CE_MAX_ENTRANTS+1u]={0};
+        const uint32_t n=seeded_bracket_joins(d,joins);
+        uint32_t z;
+        /* Explicit source-slot mapping is an opt-in alternative to rating/auto-split/entry-draw seeding. */
+        if(!d->seeded_bracket || !d->nsources || d->first_from_sources || d->auto_split_on ||
+           d->nentry_draw || d->nrating || d->ranked_groups || d->regional_rank_n ||
+           d->access_n || !n || n!=d->nsuccessor_seed_order) {
+            snprintf(d->missing,sizeof d->missing,"successor_seed_order: incompatible graph/sources/count");return 0;
+        }
+        for(z=0;z<n;++z) {
+            const uint32_t seed=d->successor_seed_order[z];
+            if(!seed || seed>n || seen[seed]++) {
+                snprintf(d->missing,sizeof d->missing,"successor_seed_order: not a permutation");return 0;
+            }
+        }
     }
     if(d->seeded_bracket) {
         uint8_t joins[EXP_CE_MAX_ENTRANTS+1u];
@@ -7690,6 +7710,16 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
                  (unsigned long)deficit);
         return -1;
     }
+    if(d->nsuccessor_seed_order && e->year!=d->first_year) {
+        uint32_t z;
+        if(k!=d->nsuccessor_seed_order) {
+            snprintf(why,wl,"successor_seed_order: entrant count mismatch");return -1;
+        }
+        for(z=0;z<k;++z)e->entrants[z].seed=d->successor_seed_order[z];
+        if(!seeded_bracket_entries(d,e->entrants,k)) {
+            snprintf(why,wl,"successor_seed_order: incompatible entry phase/seed");return -1;
+        }
+    }
     if(d->auto_split_on) {
         /* entry phase by frozen rating: the lowest-rated clubs of the marked group play the early round,
          * the others enter one round later; seeds are renumbered group by group, original order kept */
@@ -9338,10 +9368,18 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                     uint32_t uni[256],nu,j2,w=0u;
                     uint64_t seed;
                     nu=family_pool_free(div[i],cur,nd,div[i]->pool_draw_above,uni,256u);
-                    for(j2=0u;j2<nu;++j2)   /* the clubs already entered (relegated) are not drawn again */
-                        if(!entrant_has(n->entrants,k,
-                               (ExpandedClubKey){d0->world,uni[j2],EXP_PARTICIPANT_CLUB}))
-                            uni[w++]=uni[j2];
+                    for(j2=0u;j2<nu;++j2) {
+                        /* The pool is from the OLD pyramid. The upper successor divisions
+                         * are already built in this transaction: exclude their members too,
+                         * in particular the clubs just promoted out of this division.
+                         * The relegated clubs already entered above keep their guaranteed places. */
+                        const ExpandedClubKey candidate={d0->world,uni[j2],EXP_PARTICIPANT_CLUB};
+                        uint32_t q;
+                        int taken=entrant_has(n->entrants,k,candidate);
+                        for(q=0u;q<i && !taken;++q)
+                            taken=entrant_has(next[q].entrants,next[q].nentrants,candidate);
+                        if(!taken)uni[w++]=uni[j2];
+                    }
                     nu=w;
                     if(nu<div[i]->pool_draw_count)goto fail;
                     seed=UINT64_C(0x9E3779B97F4A7C15)^((uint64_t)div[i]->id<<20)^(uint64_t)n->year;
@@ -13143,6 +13181,27 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
               if(mjson_get_number(c,vl,"$.auto_split.size2",&b2)>0 && mjson_get_number(c,vl,"$.auto_split.to2",&b3)>0 &&
                  b2>=1 && b2<255 && b3>=0 && b3<8){d->auto_split_size2=(uint8_t)b2;d->auto_split_to2=(uint8_t)b3;}}
          }}
+        {   /* Strict optional permutation, never infer a seed from source order. */
+            const int tok=mjson_find(c,vl,"$.successor_seed_order",&o,&ol);
+            if(tok!=MJSON_TOK_INVALID) {
+                int off=0,k2,kl2,v2,vl3,t2;
+                if(tok!=MJSON_TOK_ARRAY) {
+                    if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"successor_seed_order: array required");
+                } else {
+                    while((off=mjson_next(o,ol,off,&k2,&kl2,&v2,&vl3,&t2))>0) {
+                        const double seed=t2==MJSON_TOK_NUMBER?strtod(o+v2,NULL):0.0;
+                        if(seed<1.0 || seed>(double)EXP_CE_MAX_ENTRANTS || seed!=(uint32_t)seed ||
+                           d->nsuccessor_seed_order>=EXP_CE_MAX_ENTRANTS) {
+                            if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"successor_seed_order: invalid seed");
+                            break;
+                        }
+                        d->successor_seed_order[d->nsuccessor_seed_order++]=(uint8_t)seed;
+                    }
+                    if(!d->nsuccessor_seed_order && !d->missing[0])
+                        snprintf(d->missing,sizeof d->missing,"successor_seed_order: empty array");
+                }
+            }
+        }
         {double sn=0;if(mjson_get_number(c,vl,"$.entry_draw_from",&sn)>0 && sn>0 && sn<255)d->entry_draw_from=(uint8_t)sn;}
         if(mjson_find(c,vl,"$.entry_rating",&o,&ol)==MJSON_TOK_ARRAY) {
             int off=0,k2,kl2,v2,vl3,t2;

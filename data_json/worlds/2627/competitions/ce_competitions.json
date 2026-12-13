@@ -49987,6 +49987,7 @@
           }
         ]
       },
+      "successor_seed_order": [36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,6,14,16,18,19,21,23,25,27,29,33,35,5,7,8,9,10,11,12,15,17,20,22,24,26,28,30,31,32,34,3,4,13,1,2],
       "next_entrants": [
         {
           "source": "LEAGUE_MEMBERS",
@@ -50486,7 +50487,7 @@
       "seeded_bracket": true,
       "source": "user 13/12/2026: 2026 historical 13/05 Universidad Catolica-Independiente del Valle 0-3; same-winner rule: league champion vs cup winner, cup runner-up when the same club won both",
       "match": {
-        "bench": 9,
+        "bench": 12,
         "subs": 5,
         "windows": 3,
         "halftime_free": 1,

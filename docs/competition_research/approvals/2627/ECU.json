@@ -2,6 +2,7 @@
  "schema": "SWOS_USER_APPROVALS_1",
  "world": "2627",
  "country": "ECU",
+ "gateCompletedYears": {"3328002":[2026,2027],"3328258":[2026,2027],"861733121":[2026,2027],"861733377":[2026,2027],"861733633":[2026,2027]},
  "approvedBy": "user 13/12/2026: gironi effettivi Ascenso 2026; 33 risultati reali Copa (rigori inclusi); designazioni preliminare; nessun sorteggio; nessun risultato dopo il 1/7/2026",
  "competitions": {},
  "newDivisions": [
@@ -3419,6 +3420,7 @@
      "ag": 1
     }
    ],
+   "successorSeedOrder": [36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,6,14,16,18,19,21,23,25,27,29,33,35,5,7,8,9,10,11,12,15,17,20,22,24,26,28,30,31,32,34,3,4,13,1,2],
    "next": [
     {
      "members": 0,
@@ -3470,7 +3472,7 @@
     "year_offset": 0
    },
    "match": {
-    "bench": 9,
+    "bench": 12,
     "subs": 5,
     "windows": 3,
     "halftime_free": 1,

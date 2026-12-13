@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIRS = ('competitions', 'rankings', 'teams', 'squad_extras')
+# Test metadata matching the targeted C harness, not a sporting rule.
+FORMAT_WITNESS_IDS = frozenset((861733121, 861733377, 861733633, 3328002, 3328258))
 
 
 def _env():
@@ -33,6 +35,8 @@ def _env():
 def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
     """candidate_files: {relative path under data_json/worlds/2627/: bytes}.
     Returns the parsed gate report (dict) with 'ok' and 'error' keys added."""
+    if type(years) is not int or not 1 <= years <= 200:
+        return {'ok': False, 'error': 'invalid gate horizon'}
     with tempfile.TemporaryDirectory(prefix='swos_ce_gate_') as td:
         root = Path(td)
         for d in WORLD_DIRS:
@@ -67,14 +71,75 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
         if proc.returncode != 0 or not report.is_file():
             tail = (proc.stdout + proc.stderr).strip().splitlines()[-220:]
             return {'ok': False, 'error': 'CE gate failed (exit %d): %s' % (proc.returncode, ' | '.join(tail))}
-        rep = json.loads(report.read_text(encoding='utf-8', errors='replace'))
-        rep['ok'] = (rep.get('dupes') == 0 and type(rep.get('checks')) is int
-                     and rep['checks'] > 0 and rep['checks'] == rep.get('restores'))
-        rep['error'] = None if rep['ok'] else 'anti-replay or SAVE/CONTINUE mismatch'
+        try:
+            rep = json.loads(report.read_text(encoding='utf-8', errors='replace'))
+        except (ValueError, OSError) as exc:
+            return {'ok': False, 'error': 'invalid gate report: ' + str(exc)}
+        if not isinstance(rep, dict) or not isinstance(rep.get('competitions'), list) or not rep['competitions']:
+            return {'ok': False, 'error': 'missing competition evidence'}
+        seen = set()
+        for c in rep['competitions']:
+            if not isinstance(c, dict) or type(c.get('id')) is not int or c['id'] in seen or edition_evidence(c) is None:
+                return {'ok': False, 'error': 'missing/inconsistent per-edition gate evidence'}
+            seen.add(c['id'])
+        rep['ok'] = report_cycle_ok(rep, years)
+        rep['error'] = None if rep['ok'] else 'incomplete horizon, anti-replay or SAVE/CONTINUE mismatch'
         return rep
 
 
-def verdict(rep, comp_id, horizon_years):
+def report_cycle_ok(rep, years):
+    """The harness must actually traverse every requested month."""
+    return (type(years) is int and 1 <= years <= 200
+            and type(rep.get('seasons')) is int and rep['seasons'] == years
+            and type(rep.get('checks')) is int and rep['checks'] == 12 * years
+            and type(rep.get('restores')) is int and rep['restores'] == rep['checks']
+            and type(rep.get('dupes')) is int and rep['dupes'] == 0
+            and type(rep.get('definitions')) is int and rep['definitions'] > 0
+            and rep['definitions'] == len(rep.get('competitions', [])))
+
+
+def edition_evidence(c):
+    """Report witness, not a reconstruction from aggregate counts."""
+    rows = c.get('edition_details')
+    if not isinstance(rows, list) or type(c.get('editions')) is not int or len(rows) != c['editions']:
+        return None
+    keys = set()
+    for r in rows:
+        fields = ('year', 'start_day', 'sequence', 'state', 'blocked', 'partial', 'entrants', 'final')
+        if not isinstance(r, dict) or any(type(r.get(k)) is not int for k in fields):
+            return None
+        key = (r['year'], r['start_day'], r['sequence'])
+        if (key in keys or not 1 <= r['state'] <= 6 or r['blocked'] < 0 or r['partial'] not in (0, 1)
+                or min(r['sequence'], r['entrants'], r['final']) < 0):
+            return None
+        keys.add(key)
+    if (sum(r['state'] >= 5 for r in rows) != c.get('completed')
+            or sum(r['state'] == 6 for r in rows) != c.get('archived')
+            or sum(bool(r['blocked']) for r in rows) != c.get('blocked')):
+        return None
+    return rows
+
+
+def completed_year_requirements(approval):
+    """Explicit test expectations from the approved competition's calendar/cycle.
+    Never assume every competition is annual or finishes by 30 June.
+    """
+    raw = approval.get('gateCompletedYears', {})
+    if not isinstance(raw, dict):
+        raise ValueError('gateCompletedYears: expected an object')
+    out = {}
+    for key, years in raw.items():
+        if (not isinstance(key, str) or not key.isascii() or not key.isdecimal()
+                or not 0 < int(key) <= 0xffffffff or int(key) in out
+                or not isinstance(years, list) or not years
+                or any(type(y) is not int or not 1900 <= y <= 9999 for y in years)
+                or len(years) != len(set(years))):
+            raise ValueError('gateCompletedYears: invalid competition ID or years')
+        out[int(key)] = tuple(sorted(years))
+    return out
+
+
+def verdict(rep, comp_id, horizon_years, required_years=(), min_started=0):
     """Per competition: CE_PASS / CE_BLOCKED:<why> / NOT_EXERCISED / CE_MISSING / GATE_ERROR."""
     if not rep.get('ok'):
         return 'GATE_ERROR:' + str(rep.get('error'))
@@ -86,6 +151,25 @@ def verdict(rep, comp_id, horizon_years):
                 return 'NOT_EXERCISED_IN_%d_YEARS' % horizon_years
             if c['completed'] == 0:
                 return 'NOT_COMPLETED_IN_%d_YEARS' % horizon_years
+            if horizon_years >= 2 and comp_id in FORMAT_WITNESS_IDS:
+                witness = c.get('format_witness_2027')
+                if type(witness) is not int or witness not in (0, 1):
+                    return 'GATE_ERROR:missing/invalid format witness 2027'
+                if witness != 1:
+                    return 'NOT_COMPLETED_FORMAT_WITNESS_2027'
+            if required_years or min_started:
+                rows = edition_evidence(c)
+                if rows is None:
+                    return 'GATE_ERROR:missing per-edition witness'
+                for year in required_years:
+                    matches = [r for r in rows if r['year'] == year]
+                    if (len(matches) != 1 or matches[0]['state'] < 5 or matches[0]['blocked']
+                            or matches[0]['partial'] or matches[0]['entrants'] <= 0
+                            or matches[0]['final'] != matches[0]['entrants']):
+                        return 'NOT_COMPLETED_REQUIRED_EDITION_%d' % year
+                started = sum(r['state'] >= 3 and not r['blocked'] and r['entrants'] > 0 for r in rows)
+                if started < min_started:
+                    return 'NOT_EXERCISED_SUCCESSOR_IN_%d_YEARS' % horizon_years
             return 'CE_PASS(editions=%d,completed=%d,archived=%d)' % (c['editions'], c['completed'], c['archived'])
     return 'CE_MISSING(definition not loaded by the engine)'
 
@@ -102,8 +186,9 @@ def baseline(years, timeout=3600):
         for p in sorted((ROOT / 'data_json/worlds/2627' / d).rglob('*.json')):
             if '.compiler_backups' not in p.parts:
                 h.update(p.name.encode() + p.read_bytes())
-    for p in sorted((ROOT / 'sorgenti/src').glob('expanded_*.c')):
-        h.update(p.read_bytes())
+    for folder, pattern in (('src', 'expanded_*.c'), ('include', 'expanded_*.h')):
+        for p in sorted((ROOT / 'sorgenti' / folder).glob(pattern)):
+            h.update(str(p.relative_to(ROOT)).encode() + p.read_bytes())
     for rel in ('tools/data_compiler/gate.py',
                 'sorgenti/tests/test_expanded_ce_world_cycle.c',
                 'sorgenti/tests/run_test_expanded_ce_world_cycle.sh',
@@ -204,6 +289,17 @@ def regressions(base, cand, changed_ids, years):
                 bad.append((i, vc))
         elif vb is not None and _rank(vc) > _rank(vb):
             bad.append((i, '%s -> %s' % (vb, vc)))
+        elif vb is not None and vb.startswith('CE_PASS') and vc.startswith('CE_PASS'):
+            # A green aggregate cannot hide a lost completed edition in an unchanged competition.
+            from collections import Counter
+            b = next(c for c in base['competitions'] if c['id'] == i)
+            c = next(c for c in cand['competitions'] if c['id'] == i)
+            br, cr = edition_evidence(b), edition_evidence(c)
+            if br is not None and cr is not None:
+                was = Counter(r['year'] for r in br if r['state'] >= 5 and not r['partial'])
+                now = Counter(r['year'] for r in cr if r['state'] >= 5 and not r['partial'])
+                if was - now:
+                    bad.append((i, 'COMPLETED_EDITION_LOST:' + str(dict(was - now))))
     # menu connection (VIEW COMPETITIONS): the viewer page must build for every changed
     # definition, and region button conflicts must not grow
     vb, vc = base.get('viewer') or {}, cand.get('viewer') or {}
@@ -250,7 +346,51 @@ def selftest():
     assert viewer_failures({}, {3})
     assert viewer_failures(dict(route, viewer=dict(route['viewer'], failed='')), {3})
     assert viewer_failures(dict(route, viewer=dict(route['viewer'], routes=0)), {3})
-    print('PASS gate verdicts / changed league IDs / complete changed editions / baseline regressions / shared route report')
+    row = lambda year, state, final=0, partial=0: {
+        'year': year, 'start_day': year * 365, 'sequence': 0, 'state': state,
+        'blocked': 0, 'partial': partial, 'entrants': 3, 'final': final}
+    def report(rows):
+        return {'ok': True, 'competitions': [{'id': 42, 'editions': len(rows),
+                'completed': sum(x['state'] >= 5 for x in rows),
+                'archived': sum(x['state'] == 6 for x in rows), 'blocked': 0,
+                'why': '', 'edition_details': rows}]}
+    first = row(2026, 6, 3)
+    created = report([first, row(2027, 1)])
+    scheduled = report([first, row(2027, 3)])
+    complete = report([first, row(2027, 6, 3)])
+    assert verdict(created, 42, 2, required_years=(2026, 2027)) == 'NOT_COMPLETED_REQUIRED_EDITION_2027'
+    assert verdict(created, 42, 2, min_started=2) == 'NOT_EXERCISED_SUCCESSOR_IN_2_YEARS'
+    assert verdict(scheduled, 42, 2, min_started=2).startswith('CE_PASS')
+    assert verdict(scheduled, 42, 2, required_years=(2026, 2027)) == 'NOT_COMPLETED_REQUIRED_EDITION_2027'
+    assert verdict(report([first]), 42, 2, required_years=(2026, 2027)) == 'NOT_COMPLETED_REQUIRED_EDITION_2027'
+    assert verdict(complete, 42, 2, required_years=(2026, 2027)).startswith('CE_PASS')
+    assert verdict(report([first, row(2027, 6, 2)]), 42, 2, required_years=(2026, 2027)).startswith('NOT_COMPLETED')
+    assert verdict(report([first, row(2027, 6, 3, 1)]), 42, 2, required_years=(2026, 2027)).startswith('NOT_COMPLETED')
+    assert verdict(report([first, first]), 42, 2, required_years=(2026, 2027)).startswith('GATE_ERROR')
+    assert regressions(complete, created, set(), 2) == [(42, 'COMPLETED_EDITION_LOST:{2027: 1}')]
+    assert completed_year_requirements({'gateCompletedYears': {'42': [2027, 2026]}}) == {42: (2026, 2027)}
+    # A missing Ecuador witness cannot pass even when aggregate and edition counts are green.
+    ecu_id = min(FORMAT_WITNESS_IDS)
+    def ecu_report(witness=None):
+        doc = report([first, row(2027, 6, 3)])
+        c = doc['competitions'][0]
+        c['id'] = ecu_id
+        if witness is not None:
+            c['format_witness_2027'] = witness
+        return doc
+    assert verdict(ecu_report(), ecu_id, 2).startswith('GATE_ERROR')
+    assert verdict(ecu_report(0), ecu_id, 2) == 'NOT_COMPLETED_FORMAT_WITNESS_2027'
+    assert verdict(ecu_report(True), ecu_id, 2).startswith('GATE_ERROR')
+    assert verdict(ecu_report(1), ecu_id, 2, required_years=(2026, 2027)).startswith('CE_PASS')
+    assert regressions(ecu_report(0), ecu_report(1), {ecu_id}, 2) == []
+    assert regressions(ecu_report(1), ecu_report(0), set(), 2)
+    cycle = dict(ecu_report(1), seasons=2, checks=24, restores=24, dupes=0, definitions=1)
+    assert report_cycle_ok(cycle, 2)
+    assert not report_cycle_ok(dict(cycle, checks=1, restores=1), 2)
+    assert not report_cycle_ok(dict(cycle, seasons=1), 2)
+    assert not report_cycle_ok(dict(cycle, definitions=2), 2)
+    assert not report_cycle_ok(dict(cycle, dupes=False), 2)
+    print('PASS gate verdicts / changed league IDs / per-edition witnesses / negative successor / baseline regressions / shared route report / format witness / full horizon')
 
 
 if __name__ == '__main__':

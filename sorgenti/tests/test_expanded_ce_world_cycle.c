@@ -152,8 +152,15 @@ static int h_ins(void *u,const ExpandedUniversalFixture *f,uint32_t n){(void)u;r
 static int h_prune(void *u,ExpandedEditionKey e){(void)u;return ExpandedUniversal_CarPruneEdition(e);}
 static int h_hold(void *u,ExpandedEditionKey e,int h){(void)u;return ExpandedUniversal_CarHoldEdition(e,h);}
 static int h_res(void *u,uint64_t id,int32_t d){(void)u;return ExpandedUniversal_CarRescheduleEvent(id,d);}
+static void ecu_before_archive(ExpandedEditionKey key);
 static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
-{(void)u;return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);}
+{
+    (void)u;
+    /* ExpCe_Tick may complete, archive and prune in the same multi-pass call.
+     * Observe the still-detailed completed edition before the host archives it. */
+    ecu_before_archive(e);
+    return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);
+}
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
 static uint32_t h_div(void *u,uint8_t c,uint8_t d,ExpandedClubKey *o,uint32_t cap)
 {(void)u;(void)c;(void)d;(void)o;(void)cap;return 0u;}
@@ -270,6 +277,113 @@ static void am_check(void)
         }
     }
 }
+/* Targeted regression witness for the already-published Ecuador formats.
+ * This is a TEST of the configured country, never a country-specific runtime path.
+ * Capture COMPLETED editions before archive prunes their fixture detail. */
+static const uint32_t ecu_ids[5]={861733121u,861733377u,861733633u,3328002u,3328258u};
+static uint32_t ecu_seen;
+static const ExpCeEdition *ecu_year(uint32_t id,uint16_t year)
+{
+    uint32_t i;
+    for(i=0u;i<ExpCe_EditionCount();++i) {
+        const ExpCeEdition *e=ExpCe_EditionAt(i);
+        if(e->def_id==id && e->year==year)return e;
+    }
+    return NULL;
+}
+static int ecu_has(const ExpCeEdition *e,uint32_t id)
+{
+    uint32_t i;
+    for(i=0u;e && i<e->nentrants;++i)if(e->entrants[i].club.stable_club==id)return 1;
+    return 0;
+}
+static void ecu_check(void)
+{
+    static const uint32_t expected_clubs[5]={16u,12u,48u,51u,2u};
+    static const uint32_t expected_phase[5][8]={
+        {240u,72u},{132u,60u},{240u,48u,12u},{2u,1u,16u,16u,8u,4u,4u,1u},{1u}};
+    uint32_t c,i,j;
+    if(!ExpCe_Definition(ecu_ids[3]) || ecu_seen==31u)return;
+    for(c=0u;c<5u;++c) {
+        const ExpCeEdition *e=ecu_year(ecu_ids[c],2027u);
+        uint32_t phases[8]={0},groups[8][EXP_CE_MAX_GROUPS]={{0}};
+        if((ecu_seen&(1u<<c)) || !e || e->state!=EXP_CE_ED_COMPLETED)continue;
+        assert(!e->block && !e->partial && e->nentrants==expected_clubs[c] && e->nfinal==e->nentrants);
+        for(i=0u;i<e->nentrants;++i)for(j=0u;j<i;++j)
+            assert(e->entrants[i].club.stable_club!=e->entrants[j].club.stable_club);
+        for(i=0u;i<R()->fixture_count;++i) {
+            const ExpandedUniversalFixture *f=&R()->fixtures[i];
+            uint32_t p,g;
+            if(!ExpandedEditionKey_Equal(f->key.edition,e->key))continue;
+            p=EXP_CE_STAGE_PHASE(f->key.stage);
+            g=EXP_CE_STAGE_GROUP(f->key.stage);
+            assert(p<8u && R()->ledger.entries[i].state==EXP_FIXTURE_PLAYED);
+            assert(ecu_has(e,f->home.stable_club) && ecu_has(e,f->away.stable_club));
+            ++phases[p];
+            if(g && g<=EXP_CE_MAX_GROUPS)++groups[p][g-1u];
+            if(c==3u && p==2u) {  /* no B-B in the third preliminary */
+                const ExpCeEdition *b=ecu_year(ecu_ids[1],2027u);
+                assert(b && !(ecu_has(b,f->home.stable_club) && ecu_has(b,f->away.stable_club)));
+            }
+        }
+        for(i=0u;i<8u;++i)assert(phases[i]==expected_phase[c][i]);
+        if(c==0u){assert(groups[1][0]==30u && groups[1][1]==12u && groups[1][2]==30u);}
+        if(c==1u){assert(groups[1][0]==30u && groups[1][1]==30u);}
+        if(c==2u) {
+            const ExpCeEdition *a=ecu_year(ecu_ids[0],2027u),*b=ecu_year(ecu_ids[1],2027u);
+            const ExpCeEdition *oldc=ecu_year(ecu_ids[2],2026u);
+            uint32_t relegated=0u,drawn=0u;
+            assert(a && b && oldc && oldc->nfinal==48u);
+            for(i=0u;i<8u;++i)assert(groups[0][i]==30u);
+            for(i=0u;i<4u;++i)assert(groups[1][i]==12u);
+            assert(groups[2][0]==12u);
+            for(i=0u;i<e->nentrants;++i) {
+                const ExpCeEntrant *x=&e->entrants[i];
+                assert(!ecu_has(a,x->club.stable_club) && !ecu_has(b,x->club.stable_club));
+                if(x->source==EXP_CE_SRC_RELEGATED && x->from_competition==ecu_ids[1])++relegated;
+                if(x->source==EXP_CE_SRC_LEAGUE_POOL)++drawn;
+            }
+            assert(relegated==2u && drawn==46u);
+            for(i=0u;i<2u;++i)
+                assert(ecu_has(b,oldc->final_order[i]) && !ecu_has(e,oldc->final_order[i]));
+        }
+        if(c==3u) {
+            const ExpCeEdition *a=ecu_year(ecu_ids[0],2027u),*b=ecu_year(ecu_ids[1],2027u);
+            const ExpCeEdition *oldc=ecu_year(ecu_ids[2],2026u);
+            uint32_t na=0u,nb=0u,nc=0u,amateur=0u,join[4]={0};
+            assert(a && b && oldc);
+            for(i=0u;i<e->nentrants;++i) {
+                const ExpCeEntrant *x=&e->entrants[i];
+                assert(x->join_phase<4u);++join[x->join_phase];
+                if(x->from_competition==ecu_ids[0]){++na;assert(ecu_has(a,x->club.stable_club));}
+                else if(x->from_competition==ecu_ids[1]){++nb;assert(ecu_has(b,x->club.stable_club));}
+                else if(x->from_competition==ecu_ids[2]){
+                    ++nc;assert(x->rank>=3u && x->rank<=22u &&
+                        x->club.stable_club==oldc->final_order[x->rank-1u]);
+                }else{++amateur;assert(x->source==EXP_CE_SRC_LISTED);}
+            }
+            assert(na==16u && nb==12u && nc==20u && amateur==3u);
+            assert(join[0]==4u && !join[1] && join[2]==31u && join[3]==16u);
+        }
+        ecu_seen|=1u<<c;
+        printf("CE_ECU_2027_WITNESS competition=%u entrants=%u COMPLETE=PASS\n",
+            (unsigned)ecu_ids[c],(unsigned)e->nentrants);
+    }
+}
+static void ecu_before_archive(ExpandedEditionKey key)
+{
+    uint32_t c;
+    if(!ExpCe_Definition(ecu_ids[3]) || ecu_seen==31u)return;
+    for(c=0u;c<5u;++c) {
+        const ExpCeEdition *e;
+        if(key.competition.stable_competition!=ecu_ids[c] || (ecu_seen&(1u<<c)))continue;
+        e=ecu_year(ecu_ids[c],2027u);
+        if(!e || !ExpandedEditionKey_Equal(e->key,key))continue;
+        assert(e->state==EXP_CE_ED_COMPLETED);
+        ecu_check();
+        assert(ecu_seen&(1u<<c));
+    }
+}
 /* Same lifecycle policy as the game's FORWARD (expanded_universal_live.c): the CE
  * tick runs once at each civil day and once more when that day's results are in
  * (closes phases, may add same-day fixtures), NOT once per match (that made the
@@ -298,6 +412,7 @@ static void run_until(int32_t until)
             if(changes>0)continue;       /* phase closed: new fixtures of the same day */
         }
         am_check();
+        ecu_check();
         if(today>=until)return;
         R()->scheduler.clock.day_index=today+1;
     }
@@ -456,14 +571,38 @@ static int cmp_u64(const void *a,const void *b)
 /* v00.13.388: the first season produced by the real catalog planner must be a complete, valid season:
  * every league plays n*(n-1)*meetings games, every club (n-1)*meetings, nothing after the league window
  * ends, no club twice on one day (any competition), no repeated fixture. Result: [first-season] lines. */
+static int group_games_ok(uint32_t size,uint32_t meetings,uint32_t extra,uint32_t games,int complete)
+{
+    const uint32_t bound=size>1u?(size-1u)*meetings+extra:0u;
+    return bound && games && games<=bound && (!complete || games==bound);
+}
+static int first_phase_end(const ExpCeEdition *e,const ExpCePhaseDef *p,int32_t *end)
+{
+    ExpandedWorldDate first, last;
+    if(!e || !p->has_window || !ExpandedWorld_IndexToDate(e->key.start_day,&first))return 0;
+    last=(ExpandedWorldDate){first.year,p->window.last_m,p->window.last_d};
+    if(!ExpandedWorld_DateToIndex(last,end))return 0;
+    if(*end<e->key.start_day) {
+        if(last.year==UINT16_MAX)return 0;
+        ++last.year;
+        if(!ExpandedWorld_DateToIndex(last,end))return 0;
+    }
+    return 1;
+}
 static void verify_first_season(void)
 {
-    uint32_t i,k,leagues=0u,bad=0u,special=0u,n=R()->fixture_count;
+    uint32_t i,k,leagues=0u,bad=0u,special=0u,limited=0u,deferred=0u,n=R()->fixture_count;
     uint64_t *cd=(uint64_t *)malloc((size_t)n*2u*sizeof *cd);
     uint32_t m=0u;
     assert(cd);
+    assert(group_games_ok(6u,2u,0u,10u,1));
+    assert(group_games_ok(6u,2u,0u,9u,0));
+    assert(!group_games_ok(6u,2u,0u,11u,0));
+    assert(!group_games_ok(6u,2u,0u,9u,1));
     for(i=0;i<n;++i) {
         const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        /* Real pre-START history is legal, but must already be played, never due again. */
+        if(f->day_index<D(2026,7,1))assert(R()->ledger.entries[i].state==EXP_FIXTURE_PLAYED);
         cd[m++]=((uint64_t)f->home.stable_club<<32)|(uint32_t)f->day_index;
         cd[m++]=((uint64_t)f->away.stable_club<<32)|(uint32_t)f->day_index;
     }
@@ -474,6 +613,8 @@ static void verify_first_season(void)
         ExpandedUniversalJsonLeague L;
         uint32_t comp=0u;
         const ExpCeDef *ldef;
+        const ExpCeEdition *first_ed=NULL;
+        ExpandedEditionKey first_key={0};
         uint32_t count=0u,per[512]={0},per0[512]={0},cgrp[512]={0};
         uint32_t clubs[512],nc=0u,j,g,gsz[EXP_CE_MAX_GROUPS]={0},gfix[EXP_CE_MAX_GROUPS]={0},before0=0u,sbad=0u;
         uint64_t *pk=malloc((size_t)n*sizeof *pk);uint32_t pkn=0u;
@@ -488,6 +629,8 @@ static void verify_first_season(void)
                 const ExpandedUniversalFixture *f=&R()->fixtures[i];
                 uint32_t q;
                 if(f->key.edition.competition.stable_competition!=cid)continue;
+                if(!count){first_key=f->key.edition;first_ed=ExpCe_Edition(first_key);}
+                if(!ExpandedEditionKey_Equal(f->key.edition,first_key))continue;
                 ++count;
                 if(f->day_index>last)last=f->day_index;
                 for(q=0;q<2u;++q) {
@@ -514,7 +657,7 @@ static void verify_first_season(void)
             }
         }
         (void)comp;
-        if(!count){free(pk);continue;}
+        if(!count){++deferred;free(pk);continue;}
         ++leagues;
         {   /* the edition window that starts on/after START; seasons already under way at START (or with extra
              * rounds / regional rules) are reported, not asserted: part of their games are in the past */
@@ -549,22 +692,80 @@ static void verify_first_season(void)
                 /* season already under way at START (or extra rounds): the first season is only the part the
                  * planner can still schedule. Assert what the format still requires: no fixture before START,
                  * every declared club present, never more games than its format allows. */
-                /* the part still generated can never ask a club for more than a full round robin */
-                const uint32_t bound=(nc?nc-1u:0u)*meetings+(L.extras.rounds?8u:0u);
+                /* A partial ordinary round robin may contain fewer matches, but
+                 * never more than its OWN group permits. Cross-group/joint/fixed
+                 * templates have different arithmetic: report the limited
+                 * coverage rather than certifying them with a global RR bound. */
+                const int ordinary=!ph0->joint_rounds && !ph0->ntpl_rounds &&
+                    !ph0->gspec && !ph0->ncross && !ph0->cross_tpl && !ph0->split_n;
+                const uint32_t extras=ph0->extras.rounds;
                 if(nc!=L.declared_clubs)sbad|=2u;
-                for(j=0;j<nc;++j)
-                    if(!per0[j] || per0[j]>bound)sbad|=4u;
+                if(ordinary) {
+                    uint32_t declared[EXP_CE_MAX_GROUPS]={0},known=0u;
+                    if(groups>EXP_CE_MAX_GROUPS || !groups)sbad|=32u;
+                    if(first_ed && first_ed->year==ldef->first_year &&
+                       ldef->nfirst==L.declared_clubs && groups>1u) {
+                        for(g=0u;g<ldef->nfirst;++g) {
+                            const uint32_t gg=ldef->first[g].group;
+                            if(!gg || gg>groups || gg>EXP_CE_MAX_GROUPS)break;
+                            ++declared[gg-1u];
+                        }
+                        known=(g==ldef->nfirst);
+                    }
+                    for(g=0u;g<groups && g<EXP_CE_MAX_GROUPS;++g) {
+                        if(known) {
+                            if(gsz[g]!=declared[g])sbad|=32u;
+                        } else {
+                            const uint32_t lo=L.declared_clubs/groups,hi=lo+(L.declared_clubs%groups?1u:0u);
+                            if(gsz[g]<lo || gsz[g]>hi)sbad|=32u;
+                        }
+                    }
+                    for(j=0;j<nc;++j) {
+                        const uint32_t gg=cgrp[j];
+                        const uint32_t sz=gg && gg<=groups && gg<=EXP_CE_MAX_GROUPS?gsz[gg-1u]:0u;
+                        const int complete=first_ed && !first_ed->partial;
+                        if(!group_games_ok(sz,meetings,extras,per0[j],complete))sbad|=4u;
+                        if(known) {
+                            uint32_t q;
+                            for(q=0u;q<ldef->nfirst;++q)
+                                if(ldef->first[q].club.stable_club==clubs[j])break;
+                            if(q==ldef->nfirst || ldef->first[q].group!=gg)sbad|=32u;
+                        }
+                    }
+                    /* No cross-group fixture in a plain RR. The first
+                     * encountered group alone is not proof of membership. */
+                    for(i=0u;i<n;++i) {
+                        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+                        uint32_t h,a,gg;
+                        if(!ExpandedEditionKey_Equal(f->key.edition,first_key) ||
+                           EXP_CE_STAGE_PHASE(f->key.stage)!=0u)continue;
+                        gg=EXP_CE_STAGE_GROUP(f->key.stage);
+                        if(!gg)gg=1u;
+                        for(h=0u;h<nc && clubs[h]!=f->home.stable_club;++h){}
+                        for(a=0u;a<nc && clubs[a]!=f->away.stable_club;++a){}
+                        if(h==nc || a==nc || cgrp[h]!=gg || cgrp[a]!=gg)sbad|=32u;
+                    }
+                    ++special;
+                } else {
+                    ++limited;
+                    for(j=0;j<nc;++j)if(!per0[j])sbad|=4u;
+                    fprintf(stderr,"[first-season] LIMITED_FORMAT country=%u comp=%u div=%u: separate template witness required\n",
+                        (unsigned)L.country,(unsigned)L.comp_id,(unsigned)L.division);
+                }
                 {   /* no pairing more often than the format asks, even in the part already played */
                     uint32_t q2,run=1u;
                     qsort(pk,pkn,sizeof *pk,cmp_u64);
                     for(q2=1u;q2<pkn;++q2) {
                         if(pk[q2]==pk[q2-1u])++run;
                         else run=1u;
-                        if(run>(uint32_t)meetings){sbad|=16u;break;}
+                        if(run>(uint32_t)meetings+(ordinary && extras?1u:0u)){sbad|=16u;break;}
                     }
                 }
+                if(ordinary && ph0->has_window && last0!=INT32_MIN) {
+                    int32_t end;
+                    if(!first_phase_end(first_ed,ph0,&end) || last0>end)sbad|=64u;
+                }
                 if(sbad)++bad;
-                ++special;
             } else {
                 if(groups==1u) {
                     expected=nc*(nc-1u)/2u*meetings;
@@ -589,10 +790,8 @@ static void verify_first_season(void)
                     if(!equal || count!=nc*first_count/2u)++bad;
                 }
                 if(ph0->has_window && last0!=INT32_MIN) {
-                    ExpandedWorldDate ld0={0};
-                    (void)ExpandedWorld_IndexToDate(last0,&ld0);
-                    if(ld0.month>ph0->window.last_m ||
-                       (ld0.month==ph0->window.last_m && ld0.day>ph0->window.last_d))++bad;
+                    int32_t end;
+                    if(!first_phase_end(first_ed,ph0,&end) || last0>end)++bad;
                 }
                 if(ldef->nphases==1u && !ph0->split_n) {
                     if(nc!=L.declared_clubs || count!=nc*(nc-1u)*meetings/2u || last>wlast)++bad;
@@ -617,8 +816,8 @@ static void verify_first_season(void)
         }
         free(pk);
     }
-    fprintf(stderr,"[first-season] real catalog planner: leagues asserted=%u violations=%u; grouped/split or under-way first seasons asserted by their own format=%u; Serie C 380 games/group, 38/club, ends 2027-04-25\n",
-           (unsigned)leagues,(unsigned)bad,(unsigned)special);
+    fprintf(stderr,"[first-season] real catalog planner: leagues inspected=%u violations=%u; grouped/split or under-way own-format checks=%u; limited template checks=%u; no initial fixtures=%u; Serie C 380 games/group, 38/club, ends 2027-04-25\n",
+           (unsigned)leagues,(unsigned)bad,(unsigned)special,(unsigned)limited,(unsigned)deferred);
     assert(leagues>0u && bad==0u);
 }
 static const ExpCeEdition *edition_of(uint32_t comp,uint16_t year)
@@ -954,7 +1153,27 @@ int main(void)
                 for(k=0;d->name[k];++k)if(d->name[k]!='"' && d->name[k]!='\\' && (unsigned char)d->name[k]>=32u)fputc(d->name[k],o);
                 fprintf(o,"\",\"editions\":%u,\"completed\":%u,\"archived\":%u,\"blocked\":%u,\"why\":\"",eds,comp,arch,blk);
                 for(k=0;why[k];++k)if(why[k]!='"' && why[k]!='\\' && (unsigned char)why[k]>=32u)fputc(why[k],o);
-                fputs("\"}",o);
+                fputs("\",\"edition_details\":[",o);
+                {
+                    uint32_t z,nd=0u;
+                    for(z=0u;z<ExpCe_EditionCount();++z) {
+                        const ExpCeEdition *x=ExpCe_EditionAt(z);
+                        if(x->key.competition.stable_competition!=d->id)continue;
+                        fprintf(o,"%s{\"year\":%u,\"start_day\":%ld,\"sequence\":%u,\"state\":%u,"
+                                  "\"blocked\":%u,\"partial\":%u,\"entrants\":%u,\"final\":%u}",
+                                nd++?",":"",(unsigned)x->year,(long)x->key.start_day,(unsigned)x->key.sequence,
+                                (unsigned)x->state,(unsigned)x->block,(unsigned)x->partial,
+                                (unsigned)x->nentrants,(unsigned)x->nfinal);
+                    }
+                }
+                fputs("]",o);
+                if(end_y>=2028u) {
+                    for(k=0u;k<5u;++k)if(d->id==ecu_ids[k]) {
+                        fprintf(o,",\"format_witness_2027\":%u",(unsigned)((ecu_seen>>k)&1u));
+                        break;
+                    }
+                }
+                fputs("}",o);
                 ++done;
             }
             fputs("]}\n",o);
@@ -992,6 +1211,14 @@ int main(void)
         }
     }
     check_argentina_cups();
+    if(end_y>=2028u && ExpCe_Definition(ecu_ids[3])) {
+        printf("CE_ECU_2027_WITNESSES mask=%u expected=31\n",(unsigned)ecu_seen);
+        /* Standalone QA fails on a missing witness. The machine-readable
+         * comparison gate reports it per ID so a known incomplete baseline
+         * can be compared with the corrected candidate, never passed as ECU. */
+        const char *rp=getenv("SWOS_CE_GATE_REPORT");
+        if(!rp || !rp[0])assert(ecu_seen==31u);
+    }
     printf("CE_AMAZONENSE_SAME_CLUB_WALKOVER walkover_editions=%u normal_editions=%u\n",(unsigned)s_am_walk,(unsigned)s_am_normal);
     assert(s_am_walk>=1u && s_am_normal>=1u);
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");

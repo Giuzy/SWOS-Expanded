@@ -440,6 +440,9 @@ typedef struct ExpCeDef {
     /* Draw of a seeded bracket after the first edition: the entry seeds are shuffled inside consecutive
      * pots of these sizes (the draw is derived from the edition, so it survives SAVE/CONTINUE). */
     uint8_t nentry_draw,entry_draw[16];
+    /* Optional successor mapping: input positions from ordered source resolution -> explicit bracket seeds.
+     * Permutation only; the graph validates each entrant's original join_phase. First edition unchanged. */
+    uint8_t nsuccessor_seed_order,successor_seed_order[EXP_CE_MAX_ENTRANTS];
     uint8_t auto_split_size2,auto_split_to2;   /* optional second tier: the next size2 go to `to`, the rest to to2 */
     uint8_t auto_split_on,auto_split_from,auto_split_size,auto_split_to; /* of the entrants marked join_phase=from, the `size` lowest-rated stay, the rest join at `to` */
     uint8_t entry_draw_from;   /* seeds 1..entry_draw_from are never drawn (fixed order) */

@@ -925,6 +925,28 @@ def native_leagues(work, country, approval, notes, root=ROOT):
             notes.append('BLOCCATO %s: riga campionato %s assente' % (country, spec['row']))
             continue
         if row.get('native_ce_definition'):
+            # Explicit, compare-and-replace migration of affiliation rules only.
+            for field, marker in (('affiliate_pairs', 'replaceAffiliatePairsFrom'),
+                                  ('promotion_exclude', 'replacePromotionExcludeFrom')):
+                if marker not in spec:
+                    continue
+                current = row['native_ce_definition']
+                wanted = spec['definition'].get(field)
+                if current.get(field) == wanted:
+                    continue
+                if current.get(field) != spec[marker]:
+                    raise ValueError('native affiliate migration: unexpected existing ' + field)
+                updated = dict(current)
+                if wanted is None:
+                    updated.pop(field, None)
+                else:
+                    updated[field] = wanted
+                new_row = dict(row, native_ce_definition=updated)
+                _replace_row(path, new_row)
+                row.update(new_row)
+                added += 1
+                notes.append('CAMPIONATO %s: affiliazioni CE aggiornate %s divisione %s' %
+                             (country, spec['row'], spec.get('division', 0)))
             if 'replaceStartDeductionsFrom' in spec:
                 current = row['native_ce_definition']
                 history = current['table_start_history']

@@ -3130,7 +3130,7 @@ int main(void)
     /* v430: native family with a POOL DRAW on the bottom division (Ecuador Ascenso):
      * 16 pool clubs are drawn 4 of 8 = union of family members + pool minus the divisions above;
      * promotion of the division above skips its "promotion_exclude" clubs (reserve sides). */
-    for(uint32_t variant=0u;variant<2u;++variant) {
+    for(uint32_t variant=0u;variant<3u;++variant) {
         const uint8_t country=35u;
         const ExpCeWindow wA2={8,10,2,20,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const ExpCeWindow wB2={9,5,3,10,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
@@ -3151,7 +3151,12 @@ int main(void)
                     (uint16_t)clubs,2u,3u,3u,5u,div==2u?1u:(div==1u?1u:0u),
                     div==0u?1u:(div==1u?1u:0u),0u,0u,
                     div==0u?&wA2:(div==1u?&wB2:&wC2),d));
-            if(div==1u) {   /* only the fourth B club can go up */
+            if(variant==2u && div==0u) {
+                d->first_year=2026;d->affiliate_n=2u;
+                d->affiliate_parent[0]=C(country,1).stable_club;d->affiliate_filial[0]=C(country,17).stable_club;
+                d->affiliate_parent[1]=C(country,2).stable_club;d->affiliate_filial[1]=C(country,18).stable_club;
+            }
+            if(div==1u && variant<2u) {   /* only the fourth B club can go up */
                 d->promo_excl[0]=C(country,17).stable_club;
                 d->promo_excl[1]=C(country,18).stable_club;
                 d->promo_excl[2]=C(country,19).stable_club;
@@ -3161,7 +3166,7 @@ int main(void)
                 d->pool_draw=1u;d->pool_draw_count=5u;d->pool_draw_above=1u;
                 d->pool_clubs[0]=C(country,49).stable_club;
                 d->pool_clubs[1]=C(country,50).stable_club;
-                d->pool_n=variant?0u:2u; /* second case draws ALL five eligible C clubs */
+                d->pool_n=variant==1u?0u:2u; /* second case draws ALL five eligible C clubs */
             }
             assert(ExpCe_AddDefinition(d));free(d);
             memset(&u,0,sizeof u);u.out=fx;u.country=country;u.div=(uint8_t)div;
@@ -3184,8 +3189,11 @@ int main(void)
             assert(a27->nentrants==4u && b27->nentrants==4u && c27->nentrants==6u);
             /* promotion_exclude: the three excluded B clubs never take the only promotion place */
             for(k=0u;k<a27->nentrants;++k)
-                if(a27->entrants[k].source==EXP_CE_SRC_PROMOTED)
-                    assert(a27->entrants[k].club.stable_club==C(country,20).stable_club);
+                if(a27->entrants[k].source==EXP_CE_SRC_PROMOTED) {
+                    if(variant<2u)assert(a27->entrants[k].club.stable_club==C(country,20).stable_club);
+                    else assert(a27->entrants[k].club.stable_club!=C(country,17).stable_club &&
+                                a27->entrants[k].club.stable_club!=C(country,18).stable_club);
+                }
             /* B: the A relegated club and the C promoted club; nobody twice in the family */
             for(k=0u;k<b27->nentrants;++k) {
                 if(b27->entrants[k].source==EXP_CE_SRC_RELEGATED){
@@ -3195,7 +3203,21 @@ int main(void)
                     assert(ina);++rb;}
             }
             assert(rb==1u);
-            if(variant) {
+            if(variant==2u) {
+                unsigned expected=1u,actual=0u,promoted=0u,drawn=0u;
+                const uint32_t parent=a26->final_order[a26->nfinal-1u],ordinary=b26->final_order[b26->nfinal-1u];
+                uint32_t filial=0u;
+                if(parent==C(country,1).stable_club)filial=C(country,17).stable_club;
+                if(parent==C(country,2).stable_club)filial=C(country,18).stable_club;
+                if(filial && filial!=ordinary)++expected;
+                for(k=0;k<c27->nentrants;++k){
+                    if(c27->entrants[k].source==EXP_CE_SRC_RELEGATED)++actual;
+                    if(c27->entrants[k].source==EXP_CE_SRC_LEAGUE_POOL)++drawn;
+                }
+                for(k=0;k<b27->nentrants;++k)if(b27->entrants[k].source==EXP_CE_SRC_PROMOTED)++promoted;
+                assert(actual==expected && promoted==expected && drawn==6u-expected);
+            }
+            if(variant==1u) {
                 /* No provincial reserves in this scenario: C has exactly five
                  * eligible old clubs after its one promotion. All five must
                  * be drawn, and the promoted club must be in B, not C. */

@@ -985,6 +985,10 @@ static void selectPlayerToSubstituteMenuHandler(void)
         return;
     }
 
+#ifdef SWOS_SDL_BUILD
+    if(!ExpandedUniversal_YouthChangeAllows((const TeamGeneralInfo *)_benchTeam,
+        _plToBeSubstitutedPos,_plToEnterGameIndex)){_subsBlockFire=1;return;}
+#endif
     _overlayActiveFlag = 0;
     _substituteInProgress = 1;
 
@@ -3033,6 +3037,10 @@ void SelectPlayerToSubstituteMenuHandler(void)
         return;
     }
 
+#ifdef SWOS_SDL_BUILD
+    if(!ExpandedUniversal_YouthChangeAllows((const TeamGeneralInfo *)_benchTeam,
+        _plToBeSubstitutedPos,_plToEnterGameIndex)){_subsBlockFire=1;return;}
+#endif
     _overlayActiveFlag = 0;
     _substituteInProgress = 1;
 

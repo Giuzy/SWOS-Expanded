@@ -12,7 +12,7 @@ typedef struct { uint8_t id,role,available,flags; } ExpMdCandidate;
 enum { EXP_MD_FOREIGN=1, EXP_MD_VETERAN=2, EXP_MD_YOUNG=4, EXP_MD_SQUAD_YOUNG=8, EXP_MD_JUNIOR=16, EXP_MD_FOREIGN_UNKNOWN=32, EXP_MD_AGE_UNKNOWN=64, EXP_MD_NO_MAX=255 };
 typedef struct { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
                  squad_min_young,squad_young_age,squad_min_junior,junior_age,
-                 bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; } ExpMdLimits;   /* Colombia 7+2: bench places only a player of
+                 bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; uint8_t young_red_relief; } ExpMdLimits;   /* Colombia 7+2: bench places only a player of
                                                      * age <= squad_young_age may take; else empty */
 typedef struct { uint8_t order[EXP_MD_CAP],count; } ExpMdOrder;
 /* The order of the candidates is the nominated roster order. Keep every
@@ -135,6 +135,12 @@ static inline int ExpMd_YouthEligible(const ExpMdLimits *l,unsigned birth,unsign
 }
 /* Pure rule for a proposed change, not a match-event generator. A caller
  * must establish the actual XI and any regulation-defined exemption. */
+static inline unsigned ExpMd_YouthRequired(const ExpMdLimits *l,unsigned dismissed)
+{
+    if(!l)return 0u;
+    if(!l->young_red_relief)return l->min_young;
+    return dismissed>=l->min_young?0u:l->min_young-dismissed;
+}
 static inline int ExpMd_YouthChangeAllowed(unsigned minimum,unsigned on_pitch,
                                            unsigned outgoing,unsigned incoming,unsigned released)
 {

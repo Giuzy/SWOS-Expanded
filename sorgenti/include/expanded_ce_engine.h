@@ -511,6 +511,9 @@ typedef struct ExpCeDef {
      * `promoted` ranks are collected (first eligible in ranking order, e.g. a reserve team). */
     uint8_t promo_excl_n;
     uint32_t promo_excl[8];
+    /* Explicit links on the top of an opted-in three-level family. */
+    uint8_t affiliate_n;
+    uint32_t affiliate_parent[8],affiliate_filial[8];
     /* v340 LEAGUE EXCHANGE (row `exchange` of league_calendar.json): the winner of competition
      * `xch_champ` (same edition year) that is not already a member replaces the club ranked
      * `xch_rank` of this league at rollover; the relegated club returns to the region (league
@@ -790,7 +793,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
 /* 1 = this definition limits the nominated squad. */
 struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
     squad_min_young,squad_young_age,squad_min_junior,junior_age,
-    bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; }; /* opt-in strict nomination and explicit birth cohort */
+    bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; uint8_t young_red_relief; }; /* opt-in strict nomination and explicit birth cohort */
 int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);

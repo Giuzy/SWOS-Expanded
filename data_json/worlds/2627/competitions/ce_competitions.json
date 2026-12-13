@@ -50016,9 +50016,13 @@
             "comp_id": 93,
             "division": 2
           },
-          "from": 3,
-          "to": 20,
-          "join_phase": 2
+          "from": 1,
+          "to": 18,
+          "join_phase": 2,
+          "not_members_of": [
+            861733121,
+            861733377
+          ]
         },
         {
           "source": "LEAGUE_RANK",
@@ -50027,9 +50031,14 @@
             "comp_id": 93,
             "division": 2
           },
-          "from": 21,
-          "to": 22,
-          "join_phase": 0
+          "from": 1,
+          "to": 2,
+          "join_phase": 0,
+          "fill_to": 48,
+          "not_members_of": [
+            861733121,
+            861733377
+          ]
         },
         {
           "source": "LISTED",

@@ -115,8 +115,10 @@
   {
    "row": "_ecuadorLeague",
    "division": 0,
+   "replaceAffiliatePairsFrom": null,
    "definition": {
     "name": "LigaPro Serie A",
+    "affiliate_pairs": [{"parent":"50:1","filial":"50:292"},{"parent":"50:4","filial":"50:294"}],
     "match": {
      "bench": 12,
      "subs": 5,
@@ -243,6 +245,7 @@
   {
    "row": "_ecuadorLeague",
    "division": 1,
+   "replacePromotionExcludeFrom": ["50:292","50:294"],
    "replaceStartDeductionsFrom": [], "definition": {
     "name": "LigaPro Serie B",
     "match": {
@@ -307,11 +310,7 @@
      "date": "03-17",
      "year_offset": 1
     },
-    "renew_by_ranks": true,
-    "promotion_excludeNames": [
-     "Independiente Juniors",
-     "San Antonio FC"
-    ]
+    "renew_by_ranks": true
    },
    "start": {
     "year": 2026,
@@ -3384,18 +3383,8 @@
      "members": 1,
      "join": 3
     },
-    {
-     "rank": 2,
-     "from": 3,
-     "to": 20,
-     "join": 3
-    },
-    {
-     "rank": 2,
-     "from": 21,
-     "to": 22,
-     "join": 1
-    },
+    {"raw":{"source":"LEAGUE_RANK","league":{"country":50,"comp_id":93,"division":2},"from":1,"to":18,"join_phase":2,"not_members_of":[861733121,861733377]}},
+    {"raw":{"source":"LEAGUE_RANK","league":{"country":50,"comp_id":93,"division":2},"from":1,"to":2,"join_phase":0,"fill_to":48,"not_members_of":[861733121,861733377]}},
     {
      "listed": [
       "Quito FC",

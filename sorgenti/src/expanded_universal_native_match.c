@@ -187,6 +187,7 @@ typedef struct { uint32_t key;uint16_t year; } ExpBirth;
 static ExpBirth *s_births;
 static unsigned s_nbirths,s_birth_cap;
 static ExpMdLimits s_squad_limits;
+static uint8_t s_live_youth[2][32];
 static uint16_t s_squad_season;
 static uint32_t birth_key(const char *name,uint8_t nationality)
 {
@@ -273,13 +274,14 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
     struct ExpCeSquadLimits l;
     ExpandedWorldDate start={0};
     int ok;
+    memset(&s_squad_limits,0,sizeof s_squad_limits);
     if(fixture && ExpCe_SquadLimits(fixture->key.edition.competition.stable_competition,&l) &&
        ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
         birth_load();
         s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
                                      l.young_age,l.veteran_age,l.squad_min_young,l.squad_young_age,
                                      l.squad_min_junior,l.junior_age,l.bench_young_only,l.strict_limits,
-                                     l.young_birth_from,l.young_birth_to};
+                                     l.young_birth_from,l.young_birth_to,l.young_red_relief};
         s_squad_season=start.year;
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
     }
@@ -631,6 +633,45 @@ static PlayerFile *pd_player(TeamFileEx *t,uint16_t idx)
     if(pid_is_national(t))return NULL;
     return s_preview_team?SquadExtras_PeekBenchRecord(pid_team_no(t),idx):
         SquadExtras_BenchRecord(pid_team_no(t),idx);
+}
+/* Capture original player IDs once, before the live game. No identity
+ * lookups, allocations or RNG in the per-substitution 50 Hz check. */
+static void youth_capture(TeamFileEx *home,TeamFileEx *away)
+{
+    TeamFileEx *teams[2]={home,away};
+    memset(s_live_youth,0,sizeof s_live_youth);
+    if(!s_squad_limits.strict_limits || !s_squad_limits.min_young)return;
+    for(unsigned s=0;s<2u;++s)
+        for(unsigned j=0;j<32u;++j) {
+            uint16_t id=0;
+            const PlayerFile *p=MatchSim_RosterSlot(teams[s],j,&id);
+            if(p && id<32u)s_live_youth[s][id]=(uint8_t)((squad_flags(p)&EXP_MD_YOUNG)!=0u);
+        }
+}
+int ExpandedUniversal_YouthChangeAllows(const TeamGeneralInfo *team,unsigned outgoing,unsigned incoming)
+{
+    unsigned on_pitch=0,dismissed=0,side;
+    const PlayerInfo *out,*in;
+    if(!s_subw.active || !s_squad_limits.strict_limits || !s_squad_limits.min_young)return 1;
+    if(!team || !team->inGameTeamPtr || !team->spritesTable || outgoing>=11u || incoming<11u ||
+       incoming>=ExpBench_RecordCount(team->inGameTeamPtr) ||
+       (team->teamNumber!=1 && team->teamNumber!=2))return 0;
+    side=(unsigned)team->teamNumber-1u;
+    out=ExpBench_RecordAt(team->inGameTeamPtr,outgoing);
+    in=ExpBench_RecordAt(team->inGameTeamPtr,incoming);
+    if(!out || !in || (uint8_t)out->playerIndex>=32u || (uint8_t)in->playerIndex>=32u)return 0;
+    for(unsigned j=0;j<11u;++j) {
+        const PlayerInfo *p=ExpBench_RecordAt(team->inGameTeamPtr,j);
+        const Sprite *sp=team->spritesTable[j];
+        if(!p || !sp || (uint8_t)p->playerIndex>=32u)return 0;
+        if(!s_live_youth[side][(uint8_t)p->playerIndex])continue;
+        if(sp->sentAway || sp->cards<0)++dismissed;else ++on_pitch;
+    }
+    if(team->spritesTable[outgoing]->sentAway || team->spritesTable[outgoing]->cards<0)return 0;
+    /* Only the explicitly configured exception reduces the minimum.
+     * Injury flags and suspensions after the game are not dismissals. */
+    return ExpMd_YouthChangeAllowed(ExpMd_YouthRequired(&s_squad_limits,dismissed),on_pitch,
+        s_live_youth[side][(uint8_t)out->playerIndex],s_live_youth[side][(uint8_t)in->playerIndex],0u);
 }
 static void pd_restore(void)
 {
@@ -1079,6 +1120,7 @@ static int exp_native_run_inner(
             _playing2ndGame=c->away_goals?1u:0u;
         }
     }
+    youth_capture(c->home,c->away);
     memset(&s_subw,0,sizeof s_subw);
     s_subw.active=1u;
     s_subw.windows=c->sub_windows;s_subw.halftime_free=c->halftime_free;

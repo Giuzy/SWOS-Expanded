@@ -38,6 +38,8 @@ typedef struct ExpandedUniversalNativeMatch {
 /* Fase 2 substitution-window adapter, active ONLY inside a CE 50 Hz match
  * whose rules set a window limit (bench_subs.c / game_state.c hooks). */
 int ExpandedUniversal_SubWindowAllows(int team_number);
+/* Read-only check of live XI and proposed swap; only strict youth profiles. */
+int ExpandedUniversal_YouthChangeAllows(const TeamGeneralInfo *team,unsigned outgoing,unsigned incoming);
 void ExpandedUniversal_SubWindowSessionBegin(int team_number);
 void ExpandedUniversal_SubWindowCommitted(int team_number);
 void ExpandedUniversal_SubWindowExtraTime(void);

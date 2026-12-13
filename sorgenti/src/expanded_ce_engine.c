@@ -5,6 +5,7 @@
 #include "expanded_ce_engine.h"
 #include "expanded_ce_geo.h"
 #include "expanded_ce_pool_transition.h"
+#include "expanded_ce_affiliates.h"
 #include "expanded_ce_joint_rounds.h"
 #include "expanded_ce_regional_exchange.h"
 #include "expanded_ce_ranked_playoff.h"
@@ -866,6 +867,11 @@ static uint64_t def_hash(const ExpCeDef *d)
             h^=(uint8_t)(d->pool_clubs[i]>>8);h*=UINT64_C(1099511628211);h^=(uint8_t)(d->pool_clubs[i]>>16);h*=UINT64_C(1099511628211);}}
     if(d->promo_excl_n){unsigned i;h^=0xEAu;h*=UINT64_C(1099511628211);
         for(i=0u;i<d->promo_excl_n && i<8u;++i){h^=d->promo_excl[i];h*=UINT64_C(1099511628211);}}
+    if(d->affiliate_n){unsigned i;h^=UINT64_C(0x41464649);h*=UINT64_C(1099511628211);
+        h^=d->affiliate_n;h*=UINT64_C(1099511628211);
+        for(i=0u;i<d->affiliate_n && i<8u;++i){
+            h^=d->affiliate_parent[i];h*=UINT64_C(1099511628211);
+            h^=d->affiliate_filial[i];h*=UINT64_C(1099511628211);}}
     if(d->par_n) {
         unsigned i;
         h^=0x5Bu;h*=UINT64_C(1099511628211);
@@ -9261,6 +9267,90 @@ static int area_rollover(ExpandedUniversalRegistry *r,const ExpCeHost *host,cons
     for(i=0u;i<2u;++i){s_ce.eds[old[i]].successor=1u;ed_log("EDITION_PARTICIPANTS",&s_ce.eds[k+i],"area exchange");}
     return 1;
 }
+/* Reconstruct the contract from immutable edition memberships, not a second
+ * CAR registry or the administrative clock. Zero means incomplete history. */
+static unsigned affiliate_state(const ExpCeDef *const *div,const ExpCeEdition *const *cur,
+                                uint32_t parent,uint32_t filial)
+{
+    unsigned state=EXP_AF_ACTIVE,previous_top=1u;
+    uint32_t y=div[0]->first_year;
+    if(!y || y>cur[0]->year)return 0;
+    for(;y<=cur[0]->year;++y) {
+        const ExpCeEdition *a=same_season_edition(div[0]->id,(uint16_t)y);
+        const ExpCeEdition *b=same_season_edition(div[1]->id,(uint16_t)y);
+        unsigned top;
+        if(!a || !b || a->partial || b->partial || a->block || b->block ||
+           a->nentrants!=div[0]->clubs || b->nentrants!=div[1]->clubs)return 0;
+        top=(unsigned)ed_has_club(a,parent);
+        if(y==div[0]->first_year) {
+            if(!top || !ed_has_club(b,filial) || ed_has_club(b,parent) || ed_has_club(a,filial))return 0;
+        } else {
+            if(state==EXP_AF_ACTIVE && previous_top && !top && !ed_has_club(b,parent))return 0;
+            state=ExpCeAffiliate_AfterSeason(state,previous_top && !top,!previous_top && top);
+            if(!state)return 0;
+        }
+        if(state==EXP_AF_ACTIVE && (!top || ed_has_club(a,filial)))return 0;
+        if(state==EXP_AF_FIRST_LOWER && (top || !ed_has_club(b,parent) || ed_has_club(b,filial)))return 0;
+        previous_top=top;
+    }
+    return state;
+}
+typedef struct CeAffiliateMoves {
+    uint32_t up[3][16],down[3][16],nu[3],nd[3];
+} CeAffiliateMoves;
+static int affiliate_family_plan(const ExpandedUniversalRegistry *r,const ExpCeDef *const *div,
+                                 const ExpCeEdition *const *cur,CeAffiliateMoves *m)
+{
+    ExpCeAffiliatePair links[8];
+    unsigned nl=0;
+    uint32_t ordinary[16],middle[EXP_CE_MAX_ENTRANTS],rank[EXP_CE_MAX_ENTRANTS],destination[EXP_CE_MAX_ENTRANTS];
+    uint8_t eligible[EXP_CE_MAX_ENTRANTS];
+    uint32_t no,nr=league_rank_count(cur[2]),nm=cur[1]->nentrants,ndest=0,j,z;
+    size_t count=0;
+    if(!div[0]->affiliate_n || div[0]->affiliate_n>8u || div[0]->promoted || div[2]->relegated ||
+       !div[2]->pool_draw || div[2]->pool_draw_above!=1u ||
+       div[2]->pool_draw_count+div[1]->relegated!=div[2]->clubs ||
+       div[0]->relegated!=div[1]->promoted || div[1]->relegated!=div[2]->promoted ||
+       !div[1]->relegated || nm>EXP_CE_MAX_ENTRANTS || nr>EXP_CE_MAX_ENTRANTS ||
+       div[0]->promo_excl_n || div[1]->promo_excl_n || div[2]->promo_excl_n)return 0;
+    for(j=0;j<3u;++j)if(div[j]->promotion_playoff || div[j]->has_playout ||
+        div[j]->pool_direct || div[j]->nrefill || (j && div[j]->affiliate_n) ||
+        league_rank_count(cur[j])!=cur[j]->nentrants)return 0;
+    memset(m,0,sizeof *m);
+    for(j=0;j<div[0]->affiliate_n;++j) {
+        const uint32_t p=div[0]->affiliate_parent[j],f=div[0]->affiliate_filial[j];
+        unsigned state=affiliate_state(div,cur,p,f);
+        if(!state)return 0;
+        if(state!=EXP_AF_EXPIRED)links[nl++]=(ExpCeAffiliatePair){p,f};
+    }
+    m->nd[0]=league_down_set(r,div[0],cur[0],div[0]->relegated,m->down[0]);
+    no=league_down_set(r,div[1],cur[1],div[1]->relegated,ordinary);
+    if(m->nd[0]==UINT32_MAX || no==UINT32_MAX || div[1]->promoted>15u)return 0;
+    /* Filter the movements, not the sporting title or ranking. */
+    for(j=0;j<league_rank_count(cur[1]) && m->nu[1]<div[1]->promoted;++j) {
+        const uint32_t c=league_rank_at(cur[1],j);
+        if(up_has(ordinary,no,c))continue;
+        for(z=0;z<nl && links[z].filial!=c;++z){}
+        if(z==nl)m->up[1][m->nu[1]++]=c;
+    }
+    if(m->nu[1]!=div[1]->promoted)return 0;
+    for(j=0;j<nm;++j)middle[j]=cur[1]->entrants[j].club.stable_club;
+    for(j=0;j<nm;++j)if(!up_has(m->up[1],m->nu[1],middle[j]) &&
+       !up_has(ordinary,no,middle[j]))destination[ndest++]=middle[j];
+    for(j=0;j<m->nd[0];++j) {
+        if(ndest>=EXP_CE_MAX_ENTRANTS)return 0;
+        destination[ndest++]=m->down[0][j];
+    }
+    for(j=0;j<nr;++j) {
+        rank[j]=league_rank_at(cur[2],j);
+        eligible[j]=(uint8_t)ExpCeAffiliate_PromotionAllowed(rank[j],links,nl,destination,ndest);
+    }
+    if(!ExpCeAffiliate_Compensate(links,nl,m->down[0],m->nd[0],middle,nm,
+            ordinary,no,rank,eligible,nr,m->down[1],m->up[2],15u,&count))return 0;
+    m->nd[1]=m->nu[2]=(uint32_t)count;
+    for(j=0;j<m->nu[1];++j)if(up_has(m->down[1],m->nd[1],m->up[1][j]))return 0;
+    return 1;
+}
 static int league_family_rollover(ExpandedUniversalRegistry *r,
                                   const ExpCeHost *host,const ExpCeDef *d0)
 {
@@ -9275,7 +9365,10 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
     uint32_t nregional=0u;
     const CeSemester *semester=semester_find(d0->id);
     CeSemesterMoves moves;
+    CeAffiliateMoves af;
+    const int affiliates=d0->affiliate_n!=0u;
     memset(&moves,0,sizeof moves);
+    memset(&af,0,sizeof af);
     if(!nd || nd>16u)return -1;
     /* Do not send an explicit multi-phase family through the legacy simple
      * rank exchange while its cross-pyramid/annual movement rules are absent.
@@ -9365,6 +9458,12 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
             for(k=0;k<j;++k)if(league_rank_at(o,k)==league_rank_at(o,j))goto fail;
         }
     }
+    if(affiliates && (invalid || chain!=1 || nd!=3u || semester || regional || plActive ||
+       !affiliate_family_plan(r,div,cur,&af))) {
+        fprintf(stderr,"[ce-engine] AFFILIATE_EXCHANGE_UNRESOLVED family=%lu year=%u no-movement=1\n",
+            (unsigned long)d0->id,(unsigned)cur[0]->year);
+        goto fail;
+    }
     if(!invalid) {
         for(i=0;i<nd;++i) {
             ExpCeEdition *n=&next[i];
@@ -9414,9 +9513,10 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                 }
             } else {
                 const uint32_t down=(chain==2 && i+1u==seg && !plActive)?0u:div[i]->relegated;
-                uint32_t ups[16],nup=semester?0u:league_up_set(r,div[i],cur[i],ups);
+                uint32_t ups[16],nup=(semester||affiliates)?0u:league_up_set(r,div[i],cur[i],ups);
                 const uint32_t out=(chain==1 && i+1u==nd && !div[i]->pool_draw)?div[i]->pool_direct:0u;
-                uint32_t dn[16],ndn=semester?0u:league_down_set(r,div[i],cur[i],out?out:down,dn);
+                uint32_t dn[16],ndn=(semester||affiliates)?0u:league_down_set(r,div[i],cur[i],out?out:down,dn);
+                if(affiliates){nup=af.nu[i];ndn=af.nd[i];memcpy(ups,af.up[i],sizeof ups);memcpy(dn,af.down[i],sizeof dn);}
                 if(semester) {
                     if(i){ups[0]=moves.up[0];ups[1]=moves.up[1];nup=2u;}
                     dn[0]=moves.down[i][0];dn[1]=moves.down[i][1];ndn=2u;
@@ -9435,8 +9535,9 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                     ++k;
                 }
                 if(i>0u) {
-                    uint32_t dn2[16],ndn2=semester?2u:league_down_set(r,div[i-1u],cur[i-1u],
+                    uint32_t dn2[16],ndn2=affiliates?af.nd[i-1u]:semester?2u:league_down_set(r,div[i-1u],cur[i-1u],
                                                           div[i-1u]->relegated,dn2);
+                    if(affiliates)memcpy(dn2,af.down[i-1u],sizeof dn2);
                     if(semester){dn2[0]=moves.down[i-1u][0];dn2[1]=moves.down[i-1u][1];}
                     if(ndn2==UINT32_MAX)goto fail;
                     for(j=0u;j<ndn2;++j) {
@@ -9450,6 +9551,7 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                 }
                 if(div[i]->pool_draw) {   /* v430: the bottom division draws the rest from the family pyramid */
                     uint32_t uni[256],nu,j2,w=0u;
+                    const uint32_t draw=affiliates?(k<=div[i]->clubs?div[i]->clubs-k:UINT32_MAX):div[i]->pool_draw_count;
                     uint64_t seed;
                     nu=family_pool_free(div[i],cur,nd,div[i]->pool_draw_above,uni,256u);
                     for(j2=0u;j2<nu;++j2) {
@@ -9465,7 +9567,7 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                         if(!taken)uni[w++]=uni[j2];
                     }
                     nu=w;
-                    if(nu<div[i]->pool_draw_count)goto fail;
+                    if(nu<draw)goto fail;
                     seed=UINT64_C(0x9E3779B97F4A7C15)^((uint64_t)div[i]->id<<20)^(uint64_t)n->year;
                     {   uint32_t z;
                         for(z=nu;z>1u;--z) {
@@ -9475,7 +9577,7 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                             t=uni[z-1u];uni[z-1u]=uni[sw];uni[sw]=t;
                         }
                     }
-                    for(j2=0u;j2<div[i]->pool_draw_count;++j2) {
+                    for(j2=0u;j2<draw;++j2) {
                         if(k>=EXP_CE_MAX_ENTRANTS)goto fail;
                         n->entrants[k]=(ExpCeEntrant){
                             (ExpandedClubKey){d0->world,uni[j2],EXP_PARTICIPANT_CLUB},
@@ -9508,7 +9610,8 @@ static int league_family_rollover(ExpandedUniversalRegistry *r,
                         ++k;
                     }
                 } else if(i+1u<(chain==2?seg:nd)) {
-                    uint32_t ups2[16],nup2=semester?2u:league_up_set(r,div[i+1u],cur[i+1u],ups2);
+                    uint32_t ups2[16],nup2=affiliates?af.nu[i+1u]:semester?2u:league_up_set(r,div[i+1u],cur[i+1u],ups2);
+                    if(affiliates)memcpy(ups2,af.up[i+1u],sizeof ups2);
                     if(semester){ups2[0]=moves.up[0];ups2[1]=moves.up[1];}
                     if(nup2==UINT32_MAX)goto fail;
                     for(j=0;j<nup2;++j) {
@@ -12103,6 +12206,7 @@ static struct { uint32_t def;struct ExpCeSquadLimits limits; } s_squad_limits[64
 static const char *const s_squad_minima[5]={"$.squad_min_young","$.squad_young_age",
                                             "$.squad_min_junior","$.junior_age","$.bench_young_only"};
 static unsigned s_nsquad_limits;
+static int ranked_number(const char *j,int len,const char *path,uint32_t min,uint32_t max,uint32_t *v);
 int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
 {
     static const char *const field[6]={"$.max_foreign","$.max_over_age","$.min_young",
@@ -12127,7 +12231,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
         if(d->world!=world || s_nsquad_limits>=64u)return -1;
         s_squad_limits[s_nsquad_limits].def=d->id;
         s_squad_limits[s_nsquad_limits].limits=(struct ExpCeSquadLimits){(uint8_t)v[0],(uint8_t)v[1],
-            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u,0u,0u,0u};
+            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u,0u,0u,0u,0u};
         {   double m[5]={0,0,0,0,0};
             for(i=0u;i<5u;++i)
                 if(mjson_get_number(o,ol,s_squad_minima[i],&m[i])>0 && (m[i]<0 || m[i]>255))return -1;
@@ -12138,7 +12242,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
             s_squad_limits[s_nsquad_limits].limits.bench_young_only=(uint8_t)m[4];
         }
         {   /* Opt-in, never silently applied to legacy profiles. */
-            uint32_t strict=0u,from=0u,to=0u;
+            uint32_t strict=0u,from=0u,to=0u,red=0u;
             const char *x=NULL;int xl=0;
             if(mjson_find(o,ol,"$.strict_limits",&x,&xl)!=MJSON_TOK_INVALID &&
                !ranked_number(o,ol,"$.strict_limits",0u,1u,&strict))return -1;
@@ -12146,7 +12250,9 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
                !ranked_number(o,ol,"$.young_birth_from",1900u,2200u,&from))return -1;
             if(mjson_find(o,ol,"$.young_birth_to",&x,&xl)!=MJSON_TOK_INVALID &&
                !ranked_number(o,ol,"$.young_birth_to",1900u,2200u,&to))return -1;
-            if((from && to && from>to) || ((from || to) && !strict))return -1;
+            if(mjson_find(o,ol,"$.young_red_relief",&x,&xl)!=MJSON_TOK_INVALID &&
+               !ranked_number(o,ol,"$.young_red_relief",0u,1u,&red))return -1;
+            if((from && to && from>to) || ((from || to || red) && !strict))return -1;
             if(strict) {
                 if(v[2]>11.0)return -1;
                 for(i=0u;i<6u;++i)if(v[i]!=(double)(uint8_t)v[i])return -1;
@@ -12154,6 +12260,7 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
             s_squad_limits[s_nsquad_limits].limits.strict_limits=(uint8_t)strict;
             s_squad_limits[s_nsquad_limits].limits.young_birth_from=(uint16_t)from;
             s_squad_limits[s_nsquad_limits].limits.young_birth_to=(uint16_t)to;
+            s_squad_limits[s_nsquad_limits].limits.young_red_relief=(uint8_t)red;
         }
         ++s_nsquad_limits;
         {   /* "also": cups and second tournaments of the same regulation use the league's limits */
@@ -12881,6 +12988,33 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                 }
             }
         }
+        {   /* Canonical stable keys; reject mixed/invalid/duplicate links. */
+            const char *arr2=NULL;int al2=0,off2=0,k2,kl2,v2,vl2,t2;
+            if(mjson_find(c,vl,"$.affiliate_pairs",&arr2,&al2)!=MJSON_TOK_INVALID) {
+                if(!native || native->division || native->divisions!=3u ||
+                   mjson_find(c,vl,"$.affiliate_pairs",&arr2,&al2)!=MJSON_TOK_ARRAY){free(d);return -1;}
+                while((off2=mjson_next(arr2,al2,off2,&k2,&kl2,&v2,&vl2,&t2))>0) {
+                    char a[24],b[24],canonical[24];ExpandedClubKey pa={0},fi={0};unsigned z;
+                    if(t2!=MJSON_TOK_OBJECT || d->affiliate_n>=8u ||
+                       !json_str(arr2+v2,vl2,"$.parent",a,sizeof a) ||
+                       !json_str(arr2+v2,vl2,"$.filial",b,sizeof b) ||
+                       !parse_club(a,world,&pa) || !parse_club(b,world,&fi) ||
+                       (pa.stable_club>>16)!=native->country || (fi.stable_club>>16)!=native->country ||
+                       pa.stable_club==fi.stable_club){free(d);return -1;}
+                    snprintf(canonical,sizeof canonical,"%u:%u",(unsigned)(pa.stable_club>>16),(unsigned)(pa.stable_club&65535u));
+                    if(strcmp(a,canonical)){free(d);return -1;}
+                    snprintf(canonical,sizeof canonical,"%u:%u",(unsigned)(fi.stable_club>>16),(unsigned)(fi.stable_club&65535u));
+                    if(strcmp(b,canonical)){free(d);return -1;}
+                    for(z=0;z<d->affiliate_n;++z)
+                        if(d->affiliate_filial[z]==fi.stable_club ||
+                           d->affiliate_parent[z]==fi.stable_club ||
+                           d->affiliate_filial[z]==pa.stable_club){free(d);return -1;}
+                    d->affiliate_parent[d->affiliate_n]=pa.stable_club;
+                    d->affiliate_filial[d->affiliate_n++]=fi.stable_club;
+                }
+                if(off2<0 || !d->affiliate_n){free(d);return -1;}
+            }
+        }
         if(!d->nphases && !d->missing[0])
             snprintf(d->missing,sizeof d->missing,"phases");
         {   /* Explicit independent annual ranking rules (paired tournaments). */
@@ -13407,9 +13541,10 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
             d->origin=EXP_CE_ORIGIN_LEAGUE;d->comp_id=native->comp_id;
             d->division=native->division;d->divisions=native->divisions;
             d->clubs=native->clubs;d->promoted=native->promoted;d->relegated=native->relegated;
-            d->pool_direct=native->pool_direct;d->pool_n=native->pool_n;d->pool_regions=native->pool_regions;
+            d->pool_direct=native->pool_direct;d->pool_regions=native->pool_regions;
             d->pool_first_listed=native->pool_first_listed;
-            memcpy(d->pool_clubs,native->pool_clubs,sizeof d->pool_clubs);
+            /* Keep explicit pool_draw universe additions. */
+            if(!d->pool_draw){d->pool_n=native->pool_n;memcpy(d->pool_clubs,native->pool_clubs,sizeof d->pool_clubs);}
             if(mjson_get_bool(c,vl,"$.promotion_playoff",&pp)>0)d->promotion_playoff=(uint8_t)(pp!=0);
             { int rs=0;if(mjson_get_bool(c,vl,"$.renew_same_clubs",&rs)>0)d->renew_same=(uint8_t)(rs!=0); }
             { int rr=0;if(mjson_get_bool(c,vl,"$.renew_by_ranks",&rr)>0)d->renew_by_ranks=(uint8_t)(rr!=0); }

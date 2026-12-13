@@ -59,7 +59,8 @@ def load(root, domain, *, countries=None):
         raise ValueError('native packet domain required')
     directory = root / 'docs/competition_research/packets/2627' / (domain + 's')
     records, bad = packets.load_dir(directory) if directory.is_dir() else ([], [])
-    records = [(p, d) for p, d in records if d['domain'] == domain and d['world'] == '2627' and d['season'] == SEASON]
+    records = [(p, d) for p, d in records if d['domain'] == domain and d['world'] == '2627' and d['season'] == SEASON
+               and (countries is None or d['identity'].get('country') is None or d['identity']['country'] in countries)]
     dossiers = root / country_data.ROSTER / 'competition_candidates'
     for path in sorted(dossiers.glob('*.json')):
         cc = path.stem
@@ -70,6 +71,7 @@ def load(root, domain, *, countries=None):
             embedded = section.get('nativeImportPackets', [])
             if not isinstance(embedded, list):
                 raise ValueError('nativeImportPackets must be a list')
+            valid = []
             for p in embedded:
                 if not isinstance(p, dict):
                     raise ValueError('invalid nativeImportPackets member')
@@ -80,7 +82,8 @@ def load(root, domain, *, countries=None):
                     raise ValueError('embedded packet scope mismatch')
                 if p.get('declaredNative'):
                     raise ValueError('embedded packet cannot bypass native identity checks')
-                records.append((path, p))
+                valid.append((path, p))
+            records.extend(valid)
         except (ValueError, KeyError, TypeError, OSError) as exc:
             bad.append((path, str(exc)))
     merged, conflicts = combine(records)

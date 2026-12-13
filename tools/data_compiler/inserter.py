@@ -708,13 +708,13 @@ def run_pools(match, apply, years, out, audit=None, country_scope=None):
 
 
 # ------------------------------------------------------------- rosters / stats
-def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None):
+def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None, country_scope=None):
     """Domain K: the clubs of the confirmed (V) club packets that are not native yet go into the native guest team
     files. Only clubs whose name, identity, kit, coach and squad were confirmed in 'Rivedi bozze'; nothing else."""
     import coaches
     import native_clubs
     cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
-    ok, bad = (packets.load_dir(cdir) if cdir.is_dir() else ([], [])) if club_dir else verified_inputs.load(ROOT, 'club')
+    ok, bad = (packets.load_dir(cdir) if cdir.is_dir() else ([], [])) if club_dir else verified_inputs.load(ROOT, 'club', countries={country_scope} if country_scope else None)
     chosen = [(pth, p) for pth, p in ok if p['domain'] == 'club' and
               p['world'] == '2627' and p['season'] == '2026-27' and
               match(world=p['world'], country=p['identity'].get('country'), confederation=None,
@@ -724,10 +724,25 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         if audit is not None:
             audit.append('invalid club packet: %s: %s' % (pth, err))
     db = coaches.load('2627', coach_path)
-    lines, written = native_clubs.plan_and_apply('2627', chosen, db, apply and mode in ('1', '2'), files=files)
-    if apply and written:
-        coaches.validate(db, '2627')
-        coaches.save(db, coach_path)
+    if files is not None or coach_path is not None:
+        # Explicit test overrides retain the existing isolated path.
+        lines, written = native_clubs.plan_and_apply('2627', chosen, db, apply and mode in ('1', '2'), files=files)
+        if apply and written:
+            coaches.validate(db, '2627')
+            coaches.save(db, coach_path)
+    else:
+        import publish_files
+        staged = {}
+        lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged)
+        written = 0
+        if staged:
+            coaches.validate(db, '2627')
+            staged[coaches.path('2627')] = coaches.encode(db)
+            docs = {path.relative_to(ROOT).as_posix(): data for path, data in staged.items()}
+            if apply:
+                publish_files.publish(docs)
+                written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
+            lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
         len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
     out.extend('    ' + l for l in lines)
@@ -745,9 +760,9 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         out.append('    MANCANTI/ESCLUSI: ' + '; '.join('%s x%d: %s' % (k[0], v, k[1]) for k, v in sorted(miss.items(), key=lambda kv: -kv[1])))
 
 
-def run_rosters(mode, match, apply, out, audit=None):
+def run_rosters(mode, match, apply, out, audit=None, country_scope=None):
     import rosters
-    out.extend(rosters.report(match, apply, audit=audit))
+    out.extend(rosters.report(match, apply, audit=audit, country_scope=country_scope))
 
 
 def run_stats(mode, match, apply, out):
@@ -797,6 +812,8 @@ def main():
     sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
     import verified_extra_batch
     verified_extra_batch.selftest()
+    import native_roster_scope
+    native_roster_scope.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
     coaches.selftest()
     coach_research.selftest()
@@ -993,9 +1010,9 @@ def execute_operation(mode, choice, a, audit=None):
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
                                      country_scope=country_scope)
     if 'K' in domains and 'C' not in domains and not catalogue:
-        run_new_clubs(mode, match, apply, out, audit=audit)
+        run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope)
     if 'R' in domains and 'C' not in domains:
-        run_rosters(mode, match, apply, out, audit=audit)
+        run_rosters(mode, match, apply, out, audit=audit, country_scope=country_scope)
     elif 'R' in domains:
         out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:
@@ -1003,7 +1020,7 @@ def execute_operation(mode, choice, a, audit=None):
     if 'K' in domains and 'C' in domains and not catalogue:
         # New K packets do not yet bind a planned native UUID to a verified CE participant.
         # With C never publish an independent club batch after a failed competition gate.
-        run_new_clubs(mode, match, False, out, audit=audit)
+        run_new_clubs(mode, match, False, out, audit=audit, country_scope=country_scope)
         if 'C' in domains:
             ui('CLUB NUOVI: SOLO VERIFICA IN C+K; SERVE IDENTITA CE ESATTA PRIMA DELLA PUBBLICAZIONE.')
     for line in out:

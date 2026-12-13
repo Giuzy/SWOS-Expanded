@@ -336,7 +336,9 @@ class Country:
                 return e
         if self.used is None:
             self.used = used_file_numbers(self.world, self.manifest)
-        n = next(i for i in range(99, 256) if i not in self.used)
+        n = next((i for i in range(99, 256) if i not in self.used), None)
+        if n is None:
+            raise ValueError('no free native team file number')
         self.used.add(n)
         stem = file_stem(self.cname) + ('' if not self.docs else '_%d' % (len(self.docs) + 1))
         over = (self.files or {}).get(self.cc)
@@ -346,11 +348,13 @@ class Country:
         return e
 
 
-def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None):
+def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
     {cc: path} and `manifest_file` = override manifest path (tests). Never touches a club that is already native.
     A club that exists only in a baked guest file and belongs to a real country gets a record in that country (same
     identity, players, kits, coach, tactics) and a manifest ALIAS from its guest key: one club, one roster."""
+    if planned is not None and apply:
+        raise ValueError('planned and apply are mutually exclusive')
     import club_drafts
     import coaches as coaches_mod
     import packets as pk
@@ -455,15 +459,15 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                 rec, notes = build_team(world, d['country'], ordinal, name, coach['name']['full'], tactics, kit['primary'],
                                         kit['secondary'], slots, nat_table, None)
                 d['teams'].append(rec)
-                used = {sl['player']['name'] for sl in slots}
-                rest = [pl for pl in f['roster']['value']['players'] if pl['name'] not in used]
+                used_players = {sl['player']['name'] for sl in slots}
+                rest = [pl for pl in f['roster']['value']['players'] if pl['name'] not in used_players]
                 xp, xnotes = build_extras(uuid.UUID(rec['uuid']), rest, {p_['shirt_number'] for p_ in rec['players']}, nat_table)
                 lines += ['NOTE %s: %s' % (name, xn) for xn in xnotes]      # every omitted/overflowing extra, by name
                 if xp:
                     extras.setdefault(str(path_), []).append({'uuid': rec['uuid'], 'checksum': rec['checksum'], 'team': {
                         'country_number': d['country'], 'team_ordinal': ordinal, 'team_name': rec['team']['team_name']},
                         'extra_players': xp})
-                if apply:   # the coach (a person) now points at the native club instead of the draft reference
+                if apply or planned is not None:   # the coach is rebound in the staged registry too
                     coaches_mod.rebind_club(coaches_db, p['identity']['key'], '%d:%d' % (d['country'], ordinal + 1))
                 lines.append('%s %s -> %s ordinal %d, coach %s (%s)%s' % (
                     'ADD' if apply else 'WOULD ADD', name, path_.name, ordinal, coach['id'], coach['name']['full'],
@@ -476,7 +480,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         if pth in new_paths or d['country'] in man_files:
             own = cn.docs[0][1]['country']
             man_files[d['country']] = dict(man_files.get(d['country'], {}), **{'number': d['country'], 'name': d['country_name'], 'file': 'teams/' + pth.name,
-                                            'teams': d['count']}, **({'country': own} if d['country'] != own else {}))
+                                            'teams': d['count']}, **({'country': own} if d['country'] != own else {'fifa': cn.cc}))
     alias_list = list(manifest.get('aliases', []))
     have = {a['from'] for a in alias_list}
     for frm, to in aliases:
@@ -484,6 +488,14 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             alias_list.append({'from': frm, 'to': to})
             have.add(frm)
     out_manifest = {'files': sorted(man_files.values(), key=lambda e: e['number']), 'aliases': alias_list}
+    if planned is not None:
+        for key, (pth, d, _cn) in touched.items():
+            xp, xd = upsert_extras(world, pth, d, extras.get(key, []), extras_path)
+            if not xp.is_file() or extras.get(key):
+                planned[xp] = encode(xd)
+            planned[pth] = encode(d)
+        if touched:
+            planned[Path(manifest_file) if manifest_file else manifest_path(world)] = encode(out_manifest)
     if apply:
         for key, entries in extras.items():     # squad_extras beside the team file (same leaf name), upserted by club uuid
             pth, d, _cn = touched[key]
@@ -574,7 +586,15 @@ def _selftest_body():
         before = {'teams': []}
         mf = td / 'team_files.json'
         xd = td / 'extras'
+        from copy import deepcopy
+        staged = {}
+        preview_db = deepcopy(db)
+        plan_and_apply('2627', [(td / 'x.json', pkt)], preview_db, False, files={'CAM': gf}, manifest_file=mf, extras_path=xd, planned=staged)
+        assert not gf.exists() and not mf.exists() and not xd.exists()
+        assert set(staged) == {gf, mf, xd / 'CAMBODIA.json'}
+        assert preview_db != db
         lines, w1 = plan_and_apply('2627', [(td / 'x.json', pkt)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
+        assert all(path.read_bytes() == data for path, data in staged.items())
         after = json.loads(gf.read_text(encoding='utf-8'))
         assert w1 == 1 and len(after['teams']) == len(before['teams']) + 1 and after['count'] == len(after['teams'])
         assert after['teams'][:len(before['teams'])] == before['teams']          # every existing team untouched
@@ -584,7 +604,7 @@ def _selftest_body():
         assert t['team']['secondary_basic_color'] == 10 and t['team']['coach_name'] == 'JANE COACH'
         assert rec['current']['club'] == '99:1'                                 # the coach now points at the native club
         man = json.loads(mf.read_text(encoding='utf-8'))      # the new country is registered for the game's loader
-        assert man['files'] == [{'number': 99, 'name': 'CAMBODIA', 'file': 'teams/CAMBODIA.json', 'teams': 1}] and man['aliases'] == []
+        assert man['files'] == [{'number': 99, 'name': 'CAMBODIA', 'file': 'teams/CAMBODIA.json', 'teams': 1, 'fifa': 'CAM'}] and man['aliases'] == []
         xf = json.loads((xd / 'CAMBODIA.json').read_text(encoding='utf-8'))          # the 17th player of the squad = the club's EXTRA
         assert [len(e['extra_players']) for e in xf['teams']] == [1] and xf['teams'][0]['uuid'] == t['uuid'] and xf['teams'][0]['checksum'] == t['checksum']
         assert xf['country'] == 99 and xf['teams'][0]['extra_players'][0]['nationality'] == 201 and all(

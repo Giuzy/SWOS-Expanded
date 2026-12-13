@@ -11,6 +11,7 @@ import uuid
 from hashlib import sha1
 import json
 from pathlib import Path
+from native_roster_scope import raw_key, active_rows, national_scope
 
 # Same UUID namespace and match checksum as sorgenti/scripts/world_import.py.
 NAMESPACE = uuid.UUID('af19cc5a-6529-537b-935b-407bd73b75fb')
@@ -45,28 +46,14 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
     pool_names must include all non-placeholder real packed pool player names.
     """
     owners, overlays, names, ids, observed, national = {}, {}, set(), set(), {}, {}
-    existing_sources, aliases, associations = set(), {}, {}
+    existing_sources, aliases, associations = {}, {}, {}
     def remember(name, identity):
         names.add(norm(name))
         parts = str(name).split()
         if parts and norm(parts[-1]):
             aliases.setdefault(norm(parts[-1]), set()).add(identity)
-    for r in national_records:
-        fifa, code = r['fifa'], r['expanded']['nationality']
-        if fifa in national or type(code) is not int or not 0 <= code < 214:
-            raise ValueError('invalid nationality mapping')
-        national[fifa] = code
-        raw_file = r.get('source', {}).get('team_file')
-        if raw_file is not None and raw_file != 255:
-            associations.setdefault(raw_file, set()).add(fifa)
-    # Explicit file/association registry for compiler-created clubs and segments.
-    for entry in (manifest or {}).get('files', []):
-        num = entry['number']
-        codes = {entry['fifa']} if entry.get('fifa') else associations.get(entry.get('country', num), set())
-        if len(codes) == 1:
-            if num in associations and associations[num] != codes:
-                raise ValueError('conflicting association for native file')
-            associations[num] = set(codes)
+    national, associations = national_scope(national_records, manifest)
+    alias_sources = active_rows(team_docs, extra_docs, manifest)
     for folder, docs in (('TEAM', team_docs), ('EXTRA', extra_docs)):
         for file, doc in docs.items():
             if doc.get('type') != ('team' if folder == 'TEAM' else 'squad_extras'):
@@ -76,7 +63,7 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             for row in doc['teams']:
                 # National TEAM records are representations of people, not a
                 # second club membership; do not treat them as duplicate clubs.
-                if row['team']['country_number'] in range(80, 86):
+                if row['team']['country_number'] in range(80, 86) or raw_key(row) in alias_sources:
                     continue
                 uid = row['uuid']
                 index = owners if folder == 'TEAM' else overlays
@@ -89,7 +76,10 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                     if research.get('full_name'):
                         remember(research['full_name'], p['uuid'])
                     if research.get('source') and research.get('source_id'):
-                        existing_sources.add((research['source'], str(research['source_id'])))
+                        source_key = (research['source'], str(research['source_id']))
+                        if source_key in existing_sources and existing_sources[source_key] != uid:
+                            raise ValueError('source ID already assigned to different clubs')
+                        existing_sources[source_key] = uid
                     if p['uuid'] in ids:
                         raise ValueError('duplicate player UUID: ' + p['uuid'])
                     ids.add(p['uuid'])
@@ -122,7 +112,7 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         if not candidate or len(observations) != 1 or next(iter(observations))[0] != candidate:
             reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
         if key[1:] in existing_sources:
-            reject('SOURCE_ALREADY_PRESENT'); continue
+            reject('SOURCE_ALREADY_PRESENT' if existing_sources[key[1:]] == uid else 'SOURCE_OTHER_CLUB_REVIEW'); continue
         if key[1:] in used_sources:
             reject('DUPLICATE_BATCH_SOURCE'); continue
         if uid not in owners or not isinstance(p.get('clubId'), str):
@@ -143,13 +133,16 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         _, country, association, candidate_file = next(iter(observations))
         if country != association or candidate_file != file or associations.get(head['country_number']) != {country}:
             reject('ASSOCIATION_OR_FILE_MISMATCH'); continue
-        if file not in extra_docs or extra_docs[file].get('country') != head['country_number']:
+        if file in extra_docs and extra_docs[file].get('country') != head['country_number']:
             reject('OVERLAY_FILE_MISMATCH'); continue
+        empty_overlay = {'type':'squad_extras','world':'2627','country':head['country_number'],
+                         'source_fingerprint':'data-compiler','teams':[]}
+        source_overlay = extra_docs.get(file, empty_overlay)
         old_file, old = overlays.get(uid, (file, None))
         roster = base['players']
         if len(roster) != 16 or checksum(roster) != base['checksum'] or old_file != file:
             reject('BASE_CHECKSUM_OR_BINDING'); continue
-        current_doc = changed.get(file, extra_docs[file])
+        current_doc = changed.get(file, source_overlay)
         current = next((r for r in current_doc['teams'] if r['uuid'] == uid), None)
         if current is not None and (current['checksum'] != base['checksum'] or any(current['team'].get(k) != head[k] for k in ('country_number', 'team_ordinal', 'team_name'))):
             reject('OVERLAY_BINDING'); continue
@@ -204,7 +197,7 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                                'reviewed_aliases': sorted(possible),
                                'unknown_attributes': [*SKILLS, 'price', 'face'], 'sources': list(p['sources'])}}
         if file not in changed:
-            changed[file] = deepcopy(extra_docs[file])
+            changed[file] = deepcopy(source_overlay)
         dest = next((r for r in changed[file]['teams'] if r['uuid'] == uid), None)
         if dest is None:
             dest = {'uuid': uid, 'checksum': base['checksum'],
@@ -297,6 +290,15 @@ def selftest():
     ps = out['ENG.json']['teams'][0]['extra_players']
     assert [x['uuid'] for x in ps] == [canonical(club, 16), canonical(club, 17)]
     assert all(x['price'] == 0 and x['nationality'] == 8 for x in ps)
+    guest = deepcopy(row)
+    guest['team'].update(country_number=187, team_ordinal=10)
+    migrated = dict(teams, **{'GUESTS.json': {'type':'team','teams':[guest]}})
+    result, status = plan(migrated, extras, candidates, nationals, [], [a],
+                          manifest={'aliases':[{'from':'187:11','to':'8:2'}]})
+    assert status[0][1] == 'APPEND_PREPARED' and result == {'ENG.json':{'type':'squad_extras','world':'2627','country':8,'teams':[dict(out['ENG.json']['teams'][0],extra_players=ps[:1])]}}
+    created, outcome = plan(teams, {}, candidates, nationals, [], [a])
+    assert outcome[0][1] == 'APPEND_PREPARED' and created['ENG.json']['country'] == 8
+    assert created['ENG.json']['teams'][0]['extra_players'] == ps[:1]
     assert (teams, extras, candidates) == before
     assert plan(teams, out, candidates, nationals, [], [a])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
     assert plan(teams, extras, candidates, nationals, ['Player One'], [a])[1][0][1] == 'NAME_ALREADY_PRESENT_OR_HOMONYM'

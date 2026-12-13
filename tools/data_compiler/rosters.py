@@ -61,14 +61,14 @@ PROOF_FIELDS = ('clubKey', 'clubId', 'source', 'sourceId', 'candidateName', 'ful
                 'position', 'shirt', 'cutoff', 'identityEvidence', 'membershipEvidence', 'sources')
 
 
-def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None):
+def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None, country_scope=None):
     """Reviewed player packets (all required fields V) -> planner proofs."""
     proofs, rejected = [], []
     associations = {}
     if club_keys is None:
         for c in candidate_packets() if candidates is None else candidates:
             associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
-    ok, bad = verified_inputs.load(ROOT, 'player')
+    ok, bad = verified_inputs.load(ROOT, 'player', countries={country_scope} if country_scope else None)
     if only_player_key is None:
         rejected += ['%s: %s' % (p.name, e) for p, e in bad]
     for path, p in ok:
@@ -120,20 +120,22 @@ def prepare_for_clubs(club_keys, out):
     return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
 
 
-def report(match, apply, audit=None):
+def report(match, apply, audit=None, country_scope=None):
     lines = []
-    candidates = candidate_packets()
+    candidates = candidate_packets(country_scope)
     cands = [p for p in candidates if match(world='2627', country=p['_country'], confederation=None,
                                                       key=p['identity']['key'], name=p['identity']['name'])]
     st = Counter(p['_status'] for p in cands)
     lines.append('ROSE candidati dalla ricerca=%d (%s); nessuno è V: restano candidati, non importati'
                  % (len(cands), ', '.join('%s=%d' % kv for kv in sorted(st.items()))))
-    proofs, rejected = verified_proofs(match, candidates=candidates)
+    proofs, rejected = verified_proofs(match, candidates=candidates, country_scope=country_scope)
     if audit is not None:
         audit.extend(rejected)
     for r in rejected[:30]:
         lines.append('ROSE non pubblicabile ' + r)
     if not proofs:
+        if audit is not None and cands:
+            audit.append('rose: %d gruppi nominali, nessuna prova completa V' % len(cands))
         lines.append('RESULT ROSE | giocatori verificati=0 | pubblicati=0 | motivo: nessun pacchetto giocatore con identità, club, nome, ruolo e numero tutti V')
         return lines
     sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))

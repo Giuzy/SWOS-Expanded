@@ -23,6 +23,12 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
             for o in g['observations']:
                 if o['source'] == 'EFEM':
                     seen[str(o['sourceId'])].add((club['clubKey'], g['normalizedName']))
+    players = defaultdict(list)
+    for row in own.values():
+        if row.get('kind') == 'players' and row.get('version') == version:
+            cid = selected(row, 'clubSourceId')
+            if isinstance(cid, str):
+                players[cid].append(row)
     added = 0
     for cid, keys in sorted(owners.items()):
         # Only one catalogue target, and a real existing native record.
@@ -38,7 +44,7 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
         club = entries.get(uid)
         if club and (club.get('association') != code or club.get('file') != n['file'] or norm(club['name']) != norm(n['name'])):
             continue
-        for row in own.values():
+        for row in players.get(cid, []):
             pid = row.get('id')
             if row.get('kind') != 'players' or row.get('version') != version or not isinstance(pid,str) or not pid.isdigit():
                 continue
@@ -57,9 +63,15 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
                 continue
             url = urls[0]
             # Do not relabel a complementary FM position as EFEM evidence.
-            raw_positions = {o['value'] for o in row.get('fields',{}).get('position',[])
-                             if o.get('source') == 'EFEM' and isinstance(o.get('value'),str)}
-            pos = position(next(iter(raw_positions)), 'EFEM', 'CURRENT_SQUAD_NOT_JULY1_OR_EDITION', url, pid) if len(raw_positions) == 1 else []
+            raw_positions = {(o['value'], o['url']) for o in row.get('fields',{}).get('position',[])
+                             if o.get('source') == 'EFEM' and isinstance(o.get('value'),str)
+                             and isinstance(o.get('url'),str) and o['url'].startswith('https://')}
+            pos = []
+            if len({value for value,_ in raw_positions}) == 1:
+                for value,source_url in sorted(raw_positions):
+                    for obs_position in position(value, 'EFEM', 'CURRENT_SQUAD_NOT_JULY1_OR_EDITION', source_url, pid):
+                        if obs_position not in pos:
+                            pos.append(obs_position)
             obs = {'source':'EFEM','sourceId':pid,'clubSourceId':cid,'name':name,
                    'season':'CURRENT_SQUAD_NOT_JULY1_OR_EDITION','evidence':url,
                    'positionObservations':pos}

@@ -202,14 +202,14 @@ def extras_for_club(uid,owner,native,year=2026):
             "placement":"POOL_REVIEW" if uid.startswith("pool:") else "BASE_AND_EXTRA_REVIEW" if native.get("test_slots") else "EXTRA_CANDIDATE",
             "groups":groups,"nameMatches":owner.get("name_matches",[])}
 
-def native_index(root):
+def native_index(root, existing=None):
     from collect_names import existing_index
+    from native_roster_scope import national_scope
     out={};ambiguous=set()
     national=json.loads((root/"docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json").read_text(encoding="utf-8-sig"))["records"]
-    rawmap={}
-    for r in national:
-        if r["source"]["team_file"]!=255:rawmap.setdefault(r["source"]["team_file"],set()).add(r["fifa"])
-    for matches in existing_index(root).values():
+    manifest=root/"data_json/worlds/2627/competitions/team_files.json"
+    _,rawmap=national_scope(national,json.loads(manifest.read_text(encoding="utf-8-sig")) if manifest.is_file() else {})
+    for matches in (existing if existing is not None else existing_index(root)).values():
         for v in matches.values():
             uid=v.get("uuid")
             if not uid:continue
@@ -245,11 +245,19 @@ def retained_extra_summary(output,only=None):
         rows.append({"country":code,"clubs":len(clubs),"nameGroups":sum(len(c["groups"]) for c in clubs)})
     return rows
 
-def merge_bookmark_extras(cp, code, target, existing, output):
-    """Update only the selected nominal shard; preserve all other source observations."""
+def project_bookmark_extras(data, code, target, native, shard):
+    from types import SimpleNamespace
     from bookmark_candidate_projection import project
     from efem_roster_source import VERSION, selected, query_record, club_query
     from player_roles import position_evidence
+    cp=SimpleNamespace(data=data)
+    return project(code,target,native,data.get('efemResearch',{}).get(code,{}),
+                   shard,lambda name:query_record(cp,code,club_query(name)).get('clubSourceId'),
+                   selected,norm,position_evidence,projection,VERSION)
+
+
+def merge_bookmark_extras(cp, code, target, existing, output):
+    """Update only the selected nominal shard; preserve all other source observations."""
     output = Path(output)
     idx = output / 'INDEX.json'
     ledger = json.loads(idx.read_text(encoding='utf-8-sig'))
@@ -274,9 +282,7 @@ def merge_bookmark_extras(cp, code, target, existing, output):
     path = output / 'extras' / (code+'.json')
     shard = json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {
         'schema':'SWOS_NOMINAL_EXTRA_CANDIDATES_1','country':code,'clubs':[]}
-    updated, count = project(code,target,native,cp.data.get('efemResearch',{}).get(code,{}),
-                             shard,lambda name:query_record(cp,code,club_query(name)).get('clubSourceId'),
-                             selected,norm,position_evidence,projection,VERSION)
+    updated, count = project_bookmark_extras(cp.data,code,target,native,shard)
     if count:
         summary = {'country':code,'clubs':len(updated['clubs']),
                    'nameGroups':sum(len(c['groups']) for c in updated['clubs'])}
@@ -307,7 +313,10 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
         report("Import "+t["fifa"],"FOUND" if n else "NO DATA",f"{n} source-ID club candidates, {len(v['archiveClubNameCandidates'])} archive name leads (may overlap), {p} player observations, {ready} with 16+ names, {review} identity reviews")
     extra_summary=[]
     if include_extras:
-        native=native_index(snapshot.parents[2]);groups={}
+        root=snapshot.parents[2]
+        from collect_names import existing_index
+        existing=existing_index(root)
+        native=native_index(root,existing);groups={}
         for uid,e in sorted(data.get("existing_club_gaps",{}).items()):
             country=e.get("association") or "UNMAPPED"
             if not re.fullmatch(r"[A-Z]{3}",country):country="UNMAPPED"
@@ -316,11 +325,26 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
             if n and n["associations"]!={country}:n=None
             v=extras_for_club(uid,e,n,year)
             groups.setdefault(country,[]).append(v)
+        targets={}
+        if year==2026 and data.get("efemResearch"):
+            from efem_roster_source import plan
+            from efem_bookmark import scoped_target
+            records=json.loads((root/"docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json").read_text(encoding="utf-8-sig"))["records"]
+            targets={cc:scoped_target(t) for cc,t in plan(root,output.parent,records,existing).items()
+                     if cc in data["efemResearch"] and (only is None or cc==only)}
+            for cc in targets:
+                groups.setdefault(cc,[])
         for country,clubs in sorted(groups.items()):
+            shard={"schema":"SWOS_NOMINAL_EXTRA_CANDIDATES_1","country":country,"clubs":clubs}
+            if country in targets:
+                shard,count=project_bookmark_extras(data,country,targets[country],native,shard)
+                if count:
+                    report("Import EXTRA EFEM "+country,"FOUND",f"{count} nominal observations rebuilt from Store")
+            clubs=shard["clubs"]
             n=sum(len(c["groups"]) for c in clubs)
-            atomic(output/"extras"/(country+".json"),{"schema":"SWOS_NOMINAL_EXTRA_CANDIDATES_1","country":country,"clubs":clubs})
-            extra_summary.append({"country":country,"clubs":len(clubs),"nameGroups":n})
+            atomic(output/"extras"/(country+".json"),shard)
             report("Import EXTRA "+country,"FOUND" if n else "NO DATA",f"{n} distinct club/name groups; not native player slots")
+        extra_summary=retained_extra_summary(output,only)
     else:
         extra_summary=retained_extra_summary(output,only)
     index_path=output/("INDEX_"+only+".json" if only else "INDEX.json")

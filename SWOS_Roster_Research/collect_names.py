@@ -190,22 +190,34 @@ def players_query(clubs):
     }}'''
 
 def existing_index(root):
+    from native_roster_scope import active_rows
     index = {}
+    scope = {'teams':{}, 'squad_extras':{}}
     for folder in ('teams','squad_extras'):
         for path in sorted((root/'data_json/worlds/2627'/folder).glob('*.json')):
             data = json.loads(path.read_text(encoding='utf-8-sig'))
+            scope[folder][path.name] = {'teams':[]}
             for t in data.get('teams', []):
                 team = t.get('team', {})
                 name = team.get('team_name')
                 if not name or team.get('country_number') in range(80,86):
                     continue
                 key = (team.get('country_number'),team.get('team_ordinal'),t.get('uuid'))
+                if key[2]:
+                    scope[folder][path.name]['teams'].append({'uuid':key[2], 'team':{'country_number':key[0],'team_ordinal':key[1]}})
                 matches = index.setdefault(norm(name), {})
                 entry = matches.setdefault(key, {'name':name,'file':path.name,'uuid':t.get('uuid'),'country':key[0],'ordinal':key[1],'players':set()})
                 ps=t.get('players',[])+t.get('extra_players',[])
                 entry['players'].update(norm(x['player_name']) for x in ps if not placeholder(x.get('player_name')))
                 entry['test_slots']=entry.get('test_slots',0)+sum(placeholder(x.get('player_name')) for x in ps)
                 entry['extra_count']=entry.get('extra_count',0)+len(t.get('extra_players',[]))
+    manifest = root/'data_json/worlds/2627/competitions/team_files.json'
+    aliases = active_rows(scope['teams'], scope['squad_extras'],
+                          json.loads(manifest.read_text(encoding='utf-8-sig')) if manifest.is_file() else {})
+    if aliases:
+        index = {name:{k:v for k,v in matches.items() if '%d:%d' % (k[0], k[1]+1) not in aliases}
+                 for name,matches in index.items()}
+        index = {name:matches for name,matches in index.items() if matches}
     return index
 
 def existing_queries(fifa,names):

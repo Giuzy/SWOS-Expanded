@@ -2026,11 +2026,21 @@ def apply_club_squads(work, country_name, approval, root, db, table):
     for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
         doc = json.loads(f.read_text(encoding='utf-8'))
         entries, changed = [], False
+        xp = work / 'data_json/worlds/2627/squad_extras' / f.name
+        old_extras = {r['uuid']:r for r in json.loads(xp.read_text(encoding='utf-8'))['teams']} if xp.is_file() else {}
         for t in doc.get('teams', []):
             number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
             key = '%d:%d' % ((segments[number], 257 + ordinal) if number in segments else (number, ordinal + 1))
             club = wanted.get(key)
             if not club or any(p['player_name'] != 'TEST' for p in t['players']):
+                continue
+            old = old_extras.get(t['uuid'])
+            if old and (old.get('checksum') != t['checksum'] or any(old['team'].get(k) != t['team'][k] for k in ('country_number','team_ordinal','team_name'))):
+                notes.append('BLOCCATA ROSA %s: overlay non associato al TEAM' % club['club'])
+                continue
+            previous_extra = old['extra_players'] if old else []
+            if any(p.get('player_name') != 'TEST' for p in previous_extra):
+                notes.append('BLOCCATA ROSA %s: EXTRA reali da preservare; usare delta R verificato' % club['club'])
                 continue
             players = [p for p in club['players'] if native_clubs.nat_index(table, p['nat']) is not None]
             slots, why = native_clubs.assign_slots(players)
@@ -2044,6 +2054,8 @@ def apply_club_squads(work, country_name, approval, root, db, table):
             coach = club.get('coach') or t['team']['coach_name']
             built, _ = native_clubs.build_team('2627', number, ordinal, t['team']['team_name'], coach,
                                                t['team']['tactics'], kit['primary'], kit['secondary'], slots, table, None)
+            for before, after in zip(t['players'], built['players']):
+                after['uuid'] = before['uuid']
             t['players'], t['checksum'] = built['players'], built['checksum']
             for field, value in built['team'].items():
                 if field == 'coach_name' or field.startswith(('primary_', 'secondary_')):
@@ -2051,6 +2063,8 @@ def apply_club_squads(work, country_name, approval, root, db, table):
             used = {s['player']['name'] for s in slots}
             extra, _ = native_clubs.build_extras(uuid.UUID(t['uuid']), [p for p in players if p['name'] not in used],
                                                  {p['shirt_number'] for p in t['players']}, table)
+            for before, after in zip(previous_extra, extra):
+                after['uuid'] = before['uuid']
             entries.append({'uuid': t['uuid'], 'checksum': t['checksum'], 'team': {
                 'country_number': number, 'team_ordinal': ordinal, 'team_name': t['team']['team_name']},
                 'extra_players': extra})
@@ -2064,7 +2078,7 @@ def apply_club_squads(work, country_name, approval, root, db, table):
             path, xdoc = native_clubs.upsert_extras('2627', f, doc, entries, work / 'data_json/worlds/2627/squad_extras')
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(native_clubs.encode(xdoc))
-    filled += pool_squads(work, research, db, table, notes)
+    filled += pool_squads(work, research, db, table, notes, country_number(approval['country'], work))
     if filled:
         notes.append('ROSE REALI: %d squadre TEST completate' % filled)
     return notes, filled
@@ -2088,20 +2102,26 @@ def pool_extras(row, club, table):
     return 1
 
 
-def pool_squads(work, research, db, table, notes):
+def pool_squads(work, research, db, table, notes, country):
     """The same research for reserve pool clubs (no team file): 16 players, coach and kits go into the club's
     "roster" in bottom_pools.json. A club that already has real players is never touched. -> clubs filled"""
     path = work / 'data_json/worlds/2627/competitions/bottom_pools.json'
     if not path.is_file():
         return 0
     doc = json.loads(path.read_text(encoding='utf-8'))
-    wanted = {native_clubs.ascii_upper(c['club'], 17): c for c in research['clubs']}
+    if country is None:
+        notes.append('POOL ROSE: paese nativo non risolto, nessuna scrittura')
+        return 0
     filled = 0
-    full = {c['club']: c for c in research['clubs']}
     for row in doc['clubs']:
-        club = wanted.get(row['native_name']) or full.get(row['name'])      # the pool name may be abbreviated
-        if not club:
+        if row.get('country') != country or row.get('administrative_test') is not False or row.get('identity_status') not in ('REAL_NAME_REAL_PLAYERS','REAL_NAME_TEST_PLAYERS'):
             continue
+        matches = [c for c in research['clubs'] if c['club'] == row['name'] or native_clubs.ascii_upper(c['club'],17) == row['native_name']]
+        if len(matches) != 1:
+            if matches:
+                notes.append('BLOCCATA ROSA POOL %s: identita ambigua' % row['name'])
+            continue
+        club = matches[0]
         if row['roster'].get('real_players'):
             filled += pool_extras(row, club, table)
             continue

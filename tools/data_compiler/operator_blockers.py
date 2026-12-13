@@ -174,7 +174,8 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             print(line)
     elif domain=='K':
         folder=packet_root/'2627'/'clubs'
-        ok,bad=packets.load_dir(folder) if folder.is_dir() else ([],[])
+        import verified_inputs
+        ok,bad=verified_inputs.load(root,'club')
         for path,p in ok:
             ident=p['identity']
             if p['domain']=='club' and match(world=p['world'],country=ident.get('country'),confederation=None,key=ident['key'],name=ident.get('name')):
@@ -190,7 +191,8 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             ident=p['identity']
             if match(world=p['world'],country=p.get('_country'),confederation=None,key=ident['key'],name=ident['name']):
                 items.append((str(ident['name'])+' | CANDIDATO / '+ident['key'],('player',p)))
-        ok,bad=packets.load_dir(rosters.VERIFIED) if rosters.VERIFIED.is_dir() else ([],[])
+        import verified_inputs
+        ok,bad=verified_inputs.load(root,'player')
         for path,p in ok:
             if p['domain']!='player':
                 continue
@@ -241,7 +243,7 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
                     sys.path.insert(0,str(root/'SWOS_Roster_Research'))
                     import verified_extra_batch as veb
                     _,outcomes=veb.prepare(root,proof)
-                    lines=[str(s) for _,s in outcomes if s not in ('APPEND_PREPARED','SOURCE_ALREADY_PRESENT')]
+                    lines=[str(s) for _,s in outcomes if s not in ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','SOURCE_ALREADY_PRESENT')]
                     if not lines:
                         lines=['NESSUN BLOCCO NEL PIANO EXTRA DEL SINGOLO GIOCATORE.']
                 else:

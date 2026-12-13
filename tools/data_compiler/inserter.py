@@ -450,7 +450,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
             gate_files['competitions/league_calendar.json'] = cal_bytes
         world_prefix = 'data_json/worlds/2627/'
         for path, data in roster_docs.items():
-            if not path.startswith(world_prefix + 'squad_extras/'):
+            if not path.startswith((world_prefix + 'squad_extras/', world_prefix + 'teams/')):
                 raise ValueError('invalid contextual roster path ' + path)
             gate_files[path[len(world_prefix):]] = data
         gate_rep = gate.run(gate_files, years=years)
@@ -775,6 +775,9 @@ def main():
     promotion_modules.selftest()
     league_target_selftest()
     roster_dependencies.selftest()
+    sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+    import verified_extra_batch
+    verified_extra_batch.selftest()
     import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
     coaches.selftest()
     coach_research.selftest()
@@ -794,11 +797,11 @@ def main():
                                     targeted_research,
                                     lambda choice=None: operator_blockers.show(
                                         ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs),
-                                    bookmark_workflow)
+                                    lambda: bookmark_workflow(a))
 
 
-def bookmark_workflow():
-    """Offline data intake, one selected association; no native publication."""
+def bookmark_workflow(a=None):
+    """Offline intake followed by read-only K/R preview and explicit apply."""
     import subprocess
     country=choose_country(ROOT)
     if country is None:
@@ -829,7 +832,18 @@ def bookmark_workflow():
         ui('RIGHE COMPETIZIONI: %d | DECISIONI ESPLICITE: %s | %s' %
            (len(document['matrix']['rows']), 'SI' if document['decisions'] is not None else 'NO',
             'AGGIORNATA' if changed else 'INVARIATA'))
-        ui('I dati dei preferiti non verificati per il gioco restano evidenze; pubblicazione tramite C/K/R.')
+        ui('I dati dei preferiti non verificati per il gioco restano evidenze.')
+        if a is not None:
+            def match(**k):
+                return k.get('world') == '2627' and k.get('country') == country
+            choice = (('K','R'), match, 'paese '+country)
+            heading('ANTEPRIMA CLUB E ROSE - '+country)
+            execute_operation('3', choice, a)
+            if prompt('PUBBLICARE SOLO CLUB E ROSE VERIFICATI? (S/N)').strip().upper() == 'S':
+                execute_operation('2', choice, a)
+                country_operational.refresh(ROOT, country)
+            else:
+                ui('NESSUNA PUBBLICAZIONE NATIVA.')
     ui('ESITO %d. Dati validi conservati; dettagli nel log.' % rc)
     return rc
 

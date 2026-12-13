@@ -103,7 +103,7 @@ def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None
 
 
 def prepare_for_clubs(club_keys, out):
-    """Plan verified EXTRA for exact participant club UUIDs; never writes."""
+    """Plan verified roster deltas for exact participant club UUIDs; never writes."""
     if not club_keys:
         return {}
     proofs, rejected = verified_proofs(lambda **k: True, club_keys=club_keys)
@@ -116,8 +116,8 @@ def prepare_for_clubs(club_keys, out):
     import publish_files
     docs, outcomes = veb.prepare(ROOT, proofs)
     out.extend('ROSE CONTESTUALI %s: %s' % (key, status) for key, status in outcomes)
-    out.append('RESULT ROSE CONTESTUALI | club=%d | giocatori V=%d | EXTRA pianificati=%d | file=%d' %
-               (len(club_keys), len(proofs), sum(s == 'APPEND_PREPARED' for _, s in outcomes), len(docs)))
+    out.append('RESULT ROSE CONTESTUALI | club=%d | giocatori V=%d | aggiunte/sostituzioni pianificate=%d | file=%d' %
+               (len(club_keys), len(proofs), sum(s in ('APPEND_PREPARED', 'BASE_TEST_REPLACED', 'EXTRA_TEST_REPLACED') for _, s in outcomes), len(docs)))
     return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
 
 
@@ -138,12 +138,12 @@ def report(match, apply):
     sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
     import verified_extra_batch as veb
     docs, outcomes = veb.prepare(ROOT, proofs)
-    lines.append('ROSE piano EXTRA: file=%d esiti=%s' % (len(docs), json.dumps(outcomes, ensure_ascii=False)[:800]))
+    lines.append('ROSE piano TEAM/EXTRA: file=%d esiti=%s' % (len(docs), json.dumps(outcomes, ensure_ascii=False)[:800]))
     written = 0
     if apply:
         import publish_files
         written = publish_files.publish(docs)
-    lines.append('RESULT ROSE | giocatori verificati=%d | file EXTRA scritti=%d' % (len(proofs), written))
+    lines.append('RESULT ROSE | giocatori verificati=%d | file TEAM/EXTRA scritti=%d' % (len(proofs), written))
     return lines
 
 

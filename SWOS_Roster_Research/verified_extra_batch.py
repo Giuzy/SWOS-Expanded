@@ -1,8 +1,7 @@
-"""Offline, read-only planning of verified EXTRA appends. Never runs in the game.
+"""Offline, read-only planning of verified roster additions and TEST replacements. Never runs in the game.
 
 Inputs are the already-loaded canonical TEAM/EXTRA documents, original candidate
-shards, national map and packed pool names. Output contains only replacement
-EXTRA documents in memory. Publish them together in the normal reviewed Git
+shards, national map and packed pool names. Output contains replacement TEAM/EXTRA documents in memory. Publish them together in the normal reviewed Git
 commit, not by a second runtime writer or by altering the research SQLite.
 """
 from copy import deepcopy
@@ -35,7 +34,7 @@ def checksum(players):
     return sha1(bytes(x for p in players for x in (p['position'] & 7, *(p[k] & 15 for k in SKILLS), p['price'] & 255))).hexdigest()[:16]
 
 
-def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, proofs):
+def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, proofs, *, team_changes=None, manifest=None):
     """Return (replacement_docs, outcomes); no input mutation, no writes.
 
     A proof is an explicitly verified source join, not a nominal observation.
@@ -60,6 +59,14 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         raw_file = r.get('source', {}).get('team_file')
         if raw_file is not None and raw_file != 255:
             associations.setdefault(raw_file, set()).add(fifa)
+    # Explicit file/association registry for compiler-created clubs and segments.
+    for entry in (manifest or {}).get('files', []):
+        num = entry['number']
+        codes = {entry['fifa']} if entry.get('fifa') else associations.get(entry.get('country', num), set())
+        if len(codes) == 1:
+            if num in associations and associations[num] != codes:
+                raise ValueError('conflicting association for native file')
+            associations[num] = set(codes)
     for folder, docs in (('TEAM', team_docs), ('EXTRA', extra_docs)):
         for file, doc in docs.items():
             if doc.get('type') != ('team' if folder == 'TEAM' else 'squad_extras'):
@@ -97,6 +104,8 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                     key = (club['clubKey'], o['source'], str(o['sourceId']))
                     observed.setdefault(key, set()).add((norm(g['name']), doc.get('country'), club.get('association'), club.get('file')))
     changed, outcomes, used_sources = {}, [], set()
+    compiler_ns = uuid.uuid5(uuid.NAMESPACE_URL, 'https://us.swos.eu/team-data')
+    team_out = team_changes if team_changes is not None else {}
     proofs = sorted(proofs, key=lambda p: (str(p.get('clubKey')), str(p.get('source')), str(p.get('sourceId'))))
     for p in proofs:
         key = (p.get('clubKey'), p.get('source'), str(p.get('sourceId')))
@@ -116,10 +125,21 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             reject('SOURCE_ALREADY_PRESENT'); continue
         if key[1:] in used_sources:
             reject('DUPLICATE_BATCH_SOURCE'); continue
-        if uid not in owners or not isinstance(p.get('clubId'), str) or not p['clubId'].startswith('club:') or canonical(p['clubId']) != uid:
+        if uid not in owners or not isinstance(p.get('clubId'), str):
             reject('CLUB_ID_MISMATCH'); continue
-        file, base = owners[uid]
+        file, original = owners[uid]
+        base = next((r for r in team_out.get(file, team_docs[file])['teams'] if r['uuid'] == uid), None)
         head = base['team']
+        native_id = 'native:%d:%d' % (head['country_number'], head['team_ordinal'])
+        compiler_uuid = str(uuid.uuid5(compiler_ns, '26-27/team/%d/%d' % (head['country_number'], head['team_ordinal'])))
+        compiler = p['clubId'] == native_id and uid == compiler_uuid
+        legacy = p['clubId'].startswith('club:') and canonical(p['clubId']) == uid
+        if not (compiler or legacy):
+            reject('CLUB_ID_MISMATCH'); continue
+        def slot_uuid(i):
+            if legacy:
+                return canonical(p['clubId'], i)
+            return str(uuid.uuid5(uuid.UUID(uid), ('player/%d' % i) if i < 16 else ('extra/%d' % (i-16))))
         _, country, association, candidate_file = next(iter(observations))
         if country != association or candidate_file != file or associations.get(head['country_number']) != {country}:
             reject('ASSOCIATION_OR_FILE_MISMATCH'); continue
@@ -129,16 +149,14 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         roster = base['players']
         if len(roster) != 16 or checksum(roster) != base['checksum'] or old_file != file:
             reject('BASE_CHECKSUM_OR_BINDING'); continue
-        if old is not None and (old['checksum'] != base['checksum'] or any(old['team'].get(k) != head[k] for k in ('country_number', 'team_ordinal', 'team_name'))):
-            reject('OVERLAY_BINDING'); continue
         current_doc = changed.get(file, extra_docs[file])
         current = next((r for r in current_doc['teams'] if r['uuid'] == uid), None)
+        if current is not None and (current['checksum'] != base['checksum'] or any(current['team'].get(k) != head[k] for k in ('country_number', 'team_ordinal', 'team_name'))):
+            reject('OVERLAY_BINDING'); continue
         extras = [] if current is None else current['extra_players']
-        if len(extras) >= 14:
-            reject('ROSTER_FULL'); continue
-        if any(re.match(r'^(TEST|RESERVE)(?:\s|$)', x['player_name'], re.I) for x in roster):
-            reject('BASE_PLACEHOLDER_REVIEW'); continue
-        if any(x['uuid'] != canonical(p['clubId'], i) for i, x in enumerate(roster + extras)):
+        if any(x['uuid'] != slot_uuid(i) and
+               not (i >= 16 and x['uuid'] == str(uuid.uuid5(uuid.UUID(uid), 'test30/%d' % (i-16))))
+               for i, x in enumerate(roster + extras)):
             reject('NONCANONICAL_SLOT'); continue
         full, game = p.get('fullName'), p.get('gameName')
         role, shirt, fifa = p.get('position'), p.get('shirt'), p.get('fifa')
@@ -157,11 +175,25 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         reviewed = p.get('reviewedAliases', [])
         if not isinstance(reviewed, list) or any(not isinstance(x, str) for x in reviewed) or possible - set(reviewed):
             reject('POSSIBLE_ALIAS_REVIEW:' + ','.join(sorted(possible))); continue
-        if any(x['shirt_number'] == shirt for x in roster + extras):
-            reject('SHIRT_ALREADY_USED'); continue
-        new_uuid = canonical(p['clubId'], len(roster) + len(extras))
-        if new_uuid in ids:
-            reject('PLAYER_UUID_COLLISION'); continue
+        squad = roster + extras
+        # Exact TEST only, same role, preserve existing slot UUID and all real records.
+        eligible = [i for i, x in enumerate(squad)
+                    if x['player_name'] == 'TEST' and x['position'] == role
+                    and (i >= 16 or team_changes is not None)]
+        eligible = [i for i in eligible if not any(j != i and x['shirt_number'] == shirt for j, x in enumerate(squad))]
+        replace_slot = min(eligible, key=lambda i: (i >= 16, squad[i]['shirt_number'] != shirt, i)) if eligible else None
+        if replace_slot is None:
+            if any(x['shirt_number'] == shirt for x in squad):
+                reject('SHIRT_ALREADY_USED'); continue
+            if len(extras) >= 14:
+                reject('ROSTER_FULL'); continue
+            if any(re.match(r'^(TEST|RESERVE)(?:\s|$)', x['player_name'], re.I) for x in roster):
+                reject('BASE_PLACEHOLDER_REVIEW'); continue
+            new_uuid = slot_uuid(len(squad))
+            if new_uuid in ids:
+                reject('PLAYER_UUID_COLLISION'); continue
+        else:
+            new_uuid = squad[replace_slot]['uuid']
         player = {'uuid': new_uuid, 'nationality': national[fifa], 'cached_match_value': 0,
                   'shirt_number': shirt, 'player_name': game, 'position': role, 'face': 0,
                   'flags': 0, 'cards': 0, 'injury': 0, 'status_bucket': 0,
@@ -178,11 +210,24 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             dest = {'uuid': uid, 'checksum': base['checksum'],
                     'team': {k: head[k] for k in ('country_number', 'team_ordinal', 'team_name')}, 'extra_players': []}
             changed[file]['teams'].append(dest)
-        dest['extra_players'].append(player)
+        if replace_slot is None:
+            dest['extra_players'].append(player)
+            status = 'APPEND_PREPARED'
+        elif replace_slot >= 16:
+            dest['extra_players'][replace_slot-16] = player
+            status = 'EXTRA_TEST_REPLACED'
+        else:
+            if file not in team_out:
+                team_out[file] = deepcopy(team_docs[file])
+            target = next(r for r in team_out[file]['teams'] if r['uuid'] == uid)
+            target['players'][replace_slot] = player
+            target['checksum'] = checksum(target['players'])
+            dest['checksum'] = target['checksum']
+            status = 'BASE_TEST_REPLACED'
         for label in (full, game, p['candidateName']):
             remember(label, new_uuid)
         ids.add(new_uuid); used_sources.add(key[1:])
-        outcomes.append((key, 'APPEND_PREPARED'))
+        outcomes.append((key, status))
     return changed, outcomes
 
 
@@ -220,8 +265,13 @@ def prepare(root, proofs):
             if not name:
                 raise ValueError('empty packed pool name')
             names.append(name)
-    changed, outcomes = plan(teams, extras, candidates, nationals, names, proofs)
-    return {str((world / 'squad_extras' / file).relative_to(root)): doc for file, doc in changed.items()}, outcomes
+    team_changes = {}
+    registry = read(world / 'competitions/team_files.json')
+    changed, outcomes = plan(teams, extras, candidates, nationals, names, proofs,
+                             team_changes=team_changes, manifest=registry)
+    docs = {str((world / 'squad_extras' / file).relative_to(root)): doc for file, doc in changed.items()}
+    docs.update({str((world / 'teams' / file).relative_to(root)): doc for file, doc in team_changes.items()})
+    return docs, outcomes
 
 
 def selftest():
@@ -261,6 +311,27 @@ def selftest():
     for record in full['ENG.json']['teams'][0]['extra_players']:
         record.pop('research', None)
     assert plan(teams, full, candidates, nationals, [], [a])[1][0][1] == 'ROSTER_FULL'
+    # Two sequential TEST replacements exercise current base/overlay checksums.
+    test_teams = deepcopy(teams)
+    test_row = test_teams['ENG.json']['teams'][0]
+    for i in (0, 1):
+        test_row['players'][i].update(player_name='TEST', position=6)
+    test_row['checksum'] = checksum(test_row['players'])
+    test_before = deepcopy(test_teams)
+    team_updates = {}
+    overlay, rs = plan(test_teams, extras, candidates, nationals, [], [a,b], team_changes=team_updates)
+    assert [r[1] for r in rs] == ['BASE_TEST_REPLACED'] * 2
+    new_row = team_updates['ENG.json']['teams'][0]
+    assert new_row['players'][0]['uuid'] == canonical(club, 0)
+    assert new_row['players'][2:] == test_row['players'][2:]
+    assert new_row['checksum'] == overlay['ENG.json']['teams'][0]['checksum'] == checksum(new_row['players'])
+    assert test_teams == test_before
+    assert plan(team_updates, overlay, candidates, nationals, [], [a])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
+    extra_test = deepcopy(out)
+    extra_test['ENG.json']['teams'][0]['extra_players'][0] = dict(ps[0], player_name='TEST', uuid=str(uuid.uuid5(uuid.UUID(uid), 'test30/0')))
+    extra_test['ENG.json']['teams'][0]['extra_players'][0].pop('research')
+    x, rs = plan(teams, extra_test, candidates, nationals, [], [dict(c, shirt=30)])
+    assert rs[0][1] == 'EXTRA_TEST_REPLACED' and x['ENG.json']['teams'][0]['extra_players'][0]['uuid'] == extra_test['ENG.json']['teams'][0]['extra_players'][0]['uuid']
     assert norm('Þórður Ø Ł') == 'thord urol'.replace(' ', '')
 
 

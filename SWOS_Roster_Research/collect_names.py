@@ -579,6 +579,8 @@ def main(baseline=None):
                 print("BOOKMARK NO MATCHING ARCHIVES",args.country,"gap file uses existing Store",flush=True)
             worklist(cp,args.country,country,target,OUT,aliases)
             cp.save(force=True)
+            from import_candidates import merge_bookmark_extras
+            merge_bookmark_extras(cp,args.country,target,index,OUT/'import_candidates')
             print("RESULT BOOKMARK IMPORT",args.country,"archives",len(archives),"processed",matched,
                   "duplicates",duplicates,"other country or empty",outside,"failed",failed,flush=True)
         finally:store.close()

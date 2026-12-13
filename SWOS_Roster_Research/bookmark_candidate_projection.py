@@ -1,0 +1,118 @@
+"""Project current bookmark observations into the existing nominal EXTRA shard.
+Lookup joins are review leads, never native identity or July-1 certification.
+"""
+from copy import deepcopy
+from collections import defaultdict
+
+
+def project(code, target, native, own, shard, lookup, selected, norm, position, projection, version):
+    out = deepcopy(shard)
+    if out.get('schema') != 'SWOS_NOMINAL_EXTRA_CANDIDATES_1' or out.get('country') != code:
+        raise ValueError('EXTRA candidate shard scope mismatch')
+    owners = defaultdict(list)
+    for key, t in target['targets'].items():
+        cid = lookup(t['name'])
+        if cid:
+            owners[str(cid)].append(key)
+    entries = {c['clubKey']: c for c in out['clubs']}
+    if len(entries) != len(out['clubs']):
+        raise ValueError('duplicate candidate club UUID')
+    seen = defaultdict(set)
+    for club in out['clubs']:
+        for g in club['groups']:
+            for o in g['observations']:
+                if o['source'] == 'EFEM':
+                    seen[str(o['sourceId'])].add((club['clubKey'], g['normalizedName']))
+    added = 0
+    for cid, keys in sorted(owners.items()):
+        # Only one catalogue target, and a real existing native record.
+        if len(keys) != 1 or not keys[0].startswith('native:'):
+            continue
+        uid = keys[0][7:]
+        n = native.get(uid)
+        c = own.get('clubs:'+cid, {})
+        if not n or c.get('version') != version or c.get('id') != cid or c.get('kind') != 'clubs':
+            continue
+        if n['name'] != target['targets'][keys[0]]['name']:
+            continue
+        club = entries.get(uid)
+        if club and (club.get('association') != code or club.get('file') != n['file'] or norm(club['name']) != norm(n['name'])):
+            continue
+        for row in own.values():
+            pid = row.get('id')
+            if row.get('kind') != 'players' or row.get('version') != version or not isinstance(pid,str) or not pid.isdigit():
+                continue
+            if selected(row,'clubSourceId') != cid:
+                continue
+            name = selected(row,'name')
+            if not isinstance(name,str) or not norm(name) or norm(name) in n['players']:
+                continue
+            k = norm(name)
+            if seen[pid] - {(uid,k)}:
+                continue
+            urls = sorted({o.get('url') for o in row.get('fields',{}).get('name',[])
+                           if o.get('source') == 'EFEM' and o.get('value') == name and isinstance(o.get('url'),str)
+                           and o['url'].startswith('https://')})
+            if not urls:
+                continue
+            url = urls[0]
+            # Do not relabel a complementary FM position as EFEM evidence.
+            raw_positions = {o['value'] for o in row.get('fields',{}).get('position',[])
+                             if o.get('source') == 'EFEM' and isinstance(o.get('value'),str)}
+            pos = position(next(iter(raw_positions)), 'EFEM', 'CURRENT_SQUAD_NOT_JULY1_OR_EDITION', url, pid) if len(raw_positions) == 1 else []
+            obs = {'source':'EFEM','sourceId':pid,'clubSourceId':cid,'name':name,
+                   'season':'CURRENT_SQUAD_NOT_JULY1_OR_EDITION','evidence':url,
+                   'positionObservations':pos}
+            if club is None:
+                club = {'clubKey':uid,'name':n['name'],'file':n['file'],'association':code,
+                        'status':'CANDIDATES','groups':[], 'existingRealNames':len(n['players']),
+                        'testSlots':n.get('test_slots',0),'existingExtras':n.get('extra_count',0),
+                        'placement':'BASE_AND_EXTRA_REVIEW' if n.get('test_slots') else 'EXTRA_CANDIDATE'}
+                out['clubs'].append(club)
+                entries[uid] = club
+            groups = [g for g in club['groups'] if g['normalizedName'] == k]
+            if len(groups) > 1:
+                continue
+            if groups:
+                g = groups[0]
+                if obs in g['observations']:
+                    continue
+                g['observations'].append(obs)
+                for p in pos:
+                    if p not in g.setdefault('positionObservations',[]):
+                        g['positionObservations'].append(p)
+                ids = {(o['source'],o['sourceId']) for o in g['observations']}
+                if len(ids) > 1:
+                    g['status'] = 'IDENTITY_REVIEW'
+                    g['positionCandidate'] = {'group':None,'swosRole':None,'swosCode':None,'status':'IDENTITY_REVIEW'}
+                elif g.get('status') != 'IDENTITY_REVIEW':
+                    g['positionCandidate'] = projection(g['positionObservations'])
+            else:
+                club['groups'].append({'name':name,'normalizedName':k,'observations':[obs],
+                    'positionObservations':pos,'positionCandidate':projection(pos),'status':'CURRENT_SQUAD_REVIEW'})
+            club['status'] = 'CANDIDATES'
+            seen[pid].add((uid,k))
+            added += 1
+    return out, added
+
+
+def selftest():
+    def selected(row,k):
+        return next((o['value'] for o in row.get('fields',{}).get(k,[])),None)
+    def row(kind,id,**fields):
+        return {'kind':kind,'id':id,'version':'27','fields':{k:[{'source':'EFEM','value':v,'url':'https://example.invalid/'+id}] for k,v in fields.items()}}
+    target={'targets':{'native:u':{'name':'Club'}}}
+    native={'u':{'name':'Club','file':'X.json','players':{'known'},'test_slots':1}}
+    own={'clubs:1':row('clubs','1',name='Club'),'players:2':row('players','2',name='New',clubSourceId='1'),
+         'players:3':row('players','3',name='Known',clubSourceId='1')}
+    old={'schema':'SWOS_NOMINAL_EXTRA_CANDIDATES_1','country':'ECU','clubs':[]}
+    args=(lambda _: '1',selected,str.casefold,lambda *a:[],lambda a:{'status':'UNKNOWN'},'27')
+    got,count=project('ECU',target,native,own,old,*args)
+    assert count==1 and not old['clubs'] and got['clubs'][0]['groups'][0]['status']=='CURRENT_SQUAD_REVIEW'
+    assert project('ECU',target,native,own,got,*args)==(got,0)
+    assert project('ECU',{'targets':dict(target['targets'],**{'native:v':{'name':'Club'}})},native,own,old,*args)==(old,0)
+    print('PASS EFEM nominal projection, known names, ambiguous lookup, no-op')
+
+
+if __name__ == '__main__':
+    selftest()

@@ -245,6 +245,51 @@ def retained_extra_summary(output,only=None):
         rows.append({"country":code,"clubs":len(clubs),"nameGroups":sum(len(c["groups"]) for c in clubs)})
     return rows
 
+def merge_bookmark_extras(cp, code, target, existing, output):
+    """Update only the selected nominal shard; preserve all other source observations."""
+    from bookmark_candidate_projection import project
+    from efem_roster_source import VERSION, selected, query_record, club_query
+    from player_roles import position_evidence
+    output = Path(output)
+    idx = output / 'INDEX.json'
+    ledger = json.loads(idx.read_text(encoding='utf-8-sig'))
+    if ledger.get('schema') != 'SWOS_NOMINAL_IMPORT_INDEX_1' or ledger.get('researchYear') != 2026:
+        raise ValueError('EXTRA candidate index scope mismatch')
+    current = retained_extra_summary(output)
+    counts = lambda rows: {r['country']: (r['clubs'], r['nameGroups']) for r in rows}
+    if counts(ledger['extras']) != counts(current):
+        raise ValueError('EXTRA candidate index stale; rebuild existing import previews first')
+    native = {}
+    ambiguous = set()
+    for group in existing.values():
+        for row in group.values():
+            uid = row.get('uuid')
+            if not uid:
+                continue
+            if uid in native:
+                ambiguous.add(uid)
+            native[uid] = row
+    for uid in ambiguous:
+        native.pop(uid,None)
+    path = output / 'extras' / (code+'.json')
+    shard = json.loads(path.read_text(encoding='utf-8-sig')) if path.is_file() else {
+        'schema':'SWOS_NOMINAL_EXTRA_CANDIDATES_1','country':code,'clubs':[]}
+    updated, count = project(code,target,native,cp.data.get('efemResearch',{}).get(code,{}),
+                             shard,lambda name:query_record(cp,code,club_query(name)).get('clubSourceId'),
+                             selected,norm,position_evidence,projection,VERSION)
+    if count:
+        summary = {'country':code,'clubs':len(updated['clubs']),
+                   'nameGroups':sum(len(c['groups']) for c in updated['clubs'])}
+        ledger['extras'] = sorted([r for r in ledger['extras'] if r['country'] != code]+[summary],key=lambda r:r['country'])
+        ledger['extrasIncluded'] = True
+        # The planner checks shard/index agreement; interruption cannot publish
+        # an incomplete native roster. Both writes use the existing atomic writer.
+        atomic(path,updated)
+        atomic(idx,ledger)
+    print('RESULT EFEM NOMINAL EXTRA',code,'observations added',count,'no verified membership promotion',flush=True)
+    return count
+
+
 def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
     if only and not re.fullmatch(r"[A-Z]{3}",only):raise ValueError("Invalid FIFA country code")
     if data is None:data=load_snapshot(snapshot)
@@ -288,6 +333,8 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
     return summary
 def selftest():
     import tempfile
+    from bookmark_candidate_projection import selftest as bookmark_projection_test
+    bookmark_projection_test()
     with tempfile.TemporaryDirectory() as d:
         out=Path(d)
         packet={"schema":"SWOS_NOMINAL_EXTRA_CANDIDATES_1","country":"ITA","clubs":[{"groups":[{"name":"A"}]}]}

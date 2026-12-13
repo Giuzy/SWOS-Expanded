@@ -109,8 +109,9 @@ def choose(title, name, candidates):
 class Session:
     def __init__(self, country, root):
         self.country, self.root = country, Path(root)
-        self.path = evidence_publish.approval_path(country, root=self.root)
-        self.doc = evidence_publish.load_approval(country, self.root) or {
+        from copy import deepcopy
+        self.expected_approval = deepcopy(evidence_publish.load_approval(country, self.root))
+        self.doc = deepcopy(self.expected_approval) or {
             'schema': evidence_publish.SCHEMA, 'world': '2627', 'country': country,
             'approvedBy': 'answers given to the inserter', 'provisionalValues': False, 'competitions': {}}
         self.research = evidence_publish.Research(country, self.root)
@@ -119,10 +120,11 @@ class Session:
         self.table = native_clubs.nationality_table()
 
     def save(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix('.tmp')
-        tmp.write_text(json.dumps(self.doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        tmp.replace(self.path)
+        from copy import deepcopy
+        import country_operational
+        country_operational.refresh(self.root, self.country, new_approval=self.doc,
+                                    expected_approval=self.expected_approval)
+        self.expected_approval = deepcopy(self.doc)
 
     # ------------------------------------------------------------ competition
     def linked(self, key, comp):

@@ -4,6 +4,8 @@ import argparse,json
 from collections import Counter
 from pathlib import Path
 from matrix_storage import raw,read_index,read_row,read_matrix,selftest,key
+import country_data
+import country_operational
 MATRIX=Path(__file__).resolve().parents[2]/"docs/competition_research/closure/AUTOMATIC_INSERTION.json"
 LEGACY=("name","identity","participants","format","calendar","regulation","movement","qualification","july1","evolution")
 READY_ORDER=("identity","participants","format","regulation","roundDates","competitionDays","qualification","movement","july1","seasonChange","evolution","name","calendar")
@@ -56,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -68,7 +70,11 @@ def main():
     p.add_argument("--full",action="store_true")
     a=p.parse_args()
     if not 1<=a.limit<=100 or a.offset<0:p.error("limit 1..100; non-negative offset")
-    if a.command=="self-test":selftest();status_selftest();print("PASS");return
+    if a.command=="self-test":selftest();status_selftest();country_data.selftest();country_operational.selftest();print("PASS");return
+    if a.command=="country-data":
+        if not a.target or not a.world:p.error("country-data needs FIFA code and --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("country-data requires repository matrix")
+        emit(country_operational.capture(Path(__file__).resolve().parents[2],a.target.upper(),a.world));return
     m=raw(a.matrix)
     if a.command=="validate":
         d=read_matrix(a.matrix);rows=d["rows"]

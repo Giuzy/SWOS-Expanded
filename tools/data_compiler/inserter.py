@@ -48,6 +48,7 @@ import bindings
 import evidence_ce
 import evidence_ask
 import evidence_publish
+import country_operational
 import evidence_links
 
 PACKETS = ROOT / 'docs/competition_research/packets'
@@ -334,19 +335,32 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                 asked.add(named[0])
         elif named:
             ui('PER INSERIRE RISPONDENDO ALLE DOMANDE SCEGLI UN SOLO PAESE O UNA SOLA COMPETIZIONE.')
-    for path in sorted((ROOT / 'docs/competition_research/approvals/2627').glob('*.json')):
-        if path.stem in asked or match(world='2627', country=path.stem, confederation='NATIONAL',
-                                       key='2627:%s:APPROVED' % path.stem, name=path.stem):
-            ui()
-            ui('DATI APPROVATI %s: COSTRUZIONE E VERIFICA NEL MOTORE...' % path.stem)
-            lines = evidence_publish.run(path.stem, apply=apply, years=max(2, years))
+    blocked_countries = set()
+    for country in country_operational.approved_countries(ROOT):
+        if country in asked or match(world='2627', country=country, confederation='NATIONAL',
+                                     key='2627:%s:APPROVED' % country, name=country):
+            outcome = {}
+            try:
+                if not evidence_publish.load_approval(country, ROOT):
+                    continue
+                ui()
+                ui('DATI APPROVATI %s: COSTRUZIONE E VERIFICA NEL MOTORE...' % country)
+                lines = evidence_publish.run(country, apply=apply, years=max(2, years), outcome=outcome)
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                lines = ['ESITO %s: BLOCCATO (%s); controllare eventuale fase precedente nel log' % (country, exc)]
+            if not outcome.get('ok'):
+                blocked_countries.add(country)
             out.extend('    ' + l for l in lines)
-            if path.stem in asked:                      # the outcome, readable on screen
+            if country in asked:                      # the outcome, readable on screen
                 ui()
                 for line in lines:
                     if line.startswith(('COMPETIZIONE', 'BLOCCAT', 'BLOCKED', 'PROMOZIONE', 'ESITO', 'VERIFICA', 'NON GIOCATA', 'QUALIFICAZIONI')):
                         ui('  ' + line[:200])
                         ui()
+    if blocked_countries:
+        original_match = match
+        match = lambda **kw: kw.get('country') not in blocked_countries and original_match(**kw)
+        out.append('PAESI BLOCCATI DAL GATE: ' + ', '.join(sorted(blocked_countries)))
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -754,6 +768,7 @@ def main():
     evidence_ce.selftest()
     evidence_ask.selftest()
     evidence_publish.selftest()
+    country_operational.selftest()
     catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules
@@ -808,6 +823,13 @@ def bookmark_workflow():
                (len(report.get('catalogueTargets',[])),len(entities),sum(len(e.get('gaps',[])) for e in entities)))
         except (OSError,ValueError,TypeError):
             ui('FILE LACUNE NON LEGGIBILE: '+str(path))
+    if rc == 0:
+        document, changed = country_operational.refresh(ROOT, country)
+        ui('MATRICE OPERATIVA: ' + str(country_operational.path(ROOT, country, '2627')))
+        ui('RIGHE COMPETIZIONI: %d | DECISIONI ESPLICITE: %s | %s' %
+           (len(document['matrix']['rows']), 'SI' if document['decisions'] is not None else 'NO',
+            'AGGIORNATA' if changed else 'INVARIATA'))
+        ui('I dati dei preferiti non verificati per il gioco restano evidenze; pubblicazione tramite C/K/R.')
     ui('ESITO %d. Dati validi conservati; dettagli nel log.' % rc)
     return rc
 

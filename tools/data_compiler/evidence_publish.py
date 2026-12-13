@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 import sys
 sys.path.insert(0, str(ROOT / 'tools/competition_research'))
 import candidate_registration
+import country_data
+import country_operational
 import coaches
 import compile_ce
 import evidence_ce
@@ -45,13 +47,7 @@ def approval_path(country, world='2627', root=None):
 
 
 def load_approval(country, root=None):
-    p = approval_path(country, root=root)
-    if not p.is_file():
-        return None
-    d = json.loads(p.read_text(encoding='utf-8'))
-    if d.get('schema') != SCHEMA or d.get('country') != country or d.get('world') != '2627':
-        raise ValueError('invalid approval file: %s' % p)
-    return d
+    return country_operational.approval(root or ROOT, country)
 
 
 def _fold(s):
@@ -72,11 +68,10 @@ class Research:
     """The research of one country, read once."""
 
     def __init__(self, country, root=ROOT):
-        base = root / 'SWOS_Roster_Research/results_2627'
-        p = base / 'competition_candidates' / (country + '.json')    # an original country may have no research file
-        self.audits = json.loads(p.read_text(encoding='utf-8')).get('pilotResearchAudits', []) if p.is_file() else []
-        p = base / 'import_candidates/clubs' / (country + '.json')
-        self.imported = {c['name']: c for c in json.loads(p.read_text(encoding='utf-8'))['clubs']} if p.is_file() else {}
+        dossier = country_operational.section(root, country, '2627', 'dossier')['data']
+        self.audits = (dossier or {}).get('pilotResearchAudits', [])
+        imported = country_operational.section(root, country, '2627', 'clubCandidates')['data']
+        self.imported = {c['name']: c for c in imported['clubs']} if imported is not None else {}
         self.official, self.kits, self.appointments = {}, {}, {}
         for a in self.audits:                      # later audits win
             if isinstance(a.get('clubs'), list):
@@ -605,7 +600,7 @@ def catalogue_only_check(work, approval, country_name, after=False):
     return {key: records[key] for key in bound if key in records}
 
 
-def catalogue_only_publish(country, files, report, years, root, apply, notes):
+def catalogue_only_publish(country, files, report, years, root, apply, notes, success=None):
     """Same gate and atomic publisher, but no sporting definition is changed.
     Existing competitions must have identical reports, not merely avoid regression."""
     import publish_files
@@ -627,11 +622,16 @@ def catalogue_only_publish(country, files, report, years, root, apply, notes):
     if not competitions(base) or competitions(base) != competitions(report) or gate.regressions(base, report, set(), years):
         return notes + ['ESITO %s: competizioni esistenti cambiate, nessuna scrittura' % country]
     if not apply:
+        if success is not None:
+            success.append(True)
         return notes + ['ESITO %s: catalogo verificato, sola lettura (%d file)' % (country, len(files))]
     try:
+        country_operational.assert_current(root, country)
         n = publish_files.publish(files)
     except (OSError, ValueError) as exc:
         return notes + ['ESITO %s: ERRORE PUBBLICAZIONE catalogo (%s)' % (country, exc)]
+    if success is not None:
+        success.append(True)
     return notes + ['ESITO %s: CATALOGO INSERITO (%d file), nessuna competizione attivata' % (country, n)]
 
 
@@ -2479,7 +2479,7 @@ def country_number(country, root=ROOT):
     return segment.get(numbers[0], numbers[0]) if numbers else None
 
 
-def structure_run(country, apply=False, years=2, root=ROOT):
+def structure_run(country, apply=False, years=2, root=ROOT, success=None):
     """Second step of every country (08/12/2026): what its structure file has and the game lacks (leagues,
     calendars, CE competitions, play-off buttons, files, pools), the internal league list of the game and
     TEST reserves up to 30 for every club with TEST players. Same gate and atomic publisher."""
@@ -2523,21 +2523,44 @@ def structure_run(country, apply=False, years=2, root=ROOT):
             elif Path(root).resolve() != publish_files.ROOT.resolve() or Path(root).resolve() != gate.ROOT.resolve():
                 return notes + ['ESITO %s struttura: root diverso, nessuna scrittura' % country]
             else:
+                country_operational.assert_current(root, country)
                 notes.append('ESITO %s struttura: INSERITA (%d file)' % (country, publish_files.publish(files)))
         else:
             notes.append('ESITO %s struttura: gia completa, nessuna modifica' % country)
     src = adopt.structure_path(country, root)
     ce_owns = src.is_file() and json.loads(src.read_text(encoding='utf-8-sig')).get('ceOwnsCompetitions') is True
-    return notes + adopt.sync_internal(number, root, apply=apply, ce_owns=ce_owns)
+    if apply:
+        country_operational.assert_current(root, country)
+    notes += adopt.sync_internal(number, root, apply=apply, ce_owns=ce_owns)
+    if success is not None:
+        success.append(True)
+    return notes
 
 
-def run(country, apply=False, years=2, root=ROOT):
-    """Both steps: the approved research build, then the country structure."""
-    out = run_approval(country, apply=apply, years=years, root=root)
-    return out + structure_run(country, apply=apply, years=years, root=root)
+def run(country, apply=False, years=2, root=ROOT, outcome=None):
+    """One frozen country input; do not activate structure after a failed gate."""
+    if outcome is not None:
+        outcome['ok'] = False
+    with country_operational.operation(root, country, persist=apply) as document:
+        approval = country_operational.generate_approval(document)
+        if not approval:
+            return ['ESITO %s: nessuna decisione esplicita, nessuna pubblicazione' % country]
+        first = []
+        out = run_approval(country, apply=apply, years=years, root=root, success=first)
+        if not first:
+            return out + ['STRUTTURA %s: non avviata dopo blocco approvazione/gate' % country]
+        if approval.get('catalogueOnly'):
+            if outcome is not None:
+                outcome['ok'] = True
+            return out
+        second = []
+        out += structure_run(country, apply=apply, years=years, root=root, success=second)
+        if outcome is not None:
+            outcome['ok'] = bool(second)
+        return out
 
 
-def catalogue_activated(country, root=ROOT):
+def catalogue_activated(country, root=ROOT, success=None):
     """A catalogue-only approval whose league family has since been activated: its job is done. Only the
     identities are checked; the live family is described by the country structure. -> report lines or None"""
     import wikipedia_seasons as wps
@@ -2557,13 +2580,19 @@ def catalogue_activated(country, root=ROOT):
     spec = approval['catalogueBindings']
     lost = [r['name'] for r in spec['newClubs'] if r['name'] not in keys]
     lost += [r['name'] for r in spec['pools'] if r['key'] not in {p['key'] for p in pools}]
+    if not lost and success is not None:
+        success.append(True)
     return ['CATALOGO %s: gia attivato in un campionato (%d identita controllate, %d mancanti%s)' % (
         country, len(spec['newClubs']) + len(spec['pools']), len(lost), (': ' + ', '.join(lost[:5])) if lost else '')]
 
 
-def run_approval(country, apply=False, years=2, root=ROOT):
+def run_approval(country, apply=False, years=2, root=ROOT, success=None):
     """-> report lines. apply=True copies into the repository only after the CE gate accepts the new definitions."""
-    done = catalogue_activated(country, root)
+    def passed(lines):
+        if success is not None:
+            success.append(True)
+        return lines
+    done = catalogue_activated(country, root, success)
     if done:
         return done
     with tempfile.TemporaryDirectory(prefix='swos_evidence_') as td:
@@ -2583,11 +2612,11 @@ def run_approval(country, apply=False, years=2, root=ROOT):
         except ValueError as exc:
             return notes + ['ESITO %s: attese gate non valide (%s), nessuna scrittura' % (country, exc)]
         if not files and not required:
-            return notes + ['ESITO %s: gia inserito, nessuna modifica' % country]
+            return passed(notes + ['ESITO %s: gia inserito, nessuna modifica' % country])
         world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
         report = gate.run(world, years=years) if files else gate.baseline(years)
         if approval.get('catalogueOnly'):
-            return catalogue_only_publish(country, files, report, years, root, apply, notes)
+            return catalogue_only_publish(country, files, report, years, root, apply, notes, success)
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
         ids = {c['id'] for c in json.loads(ce)['competitions']
                if str(c.get('packet_key', '')).startswith('2627:%s:' % country)}
@@ -2645,7 +2674,7 @@ def run_approval(country, apply=False, years=2, root=ROOT):
                       for i, v in sorted(verdicts.items()) if v.startswith('NOT_')]
             return notes + ['ESITO %s: VERIFICA NON SUPERATA (%s), nessuna scrittura' % (country, report.get('error') or 'competizione non accettata')]
         if not files:
-            return notes + ['ESITO %s: gia inserito e verificato per le edizioni attese, nessuna modifica' % country]
+            return passed(notes + ['ESITO %s: gia inserito e verificato per le edizioni attese, nessuna modifica' % country])
         if Path(root).resolve() != gate.ROOT.resolve():
             return notes + ['ESITO %s: root diverso da quello di gate, nessuna scrittura' % country]
         base = gate.baseline(years)
@@ -2659,7 +2688,7 @@ def run_approval(country, apply=False, years=2, root=ROOT):
             if Path(root).resolve() != publish_files.ROOT.resolve():
                 return notes + ['ESITO %s: root diverso da quello di writer, nessuna scrittura' % country]
             if not apply:
-                return notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))]
+                return passed(notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))])
             # The stronger live-dispatch/witness gate is still pending. Never publish
             # this new source batch with the old synthetic gate alone.
             if synthetic_gate_accepted(approval):
@@ -2668,19 +2697,22 @@ def run_approval(country, apply=False, years=2, root=ROOT):
             elif not callable(getattr(gate, 'valid_report', None)) or not gate.valid_report(base, years) or not gate.valid_report(report, years):
                 return notes + ['ESITO %s: gate live/witness non disponibile o incompleto, nessuna scrittura' % country]
             try:
+                country_operational.assert_current(root, country)
                 n = publish_files.publish(files)
             except (OSError, ValueError) as exc:
                 return notes + ['ESITO %s: ERRORE PUBBLICAZIONE (%s), controllare rollback e log' % (country, exc)]
-            return notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)]
+            return passed(notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)])
         if not apply:
-            return notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))]
-        for rel, data in files.items():
-            dst = root / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            tmp = dst.with_suffix('.tmp')
-            tmp.write_bytes(data)
-            tmp.replace(dst)
-        return notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, len(files))]
+            return passed(notes + ['ESITO %s: verificato, sola lettura (%d file cambierebbero)' % (country, len(files))])
+        import publish_files
+        if Path(root).resolve() != publish_files.ROOT.resolve():
+            return notes + ['ESITO %s: root diverso da quello di writer, nessuna scrittura' % country]
+        try:
+            country_operational.assert_current(root, country)
+            n = publish_files.publish(files)
+        except (OSError, ValueError) as exc:
+            return notes + ['ESITO %s: ERRORE PUBBLICAZIONE (%s), controllare rollback e log' % (country, exc)]
+        return passed(notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)])
 
 
 def catalogue_only_selftest():

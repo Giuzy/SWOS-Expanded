@@ -32,6 +32,7 @@ def publish(docs):
     done = []
     try:
         for target, data in plan:
+            target.parent.mkdir(parents=True, exist_ok=True)
             tmp = target.with_name(target.name + '.tmp')
             tmp.write_bytes(data)
         for target, data in plan:

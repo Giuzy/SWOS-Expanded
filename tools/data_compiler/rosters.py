@@ -32,11 +32,15 @@ STATE_IDENTITY = {'NOMINAL_CANDIDATE': '?', 'CURRENT_SQUAD_REVIEW': '?', 'IDENTI
 STATE_POSITION = {'ROLE_CANDIDATE': 'P', 'GROUP_ONLY': '?', 'IDENTITY_REVIEW': '?'}
 
 
-def candidate_packets(country=None):
-    """Research name groups -> player packets (never V)."""
+def candidate_packets(country=None, associations=None):
+    """Research name groups -> player packets (never V); optional global club-country audit."""
     out = []
     for path in sorted(CANDIDATES.glob('*.json')) if CANDIDATES.is_dir() else []:
         doc = json.loads(path.read_text(encoding='utf-8'))
+        if associations is not None:
+            for club in doc.get('clubs', []):
+                if club.get('groups'):
+                    associations.setdefault(club.get('clubKey'), set()).add(doc.get('country'))
         if country and doc.get('country') != country:
             continue
         for club in doc.get('clubs', []):
@@ -61,16 +65,20 @@ PROOF_FIELDS = ('clubKey', 'clubId', 'source', 'sourceId', 'candidateName', 'ful
                 'position', 'shirt', 'cutoff', 'identityEvidence', 'membershipEvidence', 'sources')
 
 
-def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None, country_scope=None):
+def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None, country_scope=None, associations=None):
     """Reviewed player packets (all required fields V) -> planner proofs."""
     proofs, rejected = [], []
-    associations = {}
-    if club_keys is None:
-        for c in candidate_packets() if candidates is None else candidates:
-            associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
+    if associations is None:
+        associations = {}
+        if candidates is None or country_scope is not None:
+            candidate_packets(country_scope, associations)
+        else:
+            for c in candidates:
+                associations.setdefault(c.get('_clubKey'), set()).add(c.get('_country'))
     ok, bad = verified_inputs.load(ROOT, 'player', countries={country_scope} if country_scope else None)
-    if only_player_key is None:
-        rejected += ['%s: %s' % (p.name, e) for p, e in bad]
+    rejected += ['%s: %s' % (p.name, e) for p, e in bad
+                 if only_player_key is None or e.startswith(only_player_key+':')
+                 or e.startswith('GLOBAL_REVIEW_INCOMPLETE:')]
     for path, p in ok:
         if p['domain'] != 'player' or p['world'] != '2627':
             continue
@@ -89,14 +97,23 @@ def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None
         if miss:
             rejected.append('%s: proof incomplete (%s)' % (path.name, ', '.join(miss)))
             continue
-        if club_keys is not None:
-            if proof['clubKey'] not in club_keys:
-                continue
-        else:
-            countries = associations.get(proof['clubKey'], set())
-            if len(countries) != 1 or not match(world='2627', country=next(iter(countries)), confederation=None,
-                                                key=p['identity']['key'], name=p['identity']['name']):
-                continue
+        if club_keys is not None and proof['clubKey'] not in club_keys:
+            continue
+        countries = associations.get(proof['clubKey'], set())
+        declared = p['identity'].get('country')
+        # Legacy unscoped packets for other states are not gaps of this state.
+        if club_keys is None and country_scope and declared is None and country_scope not in countries:
+            continue
+        if len(countries) != 1:
+            rejected.append('%s: candidate club association missing or ambiguous' % path.name)
+            continue
+        country = next(iter(countries))
+        if declared not in (None, country):
+            rejected.append('%s: reviewed packet/candidate club country mismatch' % path.name)
+            continue
+        if club_keys is None and not match(world='2627', country=country, confederation=None,
+                                          key=p['identity']['key'], name=p['identity']['name']):
+            continue
         proofs.append(proof)
     return proofs, rejected
 
@@ -122,13 +139,14 @@ def prepare_for_clubs(club_keys, out):
 
 def report(match, apply, audit=None, country_scope=None):
     lines = []
-    candidates = candidate_packets(country_scope)
+    associations = {}
+    candidates = candidate_packets(country_scope, associations)
     cands = [p for p in candidates if match(world='2627', country=p['_country'], confederation=None,
                                                       key=p['identity']['key'], name=p['identity']['name'])]
     st = Counter(p['_status'] for p in cands)
     lines.append('ROSE candidati dalla ricerca=%d (%s); nessuno è V: restano candidati, non importati'
                  % (len(cands), ', '.join('%s=%d' % kv for kv in sorted(st.items()))))
-    proofs, rejected = verified_proofs(match, candidates=candidates, country_scope=country_scope)
+    proofs, rejected = verified_proofs(match, candidates=candidates, country_scope=country_scope, associations=associations)
     if audit is not None:
         audit.extend(rejected)
     for r in rejected[:30]:

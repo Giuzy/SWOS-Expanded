@@ -348,6 +348,40 @@ class Country:
         return e
 
 
+def filter_ambiguous_operations(by_cc):
+    """Reject every colliding planned native club, before allocating any slots.
+    The existing native name/guest binding checks remain in the caller.
+    Distinct approved homonyms in different associations are not merged.
+    """
+    claims, blocked, operations = {}, set(), {}
+    for cc, items in by_cc.items():
+        for i, item in enumerate(items):
+            token = (cc, i)
+            operations[token] = item
+            if item[0] == 'MIGRATE':
+                _, _, (_, doc, row), _ = item
+                label = row['team']['team_name']
+                keys = [('uuid', row['uuid']), ('raw', doc['country'], row['team']['team_ordinal'])]
+            else:
+                label = ascii_upper(item[1], 16)
+                keys = [('packet', item[2]['identity']['key'])]
+            packed = re.sub(r'[^A-Z0-9]+', '', label.upper())
+            if not packed:
+                blocked.add(token)
+            else:
+                keys.append(('packed', cc, packed))
+            for key in keys:
+                claims.setdefault(key, set()).add(token)
+    for owners in claims.values():
+        if len(owners) > 1:
+            blocked.update(owners)
+    filtered = {cc: [item for i, item in enumerate(items) if (cc, i) not in blocked]
+                for cc, items in by_cc.items()}
+    messages = ['BLOCKED %s (%s): ambiguous planned native club identity/name; review all colliding packets' %
+                (operations[token][1], token[0]) for token in sorted(blocked)]
+    return {cc: items for cc, items in filtered.items() if items}, messages
+
+
 def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
     {cc: path} and `manifest_file` = override manifest path (tests). Never touches a club that is already native.
@@ -417,6 +451,8 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             lines.append('BLOCKED %s: coach id %s not in the coaches database' % (name, cid))
             continue
         by_cc.setdefault(cc, []).append(('ADD', name, p, kit, f, slots, coach, cname))
+    by_cc, conflicts = filter_ambiguous_operations(by_cc)
+    lines.extend(conflicts)
     written, touched, new_paths, aliases, extras = 0, {}, set(), [], {}
     used = used_file_numbers(world, manifest)
     for cc, items in by_cc.items():
@@ -584,11 +620,34 @@ def _selftest_body():
                'provenance': {'producer': 'selftest'}}
         pk.validate(pkt)
         before = {'teams': []}
+        # Different packet keys can still collide at the packed 16-character
+        # club name, or target the same existing guest UUID/raw club.
+        def add(key, name):
+            return ('ADD', name, {'identity':{'key':key}})
+        guest = ('MIGRATE','Guest',(None,{'country':187},{'uuid':'same',
+                 'team':{'team_name':'GUEST','team_ordinal':0}}),'Cambodia')
+        operations = {'CAM':[add('a','ABCDEFGHIJKLMNOP First'),add('b','ABCDEFGHIJKLMNOP Second'),
+                             add('c','Independent'),guest],
+                      'THA':[guest,add('d','ABCDEFGHIJKLMNOP Third')]}
+        filtered, blocked = filter_ambiguous_operations(operations)
+        assert filtered == {'CAM':[operations['CAM'][2]],'THA':[operations['THA'][1]]}
+        assert len(blocked)==4 and all(s.startswith('BLOCKED') for s in blocked)
+        assert filter_ambiguous_operations({'CAM':[add('a','One')],'THA':[add('a','Two')]})[0] == {}
         mf = td / 'team_files.json'
         xd = td / 'extras'
         from copy import deepcopy
         staged = {}
         preview_db = deepcopy(db)
+        # Exact duplicate input may reach the isolated test/legacy route even
+        # when the production packet merger normally removes it.
+        dupe_plan = {}
+        dupe_db = deepcopy(db)
+        duplicate = deepcopy(pkt)
+        duplicate['identity']['key'] = 'another-key'
+        dup_lines, dup_written = plan_and_apply('2627', [(td/'x.json',pkt),(td/'y.json',duplicate)],
+            dupe_db, False, files={'CAM':gf}, manifest_file=mf, extras_path=xd, planned=dupe_plan)
+        assert not dupe_plan and dup_written==0 and dupe_db==db
+        assert sum('ambiguous planned native club' in line for line in dup_lines)==2
         plan_and_apply('2627', [(td / 'x.json', pkt)], preview_db, False, files={'CAM': gf}, manifest_file=mf, extras_path=xd, planned=staged)
         assert not gf.exists() and not mf.exists() and not xd.exists()
         assert set(staged) == {gf, mf, xd / 'CAMBODIA.json'}

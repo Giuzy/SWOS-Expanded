@@ -12,6 +12,8 @@ from hashlib import sha1
 import json
 from pathlib import Path
 from native_roster_scope import raw_key, active_rows, national_scope
+from roster_import_guards import (source_key, conflicting_proofs, register_source,
+                                  existing_source_status, index_counts, shard_summary)
 
 # Same UUID namespace and match checksum as sorgenti/scripts/world_import.py.
 NAMESPACE = uuid.UUID('af19cc5a-6529-537b-935b-407bd73b75fb')
@@ -76,10 +78,8 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                     if research.get('full_name'):
                         remember(research['full_name'], p['uuid'])
                     if research.get('source') and research.get('source_id'):
-                        source_key = (research['source'], str(research['source_id']))
-                        if source_key in existing_sources and existing_sources[source_key] != uid:
-                            raise ValueError('source ID already assigned to different clubs')
-                        existing_sources[source_key] = uid
+                        register_source(existing_sources, source_key(research['source'], research['source_id']),
+                                        uid, p['uuid'], research.get('full_name'), p['player_name'])
                     if p['uuid'] in ids:
                         raise ValueError('duplicate player UUID: ' + p['uuid'])
                     ids.add(p['uuid'])
@@ -91,17 +91,26 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         for club in doc['clubs']:
             for g in club['groups']:
                 for o in g['observations']:
-                    key = (club['clubKey'], o['source'], str(o['sourceId']))
+                    provider_key = source_key(o.get('source'), o.get('sourceId'))
+                    if provider_key is None:
+                        continue
+                    key = (club['clubKey'], *provider_key)
                     observed.setdefault(key, set()).add((norm(g['name']), doc.get('country'), club.get('association'), club.get('file')))
     changed, outcomes, used_sources = {}, [], set()
     compiler_ns = uuid.uuid5(uuid.NAMESPACE_URL, 'https://us.swos.eu/team-data')
     team_out = team_changes if team_changes is not None else {}
     proofs = sorted(proofs, key=lambda p: (str(p.get('clubKey')), str(p.get('source')), str(p.get('sourceId'))))
+    conflicts = conflicting_proofs(proofs)
     for p in proofs:
         key = (p.get('clubKey'), p.get('source'), str(p.get('sourceId')))
         uid = key[0]
         def reject(reason):
             outcomes.append((key, reason))
+        provider_key = source_key(p.get('source'), p.get('sourceId'))
+        if provider_key is None:
+            reject('INVALID_SOURCE_ID'); continue
+        if provider_key in conflicts:
+            reject('CONFLICTING_REVIEWED_SOURCE'); continue
         if (p.get('cutoff') != CUTOFF or not isinstance(p.get('identityEvidence'), str) or not p['identityEvidence'].strip()
                 or not isinstance(p.get('membershipEvidence'), str) or not p['membershipEvidence'].strip()
                 or not isinstance(p.get('sources'), list) or not p['sources']
@@ -112,7 +121,7 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         if not candidate or len(observations) != 1 or next(iter(observations))[0] != candidate:
             reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
         if key[1:] in existing_sources:
-            reject('SOURCE_ALREADY_PRESENT' if existing_sources[key[1:]] == uid else 'SOURCE_OTHER_CLUB_REVIEW'); continue
+            reject(existing_source_status(existing_sources[key[1:]], uid, p, norm)); continue
         if key[1:] in used_sources:
             reject('DUPLICATE_BATCH_SOURCE'); continue
         if uid not in owners or not isinstance(p.get('clubId'), str):
@@ -239,11 +248,13 @@ def prepare(root, proofs):
     if not expected or not expected <= teams.keys() or not expected <= extras.keys():
         raise ValueError('incomplete native input files')
     index = read(research / 'INDEX.json')
-    if index.get('schema') != 'SWOS_NOMINAL_IMPORT_INDEX_1' or index.get('researchYear') != 2026:
-        raise ValueError('wrong candidate index')
     # The retained index is a completeness guard, not a sporting authority.
-    expected = {r['country'] + '.json': (r['clubs'], r['nameGroups']) for r in index['extras']}
-    actual = {file: (len(d['clubs']), sum(len(c['groups']) for c in d['clubs'])) for file, d in candidates.items()}
+    expected = index_counts(index, 2026)
+    actual = {}
+    for file, doc in candidates.items():
+        code = Path(file).stem
+        summary = shard_summary(doc, code)
+        actual[code] = (summary['clubs'], summary['nameGroups'])
     if not expected or expected != actual:
         raise ValueError('candidate shard/index mismatch')
     nationals = read(root / 'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')['records']
@@ -268,6 +279,8 @@ def prepare(root, proofs):
 
 
 def selftest():
+    from roster_import_guards import selftest as guard_test
+    guard_test()
     club = 'club:eng.example'
     uid = canonical(club)
     base = [{'uuid': canonical(club, i), 'player_name': 'BASE ' + str(i), 'position': 0,
@@ -301,6 +314,23 @@ def selftest():
     assert created['ENG.json']['teams'][0]['extra_players'] == ps[:1]
     assert (teams, extras, candidates) == before
     assert plan(teams, out, candidates, nationals, [], [a])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
+    assert plan(teams, out, candidates, nationals, [], [dict(a, fullName='Different Person')])[1][0][1] == 'SOURCE_NAME_REVIEW'
+    blocked, outcomes = plan(teams, extras, candidates, nationals, [], [a, dict(a, shirt=33), b])
+    assert [s for _, s in outcomes] == ['CONFLICTING_REVIEWED_SOURCE'] * 2 + ['APPEND_PREPARED']
+    assert len(blocked['ENG.json']['teams'][0]['extra_players']) == 1
+    assert blocked['ENG.json']['teams'][0]['extra_players'][0]['research']['source_id'] == '2'
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, clubKey='foreign'), a])[0] == {}
+    assert plan(teams, extras, candidates, nationals, [], [dict(a, sourceId=None)])[1][0][1] == 'INVALID_SOURCE_ID'
+    assert [s for _, s in plan(teams, extras, candidates, nationals, [], [a, dict(a)])[1]] == ['APPEND_PREPARED', 'DUPLICATE_BATCH_SOURCE']
+    duplicate = deepcopy(out)
+    duplicate['ENG.json']['teams'][0]['extra_players'][1]['research']['source_id'] = '1'
+    try:
+        plan(teams, duplicate, candidates, nationals, [], [])
+    except ValueError as exc:
+        assert 'different active player records' in str(exc)
+    else:
+        raise AssertionError('duplicate native source accepted')
+    assert (teams, extras, candidates) == before
     assert plan(teams, extras, candidates, nationals, ['Player One'], [a])[1][0][1] == 'NAME_ALREADY_PRESENT_OR_HOMONYM'
     assert plan(teams, extras, candidates, nationals, ['A. ONE'], [a])[1][0][1].startswith('POSSIBLE_ALIAS_REVIEW:')
     assert plan(teams, extras, candidates, nationals, ['A. ONE'], [dict(a, reviewedAliases=['pool:aone'])])[1][0][1] == 'APPEND_PREPARED'

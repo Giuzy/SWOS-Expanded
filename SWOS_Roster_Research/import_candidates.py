@@ -2,6 +2,7 @@
 import argparse, re, json, unicodedata
 from pathlib import Path
 from roster_storage import load_snapshot, atomic
+from roster_import_guards import validate_index_scope, index_counts, shard_summary
 from research_status import report
 from alternative_sources import BAD, norm
 from transfermarkt_source import NON_LEAGUE
@@ -237,12 +238,7 @@ def retained_extra_summary(output,only=None):
         if only and code!=only:continue
         if code!="UNMAPPED" and not re.fullmatch(r"[A-Z]{3}",code):continue
         packet=json.loads(path.read_text(encoding="utf-8-sig"))
-        if packet.get("schema")!="SWOS_NOMINAL_EXTRA_CANDIDATES_1" or packet.get("country")!=code or not isinstance(packet.get("clubs"),list):
-            raise ValueError("Invalid existing EXTRA preview: "+str(path))
-        clubs=packet["clubs"]
-        if any(not isinstance(c,dict) or not isinstance(c.get("groups"),list) for c in clubs):
-            raise ValueError("Invalid EXTRA groups: "+str(path))
-        rows.append({"country":code,"clubs":len(clubs),"nameGroups":sum(len(c["groups"]) for c in clubs)})
+        rows.append(shard_summary(packet,code))
     return rows
 
 def project_bookmark_extras(data, code, target, native, shard):
@@ -261,12 +257,16 @@ def merge_bookmark_extras(cp, code, target, existing, output):
     output = Path(output)
     idx = output / 'INDEX.json'
     ledger = json.loads(idx.read_text(encoding='utf-8-sig'))
-    if ledger.get('schema') != 'SWOS_NOMINAL_IMPORT_INDEX_1' or ledger.get('researchYear') != 2026:
-        raise ValueError('EXTRA candidate index scope mismatch')
+    expected = index_counts(ledger,2026)
     current = retained_extra_summary(output)
     counts = lambda rows: {r['country']: (r['clubs'], r['nameGroups']) for r in rows}
-    if counts(ledger['extras']) != counts(current):
+    if expected != counts(current):
         raise ValueError('EXTRA candidate index stale; rebuild existing import previews first')
+    local_path = output / ('INDEX_'+code+'.json')
+    local = json.loads(local_path.read_text(encoding='utf-8-sig')) if local_path.is_file() else None
+    if local is not None:
+        if set(index_counts(local,2026)) - {code} or any(r.get('country') != code for r in local.get('countries',[])):
+            raise ValueError('EXTRA local index country mismatch')
     native = {}
     ambiguous = set()
     for group in existing.values():
@@ -284,14 +284,22 @@ def merge_bookmark_extras(cp, code, target, existing, output):
         'schema':'SWOS_NOMINAL_EXTRA_CANDIDATES_1','country':code,'clubs':[]}
     updated, count = project_bookmark_extras(cp.data,code,target,native,shard)
     if count:
-        summary = {'country':code,'clubs':len(updated['clubs']),
-                   'nameGroups':sum(len(c['groups']) for c in updated['clubs'])}
+        summary = shard_summary(updated,code)
         ledger['extras'] = sorted([r for r in ledger['extras'] if r['country'] != code]+[summary],key=lambda r:r['country'])
         ledger['extrasIncluded'] = True
         # The planner checks shard/index agreement; interruption cannot publish
         # an incomplete native roster. Both writes use the existing atomic writer.
         atomic(path,updated)
         atomic(idx,ledger)
+    # The optional scoped report must not contradict the global index after
+    # an incremental refresh; an absent report is not a new source of truth.
+    if local is not None:
+        scoped = [r for r in ledger['extras'] if r['country'] == code]
+        if local['extras'] != scoped or local.get('extrasIncluded') != bool(scoped):
+            local['extras'] = scoped
+            local['extrasIncluded'] = bool(scoped)
+            local['extrasRefreshed'] = False
+            atomic(local_path,local)
     print('RESULT EFEM NOMINAL EXTRA',code,'observations added',count,'no verified membership promotion',flush=True)
     return count
 
@@ -300,6 +308,12 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
     if only and not re.fullmatch(r"[A-Z]{3}",only):raise ValueError("Invalid FIFA country code")
     if data is None:data=load_snapshot(snapshot)
     if data.get("researchYear",2026)!=year:raise ValueError("Import research year mismatch")
+    index_path=output/("INDEX_"+only+".json" if only else "INDEX.json")
+    # Refuse a wrong world/year BEFORE writing any club or EXTRA previews.
+    # Same-year count mismatches can still be rebuilt from the Store.
+    for existing_path in {index_path, output/"INDEX.json"}:
+        if existing_path.is_file():
+            validate_index_scope(json.loads(existing_path.read_text(encoding="utf-8-sig")),year)
     summary=[]
     for t in data["targets"]:
         if only and t["fifa"]!=only:continue
@@ -347,7 +361,6 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
         extra_summary=retained_extra_summary(output,only)
     else:
         extra_summary=retained_extra_summary(output,only)
-    index_path=output/("INDEX_"+only+".json" if only else "INDEX.json")
     index={"schema":"SWOS_NOMINAL_IMPORT_INDEX_1","researchYear":year,"countries":summary,"extras":extra_summary,"extrasIncluded":include_extras or bool(extra_summary),"extrasRefreshed":include_extras}
     if index_path.exists():
         previous=json.loads(index_path.read_text(encoding="utf-8-sig"))
@@ -356,8 +369,7 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
     atomic(index_path,index)
     if only and (output/"INDEX.json").is_file():
         global_index=json.loads((output/"INDEX.json").read_text(encoding="utf-8-sig"))
-        if global_index.get("schema")!="SWOS_NOMINAL_IMPORT_INDEX_1" or global_index.get("researchYear")!=year:
-            raise ValueError("Global candidate index year/schema mismatch")
+        validate_index_scope(global_index,year)
         global_index["countries"]=sorted([r for r in global_index["countries"] if r["country"]!=only]+summary,key=lambda r:r["country"])
         global_index["extras"]=retained_extra_summary(output)
         global_index["extrasIncluded"]=bool(global_index["extras"])
@@ -366,6 +378,9 @@ def prepare(snapshot,output,only=None,include_extras=True,data=None,year=2026):
     return summary
 def selftest():
     import tempfile
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    from copy import deepcopy
     from bookmark_candidate_projection import selftest as bookmark_projection_test
     bookmark_projection_test()
     with tempfile.TemporaryDirectory() as d:
@@ -379,6 +394,28 @@ def selftest():
         assert path.read_bytes()==before and not retained_extra_summary(out,"ENG")
         prepare(out/"candidates.json",out/"empty",include_extras=False,data={"targets":[]})
         assert not json.loads((out/"empty"/"INDEX.json").read_text(encoding="utf-8"))["extrasIncluded"]
+        scoped=dict(index,countries=[],extras=[])
+        atomic(out/"INDEX_ITA.json",scoped)
+        updated=deepcopy(packet);updated['clubs'][0]['groups'].append({'name':'B'})
+        cp=SimpleNamespace(data={})
+        with patch(__name__+'.project_bookmark_extras',return_value=(updated,1)):
+            assert merge_bookmark_extras(cp,'ITA',{}, {},out)==1
+        expected=[{'country':'ITA','clubs':1,'nameGroups':2}]
+        assert json.loads((out/"INDEX.json").read_text(encoding="utf-8"))['extras']==expected
+        assert json.loads((out/"INDEX_ITA.json").read_text(encoding="utf-8"))['extras']==expected
+        paths=(path,out/"INDEX.json",out/"INDEX_ITA.json")
+        previous={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in paths}
+        with patch(__name__+'.project_bookmark_extras',return_value=(updated,0)):
+            assert merge_bookmark_extras(cp,'ITA',{}, {},out)==0
+        assert previous=={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in paths}
+        atomic(out/"INDEX.json",dict(index,researchYear=2027))
+        try:
+            prepare(out/"candidates.json",out,only="ITA",include_extras=False,data={"targets":[{"fifa":"ITA"}]})
+        except ValueError as exc:
+            assert 'year/schema mismatch' in str(exc)
+        else:
+            raise AssertionError('wrong-year index accepted')
+        assert not (out/"clubs").exists()
     lead={"source":"BetExplorer","country":"CAM","kind":"LEAGUE_DIVISION","identityEvidence":True,"scope":"SEASON_PARTICIPANT_LABELS_NOT_JULY1","season":"2026/27","participants":[{"name":"Club One"},{"name":"Club One"},{"name":"Women Club"}]}
     owner={"fifa":"CAM","domestic_source_observations":[lead,dict(lead,season="2025/26"),dict(lead,kind="NATIONAL_CUP")]}
     assert len(archive_club_candidates(owner))==1 and not build(owner)["clubs"] and needs_club_sources(owner)

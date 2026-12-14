@@ -120,20 +120,29 @@ def identity_key(country, category, name):
     return '2627:%s:%s:%s' % (country, category, norm(name))
 
 
-def reviewed(root, match, country=None):
+def reviewed(root, match, country=None, *, frozen=None):
+    """An explicit single-country frozen input never reopens dossier or link files."""
+    root = Path(root)
     base = root / 'SWOS_Roster_Research/results_2627/competition_candidates'
     if country is not None and not re.fullmatch('[A-Z]{3}', country):
         raise ValueError('Invalid reviewed candidate country')
+    if frozen is not None and (country is None or not isinstance(frozen, dict)
+            or set(frozen) != {'dossier', 'links'} or not isinstance(frozen['links'], list)):
+        raise ValueError('Frozen reviewed input requires one exact country')
     paths = [base / (country + '.json')] if country else sorted(base.glob('*.json'))
     found = defaultdict(list)
     aliases = defaultdict(dict)
+    snapshots = {}
     for path in paths:
-        if not path.is_file():
-            continue
         cc = path.stem
         if not re.fullmatch('[A-Z]{3}', cc):
             continue
-        d = raw(path)
+        d = frozen['dossier'] if frozen is not None else (raw(path) if path.is_file() else None)
+        if d is None:
+            if frozen is not None and frozen['links']:
+                raise ValueError('Evidence links without a country dossier: ' + cc)
+            continue
+        snapshots[cc] = (d, frozen['links'] if frozen is not None else evidence_links.load(root, cc))
         if d.get('country') != cc:
             raise ValueError('candidate country mismatch: ' + cc)
         eligible = {}
@@ -200,25 +209,25 @@ def reviewed(root, match, country=None):
                        'fields': st, 'sourcePath': path.relative_to(root).as_posix(),
                        'auditSha256': refs,
                        'sources': sorted({u for _, _, urls in items for u in urls}),
-                       'auditPayloads': [a for _, a, _ in items],
+                       'auditPayloads': [a for _, a, _ in items], 'linkedPayloads': [],
                        'sourceAliases': source_aliases,
                        'evidenceState': summary['state'],
                        'evidenceStatus': summary['label'],
                        'operationalStatus': summary['operationalStatus']})
-    return _link(root, match, paths, result)
+    return _link(root, match, paths, result, snapshots)
 
 
-def _link(root, match, paths, result):
+def _link(root, match, paths, result, snapshots):
     """Join the cross-competition dossiers to the identities, only through the explicit link files."""
     by_key = {e['key']: e for e in result}
     for path in paths:
         cc = path.stem
-        if not path.is_file() or not re.fullmatch('[A-Z]{3}', cc):
+        if cc not in snapshots:
             continue
-        links = evidence_links.load(root, cc)
+        dossier, links = snapshots[cc]
         if not links:
             continue
-        audits = raw(path).get('pilotResearchAudits', [])
+        audits = dossier.get('pilotResearchAudits', [])
         resolved = evidence_links.resolve(cc, audits, links)
         known = {identity_key(cc, a['category'], a['name']) for a in audits
                  if a.get('category') in CATEGORIES and not rejection(a, cc)}
@@ -251,6 +260,7 @@ def _link(root, match, paths, result):
             if any(l['target'] == key and l['season'].replace('-', '/') != e['season'] for _, l, _, _ in resolved):
                 raise ValueError('evidence link crosses editions: ' + key)
             e['fields'], e['evidence'], e['history'] = evidence_links.apply(key, e['fields'], resolved, path.name)
+            e['linkedPayloads'] = [v for _, l, _, v in resolved if l['target'] == key]
             summary = summarize_fields(e['fields'])
             e.update(evidenceState=summary['state'], evidenceStatus=summary['label'],
                      operationalStatus=summary['operationalStatus'])
@@ -417,6 +427,26 @@ def selftest():
         assert wiki['observationIndexes'] == [1, 2]
         assert entries[0]['sources'] == ['https://example.org/rules']  # alias URLs are not copied into the matrix
         assert reviewed(root, matches, 'AAA') == entries
+        # Same exact input and existing resolver; after capture neither source
+        # may be reopened, even when the file is replaced or deleted.
+        from copy import deepcopy
+        frozen = {'dossier': deepcopy(d), 'links': []}
+        assert reviewed(root, matches, 'AAA', frozen=frozen) == entries
+        link = {'target': alias_key, 'season': '2026/27',
+                'dossier': {'name':'D1','head':'h1'}, 'section':'league'}
+        frozen['dossier']['pilotResearchAudits'].append({'name':'D1','head':'h1',
+            'league':{'fields':{'participants':'V'}}})
+        frozen['links'] = [link]
+        (base / 'AAA.json').unlink()
+        linked_entry = reviewed(root, matches, 'AAA', frozen=frozen)[0]
+        assert linked_entry['fields']['participants'] == 'V'
+        assert linked_entry['linkedPayloads'] == [{'fields':{'participants':'V'}}]
+        assert not reviewed(root, matches, 'AAA')
+        for country in (None, 'BBB'):
+            try: reviewed(root, matches, country, frozen=frozen)
+            except ValueError: pass
+            else: raise AssertionError('Foreign or unscoped frozen dossier accepted')
+        (base / 'AAA.json').write_bytes(encode(d))
         assert not reviewed(root, lambda **kw: False)
         m = {'rows': [], 'ceOnlyEntries': []}
         plan = classify(entries, m)

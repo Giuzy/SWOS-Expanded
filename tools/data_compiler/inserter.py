@@ -313,10 +313,7 @@ def evidence_report(e):
 
 def conversion_report(e, approved=()):
     """Dry conversion of a reviewed league to a CE definition: ready, or exactly what is missing. Publishes nothing."""
-    path = ROOT / e['sourcePath']
-    audits = json.loads(path.read_text(encoding='utf-8')).get('pilotResearchAudits', [])
-    resolved = evidence_links.resolve(e['country'], audits, evidence_links.load(ROOT, e['country']))
-    linked = [v for _, link, _, v in resolved if link['target'] == e['key']]
+    linked = e['linkedPayloads']
     comp = bindings.load(e['country'], root=ROOT)['competitions'].get(e['key']) or {}
     entrants = [c['stableClub'] for c in comp.get('clubs', [])] if comp.get('season') == e.get('season') else []
     definition, missing = evidence_ce.convert(e, entrants, 0, linked, approved)

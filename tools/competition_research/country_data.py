@@ -10,7 +10,7 @@ from pathlib import Path
 SCHEMA = 'SWOS_COUNTRY_VIEW_1'
 MATRIX = 'docs/competition_research/closure/AUTOMATIC_INSERTION.json'
 ROSTER = 'SWOS_Roster_Research/results_2627'
-SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist')
+SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist', 'evidenceLinks')
 
 
 def scope(country, world):
@@ -30,6 +30,8 @@ def section_path(country, world, section):
         return None  # current roster/dossier paths are explicitly 2627 only
     if section == 'structure':
         return f'docs/competition_research/structures/{world}/{country}.json'
+    if section == 'evidenceLinks':
+        return f'{ROSTER}/evidence_links/{country}.json'
     if section == 'bookmarkWorklist':
         return f'{ROSTER}/sources/bookmark_gaps/{country}.json'
     folder = {'dossier': 'competition_candidates', 'rosterGaps': 'countries',
@@ -66,6 +68,9 @@ def read_section(root, country, world, section):
             raise ValueError('Research year mismatch: ' + relative)
     if section == 'approval' and (obj.get('schema'), obj.get('country'), obj.get('world')) != ('SWOS_USER_APPROVALS_1', country, world):
         raise ValueError('Invalid approval file: ' + relative)
+    if section == 'evidenceLinks' and ((obj.get('schema'), obj.get('country'), obj.get('world')) !=
+            ('SWOS_EVIDENCE_LINKS_1', country, world) or not isinstance(obj.get('links'), list)):
+        raise ValueError('Invalid evidence link file: ' + relative)
     if section == 'clubCandidates' and not isinstance(obj.get('clubs'), list):
         raise ValueError('Invalid club candidates: ' + relative)
     result = {'state': 'PRESENT', 'path': relative,

@@ -122,13 +122,14 @@ class Session:
     def save(self):
         from copy import deepcopy
         import country_operational
+        self.research.assert_sources(self.root, self.country)
         country_operational.refresh(self.root, self.country, new_approval=self.doc,
                                     expected_approval=self.expected_approval)
         self.expected_approval = deepcopy(self.doc)
 
     # ------------------------------------------------------------ competition
     def linked(self, key, comp):
-        resolved = evidence_links.resolve(self.country, self.research.audits, evidence_links.load(self.root, self.country))
+        resolved = evidence_links.resolve(self.country, self.research.audits, self.research.frozen_evidence['links'])
         out = [v for _, link, _, v in resolved if link['target'] == key]
         for path, value in (comp.get('set') or {}).items():
             node = leaf = {}
@@ -694,7 +695,8 @@ class Session:
     # ------------------------------------------------------------ the run
     def run(self, match):
         entries = {e['key']: e for e in candidate_registration.reviewed(
-            self.root, lambda **k: k.get('country') == self.country, self.country)}
+            self.root, lambda **k: k.get('country') == self.country, self.country,
+            frozen=self.research.frozen_evidence)}
         leagues = [k for k, e in sorted(entries.items()) if e['category'] == 'LEAGUE_DIVISION'
                    and match(world='2627', country=self.country, confederation='NATIONAL', key=k, name=e['name'])]
         # cups before supercups: a supercup may take the cup winner

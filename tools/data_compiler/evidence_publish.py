@@ -68,9 +68,13 @@ class Research:
     """The research of one country, read once."""
 
     def __init__(self, country, root=ROOT):
-        dossier = country_operational.section(root, country, '2627', 'dossier')['data']
+        self.source_sections = {name: country_operational.section(root, country, '2627', name)
+                                for name in ('dossier', 'evidenceLinks', 'clubCandidates')}
+        dossier = self.source_sections['dossier']['data']
         self.audits = (dossier or {}).get('pilotResearchAudits', [])
-        imported = country_operational.section(root, country, '2627', 'clubCandidates')['data']
+        links = self.source_sections['evidenceLinks']['data']
+        self.frozen_evidence = {'dossier': dossier, 'links': (links or {}).get('links', [])}
+        imported = self.source_sections['clubCandidates']['data']
         self.imported = {c['name']: c for c in imported['clubs']} if imported is not None else {}
         self.official, self.kits, self.appointments = {}, {}, {}
         for a in self.audits:                      # later audits win
@@ -86,6 +90,12 @@ class Research:
                     old = self.appointments.get(r['club'])        # the most recently observed appointment of THIS season
                     if not old or str(r.get('observedOn') or '') >= str(old.get('observedOn') or ''):
                         self.appointments[r['club']] = r
+
+    def assert_sources(self, root, country):
+        """Reject changed evidence before persisting a new explicit operator answer."""
+        for name, previous in self.source_sections.items():
+            if country_data.read_section(root, country, '2627', name) != previous:
+                raise ValueError('Research source changed during operator review: ' + name)
 
     def squad(self, ref):
         """-> [{'no','pos','nat','name'}] from the named club of the named source."""
@@ -850,8 +860,8 @@ def build(country, work, root=ROOT):
         return notes, n
     divided = new_division(work, approval, keys, notes) + filled_coaches
     league_clubs(work, approval, keys, notes)
-    entries = {e['key']: e for e in candidate_registration.reviewed(root, lambda **k: k.get('country') == country, country)}
-    resolved = evidence_links.resolve(country, research.audits, evidence_links.load(root, country))
+    entries = {e['key']: e for e in candidate_registration.reviewed(
+        root, lambda **k: k.get('country') == country, country, frozen=research.frozen_evidence)}
     ce_path = work / 'data_json/worlds/2627/competitions/ce_competitions.json'
     raw_ce = ce_path.read_bytes()
     doc = json.loads(raw_ce)
@@ -867,7 +877,7 @@ def build(country, work, root=ROOT):
         if absent:
             notes.append('BLOCCATA %s: squadre non inserite: %s' % (entry['name'], ', '.join(absent)))
             continue
-        linked = [v for _, link, _, v in resolved if link['target'] == key]
+        linked = list(entry['linkedPayloads'])
         for path, value in (comp.get('set') or {}).items():          # the user's decisions, last so they win
             node = leaf = {}
             parts = path.split('.')

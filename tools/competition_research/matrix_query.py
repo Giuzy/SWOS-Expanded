@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native","annual-pool-review"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native","annual-pool-review","annual-release-review"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -129,7 +129,20 @@ def main():
         except (ValueError,TypeError,KeyError,OSError) as exc:
             emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
         return
-    if a.year is not None and a.command not in ("annual-review","annual-registration","annual-native"):p.error("--year requires annual-review, annual-registration or annual-native")
+    if a.year is not None and a.command not in ("annual-review","annual-registration","annual-native","annual-release-review"):p.error("--year requires annual-review, annual-registration, annual-native or annual-release-review")
+    if a.command=="annual-release-review":
+        if a.target or a.country or a.year is None or a.world:p.error("annual-release-review requires --year without --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-release-review requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        folder=str(root/'SWOS_Roster_Research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        from annual_native import release_review
+        try:
+            result=release_review(root,a.year);emit(result)
+            if result['status']=='BLOCKED':raise SystemExit(2)
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
     if a.command=="annual-native":
         if a.target or a.country or a.year is None or a.world:p.error("annual-native requires --year without --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-native requires repository sources")
@@ -169,10 +182,11 @@ def main():
         import country_gaps
         emit(country_gaps.build(Path(__file__).resolve().parents[2],a.target.upper(),a.world));return
     if a.command=="country-sync":
-        if not a.target or not a.world:p.error("country-sync requires FIFA code or approved and --world")
+        if not a.target or not a.world:p.error("country-sync requires FIFA code, approved or all and --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("country-sync requires repository matrix")
         root=Path(__file__).resolve().parents[2]
         codes=(country_operational.approved_countries(root,a.world) if a.target.lower()=="approved"
+               else country_operational.catalogue_countries(root,a.world) if a.target.lower()=="all"
                else [a.target.upper()])
         result=country_operational.sync_countries(root,codes,a.world,apply=a.apply)
         emit({"mode":"APPLY" if a.apply else "PREVIEW","world":a.world,"countries":result,

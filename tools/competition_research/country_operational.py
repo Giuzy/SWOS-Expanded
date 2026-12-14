@@ -329,8 +329,29 @@ def approved_countries(root, world='2627'):
     root = Path(root)
     import re
     directories = (root / 'docs/competition_research/approvals' / world, root / DIRECTORY / world)
-    return sorted({p.stem for folder in directories if folder.is_dir()
-                   for p in folder.glob('*.json') if re.fullmatch(r'[A-Z]{3}', p.stem)})
+    codes = {p.stem for folder in directories if folder.is_dir()
+             for p in folder.glob('*.json') if re.fullmatch(r'[A-Z]{3}', p.stem)}
+    result = []
+    for code in sorted(codes):
+        try:
+            legacy = country_data.read_section(root, code, world, 'approval')
+            doc = stored(root, code, world, legacy)
+            if (doc['decisions'] is not None if doc is not None else legacy['state'] == 'PRESENT'):
+                result.append(code)
+        except (ValueError, KeyError, TypeError, OSError, AttributeError):
+            # Keep invalid decision scopes visible to the existing blocked-input path.
+            result.append(code)
+    return result
+
+
+def catalogue_countries(root, world='2627'):
+    """All national catalogue scopes, including those without an approval."""
+    from matrix_storage import read_index, raw, key
+    country_data.scope('ITA', world)
+    matrix = Path(root) / country_data.MATRIX
+    rows = read_index(matrix) + raw(matrix).get('ceOnlyEntries', [])
+    codes = {r.get('country') or key(r) for r in rows if r.get('world') == world}
+    return sorted(c for c in codes if isinstance(c, str) and re.fullmatch(r'[A-Z]{3}', c))
 
 
 @contextmanager
@@ -913,6 +934,8 @@ def sync_selftest():
         before = {p: p.read_bytes() for p in root.rglob('*.json')}
         codes = approved_countries(root)
         assert codes == ['CHI','ECU']
+        assert catalogue_countries(root)==['CHI','ECU']
+        assert catalogue_countries(root,'9697')==['ECU']
         preview = sync_countries(root, codes)
         assert all(r['status']=='PREVIEW' and r['matrixRows']==1 and r['explicitDecisions'] for r in preview)
         assert {p: p.read_bytes() for p in root.rglob('*.json')} == before
@@ -937,6 +960,7 @@ def sync_selftest():
         old = sync_countries(root,['ECU','CHI'],'9697',apply=True)
         assert [r['status'] for r in old]==['UPDATED','BLOCKED']
         assert not old[0]['explicitDecisions'] and approval(root,'ECU','9697') is None
+        assert approved_countries(root,'9697')==[]
         assert not path(root,'CHI','9697').exists()
     print('PASS canonical country sync: preview, explicit scope, no-op, blocked independence, legacy and world isolation')
 

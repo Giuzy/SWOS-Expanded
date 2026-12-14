@@ -198,6 +198,43 @@ def publish(root,year,*,apply=False):
     return dict(result,status='PUBLISHED_CANDIDATE' if written else 'ALREADY_CURRENT',clubs=clubs,poolIds=pool_ids,files=len(docs),written=written)
 
 
+def release_review(root, year):
+    """Activation preflight only. Never overlay a future roster on a past START.
+
+    Reuse the exact candidate planner (including its read set and byte-for-byte
+    comparison). A real release requires a complete new cutoff world and a
+    matching runtime, not merely a different roster folder.
+    """
+    import re
+    from annual_clubs import review as review_clubs
+    root=Path(root).resolve();year=year_value(year)
+    candidate=publish(root,year,apply=False)
+    clubs=review_clubs(root,year)
+    manifest=root/candidate['path']/'manifest.json'
+    source=root/'sorgenti/src/world.c'
+    match=re.search(r'kFirstYear\[WORLD_COUNT\]\s*=\s*\{\s*1996\s*,\s*(\d+)\s*\}',
+                    source.read_text(encoding='utf-8-sig')) if source.is_file() else None
+    start=int(match[1]) if match else None
+    blockers=[]
+    if candidate['status']=='BLOCKED':
+        blockers.append({'code':'ROSTER_CANDIDATE_BLOCKED','reason':candidate['reason']})
+    elif not manifest.is_file():
+        blockers.append({'code':'ROSTER_CANDIDATE_NOT_PUBLISHED'})
+    if clubs['state']=='BLOCKED':
+        blockers.append({'code':'CLUB_TRANSITION_REVIEW_BLOCKED','count':len(clubs['blocked'])})
+    if start!=year:
+        blockers.append({'code':'RUNTIME_START_YEAR_MISMATCH','configured':start,'requested':year})
+    # The current candidate is a delta of the 2026 roster baseline. It does
+    # not include new-START membership, competition cutoff history, fixtures,
+    # ranking seeds or the release gate. Never certify it as a complete world.
+    blockers.append({'code':'COMPLETE_FUTURE_CUTOFF_WORLD_REQUIRED'})
+    blockers.append({'code':'ACTIVATION_WRITER_NOT_CONNECTED'})
+    return {'status':'BLOCKED','scope':'ACTIVATION_PREFLIGHT_NO_WRITES',
+            'researchYear':year,'runtimeStartYear':start,'candidate':candidate,
+            'clubTransitionReview':{'state':clubs['state'],'ready':len(clubs['ready']),
+                                    'blocked':len(clubs['blocked'])},'blockers':blockers,'written':0}
+
+
 def selftest():
     from tempfile import TemporaryDirectory
     from annual_registration import SCHEMA as DECISION_SCHEMA
@@ -383,6 +420,12 @@ def mixed_selftest():
                 raw=pools[pid-1]['roster']['real_players'][b['slot']]['record'] if b['slot']<16 else pools[pid-1]['roster']['extra_players'][b['slot']-16]
                 assert hashlib.sha256(bytes.fromhex(raw)).hexdigest()==b['sha256']
         assert publish(root,2027,apply=True)['status']=='ALREADY_CURRENT'
+        world_source=root/'sorgenti/src/world.c';world_source.parent.mkdir(parents=True,exist_ok=True)
+        world_source.write_text('static const uint16_t kFirstYear[WORLD_COUNT] = { 1996, 2026 };',encoding='utf-8')
+        preflight=release_review(root,2027)
+        assert preflight['status']=='BLOCKED' and preflight['runtimeStartYear']==2026 and preflight['written']==0
+        assert {b['code'] for b in preflight['blockers']}=={'RUNTIME_START_YEAR_MISMATCH','COMPLETE_FUTURE_CUTOFF_WORLD_REQUIRED','ACTIVATION_WRITER_NOT_CONNECTED'}
+        assert preflight['candidate']['status']=='PREVIEW'
         f2=decision_directory(root,2028)/'ENG.json';d2=decision(2028,False)
         bad=deepcopy(d2);bad['nativePoolRosters'].pop();put(f2,bad);assert publish(root,2028)['status']=='BLOCKED'
         put(f2,d2);result=publish(root,2028,apply=True);assert result['status']=='PUBLISHED_CANDIDATE',result

@@ -299,6 +299,8 @@ def review_country(root,year,country):
     inventory=native_inventory(root)
     result['nativeBaseline']=annual_baseline(inventory,country,result['sections']['rosters']['reports'])
     result['verifiedRegistrations']=country_projection(plan_edition(root,year,inventory),country)
+    from annual_clubs import review as review_clubs
+    result['verifiedClubTransitions']=review_clubs(root,year,country)
     return result
 
 
@@ -334,6 +336,8 @@ def competition_index(file,year,country):
 def selftest():
     from native_identity_review import selftest as native_selftest
     native_selftest()
+    from annual_clubs import selftest as club_selftest
+    club_selftest()
     from annual_registration import selftest as registration_selftest
     registration_selftest()
     a={("TM","1"):{"name":"Old","players":[{"sourceId":"7"}],"memberships":[{"competitionId":"L"}]}}

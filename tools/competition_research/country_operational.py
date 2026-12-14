@@ -60,8 +60,46 @@ def at_path(value, path):
     return value
 
 
-def reference_value(document, ref):
-    """Explicit V decision referencing the frozen source, never an inferred answer."""
+def verified_matrix_path(document, row, field, path):
+    """Reference existing typed league compiler facts, not raw candidate values."""
+    if not isinstance(path,list) or len(path)<2:
+        return False
+    if path[:2]==['ceDefinitionCompilerInput',field]:
+        return True
+    packet=row.get(path[0])
+    identity=row.get('technicalIdentity')
+    if (not isinstance(packet,dict) or not isinstance(identity,dict)
+            or packet.get('schema')!=1 or packet.get('identity')!=identity
+            or identity.get('country')!=document['country']
+            or identity.get('category')!='LEAGUE_DIVISION'
+            or packet.get('world')!=row.get('world') or row.get('world')!=document['world']
+            or document['world']!='2627'
+            or not isinstance(packet.get('verification'),dict)):
+        return False
+    if path[0]=='calendarCompilerInput':
+        fields={'participantUuids':'participants','format':'format',
+                'firstMatch':'roundDates','lastMatch':'roundDates','rounds':'roundDates',
+                'weekdayWeights':'competitionDays','localBreaks':'roundDates'}
+        required=('identity','nativeMembership','window','roundTemplate','sampleCounts','internationalBreaks')
+        return (packet.get('scope')=='VERIFIED_CALENDAR_FIELDS_ONLY_NOT_FULL_SPORTING_CLOSURE'
+                and fields.get(path[1])==field
+                and all(packet['verification'].get(k)=='V' for k in required))
+    if path[0]=='sportCompilerInput' and len(path)>=3 and path[1]=='fields':
+        calendar=row.get('calendarCompilerInput') or {}
+        fields={'tableOverride':'regulation','matchOverride':'regulation','movement':'movement',
+                'parallelLevel':'movement','playout':'movement','qualification':'qualification'}
+        key=path[2]
+        return (packet.get('scope')=='REVIEWED_CE_SPORT_FIELDS'
+                and packet.get('selector')==calendar.get('selector')
+                and isinstance(packet.get('selector'),dict)
+                and fields.get(key)==field and packet['verification'].get(key)=='V'
+                and isinstance(packet.get('sources'),dict)
+                and isinstance(packet['sources'].get(key),str) and bool(packet['sources'][key].strip()))
+    return False
+
+
+def reference_source(document, ref):
+    """Read the scoped source of an explicit reference, without certifying a new digest."""
     if (not isinstance(ref,dict) or ref.get('state')!='V'
             or not isinstance(ref.get('sources'),list) or not ref['sources']
             or any(not isinstance(x,dict) or not any(isinstance(x.get(k),str) and x[k].strip()
@@ -72,9 +110,9 @@ def reference_value(document, ref):
         rows=[r for r in document['matrix']['rows'] if r.get('row')==ref.get('row')]
         if len(rows)!=1:raise ValueError('Approval reference matrix row missing/ambiguous')
         row=rows[0]; field=ref.get('field')
-        if ((row.get('operationalFields') or row.get('fields') or {}).get(field)!='V'
-                or not isinstance(path,list) or len(path)<2
-                or path[:2]!=['ceDefinitionCompilerInput',field]):
+        states = row.get('operationalFields', row.get('fields', {}))
+        if (not isinstance(states, dict) or states.get(field)!='V'
+                or not verified_matrix_path(document,row,field,path)):
             raise ValueError('Approval reference requires normalized V matrix field')
         source=row
     elif section in ('dossier','rosterGaps','clubCandidates','extraCandidates','structure'):
@@ -84,15 +122,31 @@ def reference_value(document, ref):
     else:
         raise ValueError('Invalid approval reference section')
     value=at_path(source,path)
-    if value is None or value_digest(value)!=ref.get('sha256'):
-        raise ValueError('Approved source value changed; review required')
+    if value is None:
+        raise ValueError('Approved source value unavailable; review required')
     return deepcopy(value)
 
 
-def destination(body, target):
-    if (not isinstance(target,list) or not target or not isinstance(target[-1],str)
+def reference_value(document, ref):
+    """Explicit V decision referencing the frozen source, never an inferred answer."""
+    value=reference_source(document, ref)
+    if value_digest(value)!=ref.get('sha256'):
+        raise ValueError('Approved source value changed; review required')
+    return value
+
+
+def reference_target(target):
+    if (not isinstance(target,list) or not target or not isinstance(target[0],str)
+            or not isinstance(target[-1],str)
+            or any(not isinstance(part, str) and type(part) is not int for part in target)
+            or any(type(part) is int and part < 0 for part in target)
             or target[0] in HEADER|{'approvedBy','approvalValueRefs'}):
         raise ValueError('Invalid approval reference target')
+    return target
+
+
+def destination(body, target):
+    reference_target(target)
     parent=at_path(body,target[:-1]) if len(target)>1 else body
     if not isinstance(parent,dict):raise ValueError('Approval reference target parent must be an object')
     return parent,target[-1]
@@ -106,9 +160,18 @@ def generate_approval(document):
     body=deepcopy(raw)
     refs=body.pop('approvalValueRefs',[])
     if not isinstance(refs,list):raise ValueError('approvalValueRefs must be a list')
+    targets = []
     for ref in refs:
         if not isinstance(ref,dict):raise ValueError('Invalid approval reference')
-        target=ref.get('target')
+        target=reference_target(ref.get('target'))
+        for other in targets:
+            length=min(len(target),len(other))
+            if target[:length]==other[:length]:
+                raise ValueError('Overlapping approval reference targets: '+repr(target))
+        targets.append(target)
+    # All targets must exist in the explicit decision skeleton. A previously
+    # resolved reference must never create a parent for a second reference.
+    for ref,target in zip(refs,targets):
         parent,key=destination(body,target)
         if key in parent:raise ValueError('Approval reference overlaps explicit value: '+repr(target))
         parent[key]=reference_value(document,ref)
@@ -202,8 +265,8 @@ def approved_squad(root, app, field):
     return deepcopy(record['data'])
 
 
-def capture(root, country, world='2627', *, include_bookmark=True):
-    """Refresh source data, without promoting any field or rewriting evidence."""
+def capture_sources(root, country, world='2627', *, include_bookmark=True):
+    """Read fresh upstream data and the validated previous decision snapshot."""
     doc = country_data.read_country_data(root, country, world, include_bookmark=include_bookmark)
     legacy = doc['sections'].pop('approval')
     old = stored(root, country, world, legacy)
@@ -211,6 +274,12 @@ def capture(root, country, world='2627', *, include_bookmark=True):
     doc.update(schema=SCHEMA, decisions=deepcopy(body),
                legacyApprovalSha256=legacy.get('lfSha256', legacy.get('sha256')),
                status='OPERATIONAL_INPUT_NOT_SPORT_CERTIFICATION')
+    return doc, old
+
+
+def capture(root, country, world='2627', *, include_bookmark=True):
+    """Refresh source data, without promoting any field or rewriting evidence."""
+    doc, _ = capture_sources(root, country, world, include_bookmark=include_bookmark)
     app = generate_approval(doc)
     doc['approvedSquadSources'] = approved_squad_sources(root, country, world, app)
     return doc
@@ -318,6 +387,166 @@ def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approva
     return doc, changed
 
 
+REFERENCE_REVIEW = 'SWOS_APPROVAL_REFERENCE_REVIEW_1'
+
+
+def reference_changes(fresh, old):
+    """Describe only stale references. Candidates are not new approvals."""
+    refs = (fresh.get('decisions') or {}).get('approvalValueRefs', [])
+    if refs and old is None:
+        raise ValueError('Reference reconciliation requires a validated prior canonical snapshot')
+    changes = []
+    for ref in refs:
+        try:
+            reference_value(fresh, ref)
+            continue
+        except (ValueError, KeyError, TypeError) as exc:
+            row = {'target': deepcopy(ref['target']), 'oldReference': deepcopy(ref),
+                   'oldValue': reference_value(old, ref), 'reason': str(exc),
+                   'status': 'SOURCE_UNAVAILABLE'}
+        try:
+            candidate = reference_source(fresh, ref)
+        except (ValueError, KeyError, TypeError):
+            pass
+        else:
+            row.update(status='SOURCE_CHANGED', candidateValue=candidate,
+                       candidateSha256=value_digest(candidate))
+        changes.append(row)
+    return changes
+
+
+def reference_review(root, country, world='2627', *, review=None, apply=False):
+    """Review/reconcile explicit stale pointers; no sport or native publication.
+
+    The stored decision snapshot is used only to describe and CAS the prior
+    approval. Every replacement must be explicitly supplied with current V
+    evidence and its exact digest. Missing/P sources never become approvals.
+    """
+    if ACTIVE.get() is not None:
+        raise ValueError('Cannot review decisions during an active import')
+    if apply != (review is not None):
+        raise ValueError('Apply requires an explicit reference review document')
+    p = path(root, country, world)
+
+    def plan():
+        fresh, old = capture_sources(root, country, world)
+        changes = reference_changes(fresh, old)
+        expected = value_digest(fresh['decisions'])
+        result = {'schema': REFERENCE_REVIEW, 'country': country, 'world': world,
+                  'expectedDecisionsSha256': expected, 'changes': changes,
+                  'status': 'REVIEW_REQUIRED' if changes else 'CURRENT'}
+        return fresh, result
+
+    if not apply:
+        return plan()[1]
+
+    with _lock(p):
+        previous = p.read_bytes() if p.is_file() else None
+        fresh, result = plan()
+        if (previous is None or not isinstance(review, dict)
+                or (review.get('schema'), review.get('country'), review.get('world')) !=
+                   (REFERENCE_REVIEW, country, world)
+                or review.get('expectedDecisionsSha256') != result['expectedDecisionsSha256']
+                or not isinstance(review.get('reviewedBy'), str) or not review['reviewedBy'].strip()
+                or not isinstance(review.get('replacementRefs'), list)):
+            raise ValueError('Invalid or stale explicit approval reference review')
+        required = {value_digest(x['target']) for x in result['changes']}
+        replacements = {}
+        for ref in review['replacementRefs']:
+            if not isinstance(ref, dict) or not isinstance(ref.get('target'), list):
+                raise ValueError('Invalid replacement reference')
+            key = value_digest(ref['target'])
+            if key not in required or key in replacements:
+                raise ValueError('Replacement must target exactly one stale reference')
+            reference_target(ref['target'])
+            reference_value(fresh, ref)
+            replacements[key] = dict(deepcopy(ref), reviewedBy=review['reviewedBy'])
+        if set(replacements) != required:
+            raise ValueError('All stale references must be explicitly reconciled')
+        if not required:
+            return dict(result, status='UNCHANGED')
+        updated = deepcopy(fresh)
+        body = updated['decisions']
+        body['approvalValueRefs'] = [replacements.get(value_digest(ref['target']), ref)
+                                     for ref in body['approvalValueRefs']]
+        # The replacement evidence remains part of the only canonical decision.
+        # The previous snapshot is never used to generate executable approval.
+        app = generate_approval(updated)
+        updated['approvedSquadSources'] = approved_squad_sources(root, country, world, app)
+        if (capture_sources(root, country, world)[0] != fresh or
+                approved_squad_sources(root, country, world, app) != updated['approvedSquadSources']):
+            raise ValueError('Approval reference sources changed during review')
+        changed = _save(p, updated, previous)
+        return dict(result, status='UPDATED' if changed else 'UNCHANGED',
+                    expectedDecisionsSha256=value_digest(body))
+
+
+REFERENCE_COMPACTION = 'SWOS_APPROVAL_REFERENCE_COMPACTION_1'
+
+
+def compact_references(doc, requests):
+    """Replace explicitly selected, identical approved literals with source pointers."""
+    original=generate_approval(doc)
+    if original is None or not isinstance(requests,list) or not requests:
+        raise ValueError('Compaction requires existing approval and explicit source selections')
+    updated=deepcopy(doc)
+    raw=updated['decisions']
+    refs=raw.setdefault('approvalValueRefs',[])
+    report=[]
+    for spec in requests:
+        if not isinstance(spec,dict) or 'sha256' in spec:
+            raise ValueError('Select the source explicitly; digest is derived by the importer')
+        target=reference_target(spec.get('target'))
+        parent,key=destination(raw,target)
+        if key not in parent:
+            raise ValueError('Compaction requires an existing literal decision: '+repr(target))
+        candidate=reference_source(doc,spec)
+        digest=value_digest(candidate)
+        if value_digest(parent[key])!=digest:
+            raise ValueError('Source differs from the existing approved value: '+repr(target))
+        ref=dict(deepcopy(spec),sha256=digest)
+        del parent[key]
+        refs.append(ref)
+        report.append(ref)
+    generated=generate_approval(updated)
+    # Dict iteration order is executable in some approval readers (linked
+    # overrides and competition ordering). Do not compact if order changes.
+    if json.dumps(generated,ensure_ascii=False,allow_nan=False)!=json.dumps(original,ensure_ascii=False,allow_nan=False):
+        raise ValueError('Reference selection would change generated approval order or content')
+    return updated,report
+
+
+def reference_compaction(root,country,world='2627',*,request,apply=False):
+    """Explicit, lossless migration only; never author a new sporting decision."""
+    if ACTIVE.get() is not None:
+        raise ValueError('Cannot compact during an active import')
+    if (not isinstance(request,dict) or
+            (request.get('schema'),request.get('country'),request.get('world'))!=(REFERENCE_COMPACTION,country,world)):
+        raise ValueError('Invalid reference compaction scope')
+    p=path(root,country,world)
+
+    def plan():
+        doc=capture(root,country,world)
+        digest=value_digest(doc['decisions'])
+        if (apply and request.get('expectedDecisionsSha256')!=digest) or (
+                request.get('expectedDecisionsSha256') is not None and request['expectedDecisionsSha256']!=digest):
+            raise ValueError('Decisions changed since compaction preview')
+        updated,refs=compact_references(doc,request.get('selections'))
+        return doc,updated,{'schema':REFERENCE_COMPACTION,'country':country,'world':world,
+                           'expectedDecisionsSha256':digest,'references':refs,'status':'PREVIEW_IDENTICAL_APPROVAL'}
+
+    if not apply:
+        return plan()[2]
+    with _lock(p):
+        previous=p.read_bytes() if p.is_file() else None
+        doc,updated,result=plan()
+        if capture(root,country,world)!=doc:
+            raise ValueError('Sources changed since compaction planning')
+        changed=_save(p,updated,previous)
+        return dict(result,status='UPDATED_IDENTICAL_APPROVAL' if changed else 'UNCHANGED',
+                    expectedDecisionsSha256=value_digest(updated['decisions']))
+
+
 def require_catalogue_entry(doc):
     if not (doc['matrix']['rows'] or doc['matrix']['ceOnlyEntries']):
         raise ValueError('No catalogue entries in selected country/world')
@@ -398,7 +627,57 @@ def reference_selftest():
     try:generate_approval(bad)
     except ValueError:pass
     else:raise AssertionError('Partial value promoted')
-    print('PASS canonical approval source references: V only, exact digest, no duplicate values')
+    # Empty/missing operational fields are not permission to use a legacy V.
+    bad=deepcopy(doc);bad['matrix']['rows'][0]['operationalFields']={}
+    try:generate_approval(bad)
+    except ValueError:pass
+    else:raise AssertionError('Empty operational state fell back to legacy V')
+    bad=deepcopy(doc);bad['matrix']['rows'][0]['operationalFields']={'participants':'P'}
+    try:generate_approval(bad)
+    except ValueError:pass
+    else:raise AssertionError('Operational P fell back to legacy V')
+    # A child pointer must not modify the exact approved parent after digest
+    # validation; this must fail in either input order.
+    child=dict(ref,target=['competitions','cup','entrants','extra'])
+    for targets in ([ref,child],[child,ref],[ref,ref],
+                    [dict(ref,target=['competitions',True,'entrants'])]):
+        bad=deepcopy(doc);bad['decisions']['approvalValueRefs']=targets
+        try:generate_approval(bad)
+        except ValueError:pass
+        else:raise AssertionError('Overlapping or invalid reference target accepted')
+    good=deepcopy(doc)
+    good['decisions']['approvalValueRefs']=[ref,dict(ref,target=['competitions','cup','other'])]
+    assert generate_approval(good)['competitions']['cup']=={'entrants':value,'other':value}
+    typed=deepcopy(doc)
+    ident={'country':'ECU','category':'LEAGUE_DIVISION','world':'2627','id':'fixture','detail':'div1'}
+    selector={'country':50,'compId':93,'division':0}
+    row=typed['matrix']['rows'][0]
+    row.update(world='2627',technicalIdentity=ident,operationalFields={'regulation':'V','roundDates':'V'})
+    row['calendarCompilerInput']={'schema':1,'world':'2627','identity':ident,'selector':selector,
+        'scope':'VERIFIED_CALENDAR_FIELDS_ONLY_NOT_FULL_SPORTING_CLOSURE','firstMatch':'2026-08-01',
+        'verification':dict.fromkeys(('identity','nativeMembership','window','roundTemplate','sampleCounts','internationalBreaks'),'V')}
+    row['sportCompilerInput']={'schema':1,'world':'2627','identity':ident,'selector':selector,
+        'scope':'REVIEWED_CE_SPORT_FIELDS','fields':{'matchOverride':{'bench':12}},
+        'verification':{'matchOverride':'V'},'sources':{'matchOverride':'synthetic review'}}
+    vr=dict(ref,field='regulation',path=['sportCompilerInput','fields','matchOverride','bench'],sha256=value_digest(12))
+    assert reference_value(typed,vr)==12
+    cr=dict(ref,field='roundDates',path=['calendarCompilerInput','firstMatch'],sha256=value_digest('2026-08-01'))
+    assert reference_value(typed,cr)=='2026-08-01'
+    for changed in ('identity','verification','scope','selector','operational'):
+        bad=deepcopy(typed);r=bad['matrix']['rows'][0];p=r['sportCompilerInput']
+        if changed=='identity':p['identity']=dict(ident,country='CHI')
+        elif changed=='verification':p['verification']['matchOverride']='P'
+        elif changed=='scope':p['scope']='CANDIDATE'
+        elif changed=='selector':p['selector']=dict(selector,division=1)
+        else:r['operationalFields']['regulation']='P'
+        try:reference_value(bad,vr)
+        except ValueError:pass
+        else:raise AssertionError('Invalid typed matrix reference accepted: '+changed)
+    bad=deepcopy(typed);bad['matrix']['rows'][0]['calendarCompilerInput']['verification']['window']='P'
+    try:reference_value(bad,cr)
+    except ValueError:pass
+    else:raise AssertionError('Unverified calendar packet accepted')
+    print('PASS canonical approval source references: V only, exact digest, disjoint targets, no duplicate values')
 
 
 def approved_squad_selftest():
@@ -427,9 +706,57 @@ def approved_squad_selftest():
     print('PASS approved squad archive scope and frozen snapshot')
 
 
+def compaction_selftest():
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        def put(rel,obj):
+            p=root/rel;p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_text(json.dumps(obj),encoding='utf-8')
+            return p
+        put(country_data.MATRIX,{'rows':[],'ceOnlyEntries':[]})
+        cc='ECU'
+        app={'schema':APPROVAL,'country':cc,'world':'2627','approvedBy':'synthetic decision',
+             'competitions':{'cup':{'set':{'bench':12,'subs':5}}}}
+        legacy=put(country_data.section_path(cc,'2627','approval'),app)
+        source=put(country_data.section_path(cc,'2627','dossier'),
+                   {'country':cc,'world':'2627','rules':{'bench':12,'subs':5}})
+        original=legacy.read_bytes()
+        selection={'section':'dossier','path':['rules','subs'],'target':['competitions','cup','set','subs'],
+                   'state':'V','sources':[{'ref':'existing synthetic review'}]}
+        request={'schema':REFERENCE_COMPACTION,'country':cc,'world':'2627','selections':[selection]}
+        preview=reference_compaction(root,cc,request=request)
+        assert preview['references'][0]['sha256']==value_digest(5)
+        assert not path(root,cc,'2627').exists()
+        try:reference_compaction(root,cc,request=request,apply=True)
+        except ValueError:pass
+        else:raise AssertionError('Apply without preview digest accepted')
+        reviewed=dict(request,expectedDecisionsSha256=preview['expectedDecisionsSha256'])
+        for bad in (dict(selection,path=['rules','bench']),
+                    dict(selection,target=['competitions','cup','set','unknown']),
+                    dict(selection,state='P'),
+                    dict(selection,path=['rules','bench'],target=['competitions','cup','set','bench'])):
+            try:reference_compaction(root,cc,request=dict(reviewed,selections=[bad]),apply=True)
+            except ValueError:pass
+            else:raise AssertionError('Unsafe compaction accepted')
+            assert not path(root,cc,'2627').exists()
+        assert reference_compaction(root,cc,request=reviewed,apply=True)['status']=='UPDATED_IDENTICAL_APPROVAL'
+        assert approval(root,cc)==app and legacy.read_bytes()==original
+        saved=capture(root,cc)
+        assert 'subs' not in saved['decisions']['competitions']['cup']['set']
+        assert saved['decisions']['approvalValueRefs'][0]['sha256']==value_digest(5)
+        before=path(root,cc,'2627').read_bytes()
+        source.write_text(json.dumps({'country':cc,'world':'2627','rules':{'bench':12,'subs':4}}))
+        try:approval(root,cc)
+        except ValueError:pass
+        else:raise AssertionError('Compacted reference silently changed')
+        assert path(root,cc,'2627').read_bytes()==before
+    print('PASS approval compaction: exact source digest, order and approval preserved, no preview write')
+
+
 def selftest():
     reference_selftest()
     approved_squad_selftest()
+    compaction_selftest()
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         def put(rel, obj):
@@ -509,6 +836,43 @@ def selftest():
             pass
         else:
             raise AssertionError('Standalone stale approval reference accepted')
+        # A stale pointer is blocked by all normal readers, but a specific
+        # reviewed replacement can be persisted without changing the legacy file.
+        before_review = path(root, 'ECU', '2627').read_bytes()
+        preview = reference_review(root, 'ECU')
+        assert preview['status'] == 'REVIEW_REQUIRED' and len(preview['changes']) == 1
+        change = preview['changes'][0]
+        assert change['oldValue'] == [1, 2] and change['candidateValue'] == [1, 2, 3]
+        assert path(root, 'ECU', '2627').read_bytes() == before_review
+        replacement = dict(change['oldReference'], sha256=change['candidateSha256'],
+                           sources=[{'ref':'explicit new synthetic review'}])
+        reviewed = {k:preview[k] for k in ('schema','country','world','expectedDecisionsSha256')}
+        reviewed.update(reviewedBy='synthetic operator', replacementRefs=[replacement])
+        for bad in (dict(reviewed,country='CHI'), dict(reviewed,expectedDecisionsSha256='bad'),
+                    dict(reviewed,replacementRefs=[]), dict(reviewed,replacementRefs=[replacement,replacement]),
+                    dict(reviewed,replacementRefs=[dict(replacement,state='P')]),
+                    dict(reviewed,replacementRefs=[dict(replacement,sha256='bad')])):
+            try:
+                reference_review(root, 'ECU', review=bad, apply=True)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('Invalid reference reconciliation accepted')
+            assert path(root, 'ECU', '2627').read_bytes() == before_review
+        put(dossier, {'country':'ECU','world':'2627','evidence':[1,2,3,4]})
+        try:
+            reference_review(root, 'ECU', review=reviewed, apply=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Stale replacement accepted')
+        assert path(root, 'ECU', '2627').read_bytes() == before_review
+        put(dossier, {'country':'ECU','world':'2627','evidence':[1,2,3]})
+        assert reference_review(root,'ECU',review=reviewed,apply=True)['status']=='UPDATED'
+        assert approval(root,'ECU')['newDivisions']==[1,2,3]
+        assert capture(root,'ECU')['decisions']['approvalValueRefs'][0]['reviewedBy']=='synthetic operator'
+        assert reference_review(root,'ECU')['status']=='CURRENT' and legacy.read_bytes()==original
+        print('PASS explicit stale approval reference reconciliation: preview, scope, CAS, evidence, negatives')
         del referenced['decisions']['approvalValueRefs']
         referenced['decisions']['newDivisions'] = edited['newDivisions']
         path(root, 'ECU', '2627').write_text(json.dumps(referenced), encoding='utf-8')

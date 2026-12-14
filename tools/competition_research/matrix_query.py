@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -69,9 +69,35 @@ def main():
     p.add_argument("--limit",type=int,default=20)
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--full",action="store_true")
-    p.add_argument("--apply",action="store_true",help="persist country-sync or derived annual-registration; never publish game data")
+    p.add_argument("--apply",action="store_true",help="persist country-sync, reviewed/compacted references or derived annual-registration; never publish game data")
+    p.add_argument("--review-file",type=Path,help="explicit reference review/compaction JSON")
     a=p.parse_args()
-    if a.apply and a.command not in ("country-sync","annual-registration"):p.error("--apply requires country-sync or annual-registration")
+    if a.apply and a.command not in ("country-sync","annual-registration","country-review-refs","country-compact-refs"):p.error("--apply requires country-sync, country-review-refs or annual-registration")
+    if a.review_file and a.command not in ("country-review-refs","country-compact-refs"):p.error("--review-file requires a reference command")
+    if a.command=="country-review-refs" and a.review_file and not a.apply:p.error("country-review-refs --review-file requires --apply")
+    if a.command=="country-compact-refs":
+        if not a.target or not a.world or not a.review_file or a.country or a.year is not None:
+            p.error("country-compact-refs requires FIFA code, --world and --review-file")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("country-compact-refs requires repository matrix")
+        try:
+            request=json.loads(a.review_file.read_text(encoding="utf-8-sig"))
+            emit(country_operational.reference_compaction(Path(__file__).resolve().parents[2],a.target.upper(),a.world,
+                                                            request=request,apply=a.apply))
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
+    if a.command=="country-review-refs":
+        if not a.target or not a.world or a.country:p.error("country-review-refs requires FIFA code and --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("country-review-refs requires repository matrix")
+        if a.apply and not a.review_file:p.error("--apply requires explicit --review-file")
+        try:
+            review=json.loads(a.review_file.read_text(encoding="utf-8-sig")) if a.apply else None
+            if a.apply and not isinstance(review,dict):raise ValueError("review file must be a JSON object")
+            emit(country_operational.reference_review(Path(__file__).resolve().parents[2],a.target.upper(),a.world,
+                                                        review=review,apply=a.apply))
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
     if a.year is not None and a.command not in ("annual-review","annual-registration"):p.error("--year requires annual-review or annual-registration")
     if a.command=="annual-registration":
         if a.target or a.country or a.year is None or a.world:p.error("annual-registration requires --year and all countries, without --world")

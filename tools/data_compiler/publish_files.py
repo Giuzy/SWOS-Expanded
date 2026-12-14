@@ -46,6 +46,8 @@ REVIEW_READ_SET = MATRIX_READ_SET + (
     'docs/competition_research/*/*/2627/CLUB_LOCATIONS.json',
     'docs/competition_research/closure/countries/2627/*.json',
     'SWOS_Roster_Research/results_2627/competition_candidates/*.json',
+    'SWOS_Roster_Research/results_2627/evidence_links/*.json',
+    'docs/competition_research/bindings/2627/*.json',
     'SWOS_Roster_Research/results_2627/countries/*.json',
     'SWOS_Roster_Research/results_2627/import_candidates/clubs/*.json',
     'SWOS_Roster_Research/results_2627/import_candidates/extras/*.json',
@@ -235,6 +237,20 @@ def selftest():
         else:raise AssertionError('modified dependency ignored')
         assert a.read_bytes()==b'new A' and b.read_bytes()==b'edited dependency'
         assert publish({'a.json':b'fresh plan'},root,guard=snapshot_guard(root,('*.json',)))==1
+        for relative in ('SWOS_Roster_Research/results_2627/evidence_links/CAM.json',
+                         'docs/competition_research/bindings/2627/CAM.json'):
+            dep=root/relative
+            dep.parent.mkdir(parents=True,exist_ok=True)
+            check=snapshot_guard(root,CE_READ_SET)
+            dep.write_bytes(b'new scoped dependency')
+            try:check()
+            except OSError as exc:assert relative in str(exc)
+            else:raise AssertionError('missing competition dependency in guard')
+            check=snapshot_guard(root,CE_READ_SET)
+            dep.write_bytes(b'changed scoped dependency')
+            try:check()
+            except OSError as exc:assert relative in str(exc)
+            else:raise AssertionError('changed competition dependency accepted')
     print('PASS publication staging guard, rollback, external edit preservation and no-op')
 
 

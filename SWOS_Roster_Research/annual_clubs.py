@@ -162,9 +162,67 @@ def project(year, documents):
             'scope': 'REVIEWED_FACTS_NOT_NATIVE_OR_CE_ACTIVATION', 'ready': out, 'blocked': blocked}
 
 
+def replay(year, editions):
+    """Replay reviewed facts across annual cutoffs, never infer missing facts.
+
+    This is derived review state, not a second persistent club register. Only
+    adjacent known memberships may be compared; no event is guessed in gaps.
+    A blocked prior edition prevents later certification.
+    """
+    year = year_value(year)
+    if year < 2027:
+        raise ValueError('club transitions start after 2026')
+    known, providers, retired, memberships = {}, {}, set(), {}
+    result = project(year, {})
+    for y in range(2027, year + 1):
+        result = project(y, editions(y))
+        if result['blocked']:
+            if y != year:
+                return dict(result, researchYear=year, blockedEdition=y, ready=[])
+            return result
+        errors = []
+        # Validate all rows against the previous edition before applying any.
+        for item in result['ready']:
+            row = item['decision']
+            life = item['field'] == 'clubLifecycle'
+            members = row['before'] + row['after'] if life else [row['club']]
+            reasons = set()
+            for person in members:
+                k, provider = identity(person)
+                if k in retired:
+                    reasons.add('retired club identity reused')
+                if (k in known and known[k] != provider) or (provider in providers and providers[provider] != k):
+                    reasons.add('club/provider identity conflicts with earlier review')
+            if life:
+                before = set(identities(row['before']))
+                for k in set(identities(row['after'])) - before:
+                    if k in known:
+                        reasons.add('new club identity already observed in earlier review')
+            else:
+                k = row['club']['clubKey']; origin = row['from']
+                prior = memberships.get((k, origin['pyramid']))
+                if prior and prior['cutoff'] == origin['cutoff'] and any(prior[f] != origin[f] for f in ('competitionId', 'level')):
+                    reasons.add('origin membership conflicts with previous reviewed destination')
+            if reasons:
+                errors.append({k: item[k] for k in ('country', 'field', 'index')} | {'reason': '; '.join(sorted(reasons))})
+        if errors:
+            return dict(result, researchYear=year, blockedEdition=y, state='BLOCKED', ready=[], blocked=errors)
+        for item in result['ready']:
+            row = item['decision']
+            life = item['field'] == 'clubLifecycle'
+            for person in (row['before'] + row['after'] if life else [row['club']]):
+                k, provider = identity(person)
+                known[k] = provider; providers[provider] = k
+            if life:
+                retired.update(set(identities(row['before'])) - set(identities(row['after'])))
+            else:
+                memberships[(row['club']['clubKey'], row['to']['pyramid'])] = row['to']
+    return result
+
+
 def review(root, year, country=None):
     """Use annual canonical decisions; never promote source observations."""
-    result = project(year, read_decisions(Path(root), year))
+    result = replay(year, lambda y: read_decisions(Path(root), y))
     if country is not None:
         result['ready'] = [r for r in result['ready'] if r['country'] == country]
         result['blocked'] = [r for r in result['blocked'] if r['country'] == country]
@@ -207,3 +265,20 @@ def selftest():
     result=project(year,{'ENG':doc,'ITA':other})
     assert result['state']=='BLOCKED' and len(result['blocked'])==3
     print('PASS annual club review: five lifecycle kinds, sporting/administrative movements, cutoff and conflicting identities')
+    # A previous real-world decision is not discarded when a new archive arrives.
+    nextdoc = dict(doc, researchYear=2028, clubLifecycle=[], leagueTransitions=[])
+    def later(row):
+        return dict(row, date='2028-06-20')
+    def chain(row, field='leagueTransitions'):
+        return replay(2028, lambda y: {'ENG':doc} if y==2027 else {'ENG':dict(nextdoc, **{field:[later(row)]})})
+    correct = move('a','RELEGATION',member(2027,'L1',1),member(2028,'L2',2))
+    assert chain(correct)['state']=='REVIEWED_PARTIAL'
+    assert chain(move('a','PROMOTION',member(2027,'L3',3),member(2028,'L1',1)))['state']=='BLOCKED'
+    assert chain(move('c','PROMOTION',member(2027,'L2',2),member(2028,'L1',1)))['state']=='BLOCKED'
+    assert chain(event('FOUNDATION',[],[club('b')]),'clubLifecycle')['state']=='BLOCKED'
+    assert chain(dict(correct,club=dict(club('a'),sourceId='other')))['state']=='BLOCKED'
+    assert chain(event('FOUNDATION',[],[dict(club('z'),sourceId='c')]),'clubLifecycle')['state']=='BLOCKED'
+    assert chain(event('RENAME',[club('a','New')],[club('a','Newest')]),'clubLifecycle')['state']=='REVIEWED_PARTIAL'
+    assert replay(2028, lambda y: {'ENG':dict(doc,leagueTransitions=movements+[movements[0]])} if y==2027 else {'ENG':nextdoc})['blockedEdition']==2027
+    assert replay(2029, lambda y: {'ENG':doc} if y==2027 else {})['state']=='MISSING_REVIEWED_CLUB_DECISIONS'
+    print('PASS annual club history: consecutive movement, retired identities, prior conflicts and sparse years')

@@ -13,6 +13,7 @@ import tempfile
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
+from squad_limit_profile import validate_squad_limits, validate_catalog, reader_supports
 
 DAYS = ('MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN')
 REVIEW = ('identity', 'nativeMembership', 'window', 'roundTemplate',
@@ -107,13 +108,14 @@ def compile_row(root, row, leagues, calendar, windows):
 # Field-level sporting compiler for the existing CE league reader. A reviewed
 # packet is not an arbitrary JSON patch: only the supported keys below are
 # accepted, and existing divergent sporting rules are never silently replaced.
-SPORT_FIELDS = ('tableOverride', 'matchOverride', 'movement', 'parallelLevel', 'finals', 'playout',
+SPORT_FIELDS = ('tableOverride', 'matchOverride', 'squadLimits', 'movement', 'parallelLevel', 'finals', 'playout',
                 'qualification')
-SPORT_KEYS = {'tableOverride':'table_override', 'matchOverride':'match_override', 'parallelLevel':'parallel_level',
+SPORT_KEYS = {'tableOverride':'table_override', 'matchOverride':'match_override', 'squadLimits':'squad_limits', 'parallelLevel':'parallel_level',
               'finals':'finals', 'playout':'playout'}
 SPORT_CAPS = {
     'tableOverride':'ExpCe_LoadLeagueTableOverrides(',
     'matchOverride':'ExpCe_LoadLeagueMatchOverrides(',
+    'squadLimits':'ExpCe_LoadLeagueSquadLimits(',
     'parallelLevel':'ExpCe_LoadParallelLevels(',
     'finals':'ExpCe_LoadLeagueFinals(',
     'playout':'ExpCe_LoadLeaguePlayouts(',
@@ -363,6 +365,8 @@ def compile_sport(root,row,new,native,calendar,source=None):
                 if 'H2H_GROUP_GOAL_DIFF' in tb:
                     supported=supported and 'EXP_CE_TB_H2H_GROUP_GOAL_DIFF' in source
             elif field=='matchOverride': check_match_override(obj); supported=True
+            elif field=='squadLimits':
+                validate_squad_limits(obj); supported=reader_supports(source,obj)
             elif field=='parallelLevel': supported=parallel_valid(obj) and parallel_route(obj,d)
             elif field=='finals':
                 check_finals(obj,n,promoted,rest); supported=up_ok
@@ -441,7 +445,7 @@ def plan_native_movement(root,rows,leagues,calendar,windows,source):
             continue
         # A special transition must be handled as one sporting dependency
         # graph, not by altering the base counts independently.
-        if any(set(row['sportCompilerInput']['fields'])-{'movement','matchOverride','tableOverride'} for _,_,row in items):
+        if any(set(row['sportCompilerInput']['fields'])-{'movement','matchOverride','tableOverride','squadLimits'} for _,_,row in items):
             continue
         if any(any(x.get(k) for k in ('finals','playout','parallel_level','pool','exchange','regional_exchange','ranked_playoff_definition'))
                for x in calendar['leagues'] if selector(x)[:2]==family[:2]):
@@ -734,9 +738,9 @@ def publish(root, rows, apply=False, gate_fn=None, companion_fn=None, guard=None
             # Aggregate status is conservative: a partially published regulation
             # or movement is not represented as full sporting closure.
             fields.update(sport_actions)
-            if 'matchOverride' in sport_actions or 'tableOverride' in sport_actions:
+            if any(k in sport_actions for k in ('matchOverride','tableOverride','squadLimits')):
                 # Subfields are not certification of every regulation.
-                fields['regulation'] = 'MATCHING ERROR' if any(sport_actions.get(k)=='MATCHING ERROR' for k in ('matchOverride','tableOverride')) else 'NOT CONNECTED'
+                fields['regulation'] = 'MATCHING ERROR' if any(sport_actions.get(k)=='MATCHING ERROR' for k in ('matchOverride','tableOverride','squadLimits')) else 'NOT CONNECTED'
             if 'movement' in sport_actions and any(sport_actions.get(k) in ('NOT CONNECTED','MATCHING ERROR')
                                                   for k in ('parallelLevel','finals','playout','qualification')):
                 fields['movement'] = 'MATCHING ERROR' if any(sport_actions.get(k)=='MATCHING ERROR' for k in ('parallelLevel','finals','playout')) else 'NOT CONNECTED'
@@ -747,7 +751,7 @@ def publish(root, rows, apply=False, gate_fn=None, companion_fn=None, guard=None
                      'regularWindow': [p['firstMatch'],p['lastMatch']],
                      'openingBoundaryCandidate': str(date.fromisoformat(p['firstMatch'])-timedelta(days=1)),
                      'nativeMovement': {k:native['divisions'][sel[2]].get(k) for k in ('promoted','relegated')},
-                     'configuredSport': {k: k in new for k in ('match_override','finals','playout','parallel_level')}}
+                     'configuredSport': {k: k in new for k in ('match_override','squad_limits','finals','playout','parallel_level')}}
             out.append({'row':rid,'selector':list(sel),'status':'READY' if changed else 'ALREADY_CURRENT',
                         'published':False,'fieldActions':fields,'facts':facts,
                         'sportLinks':sport_links,'sportNotes':sport_notes,
@@ -758,6 +762,25 @@ def publish(root, rows, apply=False, gate_fn=None, companion_fn=None, guard=None
     # Never publish a partial native family after a failed selected row.
     need(native_changed<={x['row'] for x in out if x['status']=='READY' and
                           x['fieldActions'].get('movement')=='READY'}, 'Native family batch validation failed')
+    # Exact squad limits are a single global side table. Reject an invalid
+    # requested profile or alias before any calendar, league or roster write.
+    quota_rows={r['row']:r['sportCompilerInput'] for r in rows
+                if 'squadLimits' in r.get('sportCompilerInput',{}).get('fields',{})}
+    if quota_rows:
+        try:
+            for item in out:
+                packet=quota_rows.get(item['row'])
+                if packet and packet['verification'].get('squadLimits') in ('V','NA'):
+                    need(item.get('fieldActions',{}).get('squadLimits') in
+                         ('READY','ALREADY PRESENT','NOT APPLICABLE'),'squadLimits review not connected')
+            final=dict(calendar,leagues=[staged.get(selector(r),r) for r in calendar['leagues']])
+            if any('squad_limits' in r for r in final['leagues']):
+                validate_catalog(leagues,final,read(base/'ce_competitions.json'))
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            for item in out:
+                if item['status'] in ('READY','ALREADY_CURRENT'):
+                    item.update(status='BLOCKED',published=False,reason=str(exc))
+            return out
     if not (staged or native_staged):
         return out
     companions = {}
@@ -911,6 +934,32 @@ def selftest():
         current=pth.read_bytes();again=publish(root,[row],True)[0]
         assert again['status']=='ALREADY_CURRENT' and again['fieldActions']['roundDates']=='ALREADY PRESENT' and pth.read_bytes()==current
         assert not list(base.glob('*.tmp'))
+        # Use the actual runtime reader, including the static minima table.
+        from squad_limit_profile import PROFILE_KEYS, reader_keys
+        source=(Path(__file__).resolve().parents[2]/'sorgenti/src/expanded_ce_engine.c').read_text(encoding='utf-8')
+        assert reader_keys(source)==PROFILE_KEYS
+        sp=root/'sorgenti/src/expanded_ce_engine.c';sp.parent.mkdir(parents=True);sp.write_text(source,encoding='utf-8')
+        dump(base/'ce_competitions.json',{'competitions':[{'id':123}]})
+        quota=dict(max_foreign=3,max_over_age=255,min_young=0,home_nationality=20,young_age=20,over_age=255,
+                   squad_min_young=4,squad_young_age=25,squad_min_junior=1,junior_age=21,bench_young_only=2,
+                   strict_limits=1,young_birth_from=2005,young_birth_to=2008,young_red_relief=1,also=[123])
+        q=copy.deepcopy(row)
+        q['sportCompilerInput']={'schema':1,'world':'2627','identity':ident,'selector':row['calendarCompilerInput']['selector'],
+              'scope':'REVIEWED_CE_SPORT_FIELDS','fields':{'squadLimits':quota},
+              'verification':{'squadLimits':'V'},'sources':{'squadLimits':'fixture'}}
+        for invalid in ({'also':[999]}, {'also':[123,123]}, {'extra_eu':3}, {'max_foreign':True}):
+            bad=copy.deepcopy(q);bad['sportCompilerInput']['fields']['squadLimits'].update(invalid)
+            result=publish(root,[bad],True)[0]
+            assert result['status']=='BLOCKED' and pth.read_bytes()==current, result
+        result=publish(root,[q],False)[0]
+        assert result['fieldActions']['squadLimits']=='READY' and pth.read_bytes()==current, result
+        result=publish(root,[q],True)[0]
+        assert result['fieldActions']['squadLimits']=='APPLIED' and read(pth)['leagues'][0]['squad_limits']==quota, result
+        current=pth.read_bytes()
+        assert publish(root,[q],True)[0]['status']=='ALREADY_CURRENT'
+        bad=copy.deepcopy(q);bad['sportCompilerInput']['fields']['squadLimits']['max_foreign']=2
+        assert publish(root,[bad],True)[0]['status']=='BLOCKED' and pth.read_bytes()==current
+        print('PASS matrix squad limits: 16 exact CE fields, aliases, preview, publication, no-op, five negative reviews')
     # Isolated sports compiler tests: actual CE field shape, no invented
     # participants or results, rejected conflicting definitions and missing routes.
     with TemporaryDirectory() as td:

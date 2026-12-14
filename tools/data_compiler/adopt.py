@@ -26,6 +26,8 @@ sys.path.insert(0, str(HERE))
 import ce_contract  # noqa: E402
 import compile_ce  # noqa: E402
 import packets  # noqa: E402
+sys.path.insert(0,str(HERE.parent/'competition_research'))
+from squad_limit_profile import validate_squad_limits, validate_catalog, reader_supports
 
 OUT = ROOT / 'docs/competition_research/packets/2627/adopted'
 GROUPS = {
@@ -760,14 +762,18 @@ def area_exchange(work, country, approval, notes):
     return 1
 
 
-def _replace_row(path, row):
+def selector_equal(a,b):
+    return all(a.get(k)==b.get(k) for k in ('team_number','comp_id','division'))
+
+
+def _replace_row(path, row, *, exact=False):
     """Rewrite one league row on one line; every other byte of the file stays as it is."""
     text = path.read_bytes().decode('utf-8')
     # the rows of a family split by division share their id: the division tells them apart
     for found in re.finditer(r'"id"\s*:\s*"%s"' % re.escape(row['id']), text):
         start = text.rfind('{', 0, found.start())
         old, end = json.JSONDecoder().raw_decode(text, start)
-        if old.get('division') in (None, row.get('division')):
+        if (selector_equal(old,row) if exact else old.get('division') in (None, row.get('division'))):
             break
     else:
         raise ValueError('league row %s division %s not found' % (row['id'], row.get('division')))
@@ -1053,42 +1059,6 @@ def _free_shirts(taken, n):
     return out
 
 
-# Exact profile vocabulary consumed by ExpCe_LoadLeagueSquadLimits.
-# These are nomination limits, not citizenship, registration or live quota
-# equivalents. Unsupported rules must not silently disappear in the CE loader.
-_SQUAD_REQUIRED = {'max_foreign','max_over_age','min_young','home_nationality','young_age','over_age'}
-_SQUAD_OPTIONAL = {'squad_min_young','squad_young_age','squad_min_junior','junior_age','bench_young_only'}
-_SQUAD_STRICT = {'strict_limits','young_red_relief'}
-_SQUAD_YEARS = {'young_birth_from','young_birth_to'}
-
-
-def validate_squad_limits(profile):
-    if not isinstance(profile,dict):
-        raise ValueError('squad_limits must be an object')
-    unknown=set(profile)-_SQUAD_REQUIRED-_SQUAD_OPTIONAL-_SQUAD_STRICT-_SQUAD_YEARS-{'also'}
-    if unknown:
-        raise ValueError('unsupported squad_limits fields: '+','.join(sorted(unknown)))
-    if not _SQUAD_REQUIRED <= set(profile):
-        raise ValueError('missing squad_limits fields: '+','.join(sorted(_SQUAD_REQUIRED-set(profile))))
-    for k,v in profile.items():
-        if k=='also':
-            if (not isinstance(v,list) or any(type(i) is not int or not 1<=i<=0xffffffff for i in v)
-                    or len(set(v))!=len(v)):
-                raise ValueError('invalid squad_limits also competition IDs')
-            continue
-        lo,hi=(1900,2200) if k in _SQUAD_YEARS else (0,1) if k in _SQUAD_STRICT else (0,255)
-        if k=='min_young':hi=11
-        if k in ('squad_min_young','squad_min_junior'):hi=26
-        if k=='bench_young_only':hi=15
-        if type(v) is not int or not lo<=v<=hi:
-            raise ValueError('invalid squad_limits field: '+k)
-    first,last=profile.get('young_birth_from'),profile.get('young_birth_to')
-    if first is not None and last is not None and first>last:
-        raise ValueError('invalid youth birth-year interval')
-    if (first is not None or last is not None or profile.get('young_red_relief')) and profile.get('strict_limits')!=1:
-        raise ValueError('birth-year or dismissal relief requires strict_limits')
-    return profile
-
 
 def squad_limits(work, country, approval, notes):
     """Stage exact existing CE profiles; refuse unimplemented or conflicting rules."""
@@ -1121,10 +1091,16 @@ def squad_limits(work, country, approval, notes):
         merged=validate_squad_limits(dict(have,**spec['limits']))
         if merged!=have:
             planned.append(dict(row,squad_limits=merged))
-    # No row is written until all requested profiles pass. The caller operates
-    # in the existing C staging tree; active-world publication stays gated.
+    # Validate the final global side table, including aliases and the real
+    # reader capacity, before writing any requested row in the staging tree.
+    source=(ROOT/'sorgenti/src/expanded_ce_engine.c').read_text(encoding='utf-8')
+    replacements={tuple(r.get(k) for k in keys):r for r in planned}
+    final=dict(doc,leagues=[replacements.get(tuple(r.get(k) for k in keys),r) for r in doc['leagues']])
+    for spec in wanted:
+        if not reader_supports(source,spec['limits']):raise ValueError('squad_limits CE reader not connected')
+    validate_catalog(_load(path.parent/'leagues.json'),final,_load(path.parent/'ce_competitions.json'))
     for row in planned:
-        _replace_row(path,row)
+        _replace_row(path,row,exact=True)
     if planned:
         notes.append('LIMITI ROSA %s: %d campionati' % (country,len(planned)))
     return len(planned)

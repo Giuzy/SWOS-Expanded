@@ -258,6 +258,8 @@ def league_changed_ids(root, files):
                 sub = (row or {}).get('ranked_playoff_definition')
                 if isinstance(sub,dict) and type(sub.get('id')) is int:
                     changed.add(sub['id'])
+                if (before.get(k) or {}).get('squad_limits')!=(after.get(k) or {}).get('squad_limits'):
+                    changed.update((row or {}).get('squad_limits',{}).get('also',[]))
     return changed
 
 
@@ -344,6 +346,8 @@ def selftest():
         assert not league_changed_ids(root,{})
         b={'leagues':[dict(a['leagues'][0],first_match='08-08')]}
         assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(2<<8)|1}
+        b={'leagues':[dict(a['leagues'][0],squad_limits={'also':[123,456]})]}
+        assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(2<<8)|1,123,456}
         b={'leagues':[{'team_number':4,'comp_id':7,'first_match':'08-08'}]}
         assert league_changed_ids(root,{'competitions/league_calendar.json':json.dumps(b)})=={(5<<24)|(7<<16)|(i<<8)|1 for i in (1,2)}
     route = {'definitions': 2, 'viewer': {'definitions': 2, 'built': 1,

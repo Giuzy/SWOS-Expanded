@@ -3007,7 +3007,8 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
         if not native_in_build(load_approval(country, root)):     # a native family with new clubs enters with them
             added += adopt.native_leagues(work, country, load_approval(country, root), notes, root)
             added += adopt.ce_definitions(work, country, load_approval(country, root), notes)
-        added += adopt.squad_limits(work, country, load_approval(country, root), notes)
+        limits_added = adopt.squad_limits(work, country, load_approval(country, root), notes)
+        added += limits_added
         clubs, players = adopt.fill_test_squads(
             work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
         if clubs:
@@ -3026,6 +3027,7 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
             # a qualification register is never played, so it is not expected to complete
             new_ids = ({c['id'] for c in ce['competitions'] if not c.get('register_only')}
                        - {c['id'] for c in old['competitions']}) if added else set()
+            if limits_added:new_ids |= gate.league_changed_ids(root, world)
             if not base.get('ok') or gate.regressions(base, report, new_ids, years):
                 return notes + ['ESITO %s struttura: REGRESSIONI o baseline non valida, nessuna scrittura' % country]
             if not apply:

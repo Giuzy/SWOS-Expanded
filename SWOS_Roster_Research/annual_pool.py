@@ -1,4 +1,4 @@
-"""Reviewed future packed-pool candidate; never allocate player UUIDs or move clubs."""
+"""Reviewed future packed-pool candidate, using the existing registration ledger."""
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -64,9 +64,10 @@ def review(root,native,country=None):
         'BLOCKED' if r['issues'] else 'REVIEW_REQUIRED' for r in out))}
 
 
-def stage(doc, index, documents, year):
-    """Full reviewed same-slot roster/shirts only. Slot-derived IDs must not move."""
-    out=deepcopy(doc); selected=set()
+def stage(doc, index, documents, year, *, pool_members=None, required=(), players=None, packed=None):
+    """One pool planner: same-slot reviews or complete reviewed mixed rosters."""
+    out=deepcopy(doc); selected=set(); people={}
+    pool_members=pool_members or {}; players=players or {}; packed=packed or {}
     for cc, decision in sorted(documents.items()):
         reviews=decision.get('nativePoolRosters',[])
         if not isinstance(reviews,list):raise ValueError('nativePoolRosters must be a list')
@@ -79,6 +80,15 @@ def stage(doc, index, documents, year):
                 raise ValueError('incomplete, stale, duplicate or foreign pool roster review: '+str(pid))
             sources(row.get('sources'));evidence(row.get('membershipEvidence'))
             slots=row.get('slots')
+            if (pid in required or any(isinstance(key,str) for key in pool_members.get(pid,())) or
+                    (isinstance(slots,list) and any(isinstance(c,dict) and 'playerUuid' in c for c in slots))):
+                records,bindings=mixed_roster(pid,old,slots,pool_members,players,packed)
+                people[str(pid)]=bindings
+                target=next(r for r in out['clubs'] if r['pool_id']==pid)['roster']
+                target['real_players']=[{'slot':i,'record':b.hex()} for i,b in enumerate(records[:16])]
+                target['extra_players']=[b.hex() for b in records[16:]]
+                selected.add(pid)
+                continue
             if not isinstance(slots,list) or len(slots)!=len(old['slots']):raise ValueError('complete same-club pool order required')
             records=[];seen=set();shirts=set()
             for position, choice in enumerate(slots):
@@ -94,7 +104,85 @@ def stage(doc, index, documents, year):
             target['real_players']=[{'slot':i,'record':b.hex()} for i,b in enumerate(records[:16])]
             target['extra_players']=[b.hex() for b in records[16:]]
             selected.add(pid)
-    return out,sorted(selected)
+    if set(required)-selected:raise ValueError('missing reviewed full mixed pool roster')
+    return out,sorted(selected),people
+
+
+def codec():
+    import sys
+    path=str(Path(__file__).resolve().parents[1]/'sorgenti/scripts')
+    if path not in sys.path:sys.path.insert(0,path)
+    from swos_team_file import parse_player, encode_player
+    return parse_player,encode_player
+
+
+def materialize_bound_records(inventory,index,players,membership):
+    """Bind only reviewed people; retain unknown identities as same-slot witnesses.
+
+    Tuple keys are private planner locators, never player UUIDs or runtime IDs.
+    Raw packed bytes remain the authority for players staying in the pool.
+    """
+    parse, _=codec(); packed={}
+    for uid,c in inventory['clubs'].items():
+        if c['bindingState']!='REVIEWED_POOL':continue
+        pid=c['poolId']; old=index[pid]
+        bound={inventory['players'][key]['slot']:key for key in c['players']}
+        for slot,row in old['slots'].items():
+            key=bound.get(slot,(pid,slot)); raw=bytes.fromhex(row['record']);packed[key]=raw
+            membership[uid].add(key)
+            if slot in bound:
+                info=inventory['players'][key]
+                players[key]=dict(parse(raw),uuid=key,research={'source':info['source'],
+                    'source_id':info['sourceId'],'full_name':info['fullName'],
+                    'membership_cutoff':info['membershipCutoff']})
+    return packed
+
+
+def require_native_roundtrip(player,raw,shirt):
+    """Refuse a packed-to-JSON move if the existing codec would lose bytes."""
+    _,encode=codec(); expected=bytearray(raw);expected[2]=shirt
+    if encode(player)!=expected:raise ValueError('packed pool record cannot round-trip to native JSON')
+
+
+def mixed_roster(pid,old,slots,pool_members,players,packed):
+    parse,encode=codec()
+    if pid not in pool_members or not isinstance(slots,list) or not 16<=len(slots)<=30:
+        raise ValueError('mixed pool requires explicit binding and 16..30 reviewed slots')
+    expected=pool_members[pid]; seen=set(); shirts=set(); names=set(); records=[]; bindings=[]
+    for position,choice in enumerate(slots):
+        if not isinstance(choice,dict):raise ValueError('invalid mixed pool slot')
+        shirt=choice.get('shirt')
+        if type(shirt) is not int or not 1<=shirt<=99 or shirt in shirts:
+            raise ValueError('mixed pool shirt conflict')
+        if set(choice)=={'sourceSlot','sha256','shirt'}:
+            slot=choice['sourceSlot']; key=(pid,slot)
+            src=old['slots'].get(slot) if type(slot) is int else None
+            if slot!=position or not src or choice['sha256']!=src['sha256'] or key not in packed:
+                raise ValueError('unbound pool person must remain in exact source slot')
+            raw=bytearray(packed[key]);raw[2]=shirt
+        elif set(choice)=={'playerUuid','shirt'} and isinstance(choice['playerUuid'],str):
+            key=choice['playerUuid']; p=deepcopy(players.get(key))
+            if p is None:raise ValueError('unknown mixed pool player UUID')
+            p['shirt_number']=shirt
+            if key in packed:
+                raw=bytearray(packed[key]);raw[2]=shirt
+            else:
+                raw=encode(p)
+                if any(p.get(k)!=v for k,v in parse(raw).items()):
+                    raise ValueError('native player cannot round-trip to packed pool')
+            # Packed runtime stores only the slot and 38 bytes. The candidate
+            # manifest retains the person UUID and complete native metadata.
+            bindings.append({'slot':position,'playerUuid':key,'sha256':hashlib.sha256(raw).hexdigest(),
+                             'nativeRecord':p})
+        else:raise ValueError('mixed pool slot requires player UUID or same-slot witness')
+        name=bytes(raw[3:26]).split(b'\0')[0]
+        if (key not in expected or key in seen or raw[0]>=224 or 0 not in raw[3:26]
+                or not name or name.upper().split(b' ')[0] in (b'TEST',b'RESERVE') or name in names):
+            raise ValueError('mixed pool membership or packed record conflict')
+        seen.add(key);shirts.add(shirt);names.add(name);records.append(raw)
+    if seen!=expected:raise ValueError('incomplete reviewed mixed pool membership')
+    if records[0][26]>>5!=0:raise ValueError('pool base first slot must be goalkeeper')
+    return records,bindings
 
 
 def pool_player_uuid(source, source_id):

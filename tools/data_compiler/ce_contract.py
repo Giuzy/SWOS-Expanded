@@ -33,7 +33,7 @@ FEEDS = {
                              'parse_gspec', 'parse_pdisc', 'parse_alloc', 'parse_ranked_playoff'),
     'league_calendar.json': ('ExpCe_LoadLeagueFinals', 'ExpCe_LoadParallelLevels', 'ExpCe_LoadLeaguePlayouts',
                              'ExpCe_LoadLeaguePools', 'ExpCe_LoadLeagueExchanges', 'ExpCe_LoadLeagueMatchOverrides',
-                             'ExpCe_LoadLeagueTableOverrides', 'ExpCe_LoadRegionalExchanges',
+                             'ExpCe_LoadLeagueTableOverrides', 'ExpCe_LoadLeagueSquadLimits', 'ExpCe_LoadRegionalExchanges',
                              'ExpCe_LoadLeaguePostseasons'),
 }
 
@@ -66,6 +66,10 @@ def build():
         digest.update(name.encode() + b'\0' + text.encode('utf-8', 'replace'))
         for fn, body in functions(text):
             paths = sorted({'$' + x for x in PATH_RE.findall(body)})
+            if fn=='ExpCe_LoadLeagueSquadLimits':
+                # Its static optional-minima table is outside the function.
+                minima=re.search(r's_squad_minima\[\d+\]\s*=\s*\{([^}]+)\}',text)
+                if minima:paths=sorted(set(paths)|{'$'+x for x in PATH_RE.findall(minima[1])})
             bodies[fn] = body
             if paths:
                 readers.setdefault(fn, {'file': name, 'paths': []})

@@ -86,7 +86,7 @@ def verified_matrix_path(document, row, field, path):
                 and all(packet['verification'].get(k)=='V' for k in required))
     if path[0]=='sportCompilerInput' and len(path)>=3 and path[1]=='fields':
         calendar=row.get('calendarCompilerInput') or {}
-        fields={'tableOverride':'regulation','matchOverride':'regulation','movement':'movement',
+        fields={'tableOverride':'regulation','matchOverride':'regulation','squadLimits':'regulation','movement':'movement',
                 'parallelLevel':'movement','playout':'movement','qualification':'qualification'}
         key=path[2]
         return (packet.get('scope')=='REVIEWED_CE_SPORT_FIELDS'

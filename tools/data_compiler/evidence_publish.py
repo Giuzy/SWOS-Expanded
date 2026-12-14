@@ -867,6 +867,7 @@ def build(country, work, root=ROOT):
     doc = json.loads(raw_ce)
     actions = {}      # only the competitions this run adds or changes are rewritten: the rest stays byte-identical
     built = registered if not approval.get('catalogueOnly') else 0
+    regulation_blocked = False
     for key, comp in approval['competitions'].items():
         entry = entries.get(key)
         if not entry:
@@ -893,6 +894,11 @@ def build(country, work, root=ROOT):
         definition, missing = evidence_ce.convert(entry, entrants, comp_id, linked, tuple(comp.get('approved') or ()))
         if not definition:
             notes += ['BLOCCATA %s: %s' % (entry['name'], m) for m in missing]
+            regulation_blocked |= any(m.startswith('regulation:') for m in missing)
+            continue
+        if 'match' not in definition and mine is None:
+            notes.append('BLOCCATA %s: regulation: no explicit executable match rules for a new league' % entry['name'])
+            regulation_blocked = True
             continue
         definition.setdefault('match', {'bench': 7, 'subs': 5, 'provenance': 'GAME_TEMPLATE'})
         definition.setdefault('table', {'points': [3, 1, 0], 'provenance': 'GAME_TEMPLATE'})
@@ -914,6 +920,10 @@ def build(country, work, root=ROOT):
             actions[comp_id] = ('UPDATED', definition)
         built += 1
         notes.append('COMPETIZIONE %s: id %d, %d squadre, %d fasi' % (definition['name'], comp_id, len(entrants), len(definition['phases'])))
+    if regulation_blocked:
+        # Even old non-strict approval batches must not publish a partial C
+        # update after a selected league's known rules failed conversion.
+        return notes + ['BLOCCATO lotto C: regolamento non convertibile, nessuna pubblicazione'], 0
     counts = [('competitions', built, len(approval['competitions']))]
     built += divided
     built += start_history(work, wps.country_name(country), approval, root)

@@ -269,13 +269,10 @@ def _cup(c, root=None):
         out['participants']['next_entrants'] = nxt
     if nxt_un:
         unmapped.setdefault('participants', []).extend(nxt_un)
-    match = {}
-    for src, dst in (('bench', 'bench'), ('substitutions', 'subs'), ('windows', 'windows'),
-                     ('extraTimeAdditionalSubs', 'et_extra_subs'), ('extraTimeAdditionalWindow', 'et_extra_windows')):
-        if isinstance(mr.get(src), int):
-            match[dst] = mr[src]
-    if mr.get('halfTimeFree'):
-        match['halftime_free'] = 1
+    match, gaps = match_limit_values({k: v for k, v in mr.items() if k not in ('singleLeg', 'twoLeg')},
+                                    required=('bench', 'subs', 'windows'))
+    if gaps:
+        unmapped['regulation'] = gaps
     if match:
         match['discipline'] = 1
         match['provenance'] = 'VERIFIED'   # CE vocabulary VERIFIED|GAME_TEMPLATE|OG_NATIVE; the packet state still gates publication
@@ -470,6 +467,67 @@ def _audit_urls(obj, out=None):
     return out
 
 
+MATCH_LIMIT_ALIASES = {'bench': ('bench', 'benchMaximum'), 'subs': ('subs', 'ordinarySubs', 'substitutions'),
+                       'windows': ('windows', 'ordinaryWindows'),
+                       'et_extra_subs': ('et_extra_subs', 'extraTimeAdditionalSub', 'extraTimeAdditionalSubs'),
+                       'et_extra_windows': ('et_extra_windows', 'extraTimeAdditionalWindow', 'extraTimeAdditionalWindows'),
+                       'halftime_free': ('halftime_free', 'halfTimeFree', 'halftimeFree')}
+MATCH_LIMIT_METADATA = {'articles', 'pdfPages', 'sources', 'ruleSource'}
+REGULATION_METADATA = {'match', 'sources', 'ruleSource', 'status'}
+
+
+def match_limit_values(match, *, required=(), combined=True):
+    """One typed reader for audit and direct CE limit aliases; no defaults."""
+    values, gaps = {}, []
+    if not isinstance(match, dict):
+        return values, ['invalid match-rule structure']
+    recognized = {key for names in MATCH_LIMIT_ALIASES.values() for key in names}
+    for key, names in MATCH_LIMIT_ALIASES.items():
+        observed = []
+        for name in names:
+            if name not in match:
+                continue
+            v = match[name]
+            if key == 'halftime_free':
+                valid = type(v) is bool if name in ('halfTimeFree', 'halftimeFree') else type(v) is int and v in (0, 1)
+            else:
+                valid = type(v) is int and 0 <= v <= (15 if key == 'bench' else 255)
+            observed.append(int(v) if valid else None)
+        if not observed:
+            if key in required:
+                gaps.append('missing exact match limit: ' + key)
+            continue
+        if None in observed or len(set(observed)) != 1:
+            gaps.append('invalid or conflicting match limit: ' + key)
+            continue
+        values[key] = observed[0]
+    if 'matchSquadMaximum' in match:
+        size = match['matchSquadMaximum']
+        if type(size) is not int or 'bench' not in values or size != 11 + values['bench']:
+            gaps.append('match squad maximum not equivalent to 11 plus bench')
+    for key in sorted(set(match) - recognized - MATCH_LIMIT_METADATA - {'matchSquadMaximum'}):
+        gaps.append('unmapped match rule: ' + key)
+    if combined:
+        gaps.extend(match_limit_invariants(values))
+    return values, gaps
+
+
+def match_limit_invariants(values):
+    gaps = []
+    bench, subs, windows = (values.get(k) for k in ('bench', 'subs', 'windows'))
+    if bench is not None and subs is not None and subs + values.get('et_extra_subs', 0) > bench:
+        gaps.append('substitutions including ET exceed bench')
+    if windows is not None and subs is not None and windows > subs:
+        gaps.append('ordinary windows exceed substitutions')
+    if windows == 0 and (values.get('halftime_free') or values.get('et_extra_windows')):
+        gaps.append('half-time or ET window rule requires ordinary window limit')
+    if windows is None and (values.get('halftime_free') or values.get('et_extra_windows')):
+        gaps.append('missing ordinary window limit for half-time or ET window rule')
+    if (bench is None or subs is None) and values.get('et_extra_subs'):
+        gaps.append('missing ordinary bench/substitution limit for ET substitutions')
+    return gaps
+
+
 def _reviewed_audits(audits, field_states=None):
     """Normalize safe, directly supported facts from reviewed competition audits.
 
@@ -506,51 +564,19 @@ def _reviewed_audits(audits, field_states=None):
 
     # Exact existing CE match fields, not phase-dependent approximations.
     regulation = audit.get('regulation') or {}
-    match = regulation.get('match') or {} if isinstance(regulation, dict) else {}
-    normalized_match = {}
-    def gap(reason):
-        unmapped.setdefault('regulation', []).append(reason)
-    if not isinstance(match, dict):
-        gap('invalid match-rule structure')
-        match = {}
-    aliases = {'bench': ('benchMaximum',), 'subs': ('ordinarySubs',),
-               'windows': ('ordinaryWindows',),
-               'et_extra_subs': ('extraTimeAdditionalSub', 'extraTimeAdditionalSubs'),
-               'et_extra_windows': ('extraTimeAdditionalWindow', 'extraTimeAdditionalWindows'),
-               'halftime_free': ('halfTimeFree',)}
-    recognized = {key for names in aliases.values() for key in names}
-    for key, names in aliases.items():
-        observed = [match[name] for name in names if name in match]
-        if not observed:
-            if key in ('bench', 'subs', 'windows'):
-                gap('missing exact match limit: ' + key)
-            continue
-        if key == 'halftime_free':
-            valid = all(type(v) is bool for v in observed)
-        else:
-            valid = all(type(v) is int and 0 <= v <= (15 if key == 'bench' else 255) for v in observed)
-        if not valid or any(type(v) is not type(observed[0]) or v != observed[0] for v in observed):
-            gap('invalid or conflicting match limit: ' + key)
-            continue
-        normalized_match[key] = int(observed[0])
-    for key in sorted(set(match) - recognized):
-        gap('unmapped match rule: ' + key)
+    match = regulation.get('match', {}) if isinstance(regulation, dict) else {}
+    normalized_match, gaps = match_limit_values(match, required=('bench', 'subs', 'windows'))
     if isinstance(regulation, dict):
-        for key in sorted(set(regulation) - {'match', 'sources', 'ruleSource'}):
-            gap('unmapped regulation rule: ' + key)
+        for key in sorted(set(regulation) - REGULATION_METADATA):
+            gaps.append('unmapped regulation rule: ' + key)
     elif regulation:
-        gap('unmapped regulation structure')
-    bench, subs, windows = (normalized_match.get(k) for k in ('bench', 'subs', 'windows'))
-    if bench is not None and subs is not None and subs + normalized_match.get('et_extra_subs', 0) > bench:
-        gap('substitutions including ET exceed bench')
-    if windows is not None and subs is not None and windows > subs:
-        gap('ordinary windows exceed substitutions')
-    if windows == 0 and (normalized_match.get('halftime_free') or normalized_match.get('et_extra_windows')):
-        gap('half-time or ET window rule requires ordinary window limit')
+        gaps.append('unmapped regulation structure')
     if normalized_match:
         values['regulation'] = {'match': normalized_match}
         if states.get('regulation') != 'V':
-            gap('match override normalized only partially; source state prevents automatic publication')
+            gaps.append('match override normalized only partially; source state prevents automatic publication')
+    if gaps:
+        unmapped.setdefault('regulation', []).extend(gaps)
 
     if audit.get('country') and not isinstance(audit.get('ceCountry'), int):
         unmapped.setdefault('identity', []).append(
@@ -645,6 +671,17 @@ def selftest():
     assert v['calendar']['phases']['1']['window'] == {'first': '03-14', 'last': '04-03', 'weekdays': 'WED'}
     assert v['participants']['first_edition']['entrants'][0]['club'] == '20:1' and 'format' not in un
     assert v['identity']['type'] == 1 and src[0]['ref'] == 'x'
+    assert v['regulation']['match']['halftime_free'] == 1 and 'regulation' not in un
+    from copy import deepcopy
+    card = deepcopy(c)
+    card['matchRules'].update(halftimeFree=True, matchSquadMaximum=18, extraTimeAdditionalSub=1,
+                             extraTimeAdditionalWindows=1, articles='18', pdfPages=[4])
+    got, gaps, _ = _cup(card, root)
+    assert 'regulation' not in gaps and got['regulation']['match']['et_extra_subs'] == 1
+    card['matchRules'].update(halftimeFree=False, matchSquadMaximum=19, foreignFieldMax=5)
+    _, gaps, _ = _cup(card, root)
+    assert {'invalid or conflicting match limit: halftime_free', 'match squad maximum not equivalent to 11 plus bench',
+            'unmapped match rule: foreignFieldMax'} <= set(gaps['regulation'])
     c['phases'][0].update(groups=4, groupSize=14, draw='geographic groups; draw position lower hosts')
     v, un, _ = _cup(c, root)
     assert len(un['format']) == 1 and 'groups' in un['format'][0], un   # no group template on the card

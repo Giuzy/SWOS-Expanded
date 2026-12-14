@@ -9,6 +9,7 @@ Requirements: participants, format, roundDates, competitionDays closed (V/NA) --
 stage, a split) is returned as missing, never dropped.
 """
 from datetime import date
+from normalize import match_limit_values, match_limit_invariants, REGULATION_METADATA
 
 NEEDED = ('participants', 'format', 'roundDates', 'competitionDays')
 DAYS = ('MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN')
@@ -190,14 +191,28 @@ def convert(entry, entrants, comp_id, linked=(), approved=()):
     points = _pick(sections, ('format.points', 'table.points'))
     if isinstance(points, list) and len(points) == 3 and all(isinstance(x, int) for x in points):
         definition['table'] = {'points': points, 'provenance': 'VERIFIED' if entry['fields'].get('format') == 'V' else 'USER_APPROVED'}
-    match = {}
-    for source, ce in (('bench', 'bench'), ('benchMaximum', 'bench'), ('subs', 'subs'), ('ordinarySubs', 'subs'),
-                       ('windows', 'windows'), ('ordinaryWindows', 'windows')):
-        v = _pick(sections, ('match.' + source, 'regulation.match.' + source))
-        if isinstance(v, int) and not isinstance(v, bool):
-            match[ce] = v
-    if match and entry['fields'].get('regulation') == 'V' or (match and 'regulation' in approved):
-        definition['match'] = dict(match, provenance='VERIFIED' if entry['fields'].get('regulation') == 'V' else 'USER_APPROVED')
+    state = entry['fields'].get('regulation')
+    if state == 'V' or 'regulation' in approved:
+        match, gaps = {}, []
+        # Linked sections and explicit approval overrides retain their existing
+        # precedence. Invalid/conflicting aliases within a source never pass.
+        for section in sections:
+            regulation = section.get('regulation')
+            for block in (section.get('match'), regulation.get('match') if isinstance(regulation, dict) else None):
+                if block is None:
+                    continue
+                vals, issues = match_limit_values(block, combined=False)
+                match.update(vals)
+                gaps.extend(issues)
+            if isinstance(regulation, dict):
+                gaps.extend('unmapped regulation rule: ' + key for key in sorted(set(regulation) - REGULATION_METADATA))
+        gaps.extend(match_limit_invariants(match))
+        if state == 'V':
+            gaps.extend('missing exact match limit: ' + key for key in ('bench', 'subs', 'windows') if key not in match)
+        if gaps:
+            return None, ['regulation: ' + reason for reason in dict.fromkeys(gaps)]
+        if match:
+            definition['match'] = dict(match, provenance='VERIFIED' if state == 'V' else 'USER_APPROVED')
     return definition, []
 
 
@@ -240,6 +255,25 @@ def selftest():
                                                        'sampleWindows': [['1', '2026-09-04', '2026-09-06']]}}])
     d2 = convert(other, clubs, 778)[0]
     assert d2['phases'][0]['meetings'] == 2 and d2['phases'][0]['window']['weekdays'] == 'FRI,SAT,SUN'
+    from copy import deepcopy
+    exact = deepcopy(entry)
+    exact['fields']['regulation'] = 'V'
+    exact['auditPayloads'][0]['regulation']['match'].update(ordinaryWindows=3,
+        extraTimeAdditionalSub=1, extraTimeAdditionalWindow=1, halfTimeFree=False)
+    got, why = convert(exact, clubs, 777)
+    assert not why and got['match'] == {'bench':9,'subs':5,'windows':3,'et_extra_subs':1,
+        'et_extra_windows':1,'halftime_free':0,'provenance':'VERIFIED'}
+    got, why = convert(exact, clubs, 777, linked=[{'match':{'bench':10,'halftime_free':1}}])
+    assert not why and got['match']['bench']==10 and got['match']['halftime_free']==1
+    for change in ({'topFourExtraSub':1}, {'foreignOnPitchMaximum':5},
+                   {'extraTimeAdditionalSubs':2}, {'ordinaryWindows':True}, {'benchMaximum':5}):
+        bad=deepcopy(exact);bad['auditPayloads'][0]['regulation']['match'].update(change)
+        assert convert(bad, clubs, 777)[0] is None
+        bad['fields']['regulation']='P'
+        assert convert(bad, clubs, 777, approved=('regulation',))[0] is None
+    missing_windows=deepcopy(exact)
+    del missing_windows['auditPayloads'][0]['regulation']['match']['ordinaryWindows']
+    assert convert(missing_windows, clubs, 777)[0] is None
     print('PASS evidence_ce: generic league conversion, P only when approved, precise missing list, nothing dropped')
 
 

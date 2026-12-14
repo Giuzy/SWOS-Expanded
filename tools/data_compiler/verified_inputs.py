@@ -210,6 +210,26 @@ def load(root, domain, *, countries=None):
     return merged, bad + conflicts
 
 
+def normalize_player_fact(name, value):
+    """Normalize only exact, already verified facts into existing R vocabulary."""
+    if name == 'position':
+        if isinstance(value, str):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'SWOS_Roster_Research'))
+            from player_roles import projection, position_evidence
+            value = projection(position_evidence(value, 'REVIEWED', 'VERIFIED_FIELD'))['swosCode']
+        if type(value) is not int or not 0 <= value <= 7:
+            raise ValueError('invalid verified scalar position')
+    elif name == 'shirt':
+        if isinstance(value, str) and re.fullmatch(r'[0-9]{1,2}', value.strip()):
+            value = int(value.strip())
+        if type(value) is not int or not 1 <= value <= 99:
+            raise ValueError('invalid verified scalar shirt')
+    elif name == 'fifa':
+        if not isinstance(value, str) or not COUNTRY.fullmatch(value):
+            raise ValueError('invalid verified nationality code')
+    return value
+
+
 def proof_values(packet, required):
     """No last-field-wins proof assembly. Return only non-conflicting verified values."""
     import packets
@@ -217,28 +237,39 @@ def proof_values(packet, required):
     if any(status.get(k) != 'PUBLISHABLE' for k in required):
         raise ValueError('required fields: ' + ', '.join('%s=%s' % (k, status.get(k)) for k in required))
     proof, urls = {}, set()
-    for k in required:
+    fields = list(required)
+    if (packet['domain'] == 'player' and 'nationality' not in fields
+            and packet['fields'].get('nationality', {}).get('state') == 'V'):
+        fields.append('nationality')
+    for k in fields:
         field = packet['fields'][k]
         if not valid_v(field):
             raise ValueError('invalid V evidence ' + k)
         value = field['value']
         if isinstance(value, dict):
             items = value.items()
-        elif packet['domain'] == 'player' and k in ('position', 'shirt'):
-            # These are already explicit numeric SWOS role/shirt facts, not
-            # a textual role mapping or an invented shirt number.
-            if type(value) is not int or not (0 <= value <= 7 if k == 'position' else 1 <= value <= 99):
-                raise ValueError('invalid verified scalar ' + k)
-            items = [(k, value)]
+        elif packet['domain'] == 'player' and k in ('position', 'shirt', 'nationality', 'name'):
+            dest = {'nationality':'fifa', 'name':'fullName'}.get(k, k)
+            if k == 'name' and (not isinstance(value, str) or not value.strip()):
+                raise ValueError('invalid verified player name')
+            items = [(dest, value)]
         else:
             items = ()
         for name, v in items:
+            if packet['domain'] == 'player':
+                v = normalize_player_fact(name, v)
             if name in proof and not same_value(proof[name], v):
                 raise ValueError('conflicting proof field ' + name)
             proof[name] = deepcopy(v)
         urls.update(s['url'] for s in field['sources'] if isinstance(s.get('url'), str) and s['url'].startswith('https://'))
     if not urls:
         raise ValueError('missing HTTPS proof sources')
+    if packet['domain'] == 'player' and isinstance(proof.get('fullName'), str) and proof['fullName'].strip():
+        from native_clubs import ascii_upper
+        # Packed name is a representation, not a new identity. The existing
+        # planner still rejects name collisions and candidate-name mismatch.
+        proof.setdefault('gameName', ascii_upper(proof['fullName'], 22))
+        proof.setdefault('candidateName', proof['fullName'])
     proof['sources'] = sorted(urls)
     return proof
 
@@ -287,6 +318,21 @@ def selftest():
     packets.validate(full)
     proof = proof_values(full,required)
     assert proof['position']==6 and proof['shirt']==12 and proof['sourceId']=='12'
+    typed = deepcopy(full)
+    typed['fields'].update(name=fact('José Example'),position=fact('Right-Back'),shirt=fact('07'),nationality=fact('ENG'))
+    typed['fields']['identity']['value']['position']=1
+    before=deepcopy(typed)
+    pv=proof_values(typed,required)
+    assert pv['position']==1 and pv['shirt']==7 and pv['fifa']=='ENG'
+    assert pv['fullName']==pv['candidateName']=='José Example' and pv['gameName']=='JOSE EXAMPLE'
+    assert typed==before
+    for label in ('DF','MF','Winger','Right-Back / Left-Back'):
+        typed['fields']['position']=fact(label)
+        try:proof_values(typed,required)
+        except ValueError:pass
+        else:raise AssertionError('ambiguous verified role accepted')
+    typed=deepcopy(full);typed['fields']['nationality']={'state':'P','value':'ITA','sources':src}
+    assert 'fifa' not in proof_values(typed,required)
     conflict = deepcopy(full)
     conflict['fields']['identity']['value']['shirt']=13
     try:

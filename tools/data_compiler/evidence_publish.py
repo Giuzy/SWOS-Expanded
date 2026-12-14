@@ -2085,21 +2085,79 @@ def apply_club_squads(work, country_name, approval, root, db, table):
 
 
 def pool_extras(row, club, table):
-    """Places 17..30 of a pool club: the research players its 16 do not use (same rules as build_extras).
-    Written once, only when the base 16 come from this research. -> 1 when written"""
+    """Complete approved pool EXTRA without replacing existing real records.
+
+    This is the existing approval/CE-gated writer. An explicit TEST slot may
+    be replaced by a player of the same role; never remove a real player or
+    infer a missing base identity. Append only within the existing 30 limit.
+    """
     roster = row['roster']
     base = [bytes.fromhex(p['record']) for p in roster['real_players']]
-    names = {r[3:26].split(bytes(1))[0].decode('ascii') for r in base}
-    rest = [p for p in club['players'] if native_clubs.ascii_upper(p['name'], 22) not in names]
-    if roster.get('extra_players') or len(club['players']) - len(rest) != len(names):
+    extra = [bytes.fromhex(p) for p in roster.get('extra_players', [])]
+    if len(base) != 16 or len(extra) > 14 or any(len(p) != 38 for p in base + extra):
         return 0
-    extra, _ = native_clubs.build_extras(uuid.UUID(int=0), rest, {r[2] for r in base}, table)
-    if not extra:
+    def name(record):
+        return record[3:26].split(bytes(1))[0].decode('ascii')
+    names = {name(r) for r in base}
+    real_extra = [name(r) for r in extra if name(r) != 'TEST']
+    all_real = names | set(real_extra)
+    if len(names) != 16 or len(all_real) != 16 + len(real_extra) or 'TEST' in names or '' in all_real:
         return 0
-    roster['extra_players'] = [(bytes([p['nationality'], 0, p['shirt_number']])
-                                + p['player_name'].encode('ascii').ljust(23, bytes(1))
-                                + bytes([p['position'] << 5])).ljust(38, bytes(1)).hex() for p in extra]
-    return 1
+    incoming = [native_clubs.ascii_upper(p['name'], 22) for p in club['players']]
+    if len(set(incoming)) != len(incoming) or not names <= set(incoming) or '' in incoming or 'TEST' in incoming:
+        return 0
+    changed = False
+    for p, label in zip(club['players'], incoming):
+        if label in all_real:
+            continue
+        role = native_clubs.POS.get(p['pos'])
+        if role is None or native_clubs.nat_index(table, p.get('nat')) is None:
+            continue
+        slot = next((i for i, record in enumerate(extra) if name(record) == 'TEST' and record[26] >> 5 == role), None)
+        if slot is None and len(extra) >= 14:
+            continue
+        taken = {r[2] for r in base} | {r[2] for i,r in enumerate(extra) if i != slot}
+        players, _ = native_clubs.build_extras(uuid.UUID(int=0), [p], taken, table, limit=1)
+        if not players:
+            continue
+        pl = players[0]
+        record = (bytes([pl['nationality'], 0, pl['shirt_number']])
+                  + pl['player_name'].encode('ascii').ljust(23, bytes(1))
+                  + bytes([pl['position'] << 5])).ljust(38, bytes(1))
+        if slot is None:
+            extra.append(record)
+        else:
+            extra[slot] = record
+        all_real.add(label)
+        changed = True
+    if changed:
+        roster['extra_players'] = [r.hex() for r in extra]
+    return int(changed)
+
+
+def pool_extras_selftest():
+    from copy import deepcopy
+    def packed(name, shirt, role=6):
+        return (bytes([8,0,shirt])+name.encode('ascii').ljust(23,bytes(1))+bytes([role<<5])).ljust(38,bytes(1)).hex()
+    base = [{'slot':i,'record':packed('BASE '+str(i),i+1)} for i in range(16)]
+    old = [packed('REAL EXTRA',17),packed('TEST',18),packed('TEST',19,0)]
+    row={'key':'8:99','pool_id':4,'roster':{'real_players':base,'extra_players':old}}
+    club={'players':[{'name':'BASE '+str(i),'no':i+1,'pos':'CM','nat':'ENG'} for i in range(16)] +
+                    [{'name':'New Player','no':18,'pos':'CM','nat':'ENG'}, {'name':'Second Player','no':20,'pos':'CM','nat':'ENG'}]}
+    before=deepcopy(row)
+    assert pool_extras(row,club,{'ENG':8})==1
+    extra=row['roster']['extra_players']
+    assert extra[0]==old[0] and extra[2]==old[2] and len(extra)==4
+    assert bytes.fromhex(extra[1])[3:26].split(b'\0')[0]==b'NEW PLAYER'
+    assert bytes.fromhex(extra[3])[3:26].split(b'\0')[0]==b'SECOND PLAYER'
+    assert row['roster']['real_players']==before['roster']['real_players'] and row['key']==before['key'] and row['pool_id']==before['pool_id']
+    saved=deepcopy(row)
+    assert pool_extras(row,club,{'ENG':8})==0 and row==saved
+    dup=deepcopy(club);dup['players'].append(dup['players'][-1])
+    assert pool_extras(row,dup,{'ENG':8})==0 and row==saved
+    partial=deepcopy(before);partial['roster']['real_players']=base[:-1]
+    assert pool_extras(partial,club,{'ENG':8})==0
+    print('PASS pool EXTRA: exact TEST replacement, real records preserved, append and no-op')
 
 
 def pool_squads(work, research, db, table, notes, country):
@@ -2815,6 +2873,7 @@ def catalogue_only_selftest():
 
 def selftest():
     catalogue_only_selftest()
+    pool_extras_selftest()
     a = {'id': 1, 'packet_key': 'a', 'viewer_button': True}
     b = {'id': 2, 'packet_key': 'b', 'viewer_button': True}
     p = {'id': 3, 'packet_key': 'a:TITLE_PLAYOFF', 'viewer_button': True}

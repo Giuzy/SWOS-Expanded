@@ -56,6 +56,15 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             aliases.setdefault(norm(parts[-1]), set()).add(identity)
     national, associations = national_scope(national_records, manifest)
     alias_sources = active_rows(team_docs, extra_docs, manifest)
+    # A migrated compiler club retains its original UUID and slot namespace.
+    # Only historical raw keys actually present and validated by active_rows
+    # can witness that origin; a bare manifest entry is not enough.
+    origins = {}
+    for doc in team_docs.values():
+        for row in doc['teams']:
+            if row['team']['country_number'] not in range(80, 86):
+                head = row['team']
+                origins.setdefault(row['uuid'], set()).add((head['country_number'], head['team_ordinal']))
     for folder, docs in (('TEAM', team_docs), ('EXTRA', extra_docs)):
         for file, doc in docs.items():
             if doc.get('type') != ('team' if folder == 'TEAM' else 'squad_extras'):
@@ -120,8 +129,6 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         observations = observed.get(key, set())
         if not candidate or len(observations) != 1 or next(iter(observations))[0] != candidate:
             reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
-        if key[1:] in existing_sources:
-            reject(existing_source_status(existing_sources[key[1:]], uid, p, norm)); continue
         if key[1:] in used_sources:
             reject('DUPLICATE_BATCH_SOURCE'); continue
         if uid not in owners or not isinstance(p.get('clubId'), str):
@@ -129,9 +136,10 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
         file, original = owners[uid]
         base = next((r for r in team_out.get(file, team_docs[file])['teams'] if r['uuid'] == uid), None)
         head = base['team']
-        native_id = 'native:%d:%d' % (head['country_number'], head['team_ordinal'])
-        compiler_uuid = str(uuid.uuid5(compiler_ns, '26-27/team/%d/%d' % (head['country_number'], head['team_ordinal'])))
-        compiler = p['clubId'] == native_id and uid == compiler_uuid
+        raw_origins = origins[uid]
+        native_ids = {'native:%d:%d' % pair for pair in raw_origins}
+        compiler = p['clubId'] in native_ids and any(
+            uid == str(uuid.uuid5(compiler_ns, '26-27/team/%d/%d' % pair)) for pair in raw_origins)
         legacy = p['clubId'].startswith('club:') and canonical(p['clubId']) == uid
         if not (compiler or legacy):
             reject('CLUB_ID_MISMATCH'); continue
@@ -144,6 +152,8 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             reject('ASSOCIATION_OR_FILE_MISMATCH'); continue
         if file in extra_docs and extra_docs[file].get('country') != head['country_number']:
             reject('OVERLAY_FILE_MISMATCH'); continue
+        if key[1:] in existing_sources:
+            reject(existing_source_status(existing_sources[key[1:]], uid, p, norm)); continue
         empty_overlay = {'type':'squad_extras','world':'2627','country':head['country_number'],
                          'source_fingerprint':'data-compiler','teams':[]}
         source_overlay = extra_docs.get(file, empty_overlay)
@@ -233,6 +243,23 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
     return changed, outcomes
 
 
+def packed_pool_names(pool):
+    """Real names in both packed pool base and EXTRA share the R dedup guard."""
+    names = []
+    for club in pool['clubs']:
+        roster = club.get('roster', {})
+        for hex_record in [p['record'] for p in roster.get('real_players', [])] + roster.get('extra_players', []):
+            record = bytes.fromhex(hex_record)
+            if len(record) != 38:
+                raise ValueError('invalid packed pool player')
+            name = record[3:26].split(b'\0', 1)[0].decode('latin-1').strip()
+            if not name:
+                raise ValueError('empty packed pool name')
+            if name != 'TEST':
+                names.append(name)
+    return names
+
+
 def prepare(root, proofs):
     """One read per input file, no file writes; use only from offline tooling."""
     root = Path(root)
@@ -259,16 +286,7 @@ def prepare(root, proofs):
         raise ValueError('candidate shard/index mismatch')
     nationals = read(root / 'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')['records']
     pool = read(world / 'competitions/bottom_pools.json')
-    names = []
-    for club in pool['clubs']:
-        for p in club.get('roster', {}).get('real_players', []):
-            record = bytes.fromhex(p['record'])
-            if len(record) != 38:
-                raise ValueError('invalid packed pool player')
-            name = record[3:26].split(b'\0', 1)[0].decode('latin-1').strip()
-            if not name:
-                raise ValueError('empty packed pool name')
-            names.append(name)
+    names = packed_pool_names(pool)
     team_changes = {}
     registry = read(world / 'competitions/team_files.json')
     changed, outcomes = plan(teams, extras, candidates, nationals, names, proofs,
@@ -281,6 +299,10 @@ def prepare(root, proofs):
 def selftest():
     from roster_import_guards import selftest as guard_test
     guard_test()
+    def record(name):
+        return (bytes(3)+name.encode('ascii').ljust(23,bytes(1))+bytes(12)).hex()
+    assert packed_pool_names({'clubs':[{'roster':{'real_players':[{'record':record('REAL BASE')}],
+        'extra_players':[record('TEST'),record('REAL EXTRA')]}}]})==['REAL BASE','REAL EXTRA']
     club = 'club:eng.example'
     uid = canonical(club)
     base = [{'uuid': canonical(club, i), 'player_name': 'BASE ' + str(i), 'position': 0,
@@ -309,6 +331,25 @@ def selftest():
     result, status = plan(migrated, extras, candidates, nationals, [], [a],
                           manifest={'aliases':[{'from':'187:11','to':'8:2'}]})
     assert status[0][1] == 'APPEND_PREPARED' and result == {'ENG.json':{'type':'squad_extras','world':'2627','country':8,'teams':[dict(out['ENG.json']['teams'][0],extra_players=ps[:1])]}}
+    # Compiler-generated club migrated without regenerating club/player UUIDs.
+    ns = uuid.uuid5(uuid.NAMESPACE_URL, 'https://us.swos.eu/team-data')
+    cu = str(uuid.uuid5(ns, '26-27/team/187/10'))
+    cb = deepcopy(row); cb['uuid'] = cu
+    for i, player in enumerate(cb['players']):
+        player['uuid'] = str(uuid.uuid5(uuid.UUID(cu), 'player/%d' % i))
+    old = deepcopy(cb); old['team'].update(country_number=187, team_ordinal=10)
+    ct = {'ENG.json':{'type':'team','teams':[cb]}, 'GUESTS.json':{'type':'team','teams':[old]}}
+    cc = deepcopy(candidates); cc['ENG']['clubs'][0]['clubKey'] = cu
+    mf = {'aliases':[{'from':'187:11','to':'8:2'}]}
+    for ref in ('native:187:10','native:8:1'):
+        cp = dict(a, clubKey=cu, clubId=ref)
+        changed, status = plan(ct, extras, cc, nationals, [], [cp], manifest=mf)
+        assert status[0][1]=='APPEND_PREPARED'
+        assert changed['ENG.json']['teams'][0]['extra_players'][0]['uuid']==str(uuid.uuid5(uuid.UUID(cu),'extra/0'))
+        assert plan(ct, changed, cc, nationals, [], [cp], manifest=mf)[1][0][1]=='SOURCE_ALREADY_PRESENT'
+        assert plan(ct, changed, cc, nationals, [], [dict(cp,clubId='native:187:99')], manifest=mf)[1][0][1]=='CLUB_ID_MISMATCH'
+    # Without the actual historical row, a bare alias cannot prove origin.
+    assert plan({'ENG.json':ct['ENG.json']},extras,cc,nationals,[],[dict(a,clubKey=cu,clubId='native:187:10')],manifest=mf)[1][0][1]=='CLUB_ID_MISMATCH'
     created, outcome = plan(teams, {}, candidates, nationals, [], [a])
     assert outcome[0][1] == 'APPEND_PREPARED' and created['ENG.json']['country'] == 8
     assert created['ENG.json']['teams'][0]['extra_players'] == ps[:1]

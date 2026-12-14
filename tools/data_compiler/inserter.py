@@ -723,8 +723,8 @@ def run_pools(match, apply, years, out, audit=None, country_scope=None):
 
 # ------------------------------------------------------------- rosters / stats
 def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None, country_scope=None):
-    """Domain K: the clubs of the confirmed (V) club packets that are not native yet go into the native guest team
-    files. Only clubs whose name, identity, kit, coach and squad were confirmed in 'Rivedi bozze'; nothing else."""
+    """Domain K: confirmed new clubs, migrations and explicitly bound native metadata.
+    Existing native clubs are never duplicated; the staged path completes only verified fields."""
     import coaches
     import native_clubs
     cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
@@ -835,6 +835,9 @@ def main():
     club_drafts.selftest()
     import native_clubs
     native_clubs.selftest()
+    import native_updates
+    native_updates.selftest()
+    bookmark_native_selftest()
     for w in coaches.WORLDS:
         if coaches.path(w).exists():
             coaches.load(w)
@@ -886,6 +889,84 @@ def batch_workflow(a):
     return 0 if qa == 'PASS_ISOLATED_ONLY' and all(v == 'ELABORATO_CONTROLLARE_LOG' for v in result.values()) else 2
 
 
+def bookmark_native_step(country, a, execute, confirm, refresh, notify):
+    """Use the official K/R writers; report residual blockers, not false PASS.
+
+    Preview and apply are independent plans. A failure during apply can leave
+    an already committed K operation; do not imply a cross-domain rollback.
+    """
+    def match(**k):
+        return k.get('world') == '2627' and k.get('country') == country
+    choice = (('K','R'), match, 'paese '+country)
+    preview = []
+    try:
+        rc = execute('3', choice, a, audit=preview)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        notify('ANTEPRIMA K/R NON RIUSCITA: '+str(exc))
+        return 2
+    if rc not in (0, None):
+        notify('ANTEPRIMA K/R NON RIUSCITA: esito '+str(rc))
+        return 2
+    notify('ANTEPRIMA K/R: blocchi segnalati=%d' % len(preview))
+    for issue in preview:
+        notify(str(issue))
+    if not confirm():
+        notify('NESSUNA PUBBLICAZIONE NATIVA.')
+        return 0
+    applied = []
+    try:
+        rc = execute('2', choice, a, audit=applied)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        notify('ERRORE K/R: possibili operazioni gia pubblicate; controllare log. '+str(exc))
+        return 2
+    for issue in applied:
+        notify(str(issue))
+    try:
+        refresh()
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        notify('REFRESH MATRICE NON RIUSCITO DOPO K/R: pubblicazione non annullata. '+str(exc))
+        return 2
+    if rc not in (0, None) or applied:
+        notify('K/R NON COMPLETO: esito=%s; blocchi=%d. Controllare log.' % (rc, len(applied)))
+        return 2
+    notify('K/R ELABORATO: nessun blocco segnalato dal piano; non e un collaudo CE.')
+    return 0
+
+
+def bookmark_native_selftest():
+    seen = []
+    log = []
+    def exercise(preview_rc=0, apply_rc=0, preview_issues=(), apply_issues=(), accept=True,
+                 fail_apply=False, fail_refresh=False):
+        seen.clear(); log.clear()
+        def execute(mode, choice, a, audit):
+            domains, match, label = choice
+            assert domains == ('K','R') and label == 'paese ECU'
+            assert match(world='2627',country='ECU') and not match(world='9697',country='ECU')
+            assert not match(world='2627',country='ITA')
+            seen.append(mode)
+            if mode == '2' and fail_apply:
+                raise ValueError('synthetic writer failure')
+            audit.extend(preview_issues if mode == '3' else apply_issues)
+            return preview_rc if mode == '3' else apply_rc
+        def confirm():
+            seen.append('confirm')
+            return accept
+        def refresh():
+            seen.append('refresh')
+            if fail_refresh:
+                raise OSError('synthetic refresh failure')
+        return bookmark_native_step('ECU', None, execute, confirm, refresh, log.append)
+    assert exercise(preview_rc=2)==2 and seen==['3']
+    assert exercise(accept=False)==0 and seen==['3','confirm']
+    assert exercise(preview_issues=['preview gap'])==0 and seen==['3','confirm','2','refresh']
+    assert exercise(apply_issues=['residual gap'])==2 and 'residual gap' in log
+    assert exercise(apply_rc=3)==2 and seen[-1]=='refresh'
+    assert exercise(fail_apply=True)==2 and seen==['3','confirm','2']
+    assert exercise(fail_refresh=True)==2 and any('non annullata' in l for l in log)
+    print('PASS bookmark K/R scope, confirmation, residual blockers and partial failure status')
+
+
 def bookmark_workflow(a=None):
     """Offline intake followed by read-only K/R preview and explicit apply."""
     import subprocess
@@ -920,16 +1001,10 @@ def bookmark_workflow(a=None):
             'AGGIORNATA' if changed else 'INVARIATA'))
         ui('I dati dei preferiti non verificati per il gioco restano evidenze.')
         if a is not None:
-            def match(**k):
-                return k.get('world') == '2627' and k.get('country') == country
-            choice = (('K','R'), match, 'paese '+country)
             heading('ANTEPRIMA CLUB E ROSE - '+country)
-            execute_operation('3', choice, a)
-            if prompt('PUBBLICARE SOLO CLUB E ROSE VERIFICATI? (S/N)').strip().upper() == 'S':
-                execute_operation('2', choice, a)
-                country_operational.refresh(ROOT, country)
-            else:
-                ui('NESSUNA PUBBLICAZIONE NATIVA.')
+            rc = bookmark_native_step(country, a, execute_operation,
+                lambda: prompt('PUBBLICARE SOLO CLUB E ROSE VERIFICATI? (S/N)').strip().upper() == 'S',
+                lambda: country_operational.refresh(ROOT, country), ui)
     ui('ESITO %d. Dati validi conservati; dettagli nel log.' % rc)
     return rc
 

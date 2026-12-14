@@ -1,3 +1,23 @@
+## 14/12/2026 — Opzione 6: esito K/R separato da intake
+
+Stesso flusso anteprima e conferma; blocchi residui, errori apply/refresh danno rc2, senza dichiarare rollback K+R. Suite gruppo SI (inserter 36 PASS, collector, matrix, py_compile); nessuna pubblicazione reale, Windows/GP/CAR NP. RG PART_07.
+
+## 14/12/2026 — Pool EXTRA conservativi
+
+Percorso clubSquads approvato e CE-gated: base 16 reale attestata, preserva EXTRA reali, sostituisce solo TEST compatibile o append entro 30 totali. R dedup include base ed EXTRA dei pool. ST SI; pubblicazione R universale pool e gate reale NP. RG PART_07.
+
+## 14/12/2026 — Normalizzazione automatica R
+
+Fatti V già presenti: nome originale -> nome packed, maglia numerica testuale -> int, ruolo testuale esatto tramite player_roles, nazionalità FIFA V. Mantiene prove/cutoff e guardie esistenti, P e ambiguità non pubblicati, nessuna conversione rating. ST PASS, RG PART_07.
+
+## 14/12/2026 — R: club migrati
+
+Il planner R conserva namespace del club compiler anche dopo migrazione certificata da alias e record TEAM storico. No-op solo dopo verifica binding/paese/file. ST PASS, nessuna pubblicazione reale. Vedi RG PART_07.
+
+## 14/12/2026 — Completamento K dei club nativi
+
+Packet club V con identity.value {stableClub,uuid,country} per target esistente; coach {coachId,name} verificato, solo vuoto/TBD o già legato, kit mancante coerente o lato esplicitamente provvisorio con expectedProvisional esatto. Stesso piano e pubblicazione K, nessuna nuova ricerca, no duplicazione, nessun cambio reale di appartenenza. Test sintetici PASS. Dettagli RG PART_07. Commit ogni cinque blocchi come richiesto, preparati nel deposito unico.
+
 ## 14/12/2026 — RG-RESEARCH-WIKI-ANNUAL / RG-RESEARCH-SEMANTIC-DELTAS: delta annuale globale
 
 Il confronto annuale già richiamato da collect_names e strict_online estende la ricerca per provider ID esatto: cambi osservati di nome, ruolo, nazionalità, cittadinanza, nascita, appartenenza a club (anche fra paesi), competizione/livello; club nominali e UUID nativi hanno namespace distinti. Lista mancante, omonimo, multipla appartenenza o annata errata non autorizzano trasferimenti, uscite, retrocessioni o cancellazioni. Le competizioni confrontano liste partecipanti solo quando entrambe le annate hanno osservazioni datate per l'edizione. Conservare scale e valori originali; nessun algoritmo di rating/REP applicato. Suite Python SI, delta fixture 2026/27 e no-op SI, snapshot reale 2026 indicizzato SI. Aggiornamento automatico futuro di TEAM/EXTRA/POOL/CE resta da implementare e collaudare; questo non modifica carriere, save o dati pubblicati. Prove e limiti in RG PART_07.

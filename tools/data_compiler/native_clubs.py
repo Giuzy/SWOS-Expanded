@@ -15,7 +15,7 @@ the same uuid, players, kits, coach and tactics in the country file, and a manif
 one roster, one sporting state); the guest record is left in place.
 
 Rules (user, 02/12/2026 and the native files themselves):
-  * clubs already native are never touched or duplicated (name match, same test as the report);
+  * clubs already native are never duplicated; only explicitly bound V metadata can be completed in a staged K plan;
   * kit: shirt type 0..3 and colours 0..10 from the packet; shorts/socks = main colour of the shirt;
   * coach: the NAME of the coach record of the coaches database (the club packet refers to it by id);
   * players: the 16 slots of the native lineup template (GK, RB, LB, D, D, RW, LW, M, M, A, A | GK, D, M, A, LW),
@@ -384,7 +384,7 @@ def filter_ambiguous_operations(by_cc):
 
 def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
-    {cc: path} and `manifest_file` = override manifest path (tests). Never touches a club that is already native.
+    {cc: path} and `manifest_file` = override manifest path (tests). Staged K may complete explicitly bound metadata.
     A club that exists only in a baked guest file and belongs to a real country gets a record in that country (same
     identity, players, kits, coach, tactics) and a manifest ALIAS from its guest key: one club, one roster."""
     if planned is not None and apply:
@@ -393,6 +393,9 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     import coaches as coaches_mod
     import packets as pk
     import wikipedia_seasons as wps
+    import native_updates
+    bound = [(path, p) for path, p in packets_list if native_updates.bound(p)]
+    packets_list = [(path, p) for path, p in packets_list if not native_updates.bound(p)]
     idx = native_index(world, files)
     natives = set(idx)
     nat_table = nationality_table()
@@ -557,6 +560,13 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             tmp.write_bytes(encode(out_manifest))
             os.replace(tmp, mp)
             lines.append('MANIFEST %s: %d files, %d aliases' % (mp.name, len(out_manifest['files']), len(alias_list)))
+    if bound:
+        if apply:
+            lines.extend('BLOCKED %s: exact native metadata requires staged K transaction' % p['identity']['name'] for _, p in bound)
+        else:
+            from copy import deepcopy
+            lines.extend(native_updates.plan(ROOT, world, bound, coaches_db if planned is not None else deepcopy(coaches_db),
+                                             planned if planned is not None else {}, files, manifest_file))
     lines.append('CAPACITY (read from the engine): %d of %d global numbers used, %d clubs per file, %d files registered' % (
         ext_used, lim['ceiling'], lim['file_max'], len(out_manifest['files'])))
     return lines, written

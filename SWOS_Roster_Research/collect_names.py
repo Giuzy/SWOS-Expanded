@@ -502,6 +502,8 @@ def main(baseline=None):
         bookmark_selftest()
         from bookmark_discovery import selftest as discovery_selftest
         discovery_selftest()
+        from bookmark_formats import selftest as formats_selftest
+        formats_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -554,6 +556,7 @@ def main(baseline=None):
     if args.bookmark_gaps:
         try:
             from efem_bookmark import read_archive, merge_archive, merge_complement, worklist, scoped_target
+            from bookmark_formats import FM_SCHEMA, merge_fmblog, fill_fm_gaps
             from bookmark_discovery import archive_paths, archive_for_country
             from efem_roster_source import plan, target_aliases
             import zlib
@@ -579,6 +582,8 @@ def main(baseline=None):
                     print("BOOKMARK ARCHIVE",archive,flush=True)
                     if obj.get("schema")=="SWOS_GAP_WORKLIST_V1":
                         merge_complement(cp,args.country,country,obj,sha,OUT,target,aliases)
+                    elif obj.get('schema')==FM_SCHEMA:
+                        merge_fmblog(cp,args.country,country,obj,sha,OUT,target,aliases)
                     else:
                         merge_archive(cp,args.country,country,obj,sha,OUT,target,root,aliases)
                     seen.add(sha)
@@ -589,6 +594,7 @@ def main(baseline=None):
                     print("BOOKMARK ARCHIVE SKIPPED",archive,str(exc),flush=True)
             if not matched:
                 print("BOOKMARK NO MATCHING ARCHIVES",args.country,"gap file uses existing Store",flush=True)
+            fill_fm_gaps(cp,args.country,OUT,target,aliases)
             cp.save(force=True)
             from import_candidates import merge_bookmark_extras
             merge_bookmark_extras(cp,args.country,target,index,OUT/'import_candidates')

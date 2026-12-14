@@ -57,7 +57,13 @@ def read_archive(path):
     # No execution of saved HTML or scripts. GZIP and plain JSON share one reader.
     payload=gzip.decompress(raw) if magic==b'\x1f\x8b' else raw
     obj=json.loads(payload.decode('utf-8-sig'))
-    if not isinstance(obj,dict) or obj.get('edition')!=VERSION:
+    if not isinstance(obj,dict):raise ValueError('Archivio JSON non valido')
+    from bookmark_formats import FM_SCHEMA, STAFF_SCHEMA, fm_scope, staff_view
+    if obj.get('schema')==FM_SCHEMA:
+        fm_scope(obj)
+        return obj,hashlib.sha256(raw).hexdigest()
+    if obj.get('schema')==STAFF_SCHEMA:obj=staff_view(obj)
+    if obj.get('edition')!=VERSION:
         raise ValueError('Archivio EFEM 27.0.0 richiesto')
     if obj.get('schema')=='SWOS_GAP_WORKLIST_V1':
         if not isinstance(obj.get('observations',[]),list):raise ValueError('Osservazioni complementari non valide')

@@ -49,6 +49,7 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
     """
     owners, overlays, names, ids, observed, national = {}, {}, set(), set(), {}, {}
     existing_sources, aliases, associations = {}, {}, {}
+    existing_records = {}
     def remember(name, identity):
         names.add(norm(name))
         parts = str(name).split()
@@ -87,8 +88,9 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                     if research.get('full_name'):
                         remember(research['full_name'], p['uuid'])
                     if research.get('source') and research.get('source_id'):
-                        register_source(existing_sources, source_key(research['source'], research['source_id']),
-                                        uid, p['uuid'], research.get('full_name'), p['player_name'])
+                        provider = source_key(research['source'], research['source_id'])
+                        register_source(existing_sources, provider, uid, p['uuid'], research.get('full_name'), p['player_name'])
+                        existing_records[provider] = p
                     if p['uuid'] in ids:
                         raise ValueError('duplicate player UUID: ' + p['uuid'])
                     ids.add(p['uuid'])
@@ -127,33 +129,61 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             reject('MISSING_VERIFIED_EVIDENCE'); continue
         candidate = norm(p.get('candidateName', ''))
         observations = observed.get(key, set())
-        if not candidate or len(observations) != 1 or next(iter(observations))[0] != candidate:
+        # A successfully imported provider ID can outlive its nominal
+        # candidate group. Only the exact stored source/club/name and an
+        # explicit reviewed association can yield a no-op without that group.
+        consumed = not observations and key[1:] in existing_sources
+        if not candidate or (not consumed and
+                (len(observations) != 1 or next(iter(observations))[0] != candidate)):
             reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
         if key[1:] in used_sources:
             reject('DUPLICATE_BATCH_SOURCE'); continue
-        if uid not in owners or not isinstance(p.get('clubId'), str):
+        if uid not in owners:
             reject('CLUB_ID_MISMATCH'); continue
         file, original = owners[uid]
         base = next((r for r in team_out.get(file, team_docs[file])['teams'] if r['uuid'] == uid), None)
         head = base['team']
         raw_origins = origins[uid]
         native_ids = {'native:%d:%d' % pair for pair in raw_origins}
-        compiler = p['clubId'] in native_ids and any(
-            uid == str(uuid.uuid5(compiler_ns, '26-27/team/%d/%d' % pair)) for pair in raw_origins)
-        legacy = p['clubId'].startswith('club:') and canonical(p['clubId']) == uid
+        # A reviewed club UUID already identifies the club. Derive a missing
+        # compiler technical key only from the actual UUID-generating origin.
+        # Legacy names/IDs are not reversible: their exact key is still needed.
+        matching_origins = [pair for pair in raw_origins
+                            if uid == str(uuid.uuid5(compiler_ns, '26-27/team/%d/%d' % pair))]
+        club_id = p.get('clubId')
+        if club_id is None and len(matching_origins) == 1:
+            club_id = 'native:%d:%d' % matching_origins[0]
+        if not isinstance(club_id, str):
+            reject('CLUB_ID_MISMATCH'); continue
+        compiler = club_id in native_ids and bool(matching_origins)
+        legacy = club_id.startswith('club:') and canonical(club_id) == uid
         if not (compiler or legacy):
             reject('CLUB_ID_MISMATCH'); continue
         def slot_uuid(i):
             if legacy:
-                return canonical(p['clubId'], i)
+                return canonical(club_id, i)
             return str(uuid.uuid5(uuid.UUID(uid), ('player/%d' % i) if i < 16 else ('extra/%d' % (i-16))))
-        _, country, association, candidate_file = next(iter(observations))
-        if country != association or candidate_file != file or associations.get(head['country_number']) != {country}:
+        if consumed:
+            country = p.get('_reviewCountry')
+            association, candidate_file = country, file
+        else:
+            _, country, association, candidate_file = next(iter(observations))
+        if (not isinstance(country, str) or country != association or candidate_file != file
+                or p.get('_reviewCountry', country) != country
+                or associations.get(head['country_number']) != {country}):
             reject('ASSOCIATION_OR_FILE_MISMATCH'); continue
         if file in extra_docs and extra_docs[file].get('country') != head['country_number']:
             reject('OVERLAY_FILE_MISMATCH'); continue
-        if key[1:] in existing_sources:
-            reject(existing_source_status(existing_sources[key[1:]], uid, p, norm)); continue
+        if provider_key in existing_sources:
+            status = existing_source_status(existing_sources[provider_key], uid, p, norm)
+            if status == 'SOURCE_ALREADY_PRESENT':
+                record = existing_records[provider_key]
+                fields = {'position':p.get('position'), 'shirt_number':p.get('shirt'),
+                          'nationality':national.get(p.get('fifa')) if isinstance(p.get('fifa'),str) else None}
+                differences = sorted(k for k,v in fields.items() if type(v) is not int or v != record.get(k))
+                if differences:
+                    status = 'SOURCE_FIELD_CHANGE_REVIEW:' + ','.join(differences)
+            reject(status); continue
         empty_overlay = {'type':'squad_extras','world':'2627','country':head['country_number'],
                          'source_fingerprint':'data-compiler','teams':[]}
         source_overlay = extra_docs.get(file, empty_overlay)
@@ -348,6 +378,11 @@ def selftest():
         assert changed['ENG.json']['teams'][0]['extra_players'][0]['uuid']==str(uuid.uuid5(uuid.UUID(cu),'extra/0'))
         assert plan(ct, changed, cc, nationals, [], [cp], manifest=mf)[1][0][1]=='SOURCE_ALREADY_PRESENT'
         assert plan(ct, changed, cc, nationals, [], [dict(cp,clubId='native:187:99')], manifest=mf)[1][0][1]=='CLUB_ID_MISMATCH'
+    auto = dict(a, clubKey=cu)
+    del auto['clubId']
+    assert plan(ct, extras, cc, nationals, [], [auto], manifest=mf)[1][0][1]=='APPEND_PREPARED'
+    bad_auto = dict(a); del bad_auto['clubId']
+    assert plan(teams, extras, candidates, nationals, [], [bad_auto])[1][0][1]=='CLUB_ID_MISMATCH'
     # Without the actual historical row, a bare alias cannot prove origin.
     assert plan({'ENG.json':ct['ENG.json']},extras,cc,nationals,[],[dict(a,clubKey=cu,clubId='native:187:10')],manifest=mf)[1][0][1]=='CLUB_ID_MISMATCH'
     created, outcome = plan(teams, {}, candidates, nationals, [], [a])
@@ -355,7 +390,12 @@ def selftest():
     assert created['ENG.json']['teams'][0]['extra_players'] == ps[:1]
     assert (teams, extras, candidates) == before
     assert plan(teams, out, candidates, nationals, [], [a])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
+    assert plan(teams, out, {}, nationals, [], [dict(a,_reviewCountry='ENG')])[1][0][1] == 'SOURCE_ALREADY_PRESENT'
+    assert plan(teams, out, {}, nationals, [], [dict(a,_reviewCountry='ITA')])[1][0][1] == 'ASSOCIATION_OR_FILE_MISMATCH'
+    assert plan(teams, extras, {}, nationals, [], [dict(a,_reviewCountry='ENG')])[1][0][1] == 'SOURCE_ID_OR_CANDIDATE_MISMATCH'
     assert plan(teams, out, candidates, nationals, [], [dict(a, fullName='Different Person')])[1][0][1] == 'SOURCE_NAME_REVIEW'
+    unchanged, review = plan(teams, out, candidates, nationals, [], [dict(a,shirt=35,position=5)])
+    assert not unchanged and review[0][1]=='SOURCE_FIELD_CHANGE_REVIEW:position,shirt_number'
     blocked, outcomes = plan(teams, extras, candidates, nationals, [], [a, dict(a, shirt=33), b])
     assert [s for _, s in outcomes] == ['CONFLICTING_REVIEWED_SOURCE'] * 2 + ['APPEND_PREPARED']
     assert len(blocked['ENG.json']['teams'][0]['extra_players']) == 1

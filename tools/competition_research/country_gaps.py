@@ -61,7 +61,10 @@ def project(doc, reviewed=(), errors=()):
                 key = 'cand:%s:%s' % (club['clubKey'],group['normalizedName'])
                 pos = group.get('positionCandidate') or {}
                 path=['clubs',i,'groups',j]
-                refs={}
+                refs={'clubKey':review_ref('extraCandidates',['clubs',i,'clubKey'],club['clubKey'])}
+                for field in ('association','file'):
+                    if club.get(field) is not None:
+                        refs[field]=review_ref('extraCandidates',['clubs',i,field],club[field])
                 if group.get('name') is not None:refs['name']=review_ref('extraCandidates',path+['name'],group['name'])
                 if pos.get('status')=='ROLE_CANDIDATE' and type(pos.get('swosCode')) is int:
                     refs['position']=review_ref('extraCandidates',path+['positionCandidate','swosCode'],pos['swosCode'])
@@ -72,7 +75,7 @@ def project(doc, reviewed=(), errors=()):
                     item={'source':observation.get('source'),'sourceId':observation.get('sourceId'),
                           'url':observation.get('evidence'),'scope':'SOURCE_OBSERVATION_NOT_CUTOFF_PROOF'}
                     item['reviewValueRefs']={field:review_ref('extraCandidates',path+['observations',k,field],observation[field])
-                                             for field in ('source','sourceId','name','season','evidence')
+                                             for field in ('source','sourceId','clubSourceId','name','season','evidence')
                                              if observation.get(field) is not None}
                     observations.append(item)
                 if ('player',key) in reviewed_keys:
@@ -248,6 +251,7 @@ def selftest():
     observation=result['entities'][1]['sources'][0]
     assert observation['scope']=='SOURCE_OBSERVATION_NOT_CUTOFF_PROOF'
     assert observation['reviewValueRefs']['sourceId']['path'][-1]=='sourceId'
+    assert result['entities'][1]['reviewValueRefs']['clubKey']==review_ref('extraCandidates',['clubs',0,'clubKey'],'c')
     incomplete={'domain':'player','world':'2627','season':'2026-27',
                 'identity':{'key':'cand:c:p','country':'ECU','name':'P'},'fields':{}}
     result=project(doc,[('test',incomplete)])
@@ -255,6 +259,7 @@ def selftest():
     item=next(e for e in result['entities'] if e['kind']=='reviewedNative')
     assert item['candidateReview'][0]['observations'][0]['sourceId']=='123'
     assert item['candidateReview'][0]['reviewValueRefs']['name']==ref
+    assert item['candidateReview'][0]['reviewValueRefs']['clubKey']['path']==['clubs',0,'clubKey']
     doc['world']='9697';doc['matrix']['rows']=[old]
     result=project(doc)
     assert result['counts']=={'competition':1} and 'july1' not in result['entities'][0]['gaps']

@@ -77,6 +77,15 @@ CE_READ_SET = ROSTER_READ_SET + (
 )
 
 
+BATCH_READ_SET = CE_READ_SET + (
+    'docs/competition_research/**/*.json',
+    'SWOS_Roster_Research/results_2627/sources/bookmark_gaps/*.json',
+    'SWOS_Roster_Research/results_2627/crests/**/*',
+    'SWOS_Roster_Research/results_2627/competition_crests/**/*',
+    'assets/crests/2627/**/*',
+)
+
+
 def snapshot_guard(root, patterns):
     """Check a bounded read set from before planning through staging.
 

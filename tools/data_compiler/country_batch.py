@@ -1,4 +1,5 @@
 """Offline batch orchestration; reuses existing importer, no native writer."""
+import json
 import os
 import re
 import subprocess
@@ -17,32 +18,55 @@ def countries(raw, valid):
     return codes
 
 
-def run(codes, execute, apply=False, notify=print):
+def run(codes, execute, apply=False, notify=print, clock=time.monotonic):
     """K/R before C; each state is independent. A return is not a gate PASS."""
     results = {}
+    batch_start = clock()
+    metrics = []
     for country in codes:
         def match(**k):
             return k.get('world') == '2627' and k.get('country') == country
+        started_country = clock()
+        stages = []
+        issues = []
         try:
-            issues = []
             for domains in (('K',), ('R',), ('C',)):
-                started = time.monotonic()
-                outcome = execute('1' if apply else '3', (domains, match, 'paese '+country))
-                rc = outcome.get('rc') if isinstance(outcome, dict) else outcome
-                if rc not in (0, None):
-                    raise ValueError('esito %s %s' % (''.join(domains), rc))
-                gaps = outcome.get('issues', []) if isinstance(outcome, dict) else []
-                issues.extend(gaps)
+                started = clock()
+                stage = {'domain': ''.join(domains)}
+                stages.append(stage)
+                try:
+                    outcome = execute('1' if apply else '3', (domains, match, 'paese '+country))
+                    rc = outcome.get('rc') if isinstance(outcome, dict) else outcome
+                    gaps = outcome.get('issues', []) if isinstance(outcome, dict) else []
+                    issues.extend(gaps)
+                    stage.update(rc=rc, reportedBlockers=len(gaps))
+                    if rc not in (0, None):
+                        raise ValueError('esito %s %s' % (''.join(domains), rc))
+                except (ValueError, KeyError, TypeError, OSError):
+                    stage['failed'] = True
+                    raise
+                finally:
+                    stage['elapsedSeconds'] = round(clock()-started, 6)
                 notify('TEMPO %s %s: %.3f s; lacune/blocchi=%d' %
-                       (country, ''.join(domains), time.monotonic()-started, len(gaps)))
-                if gaps:
-                    for gap in gaps:
-                        notify('  %s' % gap)
+                       (country, stage['domain'], stage['elapsedSeconds'], len(gaps)))
+                for gap in gaps:
+                    notify('  %s' % gap)
             results[country] = ('PARZIALE_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CON_LACUNE') if issues else (
                 'ELABORATO_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CONTROLLARE_LOG')
         except (ValueError, KeyError, TypeError, OSError) as exc:
             results[country] = 'ERRORE_O_LOTTO_PARZIALE: ' + str(exc)
         notify('%s: %s' % (country, results[country]))
+        item = {'country':country,'mode':'APPLY' if apply else 'PREVIEW',
+                'elapsedSeconds':round(clock()-started_country,6),
+                'reportedBlockers':len(issues),'stages':stages,'status':results[country]}
+        metrics.append(item)
+        notify('IMPORT_COUNTRY_METRICS='+json.dumps(item,ensure_ascii=False,separators=(',',':')))
+    summary = {'mode':'APPLY' if apply else 'PREVIEW','countries':len(metrics),
+               'elapsedSeconds':round(clock()-batch_start,6),
+               'reportedBlockers':sum(m['reportedBlockers'] for m in metrics),
+               'errors':sum(m['status'].startswith('ERRORE') for m in metrics),
+               'scope':'IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY'}
+    notify('IMPORT_BATCH_METRICS='+json.dumps(summary,ensure_ascii=False,separators=(',',':')))
     return results
 
 
@@ -85,6 +109,10 @@ def windows_qa(root, call=subprocess.call, platform=None):
         return 'QA_NON_ESEGUITA: ' + str(exc)
 
 
+def preview_ok(results):
+    return bool(results) and all(v == 'ANTEPRIMA_CONTROLLARE_LOG' for v in results.values())
+
+
 def batch_ok(results, qa):
     """Report orchestration success only with the verified isolated QA status."""
     prefix = 'PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO | '
@@ -118,6 +146,18 @@ def selftest():
     assert result['ECU'].startswith('ERRORE') and result['ITA'] == 'ELABORATO_CONTROLLARE_LOG'
     gaps = run(['ITA'], lambda mode,choice: {'rc':0,'issues':['unverified']}, apply=True, notify=lambda _:None)
     assert gaps['ITA'] == 'PARZIALE_CONTROLLARE_LOG'
+    assert preview_ok(run(['ITA'], lambda mode,choice: 0, notify=lambda _:None))
+    assert not preview_ok(run(['ITA'], lambda mode,choice: {'rc':0,'issues':['unverified']}, notify=lambda _:None))
+    assert not preview_ok({})
+    messages = []
+    ticks = iter(range(100))
+    run(['ECU','ITA'], execute, apply=True, notify=messages.append, clock=lambda:next(ticks))
+    rows = [json.loads(x.split('=',1)[1]) for x in messages if x.startswith('IMPORT_COUNTRY_METRICS=')]
+    total = json.loads(next(x for x in messages if x.startswith('IMPORT_BATCH_METRICS=')).split('=',1)[1])
+    assert len(rows)==2 and len(rows[0]['stages'])==1 and rows[0]['stages'][0]['failed']
+    assert [s['domain'] for s in rows[1]['stages']]==['K','R','C']
+    assert all(s['elapsedSeconds']==1 for row in rows for s in row['stages'])
+    assert total['errors']==1 and total['countries']==2 and total['scope']=='IMPORTER_ONLY_NOT_OPERATOR_OR_GAMEPLAY'
     with TemporaryDirectory() as d:
         root = Path(d)
         assert windows_qa(root, platform='posix') == 'WINDOWS_NON_DISPONIBILE'

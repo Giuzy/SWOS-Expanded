@@ -146,7 +146,8 @@ def value_digest(value):
 
 def resolve_reviewed_ref(ref, read_section, name):
     if (not isinstance(ref, dict) or set(ref) != {'section', 'path', 'sha256'}
-            or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval')
+            or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval',
+                                      'approvedExtraSquads', 'approvedClubSquads')
             or not isinstance(ref['path'], list) or not ref['path']
             or ref['path'][0] == 'nativeImportPackets'):
         raise ValueError('invalid reviewed value reference ' + name)
@@ -297,6 +298,13 @@ def normalize_player_fact(name, value):
             value = int(value.strip())
         if type(value) is not int or not 1 <= value <= 99:
             raise ValueError('invalid verified scalar shirt')
+    elif name == 'sourceId':
+        if isinstance(value, bool) or not isinstance(value, (str, int)) or not str(value).strip():
+            raise ValueError('invalid verified provider ID')
+        value = str(value)
+    elif name == 'clubKey':
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('invalid verified club UUID')
     elif name == 'fifa':
         if not isinstance(value, str) or not COUNTRY.fullmatch(value):
             raise ValueError('invalid verified nationality code')
@@ -321,8 +329,15 @@ def proof_values(packet, required):
         value = field['value']
         if isinstance(value, dict):
             items = value.items()
-        elif packet['domain'] == 'player' and k in ('position', 'shirt', 'nationality', 'name'):
-            dest = {'nationality':'fifa', 'name':'fullName'}.get(k, k)
+        elif packet['domain'] == 'player' and k in ('position', 'shirt', 'nationality', 'name', 'club'):
+            dest = {'nationality':'fifa', 'name':'fullName', 'club':'clubKey'}.get(k, k)
+            if k == 'club':
+                import uuid
+                try:
+                    if not isinstance(value, str) or str(uuid.UUID(value)) != value:
+                        raise ValueError('not canonical UUID')
+                except (ValueError, AttributeError) as exc:
+                    raise ValueError('verified scalar club must be an exact native UUID') from exc
             if k == 'name' and (not isinstance(value, str) or not value.strip()):
                 raise ValueError('invalid verified player name')
             items = [(dest, value)]
@@ -404,6 +419,16 @@ def selftest():
         try:proof_values(typed,required)
         except ValueError:pass
         else:raise AssertionError('ambiguous verified role accepted')
+    direct=deepcopy(full)
+    direct['fields']['club']=fact('12345678-1234-1234-1234-123456789abc')
+    direct['fields']['identity']['value']['sourceId']=12
+    direct['fields']['name']['value']['sourceId']='12'
+    assert proof_values(direct,required)['clubKey']=='12345678-1234-1234-1234-123456789abc'
+    assert proof_values(direct,required)['sourceId']=='12'
+    direct['fields']['club']=fact('Club name')
+    try:proof_values(direct,required)
+    except ValueError:pass
+    else:raise AssertionError('scalar name used as club binding')
     typed=deepcopy(full);typed['fields']['nationality']={'state':'P','value':'ITA','sources':src}
     assert 'fifa' not in proof_values(typed,required)
     conflict = deepcopy(full)
@@ -482,6 +507,19 @@ def load_selftest():
         dossier.write_text(json.dumps({'country':'ECU','world':'2627','facts':{'name':'Changed'}}))
         ok,bad=load(root,'club',countries={'ECU'})
         assert not ok and 'source value changed' in bad[0][1]
+        archive = root/'docs/competition_research/squads/2627/ECU_extras.json'
+        archive.parent.mkdir(parents=True)
+        archive.write_text(json.dumps({'clubs':[{'club':'Example','players':[]}]}), encoding='utf-8')
+        app=json.loads(original)
+        app['extraSquads']='squads/2627/ECU_extras.json'
+        club['fields']['name']['valueRef']={'section':'approvedExtraSquads',
+            'path':['clubs',0,'club'],'sha256':value_digest('Example')}
+        app['nativeImportPackets']=[club]
+        approval.write_text(json.dumps(app),encoding='utf-8')
+        ok,bad=load(root,'club',countries={'ECU'})
+        assert not bad and ok[0][1]['fields']['name']['value']=='Example'
+        archive.write_text('{"clubs":[]}',encoding='utf-8')
+        assert not load(root,'club',countries={'ECU'})[0]
         wrong=deepcopy(club);wrong['fields']['name']['state']='P'
         try:materialize(wrong,lambda _: {'facts':{'name':'Example'}})
         except ValueError:pass

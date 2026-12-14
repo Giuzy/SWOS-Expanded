@@ -61,7 +61,7 @@ def candidate_packets(country=None, associations=None):
     return out
 
 
-PROOF_FIELDS = ('clubKey', 'clubId', 'source', 'sourceId', 'candidateName', 'fullName', 'gameName', 'fifa',
+PROOF_FIELDS = ('clubKey', 'source', 'sourceId', 'candidateName', 'fullName', 'gameName', 'fifa',
                 'position', 'shirt', 'cutoff', 'identityEvidence', 'membershipEvidence', 'sources')
 
 
@@ -104,17 +104,23 @@ def verified_proofs(match, club_keys=None, candidates=None, only_player_key=None
         # Legacy unscoped packets for other states are not gaps of this state.
         if club_keys is None and country_scope and declared is None and country_scope not in countries:
             continue
-        if len(countries) != 1:
+        if not countries and declared:
+            # Consumed candidates may disappear from a new worklist. The
+            # planner independently checks the active native association
+            # and only accepts a candidate-free already-present source.
+            country = declared
+        elif len(countries) == 1:
+            country = next(iter(countries))
+        else:
             rejected.append('%s: candidate club association missing or ambiguous' % path.name)
             continue
-        country = next(iter(countries))
         if declared not in (None, country):
             rejected.append('%s: reviewed packet/candidate club country mismatch' % path.name)
             continue
         if club_keys is None and not match(world='2627', country=country, confederation=None,
                                           key=p['identity']['key'], name=p['identity']['name']):
             continue
-        proofs.append(proof)
+        proofs.append(dict(proof, _reviewCountry=country))
     return proofs, rejected
 
 
@@ -171,6 +177,8 @@ def report(match, apply, audit=None, country_scope=None):
     if apply:
         import publish_files
         written = publish_files.publish(docs, guard=guard)
+    counts = Counter(status.split(':',1)[0] for _,status in outcomes)
+    lines.append('ROSE ESITI COMPLETI | ' + json.dumps(dict(sorted(counts.items())), ensure_ascii=False))
     lines.append('RESULT ROSE | giocatori verificati=%d | file TEAM/EXTRA scritti=%d' % (len(proofs), written))
     return lines
 

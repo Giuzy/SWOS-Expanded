@@ -219,6 +219,17 @@ def capture(root, country, world='2627', *, include_bookmark=True):
 def section(root, country, world, name):
     root = Path(root).resolve()
     active = ACTIVE.get()
+    # Read a roster archive only through its existing explicit approval.
+    # This is the same frozen archive used by the legacy C reader.
+    if name in ('approvedExtraSquads', 'approvedClubSquads'):
+        field = {'approvedExtraSquads':'extraSquads', 'approvedClubSquads':'clubSquads'}[name]
+        if active is not None and active[:3] == (root, country, world):
+            record = active[3].get('approvedSquadSources', {}).get(field)
+        else:
+            record = approved_squad_sources(root, country, world, approval(root, country, world)).get(field)
+        if record is None:
+            return {'state':'MISSING_FILE','path':None,'data':None}
+        return dict(deepcopy(record), state='PRESENT')
     if active is not None and active[:3] == (root, country, world):
         doc = active[3]
         if name != 'approval':
@@ -404,6 +415,8 @@ def approved_squad_selftest():
         try:
             p.write_text('{"clubs":[]}',encoding='utf-8')
             assert approved_squad(root,app,'extraSquads')==data
+            assert section(root,'JOR','2627','approvedExtraSquads')['data']==data
+            assert section(root,'JOR','2627','approvedClubSquads')['state']=='MISSING_FILE'
         finally:
             ACTIVE.reset(token)
         assert approved_squad(root,app,'extraSquads')=={'clubs':[]}

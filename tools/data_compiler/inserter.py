@@ -848,9 +848,15 @@ def main():
     ap.add_argument('--menu', action='store_true')
     ap.add_argument('--review', action='store_true', help='Rivedi bozze: P -> V solo con conferma')
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--batch-countries', help='Offline K/R/C preview for catalogued 2627 country codes (comma separated); no publication')
+    ap.add_argument('--apply-verified', action='store_true', help='Explicitly authorized publication of verified batch data after preview; requires --batch-countries')
     ap.add_argument('--years', type=int, default=5, help='CE gate horizon in seasons (default 5; about 40 s per 2 seasons)')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     a = ap.parse_args()
+    if a.apply_verified and not a.batch_countries:
+        ap.error('--apply-verified requires --batch-countries')
+    if a.batch_countries is not None and (a.menu or a.review or a.self_test):
+        ap.error('--batch-countries cannot be combined with menu/review/self-test')
     packets.selftest()
     import normalize
     normalize.selftest()
@@ -908,6 +914,8 @@ def main():
         print('PASS importer publication, annual isolation, matrix and crest integration')
         print('PASS inserter self-test')
         return 0
+    if a.batch_countries is not None:
+        return batch_workflow(a, raw=a.batch_countries)
     if a.review:
         return 0 if review.run(PACKETS) >= 0 else 1
     return operator_session.session(prompt, select_operation,
@@ -919,7 +927,7 @@ def main():
                                     lambda: batch_workflow(a))
 
 
-def batch_workflow(a):
+def batch_workflow(a, raw=None):
     import country_batch
     from matrix_storage import read_matrix
     from operator_ui import group
@@ -928,8 +936,10 @@ def batch_workflow(a):
     valid = {c for c in valid if c and re.fullmatch(r'[A-Z]{3}',c)}
     heading('LOTTO PAESI 2627 - SOLO DATI GIA VERIFICATI')
     ui('SIGLE: '+', '.join(sorted(valid)))
-    raw = prompt('SIGLE SEPARATE DA VIRGOLA / T = TUTTI / 0 = INDIETRO')
-    if raw.strip() == '0':
+    cli = raw is not None
+    if not cli:
+        raw = prompt('SIGLE SEPARATE DA VIRGOLA / T = TUTTI / 0 = INDIETRO')
+    if raw.strip() == '0' and not cli:
         return 0
     try:
         codes = country_batch.countries(raw, valid)
@@ -940,10 +950,29 @@ def batch_workflow(a):
         audit = []
         rc = execute_operation(mode, choice, a, audit=audit)
         return {'rc':rc,'issues':audit}
-    country_batch.run(codes, execute, notify=ui)
+    import publish_files
+    guard = publish_files.snapshot_guard(ROOT, publish_files.BATCH_READ_SET)
+    preview = country_batch.run(codes, execute, notify=ui)
+    try:
+        guard()
+    except OSError as exc:
+        ui('ANTEPRIMA LOTTO NON PIU VALIDA: '+str(exc))
+        return 2
     ui('Anteprima: nessuna certificazione di pubblicazione; controllare blocchi nel log.')
-    if prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
+    if cli:
+        if not a.apply_verified:
+            return 0 if country_batch.preview_ok(preview) else 2
+        if not country_batch.preview_ok(preview):
+            ui('LOTTO BLOCCATO IN ANTEPRIMA: risolvere le lacune o ottenere decisioni esplicite prima di applicare.')
+            return 2
+        ui('PUBBLICAZIONE ESPLICITAMENTE AUTORIZZATA DA --apply-verified.')
+    elif prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
         return 0
+    try:
+        guard()
+    except OSError as exc:
+        ui('ANTEPRIMA LOTTO NON PIU VALIDA: nessuna pubblicazione. '+str(exc))
+        return 2
     result = country_batch.run(codes, execute, apply=True, notify=ui)
     heading('QA WINDOWS - SUITE ISOLATA ESISTENTE')
     qa = country_batch.windows_qa(ROOT)

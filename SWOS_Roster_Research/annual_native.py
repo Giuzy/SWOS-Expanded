@@ -16,6 +16,7 @@ from native_identity_review import native_inventory
 from native_roster_scope import raw_key, active_rows
 from verified_extra_batch import checksum
 from season_config import output_dir, year_value
+import annual_pool
 
 ROOT=Path(__file__).resolve().parents[1]
 SCHEMA='SWOS_ANNUAL_NATIVE_CANDIDATE_1'
@@ -125,13 +126,27 @@ def publish(root,year,*,apply=False):
     prefix=output.relative_to(root).as_posix()
     guard=publish_files.snapshot_guard(root,('data_json/worlds/2627/teams/*.json',
         'data_json/worlds/2627/squad_extras/*.json','data_json/worlds/2627/competitions/team_files.json',
+        'data_json/worlds/2627/'+annual_pool.POOL,
         'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',prefix+'/**/*.json')+
         tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(2027,year+1)))
     inventory=native_inventory(root);projection=plan_edition(root,year,inventory)
     result={'researchYear':year,'scope':'NATIVE_FORMAT_CANDIDATE_NOT_GAME_WORLD','path':prefix,'written':0,
             'registrationState':projection['state'],'reviewedRegistrations':len(projection['ready'])}
-    if projection['state']!='VERIFIED_RESEARCH_PARTIAL':
+    if projection['state'] not in ('VERIFIED_RESEARCH_PARTIAL','MISSING_REVIEWED_DECISIONS'):
         return dict(result,status='BLOCKED',reason=projection['state'])
+    documents=read_decisions(root,year)
+    try:
+        pool_doc,pool_index=annual_pool.inventory(root,inventory)
+        pool_out,pool_ids=annual_pool.stage(pool_doc,pool_index,documents,year)
+        for y in range(2027,year):
+            _, prior_pools=annual_pool.stage(pool_doc,pool_index,read_decisions(root,y),y)
+            if set(prior_pools)-set(pool_ids):raise ValueError('MISSING_CURRENT_REVIEW_OF_PRIOR_POOL_ROSTER')
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        return dict(result,status='BLOCKED',reason=str(exc))
+    if not pool_ids and projection['state']!='VERIFIED_RESEARCH_PARTIAL':
+        return dict(result,status='BLOCKED',reason=projection['state'])
+    if not projection['ready'] and any(d.get('nativeRosters') for d in documents.values()):
+        return dict(result,status='BLOCKED',reason='MISSING_REVIEWED_NATIVE_REGISTRATIONS')
     # A previous reviewed identity cannot disappear and silently revert to 2026.
     current={(r['source'],r['sourceId']) for r in projection['ready']}
     prior=set()
@@ -143,11 +158,12 @@ def publish(root,year,*,apply=False):
     def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
     def load(name):return {p.name:read(p) for p in sorted((base/name).glob('*.json'))}
     try:
-        td,xd,clubs=stage(inventory,projection,read_decisions(root,year),load('teams'),load('squad_extras'),
-                          read(base/'competitions/team_files.json'),year)
+        td,xd,clubs=stage(inventory,projection,documents,load('teams'),load('squad_extras'),
+                          read(base/'competitions/team_files.json'),year) if projection['ready'] else ({},{},[])
     except (ValueError,TypeError,KeyError,AttributeError) as exc:
         return dict(result,status='BLOCKED',reason=str(exc))
     docs={f'{prefix}/{folder}/{file}':native_clubs.encode(d) for folder,group in (('teams',td),('squad_extras',xd)) for file,d in group.items()}
+    if pool_ids:docs[prefix+'/'+annual_pool.POOL]=native_clubs.encode(pool_out)
     manifest={'schema':SCHEMA,'researchYear':year,'formatWorld':'2627','scope':result['scope'],
               'clubs':clubs,'registrations':projection['ready'],
               'rosterReviews':[r for d in read_decisions(root,year).values() for r in d.get('nativeRosters',[])],
@@ -155,15 +171,19 @@ def publish(root,year,*,apply=False):
                            for folder,group in (('teams',td),('squad_extras',xd)) for file in sorted(group)
                            if (base/folder/file).is_file()},
               'files':{p[len(prefix)+1:]:hashlib.sha256(b).hexdigest() for p,b in sorted(docs.items())}}
+    if pool_ids:
+        manifest['poolIds']=pool_ids
+        manifest['poolRosterReviews']=[r for d in documents.values() for r in d.get('nativePoolRosters',[])]
+        manifest['baseFiles'][annual_pool.POOL]=hashlib.sha256((base/annual_pool.POOL).read_bytes()).hexdigest()
     docs[prefix+'/manifest.json']=native_clubs.encode(manifest)
     guard()
     # Do not silently overwrite a different reviewed candidate or leave old files.
     existing={p.relative_to(root).as_posix() for p in output.rglob('*') if p.is_file()}
     if existing and (existing!=set(docs) or any((root/p).read_bytes()!=data for p,data in docs.items())):
         return dict(result,status='BLOCKED',reason='EXISTING_NATIVE_CANDIDATE_DIFFERS')
-    if not apply:return dict(result,status='PREVIEW',clubs=clubs,files=len(docs))
+    if not apply:return dict(result,status='PREVIEW',clubs=clubs,poolIds=pool_ids,files=len(docs))
     written=publish_files.publish(docs,root,guard=guard)
-    return dict(result,status='PUBLISHED_CANDIDATE' if written else 'ALREADY_CURRENT',clubs=clubs,files=len(docs),written=written)
+    return dict(result,status='PUBLISHED_CANDIDATE' if written else 'ALREADY_CURRENT',clubs=clubs,poolIds=pool_ids,files=len(docs),written=written)
 
 
 def selftest():
@@ -224,6 +244,36 @@ def selftest():
         put(folder/'ENG.json',eng)
         assert publish(root,2028)['status']=='BLOCKED'
         assert all(p.read_bytes()==b for p,b in before.items())
+    with TemporaryDirectory() as td:
+        root=Path(td);base=root/'data_json/worlds/2627'
+        team('ENG','a',8)
+        put(base/'competitions/team_files.json',{})
+        put(root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',{'records':[{'fifa':'ENG','expanded':{'nationality':8},'source':{'team_file':8}}]})
+        def packed(i):return (bytes([8,0,i+1])+('POOL '+str(i)).encode().ljust(23,b'\0')+bytes([(0 if i==0 else 6)<<5])).ljust(38,b'\0').hex()
+        pool={'schema':1,'world':'2627','roster_template':{'id':'TEST_ZERO','player':{'name':'TEST','price':0,'skills':[0]*7,'stats':[0]*4}},
+              'clubs':[{'pool_id':1,'key':'8:99','proposed_native_file':8,
+              'proposed_native_ordinal':98,'country':8,'name':'POOL','native_name':'POOL','home_pyramid_division':1,'identity_status':'REAL_NAME_REAL_PLAYERS',
+              'administrative_test':False,'roster':{'template':'TEST_ZERO','base_slots':16,
+              'real_players':[{'slot':i,'record':packed(i)} for i in range(16)],'extra_players':[packed(16)]}}]}
+        put(base/annual_pool.POOL,pool);before=(base/annual_pool.POOL).read_bytes()
+        _,idx=annual_pool.inventory(root,native_inventory(root));old=idx[1];assert not old['issues']
+        slots=[{'sourceSlot':i,'sha256':old['slots'][i]['sha256'],'shirt':({1:17,16:2}.get(i,i+1))} for i in range(17)]
+        r={'poolId':1,'poolKey':'8:99','expectedRowSha256':old['expectedRowSha256'],'state':'V',
+           'cutoff':'2027-07-01','membershipEvidence':'synthetic same roster','sources':[{'ref':'synthetic'}],'slots':slots}
+        decision={'schema':DECISION_SCHEMA,'country':'ENG','researchYear':2027,'approvedBy':'synthetic','registrations':[],'nativePoolRosters':[r]}
+        file=decision_directory(root,2027)/'ENG.json';put(file,decision)
+        preview=publish(root,2027);assert preview['status']=='PREVIEW' and preview['poolIds']==[1] and preview['files']==2,preview
+        assert publish(root,2027,apply=True)['written']==2
+        candidate=root/preview['path']/annual_pool.POOL;after=json.loads(candidate.read_text())
+        changed=bytes.fromhex(after['clubs'][0]['roster']['real_players'][1]['record'])
+        assert changed[2]==17 and changed[:2]+changed[3:]==bytes.fromhex(packed(1))[:2]+bytes.fromhex(packed(1))[3:]
+        assert publish(root,2027,apply=True)['written']==0 and (base/annual_pool.POOL).read_bytes()==before
+        for bad in (dict(r,expectedRowSha256='stale'),dict(r,slots=slots[:-1]),dict(r,slots=[slots[1],slots[0]]+slots[2:]),dict(r,poolKey='8:98')):
+            put(file,dict(decision,nativePoolRosters=[bad]));assert publish(root,2027,apply=True)['status']=='BLOCKED'
+        put(file,dict(decision,nativeRosters=[{'clubKey':'a'}]));assert publish(root,2027)['status']=='BLOCKED'
+        put(file,decision);assert publish(root,2028)['status']=='BLOCKED'
+        assert (base/annual_pool.POOL).read_bytes()==before
+    print('PASS annual packed pool candidate: exact slot witness, preserved slot identities, candidate-only publication/no-op, stale and incomplete blocked')
     print('PASS annual native candidate: explicit transfer swap, stable UUIDs, checksum, preview, publication, no-op and blocked incomplete/revised data')
 
 

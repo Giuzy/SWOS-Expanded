@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native","annual-pool-review"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -111,6 +111,22 @@ def main():
             emit(country_operational.reference_review(Path(__file__).resolve().parents[2],a.target.upper(),a.world,
                                                         review=review,apply=a.apply))
         except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
+    if a.command=="annual-pool-review":
+        if a.country or a.year is not None or a.world!="2627":p.error("annual-pool-review requires --world 2627, optional FIFA code")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-pool-review requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        folder=str(root/'SWOS_Roster_Research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        from native_identity_review import native_inventory
+        from annual_pool import review
+        try:
+            if a.target:country_data.scope(a.target.upper(),'2627')
+            native=native_inventory(root)
+            if native is None:raise ValueError('missing native baseline')
+            emit(review(root,native,a.target.upper() if a.target else None))
+        except (ValueError,TypeError,KeyError,OSError) as exc:
             emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
         return
     if a.year is not None and a.command not in ("annual-review","annual-registration","annual-native"):p.error("--year requires annual-review, annual-registration or annual-native")

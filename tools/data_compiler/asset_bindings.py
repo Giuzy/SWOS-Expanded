@@ -55,6 +55,9 @@ def native_targets(root,country,*,with_labels=False):
             key='league:%d:%d:%d'%(c['team_number'],c['comp_id'],d)
             add(key,{'leagueId':row['id'],'countryNumber':c['team_number'],'compId':c['comp_id'],'division':d},
                 row['divisions'][d].get('name') or row.get('id'))
+    for key in list(targets):
+        if key.startswith(('ce:','league:')):
+            add('trophy:'+key,deepcopy(targets[key]),labels[key])
     return (targets,labels) if with_labels else targets
 
 
@@ -80,8 +83,13 @@ def plan(root,country,bindings,targets,manifest,read_section):
             value=field['value']; cid=value['sourceId']; rel=value['crestFile']; digest=value['crestSha256']
             if not isinstance(value.get('source'),str) or not value['source'].strip() or not isinstance(cid,str) or not cid.isdigit():
                 raise ValueError('invalid source identity')
-            validator=stored_crest if key.startswith('club:') else stored_competition_crest
-            if not validator(root/ROSTER,rel,digest,country,cid):
+            kind=value.get('assetKind','trophy' if key.startswith('trophy:') else
+                           'clubCrest' if key.startswith('club:') else 'competitionCrest')
+            allowed=({'trophy','genericTrophy'} if key.startswith('trophy:') else
+                     {'clubCrest'} if key.startswith('club:') else {'competitionCrest'})
+            if kind not in allowed:raise ValueError('asset kind does not match native target')
+            folder={'clubCrest':'crests','competitionCrest':'competition_crests','trophy':'trophies','genericTrophy':'generic_trophies'}[kind]
+            if not stored_crest(root/ROSTER,rel,digest,country,cid,_folder=folder):
                 raise ValueError('local source raster missing, wrong owner or corrupt')
             source=(root/ROSTER/rel).resolve()
             data=source.read_bytes()
@@ -91,6 +99,7 @@ def plan(root,country,bindings,targets,manifest,read_section):
             destination=DEST+'/images/'+digest+source.suffix
             entry={'country':country,'identity':targets[key],'source':value['source'],'sourceId':cid,
                    'file':destination,'sha256':digest,'sources':deepcopy(field['sources'])}
+            if key.startswith('trophy:'):entry['assetKind']=kind
             old=result['bindings'].get(key)
             if old is not None and not verified_inputs.same_value(old,entry):
                 raise ValueError('existing asset binding differs; preserve and review')
@@ -134,7 +143,10 @@ def reviewed_selections(doc, approval, targets, assets, request):
                 not verified_inputs.same_value(choice.get('identity'),targets[key])):
             raise ValueError('duplicate or changed native crest target')
         seen.add(key)
-        kind='clubCrest' if key.startswith('club:') else 'competitionCrest'
+        kind='trophy' if key.startswith('trophy:') else 'clubCrest' if key.startswith('club:') else 'competitionCrest'
+        if choice.get('assetKind',kind)!=kind:
+            if kind=='trophy' and choice['assetKind']=='genericTrophy':kind='genericTrophy'
+            else:raise ValueError('asset kind does not match native target')
         matches=[a for a in assets if a['kind']==kind and a.get('source')==choice.get('source') and a.get('sourceId')==choice.get('sourceId')]
         if (len(matches)!=1 or matches[0]['state']!='LOCAL_VALID' or
                 not isinstance(choice.get('sha256'),str) or matches[0].get('sha256')!=choice['sha256']):
@@ -143,6 +155,7 @@ def reviewed_selections(doc, approval, targets, assets, request):
         if set(refs)!={'crestFile','crestSha256'}:raise ValueError('missing original crest evidence references')
         field={'state':'V','value':{'source':asset['source'],'sourceId':asset['sourceId']},
                'valueRefs':deepcopy(refs),'sources':[{'ref':request['reviewedBy']}]}
+        if key.startswith('trophy:'):field['value']['assetKind']=kind
         entry={'key':key,'identity':deepcopy(targets[key]),'crest':field}
         if key in by_key:
             # Never replace a different decision, including its provenance.
@@ -161,7 +174,9 @@ def review(root,country,*,request=None,apply=False):
     from country_data import ROSTER
     root=Path(root).resolve()
     guard=publish_files.snapshot_guard(root,publish_files.CE_READ_SET+(
-        ROSTER+'/crests/**/*',ROSTER+'/competition_crests/**/*',DEST+'/manifest.json',
+        ROSTER+'/crests/**/*.png',ROSTER+'/crests/**/*.jpg',ROSTER+'/crests/**/*.webp',
+        ROSTER+'/competition_crests/**/*.png',ROSTER+'/competition_crests/**/*.jpg',ROSTER+'/competition_crests/**/*.webp',
+        ROSTER+'/trophies/**/*.png',ROSTER+'/generic_trophies/**/*.png',DEST+'/manifest.json',
         DEST+'/images/*.png',DEST+'/images/*.jpg',DEST+'/images/*.webp')) if apply else None
     doc=country_operational.capture(root,country,'2627',include_bookmark=False)
     approval=country_operational.generate_approval(doc)
@@ -200,7 +215,9 @@ def run(root,country,apply,domains):
     approval=country_operational.approval(root,country) or {}
     if not approval.get('crestBindings'):return []
     guard=publish_files.snapshot_guard(root,publish_files.CE_READ_SET+(
-        ROSTER+'/crests/**/*',ROSTER+'/competition_crests/**/*',DEST+'/manifest.json',
+        ROSTER+'/crests/**/*.png',ROSTER+'/crests/**/*.jpg',ROSTER+'/crests/**/*.webp',
+        ROSTER+'/competition_crests/**/*.png',ROSTER+'/competition_crests/**/*.jpg',ROSTER+'/competition_crests/**/*.webp',
+        ROSTER+'/trophies/**/*.png',ROSTER+'/generic_trophies/**/*.png',DEST+'/manifest.json',
         DEST+'/images/*.png',DEST+'/images/*.jpg',DEST+'/images/*.webp')) if apply else None
     approval=country_operational.approval(root,country) or {}
     bindings=approval.get('crestBindings',[])
@@ -213,6 +230,8 @@ def run(root,country,apply,domains):
     manifest=read(mf) if mf.exists() else {'schema':SCHEMA,'world':'2627','bindings':{}}
     docs,lines=plan(root,country,bindings,native_targets(root,country),manifest,
                     lambda section:country_operational.section(root,country,'2627',section)['data'])
+    if any(line.startswith('BLOCKED ') for line in lines):
+        docs={}  # no partial publication of a reviewed asset batch
     written=publish_files.publish(docs,root,guard=guard) if apply and docs else 0
     return ['CREST '+line for line in lines]+['RESULT CREST | files planned=%d | written=%d | renderer not connected'%(len(docs),written)]
 
@@ -301,4 +320,33 @@ def selftest():
         assert p.read_bytes()==png and legacy.read_bytes()==before
         req['expectedApprovalSha256']=review(root,'ECU')['expectedApprovalSha256']
         assert review(root,'ECU',request=req,apply=True)['status']=='ALREADY_CURRENT'
+        # Exercise specific competition trophy AND logo through the actual C writer.
+        from local_asset_pack import Pack,index,stage,REVIEW_SCHEMA as PACK_REVIEW
+        put(base+'competitions/ce_competitions.json',{'competitions':[{'id':7,'country':50,'packet_key':'fixture','name':'EXAMPLE CUP'}]})
+        folder=root/'external_pack';folder.mkdir()
+        (folder/'config.xml').write_text('<record><record from="42" to="graphics/pictures/comp/42/logo"/>'
+            '<record from="cup" to="graphics/pictures/comp/42/trophy"/></record>')
+        # Different intact raster content, not a reuse of the club logo.
+        logo=png.replace(chunk(b'IDAT',zlib.compress(b'\0\0\0\0')),chunk(b'IDAT',zlib.compress(b'\0\1\0\0')))
+        cup=png.replace(chunk(b'IDAT',zlib.compress(b'\0\0\0\0')),chunk(b'IDAT',zlib.compress(b'\0\0\1\0')))
+        (folder/'42.png').write_bytes(logo);(folder/'cup.png').write_bytes(cup)
+        pack=Pack(folder)
+        try:
+            sel=stage(root,pack,{'schema':PACK_REVIEW,'world':'2627','country':'ECU','pack':folder.name,
+                                 'reviewedBy':'synthetic review','selections':index(pack)['assets']})
+            assert stage(root,pack,sel,apply=True)['written']==3
+        finally:pack.close()
+        preview=review(root,'ECU');targets={x['key']:x['identity'] for x in preview['targets']}
+        req={k:preview[k] for k in ('schema','country','world','expectedApprovalSha256')}
+        req.update(reviewedBy='synthetic operator',selections=[{'key':k,'identity':targets[k],
+                   'source':'FM_GRAPHICS','sourceId':'42','sha256':sha256(raw).hexdigest()}
+                   for k,raw in (('ce:7',logo),('trophy:ce:7',cup))])
+        assert review(root,'ECU',request=req)['status']=='PREVIEW_REVIEWED_BINDINGS'
+        assert review(root,'ECU',request=req,apply=True)['status']=='SAVED_REVIEWED_BINDINGS'
+        assert 'written=3' in run(root,'ECU',True,{'C'})[-1]
+        assert 'written=0' in run(root,'ECU',True,{'C'})[-1]
+        mf=read(root/DEST/'manifest.json')['bindings']
+        assert set(mf)=={'club:a','ce:7','trophy:ce:7'} and mf['trophy:ce:7']['assetKind']=='trophy'
+        assert (root/mf['ce:7']['file']).read_bytes()==logo and (root/mf['trophy:ce:7']['file']).read_bytes()==cup
+        assert mf['ce:7']['file']!=mf['trophy:ce:7']['file'] and legacy.read_bytes()==before
     print('PASS native crest projection: exact identity, local bytes, no-op, wrong owner and duplicates')

@@ -1,0 +1,97 @@
+"""Reviewed future packed-pool candidate; never allocate player UUIDs or move clubs."""
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+import hashlib
+import json
+from annual_registration import cutoff_day, evidence, sources
+from native_roster_scope import national_scope
+
+POOL = 'competitions/bottom_pools.json'
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                    separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+
+def inventory(root, native):
+    """Use exact existing pool ID/raw slot; labels and packed records are not person IDs."""
+    root = Path(root); base = root/'data_json/worlds/2627'
+    path = base/POOL
+    if not path.is_file():return None, {}
+    def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+    doc = read(path)
+    if (doc.get('schema'), doc.get('world')) != (1, '2627') or not isinstance(doc.get('clubs'), list):
+        raise ValueError('invalid packed pool baseline')
+    _, associations = national_scope(read(root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')['records'],
+                                     read(base/'competitions/team_files.json'))
+    active = {r['stableClub'] for r in native['clubs'].values()}
+    ids, raws, keys = {}, set(), set()
+    for row in doc['clubs']:
+        pid, file, ordinal = (row[k] for k in ('pool_id', 'proposed_native_file', 'proposed_native_ordinal'))
+        key = row['key']; raw = f'{file}:{ordinal+1}'
+        if (type(pid) is not int or pid <= 0 or pid in ids or raw in raws or key in keys or raw in active
+                or type(file) is not int or not 0 <= file < 255 or 80 <= file <= 85
+                or type(ordinal) is not int or not 0 <= ordinal < 256):
+            raise ValueError('duplicate or invalid packed pool identity: '+str(key))
+        raws.add(raw); keys.add(key)
+        codes = associations.get(row['country'], set()); cc = next(iter(codes)) if len(codes)==1 else None
+        roster = row['roster']; slots = {}
+        for slot, encoded in [(r['slot'], r['record']) for r in roster.get('real_players', [])]+list(enumerate(roster.get('extra_players', []),16)):
+            if type(slot) is not int or not 0 <= slot < 30 or slot in slots or not isinstance(encoded,str):
+                raise ValueError('invalid packed pool slot: '+key)
+            b = bytes.fromhex(encoded)
+            if len(b)!=38 or b[0]>=224:raise ValueError('invalid packed pool record: '+key)
+            slots[slot] = {'slot':slot,'sha256':hashlib.sha256(b).hexdigest(),'record':encoded,
+                           'name':b[3:26].split(b'\0')[0].decode('ascii'),'shirt':b[2]}
+        issues=[]
+        if cc is None:issues.append('COUNTRY_UNRESOLVED')
+        if row.get('administrative_test') is not False or row.get('identity_status')!='REAL_NAME_REAL_PLAYERS':issues.append('CLUB_REVIEW_REQUIRED')
+        if roster.get('base_slots')!=16 or roster.get('template')!='TEST_ZERO' or set(slots)!=set(range(len(slots))) or not 16<=len(slots)<=30:issues.append('INCOMPLETE_ROSTER')
+        if any(s['name'] in ('','TEST') or not 1<=s['shirt']<=99 for s in slots.values()):issues.append('UNREVIEWED_OR_INVALID_PLAYER')
+        if len({s['name'] for s in slots.values()})!=len(slots) or len({s['shirt'] for s in slots.values()})!=len(slots):issues.append('AMBIGUOUS_ROSTER')
+        ids[pid]={'poolId':pid,'poolKey':key,'rawClub':raw,'country':cc,'name':row['name'],
+                  'expectedRowSha256':digest(row),'slots':slots,'issues':issues}
+    return doc,ids
+
+
+def review(root,native,country=None):
+    _, rows=inventory(root,native)
+    out=[dict(r,slots=[{k:v for k,v in s.items() if k!='record'} for s in r['slots'].values()])
+         for r in rows.values() if country is None or r['country']==country]
+    return {'scope':'PACKED_POOL_REVIEW_NOT_PERSON_IDENTITY','pools':out,'counts':dict(Counter(
+        'BLOCKED' if r['issues'] else 'REVIEW_REQUIRED' for r in out))}
+
+
+def stage(doc, index, documents, year):
+    """Full reviewed same-slot roster/shirts only. Slot-derived IDs must not move."""
+    out=deepcopy(doc); selected=set()
+    for cc, decision in sorted(documents.items()):
+        reviews=decision.get('nativePoolRosters',[])
+        if not isinstance(reviews,list):raise ValueError('nativePoolRosters must be a list')
+        for row in reviews:
+            if not isinstance(row,dict):raise ValueError('invalid pool roster review')
+            pid=row.get('poolId'); old=index.get(pid)
+            if (type(pid) is not int or not old or pid in selected or old['issues'] or old['country']!=cc
+                    or row.get('poolKey')!=old['poolKey'] or row.get('expectedRowSha256')!=old['expectedRowSha256']
+                    or row.get('state')!='V' or row.get('cutoff')!=cutoff_day(year).isoformat()):
+                raise ValueError('incomplete, stale, duplicate or foreign pool roster review: '+str(pid))
+            sources(row.get('sources'));evidence(row.get('membershipEvidence'))
+            slots=row.get('slots')
+            if not isinstance(slots,list) or len(slots)!=len(old['slots']):raise ValueError('complete same-club pool order required')
+            records=[];seen=set();shirts=set()
+            for position, choice in enumerate(slots):
+                if not isinstance(choice,dict):raise ValueError('invalid pool slot selection')
+                slot=choice.get('sourceSlot'); shirt=choice.get('shirt'); src=old['slots'].get(slot)
+                if (type(slot) is not int or slot!=position or not src or slot in seen or choice.get('sha256')!=src['sha256']
+                        or type(shirt) is not int or not 1<=shirt<=99 or shirt in shirts):
+                    raise ValueError('changed/duplicate pool record or shirt')
+                b=bytearray.fromhex(src['record']);b[2]=shirt
+                records.append(b);seen.add(slot);shirts.add(shirt)
+            if records[0][26]>>5 != 0:raise ValueError('pool base first slot must be goalkeeper')
+            target=next(r for r in out['clubs'] if r['pool_id']==pid)['roster']
+            target['real_players']=[{'slot':i,'record':b.hex()} for i,b in enumerate(records[:16])]
+            target['extra_players']=[b.hex() for b in records[16:]]
+            selected.add(pid)
+    return out,sorted(selected)

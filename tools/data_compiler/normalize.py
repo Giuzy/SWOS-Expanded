@@ -183,6 +183,38 @@ def _next_entrants(c, n_participants, late_phase):
     return out, unmapped
 
 
+def cup_phase_match(legs, rule):
+    """Normalize only explicitly documented KO deciders; no implicit shootout."""
+    m, gaps = {'legs': legs}, []
+    if not isinstance(rule, dict):
+        return m, ['invalid phase match rules']
+    # With exactly two ordinary legs, one win each or two draws is the only
+    # points tie; aggregate goal difference then decides identically to CE.
+    derived = {}
+    if 'tieBreak' in rule:
+        if legs == 2 and rule['tieBreak'] == ['MATCH_POINTS', 'AGGREGATE_GOAL_DIFF', 'EXTRA_TIME', 'PENALTIES']:
+            derived = {'extraTime': True, 'penalties': True}
+        else:
+            gaps.append('unmapped phase tie-break sequence')
+    for key, dst in (('extraTime', 'extra_time'), ('penalties', 'penalties'), ('awayGoals', 'away_goals')):
+        if key == 'awayGoals' and legs == 1:
+            if key in rule and rule[key] is not False:
+                gaps.append('away goals in single-leg phase')
+            continue
+        value = rule.get(key, derived.get(key))
+        if type(value) is not bool or (key in derived and derived[key] != value):
+            gaps.append('missing, invalid or conflicting phase rule: ' + key)
+        else:
+            m[dst] = int(value)
+    if 'extraTimeMinutes' in rule and (rule['extraTimeMinutes'] != [15, 15] or m.get('extra_time') != 1):
+        gaps.append('extra-time duration not equivalent to OG 15+15')
+    if m.get('penalties') == 0:
+        gaps.append('knockout without terminal penalties needs explicit supported decider')
+    for key in sorted(set(rule) - {'extraTime', 'penalties', 'awayGoals', 'tieBreak', 'extraTimeMinutes'} - MATCH_LIMIT_METADATA):
+        gaps.append('unmapped phase rule: ' + key)
+    return m, gaps
+
+
 def _cup(c, root=None):
     out, unmapped, sources = {}, {}, []
     for k, v in (c.get('sources') or {}).items():
@@ -202,13 +234,10 @@ def _cup(c, root=None):
         if legs not in (1, 2):
             un.append('phase %s: legs %r' % (ph.get('phase'), legs))
             continue
-        rule = mr.get('singleLeg' if legs == 1 else 'twoLeg') or {}
-        m = {'legs': legs}
-        if legs == 1:
-            m['extra_time'] = 1 if rule.get('extraTime') else 0
-        if legs == 2 and rule.get('awayGoals') is False:
-            m['away_goals'] = 0
-        m['penalties'] = 1 if (rule.get('penalties') or legs == 2) else 0
+        rule = mr.get('singleLeg' if legs == 1 else 'twoLeg', {})
+        m, issues = cup_phase_match(legs, rule)
+        if issues:
+            unmapped.setdefault('regulation', []).extend('phase %s: %s' % (ph.get('phase'), issue) for issue in issues)
         pairing, extra, unmet = _phase_pairing(ph, groups_ok, late_ok)
         un += ['phase %s: %s' % (ph.get('phase'), u) for u in unmet]
         phases.append(dict({'kind': 'KNOCKOUT', 'pairing': pairing, 'match': m}, **extra))
@@ -269,10 +298,12 @@ def _cup(c, root=None):
         out['participants']['next_entrants'] = nxt
     if nxt_un:
         unmapped.setdefault('participants', []).extend(nxt_un)
-    match, gaps = match_limit_values({k: v for k, v in mr.items() if k not in ('singleLeg', 'twoLeg')},
+    match, gaps = match_limit_values({k: v for k, v in mr.items() if k not in ('singleLeg', 'twoLeg', 'unusedSubsCarryIntoET')},
                                     required=('bench', 'subs', 'windows'))
+    if 'unusedSubsCarryIntoET' in mr and (mr['unusedSubsCarryIntoET'] is not True or not match.get('windows')):
+        gaps.append('unused substitutions carry rule not equivalent to OG cumulative ET allowance')
     if gaps:
-        unmapped['regulation'] = gaps
+        unmapped.setdefault('regulation', []).extend(gaps)
     if match:
         match['discipline'] = 1
         match['provenance'] = 'VERIFIED'   # CE vocabulary VERIFIED|GAME_TEMPLATE|OG_NATIVE; the packet state still gates publication
@@ -656,7 +687,7 @@ def selftest():
                      'publishedWindow': ['2026-08-14', '2026-08-16'], 'draw': 'open draw'},
                     {'phase': 'F', 'legs': 2, 'ties': 1, 'dates': ['2027-03-17', '2027-03-31']}],
          'totalMatches': 3, 'matchRules': {'singleLeg': {'extraTime': False, 'penalties': True},
-                                           'twoLeg': {'awayGoals': False}, 'bench': 7, 'substitutions': 5,
+                                           'twoLeg': {'awayGoals': False, 'extraTime': True, 'penalties': True}, 'bench': 7, 'substitutions': 5,
                                            'windows': 3, 'halfTimeFree': True},
          'participantUuids': ['a', 'b'], 'participants': 2, 'edition': '2026/27', 'displayName': 'Test Cup',
          'nativeLeagueSelector': {'country': 20}, 'calendar': {'seasonChangeTemplate': '08-13'},
@@ -672,6 +703,20 @@ def selftest():
     assert v['participants']['first_edition']['entrants'][0]['club'] == '20:1' and 'format' not in un
     assert v['identity']['type'] == 1 and src[0]['ref'] == 'x'
     assert v['regulation']['match']['halftime_free'] == 1 and 'regulation' not in un
+    rule = {'tieBreak': ['MATCH_POINTS', 'AGGREGATE_GOAL_DIFF', 'EXTRA_TIME', 'PENALTIES'],
+            'awayGoals': False, 'extraTimeMinutes': [15, 15]}
+    assert cup_phase_match(2, rule) == ({'legs':2, 'extra_time':1, 'penalties':1, 'away_goals':0}, [])
+    for broken_rule in (dict(rule, penalties=False), dict(rule, extraTimeMinutes=[10,10]),
+                        dict(rule, replay=True), {'awayGoals':False}, dict(rule, tieBreak=['DRAW'])):
+        assert cup_phase_match(2, broken_rule)[1]
+    assert cup_phase_match(1, {'extraTime':False,'penalties':False})[1]
+    from copy import deepcopy
+    carried = deepcopy(c)
+    carried['matchRules']['unusedSubsCarryIntoET'] = True
+    assert 'regulation' not in _cup(carried, root)[1]
+    carried['matchRules']['unusedSubsCarryIntoET'] = False
+    assert 'regulation' in _cup(carried, root)[1]
+
     from copy import deepcopy
     card = deepcopy(c)
     card['matchRules'].update(halftimeFree=True, matchSquadMaximum=18, extraTimeAdditionalSub=1,

@@ -147,7 +147,7 @@ def value_digest(value):
 def resolve_reviewed_ref(ref, read_section, name):
     if (not isinstance(ref, dict) or set(ref) != {'section', 'path', 'sha256'}
             or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval',
-                                      'approvedExtraSquads', 'approvedClubSquads')
+                                      'approvedExtraSquads', 'approvedClubSquads', 'localAssets')
             or not isinstance(ref['path'], list) or not ref['path']
             or ref['path'][0] == 'nativeImportPackets'):
         raise ValueError('invalid reviewed value reference ' + name)

@@ -10,7 +10,7 @@ from pathlib import Path
 SCHEMA = 'SWOS_COUNTRY_VIEW_1'
 MATRIX = 'docs/competition_research/closure/AUTOMATIC_INSERTION.json'
 ROSTER = 'SWOS_Roster_Research/results_2627'
-SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist', 'evidenceLinks')
+SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist', 'evidenceLinks', 'localAssets')
 
 
 def scope(country, world):
@@ -30,6 +30,8 @@ def section_path(country, world, section):
         return None  # current roster/dossier paths are explicitly 2627 only
     if section == 'structure':
         return f'docs/competition_research/structures/{world}/{country}.json'
+    if section == 'localAssets':
+        return f'{ROSTER}/local_assets/{country}.json'
     if section == 'evidenceLinks':
         return f'{ROSTER}/evidence_links/{country}.json'
     if section == 'bookmarkWorklist':
@@ -71,6 +73,9 @@ def read_section(root, country, world, section):
     if section == 'evidenceLinks' and ((obj.get('schema'), obj.get('country'), obj.get('world')) !=
             ('SWOS_EVIDENCE_LINKS_1', country, world) or not isinstance(obj.get('links'), list)):
         raise ValueError('Invalid evidence link file: ' + relative)
+    if section == 'localAssets' and ((obj.get('schema'), obj.get('country'), obj.get('world')) !=
+            ('SWOS_LOCAL_GRAPHICS_ASSETS_1', country, world) or not isinstance(obj.get('assets'), dict)):
+        raise ValueError('Invalid local graphics assets: ' + relative)
     if section == 'clubCandidates' and not isinstance(obj.get('clubs'), list):
         raise ValueError('Invalid club candidates: ' + relative)
     result = {'state': 'PRESENT', 'path': relative,

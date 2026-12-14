@@ -47,6 +47,7 @@ REVIEW_READ_SET = MATRIX_READ_SET + (
     'docs/competition_research/closure/countries/2627/*.json',
     'SWOS_Roster_Research/results_2627/competition_candidates/*.json',
     'SWOS_Roster_Research/results_2627/evidence_links/*.json',
+    'SWOS_Roster_Research/results_2627/local_assets/*.json',
     'docs/competition_research/bindings/2627/*.json',
     'SWOS_Roster_Research/results_2627/countries/*.json',
     'SWOS_Roster_Research/results_2627/import_candidates/clubs/*.json',
@@ -87,6 +88,8 @@ BATCH_READ_SET = CE_READ_SET + (
     'SWOS_Roster_Research/results_2627/sources/bookmark_gaps/*.json',
     'SWOS_Roster_Research/results_2627/crests/**/*',
     'SWOS_Roster_Research/results_2627/competition_crests/**/*',
+    'SWOS_Roster_Research/results_2627/trophies/**/*.png',
+    'SWOS_Roster_Research/results_2627/generic_trophies/**/*.png',
     'assets/crests/2627/**/*',
 )
 

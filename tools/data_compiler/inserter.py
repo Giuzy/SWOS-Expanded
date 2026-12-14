@@ -912,8 +912,9 @@ def main():
             coaches.load(w)
     if a.self_test:
         import publish_files, roster_storage, annual_delta, annual_native, efem_assets
-        import country_data, country_gaps, asset_bindings
+        import country_data, country_gaps, asset_bindings, local_asset_pack
         asset_bindings.selftest()
+        local_asset_pack.selftest()
         publish_files.selftest()
         roster_storage.selftest()
         annual_delta.selftest()

@@ -203,6 +203,21 @@ def crest_inventory(root, doc):
                         else 'LOCAL_VALID' if local else 'URL_ONLY' if len(item['urls'])==1 else 'URL_CONFLICT')
         if len(local)==1 and not item['invalid']:asset.update(next(iter(local.values())))
         assets.append(asset)
+    # Explicit pack source selections are separate from EFEM/FM web evidence.
+    folders={'clubCrest':'crests','competitionCrest':'competition_crests','trophy':'trophies','genericTrophy':'generic_trophies'}
+    local=(doc['sections'].get('localAssets',{}).get('data') or {}).get('assets',{})
+    for key,row in sorted(local.items()):
+        kind,uid=row.get('kind'),row.get('sourceId')
+        if kind not in folders or key!=kind+':'+str(uid) or row.get('source')!='FM_GRAPHICS':
+            raise ValueError('invalid local pack asset identity: '+key)
+        rel,digest=row.get('crestFile'),row.get('crestSha256')
+        valid=stored_crest(out,rel,digest,cc,uid,_folder=folders[kind])
+        asset={'kind':kind,'source':'FM_GRAPHICS','sourceId':uid,'state':'LOCAL_VALID' if valid else 'LOCAL_INVALID',
+               'scope':'SOURCE_ASSET_NOT_NATIVE_BINDING','pack':row.get('pack'),'member':row.get('member')}
+        if valid:
+            asset.update(file=rel,sha256=digest,reviewValueRefs={k:review_ref('localAssets',['assets',key,k],row[k])
+                         for k in ('crestFile','crestSha256')})
+        assets.append(asset)
     return assets
 
 

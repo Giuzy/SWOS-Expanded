@@ -48,7 +48,7 @@ int main(void)
     ExpPid_UndoEvent(1003);                                       /* durable save failed */
     ExpPid_Stats(pa,0,EXP_PID_KIND_CLUB,&a,&g);assert(a==1 && g==1);
     /* persistence: PD01 + PI01 in one text, keys by person id */
-    {   const ExpPdRules q={2,{3,5},5,1};
+    {   const ExpPdRules q={.nthr=2,.thr={3,5},.each_after=5,.red_matches=1};
         ExpPdCard y={0,0x80000000u|pa,1,0};
         uint8_t ya,sy,sr;
         ExpPd_Reset();

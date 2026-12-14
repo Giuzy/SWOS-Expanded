@@ -26,6 +26,16 @@
 #include "expanded_ce_geo.h"
 #include "expanded_international_windows.h"
 
+/* strdup is POSIX, not C11. Keep the fixture portable under strict C11. */
+static char *copy_test_string(const char *s)
+{
+    const size_t n=strlen(s)+1u;
+    char *p=malloc(n);
+    assert(p);
+    memcpy(p,s,n);
+    return p;
+}
+
 /* ---- stubs required by the CAR module ---- */
 static WorldId s_world=WORLD_2627;
 WorldId World_Current(void){return s_world;}
@@ -3488,7 +3498,7 @@ int main(void)
             }
             /* malformed FR01 in a CAR: the whole restore fails closed */
             {
-                char *bad=strdup(disk3),*q=strstr(bad,"FR01;");
+                char *bad=copy_test_string(disk3),*q=strstr(bad,"FR01;");
                 assert(q);q[6]=q[6]=='9'?'8':'9';
                 ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
                 assert(!ExpandedUniversal_CarValidate(bad,len3));
@@ -3496,7 +3506,7 @@ int main(void)
             }
             /* an old CAR without the section is still accepted */
             {
-                char *old=strdup(disk3),*q=strstr(old,",\n  \"fifa_ranking\"");
+                char *old=copy_test_string(disk3),*q=strstr(old,",\n  \"fifa_ranking\"");
                 assert(q);
                 {char *e=strchr(q+18,'"');e=strchr(e+1,'"');memmove(q,e+1,strlen(e+1)+1);}
                 assert(ExpandedUniversal_CarValidate(old,(int)strlen(old)));

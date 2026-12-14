@@ -140,6 +140,7 @@ def run(write=False):
 
 
 def selftest():
+    test_squad_limits_validation()
     res = run(False)
     for r in res:
         print('ADOPT', 'OK  ' if r[2] else 'FAIL', r[0], r[1], '-', r[3])
@@ -1052,28 +1053,93 @@ def _free_shirts(taken, n):
     return out
 
 
+# Exact profile vocabulary consumed by ExpCe_LoadLeagueSquadLimits.
+# These are nomination limits, not citizenship, registration or live quota
+# equivalents. Unsupported rules must not silently disappear in the CE loader.
+_SQUAD_REQUIRED = {'max_foreign','max_over_age','min_young','home_nationality','young_age','over_age'}
+_SQUAD_OPTIONAL = {'squad_min_young','squad_young_age','squad_min_junior','junior_age','bench_young_only'}
+_SQUAD_STRICT = {'strict_limits','young_red_relief'}
+_SQUAD_YEARS = {'young_birth_from','young_birth_to'}
+
+
+def validate_squad_limits(profile):
+    if not isinstance(profile,dict):
+        raise ValueError('squad_limits must be an object')
+    unknown=set(profile)-_SQUAD_REQUIRED-_SQUAD_OPTIONAL-_SQUAD_STRICT-_SQUAD_YEARS-{'also'}
+    if unknown:
+        raise ValueError('unsupported squad_limits fields: '+','.join(sorted(unknown)))
+    if not _SQUAD_REQUIRED <= set(profile):
+        raise ValueError('missing squad_limits fields: '+','.join(sorted(_SQUAD_REQUIRED-set(profile))))
+    for k,v in profile.items():
+        if k=='also':
+            if (not isinstance(v,list) or any(type(i) is not int or not 1<=i<=0xffffffff for i in v)
+                    or len(set(v))!=len(v)):
+                raise ValueError('invalid squad_limits also competition IDs')
+            continue
+        lo,hi=(1900,2200) if k in _SQUAD_YEARS else (0,1) if k in _SQUAD_STRICT else (0,255)
+        if k=='min_young':hi=11
+        if k in ('squad_min_young','squad_min_junior'):hi=26
+        if k=='bench_young_only':hi=15
+        if type(v) is not int or not lo<=v<=hi:
+            raise ValueError('invalid squad_limits field: '+k)
+    first,last=profile.get('young_birth_from'),profile.get('young_birth_to')
+    if first is not None and last is not None and first>last:
+        raise ValueError('invalid youth birth-year interval')
+    if (first is not None or last is not None or profile.get('young_red_relief')) and profile.get('strict_limits')!=1:
+        raise ValueError('birth-year or dismissal relief requires strict_limits')
+    return profile
+
+
 def squad_limits(work, country, approval, notes):
-    """approval['squadLimits']: foreigners / ages allowed in a league's match squad, on its calendar row.
-    A value already on the row is never overwritten; only missing ones are added. -> rows changed"""
+    """Stage exact existing CE profiles; refuse unimplemented or conflicting rules."""
     wanted = approval.get('squadLimits') or []
     if not wanted:
         return 0
+    if not isinstance(wanted,list):
+        raise ValueError('squadLimits must be a list')
     path = competitions_dir(work) / 'league_calendar.json'
     doc = _load(path)
-    added = 0
+    planned=[]; selected=set()
+    keys=('team_number','comp_id','division')
     for spec in wanted:
-        for row in doc.get('leagues', []):
-            if not all(row.get(k) == spec[k] for k in ('team_number', 'comp_id', 'division')):
-                continue
-            have = row.get('squad_limits') or {}
-            missing = {k: v for k, v in spec['limits'].items() if k not in have}
-            if missing:
-                row['squad_limits'] = dict(have, **missing)
-                _replace_row(path, row)
-                added += 1
-    if added:
-        notes.append('LIMITI ROSA %s: %d campionati' % (country, added))
-    return added
+        if not isinstance(spec,dict) or not isinstance(spec.get('limits'),dict):
+            raise ValueError('invalid squadLimits review')
+        target=tuple(spec.get(k) for k in keys)
+        if (any(type(v) is not int or not 0<=v<=maxv for v,maxv in zip(target,(254,255,15)))
+                or target in selected):
+            raise ValueError('invalid or duplicate squadLimits target')
+        selected.add(target)
+        rows=[r for r in doc.get('leagues',[]) if tuple(r.get(k) for k in keys)==target]
+        if len(rows)!=1:
+            raise ValueError('missing or ambiguous squadLimits target: '+str(target))
+        row=rows[0]; have=row.get('squad_limits',{})
+        if not isinstance(have,dict):
+            raise ValueError('invalid existing squad_limits profile')
+        for k,v in spec['limits'].items():
+            if k in have and (type(have[k]) is not type(v) or have[k]!=v):
+                raise ValueError('conflicting squad_limits field: '+k)
+        merged=validate_squad_limits(dict(have,**spec['limits']))
+        if merged!=have:
+            planned.append(dict(row,squad_limits=merged))
+    # No row is written until all requested profiles pass. The caller operates
+    # in the existing C staging tree; active-world publication stays gated.
+    for row in planned:
+        _replace_row(path,row)
+    if planned:
+        notes.append('LIMITI ROSA %s: %d campionati' % (country,len(planned)))
+    return len(planned)
+
+
+def test_squad_limits_validation():
+    base=dict(max_foreign=5,max_over_age=26,min_young=2,home_nationality=1,young_age=21,over_age=30)
+    assert validate_squad_limits(base)==base
+    assert validate_squad_limits(dict(base,strict_limits=1,young_birth_from=2005,young_birth_to=2008))
+    for patch in ({'max_foreign':True},{'min_young':12},{'extra_eu':3},
+                  {'young_birth_from':2005},{'also':[1,1]},
+                  {'strict_limits':1,'young_birth_from':2008,'young_birth_to':2005}):
+        try:validate_squad_limits(dict(base,**patch))
+        except ValueError:pass
+        else:raise AssertionError('unsupported quota accepted: '+str(patch))
 
 
 def _test_player(uid, shirt, role):

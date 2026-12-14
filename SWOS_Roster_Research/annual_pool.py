@@ -95,3 +95,82 @@ def stage(doc, index, documents, year):
             target['extra_players']=[b.hex() for b in records[16:]]
             selected.add(pid)
     return out,sorted(selected)
+
+
+def pool_player_uuid(source, source_id):
+    """Technical research identity, never an identity inferred from a pool slot."""
+    import uuid
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://us.swos.eu/annual/pool-person/' +
+                          json.dumps([source, source_id], ensure_ascii=False, separators=(',', ':'))))
+
+
+def bind_registration_inventory(native, index, documents):
+    """Extend the existing annual registration ledger, not the native game roster.
+
+    A reviewed 2026 club/slot/hash witness is mandatory. Source person identity
+    is distinct from the slot and is never inferred from a name or an absence.
+    """
+    from roster_import_guards import source_key
+    out = deepcopy(native)
+    selected = set()
+    for country, decision in sorted(documents.items()):
+        reviews = decision.get('nativePoolBindings', [])
+        if not isinstance(reviews, list):
+            raise ValueError('nativePoolBindings must be a list')
+        for review in reviews:
+            if not isinstance(review, dict):
+                raise ValueError('invalid pool identity binding')
+            pid = review.get('poolId')
+            old = index.get(pid)
+            if (type(pid) is not int or old is None or pid in selected or
+                    old['country'] != country or 'CLUB_REVIEW_REQUIRED' in old['issues'] or
+                    review.get('poolKey') != old['poolKey'] or
+                    review.get('expectedRowSha256') != old['expectedRowSha256'] or
+                    review.get('state') != 'V' or review.get('cutoff') != '2026-07-01'):
+                raise ValueError('stale, duplicate or unverified pool club binding')
+            sources(review.get('sources')); evidence(review.get('membershipEvidence'))
+            club_key = 'POOL:' + str(pid)
+            if club_key in out['clubs'] or any(c['stableClub'] == old['rawClub'] for c in out['clubs'].values()):
+                raise ValueError('pool club identity collision')
+            club = {'clubKey':club_key, 'stableClub':old['rawClub'], 'country':country,
+                    'name':old['name'], 'players':[], 'bindingState':'REVIEWED_POOL', 'poolId':pid}
+            out['clubs'][club_key] = club
+            bindings = review.get('players')
+            if not isinstance(bindings, list):
+                raise ValueError('explicit pool person bindings required (may be empty for club-only)')
+            used = set()
+            for binding in bindings:
+                if not isinstance(binding, dict):
+                    raise ValueError('invalid pool person binding')
+                slot = binding.get('sourceSlot')
+                record = old['slots'].get(slot)
+                key = source_key(binding.get('source'), binding.get('sourceId'))
+                if (type(slot) is not int or record is None or slot in used or
+                        record['name'].upper().split(' ')[0] in ('', 'TEST', 'RESERVE') or
+                        binding.get('sha256') != record['sha256'] or key is None or key in out['claims']):
+                    raise ValueError('unverified or competing pool person identity')
+                evidence(binding.get('identityEvidence')); evidence(binding.get('membershipEvidence'))
+                sources(binding.get('sources')); evidence(binding.get('fullName'))
+                uid = pool_player_uuid(*key)
+                if uid in out['players']:
+                    raise ValueError('pool person UUID collision')
+                info = {'playerUuid':uid, 'clubKey':club_key, 'stableClub':old['rawClub'],
+                        'country':country, 'slot':slot, 'nativeName':record['name'],
+                        'fullName':binding['fullName'], 'shirt':record['shirt'],
+                        'placeholder':False, 'bindingState':'REVIEWED_POOL',
+                        'source':key[0], 'sourceId':key[1], 'membershipCutoff':'2026-07-01',
+                        'poolRecordSha256':record['sha256']}
+                out['players'][uid] = info
+                out['claims'][key] = [uid]
+                club['players'].append(uid)
+                used.add(slot)
+            selected.add(pid)
+    return out
+
+
+def registration_inventory(root, native, documents):
+    # No extra read or changes to the old TEAM-only path without explicit reviews.
+    if not any('nativePoolBindings' in d for d in documents.values()):
+        return native
+    _, index = inventory(root, native)
+    return bind_registration_inventory(native, index, documents)

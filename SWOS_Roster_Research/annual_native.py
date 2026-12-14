@@ -134,6 +134,11 @@ def publish(root,year,*,apply=False):
             'registrationState':projection['state'],'reviewedRegistrations':len(projection['ready'])}
     if projection['state'] not in ('VERIFIED_RESEARCH_PARTIAL','MISSING_REVIEWED_DECISIONS'):
         return dict(result,status='BLOCKED',reason=projection['state'])
+    # The reviewed registration ledger may already describe a mixed-storage
+    # transfer. Packed pool runtime identities are still slot-derived, so never
+    # publish only its TEAM half or fabricate a native UUID for the other half.
+    if any(r.get('touchesPool') for r in projection['ready']):
+        return dict(result,status='BLOCKED',reason='POOL_PERSON_NATIVE_WRITER_NOT_CONNECTED')
     documents=read_decisions(root,year)
     try:
         pool_doc,pool_index=annual_pool.inventory(root,inventory)

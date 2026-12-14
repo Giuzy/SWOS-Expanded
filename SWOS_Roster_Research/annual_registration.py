@@ -39,7 +39,7 @@ def sources(value):
 
 def club(inventory,key):
     row=inventory['clubs'].get(key) if isinstance(key,str) else None
-    if not row or not row.get('country') or row.get('bindingState')!='ACTIVE_NATIVE':
+    if not row or not row.get('country') or row.get('bindingState') not in ('ACTIVE_NATIVE','REVIEWED_POOL'):
         raise ValueError('unresolved exact native club: '+str(key))
     return row
 
@@ -68,7 +68,7 @@ def baseline(inventory):
         if len(owners)!=1:continue
         p=inventory['players'][owners[0]]
         if (p.get('membershipCutoff')!='2026-07-01' or p.get('placeholder') or
-                p.get('bindingState')!='ACTIVE_NATIVE' or not p.get('country')):continue
+                p.get('bindingState') not in ('ACTIVE_NATIVE','REVIEWED_POOL') or not p.get('country')):continue
         result[key]={'source':key[0],'sourceId':key[1],'playerUuid':p['playerUuid'],
                      'name':p.get('fullName') or p['nativeName'],'cutoff':'2026-07-01',
                      'registration':{'clubKey':p['clubKey'],'ownerClubKey':None,'loan':None},
@@ -135,13 +135,21 @@ def one(inventory,previous,year,country,row):
             if not last<when<=target:raise ValueError('events must be ordered within edition, not after cutoff')
             current=event_step(inventory,current,event,when);last=when
         if current!=final:raise ValueError('cutoff registration differs from reviewed event chain')
-    return {'source':key[0],'sourceId':key[1],'name':name,'playerUuid':row.get('playerUuid'),
+    result = {'source':key[0],'sourceId':key[1],'name':name,'playerUuid':row.get('playerUuid'),
             'cutoff':target.isoformat(),'registration':final,'ownershipState':'VERIFIED' if final['ownerClubKey'] else 'UNKNOWN',
             'decisionCountry':country,'registrationCountry':club(inventory,final['clubKey'])['country'],
             'before':deepcopy(row.get('before')),'previousOwnershipEvidence':row.get('previousOwnershipEvidence'),
             'newIdentityEvidence':row.get('newIdentityEvidence'),
             'events':deepcopy(events),'sources':deepcopy(row['sources']),'identityEvidence':row['identityEvidence'],
             'membershipEvidence':row['membershipEvidence'],'scope':'VERIFIED_EDITION_RESEARCH_NOT_RUNTIME_MOVE'}
+    # Preserve the storage boundary across later editions and intermediate loans.
+    registrations = [final, row.get('before')] + [ev.get('after') for ev in events]
+    if (previous and previous.get('touchesPool')) or any(
+            club(inventory, r[k]).get('bindingState') == 'REVIEWED_POOL'
+            for r in registrations if r is not None
+            for k in ('clubKey', 'ownerClubKey') if r[k] is not None):
+        result['touchesPool'] = True
+    return result
 
 
 def project(inventory,previous,year,documents,*,historical_keys=()):
@@ -195,9 +203,17 @@ def plan_edition(root,year,inventory):
     result={'researchYear':year,'scope':'PARTIAL_REVIEWED_RESEARCH_NOT_GAME_WORLD',
             'seedCount':0,'inputCountries':[],'ready':[],'blocked':[],'priorIssues':[]}
     if inventory is None:return dict(result,state='MISSING_NATIVE_BASELINE')
-    previous=baseline(inventory);history=set(inventory['claims']);result['seedCount']=len(previous)
+    import annual_pool
     for edition in range(2027,year+1):
         documents=read_decisions(root,edition)
+        if edition == 2027:
+            try:
+                inventory = annual_pool.registration_inventory(root, inventory, documents)
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                return dict(result, state='BLOCKED', blocked=[{'reason':str(exc)}])
+            previous=baseline(inventory);history=set(inventory['claims']);result['seedCount']=len(previous)
+        elif any('nativePoolBindings' in d for d in documents.values()):
+            return dict(result, state='BLOCKED', blocked=[{'reason':'pool baseline bindings belong to the initial 2027 review'}])
         ready,blocked=project(inventory,previous,edition,documents,historical_keys=history)
         for doc in documents.values():
             history.update(source_key(r.get('source'),r.get('sourceId')) for r in doc['registrations'])
@@ -213,7 +229,7 @@ def plan_edition(root,year,inventory):
 
 def country_projection(plan,country):
     return dict(plan,ready=[r for r in plan['ready'] if country in (r['decisionCountry'],r['registrationCountry'])],
-                blocked=[r for r in plan['blocked'] if r['country']==country])
+                blocked=[r for r in plan['blocked'] if r.get('country') in (None,country)])
 
 
 def publish_edition(root,year,*,apply=False,inventory_reader=None):
@@ -232,7 +248,8 @@ def publish_edition(root,year,*,apply=False,inventory_reader=None):
     if compiler not in sys.path:sys.path.insert(0,compiler)
     import publish_files
     pattern=('data_json/worlds/2627/teams/*.json','data_json/worlds/2627/squad_extras/*.json',
-             'data_json/worlds/2627/competitions/team_files.json','docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')
+             'data_json/worlds/2627/competitions/team_files.json','data_json/worlds/2627/competitions/bottom_pools.json',
+             'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')
     pattern+=tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(2027,year+1))
     target=output_dir(root,year)/'annual_delta/verified_registration.json'
     if target.resolve()!=target:raise ValueError('annual projection path must not be redirected')
@@ -312,6 +329,46 @@ def selftest():
         except OSError:pass
         else:raise AssertionError('changed annual input accepted')
         assert target.read_bytes()==saved
+    # Synthetic exact pool witness: same registration/event code in both directions.
+    from annual_pool import bind_registration_inventory, pool_player_uuid
+    index={1:{'country':'ENG','poolKey':'8:99','rawClub':'8:99','name':'Pool',
+              'expectedRowSha256':'rowhash','issues':[],
+              'slots':{0:{'name':'POOL PERSON','shirt':1,'sha256':'recordhash'}}}}
+    ni=deepcopy(inv)
+    ni['clubs']['a']['stableClub']='8:1';ni['clubs']['b']['stableClub']='20:1'
+    ni['players']['p']={'playerUuid':'p','clubKey':'a','country':'ENG','nativeName':'Player',
+                       'bindingState':'ACTIVE_NATIVE','membershipCutoff':'2026-07-01'}
+    ni['claims'][key]=['p']
+    binding={'poolId':1,'poolKey':'8:99','expectedRowSha256':'rowhash','state':'V',
+             'cutoff':'2026-07-01','membershipEvidence':'synthetic club','sources':src,
+             'players':[{'sourceSlot':0,'sha256':'recordhash','source':'TM','sourceId':'2',
+                         'identityEvidence':'synthetic person','membershipEvidence':'synthetic cutoff',
+                         'sources':src,'fullName':'Pool Person'}]}
+    bd={'ENG':dict(doc([]),nativePoolBindings=[binding])}
+    snapshot=deepcopy(ni)
+    mixed=bind_registration_inventory(ni,index,bd)
+    pid=pool_player_uuid('TM','2')
+    assert ni==snapshot and mixed['players'][pid]['clubKey']=='POOL:1'
+    seed=baseline(mixed)
+    def transfer_row(source_id,uid,origin,dest):
+        return dict(row,sourceId=source_id,playerUuid=uid,before=permanent(origin),
+                    registration=permanent(dest),events=[ev('TRANSFER','2027-06-01',permanent(dest))])
+    two=[transfer_row('1','p','a','POOL:1'),transfer_row('2',pid,'POOL:1','b')]
+    ready,bad=project(mixed,seed,2027,{'ENG':doc(two)})
+    assert not bad and len(ready)==2 and all(r['touchesPool'] for r in ready.values())
+    assert ready[('TM','2')]['playerUuid']==pid and ready[key]['registration']['clubKey']=='POOL:1'
+    for patch in ({'expectedRowSha256':'stale'}, {'players':binding['players']*2},
+                  {'players':[dict(binding['players'][0],sourceId='1')]},
+                  {'players':[dict(binding['players'][0],sha256='stale')]}):
+        try:bind_registration_inventory(ni,index,{'ENG':dict(doc([]),nativePoolBindings=[dict(binding,**patch)])})
+        except ValueError:pass
+        else:raise AssertionError('unsafe pool binding accepted')
+    assert ni==snapshot
+    later=dict(two[1],cutoff='2028-07-01',before=permanent('b'),registration=permanent('b'),events=[])
+    next_ready,next_bad=project(mixed,ready,2028,{'ITA':doc([later],'ITA',2028)})
+    assert not next_bad and next_ready[('TM','2')]['touchesPool']
+    assert country_projection({'ready':[],'blocked':[{'reason':'global'}]},'ITA')['blocked']
+    print('PASS annual mixed TEAM/POOL reviewed registration: both directions, stable source identity, stale and duplicate rejected')
     print('PASS annual verified registration: transfer, loan start/return, explicit cutoff, duplicate/foreign and missing prior guards')
 
 

@@ -58,8 +58,18 @@ ROSTER_READ_SET = NATIVE_READ_SET + (
 
 
 CE_READ_SET = ROSTER_READ_SET + (
+    'docs/competition_research/ids/ce_ids.json',
+    'docs/competition_research/closure/AUTOMATIC_INSERTION.json',
+    'docs/competition_research/closure/automatic_insertion/**/*.json',
+    'docs/competition_research/packets/**/*.json',
     'data_json/worlds/2627/**/*.json',
     'sorgenti/include/*.h',
+    'sorgenti/src/expanded_ce_*.c',
+    'sorgenti/src/expanded_universal_json_leagues.c',
+    'sorgenti/src/expanded_international_windows.c',
+    'sorgenti/src/expanded_fifa_ranking.c',
+    'sorgenti/src/expanded_edition_archive.c',
+    'sorgenti/tests/run_test_expanded_ce_world_cycle.sh',
 )
 
 

@@ -37,14 +37,29 @@ def make_id(country, slot):
     return (country << 16) | (slot << 8) | 2
 
 
+def validate_ledger(led):
+    if not isinstance(led, dict) or led.get('schema') != 1 or not isinstance(led.get('ids'), dict):
+        raise ValueError('invalid CE identity ledger')
+    values = led['ids']
+    if any(not isinstance(k, str) or not k or type(v) is not int or v <= 0
+           for k, v in values.items()):
+        raise ValueError('invalid CE identity ledger entry')
+    if len(set(values.values())) != len(values):
+        raise ValueError('duplicate CE identity ledger assignment')
+    return led
+
+
 def load_ledger(path=LEDGER):
     try:
-        return json.loads(Path(path).read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        # A first import may legitimately have no ledger yet.
         return {'schema': 1, 'ids': {}}
+    return validate_ledger(data)
 
 
 def save_ledger(led, path=LEDGER):
+    validate_ledger(led)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(led, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
@@ -57,11 +72,29 @@ def save_ledger(led, path=LEDGER):
 
 
 def existing_definitions(ce_file=CE_FILE):
-    try:
-        d = json.loads(Path(ce_file).read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return []
-    return [(c['id'], c.get('country'), c.get('name', '')) for c in d.get('competitions', []) if 'id' in c]
+    d = json.loads(Path(ce_file).read_text(encoding='utf-8'))
+    rows = d.get('competitions') if isinstance(d, dict) else None
+    if not isinstance(rows, list) or any(
+            not isinstance(c, dict) or type(c.get('id')) is not int
+            or type(c.get('country')) is not int or not isinstance(c.get('name'), str)
+            for c in rows):
+        raise ValueError('invalid existing CE definitions')
+    if len({c['id'] for c in rows}) != len(rows):
+        raise ValueError('duplicate existing CE definition id')
+    return [(c['id'], c['country'], c['name']) for c in rows]
+
+
+def planned_updates(led, assigned, accepted):
+    """Only accepted definitions may reserve a newly assigned identity."""
+    validate_ledger(led)
+    result = dict(led, ids=dict(led['ids']))
+    for key, value in assigned.items():
+        if key not in accepted:
+            continue
+        if accepted[key] != value or (key in result['ids'] and result['ids'][key] != value):
+            raise ValueError('CE ledger differs from accepted definition: ' + key)
+        _claim(result['ids'], key, value)
+    return validate_ledger(result)
 
 
 def country_of(confederation, country_index):
@@ -114,7 +147,26 @@ def selftest():
     assert b[0] == 0x140302 and b[0] & 0xff == 2
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'l.json'
+        assert load_ledger(p) == {'schema': 1, 'ids': {}}
         assert save_ledger(led, p) is True and save_ledger(led, p) is False
+        assert load_ledger(p) == led
+        for bad in ('{', '{"schema":1,"ids":{"a":1,"b":1}}', '{"schema":1,"ids":{"a":true}}'):
+            p.write_text(bad, encoding='utf-8')
+            try:
+                load_ledger(p)
+            except ValueError:
+                assert p.read_text(encoding='utf-8') == bad
+            else:
+                raise AssertionError('corrupt CE ledger accepted')
+        p.write_text('{"competitions":[]}', encoding='utf-8')
+        assert existing_definitions(p) == []
+        p.write_text('{"competitions":[{}]}', encoding='utf-8')
+        try:
+            existing_definitions(p)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('invalid native CE definitions accepted')
     try:
         _claim(led['ids'], 'k2', 0x140202)
     except ValueError:
@@ -128,6 +180,16 @@ def selftest():
         assert 'ambiguous' not in led['ids']
     else:
         raise AssertionError('ambiguous CE name accepted')
+    selected = planned_updates(led, {'accepted': 0x140402, 'blocked': 0x140502},
+                               {'accepted': 0x140402})
+    assert selected['ids']['accepted'] == 0x140402
+    assert 'blocked' not in selected['ids'] and 'accepted' not in led['ids']
+    try:
+        planned_updates(led, {'accepted': 0x140402}, {'accepted': 0x140502})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('ledger differs from accepted definition')
     print('PASS ids: deterministic, ledger reuse, existing definitions recognized, collisions refused, idempotent write')
 
 

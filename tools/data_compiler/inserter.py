@@ -457,8 +457,31 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     by_id = {r['definition']['id']: (actions[r['key']], r['definition']) for r in results
              if r['status'] == 'READY' and actions.get(r['key']) in ('ADOPTED', 'UPDATED', 'ADDED')}
     patched = compile_ce.patch_text(raw_old, new_doc, by_id) if by_id else raw_old
+    ledger_docs = {}
+    if apply and changed and NEW_IDS:
+        accepted = {}
+        for (_, p), r in zip(chosen, results):
+            if r['status'] != 'READY' or (r['key'] not in post_keys and
+                    actions.get(r['key']) not in ('ADDED', 'UPDATED', 'ADOPTED', 'ALREADY_CURRENT')):
+                continue
+            key = p['identity'].get('technicalKey') or p['identity']['key']
+            value = r['definition']['id']
+            if key in accepted and accepted[key] != value:
+                raise ValueError('conflicting accepted CE ledger identity: ' + key)
+            accepted[key] = value
+        led = ids.load_ledger()
+        new_led = ids.planned_updates(led, NEW_IDS, accepted)
+        if new_led != led:
+            ledger_docs[ids.LEDGER.relative_to(ROOT).as_posix()] = (
+                json.dumps(new_led, ensure_ascii=False, indent=1, sort_keys=True) + '\n').encode('utf-8')
     if apply and changed and not semantic:
-        bak = compile_ce.publish(patched, guard=guard)
+        if ledger_docs:
+            import publish_files
+            files = {'data_json/worlds/2627/competitions/ce_competitions.json': patched, **ledger_docs}
+            publish_files.publish(files, guard=guard)
+            bak = None
+        else:
+            bak = compile_ce.publish(patched, guard=guard)
         out.append('ADOZIONE: %d definizioni ora sotto il compilatore (stesso contenuto, aggiunto packet_key; backup: %s)' %
                    (sum(a == 'ADOPTED' for a in actions.values()), bak.relative_to(ROOT) if bak else '-'))
         changed = False
@@ -536,9 +559,10 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                        ((gate_rep or {}).get('error') or base.get('error') or
                         ', '.join('%s %s' % x for x in failing)))
         else:
-            if cal_bytes != cal_old or roster_docs:   # CE + verified EXTRA and/or postseason links in one rollback batch
+            if cal_bytes != cal_old or roster_docs or ledger_docs:   # CE + ledger/EXTRA/postseason in one rollback batch
                 import publish_files
                 files = dict(roster_docs)
+                files.update(ledger_docs)
                 files['data_json/worlds/2627/competitions/ce_competitions.json'] = patched
                 if cal_bytes != cal_old:
                     files['data_json/worlds/2627/competitions/league_calendar.json'] = cal_bytes
@@ -548,9 +572,6 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
             else:
                 bak = compile_ce.publish(patched, guard=guard)
             published = sum(a in ('ADDED', 'UPDATED') for a in actions.values()) + len(posts)
-            led = ids.load_ledger()
-            led.setdefault('ids', {}).update({k: v for k, v in NEW_IDS.items()})
-            ids.save_ledger(led)
             out.append('PUBBLICATO ce_competitions.json (backup: %s)' % (bak.relative_to(ROOT) if bak else 'nessuna modifica'))
     # league divisions: the reviewed league route, same selection
     ui('VERIFICA CAMPIONATI E CLUB...')

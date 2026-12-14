@@ -146,7 +146,7 @@ def _save(p, doc, expected):
             tmp.unlink(missing_ok=True)
 
 
-def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approval=UNSET):
+def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approval=UNSET, require_catalogue=False):
     """Only an explicit operator answer can replace the decisions. No-op is byte-identical."""
     if ACTIVE.get() is not None:
         raise ValueError('Cannot update decisions during an active import')
@@ -154,12 +154,51 @@ def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approva
     with _lock(p):
         previous = p.read_bytes() if p.is_file() else None
         doc = capture(root, country, world)
+        if require_catalogue:
+            require_catalogue_entry(doc)
         if new_approval is not UNSET:
             if expected_approval is UNSET or generate_approval(doc) != expected_approval:
                 raise ValueError('Approval changed since operator review: ' + country)
             doc['decisions'] = decision_body(new_approval, country, world)
         changed = _save(p, doc, previous)
     return doc, changed
+
+
+def require_catalogue_entry(doc):
+    if not (doc['matrix']['rows'] or doc['matrix']['ceOnlyEntries']):
+        raise ValueError('No catalogue entries in selected country/world')
+
+
+def sync_countries(root, countries, world='2627', *, apply=False):
+    """Diagnostic migration only: no sporting publication or new decisions.
+
+    Validate all requested scopes before writing. Each country is independent;
+    preview never writes. Reuse the canonical lock/CAS writer on apply.
+    """
+    codes = list(dict.fromkeys(countries))
+    if not codes:
+        country_data.scope('ITA', world)
+    for code in codes:
+        country_data.scope(code, world)
+    result = []
+    for code in codes:
+        try:
+            if apply:
+                doc, changed = refresh(root, code, world, require_catalogue=True)
+                status = 'UPDATED' if changed else 'UNCHANGED'
+            else:
+                doc = capture(root, code, world)
+                require_catalogue_entry(doc)
+                status = 'PREVIEW'
+            result.append({'country': code, 'world': world, 'status': status,
+                           'matrixRows': len(doc['matrix']['rows']),
+                           'ceOnlyEntries': len(doc['matrix']['ceOnlyEntries']),
+                           'explicitDecisions': doc['decisions'] is not None,
+                           'unavailableSections': {k: v['state'] for k, v in doc['sections'].items()
+                                                   if v['state'] != 'PRESENT'}})
+        except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+            result.append({'country': code, 'world': world, 'status': 'BLOCKED', 'reason': str(exc)})
+    return result
 
 
 @contextmanager
@@ -239,6 +278,53 @@ def selftest():
         assert approval(root, 'CHI') is None
         assert not path(root, 'CHI', '2627').exists()
     print('PASS canonical country: migration, decisions, no-op, preview, scope, stale input and conflicts')
+    sync_selftest()
+
+
+def sync_selftest():
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        def put(rel, obj):
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(obj), encoding='utf-8')
+            return p
+        rows = [{'row': i, 'world': w, 'technicalIdentity': {'country': cc}}
+                for i, w, cc in ((1,'2627','ECU'),(2,'2627','CHI'),(3,'9697','ECU'))]
+        put(country_data.MATRIX, {'rows': rows, 'ceOnlyEntries': []})
+        app = {'schema': APPROVAL, 'country': 'ECU', 'world': '2627',
+               'approvedBy': 'explicit test decision', 'competitions': {}}
+        legacy = put(country_data.section_path('ECU','2627','approval'), app)
+        put(country_data.section_path('CHI','2627','approval'), dict(app,country='CHI'))
+        before = {p: p.read_bytes() for p in root.rglob('*.json')}
+        codes = approved_countries(root)
+        assert codes == ['CHI','ECU']
+        preview = sync_countries(root, codes)
+        assert all(r['status']=='PREVIEW' and r['matrixRows']==1 and r['explicitDecisions'] for r in preview)
+        assert {p: p.read_bytes() for p in root.rglob('*.json')} == before
+        try:
+            sync_countries(root, ['ECU','../'], apply=True)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Invalid scope accepted')
+        assert not path(root,'ECU','2627').exists()
+        first = sync_countries(root, ['ECU','XXX','CHI','ECU'], apply=True)
+        assert [r['status'] for r in first]==['UPDATED','BLOCKED','UPDATED']
+        assert not path(root,'XXX','2627').exists()
+        assert approval(root,'ECU')==app
+        assert legacy.read_bytes()==before[legacy]
+        snapshots = {p: p.read_bytes() for p in root.rglob('*.json')}
+        assert all(r['status']=='UNCHANGED' for r in sync_countries(root,codes,apply=True))
+        assert {p: p.read_bytes() for p in root.rglob('*.json')}==snapshots
+        legacy.write_text(json.dumps(dict(app,approvedBy='external edit')),encoding='utf-8')
+        assert [r['status'] for r in sync_countries(root,['ECU','CHI'],apply=True)]==['BLOCKED','UNCHANGED']
+        assert path(root,'ECU','2627').read_bytes()==snapshots[path(root,'ECU','2627')]
+        old = sync_countries(root,['ECU','CHI'],'9697',apply=True)
+        assert [r['status'] for r in old]==['UPDATED','BLOCKED']
+        assert not old[0]['explicitDecisions'] and approval(root,'ECU','9697') is None
+        assert not path(root,'CHI','9697').exists()
+    print('PASS canonical country sync: preview, explicit scope, no-op, blocked independence, legacy and world isolation')
 
 
 if __name__ == '__main__':

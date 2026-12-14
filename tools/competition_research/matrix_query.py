@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded, read-only research matrix queries."""
+"""Bounded research matrix queries; country-sync writes only with explicit --apply."""
 import argparse,json
 from collections import Counter
 from pathlib import Path
@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -68,7 +68,20 @@ def main():
     p.add_argument("--limit",type=int,default=20)
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--full",action="store_true")
+    p.add_argument("--apply",action="store_true",help="persist only country-sync; never publish game data")
     a=p.parse_args()
+    if a.apply and a.command!="country-sync":p.error("--apply requires country-sync")
+    if a.command=="country-sync":
+        if not a.target or not a.world:p.error("country-sync requires FIFA code or approved and --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("country-sync requires repository matrix")
+        root=Path(__file__).resolve().parents[2]
+        codes=(country_operational.approved_countries(root,a.world) if a.target.lower()=="approved"
+               else [a.target.upper()])
+        result=country_operational.sync_countries(root,codes,a.world,apply=a.apply)
+        emit({"mode":"APPLY" if a.apply else "PREVIEW","world":a.world,"countries":result,
+              "status":"MATRIX_SYNC_NOT_SPORT_CERTIFICATION"})
+        if any(r["status"]=="BLOCKED" for r in result):raise SystemExit(2)
+        return
     if not 1<=a.limit<=100 or a.offset<0:p.error("limit 1..100; non-negative offset")
     if a.command=="self-test":selftest();status_selftest();country_data.selftest();country_operational.selftest();print("PASS");return
     if a.command=="country-data":

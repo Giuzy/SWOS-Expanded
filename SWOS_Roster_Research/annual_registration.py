@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from roster_import_guards import source_key
-from season_config import year_value
+from season_config import year_value, installed_year
 
 SCHEMA='SWOS_ANNUAL_COUNTRY_DECISIONS_1'
 
@@ -61,16 +61,17 @@ def registration(inventory,value):
     return deepcopy(value)
 
 
-def baseline(inventory):
-    """Only exact linked identities with a witnessed 2026 cutoff are a seed."""
+def baseline(inventory,base_year=2026):
+    """Only exact linked identities with a witnessed active cutoff are a seed."""
+    cutoff=cutoff_day(base_year).isoformat()
     result={}
     for key,owners in inventory['claims'].items():
         if len(owners)!=1:continue
         p=inventory['players'][owners[0]]
-        if (p.get('membershipCutoff')!='2026-07-01' or p.get('placeholder') or
+        if (p.get('membershipCutoff')!=cutoff or p.get('placeholder') or
                 p.get('bindingState') not in ('ACTIVE_NATIVE','REVIEWED_POOL') or not p.get('country')):continue
         result[key]={'source':key[0],'sourceId':key[1],'playerUuid':p['playerUuid'],
-                     'name':p.get('fullName') or p['nativeName'],'cutoff':'2026-07-01',
+                     'name':p.get('fullName') or p['nativeName'],'cutoff':cutoff,
                      'registration':{'clubKey':p['clubKey'],'ownerClubKey':None,'loan':None},
                      'ownershipState':'UNKNOWN'}
     return result
@@ -198,22 +199,22 @@ def read_decisions(root,year):
 
 def plan_edition(root,year,inventory):
     """Replay explicit reviewed snapshots, never previously derived output."""
-    year=year_value(year)
-    if year<2027:raise ValueError('annual decisions start after 2026')
-    result={'researchYear':year,'scope':'PARTIAL_REVIEWED_RESEARCH_NOT_GAME_WORLD',
+    year=year_value(year);base_year=installed_year(root)
+    if year<=base_year:raise ValueError('annual decisions must follow active cutoff')
+    result={'researchYear':year,'baselineYear':base_year,'scope':'PARTIAL_REVIEWED_RESEARCH_NOT_GAME_WORLD',
             'seedCount':0,'inputCountries':[],'ready':[],'blocked':[],'priorIssues':[]}
     if inventory is None:return dict(result,state='MISSING_NATIVE_BASELINE')
     import annual_pool
-    for edition in range(2027,year+1):
+    for edition in range(base_year+1,year+1):
         documents=read_decisions(root,edition)
-        if edition == 2027:
+        if edition == base_year+1:
             try:
-                inventory = annual_pool.registration_inventory(root, inventory, documents)
+                inventory = annual_pool.registration_inventory(root, inventory, documents, base_year=base_year)
             except (ValueError, TypeError, KeyError, AttributeError) as exc:
                 return dict(result, state='BLOCKED', blocked=[{'reason':str(exc)}])
-            previous=baseline(inventory);history=set(inventory['claims']);result['seedCount']=len(previous)
+            previous=baseline(inventory,base_year);history=set(inventory['claims']);result['seedCount']=len(previous)
         elif any('nativePoolBindings' in d for d in documents.values()):
-            return dict(result, state='BLOCKED', blocked=[{'reason':'pool baseline bindings belong to the initial 2027 review'}])
+            return dict(result, state='BLOCKED', blocked=[{'reason':'pool baseline bindings belong to the first review after the active cutoff'}])
         ready,blocked=project(inventory,previous,edition,documents,historical_keys=history)
         for doc in documents.values():
             history.update(source_key(r.get('source'),r.get('sourceId')) for r in doc['registrations'])
@@ -242,15 +243,15 @@ def publish_edition(root,year,*,apply=False,inventory_reader=None):
     import sys
     from season_config import output_dir
     from native_identity_review import native_inventory
-    root=Path(root).resolve();year=year_value(year)
-    if year<2027:raise ValueError('annual decisions start after 2026')
+    root=Path(root).resolve();year=year_value(year);base_year=installed_year(root)
+    if year<=base_year:raise ValueError('annual decisions must follow active cutoff')
     compiler=str(Path(__file__).resolve().parents[1]/'tools/data_compiler')
     if compiler not in sys.path:sys.path.insert(0,compiler)
     import publish_files
     pattern=('data_json/worlds/2627/teams/*.json','data_json/worlds/2627/squad_extras/*.json',
              'data_json/worlds/2627/competitions/team_files.json','data_json/worlds/2627/competitions/bottom_pools.json',
-             'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json')
-    pattern+=tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(2027,year+1))
+             'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json','sorgenti/src/world.c')
+    pattern+=tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(base_year+1,year+1))
     target=output_dir(root,year)/'annual_delta/verified_registration.json'
     if target.resolve()!=target:raise ValueError('annual projection path must not be redirected')
     rel=target.relative_to(root).as_posix()

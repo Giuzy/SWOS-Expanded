@@ -32,15 +32,25 @@ def _env():
     return env
 
 
-def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
+def active_year(root=ROOT):
+    import sys
+    path=str(Path(__file__).resolve().parents[2]/'SWOS_Roster_Research')
+    if path not in sys.path:sys.path.insert(0,path)
+    from season_config import installed_year
+    return installed_year(root)
+
+
+def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, start_year=None, data_root=None):
     """candidate_files: {relative path under data_json/worlds/2627/: bytes}.
     Returns the parsed gate report (dict) with 'ok' and 'error' keys added."""
-    if type(years) is not int or not 1 <= years <= 200:
-        return {'ok': False, 'error': 'invalid gate horizon'}
+    start_year=active_year() if start_year is None else start_year
+    if (type(years) is not int or not 1 <= years <= 200 or type(start_year) is not int
+            or not 2026 <= start_year <= 2098 or start_year+years>2200):
+        return {'ok': False, 'error': 'invalid gate horizon or start year'}
     with tempfile.TemporaryDirectory(prefix='swos_ce_gate_') as td:
         root = Path(td)
         for d in WORLD_DIRS:
-            src = ROOT / 'data_json/worlds/2627' / d
+            src = Path(data_root or ROOT) / 'data_json/worlds/2627' / d
             if src.is_dir():
                 shutil.copytree(src, root / 'data_json/worlds/2627' / d)
         for rel, data in candidate_files.items():
@@ -52,7 +62,7 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
         report = root / 'gate_report.json'
         env = _env()
         env.update(SWOS_CE_DATA_ROOT=str(root).replace('\\', '/'), SWOS_CE_YEARS=str(years),
-                   SWOS_CE_GATE_REPORT=str(report))
+                   SWOS_CE_GATE_REPORT=str(report), SWOS_CE_START_YEAR=str(start_year))
         bash = shutil.which('bash', path=env['PATH']) or 'bash'
         try:
             proc = subprocess.run([bash, 'sorgenti/tests/run_test_expanded_ce_world_cycle.sh'], cwd=ROOT, env=env,
@@ -82,7 +92,7 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000):
             if not isinstance(c, dict) or type(c.get('id')) is not int or c['id'] in seen or edition_evidence(c) is None:
                 return {'ok': False, 'error': 'missing/inconsistent per-edition gate evidence'}
             seen.add(c['id'])
-        rep['ok'] = report_cycle_ok(rep, years)
+        rep['ok'] = report_cycle_ok(rep, years) and rep.get('startYear') == start_year
         rep['error'] = None if rep['ok'] else 'incomplete horizon, anti-replay or SAVE/CONTINUE mismatch'
         return rep
 
@@ -151,13 +161,13 @@ def verdict(rep, comp_id, horizon_years, required_years=(), min_started=0):
                 return 'NOT_EXERCISED_IN_%d_YEARS' % horizon_years
             if c['completed'] == 0:
                 return 'NOT_COMPLETED_IN_%d_YEARS' % horizon_years
-            if horizon_years >= 2 and comp_id in FORMAT_WITNESS_IDS:
+            if rep.get('startYear',2026)==2026 and horizon_years >= 2 and comp_id in FORMAT_WITNESS_IDS:
                 witness = c.get('format_witness_2027')
                 if type(witness) is not int or witness not in (0, 1):
                     return 'GATE_ERROR:missing/invalid format witness 2027'
                 if witness != 1:
                     return 'NOT_COMPLETED_FORMAT_WITNESS_2027'
-            if horizon_years >= 2 and comp_id in (861733377, 861733633):
+            if rep.get('startYear',2026)==2026 and horizon_years >= 2 and comp_id in (861733377, 861733633):
                 witness = c.get('rules_witness_2026_2027')
                 if type(witness) is not int or witness not in (0, 1):
                     return 'GATE_ERROR:missing/invalid Ecuador rules witness'
@@ -195,7 +205,7 @@ def baseline(years, timeout=3600):
     for folder, pattern in (('src', 'expanded_*.c'), ('include', 'expanded_*.h')):
         for p in sorted((ROOT / 'sorgenti' / folder).glob(pattern)):
             h.update(str(p.relative_to(ROOT)).encode() + p.read_bytes())
-    for rel in ('tools/data_compiler/gate.py',
+    for rel in ('tools/data_compiler/gate.py', 'sorgenti/src/world.c', 'SWOS_Roster_Research/season_config.py',
                 'sorgenti/tests/test_expanded_ce_world_cycle.c',
                 'sorgenti/tests/run_test_expanded_ce_world_cycle.sh',
                 'sorgenti/src/world_manifest.c',

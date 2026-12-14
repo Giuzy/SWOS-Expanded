@@ -90,6 +90,16 @@ def forward_witness(log):
     return checks, int(restores[0][1]) if len(restores) == 1 else None, len(events)
 
 
+def trace_complete(log, instructions):
+    expected=[line for line in instructions.splitlines() if not line.startswith('wait ')]
+    observed=[]
+    for match in re.finditer(r'^\[test-driver\] (key .+ \(\d+\)|shot .+|quit)$',log,re.M):
+        item=match[1]
+        if item.startswith('key '):item=item.rsplit(' (',1)[0]
+        observed.append(item)
+    return expected==observed and not re.search(r'\[test-driver\].*(?:unknown instruction|scenario empty|cannot open scenario)',log)
+
+
 def witnesses(log, world, phase, version, revision, rc, shots, car, minimum_completed=None):
     # Use exact runtime witnesses rather than "process exit 0" or screenshots
     # alone. A timing/navigation miss is a failed smoke, never a gameplay PASS.
@@ -159,6 +169,8 @@ def run_phase(install, session, world, phase, version, revision, boot_ms, settle
     after = digest(car) if car.is_file() and car.stat().st_size else None
     report = witnesses(log, world, phase, version, revision, rc, got_shots,
                        bool(after and (before is None if phase in ('START', 'START_EMPLOYED') else before)), minimum_completed)
+    report['checks']['completeInputTrace']=trace_complete(log,instructions)
+    if not report['checks']['completeInputTrace']:report['status']='FAIL'
     if case:
         from gameplay_cases import case_witness
         # A match or edition advance must happen after the observed restore.
@@ -233,6 +245,11 @@ def run(root, worlds, boot_ms, settle_ms, forward=False, cases=None):
 
 
 def selftest():
+    steps='wait 1000\nkey Enter\nshot career\nquit\n'
+    trace='[test-driver] key Enter (40)\n[test-driver] shot career\n[test-driver] quit\n'
+    assert trace_complete(trace,steps)
+    assert not trace_complete(trace.replace('[test-driver] shot career\n',''),steps)
+    assert not trace_complete(trace+'[test-driver] unknown instruction: X\n',steps)
     version, revision = '00.13.433', 'abcdef0'
     common = ('[build] SWOS Expanded 00.13.433 - OpenSWOS abcdef0 (date, windows x86-64)\n'
               '[world] 2627\n[test-driver] quit\n[diagnostic] CLEAN_SHUTDOWN_COMPLETED=1\n')

@@ -15,7 +15,7 @@ from annual_registration import (plan_edition, read_decisions, decision_director
 from native_identity_review import native_inventory
 from native_roster_scope import raw_key, active_rows
 from verified_extra_batch import checksum
-from season_config import output_dir, year_value
+from season_config import output_dir, year_value, installed_year
 import annual_pool
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ SCHEMA='SWOS_ANNUAL_NATIVE_CANDIDATE_1'
 
 
 def stage(inventory, projection, documents, teams, extras, manifest, year, *,
-          pool_doc, pool_index, binding_documents):
+          pool_doc, pool_index, binding_documents, base_year=2026):
     """Return native-format replacements for explicitly reviewed affected clubs.
 
     Slot order and shirt numbers are supplied facts, not an assignment policy.
@@ -52,7 +52,7 @@ def stage(inventory, projection, documents, teams, extras, manifest, year, *,
     if set(players)!=set(inventory['players']) or set(owners)!=set(inventory['clubs']):
         raise ValueError('native source inventory changed')
     if any('nativePoolBindings' in d for d in binding_documents.values()):
-        inventory=annual_pool.bind_registration_inventory(inventory,pool_index,binding_documents)
+        inventory=annual_pool.bind_registration_inventory(inventory,pool_index,binding_documents,base_year=base_year)
     membership={uid:set(c['players']) for uid,c in inventory['clubs'].items()}
     packed=annual_pool.materialize_bound_records(inventory,pool_index,players,membership)
     affected=set(); reviewed={}
@@ -127,8 +127,8 @@ def stage(inventory, projection, documents, teams, extras, manifest, year, *,
 
 def publish(root,year,*,apply=False):
     """Publish an isolated native-format candidate, never active world files."""
-    root=Path(root).resolve();year=year_value(year)
-    if year<2027:raise ValueError('future native staging starts after 2026')
+    root=Path(root).resolve();year=year_value(year);base_year=installed_year(root)
+    if year<=base_year:raise ValueError('future native staging must follow active cutoff')
     compiler=str(ROOT/'tools/data_compiler')
     if compiler not in sys.path:sys.path.insert(0,compiler)
     import publish_files
@@ -139,10 +139,10 @@ def publish(root,year,*,apply=False):
     guard=publish_files.snapshot_guard(root,('data_json/worlds/2627/teams/*.json',
         'data_json/worlds/2627/squad_extras/*.json','data_json/worlds/2627/competitions/team_files.json',
         'data_json/worlds/2627/'+annual_pool.POOL, 'data_json/worlds/2627/competitions/leagues.json',
-        'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',prefix+'/**/*.json')+
+        'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json','sorgenti/src/world.c',prefix+'/**/*.json')+
         tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(2027,year+1)))
     inventory=native_inventory(root);projection=plan_edition(root,year,inventory)
-    result={'researchYear':year,'scope':'NATIVE_FORMAT_CANDIDATE_NOT_GAME_WORLD','path':prefix,'written':0,
+    result={'researchYear':year,'baselineYear':base_year,'scope':'NATIVE_FORMAT_CANDIDATE_NOT_GAME_WORLD','path':prefix,'written':0,
             'registrationState':projection['state'],'reviewedRegistrations':len(projection['ready'])}
     if projection['state'] not in ('VERIFIED_RESEARCH_PARTIAL','MISSING_REVIEWED_DECISIONS'):
         return dict(result,status='BLOCKED',reason=projection['state'])
@@ -154,22 +154,22 @@ def publish(root,year,*,apply=False):
     def load(name):return {p.name:read(p) for p in sorted((base/name).glob('*.json'))}
     try:
         pool_doc,pool_index=annual_pool.inventory(root,inventory)
-        binding_documents=read_decisions(root,2027)
+        binding_documents=read_decisions(root,base_year+1)
         teams,extras,team_manifest=load('teams'),load('squad_extras'),read(base/'competitions/team_files.json')
         def plan(p,d,y):
             return stage(inventory,p,d,teams,extras,team_manifest,y,pool_doc=pool_doc,
-                         pool_index=pool_index,binding_documents=binding_documents)
+                         pool_index=pool_index,binding_documents=binding_documents,base_year=base_year)
         if projection['ready'] or any(d.get('nativePoolRosters') for d in documents.values()):
             td,xd,clubs,pool_out,pool_ids,pool_people=plan(projection,documents,year)
         else:
             td,xd,clubs,pool_out,pool_ids,pool_people={},{},[],pool_doc,[],{}
         from annual_membership import stage as stage_membership
-        transitions=stage_membership(root,year,inventory,teams,extras,team_manifest,td)
+        transitions=stage_membership(root,year,inventory,teams,extras,team_manifest,td,xd)
         if not td and not xd and not pool_ids and not transitions:
             return dict(result,status='BLOCKED',reason=projection['state'])
         # Never silently revert a previously reviewed identity or pool roster.
         current={(r['source'],r['sourceId']) for r in projection['ready']}
-        for y in range(2027,year):
+        for y in range(base_year+1,year):
             earlier=plan_edition(root,y,inventory); prior_docs=read_decisions(root,y)
             if {(r['source'],r['sourceId']) for r in earlier['ready']}-current:
                 raise ValueError('MISSING_CURRENT_REVIEW_OF_PRIOR_REGISTRATION')
@@ -180,7 +180,7 @@ def publish(root,year,*,apply=False):
         return dict(result,status='BLOCKED',reason=str(exc))
     docs={f'{prefix}/{folder}/{file}':native_clubs.encode(d) for folder,group in (('teams',td),('squad_extras',xd)) for file,d in group.items()}
     if pool_ids:docs[prefix+'/'+annual_pool.POOL]=native_clubs.encode(pool_out)
-    manifest={'schema':SCHEMA,'researchYear':year,'formatWorld':'2627','scope':result['scope'],
+    manifest={'schema':SCHEMA,'researchYear':year,'baselineYear':base_year,'formatWorld':'2627','scope':result['scope'],
               'clubs':clubs,'registrations':projection['ready'],
               'rosterReviews':[r for d in read_decisions(root,year).values() for r in d.get('nativeRosters',[])],
               'baseFiles':{f'{folder}/{file}':hashlib.sha256((base/folder/file).read_bytes()).hexdigest()
@@ -232,11 +232,11 @@ def release_review(root, year):
         blockers.append({'code':'CLUB_TRANSITION_REVIEW_BLOCKED','count':len(clubs['blocked'])})
     if start!=year:
         blockers.append({'code':'RUNTIME_START_YEAR_MISMATCH','configured':start,'requested':year})
-    # The current candidate is a delta of the 2026 roster baseline. It does
+    # The current candidate is a delta of the active roster baseline. It does
     # not include new-START membership, competition cutoff history, fixtures,
     # ranking seeds or the release gate. Never certify it as a complete world.
     blockers.append({'code':'COMPLETE_FUTURE_CUTOFF_WORLD_REQUIRED'})
-    blockers.append({'code':'ACTIVATION_WRITER_NOT_CONNECTED'})
+    blockers.append({'code':'COMPLETE_REVIEWED_CUTOFF_PACKAGE_REQUIRED'})
     return {'status':'BLOCKED','scope':'ACTIVATION_PREFLIGHT_NO_WRITES',
             'researchYear':year,'runtimeStartYear':start,'candidate':candidate,
             'clubTransitionReview':{'state':clubs['state'],'ready':len(clubs['ready']),
@@ -433,7 +433,7 @@ def mixed_selftest():
         world_source.write_text('static const uint16_t kFirstYear[WORLD_COUNT] = { 1996, 2026 };',encoding='utf-8')
         preflight=release_review(root,2027)
         assert preflight['status']=='BLOCKED' and preflight['runtimeStartYear']==2026 and preflight['written']==0
-        assert {b['code'] for b in preflight['blockers']}=={'RUNTIME_START_YEAR_MISMATCH','COMPLETE_FUTURE_CUTOFF_WORLD_REQUIRED','ACTIVATION_WRITER_NOT_CONNECTED'}
+        assert {b['code'] for b in preflight['blockers']}=={'RUNTIME_START_YEAR_MISMATCH','COMPLETE_FUTURE_CUTOFF_WORLD_REQUIRED','COMPLETE_REVIEWED_CUTOFF_PACKAGE_REQUIRED'}
         assert preflight['candidate']['status']=='PREVIEW'
         f2=decision_directory(root,2028)/'ENG.json';d2=decision(2028,False)
         bad=deepcopy(d2);bad['nativePoolRosters'].pop();put(f2,bad);assert publish(root,2028)['status']=='BLOCKED'
@@ -482,16 +482,28 @@ def membership_selftest():
                     'registrations':[],'leagueTransitions':transitions}
         f=decision_directory(root,2027)/'ENG.json'
         valid=doc(2027,[move(2027,0,0,1),move(2027,2,1,0)])
+        def identity(name):
+            return {'clubKey':'club1','source':'TM','sourceId':'club1','name':name}
+        rename={'state':'V','date':'2027-06-20','kind':'RENAME','sources':src,
+                'evidence':'synthetic rename','identityEvidence':'same club',
+                'before':[identity('club1')],'after':[identity('Renamed Club')]}
+        ext={'uuid':'club1','checksum':rows[1]['checksum'],'team':{k:rows[1]['team'][k] for k in ('country_number','team_ordinal','team_name')},'extra_players':[]}
+        put(base/'squad_extras/ENG.json',{'type':'squad_extras','world':'2627','country':8,'teams':[ext]})
+        put(f,dict(valid,clubLifecycle=[dict(rename,before=[identity('Wrong club')])]))
+        assert publish(root,2027)['status']=='BLOCKED'
+        valid['clubLifecycle']=[rename]
         baseline={p:p.read_bytes() for p in base.rglob('*.json')}
         for bad in (doc(2027,valid['leagueTransitions'][:1]),doc(2027,[move(2027,0,1,0),move(2027,2,0,1)]),
                     doc(2027,[move(2027,8,0,1),move(2027,2,1,0)])):
             put(f,bad);assert publish(root,2027,apply=True)['status']=='BLOCKED'
         put(f,valid);preview=publish(root,2027);assert preview['status']=='PREVIEW',preview
-        assert publish(root,2027,apply=True)['written']==2
+        assert publish(root,2027,apply=True)['written']==3
         out=root/preview['path'];data=json.loads((out/'teams/ENG.json').read_text())['teams']
         assert [r['team']['league'] for r in data]==[1,0,0,1]
         assert all(r['players']==old['players'] and r['checksum']==old['checksum'] and r['uuid']==old['uuid'] for r,old in zip(data,rows))
-        assert len(json.loads((out/'manifest.json').read_text())['clubTransitionReviews'])==2
+        assert len(json.loads((out/'manifest.json').read_text())['clubTransitionReviews'])==3
+        assert data[1]['team']['team_name']=='RENAMED CLUB'
+        assert json.loads((out/'squad_extras/ENG.json').read_text())['teams'][0]['team']['team_name']=='RENAMED CLUB'
         # Data-only activation rehearsal: actual native inventory reader, no second EXE.
         from shutil import copytree, copy2
         with TemporaryDirectory() as testdir:
@@ -499,8 +511,10 @@ def membership_selftest():
             copytree(base,dest);(sandbox/'docs').mkdir()
             copy2(root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',sandbox/'docs')
             copy2(out/'teams/ENG.json',dest/'teams/ENG.json')
+            copy2(out/'squad_extras/ENG.json',dest/'squad_extras/ENG.json')
             restored=native_inventory(sandbox)
             assert set(restored['clubs'])=={r['uuid'] for r in rows}
+            assert restored['clubs']['club1']['bindingState']=='ACTIVE_NATIVE' and restored['clubs']['club1']['name']=='RENAMED CLUB'
             assert set(restored['players'])=={p['uuid'] for r in rows for p in r['players']}
             assert [r['team']['league'] for r in json.loads((dest/'teams/ENG.json').read_text())['teams']]==[1,0,0,1]
         assert publish(root,2027,apply=True)['status']=='ALREADY_CURRENT'
@@ -508,6 +522,7 @@ def membership_selftest():
         assert publish(root,2028)['status']=='BLOCKED'
         put(f2,doc(2028,[move(2028,0,1,0),move(2028,2,0,1)]))
         result=publish(root,2028,apply=True);assert result['status']=='PUBLISHED_CANDIDATE',result
+        assert json.loads((root/result['path']/'teams/ENG.json').read_text())['teams'][1]['team']['team_name']=='RENAMED CLUB'
         assert all(p.read_bytes()==b for p,b in baseline.items()) and save.read_bytes()==b'old career fixture, not a real CAR'
         assert release_review(root,2027)['status']=='BLOCKED'
     print('PASS annual native league membership: balanced exchange, exact origin, unchanged player data, prior review and preserved baseline')

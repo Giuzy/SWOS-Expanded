@@ -119,7 +119,8 @@ uint16_t World_SlotTeam(uint8_t c,uint16_t slot)
     if(c==43u && slot>=256u)return (uint16_t)((104u<<8)|(slot&255u));
     return (uint16_t)(((uint16_t)c<<8)|slot);
 }
-uint16_t World_FirstYear(void){return 2026u;}
+static uint16_t s_start_year=2026u;
+uint16_t World_FirstYear(void){return s_start_year;}
 /* 02/12 data-compiler gate: SWOS_CE_DATA_ROOT points the real CE loaders at a
  * candidate data tree (default: the repository root, as before). */
 const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
@@ -481,6 +482,7 @@ static void ecu_check(void)
 static void ecu_before_archive(ExpandedEditionKey key)
 {
     uint32_t c;
+    if(s_start_year!=2026u)return;
     ecu_rules_before_archive(key);
     if(!ExpCe_Definition(ecu_ids[3]) || ecu_seen==31u)return;
     for(c=0u;c<5u;++c) {
@@ -520,8 +522,7 @@ static void run_until(int32_t until)
             assert(changes>=0);
             if(changes>0)continue;       /* phase closed: new fixtures of the same day */
         }
-        am_check();
-        ecu_check();
+        if(s_start_year==2026u){am_check();ecu_check();}
         if(today>=until)return;
         R()->scheduler.clock.day_index=today+1;
     }
@@ -711,7 +712,7 @@ static void verify_first_season(void)
     for(i=0;i<n;++i) {
         const ExpandedUniversalFixture *f=&R()->fixtures[i];
         /* Real pre-START history is legal, but must already be played, never due again. */
-        if(f->day_index<D(2026,7,1))assert(R()->ledger.entries[i].state==EXP_FIXTURE_PLAYED);
+        if(f->day_index<D(s_start_year,7,1))assert(R()->ledger.entries[i].state==EXP_FIXTURE_PLAYED);
         cd[m++]=((uint64_t)f->home.stable_club<<32)|(uint32_t)f->day_index;
         cd[m++]=((uint64_t)f->away.stable_club<<32)|(uint32_t)f->day_index;
     }
@@ -758,7 +759,7 @@ static void verify_first_season(void)
                 if(EXP_CE_STAGE_PHASE(f->key.stage)==0u) {              /* one fixture once, not once per club */
                     const uint32_t gg=EXP_CE_STAGE_GROUP(f->key.stage)?EXP_CE_STAGE_GROUP(f->key.stage):1u;
                     if(gg<=EXP_CE_MAX_GROUPS)++gfix[gg-1u];
-                    if(f->day_index<D(2026,7,1))++before0;
+                    if(f->day_index<D(s_start_year,7,1))++before0;
                     if(f->day_index>last0)last0=f->day_index;
                     {   const uint64_t a=f->home.stable_club,b=f->away.stable_club;
                         if(pkn<n)pk[pkn++]=a<b?(a<<32)|b:(b<<32)|a;}
@@ -773,11 +774,11 @@ static void verify_first_season(void)
             ExpandedWorldDate fd;
             int32_t fidx=0;
             uint16_t yy;
-            for(yy=2026u;yy<=2027u;++yy) {
+            for(yy=s_start_year;yy<=s_start_year+1u;++yy) {
                 fd=(ExpandedWorldDate){yy,L.first_month,L.first_day};
-                if(ExpandedWorld_DateToIndex(fd,&fidx) && fidx>=D(2026,7,2))break;
+                if(ExpandedWorld_DateToIndex(fd,&fidx) && fidx>=D(s_start_year,7,2))break;
             }
-            special_case = (yy>2027u || L.extras.rounds || yy!=2026u);
+            special_case = (yy>s_start_year+1u || L.extras.rounds || yy!=s_start_year);
             wd=(ExpandedWorldDate){(uint16_t)(yy+L.last_year_offset),L.last_month,L.last_day};
         }
         assert(ExpandedWorld_DateToIndex(wd,&wlast));
@@ -917,7 +918,7 @@ static void verify_first_season(void)
                             special_case,(unsigned)sbad,(unsigned)before0);
             }
         }
-        if(L.country==20u && L.comp_id==61u && L.division>=2u && L.division<=4u) {   /* Serie C: official 2026/27 reference */
+        if(s_start_year==2026u && L.country==20u && L.comp_id==61u && L.division>=2u && L.division<=4u) {   /* Serie C: official 2026/27 reference */
             assert(nc==20u);
             for(j=0;j<nc;++j)assert(per0[j]==38u);
             assert(count==380u*(ldef->phases[0].groups?ldef->phases[0].groups:1u));
@@ -965,10 +966,11 @@ static void setup(void)
     assert(ExpandedUniversalJsonLeagues_Load());
     assert(ExpCe_BuildWorldDefinitions(WORLD_2627)>0);
     first_seasons();
+    assert(R()->scheduler.clock.day_index==D(s_start_year,7,1));
     assert(s_leagues>0u);
     /* ExpandedUniversalLive_Start already began the CE world exactly as the runtime does (no second begin) */
     verify_first_season();
-    ecu_start_check();
+    if(s_start_year==2026u)ecu_start_check();
 }
 #define SUPERCOPPA 1310978u
 static uint32_t it_comp(uint32_t div){return ExpCe_LeagueCompetitionId(20u,61u,(uint8_t)div);}
@@ -1078,7 +1080,7 @@ static uint32_t ce_end_year(void)
 {
     const char *e=getenv("SWOS_CE_YEARS");
     const long n=e?strtol(e,NULL,10):3L;
-    return 2026u+(uint32_t)(n>=1L && n<=200L?n:3L);
+    return s_start_year+(uint32_t)(n>=1L && n<=200L?n:3L);
 }
 /* Argentine cups: field sizes and distinct clubs of every drawn edition; the two continental
  * records never share a club. */
@@ -1110,12 +1112,22 @@ static void check_argentina_cups(void)
 int main(void)
 {
     uint32_t i,y,m,max_fix=0u,end_y,blocked=0u,first_blocks=0u;
-    setup();
+    {   const char *sy=getenv("SWOS_CE_START_YEAR");
+        if(sy && *sy) {
+            char *end=NULL;
+            const long year=strtol(sy,&end,10);
+            if(*end || year<2026L || year>2098L){fputs("invalid CE start year\n",stderr);return 2;}
+            s_start_year=(uint16_t)year;
+        }
+    }
     end_y=ce_end_year();
+    if(end_y>2200u){fputs("CE horizon beyond civil date range\n",stderr);return 2;}
+    setup();
+    if(s_start_year!=2026u)puts("CE_2026_CATALOGUE_SPECIFIC_WITNESSES=NOT_APPLICABLE_TO_NEW_CUTOFF");
     printf("[world] leagues=%u skipped=%u fixtures=%lu definitions=%lu\n",(unsigned)s_leagues,(unsigned)s_skipped,
            (unsigned long)R()->fixture_count,(unsigned long)ExpCe_DefinitionCount());
-    for(y=2026u;y<=end_y;++y)
-      for(m=(y==2026u?8u:1u);m<=12u && !(y==end_y && m>7u);++m) {
+    for(y=s_start_year;y<=end_y;++y)
+      for(m=(y==s_start_year?8u:1u);m<=12u && !(y==end_y && m>7u);++m) {
         const double tr0=wall_ms();
         run_until(D((int)y,(int)m,1));
         g_run+=wall_ms()-tr0;
@@ -1137,7 +1149,7 @@ int main(void)
                            (unsigned)dd.year,(unsigned)dd.month,(unsigned)dd.day,
                            (unsigned long)f->home.stable_club,(unsigned long)f->away.stable_club);
                 }
-                if(y==2026u && m==9u) {   /* fixtures of the competition as planned at the start of the season */
+                if(y==s_start_year && m==9u) {   /* fixtures of the competition as planned at the start of the season */
                     uint32_t cnt=0u;int32_t lo=INT32_MAX,hi=INT32_MIN;
                     for(q=0;q<R()->fixture_count;++q) {
                         const ExpandedUniversalFixture *f=&R()->fixtures[q];
@@ -1158,7 +1170,7 @@ int main(void)
             const char *dd=getenv("SWOS_CE_DUMP_DAY");
             static int done_day;
             unsigned yy2=0,mm2=0,dd2=0;
-            if(dd && !done_day && y==2026u && m==9u && sscanf(dd,"%u-%u-%u",&yy2,&mm2,&dd2)==3) {
+            if(dd && !done_day && y==s_start_year && m==9u && sscanf(dd,"%u-%u-%u",&yy2,&mm2,&dd2)==3) {
                 int32_t idx=D((int)yy2,(int)mm2,(int)dd2);
                 uint32_t q;
                 done_day=1;
@@ -1184,14 +1196,14 @@ int main(void)
             (unsigned long)ExpCe_EditionCount(),(unsigned)blocked);
         ++s_checks;
         save_restore();++s_restores;
-        {   const unsigned total=(end_y-2026u)*12u,done=s_checks;
+        {   const unsigned total=(end_y-s_start_year)*12u,done=s_checks;
             printf("[gate] progress %u/%u months (%u-%02u) | run %.1fs  save-emit %.1fs  validate %.1fs  restore %.1fs  digest %.1fs\n",
                    done,total,(unsigned)y,(unsigned)m,g_run/1000.0,g_emit/1000.0,g_validate/1000.0,g_restore/1000.0,g_sig/1000.0);
             fflush(stdout);
         }
       }
     printf("[world] checks=%u restores=%u post_restore_revalidation_changes=%u dupes=%u seasons=%u max_fixtures=%u blocked_now=%u\n",
-           s_checks,s_restores,s_post_restore_changes,s_dupes,(unsigned)(end_y-2026u),(unsigned)max_fix,(unsigned)blocked);
+           s_checks,s_restores,s_post_restore_changes,s_dupes,(unsigned)(end_y-s_start_year),(unsigned)max_fix,(unsigned)blocked);
     /* Every CE definition builds the viewer, and actual native and
      * manifest identities use the SAME resolver as both WORLD callbacks.
      * SDL callbacks, layout and gameplay are not exercised here. */
@@ -1241,10 +1253,10 @@ int main(void)
         FILE *o=rp&&rp[0]?fopen(rp,"w"):NULL;
         if(o) {
             uint32_t k,done=0u;
-            fprintf(o,"{\"schema\":\"ce-gate-1\",\"leagues\":%u,\"skipped\":%u,\"definitions\":%lu,\"seasons\":%u,"
+            fprintf(o,"{\"schema\":\"ce-gate-1\",\"startYear\":%u,\"leagues\":%u,\"skipped\":%u,\"definitions\":%lu,\"seasons\":%u,"
                       "\"checks\":%u,\"restores\":%u,\"dupes\":%u,\"revalidationChanges\":%u,\"maxFixtures\":%u,"
-                      "\"archive\":%lu,\"viewer\":{\"definitions\":%u,\"built\":%u,\"regionConflicts\":%u,\"routes\":%u,\"routeFailed\":%u,\"failed\":\"%s\"},\"competitions\":[",(unsigned)s_leagues,(unsigned)s_skipped,
-                    (unsigned long)ExpCe_DefinitionCount(),(unsigned)(end_y-2026u),s_checks,s_restores,s_dupes,
+                      "\"archive\":%lu,\"viewer\":{\"definitions\":%u,\"built\":%u,\"regionConflicts\":%u,\"routes\":%u,\"routeFailed\":%u,\"failed\":\"%s\"},\"competitions\":[",(unsigned)s_start_year,(unsigned)s_leagues,(unsigned)s_skipped,
+                    (unsigned long)ExpCe_DefinitionCount(),(unsigned)(end_y-s_start_year),s_checks,s_restores,s_dupes,
                     s_post_restore_changes,(unsigned)max_fix,(unsigned long)ExpandedUniversal_ArchiveCount(),
                     (unsigned)v_defs,(unsigned)v_built,(unsigned)v_region_conf,(unsigned)v_routes,(unsigned)v_route_failed,v_failed);
             for(i=0;i<ExpCe_DefinitionCount();++i) {
@@ -1277,14 +1289,14 @@ int main(void)
                     }
                 }
                 fputs("]",o);
-                if(end_y>=2028u) {
+                if(s_start_year==2026u && end_y>=2028u) {
                     for(k=0u;k<5u;++k)if(d->id==ecu_ids[k]) {
                         fprintf(o,",\"format_witness_2027\":%u",(unsigned)((ecu_seen>>k)&1u));
                         break;
                     }
                 }
-                if(end_y>=2028u && d->id==ecu_ids[1])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_b_start && ecu_b_carry?1u:0u);
-                if(end_y>=2028u && d->id==ecu_ids[2])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_c_rank==3u?1u:0u);
+                if(s_start_year==2026u && end_y>=2028u && d->id==ecu_ids[1])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_b_start && ecu_b_carry?1u:0u);
+                if(s_start_year==2026u && end_y>=2028u && d->id==ecu_ids[2])fprintf(o,",\"rules_witness_2026_2027\":%u",ecu_c_rank==3u?1u:0u);
                 fputs("}",o);
                 ++done;
             }
@@ -1322,8 +1334,8 @@ int main(void)
             }
         }
     }
-    check_argentina_cups();
-    if(end_y>=2028u && ExpCe_Definition(ecu_ids[3])) {
+    if(s_start_year==2026u)check_argentina_cups();
+    if(s_start_year==2026u && end_y>=2028u && ExpCe_Definition(ecu_ids[3])) {
         printf("CE_ECU_2027_WITNESSES mask=%u expected=31\n",(unsigned)ecu_seen);
         /* Standalone QA fails on a missing witness. The machine-readable
          * comparison gate reports it per ID so a known incomplete baseline
@@ -1332,7 +1344,7 @@ int main(void)
         if(!rp || !rp[0]){assert(ecu_seen==31u);if(ecu_v431())assert(ecu_b_start && ecu_b_carry && ecu_c_rank==3u);}
     }
     printf("CE_AMAZONENSE_SAME_CLUB_WALKOVER walkover_editions=%u normal_editions=%u\n",(unsigned)s_am_walk,(unsigned)s_am_normal);
-    assert(s_am_walk>=1u && s_am_normal>=1u);
+    if(s_start_year==2026u)assert(s_am_walk>=1u && s_am_normal>=1u);
     puts("CE_WORLD_CYCLE_REAL_CATALOGUE_SAVE_CONTINUE_DIGEST_ANTI_REPLAY=PASS (blocked editions reported, not asserted)");
     puts("OG_QUICK_50HZ_WINDOWS_GAMEPLAY=NOT_TESTED");
     return 0;

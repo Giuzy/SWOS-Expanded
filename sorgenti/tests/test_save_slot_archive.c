@@ -54,7 +54,14 @@ int main(void) {
     must(equal_sample(unrelated,"other-world"),"other world unchanged");
     must(equal_sample(legacy,"global-legacy"),"AUTOSAVE.CAR unchanged");
     must(remove(arch1)==0 && remove(arch2)==0,"cleanup archives");
-    must(remove(unrelated)==0 && remove(legacy)==0,"cleanup protected saves");
+    must(SaveSlot_ArchiveIncompatible(dir,"AUTO2627.CAR",arch1,sizeof arch1),"archive previous modern cutoff");
+    must(equal_sample(arch1,"other-world"),"previous modern career bytes preserved");
+    write_sample(unrelated,"modern-next-cutoff");
+    must(SaveSlot_ArchiveIncompatible(dir,"AUTO2627.CAR",arch2,sizeof arch2),"archive next modern cutoff");
+    must(strcmp(arch1,arch2)!=0 && equal_sample(arch1,"other-world") &&
+         equal_sample(arch2,"modern-next-cutoff"),"distinct modern archives preserved");
+    must(equal_sample(legacy,"global-legacy"),"legacy remains unchanged after annual replacement");
+    must(remove(arch1)==0 && remove(arch2)==0 && remove(legacy)==0,"cleanup protected saves");
     must(TEST_RMDIR(dir)==0,"cleanup folder");
     puts("SAVE_SLOT_ARCHIVE_ISOLATED=PASS");
     return 0;

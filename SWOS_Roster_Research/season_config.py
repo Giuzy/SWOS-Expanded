@@ -7,6 +7,20 @@ def year_value(value):
     if not 2026<=year<=2098:raise ValueError("Research year must be 2026..2098")
     return year
 
+def installed_year(root):
+    """The active modern cutoff follows the compiled world's first year.
+
+    Standalone research archives/fixtures without runtime sources still refer
+    to the original 2026 baseline. An invalid existing source is not a fallback.
+    """
+    path=Path(root)/'sorgenti/src/world.c'
+    if not path.is_file():return 2026
+    m=re.search(r'kFirstYear\[WORLD_COUNT\]\s*=\s*\{\s*1996\s*,\s*(\d+)\s*\}',
+                path.read_text(encoding='utf-8-sig'))
+    if not m:raise ValueError('missing installed modern cutoff year')
+    return year_value(m[1])
+
+
 def output_dir(root,year):
     year=year_value(year)
     return Path(root)/"SWOS_Roster_Research"/f"results_{year%100:02d}{(year+1)%100:02d}"

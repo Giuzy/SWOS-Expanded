@@ -37,11 +37,16 @@ def load_cases(path):
         if steps.count('shot title') != 1 or steps.count('shot career') != 1 or steps.count('quit') != 1:
             raise ValueError('scenario needs title/career screenshots and one final quit')
         wait = 0
+        previous_wait = False
         for line in steps:
             if not isinstance(line, str) or not re.fullmatch(r'(?:wait [0-9]{1,6}|key [A-Za-z0-9 ]{1,32}|shot [A-Za-z0-9_-]{1,32}|quit)', line):
                 raise ValueError('unsupported SDL scenario instruction')
             if line.startswith('wait '):
+                if previous_wait:raise ValueError('consecutive waits would discard the first delay')
                 wait += int(line[5:])
+            previous_wait=line.startswith('wait ')
+        shots=[line for line in steps if line.startswith('shot ')]
+        if len(set(shots))!=len(shots):raise ValueError('duplicate screenshot name')
         if wait > 3600000:
             raise ValueError('scenario wait budget exceeds one hour')
     return cases

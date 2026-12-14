@@ -192,10 +192,10 @@ def pool_player_uuid(source, source_id):
                           json.dumps([source, source_id], ensure_ascii=False, separators=(',', ':'))))
 
 
-def bind_registration_inventory(native, index, documents):
+def bind_registration_inventory(native, index, documents, *, base_year=2026):
     """Extend the existing annual registration ledger, not the native game roster.
 
-    A reviewed 2026 club/slot/hash witness is mandatory. Source person identity
+    A reviewed active-cutoff club/slot/hash witness is mandatory. Source person identity
     is distinct from the slot and is never inferred from a name or an absence.
     """
     from roster_import_guards import source_key
@@ -214,7 +214,7 @@ def bind_registration_inventory(native, index, documents):
                     old['country'] != country or 'CLUB_REVIEW_REQUIRED' in old['issues'] or
                     review.get('poolKey') != old['poolKey'] or
                     review.get('expectedRowSha256') != old['expectedRowSha256'] or
-                    review.get('state') != 'V' or review.get('cutoff') != '2026-07-01'):
+                    review.get('state') != 'V' or review.get('cutoff') != cutoff_day(base_year).isoformat()):
                 raise ValueError('stale, duplicate or unverified pool club binding')
             sources(review.get('sources')); evidence(review.get('membershipEvidence'))
             club_key = 'POOL:' + str(pid)
@@ -246,7 +246,7 @@ def bind_registration_inventory(native, index, documents):
                         'country':country, 'slot':slot, 'nativeName':record['name'],
                         'fullName':binding['fullName'], 'shirt':record['shirt'],
                         'placeholder':False, 'bindingState':'REVIEWED_POOL',
-                        'source':key[0], 'sourceId':key[1], 'membershipCutoff':'2026-07-01',
+                        'source':key[0], 'sourceId':key[1], 'membershipCutoff':cutoff_day(base_year).isoformat(),
                         'poolRecordSha256':record['sha256']}
                 out['players'][uid] = info
                 out['claims'][key] = [uid]
@@ -256,9 +256,9 @@ def bind_registration_inventory(native, index, documents):
     return out
 
 
-def registration_inventory(root, native, documents):
+def registration_inventory(root, native, documents, *, base_year=2026):
     # No extra read or changes to the old TEAM-only path without explicit reviews.
     if not any('nativePoolBindings' in d for d in documents.values()):
         return native
     _, index = inventory(root, native)
-    return bind_registration_inventory(native, index, documents)
+    return bind_registration_inventory(native, index, documents, base_year=base_year)

@@ -788,7 +788,20 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
     else:
         import publish_files
         staged = {}
-        lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged)
+        approved_keys = set()
+        new_only_keys = set()
+        approval_notes = []
+        if club_dir is None:
+            derived, approval_notes, conflicts = evidence_publish.standalone_approved_clubs(ROOT, db, match, country_scope, chosen)
+            chosen = [(path, p) for path, p in chosen
+                      if (p['identity']['country'], native_clubs.file_stem(p['identity']['name'])) not in conflicts]
+            chosen.extend(derived)
+            new_only_keys = {p['identity']['key'] for _, p in derived}
+            approved_keys = {p['identity']['key'] for _, p in derived
+                             if str((p['fields'].get('coach', {}).get('value') or {}).get('name', '')).startswith('COACH TBD ')}
+        lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged,
+                                              approved_placeholder_keys=approved_keys, new_only_keys=new_only_keys)
+        lines = approval_notes + lines
         written = 0
         if staged:
             coaches.validate(db, '2627')
@@ -937,10 +950,10 @@ def batch_workflow(a):
     ui(qa)
     ui('GAMEPLAY / CAR REALE: NON CERTIFICATI DALLA SUITE ISOLATA.')
     ui('LOTTO: '+str(result))
-    return 0 if qa == 'PASS_ISOLATED_ONLY' and all(v == 'ELABORATO_CONTROLLARE_LOG' for v in result.values()) else 2
+    return 0 if country_batch.batch_ok(result, qa) else 2
 
 
-def bookmark_native_step(country, a, execute, confirm, refresh, notify):
+def bookmark_native_step(country, a, execute, confirm, refresh, notify, guard=None):
     """Use the official K/R writers; report residual blockers, not false PASS.
 
     Preview and apply are independent plans. A failure during apply can leave
@@ -952,6 +965,8 @@ def bookmark_native_step(country, a, execute, confirm, refresh, notify):
     preview = []
     try:
         rc = execute('3', choice, a, audit=preview)
+        if guard is not None:
+            guard()
     except (ValueError, KeyError, TypeError, OSError) as exc:
         notify('ANTEPRIMA K/R NON RIUSCITA: '+str(exc))
         return 2
@@ -965,6 +980,12 @@ def bookmark_native_step(country, a, execute, confirm, refresh, notify):
         notify('NESSUNA PUBBLICAZIONE NATIVA.')
         return 0
     applied = []
+    try:
+        if guard is not None:
+            guard()
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        notify('ANTEPRIMA NON PIU VALIDA: nessuna pubblicazione. '+str(exc))
+        return 2
     try:
         rc = execute('2', choice, a, audit=applied)
     except (ValueError, KeyError, TypeError, OSError) as exc:
@@ -988,7 +1009,7 @@ def bookmark_native_selftest():
     seen = []
     log = []
     def exercise(preview_rc=0, apply_rc=0, preview_issues=(), apply_issues=(), accept=True,
-                 fail_apply=False, fail_refresh=False):
+                 fail_apply=False, fail_refresh=False, stale=False):
         seen.clear(); log.clear()
         def execute(mode, choice, a, audit):
             domains, match, label = choice
@@ -1007,12 +1028,16 @@ def bookmark_native_selftest():
             seen.append('refresh')
             if fail_refresh:
                 raise OSError('synthetic refresh failure')
-        return bookmark_native_step('ECU', None, execute, confirm, refresh, log.append)
+        def guard():
+            if stale and 'confirm' in seen:
+                raise OSError('source changed after preview')
+        return bookmark_native_step('ECU', None, execute, confirm, refresh, log.append, guard=guard)
     assert exercise(preview_rc=2)==2 and seen==['3']
     assert exercise(accept=False)==0 and seen==['3','confirm']
     assert exercise(preview_issues=['preview gap'])==0 and seen==['3','confirm','2','refresh']
     assert exercise(apply_issues=['residual gap'])==2 and 'residual gap' in log
     assert exercise(apply_rc=3)==2 and seen[-1]=='refresh'
+    assert exercise(stale=True)==2 and seen==['3','confirm'] and any('NON PIU VALIDA' in l for l in log)
     assert exercise(fail_apply=True)==2 and seen==['3','confirm','2']
     assert exercise(fail_refresh=True)==2 and any('non annullata' in l for l in log)
     print('PASS bookmark K/R scope, confirmation, residual blockers and partial failure status')
@@ -1053,9 +1078,15 @@ def bookmark_workflow(a=None):
         ui('I dati dei preferiti non verificati per il gioco restano evidenze.')
         if a is not None:
             heading('ANTEPRIMA CLUB E ROSE - '+country)
+            import publish_files
+            guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + (
+                'SWOS_Roster_Research/results_2627/sources/bookmark_gaps/*.json',
+                'SWOS_Roster_Research/results_2627/crests/**/*',
+                'SWOS_Roster_Research/results_2627/competition_crests/**/*',
+                'assets/crests/2627/**/*'))
             rc = bookmark_native_step(country, a, execute_operation,
                 lambda: prompt('PUBBLICARE SOLO CLUB E ROSE VERIFICATI? (S/N)').strip().upper() == 'S',
-                lambda: country_operational.refresh(ROOT, country), ui)
+                lambda: country_operational.refresh(ROOT, country), ui, guard=guard)
     ui('ESITO %d. Dati validi conservati; dettagli nel log.' % rc)
     return rc
 

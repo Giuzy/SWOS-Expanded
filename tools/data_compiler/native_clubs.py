@@ -382,7 +382,7 @@ def filter_ambiguous_operations(by_cc):
     return {cc: items for cc, items in filtered.items() if items}, messages
 
 
-def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None):
+def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None, approved_placeholder_keys=(), new_only_keys=()):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
     {cc: path} and `manifest_file` = override manifest path (tests). Staged K may complete explicitly bound metadata.
     A club that exists only in a baked guest file and belongs to a real country gets a record in that country (same
@@ -394,6 +394,10 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     import packets as pk
     import wikipedia_seasons as wps
     import native_updates
+    # Only the existing approval builder may pass explicit provisional keys.
+    # An external native packet cannot authorize a placeholder by itself.
+    approved_placeholder_keys = frozenset(approved_placeholder_keys)
+    new_only_keys = frozenset(new_only_keys)
     coach_claims = native_updates.coach_claim_counts(packets_list)
     bound = [(path, p) for path, p in packets_list if native_updates.bound(p)]
     packets_list = [(path, p) for path, p in packets_list if not native_updates.bound(p)]
@@ -416,6 +420,9 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             hit = None                      # a declared homonym of another country is not this club
         pool = bool(hit and p.get('declaredNative') and Path(hit[0]).stem.endswith('_POOL'))   # a reserve-pool club
         if hit and (hit[1].get('country') in GUEST_FILES or pool) and cname:       # declared by the approval file
+            if p['identity']['key'] in new_only_keys:
+                lines.append('BLOCKED %s: existing guest/pool identity; use approved C migration route' % name)
+                continue
             # homonym guard: the guest club's own players must include the country's nationality (a club of another
             # country with the same name is never migrated)
             want = nat_index(nat_table, cc)
@@ -466,7 +473,9 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                 expected = fields['coach']['value'].get('name')
                 if (coach_claims[coach['id']] != 1
                         or expected != coach['name']['full']
-                        or native_updates.missing_coach(expected)
+                        or (native_updates.missing_coach(expected) and not
+                            (draft in approved_placeholder_keys and isinstance(expected, str)
+                             and expected.startswith('COACH TBD ')))
                         or coach['current'].get('club') not in (None, draft)
                         or any(c is not coach and c['current'].get('club') == draft
                                for c in coaches_db['coaches'])):
@@ -528,8 +537,10 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                 if apply or planned is not None:   # the coach is rebound in the staged registry too
                     raw = '%d:%d' % (d['country'], ordinal + 1)
                     coaches_mod.rebind_club(coaches_db, p['identity']['key'], raw)
-                    coaches_mod.set_current(coach, raw, None, f['coach']['sources'], 'EMPLOYED', 'V')
-                    coach['current']['state'] = 'V'
+                    placeholder = native_updates.missing_coach(coach['name']['full'])
+                    state = 'P' if placeholder else 'V'
+                    coaches_mod.set_current(coach, raw, None, f['coach']['sources'], 'EMPLOYED', state)
+                    coach['current']['state'] = state
                     for src in f['coach']['sources']:
                         if src not in coach['current']['sources']:
                             coach['current']['sources'].append(src)

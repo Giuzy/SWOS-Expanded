@@ -7,6 +7,7 @@ from contextvars import ContextVar
 from copy import deepcopy
 import json
 import hashlib
+import re
 import os
 import tempfile
 from pathlib import Path
@@ -152,6 +153,55 @@ def stored(root, country, world, legacy):
     return doc
 
 
+SQUAD_FIELDS = ('extraSquads', 'clubSquads')
+
+
+def approved_squad_sources(root, country, world, app):
+    """Freeze existing explicitly referenced roster archives, not new evidence."""
+    records = {}
+    if app is None:
+        return records
+    for field in SQUAD_FIELDS:
+        rel = app.get(field)
+        if not rel:
+            continue
+        if world != '2627' or not isinstance(rel, str) or not re.fullmatch(
+                r'squads/2627/' + re.escape(country) + r'_[A-Za-z0-9_]+\.json', rel):
+            raise ValueError('Invalid approved squad source scope: ' + field)
+        relative = 'docs/competition_research/' + rel
+        path = country_data.safe_path(root, relative)
+        if path.parent != country_data.safe_path(root, 'docs/competition_research/squads/2627'):
+            raise ValueError('Approved squad source outside its archive: ' + field)
+        content = path.read_bytes()
+        data = json.loads(content.decode('utf-8-sig'))
+        if (not isinstance(data, dict) or not isinstance(data.get('clubs'), list)
+                or data.get('country', country) != country or data.get('world', world) != world):
+            raise ValueError('Invalid approved squad source: ' + relative)
+        records[field] = {'path': relative, 'sha256': hashlib.sha256(content).hexdigest(),
+                          'data': data, 'scope': 'EXISTING_EXPLICIT_APPROVAL_NOT_NEW_CERTIFICATION'}
+    return records
+
+
+def approved_squad(root, app, field):
+    """Read the exact frozen roster input inside an operation."""
+    if field not in SQUAD_FIELDS:
+        raise ValueError('Unknown approved squad field')
+    country, world = app['country'], app['world']
+    root = Path(root).resolve()
+    active = ACTIVE.get()
+    if active is not None:
+        if active[:3] != (root, country, world):
+            raise ValueError('Approved squad read outside operation scope')
+        record = active[3].get('approvedSquadSources', {}).get(field)
+        if record is None or record['path'] != 'docs/competition_research/' + app[field]:
+            raise ValueError('Approved squad source not in operation snapshot')
+    else:
+        record = approved_squad_sources(root, country, world, app).get(field)
+        if record is None:
+            raise ValueError('Approved squad source absent')
+    return deepcopy(record['data'])
+
+
 def capture(root, country, world='2627', *, include_bookmark=True):
     """Refresh source data, without promoting any field or rewriting evidence."""
     doc = country_data.read_country_data(root, country, world, include_bookmark=include_bookmark)
@@ -161,7 +211,8 @@ def capture(root, country, world='2627', *, include_bookmark=True):
     doc.update(schema=SCHEMA, decisions=deepcopy(body),
                legacyApprovalSha256=legacy.get('lfSha256', legacy.get('sha256')),
                status='OPERATIONAL_INPUT_NOT_SPORT_CERTIFICATION')
-    generate_approval(doc)
+    app = generate_approval(doc)
+    doc['approvedSquadSources'] = approved_squad_sources(root, country, world, app)
     return doc
 
 
@@ -251,7 +302,7 @@ def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approva
             if expected_approval is UNSET or generate_approval(doc) != expected_approval:
                 raise ValueError('Approval changed since operator review: ' + country)
             doc['decisions'] = preserve_refs(doc, decision_body(new_approval, country, world))
-            generate_approval(doc)
+            doc['approvedSquadSources'] = approved_squad_sources(root, country, world, generate_approval(doc))
         changed = _save(p, doc, previous)
     return doc, changed
 
@@ -339,8 +390,33 @@ def reference_selftest():
     print('PASS canonical approval source references: V only, exact digest, no duplicate values')
 
 
+def approved_squad_selftest():
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        app = {'country':'JOR','world':'2627','extraSquads':'squads/2627/JOR_extras.json'}
+        p = root/'docs/competition_research'/app['extraSquads']
+        p.parent.mkdir(parents=True)
+        data = {'clubs':[{'club':'EXAMPLE','players':[]}]}
+        p.write_text(json.dumps(data),encoding='utf-8')
+        records = approved_squad_sources(root,'JOR','2627',app)
+        assert records['extraSquads']['data']==data
+        token = ACTIVE.set((root,'JOR','2627',{'approvedSquadSources':records}))
+        try:
+            p.write_text('{"clubs":[]}',encoding='utf-8')
+            assert approved_squad(root,app,'extraSquads')==data
+        finally:
+            ACTIVE.reset(token)
+        assert approved_squad(root,app,'extraSquads')=={'clubs':[]}
+        for rel in ('../JOR.json','squads/2627/ITA_extras.json','squads/2728/JOR_extras.json'):
+            try:approved_squad_sources(root,'JOR','2627',dict(app,extraSquads=rel))
+            except ValueError:pass
+            else:raise AssertionError('foreign or escaping squad archive accepted')
+    print('PASS approved squad archive scope and frozen snapshot')
+
+
 def selftest():
     reference_selftest()
+    approved_squad_selftest()
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         def put(rel, obj):

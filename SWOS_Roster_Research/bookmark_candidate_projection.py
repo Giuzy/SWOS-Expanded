@@ -41,6 +41,10 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
             continue
         if n['name'] != target['targets'][keys[0]]['name']:
             continue
+        # All original observations remain in Store. Do not generate NEW
+        # publication candidates for an already full real 2627 roster.
+        if n.get('occupied_slots',0)>=30 and not n.get('test_slots',0):
+            continue
         club = entries.get(uid)
         if club and (club.get('association') != code or club.get('file') != n['file'] or norm(club['name']) != norm(n['name'])):
             continue

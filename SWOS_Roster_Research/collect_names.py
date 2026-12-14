@@ -189,6 +189,14 @@ def players_query(clubs):
       {LABEL}
     }}'''
 
+def slot_counts(players):
+    """Count actual records, not distinct normalized names or source observations."""
+    return {'occupied_slots': len(players),
+            'real_slots': sum(not placeholder(p.get('player_name')) for p in players),
+            'test_slots': sum(placeholder(p.get('player_name')) for p in players),
+            'exact_test_slots': sum(p.get('player_name') == 'TEST' for p in players)}
+
+
 def existing_index(root):
     from native_roster_scope import active_rows
     index = {}
@@ -209,7 +217,8 @@ def existing_index(root):
                 entry = matches.setdefault(key, {'name':name,'file':path.name,'uuid':t.get('uuid'),'country':key[0],'ordinal':key[1],'players':set()})
                 ps=t.get('players',[])+t.get('extra_players',[])
                 entry['players'].update(norm(x['player_name']) for x in ps if not placeholder(x.get('player_name')))
-                entry['test_slots']=entry.get('test_slots',0)+sum(placeholder(x.get('player_name')) for x in ps)
+                for field,value in slot_counts(ps).items():
+                    entry[field]=entry.get(field,0)+value
                 entry['extra_count']=entry.get('extra_count',0)+len(t.get('extra_players',[]))
     manifest = root/'data_json/worlds/2627/competitions/team_files.json'
     aliases = active_rows(scope['teams'], scope['squad_extras'],
@@ -364,6 +373,9 @@ def main(baseline=None):
     global REFRESH_WIKI
     REFRESH_WIKI=args.refresh_wiki
     assert placeholder("TEST 1") and placeholder("RESERVE 2") and not placeholder("A B")
+    assert slot_counts([{'player_name':'SAME NAME'},{'player_name':'SAME NAME'},
+                        {'player_name':'TEST'},{'player_name':'RESERVE 2'}]) == {
+        'occupied_slots':4,'real_slots':2,'test_slots':2,'exact_test_slots':1}
     assert "P2094 ?class" in league_query(["BHU"])
     c={};sample={"player":"Q1","playerLabel":"Real Name","start":"2026-01-01"}
     assert merge_players(c,[sample,sample],set()) and len(c["players"])==1
@@ -682,21 +694,27 @@ def main(baseline=None):
             if not query_failed:yield payload,rows
         if pending:report("Wikidata retry queue","COMPLETED",f"{retried}/{len(pending)} retry attempts; unresolved status retained")
         flush_query_status()
-    rawmap={}
-    for r in national:
-        f=r["source"]["team_file"]
-        if f!=255:rawmap.setdefault(f,set()).add(r["fifa"])
+    from native_roster_scope import national_scope
+    manifest=root/"data_json/worlds/2627/competitions/team_files.json"
+    _,rawmap=national_scope(national,json.loads(manifest.read_text(encoding="utf-8-sig")) if manifest.is_file() else {})
     gaps=results["existing_club_gaps"];known={}
     for matches in index.values():
         for v in matches.values():
             uid=v["uuid"]
             if not uid:continue
-            if YEAR==2026 and len(v["players"])>=30 and not v["test_slots"]:continue
+            if YEAR==2026 and v["real_slots"]>=30 and not v["test_slots"]:continue
             # Later years collect complete observed rosters, not only absent names.
             known[uid]=v["players"] if YEAR==2026 else set()
             cs=rawmap.get(v["country"],set()) if not v["file"].startswith("GUESTS_") else set()
             e=cp.ensure(gaps,uid,{"name":v["name"],"file":v["file"],"players":[],"status":"NO DATA","identity_candidates":[]})
-            cp.update(e,real_names=len(v["players"]),test_slots=v["test_slots"],extra_count=v["extra_count"],capacity_gap=max(0,30-len(v["players"])),association=next(iter(cs)) if len(cs)==1 else None)
+            # capacity_gap is the historical missing-real-player metric.
+            # Keep it separate from free physical slots and normalized names.
+            cp.update(e,real_names=len(v["players"]),real_slots=v["real_slots"],
+                      occupied_slots=v["occupied_slots"],test_slots=v["test_slots"],
+                      exact_test_slots=v["exact_test_slots"],extra_count=v["extra_count"],
+                      free_slots=max(0,30-v["occupied_slots"]),
+                      capacity_gap=max(0,30-v["real_slots"]),
+                      association=next(iter(cs)) if len(cs)==1 else None)
     pool=root/"data_json/worlds/2627/competitions/bottom_pools.json"
     if pool.exists():
         for c in json.loads(pool.read_text(encoding="utf-8-sig")).get("clubs",[]):

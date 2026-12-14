@@ -481,6 +481,25 @@ def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
     return added,held,ignored
 
 
+def native_roster_gaps(target):
+    """Report only observed native capacity/placeholder gaps, not provider roster length."""
+    rows=[]
+    for key,t in sorted(target['targets'].items()):
+        if not key.startswith('native:') or 'occupiedSlots' not in t:
+            continue
+        occupied,real,tests,exact=t['occupiedSlots'],t['realSlots'],t['testSlots'],t['exactTestSlots']
+        if any(type(n) is not int or n<0 for n in (occupied,real,tests,exact)) or real+tests!=occupied or exact>tests:
+            raise ValueError('inconsistent native roster counts: '+key)
+        if occupied>=30 and not tests and occupied==30:
+            continue
+        rows.append({'clubKey':key[7:],'name':t['name'],'occupiedSlots':occupied,
+                     'realSlots':real,'placeholderSlots':tests,'exactTestSlots':exact,
+                     'freeSlots':max(0,30-occupied),'missingRealSlots':max(0,30-real),
+                     'overflowSlots':max(0,occupied-30),
+                     'scope':'NATIVE_SLOT_COUNTS_NOT_PLAYER_IDENTITY_PROOF'})
+    return rows
+
+
 def worklist(cp,code,country,target,out,aliases=None,root=None):
     own=cp.data.get('efemResearch',{}).get(code,{});entities=[];target=scoped_target(target);aliases=aliases or {}
     clubs={r['id']:('',selected(r,'name'),{}) for r in own.values() if r['kind']=='clubs' and present(selected(r,'name'))}
@@ -511,6 +530,7 @@ def worklist(cp,code,country,target,out,aliases=None,root=None):
         entities.append({'key':'catalogue:'+name,'kind':'clubLead','name':name,'gaps':['identity','roster'],'sourcesByField':{'identity':source_order('clubs','roster'),'roster':source_order('clubs','roster')}})
     path=Path(out)/'sources'/'bookmark_gaps'/f'{code}.json'
     document={'schema':'SWOS_GAP_WORKLIST_V1','edition':VERSION,'country':code,'countryName':country,'scope':'ONLY_RESIDUAL_CATALOGUE_RESEARCH_GAPS_NOT_NATIVE_BINDING','producer':'SWOS_IMPORTER','fieldVocabulary':'EFEM_RESEARCH_V1','catalogueTargets':sorted({t['name'] for t in target['targets'].values()}),'entities':entities}
+    document['nativeRosterGaps']=native_roster_gaps(target)
     if root is not None:
         import sys
         folder=str(Path(root).resolve()/'tools/competition_research')
@@ -543,7 +563,12 @@ def selftest():
          'targets':[{'id':'42','url':c1,'name':'Alpha'},{'id':'43','url':c2,'name':'Beta'}],
          'profiles':[{'kind':'players','id':'7','source':p1,'edition':VERSION,'title':'Real Player - Football Manager 27',
                       'clubSources':[c1],'sections':{'Initial':{'text':'Current Ability\n95\nMax Potential\n110\nHeight\n180 cm\nDate of Birth\n2003-01-02\nAcceleration\n11'}}}]}
-    target={'name':'Jordan','targets':{'native:a':{'name':'Alpha'},'candidate:b':{'name':'Beta'}}}
+    target={'name':'Jordan','targets':{'native:a':{'name':'Alpha','occupiedSlots':30,'realSlots':8,'testSlots':22,'exactTestSlots':20},'candidate:b':{'name':'Beta'}}}
+    native_gaps=native_roster_gaps(target)
+    assert native_gaps[0]['freeSlots']==0 and native_gaps[0]['missingRealSlots']==22
+    assert native_gaps[0]['exactTestSlots']==20
+    full={'targets':{'native:a':{'name':'Alpha','occupiedSlots':30,'realSlots':30,'testSlots':0,'exactTestSlots':0}}}
+    assert native_roster_gaps(full)==[]
     with TemporaryDirectory() as td:
         out=Path(td);cp=TestCP({'efemResearch':{'POR':{'preserved':True}}})
         path=out/'source.json.gz';path.write_bytes(gzip.compress(json.dumps(obj).encode()))
@@ -559,6 +584,7 @@ def selftest():
         old=deepcopy(cp.data);merge_archive(cp,'JOR','Jordan',payload,sha,out,target);assert cp.data==old
         w=json.loads(worklist(cp,'JOR','Jordan',target,out).read_text(encoding='utf-8'));assert len(w['entities'])==2
         assert w['catalogueTargets']==['Alpha'] and next(e for e in w['entities'] if e['kind']=='clubs')['rosterGapTo30']==29
+        assert w['nativeRosterGaps']==native_gaps
         assert 'training' not in next(e for e in w['entities'] if e['kind']=='clubs')['gaps']
         assert 'physicalAttributes' in next(e for e in w['entities'] if e['kind']=='players')['gaps']
         bad=deepcopy(obj);bad['edition']='26.0.0';path.write_bytes(gzip.compress(json.dumps(bad).encode()))

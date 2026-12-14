@@ -1966,7 +1966,7 @@ def selftest():
                 "nativeFiles":[{"country":"POR","number":196,"file":"PORTUGAL_POOL.json"}],
                 "candidates":[{"country":"POR","name":"Fafe","group":"LIGA3_NORTH"}]}
         atomic(target_path,config)
-        national=[{"fifa":"POR","source":{"name":"Portugal","team_file":29}}]
+        national=[{"fifa":"POR","source":{"name":"Portugal","team_file":29},"expanded":{"nationality":29}}]
         pool_entry={"name":"Paredes","file":"PORTUGAL_POOL.json","country":196,"uuid":"pool","players":{"a"}}
         index={"porto":{1:{"name":"Porto","file":"PORTUGAL.json","country":29,"uuid":"native","players":{"b"}}},
                "paredes":{2:pool_entry}}

@@ -85,6 +85,13 @@ def windows_qa(root, call=subprocess.call, platform=None):
         return 'QA_NON_ESEGUITA: ' + str(exc)
 
 
+def batch_ok(results, qa):
+    """Report orchestration success only with the verified isolated QA status."""
+    prefix = 'PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO | '
+    return (isinstance(qa, str) and qa.startswith(prefix) and bool(qa[len(prefix):].strip())
+            and bool(results) and all(v == 'ELABORATO_CONTROLLARE_LOG' for v in results.values()))
+
+
 def selftest():
     from tempfile import TemporaryDirectory
     assert countries('ecu, ita ECU', ['ECU', 'ITA', 'GLOBAL_2627']) == ['ECU', 'ITA']
@@ -131,7 +138,12 @@ def selftest():
             report.parent.mkdir()
             report.write_text(valid, encoding='utf-8')
             return 0
-        assert windows_qa(root, fake, 'nt').startswith('PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO')
+        qa = windows_qa(root, fake, 'nt')
+        assert batch_ok({'ITA':'ELABORATO_CONTROLLARE_LOG'},qa)
+        assert not batch_ok(gaps,qa)
+        assert not batch_ok({},qa)
+        assert not batch_ok({'ITA':'ELABORATO_CONTROLLARE_LOG'},'PASS_ISOLATED_ONLY')
+        assert not batch_ok({'ITA':'ELABORATO_CONTROLLARE_LOG'},'PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO | ')
     print('PASS batch scope, sequencing, error isolation, QA status (synthetic)')
 
 

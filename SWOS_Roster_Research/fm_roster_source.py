@@ -436,15 +436,10 @@ def approved_research_targets(root):
     return files,candidates
 
 def plan(root,out,national,index):
-    byfile=defaultdict(set)
-    for n in national:
-        f=n["source"]["team_file"]
-        if f!=255:byfile[f].add(n["fifa"])
+    from native_roster_scope import national_scope
     manifest=root/"data_json/worlds/2627/competitions/team_files.json"
-    if manifest.exists():
-        for r in json.loads(manifest.read_text(encoding="utf-8-sig")).get("files",[]):
-            if r.get("fifa"):byfile[r["number"]].add(r["fifa"])
-            elif "country" in r:byfile[r["number"]].update(byfile[r["country"]])
+    _,associations=national_scope(national,json.loads(manifest.read_text(encoding="utf-8-sig")) if manifest.is_file() else {})
+    byfile=defaultdict(set,associations)
     research_files,research_candidates=approved_research_targets(root)
     countries={n["fifa"]:{"name":n["source"]["name"],"targets":{}} for n in national}
     for matches in index.values():
@@ -459,7 +454,12 @@ def plan(root,out,national,index):
             if len(codes)!=1:continue
             code=next(iter(codes))
             if code in countries:
-                countries[code]["targets"]["native:"+v["uuid"]]={"name":v["name"],"players":sorted(v["players"]),"testSlots":v.get("test_slots",0)}
+                target={"name":v["name"],"players":sorted(v["players"]),"testSlots":v.get("test_slots",0)}
+                if "occupied_slots" in v:
+                    target.update(occupiedSlots=v["occupied_slots"],realSlots=v["real_slots"],
+                                  exactTestSlots=v["exact_test_slots"],freeSlots=max(0,30-v["occupied_slots"]),
+                                  missingRealSlots=max(0,30-v["real_slots"]))
+                countries[code]["targets"]["native:"+v["uuid"]]=target
                 if research_file:countries[code]["targets"]["native:"+v["uuid"]]["researchPriority"]=0
     pool=root/"data_json/worlds/2627/competitions/bottom_pools.json"
     if pool.exists():

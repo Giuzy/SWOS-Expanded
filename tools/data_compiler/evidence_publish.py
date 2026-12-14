@@ -635,21 +635,41 @@ def catalogue_only_publish(country, files, report, years, root, apply, notes, su
     return notes + ['ESITO %s: CATALOGO INSERITO (%d file), nessuna competizione attivata' % (country, n)]
 
 
-def build(country, work, root=ROOT):
-    """Everything into the temporary tree `work`. -> (report lines, competitions built)."""
-    import wikipedia_seasons as wps
-    approval = load_approval(country, root)
-    if not approval:
-        return ['%s: nessuna approvazione dell\'utente (docs/competition_research/approvals/2627/%s.json)' % (country, country)], 0
-    shutil.copytree(root / 'data_json', work / 'data_json')
-    research = Research(country, root)
-    db = coaches.load('2627', work / 'data_json/coaches/2627.json')
-    notes, packets = [], {}
-    managers = archive_managers(approval, root)
-    old_catalogue = catalogue_only_check(work, approval, wps.country_name(country))
-    present = keys_by_name(work, wps.country_name(country))      # already in the country's files: nothing to build again
-    for comp in approval['competitions'].values():
-        for club in comp['clubs']:
+def approved_league_club_packets(country, approval, research, db, present, notes, match=None):
+    """One existing approved-club adapter, used by C and K.
+
+    C retains its original migration/activation route. Standalone K only
+    creates clubs with an explicit approved roster and coach/kit inputs;
+    migrations, pool registration and sporting membership stay with C.
+    """
+    packets = {}
+    seen = {}
+    conflicts = set()
+    if match is not None:
+        for comp in approval.get('competitions', {}).values():
+            for club in comp.get('clubs', []):
+                name = club['name']
+                if name in seen and seen[name] != club:
+                    conflicts.add(name)
+                seen[name] = club
+    for comp in approval.get('competitions', {}).values():
+        for club in comp.get('clubs', []):
+            if match is not None:
+                name = club['name']
+                if native_clubs.ascii_upper(name, 16) in present:
+                    continue
+                key = '2627:%s:CLUB:%s' % (country, native_clubs.file_stem(name))
+                if not match(world='2627', country=country, confederation=None, key=key, name=name):
+                    continue
+                if name in conflicts:
+                    if name not in packets:
+                        notes.append('BLOCKED %s: differing approved club records; review' % name)
+                    continue
+                if club.get('native'):
+                    continue
+                if not isinstance(club.get('squad'), dict):
+                    notes.append('BLOCKED %s: approved roster reference absent' % name)
+                    continue
             if club['name'] in packets or native_clubs.ascii_upper(club['name'], 16) in present:
                 continue
             if club.get('native'):          # already in the game: moved to its country's file as it is, nothing re-derived
@@ -663,6 +683,57 @@ def build(country, work, root=ROOT):
                 if club.get('distinctName'):   # a club of this country that shares words with one of another country
                     p['distinctName'] = True
                 packets[club['name']] = p
+    return packets
+
+
+def standalone_approved_clubs(root, db, match, country_scope, existing):
+    """Project explicit country decisions into the same staged K planner."""
+    import wikipedia_seasons as wps
+    output, notes, conflicting = [], [], set()
+    codes = country_operational.approved_countries(root)
+    if country_scope:
+        codes = [cc for cc in codes if cc == country_scope]
+    # Explicit reviewed native packets take precedence only when there is
+    # no competing generated ADD. Conflicts are reported, not overwritten.
+    existing_names = {(p['identity']['country'], native_clubs.file_stem(p['identity']['name']))
+                      for _, p in existing}
+    for cc in codes:
+        with country_operational.operation(root, cc):
+            approval = load_approval(cc, root)
+            if not approval or approval.get('catalogueOnly'):
+                continue
+            present = keys_by_name(root, wps.country_name(cc))
+            def selected(**kw):
+                if not match(**kw):
+                    return False
+                if (cc, native_clubs.file_stem(kw['name'])) in existing_names:
+                    conflicting.add((cc, native_clubs.file_stem(kw['name'])))
+                    notes.append('BLOCKED %s: approved ADD also has a reviewed K packet; reconcile' % kw['name'])
+                    return False
+                return True
+            records = approved_league_club_packets(cc, approval, Research(cc, root), db, present, notes, selected)
+            table = native_clubs.nationality_table()
+            for p in records.values():
+                drop_unknown_nationalities(p, table, notes)
+                output.append((Path(country_operational.path(root, cc, '2627')), p))
+            country_operational.assert_current(root, cc)
+    return output, notes, conflicting
+
+
+def build(country, work, root=ROOT):
+    """Everything into the temporary tree `work`. -> (report lines, competitions built)."""
+    import wikipedia_seasons as wps
+    approval = load_approval(country, root)
+    if not approval:
+        return ['%s: nessuna approvazione dell\'utente (docs/competition_research/approvals/2627/%s.json)' % (country, country)], 0
+    shutil.copytree(root / 'data_json', work / 'data_json')
+    research = Research(country, root)
+    db = coaches.load('2627', work / 'data_json/coaches/2627.json')
+    notes, packets = [], {}
+    managers = archive_managers(approval, root)
+    old_catalogue = catalogue_only_check(work, approval, wps.country_name(country))
+    present = keys_by_name(work, wps.country_name(country))      # already in the country's files: nothing to build again
+    packets.update(approved_league_club_packets(country, approval, research, db, present, notes))
     test_names = [n for n in approval.get('testClubs') or [] if native_clubs.ascii_upper(n, 16) not in present]
     for name in test_names:      # real clubs outside every league that only have TEST players (cup entrants)
         places = ['GK', 'GK', 'RB', 'LB', 'D', 'D', 'D', 'D', 'RW', 'LW', 'M', 'M', 'M', 'FW', 'FW', 'FW']
@@ -703,7 +774,12 @@ def build(country, work, root=ROOT):
             drop_unknown_nationalities(p, table, notes)
     old_root, native_clubs.ROOT = native_clubs.ROOT, work
     try:
-        lines, _ = native_clubs.plan_and_apply('2627', [(Path(n + '.json'), p) for n, p in packets.items()], db, True)
+        # These packets were generated by club_packet from the existing
+        # explicit approval/provisional policy, not from an untrusted K packet.
+        placeholder_keys = {p['identity']['key'] for p in packets.values()
+                            if str((p['fields'].get('coach', {}).get('value') or {}).get('name', '')).startswith('COACH TBD ')}
+        lines, _ = native_clubs.plan_and_apply('2627', [(Path(n + '.json'), p) for n, p in packets.items()], db, True,
+                                              approved_placeholder_keys=placeholder_keys)
     finally:
         native_clubs.ROOT = old_root
     notes += [l for l in lines if l.startswith(('BLOCKED', 'SKIP', 'ADD', 'MIGRATE', 'NEW', 'MANIFEST'))]
@@ -1967,7 +2043,7 @@ def apply_extra_squads(work, country_name, approval, root, table):
     rel = approval.get('extraSquads')
     if not rel:
         return [], 0
-    research = json.loads((root / 'docs/competition_research' / rel).read_text(encoding='utf-8'))
+    research = country_operational.approved_squad(root, approval, 'extraSquads')
     keys = keys_by_name(work, country_name)
     wanted = {keys[k]: c['players'] for c in research['clubs']
               for k in [native_clubs.ascii_upper(c['club'], 16)] if k in keys}
@@ -2016,7 +2092,7 @@ def apply_club_squads(work, country_name, approval, root, db, table):
     rel = approval.get('clubSquads')
     if not rel:
         return [], 0
-    research = json.loads((root / 'docs/competition_research' / rel).read_text(encoding='utf-8'))
+    research = country_operational.approved_squad(root, approval, 'clubSquads')
     keys = keys_by_name(work, country_name)
     wanted = {keys[k]: c for c in research['clubs']      # game names are 16 or 17 characters long
               for k in [native_clubs.ascii_upper(c['club'], 16), c['club']] if k in keys}
@@ -2891,7 +2967,37 @@ def catalogue_only_selftest():
     print('PASS real TEST catalogue binding / preservation / pool idempotence / no sporting activation')
 
 
+def approved_league_club_selftest():
+    from unittest.mock import patch
+    from copy import deepcopy
+    first = {'name':'NEW CLUB','squad':{'from':'typed'},'addPlayers':[{'name':'P'}]}
+    existing = dict(first, name='EXISTING')
+    native = dict(first, name='GUEST', native=True)
+    conflict = dict(first, name='CONFLICT')
+    different = dict(conflict, addPlayers=[{'name':'Other'}])
+    approval = {'competitions':{'one':{'clubs':[first,existing,native,conflict]},
+                                'two':{'clubs':[deepcopy(first),different]}}}
+    before = deepcopy(approval)
+    calls = []
+    def build_packet(country, club, research, db, provisional, notes):
+        calls.append(club['name'])
+        return {'identity':{'key':club['name']},'fields':{}}
+    with patch(__name__+'.club_packet',side_effect=build_packet):
+        notes = []
+        selected = approved_league_club_packets('JOR',approval,None,{}, {'EXISTING':'1:1'},notes,lambda **kw:True)
+        assert list(selected)==['NEW CLUB'] and calls==['NEW CLUB']
+        assert any('differing approved club records' in line for line in notes)
+        assert approval==before
+        calls.clear()
+        selected = approved_league_club_packets('JOR',approval,None,{}, {'EXISTING':'1:1'},[],lambda **kw:False)
+        assert not selected and not calls
+        legacy = approved_league_club_packets('JOR',approval,None,{}, {'EXISTING':'1:1'},[])
+        assert list(legacy)==['NEW CLUB','GUEST','CONFLICT'] and legacy['GUEST']['declaredNative']
+    print('PASS approved K projection scope, no duplicate, conflict and legacy migration parity')
+
+
 def selftest():
+    approved_league_club_selftest()
     catalogue_only_selftest()
     pool_extras_selftest()
     a = {'id': 1, 'packet_key': 'a', 'viewer_button': True}

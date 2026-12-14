@@ -32,10 +32,16 @@ def require_unchanged(target, old):
 
 # Read sets are shared by K/R; use explicit globs so creation/removal is
 # detected, including a new TEAM segment or a new candidate shard.
-REVIEW_READ_SET = (
+MATRIX_READ_SET = (
+    'docs/competition_research/closure/AUTOMATIC_INSERTION.json',
+    'docs/competition_research/closure/automatic_insertion/**/*.json',
+    'docs/competition_research/structures/2627/*.json',
+)
+REVIEW_READ_SET = MATRIX_READ_SET + (
     'docs/competition_research/packets/2627/clubs/**/*.json',
     'docs/competition_research/packets/2627/players/**/*.json',
     'docs/competition_research/approvals/2627/*.json',
+    'docs/competition_research/squads/2627/*.json',
     'docs/competition_research/closure/countries/2627/*.json',
     'SWOS_Roster_Research/results_2627/competition_candidates/*.json',
     'SWOS_Roster_Research/results_2627/countries/*.json',
@@ -59,8 +65,6 @@ ROSTER_READ_SET = NATIVE_READ_SET + (
 
 CE_READ_SET = ROSTER_READ_SET + (
     'docs/competition_research/ids/ce_ids.json',
-    'docs/competition_research/closure/AUTOMATIC_INSERTION.json',
-    'docs/competition_research/closure/automatic_insertion/**/*.json',
     'docs/competition_research/packets/**/*.json',
     'data_json/worlds/2627/**/*.json',
     'sorgenti/include/*.h',

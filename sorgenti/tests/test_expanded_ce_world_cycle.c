@@ -638,7 +638,7 @@ static void first_seasons(void)
     {   /* phase 0 (capacity plan): the indexed shared-pool lookup equals the original linear scan for EVERY raw id */
         static TeamFileEx *ref[65536];
         uint32_t i,k,hits=0u;
-        clock_t t0,t1,t2;
+        clock_t t0,t1=0,t2;
         for(i=0;i<ExpandedUniversalCatalog_RosterCount();++i) {
             const TeamFileEx *t=ExpandedUniversalCatalog_RosterAt(i);
             const uint16_t raw=(uint16_t)(((uint16_t)t->team.countryNumber<<8)|t->team.teamOrdinal);

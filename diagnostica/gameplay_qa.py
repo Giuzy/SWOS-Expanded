@@ -104,8 +104,8 @@ def witnesses(log, world, phase, version, revision, rc, shots, car, minimum_comp
         'isolatedCar': car,
         'noDriverError': not re.search(r'\[test-driver\].*(?:unknown key|SHOT FAILED|SDL_PushEvent failed)', log),
     }
-    if phase == 'START':
-        checks['unemployedStart'] = bool(re.search(r'\[new-career\] action=8 direction=0 fame=\d+ unemployed=1\b', log))
+    if phase in ('START', 'START_EMPLOYED'):
+        checks['unemployedStart' if phase == 'START' else 'employedStart'] = bool(re.search(r'\[new-career\] action=8 direction=0 fame=\d+ unemployed='+('1' if phase == 'START' else '0')+r'\b', log))
         checks['coordinatorStart'] = '[competition-coordinator] START_READY world=' + world in log
     elif world == '2627':
         restored = list(re.finditer(r'^\[universal-car\] CONTINUE_RESTORED world=1 scheduled=\d+ claimed=0 completed=(\d+) released=\d+ recovery=0 replay=FORBIDDEN_ON_CLAIMED$', log, re.M))
@@ -122,7 +122,7 @@ def witnesses(log, world, phase, version, revision, rc, shots, car, minimum_comp
     return {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks, **extra}
 
 
-def run_phase(install, session, world, phase, version, revision, boot_ms, settle_ms, minimum_completed=None):
+def run_phase(install, session, world, phase, version, revision, boot_ms, settle_ms, minimum_completed=None, case=None):
     folder = session / world / phase
     folder.mkdir(parents=True)
     save = session / world / 'save'
@@ -132,7 +132,9 @@ def run_phase(install, session, world, phase, version, revision, boot_ms, settle
     car = save / ('AUTO' + world + '.CAR')
     before = digest(car) if car.is_file() else None
     plan = folder / 'scenario.txt'
-    plan.write_text(scenario(phase, boot_ms, settle_ms), encoding='ascii')
+    instructions = '\n'.join(case['steps'])+'\n' if case else scenario(phase, boot_ms, settle_ms)
+    plan.write_text(instructions, encoding='ascii')
+    wait_ms = sum(int(line[5:]) for line in instructions.splitlines() if line.startswith('wait '))
     log_path = folder / 'SWOS.log'
     env = {k: v for k, v in os.environ.items() if not k.startswith('SWOS_') and k not in ('SDL_VIDEODRIVER', 'SDL_AUDIODRIVER')}
     env.update(SWOS_TEST_DRIVER=str(plan), SWOS_TEST_SAVE_DIR=str(save),
@@ -146,7 +148,7 @@ def run_phase(install, session, world, phase, version, revision, boot_ms, settle
             proc = subprocess.run([str(install / 'SWOS_Expanded.exe'), '--world=' + world,
                                    '--fullscreen=off'], cwd=install, env=env,
                                   stdout=stream, stderr=subprocess.STDOUT,
-                                  timeout=(boot_ms + settle_ms * (2 if phase == 'FORWARD' else 1)) / 1000 + 90)
+                                  timeout=wait_ms / 1000 + 90)
             rc = proc.returncode
         except (OSError, subprocess.TimeoutExpired) as exc:
             stream.write(('launch/timeout: ' + str(exc)).encode('utf-8', 'replace'))
@@ -156,7 +158,15 @@ def run_phase(install, session, world, phase, version, revision, boot_ms, settle
                     for name in (('title', 'before_forward', 'career') if phase == 'FORWARD' else ('title', 'career')))
     after = digest(car) if car.is_file() and car.stat().st_size else None
     report = witnesses(log, world, phase, version, revision, rc, got_shots,
-                       bool(after and (before is None if phase == 'START' else before)), minimum_completed)
+                       bool(after and (before is None if phase in ('START', 'START_EMPLOYED') else before)), minimum_completed)
+    if case:
+        from gameplay_cases import case_witness
+        # A match or edition advance must happen after the observed restore.
+        observed = log if phase == 'START_EMPLOYED' else log[log.rfind('[universal-car] CONTINUE_RESTORED '):]
+        report['checks'].update(case_witness(observed, case))
+        if phase != 'START_EMPLOYED':
+            report['checks']['carChanged'] = bool(before and after and before != after)
+        report['status'] = 'PASS' if all(report['checks'].values()) else 'FAIL'
     if phase == 'FORWARD':
         report['checks']['carChanged'] = bool(before and after and before != after)
         if not report['checks']['carChanged']:
@@ -165,7 +175,7 @@ def run_phase(install, session, world, phase, version, revision, boot_ms, settle
                 carBefore=before, carAfter=after, log=str(log_path))
 
 
-def run(root, worlds, boot_ms, settle_ms, forward=False):
+def run(root, worlds, boot_ms, settle_ms, forward=False, cases=None):
     if os.name != 'nt':
         raise ValueError('Windows real SDL execution required; no headless substitution')
     revision = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=root, text=True).strip()
@@ -182,10 +192,19 @@ def run(root, worlds, boot_ms, settle_ms, forward=False):
     # main() chdirs to the binary: private portable copy, not merely a private cwd.
     install = session / 'install'
     install.mkdir()
-    report = {'scope': 'REAL_SDL_START_CONTINUE_FORWARD_SMOKE_ONLY' if forward else 'REAL_SDL_START_CONTINUE_SMOKE_ONLY', 'revision': revision,
+    report = {'scope': 'REAL_SDL_RECORDED_CASES_ONLY' if cases else 'REAL_SDL_START_CONTINUE_FORWARD_SMOKE_ONLY' if forward else 'REAL_SDL_START_CONTINUE_SMOKE_ONLY', 'revision': revision,
               'version': version, 'runs': [], 'status': 'INCOMPLETE'}
     try:
         report['exeSha256'] = copy_install(root, install)
+        if cases:
+            for case in cases:
+                if report['runs'] and report['runs'][-1]['status'] != 'PASS':
+                    report['runs'].append({'world':'2627','phase':case['phase'],'status':'NOT_TESTED'})
+                else:
+                    report['runs'].append(run_phase(install, session, '2627', case['phase'], version, revision, boot_ms, settle_ms, case=case))
+            if all(r['status']=='PASS' for r in report['runs']):
+                report['status']='PASS_RECORDED_CASES_ONLY'
+            return report
         for world in worlds:
             start = run_phase(install, session, world, 'START', version, revision, boot_ms, settle_ms)
             report['runs'].append(start)
@@ -219,6 +238,8 @@ def selftest():
               '[world] 2627\n[test-driver] quit\n[diagnostic] CLEAN_SHUTDOWN_COMPLETED=1\n')
     start = common + '[new-career] action=8 direction=0 fame=0 unemployed=1\n[competition-coordinator] START_READY world=2627 owner=UNIVERSAL_JSON\n'
     assert witnesses(start, '2627', 'START', version, revision, 0, True, True)['status'] == 'PASS'
+    assert witnesses(start.replace('unemployed=1','unemployed=0'), '2627', 'START_EMPLOYED', version, revision, 0, True, True)['status'] == 'PASS'
+    assert witnesses(start, '2627', 'START_EMPLOYED', version, revision, 0, True, True)['status'] == 'FAIL'
     for missing in ('[world] 2627', '[test-driver] quit', 'CLEAN_SHUTDOWN_COMPLETED=1', 'unemployed=1', 'START_READY'):
         assert witnesses(start.replace(missing, 'missing'), '2627', 'START', version, revision, 0, True, True)['status'] == 'FAIL'
     assert witnesses(start, '2627', 'START', version, '1111111', 0, True, True)['status'] == 'FAIL'
@@ -250,6 +271,8 @@ def selftest():
         assert copy_install(root, target) == digest(root / 'SWOS_Expanded.exe')
         assert not (target / 'save').exists() and not (target / 'SWOS.ini').exists()
         assert (root / 'save/AUTO2627.CAR').read_bytes() == b'original'
+    from gameplay_cases import selftest as cases_selftest
+    cases_selftest()
     print('PASS gameplay QA runner: witness rejection, scenarios and portable isolation; Windows execution NOT TESTED')
 
 
@@ -257,6 +280,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--self-test', action='store_true')
     p.add_argument('--world', choices=WORLDS, action='append')
+    p.add_argument('--cases', type=Path, help='recorded ordinary SDL input cases (2627 only)')
     p.add_argument('--forward', action='store_true', help='also attempt real unemployed 2627 FORWARD and a fresh restore')
     p.add_argument('--boot-seconds', type=int, default=20)
     p.add_argument('--settle-seconds', type=int, default=90)
@@ -266,12 +290,16 @@ def main():
     if not (2 <= a.boot_seconds <= 300 and 2 <= a.settle_seconds <= 300):
         p.error('waits must be between 2 and 300 seconds')
     worlds = list(dict.fromkeys(a.world or WORLDS))
+    if a.cases and (a.forward or (a.world and worlds!=['2627'])):
+        p.error('--cases uses its own 2627 career, not --forward or other worlds')
     if a.forward and '2627' not in worlds:
         p.error('--forward requires 2627')
     try:
-        result = run(ROOT, worlds, a.boot_seconds * 1000, a.settle_seconds * 1000, a.forward)
+        from gameplay_cases import load_cases
+        cases=load_cases(a.cases) if a.cases else None
+        result = run(ROOT, worlds, a.boot_seconds * 1000, a.settle_seconds * 1000, a.forward, cases)
         print(result['status'])
-        if result['status'] != 'PASS_SMOKE_ONLY':
+        if result['status'] not in ('PASS_SMOKE_ONLY','PASS_RECORDED_CASES_ONLY'):
             raise SystemExit(2)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print('QA_NOT_TESTED: ' + str(exc)); raise SystemExit(2)

@@ -1131,6 +1131,10 @@ static int exp_native_run_inner(
     SDL_AtomicSet(&s_universal_match_active,1);
     /* True OpenSWOS 50Hz/AI input and post-match player effects.
      * No old DIY competition progression callback is called. */
+    fprintf(stderr,"[universal-native] OG_50HZ_BEGIN event=%llu manager_controls=%u\n",
+        (unsigned long long)fixture->event_id,
+        (unsigned)(c->home==&_careerTeam?c->home->team.teamControls:
+                   c->away==&_careerTeam?c->away->team.teamControls:0u));
     og_started_ms=Platform_NowMs();
     InitializeInGameTeamsAndStartGame(0,c->minimum_substitutes,
         c->maximum_substitutes,c->match_parameters,c->match_postprocess,

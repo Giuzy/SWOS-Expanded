@@ -7757,7 +7757,7 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             if(entrant_has(e->entrants,k,c) && sp->skip_qualified){++duplicates;++rank;if(want>taken)--want;continue;}
             if(entrant_has(e->entrants,k,c)) {
                 if(!sp->reallocate) {
-                    snprintf(why,wl,"club %lu qualified twice, no reallocation rule (source %lu of %lu, rank %lu)",
+                    snprintf(why,wl,"dup club %lu: no realloc src=%lu/%lu rank=%lu",
                              (unsigned long)c.stable_club,(unsigned long)s,(unsigned long)sp->competition,(unsigned long)rank);
                     return -1;
                 }

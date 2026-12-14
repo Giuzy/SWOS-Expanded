@@ -138,7 +138,7 @@ def publish(root,year,*,apply=False):
     prefix=output.relative_to(root).as_posix()
     guard=publish_files.snapshot_guard(root,('data_json/worlds/2627/teams/*.json',
         'data_json/worlds/2627/squad_extras/*.json','data_json/worlds/2627/competitions/team_files.json',
-        'data_json/worlds/2627/'+annual_pool.POOL,
+        'data_json/worlds/2627/'+annual_pool.POOL, 'data_json/worlds/2627/competitions/leagues.json',
         'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',prefix+'/**/*.json')+
         tuple(decision_directory(root,y).relative_to(root).as_posix()+'/*.json' for y in range(2027,year+1)))
     inventory=native_inventory(root);projection=plan_edition(root,year,inventory)
@@ -159,9 +159,14 @@ def publish(root,year,*,apply=False):
         def plan(p,d,y):
             return stage(inventory,p,d,teams,extras,team_manifest,y,pool_doc=pool_doc,
                          pool_index=pool_index,binding_documents=binding_documents)
-        if not projection['ready'] and not any(d.get('nativePoolRosters') for d in documents.values()):
+        if projection['ready'] or any(d.get('nativePoolRosters') for d in documents.values()):
+            td,xd,clubs,pool_out,pool_ids,pool_people=plan(projection,documents,year)
+        else:
+            td,xd,clubs,pool_out,pool_ids,pool_people={},{},[],pool_doc,[],{}
+        from annual_membership import stage as stage_membership
+        transitions=stage_membership(root,year,inventory,teams,extras,team_manifest,td)
+        if not td and not xd and not pool_ids and not transitions:
             return dict(result,status='BLOCKED',reason=projection['state'])
-        td,xd,clubs,pool_out,pool_ids,pool_people=plan(projection,documents,year)
         # Never silently revert a previously reviewed identity or pool roster.
         current={(r['source'],r['sourceId']) for r in projection['ready']}
         for y in range(2027,year):
@@ -171,7 +176,7 @@ def publish(root,year,*,apply=False):
             if earlier['ready'] or any(d.get('nativePoolRosters') for d in prior_docs.values()):
                 _,_,_,_,prior_pools,_=plan(earlier,prior_docs,y)
                 if set(prior_pools)-set(pool_ids):raise ValueError('MISSING_CURRENT_REVIEW_OF_PRIOR_POOL_ROSTER')
-    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+    except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:
         return dict(result,status='BLOCKED',reason=str(exc))
     docs={f'{prefix}/{folder}/{file}':native_clubs.encode(d) for folder,group in (('teams',td),('squad_extras',xd)) for file,d in group.items()}
     if pool_ids:docs[prefix+'/'+annual_pool.POOL]=native_clubs.encode(pool_out)
@@ -182,6 +187,9 @@ def publish(root,year,*,apply=False):
                            for folder,group in (('teams',td),('squad_extras',xd)) for file in sorted(group)
                            if (base/folder/file).is_file()},
               'files':{p[len(prefix)+1:]:hashlib.sha256(b).hexdigest() for p,b in sorted(docs.items())}}
+    if transitions:
+        manifest['clubTransitionReviews']=transitions
+        manifest['baseFiles']['competitions/leagues.json']=hashlib.sha256((base/'competitions/leagues.json').read_bytes()).hexdigest()
     if pool_ids:
         manifest['poolIds']=pool_ids
         if pool_people:manifest['poolPersonBindings']=pool_people
@@ -325,6 +333,7 @@ def selftest():
     print('PASS annual packed pool candidate: exact slot witness, preserved slot identities, candidate-only publication/no-op, stale and incomplete blocked')
     print('PASS annual native candidate: explicit transfer swap, stable UUIDs, checksum, preview, publication, no-op and blocked incomplete/revised data')
     mixed_selftest()
+    membership_selftest()
 
 
 
@@ -436,5 +445,72 @@ def mixed_selftest():
         assert publish(root,2028,apply=True)['written']==0
         assert all(p.read_bytes()==b for p,b in before.items())
     print('PASS annual mixed TEAM/EXTRA/POOL: reciprocal and pool-to-pool transfers, 2028 replay, exact packed bytes, UUID metadata, seven negative reviews, no-op and unchanged baseline')
+
+def membership_selftest():
+    from tempfile import TemporaryDirectory
+    from annual_registration import SCHEMA as DECISION_SCHEMA
+    from verified_extra_batch import SKILLS
+    from squad_limit_profile import league_id
+    with TemporaryDirectory() as td:
+        root=Path(td);base=root/'data_json/worlds/2627'
+        def put(p,d):
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d),encoding='utf-8')
+        rows=[]
+        for i in range(4):
+            uid='club'+str(i)
+            ps=[{'uuid':f'{uid}p{j}','player_name':f'PLAYER {uid}{j}','shirt_number':j+1,
+                 'position':j%7,'nationality':8,'price':0,**dict.fromkeys(SKILLS,0)} for j in range(16)]
+            rows.append({'uuid':uid,'checksum':checksum(ps),'team':{'country_number':8,'team_ordinal':i,
+                         'team_name':uid,'league':i//2},'players':ps})
+        put(base/'teams/ENG.json',{'type':'team','country':8,'teams':rows})
+        put(base/'competitions/team_files.json',{})
+        put(base/'competitions/leagues.json',{'leagues':[{'comp':{'type':0,'team_number':8,'comp_id':7},'divisions':[{'teams':2},{'teams':2}]}]})
+        put(root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',{'records':[{'fifa':'ENG','expanded':{'nationality':8},'source':{'team_file':8}}]})
+        save=root/'save/AUTO2627.CAR';save.parent.mkdir();save.write_bytes(b'old career fixture, not a real CAR')
+        src=[{'ref':'synthetic review'}]
+        def membership(y,d):
+            return {'state':'V','cutoff':f'{y}-07-01','competitionId':str(league_id((8,7,d))),
+                    'pyramid':'ENG','level':d+1,'sources':src,'evidence':'synthetic membership'}
+        def move(y,i,a,b):
+            uid='club'+str(i)
+            return {'state':'V','date':f'{y}-06-20','kind':'PROMOTION' if b<a else 'RELEGATION',
+                    'club':{'clubKey':uid,'source':'TM','sourceId':uid,'name':uid},
+                    'from':membership(y-1,a),'to':membership(y,b),'sources':src,'evidence':'synthetic decision',
+                    'identityEvidence':'synthetic exact binding','outcomeEvidence':'synthetic sporting result','outcomeSources':src}
+        def doc(y,transitions):
+            return {'schema':DECISION_SCHEMA,'country':'ENG','researchYear':y,'approvedBy':'synthetic',
+                    'registrations':[],'leagueTransitions':transitions}
+        f=decision_directory(root,2027)/'ENG.json'
+        valid=doc(2027,[move(2027,0,0,1),move(2027,2,1,0)])
+        baseline={p:p.read_bytes() for p in base.rglob('*.json')}
+        for bad in (doc(2027,valid['leagueTransitions'][:1]),doc(2027,[move(2027,0,1,0),move(2027,2,0,1)]),
+                    doc(2027,[move(2027,8,0,1),move(2027,2,1,0)])):
+            put(f,bad);assert publish(root,2027,apply=True)['status']=='BLOCKED'
+        put(f,valid);preview=publish(root,2027);assert preview['status']=='PREVIEW',preview
+        assert publish(root,2027,apply=True)['written']==2
+        out=root/preview['path'];data=json.loads((out/'teams/ENG.json').read_text())['teams']
+        assert [r['team']['league'] for r in data]==[1,0,0,1]
+        assert all(r['players']==old['players'] and r['checksum']==old['checksum'] and r['uuid']==old['uuid'] for r,old in zip(data,rows))
+        assert len(json.loads((out/'manifest.json').read_text())['clubTransitionReviews'])==2
+        # Data-only activation rehearsal: actual native inventory reader, no second EXE.
+        from shutil import copytree, copy2
+        with TemporaryDirectory() as testdir:
+            sandbox=Path(testdir);dest=sandbox/'data_json/worlds/2627'
+            copytree(base,dest);(sandbox/'docs').mkdir()
+            copy2(root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',sandbox/'docs')
+            copy2(out/'teams/ENG.json',dest/'teams/ENG.json')
+            restored=native_inventory(sandbox)
+            assert set(restored['clubs'])=={r['uuid'] for r in rows}
+            assert set(restored['players'])=={p['uuid'] for r in rows for p in r['players']}
+            assert [r['team']['league'] for r in json.loads((dest/'teams/ENG.json').read_text())['teams']]==[1,0,0,1]
+        assert publish(root,2027,apply=True)['status']=='ALREADY_CURRENT'
+        f2=decision_directory(root,2028)/'ENG.json';put(f2,doc(2028,[]))
+        assert publish(root,2028)['status']=='BLOCKED'
+        put(f2,doc(2028,[move(2028,0,1,0),move(2028,2,0,1)]))
+        result=publish(root,2028,apply=True);assert result['status']=='PUBLISHED_CANDIDATE',result
+        assert all(p.read_bytes()==b for p,b in baseline.items()) and save.read_bytes()==b'old career fixture, not a real CAR'
+        assert release_review(root,2027)['status']=='BLOCKED'
+    print('PASS annual native league membership: balanced exchange, exact origin, unchanged player data, prior review and preserved baseline')
+
 
 if __name__=='__main__':selftest()

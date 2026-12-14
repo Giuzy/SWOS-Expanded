@@ -149,12 +149,14 @@ def compare(before,after):
     return {"newlyObservedClubIds":names(set(after)-set(before)),
             "notReobservedClubIds":names(set(before)-set(after)),"changedObservations":changes}
 
-def write_delta(root,year,*,scope):
+def plan_delta(root,year,*,scope):
+    """Recompute derived observations from the saved source editions; no writes."""
     if scope not in ('rosters','competitions'):raise ValueError('Invalid delta scope')
     year=year_value(year)
     if year==2026:raise ValueError('Annual delta requires a previous research year')
     a,b=output_dir(root,year-1),output_dir(root,year)
     before=a/"candidates.json";after=b/"candidates.json"
+    plans={}
     if scope=='rosters' and before.exists() and after.exists():
         previous_data=load_snapshot(before);current_data=load_snapshot(after)
         if previous_data.get("researchYear",2026)!=year-1 or current_data.get("researchYear",2026)!=year:
@@ -167,9 +169,9 @@ def write_delta(root,year,*,scope):
             result=compare(old[country],new[country]) if baseline else {
                 'status':'NO_PREVIOUS_TARGET_BASELINE' if country not in old else 'NO_CURRENT_TARGET_OBSERVATIONS'}
             # Missing whole country/edition never manufactures a list of exits.
-            atomic(b/"annual_delta"/"clubs"/(country+".json"),dict(result,country=country,previousYear=year-1,researchYear=year,
+            plans[b/"annual_delta"/"clubs"/(country+".json")]=dict(result,country=country,previousYear=year-1,researchYear=year,
                 playerObservationChanges=players.get(country,[]),
-                scope="Partial source observations; absence is not departure, dissolution or transfer"))
+                scope="Partial source observations; absence is not departure, dissolution or transfer")
         old_gaps=previous_data.get("existing_club_gaps",{})
         new_gaps=current_data.get("existing_club_gaps",{})
         native_changes=compare_player_indexes(native_observation_index(old_gaps,year-1),native_observation_index(new_gaps,year))
@@ -189,12 +191,11 @@ def write_delta(root,year,*,scope):
                 row.update(newlyObservedIds=[list(k) for k in sorted(q-p)],notReobservedIds=[list(k) for k in sorted(p-q)])
             grouped.setdefault(owner["association"],[]).append(row)
         for country in sorted(set(grouped)|set(native_changes)):
-            atomic(b/"annual_delta"/"existing_clubs"/(country+".json"),{"country":country,"researchYear":year,"previousYear":year-1,"scope":"Research observations only; 2026 extras baseline is not a complete roster","clubs":grouped.get(country,[]),"playerObservationChanges":native_changes.get(country,[])})
+            plans[b/"annual_delta"/"existing_clubs"/(country+".json")]={"country":country,"researchYear":year,"previousYear":year-1,"scope":"Research observations only; 2026 extras baseline is not a complete roster","clubs":grouped.get(country,[]),"playerObservationChanges":native_changes.get(country,[])}
     previous=a/"competition_candidates";current=b/"competition_candidates"
     if scope=='competitions' and previous.exists() and current.exists():
         files=lambda folder:{p.stem:p for p in folder.glob('*.json') if re.fullmatch(r'[A-Z]{3}',p.stem)}
         oldfiles,newfiles=files(previous),files(current)
-        plans={}
         for country in sorted(set(oldfiles)|set(newfiles)):
             old=competition_index(oldfiles[country],year-1,country) if country in oldfiles else None
             new=competition_index(newfiles[country],year,country) if country in newfiles else None
@@ -213,10 +214,36 @@ def write_delta(root,year,*,scope):
                     changes.append(row)
                 result={'newlyObservedCompetitions':[list(k) for k in sorted(set(new)-set(old))],
                         'notReobservedCompetitions':[list(k) for k in sorted(set(old)-set(new))],'changes':changes}
-            plans[country]=dict(result,country=country,researchYear=year,previousYear=year-1,
+            plans[b/"annual_delta"/"competitions"/(country+".json")]=dict(result,country=country,researchYear=year,previousYear=year-1,
                 scope='Observations only; promotion/relegation or rules not inferred')
-        for country,result in plans.items():
-            atomic(b/'annual_delta'/'competitions'/(country+'.json'),result)
+    return plans
+
+
+def write_delta(root,year,*,scope):
+    for path,result in plan_delta(root,year,scope=scope).items():
+        atomic(path,result)
+
+
+def review_country(root,year,country):
+    """Review current source snapshots, never stale previously generated deltas."""
+    from pathlib import Path
+    root=Path(root).resolve();year=year_value(year)
+    if year==2026:raise ValueError('Annual review requires a previous research year')
+    if not isinstance(country,str) or not re.fullmatch(r'[A-Z]{3}',country):
+        raise ValueError('Expected exact FIFA country code')
+    a,b=output_dir(root,year-1),output_dir(root,year)
+    result={'country':country,'researchYear':year,'previousYear':year-1,
+            'scope':'REVIEW_ONLY_NOT_RUNTIME_UPDATE','sections':{}}
+    for scope,paths in (('rosters',(a/'candidates.json',b/'candidates.json')),
+                        ('competitions',(a/'competition_candidates',b/'competition_candidates'))):
+        missing=[str(p.relative_to(root)) for p in paths if not p.exists()]
+        if missing:
+            result['sections'][scope]={'state':'MISSING_EDITION_SOURCE','missing':missing,'reports':[]}
+            continue
+        plans=plan_delta(root,year,scope=scope)
+        reports=[{'kind':p.parent.name,'data':v} for p,v in sorted(plans.items()) if v['country']==country]
+        result['sections'][scope]={'state':'OBSERVATIONS_FOR_REVIEW' if reports else 'NO_COUNTRY_OBSERVATIONS','reports':reports}
+    return result
 
 
 def competition_index(file,year,country):
@@ -293,6 +320,10 @@ def selftest():
         atomic(prev/'candidates.json',{'researchYear':2026,'targets':[target('ENG','1',2026)],'existing_club_gaps':{akey:gap('ENG','1',2026)}})
         atomic(current/'candidates.json',{'researchYear':2027,'targets':[target('ITA','2',2027)],'existing_club_gaps':{bkey:gap('ITA','2',2027)}})
         original={f:f.read_bytes() for f in root.rglob('*.json')}
+        preview=review_country(root,2027,'ITA')
+        assert preview['sections']['rosters']['state']=='OBSERVATIONS_FOR_REVIEW'
+        assert preview['sections']['competitions']['state']=='MISSING_EDITION_SOURCE'
+        assert {f:f.read_bytes() for f in root.rglob('*.json')}==original
         write_delta(root,2027,scope='rosters')
         folder=current/'annual_delta'/'clubs'
         e,i=read(folder/'ENG.json'),read(folder/'ITA.json')
@@ -320,4 +351,9 @@ def selftest():
         except ValueError:pass
         else:raise AssertionError('foreign competition snapshot accepted')
         assert out.read_bytes()==saved
+        (current/'candidates.json').unlink()
+        atomic(cc,{'country':'ENG','observations':[]})
+        missing=review_country(root,2027,'ITA')
+        assert missing['sections']['rosters']['state']=='MISSING_EDITION_SOURCE'
+        assert not missing['sections']['rosters']['reports'] and (folder/'ITA.json').exists()
     print('PASS annual delta: provider identity, cross-country observations, levels, profile changes, native scope, missing baselines and no-op')

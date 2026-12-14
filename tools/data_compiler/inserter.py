@@ -842,6 +842,15 @@ def main():
         if coaches.path(w).exists():
             coaches.load(w)
     if a.self_test:
+        import publish_files, roster_storage, annual_delta, efem_assets
+        import country_data, country_gaps
+        publish_files.selftest()
+        roster_storage.selftest()
+        annual_delta.selftest()
+        efem_assets.selftest()
+        country_data.selftest()
+        country_gaps.selftest()
+        print('PASS importer publication, annual isolation, matrix and crest integration')
         print('PASS inserter self-test')
         return 0
     if a.review:

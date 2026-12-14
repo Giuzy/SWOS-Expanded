@@ -60,6 +60,10 @@ def read_section(root, country, world, section):
         raise ValueError('Expected JSON object: ' + relative)
     if obj.get('country', country) != country or obj.get('world', world) != world:
         raise ValueError('Country/world mismatch: ' + relative)
+    if world == '2627' and section in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates'):
+        year = obj.get('researchYear', 2026)
+        if type(year) is not int or year != 2026:
+            raise ValueError('Research year mismatch: ' + relative)
     if section == 'approval' and (obj.get('schema'), obj.get('country'), obj.get('world')) != ('SWOS_USER_APPROVALS_1', country, world):
         raise ValueError('Invalid approval file: ' + relative)
     if section == 'clubCandidates' and not isinstance(obj.get('clubs'), list):
@@ -131,6 +135,14 @@ def selftest():
                 pass
             else:
                 raise AssertionError('Invalid scope accepted')
+        for section in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates'):
+            put(section_path('ECU', '2627', section), {'country': 'ECU', 'researchYear': 2027, 'clubs': []})
+            try:
+                read_section(root, 'ECU', '2627', section)
+            except ValueError as exc:
+                assert 'Research year mismatch' in str(exc)
+            else:
+                raise AssertionError('Future research year accepted')
         p.write_text(json.dumps(dict(app, country='CHI')), encoding='utf-8')
         try:
             read_section(root, 'ECU', '2627', 'approval')

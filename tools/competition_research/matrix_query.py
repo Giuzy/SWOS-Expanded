@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bounded research matrix queries; country-sync writes only with explicit --apply."""
-import argparse,json
+import argparse,json,sys
 from collections import Counter
 from pathlib import Path
 from matrix_storage import raw,read_index,read_row,read_matrix,selftest,key
@@ -58,11 +58,12 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
     p.add_argument("--country")
+    p.add_argument("--year",type=int,help="research edition for annual-review, separate from game world")
     p.add_argument("--mode",choices=("legacy","operational"),default="operational")
     p.add_argument("--field")
     p.add_argument("--limit",type=int,default=20)
@@ -71,6 +72,15 @@ def main():
     p.add_argument("--apply",action="store_true",help="persist only country-sync; never publish game data")
     a=p.parse_args()
     if a.apply and a.command!="country-sync":p.error("--apply requires country-sync")
+    if a.year is not None and a.command!="annual-review":p.error("--year requires annual-review")
+    if a.command=="annual-review":
+        if not a.target or a.year is None or a.world:p.error("annual-review requires FIFA code and --year, without --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-review requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        folder=str(root/'SWOS_Roster_Research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        from annual_delta import review_country
+        emit(review_country(root,a.year,a.target.upper()));return
     if a.command=="country-gaps":
         if not a.target or not a.world:p.error("country-gaps needs FIFA code and --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("country-gaps requires repository matrix")

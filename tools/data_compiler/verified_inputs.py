@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sys
 import json
+import hashlib
 
 SEASON = '2026-27'
 COUNTRY = re.compile(r'[A-Z]{3}')
@@ -137,6 +138,45 @@ def combine(records):
     return ok, bad
 
 
+def value_digest(value):
+    """Stable typed JSON fingerprint for a reviewed source value, not its file."""
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                    separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()
+
+
+def materialize(packet, read_section):
+    """Resolve explicit V references to existing country sections before validation.
+
+    The review must identify the exact value and its digest, and still supply
+    sources. No discovery, copying of packets into the source, or promotion.
+    """
+    packet = deepcopy(packet)
+    for name, field in packet['fields'].items():
+        if 'valueRef' not in field:
+            continue
+        ref = field.pop('valueRef')
+        if (field.get('state') != 'V' or 'value' in field or not isinstance(ref, dict)
+                or set(ref) != {'section', 'path', 'sha256'}
+                or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval')
+                or not isinstance(ref['path'], list) or not ref['path']
+                or ref['path'][0] == 'nativeImportPackets'):
+            raise ValueError('invalid reviewed value reference ' + name)
+        value = read_section(ref['section'])
+        for part in ref['path']:
+            if isinstance(value, dict) and isinstance(part, str) and part in value:
+                value = value[part]
+            elif isinstance(value, list) and type(part) is int and 0 <= part < len(value):
+                value = value[part]
+            else:
+                raise ValueError('missing reviewed source value ' + name)
+        if value is None or value_digest(value) != ref['sha256']:
+            raise ValueError('reviewed source value changed ' + name)
+        field['value'] = deepcopy(value)
+        if not valid_v(field):
+            raise ValueError('invalid referenced V evidence ' + name)
+    return packet
+
+
 def load(root, domain, *, countries=None):
     """Read explicit native packets; player source claims are world-global.
 
@@ -148,6 +188,7 @@ def load(root, domain, *, countries=None):
     """
     import packets
     import country_data
+    import country_operational
     root = Path(root)
     if domain not in ('club', 'player'):
         raise ValueError('native packet domain required')
@@ -169,34 +210,47 @@ def load(root, domain, *, countries=None):
         except (ValueError, KeyError, TypeError) as exc:
             bad.append((path, str(exc)))
     dossiers = root / country_data.ROSTER / 'competition_candidates'
-    paths = [p for p in sorted(dossiers.glob('*.json')) if COUNTRY.fullmatch(p.stem)]
+    codes = {p.stem for p in dossiers.glob('*.json') if COUNTRY.fullmatch(p.stem)}
+    codes.update(country_operational.approved_countries(root))
+    paths = [dossiers / (cc + '.json') for cc in sorted(codes)]
 
     def read_dossiers(paths_to_read):
         for path in paths_to_read:
             cc = path.stem
-            try:
-                section = country_data.read_section(root, cc, '2627', 'dossier')['data']
-                if not isinstance(section, dict):
-                    raise ValueError('dossier disappeared or invalid')
-                embedded = section.get('nativeImportPackets', [])
-                if not isinstance(embedded, list):
-                    raise ValueError('nativeImportPackets must be a list')
-                valid = []
-                for p in embedded:
-                    if not isinstance(p, dict):
-                        raise ValueError('invalid nativeImportPackets member')
-                    if p.get('domain') != domain:
+            cache = {}
+            def read_section(name):
+                if name not in cache:
+                    cache[name] = country_operational.section(root, cc, '2627', name)
+                return cache[name]['data']
+            for name in ('dossier', 'approval'):
+                origin = path
+                try:
+                    section = read_section(name)
+                    if section is None:
                         continue
-                    packets.validate(p)
-                    record_key(p)
-                    if p['world'] != '2627' or p['season'] != SEASON or p['identity'].get('country') != cc:
-                        raise ValueError('embedded packet scope mismatch')
-                    if p.get('declaredNative'):
-                        raise ValueError('embedded packet cannot bypass native identity checks')
-                    valid.append((path, p))
-                records.extend(valid)
-            except (ValueError, KeyError, TypeError, OSError) as exc:
-                bad.append((path, str(exc)))
+                    origin = root / cache[name]['path']
+                    if not isinstance(section, dict):
+                        raise ValueError('dossier or decision source invalid')
+                    embedded = section.get('nativeImportPackets', [])
+                    if not isinstance(embedded, list):
+                        raise ValueError('nativeImportPackets must be a list')
+                    valid = []
+                    for p in embedded:
+                        if not isinstance(p, dict):
+                            raise ValueError('invalid nativeImportPackets member')
+                        if p.get('domain') != domain:
+                            continue
+                        p = materialize(p, read_section)
+                        packets.validate(p)
+                        record_key(p)
+                        if p['world'] != '2627' or p['season'] != SEASON or p['identity'].get('country') != cc:
+                            raise ValueError('embedded packet scope mismatch')
+                        if p.get('declaredNative'):
+                            raise ValueError('embedded packet cannot bypass native identity checks')
+                        valid.append((origin, p))
+                    records.extend(valid)
+                except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+                    bad.append((origin, str(exc)))
 
     read_dossiers(p for p in paths if countries is None or p.stem in countries)
     selected_keys = {record_key(p) for _, p in records if selected_record(p, countries)}
@@ -390,7 +444,30 @@ def load_selftest():
         assert not ok and any('GLOBAL_REVIEW_INCOMPLETE' in e for _,e in bad)
         assert load(root,'player',countries={'FRA'})==([],[])
         assert load(root,'club',countries={'ENG'})==([],[])
-    print('PASS verified input country scope / cross-dossier claims / unreadable source / no writes')
+        foreign.write_text(json.dumps({'country':'ITA','world':'2627','nativeImportPackets':[]}))
+        club = {'schema':packets.SCHEMA,'domain':'club','world':'2627','season':SEASON,
+                'identity':{'key':'K1','country':'ECU','name':'Example'},
+                'fields':{'name':{'state':'V','sources':[{'ref':'reviewed source'}],
+                                  'valueRef':{'section':'dossier','path':['facts','name'],'sha256':value_digest('Example')}}},
+                'provenance':{'producer':'test'}}
+        dossier=put('ECU',[])
+        dossier.write_text(json.dumps({'country':'ECU','world':'2627','facts':{'name':'Example'}}))
+        approval=root/'docs/competition_research/approvals/2627/ECU.json'
+        approval.parent.mkdir(parents=True)
+        approval.write_text(json.dumps({'schema':'SWOS_USER_APPROVALS_1','country':'ECU','world':'2627',
+                                        'approvedBy':'synthetic review','competitions':{},'nativeImportPackets':[club]}))
+        original=approval.read_bytes()
+        ok,bad=load(root,'club',countries={'ECU'})
+        assert not bad and ok[0][1]['fields']['name']['value']=='Example'
+        assert approval.read_bytes()==original and 'value' not in club['fields']['name']
+        dossier.write_text(json.dumps({'country':'ECU','world':'2627','facts':{'name':'Changed'}}))
+        ok,bad=load(root,'club',countries={'ECU'})
+        assert not ok and 'source value changed' in bad[0][1]
+        wrong=deepcopy(club);wrong['fields']['name']['state']='P'
+        try:materialize(wrong,lambda _: {'facts':{'name':'Example'}})
+        except ValueError:pass
+        else:raise AssertionError('P reference promoted')
+    print('PASS reviewed direct value references, country scope, global claims, source changes and no writes')
 
 
 if __name__ == '__main__':

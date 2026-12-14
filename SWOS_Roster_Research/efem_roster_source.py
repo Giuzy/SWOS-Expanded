@@ -703,9 +703,9 @@ def roster_gap(own,cid):
     return unique,max(0,ROSTER_GOAL-len(unique))
 
 
-def club_missing(row,out):
+def club_missing(row,out,code):
     gaps=missing(row,CLUB_REQUIRED)
-    if not stored_crest(out,selected(row,"crestFile"),selected(row,"crestSha256")):gaps.add("crestFile")
+    if not stored_crest(out,selected(row,"crestFile"),selected(row,"crestSha256"),code,row.get("id")):gaps.add("crestFile")
     return gaps
 
 
@@ -1286,7 +1286,7 @@ def club_assets(root,out,cp,code,cid,name,values,browser,known_club_keys):
     row=own.get("clubs:"+cid,{})
     failed=[]
     crest=selected_observation(row,"crest")
-    if crest and not stored_crest(out,selected(row,"crestFile"),selected(row,"crestSha256")):
+    if crest and not stored_crest(out,selected(row,"crestFile"),selected(row,"crestSha256"),code,row.get("id")):
         try:
             relative,digest=browser.crest_downloader.download(out,code,cid,crest["value"])
             put(cp,code,"clubs",cid,crest["value"],{"crestFile":relative,"crestSha256":digest},crest["source"])
@@ -1673,7 +1673,7 @@ def show(cp,code,target,out):
     for cid,aliases in sorted(identified.items()):
         row=own["clubs:"+cid];unique,gap=roster_gap(own,cid)
         print("EFEM",code,"IDENTIFIED",cid," / ".join(aliases),"players",len(unique),"gap",gap,
-              "missing club fields",",".join(sorted(club_missing(row,out))),flush=True)
+              "missing club fields",",".join(sorted(club_missing(row,out,code))),flush=True)
     full=sum(roster_gap(own,r["id"])[1]==0 for r in clubs)
     gaps=sum(roster_gap(own,r["id"])[1] for r in clubs)
     print("EFEM",code,"rosters >=30",str(full)+"/"+str(len(clubs)),"verified source-player gaps",gaps,flush=True)
@@ -1684,7 +1684,7 @@ def show(cp,code,target,out):
             counts=defaultdict(int)
             for r in rows:
                 o=selected_observation(r,k)
-                if k=="crestFile" and not stored_crest(out,selected(r,"crestFile"),selected(r,"crestSha256")):continue
+                if k=="crestFile" and not stored_crest(out,selected(r,"crestFile"),selected(r,"crestSha256"),code,r.get("id")):continue
                 if o:counts[o["source"]]+=1
             parts.append(k+"="+str(counts["EFEM"]+counts["FM"])+"/"+str(len(rows))+
                          " [EFEM "+str(counts["EFEM"])+", FM "+str(counts["FM"])+"]")
@@ -1764,7 +1764,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
         if rec.get("status")!="COMPLETED" or not cid:return False
         own=cp.data.get("efemResearch",{}).get(c,{})
         row=own.get("clubs:"+cid,{})
-        if club_missing(row,out) or selected(row,"managerRecordId") not in coach_ids:return False
+        if club_missing(row,out,c) or selected(row,"managerRecordId") not in coach_ids:return False
         unique,gap=roster_gap(own,cid)
         return not gap and all(not missing(own["players:"+pid],PLAYER_REQUIRED) for pid in unique)
     try:
@@ -1891,7 +1891,7 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
                         if efem_verified:confirm_historical_members(cp,c,cid,lookup_name,browser,refresh,checked_history)
                     own=cp.data.get("efemResearch",{}).get(c,{})
                     unique,gap=roster_gap(own,cid)
-                    cg=club_missing(own.get("clubs:"+cid,{}),out)|set(failed_assets)
+                    cg=club_missing(own.get("clubs:"+cid,{}),out,c)|set(failed_assets)
                     pending_players=sum(bool(missing(own.get("players:"+pid,{}),PLAYER_REQUIRED)) for pid in unique)
                     usable_pending=sum(any(not current_or_fallback(own.get("players:"+pid,{}),k) for k in PLAYER_REQUIRED) for pid in unique)
                     usable_count=sum(bool(usable_historical(own.get("players:"+pid,{}),k)) for pid in unique for k in PLAYER_FIELDS)

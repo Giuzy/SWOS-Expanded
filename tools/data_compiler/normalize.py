@@ -40,21 +40,40 @@ def weekdays(dates):
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _native_keys(c):
-    """uuid -> CE club key 'country:slot' from the native team file named by the card. The research keys
-    use 0-based team ordinals; the CE key is ordinal + 1 (slot = World_Slot + 1). Derived from the UUID, never
-    from the research key. Empty when the card names no readable native file."""
+def _native_keys(c, root=None):
+    """Derive CE one-based slots from a unique UUID in a 2627 native file.
+
+    Research stableClub labels can be zero-based; never reinterpret them as
+    CE slots. Duplicate UUIDs/ordinals and foreign files are not bindings.
+    """
     path = c.get('nativeDbPath')
-    if not path:
+    if not isinstance(path, str) or not path:
         return {}
+    root = Path(root or ROOT).resolve()
+    base = (root / 'data_json/worlds/2627/teams').resolve()
     try:
-        d = json.loads((ROOT / path).read_text(encoding='utf-8'))
-        return {t['uuid']: '%d:%d' % (d['country'], t['team']['team_ordinal'] + 1) for t in d['teams']}
-    except (OSError, ValueError, KeyError):
+        target = (root / path).resolve()
+        if not base.is_relative_to(root) or target.parent != base or target.suffix != '.json':
+            return {}
+        d = json.loads(target.read_text(encoding='utf-8-sig'))
+        country = d['country']
+        if type(country) is not int or not 0 <= country <= 255:
+            return {}
+        result, slots = {}, set()
+        for row in d['teams']:
+            uid, team = row['uuid'], row['team']
+            ordinal = team['team_ordinal']
+            if (not isinstance(uid, str) or not uid or uid in result or type(ordinal) is not int
+                    or not 0 <= ordinal < 256 or ordinal in slots or team.get('country_number', country) != country):
+                return {}
+            slots.add(ordinal)
+            result[uid] = '%d:%d' % (country, ordinal + 1)
+        return result
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
 
 
-def _clubs(struct):
+def _clubs(struct, root=None):
     """CE key of every participant uuid named anywhere in the structure (uuid + stableClub pairs say WHICH clubs;
     the key itself comes from the native file)."""
     seen = set()
@@ -69,7 +88,7 @@ def _clubs(struct):
             for v in o:
                 walk(v)
     walk(struct)
-    nk = _native_keys(struct)
+    nk = _native_keys(struct, root)
     return {u: nk[u] for u in seen if u in nk}
 
 
@@ -164,7 +183,7 @@ def _next_entrants(c, n_participants, late_phase):
     return out, unmapped
 
 
-def _cup(c):
+def _cup(c, root=None):
     out, unmapped, sources = {}, {}, []
     for k, v in (c.get('sources') or {}).items():
         if isinstance(v, str) and v.startswith('http'):
@@ -224,7 +243,7 @@ def _cup(c):
         if tmpl and re.fullmatch(r'\d\d-\d\d', tmpl):
             cal['expiry'] = {'date': tmpl, 'year_offset': 1}
         out['calendar'] = cal
-    clubs = _clubs(c)
+    clubs = _clubs(c, root)
     uu = c.get('participantUuids') or []
     seeds = seeds0
     join = {}
@@ -235,7 +254,7 @@ def _cup(c):
             join = {u: late[0][0] for u in seeds}
         else:
             unmapped['participants'] = ['entrants joining later phases %s cannot be tied to named clubs' % late]
-    if uu and all(u in clubs for u in uu) and len(uu) == c.get('participants') and 'participants' not in unmapped:
+    if uu and len(set(uu)) == len(uu) and all(u in clubs for u in uu) and len(uu) == c.get('participants') and 'participants' not in unmapped:
         out['participants'] = {'first_edition': {
             'year': int(str(c.get('edition', '2026'))[:4]),
             'entrants': [dict({'club': clubs[u], 'source': 'VERIFIED'},
@@ -243,8 +262,8 @@ def _cup(c):
                               **({'group': gmap[u]} if groups_ok and isinstance(gmap.get(u), int) and 1 <= gmap[u] <= 16 else {}))
                          for u in uu]}}
     elif uu and 'participants' not in unmapped:
-        unmapped['participants'] = ['%d of %d participant uuids lack a native club key' % (
-            sum(1 for u in uu if u not in clubs), len(uu))]
+        unmapped['participants'] = ['duplicate participant UUIDs or wrong count' if len(set(uu)) != len(uu) or len(uu) != c.get('participants') else
+                                    '%d of %d participant uuids lack a native club key' % (sum(1 for u in uu if u not in clubs), len(uu))]
     nxt, nxt_un = _next_entrants(c, len(uu), late[0][0] if late_ok else None)
     if nxt and 'participants' in out:
         out['participants']['next_entrants'] = nxt
@@ -575,9 +594,12 @@ def derive(row):
 
 def selftest():
     import tempfile
-    tf = Path(tempfile.mkdtemp()) / 'native.json'
+    temp = tempfile.TemporaryDirectory()
+    root = Path(temp.name)
+    tf = root / 'data_json/worlds/2627/teams/native.json'
+    tf.parent.mkdir(parents=True)
     tf.write_text(json.dumps({'country': 20, 'teams': [{'uuid': 'a', 'team': {'team_ordinal': 0}}, {'uuid': 'b', 'team': {'team_ordinal': 1}}]}), encoding='utf-8')
-    NATIVE_FIXTURE = str(tf)
+    NATIVE_FIXTURE = tf.relative_to(root).as_posix()
     c = {'phases': [{'phase': 'R1', 'legs': 1, 'ties': 1, 'dates': ['2026-08-16'],
                      'publishedWindow': ['2026-08-14', '2026-08-16'], 'draw': 'open draw'},
                     {'phase': 'F', 'legs': 2, 'ties': 1, 'dates': ['2027-03-17', '2027-03-31']}],
@@ -589,21 +611,37 @@ def selftest():
          'nativeDbPath': NATIVE_FIXTURE,
          'initialSeeds': [{'uuid': 'a', 'stableClub': '20:1'}, {'uuid': 'b', 'stableClub': '20:2'}],
          'sources': {'x': 'https://example.org'}}
-    v, un, src = _cup(c)
+    v, un, src = _cup(c, root)
     assert v['format']['phases'][0] == {'kind': 'KNOCKOUT', 'pairing': 'DRAW',
                                         'match': {'legs': 1, 'extra_time': 0, 'penalties': 1}}
     c['phases'][0]['draw'] = 'open draw and host drawn'
-    assert _cup(c)[0]['format']['phases'][0]['higher_home'] == 1
+    assert _cup(c, root)[0]['format']['phases'][0]['higher_home'] == 1
     assert v['calendar']['phases']['1']['window'] == {'first': '03-14', 'last': '04-03', 'weekdays': 'WED'}
     assert v['participants']['first_edition']['entrants'][0]['club'] == '20:1' and 'format' not in un
     assert v['identity']['type'] == 1 and src[0]['ref'] == 'x'
     c['phases'][0].update(groups=4, groupSize=14, draw='geographic groups; draw position lower hosts')
-    v, un, _ = _cup(c)
+    v, un, _ = _cup(c, root)
     assert len(un['format']) == 1 and 'groups' in un['format'][0], un   # no group template on the card
     c['groupEvidence'] = {'groups': [{'group': 1, 'clubs': [{'uuid': 'a'}, {'uuid': 'b'}]}]}
-    v, un, _ = _cup(c)
+    v, un, _ = _cup(c, root)
     ph0 = v['format']['phases'][0]
     assert 'format' not in un and ph0['draw_within_groups'] and ph0['host_rule'] == {'type': 'SECOND_DRAWN_HOSTS'}
+    from copy import deepcopy
+    broken = deepcopy(c)
+    broken['participantUuids'] = ['a', 'a']
+    assert 'participants' in _cup(broken, root)[1] and 'participants' not in _cup(broken, root)[0]
+    native = json.loads(tf.read_text())
+    for key, value in (('uuid', 'a'), ('team_ordinal', 0), ('country_number', 21)):
+        wrong = deepcopy(native)
+        if key == 'uuid':wrong['teams'][1][key] = value
+        else:wrong['teams'][1]['team'][key] = value
+        tf.write_text(json.dumps(wrong))
+        assert _native_keys(c, root) == {}
+    tf.write_text(json.dumps(native))
+    outside = root / 'native.json'; outside.write_text(json.dumps(native))
+    assert _native_keys({'nativeDbPath':str(outside)}, root) == {}
+    assert _native_keys(c, root) == {'a':'20:1','b':'20:2'}
+    temp.cleanup()
     audit = {'world':'2627','country':'AAA','season':'2026/27','category':'LEAGUE_DIVISION','name':'Test League',
              'fields':{'identity':'V','participants':'P','format':'P','regulation':'P','roundDates':'P','competitionDays':'P'},
              'participants':{'officialClubCount':4,'sourceIds':['a','b','c','d'],'nativeRegistrationVerified':False},

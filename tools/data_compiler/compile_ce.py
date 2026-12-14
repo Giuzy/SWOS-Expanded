@@ -38,7 +38,7 @@ REQUIRED = ('identity', 'participants', 'format', 'calendar')
 DOC_PREFIXES = ('note', 'source', 'missing', 'authentic_', 'og_reference', 'rules_source', 'placements_check',
                 'final_ranking_note', 'status', 'participants', 'code', 'access_rank', 'packet_key')
 MERGE_FIELDS = ('format', 'participants', 'regulation', 'table', 'calendar', 'roundDates', 'competitionDays',
-                'qualification', 'draw', 'evolution', 'seasonChange', 'viewer')
+                'qualification', 'draw', 'july1', 'evolution', 'seasonChange', 'viewer')
 
 
 def deep_merge(dst, src, where=''):
@@ -55,7 +55,7 @@ def deep_merge(dst, src, where=''):
                 if i >= len(dst[k]) or not isinstance(dst[k][i], dict) or not isinstance(part, dict):
                     raise ValueError('per-phase value for missing phase %s%s[%d]' % (where, k, i))
                 deep_merge(dst[k][i], part, where + k + '[%d].' % i)
-        elif dst[k] != v:
+        elif json.dumps(dst[k], sort_keys=True) != json.dumps(v, sort_keys=True):
             raise ValueError('conflicting values for ' + where + k)
 
 
@@ -122,6 +122,9 @@ def compile_packet(p, contract, approved_partial=()):
     if p['world'] != '2627':
         res.update(status='BLOCKED', reason='9697 CE definition file not implemented in the engine (NOT CONNECTED)')
         return res
+    if p['season'] != '2026-27':
+        res.update(status='BLOCKED', reason='packet season is not the active 2627 edition')
+        return res
     # calendar may come as one field or as the matrix pair roundDates + competitionDays
     cal_ok = st.get('calendar') == 'PUBLISHABLE' or (st.get('roundDates') == 'PUBLISHABLE' and
                                                     st.get('competitionDays') == 'PUBLISHABLE')
@@ -158,8 +161,18 @@ def compile_packet(p, contract, approved_partial=()):
     defn = copy.deepcopy(ident)
     try:
         for name in MERGE_FIELDS:
-            if st.get(name) == 'PUBLISHABLE' and isinstance(f[name].get('value'), dict):
-                val = f[name]['value']
+            if st.get(name) == 'PUBLISHABLE':
+                val = f[name].get('value')
+                if not isinstance(val, dict):
+                    # Only the matrix's explicit calendar coverage aliases
+                    # are allowed to carry text rather than CE data.
+                    if (name in ('roundDates', 'competitionDays', 'seasonChange')
+                            and val == 'covered by field calendar'
+                            and st.get('calendar') == 'PUBLISHABLE'
+                            and isinstance(f['calendar'].get('value'), dict)
+                            and f['calendar']['value']):
+                        continue
+                    raise ValueError('publishable field requires normalized object: ' + name)
                 if name == 'format' and 'stages' in val:   # modular spec: two core stages + combinable modules
                     val = blocks.compose(val, blocks.engine_vocab())
                 deep_merge(defn, val)
@@ -362,6 +375,18 @@ def selftest():
     for field in ('regulation', 'movement', 'qualification', 'july1', 'seasonChange'):
         missing = compile_packet(pk(**{field: {'state':'?', 'matrixState':'V'}}), contract)
         assert missing['status'] == 'BLOCKED' and field in missing['reason'], missing
+    for field in ('participants', 'calendar', 'regulation', 'qualification', 'july1'):
+        invalid = compile_packet(pk(**{field: {'state':'V', 'sources':src, 'value':'unmapped prose'}}), contract)
+        assert invalid['status'] == 'BLOCKED' and field in invalid['reason'], invalid
+    coverage = {'state':'V', 'sources':src, 'value':'covered by field calendar'}
+    assert compile_packet(pk(roundDates=coverage), contract)['status'] == 'READY'
+    assert compile_packet(pk(calendar={'state':'V','sources':src,'value':{}}, roundDates=coverage), contract)['status'] == 'BLOCKED'
+    future = pk();future['season'] = '2027-28'
+    assert compile_packet(future, contract)['status'] == 'BLOCKED'
+    for first, second in [(1, True), (1, 1.0), ([1], [True])]:
+        try:deep_merge({'v':first}, {'v':second})
+        except ValueError:pass
+        else:raise AssertionError('typed conflict accepted')
     # Source NA does not become an artificial requirement.
     assert compile_packet(pk(movement={'state':'NA'}), contract)['status'] == 'READY'
     r2 = compile_packet(pk(calendar={'state': 'P', 'sources': src, 'value': {}}), contract)

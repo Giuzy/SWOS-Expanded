@@ -18,7 +18,7 @@ def country(value):
     return value if isinstance(value,str) and re.fullmatch(r"[A-Z]{3}",value) else "UNMAPPED"
 def atomic(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
-    if path.exists() and read(path)==value:
+    if path.exists() and encode(read(path))==encode(value):
         return
     with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
         temp=Path(f.name)
@@ -33,12 +33,17 @@ def load_snapshot(path):
         return obj
     if obj.pop("storage")!=SCHEMA:
         raise ValueError("Unknown roster snapshot schema")
+    year=obj.get("researchYear",2026)
+    if type(year) is not int or not 2026<=year<=2098:
+        raise ValueError("Invalid roster research year")
     order=obj.pop("targetOrder")
     targets={};gaps={};fm={};efem={}
     for c in obj.pop("countries"):
         if country(c)!=c:
             raise ValueError("Invalid roster country")
         shard=read(path.parent/"countries"/(c+".json"))
+        if shard.get("country",c)!=c or type(shard.get("researchYear",year)) is not int or shard.get("researchYear",year)!=year:
+            raise ValueError("Roster shard country/year mismatch: "+c)
         if "fmResearch" in shard:
             if "fmResearch" not in obj or c in fm or not isinstance(shard["fmResearch"],dict):raise ValueError("Invalid FM country shard")
             fm[c]=shard["fmResearch"]
@@ -300,8 +305,13 @@ class Store:
         return json.loads(row[0]) if row else None
     def _publication(self,data):
         groups={}
+        year=data.get("researchYear",2026)
+        if type(year) is not int or not 2026<=year<=2098:
+            raise ValueError("Invalid roster research year")
         def group(c):
-            return groups.setdefault(c,{"targets":[],"existing_club_gaps":{}})
+            shard={"targets":[],"existing_club_gaps":{}}
+            if year!=2026:shard.update(country=c,researchYear=year)
+            return groups.setdefault(c,shard)
         for t in data["targets"]:group(country(t["fifa"]))["targets"].append(t)
         for k,v in data["existing_club_gaps"].items():group(country(v.get("association")))["existing_club_gaps"][k]=v
         for c,v in data.get("fmResearch",{}).items():
@@ -386,6 +396,22 @@ def recover_snapshot(dbpath,folder):
     finally:store.db.close()
 
 def selftest():
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/"candidates.json"
+        data={"researchYear":2027,"targets":[{"fifa":"ENG"}],"existing_club_gaps":{},"errors":[]}
+        atomic(p,data)
+        w=Store(p,Path(d)/"work.sqlite3");w.publish();w.close()
+        shard=p.parent/"countries"/"ENG.json"
+        original=read(shard)
+        assert original["country"]=="ENG" and original["researchYear"]==2027
+        assert load_snapshot(p)==data
+        for change in ({"country":"ITA"},{"researchYear":2026},{"researchYear":2027.0}):
+            atomic(shard,dict(original,**change))
+            try:load_snapshot(p)
+            except ValueError:pass
+            else:raise AssertionError("Foreign roster shard accepted")
+        atomic(shard,original)
+        assert load_snapshot(p)==data
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/"candidates.json";db=Path(d)/"work.sqlite3"
         atomic(p,{"targets":[{"fifa":"ENG"}],"existing_club_gaps":{},"errors":[]})

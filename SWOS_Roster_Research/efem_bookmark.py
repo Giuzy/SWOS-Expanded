@@ -294,7 +294,7 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
                             try:
                                 if not path.exists():os.replace(tmp,path)
                             finally:tmp.unlink(missing_ok=True)
-                        if stored_crest(out,rel,digest) and not stored_crest(out,selected(own['clubs:'+cid],'crestFile'),selected(own['clubs:'+cid],'crestSha256')):
+                        if stored_crest(out,rel,digest,code,cid) and not stored_crest(out,selected(own['clubs:'+cid],'crestFile'),selected(own['clubs:'+cid],'crestSha256'),code,cid):
                             put(batch,code,'clubs',cid,url,{'crestFile':rel,'crestSha256':digest},'EFEM')
                 except (OSError,ValueError) as e:notes.append('Stemma '+cid+': '+str(e))
     profiles=defaultdict(list)
@@ -484,7 +484,7 @@ def worklist(cp,code,country,target,out,aliases=None,root=None):
         if kind=='clubs' and ident not in allowed:continue
         if kind=='players' and selected(row,'clubSourceId') not in allowed:continue
         if kind=='clubs':
-            gaps=club_missing(row,out);unique,quota=roster_gap(own,ident)
+            gaps=club_missing(row,out,code);unique,quota=roster_gap(own,ident)
             if quota:gaps.add('roster')
         else:
             gaps={k for k in set(PLAYER)|set(EXTRA_PLAYER)|{'clubSourceId'} if not current_or_fallback(row,k)}

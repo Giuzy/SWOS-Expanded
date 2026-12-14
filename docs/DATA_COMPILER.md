@@ -1,3 +1,40 @@
+### RG-IMPORT-BATCH-QA — group of ten, integrated verification (14/12/2026)
+Inserter --self-test includes common publisher rollback, Store edition guard/recovery, annual delta, local crest and canonical matrix/worklist. Actual suite exit0 (40 PASS lines), collector and matrix selftests exit0; py_compile all 13 prepared source files; exact git blob SHAs matched. Real read-only K/R previews ECU/ITA/CAM exit0 with 0/1/3 audit issues respectively; K packets 0/0/11, no verified R to publish. CE audit 11 READY +143 BLOCKED 2627, 94 BLOCKED 9697; no malformed packets. SHA256 inventory of all data_json files identical before/after. Official Windows BAT inspected from supplied archive, not executed; native gate/gameplay/EXE/CAR NP. 10 coherent blocks, 13 source files and two guides; no sporting certification or world change. Deposit inventory repaired and verified as exact path/SHA set prior to commit; no new parallel checkpoints.
+
+### RG-IMPORT-BATCH-QA — deposit inventory correction (14/12/2026)
+During group preparation, a text anchor for adding new blob entries did not match; exact issue readback alone did not catch the omitted inventory. All prepared source blobs existed; reconstructed and checked complete unique path/SHA inventory before committing. Future deposit verification must compare expected path/SHA set, not just body equality. No tracked game data affected.
+
+### RG-RESEARCH-WIKI-ANNUAL — annual-review from actual saved editions (14/12/2026)
+Existing annual writer now plans all derived observations before writing; read-only matrix_query annual-review CC --year YYYY uses that exact planner and current source files, not potentially stale reports. Explicit missing edition/country status; no runtime world switch or inferred departures. ST actual planner fixtures (cross-country, membership, source mismatch, read-only, stale report ignored) PASS; real ECU 2027 reports missing results_2728/candidates.json and competition_candidates, not empty proof. Matrix self-test PASS. Real future data/runtime publication NP.
+
+### RG-IMPORT-KR-TRANSACTION — common publication guard (14/12/2026)
+Existing writer snapshots bytes on entry, stages/fsyncs files, checks all targets before first replace and each target again, backs up exact original bytes. Rollback preserves external edits after replacement, reports incomplete rollback instead of overwriting them. Still no multi-process locking or crash-atomic multi-file commit; callers must not run concurrently; this guard does not validate stale plans made before publish entry. Isolated ST injected failure, rollback, external edit before/after replacement, success and no-op PASS. No real TEAM/EXTRA/CE written.
+
+### RG-ROSTER-RESEARCH-RESUME-NOOP — local crest inventory (14/12/2026)
+Derived canonical gap view now includes crestAssets: EFEM/FM club source UID, local integrity + digest + review refs or URL-only/invalid; FM competition source UID and distinct URLs (conflict separate). Never native binding; no download or asset publication. Actual 209 roster shards: 4 valid local club images, 20 club URL-only, 9 competition URL-only, no native asset imported. ECU fixture validates local image, detects corruption, deduplicates competition URLs. Matrix self-test PASS. Runtime crest consumer/binding and comp image files still missing; UI unchanged.
+
+### RG-CE-DEFINITION-IMPORT — no silent verified field omission (14/12/2026)
+compile_packet blocks non-2627-season input, publishable sporting prose rather than silently dropping it, except exact calendar coverage aliases with publishable nonempty normalized calendar. july1 normalized object participates in existing merge and contract (unknown keys still blocked). deep_merge compares typed JSON including list contents; bool/int/float conflict. No new CE capability or sporting policy. ST compile_ce PASS, real catalogue 11 READY / 143 BLOCKED 2627; 94 BLOCKED 9697, zero malformed packets, unchanged counts. Runtime/gate/Windows/GP/CAR NP.
+
+### RG-RESEARCH-SHARDS-SQLITE / RG-RESEARCH-WIKI-ANNUAL — annual scope (14/12/2026)
+Future research publication labels country and researchYear on each shard; current 2026 output unchanged. Loader rejects explicit foreign country/year and noninteger year; legacy unlabeled shards remain readable (not independent proof of edition). Canonical 2627 source reader rejects explicit future researchYear in dossier/roster/candidates. Atomic no-op compares encoded JSON, matching digest (int/float distinction caught in new fixture). ST real Store 2027 publish/read, foreign country/year/type negative, restore, existing Store recovery, country_data and matrix_query self-tests PASS. No real 2027 data, no world switch, runtime/build/save NP.
+
+## 14/12/2026 — Puntatori di revisione in matrixGaps
+
+reviewValueRefs genera direttamente i riferimenti per name/source/sourceId club e name/position candidato R. Restano da verificare; nessun V implicito. K nativo: niente obbligo di nuova rosa per aggiornamento metadati. Test matrix SI, ITA 65/CAM 33 riferimenti read-only, RG PART_07.
+
+## 14/12/2026 — Valori V direttamente dalla matrice
+
+I nativeImportPackets di dossier/approval possono usare valueRef con section, path (chiavi JSON/indici) e sha256 calcolato da verified_inputs.value_digest. Il campo resta esplicitamente V con fonti, valore materializzato in RAM, stesso scope, variazione bloccante. Non ricopiare il dato. Non è certificazione automatica delle fonti P. ST SI. RG PART_07.
+
+## 14/12/2026 — Asset archivio: owner e validazione raster
+
+Gli stemmi locali EFEM chiudono il gap solo con paese, UID, SHA e formato coerenti. 4/4 PNG locali ECU validati, collector ST PASS. Binding nativo e stemmi competizioni ancora da completare. RG PART_07.
+
+## 14/12/2026 — Binding nativo normalizzato delle coppe
+
+Il normalizzatore riusa UUID TEAM 2627 e converte ordinal in slot CE, blocca duplicati e paese/file errati; nessuna interpretazione del research stableClub come slot CE. ST SI, ITA322/323 conteggi entranti invariati, RG PART_07. Cadenza utente: commit ogni 10 blocchi, deposito verificato dopo ciascuno.
+
 ## 14/12/2026 — Opzione 6: esito K/R separato da intake
 
 Stesso flusso anteprima e conferma; blocchi residui, errori apply/refresh danno rc2, senza dichiarare rollback K+R. Suite gruppo SI (inserter 36 PASS, collector, matrix, py_compile); nessuna pubblicazione reale, Windows/GP/CAR NP. RG PART_07.

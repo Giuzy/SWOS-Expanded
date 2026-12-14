@@ -62,14 +62,18 @@ def image_format(raw,mime):
     return None
 
 
-def stored_crest(out,relative,digest):
+def stored_crest(out,relative,digest,code=None,cid=None):
     if not isinstance(relative,str) or not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest):return False
     if not re.fullmatch(r"crests/[A-Z0-9]{3}/[0-9]+/[a-f0-9]{64}\.(png|jpg|webp)",relative):return False
     if Path(relative).stem!=digest:return False
+    parts=Path(relative).parts
+    if code is not None and parts[1]!=code:return False
+    if cid is not None and parts[2]!=str(cid):return False
     try:
         p=(Path(out)/relative).resolve()
         if not p.is_relative_to(Path(out).resolve()) or p.stat().st_size>MAX_IMAGE:return False
-        return hashlib.sha256(p.read_bytes()).hexdigest()==digest
+        raw=p.read_bytes()
+        return hashlib.sha256(raw).hexdigest()==digest and image_format(raw,"application/octet-stream")==p.suffix[1:]
     except OSError:return False
 
 
@@ -114,7 +118,7 @@ class CrestDownloader:
         relative="crests/"+code+"/"+str(cid)+"/"+digest+"."+ext
         target=Path(out)/relative
         if target.exists():
-            if not stored_crest(out,relative,digest):raise ValueError("Existing crest differs; preserve it")
+            if not stored_crest(out,relative,digest,code,cid):raise ValueError("Existing crest differs; preserve it")
         else:
             target.parent.mkdir(parents=True,exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=target.parent,prefix=".crest-",delete=False) as f:
@@ -122,7 +126,7 @@ class CrestDownloader:
             try:
                 # Link-free replace only a new content-addressed path; retain any valid existing bytes.
                 if target.exists():
-                    if not stored_crest(out,relative,digest):raise ValueError("Existing crest differs; preserve it")
+                    if not stored_crest(out,relative,digest,code,cid):raise ValueError("Existing crest differs; preserve it")
                 else:os.replace(tmp,target)
             finally:
                 if tmp.exists():tmp.unlink()
@@ -199,6 +203,13 @@ def selftest():
         digest=hashlib.sha256(png).hexdigest();rel="crests/ALB/42/"+digest+".png"
         p=Path(td)/rel;p.parent.mkdir(parents=True);p.write_bytes(png)
         assert stored_crest(td,rel,digest)
+        assert stored_crest(td,rel,digest,"ALB","42")
+        assert not stored_crest(td,rel,digest,"ITA","42")
+        assert not stored_crest(td,rel,digest,"ALB","43")
+        garbage=b"not a raster image"*3
+        badhash=hashlib.sha256(garbage).hexdigest();badrel="crests/ALB/42/"+badhash+".png"
+        (Path(td)/badrel).write_bytes(garbage)
+        assert not stored_crest(td,badrel,badhash,"ALB","42")
         p.write_bytes(b"corrupt")
         assert not stored_crest(td,rel,digest)
         assert not stored_crest(td,"../"+rel,digest)

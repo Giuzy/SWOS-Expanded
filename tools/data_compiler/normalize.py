@@ -490,7 +490,7 @@ def _reviewed_audits(audits, field_states=None):
     sources = sorted(_audit_urls(audits))
     source_refs = [{'url': u, 'ref': 'pilotResearchAudit:' + str(audit.get('name') or '')}
                    for u in sources]
-    states = field_states or audit.get('fields') or {}
+    states = field_states if field_states is not None else (audit.get('fields') or {})
 
     # Preserve the reviewed structures in a field-addressable research view.
     # These are not CE values where native IDs or exact executable rules are absent.
@@ -504,27 +504,53 @@ def _reviewed_audits(audits, field_states=None):
             unmapped.setdefault(field, []).append('evidenza revisionata ' + str(state) +
                                                   ': non certificabile come valore CE completo')
 
-    # Exact direct mapping of match-sheet numeric rules to CE match override vocabulary.
-    match = (audit.get('regulation') or {}).get('match') or {}
-    match_map = (('benchMaximum', 'bench'), ('ordinarySubs', 'subs'),
-                 ('ordinaryWindows', 'windows'))
+    # Exact existing CE match fields, not phase-dependent approximations.
+    regulation = audit.get('regulation') or {}
+    match = regulation.get('match') or {} if isinstance(regulation, dict) else {}
     normalized_match = {}
-    for source_key, ce_key in match_map:
-        value = match.get(source_key)
-        if isinstance(value, int) and not isinstance(value, bool):
-            normalized_match[ce_key] = value
+    def gap(reason):
+        unmapped.setdefault('regulation', []).append(reason)
+    if not isinstance(match, dict):
+        gap('invalid match-rule structure')
+        match = {}
+    aliases = {'bench': ('benchMaximum',), 'subs': ('ordinarySubs',),
+               'windows': ('ordinaryWindows',),
+               'et_extra_subs': ('extraTimeAdditionalSub', 'extraTimeAdditionalSubs'),
+               'et_extra_windows': ('extraTimeAdditionalWindow', 'extraTimeAdditionalWindows'),
+               'halftime_free': ('halfTimeFree',)}
+    recognized = {key for names in aliases.values() for key in names}
+    for key, names in aliases.items():
+        observed = [match[name] for name in names if name in match]
+        if not observed:
+            if key in ('bench', 'subs', 'windows'):
+                gap('missing exact match limit: ' + key)
+            continue
+        if key == 'halftime_free':
+            valid = all(type(v) is bool for v in observed)
+        else:
+            valid = all(type(v) is int and 0 <= v <= (15 if key == 'bench' else 255) for v in observed)
+        if not valid or any(type(v) is not type(observed[0]) or v != observed[0] for v in observed):
+            gap('invalid or conflicting match limit: ' + key)
+            continue
+        normalized_match[key] = int(observed[0])
+    for key in sorted(set(match) - recognized):
+        gap('unmapped match rule: ' + key)
+    if isinstance(regulation, dict):
+        for key in sorted(set(regulation) - {'match', 'sources', 'ruleSource'}):
+            gap('unmapped regulation rule: ' + key)
+    elif regulation:
+        gap('unmapped regulation structure')
+    bench, subs, windows = (normalized_match.get(k) for k in ('bench', 'subs', 'windows'))
+    if bench is not None and subs is not None and subs + normalized_match.get('et_extra_subs', 0) > bench:
+        gap('substitutions including ET exceed bench')
+    if windows is not None and subs is not None and windows > subs:
+        gap('ordinary windows exceed substitutions')
+    if windows == 0 and (normalized_match.get('halftime_free') or normalized_match.get('et_extra_windows')):
+        gap('half-time or ET window rule requires ordinary window limit')
     if normalized_match:
         values['regulation'] = {'match': normalized_match}
         if states.get('regulation') != 'V':
-            unmapped.setdefault('regulation', []).append(
-                'match override normalizzato solo parzialmente; stato sorgente ' +
-                str(states.get('regulation', '?')) + ' impedisce la pubblicazione automatica')
-        if any(k not in match for k, _ in match_map):
-            unmapped.setdefault('regulation', []).append(
-                'uno o più limiti numerici di panchina/sostituzioni/finestre non sono presenti')
-    elif audit.get('regulation'):
-        unmapped.setdefault('regulation', []).append(
-            'nessuna regola numerica di gara mappabile nel sottoinsieme CE match override')
+            gap('match override normalized only partially; source state prevents automatic publication')
 
     if audit.get('country') and not isinstance(audit.get('ceCountry'), int):
         unmapped.setdefault('identity', []).append(
@@ -580,7 +606,7 @@ def derive(row):
                 'unmapped': {}, 'research': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
     if row.get('pilotResearchAudits') or row.get('pilotResearchAudit'):
         return _reviewed_audits(row.get('pilotResearchAudits') or row.get('pilotResearchAudit'),
-                                row.get('operationalFields') or row.get('fields'))
+                                row.get('operationalFields', row.get('fields')))
     st = [k for k in LEAGUE_STRUCTURES if k in row]
     if row.get('seededCupResearchInput'):
         vals, un, src = _seeded_cup(row['seededCupResearchInput'])
@@ -653,6 +679,23 @@ def selftest():
     assert adapted['unmapped']['participants'] and adapted['unmapped']['format'] and adapted['unmapped']['calendar']
     assert adapted['unmapped']['regulation'] and adapted['sources'][0]['url']=='https://example.org/rules'
     assert not any(k in adapted['values'] for k in ('identity','participants','format','calendar','movement','qualification'))
+    # Existing CE numeric fields are safe to normalize, but unrepresented
+    # source rules must still cap V. Conditional benches/subs are not aliases.
+    audit['fields']['regulation'] = 'V'
+    audit['regulation']['match'].update(extraTimeAdditionalSub=1, extraTimeAdditionalWindow=1, halfTimeFree=False)
+    got = _reviewed_audits([audit])
+    assert got['values']['regulation']['match'] == {'bench':10,'subs':5,'windows':3,'et_extra_subs':1,'et_extra_windows':1,'halftime_free':0}
+    assert 'regulation' not in got['unmapped']
+    audit['regulation']['match'].update(topFourExtraSub=1, extraTimeBench=12, extraTimeAdditionalSubs=2)
+    audit['regulation']['foreignOnPitch'] = 5
+    got = _reviewed_audits([audit])
+    assert 'et_extra_subs' not in got['values']['regulation']['match']
+    assert {'unmapped match rule: topFourExtraSub','unmapped match rule: extraTimeBench',
+            'unmapped regulation rule: foreignOnPitch','invalid or conflicting match limit: et_extra_subs'} <= set(got['unmapped']['regulation'])
+    audit['regulation'] = {'match':{'benchMaximum':5,'ordinarySubs':5,'ordinaryWindows':6,'extraTimeAdditionalSub':1}}
+    got = _reviewed_audits([audit], {})
+    assert {'substitutions including ET exceed bench','ordinary windows exceed substitutions'} <= set(got['unmapped']['regulation'])
+    assert any('source state' in x for x in got['unmapped']['regulation'])
     print('PASS normalize: one generic adapter per structure, reviewed audit mapped conservatively, unmet mechanisms listed')
 
 

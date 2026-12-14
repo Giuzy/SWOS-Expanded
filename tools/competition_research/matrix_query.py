@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -72,9 +72,24 @@ def main():
     p.add_argument("--apply",action="store_true",help="persist country-sync, reviewed/compacted references or derived annual-registration; never publish game data")
     p.add_argument("--review-file",type=Path,help="explicit reference review/compaction JSON")
     a=p.parse_args()
-    if a.apply and a.command not in ("country-sync","annual-registration","country-review-refs","country-compact-refs"):p.error("--apply requires country-sync, country-review-refs or annual-registration")
-    if a.review_file and a.command not in ("country-review-refs","country-compact-refs"):p.error("--review-file requires a reference command")
+    if a.apply and a.command not in ("country-sync","annual-registration","country-review-refs","country-compact-refs","crest-review","annual-native"):p.error("--apply requires country-sync, country-review-refs or annual-registration")
+    if a.review_file and a.command not in ("country-review-refs","country-compact-refs","crest-review"):p.error("--review-file requires a reference command")
     if a.command=="country-review-refs" and a.review_file and not a.apply:p.error("country-review-refs --review-file requires --apply")
+    if a.command=="crest-review":
+        if not a.target or a.world!="2627" or a.country or a.year is not None:
+            p.error("crest-review requires FIFA code and --world 2627")
+        if a.apply and not a.review_file:p.error("--apply requires explicit crest review JSON")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("crest-review requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        compiler=str(root/'tools/data_compiler')
+        if compiler not in sys.path:sys.path.insert(0,compiler)
+        import asset_bindings
+        try:
+            request=json.loads(a.review_file.read_text(encoding="utf-8-sig")) if a.review_file else None
+            emit(asset_bindings.review(root,a.target.upper(),request=request,apply=a.apply))
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
     if a.command=="country-compact-refs":
         if not a.target or not a.world or not a.review_file or a.country or a.year is not None:
             p.error("country-compact-refs requires FIFA code, --world and --review-file")
@@ -98,7 +113,21 @@ def main():
         except (ValueError,KeyError,TypeError,OSError) as exc:
             emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
         return
-    if a.year is not None and a.command not in ("annual-review","annual-registration"):p.error("--year requires annual-review or annual-registration")
+    if a.year is not None and a.command not in ("annual-review","annual-registration","annual-native"):p.error("--year requires annual-review, annual-registration or annual-native")
+    if a.command=="annual-native":
+        if a.target or a.country or a.year is None or a.world:p.error("annual-native requires --year without --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-native requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        folder=str(root/'SWOS_Roster_Research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        from annual_native import publish
+        try:
+            result=publish(root,a.year,apply=a.apply)
+            emit(result)
+            if result['status']=='BLOCKED':raise SystemExit(2)
+        except (ValueError,KeyError,TypeError,OSError) as exc:
+            emit({"status":"BLOCKED","reason":str(exc)});raise SystemExit(2)
+        return
     if a.command=="annual-registration":
         if a.target or a.country or a.year is None or a.world:p.error("annual-registration requires --year and all countries, without --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-registration requires repository sources")

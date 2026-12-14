@@ -911,12 +911,13 @@ def main():
         if coaches.path(w).exists():
             coaches.load(w)
     if a.self_test:
-        import publish_files, roster_storage, annual_delta, efem_assets
+        import publish_files, roster_storage, annual_delta, annual_native, efem_assets
         import country_data, country_gaps, asset_bindings
         asset_bindings.selftest()
         publish_files.selftest()
         roster_storage.selftest()
         annual_delta.selftest()
+        annual_native.selftest()
         efem_assets.selftest()
         country_data.selftest()
         country_gaps.selftest()

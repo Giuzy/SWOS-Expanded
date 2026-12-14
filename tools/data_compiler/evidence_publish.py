@@ -720,6 +720,58 @@ def standalone_approved_clubs(root, db, match, country_scope, existing):
     return output, notes, conflicting
 
 
+def standalone_approved_locations(root, country, staged, existing):
+    """K consumes the same explicit geographic archive as C, for active native clubs only."""
+    import native_updates
+    root = Path(root).resolve()
+    notes = []
+    with country_operational.operation(root, country):
+        approval = load_approval(country, root) or {}
+        rel = approval.get('clubLocations')
+        if not rel or approval.get('catalogueOnly'):
+            return notes
+        if not isinstance(rel, str) or not (rel == 'locations/2627_%s.json' % country or
+                re.fullmatch(r'[A-Z_]+/%s/2627/CLUB_LOCATIONS\.json' % country, rel)):
+            return ['BLOCKED %s: unsupported geographic archive path' % country]
+        path = country_data.safe_path(root, 'docs/competition_research/' + rel)
+        research = json.loads(path.read_bytes())
+        if research.get('country', country) != country or research.get('world', '2627') != '2627':
+            return ['BLOCKED %s: geographic archive scope mismatch' % country]
+        targets = approved_native_squad_targets(root, root, country, research, notes)
+        notes = [n.replace('BLOCCATA ROSA ', 'BLOCKED ', 1) for n in notes]
+        from native_roster_scope import raw_key
+        teams = {raw_key(row):row['team'] for p in (root/'data_json/worlds/2627/teams').glob('*.json')
+                 for row in json.loads(p.read_bytes())['teams']}
+        claims = {p['fields'].get('identity', {}).get('value', {}).get('stableClub')
+                  for _, p in existing if 'stadium' in p['fields'] and
+                  isinstance(p['fields'].get('identity', {}).get('value'), dict)}
+        added = same = blocked = 0
+        for raw, c in targets.items():
+            if raw in claims:
+                notes.append('BLOCKED %s: geographic archive and reviewed stadium packet both present; reconcile' % c['club'])
+                blocked += 1
+                continue
+            source = c.get('source')
+            basis = c.get('basis')
+            # C already accepts approved town coordinates. Keep the explicit
+            # town basis distinct from a stadium or venue observation.
+            if basis is None and isinstance(c.get('town'), str) and c['town'].strip():
+                basis = 'town'
+            packet = {'fields':{'stadium':{'state':'V', 'value':{'lat_e6':c.get('lat_e6'),
+                'lon_e6':c.get('lon_e6'), 'basis':basis}, 'sources':[{'ref':source}]}}}
+            done, why = native_updates.update_location(root, teams[raw], packet, raw, staged, approved_archive=True)
+            if why:
+                notes.append('BLOCKED %s: %s' % (c['club'], why)); blocked += 1
+            elif done:
+                added += 1
+            else:
+                same += 1
+        country_operational.assert_current(root, country)
+        notes.append('GEOGRAPHY %s: archive=%d native=%d new=%d current=%d blocked=%d outside-native=%d (pool/new clubs: C)' %
+                     (country,len(research['clubs']),len(targets),added,same,blocked,len(research['clubs'])-len(targets)))
+    return notes
+
+
 def build(country, work, root=ROOT):
     """Everything into the temporary tree `work`. -> (report lines, competitions built)."""
     import wikipedia_seasons as wps
@@ -2036,6 +2088,154 @@ def apply_reserves(work, country_name, approval, research, table):
     return notes
 
 
+def approved_native_squad_targets(work, root, country, research, notes, *, report_missing=False, owners=None):
+    """Resolve existing approved archive labels against unique active country rows.
+
+    Return raw native keys, never segment arithmetic or guest alias copies.
+    Approval authorizes the archive; this does not certify new observations.
+    """
+    from collections import defaultdict
+    import sys
+    sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+    from native_roster_scope import raw_key, active_rows, national_scope
+    base = work / 'data_json/worlds/2627'
+    def load(folder):
+        return {p.name: json.loads(p.read_bytes()) for p in (base / folder).glob('*.json')}
+    teams, extras = load('teams'), load('squad_extras')
+    manifest = json.loads((base / 'competitions/team_files.json').read_bytes())
+    records = json.loads((root / 'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json').read_bytes())['records']
+    _, associations = national_scope(records, manifest)
+    skipped = active_rows(teams, extras, manifest)
+    labels = defaultdict(set)
+    overlays = {raw_key(row): row for doc in extras.values() for row in doc['teams']}
+    for doc in teams.values():
+        for row in doc['teams']:
+            raw = raw_key(row)
+            if raw in skipped or row['team']['country_number'] in range(80, 86):
+                continue
+            if associations.get(row['team']['country_number']) == {country}:
+                labels[row['team']['team_name']].add(raw)
+            if owners is not None:
+                for player in row['players'] + overlays.get(raw, {}).get('extra_players', []):
+                    if player['player_name'] != 'TEST':
+                        owners.setdefault(person(player['player_name']), set()).add(raw)
+    if owners is not None:
+        from verified_extra_batch import packed_pool_names
+        pool = base / 'competitions/bottom_pools.json'
+        if pool.is_file():
+            for row in json.loads(pool.read_bytes())['clubs']:
+                for name in packed_pool_names({'clubs':[row]}):
+                    owners.setdefault(person(name), set()).add('POOL:'+str(row['pool_id']))
+    claims = defaultdict(list)
+    for club in research['clubs']:
+        name = club['club']
+        matches = labels[name] | labels[native_clubs.ascii_upper(name, 16)]
+        if len(matches) == 1:
+            claims[next(iter(matches))].append(club)
+        elif matches or report_missing:
+            notes.append('BLOCCATA ROSA %s: %s' % (name, 'identita nativa ambigua' if matches else 'club nativo non risolto'))
+    result = {}
+    for raw, rows in claims.items():
+        if any(row != rows[0] for row in rows[1:]):
+            notes.append('BLOCCATA ROSA %s: archivi approvati discordanti' % raw)
+        else:
+            result[raw] = rows[0]
+    return result
+
+
+def approved_squad_delta(team, overlay, players, table, owners, raw, archive, *, full=False):
+    """Existing approved archive: fill only genuinely missing players or exact TEST slots.
+
+    Use the native builder, retain old slot UUIDs and the base checksum contract.
+    No alias or transfer inference; ambiguous names and full-list disagreements
+    are review items. The archived approval is not a new provider/cutoff proof.
+    """
+    from copy import deepcopy
+    base = team['players']; head = team['team']
+    old = overlay.get('extra_players', []) if overlay else []
+    if (len(base) != 16 or len(old) > 14 or native_clubs.checksum(base) != team['checksum'] or
+            (overlay and (overlay['checksum'] != team['checksum'] or
+             any(overlay['team'].get(k) != head[k] for k in ('country_number','team_ordinal','team_name'))))):
+        return None, ['overlay o checksum non valido']
+    squad = deepcopy(base + old)
+    from collections import Counter
+    labels = [person(native_clubs.ascii_upper(p['name'], 22)) for p in players]
+    actual = {person(p['player_name']) for p in squad if p['player_name'] != 'TEST'}
+    counts = Counter(labels)
+    notes, rest = [], []
+    for p,label in zip(players,labels):
+        if label == {'TEST'}:
+            continue  # explicit archival placeholder, never a real player
+        if not label or counts[label]>1:
+            notes.append('nome archivio ambiguo/non rappresentabile: '+p['name']); continue
+        if label not in actual:
+            rest.append((p,label))
+    if not rest:
+        return None, notes
+    if (full or len(players) >= 16) and not actual <= set(labels):
+        return None, notes+['lista completa discordante con giocatori reali: riconciliare identita prima di aggiungere']
+    added = 0
+    for p,label in rest:
+        if owners.get(label, set()) - {raw} or any(label < n or n < label for n in actual):
+            notes.append('identita/omonimia da verificare: ' + p['name']); continue
+        role = native_clubs.POS.get(p['pos'])
+        if role is None or native_clubs.nat_index(table, p['nat']) is None:
+            notes.append('ruolo/nazionalita non rappresentabile: ' + p['name']); continue
+        eligible = [i for i,x in enumerate(squad) if x['player_name']=='TEST' and x['position']==role]
+        slot = min(eligible, key=lambda i:(i>=16, squad[i]['shirt_number']!=p.get('no'),i)) if eligible else None
+        if slot is None and len(squad) >= 30:
+            notes.append('rosa piena: ' + p['name']); continue
+        taken = {x['shirt_number'] for i,x in enumerate(squad) if i!=slot}
+        proposed = dict(p)
+        if slot is not None and not proposed.get('no'):
+            proposed['no'] = squad[slot]['shirt_number']
+        built, why = native_clubs.build_extras(uuid.UUID(team['uuid']), [proposed], taken, table, 1)
+        if not built:
+            notes.extend(why); continue
+        player = built[0]
+        player['uuid'] = (squad[slot]['uuid'] if slot is not None else
+                          str(uuid.uuid5(uuid.UUID(team['uuid']), 'extra/%d' % (len(squad)-16))))
+        if any(x['uuid']==player['uuid'] for i,x in enumerate(squad) if i!=slot):
+            notes.append('slot UUID gia presente: ' + p['name']); continue
+        player['research'] = {'status':'APPROVED_ARCHIVE', 'archive':archive, 'full_name':p['name']}
+        if slot is None:
+            squad.append(player)
+        else:
+            squad[slot] = player
+        actual.add(label); owners.setdefault(label,set()).add(raw); added += 1
+    if not added:
+        return None, notes
+    return (squad[:16], squad[16:], added), notes
+
+
+def approved_squad_delta_selftest():
+    from copy import deepcopy
+    uid = uuid.uuid4()
+    def player(i, name, role):
+        return {'uuid':str(uuid.uuid5(uid,str(i))), 'player_name':name, 'position':role,
+                'shirt_number':i+1, **dict.fromkeys(('passing','velocity','heading','tackling','control','speed','finishing','price'),0)}
+    base = [player(i,'REAL '+str(i),6) for i in range(16)]
+    base[0]['player_name'] = 'TEST'
+    row = {'uuid':str(uid),'checksum':native_clubs.checksum(base),'players':base,
+           'team':{'country_number':8,'team_ordinal':0,'team_name':'TEST CLUB'}}
+    overlay = {'uuid':str(uid),'checksum':row['checksum'],'team':row['team'],'extra_players':[player(16,'TEST',6)]}
+    archive = [{'name':n,'no':None,'nat':'ENG','pos':'CM'} for n in ('NEW ONE','NEW TWO','NEW THREE')]
+    before = deepcopy((row,overlay,archive))
+    result,notes = approved_squad_delta(row,overlay,archive,{'ENG':8},{},'8:1','synthetic')
+    a,b,count = result
+    assert not notes and count==3 and a[1:]==base[1:] and a[0]['uuid']==base[0]['uuid']
+    assert b[0]['uuid']==overlay['extra_players'][0]['uuid'] and len(b)==2
+    assert (row,overlay,archive)==before
+    done = dict(row,players=a,checksum=native_clubs.checksum(a))
+    assert approved_squad_delta(done,dict(overlay,checksum=done['checksum'],extra_players=b),archive,{'ENG':8},{},'8:1','synthetic')==(None,[])
+    assert approved_squad_delta(row,overlay,archive,{'ENG':8},{person('NEW ONE'):{'9:1'}},'8:1','synthetic')[0][2]==2
+    assert approved_squad_delta(row,overlay,archive,{'ENG':8},{},'8:1','synthetic',full=True)[0] is None
+    mixed = archive+[dict(archive[0],name='TEST'),dict(archive[0]),dict(archive[0],name='NEW FOUR')]
+    delta,gaps=approved_squad_delta(row,overlay,mixed,{'ENG':8},{},'8:1','synthetic')
+    assert delta[2]==3 and len(gaps)==2 and all('NEW ONE' in gap for gap in gaps)
+    print('PASS approved archive delta: TEST/EXTRA append, preserved UUID/real records, no-op, foreign identity and full-list conflict')
+
+
 def apply_extra_squads(work, country_name, approval, root, table):
     """Players added to the extras (places 17..30) of clubs already in the game (approval "extraSquads": research list
     under docs/competition_research with name, position, nationality, shirt). Existing players are never touched, a
@@ -2044,37 +2244,33 @@ def apply_extra_squads(work, country_name, approval, root, table):
     if not rel:
         return [], 0
     research = country_operational.approved_squad(root, approval, 'extraSquads')
-    keys = keys_by_name(work, country_name)
-    wanted = {keys[k]: c['players'] for c in research['clubs']
-              for k in [native_clubs.ascii_upper(c['club'], 16)] if k in keys}
-    manifest = work / 'data_json/worlds/2627/competitions/team_files.json'      # clubs past slot 255 of their country
-    segments = {e['number']: e['country'] for e in json.loads(manifest.read_text(encoding='utf-8')).get('files', [])
-                if 'country' in e} if manifest.is_file() else {}
     notes, total = [], 0
+    owners = {}
+    wanted = approved_native_squad_targets(work, root, approval['country'], research, notes, report_missing=True, owners=owners)
     for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
         doc = json.loads(f.read_text(encoding='utf-8'))
         xp = work / 'data_json/worlds/2627/squad_extras' / f.name
         have = {e['uuid']: e for e in json.loads(xp.read_text(encoding='utf-8'))['teams']} if xp.exists() else {}
-        entries = []
+        entries, team_changed = [], False
         for t in doc.get('teams', []):
             number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
-            players = wanted.get('%d:%d' % ((segments[number], 257 + ordinal) if number in segments else (number, ordinal + 1)))
+            players = (wanted.get('%d:%d' % (number, ordinal + 1)) or {}).get('players')
             if not players:
                 continue
-            old = have.get(t['uuid'], {}).get('extra_players', [])
-            squad = t['players'] + old
-            names = {person(p['player_name']) for p in squad}
-            rest = [p for p in players if person(native_clubs.ascii_upper(p['name'], 22)) not in names]
-            if not rest:
-                continue
-            seed = uuid.uuid5(uuid.UUID(t['uuid']), 'squad/%s' % '|'.join(p['name'] for p in rest))
-            extra, _ = native_clubs.build_extras(seed, rest, {p['shirt_number'] for p in squad}, table,
-                                                 max(0, 30 - len(squad)))
-            if extra:
+            raw = '%d:%d' % (number, ordinal + 1)
+            result, gaps = approved_squad_delta(t, have.get(t['uuid']), players, table, owners, raw, rel)
+            notes.extend('BLOCCATA ROSA %s: %s' % (t['team']['team_name'], gap) for gap in gaps)
+            if result:
+                base, extra, added = result
+                if base != t['players']:
+                    t['players'], t['checksum'] = base, native_clubs.checksum(base)
+                    team_changed = True
                 entries.append({'uuid': t['uuid'], 'checksum': t['checksum'], 'team': {
-                    'country_number': t['team']['country_number'], 'team_ordinal': t['team']['team_ordinal'],
-                    'team_name': t['team']['team_name']}, 'extra_players': old + extra})
-                total += len(extra)
+                    'country_number': number, 'team_ordinal': ordinal,
+                    'team_name': t['team']['team_name']}, 'extra_players': extra})
+                total += added
+        if team_changed:
+            f.write_bytes(native_clubs.encode(doc))
         if entries:
             path, xdoc = native_clubs.upsert_extras('2627', f, doc, entries, work / 'data_json/worlds/2627/squad_extras')
             compact = path.exists() and path.read_bytes().count(b'\n') <= 1     # a minified file stays minified
@@ -2085,20 +2281,22 @@ def apply_extra_squads(work, country_name, approval, root, table):
     return notes, total
 
 
-def apply_club_squads(work, country_name, approval, root, db, table):
-    """Real squad, coach and kit for clubs that only had TEST players (approval "clubSquads": research list under
-    docs/competition_research). A club with at least one real player is never touched; skills and price stay 0. A club
-    whose research cannot fill the 16 keeps TEST. -> (notes, clubs filled)"""
+def apply_club_squads(work, country_name, approval, root, db, table, *, roster_only=False, include_pool=True):
+    """Approved full clubSquads: complete gaps, preserve every real player.
+
+    The established C all-TEST builder remains available for a complete safe
+    lineup. Mixed/incomplete squads and R-only use the shared archive delta.
+    R-only never changes a club's coach or kit. -> (notes, clubs filled)
+    """
     rel = approval.get('clubSquads')
     if not rel:
         return [], 0
     research = country_operational.approved_squad(root, approval, 'clubSquads')
-    keys = keys_by_name(work, country_name)
-    wanted = {keys[k]: c for c in research['clubs']      # game names are 16 or 17 characters long
-              for k in [native_clubs.ascii_upper(c['club'], 16), c['club']] if k in keys}
+    notes, filled = [], 0
+    owners = {}
+    wanted = approved_native_squad_targets(work, root, approval['country'], research, notes, owners=owners)
     manifest = json.loads((work / 'data_json/worlds/2627/competitions/team_files.json').read_text(encoding='utf-8'))
     segments = {e['number']: e['country'] for e in manifest.get('files', []) if 'country' in e}
-    notes, filled = [], 0
     for f in sorted((work / 'data_json/worlds/2627/teams').glob('*.json')):
         doc = json.loads(f.read_text(encoding='utf-8'))
         entries, changed = [], False
@@ -2107,21 +2305,31 @@ def apply_club_squads(work, country_name, approval, root, db, table):
         for t in doc.get('teams', []):
             number, ordinal = t['team']['country_number'], t['team']['team_ordinal']
             key = '%d:%d' % ((segments[number], 257 + ordinal) if number in segments else (number, ordinal + 1))
-            club = wanted.get(key)
-            if not club or any(p['player_name'] != 'TEST' for p in t['players']):
+            raw = '%d:%d' % (number, ordinal + 1)
+            club = wanted.get(raw)
+            if not club:
                 continue
             old = old_extras.get(t['uuid'])
             if old and (old.get('checksum') != t['checksum'] or any(old['team'].get(k) != t['team'][k] for k in ('country_number','team_ordinal','team_name'))):
                 notes.append('BLOCCATA ROSA %s: overlay non associato al TEAM' % club['club'])
                 continue
             previous_extra = old['extra_players'] if old else []
-            if any(p.get('player_name') != 'TEST' for p in previous_extra):
-                notes.append('BLOCCATA ROSA %s: EXTRA reali da preservare; usare delta R verificato' % club['club'])
-                continue
             players = [p for p in club['players'] if native_clubs.nat_index(table, p['nat']) is not None]
             slots, why = native_clubs.assign_slots(players)
-            if not slots:
-                notes.append('SQUADRA TEST %s: rosa non completa (%s)' % (club['club'], why))
+            labels = [person(native_clubs.ascii_upper(p['name'],22)) for p in club['players']]
+            all_test = all(p['player_name']=='TEST' for p in t['players']+previous_extra)
+            safe_full = (len(players)==len(club['players']) and len(set(labels))==len(labels) and
+                         all(label and label!={'TEST'} and not owners.get(label,set())-{raw} for label in labels))
+            if roster_only or not all_test or not slots or not safe_full:
+                result,gaps = approved_squad_delta(t,old,club['players'],table,owners,raw,rel,full=True)
+                notes.extend('BLOCCATA ROSA %s: %s' % (club['club'],gap) for gap in gaps)
+                if result:
+                    base,extra,added = result
+                    t['players'],t['checksum'] = base,native_clubs.checksum(base)
+                    entries.append({'uuid':t['uuid'],'checksum':t['checksum'],'team':{
+                        k:t['team'][k] for k in ('country_number','team_ordinal','team_name')},'extra_players':extra})
+                    changed,filled = True,filled+1
+                    notes.append('ROSA %s: %d lacune completate' % (club['club'],added))
                 continue
             # a source without colours or manager keeps what the club already has (EFEM publishes no kits)
             kit = club.get('kit') or {side: {k: t['team']['%s_%s%s' % (side, k, '' if k == 'shirt_type' else '_color')] for k in
@@ -2148,16 +2356,105 @@ def apply_club_squads(work, country_name, approval, root, db, table):
                 rec, _ = coaches.ensure(db, club['coach'], None, club_key=key)
                 if (rec.get('current') or {}).get('club') != key:
                     coaches.set_current(rec, key, None, [{'ref': 'approved by the user'}], 'EMPLOYED', 'V')
+            for label in labels:
+                owners.setdefault(label,set()).add(raw)
             changed, filled = True, filled + 1
         if changed:
             f.write_bytes(native_clubs.encode(doc))
             path, xdoc = native_clubs.upsert_extras('2627', f, doc, entries, work / 'data_json/worlds/2627/squad_extras')
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(native_clubs.encode(xdoc))
-    filled += pool_squads(work, research, db, table, notes, country_number(approval['country'], work))
+    if include_pool:
+        pool_research = research if not roster_only else dict(research,clubs=[c for c in research['clubs'] if c not in wanted.values()])
+        filled += pool_squads(work, pool_research, db, table, notes, country_number(approval['country'], work),
+                             roster_only=roster_only, owners=owners if roster_only else None)
     if filled:
         notes.append('ROSE REALI: %d squadre TEST completate' % filled)
     return notes, filled
+
+
+def plan_approved_rosters(root, country, staged):
+    """Standalone R: stage existing approved archive readers with reviewed R.
+
+    Use a private copy and the same TEAM/EXTRA writer as C. Return one combined
+    file plan to the existing publisher; no writes to live input or sporting
+    membership. Catalogue-only approvals retain their original C boundary.
+    """
+    import publish_files
+    root = Path(root).resolve()
+    with country_operational.operation(root, country):
+        approval = load_approval(country, root)
+        if not approval or approval.get('catalogueOnly') or not any(approval.get(k) for k in ('extraSquads','clubSquads')):
+            return staged, []
+        with tempfile.TemporaryDirectory(prefix='swos_approved_rosters_') as td:
+            work = Path(td)
+            prefix = Path('data_json/worlds/2627')
+            for name in ('teams','squad_extras','competitions'):
+                shutil.copytree(root / prefix / name, work / prefix / name)
+            for rel, data in staged.items():
+                path = Path(rel)
+                if path.parent not in (prefix/'teams', prefix/'squad_extras') or path.suffix!='.json':
+                    raise ValueError('Unexpected staged R file: '+str(path))
+                (work/path).write_bytes(data if isinstance(data,bytes) else publish_files.encode(data))
+            table = native_clubs.nationality_table()
+            db = coaches.load('2627', root/'data_json/coaches/2627.json')
+            notes, added = apply_extra_squads(work, country, approval, root, table)
+            more, filled = apply_club_squads(work, country, approval, root, db, table, roster_only=True, include_pool=True)
+            notes += more
+            country_operational.assert_current(root, country)
+            docs = changed_files(work, root)
+            pool_path = prefix/'competitions/bottom_pools.json'
+            if any(Path(k).parent not in (prefix/'teams',prefix/'squad_extras') and Path(k)!=pool_path for k in docs):
+                raise ValueError('Unexpected approved R change outside TEAM/EXTRA/pool')
+            notes.append('RESULT ROSE ARCHIVI APPROVATI | giocatori delta=%d | clubSquads aggiornati=%d | file piano=%d' % (added,filled,len(docs)))
+            return docs, notes
+
+
+def approved_rosters_integration_selftest():
+    """Positive complete preview -> shared writer -> exact no-op, isolated data."""
+    import publish_files
+    with tempfile.TemporaryDirectory(prefix='swos_approved_R_test_') as td:
+        root=Path(td); prefix=Path('data_json/worlds/2627')
+        def put(rel,value):
+            path=root/rel; path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(publish_files.encode(value)); return path
+        put(country_data.MATRIX,{'rows':[{'row':1,'world':'2627','technicalIdentity':{'country':'ENG'}}],'ceOnlyEntries':[]})
+        put('docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',{'records':[{'fifa':'ENG','expanded':{'nationality':8},'source':{'team_file':8}}]})
+        put(prefix/'competitions/team_files.json',{'files':[],'aliases':[]})
+        def fact(name,no=None):return {'name':name,'pos':'CM','nat':'ENG','no':no}
+        slots=[{'player':fact('TEST' if i==0 else 'BASE '+str(i),i+1),'position':6,'derived':False} for i in range(16)]
+        kit={'shirt_type':0,'stripes':1,'basic':1,'shorts':1,'socks':1}
+        row,_=native_clubs.build_team('2627',8,0,'EXAMPLE','REAL COACH',0,kit,kit,slots,{'ENG':8},None)
+        team_path=prefix/'teams/ENGLAND.json'; extra_path=prefix/'squad_extras/ENGLAND.json'
+        put(team_path,{'type':'team','country':8,'country_name':'ENGLAND','count':1,'teams':[row]})
+        put(extra_path,{'type':'squad_extras','world':'2627','country':8,'teams':[]})
+        def packed(name,i):return (bytes([8,0,i+1])+name.encode('ascii').ljust(23,bytes(1))+bytes([6<<5])).ljust(38,bytes(1)).hex()
+        base=[{'slot':i,'record':packed('POOL '+str(i),i)} for i in range(16)]
+        pool={'key':'8:99','pool_id':4,'country':8,'name':'POOL CLUB','native_name':'POOL CLUB','administrative_test':False,
+              'identity_status':'REAL_NAME_REAL_PLAYERS','roster':{'real_players':base,'coach':'POOL COACH'}}
+        pool_path=prefix/'competitions/bottom_pools.json'
+        put(pool_path,{'clubs':[pool],'countries':[]})
+        put('docs/competition_research/squads/2627/ENG_extras.json',{'clubs':[{'club':'EXAMPLE','players':[fact('NEW ONE'),fact('NEW TWO'),fact('TEST')]}]})
+        put('docs/competition_research/squads/2627/ENG_clubs.json',{'clubs':[{'club':'POOL CLUB','coach':'NOT TO BE WRITTEN',
+            'players':[fact('POOL '+str(i),i+1) for i in range(16)]+[fact('POOL NEW',22),fact('TEST')]}]})
+        put(country_data.section_path('ENG','2627','approval'),{'schema':SCHEMA,'country':'ENG','world':'2627','approvedBy':'synthetic approval',
+            'competitions':{},'extraSquads':'squads/2627/ENG_extras.json','clubSquads':'squads/2627/ENG_clubs.json'})
+        before={p:p.read_bytes() for p in root.rglob('*.json')}
+        docs,notes=plan_approved_rosters(root,'ENG',{})
+        assert set(docs)=={p.as_posix() for p in (team_path,extra_path,pool_path)},notes
+        assert before=={p:p.read_bytes() for p in root.rglob('*.json')}
+        assert not any(n.startswith('BLOCCATA') for n in notes),notes
+        updated=json.loads(docs[team_path.as_posix()])['teams'][0]
+        assert updated['team']==row['team'] and updated['players'][1:]==row['players'][1:]
+        assert updated['players'][0]['uuid']==row['players'][0]['uuid'] and updated['players'][0]['player_name']=='NEW ONE'
+        x=json.loads(docs[extra_path.as_posix()])['teams'][0]
+        assert x['checksum']==updated['checksum'] and x['extra_players'][0]['player_name']=='NEW TWO'
+        new_pool=json.loads(docs[pool_path.as_posix()]); assert new_pool['countries']==[]
+        after=new_pool['clubs'][0];assert after['key']==pool['key'] and after['roster']['real_players']==base and after['roster']['coach']=='POOL COACH'
+        assert len(after['roster']['extra_players'])==1
+        assert publish_files.publish(docs,root)==3
+        assert not plan_approved_rosters(root,'ENG',{})[0]
+    print('PASS approved R integration: real TEAM/EXTRA/pool writer, preview, UUID/metadata preservation, repeat no-op (synthetic)')
 
 
 def pool_extras(row, club, table):
@@ -2236,7 +2533,7 @@ def pool_extras_selftest():
     print('PASS pool EXTRA: exact TEST replacement, real records preserved, append and no-op')
 
 
-def pool_squads(work, research, db, table, notes, country):
+def pool_squads(work, research, db, table, notes, country, *, roster_only=False, owners=None):
     """The same research for reserve pool clubs (no team file): 16 players, coach and kits go into the club's
     "roster" in bottom_pools.json. A club that already has real players is never touched. -> clubs filled"""
     path = work / 'data_json/worlds/2627/competitions/bottom_pools.json'
@@ -2256,8 +2553,27 @@ def pool_squads(work, research, db, table, notes, country):
                 notes.append('BLOCCATA ROSA POOL %s: identita ambigua' % row['name'])
             continue
         club = matches[0]
+        if roster_only:
+            club = dict(club,players=[p for p in club['players'] if person(p['name'])!={'TEST'}])
+            from verified_extra_batch import packed_pool_names
+            target = 'POOL:'+str(row['pool_id'])
+            same = [r for r in doc['clubs'] if r.get('country')==country and
+                    (club['club']==r['name'] or native_clubs.ascii_upper(club['club'],17)==r['native_name'])]
+            current = {person(n) for n in packed_pool_names({'clubs':[row]})}
+            labels = [person(native_clubs.ascii_upper(p['name'],22)) for p in club['players']]
+            incoming = set(labels)
+            if len(same)!=1 or len(incoming)!=len(labels) or not all(incoming) or frozenset({'TEST'}) in incoming:
+                notes.append('BLOCCATA ROSA POOL %s: identita/nomi ambigui' % row['name']); continue
+            if not current <= incoming and incoming-current:
+                notes.append('BLOCCATA ROSA POOL %s: lista completa discordante' % row['name']); continue
+            if owners is not None and any(owners.get(label,set())-{target} for label in incoming-current):
+                notes.append('BLOCCATA ROSA POOL %s: giocatore gia presente in altra rosa' % row['name']); continue
         if row['roster'].get('real_players'):
-            filled += pool_extras(row, club, table)
+            n = pool_extras(row, club, table)
+            filled += n
+            if roster_only and owners is not None and n:
+                for name in packed_pool_names({'clubs':[row]}):
+                    owners.setdefault(person(name),set()).add(target)
             continue
         slots, why = native_clubs.assign_slots(
             [p for p in club['players'] if native_clubs.nat_index(table, p['nat']) is not None])
@@ -2277,15 +2593,18 @@ def pool_squads(work, research, db, table, notes, country):
         row['roster']['real_players'] = records
         row['identity_status'] = 'REAL_NAME_REAL_PLAYERS'
         kit = club.get('kit')
-        if kit:
+        if kit and not roster_only:
             row['roster']['kit'] = [[kit[k][f] for f in ('shirt_type', 'stripes', 'basic', 'shorts', 'socks')]
                                     for k in ('primary', 'secondary')]
-        if club.get('coach'):
+        if club.get('coach') and not roster_only:
             row['roster']['coach'] = native_clubs.ascii_upper(club['coach'], 22)
             rec, _ = coaches.ensure(db, club['coach'], None, club_key=row['key'])
             if (rec.get('current') or {}).get('club') != row['key']:
                 coaches.set_current(rec, row['key'], None, [{'ref': 'approved by the user'}], 'EMPLOYED', 'V')
         pool_extras(row, club, table)
+        if roster_only and owners is not None:
+            for name in packed_pool_names({'clubs':[row]}):
+                owners.setdefault(person(name),set()).add(target)
         filled += 1
     if filled:
         import publish_files
@@ -3000,6 +3319,8 @@ def selftest():
     approved_league_club_selftest()
     catalogue_only_selftest()
     pool_extras_selftest()
+    approved_squad_delta_selftest()
+    approved_rosters_integration_selftest()
     a = {'id': 1, 'packet_key': 'a', 'viewer_button': True}
     b = {'id': 2, 'packet_key': 'b', 'viewer_button': True}
     p = {'id': 3, 'packet_key': 'a:TITLE_PLAYOFF', 'viewer_button': True}

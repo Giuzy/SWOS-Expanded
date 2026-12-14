@@ -108,7 +108,7 @@ def project(doc, reviewed=(), errors=()):
             if domain=='club':
                 import native_updates
                 if native_updates.bound(p):
-                    required=('identity',)+tuple(k for k in ('coach','kit') if k in p['fields'])
+                    required=('identity',)+tuple(k for k in ('coach','kit','stadium') if k in p['fields'])
             status = packets.field_status(p)
             gaps = {k:p['fields'].get(k,{}).get('state','?') for k in required
                     if status.get(k)!='PUBLISHABLE' or not verified_inputs.valid_v(p['fields'].get(k,{}))}

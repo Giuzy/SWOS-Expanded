@@ -104,6 +104,40 @@ def update_kits(team, packet):
     return changed, notes
 
 
+def update_location(root, team, packet, raw, staged, *, approved_archive=False):
+    """Use the existing CE geographic file; preserve every existing location.
+
+    Stadium name/capacity stay in the reviewed source. Only explicitly verified
+    integer coordinates of the club/venue may enter the native geographic reader.
+    """
+    field = packet['fields'].get('stadium',{})
+    if not verified_inputs.valid_v(field):
+        return False,'stadium not verified'
+    value = field['value']
+    if not isinstance(value,dict):
+        return False,'stadium retained in research; no native coordinates'
+    lat,lon = value.get('lat_e6'),value.get('lon_e6')
+    if (type(lat) is not int or type(lon) is not int or not -90000000<=lat<=90000000 or
+            not -180000000<=lon<=180000000 or value.get('basis') not in (('club','venue-or-headquarters','stadium','town') if approved_archive else ('club','venue-or-headquarters','stadium'))):
+        return False,'stadium retained in research; missing verified native coordinates/basis'
+    path = root/'data_json/worlds/2627/competitions/club_locations.json'
+    doc = json.loads(staged[path]) if path in staged else (json.loads(path.read_bytes()) if path.is_file() else
+          {'schema':1,'world':'2627','clubs':[]})
+    if doc.get('schema')!=1 or doc.get('world','2627')!='2627' or not isinstance(doc.get('clubs'),list):
+        return False,'invalid native locations document'
+    matches = [r for r in doc['clubs'] if r.get('club')==raw]
+    if matches:
+        if len(matches)==1 and matches[0].get('lat_e6')==lat and matches[0].get('lon_e6')==lon:
+            return False,None
+        return False,'existing geographic row preserved; conflict or legacy format'
+    source = next((x.get('url') or x.get('ref') for x in field['sources'] if x.get('url') or x.get('ref')),None)
+    doc['clubs'].append({'club':raw,'name':team['team_name'],'state':'V','lat_e6':lat,'lon_e6':lon,
+                         'basis':value['basis'],'source':source})
+    import locations
+    staged[path] = locations.encode(doc)
+    return True,None
+
+
 def coach_claim_counts(packets):
     return Counter(p['fields']['coach']['value'].get('coachId') for _, p in packets
                    if verified_inputs.valid_v(p['fields'].get('coach', {}))
@@ -167,10 +201,15 @@ def plan(root, world, packets, db, staged, files=None, manifest_file=None, coach
             done, notes = update_kits(team, packet)
             changed |= done
             lines.extend('BLOCKED %s: %s' % (name, why) for why in notes)
+        located = False
+        if 'stadium' in f:
+            located,why = update_location(root,team,packet,raw,staged)
+            if why:lines.append('BLOCKED %s: %s' % (name,why))
+            if located:lines.append('WOULD UPDATE %s: verified club geographic location' % name)
         if changed:
             staged[path] = nc.encode(doc)
             lines.append('WOULD UPDATE %s: verified coach/kit metadata (identity and roster kept)' % name)
-        elif not any(l.startswith('BLOCKED '+name+':') for l in lines):
+        elif not located and not any(l.startswith('BLOCKED '+name+':') for l in lines):
             lines.append('SKIP %s: already native' % name)
     return lines
 
@@ -240,4 +279,16 @@ def selftest():
         team=deepcopy(row['team']); team['primary_basic_color']=None
         missing=deepcopy(packet); missing['fields']['kit']['value']={'primary':oldkit}
         assert update_kits(team,missing)[0] and team['primary_basic_color']==0
+        location=deepcopy(packet); location['fields']={'identity':packet['fields']['identity'],
+            'stadium':V({'name':'Example Stadium','lat_e6':51000000,'lon_e6':-1000000,'basis':'stadium'})}
+        local={}; lines=plan(root,'2627',[(path,location)],db,local,manifest_file=mf)
+        loc=root/'data_json/worlds/2627/competitions/club_locations.json'
+        assert set(local)=={loc} and any('geographic location' in line for line in lines)
+        assert json.loads(local[loc])['clubs'][0]['club']=='8:1'
+        loc.parent.mkdir(parents=True,exist_ok=True);loc.write_bytes(local[loc]);again={}
+        assert plan(root,'2627',[(path,location)],db,again,manifest_file=mf)==['SKIP Example: already native'] and not again
+        location['fields']['stadium']['value']['lat_e6']=52000000
+        assert any('existing geographic row preserved' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf)) and not again
+        location['fields']['stadium']['value']['lat_e6']=True
+        assert any('missing verified' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf)) and not again
     print('PASS native metadata: exact binding, coach registry, kit CAS, staged merge, preserved roster and no-op')

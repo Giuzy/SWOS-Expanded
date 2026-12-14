@@ -143,11 +143,11 @@ def prepare_for_clubs(club_keys, out):
     return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
 
 
-def report(match, apply, audit=None, country_scope=None):
+def report(match, apply, audit=None, country_scope=None, years=2):
     guard = None
     if apply:
         import publish_files
-        guard = publish_files.snapshot_guard(ROOT, publish_files.ROSTER_READ_SET)
+        guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET if country_scope else publish_files.ROSTER_READ_SET)
     lines = []
     associations = {}
     candidates = candidate_packets(country_scope, associations)
@@ -161,21 +161,42 @@ def report(match, apply, audit=None, country_scope=None):
         audit.extend(rejected)
     for r in rejected[:30]:
         lines.append('ROSE non pubblicabile ' + r)
-    if not proofs:
-        if audit is not None and cands:
-            audit.append('rose: %d gruppi nominali, nessuna prova completa V' % len(cands))
-        lines.append('RESULT ROSE | giocatori verificati=0 | pubblicati=0 | motivo: nessun pacchetto giocatore con identità, club, nome, ruolo e numero tutti V')
-        return lines
-    sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
-    import verified_extra_batch as veb
-    docs, outcomes = veb.prepare(ROOT, proofs)
+    if not proofs and audit is not None and cands:
+        audit.append('rose: %d gruppi nominali, nessuna prova completa V' % len(cands))
+    docs, outcomes = {}, []
+    if proofs:
+        sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+        import verified_extra_batch as veb
+        docs, outcomes = veb.prepare(ROOT, proofs)
+    blocked = ['%s: %s' % (key,status) for key,status in outcomes if status not in
+               ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','SOURCE_ALREADY_PRESENT')]
     if audit is not None:
-        audit.extend('%s: %s' % (key, status) for key, status in outcomes if status not in
-                     ('APPEND_PREPARED', 'BASE_TEST_REPLACED', 'EXTRA_TEST_REPLACED', 'SOURCE_ALREADY_PRESENT'))
+        audit.extend(blocked)
+    # Explicit reviewed records take precedence; do not bypass their conflicts
+    # via an older approved archive. Exact country selection is required.
+    if country_scope and not rejected and not blocked:
+        import evidence_publish
+        docs, archive_notes = evidence_publish.plan_approved_rosters(ROOT,country_scope,docs)
+        lines.extend(archive_notes)
+        if audit is not None:
+            audit.extend(note for note in archive_notes if note.startswith('BLOCCATA'))
     lines.append('ROSE piano TEAM/EXTRA: file=%d esiti=%s' % (len(docs), json.dumps(outcomes, ensure_ascii=False)[:800]))
     written = 0
     if apply:
         import publish_files
+        pool = 'data_json/worlds/2627/competitions/bottom_pools.json'
+        if pool in docs:
+            import gate
+            prefix = 'data_json/worlds/2627/'
+            candidate = {k[len(prefix):]:v if isinstance(v,bytes) else publish_files.encode(v) for k,v in docs.items()}
+            report = gate.run(candidate, years=years)
+            baseline = gate.baseline(years)
+            worse = gate.regressions(baseline,report,set(),years) if baseline.get('ok') and report.get('ok') else []
+            if not report.get('ok') or not baseline.get('ok') or worse:
+                why = str(report.get('error') or baseline.get('error') or worse)
+                if audit is not None:
+                    audit.append('pool roster gate failed: '+why)
+                return lines + ['ROSE NON PUBBLICATE: cancello CE pool ('+why+')']
         written = publish_files.publish(docs, guard=guard)
     counts = Counter(status.split(':',1)[0] for _,status in outcomes)
     lines.append('ROSE ESITI COMPLETI | ' + json.dumps(dict(sorted(counts.items())), ensure_ascii=False))

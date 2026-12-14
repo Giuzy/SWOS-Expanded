@@ -42,6 +42,8 @@ REVIEW_READ_SET = MATRIX_READ_SET + (
     'docs/competition_research/packets/2627/players/**/*.json',
     'docs/competition_research/approvals/2627/*.json',
     'docs/competition_research/squads/2627/*.json',
+    'docs/competition_research/locations/2627_*.json',
+    'docs/competition_research/*/*/2627/CLUB_LOCATIONS.json',
     'docs/competition_research/closure/countries/2627/*.json',
     'SWOS_Roster_Research/results_2627/competition_candidates/*.json',
     'SWOS_Roster_Research/results_2627/countries/*.json',
@@ -52,6 +54,7 @@ NATIVE_READ_SET = REVIEW_READ_SET + (
     'data_json/worlds/2627/teams/*.json',
     'data_json/worlds/2627/squad_extras/*.json',
     'data_json/worlds/2627/competitions/team_files.json',
+    'data_json/worlds/2627/competitions/club_locations.json',
     'data_json/coaches/2627.json',
     'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',
 )

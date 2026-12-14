@@ -758,7 +758,7 @@ def run_pools(match, apply, years, out, audit=None, country_scope=None):
 
 
 # ------------------------------------------------------------- rosters / stats
-def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None, country_scope=None):
+def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files=None, audit=None, country_scope=None, years=2):
     """Domain K: confirmed new clubs, migrations and explicitly bound native metadata.
     Existing native clubs are never duplicated; the staged path completes only verified fields."""
     import coaches
@@ -766,7 +766,7 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
     guard = None
     if apply and files is None and coach_path is None and club_dir is None:
         import publish_files
-        guard = publish_files.snapshot_guard(ROOT, publish_files.NATIVE_READ_SET + (
+        guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + (
             'sorgenti/include/game_types.h', 'sorgenti/include/swos_types.h', 'sorgenti/include/world.h'))
     cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
     ok, bad = (packets.load_dir(cdir) if cdir.is_dir() else ([], [])) if club_dir else verified_inputs.load(ROOT, 'club', countries={country_scope} if country_scope else None)
@@ -802,15 +802,27 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged,
                                               approved_placeholder_keys=approved_keys, new_only_keys=new_only_keys)
         lines = approval_notes + lines
+        if club_dir is None and country_scope:
+            lines.extend(evidence_publish.standalone_approved_locations(ROOT,country_scope,staged,chosen))
         written = 0
         if staged:
             coaches.validate(db, '2627')
             staged[coaches.path('2627')] = coaches.encode(db)
             docs = {path.relative_to(ROOT).as_posix(): data for path, data in staged.items()}
             if apply:
-                publish_files.publish(docs, guard=guard)
-                written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
-            lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
+                loc = 'data_json/worlds/2627/competitions/club_locations.json'
+                if loc in docs:
+                    prefix = 'data_json/worlds/2627/'
+                    candidate = {k[len(prefix):]:v for k,v in docs.items() if k.startswith(prefix)}
+                    report, baseline = gate.run(candidate,years=years),gate.baseline(years)
+                    worse = gate.regressions(baseline,report,set(),years) if report.get('ok') and baseline.get('ok') else []
+                    if not report.get('ok') or not baseline.get('ok') or worse:
+                        lines.append('BLOCKED K: geographic CE gate '+str(report.get('error') or baseline.get('error') or worse))
+                        docs = {}
+                if docs:
+                    publish_files.publish(docs, guard=guard)
+                    written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
+            lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach/location; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
         len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
     out.extend('    ' + l for l in lines)
@@ -828,9 +840,9 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         out.append('    MANCANTI/ESCLUSI: ' + '; '.join('%s x%d: %s' % (k[0], v, k[1]) for k, v in sorted(miss.items(), key=lambda kv: -kv[1])))
 
 
-def run_rosters(mode, match, apply, out, audit=None, country_scope=None):
+def run_rosters(mode, match, apply, out, audit=None, country_scope=None, years=2):
     import rosters
-    out.extend(rosters.report(match, apply, audit=audit, country_scope=country_scope))
+    out.extend(rosters.report(match, apply, audit=audit, country_scope=country_scope, years=years))
 
 
 def run_stats(mode, match, apply, out):
@@ -1211,9 +1223,9 @@ def execute_operation(mode, choice, a, audit=None):
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
                                      country_scope=country_scope)
     if 'K' in domains and 'C' not in domains and not catalogue:
-        run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope)
+        run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     if 'R' in domains and 'C' not in domains:
-        run_rosters(mode, match, apply, out, audit=audit, country_scope=country_scope)
+        run_rosters(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     elif 'R' in domains:
         out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:

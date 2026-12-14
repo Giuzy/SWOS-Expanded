@@ -104,8 +104,8 @@ def ce_packets(match, country_scope=None):
     have = {p['identity']['key'] for _, p in ok}
     for mp in matrix_packets.all_packets({country_scope} if country_scope else None):
         if mp['identity']['key'] not in have:
-            for f in mp['fields'].values():
-                f.pop('matrixState', None)
+            # Keep source V distinct from a missing executable CE value.
+            # Packet validation already accepts this provenance metadata.
             ok.append((matrix_packets.MATRIX, mp))
     chosen = []
     for path, p in ok:
@@ -259,20 +259,34 @@ def classify(p, r):
     if p.get('_dependencyErrors') or (r.get('reason') or '').startswith('packet dependency'):
         return 'IDENTITA O DIPENDENZE IRRISOLTE'
     f = p['fields']
-    if any(u for v in f.values() for u in (v.get('unmapped') or []) if 'pending in the research' not in u):
-        return 'CAPACITA CE MANCANTE'
     st = r['fields']
-    if any('pending in the research' in u for v in f.values() for u in (v.get('unmapped') or [])):
-        return 'DATI MANCANTI'
-    if any(st.get(n) == 'NO DATA' for n in ('participants', 'format')) and not any(v.get('matrixState') == 'V' for v in f.values()):
-        return 'DATI MANCANTI'
-    if st.get('identity') not in (None, 'PUBLISHABLE') or any(v.get('idError') for v in f.values()):
+    if any(v.get('idError') for v in f.values()):
         return 'IDENTITA O DIPENDENZE IRRISOLTE'
-    if any(v.get('matrixState') == 'V' for v in f.values()):
+    # An unmapped research value alone is not evidence that the C engine
+    # lacks a capability: it may be a missing native ID, source or adapter.
+    if any(v.get('matrixState') == 'V' and (st.get(k) != 'PUBLISHABLE' or v.get('unmapped'))
+           for k, v in f.items()):
         return 'DATI DA NORMALIZZARE'
+    if any(st.get(n) == 'NO DATA' for n in ('participants', 'format')):
+        return 'DATI MANCANTI'
+    if st.get('identity') not in (None, 'PUBLISHABLE'):
+        return 'IDENTITA O DIPENDENZE IRRISOLTE'
+    if any(v.get('unmapped') for v in f.values()):
+        return 'DATI DA NORMALIZZARE' if any(v.get('state') == 'V' and v.get('unmapped') for v in f.values()) else 'DATI MANCANTI'
     if r.get('regionNeeded'):
         return 'COLLEGAMENTO MENU MANCANTE'
     return 'DATI MANCANTI'
+
+
+def classification_selftest():
+    def check(field, state, expected, **extra):
+        p = {'fields': {'identity': {'state':'V'}, field: state}}
+        r = {'status':'BLOCKED','fields':{'identity':'PUBLISHABLE',field:'NO DATA'}, **extra}
+        assert classify(p,r) == expected, (p,r,classify(p,r))
+    check('qualification', {'state':'?', 'matrixState':'V'}, 'DATI DA NORMALIZZARE')
+    check('format', {'state':'P','unmapped':['format research incomplete']}, 'DATI MANCANTI')
+    check('qualification', {'state':'?', 'matrixState':'V'}, 'CAPACITA CE MANCANTE', status='NOT_CONNECTED')
+    print('PASS CE classification distinguishes V normalization, missing evidence and verified contract failure')
 
 
 def evidence_report(e):
@@ -787,6 +801,7 @@ def main():
     import normalize
     normalize.selftest()
     packet_ref_selftest()
+    classification_selftest()
     compile_ce.selftest()
     gate.selftest()
     review.selftest()

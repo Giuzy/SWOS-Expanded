@@ -133,6 +133,15 @@ def compile_packet(p, contract, approved_partial=()):
                    ', '.join('%s=%s' % (f, st.get(f)) for f in missing))
         return res
     f = p['fields']
+    # A V research field with no executable value is a normalization gap,
+    # even when it is not one of the minimum structural fields. Never drop
+    # a verified sporting rule merely because the remaining graph compiles.
+    missing_normalization = [name for name in ('regulation', 'table', 'movement', 'qualification', 'draw',
+                                              'july1', 'evolution', 'seasonChange', 'roundDates', 'competitionDays')
+                             if f.get(name, {}).get('matrixState') == 'V' and st.get(name) != 'PUBLISHABLE']
+    if missing_normalization:
+        res.update(status='BLOCKED', reason='verified fields require normalization: ' + ', '.join(missing_normalization))
+        return res
     # A verified researched rule which has no CE representation is a real
     # dependency, not an optional decoration. Never silently omit it.
     pending = [name for name in ('identity', 'participants', 'format', 'regulation', 'table',
@@ -350,6 +359,11 @@ def selftest():
     r = compile_packet(pk(), contract)
     assert r['status'] == 'READY', r
     assert r['definition']['phases'][0]['window']['first'] == '09-01'
+    for field in ('regulation', 'movement', 'qualification', 'july1', 'seasonChange'):
+        missing = compile_packet(pk(**{field: {'state':'?', 'matrixState':'V'}}), contract)
+        assert missing['status'] == 'BLOCKED' and field in missing['reason'], missing
+    # Source NA does not become an artificial requirement.
+    assert compile_packet(pk(movement={'state':'NA'}), contract)['status'] == 'READY'
     r2 = compile_packet(pk(calendar={'state': 'P', 'sources': src, 'value': {}}), contract)
     assert r2['status'] == 'BLOCKED' and 'calendar=PARTIAL_NOT_APPROVED' in r2['reason']
     r3 = compile_packet(pk(format={'state': 'V', 'sources': src, 'value': {'phases': [{'kind': 'KNOCKOUT', 'teleport': 1}]}}), contract)

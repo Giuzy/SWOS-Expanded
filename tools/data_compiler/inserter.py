@@ -97,16 +97,12 @@ def selection(mode):
 # ------------------------------------------------------------- competitions
 def ce_packets(match, country_scope=None):
     ok, bad = packets.load_dir(PACKETS) if PACKETS.is_dir() else ([], [])
-    # whole catalogue: every non-league matrix row is a packet too (states only
-    # unless the row carries a reviewed ceDefinitionCompilerInput); an explicit
-    # packet file with the same key takes precedence
+    # Reconcile exact keys with derived canonical matrix packets; an
+    # incompatible legacy file must not silently override reviewed claims.
     import matrix_packets
-    have = {p['identity']['key'] for _, p in ok}
-    for mp in matrix_packets.all_packets({country_scope} if country_scope else None):
-        if mp['identity']['key'] not in have:
-            # Keep source V distinct from a missing executable CE value.
-            # Packet validation already accepts this provenance metadata.
-            ok.append((matrix_packets.MATRIX, mp))
+    records=[(path,p) for path,p in ok if p['domain']=='competition']
+    records.extend((matrix_packets.MATRIX,mp) for mp in matrix_packets.all_packets({country_scope} if country_scope else None))
+    ok=matrix_packets.reconcile_packets(records)
     chosen = []
     for path, p in ok:
         if p['domain'] != 'competition' or p['identity']['category'] == 'LEAGUE_DIVISION':
@@ -131,6 +127,8 @@ def assign_ids(chosen):
     defs = ids.existing_definitions()
     before = dict(led.get('ids', {}))
     for _, p in chosen:
+        if p.get('_dependencyErrors'):
+            continue
         f = p['fields'].get('identity')
         v = (f or {}).get('value')
         if not isinstance(v, dict) or 'id' in v or not v.get('name') or v.get('country') is None:
@@ -156,24 +154,26 @@ def resolve_wildcards(chosen, defs):
     from the definitions of this run and the existing ones; unresolved = the field stays P with the reason."""
     by = {}
     for did, dcountry, dname in defs:
-        by[(dcountry, ids.norm(dname))] = did
+        by.setdefault((dcountry, ids.norm(dname)), set()).add(did)
     for _, p in chosen:
         v = (p['fields'].get('identity') or {}).get('value')
         if isinstance(v, dict) and 'id' in v:
-            by[(v.get('country'), ids.norm(v.get('name')))] = v['id']
+            by.setdefault((v.get('country'), ids.norm(v.get('name'))), set()).add(v['id'])
     for _, p in chosen:
         wn = p.get('_wildcardName')
         rp = ((p['fields'].get('format') or {}).get('value') or {}).get('ranked_playoff')
         if not wn or not isinstance(rp, dict) or not isinstance(rp.get('wildcard'), dict):
             continue
         country = ((p['fields'].get('identity') or {}).get('value') or {}).get('country')
-        cid = by.get((country, ids.norm(wn)))
-        if cid:
-            rp['wildcard']['competition'] = cid
+        matches = by.get((country, ids.norm(wn)), set())
+        if len(matches) == 1:
+            rp['wildcard']['competition'] = next(iter(matches))
         else:
             f = p['fields']['format']
             f['state'] = 'P' if f.get('state') == 'V' else f.get('state')
-            f.setdefault('unmapped', []).append('wildcard competition %r has no CE definition yet' % wn)
+            f.setdefault('unmapped', []).append(
+                'wildcard competition %r: %s' %
+                (wn, 'ambiguous CE identity' if matches else 'no CE definition yet'))
 
 
 def resolve_packet_refs(chosen, active=None):
@@ -245,6 +245,12 @@ def packet_ref_selftest():
     c = pk('2627:X:3', 3, ['9697:X:2', '2627:X:4'])
     resolve_packet_refs([(None, c)], [])
     assert len(c['_dependencyErrors']) == 2
+    w = {'fields': {'identity': {'value': {'country': 20}},
+                    'format': {'state': 'V', 'value': {'ranked_playoff': {'wildcard': {}}}}},
+         '_wildcardName': 'Same cup'}
+    resolve_wildcards([(None, w)], [(1, 20, 'Same Cup'), (2, 20, 'SAME CUP')])
+    assert w['fields']['format']['state'] == 'P'
+    assert 'competition' not in w['fields']['format']['value']['ranked_playoff']['wildcard']
     print('PASS exact packet references / missing or cross-world refusal / dependency propagation')
 
 
@@ -376,6 +382,12 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
         original_match = match
         match = lambda **kw: kw.get('country') not in blocked_countries and original_match(**kw)
         out.append('PAESI BLOCCATI DAL GATE: ' + ', '.join(sorted(blocked_countries)))
+    guard = None
+    if apply:
+        import publish_files
+        # Country approval passes above may legitimately change game files.
+        # Freeze the generic CE read set only after those passes.
+        guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET)
     contract = ce_contract.build()
     if apply:
         ce_contract.write(contract)
@@ -446,7 +458,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
              if r['status'] == 'READY' and actions.get(r['key']) in ('ADOPTED', 'UPDATED', 'ADDED')}
     patched = compile_ce.patch_text(raw_old, new_doc, by_id) if by_id else raw_old
     if apply and changed and not semantic:
-        bak = compile_ce.publish(patched)
+        bak = compile_ce.publish(patched, guard=guard)
         out.append('ADOZIONE: %d definizioni ora sotto il compilatore (stesso contenuto, aggiunto packet_key; backup: %s)' %
                    (sum(a == 'ADOPTED' for a in actions.values()), bak.relative_to(ROOT) if bak else '-'))
         changed = False
@@ -530,11 +542,11 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                 files['data_json/worlds/2627/competitions/ce_competitions.json'] = patched
                 if cal_bytes != cal_old:
                     files['data_json/worlds/2627/competitions/league_calendar.json'] = cal_bytes
-                publish_files.publish(files)
+                publish_files.publish(files, guard=guard)
                 out.append('RESULT ROSE CONTESTUALI PUBBLICAZIONE | file EXTRA=%d' % len(roster_docs))
                 bak = None
             else:
-                bak = compile_ce.publish(patched)
+                bak = compile_ce.publish(patched, guard=guard)
             published = sum(a in ('ADDED', 'UPDATED') for a in actions.values()) + len(posts)
             led = ids.load_ledger()
             led.setdefault('ids', {}).update({k: v for k, v in NEW_IDS.items()})
@@ -640,6 +652,8 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
     except ImportError as e:
         out.append('Campionati: percorso non disponibile (%s)' % e)
         return 'campionati=NON DISPONIBILE'
+    import publish_files
+    guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + ('docs/competition_research/**/*.json', 'sorgenti/src/expanded_ce_engine.c')) if apply else None
     manifest = raw(dp.MATRIX)
     if mode == '1':
         targets = dp.verified_targets(manifest)
@@ -673,7 +687,7 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
             return rosters.prepare_for_clubs(keys, out)
         compiled = {x['row']: x for x in publish(ROOT, packets_rows, apply=apply,
                                                  gate_fn=league_gate if apply else None,
-                                                 companion_fn=contextual_rosters)}
+                                                 companion_fn=contextual_rosters, guard=guard)}
         for r in results:
             if r['status'] == 'CALENDAR_PACKET_REVIEWED':
                 c = compiled[r['target']['row']]
@@ -692,6 +706,7 @@ def run_pools(match, apply, years, out, audit=None, country_scope=None):
     """Bottom-division TEST pools (user decision 01/12/2026), gated by the real CE."""
     import pools
     import publish_files
+    guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + ('docs/competition_research/**/*.json',)) if apply else None
     lg, cal, bp, codes, rows = pools.load(countries={country_scope} if country_scope else None)
     new_cal, new_bp, sel = pools.plan(lg, cal, bp, codes, rows, ROOT / 'docs/competition_research',
         select=lambda number, tag: match(world='2627', country=codes.get(number),
@@ -717,7 +732,7 @@ def run_pools(match, apply, years, out, audit=None, country_scope=None):
             audit.append('pool gate failed')
         return 'pool: pubblicati=0 (cancello CE)'
     n = publish_files.publish({'data_json/worlds/2627/competitions/league_calendar.json': new_cal,
-                               'data_json/worlds/2627/competitions/bottom_pools.json': new_bp})
+                               'data_json/worlds/2627/competitions/bottom_pools.json': new_bp}, guard=guard)
     return 'pool: divisioni=%d file scritti=%d' % (len(planned), n)
 
 
@@ -727,6 +742,11 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
     Existing native clubs are never duplicated; the staged path completes only verified fields."""
     import coaches
     import native_clubs
+    guard = None
+    if apply and files is None and coach_path is None and club_dir is None:
+        import publish_files
+        guard = publish_files.snapshot_guard(ROOT, publish_files.NATIVE_READ_SET + (
+            'sorgenti/include/game_types.h', 'sorgenti/include/swos_types.h', 'sorgenti/include/world.h'))
     cdir = Path(club_dir or PACKETS / '2627' / 'clubs')
     ok, bad = (packets.load_dir(cdir) if cdir.is_dir() else ([], [])) if club_dir else verified_inputs.load(ROOT, 'club', countries={country_scope} if country_scope else None)
     chosen = [(pth, p) for pth, p in ok if p['domain'] == 'club' and
@@ -754,7 +774,7 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
             staged[coaches.path('2627')] = coaches.encode(db)
             docs = {path.relative_to(ROOT).as_posix(): data for path, data in staged.items()}
             if apply:
-                publish_files.publish(docs)
+                publish_files.publish(docs, guard=guard)
                 written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
             lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
@@ -843,7 +863,8 @@ def main():
             coaches.load(w)
     if a.self_test:
         import publish_files, roster_storage, annual_delta, efem_assets
-        import country_data, country_gaps
+        import country_data, country_gaps, asset_bindings
+        asset_bindings.selftest()
         publish_files.selftest()
         roster_storage.selftest()
         annual_delta.selftest()
@@ -1122,6 +1143,12 @@ def execute_operation(mode, choice, a, audit=None):
         run_new_clubs(mode, match, False, out, audit=audit, country_scope=country_scope)
         if 'C' in domains:
             ui('CLUB NUOVI: SOLO VERIFICA IN C+K; SERVE IDENTITA CE ESATTA PRIMA DELLA PUBBLICAZIONE.')
+    if country_scope and ('K' in domains or 'C' in domains):
+        import asset_bindings
+        asset_lines=asset_bindings.run(ROOT,country_scope,apply,domains)
+        out.extend(asset_lines)
+        if audit is not None:
+            audit.extend(line for line in asset_lines if line.startswith('CREST BLOCKED'))
     for line in out:
         print(line)
     heading('RIEPILOGO FINALE')

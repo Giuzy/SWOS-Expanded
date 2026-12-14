@@ -504,6 +504,8 @@ def main(baseline=None):
         discovery_selftest()
         from bookmark_formats import selftest as formats_selftest
         formats_selftest()
+        from sortitoutsi_bookmark import selftest as sortitoutsi_selftest
+        sortitoutsi_selftest()
         print("Self-test PASS");return
     global YEAR, CUTOFF, OUT, CACHE
     YEAR=args.year;CUTOFF=cutoff(YEAR)
@@ -556,7 +558,8 @@ def main(baseline=None):
     if args.bookmark_gaps:
         try:
             from efem_bookmark import read_archive, merge_archive, merge_complement, worklist, scoped_target
-            from bookmark_formats import FM_SCHEMA, merge_fmblog, fill_fm_gaps
+            from bookmark_formats import FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, merge_fmblog, fill_fm_gaps
+            from sortitoutsi_bookmark import merge as merge_sortitoutsi, merge_staff as merge_sortitoutsi_staff, known_staff_clubs
             from bookmark_discovery import archive_paths, archive_for_country
             from efem_roster_source import plan, target_aliases
             import zlib
@@ -573,7 +576,7 @@ def main(baseline=None):
             for archive in archives:
                 try:
                     obj,sha=read_archive(archive)
-                    if automatic and not archive_for_country(obj,args.country,country):
+                    if automatic and not archive_for_country(obj,args.country,country,cp):
                         outside+=1
                         continue
                     if sha in seen:
@@ -584,6 +587,12 @@ def main(baseline=None):
                         merge_complement(cp,args.country,country,obj,sha,OUT,target,aliases)
                     elif obj.get('schema')==FM_SCHEMA:
                         merge_fmblog(cp,args.country,country,obj,sha,OUT,target,aliases)
+                    elif obj.get('schema')==SORT_SCHEMA:
+                        merge_sortitoutsi(cp,args.country,country,obj,sha,OUT,target,aliases)
+                    elif obj.get('schema')==SORT_STAFF_SCHEMA:
+                        if not known_staff_clubs(cp,args.country,country,obj):
+                            raise ValueError('Sortitoutsi staff requires matching scoped competition archive')
+                        merge_sortitoutsi_staff(cp,args.country,country,obj,sha)
                     else:
                         merge_archive(cp,args.country,country,obj,sha,OUT,target,root,aliases)
                     seen.add(sha)

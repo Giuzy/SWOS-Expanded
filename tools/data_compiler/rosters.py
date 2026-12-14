@@ -138,6 +138,10 @@ def prepare_for_clubs(club_keys, out):
 
 
 def report(match, apply, audit=None, country_scope=None):
+    guard = None
+    if apply:
+        import publish_files
+        guard = publish_files.snapshot_guard(ROOT, publish_files.ROSTER_READ_SET)
     lines = []
     associations = {}
     candidates = candidate_packets(country_scope, associations)
@@ -166,7 +170,7 @@ def report(match, apply, audit=None, country_scope=None):
     written = 0
     if apply:
         import publish_files
-        written = publish_files.publish(docs)
+        written = publish_files.publish(docs, guard=guard)
     lines.append('RESULT ROSE | giocatori verificati=%d | file TEAM/EXTRA scritti=%d' % (len(proofs), written))
     return lines
 

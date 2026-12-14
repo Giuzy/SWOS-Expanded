@@ -144,34 +144,53 @@ def value_digest(value):
                                     separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()
 
 
-def materialize(packet, read_section):
-    """Resolve explicit V references to existing country sections before validation.
+def resolve_reviewed_ref(ref, read_section, name):
+    if (not isinstance(ref, dict) or set(ref) != {'section', 'path', 'sha256'}
+            or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval')
+            or not isinstance(ref['path'], list) or not ref['path']
+            or ref['path'][0] == 'nativeImportPackets'):
+        raise ValueError('invalid reviewed value reference ' + name)
+    value = read_section(ref['section'])
+    for part in ref['path']:
+        if isinstance(value, dict) and isinstance(part, str) and part in value:
+            value = value[part]
+        elif isinstance(value, list) and type(part) is int and 0 <= part < len(value):
+            value = value[part]
+        else:
+            raise ValueError('missing reviewed source value ' + name)
+    if value is None or value_digest(value) != ref['sha256']:
+        raise ValueError('reviewed source value changed ' + name)
+    return deepcopy(value)
 
-    The review must identify the exact value and its digest, and still supply
-    sources. No discovery, copying of packets into the source, or promotion.
+
+def materialize(packet, read_section):
+    """Resolve explicitly reviewed scalar/object references, without promotion.
+
+    valueRefs maps destination object keys to exact source references; literal
+    keys may coexist only if disjoint. Each reference has its own typed digest.
     """
     packet = deepcopy(packet)
     for name, field in packet['fields'].items():
-        if 'valueRef' not in field:
+        single, multiple = 'valueRef' in field, 'valueRefs' in field
+        if not (single or multiple):
             continue
-        ref = field.pop('valueRef')
-        if (field.get('state') != 'V' or 'value' in field or not isinstance(ref, dict)
-                or set(ref) != {'section', 'path', 'sha256'}
-                or ref['section'] not in ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval')
-                or not isinstance(ref['path'], list) or not ref['path']
-                or ref['path'][0] == 'nativeImportPackets'):
+        if field.get('state') != 'V' or (single and multiple):
             raise ValueError('invalid reviewed value reference ' + name)
-        value = read_section(ref['section'])
-        for part in ref['path']:
-            if isinstance(value, dict) and isinstance(part, str) and part in value:
-                value = value[part]
-            elif isinstance(value, list) and type(part) is int and 0 <= part < len(value):
-                value = value[part]
-            else:
-                raise ValueError('missing reviewed source value ' + name)
-        if value is None or value_digest(value) != ref['sha256']:
-            raise ValueError('reviewed source value changed ' + name)
-        field['value'] = deepcopy(value)
+        if single:
+            if 'value' in field:
+                raise ValueError('ambiguous reviewed value ' + name)
+            field['value'] = resolve_reviewed_ref(field.pop('valueRef'), read_section, name)
+        else:
+            refs = field.pop('valueRefs')
+            literal = field.get('value', {})
+            if (not isinstance(refs, dict) or not refs or not isinstance(literal, dict)
+                    or any(not isinstance(k, str) or not k.strip() for k in refs)
+                    or set(literal) & set(refs)):
+                raise ValueError('invalid reviewed object references ' + name)
+            value = deepcopy(literal)
+            for key, ref in refs.items():
+                value[key] = resolve_reviewed_ref(ref, read_section, name + '.' + key)
+            field['value'] = value
         if not valid_v(field):
             raise ValueError('invalid referenced V evidence ' + name)
     return packet

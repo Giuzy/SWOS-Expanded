@@ -3,6 +3,7 @@ from season_config import output_dir, year_value, season_map, cutoff
 from roster_import_guards import source_key
 from collections import defaultdict
 import re
+from datetime import date
 from roster_storage import load_snapshot, atomic, read
 from import_candidates import build, qid, tm_id
 
@@ -85,6 +86,18 @@ def player_changes(before,after):
     return compare_player_indexes(player_index(before),player_index(after))
 
 
+def evidence_day(value):
+    """Accept an explicit valid civil date, not lexical junk or an unknown year."""
+    if not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)?',value):
+        return None
+    try:
+        if 'T' in value:
+            from datetime import datetime
+            datetime.fromisoformat(value.replace('Z','+00:00'))
+        return date.fromisoformat(value[:10])
+    except ValueError:return None
+
+
 def native_observation_index(gaps,year):
     """Existing native club UUIDs are a separate namespace from nominal IDs.
 
@@ -95,7 +108,7 @@ def native_observation_index(gaps,year):
     from alternative_sources import norm
     import uuid
     result={}
-    seasons=season_map(year); day=cutoff(year)
+    seasons=season_map(year); day=date.fromisoformat(cutoff(year)[:10])
     for uid,owner in sorted(gaps.items()):
         code=owner.get('association')
         if not isinstance(code,str) or not re.fullmatch(r'[A-Z]{3}',code):continue
@@ -111,7 +124,9 @@ def native_observation_index(gaps,year):
                 pid,cid=parse(row.get(pidfield)),parse(row.get(clubfield))
                 if not pid or not cid:continue
                 if source=='WD':
-                    if wd_clubs!={cid} or not row.get('start') or row['start']>day or (row.get('end') and row['end']<=day):continue
+                    start,end=evidence_day(row.get('start')),evidence_day(row.get('end'))
+                    if (wd_clubs!={cid} or start is None or start>day or
+                            (row.get('end') and (end is None or end<=day))):continue
                 else:
                     season=seasons.get(row.get('season'))
                     if not season or row.get('country')!=code or row.get('scope')!='SEASON_CANDIDATE_NOT_JULY1':continue
@@ -127,6 +142,14 @@ def native_observation_index(gaps,year):
                         record['fields'][o['kind']].add(o['value'])
                 for o in row.get('positionObservations',[]):
                     if isinstance(o.get('raw'),str) and o['raw'].strip():record['fields']['position'].add(o['raw'])
+    return result
+
+
+def by_native_club(index):
+    result=defaultdict(set)
+    for key,person in index.items():
+        for code,kind,uid,_ in person['memberships']:
+            if kind=='NATIVE_UUID':result[(code,uid)].add(key)
     return result
 
 
@@ -174,22 +197,25 @@ def plan_delta(root,year,*,scope):
                 scope="Partial source observations; absence is not departure, dissolution or transfer")
         old_gaps=previous_data.get("existing_club_gaps",{})
         new_gaps=current_data.get("existing_club_gaps",{})
-        native_changes=compare_player_indexes(native_observation_index(old_gaps,year-1),native_observation_index(new_gaps,year))
+        old_index=native_observation_index(old_gaps,year-1)
+        new_index=native_observation_index(new_gaps,year)
+        native_changes=compare_player_indexes(old_index,new_index)
+        old_ids,new_ids=by_native_club(old_index),by_native_club(new_index)
         grouped={}
-        def observations(owner):
-            ids=set()
-            for field,source,key in (("players","WD","player"),("alternative_players","OFB","player"),("transfermarkt_players","TM","transfermarktPlayerId")):
-                for row in owner.get(field,[]):
-                    if row.get(key):ids.add((source,str(row[key]).rsplit("/",1)[-1]))
-            return ids
         for uid,owner in sorted(new_gaps.items()):
-            if not owner.get("association"):continue
+            code=owner.get('association')
+            if not isinstance(code,str) or not re.fullmatch(r'[A-Z]{3}',code):continue
             previous=old_gaps.get(uid)
-            row={"clubKey":uid,"name":owner.get("name"),"baseline":"PREVIOUS_PARTIAL_RESEARCH" if previous is not None else "NO_PREVIOUS_RESEARCH"}
-            if previous is not None:
-                p,q=observations(previous),observations(owner)
-                row.update(newlyObservedIds=[list(k) for k in sorted(q-p)],notReobservedIds=[list(k) for k in sorted(p-q)])
-            grouped.setdefault(owner["association"],[]).append(row)
+            p,q=old_ids.get((code,uid),set()),new_ids.get((code,uid),set())
+            row={"clubKey":uid,"name":owner.get("name"),
+                 "baseline":"PREVIOUS_PARTIAL_RESEARCH" if previous is not None else "NO_PREVIOUS_RESEARCH",
+                 "previousScopedObservations":len(p),"currentScopedObservations":len(q)}
+            if p and q:
+                row.update(newlyObservedIds=[list(k) for k in sorted(q-p)],
+                           notReobservedIds=[list(k) for k in sorted(p-q)])
+            else:
+                row['comparisonStatus']='NO_PREVIOUS_VALID_OBSERVATIONS' if not p else 'NO_CURRENT_VALID_OBSERVATIONS'
+            grouped.setdefault(code,[]).append(row)
         for country in sorted(set(grouped)|set(native_changes)):
             plans[b/"annual_delta"/"existing_clubs"/(country+".json")]={"country":country,"researchYear":year,"previousYear":year-1,"scope":"Research observations only; 2026 extras baseline is not a complete roster","clubs":grouped.get(country,[]),"playerObservationChanges":native_changes.get(country,[])}
     previous=a/"competition_candidates";current=b/"competition_candidates"
@@ -207,7 +233,10 @@ def plan_delta(root,year,*,scope):
                     x,y=old[k],new[k]
                     if x==y:continue
                     row={'identity':list(k),'oldNames':sorted(x['names']),'newNames':sorted(y['names']),
-                         'oldParticipantObservation':x['observed'],'newParticipantObservation':y['observed']}
+                         'oldParticipantObservation':x['observed'],'newParticipantObservation':y['observed'],
+                         'oldParticipantState':x['participantState'],'newParticipantState':y['participantState'],
+                         'oldParticipantAlternatives':[list(p) for p in sorted(x['alternatives'])],
+                         'newParticipantAlternatives':[list(p) for p in sorted(y['alternatives'])]}
                     if x['observed'] and y['observed']:
                         row.update(newlyObservedEntrants=sorted(y['participants']-x['participants']),
                                    notReobservedEntrants=sorted(x['participants']-y['participants']))
@@ -259,13 +288,20 @@ def competition_index(file,year,country):
         if key is None or not isinstance(kind,str) or not kind:continue
         season=row.get('season')
         if season and season not in seasons:continue
-        group=groups.setdefault((*key,kind),{'names':set(),'participants':set(),'observed':False})
+        group=groups.setdefault((*key,kind),{'names':set(),'participants':set(),'observed':False,
+                                             'participantState':'NO_DATED_PARTICIPANTS','alternatives':set()})
         group['names'].add(row.get('name') or '')
         if season in seasons:
             entrants={str(p['sourceId']) for p in row.get('participants',[]) if source_key(key[0],p.get('sourceId'))}
             if entrants:
-                group['participants'].update(entrants)
-                group['observed']=True
+                group['alternatives'].add(tuple(sorted(entrants)))
+    for group in groups.values():
+        if len(group['alternatives'])==1:
+            group['participants']=set(next(iter(group['alternatives'])))
+            group['observed']=True
+            group['participantState']='SINGLE_OBSERVED_LIST_NOT_CERTIFIED'
+        elif group['alternatives']:
+            group['participantState']='CONFLICTING_OR_PARTIAL_LISTS'
     return groups
 
 def selftest():
@@ -308,6 +344,9 @@ def selftest():
     assert native_observation_index({akey:gap('ENG','1',2026)},2027)=={}
     bad=gap('ITA','2',2027);bad['transfermarkt_clubs']=[]
     assert native_observation_index({bkey:bad},2027)=={}
+    assert by_native_club(native_new)=={('ITA',bkey):{('TM','7')}}
+    assert evidence_day('2027-02-30') is None and evidence_day('2027-07-01T99:00:00Z') is None
+    assert evidence_day('2027-07-01T00:00:00Z')==date(2027,7,1)
     from tempfile import TemporaryDirectory
     from pathlib import Path
     with TemporaryDirectory() as td:
@@ -330,7 +369,10 @@ def selftest():
         assert e['status']=='NO_CURRENT_TARGET_OBSERVATIONS' and i['status']=='NO_PREVIOUS_TARGET_BASELINE'
         assert e['playerObservationChanges']==i['playerObservationChanges'] and len(i['playerObservationChanges'])==1
         assert all(f.read_bytes()==b for f,b in original.items())
-        assert len(read(current/'annual_delta'/'existing_clubs'/'ITA.json')['playerObservationChanges'])==1
+        report=read(current/'annual_delta'/'existing_clubs'/'ITA.json')
+        assert len(report['playerObservationChanges'])==1
+        assert report['clubs'][0]['comparisonStatus']=='NO_PREVIOUS_VALID_OBSERVATIONS'
+        assert 'notReobservedIds' not in report['clubs'][0]
         before={f:(f.read_bytes(),f.stat().st_mtime_ns) for f in root.rglob('*.json')}
         write_delta(root,2027,scope='rosters')
         assert before=={f:(f.read_bytes(),f.stat().st_mtime_ns) for f in root.rglob('*.json')}
@@ -346,6 +388,14 @@ def selftest():
         write_delta(root,2027,scope='competitions')
         change=read(out)['changes'][0]
         assert change['notReobservedEntrants']==['1'] and change['newlyObservedEntrants']==['2']
+        atomic(cc,{'country':'ENG','observations':[
+            dict(c,season='2027',participants=[{'sourceId':'2'}]),
+            dict(c,season='2027',participants=[{'sourceId':'3'}])]})
+        write_delta(root,2027,scope='competitions')
+        change=read(out)['changes'][0]
+        assert change['newParticipantState']=='CONFLICTING_OR_PARTIAL_LISTS'
+        assert change['newParticipantAlternatives']==[['2'],['3']]
+        assert 'newlyObservedEntrants' not in change and 'notReobservedEntrants' not in change
         saved=out.read_bytes();atomic(cc,{'country':'ITA','observations':[]})
         try:write_delta(root,2027,scope='competitions')
         except ValueError:pass

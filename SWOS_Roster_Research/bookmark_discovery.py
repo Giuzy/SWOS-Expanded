@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from efem_bookmark import club_header, country_matches, title, uid, norm
-from bookmark_formats import SCHEMAS, FM_SCHEMA, fm_matches
+from bookmark_formats import SCHEMAS, FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, fm_matches
+from sortitoutsi_bookmark import matches as sort_matches, known_staff_clubs
 
 # Browser-generated names (including Edge's numbered duplicate downloads).
 PREFIXES = ('efem_', 'swos_lacune_', 'swos_gap_worklist_')
@@ -46,7 +47,7 @@ def archive_paths(root):
             # eligible even if malformed, so existing failure reporting is retained.
             kind=archive_hint(path)
             if kind is not None or low.startswith(PREFIXES):
-                order=2 if kind=='SWOS_GAP_WORKLIST_V1' or low.startswith(('swos_lacune_','swos_gap_worklist_')) else 1 if kind==FM_SCHEMA else 0
+                order=3 if kind=='SWOS_GAP_WORKLIST_V1' or low.startswith(('swos_lacune_','swos_gap_worklist_')) else 2 if kind==SORT_STAFF_SCHEMA else 1 if kind in (FM_SCHEMA,SORT_SCHEMA) else 0
                 found.append((order,path))
     return [p for _,p in sorted(found,key=lambda r:(r[0],str(r[1].relative_to(root)).casefold(),str(r[1])))]
 
@@ -82,8 +83,12 @@ def archive_hint(path):
     return None
 
 
-def archive_for_country(obj, code, country):
+def archive_for_country(obj, code, country, cp=None):
     """Use validated payload country context, never a filename or folder as proof."""
+    if obj.get('schema') == SORT_STAFF_SCHEMA:
+        return cp is not None and bool(known_staff_clubs(cp,code,country,obj))
+    if obj.get('schema') == SORT_SCHEMA:
+        return sort_matches(obj,code,country)
     if obj.get('schema') == FM_SCHEMA:
         return fm_matches(obj,code,country)
     if obj.get('schema') == 'SWOS_GAP_WORKLIST_V1':

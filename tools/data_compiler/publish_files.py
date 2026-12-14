@@ -7,6 +7,7 @@ sibling, then replaces all of them; the previous bytes are kept in
 files already replaced are restored. Identical content is not rewritten.
 """
 import json
+import hashlib
 import shutil
 import time
 import tempfile
@@ -29,8 +30,69 @@ def require_unchanged(target, old):
         raise OSError('publication target changed during staging: ' + str(target))
 
 
-def publish(docs, root=None):
+# Read sets are shared by K/R; use explicit globs so creation/removal is
+# detected, including a new TEAM segment or a new candidate shard.
+REVIEW_READ_SET = (
+    'docs/competition_research/packets/2627/clubs/**/*.json',
+    'docs/competition_research/packets/2627/players/**/*.json',
+    'docs/competition_research/approvals/2627/*.json',
+    'docs/competition_research/closure/countries/2627/*.json',
+    'SWOS_Roster_Research/results_2627/competition_candidates/*.json',
+    'SWOS_Roster_Research/results_2627/countries/*.json',
+    'SWOS_Roster_Research/results_2627/import_candidates/clubs/*.json',
+    'SWOS_Roster_Research/results_2627/import_candidates/extras/*.json',
+)
+NATIVE_READ_SET = REVIEW_READ_SET + (
+    'data_json/worlds/2627/teams/*.json',
+    'data_json/worlds/2627/squad_extras/*.json',
+    'data_json/worlds/2627/competitions/team_files.json',
+    'data_json/coaches/2627.json',
+    'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',
+)
+ROSTER_READ_SET = NATIVE_READ_SET + (
+    'data_json/worlds/2627/competitions/bottom_pools.json',
+    'diagnostica/squad_extras_2627_manifest.json',
+    'SWOS_Roster_Research/results_2627/import_candidates/INDEX.json',
+    'SWOS_Roster_Research/results_2627/import_candidates/extras/*.json',
+)
+
+
+CE_READ_SET = ROSTER_READ_SET + (
+    'data_json/worlds/2627/**/*.json',
+    'sorgenti/include/*.h',
+)
+
+
+def snapshot_guard(root, patterns):
+    """Check a bounded read set from before planning through staging.
+
+    This is optimistic validation, not a filesystem lock. A caller must
+    still avoid concurrent importers and retain the original sources.
+    """
+    root = Path(root).resolve()
+    patterns = tuple(patterns)
+
+    def capture():
+        paths = {p for pattern in patterns for p in root.glob(pattern) if p.is_file()}
+        return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).digest()
+                for p in sorted(paths)}
+
+    before = capture()
+
+    def check():
+        after = capture()
+        if before != after:
+            changed = sorted(k for k in before.keys() | after.keys()
+                             if before.get(k) != after.get(k))
+            raise OSError('publication read set changed since planning: ' + ', '.join(changed))
+
+    return check
+
+
+def publish(docs, root=None, *, guard=None):
     root = Path(root or ROOT).resolve()
+    if guard is not None:
+        guard()
     plan, seen = [], set()
     for rel, obj in docs.items():
         target = (root / rel).resolve()
@@ -54,6 +116,9 @@ def publish(docs, root=None):
                 f.write(data)
                 f.flush()
                 os.fsync(f.fileno())
+        # Revalidate dependencies, including files not being replaced.
+        if guard is not None:
+            guard()
         # Check the whole write set before replacing the first file.
         for target, data, old in plan:
             require_unchanged(target, old)
@@ -126,6 +191,24 @@ def selftest():
         assert a.read_bytes()==b'external A' and b.read_bytes()==b'old B'
         assert publish(docs,root)==2 and publish(docs,root)==0
         assert a.read_bytes()==b'new A' and b.read_bytes()==b'new B'
+        guard = snapshot_guard(root, ('*.json',))
+        c = root/'c.json'; c.write_bytes(b'new dependency')
+        try:publish({'a.json':b'stale plan'},root,guard=guard)
+        except OSError as exc:assert 'c.json' in str(exc)
+        else:raise AssertionError('added dependency ignored')
+        assert a.read_bytes()==b'new A'
+        guard = snapshot_guard(root, ('*.json',))
+        c.unlink()
+        try:publish(docs,root,guard=guard)
+        except OSError as exc:assert 'c.json' in str(exc)
+        else:raise AssertionError('removed dependency ignored')
+        guard = snapshot_guard(root, ('*.json',))
+        b.write_bytes(b'edited dependency')
+        try:publish({'a.json':b'stale plan'},root,guard=guard)
+        except OSError as exc:assert 'b.json' in str(exc)
+        else:raise AssertionError('modified dependency ignored')
+        assert a.read_bytes()==b'new A' and b.read_bytes()==b'edited dependency'
+        assert publish({'a.json':b'fresh plan'},root,guard=snapshot_guard(root,('*.json',)))==1
     print('PASS publication staging guard, rollback, external edit preservation and no-op')
 
 

@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from copy import deepcopy
 import json
+import hashlib
 import os
 import tempfile
 from pathlib import Path
@@ -40,15 +41,97 @@ def decision_body(approval, country, world):
     return deepcopy({k: v for k, v in approval.items() if k not in HEADER})
 
 
-def generate_approval(document):
-    body = document['decisions']
-    if body is None:
-        return None
-    if not isinstance(body, dict) or HEADER.intersection(body):
-        raise ValueError('Invalid canonical decisions')
-    value = dict(body, schema=APPROVAL, country=document['country'], world=document['world'])
-    decision_body(value, document['country'], document['world'])
+def value_digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,
+                                    separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
+
+
+def at_path(value, path):
+    if not isinstance(path,list) or not path:
+        raise ValueError('Empty approval reference path')
+    for part in path:
+        if isinstance(value,dict) and isinstance(part,str) and part in value:
+            value=value[part]
+        elif isinstance(value,list) and type(part) is int and 0<=part<len(value):
+            value=value[part]
+        else:
+            raise ValueError('Missing approval reference value: '+repr(path))
+    return value
+
+
+def reference_value(document, ref):
+    """Explicit V decision referencing the frozen source, never an inferred answer."""
+    if (not isinstance(ref,dict) or ref.get('state')!='V'
+            or not isinstance(ref.get('sources'),list) or not ref['sources']
+            or any(not isinstance(x,dict) or not any(isinstance(x.get(k),str) and x[k].strip()
+                    for k in ('url','ref')) for x in ref['sources'])):
+        raise ValueError('Approval reference requires explicit V and evidence')
+    section=ref.get('section'); path=ref.get('path')
+    if section=='matrix':
+        rows=[r for r in document['matrix']['rows'] if r.get('row')==ref.get('row')]
+        if len(rows)!=1:raise ValueError('Approval reference matrix row missing/ambiguous')
+        row=rows[0]; field=ref.get('field')
+        if ((row.get('operationalFields') or row.get('fields') or {}).get(field)!='V'
+                or not isinstance(path,list) or len(path)<2
+                or path[:2]!=['ceDefinitionCompilerInput',field]):
+            raise ValueError('Approval reference requires normalized V matrix field')
+        source=row
+    elif section in ('dossier','rosterGaps','clubCandidates','extraCandidates','structure'):
+        source=document['sections'][section]['data']
+        if not isinstance(path,list) or not path or path[0] in ('nativeImportPackets','approvalValueRefs'):
+            raise ValueError('Approval reference must address original source evidence')
+    else:
+        raise ValueError('Invalid approval reference section')
+    value=at_path(source,path)
+    if value is None or value_digest(value)!=ref.get('sha256'):
+        raise ValueError('Approved source value changed; review required')
     return deepcopy(value)
+
+
+def destination(body, target):
+    if (not isinstance(target,list) or not target or not isinstance(target[-1],str)
+            or target[0] in HEADER|{'approvedBy','approvalValueRefs'}):
+        raise ValueError('Invalid approval reference target')
+    parent=at_path(body,target[:-1]) if len(target)>1 else body
+    if not isinstance(parent,dict):raise ValueError('Approval reference target parent must be an object')
+    return parent,target[-1]
+
+
+def generate_approval(document):
+    raw=document['decisions']
+    if raw is None:return None
+    if not isinstance(raw,dict) or HEADER.intersection(raw):
+        raise ValueError('Invalid canonical decisions')
+    body=deepcopy(raw)
+    refs=body.pop('approvalValueRefs',[])
+    if not isinstance(refs,list):raise ValueError('approvalValueRefs must be a list')
+    for ref in refs:
+        if not isinstance(ref,dict):raise ValueError('Invalid approval reference')
+        target=ref.get('target')
+        parent,key=destination(body,target)
+        if key in parent:raise ValueError('Approval reference overlaps explicit value: '+repr(target))
+        parent[key]=reference_value(document,ref)
+    value=dict(body,schema=APPROVAL,country=document['country'],world=document['world'])
+    decision_body(value,document['country'],document['world'])
+    return deepcopy(value)
+
+
+def preserve_refs(previous, new_body):
+    """An unrelated explicit operator change must not flatten approved references."""
+    refs=(previous.get('decisions') or {}).get('approvalValueRefs',[])
+    if not refs or 'approvalValueRefs' in new_body:return new_body
+    generated=generate_approval(previous)
+    kept=[]
+    for ref in refs:
+        try:
+            parent,key=destination(new_body,ref['target'])
+            old=at_path(generated,ref['target'])
+        except (ValueError,TypeError,KeyError):continue
+        if key in parent and value_digest(parent[key])==value_digest(old):
+            del parent[key]
+            kept.append(deepcopy(ref))
+    if kept:new_body['approvalValueRefs']=kept
+    return new_body
 
 
 def stored(root, country, world, legacy):
@@ -96,6 +179,11 @@ def section(root, country, world, name):
         doc = stored(root, country, world, legacy)
         if doc is None:
             return legacy
+        # A persisted projection is not a fresh source witness. Keep the
+        # immutable ACTIVE operation snapshot, but resolve standalone reads
+        # with reviewed references against today's source values.
+        if (doc.get('decisions') or {}).get('approvalValueRefs'):
+            doc = capture(root, country, world)
     value = generate_approval(doc)
     return {'state': 'PRESENT' if value is not None else 'MISSING_FILE',
             'path': relative(country, world), 'data': value}
@@ -162,7 +250,8 @@ def refresh(root, country, world='2627', *, new_approval=UNSET, expected_approva
         if new_approval is not UNSET:
             if expected_approval is UNSET or generate_approval(doc) != expected_approval:
                 raise ValueError('Approval changed since operator review: ' + country)
-            doc['decisions'] = decision_body(new_approval, country, world)
+            doc['decisions'] = preserve_refs(doc, decision_body(new_approval, country, world))
+            generate_approval(doc)
         changed = _save(p, doc, previous)
     return doc, changed
 
@@ -225,7 +314,33 @@ def assert_current(root, country, world='2627'):
         raise ValueError('Country input changed since preview/gate: ' + country)
 
 
+def reference_selftest():
+    doc={'country':'ECU','world':'2627','matrix':{'rows':[{'row':7,
+         'fields':{'participants':'V'},'ceDefinitionCompilerInput':{'participants':{'clubs':[1,2]}}}]},
+         'sections':{},'decisions':{'approvedBy':'synthetic review','competitions':{'cup':{}}}}
+    value={'clubs':[1,2]}
+    ref={'state':'V','sources':[{'ref':'synthetic review'}],'section':'matrix','row':7,'field':'participants',
+         'path':['ceDefinitionCompilerInput','participants'],'sha256':value_digest(value),
+         'target':['competitions','cup','entrants']}
+    doc['decisions']['approvalValueRefs']=[ref]
+    app=generate_approval(doc)
+    assert app['competitions']['cup']['entrants']==value and 'approvalValueRefs' not in app
+    body=decision_body(app,'ECU','2627');body['anotherDecision']=True
+    kept=preserve_refs(doc,body)
+    assert kept['approvalValueRefs']==[ref] and 'entrants' not in kept['competitions']['cup']
+    bad=deepcopy(doc);bad['matrix']['rows'][0]['ceDefinitionCompilerInput']['participants']['clubs'].append(3)
+    try:generate_approval(bad)
+    except ValueError:pass
+    else:raise AssertionError('Changed reviewed approval value accepted')
+    bad=deepcopy(doc);bad['matrix']['rows'][0]['fields']['participants']='P'
+    try:generate_approval(bad)
+    except ValueError:pass
+    else:raise AssertionError('Partial value promoted')
+    print('PASS canonical approval source references: V only, exact digest, no duplicate values')
+
+
 def selftest():
+    reference_selftest()
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         def put(rel, obj):
@@ -288,6 +403,26 @@ def selftest():
         edited = dict(app, approvedBy='next explicit answer')
         refresh(root, 'ECU', new_approval=edited, expected_approval=app)
         assert approval(root, 'ECU') == edited and legacy.read_bytes() == original
+        # Standalone approval reads must reject stale source references even
+        # before the next operation or canonical refresh.
+        referenced = capture(root, 'ECU')
+        del referenced['decisions']['newDivisions']
+        referenced['decisions']['approvalValueRefs'] = [{
+            'state': 'V', 'sources': [{'ref': 'synthetic review'}],
+            'section': 'dossier', 'path': ['evidence'], 'sha256': value_digest([1, 2]),
+            'target': ['newDivisions']}]
+        path(root, 'ECU', '2627').write_text(json.dumps(referenced), encoding='utf-8')
+        assert approval(root, 'ECU')['newDivisions'] == [1, 2]
+        put(dossier, {'country': 'ECU', 'world': '2627', 'evidence': [1, 2, 3]})
+        try:
+            approval(root, 'ECU')
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Standalone stale approval reference accepted')
+        del referenced['decisions']['approvalValueRefs']
+        referenced['decisions']['newDivisions'] = edited['newDivisions']
+        path(root, 'ECU', '2627').write_text(json.dumps(referenced), encoding='utf-8')
         try:
             refresh(root, 'ECU', new_approval=app, expected_approval=app)
         except ValueError:

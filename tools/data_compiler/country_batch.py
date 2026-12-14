@@ -2,6 +2,7 @@
 import os
 import re
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -45,6 +46,21 @@ def run(codes, execute, apply=False, notify=print):
     return results
 
 
+def isolated_report(text):
+    """Require the actual runner summary, not just a successful process exit."""
+    summaries = re.findall(r'^OG_CURRENT_TESTS=(PASS|FAIL) tested=(\d+) failed=(\d+)$', text, re.M)
+    exclusions = re.findall(r'^OBSOLETE_EXCLUDED=(\d+) new-unclassified=(\d+)$', text, re.M)
+    if len(summaries) != 1 or len(exclusions) != 1:
+        return False
+    status, tested, failed = summaries[0]
+    _, unknown = exclusions[0]
+    rows = re.findall(r'^TEST=\S+ scope=\S+ status=(PASS_ISOLATED_ONLY|FAIL)\b', text, re.M)
+    return (status == 'PASS' and int(tested) > 0 and int(failed) == 0
+            and int(unknown) == 0 and len(rows) == int(tested)
+            and all(row == 'PASS_ISOLATED_ONLY' for row in rows)
+            and 'OG_GAMEPLAY=NOT_TESTED_BY_ISOLATED_TESTS' in text.splitlines())
+
+
 def windows_qa(root, call=subprocess.call, platform=None):
     """Run the official isolated suite synchronously; never open a game/save."""
     if (os.name if platform is None else platform) != 'nt':
@@ -54,10 +70,19 @@ def windows_qa(root, call=subprocess.call, platform=None):
     if not bat.is_file():
         return 'RUNNER_ASSENTE'
     try:
-        rc = call(['cmd.exe', '/d', '/c', str(bat)], cwd=root)
+        base = root / 'RISULTATI_DIAGNOSTICI'
+        base.mkdir(parents=True, exist_ok=True)
+        run_dir = Path(tempfile.mkdtemp(prefix='IMPORT_QA_', dir=base))
+        env = dict(os.environ, SWOS_DIAGNOSTIC_DIR=str(run_dir))
+        rc = call(['cmd.exe', '/d', '/c', str(bat)], cwd=root, env=env)
+        if rc != 0:
+            return 'QA_FAIL_EXIT_%d | %s' % (rc, run_dir)
+        report = run_dir / 'TEST_ESEGUITI/RIEPILOGO_TEST.txt'
+        if not report.is_file() or not isolated_report(report.read_text(encoding='utf-8', errors='replace')):
+            return 'QA_REPORT_NON_VALIDO | %s' % run_dir
+        return 'PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO | %s' % run_dir
     except OSError as exc:
         return 'QA_NON_ESEGUITA: ' + str(exc)
-    return 'PASS_ISOLATED_ONLY' if rc == 0 else 'QA_FAIL_EXIT_%d' % rc
 
 
 def selftest():
@@ -92,8 +117,21 @@ def selftest():
         assert windows_qa(root, platform='nt') == 'RUNNER_ASSENTE'
         (root/'diagnostica').mkdir()
         (root/'diagnostica/TEST_OG_WORLD.bat').touch()
-        assert windows_qa(root, lambda cmd,cwd: 0, 'nt') == 'PASS_ISOLATED_ONLY'
-        assert windows_qa(root, lambda cmd,cwd: 3, 'nt') == 'QA_FAIL_EXIT_3'
+        assert windows_qa(root, lambda cmd,cwd,env: 0, 'nt').startswith('QA_REPORT_NON_VALIDO')
+        assert windows_qa(root, lambda cmd,cwd,env: 3, 'nt').startswith('QA_FAIL_EXIT_3')
+        valid = ('TEST=one scope=OG_CURRENT status=PASS_ISOLATED_ONLY log=one.log\n'
+                 'OG_CURRENT_TESTS=PASS tested=1 failed=0\n'
+                 'OBSOLETE_EXCLUDED=2 new-unclassified=0\n'
+                 'OG_GAMEPLAY=NOT_TESTED_BY_ISOLATED_TESTS\n')
+        assert isolated_report(valid)
+        assert not isolated_report(valid.replace('new-unclassified=0', 'new-unclassified=1'))
+        assert not isolated_report(valid.replace('tested=1', 'tested=2'))
+        def fake(cmd, cwd, env):
+            report = Path(env['SWOS_DIAGNOSTIC_DIR']) / 'TEST_ESEGUITI/RIEPILOGO_TEST.txt'
+            report.parent.mkdir()
+            report.write_text(valid, encoding='utf-8')
+            return 0
+        assert windows_qa(root, fake, 'nt').startswith('PASS_ISOLATED_ONLY | GAMEPLAY_NON_TESTATO')
     print('PASS batch scope, sequencing, error isolation, QA status (synthetic)')
 
 

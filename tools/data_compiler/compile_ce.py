@@ -333,17 +333,34 @@ def patch_text(raw, new_doc, actions_by_id):
     return out
 
 
-def publish(new_bytes, target=CE_FILE):
+def publish(new_bytes, target=CE_FILE, *, guard=None):
     """Atomic replace with a timestamped backup (rollback = copy it back)."""
+    import publish_files
+    import tempfile
+    import os
+    if guard is not None:
+        guard()
     old = target.read_bytes()
     if old == new_bytes:
         return None
     BACKUPS.mkdir(parents=True, exist_ok=True)
-    bak = BACKUPS / (target.name + '.' + time.strftime('%Y%m%d-%H%M%S') + '.bak')
-    shutil.copy2(target, bak)
-    tmp = target.with_suffix('.tmp')
-    tmp.write_bytes(new_bytes)
-    tmp.replace(target)
+    bak = BACKUPS / (target.name + '.' + time.strftime('%Y%m%d-%H%M%S') + '-' + str(time.time_ns()) + '.bak')
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=target.name+'.', suffix='.tmp', delete=False) as out:
+            tmp = Path(out.name)
+            out.write(new_bytes)
+            out.flush()
+            os.fsync(out.fileno())
+        if guard is not None:
+            guard()
+        publish_files.require_unchanged(target, old)
+        bak.write_bytes(old)
+        publish_files.require_unchanged(target, old)
+        tmp.replace(target)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
     return bak
 
 

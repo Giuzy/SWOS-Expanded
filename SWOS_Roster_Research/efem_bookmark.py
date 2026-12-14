@@ -59,6 +59,13 @@ def read_archive(path):
     obj=json.loads(payload.decode('utf-8-sig'))
     if not isinstance(obj,dict):raise ValueError('Archivio JSON non valido')
     from bookmark_formats import FM_SCHEMA, STAFF_SCHEMA, fm_scope, staff_view
+    from sortitoutsi_bookmark import SCHEMA as SORT_SCHEMA, STAFF_SCHEMA as SORT_STAFF_SCHEMA, validate as sort_validate, validate_staff
+    if obj.get('schema')==SORT_STAFF_SCHEMA:
+        validate_staff(obj)
+        return obj,hashlib.sha256(raw).hexdigest()
+    if obj.get('schema')==SORT_SCHEMA:
+        sort_validate(obj)
+        return obj,hashlib.sha256(raw).hexdigest()
     if obj.get('schema')==FM_SCHEMA:
         fm_scope(obj)
         return obj,hashlib.sha256(raw).hexdigest()

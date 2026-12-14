@@ -64,7 +64,7 @@ def team_files(country):
 
 def playout_pairs(row):
     """Play-out pairs declared in the reviewed normalized input (0 when none)."""
-    return int((((row or {}).get('ceDefinitionCompilerInput') or {}).get('movement') or {}).get('playout') or 0)
+    return (((row or {}).get('ceDefinitionCompilerInput') or {}).get('movement') or {}).get('playout', 0)
 
 
 def relegations(row, docs_root):
@@ -114,10 +114,16 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if r is None:
                 report.append((tag, '?', 'NO DATA', why))
                 continue
+            if type(r) is not int or r < 0:
+                report.append((tag, r, 'BLOCKED', 'invalid reviewed relegation count'))
+                continue
             if r == 0:
                 report.append((tag, 0, 'NOT_APPLICABLE', 'no relegation (%s)' % why))
                 continue
             pairs = playout_pairs((research_rows or {}).get((name, d)))
+            if type(pairs) is not int or pairs < 0:
+                report.append((tag, r, 'BLOCKED', 'invalid reviewed play-out count'))
+                continue
             if pairs > 8:
                 report.append((tag, r, 'NOT_CONNECTED', 'CE supports up to 8 play-out pairs per division (%d declared)' % pairs))
                 continue
@@ -151,24 +157,38 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if len(eligible) < need_clubs:
                 report.append((tag, r, 'BLOCKED', 'real eligible pool identities %d/%d; register named real clubs first' % (len(eligible), need_clubs)))
                 continue
+            keys = [c['key'] for c in eligible]
+            ce = [c for c in bp['countries'] if c.get('country') == country]
+            pyr = [p for c in ce for p in c['pyramids']
+                   if p.get('comp_id') == cid and p.get('division') == d]
+            if len(ce) > 1 or len(pyr) > 1:
+                report.append((tag, r, 'BLOCKED', 'ambiguous country or pyramid registration'))
+                continue
+            # Explicit existing lists are decisions, not a cache of all club rows.
+            selected = pyr[0].get('pool_keys', []) if pyr else keys
+            other = {key for c in bp['countries'] for p in c['pyramids']
+                     if not pyr or p is not pyr[0] for key in p.get('pool_keys', [])}
+            if (not isinstance(selected, list) or not all(isinstance(k, str) for k in selected)
+                    or len(set(selected)) != len(selected)
+                    or len(selected) < need_clubs or not set(selected) <= set(keys)
+                    or set(selected) & other):
+                report.append((tag, r, 'CONFLICT', 'explicit pool binding missing, ineligible or shared with another pyramid'))
+                continue
             if row.get('pool'):
-                if row['pool'].get('direct') == r and row['pool'].get('playoff', 0) == pairs and len(existing) >= need_clubs:
-                    report.append((tag, r, 'ALREADY_CURRENT', '%d pool clubs' % len(existing)))
+                if (pyr and row['pool'].get('direct') == r
+                        and row['pool'].get('playoff', 0) == pairs):
+                    report.append((tag, r, 'ALREADY_CURRENT', '%d pool clubs' % len(selected)))
                 else:
-                    report.append((tag, r, 'CONFLICT', 'existing pool config differs (hand-written), not replaced'))
+                    report.append((tag, r, 'CONFLICT', 'existing pool config differs or lacks binding, not replaced'))
                 continue
             code = code_of.get(country, str(country))
             row['pool'] = {'direct': r, 'playoff': pairs, 'provenance': POLICY}
-            keys = [c['key'] for c in bp['clubs'] if c['country'] == country and c['home_pyramid_division'] == d]
-            ce = [c for c in bp['countries'] if c.get('country') == country]
             if not ce:
                 bp['countries'].append({'country': country, 'code': code, 'pyramids': []})
                 ce = bp['countries'][-1:]
-            pyr = [p for p in ce[0]['pyramids'] if p.get('comp_id') == cid and p.get('division') == d]
-            if pyr:
-                pyr[0]['pool_keys'] = keys
-            else:
-                ce[0]['pyramids'].append({'comp_id': cid, 'division': d, 'pool_keys': keys})
+            if not pyr:
+                ce[0]['pyramids'].append({'comp_id': cid, 'division': d, 'pool_keys': selected})
+            keys = selected
             report.append((tag, r, 'PLANNED', '%d registered real pool clubs (%s)%s' % (len(keys), ', '.join(keys),
                                                                      ', play-out pair' if pairs else '')))
     return cal, bp, report
@@ -236,6 +256,15 @@ def selftest():
     assert c == cal and b == before and rep[0][2] == 'NOT_CONNECTED'
     c, b, rep = plan(leagues, cal, before, {99: 'XXX'}, research_rows={('_x',2):mv(2,1)})
     assert c == cal and b == before and rep[0][2] == 'NOT_CONNECTED'
+    explicit = copy.deepcopy(before)
+    explicit['countries'] = [{'country':99,'pyramids':[{'comp_id':7,'division':2,'pool_keys':['99:12','99:13']}]}]
+    c, b, rep = plan(leagues, cal, explicit, {99:'XXX'}, research_rows={('_x',2):mv(2)})
+    assert rep[0][2]=='PLANNED' and b==explicit
+    explicit['countries'][0]['pyramids'].append({'comp_id':8,'division':2,'pool_keys':['99:12']})
+    c, b, rep = plan(leagues, cal, explicit, {99:'XXX'}, research_rows={('_x',2):mv(2)})
+    assert c==cal and b==explicit and rep[0][2]=='CONFLICT'
+    c,b,rep=plan(leagues,cal,before,{99:'XXX'},research_rows={('_x',2):mv(-1)})
+    assert c==cal and b==before and rep[0][2]=='BLOCKED'
     print('PASS pools real identities only / no invented clubs / no admin flags / idempotent binding / existing limits')
 
 

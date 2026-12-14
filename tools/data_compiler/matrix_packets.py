@@ -131,27 +131,62 @@ def embedded_packet(row, emb):
             '_upperDivision': emb['extra'].get('upperDivision')}
 
 
+def semantic_signature(packet):
+    """Compare executable claims, not duplicate source annotations or row origins."""
+    from verified_inputs import value_digest
+    identity=packet['identity']
+    return value_digest({
+        'world':packet['world'],'season':packet['season'],
+        'identity':{k:identity.get(k) for k in ('key','category','confederation','country')},
+        'fields':{k:{n:v[n] for n in ('state','value','unmapped','matrixState') if n in v}
+                  for k,v in packet['fields'].items()},
+        'approvedPartial':packet.get('approvedPartial',[]),
+        'wildcard':packet.get('_wildcardName'),'upperDivision':packet.get('_upperDivision')})
+
+
+def reconcile_packets(records):
+    """One exact key. Conflicting claims remain a blocked record, never first/last wins."""
+    from copy import deepcopy
+    groups={}
+    for origin,packet in records:
+        groups.setdefault((packet['world'],packet['season'],packet['identity']['key']),[]).append((origin,packet))
+    out=[]
+    for items in groups.values():
+        origin,packet=items[0]
+        value=deepcopy(packet)
+        sig=semantic_signature(value)
+        conflict=[str(p) for p,q in items[1:] if semantic_signature(q)!=sig or q.get('_dependencyErrors')]
+        if conflict:
+            value.setdefault('_dependencyErrors',[]).append('conflicting exact CE packet claims: '+', '.join([str(origin)]+conflict))
+        out.append((origin,value))
+    return out
+
+
 def all_packets(countries=None):
     from matrix_storage import raw, read_country
     m = raw(MATRIX)
     out = []
-    seen = set()
     for country in m['rowShards']:
         if countries is not None and country not in countries:
             continue
         for row in read_country(MATRIX, country):
             p = from_row(row, country)
             if p:
-                out.append(p)
+                out.append((str(country)+':'+str(row.get('row')),p))
             for emb in normalize.embedded_definitions(row):   # same definition in several rows: one packet
                 ep = embedded_packet(row, emb)
-                if ep['identity']['key'] not in seen:
-                    seen.add(ep['identity']['key'])
-                    out.append(ep)
-    return out
+                out.append((str(country)+':'+str(row.get('row')),ep))
+    return [p for _,p in reconcile_packets(out)]
 
 
 def selftest():
+    from copy import deepcopy
+    p={'world':'2627','season':'2026-27','identity':{'key':'K','category':'PLAYOFF','country':'ITA','confederation':'NATIONAL'},
+       'fields':{'format':{'state':'V','value':{'legs':2},'sources':[{'ref':'one'}]}}}
+    q=deepcopy(p);q['fields']['format']['sources']=[{'ref':'two'}]
+    assert len(reconcile_packets([('a',p),('b',q)]))==1 and not reconcile_packets([('a',p),('b',q)])[0][1].get('_dependencyErrors')
+    q['fields']['format']['value']['legs']=1
+    assert reconcile_packets([('a',p),('b',q)])[0][1]['_dependencyErrors']
     ps = all_packets()
     for p in ps:
         q = {k: v for k, v in p.items() if not k.startswith('_')}

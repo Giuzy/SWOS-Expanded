@@ -669,7 +669,7 @@ def stage_family_graphs(root,rows,out,staged,native_before,native_staged,calenda
                 report['fieldActions']['qualification']=acts['nationalPlayoff']
 
 
-def publish(root, rows, apply=False, gate_fn=None, companion_fn=None):
+def publish(root, rows, apply=False, gate_fn=None, companion_fn=None, guard=None):
     """Stage every compatible row; publish verified independent JSON changes.
     A native movement family is atomic in leagues.json; the calendar writer
     only changes independent data when native counts change.
@@ -779,10 +779,12 @@ def publish(root, rows, apply=False, gate_fn=None, companion_fn=None):
         updates.append((native_path,native_original,render_array_update(native_original,native_before,native_staged,native_selector)))
     for rel, data in companions.items():
         p = (root / rel).resolve()
-        if not p.is_relative_to((base.parent / 'squad_extras').resolve()) or not p.is_file():
-            raise ValueError('invalid contextual EXTRA path: '+str(rel))
-        if p.read_bytes() != data:
-            updates.insert(0, (p, p.read_bytes(), data))
+        folders = {(base.parent / k).resolve() for k in ('teams', 'squad_extras')}
+        if p.parent not in folders or p.suffix != '.json' or (p.parent.name == 'teams' and not p.is_file()):
+            raise ValueError('invalid contextual TEAM/EXTRA path: '+str(rel))
+        original_companion = p.read_bytes() if p.exists() else None
+        if original_companion != data:
+            updates.insert(0, (p, original_companion, data))
     if gate_fn is not None:
         # CE and verified roster files are tested together before any replacement.
         gate_ok, gate_msg = gate_fn({p.relative_to(base.parent.resolve()).as_posix(): new for p, _, new in updates})
@@ -791,7 +793,7 @@ def publish(root, rows, apply=False, gate_fn=None, companion_fn=None):
                 if item['status']=='READY':
                     item.update(status='BLOCKED',published=False,reason='CE gate: '+str(gate_msg))
             return out
-    replace_independent(updates)
+    replace_independent(updates, guard=guard)
     for item in out:
         if item['status']=='READY':
             item.update(status='PUBLISHED_FIELDS' if item.get('sportLinks') or item['row'] in native_changed else 'PUBLISHED_CALENDAR_FIELDS',published=True)
@@ -835,7 +837,7 @@ def render_array_update(original,calendar,staged,select):
     return data
 
 
-def replace_independent(updates):
+def replace_independent(updates, *, guard=None):
     """Stage and validate all bytes before replacing any file.
     Each file is independently atomic. On ordinary IO failure, roll back
     files written by this invocation only if their bytes are still ours.
@@ -848,23 +850,30 @@ def replace_independent(updates):
         try:
             with os.fdopen(fd,'wb') as fp:
                 fp.write(data); fp.flush(); os.fsync(fp.fileno())
-            os.chmod(tmp,path.stat().st_mode)
+            if path.exists(): os.chmod(tmp,path.stat().st_mode)
             return tmp
         except BaseException:
             if os.path.exists(tmp): os.unlink(tmp)
             raise
     try:
+        if guard is not None: guard()
+        need(len({p.resolve() for p,_,_ in updates})==len(updates),'Duplicate publication target')
+        def current(path): return path.read_bytes() if path.exists() else None
         for path,original,data in updates:
             prepared.append((path,original,data,stage(path,data)))
+        if guard is not None: guard()
         for path,original,data,tmp in prepared:
-            need(path.read_bytes()==original,'Definition changed concurrently; no publication: '+str(path))
+            need(current(path)==original,'Definition changed concurrently; no publication: '+str(path))
         for path,original,data,tmp in prepared:
-            need(path.read_bytes()==original,'Definition changed concurrently: '+str(path))
+            need(current(path)==original,'Definition changed concurrently: '+str(path))
             os.replace(tmp,path); written.append((path,original,data))
             need(path.read_bytes()==data,'Definition readback mismatch: '+str(path))
     except BaseException:
         for path,original,data in reversed(written):
             need(path.read_bytes()==data,'Rollback stopped: concurrent definition change '+str(path))
+            if original is None:
+                path.unlink()
+                continue
             tmp=stage(path,original)
             try:
                 os.replace(tmp,path)
@@ -1026,6 +1035,18 @@ def selftest():
         assert all(x['status']=='ALREADY_CURRENT' and x['fieldActions']['movement']=='ALREADY PRESENT'
                    for x in publish(root,rows,True))
         assert np.read_bytes()==nb and cp.read_bytes()==cb
+    # A new overlay and existing TEAM are one rollback batch.
+    with TemporaryDirectory() as td:
+        root=Path(td);a=root/'TEAM.json';b=root/'EXTRA.json'
+        a.write_bytes(b'old')
+        def blocked():
+            raise OSError('stale proof')
+        try: replace_independent([(a,b'old',b'new'),(b,None,b'overlay')],guard=blocked)
+        except OSError: pass
+        else: raise AssertionError('stale publication accepted')
+        assert a.read_bytes()==b'old' and not b.exists()
+        replace_independent([(a,b'old',b'new'),(b,None,b'overlay')])
+        assert a.read_bytes()==b'new' and b.read_bytes()==b'overlay'
     print('PASS definition_publish staged atomic write / no-op / identity mismatch / sport field guards / native family rollback')
 
 

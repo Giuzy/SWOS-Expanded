@@ -62,9 +62,9 @@ def image_format(raw,mime):
     return None
 
 
-def stored_crest(out,relative,digest,code=None,cid=None):
+def stored_crest(out,relative,digest,code=None,cid=None,*,_folder='crests'):
     if not isinstance(relative,str) or not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest):return False
-    if not re.fullmatch(r"crests/[A-Z0-9]{3}/[0-9]+/[a-f0-9]{64}\.(png|jpg|webp)",relative):return False
+    if not re.fullmatch(re.escape(_folder)+r"/[A-Z0-9]{3}/[0-9]+/[a-f0-9]{64}\.(png|jpg|webp)",relative):return False
     if Path(relative).stem!=digest:return False
     parts=Path(relative).parts
     if code is not None and parts[1]!=code:return False
@@ -75,6 +75,11 @@ def stored_crest(out,relative,digest,code=None,cid=None):
         raw=p.read_bytes()
         return hashlib.sha256(raw).hexdigest()==digest and image_format(raw,"application/octet-stream")==p.suffix[1:]
     except OSError:return False
+
+
+def stored_competition_crest(out,relative,digest,code=None,cid=None):
+    """Separate source-identity namespace for competition raster files."""
+    return stored_crest(out,relative,digest,code,cid,_folder='competition_crests')
 
 
 class CrestDownloader:

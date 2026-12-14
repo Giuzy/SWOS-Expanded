@@ -600,7 +600,7 @@ def catalogue_only_check(work, approval, country_name, after=False):
     return {key: records[key] for key in bound if key in records}
 
 
-def catalogue_only_publish(country, files, report, years, root, apply, notes, success=None):
+def catalogue_only_publish(country, files, report, years, root, apply, notes, success=None, guard=None):
     """Same gate and atomic publisher, but no sporting definition is changed.
     Existing competitions must have identical reports, not merely avoid regression."""
     import publish_files
@@ -627,7 +627,7 @@ def catalogue_only_publish(country, files, report, years, root, apply, notes, su
         return notes + ['ESITO %s: catalogo verificato, sola lettura (%d file)' % (country, len(files))]
     try:
         country_operational.assert_current(root, country)
-        n = publish_files.publish(files)
+        n = publish_files.publish(files, guard=guard)
     except (OSError, ValueError) as exc:
         return notes + ['ESITO %s: ERRORE PUBBLICAZIONE catalogo (%s)' % (country, exc)]
     if success is not None:
@@ -2557,6 +2557,20 @@ def country_number(country, root=ROOT):
     return segment.get(numbers[0], numbers[0]) if numbers else None
 
 
+def approval_read_guard(root, country, apply):
+    """Freeze the actual data copied for each phase, not across both phases."""
+    if not apply:
+        return None
+    import publish_files
+    check = publish_files.snapshot_guard(root, publish_files.CE_READ_SET + (
+        'data_json/**/*.json',
+    ))
+    def guard():
+        check()
+        country_operational.assert_current(root, country)
+    return guard
+
+
 def structure_run(country, apply=False, years=2, root=ROOT, success=None):
     """Second step of every country (08/12/2026): what its structure file has and the game lacks (leagues,
     calendars, CE competitions, play-off buttons, files, pools), the internal league list of the game and
@@ -2565,6 +2579,7 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
     import publish_files
     if not load_approval(country, root):
         return []
+    guard = approval_read_guard(root, country, apply)
     number = country_number(country, root)
     if number is None:
         return ['STRUTTURA %s: paese non ancora presente nei file squadre' % country]
@@ -2582,6 +2597,8 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
             work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
         if clubs:
             notes.append('ROSE TEST %s: %d club portati a %d giocatori (+%d TEST)' % (country, clubs, adopt.SQUAD_TARGET, players))
+        if guard is not None:
+            guard()
         files = changed_files(work, root)
         if files:
             world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
@@ -2602,7 +2619,7 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
                 return notes + ['ESITO %s struttura: root diverso, nessuna scrittura' % country]
             else:
                 country_operational.assert_current(root, country)
-                notes.append('ESITO %s struttura: INSERITA (%d file)' % (country, publish_files.publish(files)))
+                notes.append('ESITO %s struttura: INSERITA (%d file)' % (country, publish_files.publish(files, guard=guard)))
         else:
             notes.append('ESITO %s struttura: gia completa, nessuna modifica' % country)
     src = adopt.structure_path(country, root)
@@ -2670,6 +2687,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
         if success is not None:
             success.append(True)
         return lines
+    guard = approval_read_guard(root, country, apply)
     done = catalogue_activated(country, root, success)
     if done:
         return done
@@ -2683,6 +2701,8 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
             raise
         if not built:
             return notes + ['ESITO %s: nessuna competizione costruita, nessuna scrittura' % country]
+        if guard is not None:
+            guard()
         files = changed_files(work, root)
         approval = load_approval(country, root) or {}
         try:
@@ -2694,7 +2714,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
         world = {k[len('data_json/worlds/2627/'):]: v for k, v in files.items() if k.startswith('data_json/worlds/2627/')}
         report = gate.run(world, years=years) if files else gate.baseline(years)
         if approval.get('catalogueOnly'):
-            return catalogue_only_publish(country, files, report, years, root, apply, notes, success)
+            return catalogue_only_publish(country, files, report, years, root, apply, notes, success, guard=guard)
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
         ids = {c['id'] for c in json.loads(ce)['competitions']
                if str(c.get('packet_key', '')).startswith('2627:%s:' % country)}
@@ -2776,7 +2796,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
                 return notes + ['ESITO %s: gate live/witness non disponibile o incompleto, nessuna scrittura' % country]
             try:
                 country_operational.assert_current(root, country)
-                n = publish_files.publish(files)
+                n = publish_files.publish(files, guard=guard)
             except (OSError, ValueError) as exc:
                 return notes + ['ESITO %s: ERRORE PUBBLICAZIONE (%s), controllare rollback e log' % (country, exc)]
             return passed(notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)])
@@ -2787,7 +2807,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
             return notes + ['ESITO %s: root diverso da quello di writer, nessuna scrittura' % country]
         try:
             country_operational.assert_current(root, country)
-            n = publish_files.publish(files)
+            n = publish_files.publish(files, guard=guard)
         except (OSError, ValueError) as exc:
             return notes + ['ESITO %s: ERRORE PUBBLICAZIONE (%s), controllare rollback e log' % (country, exc)]
         return passed(notes + ['ESITO %s: INSERITO (%d file scritti)' % (country, n)])

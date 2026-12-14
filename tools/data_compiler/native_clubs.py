@@ -394,6 +394,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     import packets as pk
     import wikipedia_seasons as wps
     import native_updates
+    coach_claims = native_updates.coach_claim_counts(packets_list)
     bound = [(path, p) for path, p in packets_list if native_updates.bound(p)]
     packets_list = [(path, p) for path, p in packets_list if not native_updates.bound(p)]
     idx = native_index(world, files)
@@ -456,6 +457,24 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         by_cc.setdefault(cc, []).append(('ADD', name, p, kit, f, slots, coach, cname))
     by_cc, conflicts = filter_ambiguous_operations(by_cc)
     lines.extend(conflicts)
+    for cc, items in by_cc.items():
+        accepted = []
+        for item in items:
+            if item[0] == 'ADD':
+                _, name, p, _, fields, _, coach, _ = item
+                draft = p['identity']['key']
+                expected = fields['coach']['value'].get('name')
+                if (coach_claims[coach['id']] != 1
+                        or expected != coach['name']['full']
+                        or native_updates.missing_coach(expected)
+                        or coach['current'].get('club') not in (None, draft)
+                        or any(c is not coach and c['current'].get('club') == draft
+                               for c in coaches_db['coaches'])):
+                    lines.append('BLOCKED %s: ambiguous coach identity or current club; review' % name)
+                    continue
+            accepted.append(item)
+        by_cc[cc] = accepted
+    by_cc = {cc: items for cc, items in by_cc.items() if items}
     written, touched, new_paths, aliases, extras = 0, {}, set(), [], {}
     used = used_file_numbers(world, manifest)
     for cc, items in by_cc.items():
@@ -507,7 +526,13 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                         'country_number': d['country'], 'team_ordinal': ordinal, 'team_name': rec['team']['team_name']},
                         'extra_players': xp})
                 if apply or planned is not None:   # the coach is rebound in the staged registry too
-                    coaches_mod.rebind_club(coaches_db, p['identity']['key'], '%d:%d' % (d['country'], ordinal + 1))
+                    raw = '%d:%d' % (d['country'], ordinal + 1)
+                    coaches_mod.rebind_club(coaches_db, p['identity']['key'], raw)
+                    coaches_mod.set_current(coach, raw, None, f['coach']['sources'], 'EMPLOYED', 'V')
+                    coach['current']['state'] = 'V'
+                    for src in f['coach']['sources']:
+                        if src not in coach['current']['sources']:
+                            coach['current']['sources'].append(src)
                 lines.append('%s %s -> %s ordinal %d, coach %s (%s)%s' % (
                     'ADD' if apply else 'WOULD ADD', name, path_.name, ordinal, coach['id'], coach['name']['full'],
                     (' | ' + '; '.join(notes[:3]) + (' ...' if len(notes) > 3 else '')) if notes else ''))
@@ -566,7 +591,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         else:
             from copy import deepcopy
             lines.extend(native_updates.plan(ROOT, world, bound, coaches_db if planned is not None else deepcopy(coaches_db),
-                                             planned if planned is not None else {}, files, manifest_file))
+                                             planned if planned is not None else {}, files, manifest_file, coach_claims=coach_claims))
     lines.append('CAPACITY (read from the engine): %d of %d global numbers used, %d clubs per file, %d files registered' % (
         ext_used, lim['ceiling'], lim['file_max'], len(out_manifest['files'])))
     return lines, written
@@ -659,6 +684,12 @@ def _selftest_body():
             dupe_db, False, files={'CAM':gf}, manifest_file=mf, extras_path=xd, planned=dupe_plan)
         assert not dupe_plan and dup_written==0 and dupe_db==db
         assert sum('ambiguous planned native club' in line for line in dup_lines)==2
+        distinct = deepcopy(duplicate)
+        distinct['identity']['name'] = distinct['fields']['name']['value'] = 'ZZ DIFFERENT CLUB'
+        clash_lines, _ = plan_and_apply('2627', [(td/'x.json',pkt),(td/'y.json',distinct)],
+            dupe_db, False, files={'CAM':gf}, manifest_file=mf, extras_path=xd, planned=dupe_plan)
+        assert not dupe_plan and dupe_db==db
+        assert sum('ambiguous coach identity' in line for line in clash_lines)==2
         plan_and_apply('2627', [(td / 'x.json', pkt)], preview_db, False, files={'CAM': gf}, manifest_file=mf, extras_path=xd, planned=staged)
         assert not gf.exists() and not mf.exists() and not xd.exists()
         assert set(staged) == {gf, mf, xd / 'CAMBODIA.json'}
@@ -695,6 +726,9 @@ def _selftest_body():
         assert wu == 0 and any(l.startswith('BLOCKED') and 'Player 3 (XXX)' in l for l in lu)
         pkt_x = json.loads(json.dumps(pkt))
         pkt_x['identity']['name'] = pkt_x['fields']['name']['value'] = 'ZZ EXTRA NAT'
+        pkt_x['identity']['key'] = '2627:CAM:CLUB:ZZ_EXTRA_NAT'
+        coach_x, _ = coaches.ensure(db, 'Other Coach', club_key=pkt_x['identity']['key'])
+        pkt_x['fields']['coach']['value'] = {'name':'Other Coach','coachId':coach_x['id']}
         pkt_x['fields']['roster']['value']['players'][16]['nat'] = 'XXX'                      # the extra: omitted, club inserted
         lx, wx = plan_and_apply('2627', [(td / 'v.json', pkt_x)], db, True, files={'CAM': gf}, manifest_file=mf, extras_path=xd)
         assert wx == 1 and any('EXTRA omitted' in l for l in lx)
@@ -726,6 +760,9 @@ def _selftest_body():
         pkt_t = json.loads(json.dumps(pkt))
         pkt_t['identity'].update(country='THA', name='ZZ BAKED SEGMENT')
         pkt_t['fields']['name']['value'] = 'ZZ BAKED SEGMENT'
+        pkt_t['identity']['key'] = '2627:THA:CLUB:ZZ_BAKED_SEGMENT'
+        coach_t, _ = coaches.ensure(db, 'Third Coach', club_key=pkt_t['identity']['key'])
+        pkt_t['fields']['coach']['value'] = {'name':'Third Coach','coachId':coach_t['id']}
         lt, wt = plan_and_apply('2627', [(td / 't.json', pkt_t)], db, True, files={'THA': baked}, manifest_file=mf, extras_path=xd)
         mt = json.loads(mf.read_text(encoding='utf-8'))
         seg_e = [e for e in mt['files'] if e['name'] == 'THAILAND']

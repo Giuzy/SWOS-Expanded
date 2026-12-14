@@ -104,7 +104,14 @@ def update_kits(team, packet):
     return changed, notes
 
 
-def plan(root, world, packets, db, staged, files=None, manifest_file=None):
+def coach_claim_counts(packets):
+    return Counter(p['fields']['coach']['value'].get('coachId') for _, p in packets
+                   if verified_inputs.valid_v(p['fields'].get('coach', {}))
+                   and isinstance(p['fields']['coach']['value'], dict)
+                   and isinstance(p['fields']['coach']['value'].get('coachId'), str))
+
+
+def plan(root, world, packets, db, staged, files=None, manifest_file=None, coach_claims=None):
     """Stage updates in the existing K transaction; bind against original TEAM.
 
     Other K operations may already have staged a changed TEAM file. Merge
@@ -128,10 +135,8 @@ def plan(root, world, packets, db, staged, files=None, manifest_file=None):
              if raw_key(row) not in skipped and row['team']['country_number'] not in range(80, 86)}
     claims = Counter(p['fields']['identity']['value'].get('stableClub') for _, p in packets
                      if isinstance(p['fields']['identity']['value'].get('stableClub'), str))
-    coach_claims = Counter(p['fields']['coach']['value'].get('coachId') for _, p in packets
-                           if verified_inputs.valid_v(p['fields'].get('coach', {}))
-                           and isinstance(p['fields']['coach']['value'], dict)
-                           and isinstance(p['fields']['coach']['value'].get('coachId'), str))
+    if coach_claims is None:
+        coach_claims = coach_claim_counts(packets)
     lines = []
     for _, packet in packets:
         f = packet['fields']; ident = packet['identity']; name = ident['name']

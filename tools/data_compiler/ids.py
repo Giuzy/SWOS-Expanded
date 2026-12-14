@@ -78,10 +78,14 @@ def assign(key, name, confederation, country_index, led, defs):
     c = country_of(confederation, country_index)
     if c is None:
         raise ValueError('no country space for ' + key)
-    for did, dcountry, dname in defs:
-        if dcountry == c and norm(dname) == norm(name):
-            _claim(ids, key, did)
-            return did, 'EXISTING_DEFINITION'
+    matches = {did for did, dcountry, dname in defs
+               if dcountry == c and norm(name) and norm(dname) == norm(name)}
+    if len(matches) > 1:
+        raise ValueError('ambiguous existing CE name for ' + key)
+    if matches:
+        did = next(iter(matches))
+        _claim(ids, key, did)
+        return did, 'EXISTING_DEFINITION'
     used = {d[0] for d in defs} | set(ids.values())
     for slot in range(1, 256):
         cand = make_id(c, slot)
@@ -117,6 +121,13 @@ def selftest():
         pass
     else:
         raise AssertionError('collision accepted')
+    try:
+        assign('ambiguous', 'SAME', 'NATIONAL', 20, led,
+               [(0x140402, 20, 'SAME'), (0x140502, 20, 'Same')])
+    except ValueError:
+        assert 'ambiguous' not in led['ids']
+    else:
+        raise AssertionError('ambiguous CE name accepted')
     print('PASS ids: deterministic, ledger reuse, existing definitions recognized, collisions refused, idempotent write')
 
 

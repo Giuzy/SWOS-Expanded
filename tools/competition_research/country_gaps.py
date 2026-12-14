@@ -43,6 +43,7 @@ def project(doc, reviewed=(), errors=()):
                 'scope':'MATRIX_RESEARCH_NOT_PUBLICATION'})
     sections = doc['sections']
     reviewed_keys = {(p['domain'],p['identity']['key']) for _,p in reviewed if p['identity'].get('country')==cc}
+    candidate_reviews = {}
     if world == '2627':
         section = sections['clubCandidates']
         for i,club in enumerate((section['data'] or {}).get('clubs',[])):
@@ -58,19 +59,29 @@ def project(doc, reviewed=(), errors=()):
                 if not club.get('clubKey') or not group.get('normalizedName'):
                     continue
                 key = 'cand:%s:%s' % (club['clubKey'],group['normalizedName'])
-                if ('player',key) in reviewed_keys:
-                    continue
                 pos = group.get('positionCandidate') or {}
                 path=['clubs',i,'groups',j]
                 refs={}
                 if group.get('name') is not None:refs['name']=review_ref('extraCandidates',path+['name'],group['name'])
                 if pos.get('status')=='ROLE_CANDIDATE' and type(pos.get('swosCode')) is int:
                     refs['position']=review_ref('extraCandidates',path+['positionCandidate','swosCode'],pos['swosCode'])
+                observations=[]
+                for k,observation in enumerate(group.get('observations',[])):
+                    if not observation.get('evidence'):
+                        continue
+                    item={'source':observation.get('source'),'sourceId':observation.get('sourceId'),
+                          'url':observation.get('evidence'),'scope':'SOURCE_OBSERVATION_NOT_CUTOFF_PROOF'}
+                    item['reviewValueRefs']={field:review_ref('extraCandidates',path+['observations',k,field],observation[field])
+                                             for field in ('source','sourceId','name','season','evidence')
+                                             if observation.get(field) is not None}
+                    observations.append(item)
+                if ('player',key) in reviewed_keys:
+                    candidate_reviews.setdefault(key,[]).append({'reviewValueRefs':refs,'observations':observations})
+                    continue
                 entities.append({'kind':'playerCandidate','key':key,'clubKey':club['clubKey'],
                     'name':group.get('name'),'sourcePath':section['path'],'status':group.get('status'),
                     'gaps':{'identity':'?','club':'?','name':'P','position':'P' if pos.get('status')=='ROLE_CANDIDATE' else '?','shirt':'?'},
-                    'sources':[{'source':o.get('source'),'sourceId':o.get('sourceId'),'url':o.get('evidence')}
-                               for o in group.get('observations',[]) if o.get('evidence')],
+                    'sources':observations,
                     'reviewValueRefs':refs,'scope':'REVIEW_CANDIDATE_NOT_REQUIRED_PLAYER'})
         section = sections['rosterGaps']
         for key,club in sorted((section['data'] or {}).get('existing_club_gaps',{}).items()):
@@ -108,6 +119,7 @@ def project(doc, reviewed=(), errors=()):
             if gaps or reasons:
                 entities.append({'kind':'reviewedNative','domain':domain,'key':ident['key'],
                     'name':ident.get('name'),'sourcePath':str(origin),'gaps':gaps,'reasons':reasons,
+                    'candidateReview':candidate_reviews.get(ident['key'],[]) if domain=='player' else [],
                     'scope':'PACKET_REVIEW_NOT_NATIVE_GATE'})
     return {'schema':SCHEMA,'country':cc,'world':world,'scope':'ONLY_GAPS_AND_REVIEW_TARGETS_NOT_SPORT_CERTIFICATION',
             'coachRegistry':doc['coachRegistry'],'sections':{k:v['state'] for k,v in sections.items() if k!='bookmarkWorklist'},
@@ -144,21 +156,50 @@ def crest_inventory(root, doc):
                     if obs.get('value')==value:
                         asset['reviewValueRefs'][k]=review_ref('rosterGaps',['efemResearch',key,'fields',k,i,'value'],value)
         assets.append(asset)
-    comp={}
-    for records in data.get('fmResearch',{}).values():
-        for snapshot in records.values():
-            c=(snapshot.get('bookmarkEvidence') or {}).get('competition') or {}
-            uid,url=c.get('uid'),c.get('crestUrl')
-            if c.get('nation')!=cc or not str(uid).isdigit() or not isinstance(url,str) or not url:
-                continue
-            item=comp.setdefault(str(uid),{'names':set(),'urls':set()})
-            if isinstance(c.get('name'),str):item['names'].add(c['name'])
-            item['urls'].add(url)
-    for uid,item in sorted(comp.items()):
-        assets.append({'kind':'competitionCrest','source':'FM','sourceId':uid,
-                       'names':sorted(item['names']),'urls':sorted(item['urls']),
-                       'state':'URL_ONLY' if len(item['urls'])==1 else 'URL_CONFLICT',
-                       'scope':'SOURCE_ASSET_NOT_NATIVE_BINDING'})
+    from bookmark_formats import FM_SCHEMA, SORT_SCHEMA
+    from fm_roster_source import entity, provider, safe
+    from sortitoutsi_bookmark import route
+    from efem_assets import stored_competition_crest
+    candidates={}
+    for source_url,records in sorted(data.get('fmResearch',{}).items()):
+        if not isinstance(records,dict):continue
+        for digest,snapshot in sorted(records.items()):
+            ev=snapshot.get('bookmarkEvidence') or {}
+            schema=ev.get('schema')
+            if schema not in (FM_SCHEMA,SORT_SCHEMA):continue
+            for kind,field in (('competitionCrest','competition'),('clubCrest','club')):
+                row=ev.get(field) or {}
+                uid,url=row.get('uid'),row.get('crestUrl')
+                if not isinstance(uid,str) or not uid.isdigit() or not isinstance(url,str) or not url:
+                    continue
+                route_kind='competitions' if kind=='competitionCrest' else 'clubs'
+                if schema==FM_SCHEMA:
+                    from bookmark_formats import fm_route
+                    if not fm_route(source_url,route_kind,uid):continue
+                    if kind=='competitionCrest' and row.get('nation')!=cc:continue
+                    if kind=='clubCrest' and not snapshot.get('sourceNation'):continue
+                else:
+                    if not route(source_url,route_kind,uid) or not str(ev.get('nationUid','')).isdigit():continue
+                key=(kind,provider(source_url),uid)
+                item=candidates.setdefault(key,{'names':set(),'urls':set(),'local':{},'invalid':False})
+                if isinstance(row.get('name'),str):item['names'].add(row['name'])
+                item['urls'].add(url)
+                rel,sha=row.get('crestFile'),row.get('crestSha256')
+                if rel or sha:
+                    validator=stored_competition_crest if kind=='competitionCrest' else stored_crest
+                    if validator(out,rel,sha,cc,uid):
+                        item['local'][sha]={'file':rel,'sha256':sha,'reviewValueRefs':{
+                            'crestFile':review_ref('rosterGaps',['fmResearch',source_url,digest,'bookmarkEvidence',field,'crestFile'],rel),
+                            'crestSha256':review_ref('rosterGaps',['fmResearch',source_url,digest,'bookmarkEvidence',field,'crestSha256'],sha)}}
+                    else:item['invalid']=True
+    for (kind,source,uid),item in sorted(candidates.items()):
+        asset={'kind':kind,'source':source,'sourceId':uid,'names':sorted(item['names']),
+               'urls':sorted(item['urls']),'scope':'SOURCE_ASSET_NOT_NATIVE_BINDING'}
+        local=item['local']
+        asset['state']=('LOCAL_CONFLICT' if len(local)>1 else 'LOCAL_INVALID' if item['invalid']
+                        else 'LOCAL_VALID' if local else 'URL_ONLY' if len(item['urls'])==1 else 'URL_CONFLICT')
+        if len(local)==1 and not item['invalid']:asset.update(next(iter(local.values())))
+        assets.append(asset)
     return assets
 
 
@@ -201,6 +242,19 @@ def selftest():
     ref=result['entities'][1]['reviewValueRefs']['name']
     reviewed={'fields':{'name':{'state':'V','sources':[{'ref':'synthetic review'}],'valueRef':ref}}}
     assert materialize(reviewed,lambda name:doc['sections'][name]['data'])['fields']['name']['value']=='P' 
+    doc['sections']['extraCandidates']['data']['clubs'][0]['groups'][0]['observations']=[
+        {'source':'TM','sourceId':'123','evidence':'https://example.org','season':'2026/27'}]
+    result=project(doc)
+    observation=result['entities'][1]['sources'][0]
+    assert observation['scope']=='SOURCE_OBSERVATION_NOT_CUTOFF_PROOF'
+    assert observation['reviewValueRefs']['sourceId']['path'][-1]=='sourceId'
+    incomplete={'domain':'player','world':'2627','season':'2026-27',
+                'identity':{'key':'cand:c:p','country':'ECU','name':'P'},'fields':{}}
+    result=project(doc,[('test',incomplete)])
+    assert 'playerCandidate' not in result['counts']
+    item=next(e for e in result['entities'] if e['kind']=='reviewedNative')
+    assert item['candidateReview'][0]['observations'][0]['sourceId']=='123'
+    assert item['candidateReview'][0]['reviewValueRefs']['name']==ref
     doc['world']='9697';doc['matrix']['rows']=[old]
     result=project(doc)
     assert result['counts']=={'competition':1} and 'july1' not in result['entities'][0]['gaps']
@@ -216,11 +270,18 @@ def selftest():
         asset=root/ROSTER/rel;asset.parent.mkdir(parents=True);asset.write_bytes(png)
         obs=lambda v:[{'source':'EFEM','value':v}]
         row={'kind':'clubs','id':'12','fields':{'name':obs('Example'),'crestFile':obs(rel),'crestSha256':obs(digest)}}
+        from bookmark_formats import FM_SCHEMA
+        url='https://www.footballmanagerblog.org/database/fm27/competitions/56-cup'
         comp={'uid':'56','nation':'ECU','name':'Cup','crestUrl':'https://example.org/cup.png'}
         doc['world']='2627';doc['sections']['rosterGaps']['data']={'efemResearch':{'clubs:12':row},
-            'fmResearch':{'source':{'one':{'bookmarkEvidence':{'competition':comp}},'two':{'bookmarkEvidence':{'competition':comp}}}}}
+            'fmResearch':{url:{'one':{'bookmarkEvidence':{'schema':FM_SCHEMA,'competition':comp}},'two':{'bookmarkEvidence':{'schema':FM_SCHEMA,'competition':comp}}}}}
         assets=crest_inventory(root,doc)
         assert [a['state'] for a in assets]==['LOCAL_VALID','URL_ONLY']
         assert len(assets[0]['reviewValueRefs'])==2
+        crel=f'competition_crests/ECU/56/{digest}.png'
+        casset=root/ROSTER/crel;casset.parent.mkdir(parents=True);casset.write_bytes(png)
+        comp.update(crestFile=crel,crestSha256=digest)
+        assert crest_inventory(root,doc)[1]['state']=='LOCAL_VALID'
+        casset.write_bytes(b'wrong');assert crest_inventory(root,doc)[1]['state']=='LOCAL_INVALID'
         asset.write_bytes(b'wrong');assert crest_inventory(root,doc)[0]['state']=='LOCAL_INVALID'
     print('PASS matrix gap worklist: exact scope, verified and NA excluded, unknown applicability, candidate separation')

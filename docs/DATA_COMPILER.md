@@ -1,3 +1,7 @@
+## 14/12/2026 — RG-MATRIX-COUNTRY-DATA / RG-IMPORT-BATCH-QA: portabilità degli snapshot
+
+Le approval legacy sono confrontate per digest dei byte con terminatori LF stabili, compatibili con vecchi digest raw LF/CRLF; tutte le altre modifiche del contenuto o whitespace restano bloccanti. Il reader conserva SHA raw della sorgente; decisioni canoniche, lock/CAS, stato, mondo e publisher invariati. Il self-test native_clubs confronta la serializzazione esatta salvo CRLF di checkout (solo fixture, nessun writer modificato). Suite Python completa e matrix_query self-test PASS con fixture CRLF originale dell'archivio utente. Non prova gate CE/Windows/GP/CAR. Vedi RG PART_07. Regola permanente QA ridotta/delta in DEVELOPMENT_WORKFLOW.
+
 ## 14/12/2026 — RG-MATRIX-COUNTRY-DATA / RG-IMPORT-BATCH-QA: migrazione diagnostica e collaudo Python su snapshot reale
 
 QA 14/12 — copia ridotta verificata: 5815 elementi, 34.89 MiB compressi; tools/, data_json/, SWOS_Roster_Research/, docs/competition_research/, sorgenti/{src,include,tests,scripts}/, AGENTS.md e guide .md direttamente in docs/. Su estrazione isolata della stessa archive, con i due blob preparati e la fixture LF SHA esatta, inserter --self-test exit0 (32 righe PASS), matrix_query self-test exit0, country-sync preview 10/11 (JOR BLOCKED). Non serve trasferire asset o toolchain per questi test; non prova build, gate C integrale, Windows/GP/CAR. Sparse clone richiede comunque DNS; connettore per singoli file e log QA locale. Nessuna modifica runtime.

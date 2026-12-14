@@ -64,8 +64,14 @@ def read_section(root, country, world, section):
         raise ValueError('Invalid approval file: ' + relative)
     if section == 'clubCandidates' and not isinstance(obj.get('clubs'), list):
         raise ValueError('Invalid club candidates: ' + relative)
-    return {'state': 'PRESENT', 'path': relative,
-            'sha256': hashlib.sha256(content).hexdigest(), 'data': obj}
+    result = {'state': 'PRESENT', 'path': relative,
+              'sha256': hashlib.sha256(content).hexdigest(), 'data': obj}
+    if section == 'approval':
+        # Preserve the raw digest; allow only a checkout's LF/CRLF conversion.
+        lf = content.replace(b'\r\n', b'\n')
+        result['lfSha256'] = hashlib.sha256(lf).hexdigest()
+        result['crlfSha256'] = hashlib.sha256(lf.replace(b'\n', b'\r\n')).hexdigest()
+    return result
 
 
 def read_country_data(root, country, world):

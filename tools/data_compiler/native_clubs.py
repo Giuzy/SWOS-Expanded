@@ -598,7 +598,8 @@ def _selftest_body():
     # the formula agrees with the native data: recompute the checksum of a real native guest team
     d = json.loads((ROOT / 'data_json/worlds/2627/teams/GUESTS_AFC.json').read_text(encoding='utf-8'))
     assert all(checksum(t['players']) == t['checksum'] for t in d['teams'])
-    assert encode(d) == (ROOT / 'data_json/worlds/2627/teams/GUESTS_AFC.json').read_bytes()   # the writer reproduces the native file byte for byte
+    # Windows git archives may contain CRLF. Compare all bytes except line endings.
+    assert encode(d) == (ROOT / 'data_json/worlds/2627/teams/GUESTS_AFC.json').read_bytes().replace(b'\r\n', b'\n')
     # end to end on temporary copies: confirmed club -> guest file -> second run changes nothing; unconfirmed is blocked
     import coaches
     import packets as pk

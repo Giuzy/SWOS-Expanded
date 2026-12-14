@@ -60,7 +60,10 @@ def stored(root, country, world, legacy):
             (doc.get('schema'), doc.get('country'), doc.get('world')) != (SCHEMA, country, world) or
             'decisions' not in doc or 'legacyApprovalSha256' not in doc):
         raise ValueError('Invalid canonical country: ' + str(p))
-    if doc['legacyApprovalSha256'] != legacy.get('sha256'):
+    allowed = {legacy.get('sha256')}
+    if legacy['state'] == 'PRESENT':
+        allowed.update((legacy['lfSha256'], legacy['crlfSha256']))
+    if doc['legacyApprovalSha256'] not in allowed:
         raise ValueError('Legacy approval changed after migration; reconcile explicit decisions: ' + country)
     generate_approval(doc)
     return doc
@@ -73,7 +76,7 @@ def capture(root, country, world='2627'):
     old = stored(root, country, world, legacy)
     body = old['decisions'] if old is not None else decision_body(legacy['data'], country, world)
     doc.update(schema=SCHEMA, decisions=deepcopy(body),
-               legacyApprovalSha256=legacy.get('sha256'),
+               legacyApprovalSha256=legacy.get('lfSha256', legacy.get('sha256')),
                status='OPERATIONAL_INPUT_NOT_SPORT_CERTIFICATION')
     generate_approval(doc)
     return doc
@@ -247,6 +250,29 @@ def selftest():
         doc, changed = refresh(root, 'ECU')
         assert changed and generate_approval(doc) == app and legacy.read_bytes() == original
         assert 'approval' not in doc['sections'] and not refresh(root, 'ECU')[1]
+        legacy.write_bytes((json.dumps(app, indent=2) + '\n').encode())
+        # Whitespace edits other than LF/CRLF still require reconciliation.
+        try:
+            capture(root, 'ECU')
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Changed approval bytes accepted')
+        legacy.write_bytes(original)
+        # Simulate a previous Windows snapshot with its raw CRLF digest.
+        other = put(country_data.section_path('CHI', '2627', 'approval'), dict(app, country='CHI'))
+        raw = other.read_bytes() + b'\n'
+        other.write_bytes(raw.replace(b'\n', b'\r\n'))
+        previous, _ = refresh(root, 'CHI')
+        previous['legacyApprovalSha256'] = country_data.read_section(root, 'CHI', '2627', 'approval')['sha256']
+        path(root, 'CHI', '2627').write_text(json.dumps(previous), encoding='utf-8')
+        other.write_bytes(raw)
+        assert refresh(root, 'CHI')[1]
+        assert approval(root, 'CHI') == dict(app, country='CHI') and not refresh(root, 'CHI')[1]
+        other.write_bytes(raw.replace(b'\n', b'\r\n'))
+        assert not refresh(root, 'CHI')[1]
+        # Return the test fixture to the original country inventory.
+        other.unlink(); path(root, 'CHI', '2627').unlink()
         assert approved_countries(root) == ['ECU']
         assert capture(root, 'ECU', '9697')['matrix']['rows'] == [oldrow]
         with operation(root, 'ECU'):

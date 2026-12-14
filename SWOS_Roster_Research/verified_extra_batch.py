@@ -129,10 +129,14 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             reject('MISSING_VERIFIED_EVIDENCE'); continue
         candidate = norm(p.get('candidateName', ''))
         observations = observed.get(key, set())
-        # A successfully imported provider ID can outlive its nominal
-        # candidate group. Only the exact stored source/club/name and an
-        # explicit reviewed association can yield a no-op without that group.
-        consumed = not observations and key[1:] in existing_sources
+        # Existing-player binding is explicitly reviewed, not a missing-name
+        # candidate. A consumed provider group may also be absent. Both need
+        # the reviewed association and exact active native identity below.
+        # New players still require the nominal observation.
+        consumed = not observations and (key[1:] in existing_sources or
+            (isinstance(p.get('existingPlayerUuid'),str) and bool(p['existingPlayerUuid']) and
+             isinstance(p.get('expectedNativeName'),str) and bool(p['expectedNativeName']) and
+             isinstance(p.get('_reviewCountry'),str)))
         if not candidate or (not consumed and
                 (len(observations) != 1 or next(iter(observations))[0] != candidate)):
             reject('SOURCE_ID_OR_CANDIDATE_MISMATCH'); continue
@@ -176,6 +180,8 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
             reject('OVERLAY_FILE_MISMATCH'); continue
         if provider_key in existing_sources:
             status = existing_source_status(existing_sources[provider_key], uid, p, norm)
+            if 'existingPlayerUuid' in p and existing_sources[provider_key][1]!=p['existingPlayerUuid']:
+                reject('EXISTING_PLAYER_UUID_MISMATCH'); continue
             if status == 'SOURCE_ALREADY_PRESENT':
                 record = existing_records[provider_key]
                 fields = {'position':p.get('position'), 'shirt_number':p.get('shirt'),
@@ -207,6 +213,42 @@ def plan(team_docs, extra_docs, candidate_docs, national_records, pool_names, pr
                 or not re.fullmatch(r"[A-Z0-9 .'-]+", game) or type(role) is not int or not 0 <= role <= 7
                 or type(shirt) is not int or not 1 <= shirt <= 99 or fifa not in national):
             reject('INVALID_PLAYER_FIELDS'); continue
+        if 'existingPlayerUuid' in p:
+            # Explicit reviewed identity join; never infer a person from a
+            # name or attach a provider ID to a TEST slot. Retain all native
+            # fields, UUID, checksum and any existing provenance.
+            squad = roster + extras
+            slots = [i for i,x in enumerate(squad) if x['uuid']==p['existingPlayerUuid']]
+            if len(slots)!=1:
+                reject('EXISTING_PLAYER_UUID_MISMATCH'); continue
+            slot = slots[0]; old_player = squad[slot]
+            if (old_player['player_name']=='TEST' or re.match(r'^(TEST|RESERVE)(?:\s|$)',old_player['player_name'],re.I)
+                    or old_player['player_name']!=p.get('expectedNativeName')
+                    or old_player['position']!=role or old_player['shirt_number']!=shirt
+                    or old_player['nationality']!=national[fifa]):
+                reject('EXISTING_PLAYER_FIELDS_REVIEW'); continue
+            research = old_player.get('research',{})
+            if research.get('source') or research.get('source_id'):
+                reject('EXISTING_PLAYER_SOURCE_REVIEW'); continue
+            if slot<16 and team_changes is None:
+                reject('BASE_BINDING_REQUIRES_TEAM_PLAN'); continue
+            player = deepcopy(old_player)
+            player['research'] = dict(research, source=provider_key[0],source_id=provider_key[1],
+                full_name=full,fifa=fifa,membership_cutoff=CUTOFF,identity_evidence=p['identityEvidence'],
+                membership_evidence=p['membershipEvidence'],sources=list(p['sources']))
+            if slot<16:
+                if file not in team_out:team_out[file]=deepcopy(team_docs[file])
+                target=next(r for r in team_out[file]['teams'] if r['uuid']==uid)
+                target['players'][slot]=player
+            else:
+                if file not in changed:changed[file]=deepcopy(source_overlay)
+                dest=next(r for r in changed[file]['teams'] if r['uuid']==uid)
+                dest['extra_players'][slot-16]=player
+            register_source(existing_sources,provider_key,uid,player['uuid'],full,player['player_name'])
+            existing_records[provider_key]=player
+            used_sources.add(provider_key)
+            outcomes.append((key,'EXISTING_IDENTITY_BOUND'))
+            continue
         if {norm(full), norm(game), candidate} & names:
             reject('NAME_ALREADY_PRESENT_OR_HOMONYM'); continue
         # Surname hits are review leads, not proof of the same person.
@@ -424,6 +466,24 @@ def selftest():
     for record in full['ENG.json']['teams'][0]['extra_players']:
         record.pop('research', None)
     assert plan(teams, full, candidates, nationals, [], [a])[1][0][1] == 'ROSTER_FULL'
+    # Reviewed provider binding to a real existing slot, without replacing it.
+    bindteams=deepcopy(teams); bindrow=bindteams['ENG.json']['teams'][0]
+    bindrow['players'][0].update(nationality=8,position=6,shirt_number=30)
+    bindrow['checksum']=checksum(bindrow['players'])
+    proof_bind=dict(a,existingPlayerUuid=bindrow['players'][0]['uuid'],expectedNativeName='BASE 0')
+    binding={}; before_bind=deepcopy(bindteams)
+    ex,rs=plan(bindteams,extras,candidates,nationals,[],[proof_bind],team_changes=binding)
+    assert not ex and rs[0][1]=='EXISTING_IDENTITY_BOUND' and bindteams==before_bind
+    actual=binding['ENG.json']['teams'][0]
+    assert actual['checksum']==bindrow['checksum'] and actual['players'][1:]==bindrow['players'][1:]
+    assert {k:v for k,v in actual['players'][0].items() if k!='research'}==bindrow['players'][0]
+    assert plan(binding,extras,candidates,nationals,[],[proof_bind])[1][0][1]=='SOURCE_ALREADY_PRESENT'
+    isolated={}
+    assert plan(bindteams,extras,{},nationals,[],[dict(proof_bind,_reviewCountry='ENG')],team_changes=isolated)[1][0][1]=='EXISTING_IDENTITY_BOUND'
+    assert plan(bindteams,extras,{},nationals,[],[dict(proof_bind,_reviewCountry='ITA')],team_changes={})[1][0][1]=='ASSOCIATION_OR_FILE_MISMATCH'
+    assert plan(bindteams,extras,{},nationals,[],[proof_bind],team_changes={})[1][0][1]=='SOURCE_ID_OR_CANDIDATE_MISMATCH'
+    assert plan(bindteams,extras,candidates,nationals,[],[dict(proof_bind,expectedNativeName='WRONG')],team_changes={})[1][0][1]=='EXISTING_PLAYER_FIELDS_REVIEW'
+    assert plan(binding,extras,candidates,nationals,[],[dict(proof_bind,existingPlayerUuid='wrong')])[1][0][1]=='EXISTING_PLAYER_UUID_MISMATCH'
     # Two sequential TEST replacements exercise current base/overlay checksums.
     test_teams = deepcopy(teams)
     test_row = test_teams['ENG.json']['teams'][0]

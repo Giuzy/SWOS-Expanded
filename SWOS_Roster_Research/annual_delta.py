@@ -82,6 +82,24 @@ def compare_player_indexes(old,new):
     return result
 
 
+def unmatched_player_observations(old,new):
+    """Provider IDs present in one snapshot only, never entrants/departures.
+
+    Compare global provider identity sets before routing rows to countries, so
+    a cross-border observation is not a new person or a retirement.
+    """
+    result=defaultdict(lambda:{'newlyObserved':[],'notReobserved':[]})
+    for key in sorted(set(old)^set(new)):
+        added=key in new;record=(new if added else old)[key]
+        side='newlyObserved' if added else 'notReobserved'
+        row={'source':key[0],'sourceId':key[1],
+             'names':sorted(record['names']),'memberships':[list(m) for m in sorted(record['memberships'])],
+             'observedFields':{k:sorted(v) for k,v in sorted(record['fields'].items())},
+             'scope':'NEW_SOURCE_OBSERVATION_NOT_NEW_REGISTRATION' if added else 'NOT_REOBSERVED_NOT_DEPARTURE'}
+        for country in sorted({m[0] for m in record['memberships']}):result[country][side].append(row)
+    return result
+
+
 def player_changes(before,after):
     return compare_player_indexes(player_index(before),player_index(after))
 
@@ -186,7 +204,9 @@ def plan_delta(root,year,*,scope):
             raise ValueError("Annual roster delta source year mismatch")
         old=indexed_targets(previous_data,year-1)
         new=indexed_targets(current_data,year)
-        players=player_changes(old,new)
+        old_players,new_players=player_index(old),player_index(new)
+        players=compare_player_indexes(old_players,new_players)
+        unmatched=unmatched_player_observations(old_players,new_players)
         for country in sorted(set(old)|set(new)):
             baseline = country in old and country in new
             result=compare(old[country],new[country]) if baseline else {
@@ -194,12 +214,14 @@ def plan_delta(root,year,*,scope):
             # Missing whole country/edition never manufactures a list of exits.
             plans[b/"annual_delta"/"clubs"/(country+".json")]=dict(result,country=country,previousYear=year-1,researchYear=year,
                 playerObservationChanges=players.get(country,[]),
+                playerObservationAvailability=unmatched.get(country,{'newlyObserved':[],'notReobserved':[]}),
                 scope="Partial source observations; absence is not departure, dissolution or transfer")
         old_gaps=previous_data.get("existing_club_gaps",{})
         new_gaps=current_data.get("existing_club_gaps",{})
         old_index=native_observation_index(old_gaps,year-1)
         new_index=native_observation_index(new_gaps,year)
         native_changes=compare_player_indexes(old_index,new_index)
+        native_unmatched=unmatched_player_observations(old_index,new_index)
         old_ids,new_ids=by_native_club(old_index),by_native_club(new_index)
         grouped={}
         for uid,owner in sorted(new_gaps.items()):
@@ -216,8 +238,8 @@ def plan_delta(root,year,*,scope):
             else:
                 row['comparisonStatus']='NO_PREVIOUS_VALID_OBSERVATIONS' if not p else 'NO_CURRENT_VALID_OBSERVATIONS'
             grouped.setdefault(code,[]).append(row)
-        for country in sorted(set(grouped)|set(native_changes)):
-            plans[b/"annual_delta"/"existing_clubs"/(country+".json")]={"country":country,"researchYear":year,"previousYear":year-1,"scope":"Research observations only; 2026 extras baseline is not a complete roster","clubs":grouped.get(country,[]),"playerObservationChanges":native_changes.get(country,[])}
+        for country in sorted(set(grouped)|set(native_changes)|set(native_unmatched)):
+            plans[b/"annual_delta"/"existing_clubs"/(country+".json")]={"country":country,"researchYear":year,"previousYear":year-1,"scope":"Research observations only; 2026 extras baseline is not a complete roster","clubs":grouped.get(country,[]),"playerObservationChanges":native_changes.get(country,[]),"playerObservationAvailability":native_unmatched.get(country,{"newlyObserved":[],"notReobserved":[]})}
     previous=a/"competition_candidates";current=b/"competition_candidates"
     if scope=='competitions' and previous.exists() and current.exists():
         files=lambda folder:{p.stem:p for p in folder.glob('*.json') if re.fullmatch(r'[A-Z]{3}',p.stem)}
@@ -272,6 +294,11 @@ def review_country(root,year,country):
         plans=plan_delta(root,year,scope=scope)
         reports=[{'kind':p.parent.name,'data':v} for p,v in sorted(plans.items()) if v['country']==country]
         result['sections'][scope]={'state':'OBSERVATIONS_FOR_REVIEW' if reports else 'NO_COUNTRY_OBSERVATIONS','reports':reports}
+    from native_identity_review import native_inventory, annual_baseline
+    from annual_registration import plan_edition, country_projection
+    inventory=native_inventory(root)
+    result['nativeBaseline']=annual_baseline(inventory,country,result['sections']['rosters']['reports'])
+    result['verifiedRegistrations']=country_projection(plan_edition(root,year,inventory),country)
     return result
 
 
@@ -305,6 +332,10 @@ def competition_index(file,year,country):
     return groups
 
 def selftest():
+    from native_identity_review import selftest as native_selftest
+    native_selftest()
+    from annual_registration import selftest as registration_selftest
+    registration_selftest()
     a={("TM","1"):{"name":"Old","players":[{"sourceId":"7"}],"memberships":[{"competitionId":"L"}]}}
     b={("TM","1"):{"name":"New","players":[{"sourceId":"8"}],"memberships":[{"competitionId":"M"}]}}
     c=compare(a,b)["changedObservations"][0]
@@ -330,6 +361,11 @@ def selftest():
     changed=deepcopy(x);changed['players'][0]['profileObservations']=[{'kind':'nationality','value':'Italy'}]
     assert player_changes(old,{'ENG':{('TM','1'):changed}})['ENG'][0]['observedFieldChanges']=={'nationality':{'before':[],'after':['Italy']}}
     assert player_changes(old,{})=={}
+    unmatched=unmatched_player_observations(player_index(old),player_index({}))
+    assert unmatched['ENG']['notReobserved'][0]['scope']=='NOT_REOBSERVED_NOT_DEPARTURE'
+    assert not unmatched_player_observations(player_index(old),player_index(new))
+    fresh=unmatched_player_observations({},player_index(new))
+    assert fresh['ITA']['newlyObserved'][0]['scope']=='NEW_SOURCE_OBSERVATION_NOT_NEW_REGISTRATION'
     changed=deepcopy(x);changed['source']='OFB';changed['players'][0]['source']='OFB'
     assert player_changes(old,{'ENG':{('OFB','1'):changed}})=={}
     from uuid import uuid4

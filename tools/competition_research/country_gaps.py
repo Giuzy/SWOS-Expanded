@@ -222,10 +222,17 @@ def build(root, country, world='2627'):
             errors.extend({'domain':domain,'path':str(p.relative_to(root)),'reason':e} for p,e in bad)
     result=project(doc,reviewed,errors)
     result['crestAssets']=crest_inventory(root,doc)
+    if world=='2627':
+        roster_folder=str(root/'SWOS_Roster_Research')
+        if roster_folder not in sys.path:sys.path.insert(0,roster_folder)
+        from native_identity_review import native_inventory, binding_leads
+        result['identityBindingCandidates']=binding_leads(native_inventory(root),country,doc['sections']['rosterGaps']['data'] or {})
     return result
 
 
 def selftest():
+    roster_folder=str(Path(__file__).resolve().parents[2]/'SWOS_Roster_Research')
+    if roster_folder not in sys.path:sys.path.insert(0,roster_folder)
     row={'row':1,'name':'A','fields':{'name':'V','identity':'V','format':'P','movement':'NA','july1':'?'}}
     old={'row':2,'fields':{'july1':'NA','movement':'V'}}
     empty={'state':'MISSING_FILE','path':None,'data':None}

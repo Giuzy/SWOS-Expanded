@@ -243,7 +243,7 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
                     sys.path.insert(0,str(root/'SWOS_Roster_Research'))
                     import verified_extra_batch as veb
                     _,outcomes=veb.prepare(root,proof)
-                    lines=[str(s) for _,s in outcomes if s not in ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','SOURCE_ALREADY_PRESENT')]
+                    lines=[str(s) for _,s in outcomes if s not in ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','EXISTING_IDENTITY_BOUND','SOURCE_ALREADY_PRESENT')]
                     if not lines:
                         lines=['NESSUN BLOCCO NEL PIANO EXTRA DEL SINGOLO GIOCATORE.']
                 else:

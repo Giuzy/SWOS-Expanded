@@ -105,7 +105,7 @@ def unique_fields(observations):
     return {k:next(iter(v)) for k,v in vals.items() if len(v)==1}
 
 
-def table_rows(snapshots, kind, name_header, aliases):
+def table_rows(snapshots, kind, name_header, aliases, *, loan_sink=None):
     for page in snapshots:
         for table in page.get('tables',[]):
             if not table:continue
@@ -120,7 +120,15 @@ def table_rows(snapshots, kind, name_header, aliases):
                 ident,url=next(iter(links.items()));items=[]
                 contexts={k:header_key(c.get('text','')) for k,c in zip(headers,row)}
                 if contexts.get('gender') in ('female','women','woman') or contexts.get('squad') in ('youth','under 19','under 21','reserve','reserves','b team'):continue
-                if kind=='players' and any(contexts.get(k) and contexts[k] not in ('no','none','-','n/a') for k in ('loan from','loan to','on loan')):continue
+                loan_fields=('loan from','loan to','on loan','loan expires','loan end')
+                if kind=='players' and any(contexts.get(k) and contexts[k] not in ('no','none','-','n/a') for k in loan_fields):
+                    if loan_sink is not None:
+                        # Keep explicit raw labels/links, not an inferred owning or registered club.
+                        facts=[{'field':key,'value':c.get('text',''),'links':list(c.get('links',[]))}
+                               for key,c in zip(headers,row) if key in loan_fields or key in ('club','team','contract','contract expires')]
+                        loan_sink.append({'source':'EFEM','sourceId':ident,'name':name,'profileUrl':url,
+                                          'fields':facts,'version':VERSION,'scope':'LOAN_OBSERVATION_NOT_REGISTRATION_OR_RETURN'})
+                    continue
                 for key,c in zip(headers,row):
                     dst=aliases.get(key)
                     if not dst:continue
@@ -226,7 +234,7 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         raise ValueError('Origine archivio non riconosciuta')
     target=scoped_target(target);aliases=aliases or {}
     own=deepcopy(cp.data.get('efemResearch',{}).get(code,{}));batch=Batch({'efemResearch':{code:own}})
-    notes=[];clubs={};people=defaultdict(list);staff=defaultdict(list);managers={};crests={};bad_clubs=set()
+    notes=[];clubs={};people=defaultdict(list);staff=defaultdict(list);managers={};crests={};bad_clubs=set();loans=defaultdict(list)
     selected_ids={str(t.get('id')) for t in obj.get('targets',[]) if uid(t.get('url',''),'clubs')==str(t.get('id'))}
     for cid,url,name,values,cell in table_rows((obj.get('listing') or {}).get('pages',[]) if nation else [],'clubs','club',CLUB_MAP):
         if selected_ids and cid not in selected_ids:continue
@@ -252,7 +260,7 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         if head is not None:imgs.extend({'alt':i.attrs.get('alt',''),'url':urljoin(url,i.attrs.get('src',''))} for i in head.walk('img'))
         crest=crest_candidate({'images':imgs},cid,name)
         if crest:crests[cid]=crest
-        for pid,purl,pname,fields,_ in table_rows(pages(c,'Players'),'players','name',PLAYER_MAP):
+        for pid,purl,pname,fields,_ in table_rows(pages(c,'Players'),'players','name',PLAYER_MAP,loan_sink=loans[cid]):
             people[pid].append((cid,purl,pname,fields))
         for sid,surl,sname,fields,_ in table_rows(pages(c,'Staff'),'staff','name',STAFF_MAP):
             staff[cid].append((sid,surl,sname,fields))
@@ -304,6 +312,14 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
                         if stored_crest(out,rel,digest,code,cid) and not stored_crest(out,selected(own['clubs:'+cid],'crestFile'),selected(own['clubs:'+cid],'crestSha256'),code,cid):
                             put(batch,code,'clubs',cid,url,{'crestFile':rel,'crestSha256':digest},'EFEM')
                 except (OSError,ValueError) as e:notes.append('Stemma '+cid+': '+str(e))
+    loan_ids=set()
+    for cid in sorted(accepted):
+        if not loans.get(cid):continue
+        records=own['clubs:'+cid].setdefault('bookmarkLoanObservations',[])
+        for row in loans[cid]:
+            fact=dict(row,listingClubSourceId=cid,listingClubUrl=clubs[cid][0],archiveSha256=sha,country=code)
+            if fact not in records:records.append(fact)
+            loan_ids.add(row['sourceId'])
     profiles=defaultdict(list)
     for p in obj.get('profiles',[]):
         kind=p.get('kind');pid=str(p.get('id',''))
@@ -331,6 +347,8 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         for group,attrs in groups.items():values[group]=json.dumps(attrs,ensure_ascii=False,sort_keys=True)
         return values,(next(iter(urls)) if len(urls)==1 else None)
     for pid,rows in people.items():
+        if pid in loan_ids:
+            notes.append('Prestito/registrazione da verificare '+pid);continue
         pairs={(cid,norm(name)) for cid,_,name,_ in rows}
         if len(pairs)!=1:
             notes.append('Conflitto UID giocatore '+pid);continue
@@ -531,6 +549,7 @@ def worklist(cp,code,country,target,out,aliases=None,root=None):
     path=Path(out)/'sources'/'bookmark_gaps'/f'{code}.json'
     document={'schema':'SWOS_GAP_WORKLIST_V1','edition':VERSION,'country':code,'countryName':country,'scope':'ONLY_RESIDUAL_CATALOGUE_RESEARCH_GAPS_NOT_NATIVE_BINDING','producer':'SWOS_IMPORTER','fieldVocabulary':'EFEM_RESEARCH_V1','catalogueTargets':sorted({t['name'] for t in target['targets'].values()}),'entities':entities}
     document['nativeRosterGaps']=native_roster_gaps(target)
+    document['loanReview']=[obs for cid in sorted(allowed) for obs in own.get('clubs:'+cid,{}).get('bookmarkLoanObservations',[])]
     if root is not None:
         import sys
         folder=str(Path(root).resolve()/'tools/competition_research')
@@ -595,6 +614,15 @@ def selftest():
         except ValueError:pass
         else:raise AssertionError('wrong nation accepted')
         assert cp.data==old
+        loan_obj=deepcopy(obj);table=loan_obj['clubs'][0]['sections']['Players']['pages'][0]['tables'][0]
+        table[0].append(cell('Loan From'));table[1].append(cell('No'))
+        table.append([cell('Loan Player',[url('players','8','Loan-Player')]),cell('Jordan'),cell('ST'),cell('22'),cell('£10'),cell('Beta',[c2])])
+        merge_archive(cp,'JOR','Jordan',loan_obj,'loan-fixture',out,target)
+        own=cp.data['efemResearch']['JOR'];assert 'players:8' not in own
+        loan=own['clubs:42']['bookmarkLoanObservations'][0]
+        assert loan['sourceId']=='8' and loan['fields'][0]['value']=='Beta' and loan['listingClubSourceId']=='42'
+        prior=deepcopy(cp.data);merge_archive(cp,'JOR','Jordan',loan_obj,'loan-fixture',out,target);assert cp.data==prior
+        review=json.loads(worklist(cp,'JOR','Jordan',target,out).read_bytes());assert review['loanReview']==[loan]
         obs={'schema':'SWOS_GAP_WORKLIST_V1','edition':VERSION,'country':'JOR','observations':[
             {'key':'club:42','field':'wageBudget','value':'£500','source':'FM_BLOG','url':'https://www.footballmanagerblog.org/database/fm27/clubs/42-Alpha','sourceEntityId':'42','asOf':'FM27','identityEvidence':'Alpha Jordan'},
             {'key':'club:42','field':'ca','value':'99','source':'FM_BLOG','url':'https://www.footballmanagerblog.org/database/fm27/clubs/42-Alpha','sourceEntityId':'42','asOf':'FM27','identityEvidence':'Alpha Jordan'}]}

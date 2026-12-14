@@ -139,7 +139,7 @@ def prepare_for_clubs(club_keys, out):
     docs, outcomes = veb.prepare(ROOT, proofs)
     out.extend('ROSE CONTESTUALI %s: %s' % (key, status) for key, status in outcomes)
     out.append('RESULT ROSE CONTESTUALI | club=%d | giocatori V=%d | aggiunte/sostituzioni pianificate=%d | file=%d' %
-               (len(club_keys), len(proofs), sum(s in ('APPEND_PREPARED', 'BASE_TEST_REPLACED', 'EXTRA_TEST_REPLACED') for _, s in outcomes), len(docs)))
+               (len(club_keys), len(proofs), sum(s in ('APPEND_PREPARED', 'BASE_TEST_REPLACED', 'EXTRA_TEST_REPLACED', 'EXISTING_IDENTITY_BOUND') for _, s in outcomes), len(docs)))
     return {str(k).replace('\\', '/'): publish_files.encode(v) for k, v in docs.items()}
 
 
@@ -169,7 +169,7 @@ def report(match, apply, audit=None, country_scope=None, years=2):
         import verified_extra_batch as veb
         docs, outcomes = veb.prepare(ROOT, proofs)
     blocked = ['%s: %s' % (key,status) for key,status in outcomes if status not in
-               ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','SOURCE_ALREADY_PRESENT')]
+               ('APPEND_PREPARED','BASE_TEST_REPLACED','EXTRA_TEST_REPLACED','EXISTING_IDENTITY_BOUND','SOURCE_ALREADY_PRESENT')]
     if audit is not None:
         audit.extend(blocked)
     # Explicit reviewed records take precedence; do not bypass their conflicts

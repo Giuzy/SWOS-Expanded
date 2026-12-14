@@ -58,21 +58,32 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps","annual-review","annual-registration"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
     p.add_argument("--country")
-    p.add_argument("--year",type=int,help="research edition for annual-review, separate from game world")
+    p.add_argument("--year",type=int,help="research edition for annual-review/annual-registration, separate from game world")
     p.add_argument("--mode",choices=("legacy","operational"),default="operational")
     p.add_argument("--field")
     p.add_argument("--limit",type=int,default=20)
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--full",action="store_true")
-    p.add_argument("--apply",action="store_true",help="persist only country-sync; never publish game data")
+    p.add_argument("--apply",action="store_true",help="persist country-sync or derived annual-registration; never publish game data")
     a=p.parse_args()
-    if a.apply and a.command!="country-sync":p.error("--apply requires country-sync")
-    if a.year is not None and a.command!="annual-review":p.error("--year requires annual-review")
+    if a.apply and a.command not in ("country-sync","annual-registration"):p.error("--apply requires country-sync or annual-registration")
+    if a.year is not None and a.command not in ("annual-review","annual-registration"):p.error("--year requires annual-review or annual-registration")
+    if a.command=="annual-registration":
+        if a.target or a.country or a.year is None or a.world:p.error("annual-registration requires --year and all countries, without --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-registration requires repository sources")
+        root=Path(__file__).resolve().parents[2]
+        folder=str(root/'SWOS_Roster_Research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        from annual_registration import publish_edition
+        result=publish_edition(root,a.year,apply=a.apply)
+        emit(result)
+        if result['publication']=='NOT_PUBLISHED':raise SystemExit(2)
+        return
     if a.command=="annual-review":
         if not a.target or a.year is None or a.world:p.error("annual-review requires FIFA code and --year, without --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("annual-review requires repository sources")

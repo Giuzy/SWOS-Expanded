@@ -6,6 +6,8 @@ from efem_bookmark import club_header, country_matches, title, uid, norm
 
 # Browser-generated names (including Edge's numbered duplicate downloads).
 PREFIXES = ('efem_', 'swos_lacune_', 'swos_gap_worklist_')
+# Tracked importer reference, not a browser archive despite its prefix.
+INTERNAL_REFERENCES = {'docs/competition_research/efem_club_route_leads.json'}
 SKIP_DIRS = {'.git', '.venv', 'venv', 'node_modules', '__pycache__', '.cache',
              '.vs', '.idea', '.compiler_backups', 'build', 'bookmark_gaps'}
 
@@ -30,6 +32,8 @@ def archive_paths(root):
         for name in files:
             low = name.casefold()
             path = folder / name
+            if path.relative_to(root).as_posix().casefold() in INTERNAL_REFERENCES:
+                continue
             if low.startswith(PREFIXES) and low.endswith(('.json', '.gz')) and inside(path) and path.is_file():
                 found.append(path)
     # Standard EFEM exports must precede complementary worklists, independent of folders.
@@ -80,6 +84,9 @@ def selftest():
             p.parent.mkdir()
             p.write_bytes(b.read_bytes())
         (root / 'unrelated.json').write_text('{}')
+        reference = root / 'docs/competition_research/EFEM_CLUB_ROUTE_LEADS.json'
+        reference.parent.mkdir(parents=True)
+        reference.write_text('{}')
         try:
             (root / 'EFEM_link.json').symlink_to(c)
         except (OSError, NotImplementedError):

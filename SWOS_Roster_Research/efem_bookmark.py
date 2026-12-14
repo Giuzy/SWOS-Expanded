@@ -395,6 +395,24 @@ COMPLEMENT_HOSTS={'EFEM':'efem.club','FM_BLOG':'footballmanagerblog.org','FM_INS
     'SOCCERWAY':'soccerway.com','KIT_ARCHIVE':'footballkitarchive.com','WIKIDATA':'wikidata.org','OFFICIAL':None}
 
 
+def complement_plan(obj):
+    """Return exact requested entity/field pairs, or None for legacy envelopes."""
+    if 'entities' not in obj:
+        return None
+    if not isinstance(obj['entities'],list):
+        raise ValueError('Invalid complement plan entities')
+    plan={}
+    for e in obj['entities']:
+        if not isinstance(e,dict) or not isinstance(e.get('key'),str) or not e['key']:
+            raise ValueError('Invalid complement plan key')
+        key=e['key'];key='clubs:'+key[5:] if key.startswith('club:') else key
+        gaps=e.get('gaps')
+        if key in plan or not isinstance(gaps,list) or any(not isinstance(k,str) for k in gaps):
+            raise ValueError('Duplicate or invalid complement plan gaps: '+key)
+        plan[key]=dict(e,gaps={COMPLEMENT_FIELDS.get(k,k) for k in gaps})
+    return plan
+
+
 def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
     """Import the earlier complementary favorite's evidence into the same Store.
     Exact FM/EFEM UID + current edition + matching name evidence can fill allowed
@@ -406,7 +424,7 @@ def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
     own=deepcopy(cp.data.get('efemResearch',{}).get(code,{}));batch=Batch({'efemResearch':{code:own}})
     clubs={r['id']:('',selected(r,'name'),{}) for r in own.values() if r['kind']=='clubs' and present(selected(r,'name'))}
     scope=allowed_clubs(cp,code,scoped_target(target),clubs,aliases or {})
-    entities={e.get('key'):e for e in obj.get('entities',[]) if isinstance(e,dict)}
+    entities=complement_plan(obj)
     added=held=ignored=0
     for o in obj.get('observations',[]):
         if not isinstance(o,dict):ignored+=1;continue
@@ -414,6 +432,8 @@ def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
         row=own.get(key);kind=row.get('kind') if row else None
         if not row or (kind=='clubs' and row['id'] not in scope) or (kind=='players' and selected(row,'clubSourceId') not in scope):ignored+=1;continue
         field=COMPLEMENT_FIELDS.get(o.get('field'),o.get('field'))
+        if entities is not None and (key not in entities or field not in entities[key]['gaps']):
+            ignored+=1;continue
         source=o.get('source')
         allowed=set(CLUB_FIELDS if kind=='clubs' else PLAYER_FIELDS) if source=='EFEM' else (FM_CLUB if kind=='clubs' else FM_PLAYER|{'dateOfBirth','height','weight','foot'})
         if not isinstance(field,str) or field not in allowed or field in ('clubSourceId','squadAssignment','managerRecordId','crestFile','crestSha256','managerStaffId','managerBirth') or present(selected(row,field)):
@@ -427,8 +447,10 @@ def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
         except ValueError:ignored+=1;continue
         sid=o.get('sourceEntityId');asof=o.get('asOf');proof=o.get('identityEvidence')
         if not all(present(v) for v in (sid,asof,proof)):ignored+=1;continue
-        e=entities.get(o.get('key'),{});name=selected(row,'name')
+        e=(entities or {}).get(key,{});name=selected(row,'name')
         if present(e.get('name')) and norm(e['name'])!=norm(name):ignored+=1;continue
+        if kind=='players' and e.get('clubSourceId') is not None and str(e['clubSourceId'])!=selected(row,'clubSourceId'):
+            ignored+=1;continue
         # Never turn external market values or ratings into EFEM values.
         exact=(str(sid)==row['id'] and norm(name) in norm(proof))
         same_club=(kind=='clubs' or (present(selected(row,'club')) and norm(selected(row,'club')) in norm(proof)))
@@ -446,7 +468,7 @@ def merge_complement(cp,code,country,obj,sha,out,target,aliases=None):
     return added,held,ignored
 
 
-def worklist(cp,code,country,target,out,aliases=None):
+def worklist(cp,code,country,target,out,aliases=None,root=None):
     own=cp.data.get('efemResearch',{}).get(code,{});entities=[];target=scoped_target(target);aliases=aliases or {}
     clubs={r['id']:('',selected(r,'name'),{}) for r in own.values() if r['kind']=='clubs' and present(selected(r,'name'))}
     allowed=allowed_clubs(cp,code,target,clubs,aliases)
@@ -475,7 +497,14 @@ def worklist(cp,code,country,target,out,aliases=None):
         if any(name in labels for labels in allowed.values()):continue
         entities.append({'key':'catalogue:'+name,'kind':'clubLead','name':name,'gaps':['identity','roster'],'sourcesByField':{'identity':source_order('clubs','roster'),'roster':source_order('clubs','roster')}})
     path=Path(out)/'sources'/'bookmark_gaps'/f'{code}.json'
-    atomic(path,{'schema':'SWOS_GAP_WORKLIST_V1','edition':VERSION,'country':code,'countryName':country,'scope':'ONLY_RESIDUAL_CATALOGUE_RESEARCH_GAPS_NOT_NATIVE_BINDING','producer':'SWOS_IMPORTER','fieldVocabulary':'EFEM_RESEARCH_V1','catalogueTargets':sorted({t['name'] for t in target['targets'].values()}),'entities':entities})
+    document={'schema':'SWOS_GAP_WORKLIST_V1','edition':VERSION,'country':code,'countryName':country,'scope':'ONLY_RESIDUAL_CATALOGUE_RESEARCH_GAPS_NOT_NATIVE_BINDING','producer':'SWOS_IMPORTER','fieldVocabulary':'EFEM_RESEARCH_V1','catalogueTargets':sorted({t['name'] for t in target['targets'].values()}),'entities':entities}
+    if root is not None:
+        import sys
+        folder=str(Path(root).resolve()/'tools/competition_research')
+        if folder not in sys.path:sys.path.insert(0,folder)
+        import country_gaps
+        document['matrixGaps']=country_gaps.build(root,code)
+    atomic(path,document)
     print('RESULT EFEM GAP WORKLIST',code,len(entities),'entities',sum(len(e['gaps']) for e in entities),'fields',path,flush=True)
     return path
 
@@ -533,6 +562,22 @@ def selftest():
         assert merge_complement(cp,'JOR','Jordan',obs,'test',out,target)==(1,0,1)
         assert selected(cp.data['efemResearch']['JOR']['clubs:42'],'wageBudget')=='£500'
         assert selected(cp.data['efemResearch']['JOR']['clubs:42'],'ca') is None
+        # A returning worklist may only fill its requested, still-missing fields.
+        requested=dict(w,observations=[dict(obs['observations'][0],field='stadiumCapacity',value='1000')])
+        requested['entities']=[dict(e,gaps=['wageBudget']) for e in w['entities']]
+        prior=deepcopy(cp.data)
+        assert merge_complement(cp,'JOR','Jordan',requested,'test',out,target)==(0,0,1)
+        assert cp.data==prior
+        requested['entities']=[dict(e,gaps=['stadiumCapacity']) for e in w['entities']]
+        assert merge_complement(cp,'JOR','Jordan',requested,'test',out,target)==(1,0,0)
+        prior=deepcopy(cp.data)
+        assert merge_complement(cp,'JOR','Jordan',requested,'test',out,target)==(0,0,1)
+        assert cp.data==prior
+        requested['entities'].append(dict(requested['entities'][0]))
+        try:merge_complement(cp,'JOR','Jordan',requested,'test',out,target)
+        except ValueError:pass
+        else:raise AssertionError('duplicate gap key accepted')
+        assert cp.data==prior
         # No catalogue candidate may override an active target scope.
         assert set(scoped_target(target)['targets'])=={'native:a'}
     print('PASS EFEM bookmark: scope, partial archive, profile, GZIP, field gap, no-op, edition and source guards')

@@ -69,9 +69,9 @@ def stored(root, country, world, legacy):
     return doc
 
 
-def capture(root, country, world='2627'):
+def capture(root, country, world='2627', *, include_bookmark=True):
     """Refresh source data, without promoting any field or rewriting evidence."""
-    doc = country_data.read_country_data(root, country, world)
+    doc = country_data.read_country_data(root, country, world, include_bookmark=include_bookmark)
     legacy = doc['sections'].pop('approval')
     old = stored(root, country, world, legacy)
     body = old['decisions'] if old is not None else decision_body(legacy['data'], country, world)

@@ -58,7 +58,7 @@ def status_selftest():
     assert label(dict(row,operationalFields=incomplete),"operational")["status"]=="INCOMPLETA_RESEARCH_ADVANCED"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync"))
+    p.add_argument("command",choices=("summary","progress","country","missing","next","show","validate","self-test","evidence","readiness","country-data","country-sync","country-gaps"))
     p.add_argument("target",nargs="?")
     p.add_argument("--matrix",type=Path,default=MATRIX)
     p.add_argument("--world",choices=("9697","2627"))
@@ -71,6 +71,11 @@ def main():
     p.add_argument("--apply",action="store_true",help="persist only country-sync; never publish game data")
     a=p.parse_args()
     if a.apply and a.command!="country-sync":p.error("--apply requires country-sync")
+    if a.command=="country-gaps":
+        if not a.target or not a.world:p.error("country-gaps needs FIFA code and --world")
+        if a.matrix.resolve()!=MATRIX.resolve():p.error("country-gaps requires repository matrix")
+        import country_gaps
+        emit(country_gaps.build(Path(__file__).resolve().parents[2],a.target.upper(),a.world));return
     if a.command=="country-sync":
         if not a.target or not a.world:p.error("country-sync requires FIFA code or approved and --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("country-sync requires repository matrix")
@@ -83,7 +88,9 @@ def main():
         if any(r["status"]=="BLOCKED" for r in result):raise SystemExit(2)
         return
     if not 1<=a.limit<=100 or a.offset<0:p.error("limit 1..100; non-negative offset")
-    if a.command=="self-test":selftest();status_selftest();country_data.selftest();country_operational.selftest();print("PASS");return
+    if a.command=="self-test":
+        import country_gaps
+        selftest();status_selftest();country_data.selftest();country_operational.selftest();country_gaps.selftest();print("PASS");return
     if a.command=="country-data":
         if not a.target or not a.world:p.error("country-data needs FIFA code and --world")
         if a.matrix.resolve()!=MATRIX.resolve():p.error("country-data requires repository matrix")

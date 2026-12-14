@@ -74,7 +74,7 @@ def read_section(root, country, world, section):
     return result
 
 
-def read_country_data(root, country, world):
+def read_country_data(root, country, world, *, include_bookmark=True):
     """Bounded country projection: existing matrix row reader remains authoritative."""
     from matrix_storage import read_country, raw, key
     scope(country, world)
@@ -86,7 +86,8 @@ def read_country_data(root, country, world):
                if r.get('world') == world and (r.get('country') or key(r)) == country]
     return {'schema': SCHEMA, 'country': country, 'world': world,
             'matrix': {'path': MATRIX, 'rows': rows, 'ceOnlyEntries': ce_only},
-            'sections': {name: read_section(root, country, world, name) for name in SECTIONS},
+            'sections': {name: read_section(root, country, world, name) for name in SECTIONS
+                         if include_bookmark or name != 'bookmarkWorklist'},
             'coachRegistry': {'path': f'data_json/coaches/{world}.json',
                               'scope': 'WORLD_REFERENCE_ONLY'},
             'status': 'DERIVED_READ_ONLY_NOT_CERTIFICATION'}

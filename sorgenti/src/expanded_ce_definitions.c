@@ -277,12 +277,15 @@ int ExpCe_BuildWorldDefinitions(uint16_t world)
                             uint32_t di;
                             for(di=0u;di<ExpCe_DefinitionCount();++di) {
                                 const ExpCeDef *dd=ExpCe_DefinitionAt(di);
-                                uint32_t keys[16],kn=0u,ri;
+                                uint32_t keys[EXP_CE_MAX_POOL],kn=0u,ri;
                                 if(!dd || !dd->pool_direct)continue;
-                                for(ri=0u;ri<sp.n && kn<16u;++ri)
-                                    if(sp.rows[ri].country==dd->country && sp.rows[ri].division==dd->division)
+                                for(ri=0u;ri<sp.n;++ri)
+                                    if(sp.rows[ri].country==dd->country && sp.rows[ri].division==dd->division) {
+                                        if(kn>=EXP_CE_MAX_POOL){po=-1;break;}
                                         keys[kn++]=sp.rows[ri].key;
-                                if(!ExpCeSharedPool_NativeKeys(dd->country,dd->comp_id,dd->division,keys,&kn,16u) ||
+                                    }
+                                if(po<0)break;
+                                if(!ExpCeSharedPool_NativeKeys(dd->country,dd->comp_id,dd->division,keys,&kn,EXP_CE_MAX_POOL) ||
                                    !ExpCe_SetPoolClubs(dd->country,dd->comp_id,dd->division,keys,kn))po=-1;
                             }
                         }

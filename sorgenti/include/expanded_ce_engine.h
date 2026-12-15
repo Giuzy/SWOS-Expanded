@@ -32,7 +32,9 @@
 #define EXP_CE_EDRAW_DEFERRED 0xFFFFFFFDu
 #define EXP_CE_MAX_ENTRANTS 192u   /* Coppa Italia Serie D: 162 clubs; entry seeds stay uint8 */
 #define EXP_CE_MAX_SOURCES 64u   /* Copa do Brasil: 47 entry rules */
-#define EXP_CE_MAX_POOL 96u   /* v00.13.430: was 40; Ecuador pool64 draws 46 of 62, LISTED pools up to 96 */
+#define EXP_CE_MAX_POOL 96u   /* configured reserve identities and LISTED pools; uint8_t count */
+#define EXP_CE_MAX_POOL_UNIVERSE 256u /* existing native-family / viewer workspace */
+#define EXP_CE_MAX_POOL_EXCHANGES 16u /* existing direct + play-out transaction limit */
 #define EXP_CE_MAX_EXCLUDE 8u
 #define EXP_CE_MAX_BREAKS 8u
 /* v310: stage phase index reserved for the league PLAY-OUT (a parallel relegation
@@ -500,7 +502,7 @@ typedef struct ExpCeDef {
     uint8_t pool_first_listed;   /* the first season takes the pool clubs in listed order, later ones by draw */
     uint8_t pool_regions;      /* "pool": {"regions": 2}: half of the direct entrants come from the northern
                                 * half of the free pool (by club latitude), half from the southern one */
-    uint32_t pool_clubs[16];   /* v00.13.387: 16 (was 8): up to 15 direct exchanges per bottom division */
+    uint32_t pool_clubs[EXP_CE_MAX_POOL]; /* reserve identities; exchange quota is independent of population */
     /* v00.13.430 "pool_draw":{count,above} on the bottom division of a native family: its next entrants
      * are the clubs relegated from the division above plus `count` clubs DRAWN from the family's immutable
      * universe (every club that ever played any division of the family + this division's pool clubs) minus

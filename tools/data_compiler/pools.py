@@ -11,6 +11,7 @@ change pool_id, raw keys or national affiliation.
 """
 import copy
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +20,19 @@ TEAMS = ROOT / 'data_json/worlds/2627/teams'
 POOL_CAPACITY_IDS = 2560 - 2313 - 128   # SAVED_CAPACITY - native end - margin; native end 2313 is the TESTS' value:
 # the game's real value is not in any log yet (see docs/DATA_COMPILER.md), so this is an assumption, reported as such
 POLICY = 'USER_APPROVED_GAME_POLICY 08/12/2026: real reserve club identities only, TEST players permitted, normal OG results'
+
+
+def engine_limit(name):
+    """Use the engine's declared capacity, not a second importer-only limit."""
+    source=(ROOT/'sorgenti/include/expanded_ce_engine.h').read_text(encoding='utf-8')
+    match=re.search(r'^#define '+re.escape(name)+r' ([0-9]+)u\b',source,re.M)
+    if not match:
+        raise ValueError('Missing CE capacity '+name)
+    return int(match.group(1))
+
+
+MAX_POOL_CLUBS = engine_limit('EXP_CE_MAX_POOL')
+MAX_POOL_EXCHANGES = engine_limit('EXP_CE_MAX_POOL_EXCHANGES')
 
 
 def levels(divisions):
@@ -141,7 +155,7 @@ def native_binding(pyramid, country, divisions, shared, native_index):
     if native_index is None:
         raise ValueError('native TEAM witness unavailable')
     keys = pyramid.get('pool_keys')
-    if not isinstance(keys, list) or not keys or len(set(keys)) != len(keys):
+    if not isinstance(keys, list) or not keys or len(keys)>MAX_POOL_CLUBS or len(set(keys)) != len(keys):
         raise ValueError('empty or duplicate pool binding')
     seen = set()
     for key in keys:
@@ -224,13 +238,13 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                     if current:
                         direct, po = current.get('direct'), current.get('playoff',0)
                         if (type(direct) is not int or type(po) is not int or not 1<=direct<=15 or
-                                not 0<=po<=8 or direct+po>len(keys) or direct+po>16 or
+                                not 0<=po<=8 or direct+po>len(keys) or direct+po>MAX_POOL_EXCHANGES or
                                 (r is not None and (r!=direct or pairs!=po))):
                             raise ValueError('existing pool movement differs or invalid')
                         report.append((tag,direct,'ALREADY_CURRENT',
                                        '%d explicit real pool clubs in native/shared storage; no new sporting certification' % len(keys)))
                         continue
-                    if type(r) is not int or not 1<=r<=15 or type(pairs) is not int or not 0<=pairs<=8 or r+pairs>min(16,len(keys)) or r+pairs>=dv['teams']:
+                    if type(r) is not int or not 1<=r<=15 or type(pairs) is not int or not 0<=pairs<=8 or r+pairs>min(MAX_POOL_EXCHANGES,len(keys)) or r+pairs>=dv['teams']:
                         raise ValueError('verified direct/play-out movement or eligible capacity missing')
                     if pairs and (not row.get('playout') or 1+len(row['playout'].get('additional_pairs') or [])!=pairs):
                         raise ValueError('explicit play-out config missing')
@@ -258,8 +272,8 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if r + pairs >= dv['teams']:
                 report.append((tag,r,'BLOCKED','movement exhausts the division'))
                 continue
-            if r + pairs > 16 or r > 15:
-                report.append((tag, r, 'NOT_CONNECTED', 'CE pool holds up to 16 clubs (direct 1..15 + play-out pairs)'))
+            if r + pairs > MAX_POOL_EXCHANGES or r > 15:
+                report.append((tag, r, 'NOT_CONNECTED', 'CE supports up to %d exchanges (direct 1..15 + play-out pairs)' % MAX_POOL_EXCHANGES))
                 continue
             need_clubs = r + pairs
             rows = [x for x in cal['leagues'] if x.get('team_number') == country and x.get('comp_id') == cid
@@ -314,7 +328,7 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                      if not pyr or p is not pyr[0] for key in p.get('pool_keys', [])}
             if (not isinstance(selected, list) or not all(isinstance(k, str) for k in selected)
                     or len(set(selected)) != len(selected)
-                    or len(selected) < need_clubs or not set(selected) <= set(keys)
+                    or not need_clubs <= len(selected) <= MAX_POOL_CLUBS or not set(selected) <= set(keys)
                     or set(selected) & other):
                 report.append((tag, r, 'CONFLICT', 'explicit pool binding missing, ineligible or shared with another pyramid'))
                 continue
@@ -457,6 +471,16 @@ def selftest():
         draw['leagues'][0]['native_ce_definition']={'pool_draw':{'count':46}}
         a,b,rep=plan(leagues,draw,bp,{99:'XXX'},rows,native_index=native)
         assert a==draw and b==bp and rep[0][2]=='NOT_APPLICABLE'
+    # Reserve population is independent of exchange quota, including 18/36/96.
+    for size in (18,36,MAX_POOL_CLUBS,MAX_POOL_CLUBS+1):
+        large=copy.deepcopy(before)
+        large['clubs']=[dict(before['clubs'][0],key='99:%d'%(100+k),pool_id=100+k,
+                             name='Named %d'%k,native_name='NAMED %d'%k) for k in range(size)]
+        a,b,rep=plan(leagues,cal,large,{99:'XXX'},research_rows={('_x',2):mv(2)})
+        if size<=MAX_POOL_CLUBS:
+            assert rep[0][2]=='PLANNED' and len(b['countries'][0]['pyramids'][0]['pool_keys'])==size
+        else:
+            assert rep[0][2]=='CONFLICT' and a==cal and b==large
     print('PASS pools real identities only / native segmented pools / no invented clubs / no admin flags / idempotent binding / existing limits')
 
 

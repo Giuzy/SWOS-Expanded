@@ -791,17 +791,23 @@ static void test_pool_caps(void)
 {
     const ExpCeWindow w={8,1,10,31,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
     char js[256];
-    uint32_t keys[17],k;
+    uint32_t keys[EXP_CE_MAX_POOL+1u],k;
     ExpCeDef *d=(ExpCeDef *)calloc(1u,sizeof *d);
     ExpCe_Reset();
     assert(d && ExpCe_LeagueDefinition(WORLD_2627,77,1u,0u,1u,12u,2u,3u,3u,5u,0u,0u,0u,0u,&w,d));
     assert(ExpCe_AddDefinition(d));free(d);
-    for(k=0;k<17u;++k)keys[k]=((uint32_t)77u<<16)|(100u+k);
+    for(k=0;k<EXP_CE_MAX_POOL+1u;++k)keys[k]=((uint32_t)77u<<16)|(100u+k);
     snprintf(js,sizeof js,"{\"schema\":1,\"leagues\":[{\"team_number\":77,\"comp_id\":1,\"division\":0,\"pool\":{\"direct\":5,\"playoff\":0}}]}");
     assert(ExpCe_LoadLeaguePools(js,(int)strlen(js),WORLD_2627)==1);
     assert(ExpCe_SetPoolClubs(77,1u,0u,keys,12u));
     assert(ExpCe_SetPoolClubs(77,1u,0u,keys,16u));
-    assert(!ExpCe_SetPoolClubs(77,1u,0u,keys,17u));
+    assert(ExpCe_SetPoolClubs(77,1u,0u,keys,18u));
+    assert(ExpCe_SetPoolClubs(77,1u,0u,keys,36u));
+    assert(ExpCe_SetPoolClubs(77,1u,0u,keys,EXP_CE_MAX_POOL));
+    assert(!ExpCe_SetPoolClubs(77,1u,0u,keys,EXP_CE_MAX_POOL+1u));
+    assert(ExpCe_Definition(ExpCe_LeagueCompetitionId(77,1u,0u))->pool_n==EXP_CE_MAX_POOL);
+    keys[EXP_CE_MAX_POOL-1u]=keys[0];
+    assert(!ExpCe_SetPoolClubs(77,1u,0u,keys,EXP_CE_MAX_POOL));
     snprintf(js,sizeof js,"{\"schema\":1,\"leagues\":[{\"team_number\":77,\"comp_id\":1,\"division\":0,\"pool\":{\"direct\":15,\"playoff\":0}}]}");
     assert(ExpCe_LoadLeaguePools(js,(int)strlen(js),WORLD_2627)==1);
     snprintf(js,sizeof js,"{\"schema\":1,\"leagues\":[{\"team_number\":77,\"comp_id\":1,\"division\":0,\"pool\":{\"direct\":16,\"playoff\":0}}]}");
@@ -809,7 +815,7 @@ static void test_pool_caps(void)
     snprintf(js,sizeof js,"{\"schema\":1,\"leagues\":[{\"team_number\":77,\"comp_id\":1,\"division\":0,\"pool\":{\"direct\":0,\"playoff\":0}}]}");
     assert(ExpCe_LoadLeaguePools(js,(int)strlen(js),WORLD_2627)==-1);
     ExpCe_Reset();
-    puts("POOL_CAPS_UP_TO_15_DIRECT_16_CLUBS=PASS");
+    puts("POOL_CAPS_UP_TO_15_DIRECT_96_RESERVE_CLUBS=PASS");
 }
 /* v00.13.387: bottom pool with TWO play-out pairs (direct 1): every season both pairs are played
  * against pool challengers, the universe (8 members + 4 pool clubs) never changes, nobody is
@@ -3037,7 +3043,7 @@ int main(void)
     }
     /* v311: independent regional pyramid with a BOTTOM POOL: 1 direct drop + a two-leg play-out of
      * the club just above against a pool challenger (roles by CE draw); three seasons, the
-     * universe (8 members + 3 pool clubs) never changes and nobody is duplicated. */
+     * universe (8 members + 18 pool clubs) never changes and nobody is duplicated. */
     {
         static const char jp[]="{\"schema\":1,\"leagues\":[{\"team_number\":34,\"comp_id\":1,\"division\":1,"
             "\"pool\":{\"direct\":1,\"playoff\":1},"
@@ -3047,7 +3053,7 @@ int main(void)
         const uint8_t country=34u;
         const ExpCeWindow wA={8,1,12,20,0,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
         const ExpCeWindow wB={11,1,3,31,1,1u<<6,1u<<2,3,0,{{0}},0,{0},0};
-        const uint32_t pk[3]={(34u<<16)|101u,(34u<<16)|102u,(34u<<16)|103u};
+        uint32_t pk[18];
         const uint32_t low=ExpCe_LeagueCompetitionId(country,1u,1u);
         uint32_t div,k,q,season;
         ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
@@ -3069,8 +3075,9 @@ int main(void)
         }
         assert(ExpCe_LoadLeaguePlayouts(jp,(int)strlen(jp),WORLD_2627)==1);
         assert(ExpCe_LoadLeaguePools(jp,(int)strlen(jp),WORLD_2627)==1);
-        assert(ExpCe_SetPoolClubs(country,1u,1u,pk,3u));
-        assert(ExpCe_PlayoutActive(ExpCe_Definition(low)) && ExpCe_Definition(low)->pool_n==3u);
+        for(k=0u;k<18u;++k)pk[k]=(34u<<16)|(101u+k);
+        assert(ExpCe_SetPoolClubs(country,1u,1u,pk,18u));
+        assert(ExpCe_PlayoutActive(ExpCe_Definition(low)) && ExpCe_Definition(low)->pool_n==18u);
         assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
         for(season=0u;season<3u;++season) {
             const uint16_t year=(uint16_t)(2026u+season);
@@ -3099,7 +3106,7 @@ int main(void)
             for(k=0;k<nm;++k)members[k]=e->entrants[k].club.stable_club;
             {   /* challenger is a POOL club, the upper club a current member */
                 int in_pool=0,in_mem=0;
-                for(k=0;k<3u;++k)if(pk[k]==challenger)in_pool=1;
+                for(k=0;k<18u;++k)if(pk[k]==challenger)in_pool=1;
                 for(k=0;k<nm;++k)if(members[k]==upper)in_mem=1;
                 (void)in_pool;
                 for(k=0;k<nm;++k)if(members[k]==challenger)champ_in=1;

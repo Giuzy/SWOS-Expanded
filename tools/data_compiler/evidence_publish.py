@@ -1945,8 +1945,10 @@ def bottom_pool(work, approval, notes):
         return 0
     country, comp_id, division = rule['country'], rule['compId'], rule['division']
     # "nativeClubs": pool clubs that are ordinary team records ("testClubs"), for when the shared pool is full
-    if not (1 <= rule['direct'] <= len(rule['clubs']) + len(rule.get('nativeClubs') or []) <= 16):
-        raise ValueError('bottomPool: direct 1..15 e al massimo 16 squadre')
+    from pools import MAX_POOL_CLUBS
+    if not (1 <= rule['direct'] <= 15 and
+            rule['direct'] <= len(rule['clubs']) + len(rule.get('nativeClubs') or []) <= MAX_POOL_CLUBS):
+        raise ValueError('bottomPool: direct 1..15, reserve capacity %d' % MAX_POOL_CLUBS)
     register_only = rule.get('registerOnly', False)
     # TEST roster coverage can never authorize a controlled sporting result.
     if rule.get('administrativeResults', False) is not False:

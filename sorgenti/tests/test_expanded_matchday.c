@@ -82,5 +82,22 @@ int main(void) {
      assert(ExpMd_YouthMinutePenalty(899u,900u,3u,0,&deduction)==0 && deduction==999u);
      assert(ExpMd_YouthMinutePenalty(899u,900u,3u,1,&deduction)==1 && deduction==3u);
      assert(ExpMd_YouthMinutePenalty(900u,900u,3u,1,&deduction)==1 && deduction==0u);}
+    {const uint64_t events[]={11u,12u,13u};
+     const ExpMdYouthSpan a[]={{0,45},{30,90}},b[]={{0,40}},c[]={{0,20}};
+     ExpMdYouthTrace traces[]={{13u,5u,c,1u,90u,1u},{11u,5u,a,2u,90u,1u},{12u,5u,b,1u,90u,1u}};
+     uint32_t credit=999u,deduction=999u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,2u,90u,&credit)==0 && credit==999u);
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==1 && credit==150u);
+     assert(ExpMd_YouthMinutePenalty(credit,151u,3u,1,&deduction)==1 && deduction==3u);
+     traces[2].complete=0u;credit=999u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==0 && credit==999u);
+     traces[2].complete=1u;traces[2].club=6u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==-1 && credit==999u);
+     traces[2].club=5u;traces[2].event_id=11u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==-1 && credit==999u);
+     traces[2].event_id=99u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==-1 && credit==999u);
+     traces[2].event_id=12u;
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==1 && credit==150u);}
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

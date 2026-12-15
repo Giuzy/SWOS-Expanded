@@ -731,9 +731,18 @@ def _phases(audit, opening=None):
         _need(isinstance(cd.get('window'),dict) and
               all(k in cd['window'] for k in ('first','last','weekdays','rest')),
               'calendar: complete window missing for phase '+str(i+1))
-        _need(any(cd.get(k) for k in ('first_edition_days','first_edition_tie_days',
-                'first_edition_group_days','first_edition_match_days','round_template')),
-              'calendar: first edition dates missing for phase '+str(i+1))
+        witness=opening.get('table_start_history') if opening else None
+        if witness and witness['phase']==i:
+            # The ordinary START programme is itself the exact fixture-date
+            # source; the runtime refuses a competing first_edition_days lane.
+            _need(not any(cd.get(k) for k in ('first_edition_days','first_edition_tie_days',
+                    'first_edition_group_days','first_edition_match_days','round_template')),
+                  'calendar: conflicting mixed TABLE START date programme')
+            first_dates.extend(_calendar_year(m['date']) for g in witness['groups'] for m in g['fixtures'])
+        else:
+            _need(any(cd.get(k) for k in ('first_edition_days','first_edition_tie_days',
+                    'first_edition_group_days','first_edition_match_days','round_template')),
+                  'calendar: first edition dates missing for phase '+str(i+1))
         graph.append(dict(phase,core=kind))
         cal[str(i)]=cd
     expiry=dates.get('expiry')
@@ -876,6 +885,169 @@ def opening_ko_history(audit,part,members):
             'historical':sorted(played,key=lambda m:m['tie'])}
 
 
+def mixed_entry_history(audit, part, members):
+    """Project a verified mixed opening ledger through the existing KO and
+    ordinary TABLE START readers. Phase numbers in source fixtures are 1-based;
+    join_phase and table_start_history.phase are the existing zero-based CE
+    convention. Require exact complete programmes, never reconstruct a pending
+    pair from a date/ref or from a post-cutoff result.
+    """
+    history=audit.get('july1')
+    fmt=audit.get('format') or {}
+    phases=fmt.get('phases',fmt.get('stages'))
+    if not isinstance(history,dict) or not isinstance(phases,list) or len(phases)<2:
+        return None
+    if not (phases[0].get('kind',phases[0].get('core'))=='KNOCKOUT' and
+            phases[1].get('kind',phases[1].get('core'))=='TABLE' and
+            phases[1].get('parallel') is True and phases[1].get('entry_only') is True):
+        return None
+    if 'table_start_history' in history:
+        return None  # pre-normalized witness, existing verified route
+    if not any(k in history for k in ('matches','historical','pending')):
+        return None
+    _need(_refs(audit,'july1'),'july1: mixed source ledger not fully verified')
+    _need(set(history)<={'cutoff','cutoffDate','matches','historical','pending','groupStates'},
+          'july1: uncompiled mixed opening history fields')
+    _need(history.get('cutoff','2026-07-01')=='2026-07-01',
+          'july1: wrong START cutoff')
+    _need(phases[1].get('pairing')=='LISTED' and type(phases[1].get('meetings')) is int and phases[1]['meetings'] in (1,2)
+          and type(phases[1].get('groups')) is int and phases[1]['groups']>0,
+          'july1: independent TABLE requires exact listed groups and meetings')
+    frag=historical_facts(audit)
+    _need(frag is not None and not frag['unmapped'],
+          'july1: incomplete/conflicting mixed source ledger')
+    _need(all(type(m.get('phase')) is int and m['phase'] in (1,2)
+              for m in frag['results']+frag['pending']),
+          'july1: exact independent branch index required')
+    source=part.get('entrants')
+    _need(isinstance(source,list) and len(source)==len(members),
+          'july1: exact mixed entrant order required')
+    labels={}
+    groups={g:set() for g in range(1,phases[1]['groups']+1)}
+    for label,(entry,rec) in zip(source,members):
+        club=entry['club']
+        if entry.get('join_phase',0)!=1:
+            continue
+        g=entry.get('group',1 if len(groups)==1 else None)
+        _need(type(g) is int and g in groups,'july1: missing independent group membership')
+        groups[g].add(club)
+        for name in (club,rec.get('uuid'),rec['team'].get('team_name'),label.get('name') if isinstance(label,dict) else label):
+            if isinstance(name,str) and norm(name):
+                labels.setdefault(norm(name),set()).add(club)
+    def club(name):
+        hits=labels.get(norm(name),set()) if isinstance(name,str) else set()
+        _need(len(hits)==1,'july1: unknown or ambiguous TABLE club '+str(name))
+        return next(iter(hits))
+    ko=dict(audit,july1={'cutoffDate':'2026-07-01',
+                         'historical':[m for m in frag['results'] if m['phase']==1],
+                         'pending':[m for m in frag['pending'] if m['phase']==1]})
+    opening=opening_ko_history(ko,part,members)
+    _need(opening is not None,'july1: missing opening KO witness')
+    states=history.get('groupStates')
+    _need(isinstance(states,list) and len(states)==len(groups),
+          'july1: verified group standings at cutoff required')
+    standings={}
+    for s in states:
+        _need(isinstance(s,dict) and set(s)=={'group','rows'} and isinstance(s['rows'],list),
+              'july1: unsupported group standings')
+        mapped={}
+        for row in s['rows']:
+            _need(isinstance(row,list) and len(row)==5 and
+                  all(type(x) is int and x>=0 for x in row[1:]),
+                  'july1: invalid group standings row')
+            k=club(row[0])
+            _need(k not in mapped,'july1: duplicate standings club')
+            mapped[k]=row[1:]
+        hit=[g for g,ids in groups.items() if ids==set(mapped)]
+        _need(len(hit)==1 and hit[0] not in standings,
+              'july1: standings do not match exact group membership')
+        standings[hit[0]]=mapped
+    table=phases[1].get('table',(audit.get('regulation') or {}).get('table'))
+    _need(not (phases[1].get('match') or {}).get('needs_winner'),
+          'july1: ordinary TABLE cannot require a match winner')
+    points=table.get('points') if isinstance(table,dict) else None
+    _need(isinstance(points,list) and len(points)==3 and
+          all(type(x) is int and 0<=x<=255 for x in points) and not table.get('draw_penalties') and not table.get('carry_stage'),
+          'july1: ordinary TABLE scoring rule missing or unsupported')
+    programme={g:[] for g in groups}
+    for completed,rows in ((True,frag['results']),(False,frag['pending'])):
+        for m in rows:
+            if m['phase']!=2:
+                continue
+            h,a=club(m.get('home')),club(m.get('away'))
+            hit=[g for g,ids in groups.items() if h in ids and a in ids]
+            _need(len(hit)==1 and h!=a,'july1: mixed/cross-group fixture')
+            _need(type(m.get('round')) is int and m['round']>=1,
+                  'july1: exact source TABLE round missing')
+            _need(not any(k in m and m[k] not in (False,None) for k in ('pens','penalties','et','extraTime')),
+                  'july1: ordinary TABLE cannot import penalty/ET result')
+            rec={'round':m['round'],'home':h,'away':a,'date':m['date']}
+            if completed:
+                _need(m['hg']<=31 and m['ag']<=31,'july1: TABLE score exceeds CE reader')
+                rec.update(hg=m['hg'],ag=m['ag'])
+                if m.get('winner') is not None:
+                    _need(m['hg']!=m['ag'] and club(m['winner'])==(h if m['hg']>m['ag'] else a),
+                          'july1: TABLE winner differs from score')
+            programme[hit[0]].append(rec)
+    witness=[]
+    for g,ids in groups.items():
+        n=len(ids)
+        _need(n>=2,'july1: invalid independent group size')
+        per=n//2
+        rounds=(n if n%2 else n-1)*phases[1]['meetings']
+        rows=sorted(programme[g],key=lambda m:m['round'])
+        _need(len(rows)==rounds*per,'july1: incomplete TABLE programme')
+        stats={k:[0,0,0,0] for k in ids}
+        pairs=Counter()
+        prefix=0
+        for r in range(1,rounds+1):
+            batch=rows[(r-1)*per:r*per]
+            _need(all(m['round']==r for m in batch),'july1: missing TABLE round')
+            sides=[m[k] for m in batch for k in ('home','away')]
+            _need(len(set(sides))==len(sides),'july1: duplicate club in TABLE round')
+            scored=['hg' in m for m in batch]
+            _need(all(scored) or not any(scored),'july1: partial TABLE round needs postponed witness')
+            if all(scored):
+                _need(prefix==r-1,'july1: played TABLE round after pending')
+                prefix=r
+            for m in batch:
+                h,a=m['home'],m['away']
+                pair=tuple(sorted((h,a)))
+                pairs[pair]+=1
+                if 'hg' not in m:
+                    continue
+                x,y=m['hg'],m['ag']
+                for k,gf,ga in ((h,x,y),(a,y,x)):
+                    stats[k][0]+=1
+                    stats[k][1]+=points[0 if gf>ga else 1 if gf==ga else 2]
+                    stats[k][2]+=gf
+                    stats[k][3]+=ga
+        _need(prefix and len(pairs)==n*(n-1)//2 and
+              all(v==phases[1]['meetings'] for v in pairs.values()) and
+              len({(m['home'],m['away']) for m in rows})==len(rows),
+              'july1: incomplete or duplicate TABLE pairing')
+        # A complete verified cutoff table proves whether net points equal the
+        # exact historical results. Nonzero differences require an explicit
+        # sanctioned deduction witness rather than inferring a penalty.
+        _need(stats==standings[g],'july1: cutoff TABLE standings mismatch or uncompiled deduction')
+        witness.append({'prefix_rounds':prefix,'fixtures':rows,'deductions':[]})
+    # One club/day across both independent branches, including pending slots.
+    seen=set()
+    # Both completed and pending KO pairs are represented in the exact
+    # first-year programme; no cross-branch collision can be hidden by
+    # omitting pending KO results from the historical list.
+    ko_programme=[{'date':day,'home':members[pair[0]-1][0]['club'],
+                  'away':members[pair[1]-1][0]['club']}
+                 for pair,day in zip(opening['first_year_pairs'],opening['first_edition_tie_days'])]
+    for m in ko_programme+[m for group in witness for m in group['fixtures']]:
+        for side in ('home','away'):
+            key=(m['date'],m[side])
+            _need(key not in seen,'july1: mixed opening club/day collision')
+            seen.add(key)
+    opening['table_start_history']={'phase':1,'cutoff':'2026-07-01','groups':witness}
+    return opening
+
+
 def _cup_projection(root,row,audit):
     """Produce existing ceDefinitionCompilerInput, not a second packet format."""
     required=('name','identity','participants','format','regulation')
@@ -906,7 +1078,11 @@ def _cup_projection(root,row,audit):
     history_audit=audit
     if shape is not None:
         history_audit=dict(audit,format=dict(fmt,phases=shape))
-    opening=None if deferred else opening_ko_history(history_audit,part,members)
+    opening=None
+    if not deferred:
+        opening=mixed_entry_history(history_audit,part,members)
+        if opening is None:
+            opening=opening_ko_history(history_audit,part,members)
     graph,calendar=_phases(audit,opening)
     reg=audit['regulation']
     _need(set(reg)<={'match','table','squad_limits','sources','ruleSource','status'},
@@ -970,6 +1146,8 @@ def _cup_projection(root,row,audit):
             _need(_refs(audit,field) and isinstance(obj,dict),field+': reviewed structured evidence missing')
             if field=='july1' and opening is not None:
                 obj={'historical':opening['historical']}
+                if 'table_start_history' in opening:
+                    obj['table_start_history']=opening['table_start_history']
             if field=='table' and 'table' not in obj:
                 obj={'table':obj}
             if field in values:
@@ -1011,6 +1189,61 @@ def native_family_target(row):
     return (tid['id'],int(match[1])-1) if match else None
 
 
+def reviewed_match_limits(audit):
+    """Join independently verified match-limit witnesses of ONE edition.
+
+    Aggregate P does not certify its raw match fields. A verified bench
+    component, substitution component and exact TXT matchLimits answers can
+    together certify a full limit profile without certifying discipline,
+    ranking or movement. Conflicts block; partial/unknown components do not
+    supply values. Never override an existing inconsistent raw value.
+    """
+    from normalize import match_limit_invariants
+    reg=audit.get('regulation') or {}
+    _need(isinstance(reg,dict),'regulation: invalid match source')
+    raw=reg.get('match',{})
+    _need(isinstance(raw,dict),'regulation: invalid match source')
+    limits=('bench','subs','windows','halftime_free','et_extra_subs','et_extra_windows')
+    verified={}
+    sources=[]
+    def merge(values,refs):
+        v,gaps=match_limit_values(values,combined=False)
+        _need(not gaps,'regulation: '+ '; '.join(gaps))
+        for k,x in v.items():
+            _need(k not in verified or verified[k]==x,'conflicting verified match limit: '+k)
+            verified[k]=x
+        if v:
+            sources.extend(refs)
+    broad=_refs(audit,'regulation')
+    current,gaps=match_limit_values({k:v for k,v in raw.items() if k not in ('discipline','provenance')},combined=False)
+    _need(not gaps,'regulation: '+ '; '.join(gaps))
+    if broad:
+        merge({k:v for k,v in raw.items() if k not in ('discipline','provenance')},broad)
+    general=[{'url':u,'ref':'pilotResearchAudit:regulation component'} for u in urls(audit.get('sources'))]
+    for key in ('researchBench','researchSubstitutions'):
+        node=reg.get(key)
+        if isinstance(node,dict) and node.get('status')=='V' and general:
+            merge({k:v for k,v in node.items() if k not in ('status','article','articles','sources','ruleSource')},general)
+    for ans in audit.get('gapAnswerEvidence',[]):
+        if not isinstance(ans,dict) or ans.get('field')!='matchLimits' or ans.get('state')!='V':
+            continue
+        _need(ans.get('edition')==audit.get('season'),'matchLimits: edition mismatch')
+        refs=ans.get('sources')
+        _need(isinstance(refs,list) and refs and all(isinstance(s,dict) and any(
+            isinstance(s.get(k),str) and s[k].strip() for k in ('url','ref')) for s in refs),
+            'matchLimits: source missing')
+        merge(ans.get('value'),refs)
+    _need(not any(k in current and current[k]!=v for k,v in verified.items()),
+          'conflicting substitution source: verified limits differ from match')
+    gaps=match_limit_invariants(verified)
+    # A partial profile can have a dependency on another missing limit;
+    # reject it only when every required field is present.
+    if set(verified)!=set(limits):
+        return None, []
+    _need(not gaps,'regulation: '+ '; '.join(gaps))
+    return dict(verified,provenance='VERIFIED'),sources
+
+
 def family_regulation(audit):
     """Compile exact source components into the native CE regulation contract.
 
@@ -1036,6 +1269,16 @@ def family_regulation(audit):
                 reg.pop('researchPoints')
         else:
             issues.append('points: source not verified or not exactly representable')
+    # Exact per-field witnesses may complete a match profile, not the
+    # aggregate regulatory decision. Preserve all unrelated clauses.
+    try:
+        witnessed,_=reviewed_match_limits(audit)
+        if witnessed is not None:
+            current=reg.setdefault('match',{})
+            _need(isinstance(current,dict),'regulation: invalid match structure')
+            current.update({k:v for k,v in witnessed.items() if k!='provenance'})
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        issues.append(str(exc))
     if 'researchSubstitutions' in reg:
         src=reg['researchSubstitutions']
         if not isinstance(src,dict) or src.get('status')!='V':
@@ -1308,6 +1551,17 @@ def _league_projection(root,row,audit):
             independent('tableOverride',lambda:reg['table'])
         if 'squad_limits' in reg:
             independent('squadLimits',lambda:reg['squad_limits'])
+    # A complete six-field witness can be published by the existing
+    # reviewed match override route even if other regulation is still P.
+    # Do not silently overwrite an already reviewed differing value.
+    if not _refs(audit,'regulation') and ('regulation' in audit or audit.get('gapAnswerEvidence')):
+        try:
+            verified,source=reviewed_match_limits(audit)
+            if verified is not None:
+                check_match_override(verified)
+                put_sport('matchOverride',verified,source)
+        except (ValueError,KeyError,TypeError,AttributeError) as exc:
+            blockers.append('matchOverride: '+str(exc))
     if blockers:row['legacySportBlockers']=blockers
     movement=audit.get('movement')
     if _refs(audit,'movement') and isinstance(movement,dict):
@@ -1731,6 +1985,60 @@ def operational_selftest():
         invalid=deepcopy(source)
         invalid['format']['phases'][0]['first_edition_tie_days']=['2026-06-21','2026-07-05']
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
+        # Mixed source opening: ordinary triangle and KO use the same
+        # first-edition native membership. All source rounds and cutoff rows
+        # are witnessed, no CE-shaped history in input.
+        mix=deepcopy(source)
+        mix['participants']={'entrants':[{'name':n,'join_phase':0 if i<2 else 1,
+            **({'group':1} if i>=2 else {})} for i,n in enumerate(('ALPHA','BETA','GAMMA','DELTA','EPSILON'))],
+            'count':5}
+        mixteams=json.loads(teamfile.read_text())
+        mixteams['teams'].append({'uuid':'u4','team':{'country_number':22,'team_ordinal':4,
+            'team_name':'EPSILON','league':0}})
+        teamfile.write_text(json.dumps(mixteams))
+        mix['format']={'teams':5,'phases':[
+            {'kind':'KNOCKOUT','pairing':'DRAW','higher_home':1,
+             'match':{'legs':1,'penalties':1,'extra_time':0},
+             'window':{'first':'06-20','last':'07-05','weekdays':'SAT,SUN','rest':2}},
+            {'kind':'TABLE','pairing':'LISTED','groups':1,'meetings':1,'qualify':1,
+             'parallel':True,'entry_only':True,
+             'window':{'first':'06-20','last':'07-05','weekdays':'SAT,SUN','rest':2}},
+            {'kind':'KNOCKOUT','pairing':'DRAW','higher_home':1,'qualifier_phases':[1,2],
+             'match':{'legs':1,'penalties':1,'extra_time':0},
+             'window':{'first':'07-12','last':'07-12','weekdays':'SUN','rest':2},
+             'first_edition_days':['2026-07-12']}]}
+        mix['fields']['table']='V'
+        mix['regulation']['table']={'points':[3,1,0],'tiebreak':['POINTS','GOAL_DIFF','GOALS_FOR','LOT'],
+                                    'provenance':'VERIFIED'}
+        mix['july1']={'cutoffDate':'2026-07-01','historical':[
+            {'phase':1,'tie':1,'home':'ALPHA','away':'BETA','date':'2026-06-20','hg':1,'ag':0},
+            {'phase':2,'round':1,'home':'GAMMA','away':'DELTA','date':'2026-06-20','hg':2,'ag':0},
+            {'phase':2,'round':2,'home':'EPSILON','away':'GAMMA','date':'2026-06-27','hg':0,'ag':1}],
+            'pending':[{'phase':2,'round':3,'home':'DELTA','away':'EPSILON','date':'2026-07-05'}],
+            'groupStates':[{'group':'A','rows':[['GAMMA',2,6,3,0],['DELTA',1,0,0,2],
+                                                ['EPSILON',1,0,0,1]]}]}
+        before=deepcopy(mix)
+        _,mm=_members(root,'AAA',mix['participants'],5)
+        mw=mixed_entry_history(mix,mix['participants'],mm)
+        assert mw['first_year_pairs']==[[1,2]] and len(mw['historical'])==1
+        tw=mw['table_start_history']
+        assert tw['phase']==1 and tw['groups'][0]['prefix_rounds']==2
+        assert 'hg' not in tw['groups'][0]['fixtures'][2]
+        result=operational_row(root,row,mix)
+        assert result['ceDefinitionCompilerInput']['july1']=={'historical':mw['historical'],
+                                                            'table_start_history':tw},result
+        assert 'first_edition_days' not in result['ceDefinitionCompilerInput']['calendar']['phases']['1']
+        assert mix==before and operational_row(root,row,mix)==result
+        for defect in ('unverified','pair','round','points','phase','future','duplicate'):
+            unsafe=deepcopy(mix)
+            if defect=='unverified': unsafe['fields']['july1']='P'
+            elif defect=='pair': unsafe['july1']['pending'][0].pop('away')
+            elif defect=='round': unsafe['july1']['historical'][1].pop('round')
+            elif defect=='points': unsafe['july1']['groupStates'][0]['rows'][0][2]=5
+            elif defect=='phase': unsafe['july1']['historical'][1]['phase']=1
+            elif defect=='future': unsafe['july1']['historical'][1]['date']='2026-07-01'
+            elif defect=='duplicate': unsafe['july1']['pending'][0]['home']='GAMMA'
+            assert 'ceDefinitionCompilerInput' not in operational_row(root,row,unsafe),defect
         teamfile.write_text(original)
         history=deepcopy(audit)
         history.update(category='LEAGUE_DIVISION',season='2026')
@@ -1823,6 +2131,35 @@ def operational_selftest():
         av['regulation']['match']={'bench':7,'discipline':1}
         av['regulation']['researchSubstitutions']={'status':'V','ordinarySubs':5,'ordinaryWindows':3,
               'halfTimeFree':True,'extraTimeAdditionalSub':0,'extraTimeAdditionalWindow':0}
+        # Exact independent limit witnesses do not promote the broader
+        # regulation; partial, wrong-season and conflicting TXT data fail.
+        partial=deepcopy(av)
+        partial['fields']['regulation']='P'
+        partial['regulation']['researchBench']={'status':'V','bench':7}
+        partial['regulation']['researchSubstitutions']={'status':'P'}
+        partial['gapAnswerEvidence']=[{'field':'matchLimits','state':'V','edition':partial['season'],
+            'sources':[{'ref':'exact-limit-test'}],
+            'value':{'ordinarySubs':5,'ordinaryWindows':3,'halfTimeFree':True,
+                     'extraTimeAdditionalSub':0,'extraTimeAdditionalWindow':0}}]
+        proof,refs=reviewed_match_limits(partial)
+        assert proof=={'bench':7,'subs':5,'windows':3,'halftime_free':1,
+                       'et_extra_subs':0,'et_extra_windows':0,'provenance':'VERIFIED'} and refs
+        assert partial['fields']['regulation']=='P'
+        incomplete=deepcopy(partial)
+        incomplete['gapAnswerEvidence'][0]['state']='P'
+        assert reviewed_match_limits(incomplete)==(None,[])
+        for defect in ('edition','conflict','raw','source'):
+            unsafe=deepcopy(partial)
+            answer=unsafe['gapAnswerEvidence'][0]
+            if defect=='edition': answer['edition']='2025'
+            elif defect=='conflict':
+                other=deepcopy(answer);other['value']['ordinarySubs']=4
+                unsafe['gapAnswerEvidence'].append(other)
+            elif defect=='raw': unsafe['regulation']['match']['subs']=4
+            else: answer['sources']=[]
+            try: reviewed_match_limits(unsafe)
+            except ValueError: pass
+            else: raise AssertionError('unsafe independent limits: '+defect)
         untouched=deepcopy(source_family)
         converted=compile_native_family(root,'AAA',source_family)
         assert converted['nativeLeagues']==plan['nativeLeagues'] and source_family==untouched

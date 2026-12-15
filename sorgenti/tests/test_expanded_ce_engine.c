@@ -1152,6 +1152,60 @@ static void test_paired_league_membership(void)
     puts("PAIRED_LEAGUE_CLOSURES_ANNUAL_RANK_SNAPSHOT_ZERO_REPLAY=PASS");
 }
 
+static void test_single_table_average(void)
+{
+    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1508866,\"name\":\"SINGLE SEASON AVERAGE TEST\",\"country\":23,\"type\":0,\"annual_average_years\":3,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"H2H_POINTS\",\"H2H_GOAL_DIFF\",\"GOAL_DIFF\",\"GOALS_FOR\",\"LOT\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-04\",\"last\":\"07-18\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1}]},\"last_year\":2026},{\"id\":1509122,\"name\":\"SINGLE SEASON AVERAGE TEST\",\"country\":23,\"type\":0,\"annual_average_years\":3,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"H2H_POINTS\",\"H2H_GOAL_DIFF\",\"GOAL_DIFF\",\"GOALS_FOR\",\"LOT\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-04\",\"last\":\"07-18\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026}]}";
+    const ExpCeEdition *e;
+    ExpCeAnnualTotal totals[4],ordered[4];
+    ExpCeAnnualSeedRow seed[4];
+    uint32_t n=0u,i,used=99u,classes[4];
+    ExpandedEditionKey key;
+    char *hex;size_t len=0u;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    s_ran_n=s_et=s_pens=s_dupes=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+    assert(ExpCe_LoadJsonDefinitions(js,(int)strlen(js),WORLD_2627,"single-average.json")==2);
+    assert(ExpCe_Definition(1508866u) && !ExpCe_Definition(1508866u)->missing[0]);
+    assert(ExpCe_Definition(1509122u) && ExpCe_Definition(1509122u)->missing[0]);
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,7,25));e=edition_of(1508866u,2026);
+    assert(e && !e->block && e->state>=EXP_CE_ED_COMPLETED && e->ninterim==4u);
+    key=e->key;
+    assert(ExpCe_AnnualTotals(key,totals,4u,&n) && n==4u);
+    for(i=0u;i<n;++i){
+        assert(totals[i].played==3u);
+        seed[i]=(ExpCeAnnualSeedRow){2025u,{totals[i].club,0u,0u}};
+    }
+    assert(ExpCe_AnnualAverageOrder(key,seed,3u,ordered,classes,4u,&used)==EXP_CE_POOL_WAIT && used==99u);
+    assert(ExpCe_AnnualAverageOrder(key,seed,4u,ordered,classes,4u,&used)==EXP_CE_POOL_READY && used==4u);
+    for(i=1u;i<used;++i)assert(ordered[i-1u].points<=ordered[i].points &&
+        classes[i]==classes[i-1u]+(ordered[i-1u].points!=ordered[i].points));
+    {ExpMdYouthTrace traces[3];const ExpMdYouthSpan span={0u,90u};
+     ExpandedClubKey club={WORLD_2627,totals[0].club,EXP_PARTICIPANT_CLUB};
+     uint32_t q,nt=0u,credit=999u,deduction=999u;
+     for(q=0u;q<R()->fixture_count;++q){
+        const ExpandedUniversalFixture *f=&R()->fixtures[q];
+        if(ExpandedEditionKey_Equal(f->key.edition,key) &&
+           (ExpandedClubKey_Equal(f->home,club)||ExpandedClubKey_Equal(f->away,club))){
+            assert(nt<3u);
+            traces[nt++]=(ExpMdYouthTrace){f->event_id,club.stable_club,&span,1u,90u,1u};
+        }
+     }
+     assert(nt==3u);
+     assert(ExpCe_YouthCampaign(R(),key,club,traces,2u,90u,271u,3u,&credit,&deduction)==0 &&
+            credit==999u && deduction==999u);
+     assert(ExpCe_YouthCampaign(R(),key,club,traces,3u,90u,271u,3u,&credit,&deduction)==1 &&
+            credit==270u && deduction==3u);
+     traces[2].event_id=traces[1].event_id;
+     assert(ExpCe_YouthCampaign(R(),key,club,traces,3u,90u,271u,3u,&credit,&deduction)==-1);}
+    hex=ExpCe_EncodeHex(WORLD_2627,&len);
+    assert(hex && !strncmp(hex,"554c3036",8u) && ExpCe_ValidateHex(hex,len,WORLD_2627));
+    assert(ExpCe_DecodeHex(hex,len,WORLD_2627));free(hex);
+    assert(ExpCe_AnnualTotals(key,totals,4u,&n) && n==4u);
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("SINGLE_TABLE_ANNUAL_AVERAGE_RETENTION=PASS");
+}
+
 static void test_joint_rounds(void)
 {
     static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1508354,\"name\":\"JOINT TABLE TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"pairing\":\"LISTED\",\"joint_rounds\":{\"group_size\":2,\"cross_games\":2,\"rounds\":[[[0,1],[2,3]],[[0,2],[1,3]],[[3,0],[2,1]]]},\"window\":{\"first\":\"07-04\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1},\"qualify\":1},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-16\",\"last\":\"07-18\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026}]}";
@@ -1685,6 +1739,7 @@ int main(void)
     test_joint_fixed_recovery();
     test_joint_rounds();
     test_paired_league_membership();
+    test_single_table_average();
     test_regional_rank_sources();
     test_mixed_entry_branches();
     test_split_league();

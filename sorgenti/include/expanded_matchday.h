@@ -182,4 +182,46 @@ static inline int ExpMd_YouthMinutePenalty(uint32_t credited,uint32_t minimum,
     *deduction=credited<minimum?points:0u;return 1;
 }
 
+/* A complete per-club campaign is proven by the exact completed fixture
+ * IDs from CE, not by a counter of supplied matches. Intervals must already
+ * have verified identity, birth cohort and nationality. No NT-callup credit
+ * is inferred; a rule requiring it needs a separate verified source route. */
+typedef struct ExpMdYouthTrace {
+    uint64_t event_id;
+    uint32_t club;
+    const ExpMdYouthSpan *spans;
+    uint32_t nspans;
+    uint16_t played_minutes;
+    uint8_t complete;
+} ExpMdYouthTrace;
+static inline int ExpMd_YouthCampaignCredit(const uint64_t *events,uint32_t ne,
+    uint32_t club,const ExpMdYouthTrace *traces,uint32_t nt,unsigned cap,
+    uint32_t *credit)
+{
+    uint32_t i,j,total=0u;
+    int missing=0;
+    if(!events || !ne || !club || !cap || cap>UINT16_MAX || !credit ||
+       nt>ne || (nt && !traces))return -1;
+    for(i=0u;i<ne;++i){
+        if(!events[i])return -1;
+        for(j=0u;j<i;++j)if(events[i]==events[j])return -1;
+    }
+    for(i=0u;i<nt;++i){
+        const ExpMdYouthTrace *t=&traces[i];
+        unsigned value=0u,limit;
+        int state;
+        if(!t->event_id || t->club!=club || t->complete>1u)return -1;
+        for(j=0u;j<i;++j)if(traces[j].event_id==t->event_id)return -1;
+        for(j=0u;j<ne && events[j]!=t->event_id;++j){}
+        if(j==ne)return -1;
+        if(!t->complete){missing=1;continue;}
+        limit=t->played_minutes<cap?t->played_minutes:cap;
+        state=ExpMd_YouthMinuteCredit(t->spans,t->nspans,t->played_minutes,limit,1,&value);
+        if(state!=1 || total>UINT32_MAX-value)return -1;
+        total+=value;
+    }
+    if(missing || nt!=ne)return 0;
+    *credit=total;return 1;
+}
+
 #endif

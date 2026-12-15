@@ -1,3 +1,7 @@
+## 15/12/2026 — v440: cinque blocchi, avanzamento parziale
+
+Base f886fedc76f5ce17fe11a52a7a7cf0eae36b9d09. Preparati moduli comuni per storico misto, sostituzioni da evidenze V, medie annuali esatte, promozione diretta da pool e verifica minutaggio. ISO youth SI; integrazione CE, Windows, gameplay e CAR NP. Paraguay non pubblicato; ultimo APPLY v439 exit 2, 10 segnalazioni, 0 CE pubblicate. Restano evidenze calendario/regolamento, H2H storico, trigger/eligibilità Interligas e tracce OG/persistenza/sanzioni. Nessun nuovo APPLY identico. Dettagli RG PART_07 v440.
+
 ## 15/12/2026 — v439, avanzamento parziale PAR
 
 v438 QA Windows verde (76 PASS, cinque warning, EXE verificato), nessun APPLY paese. v439 source: storico START di rami indipendenti TABLE/KO, test aggiunto non eseguito. Non dichiarare Paraguay giocabile: restano compilazione del dossier misto, movimento condizionale e sanzioni giovani. APPLY PAR richiesto in CI sul commit, risultato da verificare. Vedi RG PART_07.

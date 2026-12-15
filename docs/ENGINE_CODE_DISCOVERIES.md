@@ -1,3 +1,7 @@
+## 15/12/2026 — v440: nuove capacità e confini
+
+`ExpCe_AnnualAverageOrder`: frazioni esatte su snapshot annuali UL06, classi equivalenti, nessun tie-break fittizio. `EXP_CE_POOL_FROM_RESERVE`: origine esplicita temporanea per la transazione regionale/fixed pool, non ABI CAR; esclusione dagli standby e dai posti ordinari. `ExpMd_YouthCampaignCredit` e `ExpCe_YouthCampaign`: controllo tracce esatte e lettura ledger per calcolo sanzione, senza writer OG o applicazione alla classifica. Test isolato youth SI; suite CE e integrazione NP. Contratti e limiti RG PART_07 v440.
+
 ## 15/12/2026 — v439: START mixed entry
 
 parse_ord_start / generate_ord_start / parse_start_ko / generate_start_ko: ramo indipendente entry_only LISTED usa join_phase verificato, DRAW KO indipendente usa fixed_pairs; nessuna dipendenza fittizia da risultati del ramo fratello. Stessi ledger/hash e writer. V438 QA 76 PASS, Windows SI; v439 C/Windows/GP/CAR NP. Vedi RG PART_07 v439 per prove e limiti.

@@ -299,8 +299,65 @@ static void exact_average_and_conditional(void)
     assert(out[0]==101u && out[1]==301u && out[2]==201u);
 }
 
+/* Conditional direct reserve berth: all routes and both playoff
+ * winners, with/without source berth, through the actual fixed-pool
+ * transaction. IDs and results synthetic; no selection-to-club mapping. */
+static void conditional_reserve_berth(void)
+{
+    uint32_t top[4]={301,302,303,304},middle[6]={201,202,203,204,205,206};
+    uint32_t a[5]={1,2,3,4,5},b[5]={101,102,103,104,105};
+    uint32_t ap[4]={11,12,13,14},bp[5]={111,112,113,114,115};
+    uint32_t nt[4],nm[6],na[5],nb[5],npa[4],npb[5],target[2]={4u,5u};
+    const uint32_t ordinary[]={1u,2u,101u};
+    const ExpCePoolSwap swaps[]={{.relegated=304u,.promoted=201u}};
+    const uint8_t eligible[2]={1u,1u};
+    uint32_t mode,x,i,j,n,all[29];
+    for(mode=0u;mode<3u;++mode)for(x=0u;x<=3u;++x){
+        ExpCePoolRegion reg[2]={{a,a,ap,5u,4u,1u,0u,0u,1,na,npa,4u,0u},
+                               {b,b,bp,5u,5u,1u,0u,0u,1,nb,npb,5u,0u}};
+        ExpCePoolRegionalMove input[3],moves[3];
+        ExpCePoolRegionalReserve reserves[3];
+        uint32_t selected[3],nr=0u;
+        assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,mode!=0u,mode!=0u,
+               mode?112u:0u,mode==1u?2u:mode==2u?101u:0u,selected)==EXP_CE_POOL_READY);
+        for(i=0u;i<3u;++i){
+            uint32_t c=selected[i],from=c<100u?0u:1u;
+            if(c==112u)from|=EXP_CE_POOL_FROM_RESERVE;
+            input[i]=(ExpCePoolRegionalMove){c,middle[3u+i],from,i<x?0u:1u};
+        }
+        assert(ExpCePool_ResolveRoutes(input,3u,reg,2u,eligible,eligible,
+                                      moves,reserves,3u,&nr)==EXP_CE_POOL_READY);
+        for(i=0u;i<nr;++i)assert(!mode || reserves[i].club!=112u);
+        assert(ExpCePool_PyramidFixedN(top,4u,middle,6u,1,1,swaps,1u,moves,3u,
+                   reserves,nr,reg,2u,NULL,target,fixed_home,NULL,nt,nm)==EXP_CE_POOL_READY);
+        assert(reg[0].next_np==4u && reg[1].next_np==5u);
+        for(i=0u;i<3u;++i)assert(ExpCePool_Has(nm,6u,selected[i]));
+        n=0u;
+        for(i=0u;i<4u;++i)all[n++]=nt[i];
+        for(i=0u;i<6u;++i)all[n++]=nm[i];
+        for(i=0u;i<5u;++i)all[n++]=na[i];
+        for(i=0u;i<5u;++i)all[n++]=nb[i];
+        for(i=0u;i<4u;++i)all[n++]=npa[i];
+        for(i=0u;i<5u;++i)all[n++]=npb[i];
+        assert(n==29u);
+        for(i=0u;i<n;++i)for(j=0u;j<i;++j)assert(all[i]!=all[j]);
+        if(mode){
+            for(i=0u;i<3u && input[i].promoted!=112u;++i){}
+            assert(i<3u);input[i].promoted=111u; /* reserved ordinary entrant */
+            nr=99u;
+            assert(ExpCePool_ResolveRoutes(input,3u,reg,2u,eligible,eligible,
+                                  moves,reserves,3u,&nr)==EXP_CE_POOL_INVALID && nr==99u);
+            input[i].promoted=999u;
+            assert(ExpCePool_ResolveRoutes(input,3u,reg,2u,eligible,eligible,
+                                  moves,reserves,3u,&nr)==EXP_CE_POOL_INVALID);
+        }
+    }
+    puts("CONDITIONAL_RESERVE_BERTH_FIXED_POOL_12_CASES=PASS");
+}
+
 int main(void)
 {
+    conditional_reserve_berth();
     exact_average_and_conditional();
     average_annual_drops();
     pyramid_fixed();

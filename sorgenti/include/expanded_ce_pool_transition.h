@@ -262,6 +262,14 @@ done:
  * and explicit standby assignments. No choice of a winner, donor or destination
  * is made here. All normal bottom movements are planned exactly once.
  * Output buffers must be disjoint; WAIT/INVALID preserve all caller outputs. */
+/* Explicit direct promotion from a real reserve pool rather than an
+ * active division. Existing unflagged from values keep their semantics.
+ * A caller may use this only for an already certified eligible berth. */
+#define EXP_CE_POOL_FROM_RESERVE UINT32_C(0x80000000)
+static inline uint32_t ExpCePool_SourceRegion(uint32_t from)
+{return from&~EXP_CE_POOL_FROM_RESERVE;}
+static inline int ExpCePool_SourceReserve(uint32_t from)
+{return (from&EXP_CE_POOL_FROM_RESERVE)!=0u;}
 typedef struct ExpCePoolRegionalMove {
     uint32_t promoted,relegated,from,to;
 } ExpCePoolRegionalMove;
@@ -290,7 +298,7 @@ static inline int ExpCePool_CrossRegionN(const uint32_t *upper,uint32_t nu,
     uint32_t *all=NULL,*stage=NULL;
     ExpCePoolRegionWork *work=NULL;
     int rc=EXP_CE_POOL_INVALID;
-    if(!upper || !nu || !regions || !nr || !next_upper || nmoves>nu ||
+    if(!upper || !nu || !regions || !nr || nr>=EXP_CE_POOL_FROM_RESERVE || !next_upper || nmoves>nu ||
        nreserves>nmoves || (nmoves && !moves) || (nreserves && !reserves))return rc;
     for(i=0;i<nr;++i) {
         const ExpCePoolRegion *p=&regions[i];
@@ -332,11 +340,20 @@ static inline int ExpCePool_CrossRegionN(const uint32_t *upper,uint32_t nu,
     for(i=0;i<total;++i)if(!all[i] || ExpCePool_Has(all,i,all[i]))goto done;
     for(i=0;i<nmoves;++i) {
         const ExpCePoolRegionalMove *m=&moves[i];
-        if(m->from>=nr || m->to>=nr || !ExpCePool_Has(upper,nu,m->relegated) ||
-           !ExpCePool_Has(regions[m->from].members,regions[m->from].nm,m->promoted))goto done;
+        const uint32_t from=ExpCePool_SourceRegion(m->from);
+        if(from>=nr || m->to>=nr || !ExpCePool_Has(upper,nu,m->relegated))goto done;
         for(j=0;j<i;++j)if(moves[j].promoted==m->promoted || moves[j].relegated==m->relegated)goto done;
-        for(j=0;j<work[m->from].ordinary;++j)if(work[m->from].swaps[j].relegated==m->promoted)goto done;
-        ++work[m->from].out;++work[m->to].in;
+        if(ExpCePool_SourceReserve(m->from)){
+            const ExpCePoolRegion *p=&regions[from];
+            for(j=p->direct+p->playoff;j<p->np && p->pool[j]!=m->promoted;++j){}
+            if(j==p->np)goto done; /* never steal an ordinary pool entrant */
+            ++work[from].used;   /* one fewer reserve, no active vacancy */
+        }else{
+            if(!ExpCePool_Has(regions[from].members,regions[from].nm,m->promoted))goto done;
+            for(j=0;j<work[from].ordinary;++j)if(work[from].swaps[j].relegated==m->promoted)goto done;
+            ++work[from].out;
+        }
+        ++work[m->to].in;
     }
     for(i=0;i<nr;++i) {
         ExpCePoolRegionWork *w=&work[i];
@@ -351,7 +368,7 @@ static inline int ExpCePool_CrossRegionN(const uint32_t *upper,uint32_t nu,
         if(a->from>=nr || a->to>=nr)goto done;
         p=&regions[a->from];
         for(j=p->direct+p->playoff;j<p->np && p->pool[j]!=a->club;++j){}
-        if(j==p->np)goto done; /* a reserved ordinary entrant/challenger is never a standby */
+        if(j==p->np || ExpCePool_MovedUp(moves,nmoves,a->club))goto done; /* not an ordinary or direct berth */
         for(j=0;j<i;++j)if(reserves[j].club==a->club)goto done;
         ++work[a->from].used;++work[a->to].received;
     }
@@ -392,6 +409,7 @@ static inline int ExpCePool_CrossRegionN(const uint32_t *upper,uint32_t nu,
         for(j=0;j<nreserves;++j)if(reserves[j].to==i){if(a>=p->nm)goto done;members[a++]=reserves[j].club;}
         for(j=0;j<p->np;++j) {
             uint32_t c=p->pool[j];
+            if(ExpCePool_MovedUp(moves,nmoves,c))continue;
             for(k=0;k<nreserves && reserves[k].club!=c;++k){}
             if(k<nreserves)continue;
             for(k=0;k<w->ordinary && w->swaps[k].promoted!=c;++k){}
@@ -561,7 +579,7 @@ static inline int ExpCePool_ResolveRoutes(const ExpCePoolRegionalMove *input,
     uint32_t *used=NULL;
     ExpCePoolRegionalMove *m=NULL;
     ExpCePoolRegionalReserve *rs=NULL;
-    if(!regions || !nr || !nreserves || (nmoves && (!input || !moves)) ||
+    if(!regions || !nr || nr>=EXP_CE_POOL_FROM_RESERVE || !nreserves || (nmoves && (!input || !moves)) ||
        (reserve_cap && !reserves))return rc;
 #if SIZE_MAX <= UINT32_MAX
     if(nr>SIZE_MAX/sizeof *vac || nr>SIZE_MAX/sizeof *used ||
@@ -579,12 +597,19 @@ static inline int ExpCePool_ResolveRoutes(const ExpCePoolRegionalMove *input,
         used[i]=p->direct+p->playoff;
     }
     for(i=0;i<nmoves;++i){
+        const uint32_t from=ExpCePool_SourceRegion(input[i].from);
         m[i]=input[i];
-        if(!m[i].promoted || !m[i].relegated || m[i].from>=nr ||
-           !ExpCePool_Has(regions[m[i].from].members,regions[m[i].from].nm,m[i].promoted) ||
+        if(!m[i].promoted || !m[i].relegated || from>=nr ||
            (m[i].to!=UINT32_MAX && m[i].to>=nr))goto done;
         for(j=0;j<i;++j)if(m[j].promoted==m[i].promoted || m[j].relegated==m[i].relegated)goto done;
-        ++vac[m[i].from];
+        if(ExpCePool_SourceReserve(m[i].from)){
+            const ExpCePoolRegion *p=&regions[from];
+            for(j=p->direct+p->playoff;j<p->np && p->pool[j]!=m[i].promoted;++j){}
+            if(j==p->np)goto done;
+        }else{
+            if(!ExpCePool_Has(regions[from].members,regions[from].nm,m[i].promoted))goto done;
+            ++vac[from];
+        }
         if(m[i].to!=UINT32_MAX)--vac[m[i].to];
     }
     for(i=0;i<nmoves;++i)if(m[i].to==UINT32_MAX){
@@ -597,12 +622,16 @@ static inline int ExpCePool_ResolveRoutes(const ExpCePoolRegionalMove *input,
     /* Allocate every local requirement first so borrowing cannot steal a
      * later region's own standby. Ordinary entrants/challengers stay reserved. */
     for(i=0;i<nr;++i)while(vac[i]>0 && used[i]<regions[i].np){
+        if(ExpCePool_MovedUp(m,nmoves,regions[i].pool[used[i]])){++used[i];continue;}
         if(n>=nmoves || n>=reserve_cap)goto done;
         rs[n++]=(ExpCePoolRegionalReserve){regions[i].pool[used[i]++],i,i};--vac[i];
     }
     for(i=0;i<nr;++i)while(vac[i]>0){
         if(!donor_eligible)goto done;
-        for(j=0;j<nr;++j)if(j!=i && donor_eligible[j] && used[j]<regions[j].np)break;
+        for(j=0;j<nr;++j)if(j!=i && donor_eligible[j]){
+            while(used[j]<regions[j].np && ExpCePool_MovedUp(m,nmoves,regions[j].pool[used[j]]))++used[j];
+            if(used[j]<regions[j].np)break;
+        }
         if(j==nr || n>=nmoves || n>=reserve_cap)goto done;
         rs[n++]=(ExpCePoolRegionalReserve){regions[j].pool[used[j]++],j,i};--vac[i];
     }

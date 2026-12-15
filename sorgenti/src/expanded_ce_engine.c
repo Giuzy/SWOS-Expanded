@@ -520,7 +520,19 @@ static int annual_definition_valid(const ExpCeDef *d)
 {
     uint32_t i;
     const ExpCeSourceSpec *sp=&d->sources[0];
-    if(!d->annual_aggregate)return !d->annual_average_years;
+    if(!d->annual_aggregate) {
+        const ExpCePhaseDef *p=&d->phases[0];
+        if(!d->annual_average_years)return 1;
+        /* The same persisted annual totals can represent a complete
+         * ordinary single-table season, not only paired tournaments.
+         * No split, additional table or decider enters its denominator. */
+        return d->world==WORLD_2627 && d->nphases==1u &&
+            (d->origin==EXP_CE_ORIGIN_JSON || d->native_graph) &&
+            annual_regular_supported(d) && p->groups==1u &&
+            !p->joint_rounds && !p->table.carry_stage && !p->table.draw_penalties &&
+            !d->ninterim_tiers && !d->on_demand && !d->register_only &&
+            d->cycle_years<=1u;
+    }
     if(d->origin!=EXP_CE_ORIGIN_JSON || d->nsources!=1u ||
        sp->source!=EXP_CE_SRC_LEAGUE_MEMBERS || !sp->after_closed ||
        !sp->expected_count || sp->competition==d->id ||
@@ -625,6 +637,9 @@ static uint64_t def_hash(const ExpCeDef *d)
         h^=ExpCeRules_Hash(&d->annual_table,&d->phases[0].match);h*=UINT64_C(1099511628211);
         if(d->annual_average_years){h^=0xA992u;h*=UINT64_C(1099511628211);
             h^=d->annual_average_years;h*=UINT64_C(1099511628211);}
+    } else if(d->annual_average_years) {
+        h^=0xA993u;h*=UINT64_C(1099511628211);
+        h^=d->annual_average_years;h*=UINT64_C(1099511628211);
     }
     if(d->seeded_bracket){h^=0xEBu;h*=UINT64_C(1099511628211);if(d->seeded_n){h^=0xECu^d->seeded_n;h*=UINT64_C(1099511628211);}}
     if(d->first_start_phase){h^=0xEDu^d->first_start_phase;h*=UINT64_C(1099511628211);}
@@ -1188,7 +1203,7 @@ static int def_check(ExpCeDef *d)
         }
     }
     if(!annual_definition_valid(d)) {
-        snprintf(d->missing,sizeof d->missing,"annual_table: invalid paired regular phases/rules");return 0;
+        snprintf(d->missing,sizeof d->missing,"annual_table: invalid regular phases/rules");return 0;
     }
     {uint32_t b,z,q;
      for(b=0u;b<d->nbuckets;++b)for(z=0u;z<d->buckets[b].nsel;++z)
@@ -7062,6 +7077,71 @@ static int annual_average_rows(ExpandedEditionKey key,const ExpCeAnnualSeedRow *
     *nrows=n;
     return EXP_CE_POOL_READY;
 }
+/* Exact multi-year ordering, equal fractions remain one class. The
+ * caller must resolve any decisive class with the certified rule/ledger;
+ * no name order or extra match is inferred. */
+int ExpCe_AnnualAverageOrder(ExpandedEditionKey key,const ExpCeAnnualSeedRow *seed,
+    uint32_t nseed,ExpCeAnnualTotal *out,uint32_t *classes,uint32_t cap,uint32_t *used)
+{
+    ExpCePoolAverageRow rows[EXP_CE_MAX_ENTRANTS];
+    uint32_t order[EXP_CE_MAX_ENTRANTS],n=0u,i;
+    int64_t rank[EXP_CE_MAX_ENTRANTS];
+    int state;
+    if(!out || !classes || !used)return EXP_CE_POOL_INVALID;
+    state=annual_average_rows(key,seed,nseed,rows,&n);
+    if(state!=EXP_CE_POOL_READY)return state;
+    if(n>cap || ExpCePool_AverageOrder(rows,n,order,rank)!=EXP_CE_POOL_READY)return EXP_CE_POOL_INVALID;
+    for(i=0u;i<n;++i){
+        const ExpCePoolAverageRow *r=&rows[order[i]];
+        out[i]=(ExpCeAnnualTotal){r->club,r->points,r->played};
+        classes[i]=(uint32_t)rank[i];
+    }
+    *used=n;return EXP_CE_POOL_READY;
+}
+int ExpCe_YouthCampaign(const ExpandedUniversalRegistry *r,ExpandedEditionKey key,
+    ExpandedClubKey club,const ExpMdYouthTrace *traces,uint32_t ntraces,
+    unsigned per_match_cap,uint32_t minimum,uint32_t penalty,
+    uint32_t *credit,uint32_t *deduction)
+{
+    const ExpCeEdition *e=ed_find(key);
+    const ExpCeDef *d=e?def_find(e->def_id):NULL;
+    const ExpCePhaseDef *p=d?&d->phases[0]:NULL;
+    uint64_t *events;
+    uint32_t i,n=0u,expected,sum=0u,drop=0u;
+    int state=0;
+    if(!r || !credit || !deduction || !per_match_cap || !minimum || !penalty ||
+       (ntraces && !traces) || club.kind!=EXP_PARTICIPANT_CLUB ||
+       club.world!=key.competition.world || !club.stable_club)return -1;
+    if(!e || !d)return 0;
+    if(e->block || e->partial || e->rules_hash!=d->rules_hash ||
+       !annual_regular_supported(d) || p->groups!=1u || p->joint_rounds ||
+       p->table.carry_stage || e->nentrants<2u ||
+       !entrant_has(e->entrants,e->nentrants,club))return -1;
+    for(i=0u;i<e->nentrants;++i)if(e->entrants[i].join_phase)return -1;
+    if(!r->fixtures || !r->ledger.entries || r->fixture_count!=r->ledger.count ||
+       r->fixture_count>r->fixture_capacity || r->ledger.count>r->ledger.capacity)return -1;
+    if(phase_complete(r,d,e,0u)!=1)return 0;
+    expected=(uint32_t)(e->nentrants-1u)*p->meetings;
+    if(ntraces>expected)return -1;
+    events=malloc((size_t)expected*sizeof *events);
+    if(!events)return -1;
+    for(i=0u;i<r->fixture_count;++i){
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        const ExpandedFixtureLedgerEntry *l=&r->ledger.entries[i];
+        if(!ExpandedEditionKey_Equal(f->key.edition,key) || f->key.stage!=EXP_CE_STAGE(0u,1u) ||
+           (!ExpandedClubKey_Equal(f->home,club) && !ExpandedClubKey_Equal(f->away,club)))continue;
+        if(n>=expected || !ExpandedFixtureKey_Equal(f->key,l->key) || !f->event_id){state=-1;goto done;}
+        if(l->state!=EXP_FIXTURE_PLAYED)goto done;
+        events[n++]=f->event_id;
+    }
+    if(n!=expected)goto done; /* includes archive/prune or partial history */
+    state=ExpMd_YouthCampaignCredit(events,n,club.stable_club,traces,ntraces,per_match_cap,&sum);
+    if(state!=1)goto done;
+    state=ExpMd_YouthMinutePenalty(sum,minimum,penalty,1,&drop);
+    if(state==1){*credit=sum;*deduction=drop;}
+done:
+    free(events);return state;
+}
 int ExpCe_AnnualAverageDrops(ExpandedEditionKey key,const ExpCeAnnualSeedRow *seed,
     uint32_t nseed,uint32_t average_decider,uint32_t annual_decider,uint32_t out[2])
 {
@@ -10058,11 +10138,20 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                  * Drop the position index before any such callback. */
                 tick_rows_clear();
                 if(d->phases[e->phase].kind==EXP_CE_PHASE_TABLE)(void)group_end_pso(r,host,d,e,e->phase);
-                if(d->annual_aggregate && e->phase==0u && !e->ninterim) {
+                if((d->annual_aggregate || d->annual_average_years) && e->phase==0u && !e->ninterim) {
                     ExpCeTableRow ar[EXP_CE_MAX_ENTRANTS];
                     uint32_t na=0u,q;
-                    if(!ExpCe_AnnualTable(r,host,e->key,ar,EXP_CE_MAX_ENTRANTS,&na) ||
-                       na!=e->nentrants) {
+                    int valid;
+                    if(d->annual_aggregate)
+                        valid=ExpCe_AnnualTable(r,host,e->key,ar,EXP_CE_MAX_ENTRANTS,&na);
+                    else {
+                        const ExpCePhaseDef *p=&d->phases[0];
+                        valid=ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(0u,1u),&p->table,
+                            host?host->name_cmp:NULL,host?host->user:NULL,ar,EXP_CE_MAX_ENTRANTS,&na);
+                        if(valid && e->nentrants>=2u)for(q=0u;q<na;++q)
+                            if(ar[q].played!=(uint32_t)(e->nentrants-1u)*p->meetings){valid=0;break;}
+                    }
+                    if(!valid || na!=e->nentrants) {
                         ed_block(r,host,e,EXP_CE_BLOCK_DATA_MISSING,
                                  "annual table: incomplete or incompatible regular results");++moved;break;
                     }
@@ -13194,7 +13283,7 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
         {   /* Opt-in compact retention window for multi-year movement totals. */
             const char *avg=NULL;int al=0;uint32_t years=0u;
             if(mjson_find(c,vl,"$.annual_average_years",&avg,&al)!=MJSON_TOK_INVALID){
-                if(!d->annual_aggregate || !ranked_number(c,vl,"$.annual_average_years",1u,UINT8_MAX,&years)){
+                if(!ranked_number(c,vl,"$.annual_average_years",1u,UINT8_MAX,&years)){
                     if(!d->missing[0])snprintf(d->missing,sizeof d->missing,"annual_average_years: invalid");
                 }else d->annual_average_years=(uint8_t)years;
             }

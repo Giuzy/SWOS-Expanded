@@ -136,10 +136,13 @@
           "calendar",
           "honor"
         ],
+        "regulation.match.discipline": [
+          "userSubstitutionRule20261216",
+          "discipline"
+        ],
         "regulation.researchSubstitutions": [
-          "apfGeneralRulesBlock1_20261209",
-          "rules",
-          "substitution"
+          "userSubstitutionRule20261216",
+          "rule"
         ],
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",
@@ -298,10 +301,13 @@
           "cupAndInterligasRulesBlock2_20261209",
           "intermedia"
         ],
+        "regulation.match.discipline": [
+          "userSubstitutionRule20261216",
+          "discipline"
+        ],
         "regulation.researchSubstitutions": [
-          "apfGeneralRulesBlock1_20261209",
-          "rules",
-          "substitution"
+          "userSubstitutionRule20261216",
+          "rule"
         ],
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",
@@ -480,10 +486,13 @@
           "calendar",
           "metro"
         ],
+        "regulation.match.discipline": [
+          "userSubstitutionRule20261216",
+          "discipline"
+        ],
         "regulation.researchSubstitutions": [
-          "apfGeneralRulesBlock1_20261209",
-          "rules",
-          "substitution"
+          "userSubstitutionRule20261216",
+          "rule"
         ],
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",

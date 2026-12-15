@@ -11258,5 +11258,18 @@
       "GP": "NP",
       "CAR": "NP"
     }
+  },
+  "userSubstitutionRule20261216": {
+    "decision": "Utente 16/12/2026: competizioni ufficiali soggette alla Regola 3 IFAB; massimo 5 sostituzioni in massimo 3 finestre nei 90 minuti, oltre all'intervallo.",
+    "scope": "PAR 2627 competizioni ufficiali",
+    "discipline": 1,
+    "rule": {
+      "status": "V",
+      "subs": 5,
+      "windows": 3,
+      "halftime_free": 1,
+      "et_extra_subs": 0,
+      "et_extra_windows": 0
+    }
   }
 }

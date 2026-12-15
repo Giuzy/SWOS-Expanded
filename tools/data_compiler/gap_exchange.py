@@ -49,6 +49,7 @@ def legacy_audits(country, dossier, mapping, rows):
         raise ValueError('Legacy mapping scope mismatch')
     if dossier.get('country') != country or dossier.get('world') != '2627':
         raise ValueError('Legacy dossier scope mismatch')
+    recognized = country_data.reviewed_dossier_decisions(dossier, mapping, country, '2627')
     assessment = pointer(dossier, mapping['assessment'])
     output = {}
     bound = set()
@@ -74,6 +75,8 @@ def legacy_audits(country, dossier, mapping, rows):
                  'category':spec['category'],'scope':'RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP',
                  'legacyConversionId':label,'fields':fields,'legacySourcePointers':{},
                  'sources':[], 'head':mapping['sourceHead']}
+        if spec.get('decisionKeys'):
+            audit['legacyApprovedDecisionRefs'] = {key: deepcopy(recognized[key]) for key in spec['decisionKeys']}
         for dest, path in spec['values'].items():
             parts = dest.split('.')
             if parts[0] not in FIELDS or parts[0] in ('name','identity') or any(not p for p in parts):
@@ -86,6 +89,34 @@ def legacy_audits(country, dossier, mapping, rows):
             value = pointer(dossier,path)
             node[parts[-1]] = value
             audit['legacySourcePointers'][dest] = {'path':path,'sha256':value_digest(value)}
+        for dest, projection in spec.get('projections', {}).items():
+            parts = dest.split('.')
+            if parts[0] not in FIELDS or parts[0] in ('name', 'identity') or any(not p for p in parts):
+                raise ValueError('Invalid legacy projection field: ' + dest)
+            path = projection['path']
+            raw = pointer(dossier, path)
+            shape = projection['shape']
+            if shape == 'first-column':
+                if not isinstance(raw, list) or not all(isinstance(r, list) and r for r in raw):
+                    raise ValueError('Invalid legacy table projection: ' + dest)
+                value = [r[0] for r in raw]
+            elif shape == 'grouped-labels':
+                if not isinstance(raw, dict) or not all(isinstance(v, list) for v in raw.values()):
+                    raise ValueError('Invalid legacy groups projection: ' + dest)
+                value = [name for group in raw.values() for name in group]
+            else:
+                raise ValueError('Unknown legacy projection shape: ' + shape)
+            if (not all(isinstance(v, str) and v.strip() for v in value) or
+                    len(value) != projection['count'] or len(set(legacy_dossier.norm(v) for v in value)) != len(value)):
+                raise ValueError('Incomplete/duplicate legacy membership: ' + dest)
+            node = audit
+            for key in parts[:-1]:
+                node = node.setdefault(key, {})
+            if parts[-1] in node:
+                raise ValueError('Duplicate legacy projected field: ' + dest)
+            node[parts[-1]] = value
+            audit['legacySourcePointers'][dest] = {'path': path, 'sha256': value_digest(raw),
+                                                   'projection': shape, 'valueSha256': value_digest(value)}
         for path in spec['sources']:
             value = pointer(dossier,path)
             urls = value if isinstance(value,list) else [value]
@@ -227,6 +258,7 @@ def prepare(root,country,apply=False,*,row_overrides=None):
         mapping=json.loads(config.read_text(encoding='utf-8-sig')) if config.is_file() else None
         converted=legacy_audits(country,dossier,mapping,rows) if mapping else {}
         covered=[path for spec in (mapping or {}).get('competitions',[]) for path in spec['values'].values()]
+        covered.extend(p['path'] for spec in (mapping or {}).get('competitions',[]) for p in spec.get('projections', {}).values())
         auto=legacy_dossier.discover(country,dossier,rows,covered)
         bound={i for i,_ in converted.values() if i is not None}
         for target,(rid,audit) in auto.items():

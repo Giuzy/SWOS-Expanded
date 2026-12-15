@@ -201,7 +201,12 @@ def report(root,match,domain,country_scope=None):
         # An invalid approval is reported, not used as a fallback source.
         try:
             app=country_operational.approval(root,code,'2627')
-            lines.append('  DECISIONI ESPLICITE %s: %s'%(code,', '.join(app) if app else 'ASSENTI'))
+            from country_data import reviewed_dossier_decisions
+            decisions = reviewed_dossier_decisions(
+                country_operational.section(root,code,'2627','dossier')['data'],
+                country_operational.section(root,code,'2627','legacyDossierMap')['data'],code,'2627')
+            lines.append('  DECISIONI DOSSIER RICONOSCIUTE %s: %s'%(code, ', '.join(decisions) if decisions else 'NESSUNA'))
+            lines.append('  APPROVAL OPERATIVA %s: %s'%(code,', '.join(app) if app else 'NON ANCORA COMPILATA'))
             if domain=='R' and app:
                 archives=country_operational.approved_squad_sources(root,code,'2627',app)
                 for k,rec in archives.items():

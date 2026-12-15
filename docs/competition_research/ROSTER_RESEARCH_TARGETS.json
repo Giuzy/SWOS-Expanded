@@ -164,6 +164,16 @@
       ],
       "shape": "label-region",
       "count": 17
+    },
+    {
+      "country": "PAR",
+      "group": "UFI_POOL_CANDIDATE_2026",
+      "keys": [
+        "geminiFinalEvidenceClosure20261209",
+        "poolObreros"
+      ],
+      "shape": "label-object",
+      "count": 1
     }
   ],
   "bookmarkAliases": [

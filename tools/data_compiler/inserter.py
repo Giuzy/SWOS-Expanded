@@ -273,7 +273,12 @@ def classify(p, r):
     if any(v.get('matrixState') == 'V' and (st.get(k) != 'PUBLISHABLE' or v.get('unmapped'))
            for k, v in f.items()):
         return 'DATI DA NORMALIZZARE'
-    if any(st.get(n) == 'NO DATA' for n in ('participants', 'format')):
+    missing = [n for n in ('participants', 'format') if st.get(n) == 'NO DATA']
+    if missing:
+        evidence = p.get('researchEvidence', {})
+        if all(evidence.get(n, {}).get('state') == 'V' and evidence[n].get('value') is not None
+               for n in missing):
+            return 'DATI DA NORMALIZZARE'
         return 'DATI MANCANTI'
     if st.get('identity') not in (None, 'PUBLISHABLE'):
         return 'IDENTITA O DIPENDENZE IRRISOLTE'
@@ -292,6 +297,13 @@ def classification_selftest():
     check('qualification', {'state':'?', 'matrixState':'V'}, 'DATI DA NORMALIZZARE')
     check('format', {'state':'P','unmapped':['format research incomplete']}, 'DATI MANCANTI')
     check('qualification', {'state':'?', 'matrixState':'V'}, 'CAPACITA CE MANCANTE', status='NOT_CONNECTED')
+    p = {'fields': {'participants': {'state':'I'}, 'format': {'state':'I'}},
+         'researchEvidence': {'participants': {'state':'V', 'value':{'count':12}},
+                              'format': {'state':'V', 'value':{'teams':12}}}}
+    r = {'status':'BLOCKED','fields':{'participants':'NO DATA','format':'NO DATA'}}
+    assert classify(p,r) == 'DATI DA NORMALIZZARE'
+    p['researchEvidence']['format']['state'] = 'P'
+    assert classify(p,r) == 'DATI MANCANTI'
     print('PASS CE classification distinguishes V normalization, missing evidence and verified contract failure')
 
 
@@ -829,6 +841,10 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         if club_dir is None:
             import club_catalogue
             catalogue = club_catalogue.load(ROOT,match,chosen,country_scope)
+            catalogue, projected = club_catalogue.recognize(catalogue, chosen)
+            chosen.extend((Path(country_operational.path(ROOT,p['identity']['country'],'2627')),p) for p in projected)
+            new_only_keys.update(p['identity']['key'] for p in projected)
+            out.append('K PACCHETTI FONTE RICONOSCIUTI, NON PUBBLICABILI: %d' % len(projected))
             catalogue_lines, catalogue_issues = club_catalogue.report(catalogue)
             out.extend(catalogue_lines)
             if audit is not None:
@@ -1165,8 +1181,9 @@ def bookmark_workflow(a=None):
     if rc == 0:
         document, changed = country_operational.refresh(ROOT, country)
         ui('MATRICE OPERATIVA: ' + str(country_operational.path(ROOT, country, '2627')))
-        ui('RIGHE COMPETIZIONI: %d | DECISIONI ESPLICITE: %s | %s' %
-           (len(document['matrix']['rows']), 'SI' if document['decisions'] is not None else 'NO',
+        ui('RIGHE COMPETIZIONI: %d | DECISIONI DOSSIER: %d | APPROVAL OPERATIVA: %s | %s' %
+           (len(document['matrix']['rows']), len(document.get('reviewedDossierDecisions', {})),
+            'SI' if document['decisions'] is not None else 'NO',
             'AGGIORNATA' if changed else 'INVARIATA'))
         ui('I dati dei preferiti non verificati per il gioco restano evidenze.')
         if a is not None:

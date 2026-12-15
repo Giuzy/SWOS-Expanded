@@ -434,6 +434,12 @@ def dossier_research_targets(root,refs,only=None):
                 raise ValueError('Invalid dossier research section: '+country)
             rows=rows[key]
         shape=ref['shape']
+        if shape=='label-object':
+            if (not isinstance(rows,dict) or not all(isinstance(rows.get(k),str) and rows[k].strip() for k in ('name','city'))
+                    or not isinstance(rows.get('sources'),list) or not rows['sources']):
+                raise ValueError('Invalid documented research identity: '+country)
+            rows=[rows['name']+' ('+rows['city']+')']
+            shape='labels'
         if shape=='grouped-labels':
             if not isinstance(rows,dict) or not all(isinstance(v,list) for v in rows.values()):
                 raise ValueError('Invalid grouped research labels: '+country)

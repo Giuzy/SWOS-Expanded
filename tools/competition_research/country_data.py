@@ -10,7 +10,7 @@ from pathlib import Path
 SCHEMA = 'SWOS_COUNTRY_VIEW_1'
 MATRIX = 'docs/competition_research/closure/AUTOMATIC_INSERTION.json'
 ROSTER = 'SWOS_Roster_Research/results_2627'
-SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist', 'evidenceLinks', 'localAssets')
+SECTIONS = ('dossier', 'rosterGaps', 'clubCandidates', 'extraCandidates', 'approval', 'structure', 'bookmarkWorklist', 'evidenceLinks', 'localAssets', 'legacyDossierMap')
 
 
 def scope(country, world):
@@ -28,6 +28,8 @@ def section_path(country, world, section):
         raise ValueError('Unknown country section')
     if world != '2627':
         return None  # current roster/dossier paths are explicitly 2627 only
+    if section == 'legacyDossierMap':
+        return f'docs/competition_research/legacy_dossier_maps/{world}/{country}.json'
     if section == 'structure':
         return f'docs/competition_research/structures/{world}/{country}.json'
     if section == 'localAssets':
@@ -88,6 +90,43 @@ def read_section(root, country, world, section):
     return result
 
 
+def reviewed_dossier_decisions(dossier, mapping, country, world):
+    """Recognize digest-pinned source decisions, not a complete CE approval."""
+    if mapping is None or 'decisionRefs' not in mapping:
+        return {}
+    if (mapping.get('schema'), mapping.get('country'), mapping.get('world')) != ('SWOS_LEGACY_DOSSIER_MAP_1', country, world):
+        raise ValueError('Decision map scope mismatch: ' + country)
+    if not isinstance(dossier, dict) or (dossier.get('country'), dossier.get('world')) != (country, world):
+        raise ValueError('Decision dossier scope mismatch: ' + country)
+    refs = mapping['decisionRefs']
+    if not isinstance(refs, list):
+        raise ValueError('Invalid reviewed decision references')
+    result = {}
+    for ref in refs:
+        key, block, status = ref['key'], ref['block'], ref['status']
+        if not isinstance(key, str) or not key or key in result or not isinstance(block, str):
+            raise ValueError('Invalid/duplicate reviewed decision')
+        raw = dossier.get(block)
+        if (not isinstance(raw, dict) or raw.get('status') != status or
+                not isinstance(status, str) or not status.startswith('USER_APPROVED_') or
+                raw.get('country', country) != country or raw.get('world', world) != world):
+            raise ValueError('Reviewed decision source changed: ' + key)
+        fields = ref['fields']
+        if not isinstance(fields, dict) or not fields:
+            raise ValueError('Reviewed decision has no exact fields: ' + key)
+        for field, expected in fields.items():
+            value = raw[field]
+            if value is None:
+                raise ValueError('Reviewed decision value absent: ' + key + '/' + field)
+            digest = hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()
+            if digest != expected:
+                raise ValueError('Reviewed decision value changed: ' + key + '/' + field)
+        result[key] = {'block': block, 'status': status, 'fields': dict(fields),
+                       'scope': 'EXPLICIT_SOURCE_DECISION_NOT_CE_CERTIFICATION'}
+    return result
+
+
 def read_country_data(root, country, world, *, include_bookmark=True):
     """Bounded country projection: existing matrix row reader remains authoritative."""
     from matrix_storage import read_country, raw, key
@@ -98,10 +137,13 @@ def read_country_data(root, country, world, *, include_bookmark=True):
         raise ValueError('Invalid country matrix rows')
     ce_only = [r for r in raw(matrix).get('ceOnlyEntries', [])
                if r.get('world') == world and (r.get('country') or key(r)) == country]
+    sections = {name: read_section(root, country, world, name) for name in SECTIONS
+                if include_bookmark or name != 'bookmarkWorklist'}
+    recognized = reviewed_dossier_decisions(sections['dossier']['data'], sections['legacyDossierMap']['data'], country, world)
     return {'schema': SCHEMA, 'country': country, 'world': world,
+            'reviewedDossierDecisions': recognized,
             'matrix': {'path': MATRIX, 'rows': rows, 'ceOnlyEntries': ce_only},
-            'sections': {name: read_section(root, country, world, name) for name in SECTIONS
-                         if include_bookmark or name != 'bookmarkWorklist'},
+            'sections': sections,
             'coachRegistry': {'path': f'data_json/coaches/{world}.json',
                               'scope': 'WORLD_REFERENCE_ONLY'},
             'status': 'DERIVED_READ_ONLY_NOT_CERTIFICATION'}
@@ -109,6 +151,22 @@ def read_country_data(root, country, world, *, include_bookmark=True):
 
 def selftest():
     from tempfile import TemporaryDirectory
+    value = {'teams': 32, 'bracket': [32, 16, 8, 4, 2]}
+    expected = hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                      separators=(',', ':')).encode('utf-8')).hexdigest()
+    dossier = {'country': 'ECU', 'world': '2627', 'review': {'status': 'USER_APPROVED_RULE', 'value': value}}
+    mapping = {'schema': 'SWOS_LEGACY_DOSSIER_MAP_1', 'country': 'ECU', 'world': '2627',
+               'decisionRefs': [{'key': 'rule', 'block': 'review', 'status': 'USER_APPROVED_RULE',
+                                 'fields': {'value': expected}}]}
+    assert set(reviewed_dossier_decisions(dossier, mapping, 'ECU', '2627')) == {'rule'}
+    for bad in (dict(dossier, country='CHI'), dict(dossier, review={'status': 'P', 'value': value}),
+                dict(dossier, review={'status': 'USER_APPROVED_RULE', 'value': {'teams': 16}})):
+        try:
+            reviewed_dossier_decisions(bad, mapping, 'ECU', '2627')
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Changed or unapproved decision accepted')
     with TemporaryDirectory() as td:
         root = Path(td)
         def put(relative, data):

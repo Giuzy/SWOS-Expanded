@@ -584,7 +584,7 @@ def _reviewed_audits(audits, field_states=None):
     # Preserve the reviewed structures in a field-addressable research view.
     # These are not CE values where native IDs or exact executable rules are absent.
     for field in ('participants', 'format', 'regulation', 'movement', 'qualification',
-                  'roundDates', 'competitionDays', 'evolution', 'seasonChange'):
+                  'roundDates', 'competitionDays', 'july1', 'evolution', 'seasonChange'):
         value = audit.get(field)
         if isinstance(value, (dict, list, str, int, float, bool)):
             research[field] = json.loads(json.dumps(value, ensure_ascii=False))
@@ -637,7 +637,7 @@ def _reviewed_audits(audits, field_states=None):
     # Multiple audit records for one identity are never silently resolved by choosing one.
     if len(audits) > 1:
         for field in ('participants', 'format', 'regulation', 'movement', 'qualification',
-                      'roundDates', 'competitionDays', 'evolution', 'seasonChange'):
+                      'roundDates', 'competitionDays', 'july1', 'evolution', 'seasonChange'):
             vals = [a.get(field) for a in audits]
             if any(v != vals[0] for v in vals[1:]):
                 values.pop(field, None)

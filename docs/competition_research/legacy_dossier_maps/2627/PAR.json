@@ -62,6 +62,49 @@
           "pyramid",
           "A",
           "cutoff"
+        ],
+        "participants.count": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "clubs"
+        ],
+        "july1.matches": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "matches"
+        ],
+        "july1.standings": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "standings"
+        ],
+        "july1.champion": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "champion"
+        ],
+        "regulation.researchPoints": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "points"
+        ],
+        "regulation.researchTie": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "tie"
+        ],
+        "regulation.researchAverage": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "average"
+        ],
+        "regulation.researchYouth": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth"
+        ],
+        "qualification.researchAllocation": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "continental"
         ]
       },
       "sources": [
@@ -84,7 +127,20 @@
         "detail": "div1",
         "country": "PAR",
         "category": "LEAGUE_DIVISION"
-      }
+      },
+      "projections": {
+        "participants.names": {
+          "path": [
+            "aperturaPreStartLedgerBlock3_20261209",
+            "standings"
+          ],
+          "shape": "first-column",
+          "count": 12
+        }
+      },
+      "decisionKeys": [
+        "scope"
+      ]
     },
     {
       "label": "Intermedia",
@@ -133,6 +189,51 @@
           "pyramid",
           "Intermedia",
           "downCriterion"
+        ],
+        "participants.count": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "clubs"
+        ],
+        "july1.matches": [
+          "intermediaAndHonorAveragesBlock6_20261209",
+          "intermedia",
+          "games"
+        ],
+        "july1.standings": [
+          "intermediaAndHonorAveragesBlock6_20261209",
+          "intermedia",
+          "derivedTable"
+        ],
+        "july1.pending": [
+          "intermediaAndHonorAveragesBlock6_20261209",
+          "intermedia",
+          "pending"
+        ],
+        "movement.approvedCycle": [
+          "paraguayBiennialPromotionApprovalAndClosure20261209",
+          "fixedCycle"
+        ],
+        "regulation.researchPoints": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "points"
+        ],
+        "regulation.researchTie": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "tie"
+        ],
+        "regulation.researchAverage": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "average"
+        ],
+        "regulation.researchYouth": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth"
         ]
       },
       "sources": [
@@ -147,6 +248,21 @@
           "sources",
           "apf"
         ]
+      ],
+      "projections": {
+        "participants.names": {
+          "path": [
+            "intermediaAndHonorAveragesBlock6_20261209",
+            "intermedia",
+            "derivedTable"
+          ],
+          "shape": "first-column",
+          "count": 16
+        }
+      },
+      "decisionKeys": [
+        "scope",
+        "cycle"
       ]
     },
     {
@@ -196,6 +312,56 @@
           "pyramid",
           "Metropolitana",
           "down2026"
+        ],
+        "participants.count": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "clubs"
+        ],
+        "july1.matches": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "metro",
+          "games"
+        ],
+        "july1.standings": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "metro",
+          "derivedTable"
+        ],
+        "july1.pending": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "metro",
+          "pending"
+        ],
+        "movement.poolMembers": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "primeraCPool",
+          "members"
+        ],
+        "movement.approvedCycle": [
+          "paraguayBiennialPromotionApprovalAndClosure20261209",
+          "fixedCycle"
+        ],
+        "regulation.researchPoints": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "points"
+        ],
+        "regulation.researchTie": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "tie"
+        ],
+        "regulation.researchAverage": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "average"
+        ],
+        "regulation.researchYouth": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth"
         ]
       },
       "sources": [
@@ -210,6 +376,21 @@
           "sources",
           "apf"
         ]
+      ],
+      "projections": {
+        "participants.names": {
+          "path": [
+            "metroCutoffAndPrimeraCPoolBlock7_20261209",
+            "metro",
+            "derivedTable"
+          ],
+          "shape": "first-column",
+          "count": 17
+        }
+      },
+      "decisionKeys": [
+        "scope",
+        "cycle"
       ]
     },
     {
@@ -233,6 +414,28 @@
         "format.stages": [
           "nacionalBPreStartBlock5_20261209",
           "format"
+        ],
+        "participants.count": [
+          "scopeAudit20261209",
+          "pyramid",
+          "NacionalB",
+          "clubs"
+        ],
+        "participants.groups": [
+          "nacionalBPreStartBlock5_20261209",
+          "groups"
+        ],
+        "july1.matches": [
+          "nacionalBPreStartBlock5_20261209",
+          "games"
+        ],
+        "july1.standings": [
+          "nacionalBPreStartBlock5_20261209",
+          "derivedTables"
+        ],
+        "movement.approvedCycle": [
+          "paraguayBiennialPromotionApprovalAndClosure20261209",
+          "fixedCycle"
         ]
       },
       "sources": [
@@ -242,6 +445,20 @@
           "NacionalB",
           "source"
         ]
+      ],
+      "projections": {
+        "participants.names": {
+          "path": [
+            "nacionalBPreStartBlock5_20261209",
+            "groups"
+          ],
+          "shape": "grouped-labels",
+          "count": 14
+        }
+      },
+      "decisionKeys": [
+        "scope",
+        "cycle"
       ]
     },
     {
@@ -265,6 +482,18 @@
         "roundDates.candidate": [
           "paraguayFinalSelectionAndCycleHandoff20261209",
           "calendar"
+        ],
+        "participants.activeCandidates": [
+          "paraguayFinalSelectionAndCycleHandoff20261209",
+          "selectionRegistry",
+          "initialGameCandidate",
+          "active"
+        ],
+        "participants.reserveCandidates": [
+          "paraguayFinalSelectionAndCycleHandoff20261209",
+          "selectionRegistry",
+          "initialGameCandidate",
+          "reserve"
         ]
       },
       "sources": [
@@ -274,6 +503,11 @@
           "interligas",
           "source"
         ]
+      ],
+      "decisionKeys": [
+        "scope",
+        "interligas",
+        "cycle"
       ]
     },
     {
@@ -317,6 +551,26 @@
           "cups",
           "copa",
           "qualification"
+        ],
+        "july1.historical": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "cutoff",
+          "historical"
+        ],
+        "july1.groupStates": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "cutoff",
+          "groupStates"
+        ],
+        "july1.pending": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "cutoff",
+          "pending"
+        ],
+        "roundDates.dateProfile": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "calendar",
+          "dateProfile"
         ]
       },
       "sources": [
@@ -340,7 +594,10 @@
         "detail": "",
         "country": "PAR",
         "category": "NATIONAL_CUP"
-      }
+      },
+      "decisionKeys": [
+        "scope"
+      ]
     },
     {
       "label": "Supercopa Paraguay",
@@ -381,6 +638,37 @@
           "source"
         ]
       ]
+    }
+  ],
+  "decisionRefs": [
+    {
+      "key": "scope",
+      "block": "approvedThreePools20261209",
+      "status": "USER_APPROVED_SCOPE_RESEARCH_ONLY",
+      "fields": {
+        "activeClubSlots": "a34d85677aa6c469be2a486e0f4e774edc6325d584206a325ef7b0f3d9b6ee56",
+        "activeSelectionSlots": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b",
+        "pools": "de22a9255dfd49ba53856c0b1affe7e3afa30c152e7deca6f2c6a9047f03451e",
+        "totals": "74e3586d8e0f5cf79ddff245049b52f36281aadbca651430e1f88d13ec0d9903"
+      }
+    },
+    {
+      "key": "interligas",
+      "block": "interligasGameRuleApproval20261209",
+      "status": "USER_APPROVED_GAME_RULE_NOT_IMPLEMENTED",
+      "fields": {
+        "bracket": "381ed424ff671d429fb8f4237ce12fc715a7b13b5ada4e188615d8c77fac2dff",
+        "winnerCount": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "initialization": "465d9100a20eb849eb63f0b2a7ef36d70eec7cb9bd76cafb60ea14e94ecaf44c"
+      }
+    },
+    {
+      "key": "cycle",
+      "block": "paraguayBiennialPromotionApprovalAndClosure20261209",
+      "status": "USER_APPROVED_CYCLE_RESEARCH_CLOSED_PREPARED_NOT_IMPLEMENTED",
+      "fields": {
+        "fixedCycle": "9f41f12ce15c129f22b538de43c0912e2d7673e324220ed193351c73d3cbcb6b"
+      }
     }
   ]
 }

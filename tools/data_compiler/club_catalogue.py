@@ -166,6 +166,47 @@ def load(root, match, records, country_scope=None):
     return result
 
 
+def recognize(rows, records):
+    """Project exact scoped provider associations into incomplete K packets.
+
+    Only the nominal name is recognized as V. The source identity is not a
+    native UUID, and no eligibility, kit, coach or player is invented. Existing
+    reviewed packets take precedence; ambiguous keys do not become packets.
+    Callers must use the existing new-only path (no guest/pool migration).
+    """
+    from copy import deepcopy
+    from native_clubs import file_stem
+    import packets
+    rows = deepcopy(rows)
+    def key(row):
+        return '2627:%s:CLUB:%s' % (row['country'], file_stem(row['name']))
+    claims = Counter(key(row) for row in rows)
+    occupied = {p['identity']['key'] for _, p in records}
+    result = []
+    for row in rows:
+        k = key(row)
+        if (row['state'] != 'EVIDENZA_SENZA_PACCHETTO' or not row['sources']
+                or claims[k] != 1 or k in occupied):
+            continue
+        src = [{'url': s['url'], 'ref': provider + ':club:' + s['id']}
+               for provider, s in sorted(row['sources'].items())]
+        src.append({'ref': 'research catalogue:' + row['key']})
+        p = packets.validate({'schema': packets.SCHEMA, 'domain': 'club',
+            'world': '2627', 'season': '2026-27',
+            'identity': {'country': row['country'], 'name': row['name'], 'key': k},
+            'fields': {'name': {'state': 'V', 'value': row['name'], 'sources': src},
+                       'identity': {'state': 'P', 'value': {'country': row['country'], 'name': row['name']},
+                                    'sources': src}},
+            'researchEvidence': deepcopy(row['sources']),
+            'provenance': {'producer': 'club_catalogue:scoped_source_association'}})
+        status = packets.field_status(p)
+        row.update(state='PACCHETTO_INCOMPLETO', packetKey=k,
+                   requiredK={n: status[n] for n in REQUIRED},
+                   unreviewedFields=[n for n in REQUIRED if status[n] != 'PUBLISHABLE'])
+        result.append(p)
+    return rows, result
+
+
 def details(row):
     lines = ['K CATALOGO %s %s [%s]: %s' %
              (row['country'],row['name'],row['key'],row['state'])]
@@ -175,13 +216,14 @@ def details(row):
                      (provider,', '.join(source.get('observedFields',[])) or 'solo identita'))
     if row['state']!='GIA_PRESENTE':
         lines.append('  CAMPI K: '+', '.join(k+'='+v for k,v in row['requiredK'].items()))
-        if row['sources'] and not row['packetKey']:
+        if row['sources'] and row['unreviewedFields']:
             observed = {k for src in row['sources'].values() for k in src.get('observedFields',[])}
-            if not {'homeKitColours','awayKitColours'} <= observed:
+            if 'kit' in row['unreviewedFields'] and not {'homeKitColours','awayKitColours'} <= observed:
                 lines.append('  DIVISE: colori casa/trasferta non entrambi documentati nei campi FM strutturati; verificare altre evidenze gia raccolte.')
-            if not {'manager','coachObservation'} & observed:
+            if 'coach' in row['unreviewedFields'] and not {'manager','coachObservation'} & observed:
                 lines.append('  ALLENATORE: nessuna osservazione manager nei record associati.')
-            lines.append('  ROSA: verifica o policy TEST fino26 nel pacchetto approvato; non richiede nuova ricerca giocatori.')
+            if 'roster' in row['unreviewedFields']:
+                lines.append('  ROSA: verifica o policy TEST fino26 nel pacchetto approvato; non richiede nuova ricerca giocatori.')
     if row['packetKey']:
         lines.append('  PACCHETTO ASSOCIATO PER REVISIONE: '+row['packetKey'])
     return lines
@@ -199,6 +241,8 @@ def report(rows):
             blockers[row['country']] += 1
     issues = ['K %s: %d club del catalogo senza pacchetto K univoco; dettagli nel log' % (cc,n)
               for cc,n in sorted(blockers.items())]
+    incomplete = Counter(r['country'] for r in rows if r['state']=='PACCHETTO_INCOMPLETO')
+    issues.extend('K %s: %d pacchetti incompleti; verificare i soli campi non pubblicabili' % (cc,n) for cc,n in sorted(incomplete.items()))
     return lines,issues
 
 
@@ -222,7 +266,7 @@ def selftest():
     lines,issues=report(rows)
     assert 'CLUB=6' in lines[0] and 'GIA PRESENTI=2' in lines[0]
     assert 'EVIDENZA SENZA PACCHETTO=1' in lines[0] and 'IDENTITA DA RICONCILIARE=2' in lines[0]
-    assert len(issues)==1 and '3 club' in issues[0]
+    assert len(issues)==2 and '3 club' in issues[0] and '1 pacchetti incompleti' in issues[1]
     foreign = project('PAR',target,evidence,packet_index([(None,dict(packet,world='9697'))]),selected)
     assert next(r for r in foreign if r['name']=='Gamma')['state']=='IDENTITA_FONTE_DA_RICONCILIARE'
     bykey = project('PAR',target,evidence,packet_index([(None,packet)]),lambda **kw:kw['key']=='G')
@@ -231,4 +275,11 @@ def selftest():
     duplicate['targets']['research:a2']={'name':'Alpha'}
     dup = project('PAR',duplicate,evidence,{},selected)
     assert len([r for r in dup if r['state']=='IDENTITA_AMBIGUA'])==2
-    print('PASS K catalogue: native/pool, all nominal targets, evidence, reviewed packets, scope and immutability')
+    recognized, projected = recognize(rows, [(None, packet)])
+    assert len(projected) == 1 and projected[0]['identity']['name'] == 'Alpha'
+    assert projected[0]['fields']['identity']['state'] == 'P'
+    alpha = next(r for r in recognized if r['name'] == 'Alpha')
+    assert alpha['requiredK']['name'] == 'PUBLISHABLE' and alpha['requiredK']['kit'] == 'NO DATA'
+    assert not recognize(dup, [])[1]
+    assert (target,evidence,packet)==before
+    print('PASS K catalogue: native/pool, nominal targets, scoped source packets, review and immutability')

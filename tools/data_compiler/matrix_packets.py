@@ -58,6 +58,38 @@ def reviewed_cover(reviewed):
     return cov
 
 
+def research_evidence(row, derived):
+    """Keep source verification separate from executable CE field states.
+
+    Only identical, explicitly assessed facts survive multiple audit records.
+    Provenance is carried through, never used to promote operational states.
+    """
+    audits = row.get('pilotResearchAudits') or row.get('pilotResearchAudit') or []
+    if isinstance(audits, dict):
+        audits = [audits]
+    if not isinstance(audits, list) or not audits or any(not isinstance(a, dict) for a in audits):
+        return {}, {}
+    from copy import deepcopy
+    evidence = {}
+    for field, value in derived.get('research', {}).items():
+        states = [a.get('fields', {}).get(field, '?') for a in audits]
+        if (len(set(states)) != 1 or states[0] not in packets.STATES
+                or any(a.get(field) != value for a in audits)):
+            continue
+        evidence[field] = {
+            'state': states[0], 'value': deepcopy(value),
+            'sources': deepcopy(derived.get('sources', [])),
+            'sourcePointers': [
+                {k: deepcopy(v) for k, v in a.get('legacySourcePointers', {}).items()
+                 if k == field or k.startswith(field + '.')}
+                for a in audits
+            ],
+        }
+    first = audits[0].get('legacyApprovedDecisionRefs', {})
+    decisions = deepcopy(first) if all(a.get('legacyApprovedDecisionRefs', {}) == first for a in audits) else {}
+    return evidence, decisions
+
+
 def from_row(row, country):
     tid = row.get('technicalIdentity', {})
     cat = tid.get('category')
@@ -71,6 +103,7 @@ def from_row(row, country):
     if row.get('legacyOperationalBlocker'):
         d['unmapped'].setdefault('format',[]).append(row['legacyOperationalBlocker'])
     reviewed, srcs, unmapped = d['values'], d['sources'], d['unmapped']
+    evidence, decisions = research_evidence(row, d)
     import blocks
     for why in blocks.parity(reviewed):   # scripts and CE must agree: nothing the engine would not accept
         for name in ('format', 'participants'):
@@ -118,7 +151,8 @@ def from_row(row, country):
                          'confederation': confederation(row), 'country': tid.get('country') or country,
                          'researchCategory': cat, 'row': row.get('row'),
                          'technicalKey': ':'.join(str(x) for x in (row['world'], tid.get('country'), cat, tid.get('id'), tid.get('detail') or ''))},
-            'fields': fields, 'provenance': {'producer': 'matrix:' + str(row.get('inventoryPath'))},
+            'fields': fields, 'researchEvidence': evidence, 'researchDecisionRefs': decisions,
+            'provenance': {'producer': 'matrix:' + str(row.get('inventoryPath'))},
             '_name': row.get('name')}
 
 
@@ -193,6 +227,18 @@ def selftest():
     assert len(reconcile_packets([('a',p),('b',q)]))==1 and not reconcile_packets([('a',p),('b',q)])[0][1].get('_dependencyErrors')
     q['fields']['format']['value']['legs']=1
     assert reconcile_packets([('a',p),('b',q)])[0][1]['_dependencyErrors']
+    a = {'fields': {'participants':'V', 'format':'P'}, 'participants': {'names':['A','B']},
+         'format': {'teams':2}, 'legacySourcePointers': {'participants.names': {'path':['source']}},
+         'legacyApprovedDecisionRefs': {'cycle':{'sha256':'example'}}}
+    d = {'research': {'participants':a['participants'], 'format':a['format']}, 'sources':[{'url':'https://example.org'}]}
+    ev, decisions = research_evidence({'pilotResearchAudits':[a]}, d)
+    assert ev['participants']['state'] == 'V' and ev['format']['state'] == 'P'
+    assert ev['participants']['sourcePointers'][0]['participants.names']['path'] == ['source']
+    assert decisions == a['legacyApprovedDecisionRefs']
+    b = deepcopy(a); b['participants']['names'] = ['A','C']
+    b['legacyApprovedDecisionRefs'] = {}
+    ev, decisions = research_evidence({'pilotResearchAudits':[a,b]}, d)
+    assert 'participants' not in ev and not decisions
     ps = all_packets()
     for p in ps:
         q = {k: v for k, v in p.items() if not k.startswith('_')}

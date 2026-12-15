@@ -170,7 +170,24 @@ def load(root, match, records, country_scope=None):
     for code in codes:
         if code not in countries:
             continue
-        target = scoped_target(countries[code])
+        target = scoped_target(countries[code],publication=True)
+        # Reuse the already registered UUID and complete name on subsequent
+        # imports, even when the OG display name has been shortened.
+        for binding in country_operational.catalogue_bindings(root,code).values():
+            value=binding['fields']['identity']['value']
+            native='native:'+value['uuid']
+            targets=target['targets']
+            if native not in targets:
+                continue
+            label=binding['identity']['name']
+            matches=[k for k,t in targets.items() if k.startswith('research:') and norm(t['name'])==norm(label)]
+            if len(matches)==1:
+                previous=targets.pop(matches[0])
+                targets[native]=dict(targets[native],name=label,
+                    researchRefs=previous.get('researchRefs',[]),
+                    researchPriority=previous.get('researchPriority',0))
+            elif not matches:
+                targets[native]=dict(targets[native],name=label)
         if not any(match(world='2627',country=code,confederation=None,key=k,name=t['name'])
                    or any(match(world='2627',country=code,confederation=None,
                                key=p['identity']['key'],name=p['identity']['name'])

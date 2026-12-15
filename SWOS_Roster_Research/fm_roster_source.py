@@ -556,7 +556,8 @@ def plan(root,out,national,index,only=None):
         if code not in countries:raise ValueError("Unknown approved research country "+code)
         targets=countries[code]["targets"]
         key=norm(row["name"])
-        matches=[t for t in targets.values() if norm(t["name"])==key]
+        # A raw candidate is evidence, not the approved expansion target.
+        matches=[t for k,t in targets.items() if not k.startswith('candidate:') and norm(t["name"])==key]
         if matches:
             for t in matches:
                 t["researchPriority"]=0

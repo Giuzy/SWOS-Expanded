@@ -294,10 +294,10 @@ def find_country_docs(world, cname, files=None, cc=None):
     return docs
 
 
-def native_index(world, files=None):
+def native_index(world, files=None, *, all_matches=False):
     """normalized club name -> (file path, document, team record) of every native club (guests included)."""
     idx, docs = {}, []
-    paths = list(teams_dir(world).glob('*.json')) + [Path(v) for v in (files or {}).values() if Path(v).exists()]
+    paths = sorted(set(teams_dir(world).glob('*.json')) | {Path(v) for v in (files or {}).values() if Path(v).exists()})
     for f in paths:
         try:
             docs.append((f, json.loads(f.read_text(encoding='utf-8'))))
@@ -307,7 +307,10 @@ def native_index(world, files=None):
     for f, d in docs:
         for t in d.get('teams', []):
             k = re.sub(r'[^a-z0-9]+', '', (t['team'].get('team_name') or '').lower())
-            idx.setdefault(k, (f, d, t))
+            if all_matches:
+                idx.setdefault(k, []).append((f,d,t))
+            else:
+                idx.setdefault(k, (f,d,t))
     return idx
 
 
@@ -348,6 +351,38 @@ class Country:
         return e
 
 
+def source_display_name(name):
+    """Preserve the documented locality in the 16-byte OG name."""
+    packed=ascii_upper(name,16)
+    match=re.fullmatch(r'(.+?)\s*\(([^()]+)\)',name.strip())
+    if not match or len(ascii_upper(name,200))<=16:
+        return packed
+    words=ascii_upper(match[2],200).split()
+    if not words:
+        return packed
+    suffix=''.join(w[0] for w in words) if len(words)>1 else words[0][:5]
+    suffix=suffix[:5]
+    return ascii_upper(match[1],16-len(suffix)-1)+' '+suffix
+
+
+def source_name_conflict(name, display, cname, all_native, pool_rows, local_numbers):
+    """Only same-association or unresolved guest/pool hits are duplicates."""
+    labels={file_stem(ascii_upper(name,200)),file_stem(display),file_stem(name)}
+    for rows in all_native.values():
+        for _,d,t in rows:
+            if file_stem(t['team']['team_name']) not in labels:
+                continue
+            country=d.get('country')
+            if (country in GUEST_FILES or country in local_numbers or
+                    not d.get('country_name') or norm_country(d['country_name'])==norm_country(cname)):
+                return True
+    for row in pool_rows:
+        if file_stem(row.get('name')) in labels and (
+                row.get('country') in local_numbers or not isinstance(row.get('country'),int)):
+            return True
+    return False
+
+
 def filter_ambiguous_operations(by_cc):
     """Reject every colliding planned native club, before allocating any slots.
     The existing native name/guest binding checks remain in the caller.
@@ -363,8 +398,11 @@ def filter_ambiguous_operations(by_cc):
                 label = row['team']['team_name']
                 keys = [('uuid', row['uuid']), ('raw', doc['country'], row['team']['team_ordinal'])]
             else:
-                label = ascii_upper(item[1], 16)
+                label = source_display_name(item[1]) if item[0]=='ADD_SOURCE' else ascii_upper(item[1],16)
                 keys = [('packet', item[2]['identity']['key'])]
+                if item[0]=='ADD_SOURCE':
+                    keys.extend(('provider',provider,str(value['id'])) for provider,value in
+                                item[2].get('researchEvidence',{}).items())
             packed = re.sub(r'[^A-Z0-9]+', '', label.upper())
             if not packed:
                 blocked.add(token)
@@ -462,7 +500,8 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     comp=ROOT/'data_json/worlds/2627/competitions'
     active_leagues=json.loads((comp/'leagues.json').read_bytes())['leagues'] if source_catalogue_keys else []
     pool=comp/'bottom_pools.json'
-    pool_names={file_stem(c.get('name')) for c in json.loads(pool.read_bytes()).get('clubs',[])} if source_catalogue_keys and pool.is_file() else set()
+    pool_rows=json.loads(pool.read_bytes()).get('clubs',[]) if source_catalogue_keys and pool.is_file() else []
+    all_native=native_index(world,files,all_matches=True) if source_catalogue_keys else {}
     coach_claims = native_updates.coach_claim_counts(packets_list)
     bound = [(path, p) for path, p in packets_list if native_updates.bound(p)]
     packets_list = [(path, p) for path, p in packets_list if not native_updates.bound(p)]
@@ -486,11 +525,10 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                 continue
             try:
                 kit,slots=catalogue_defaults(p,nat_table)
-                packed=ascii_upper(name,16)
-                if (not cname or file_stem(name) in pool_names or file_stem(packed) in pool_names
-                        or any(file_stem(t['team']['team_name']) in (file_stem(name),file_stem(packed))
-                               for _,_,t in idx.values())):
-                    raise ValueError('existing native/pool/guest name or packed identity; reconcile')
+                packed=source_display_name(name)
+                local_numbers={d['country'] for _,d in find_country_docs(world,cname,files,cc)} if cname else set()
+                if not cname or source_name_conflict(name,packed,cname,all_native,pool_rows,local_numbers):
+                    raise ValueError('same-country native/pool or unresolved guest identity; reconcile')
                 by_cc.setdefault(cc,[]).append(('ADD_SOURCE',name,p,kit,f,slots,None,cname))
             except (ValueError,TypeError,KeyError) as exc:
                 lines.append('BLOCKED %s: %s'%(name,exc))
@@ -612,7 +650,8 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                     f['coach']={'state':'P','value':{'name':coach_name,'coachId':coach['id']},
                                 'sources':[{'ref':'user-approved provisional coach 15/12/2026'}]}
                 tactics = 0 if source_add else ((f.get('tactics') or {}).get('value') or {}).get('tactics', 0)
-                rec, notes = build_team(world, d['country'], ordinal, name, coach['name']['full'], tactics, kit['primary'],
+                display=source_display_name(name) if source_add else name
+                rec, notes = build_team(world, d['country'], ordinal, display, coach['name']['full'], tactics, kit['primary'],
                                         kit['secondary'], slots, nat_table, None)
                 if source_add:
                     import adopt
@@ -891,6 +930,17 @@ def _selftest_body():
         assert filtered == {'CAM':[operations['CAM'][2]],'THA':[operations['THA'][1]]}
         assert len(blocked)==4 and all(s.startswith('BLOCKED') for s in blocked)
         assert filter_ambiguous_operations({'CAM':[add('a','One')],'THA':[add('a','Two')]})[0] == {}
+        labels=['General Caballero (Campo Grande)','General Caballero (JLM)','General Caballero (Zeballos Cué)']
+        names=[source_display_name(x) for x in labels]
+        assert len(set(names))==3 and all(len(x)<=16 for x in names)
+        ops={'PAR':[('ADD_SOURCE',name,{'identity':{'key':str(j)},'researchEvidence':{'EFEM':{'id':str(j)}}}) for j,name in enumerate(labels)]}
+        assert filter_ambiguous_operations(ops)==(ops,[])
+        repeated=deepcopy(ops); repeated['PAR'][1][2]['researchEvidence']['EFEM']['id']='0'
+        assert len(filter_ambiguous_operations(repeated)[1])==2
+        foreign={'riverplate':[(None,{'country':46,'country_name':'ARGENTINA'},{'team':{'team_name':'RIVER PLATE'}})]}
+        assert not source_name_conflict('River Plate','RIVER PLATE','Paraguay',foreign,[],{47})
+        local={'riverplate':foreign['riverplate']+[(None,{'country':47,'country_name':'PARAGUAY'},{'team':{'team_name':'RIVER PLATE'}})]}
+        assert source_name_conflict('River Plate','RIVER PLATE','Paraguay',local,[],{47})
         mf = td / 'team_files.json'
         xd = td / 'extras'
         from copy import deepcopy

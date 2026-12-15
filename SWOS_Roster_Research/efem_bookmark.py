@@ -222,14 +222,17 @@ def crest_candidate(cell,ident,name):
     return next((i for _,i in candidates if i.get('data')),candidates[0][1])
 
 
-def scoped_target(target):
+def scoped_target(target, *, publication=False):
     """Use the existing research catalogue, never the entire EFEM nation list.
     Native/pool/approved expansion takes precedence over unrelated nominal leads.
     For a country without native clubs, its existing nominal catalogue is the scope.
     """
     targets=target.get('targets',{})
     active={k:v for k,v in targets.items() if k.startswith(('native:','pool:','research:'))}
-    return dict(target,targets=active or {k:v for k,v in targets.items() if k.startswith('candidate:')})
+    # The fallback is useful for source collection, not authorization to
+    # create a game club. Archive-only candidates remain in the Store.
+    return dict(target,targets=active if publication else
+                (active or {k:v for k,v in targets.items() if k.startswith('candidate:')}))
 
 
 def name_key(name,code):
@@ -814,4 +817,7 @@ def selftest():
         assert allowed_clubs(empty,'JOR',{'targets':{'a':{'name':'Full'},'b':{'name':'Short'}}},clubs,{}, {'42':['Full']})=={}
         # No catalogue candidate may override an active target scope.
         assert set(scoped_target(target)['targets'])=={'native:a'}
+        archive={'targets':{'candidate:raw':{'name':'Unselected Club'}}}
+        assert scoped_target(archive)['targets']
+        assert not scoped_target(archive,publication=True)['targets']
     print('PASS EFEM bookmark: scope, partial archive, profile, GZIP, field gap, no-op, edition and source guards')

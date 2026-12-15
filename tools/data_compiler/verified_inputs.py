@@ -249,6 +249,22 @@ def load(root, domain, *, countries=None):
     dossiers = root / country_data.ROSTER / 'competition_candidates'
     codes = {p.stem for p in dossiers.glob('*.json') if COUNTRY.fullmatch(p.stem)}
     codes.update(country_operational.approved_countries(root))
+    if domain == 'club':
+        matrix_dir = root / country_operational.DIRECTORY / '2627'
+        matrix_codes = {p.stem for p in matrix_dir.glob('*.json') if COUNTRY.fullmatch(p.stem)}
+        for cc in sorted(matrix_codes if countries is None else matrix_codes & set(countries)):
+            origin=country_operational.path(root,cc,'2627')
+            try:
+                valid=[]
+                for p in country_operational.catalogue_bindings(root,cc).values():
+                    packets.validate(p)
+                    record_key(p)
+                    if not valid_v(p['fields']['identity']) or not valid_v(p['fields']['name']):
+                        raise ValueError('Invalid technical catalogue proof')
+                    valid.append((origin,p))
+                records.extend(valid)
+            except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+                bad.append((origin,str(exc)))
     paths = [dossiers / (cc + '.json') for cc in sorted(codes)]
 
     def read_dossiers(paths_to_read):

@@ -416,8 +416,8 @@ def catalogue_binding_path(root,key,country):
     return root/'docs/competition_research/packets/2627/clubs'/('catalogue_'+country+'_'+digest+'.json')
 
 
-def stage_catalogue_binding(packet,rec,kit,raw,planned):
-    """The existing JSON packet contract stores the newly allocated exact binding."""
+def catalogue_binding(packet,rec,kit,raw):
+    """Build the exact native binding in memory for the existing matrix writer."""
     from copy import deepcopy
     ident=deepcopy(packet['identity'])
     refs=deepcopy(packet['fields']['name']['sources'])
@@ -429,10 +429,7 @@ def stage_catalogue_binding(packet,rec,kit,raw,planned):
        'catalogueSourceIds':{k:v['id'] for k,v in packet['researchEvidence'].items()},
        'researchTargetRefs':deepcopy(packet.get('researchTargetRefs',[])),
        'provenance':{'producer':'native_clubs:catalogue_registration'}}
-    path=catalogue_binding_path(ROOT,ident['key'],ident['country'])
-    if path.exists() or path in planned:
-        raise ValueError('catalogue binding already exists; reconcile')
-    planned[path]=encode(p)
+    return p
 
 
 def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None, approved_placeholder_keys=(), new_only_keys=(), source_catalogue_keys=()):
@@ -455,6 +452,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     if source_catalogue_keys and (planned is None or apply or world!='2627'):
         raise ValueError('source catalogue requires staged modern K transaction')
     source_test_keys=set()
+    source_bindings={}
     comp=ROOT/'data_json/worlds/2627/competitions'
     active_leagues=json.loads((comp/'leagues.json').read_bytes())['leagues'] if source_catalogue_keys else []
     pool=comp/'bottom_pools.json'
@@ -627,7 +625,7 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                     raw='%d:%d'%(d['country'],ordinal+1)
                     if logical in source_test_keys:raise ValueError('duplicate logical catalogue slot')
                     source_test_keys.add(logical)
-                    stage_catalogue_binding(p,rec,kit,raw,planned)
+                    source_bindings.setdefault(cc,[]).append(catalogue_binding(p,rec,kit,raw))
                     xnotes=['provisional kits and coach; 26 TEST, source values retained; no sporting membership']
                 else:
                     used_players = {sl['player']['name'] for sl in slots}
@@ -669,6 +667,10 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             have.add(frm)
     out_manifest = {'files': sorted(man_files.values(), key=lambda e: e['number']), 'aliases': alias_list}
     if planned is not None:
+        if source_bindings:
+            import country_operational
+            for cc, bindings in sorted(source_bindings.items()):
+                country_operational.stage_catalogue_bindings(ROOT,cc,bindings,planned)
         if source_test_keys:
             tp=ROOT/'data_json/worlds/2627/competitions/test_clubs.json'
             td=json.loads(tp.read_bytes())
@@ -801,6 +803,11 @@ def _selftest_body():
         cbase=ROOT/'data_json/worlds/2627/competitions';cbase.mkdir(parents=True,exist_ok=True)
         (cbase/'leagues.json').write_text('{"leagues":[]}',encoding='utf-8')
         (cbase/'test_clubs.json').write_text('{"world":"2627","real_clubs_with_test_players":[],"clubs":[]}',encoding='utf-8')
+        import country_operational
+        import country_data
+        matrix=ROOT/country_data.MATRIX
+        matrix.parent.mkdir(parents=True,exist_ok=True)
+        matrix.write_text('{"rows":[],"ceOnlyEntries":[]}',encoding='utf-8')
         cplan={}; cdb=coaches.empty('2627')
         cm=td/'source_manifest.json'; cx=td/'source_extras'
         cpath=td/'source'/'CAMBODIA.json'
@@ -813,9 +820,33 @@ def _selftest_body():
         assert team['team']['league']==4 and len(team['players'])==16 and len(extra)==10
         assert all(p['player_name']=='TEST' for p in team['players']+extra)
         assert not cpath.exists() and not cm.exists()
-        binding=json.loads(cplan[catalogue_binding_path(ROOT,catalogue['identity']['key'],'CAM')])
+        cp=country_operational.path(ROOT,'CAM','2627')
+        key=catalogue['identity']['key']
+        binding=json.loads(cplan[cp])[country_operational.CATALOGUE_BINDINGS][key]
         assert binding['fields']['identity']['value']['uuid']==team['uuid']
         assert binding['provisionalKit'] and len(json.loads(cplan[cbase/'test_clubs.json'])['real_clubs_with_test_players'])==1
+        assert not cp.exists() and not any(p.name.startswith('catalogue_CAM_') for p in cplan)
+        other=deepcopy(binding)
+        other['identity']['key']='2627:CAM:CLUB:SECOND'
+        other['identity']['name']=other['fields']['name']['value']='Second'
+        other['fields']['identity']['value'].update(stableClub='187:999',uuid='second-uuid')
+        other['catalogueSourceIds']={'EFEM':'456'}
+        country_operational.stage_catalogue_bindings(ROOT,'CAM',[other],cplan)
+        assert len(json.loads(cplan[cp])[country_operational.CATALOGUE_BINDINGS])==2
+        cp.parent.mkdir(parents=True,exist_ok=True)
+        cp.write_bytes(cplan[cp])
+        assert not country_operational.refresh(ROOT,'CAM')[1]
+        assert country_operational.catalogue_bindings(ROOT,'CAM')[key]==binding
+        import verified_inputs
+        ok,bad=verified_inputs.load(ROOT,'club',countries={'CAM'})
+        assert not bad and {p['identity']['key'] for _,p in ok}=={key,other['identity']['key']}
+        conflicting=deepcopy(other);conflicting['identity']['key']='2627:CAM:CLUB:CONFLICT'
+        original_plan=cplan[cp]
+        try:country_operational.stage_catalogue_bindings(ROOT,'CAM',[conflicting],cplan)
+        except ValueError:pass
+        else:raise AssertionError('duplicate UUID/raw/source accepted')
+        assert cplan[cp]==original_plan
+        cp.unlink()
         before = {'teams': []}
         # Different packet keys can still collide at the packed 16-character
         # club name, or target the same existing guest UUID/raw club.

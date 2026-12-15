@@ -900,7 +900,7 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
                 if docs:
                     publish_files.publish(docs, guard=guard)
                     written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
-            lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach/location; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
+            lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach/location/matrice; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
     out.append('RESULT CLUB K | club pianificati=%d | file TEAM scritti=%d' %
                (sum(l.startswith(('WOULD ADD','ADD ')) for l in lines),written))
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (

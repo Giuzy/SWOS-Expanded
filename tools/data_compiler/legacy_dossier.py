@@ -409,6 +409,18 @@ def _members(root, cc, part, expected=None):
             by_label[b['club']]={'uuid':b['uuid'],'club':key[5:]}
         _need(set(by_label)==set(rows),'participants: native crosswalk label mismatch')
         rows=[by_label[label] for label in rows]
+    # A verified catalogue association names the real club even if TEAM has
+    # a packed/truncated display label. It is not a sporting membership claim.
+    # Preserve the explicit historical crosswalk above and check current raw
+    # identity, UUID, country and the same logical CE slot before using it.
+    import country_operational
+    catalogue = country_operational.catalogue_bindings(root,cc)
+    names = {}
+    for packet in catalogue.values():
+        ident=packet['identity']
+        val=packet['fields']['identity']['value']
+        label=norm(ident['name'])
+        names.setdefault(label,[]).append(val)
     result=[]
     for raw in rows:
         item={'name':raw} if isinstance(raw,str) else raw
@@ -420,6 +432,25 @@ def _members(root, cc, part, expected=None):
                  if (uid is None or uid==r['uuid']) and
                  (name is None or isinstance(name,str) and norm(name)==norm(r['team'].get('team_name',''))) and
                  (key is None or k=='club:'+key)]
+        # Never choose between direct names and a catalogue association that
+        # disagrees, even if the native display name alone seems unambiguous.
+        if isinstance(name,str) and norm(name) in names:
+            vals=names[norm(name)]
+            _need(len(vals)==1,'participants: ambiguous matrix catalogue name '+name)
+            value=vals[0]
+            raw_key='club:'+value['stableClub']
+            current=idx.by_key.get(raw_key)
+            _need(current is not None and current['uuid']==value['uuid']
+                  and idx.resolve(raw_key)==raw_key,
+                  'participants: stale matrix catalogue binding '+name)
+            logical=idx.ce_key(raw_key)
+            _need(local.get(logical) is current and
+                  (uid is None or uid==current['uuid']) and
+                  (key is None or logical=='club:'+key),
+                  'participants: matrix catalogue scope or identity conflict '+name)
+            _need(not matches or all(k==logical for k,_ in matches),
+                  'participants: native name conflicts with matrix catalogue '+name)
+            matches=[(logical,current)]
         _need(len(matches)==1,'participants: missing or ambiguous '+str(name or uid or key))
         k,rec=matches[0]
         entry={'club':k[5:],'source':'VERIFIED'}
@@ -1006,6 +1037,35 @@ def operational_selftest():
         assert val['format']['phases'][0]['kind']=='KNOCKOUT'
         assert val['participants']['next_entrants'][0]['source']=='LEAGUE_MEMBERS'
         assert 'ceDefinitionCompilerInput' not in row
+        # Matrix-only nominal alias with a real, exactly validated native slot.
+        import country_operational as co
+        import country_data
+        matrix=root/country_data.MATRIX
+        matrix.parent.mkdir(parents=True,exist_ok=True)
+        matrix.write_text('{"rows":[],"ceOnlyEntries":[]}',encoding='utf-8')
+        full='ALPHA FOOTBALL CLUB LONG NAME'
+        binding={'schema':'swos-packet-1','domain':'club','world':'2627','season':'2026-27',
+                 'identity':{'key':'2627:AAA:CLUB:ALPHA','country':'AAA','name':full},
+                 'fields':{'name':{'state':'V','value':full,'sources':[{'ref':'test'}]},
+                           'identity':{'state':'V','value':{'stableClub':'22:1','uuid':'u0','country':'AAA'},'sources':[{'ref':'test'}]}},
+                 'catalogueSourceIds':{'EFEM':'123'},
+                 'provenance':{'producer':'native_clubs:catalogue_registration'}}
+        plan={}
+        co.stage_catalogue_bindings(root,'AAA',[binding],plan)
+        cp=co.path(root,'AAA','2627');cp.parent.mkdir(parents=True,exist_ok=True);cp.write_bytes(plan[cp])
+        linked=deepcopy(audit);linked['participants']['names'][0]=full
+        assert operational_row(root,row,linked)['ceDefinitionCompilerInput']['participants']['first_edition']['entrants'][0]['club']=='22:1'
+        stale=json.loads(cp.read_bytes())
+        stale[co.CATALOGUE_BINDINGS][binding['identity']['key']]['fields']['identity']['value']['uuid']='u1'
+        cp.write_text(json.dumps(stale),encoding='utf-8')
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,linked)
+        conflict=deepcopy(binding)
+        conflict['identity']['name']=conflict['fields']['name']['value']='BETA'
+        plan={}
+        cp.unlink()
+        co.stage_catalogue_bindings(root,'AAA',[conflict],plan);cp.write_bytes(plan[cp])
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,audit)
+        cp.unlink()
         bad=deepcopy(audit);bad['participants']['names'][1]='UNKNOWN'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
         bad=deepcopy(audit);bad['fields']['qualification']='P'

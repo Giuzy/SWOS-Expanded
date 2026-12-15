@@ -265,6 +265,70 @@ def approved_squad(root, app, field):
     return deepcopy(record['data'])
 
 
+CATALOGUE_BINDINGS = 'nativeCatalogueBindings'
+
+
+def validate_catalogue_bindings(doc, country, world):
+    """Technical native bindings, not sporting approvals or source certification."""
+    entries = doc.get(CATALOGUE_BINDINGS, {})
+    if not isinstance(entries, dict) or (entries and world != '2627'):
+        raise ValueError('Invalid catalogue bindings container')
+    raw_keys, uuids, provider_ids = set(), set(), set()
+    for key, packet in entries.items():
+        if not isinstance(key,str) or not isinstance(packet,dict):
+            raise ValueError('Invalid catalogue binding entry')
+        ident = packet.get('identity', {})
+        field = packet.get('fields', {}).get('identity', {})
+        value = field.get('value') or {}
+        sources = packet.get('catalogueSourceIds')
+        if (packet.get('schema') != 'swos-packet-1' or packet.get('domain') != 'club' or
+                packet.get('world') != world or packet.get('season') != '2026-27' or
+                ident.get('country') != country or ident.get('key') != key or
+                not key.startswith('2627:'+country+':CLUB:') or
+                packet.get('provenance', {}).get('producer') != 'native_clubs:catalogue_registration' or
+                field.get('state') != 'V' or field.get('unmapped') or
+                not isinstance(value, dict) or value.get('country') != country or
+                not isinstance(value.get('stableClub'), str) or not re.fullmatch(r'[0-9]+:[0-9]+',value['stableClub']) or
+                not isinstance(value.get('uuid'), str) or not value['uuid'] or
+                not isinstance(sources, dict) or not sources or
+                any(k not in ('EFEM','FM') or not isinstance(v,str) or not v for k,v in sources.items())):
+            raise ValueError('Invalid catalogue binding: '+str(key))
+        if value['stableClub'] in raw_keys or value['uuid'] in uuids or any((k,v) in provider_ids for k,v in sources.items()):
+            raise ValueError('Conflicting catalogue binding: '+key)
+        raw_keys.add(value['stableClub']); uuids.add(value['uuid'])
+        provider_ids.update(sources.items())
+    return entries
+
+
+def catalogue_bindings(root, country, world='2627'):
+    """Read the exact technical associations from the existing country matrix."""
+    root = Path(root).resolve()
+    active = ACTIVE.get()
+    if active is not None and active[:3] == (root,country,world):
+        doc = active[3]
+    else:
+        legacy = country_data.read_section(root,country,world,'approval')
+        doc = stored(root,country,world,legacy)
+    return deepcopy(validate_catalogue_bindings(doc or {},country,world))
+
+
+def stage_catalogue_bindings(root, country, packets, planned):
+    """Join the existing K transaction. Serialize just once per country."""
+    if not packets:
+        return
+    p = path(root,country,'2627')
+    doc = json.loads(planned[p]) if p in planned else capture(root,country,'2627')
+    entries = validate_catalogue_bindings(doc,country,'2627')
+    for packet in packets:
+        key = packet['identity']['key']
+        if key in entries and entries[key] != packet:
+            raise ValueError('Catalogue binding already exists; reconcile: '+key)
+        entries[key] = deepcopy(packet)
+    doc[CATALOGUE_BINDINGS] = entries
+    validate_catalogue_bindings(doc,country,'2627')
+    planned[p] = (json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
+
+
 def capture_sources(root, country, world='2627', *, include_bookmark=True):
     """Read fresh upstream data and the validated previous decision snapshot."""
     doc = country_data.read_country_data(root, country, world, include_bookmark=include_bookmark)
@@ -274,6 +338,8 @@ def capture_sources(root, country, world='2627', *, include_bookmark=True):
     doc.update(schema=SCHEMA, decisions=deepcopy(body),
                legacyApprovalSha256=legacy.get('lfSha256', legacy.get('sha256')),
                status='OPERATIONAL_INPUT_NOT_SPORT_CERTIFICATION')
+    if old is not None and CATALOGUE_BINDINGS in old:
+        doc[CATALOGUE_BINDINGS] = deepcopy(validate_catalogue_bindings(old,country,world))
     return doc, old
 
 

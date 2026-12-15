@@ -228,16 +228,24 @@ def plan(root, world, packets, db, staged, files=None, manifest_file=None, coach
         if 'kit' in f:
             # Generated technical binding preserves the exact original provisional
             # colours, so subsequent reviewed JSON needs no manual CAS copy.
+            import country_operational
             bp=nc.catalogue_binding_path(root,ident['key'],ident['country'])
             update=packet
+            binding=country_operational.catalogue_bindings(root,ident['country']).get(ident['key'])
+            conflict=False
             if bp.is_file():
-                binding=json.loads(bp.read_bytes())
+                legacy=json.loads(bp.read_bytes())
+                if binding is not None and binding!=legacy:
+                    conflict=True
+                elif binding is None:
+                    binding=legacy
+            if binding is not None and not conflict:
                 if (binding.get('provenance',{}).get('producer')=='native_clubs:catalogue_registration'
                         and binding.get('identity')==ident and binding.get('fields',{}).get('identity',{}).get('value')==value
                         and isinstance(f['kit'].get('value'),dict)):
                     update=deepcopy(packet)
                     update['fields']['kit']['value'].setdefault('expectedProvisional',binding.get('provisionalKit',{}))
-            done, notes = update_kits(team, update)
+            done, notes = (False,['conflicting legacy and matrix catalogue binding']) if conflict else update_kits(team, update)
             changed |= done
             lines.extend('BLOCKED %s: %s' % (name, why) for why in notes)
         located = False

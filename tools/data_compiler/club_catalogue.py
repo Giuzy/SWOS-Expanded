@@ -213,6 +213,80 @@ def coach_observation(sources):
     return None
 
 
+def observed_value(sources, keys):
+    """One typed source observation, or explicit conflict, without choosing a provider."""
+    from verified_inputs import same_value
+    values, refs = [], []
+    def add(value,url,provider,cid,key):
+        if value is None or value=='' or (isinstance(value,str) and value.strip().casefold() in
+                ('unknown','n/a','-','none','not available','not disclosed')):
+            return
+        if not any(same_value(value,old) for old in values):
+            values.append(deepcopy(value))
+        ref={'url':url,'ref':provider+':club:'+cid+':'+key}
+        if ref not in refs:refs.append(ref)
+    for provider,s in sources.items():
+        obs=s.get('observations',{})
+        if provider=='EFEM' and isinstance(obs,dict):
+            for key in keys:
+                for o in obs.get(key,[]):
+                    if isinstance(o,dict):add(o.get('value'),o.get('url') or s['url'],provider,s['id'],key)
+        elif provider=='FM' and isinstance(obs,list):
+            for o in obs:
+                for key in keys:
+                    add(o.get('fields',{}).get(key),o.get('url') or s['url'],provider,s['id'],key)
+    return (values[0] if len(values)==1 else None),refs,len(values)>1
+
+
+def normalized_observations(sources):
+    """Map available metadata into K's existing field vocabulary; source P stays P."""
+    import club_drafts
+    fields={}
+    coach=coach_observation(sources)
+    if coach is not None:fields['coach']=coach
+    kit,refs,gaps={},[],[]
+    for side,prefix in (('primary','home'),('secondary','away')):
+        colour,cr,cc=observed_value(sources,(prefix+'KitColours',))
+        pattern,pr,pc=observed_value(sources,(prefix+'KitPattern',))
+        refs+=cr+pr
+        if cc or pc:
+            gaps.append(side+': conflicting source colours/pattern')
+            continue
+        if colour is None and pattern is None:
+            continue
+        # An unordered list of colours does not establish primary/secondary;
+        # use the existing native palette only for an explicit solid shirt.
+        label=colour.strip().casefold() if isinstance(colour,str) else ''
+        index=club_drafts.WORD.get(label)
+        if label in ('light blue','sky blue'):index=7
+        rgb=club_drafts.hex_rgb(colour) if isinstance(colour,str) else None
+        if rgb is not None:index=club_drafts.nearest(rgb)[0]
+        if index is None or not isinstance(pattern,str) or pattern.strip().casefold() not in ('plain','solid','single colour','single color'):
+            gaps.append(side+': source present; explicit main colour/representable shirt pattern unresolved')
+            continue
+        kit[side]={'shirt_type':0,'basic':index,'stripes':index,'shorts':index,'socks':index}
+    if refs:
+        fields['kit']={'state':'P' if kit else '?','value':kit,'sources':refs}
+        if gaps:fields['kit']['unmapped']=gaps
+    name,nr,nc=observed_value(sources,('stadium',))
+    capacity,ar,ac=observed_value(sources,('stadiumCapacity',))
+    stadium={}
+    if isinstance(name,str) and name.strip():stadium['name']=name
+    if isinstance(capacity,str) and re.fullmatch(r'[0-9]+',capacity.strip()):capacity=int(capacity)
+    if type(capacity) is int and capacity>0:stadium['capacity']=capacity
+    if nr or ar:
+        fields['stadium']={'state':'P' if stadium else '?','value':stadium,'sources':nr+ar}
+        if nc or ac:fields['stadium']['unmapped']=['conflicting source stadium fields']
+    formation,fr,fc=observed_value(sources,('tactics','tactic'))
+    if fr:
+        f=formation.strip().replace('–','-') if isinstance(formation,str) else ''
+        if f in club_drafts.TACTICS and not fc:
+            fields['tactics']={'state':'P','value':{'tactics':club_drafts.TACTICS[f],'basis':'explicit source formation'},'sources':fr}
+        else:
+            fields['tactics']={'state':'?','unmapped':['conflicting or non-equivalent formation'],'sources':fr}
+    return fields
+
+
 def recognize(rows, records):
     """Project exact scoped provider associations into incomplete K packets.
 
@@ -247,9 +321,7 @@ def recognize(rows, records):
             'researchEvidence': deepcopy(row['sources']),
             'researchTargetRefs': deepcopy(row.get('researchRefs',[])),
             'provenance': {'producer': 'club_catalogue:scoped_source_association'}})
-        coach = coach_observation(row['sources'])
-        if coach is not None:
-            p['fields']['coach'] = coach
+        p['fields'].update(normalized_observations(row['sources']))
         packets.validate(p)
         status = packets.field_status(p)
         row.update(state='PACCHETTO_INCOMPLETO', packetKey=k,
@@ -268,6 +340,10 @@ def details(row):
         lines.append('  EVIDENZA %s %s %s (%s)' % (provider,source['id'],source['name'],source['url']))
         lines.append('  CAMPI OSSERVATI %s (NON CONVERTITI IN V K): %s' %
                      (provider,', '.join(source.get('observedFields',[])) or 'solo identita'))
+    # Show normalized available fields for existing clubs too, not just ADD drafts.
+    fields=normalized_observations(row['sources'])
+    if fields:
+        lines.append('  VALORI K NORMALIZZATI (stato fonte, non V): '+json.dumps(fields,ensure_ascii=False,sort_keys=True))
     if row['state']!='GIA_PRESENTE':
         lines.append('  CAMPI K: '+', '.join(k+'='+v for k,v in row['requiredK'].items()))
         if row['sources'] and row['unreviewedFields']:
@@ -341,6 +417,15 @@ def selftest():
                     'observations':[{'staff':[{'name':'Jane Coach'}]}]}
     assert coach_observation(observed)['value']['name']=='Jane Coach'
     assert coach_observation(observed)['state']=='P'
+    observed['FM']['observations'].append({'fields':{'homeKitColours':'red','homeKitPattern':'plain',
+        'stadium':'Example Ground','stadiumCapacity':'2500','tactics':'4-4-2'}})
+    typed=normalized_observations(observed)
+    assert typed['kit']['value']['primary']['basic']==4 and 'secondary' not in typed['kit']['value']
+    assert typed['stadium']['value']=={'name':'Example Ground','capacity':2500}
+    assert all(f['state']!='V' for f in typed.values())
+    observed['FM']['observations'].append({'fields':{'homeKitColours':'blue'}})
+    assert normalized_observations(observed)['kit']['state']=='?'
+    observed['FM']['observations'].pop()
     observed['FM']['observations'][0]['staff'][0]['name']='Other Coach'
     assert coach_observation(observed)['state']=='?'
     assert (target,evidence,packet)==before

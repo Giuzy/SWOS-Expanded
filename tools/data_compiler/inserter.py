@@ -702,7 +702,7 @@ def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None
     import publish_files
     guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + ('docs/competition_research/**/*.json', 'sorgenti/src/expanded_ce_engine.c')) if apply else None
     manifest = raw(dp.MATRIX)
-    if mode == '1':
+    if mode == '1' and not country_scope:
         targets = dp.verified_targets(manifest, country=country_scope)
     else:
         codes = [country_scope] if country_scope else dp.catalogue_countries(manifest)
@@ -722,6 +722,9 @@ def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None
                 source=(row_overrides or {}).get(t['row']) or read_row(dp.MATRIX,t['row'])
                 projected=legacy_dossier.operational_row(ROOT,source)
                 r=dp.run_target(t,manifest,projected_row=projected)
+                for why in projected.get('legacySportBlockers',[]):
+                    out.append('CAMPI SPORTIVI DIFFERITI %s: %s'%(t['row'],why))
+                    if audit is not None:audit.append('league field %s: %s'%(t['row'],why))
                 if r['status']=='CALENDAR_PACKET_REVIEWED':
                     packets_rows.append(projected)
             else:
@@ -944,6 +947,9 @@ def main():
     verified_inputs.selftest()
     import club_catalogue
     club_catalogue.selftest()
+    rosters.selftest()
+    import bookmark_candidate_projection
+    bookmark_candidate_projection.selftest()
     import source_coverage
     source_coverage.selftest()
     import gap_exchange

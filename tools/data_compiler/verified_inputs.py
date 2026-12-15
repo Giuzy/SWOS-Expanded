@@ -97,7 +97,7 @@ def reconcile(records, selected_keys, domain):
 
 
 def combine(records):
-    """Same stable key, scope and identity; conflicting V values block the whole key."""
+    """Same stable key and scope; independently bound club metadata may be isolated."""
     groups, bad_keys = {}, []
     for origin, packet in records:
         try:
@@ -110,6 +110,15 @@ def combine(records):
     for key, items in groups.items():
         origin, first = items[0]
         merged = deepcopy(first)
+        # Only an exact, consistently reviewed native club binding permits
+        # isolating a metadata conflict. New clubs and player identities stay atomic.
+        ids = [p['fields']['identity'] for _,p in items if 'identity' in p['fields']]
+        isolated = (key[2]=='club' and bool(ids) and all(valid_v(f) for f in ids)
+                    and isinstance(ids[0]['value'],dict)
+                    and all(isinstance(ids[0]['value'].get(k),str) and ids[0]['value'][k]
+                            for k in ('stableClub','uuid','country'))
+                    and all(same_value(f['value'],ids[0]['value']) for f in ids))
+        blocked_fields = set()
         try:
             for _, packet in items:
                 if not same_value(packet['identity'], first['identity']):
@@ -118,6 +127,8 @@ def combine(records):
                     if not same_value(packet.get(flag), first.get(flag)):
                         raise ValueError('conflicting binding flag ' + flag)
                 for name, field in packet['fields'].items():
+                    if name in blocked_fields:
+                        continue
                     if field['state'] == 'V':
                         if not valid_v(field):
                             raise ValueError('invalid V evidence ' + name)
@@ -126,6 +137,12 @@ def combine(records):
                         merged['fields'][name] = deepcopy(field)
                     elif old['state'] == field['state'] == 'V':
                         if not same_value(old['value'], field['value']):
+                            if isolated and name in ('coach','kit','stadium'):
+                                blocked_fields.add(name)
+                                merged['fields'][name] = {'state':'?',
+                                    'unmapped':['conflicting reviewed values; existing native value preserved']}
+                                bad.append((origin,'%s: conflicting V values %s (field isolated)' % (key[-1],name)))
+                                continue
                             raise ValueError('conflicting V values ' + name)
                         for source in field['sources']:
                             if source not in old['sources']:
@@ -373,6 +390,18 @@ def selftest():
     assert not bad and got[0][1]['fields']['club']['state']=='V'
     assert len(got[0][1]['fields']['name']['sources'])==2 and len(a['fields']['name']['sources'])==1
     assert combine([('a',a),('b',packet({'name':v('Other')}))])[1]
+    binding=v({'stableClub':'8:1','uuid':'native-uuid','country':'ENG'})
+    c={'world':'2627','season':SEASON,'domain':'club','identity':{'key':'C1','country':'ENG','name':'Club'},
+       'fields':{'identity':binding,'kit':v({'primary':1}),'coach':v({'name':'Coach'})}}
+    d=deepcopy(c);d['fields']['kit']=v({'primary':2});d['fields']['stadium']=v({'lat_e6':1,'lon_e6':2})
+    e=deepcopy(c)
+    for inputs in ([('a',c),('b',d),('c',e)],[('b',d),('a',c),('c',e)]):
+        ok,bad=combine(inputs)
+        assert len(ok)==1 and len(bad)==1
+        fields=ok[0][1]['fields']
+        assert fields['kit']['state']=='?' and fields['coach']['state']==fields['stadium']['state']=='V'
+    bad_binding=deepcopy(d);bad_binding['fields']['identity']['value']['uuid']='other'
+    assert not combine([('a',c),('b',bad_binding)])[0]
     assert combine([('a',packet({'name':{'state':'V','value':'One','sources':[{}]}}))])[1]
     assert combine([('a',packet({'name':dict(v('One'),unmapped=['missing'])}))])[1]
     assert combine([('a',a),('b',dict(b,identity={'key':'P1','other':'X'}))])[1]

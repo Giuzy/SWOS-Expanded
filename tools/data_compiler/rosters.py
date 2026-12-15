@@ -18,6 +18,7 @@ No skill is written or invented: EXTRA skills stay those of the planner (0).
 import json
 import sys
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +31,22 @@ import verified_inputs
 
 STATE_IDENTITY = {'NOMINAL_CANDIDATE': '?', 'CURRENT_SQUAD_REVIEW': '?', 'IDENTITY_REVIEW': '?'}
 STATE_POSITION = {'ROLE_CANDIDATE': 'P', 'GROUP_ONLY': '?', 'IDENTITY_REVIEW': '?'}
+
+
+def candidate_profile_fields(group, srcs):
+    """Retain exact source profile values independently of other missing fields."""
+    p=group.get('profileCandidate') or {}
+    fields={}
+    if group.get('status')!='IDENTITY_REVIEW':
+        if p.get('birthStatus')=='CANDIDATE' and isinstance(p.get('birthDate'),str):
+            from datetime import date
+            try:valid=date.fromisoformat(p['birthDate']).isoformat()==p['birthDate']
+            except ValueError:valid=False
+            if valid:fields['birthDate']={'state':'P','value':p['birthDate'],'sources':srcs}
+        ns=p.get('nationalityCandidates') or []
+        if isinstance(ns,list) and len(ns)==1 and isinstance(ns[0],str) and ns[0].strip():
+            fields['nationality']={'state':'P','value':ns[0],'sources':srcs}
+    return fields
 
 
 def candidate_packets(country=None, associations=None):
@@ -60,7 +77,9 @@ def candidate_packets(country=None, associations=None):
                                        'identity': {'state': STATE_IDENTITY.get(g.get('status'), '?')},
                                        'club': {'state': '?', 'value': club.get('clubKey'), 'sources': srcs},
                                        'position': {'state': STATE_POSITION.get(pos.get('status'), '?'),
-                                                    'value': pos.get('swosCode'), 'sources': srcs}},
+                                                    'value': pos.get('swosCode'), 'sources': srcs},
+                                       **candidate_profile_fields(g,srcs)},
+                            'researchEvidence': deepcopy(g),
                             'provenance': {'producer': 'import_candidates/' + path.name},
                             '_country': doc.get('country'), '_clubKey': club.get('clubKey'), '_status': g.get('status')})
     return out
@@ -159,6 +178,8 @@ def report(match, apply, audit=None, country_scope=None, years=2):
     cands = [p for p in candidates if match(world='2627', country=p['_country'], confederation=None,
                                                       key=p['identity']['key'], name=p['identity']['name'])]
     st = Counter(p['_status'] for p in cands)
+    known=Counter(name for p in cands for name,f in p['fields'].items() if f.get('value') is not None)
+    lines.append('ROSE CAMPI RICONOSCIUTI (non V): '+json.dumps(dict(sorted(known.items())),ensure_ascii=False))
     lines.append('ROSE candidati dalla ricerca=%d (%s); nessuno è V: restano candidati, non importati'
                  % (len(cands), ', '.join('%s=%d' % kv for kv in sorted(st.items()))))
     proofs, rejected = verified_proofs(match, candidates=candidates, country_scope=country_scope, associations=associations)
@@ -210,6 +231,12 @@ def report(match, apply, audit=None, country_scope=None, years=2):
 
 
 def selftest():
+    group={'status':'NOMINAL_CANDIDATE','profileCandidate':{'birthDate':'2004-07-02',
+        'birthStatus':'CANDIDATE','nationalityCandidates':['Paraguay'],'citizenshipCandidates':['Italy']}}
+    fields=candidate_profile_fields(group,[{'ref':'source'}])
+    assert fields['birthDate']['value']=='2004-07-02' and fields['nationality']['value']=='Paraguay'
+    group['status']='IDENTITY_REVIEW'
+    assert not candidate_profile_fields(group,[])
     ps = candidate_packets()
     for p in ps[:50]:
         q = {k: v for k, v in p.items() if not k.startswith('_')}

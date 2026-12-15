@@ -697,20 +697,35 @@ def _league_projection(root,row,audit):
             sport['fields'][key]=deepcopy(value)
             sport['verification'][key]='V'
             sport['sources'][key]='; '.join(sorted({s.get('url') or s['ref'] for s in source}))
+    # An incomplete independent match profile must not discard a valid
+    # calendar, table or squad limit. Conflicting fields themselves are excluded.
+    blockers=[]
+    def independent(key,build):
+        try:
+            put_sport(key,build(),_refs(audit,'regulation'))
+        except (ValueError,KeyError,TypeError,AttributeError) as exc:
+            blockers.append(key+': '+str(exc))
+            for mapping in ('fields','verification','sources'):
+                sport[mapping].pop(key,None)
     if _refs(audit,'regulation'):
         reg=audit.get('regulation') or {}
         if 'match' in reg:
-            val=_match(audit,False)
-            check_match_override(val)
-            put_sport('matchOverride',val,_refs(audit,'regulation'))
+            def match_value():
+                val=_match(audit,False)
+                check_match_override(val)
+                return val
+            independent('matchOverride',match_value)
         if 'table' in reg:
-            put_sport('tableOverride',reg['table'],_refs(audit,'regulation'))
+            independent('tableOverride',lambda:reg['table'])
         if 'squad_limits' in reg:
-            put_sport('squadLimits',reg['squad_limits'],_refs(audit,'regulation'))
+            independent('squadLimits',lambda:reg['squad_limits'])
+    if blockers:row['legacySportBlockers']=blockers
     if _refs(audit,'movement') and isinstance(audit.get('movement'),dict) and set(audit['movement'])=={'promoted','relegated'}:
         put_sport('movement',audit['movement'],_refs(audit,'movement'))
     if sport['fields']:
         row['sportCompilerInput']=sport
+    else:
+        row.pop('sportCompilerInput',None)
     # Already-reviewed native/family packets can be reused verbatim; only
     # exact identity/selector and V fields are eligible for the existing gate.
     family=audit.get('familyCompilerInput')
@@ -728,6 +743,63 @@ def _league_projection(root,row,audit):
               'family: existing reviewed packet differs')
         row['familyCompilerInput']=deepcopy(family)
     return row
+
+
+def historical_facts(audit):
+    """Normalize explicitly supplied cutoff fixture facts without inventing a graph.
+    Source state and exact named participants remain distinct from native binding.
+    Pending fixtures never carry scores; no result on/after START is admitted.
+    """
+    from datetime import date
+    history=audit.get('july1')
+    if not isinstance(history,dict) or audit.get('world')!='2627' or audit.get('season') not in ('2026','2026/27'):
+        return None
+    lists=[history[k] for k in ('matches','historical') if k in history]
+    if not lists and not history.get('pending'):
+        return None
+    _need(not lists or all(isinstance(x,list) and x==lists[0] for x in lists),'history: conflicting match lists')
+    cutoff=date(2026,7,1)
+    if 'cutoffDate' in history:
+        _need(date.fromisoformat(history['cutoffDate'])==cutoff,'history: wrong cutoff')
+    out={'cutoff':cutoff.isoformat(),'sourceState':audit.get('fields',{}).get('july1','?'),
+         'results':[],'pending':[],'unmapped':[]}
+    seen=set()
+    for i,m in enumerate(lists[0] if lists else []):
+        try:
+            _need(isinstance(m,dict),'invalid fixture')
+            day=date.fromisoformat(m['date'])
+            _need(day<cutoff,'result on or after START')
+            h,a=m['home'],m['away']
+            _need(isinstance(h,str) and isinstance(a,str) and norm(h) and norm(a) and norm(h)!=norm(a),'invalid entrant names')
+            scores=[]
+            for keys in (('homeGoals','awayGoals'),('hg','ag')):
+                if any(k in m for k in keys):
+                    _need(all(k in m for k in keys),'incomplete score')
+                    scores.append([m[k] for k in keys])
+            if 'score' in m:scores.append(m['score'])
+            _need(scores and all(isinstance(s,list) and len(s)==2 and all(type(x) is int and 0<=x<=255 for x in s) and s==scores[0] for s in scores),'invalid/conflicting score')
+            key=(m.get('phase'),m.get('group'),m.get('round'),h,a,day)
+            _need(key not in seen,'duplicate fixture')
+            _need(m.get('status') not in ('SCHEDULED','POSTPONED','CANCELLED'),'non-final fixture with score')
+            seen.add(key)
+            row={k:deepcopy(v) for k,v in m.items() if k not in ('homeGoals','awayGoals','hg','ag','score')}
+            row.update(hg=scores[0][0],ag=scores[0][1])
+            out['results'].append(row)
+        except (ValueError,TypeError,KeyError) as exc:
+            out['unmapped'].append('result %d: %s'%(i,str(exc)))
+    pending=history.get('pending') or []
+    if isinstance(pending,dict):pending=[pending]
+    if not isinstance(pending,list):
+        out['unmapped'].append('pending: unsupported structure')
+        pending=[]
+    for i,m in enumerate(pending):
+        try:
+            _need(isinstance(m,dict) and not any(k in m for k in ('homeGoals','awayGoals','hg','ag','score','winner','penalties')),'pending carries result or invalid record')
+            _need(date.fromisoformat(m['date'])>=cutoff,'pending date before START')
+            out['pending'].append(deepcopy(m))
+        except (ValueError,TypeError,KeyError) as exc:
+            out['unmapped'].append('pending %d: %s'%(i,str(exc)))
+    return out
 
 
 def native_history_candidate(root, audit):
@@ -928,6 +1000,23 @@ def operational_selftest():
             'standings':[['ALPHA',2,1,1,0,1,0,4],['BETA',2,0,1,1,0,1,1]]}
         c=native_history_candidate(root,history)
         assert c['sourceState']=='P' and len(c['table_start_history']['groups'][0]['fixtures'])==2
+        frag=historical_facts(history)
+        assert len(frag['results'])==2 and frag['results'][0]['hg']==1
+        part=deepcopy(history)
+        part['july1']['matches'][0]['group']='A'
+        part['july1']['matches'][1]['date']='2026-07-01'
+        part['july1']['pending']={'date':'2026-07-01','home':'ALPHA','away':'BETA'}
+        frag=historical_facts(part)
+        assert len(frag['results'])==len(frag['pending'])==len(frag['unmapped'])==1
+        assert frag['results'][0]['group']=='A' and 'hg' not in frag['pending'][0]
+        projected=dict(row,calendarCompilerInput={'selector':{'country':22,'compId':1,'division':0}})
+        projected['technicalIdentity']=dict(row['technicalIdentity'],category='LEAGUE_DIVISION')
+        sport_audit=deepcopy(history)
+        sport_audit['regulation']={'match':{'bench':7},'table':{'points':3}}
+        sport_audit['fields']['regulation']='V'
+        p=_league_projection(root,projected,sport_audit)
+        assert p['sportCompilerInput']['fields']=={'tableOverride':{'points':3}}
+        assert p['legacySportBlockers'][0].startswith('matchOverride:')
         for field in ('uuid','date','points'):
             bad=deepcopy(history)
             if field=='uuid':

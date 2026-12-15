@@ -76,9 +76,21 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
                     for obs_position in position(value, 'EFEM', 'CURRENT_SQUAD_NOT_JULY1_OR_EDITION', source_url, pid):
                         if obs_position not in pos:
                             pos.append(obs_position)
+            # Same source person/edition: preserve biographical observations,
+            # never infer a birthday from age or citizenship from nationality.
+            from player_profiles import dob, evidence, merge_profiles, projection as profile_projection
+            profiles=[]
+            for key,kind in (('dateOfBirth','birthDate'),('nationality','nationality'),('age','reportedAge')):
+                for raw in row.get('fields',{}).get(key,[]):
+                    if raw.get('source')!='EFEM' or not isinstance(raw.get('url'),str):
+                        continue
+                    value=dob(raw.get('value')) if kind=='birthDate' else raw.get('value')
+                    profiles+=evidence(kind,value,'EFEM',raw['url'],scope='SOURCE_CURRENT_NOT_JULY1_MEMBERSHIP')
+            profiles=merge_profiles(profiles)
             obs = {'source':'EFEM','sourceId':pid,'clubSourceId':cid,'name':name,
                    'season':'CURRENT_SQUAD_NOT_JULY1_OR_EDITION','evidence':url,
                    'positionObservations':pos}
+            if profiles:obs['profileObservations']=profiles
             if club is None:
                 club = {'clubKey':uid,'name':n['name'],'file':n['file'],'association':code,
                         'status':'CANDIDATES','groups':[], 'existingRealNames':len(n['players']),
@@ -94,6 +106,8 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
                 if obs in g['observations']:
                     continue
                 g['observations'].append(obs)
+                if profiles:
+                    g['profileObservations']=merge_profiles(g.get('profileObservations'),profiles)
                 for p in pos:
                     if p not in g.setdefault('positionObservations',[]):
                         g['positionObservations'].append(p)
@@ -101,11 +115,16 @@ def project(code, target, native, own, shard, lookup, selected, norm, position, 
                 if len(ids) > 1:
                     g['status'] = 'IDENTITY_REVIEW'
                     g['positionCandidate'] = {'group':None,'swosRole':None,'swosCode':None,'status':'IDENTITY_REVIEW'}
+                    g.pop('profileCandidate',None)
                 elif g.get('status') != 'IDENTITY_REVIEW':
                     g['positionCandidate'] = projection(g['positionObservations'])
+                    if g.get('profileObservations'):
+                        g['profileCandidate']=profile_projection(g['profileObservations'],'2026-07-01')
             else:
                 club['groups'].append({'name':name,'normalizedName':k,'observations':[obs],
                     'positionObservations':pos,'positionCandidate':projection(pos),'status':'CURRENT_SQUAD_REVIEW'})
+                if profiles:
+                    club['groups'][-1].update(profileObservations=profiles,profileCandidate=profile_projection(profiles,'2026-07-01'))
             club['status'] = 'CANDIDATES'
             seen[pid].add((uid,k))
             added += 1
@@ -119,12 +138,14 @@ def selftest():
         return {'kind':kind,'id':id,'version':'27','fields':{k:[{'source':'EFEM','value':v,'url':'https://example.invalid/'+id}] for k,v in fields.items()}}
     target={'targets':{'native:u':{'name':'Club'}}}
     native={'u':{'name':'Club','file':'X.json','players':{'known'},'test_slots':1}}
-    own={'clubs:1':row('clubs','1',name='Club'),'players:2':row('players','2',name='New',clubSourceId='1'),
+    own={'clubs:1':row('clubs','1',name='Club'),'players:2':row('players','2',name='New',clubSourceId='1',dateOfBirth='2004-07-02',nationality='Ecuador'),
          'players:3':row('players','3',name='Known',clubSourceId='1')}
     old={'schema':'SWOS_NOMINAL_EXTRA_CANDIDATES_1','country':'ECU','clubs':[]}
     args=(lambda _: '1',selected,str.casefold,lambda *a:[],lambda a:{'status':'UNKNOWN'},'27')
     got,count=project('ECU',target,native,own,old,*args)
     assert count==1 and not old['clubs'] and got['clubs'][0]['groups'][0]['status']=='CURRENT_SQUAD_REVIEW'
+    profile=got['clubs'][0]['groups'][0]['profileCandidate']
+    assert profile['birthDate']=='2004-07-02' and profile['nationalityCandidates']==['Ecuador']
     assert project('ECU',target,native,own,got,*args)==(got,0)
     assert project('ECU',{'targets':dict(target['targets'],**{'native:v':{'name':'Club'}})},native,own,old,*args)==(old,0)
     print('PASS EFEM nominal projection, known names, ambiguous lookup, no-op')

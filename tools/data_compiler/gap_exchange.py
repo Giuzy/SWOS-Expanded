@@ -354,6 +354,11 @@ def compiler_inputs(root, converted):
                           ','.join(sorted(audit.get('legacyApprovedDecisionRefs',{}))) or '-'))
             if result['values']:
                 lines.append('  VALORI CE PARZIALI (non approvati): '+json.dumps(result['values'],ensure_ascii=False,sort_keys=True))
+            fragment=legacy_dossier.historical_facts(audit)
+            if fragment is not None:
+                lines.append('  STORICO NORMALIZZATO: %d risultati / %d pendenti / %d lacune | fonte=%s | NON ATTIVATO' %
+                    (len(fragment['results']),len(fragment['pending']),len(fragment['unmapped']),fragment['sourceState']))
+                lines.extend('  STORICO: '+why for why in fragment['unmapped'])
             if audit.get('category') == 'LEAGUE_DIVISION':
                 entrants = []
                 part = audit.get('participants')

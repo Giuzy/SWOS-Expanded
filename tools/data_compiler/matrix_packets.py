@@ -205,17 +205,28 @@ def all_packets(countries=None, row_overrides=None):
     from matrix_storage import raw, read_country
     m = raw(MATRIX)
     out = []
+    seen=set()
     for country in m['rowShards']:
         if countries is not None and country not in countries:
             continue
         for row in read_country(MATRIX, country):
             row=(row_overrides or {}).get(row['row'],row)
+            seen.add(row['row'])
             p = from_row(row, country)
             if p:
                 out.append((str(country)+':'+str(row.get('row')),p))
             for emb in normalize.embedded_definitions(row):   # same definition in several rows: one packet
                 ep = embedded_packet(row, emb)
                 out.append((str(country)+':'+str(row.get('row')),ep))
+    # Read-time candidates planned by the same registry may not yet be in
+    # the persisted shard. Compile them exactly as an APPLY would.
+    for rid,row in (row_overrides or {}).items():
+        country=row.get('technicalIdentity',{}).get('country')
+        if rid in seen or (countries is not None and country not in countries):
+            continue
+        p=from_row(row,country)
+        if p:
+            out.append((str(country)+':'+str(rid),p))
     return [p for _,p in reconcile_packets(out)]
 
 

@@ -382,7 +382,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     if source_audit is not None:
         source_audit.extend(assessments)
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
-    plan, registered = candidate_registration.register(ROOT, match, apply=apply, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None, frozen=frozen if not apply else None)
+    plan, registered = candidate_registration.register(ROOT, match, apply=apply, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None, frozen=frozen if not apply else None, row_overrides=row_overrides)
     out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
                (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))

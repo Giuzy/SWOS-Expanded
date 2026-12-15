@@ -328,7 +328,12 @@
       "decisionKeys": [
         "scope",
         "cycle"
-      ]
+      ],
+      "catalogueSlot": {
+        "decision": "scope",
+        "field": "activeClubSlots",
+        "key": "intermedia"
+      }
     },
     {
       "label": "Metropolitana",
@@ -493,7 +498,12 @@
       "decisionKeys": [
         "scope",
         "cycle"
-      ]
+      ],
+      "catalogueSlot": {
+        "decision": "scope",
+        "field": "activeClubSlots",
+        "key": "metroB"
+      }
     },
     {
       "label": "Nacional B",
@@ -589,7 +599,12 @@
       "decisionKeys": [
         "scope",
         "cycle"
-      ]
+      ],
+      "catalogueSlot": {
+        "decision": "scope",
+        "field": "activeClubSlots",
+        "key": "nacionalB"
+      }
     },
     {
       "label": "Interligas",

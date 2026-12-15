@@ -30,7 +30,40 @@ def research_scope(scope):
     return scope in RESEARCH_SCOPES or scope.endswith('NOT_CANONICAL_OPERATIONAL_CLOSURE')
 
 
-def rejection(a, cc):
+def approved_slot(audit, dossier, mapping, decisions):
+    """Recognize a distinct approved inventory slot, not a sporting approval.
+    The original field states and native family route remain independent.
+    """
+    if not mapping or audit.get('legacyCanonicalIdentity'):
+        return None
+    specs=[s for s in mapping.get('competitions',[]) if s.get('label')==audit.get('legacyConversionId')
+           and s.get('name')==audit.get('name') and s.get('category')==audit.get('category')
+           and s.get('edition')==audit.get('season') and s.get('row') is None and s.get('catalogueSlot')]
+    if len(specs)!=1:
+        return None
+    spec=specs[0]['catalogueSlot']
+    decision=decisions.get(spec['decision'])
+    if not decision or spec['field'] not in decision['fields'] or spec['decision'] not in specs[0].get('decisionKeys',[]):
+        return None
+    counts=dossier[decision['block']][spec['field']]
+    count=counts.get(spec['key']) if isinstance(counts,dict) else None
+    part=audit.get('participants') or {}
+    names=part.get('names') if isinstance(part,dict) else None
+    if (type(count) is not int or count<2 or not isinstance(names,list) or len(names)!=count
+            or len({norm(n) for n in names})!=count or (audit.get('format') or {}).get('teams')!=count
+            or audit.get('fields',{}).get('participants')!='V'):
+        return None
+    return {'decision':spec['decision'],'field':spec['field'],'key':spec['key'],'count':count}
+
+
+def catalogue_decisions(root, cc, dossier):
+    import country_data
+    source=root/'docs/competition_research/legacy_dossier_maps/2627'/(cc+'.json')
+    mapping=raw(source) if source.is_file() else None
+    return mapping,country_data.reviewed_dossier_decisions(dossier,mapping,cc,'2627') if mapping else {}
+
+
+def rejection(a, cc, slot=None):
     """Why a competition audit is not a reviewed identity (None: it is)."""
     st = a.get('fields')
     if a.get('world') != '2627' or a.get('country') != cc:
@@ -41,7 +74,7 @@ def rejection(a, cc):
         return 'nome mancante'
     if not isinstance(st, dict) or any(st.get(k, '?') not in STATES for k in FIELDS):
         return 'stati dei campi mancanti o non validi'
-    if st.get('name') != 'V' or st.get('identity') != 'V':
+    if st.get('name') != 'V' or (st.get('identity') != 'V' and slot is None):
         return 'nome=%s identita=%s: servono entrambi V' % (st.get('name', '?'), st.get('identity', '?'))
     if not research_scope(a.get('scope')):
         return 'ambito dell\'audit non riconosciuto: %s' % a.get('scope')
@@ -61,9 +94,10 @@ def unrecognized(root, country=None, *, frozen=None):
             dossier=raw(path)
         else:
             continue
+        mapping,decisions=catalogue_decisions(Path(root),path.stem,dossier)
         for a in dossier.get('pilotResearchAudits', []):
             if a.get('category') in CATEGORIES:
-                why = rejection(a, path.stem)
+                why = rejection(a, path.stem, approved_slot(a,dossier,mapping,decisions))
                 if why:
                     out.append((path.stem, a.get('name'), a.get('category'), why))
     return out
@@ -152,9 +186,11 @@ def reviewed(root, match, country=None, *, frozen=None):
         if d.get('country') != cc:
             raise ValueError('candidate country mismatch: ' + cc)
         eligible = {}
+        mapping,decisions=catalogue_decisions(root,cc,d)
         for a in d.get('pilotResearchAudits', []):
             name, cat, st = a.get('name'), a.get('category'), a.get('fields')
-            if cat not in CATEGORIES or rejection(a, cc):
+            slot=approved_slot(a,d,mapping,decisions)
+            if cat not in CATEGORIES or rejection(a, cc, slot):
                 continue
             key = identity_key(cc, cat, name)
             meta = (cat, a['season'])
@@ -211,7 +247,11 @@ def reviewed(root, match, country=None, *, frozen=None):
         for alias in source_aliases:
             alias['observationIndexes'] = sorted(alias['observationIndexes'])
         summary = summarize_fields(st)
-        result.append({'key': key, 'season': first['season'], 'evidence': {}, 'history': [], 'country': cc, 'category': cat, 'name': name,
+        dossier,_=snapshots[cc]
+        mapping,decisions=catalogue_decisions(root,cc,dossier)
+        slots=[approved_slot(a,dossier,mapping,decisions) for _,a,_ in items]
+        slot=slots[0] if slots and slots[0] and all(x==slots[0] for x in slots) else None
+        result.append({'catalogueSlot':slot,'key': key, 'season': first['season'], 'evidence': {}, 'history': [], 'country': cc, 'category': cat, 'name': name,
                        'fields': st, 'sourcePath': path.relative_to(root).as_posix(),
                        'auditSha256': refs,
                        'sources': sorted({u for _, _, urls in items for u in urls}),
@@ -295,6 +335,10 @@ def classify(entries, matrix):
             status, row = 'ALREADY_REGISTERED', exact[0]['row']
         elif any(norm(str(r.get('name') or '')) == norm(e['name']) for r in previous):
             status, row = 'CANONICAL_LABEL_REVIEW', None
+        elif e.get('catalogueSlot') and not any(
+                r.get('country')==e['country'] and r.get('world')=='2627'
+                and norm(str(r.get('name') or ''))==norm(e['name']) for r in matrix.get('ceOnlyEntries',[])):
+            status, row = 'REGISTERABLE', None
         elif any(not r.get('candidateRegistration') for r in previous) or e['country'] in ce_only:
             status, row = 'CANONICAL_CROSSWALK_REQUIRED', None
         else:
@@ -316,7 +360,15 @@ def new_row(e, rid):
     inv = 'reviewed_candidates/%s/2627/%d.json' % (cc, rid)
     reg = {k: e[k] for k in ('key', 'sourcePath', 'auditSha256', 'sources')}
     reg['sourceAliases'] = e.get('sourceAliases', [])
-    return {'row': rid, 'world': '2627', 'name': e['name'], 'status': status, 'fields': legacy,
+    if e.get('catalogueSlot'):
+        reg['catalogueSlot']=e['catalogueSlot']
+    from copy import deepcopy
+    payloads=list({digest(a):deepcopy(a) for a in e.get('auditPayloads') or []}.values())
+    # Newly registered rows must feed the compiler, not lose their source
+    # audit between the registration and matrix packet stages.
+    if e.get('catalogueSlot') and len(payloads)==1:
+        payloads[0]['legacyCanonicalIdentity']=deepcopy(ident)
+    return {'pilotResearchAudits':payloads,'row': rid, 'world': '2627', 'name': e['name'], 'status': status, 'fields': legacy,
             'operationalFields': op, 'operationalStatus': summary['operationalStatus'],
             'technicalIdentity': ident, 'inventoryPath': inv,
             'gaps': [k for k, v in legacy.items() if v not in ('V', 'NA')], 'conflicts': [],
@@ -334,7 +386,7 @@ def inventory_record(row):
              'candidateRegistration': row['candidateRegistration']}]
 
 
-def register(root, match, apply=False, country=None, *, frozen=None):
+def register(root, match, apply=False, country=None, *, frozen=None, row_overrides=None):
     """Return the same plan in verification and apply; apply changes only research.
 
     The matrix and INDEX are updated in the existing recoverable checkpoint.
@@ -346,7 +398,25 @@ def register(root, match, apply=False, country=None, *, frozen=None):
     cache = root / 'tools/competition_research/cache/strict_online'
     journal = cache / 'publication_pending.json'
     if not apply:
-        return classify(reviewed(root, match, country=country, frozen=frozen), read_matrix(mp)), 0
+        matrix=read_matrix(mp)
+        plan=classify(reviewed(root, match, country=country, frozen=frozen),matrix)
+        if row_overrides is not None:
+            index=raw(ip)
+            used={int(x) for x in index['rowPath']} | {r['row'] for r in matrix['rows']+matrix.get('excludedRows',[])}
+            rid=max(used,default=0)
+            for e in plan:
+                if e['status']=='REGISTERABLE':
+                    rid+=1
+                    row_overrides[rid]=new_row(e,rid)
+                    e['row']=rid
+                elif e['status']=='ALREADY_REGISTERED':
+                    old=next(r for r in matrix['rows'] if r['row']==e['row'])
+                    old=(row_overrides.get(e['row']) or old)
+                    if not old.get('pilotResearchAudit'):
+                        fresh=new_row(e,e['row'])
+                        fresh['conflicts']=old.get('conflicts',[])
+                        row_overrides[e['row']]=dict(old,**fresh)
+        return plan,0
     if frozen is not None:
         raise ValueError('Frozen preview is not an apply transaction')
     with writer_lock(cache / 'publication.lock'):
@@ -361,6 +431,9 @@ def register(root, match, apply=False, country=None, *, frozen=None):
                 continue
             row = next(x for x in matrix['rows'] if x['row'] == e['row'])
             fresh = new_row(e, row['row'])
+            fresh['conflicts']=row.get('conflicts',[])
+            if row.get('pilotResearchAudit'):
+                fresh.pop('pilotResearchAudits',None)
             if any(row.get(k) != v for k, v in fresh.items()):
                 row.update(fresh)
                 e['status'] = 'UPDATED_RESEARCH'
@@ -498,6 +571,22 @@ def selftest():
         assert classify(entries, {'rows':[r]})[0]['status'] == 'ALREADY_REGISTERED'
         other = dict(r, name='Other', candidateRegistration=None)
         assert classify(entries, {'rows':[other]})[0]['status'] == 'CANONICAL_CROSSWALK_REQUIRED'
+        scoped=dict(entries[0],catalogueSlot={'decision':'scope','field':'slots','key':'second','count':2})
+        assert classify([scoped],{'rows':[other]})[0]['status']=='REGISTERABLE'
+        assert classify([scoped],{'rows':[dict(other,name=scoped['name'])]})[0]['status']=='CANONICAL_LABEL_REVIEW'
+        new=new_row(scoped,11)
+        assert new['pilotResearchAudits'][0]['legacyCanonicalIdentity']==new['technicalIdentity']
+        assert new['candidateRegistration']['catalogueSlot']['key']=='second'
+        claimed={'legacyConversionId':'Second','name':'Second','category':'LEAGUE_DIVISION','season':'2026',
+                 'participants':{'names':['One','Two']},'format':{'teams':2},
+                 'fields':{'participants':'V','name':'V','identity':'P'}}
+        cfg={'competitions':[{'label':'Second','name':'Second','category':'LEAGUE_DIVISION','edition':'2026',
+                              'decisionKeys':['scope'],'catalogueSlot':scoped['catalogueSlot']}]}
+        ds={'scope':{'slots':{'second':2}}}
+        refs={'scope':{'block':'scope','fields':{'slots':'checked'}}}
+        assert approved_slot(claimed,ds,cfg,refs)['count']==2
+        assert rejection(dict(claimed,world='2627',country='AAA',scope=RESEARCH_SCOPES[0]),'AAA',approved_slot(claimed,ds,cfg,refs)) is None
+        assert approved_slot(dict(claimed,participants={'names':['One']}),ds,cfg,refs) is None
         assert not reviewed(root, lambda **kw: False)
         assert conservative(['NA','V']) == '?' and conservative(['V','P']) == 'P'
         # Full additive transaction using the real matrix writer and journal.

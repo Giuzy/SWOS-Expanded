@@ -497,6 +497,67 @@ def _calendar_year(value):
     return date.fromisoformat(value)
 
 
+def table_stage_shape(phase, membership=None):
+    """Translate a sourced table's dimensions to the existing CE TABLE core.
+    Counts/rounds are arithmetic, never guessed sporting rules.
+    Unequal initial groups require explicit group membership (LISTED).
+    """
+    phase=deepcopy(phase)
+    sizes=phase.get('groups')
+    if isinstance(sizes,list):
+        _need(sizes and all(type(n) is int and n>=2 for n in sizes),'format: invalid group sizes')
+        _need(isinstance(membership,list) and all(isinstance(e,dict) and type(e.get('group')) is int
+              for e in membership),'format: group membership required for listed unequal groups')
+        counts=Counter(e['group'] for e in membership)
+        _need(set(counts)==set(range(1,len(sizes)+1)) and sorted(counts.values())==sorted(sizes),
+              'format: group size/membership mismatch')
+        _need(phase.get('pairing','LISTED')=='LISTED','format: group sizes require explicit listed groups')
+        phase['groups']=len(sizes)
+        phase['pairing']='LISTED'
+    else:
+        _need(type(sizes) is int and sizes>=1,'format: exact group count missing')
+        if sizes==1:
+            phase.setdefault('pairing','LISTED')
+        sizes=None
+    n=phase.pop('teams',None)
+    clubs=phase.pop('clubs',None)
+    _need(n is None or clubs is None or n==clubs,'format: conflicting team count')
+    n=clubs if n is None else n
+    if n is not None:
+        _need(type(n) is int and n>=2,'format: invalid team count')
+        if sizes:
+            _need(sum(sizes)==n,'format: team/group count mismatch')
+        elif phase['groups']==1:
+            sizes=[n]
+        else:
+            _need(n%phase['groups']==0,'format: unequal groups require explicit sizes')
+            sizes=[n//phase['groups']]*phase['groups']
+    rounds=phase.pop('rounds',None)
+    matches=phase.pop('matches',None)
+    meetings=phase.get('meetings')
+    if sizes:
+        cycle=max(v if v%2 else v-1 for v in sizes)
+        if rounds is not None:
+            _need(type(rounds) is int and rounds>0 and rounds%cycle==0,'format: inconsistent table rounds')
+            derived=rounds//cycle
+            _need(meetings is None or meetings==derived,'format: meetings/rounds mismatch')
+            meetings=derived
+        if matches is not None:
+            _need(type(meetings) is int and type(matches) is int and matches==sum(v*(v-1)//2 for v in sizes)*meetings,
+                  'format: inconsistent match count')
+    else:
+        _need(rounds is None and matches is None,'format: round arithmetic requires group sizes')
+    _need(type(meetings) is int and 1<=meetings<=4,'format: exact meetings missing')
+    phase['meetings']=meetings
+    for alias in ('top','topPerGroup'):
+        if alias in phase:
+            q=phase.pop(alias)
+            _need(type(q) is int and q>0 and (not sizes or q<=min(sizes)) and
+                  ('qualify' not in phase or phase['qualify']==q),'format: conflicting qualification count')
+            phase['qualify']=q
+    return phase
+
+
 def _phases(audit):
     """Translate a verified explicit graph using the existing modular composer."""
     import blocks
@@ -523,6 +584,9 @@ def _phases(audit):
         _need(isinstance(src,dict),'format: invalid stage')
         phase=deepcopy(src)
         kind=phase.pop('kind',phase.pop('core',None))
+        if kind=='TABLE':
+            part=audit.get('participants') or {}
+            phase=table_stage_shape(phase,part.get('entrants') if i==0 and isinstance(part,dict) else None)
         _need(kind in ('TABLE','KNOCKOUT') and isinstance(phase.get('pairing'),str),
               'format: explicit stage kind/pairing missing')
         if kind=='KNOCKOUT' and 'match' not in phase:
@@ -916,7 +980,7 @@ def native_history_candidate(root, audit):
     cutoff=date.fromisoformat(history['cutoffDate'])
     _need(cutoff==date(2026,7,1),'history: wrong START cutoff')
     matches=history['matches']
-    _need(isinstance(matches,list) and len(labels)>1 and len(labels)%2==0,'history: unsupported full table')
+    _need(isinstance(matches,list) and len(labels)>1,'history: unsupported full table')
     n=len(labels)
     totals={k:[0,0,0,0,0,0,0] for k in labels}
     pairs,rounds,seen_day,seen_round=Counter(),{},set(),set()
@@ -942,7 +1006,8 @@ def native_history_candidate(root, audit):
         rounds.setdefault(rnd,[]).append(x['date'])
     _need(len(pairs)==n*(n-1)//2 and len(set(pairs.values()))==1,'history: incomplete pair coverage')
     meetings=next(iter(pairs.values()))
-    _need(1<=meetings<=4 and set(rounds)==set(range(1,meetings*(n-1)+1))
+    cycle=n if n%2 else n-1
+    _need(1<=meetings<=4 and set(rounds)==set(range(1,meetings*cycle+1))
           and all(len(ds)==n//2 for ds in rounds.values()),'history: incomplete full phase')
     standings=history['standings']
     _need(isinstance(standings,list) and len(standings)==n
@@ -1161,6 +1226,20 @@ def operational_selftest():
                 pass
             else:
                 raise AssertionError('unsafe history accepted: '+field)
+    assert table_stage_shape({'groups':1,'teams':17,'rounds':34})=={'groups':1,'pairing':'LISTED','meetings':2}
+    assert table_stage_shape({'groups':1,'teams':16,'rounds':30})=={'groups':1,'pairing':'LISTED','meetings':2}
+    try:table_stage_shape({'groups':1,'teams':16,'clubs':18,'rounds':30})
+    except ValueError:pass
+    else:raise AssertionError('Conflicting team count accepted')
+    entrants=[{'group':g} for g,n in enumerate((4,4,3,3),1) for _ in range(n)]
+    assert table_stage_shape({'groups':[3,3,4,4],'teams':14,'rounds':6,'matches':36,'topPerGroup':2},entrants)=={
+        'groups':4,'pairing':'LISTED','meetings':2,'qualify':2}
+    for bad in ({'groups':[3,3,4,4],'teams':14,'rounds':5},
+                {'groups':[3,3,4,4],'teams':14,'rounds':6,'matches':35},
+                {'groups':1,'teams':17,'rounds':34,'meetings':1}):
+        try:table_stage_shape(bad,entrants)
+        except ValueError:pass
+        else:raise AssertionError('Invalid table stage accepted')
     assert league_round_robin({'teams':16,'rounds':30})=={'teams':16,'meetings':2,'rounds':30}
     assert league_round_robin({'teams':17,'rounds':34,'byePerRound':1})['meetings']==2
     for fmt in ({'teams':17,'rounds':34,'byePerRound':0},{'teams':16,'rounds':30,'stages':[]},

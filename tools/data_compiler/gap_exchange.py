@@ -297,6 +297,20 @@ def answers(path,country):
     return result
 
 
+def extend_verified_value(old, new, path):
+    """Add exact sourced missing dictionary keys; no implicit change of known facts.
+    Lists and scalar values are atomic; a conflict leaves the input untouched.
+    """
+    if value_digest(old)==value_digest(new):
+        return deepcopy(old)
+    if not isinstance(old,dict) or not isinstance(new,dict):
+        raise ValueError('Conflicting existing evidence: '+path)
+    merged=deepcopy(old)
+    for k,v in new.items():
+        merged[k]=extend_verified_value(old[k],v,path+'.'+k) if k in old else deepcopy(v)
+    return merged
+
+
 def add_answer(audit,a):
     """Store typed evidence in the existing audit; never certify an entire rule from a fragment."""
     if audit['season']!=a['edition']:
@@ -306,15 +320,18 @@ def add_answer(audit,a):
         value,gaps=match_limit_values(a['value'])
         if gaps or not value:
             raise ValueError('Invalid match limits: '+str(gaps))
-        node=audit.setdefault('regulation',{}).setdefault('match',{})
-        for k,v in value.items():
-            if k in node and value_digest(node[k])!=value_digest(v):
-                raise ValueError('Conflicting match limit: '+k)
-            node[k]=v
+        old=audit.get('regulation',{}).get('match',{})
+        node=extend_verified_value(old,value,'regulation.match')
+        if a['state']!='V' and node!=old and (audit.get('fields') or {}).get('regulation')=='V':
+            raise ValueError('Unverified extension of verified regulation')
+        audit.setdefault('regulation',{})['match']=node
     else:
-        if field in audit and value_digest(audit[field])!=value_digest(a['value']):
-            raise ValueError('Conflicting existing evidence: '+field)
-        audit[field]=deepcopy(a['value'])
+        if field in audit:
+            if value_digest(audit[field])!=value_digest(a['value']) and a['state']!='V':
+                raise ValueError('Unverified extension or conflict: '+field)
+            audit[field]=extend_verified_value(audit[field],a['value'],field)
+        else:
+            audit[field]=deepcopy(a['value'])
     evidence=audit.setdefault('gapAnswerEvidence',[])
     if a not in evidence:
         evidence.append(deepcopy(a))
@@ -662,6 +679,24 @@ def selftest():
         try:add_answer(audit,invalid)
         except ValueError:pass
         else:raise AssertionError('Invalid gap answer accepted')
+    partial={'season':'2026','fields':{'roundDates':'P'},'roundDates':{'firstMatch':'2026-07-04'}}
+    answer=dict(a,field='roundDates',value={'lastMatch':'2026-11-29'})
+    add_answer(partial,answer)
+    assert partial['roundDates']=={'firstMatch':'2026-07-04','lastMatch':'2026-11-29'}
+    assert not legacy_dossier._refs(partial,'roundDates')  # fragment is not full certification
+    full=dict(answer,value=deepcopy(partial['roundDates']))
+    add_answer(partial,full)
+    assert legacy_dossier._refs(partial,'roundDates')
+    before=deepcopy(partial)
+    add_answer(partial,full)
+    assert partial==before
+    for bad in (dict(answer,value={'firstMatch':'2026-07-05'}),
+                dict(answer,state='P',value={'newKey':1}),
+                dict(answer,value={'lastMatch':['2026-11-29']})):
+        try:add_answer(partial,bad)
+        except ValueError:pass
+        else:raise AssertionError('Conflicting/unverified extension accepted')
+        assert partial==before
     with TemporaryDirectory() as td:
         path=Path(td)/'answer.txt'
         path.write_text(header('XXX')+'\n'+json.dumps(a),encoding='utf-8')

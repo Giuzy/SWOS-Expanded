@@ -143,6 +143,7 @@ def run(write=False):
 
 def selftest():
     test_squad_limits_validation()
+    odd_programme_selftest()
     res = run(False)
     for r in res:
         print('ADOPT', 'OK  ' if r[2] else 'FAIL', r[0], r[1], '-', r[3])
@@ -413,7 +414,7 @@ def league_programme(root, number, start, notes, work=None):
     clubs = country_clubs(work or root, number)      # a new division's clubs exist in the work tree
     n = len(start['names'])
     keys = sorted((clubs[dst] for dst in start['names'].values()), key=lambda k: int(k.split(':')[1]))
-    if len(set(keys)) != n or n % 2:
+    if len(set(keys)) != n or n<2:
         raise ValueError('name map must give %d different clubs' % n)
     ordinal = {src: keys.index(clubs[dst]) for src, dst in start['names'].items()}
     cutoff = day(start['cutoff'])
@@ -451,7 +452,7 @@ def league_programme(root, number, start, notes, work=None):
         orient[(h, a)] = orient.get((h, a), 0) + 1
         postponed.append((r, h, a, p['date']))
     meetings = int(start.get('meetings', 2))
-    total_rounds = meetings * (n - 1)
+    total_rounds = meetings * (n if n % 2 else n - 1)
     remaining = []
     for i in range(n):
         for j in range(i + 1, n):
@@ -469,13 +470,14 @@ def league_programme(root, number, start, notes, work=None):
         from collections import Counter
         left = Counter(pool)
         chosen = []
+        byes=set()
         def options(c, usedc):
             return [(i, j) for (i, j) in list(left) if left[(i, j)] and
                     ((i == c and j not in usedc) or (j == c and i not in usedc))]
         def bt():
             if len(chosen) == count:
                 return True
-            usedc = set()
+            usedc = set(byes)
             for p in chosen:
                 usedc.update(p)
             best = None
@@ -486,9 +488,16 @@ def league_programme(root, number, start, notes, work=None):
                 if best is None or len(opts) < len(best[1]):
                     best = (c, opts)
                     if not opts:
-                        return False
+                        break
             if best is None:
                 return len(chosen) == count
+            # A round of an odd table has exactly one bye. A published
+            # shorter round may have additional idle clubs; never invent games.
+            if len(byes)<n-2*count:
+                byes.add(best[0])
+                if bt():
+                    return True
+                byes.remove(best[0])
             for p in best[1]:
                 if not left[p]:
                     continue
@@ -542,6 +551,48 @@ def league_programme(root, number, start, notes, work=None):
         sum(1 for f in fixtures if f['round'] > prefix)))
     return keys, {'cutoff': start['cutoff'], 'groups': [
         {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': start_deductions(start, clubs)}]}
+
+
+def odd_programme_selftest():
+    from tempfile import TemporaryDirectory
+    from datetime import date,timedelta
+    from pathlib import Path
+    with TemporaryDirectory() as td:
+        root=Path(td)
+        base=root/'data_json/worlds/2627/teams'
+        base.mkdir(parents=True)
+        names=['A','B','C','D','E']
+        (base/'odd.json').write_text(json.dumps({'country':1,'teams':[
+            {'team':{'team_ordinal':i,'team_name':name}} for i,name in enumerate(names)]}))
+        # A complete odd first phase: five rounds, one idle club per round.
+        rotation=list(range(6))
+        results=[];rounds=[]
+        for rnd in range(1,6):
+            day=(date(2026,5,1)+timedelta(days=7*rnd)).isoformat()
+            rounds.append({'round':rnd,'dates':[day,day]})
+            for k in range(3):
+                h,aw=rotation[k],rotation[-1-k]
+                if 5 not in (h,aw):
+                    results.append({'round':rnd,'date':day,'home':names[h],'away':names[aw],
+                                    'homeGoals':1,'awayGoals':0})
+            rotation=[rotation[0],rotation[-1],*rotation[1:-1]]
+        start={'year':2026,'cutoff':'2026-07-01','names':dict(zip(names,names)),
+               'meetings':1,'prefixRounds':5,'results':results,'roundDates':rounds}
+        keys,history=league_programme(root,1,start,[])
+        fixtures=history['groups'][0]['fixtures']
+        assert len(keys)==5 and len(fixtures)==10 and all('hg' in f for f in fixtures)
+        assert len({frozenset((f['home'],f['away'])) for f in fixtures})==10
+        # A three-club, one-round prefix, two future rounds: the odd matching
+        # chooses a legitimate idle club instead of requiring a perfect match.
+        start={'year':2026,'cutoff':'2026-07-01','names':dict(zip(names[:3],names[:3])),
+               'meetings':1,'prefixRounds':1,
+               'results':[{'round':1,'date':'2026-06-20','home':'A','away':'B','homeGoals':1,'awayGoals':0}],
+               'roundDates':['2026-06-20','2026-07-05','2026-07-12']}
+        _,history=league_programme(root,1,start,[])
+        fixtures=history['groups'][0]['fixtures']
+        assert len(fixtures)==3 and sum('hg' in f for f in fixtures)==1
+        assert len({frozenset((f['home'],f['away'])) for f in fixtures})==3
+    print('PASS native START odd round-robin / exact history / future bye')
 
 
 def groups_listed(work, number, spec, notes):

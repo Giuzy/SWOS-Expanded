@@ -36,7 +36,12 @@ def candidate_packets(country=None, associations=None):
     """Research name groups -> player packets (never V); optional global club-country audit."""
     out = []
     for path in sorted(CANDIDATES.glob('*.json')) if CANDIDATES.is_dir() else []:
-        doc = json.loads(path.read_text(encoding='utf-8'))
+        doc = json.loads(path.read_text(encoding='utf-8-sig'))
+        # A renamed or future-world shard is not evidence for this edition.
+        if (doc.get('schema')!='SWOS_NOMINAL_EXTRA_CANDIDATES_1' or
+                doc.get('country')!=path.stem or doc.get('world','2627')!='2627' or
+                type(doc.get('researchYear',2026)) is not int or doc.get('researchYear',2026)!=2026):
+            raise ValueError('EXTRA candidate shard scope mismatch: '+str(path))
         if associations is not None:
             for club in doc.get('clubs', []):
                 if club.get('groups'):

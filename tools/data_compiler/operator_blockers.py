@@ -145,8 +145,14 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
     if domain=='C':
         import definition_preview as dp
         from matrix_storage import raw
-        audits=[]
-        comp=run_competitions('3',match,False,(),5,out,league_audit=audits)
+        import re
+        exact=re.fullmatch(r'paese ([A-Z]{3})',label)
+        scope=exact.group(1) if exact else None
+        audits=[]; source_audit=[]
+        comp=run_competitions('3',match,False,(),5,out,league_audit=audits,country_scope=scope,source_audit=source_audit)
+        for row in source_audit:
+            import source_coverage
+            items.append((row['name']+' | '+row['country']+' / ASSESSMENT RICERCA '+source_coverage.pointer(row['path']),('research_assessment',row)))
         for p,r,action,post in comp:
             label = str((r.get('definition') or {}).get('name') or p.get('_name') or
                         (p['fields'].get('identity',{}).get('value') or {}).get('name') or r['key'])
@@ -155,7 +161,7 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             t=r['target']
             items.append((str(t['label'])+' | '+str(t['world'])+' / '+str(t['row']),('league',r)))
         manifest=raw(dp.MATRIX)
-        for country in dp.catalogue_countries(manifest):
+        for country in ([scope] if scope else dp.catalogue_countries(manifest)):
             for t in dp.country_targets(country,manifest):
                 if t['kind']=='row':
                     continue
@@ -220,6 +226,10 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
             lines=ce_lines(*item[1:])
         elif kind=='league':
             lines=league_lines(item[1])
+        elif kind=='research_assessment':
+            import source_coverage
+            lines=source_coverage.assessment_lines(item[1],item[1]['source'])
+            lines.append('ASSESSMENT NOMINALE: verificare collegamento matrice e identita prima della pubblicazione; gli stati della ricerca non sono promossi.')
         elif kind in ('candidate','reviewed-candidate'):
             import definition_preview as dp
             try:

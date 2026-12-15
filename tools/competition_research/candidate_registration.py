@@ -328,7 +328,7 @@ def inventory_record(row):
              'candidateRegistration': row['candidateRegistration']}]
 
 
-def register(root, match, apply=False):
+def register(root, match, apply=False, country=None):
     """Return the same plan in verification and apply; apply changes only research.
 
     The matrix and INDEX are updated in the existing recoverable checkpoint.
@@ -340,11 +340,11 @@ def register(root, match, apply=False):
     cache = root / 'tools/competition_research/cache/strict_online'
     journal = cache / 'publication_pending.json'
     if not apply:
-        return classify(reviewed(root, match), read_matrix(mp)), 0
+        return classify(reviewed(root, match, country=country), read_matrix(mp)), 0
     with writer_lock(cache / 'publication.lock'):
         recover(root, journal)
         matrix, index, coverage = read_matrix(mp), raw(ip), raw(cp)
-        plan = classify(reviewed(root, match), matrix)
+        plan = classify(reviewed(root, match, country=country), matrix)
         additions = [e for e in plan if e['status'] == 'REGISTERABLE']
         # a registered identity whose evidence moved on (new assessments, new links) is refreshed in place: same row id
         stale = []

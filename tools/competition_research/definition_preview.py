@@ -412,15 +412,16 @@ def catalogue_countries(manifest):
                   ce_countries)
 
 
-def verified_targets(manifest):
+def verified_targets(manifest, country=None):
     from matrix_storage import read_country
-    rows = [row_target(x) for country in manifest['rowShards']
-            for x in read_country(MATRIX, country)
+    codes = [c for c in manifest['rowShards'] if country is None or c==country]
+    rows = [row_target(x) for c in codes
+            for x in read_country(MATRIX, c)
             if x.get('operationalStatus') == 'COMPLETA_VERIFICATA' or 'calendarCompilerInput' in x or x.get('candidateRegistration')]
     rows += [dict(kind='ce-only', researchKey=x['researchKey'], world=x['world'],
                   country=x.get('country'), label=x['name'])
              for x in manifest.get('ceOnlyEntries', [])
-             if x.get('operationalStatus') == 'COMPLETA_VERIFICATA']
+             if x.get('operationalStatus') == 'COMPLETA_VERIFICATA' and (country is None or (x.get('country') or 'GLOBAL_'+x['world'])==country)]
     return distinct(rows)
 
 

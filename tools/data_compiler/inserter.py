@@ -322,9 +322,14 @@ def conversion_report(e, approved=()):
     return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
 
 
-def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None):
+def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None):
+    import source_coverage
+    source_lines, assessments = source_coverage.report(ROOT,match,'C',country_scope)
+    out.extend(source_lines)
+    if source_audit is not None:
+        source_audit.extend(assessments)
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
-    plan, registered = candidate_registration.register(ROOT, match, apply=apply)
+    plan, registered = candidate_registration.register(ROOT, match, apply=apply, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None)
     out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
                (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
@@ -337,7 +342,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     import promotion_modules
     out.extend(promotion_modules.report(ROOT, match))
     countries = {e['country'] for e in plan}
-    for cc, name, cat, why in candidate_registration.unrecognized(ROOT):
+    for cc, name, cat, why in candidate_registration.unrecognized(ROOT, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None):
         if match(world='2627', country=cc, confederation='NATIONAL',
                  key=candidate_registration.identity_key(cc, cat, name or '?'), name=name):
             out.append('    NON RICONOSCIUTA %s | %s | %s' % (cc, name, why))
@@ -574,7 +579,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
     league_checks = league_audit if league_audit is not None else []
-    league = run_leagues(mode, match, apply, out, years, audit=league_checks)
+    league = run_leagues(mode, match, apply, out, years, audit=league_checks, country_scope=country_scope)
     league += ' | ' + run_pools(match, apply, years, out, audit=audit, country_scope=country_scope)
     if audit is not None:
         audit.extend('country gate: ' + cc for cc in sorted(blocked_countries))
@@ -662,7 +667,7 @@ def league_target_selftest():
     assert not league_targets(rows, lambda **k: k['country']=='CAM')
 
 
-def run_leagues(mode, match, apply, out, years=5, audit=None):
+def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None):
     try:
         import definition_preview as dp
         from definition_publish import publish
@@ -674,9 +679,10 @@ def run_leagues(mode, match, apply, out, years=5, audit=None):
     guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + ('docs/competition_research/**/*.json', 'sorgenti/src/expanded_ce_engine.c')) if apply else None
     manifest = raw(dp.MATRIX)
     if mode == '1':
-        targets = dp.verified_targets(manifest)
+        targets = dp.verified_targets(manifest, country=country_scope)
     else:
-        targets = [t for c in dp.catalogue_countries(manifest) for t in dp.country_targets(c, manifest)]
+        codes = [country_scope] if country_scope else dp.catalogue_countries(manifest)
+        targets = [t for c in codes for t in dp.country_targets(c, manifest)]
     targets = league_targets(targets, match)
     results, packets_rows = [], []
     for n, t in enumerate(targets, 1):
@@ -845,6 +851,8 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
 
 
 def run_rosters(mode, match, apply, out, audit=None, country_scope=None, years=2):
+    import source_coverage
+    out.extend(source_coverage.report(ROOT,match,'R',country_scope)[0])
     import rosters
     out.extend(rosters.report(match, apply, audit=audit, country_scope=country_scope, years=years))
 
@@ -896,6 +904,10 @@ def main():
     verified_inputs.selftest()
     import club_catalogue
     club_catalogue.selftest()
+    import source_coverage
+    source_coverage.selftest()
+    import stats
+    stats.selftest()
     catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules
@@ -1229,6 +1241,8 @@ def execute_operation(mode, choice, a, audit=None):
     if catalogue:
         # The existing approval authorizes identities only, not sporting definitions.
         # Keep the existing publisher and its gate; no cup questions or second K batch.
+        import source_coverage
+        out.extend(source_coverage.report(ROOT,match,'C',country_scope)[0])
         outcome = {}
         out.extend(evidence_publish.run(catalogue, apply=apply, years=max(2, min(a.years, 70)), outcome=outcome))
         if audit is not None and not outcome.get('ok'):
@@ -1241,6 +1255,8 @@ def execute_operation(mode, choice, a, audit=None):
     if 'R' in domains and 'C' not in domains:
         run_rosters(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     elif 'R' in domains:
+        import source_coverage
+        out.extend(source_coverage.report(ROOT,match,'R',country_scope)[0])
         out.append('ROSE: con C sono pianificate per i partecipanti esatti, non pubblicate separatamente')
     if 'S' in domains:
         run_stats(mode, match, apply, out)

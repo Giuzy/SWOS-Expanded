@@ -570,7 +570,7 @@ def main(baseline=None):
     if args.bookmark_gaps:
         try:
             from efem_bookmark import read_archive, merge_archive, merge_complement, worklist, scoped_target
-            from bookmark_formats import FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, merge_fmblog, fill_fm_gaps
+            from bookmark_formats import STANDARD_SCHEMA, FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, merge_fmblog, merge_standard, fill_fm_gaps
             from sortitoutsi_bookmark import merge as merge_sortitoutsi, merge_staff as merge_sortitoutsi_staff, known_staff_clubs
             from bookmark_discovery import archive_paths, archive_for_country
             from efem_roster_source import plan, target_aliases
@@ -597,6 +597,8 @@ def main(baseline=None):
                     print("BOOKMARK ARCHIVE",archive,flush=True)
                     if obj.get("schema")=="SWOS_GAP_WORKLIST_V1":
                         merge_complement(cp,args.country,country,obj,sha,OUT,target,aliases)
+                    elif obj.get('schema')==STANDARD_SCHEMA:
+                        merge_standard(cp,args.country,country,obj,sha,OUT,target,aliases)
                     elif obj.get('schema')==FM_SCHEMA:
                         merge_fmblog(cp,args.country,country,obj,sha,OUT,target,aliases)
                     elif obj.get('schema')==SORT_SCHEMA:

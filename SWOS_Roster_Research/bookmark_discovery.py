@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from efem_bookmark import catalogue_scope, club_header, country_matches, title, uid, norm
-from bookmark_formats import SCHEMAS, FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, fm_matches
+from bookmark_formats import SCHEMAS, STANDARD_SCHEMA, FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, fm_matches
 from sortitoutsi_bookmark import matches as sort_matches, known_staff_clubs
 
 # Preferred archive directory, relative to repository root (portable on Windows).
@@ -88,6 +88,8 @@ def archive_hint(path):
 
 def archive_for_country(obj, code, country, cp=None):
     """Use validated payload country context, never a filename or folder as proof."""
+    if obj.get('schema') == STANDARD_SCHEMA:
+        return obj.get('country') == code
     if obj.get('schema') == SORT_STAFF_SCHEMA:
         return cp is not None and bool(known_staff_clubs(cp,code,country,obj))
     if obj.get('schema') == SORT_SCHEMA:

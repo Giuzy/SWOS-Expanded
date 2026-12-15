@@ -10,7 +10,74 @@ from fm_roster_source import entity, norm, observe, safe
 FM_SCHEMA = 'SWOS_FMBLOG_COMP_CLUBS_V1'
 STAFF_SCHEMA = 'EFEM_CLUB_STAFF_EVIDENCE_V1'
 from sortitoutsi_bookmark import SCHEMA as SORT_SCHEMA, STAFF_SCHEMA as SORT_STAFF_SCHEMA
-SCHEMAS = (FM_SCHEMA, STAFF_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, 'EFEM_NATION_CLUBS_V1', 'SWOS_GAP_WORKLIST_V1')
+# The one standard export every bookmarklet writes from now on (docs/DATA_COMPILER.md).
+STANDARD_SCHEMA = 'SWOS_IMPORT_V1'
+SCHEMAS = (STANDARD_SCHEMA, FM_SCHEMA, STAFF_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, 'EFEM_NATION_CLUBS_V1', 'SWOS_GAP_WORKLIST_V1')
+
+
+def standard_url(provider, url):
+    """https on the declared provider's own sites; no credentials or ports."""
+    hosts = {'EFEM': ('efem.club', 'www.efem.club'),
+             'FM': ('footballmanagerblog.org', 'www.footballmanagerblog.org', 'sortitoutsi.net',
+                    'www.sortitoutsi.net', 'fminside.net', 'www.fminside.net')}[provider]
+    p = urlsplit(url)
+    return p.scheme == 'https' and p.hostname in hosts and not p.username and not p.password and p.port is None
+
+
+def standard_validate(obj):
+    """provider EFEM (current edition only) or FM (any FM27 site); scope is the FIFA code."""
+    if obj.get('schema') != STANDARD_SCHEMA or obj.get('provider') not in ('EFEM', 'FM'):
+        raise ValueError('SWOS_IMPORT_V1: provider EFEM or FM required')
+    edition = obj.get('edition')
+    if not isinstance(edition, str) or (obj['provider'] == 'EFEM' and edition != VERSION) or not re.fullmatch(r'27\.\d+\.\d+', edition):
+        raise ValueError('SWOS_IMPORT_V1: current database edition required')
+    if not isinstance(obj.get('country'), str) or not re.fullmatch(r'[A-Z]{3}', obj['country']):
+        raise ValueError('SWOS_IMPORT_V1: FIFA country code required')
+    if not present(obj.get('exporter')) or not isinstance(obj.get('clubs'), list):
+        raise ValueError('SWOS_IMPORT_V1: exporter and clubs required')
+    seen = set()
+    for club in obj['clubs']:
+        players = club.get('players', []) if isinstance(club, dict) else None
+        if not isinstance(players, list):
+            raise ValueError('SWOS_IMPORT_V1: invalid club')
+        for row, kind in [(club, 'club')] + [(x, 'player') for x in players]:
+            if (not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].strip()
+                    or not present(row.get('name')) or not isinstance(row.get('url'), str)
+                    or not standard_url(obj['provider'], row['url'])
+                    or not isinstance(row.get('fields', {}), dict)
+                    or any(not isinstance(v, str) for v in row.get('fields', {}).values())):
+                raise ValueError('SWOS_IMPORT_V1: %s needs id, name, https url and text fields' % kind)
+        if club['id'] in seen:
+            raise ValueError('SWOS_IMPORT_V1: duplicate club id')
+        seen.add(club['id'])
+    return obj
+
+
+def merge_standard(cp,code,country,obj,sha,out,target,aliases=None):
+    """Scoped clubs and their squads through the one existing writer (field policy applies)."""
+    from efem_bookmark import allowed_clubs, scoped_target
+    from efem_roster_source import put
+    standard_validate(obj)
+    if obj['country'] != code:
+        raise ValueError('SWOS_IMPORT_V1 country mismatch')
+    clubs = {c['id']: (c['url'], c['name'], {}) for c in obj['clubs']}
+    allowed = allowed_clubs(cp,code,scoped_target(target),clubs,aliases or {})
+    source = obj['provider']
+    players = 0
+    for club in obj['clubs']:
+        if club['id'] not in allowed:
+            continue
+        put(cp,code,'clubs',club['id'],club['url'],dict(club.get('fields', {}), name=club['name']),source)
+        for p in club.get('players', []):
+            values = dict(p.get('fields', {}), name=p['name'], clubSourceId=club['id'])
+            if source == 'FM':
+                values['club'] = club['name']
+            put(cp,code,'players',p['id'],p['url'],values,source)
+            players += 1
+    cp.save(force=True)
+    print('RESULT STANDARD BOOKMARK', code, 'clubs', len(allowed), 'player rows', players,
+          'unbound', len(clubs)-len(allowed), 'SHA256', sha, flush=True)
+    return len(allowed), players
 
 
 def fm_route(url, kind, ident):
@@ -198,6 +265,21 @@ def selftest():
         except ValueError:pass
         else:raise AssertionError('foreign country accepted')
         assert cp.data==prior
+        std={'schema':STANDARD_SCHEMA,'provider':'EFEM','edition':VERSION,'country':'JOR','exporter':'test 1',
+             'clubs':[{'id':'42','name':'Alpha','url':'https://efem.club/clubs/42-Alpha','fields':{'stadiumCapacity':'900'},
+                       'players':[{'id':'7','name':'One Player','url':'https://efem.club/players/7-One',
+                                   'fields':{'nationality':'Jordan','dateOfBirth':'2000-01-02'}}]},
+                      {'id':'99','name':'Unknown Town','url':'https://efem.club/clubs/99-U','fields':{}}]}
+        assert merge_standard(cp,'JOR','Jordan',std,'sha2',out,target)==(1,1)
+        own=cp.data['efemResearch']['JOR']
+        assert selected(own['players:7'],'clubSourceId')=='42' and 'clubs:99' not in own
+        again=deepcopy(cp.data);merge_standard(cp,'JOR','Jordan',std,'sha2',out,target);assert cp.data==again
+        for bad in (dict(std,provider='X'),dict(std,country='ITA'),dict(std,edition='26.2.0'),
+                    dict(std,clubs=std['clubs']+std['clubs'][:1])):
+            try:merge_standard(cp,'JOR','Jordan',bad,'sha3',out,target)
+            except ValueError:continue
+            raise AssertionError('unsafe standard archive accepted')
+        assert cp.data==again
         # A partial/conflicting second archive is not a new selected value.
         changed=deepcopy(obj);changed['competitions'][0]['clubs'][0]['wageBudget']='£900'
         merge_fmblog(cp,'JOR','Jordan',changed,'sha2',out,target);fill_fm_gaps(cp,'JOR',out,target)

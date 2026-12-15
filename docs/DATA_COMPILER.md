@@ -1,3 +1,15 @@
+## 16/12/2026 — Formato standard unico dei preferiti: `SWOS_IMPORT_V1`
+
+Decisione utente: tutti i preferiti che importano dati scrivono lo stesso formato (JSON, anche gzip, in `docs/swos rose/` o nel repository):
+
+```
+{"schema":"SWOS_IMPORT_V1","provider":"EFEM"|"FM","edition":"27.x.y","exporter":"nome versione",
+ "country":"PAR","clubs":[{"id":"...","name":"...","url":"https://...","fields":{...},
+   "players":[{"id":"...","name":"...","url":"https://...","fields":{...}}]}]}
+```
+
+Valori di `fields` sempre testo. Chiavi: quelle di CLUB_FIELDS/PLAYER_FIELDS (EFEM) o FM_CLUB/FM_PLAYER (FM) in `efem_roster_source.py`; le altre vengono ignorate, quindi CA/PA restano solo EFEM. Scope per codice FIFA dichiarato, club legati al catalogo con le stesse guardie degli altri formati. Lettore `bookmark_formats.merge_standard`, prova `bookmark_formats.selftest` PASS (`collect_names.py --self-test` fallisce già alla base su `candidate:test:42`, non per questo). I formati precedenti restano leggibili. Da fare: far scrivere questo formato ai preferiti esistenti (EFEM v6.9R/v6.10, FM Blog v1.11, Sortitoutsi v1.1) e creare il preferito dei soli giocatori; richiede prova sui siti.
+
 ## 16/12/2026 — Paraguay inserito nel repository con l'importatore
 
 `inserter.py --batch-countries PAR --apply-verified` (K/R/C, exit 2 parziale): 77 club nuovi in teams/squad_extras PARAGUAY_2 (26 ciascuno, TEST), allenatori provvisori, 77 binding riletti, matrice countries/2627/PAR.json creata, registro Intermedia/Metropolitana/Nacional B. Rose reali 0 (nessun dato V). Nessuna competizione pubblicata. Al secondo passaggio si aggiungono solo evidenze di ricerca per i club appena registrati; dal terzo la riesecuzione non cambia nulla. Decisione utente 16/12: un solo Stato per volta.

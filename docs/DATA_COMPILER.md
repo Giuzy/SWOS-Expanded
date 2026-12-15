@@ -1,3 +1,11 @@
+## 15/12/2026 — Coppa mista, riferimenti e calendario della prima edizione
+
+Per phaseDetails con singleTies e triangularGroups, mixed_calendar legge roundDates.dateProfile del 2026 e le liste facoltative <fase>Slots con ref e date. Richiede fasi distinte in successione, serie numerate complete da 1 e stesso multinsieme di date per fase. Il ledger PHASE1 usa sourceRef o ref e gruppo esplicito nei risultati dei triangolari. Un ref di gruppo condiviso consente di contare un pending senza assegnargli squadre. Controllo di giocate, GF e GA, punti solo se table.points disponibile. Il controllo nominale precede il binding nativo.
+
+Per la conversione, stageRules[i].tieRefs elenca in ordine CE i riferimenti del turno KO successivo con più di una gara. Solo con format, roundDates e july1 verificati e coppie complete, bind_mixed_slots produce first_edition_tie_days nel percorso compact_mixed_phases. Vietati programmi concorrenti. Restano necessari i normali controlli su regole, finestre, scadenze, membership e prove. mixed_entry_history richiede ancora tie espliciti e round TABLE, conserva la verifica delle classifiche ed evita la risimulazione del passato. Nessun ordinamento temporale usato per il sorteggio.
+
+Riscontro isolato su PAR 391, stato P. 78 date, 19 risultati inclusi 15 KO e 4 di gruppo, 2 triangolari, 20 riferimenti phase2 e 16 round32. Mancano le coppie F1.13, F1.20, F1.16, F1.21/22, F1.17, F1.8 e F1.23/24. Mancano anche le corrispondenze operative revisionate. Nessuna pubblicazione o promozione P→V.
+
 ## 15/12/2026 — v440: importatore, evidenze regolamentari e storico misto
 
 `legacy_dossier.py`: `reviewed_match_limits` accetta solo componenti V complete, coerenti e della stessa edizione, tramite override esistente; non promuove P né sostituisce campi mancanti. `mixed_entry_history` proietta il programma esatto verificato KO + TABLE nei contratti CE esistenti, controllando appartenenza, risultati, date e cutoff. Paraguay ancora bloccato: sostituzioni P, sette gare pendenti senza abbinamenti/turni esatti, evidenze incomplete. Nessun nuovo APPLY: non ripetere l'identico import dei dati P. Dettagli, regressioni e test in REGRESSION_HISTORY_AND_DEPENDENCIES_PART_07.md, v440.

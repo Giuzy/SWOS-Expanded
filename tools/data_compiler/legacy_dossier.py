@@ -609,6 +609,8 @@ def compact_mixed_phases(audit):
     grouped=[x.get('group') for x in entries if x['join_phase']==1]
     _need(all(type(g) is int for g in grouped) and Counter(grouped)=={g:3 for g in range(1,group['groups']+1)},
           'mixed format: triangular group membership differs')
+    if any(isinstance(rule,dict) and 'tieRefs' in rule for rule in rules):
+        rules=bind_mixed_slots(audit,shape,rules)
     out=[]
     shape_fields={'kind','core','entrants','ties','new_entrants','groups','meetings','qualify',
                   'parallel','entry_only','qualifier_phases','source_phase','byes','qualify_best'}
@@ -710,6 +712,11 @@ def _phases(audit, opening=None):
             if k in phase:
                 _need(k not in cd or cd[k]==phase[k],'calendar: conflicting '+k)
                 cd[k]=phase.pop(k)
+        if (standard and fmt.get('phaseDetails') and
+                'tieRefs' in fmt['stageRules'][i]):
+            _need(not any(k in cd for k in ('first_edition_days','round_template',
+                      'first_edition_group_days','first_edition_match_days')),
+                  'calendar: competing schedule for referenced ties')
         if observed is not None:
             _need(isinstance(observed,list) and observed,'calendar: empty phase dates')
             actual=[_calendar_year(x) for x in observed]
@@ -885,6 +892,199 @@ def opening_ko_history(audit,part,members):
             'historical':sorted(played,key=lambda m:m['tie'])}
 
 
+def _numbered_slots(rows, count):
+    """Keep the original reference as identity. Never use chronological position."""
+    indexed={}
+    prefix=None
+    for m in rows:
+        _need(isinstance(m,dict),'slots: invalid record')
+        ref=m.get('sourceRef',m.get('ref'))
+        hit=re.fullmatch(r'(.*[^0-9])([1-9][0-9]*)',ref) if isinstance(ref,str) else None
+        _need(hit and m.get('ref',ref)==ref,'slots: missing or conflicting reference')
+        label,index=hit[1],int(hit[2])
+        _need(prefix in (None,label) and index<=count and index not in indexed,
+              'slots: mixed series, duplicate or out of range')
+        prefix=label
+        indexed[index]=m
+    _need(len(indexed)==count,'slots: incomplete numbered series')
+    return [indexed[i] for i in range(1,count+1)]
+
+
+def _single_branch(rows,count):
+    singles=_numbered_slots(rows,count)
+    winners=[]
+    clubs=set()
+    for i,m in enumerate(singles,1):
+        _need('tie' not in m or (type(m['tie']) is int and m['tie']==i),
+              'slots: tie disagrees with source reference')
+        if 'home' not in m:
+            continue
+        for side in ('home','away'):
+            key=norm(m[side])
+            _need(key not in clubs,'slots: repeated opening KO entrant')
+            clubs.add(key)
+        if 'hg' not in m:
+            continue
+        x,y=m['hg'],m['ag']
+        pens=m.get('penalties',m.get('pens'))
+        _need(m.get('pens',pens)==pens,'slots: conflicting shootout')
+        if x==y:
+            _need(isinstance(pens,list) and len(pens)==2 and pens[0]!=pens[1] and
+                  all(type(v) is int and 0<=v<=99 for v in pens),'slots: undecided tie')
+            x,y=pens
+        else:
+            _need(pens is None,'slots: shootout after decisive score')
+        winner=m['home' if x>y else 'away']
+        _need(m.get('winner',winner)==winner,'slots: conflicting winner')
+        winners.append(winner)
+    return singles,winners,clubs
+
+
+def _triangular_branches(rows,states,count,points):
+    """Match repeated group references only through explicitly labelled results."""
+    _need(isinstance(states,list) and len(states)==count,'groups: wrong table count')
+    groups={}
+    clubs=set()
+    for state in states:
+        _need(isinstance(state,dict) and isinstance(state.get('group'),str) and
+              state['group'].strip() and state['group'] not in groups and
+              isinstance(state.get('rows'),list) and len(state['rows'])==3,'groups: invalid group')
+        expected={}
+        for row in state['rows']:
+            _need(isinstance(row,list) and len(row)==5 and isinstance(row[0],str) and
+                  norm(row[0]) and norm(row[0]) not in clubs and
+                  all(type(v) is int and v>=0 for v in row[1:]),'groups: invalid or repeated entrant')
+            clubs.add(norm(row[0]))
+            expected[norm(row[0])]=row[1:]
+        groups[state['group']]={'expected':expected,'fixtures':[]}
+    refs={}
+    for m in rows:
+        if 'group' in m:
+            ref=m.get('sourceRef',m.get('ref'))
+            _need(isinstance(ref,str) and ref.strip() and m.get('ref',ref)==ref and
+                  m['group'] in groups and refs.setdefault(ref,m['group'])==m['group'],
+                  'groups: ambiguous reference')
+    singles=[]
+    for m in rows:
+        ref=m.get('sourceRef',m.get('ref'))
+        if ref not in refs:
+            singles.append(m)
+            continue
+        _need(m.get('ref',ref)==ref and ('group' in m or 'hg' not in m),
+              'groups: conflicting or unlabelled result')
+        groups[refs[ref]]['fixtures'].append(m)
+    for group in groups.values():
+        expected=group['expected']
+        actual={k:[0,0,0,0] for k in expected}
+        pairs=set()
+        _need(len(group['fixtures'])==3,'groups: incomplete triangular programme')
+        for m in group['fixtures']:
+            if 'home' not in m:
+                continue
+            h,a=norm(m['home']),norm(m['away'])
+            pair=frozenset((h,a))
+            _need(pair<=expected.keys() and pair not in pairs,'groups: invalid or duplicate pair')
+            pairs.add(pair)
+            if 'hg' not in m:
+                continue
+            x,y=m['hg'],m['ag']
+            _need(not any(m.get(k) for k in ('pens','penalties','et','extraTime')),
+                  'groups: unsupported shootout or extra time')
+            _need(m.get('winner') is None or (x!=y and m['winner']==m['home' if x>y else 'away']),
+                  'groups: conflicting winner')
+            for k,gf,ga in ((h,x,y),(a,y,x)):
+                actual[k][0]+=1
+                if points is not None:
+                    actual[k][1]+=points[0 if gf>ga else 1 if gf==ga else 2]
+                actual[k][2]+=gf
+                actual[k][3]+=ga
+        for k,v in actual.items():
+            _need(v[0]==expected[k][0] and v[2:]==expected[k][2:] and
+                  (points is None or v[1]==expected[k][1]),'groups: cutoff table mismatch')
+    return singles,groups,clubs
+
+
+def mixed_calendar(audit,shape):
+    """Read the combined opening and subsequent slot series as evidence.
+    Only named slot lists have an order. A date histogram is never a draw.
+    """
+    dates=audit.get('roundDates') or {}
+    profile=dates.get('dateProfile')
+    if not shape or not isinstance(profile,dict) or 'phase1' not in profile:
+        return None
+    stages=shape['stages']
+    counts={'phase1':stages[0]['ties']+3*stages[1]['groups'],'phase2':stages[2]['ties']}
+    for stage in stages[3:]:
+        n=stage['entrants']
+        if n==2 and shape['thirdPlace']:
+            counts['thirdPlace']=1
+        counts[{8:'quarterfinal',4:'semifinal',2:'final'}.get(n,'round'+str(n))]=n//2
+    _need(set(profile)==set(counts),'calendar: incomplete or unknown mixed phase profile')
+    last=None
+    slots={}
+    for key,count in counts.items():
+        days=profile[key]
+        _need(isinstance(days,list) and len(days)==count,'calendar: wrong slot count '+key)
+        actual=[_calendar_year(d) for d in days]
+        _need(all(d.year==2026 and d.isoformat()==s for d,s in zip(actual,days)) and
+              (last is None or min(actual)>last),'calendar: overlapping or invalid phase '+key)
+        last=max(actual)
+        if key+'Slots' in dates:
+            rows=dates[key+'Slots']
+            _need(key!='phase1' and isinstance(rows,list) and
+                  all(isinstance(m,dict) and set(m)=={'ref','date'} for m in rows),
+                  'calendar: uncompiled slot fields')
+            ordered=_numbered_slots(rows,count)
+            _need(Counter(m['date'] for m in ordered)==Counter(days),
+                  'calendar: slot dates disagree with profile '+key)
+            slots[key]=ordered
+    frag=historical_facts(audit)
+    _need(frag and not frag['unmapped'],'calendar: missing or invalid opening ledger')
+    rows=frag['results']+frag['pending']
+    _need(Counter(m['date'] for m in rows)==Counter(profile['phase1']),
+          'calendar: opening dates disagree with ledger')
+    _need(all(m.get('phase','PHASE1')=='PHASE1' for m in rows),
+          'calendar: unexpected source phase')
+    points=((audit.get('regulation') or {}).get('table') or {}).get('points')
+    _need(points is None or (isinstance(points,list) and len(points)==3 and
+          all(type(v) is int and v>=0 for v in points)),'calendar: invalid points')
+    singles,groups,table_clubs=_triangular_branches(rows,audit['july1'].get('groupStates'),
+                                                    stages[1]['groups'],points)
+    ordered,winners,ko_clubs=_single_branch(singles,stages[0]['ties'])
+    _need(not table_clubs.intersection(ko_clubs),'calendar: entrant shared by both branches')
+    return {'singles':ordered,'groups':groups,'winners':winners,'slots':slots,
+            'pointsChecked':points is not None,'total':sum(counts.values()),
+            'missingPairs':[m.get('ref',m.get('sourceRef')) for m in frag['pending'] if 'home' not in m],
+            'sourceState':frag['sourceState']}
+
+
+def bind_mixed_slots(audit,shape,rules):
+    """Only an explicit reviewed CE tie order can bind a source slot to a tie."""
+    _need(_refs(audit,'roundDates') and _refs(audit,'format') and _refs(audit,'july1'),
+          'calendar: unverified mixed source')
+    evidence=mixed_calendar(audit,shape)
+    _need(evidence and not evidence['missingPairs'],'calendar: incomplete mixed programme')
+    output=deepcopy(rules)
+    for i,rule in enumerate(output):
+        if 'tieRefs' not in rule:
+            continue
+        _need(2<=i<len(shape['stages']) and shape['stages'][i]['entrants']>2,
+              'calendar: unsupported tie reference phase')
+        n=shape['stages'][i]['entrants']
+        key='phase2' if i==2 else {8:'quarterfinal',4:'semifinal'}.get(n,'round'+str(n))
+        slots={m['ref']:m['date'] for m in evidence['slots'].get(key,[])}
+        refs=rule.pop('tieRefs')
+        _need(isinstance(refs,list) and len(refs)==n//2 and set(refs)==set(slots),
+              'calendar: incomplete or foreign tie references')
+        days=[slots[r] for r in refs]
+        _need(rule.get('first_edition_tie_days',days)==days and
+              not any(k in rule for k in ('dates','first_edition_days','round_template',
+                                          'first_edition_group_days','first_edition_match_days')),
+              'calendar: conflicting tie date policy')
+        rule['first_edition_tie_days']=days
+    return output
+
+
 def mixed_entry_history(audit, part, members):
     """Project a verified mixed opening ledger through the existing KO and
     ordinary TABLE START readers. Phase numbers in source fixtures are 1-based;
@@ -916,6 +1116,21 @@ def mixed_entry_history(audit, part, members):
     frag=historical_facts(audit)
     _need(frag is not None and not frag['unmapped'],
           'july1: incomplete/conflicting mixed source ledger')
+    if fmt.get('phaseDetails') and (audit.get('roundDates') or {}).get('dateProfile'):
+        from gap_exchange import mixed_preliminary_shape
+        evidence=mixed_calendar(audit,mixed_preliminary_shape(fmt['phaseDetails']))
+        _need(evidence and not evidence['missingPairs'] and _refs(audit,'roundDates'),
+              'july1: missing opening pairs or calendar review')
+        # A combined source phase covers both CE branches. Preserve explicit
+        # tie and round indices; a source reference alone does not prove either.
+        for m in evidence['singles']:
+            m['phase']=1
+        for group in evidence['groups'].values():
+            for m in group['fixtures']:
+                m['phase']=2
+        all_rows=evidence['singles']+[m for group in evidence['groups'].values() for m in group['fixtures']]
+        frag['results']=[m for m in all_rows if 'hg' in m]
+        frag['pending']=[m for m in all_rows if 'hg' not in m]
     _need(all(type(m.get('phase')) is int and m['phase'] in (1,2)
               for m in frag['results']+frag['pending']),
           'july1: exact independent branch index required')
@@ -1624,11 +1839,21 @@ def historical_facts(audit):
         return None
     _need(not lists or all(isinstance(x,list) and x==lists[0] for x in lists),'history: conflicting match lists')
     cutoff=date(2026,7,1)
-    if 'cutoffDate' in history:
-        _need(date.fromisoformat(history['cutoffDate'])==cutoff,'history: wrong cutoff')
+    for field in ('cutoffDate','cutoff'):
+        if field in history:
+            _need(history[field]==cutoff.isoformat(),'history: wrong cutoff')
     out={'cutoff':cutoff.isoformat(),'sourceState':audit.get('fields',{}).get('july1','?'),
          'results':[],'pending':[],'unmapped':[]}
     seen=set()
+    occupied=set()
+    def reserve(m,day):
+        if 'home' not in m and 'away' not in m:
+            return  # date-only pending evidence, never a playable pair
+        names=[m.get(k) for k in ('home','away')]
+        _need(all(isinstance(x,str) and norm(x) for x in names),'invalid or partial pairing')
+        keys={(day,norm(x)) for x in names}
+        _need(len(keys)==2 and not occupied.intersection(keys),'duplicate fixture club/day')
+        occupied.update(keys)
     for i,m in enumerate(lists[0] if lists else []):
         try:
             _need(isinstance(m,dict),'invalid fixture')
@@ -1650,21 +1875,23 @@ def historical_facts(audit):
                     scores.append(pair)
             if 'score' in m:scores.append(m['score'])
             _need(scores and all(isinstance(s,list) and len(s)==2 and all(type(x) is int and 0<=x<=255 for x in s) and s==scores[0] for s in scores),'invalid/conflicting score')
-            if awarded and 'awardedScore' in m:
+            if awarded:
+                _need(not m.get('et') and not m.get('extraTime'),'awarded result with extra time')
                 _need(scores[0][0]!=scores[0][1] and not m.get('penalties') and not m.get('pens'),
                       'invalid awarded result')
                 winner=h if scores[0][0]>scores[0][1] else a
                 _need('winner' not in m or m['winner']==winner,'awarded winner conflicts with score')
             key=(m.get('phase'),m.get('group'),m.get('round'),h,a,day)
             _need(key not in seen,'duplicate fixture')
-            _need(m.get('status') not in ('SCHEDULED','POSTPONED','CANCELLED'),'non-final fixture with score')
+            _need(m.get('status','COMPLETED') in ('COMPLETED','COMPLETED_RESCHEDULED','AWARDED','WALKOVER','FINAL','FINISHED','PLAYED'),'non-final fixture with score')
+            reserve(m,day)
             seen.add(key)
             row={k:deepcopy(v) for k,v in m.items() if k not in ('homeGoals','awayGoals','hg','ag','score')}
             row.update(hg=scores[0][0],ag=scores[0][1])
             out['results'].append(row)
         except (ValueError,TypeError,KeyError) as exc:
             out['unmapped'].append('result %d: %s'%(i,str(exc)))
-    pending=history.get('pending') or []
+    pending=history.get('pending',[])
     if isinstance(pending,dict):pending=[pending]
     if not isinstance(pending,list):
         out['unmapped'].append('pending: unsupported structure')
@@ -1672,7 +1899,10 @@ def historical_facts(audit):
     for i,m in enumerate(pending):
         try:
             _need(isinstance(m,dict) and not any(k in m for k in ('homeGoals','awayGoals','hg','ag','score','awardedScore','winner','penalties','pens','et','extraTime')),'pending carries result or invalid record')
-            _need(date.fromisoformat(m['date'])>=cutoff,'pending date before START')
+            _need(m.get('status','SCHEDULED') in ('SCHEDULED','RESCHEDULED'),'pending status not scheduled')
+            day=date.fromisoformat(m['date'])
+            _need(day>=cutoff,'pending date before START')
+            reserve(m,day)
             out['pending'].append(deepcopy(m))
         except (ValueError,TypeError,KeyError) as exc:
             out['unmapped'].append('pending %d: %s'%(i,str(exc)))
@@ -1830,7 +2060,58 @@ def operational_row(root,row,audit=None):
         return row
 
 
+def _mixed_calendar_selftest():
+    from gap_exchange import mixed_preliminary_shape
+    fmt={'phase1':{'entrants':5,'singleTies':1,'triangularGroups':1,'advanceEachTriangular':1,
+                   'advance':2,'nominalMatches':4},
+         'phase2':{'entrants':4,'advance':2,'nominalMatches':2},
+         'remaining':{'entrants':4,'knockoutSlots':[2,1],'thirdPlace':False},'nominalTotal':9}
+    shape=mixed_preliminary_shape(fmt)
+    days=['2026-06-01','2026-06-02','2026-06-04','2026-07-01']
+    audit={'world':'2627','season':'2026','sources':['https://example.org/cup'],
+           'fields':{'format':'V','roundDates':'V','july1':'V'},
+           'format':{'phaseDetails':fmt},'regulation':{'table':{'points':[3,1,0]}},
+           'roundDates':{'dateProfile':{'phase1':days,'phase2':['2026-07-11','2026-07-12'],
+                                        'semifinal':['2026-08-03']*2,'final':['2026-08-18']},
+                         'phase2Slots':[{'ref':'B2','date':'2026-07-11'},{'ref':'B1','date':'2026-07-12'}]},
+           'july1':{'historical':[
+               dict(date=days[0],sourceRef='A1',tie=1,home='X',away='Y',score=[0,0],pens=[5,4]),
+               dict(date=days[1],sourceRef='GR',group='G',round=1,home='C',away='D',score=[1,0]),
+               dict(date=days[2],sourceRef='GR',group='G',round=2,home='D',away='E',
+                    awardedScore=[0,3],status='WALKOVER')],
+               'pending':[dict(date=days[3],ref='GR',round=3,home='E',away='C')],
+               'groupStates':[{'group':'G','rows':[['C',1,3,1,0],['D',2,0,0,4],['E',1,3,3,0]]}]}}
+    rules=[{},{},{'tieRefs':['B1','B2']},{},{}]
+    before=deepcopy(audit)
+    bound=bind_mixed_slots(audit,shape,rules)
+    assert bound[2]=={'first_edition_tie_days':['2026-07-12','2026-07-11']}
+    assert audit==before and 'tieRefs' in rules[2]
+    for defect in ('P','slot','profile','score','pending','status','collision','winner','table','cutoff','pair','foreign'):
+        bad=deepcopy(audit)
+        history=bad['july1']
+        fixtures=history['historical']
+        order=deepcopy(rules)
+        if defect=='P': bad['fields']['roundDates']='P'
+        elif defect=='slot': bad['roundDates']['phase2Slots'][1]['ref']='B2'
+        elif defect=='profile': bad['roundDates']['dateProfile']['phase2'][0]='2026-07-13'
+        elif defect=='score': fixtures[0]['pens']=[4,4]
+        elif defect=='pending': history['pending'][0]['score']=[0,0]
+        elif defect=='status': history['pending'][0]['status']='COMPLETED'
+        elif defect=='collision':
+            fixtures[2]['date']=days[1]
+            bad['roundDates']['dateProfile']['phase1'][2]=days[1]
+        elif defect=='winner': fixtures[0]['winner']='Y'
+        elif defect=='table': history['groupStates'][0]['rows'][0][2]=4
+        elif defect=='cutoff': history['cutoff']='2026-07-02'
+        elif defect=='pair': history['pending'][0].pop('away')
+        elif defect=='foreign': order[2]['tieRefs'][0]='Z1'
+        try:bind_mixed_slots(bad,shape,order)
+        except ValueError:pass
+        else:raise AssertionError('unsafe mixed calendar: '+defect)
+
+
 def operational_selftest():
+    _mixed_calendar_selftest()
     from tempfile import TemporaryDirectory
     from pathlib import Path
     import json

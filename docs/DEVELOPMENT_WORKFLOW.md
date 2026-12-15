@@ -1,3 +1,7 @@
+## 15/12/2026 — QA Windows v440 e verifica importatore
+
+Esito run 49655523010 e prove successive separati in RG PART_07. Per verificare una coppa con fasi miste eseguire il self-test importer, poi confrontare CALENDARIO MISTO con ledger, fonti, abbinamenti mancanti e slot nel checkout isolato. Controllare separatamente pubblicazione e gate CE. Il solo conteggio date non dimostra l'associazione fra slot e fixture.
+
 ## 15/12/2026 — v440: verifica del blocco di cinque interventi
 
 Un commit autorizzato per cinque interventi parziali documentati in RG PART_07 v440, non cinque chiusure sportive. ISO youth GCC C11 ASan/UBSan SI; clone DNS KO, suite integrata NP. Ultimo APPLY Paraguay v439 exit 2/10 segnalazioni: non cambiare stato P né sopprimere report per ottenere verde. Ripetere APPLY su collegamenti/evidenze effettivamente completati; eventuale QA Windows generica non certifica pubblicazione PAR.

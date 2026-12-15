@@ -1,3 +1,7 @@
+## 15/12/2026 — QA v440 e importatore
+
+Verificata build Windows v440 su 3c94ad4, 76 PASS importer, 5 warning GCC. Prova isolata successiva su Copa Paraguay 391, calendario riscontrato con 7 coppie mancanti. Stato P, nessuna nuova competizione pubblicata. Dettagli e limiti in DATA_COMPILER e RG PART_07. Prossimo passo recuperare abbinamenti e indici esatti, chiudere evidenze di regolamento, verificare APPLY e gate CE.
+
 ## 15/12/2026 — v440: cinque blocchi, avanzamento parziale
 
 Base f886fedc76f5ce17fe11a52a7a7cf0eae36b9d09. Preparati moduli comuni per storico misto, sostituzioni da evidenze V, medie annuali esatte, promozione diretta da pool e verifica minutaggio. ISO youth SI; integrazione CE, Windows, gameplay e CAR NP. Paraguay non pubblicato; ultimo APPLY v439 exit 2, 10 segnalazioni, 0 CE pubblicate. Restano evidenze calendario/regolamento, H2H storico, trigger/eligibilità Interligas e tracce OG/persistenza/sanzioni. Nessun nuovo APPLY identico. Dettagli RG PART_07 v440.

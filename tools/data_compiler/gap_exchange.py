@@ -687,6 +687,15 @@ def compiler_inputs(root, converted):
             if shape is not None:
                 lines.append('  MODULO TABLE/KO PARALLELI: %d entranti, %d incontri, %d fasi + terzo posto=%s (forma, non attivazione)' %
                              (shape['totalEntrants'],shape['nominalMatches'],len(shape['stages']),shape['thirdPlace']))
+                try:
+                    evidence=legacy_dossier.mixed_calendar(audit,shape)
+                    if evidence:
+                        lines.append('  CALENDARIO MISTO | %d date | %d KO decisi | %d gruppi | punti verificati=%s | slot=%s | coppie mancanti=%s | fonte=%s | NON ATTIVATO' %
+                            (evidence['total'],len(evidence['winners']),len(evidence['groups']),
+                             evidence['pointsChecked'],{k:len(v) for k,v in evidence['slots'].items()},
+                             evidence['missingPairs'],evidence['sourceState']))
+                except (ValueError,TypeError,KeyError,AttributeError) as exc:
+                    lines.append('  CALENDARIO MISTO BLOCCATO: '+str(exc))
             selections=regional_selection_shape(audit)
             if selections is not None:
                 lines.append('  MODULO SELEZIONI: %d attive + %d riserva, %d turni KO; binding roster/CE non collegato' %

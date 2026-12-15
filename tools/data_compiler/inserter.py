@@ -95,13 +95,13 @@ def selection(mode):
 
 
 # ------------------------------------------------------------- competitions
-def ce_packets(match, country_scope=None):
+def ce_packets(match, country_scope=None, row_overrides=None):
     ok, bad = packets.load_dir(PACKETS) if PACKETS.is_dir() else ([], [])
     # Reconcile exact keys with derived canonical matrix packets; an
     # incompatible legacy file must not silently override reviewed claims.
     import matrix_packets
     records=[(path,p) for path,p in ok if p['domain']=='competition']
-    records.extend((matrix_packets.MATRIX,mp) for mp in matrix_packets.all_packets({country_scope} if country_scope else None))
+    records.extend((matrix_packets.MATRIX,mp) for mp in matrix_packets.all_packets({country_scope} if country_scope else None, row_overrides))
     ok=matrix_packets.reconcile_packets(records)
     chosen = []
     for path, p in ok:
@@ -322,7 +322,7 @@ def conversion_report(e, approved=()):
     return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
 
 
-def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None):
+def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None, row_overrides=None):
     import source_coverage
     source_lines, assessments = source_coverage.report(ROOT,match,'C',country_scope)
     out.extend(source_lines)
@@ -394,7 +394,19 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     if apply:
         ce_contract.write(contract)
     ui('ANALISI PACCHETTI CE...')
-    chosen, bad = ce_packets(match, country_scope=country_scope)
+    # Registered audited candidates carry exact source payloads in the existing plan.
+    from matrix_storage import read_row
+    import matrix_packets
+    row_overrides=dict(row_overrides or {})
+    for entry in plan:
+        rid=entry.get('row')
+        if rid is None or rid in row_overrides or not entry.get('auditPayloads'):
+            continue
+        candidate=read_row(matrix_packets.MATRIX,rid)
+        if candidate.get('candidateRegistration',{}).get('key')==entry.get('key'):
+            candidate['pilotResearchAudits']=entry['auditPayloads']
+            row_overrides[rid]=candidate
+    chosen, bad = ce_packets(match, country_scope=country_scope, row_overrides=row_overrides)
     for path, err in bad:
         out.append('PACCHETTO NON VALIDO %s: %s' % (path.relative_to(ROOT), err))
     results = []
@@ -579,7 +591,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     ui('VERIFICA CAMPIONATI E CLUB...')
     run_new_country_clubs(match, out)
     league_checks = league_audit if league_audit is not None else []
-    league = run_leagues(mode, match, apply, out, years, audit=league_checks, country_scope=country_scope)
+    league = run_leagues(mode, match, apply, out, years, audit=league_checks, country_scope=country_scope, row_overrides=row_overrides)
     league += ' | ' + run_pools(match, apply, years, out, audit=audit, country_scope=country_scope)
     if audit is not None:
         audit.extend('country gate: ' + cc for cc in sorted(blocked_countries))
@@ -667,7 +679,7 @@ def league_target_selftest():
     assert not league_targets(rows, lambda **k: k['country']=='CAM')
 
 
-def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None):
+def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None, row_overrides=None):
     try:
         import definition_preview as dp
         from definition_publish import publish
@@ -683,14 +695,25 @@ def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None
     else:
         codes = [country_scope] if country_scope else dp.catalogue_countries(manifest)
         targets = [t for c in codes for t in dp.country_targets(c, manifest)]
+    # Include newly projected calendar packets in mode 1 without mutating preview files.
+    if row_overrides:
+        seen={t.get('row') for t in targets if t.get('kind')=='row'}
+        targets += [dp.row_target(r) for rid,r in row_overrides.items() if rid not in seen and
+                    r['technicalIdentity'].get('category')=='LEAGUE_DIVISION']
     targets = league_targets(targets, match)
     results, packets_rows = [], []
     for n, t in enumerate(targets, 1):
         progress('CAMPIONATI ' + str(t.get('country') or ''), n, len(targets))
         try:
-            r = dp.run_target(t, manifest)
-            if r['status'] == 'CALENDAR_PACKET_REVIEWED':
-                packets_rows.append(read_row(dp.MATRIX, t['row']))
+            if t['kind']=='row':
+                import legacy_dossier
+                source=(row_overrides or {}).get(t['row']) or read_row(dp.MATRIX,t['row'])
+                projected=legacy_dossier.operational_row(ROOT,source)
+                r=dp.run_target(t,manifest,projected_row=projected)
+                if r['status']=='CALENDAR_PACKET_REVIEWED':
+                    packets_rows.append(projected)
+            else:
+                r=dp.run_target(t,manifest)
         except (ValueError, KeyError, TypeError, IndexError, OSError, AttributeError) as exc:
             r = {'target': t, 'status': 'BLOCKED', 'reason': str(exc), 'published': False}
         results.append(r)
@@ -1240,15 +1263,17 @@ def execute_operation(mode, choice, a, audit=None):
     comp_rows = []
     heading('ELABORAZIONE - ' + label)
     converted = None
-    # Manual exact-country operations only: batch/bookmark preview guards stay read-only.
-    if country_scope and audit is None:
+    row_overrides = {}
+    # Exact-country previews and batches can use read-time projection without writing sources.
+    if country_scope:
         import gap_exchange
         if 'C' in domains:
-            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply)
+            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply and audit is None, row_overrides=row_overrides)
             out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
                        (len(converted), changed, 'aggiornati' if apply else 'proposti'))
-            out.append('LACUNE TXT: ' + str(gap_exchange.gap_log(ROOT, country_scope, converted)))
-        if 'K' in domains or 'R' in domains:
+            if audit is None:
+                out.append('LACUNE TXT: ' + str(gap_exchange.gap_log(ROOT, country_scope, converted)))
+        if audit is None and ('K' in domains or 'R' in domains):
             out.append('LACUNE MASSIVE JSON: ' + str(gap_exchange.bulk(ROOT, country_scope)))
     catalogue = approved_catalogue_selection(mode, domains, label)
     if catalogue:
@@ -1262,7 +1287,7 @@ def execute_operation(mode, choice, a, audit=None):
             audit.append('catalogue gate failed: ' + catalogue)
     elif 'C' in domains:
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
-                                     country_scope=country_scope)
+                                     country_scope=country_scope, row_overrides=row_overrides)
     if 'K' in domains and 'C' not in domains and not catalogue:
         run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     if 'R' in domains and 'C' not in domains:
@@ -1285,8 +1310,8 @@ def execute_operation(mode, choice, a, audit=None):
         out.extend(asset_lines)
         if audit is not None:
             audit.extend(line for line in asset_lines if line.startswith('CREST BLOCKED'))
-    if converted is not None:
-        out.append('LACUNE TXT (dopo verifica): ' + str(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows)))
+    if converted is not None and audit is None:
+        out.append('LACUNE TXT (dopo verifica): ' + str(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows, classify_result=classify)))
     for line in out:
         print(line)
     heading('RIEPILOGO FINALE')

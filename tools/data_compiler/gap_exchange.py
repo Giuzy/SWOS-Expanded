@@ -203,7 +203,7 @@ def attach(row,audit):
     sport['sources']['matchOverride']='; '.join(sorted(set(refs)))
 
 
-def prepare(root,country,apply=False):
+def prepare(root,country,apply=False,*,row_overrides=None):
     """One existing research transaction, before any game publication."""
     root=Path(root).resolve()
     country_data.scope(country,'2627')
@@ -220,7 +220,7 @@ def prepare(root,country,apply=False):
         rows=[r for r in matrix['rows'] if r['world']=='2627' and r['technicalIdentity'].get('country')==country]
         raw=dp.read_bytes() if dp.is_file() else None
         dossier=json.loads(raw.decode('utf-8-sig')) if raw is not None else {'country':country,'world':'2627'}
-        if dossier.get('country')!=country or dossier.get('world')!='2627':
+        if dossier.get('country')!=country or dossier.get('world','2627')!='2627':
             raise ValueError('Dossier scope mismatch')
         # Structural discovery always runs. The older pointer map is only an
         # optional explicit disambiguation of already reviewed historical sources.
@@ -281,6 +281,10 @@ def prepare(root,country,apply=False):
                     converted[label]=(None,audit)
                 else:
                     attach(row,audit)
+        if row_overrides is not None:
+            for rid,_ in converted.values():
+                if rid is not None:
+                    row_overrides[rid]=deepcopy(unique(rows,lambda r:r['row']==rid))
         dossier['pilotResearchAudits']=unrelated+[a for _,a in converted.values()]
         pending={}
         data=encode(dossier)
@@ -297,7 +301,7 @@ def prepare(root,country,apply=False):
         return process()
 
 
-def gap_log(root,country,converted,results=()):
+def gap_log(root,country,converted,results=(),classify_result=None):
     """Small human/agent TXT; do not send known-but-unmapped facts to research."""
     root=Path(root)
     from matrix_storage import read_country
@@ -305,7 +309,11 @@ def gap_log(root,country,converted,results=()):
            '# Nessuna promozione automatica degli stati; fonti e edizione obbligatorie.',
            '# DATA_MISSING = cercare; CONVERSION_OR_VALIDATION = dati presenti; MODULE_UNSUPPORTED = codice.']
     mapped={i for i,_ in converted.values() if i is not None}
+    resolved={p['identity'].get('row') for p,r,action,post in results if r['status']=='READY' and
+              (post or action in ('ADDED','UPDATED','ADOPTED','ALREADY_CURRENT'))}
     for target,(rid,audit) in converted.items():
+        if rid is not None and rid in resolved:
+            continue
         lines.append('# '+target+' | '+audit['name']+' | edizione '+audit['season']+' | riga '+str(rid))
         if audit.get('legacyBindingStatus'):
             lines.append('# '+audit['legacyBindingStatus'])
@@ -327,7 +335,7 @@ def gap_log(root,country,converted,results=()):
         if rid is None:
             lines.append('# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto')
     for row in read_country(root/country_data.MATRIX,country):
-        if row['world']!='2627' or row['row'] in mapped:
+        if row['world']!='2627' or row['row'] in mapped or row['row'] in resolved:
             continue
         for field,st in states(row).items():
             if st in ('P','I','?'):
@@ -337,7 +345,7 @@ def gap_log(root,country,converted,results=()):
         if p['world']!='2627':
             continue
         if r['status']!='READY':
-            kind='MODULE_UNSUPPORTED' if r.get('notConnected') else 'CONVERSION_OR_VALIDATION'
+            kind=classify_result(p,r) if classify_result else ('MODULE_UNSUPPORTED' if r.get('notConnected') else 'CONVERSION_OR_VALIDATION')
             lines.append('# %s | %s | %s'%(p['identity']['key'],kind,r.get('reason') or r['status']))
     path=root/LOG/country/'LACUNE_COMPETIZIONI.txt'
     replace(path,('\n'.join(lines)+'\n').encode('utf-8'))
@@ -367,6 +375,7 @@ def bulk(root,country):
 def selftest():
     from tempfile import TemporaryDirectory
     legacy_dossier.selftest()
+    legacy_dossier.operational_selftest()
     identity={'world':'2627','country':'XXX','category':'LEAGUE_DIVISION','id':'x','detail':'div1'}
     row={'row':1,'technicalIdentity':identity,'calendarCompilerInput':{'selector':{'country':1,'division':0}}}
     audit={'season':'2026','legacyConversionId':'A','fields':{'regulation':'P'},'regulation':{'match':{'bench':7}}}

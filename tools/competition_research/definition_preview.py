@@ -296,11 +296,11 @@ def nominal_match(target, participants):
             'nativeRegistrationVerified': False}
 
 
-def run_target(target, manifest):
+def run_target(target, manifest, projected_row=None):
     from matrix_storage import raw, read_row
     out = {'target': target, 'status': 'BLOCKED', 'published': False}
     if target['kind'] == 'row':
-        row = read_row(MATRIX, target['row'])
+        row = projected_row if projected_row is not None else read_row(MATRIX, target['row'])
         require(identity(row_target(row)) == identity(target), 'Matrix row identity changed')
         fields = row.get('operationalFields', row.get('fields', {}))
         out.update(field_report(fields))
@@ -313,6 +313,9 @@ def run_target(target, manifest):
         if 'calendarCompilerInput' in row:
             out['status'] = 'CALENDAR_PACKET_REVIEWED'
             out['scope'] = row['calendarCompilerInput']['scope']
+            return out
+        if row.get('legacyOperationalBlocker'):
+            out['reason']=row['legacyOperationalBlocker']
             return out
         if row.get('candidateRegistration'):
             from candidate_registration import summarize_fields

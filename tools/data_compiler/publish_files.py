@@ -74,6 +74,8 @@ ROSTER_READ_SET = NATIVE_READ_SET + (
 
 CE_READ_SET = ROSTER_READ_SET + (
     'docs/competition_research/ids/ce_ids.json',
+    'docs/competition_research/gap_answers/2627/*.txt',
+    'docs/competition_research/legacy_dossier_maps/2627/*.json',
     'docs/competition_research/packets/**/*.json',
     'data_json/worlds/2627/**/*.json',
     'sorgenti/include/*.h',

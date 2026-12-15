@@ -64,7 +64,12 @@ def from_row(row, country):
     if cat in LEAGUE_ROUTE or cat not in CATEGORY:
         return None
     states = dict(row.get('operationalFields', row.get('fields', {})) or {})
+    import legacy_dossier
+    row = legacy_dossier.operational_row(ROOT,row)
+    states = dict(row.get('operationalFields', row.get('fields', {})) or {})
     d = normalize.derive(row)
+    if row.get('legacyOperationalBlocker'):
+        d['unmapped'].setdefault('format',[]).append(row['legacyOperationalBlocker'])
     reviewed, srcs, unmapped = d['values'], d['sources'], d['unmapped']
     import blocks
     for why in blocks.parity(reviewed):   # scripts and CE must agree: nothing the engine would not accept
@@ -162,7 +167,7 @@ def reconcile_packets(records):
     return out
 
 
-def all_packets(countries=None):
+def all_packets(countries=None, row_overrides=None):
     from matrix_storage import raw, read_country
     m = raw(MATRIX)
     out = []
@@ -170,6 +175,7 @@ def all_packets(countries=None):
         if countries is not None and country not in countries:
             continue
         for row in read_country(MATRIX, country):
+            row=(row_overrides or {}).get(row['row'],row)
             p = from_row(row, country)
             if p:
                 out.append((str(country)+':'+str(row.get('row')),p))

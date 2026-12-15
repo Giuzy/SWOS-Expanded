@@ -18,6 +18,7 @@ CATEGORIES = {'LEAGUE_DIVISION','NATIONAL_CUP','LEAGUE_CUP',
               'REGIONAL_SELECTION_TOURNAMENT'}
 COLLECTIONS = ('pyramid','leagues','cups')
 SCHEMA = 'SWOS_DOMESTIC_COMPETITION_CANDIDATES_1'
+SCHEMAS = {SCHEMA, 'COMPETITION_RESEARCH_CANDIDATE', 'SWOS_COMPETITION_CANDIDATE_RESEARCH_V1'}
 
 
 def norm(value):
@@ -175,6 +176,12 @@ def typed(record):
         values['roundDates']=dates
     if isinstance(record.get('competitionDays'),(dict,list,str)):
         values['competitionDays']=deepcopy(record['competitionDays'])
+    if isinstance(record.get('roundDates'),dict):
+        # Do not wrap an already structured calendar in another roundDates key.
+        values['roundDates']=deepcopy(record['roundDates'])
+    if isinstance(record.get('regulation'),dict):
+        # The operational adapter needs all rules, including discipline and squad limits.
+        values['regulation']=deepcopy(record['regulation'])
     # Do not import generic scores, winners or post-cutoff fixture membership.
     # Their original source is preserved at the source locator.
     return values
@@ -208,9 +215,9 @@ def bind(record,cat,rows,season):
 
 def discover(country,dossier,rows,covered=()):
     """The same adapters run for every country. Explicit old crosswalks are optional."""
-    if dossier.get('schema')!=SCHEMA:
+    if dossier.get('schema') not in SCHEMAS:
         return {}
-    if dossier.get('country')!=country or dossier.get('world')!='2627':
+    if dossier.get('country')!=country or dossier.get('world','2627')!='2627':
         raise ValueError('Legacy dossier scope mismatch')
     if any(r.get('world')!='2627' or r['technicalIdentity'].get('country')!=country for r in rows):
         raise ValueError('Legacy matrix scope mismatch')
@@ -256,7 +263,9 @@ def discover(country,dossier,rows,covered=()):
                 fields.update({k:'P' for k in values if k in fields})
                 fields.update(original)
                 # A scope inventory or a nominal label is not reviewed identity.
-                fields['identity']='P' if row else '?'
+                if not (original.get('identity')=='V' and original.get('name')=='V' and
+                        source and season!='?' and isinstance(record.get('name'),str) and cat in CATEGORIES):
+                    fields['identity']='P' if row else '?'
                 if fields['name']=='?':
                     fields['name']='P'
                 target='legacy:'+ '/'.join(str(k).replace('~','~0').replace('/','~1') for k in path)
@@ -268,6 +277,13 @@ def discover(country,dossier,rows,covered=()):
                        'legacySourceAssessment':original,'legacySourceLabel':label,
                        'legacyBindingStatus':'EXACT_ROW_RESEARCH_ONLY' if row else 'SCOPE_EDITION_OR_IDENTITY_REVIEW'}
                 audit.update(values)
+                # Preserve structured executable evidence, not prose-derived defaults.
+                for field in ('calendar','table','draw','july1','evolution','seasonChange'):
+                    if isinstance(record.get(field),dict):
+                        audit[field]=deepcopy(record[field])
+                for key in ('calendarCompilerInput','sportCompilerInput','familyCompilerInput'):
+                    if isinstance(record.get(key),dict):
+                        audit[key]=deepcopy(record[key])
                 if conflict:
                     audit['legacyConversionConflict']=conflict
                 output[target]=(row['row'] if row else None,audit)
@@ -308,3 +324,481 @@ def selftest():
         else:
             raise AssertionError('foreign dossier accepted')
     print('PASS general legacy dossier shape adapter: two countries, list/map, exact identity, edition and repeat')
+
+
+# Operational projection. Source facts are never written to a second store.
+# This function feeds the EXISTING league and competition compilers. It must
+# not generate sports decisions, infer a historical result, or allocate IDs.
+def _need(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def _refs(audit, field):
+    """Field V + source witness; a TXT V can close only its own complete value."""
+    state=(audit.get('fields') or {}).get(field)
+    refs=[]
+    for a in audit.get('gapAnswerEvidence',[]):
+        if a.get('field')==field and a.get('state')=='V' and a.get('value')==audit.get(field):
+            refs.extend(a['sources'])
+    if state=='V':
+        refs.extend({'url':u,'ref':'pilotResearchAudit:'+field} for u in urls(audit.get('sources')))
+    return [s for s in refs if isinstance(s,dict) and any(isinstance(s.get(k),str) and s[k].strip() for k in ('url','ref'))]
+
+
+def _country_number(root, cc):
+    import json
+    base=root/'data_json/worlds/2627/competitions'
+    manifest=json.loads((base/'team_files.json').read_text(encoding='utf-8-sig'))
+    own=[x['number'] for x in manifest['files'] if x.get('fifa')==cc and 'country' not in x]
+    if len(own)==1:
+        return own[0]
+    _need(not own,'ambiguous country manifest')
+    mapping=json.loads((root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json').read_text(encoding='utf-8-sig'))['records']
+    matches=[r['source']['team_file'] for r in mapping if r['fifa']==cc]
+    _need(len(matches)==1 and sum(r['source']['team_file']==matches[0] for r in mapping)==1,
+          'country has no unique native club file')
+    return matches[0]
+
+
+def _members(root, cc, part, expected=None):
+    """Exact scoped names or UUIDs, never truncated names or fuzzy matches.
+
+    Explicit first-edition participation is separately verified by the source
+    field. This reader cannot create clubs or infer that a pool club qualifies.
+    The existing roster preflight still verifies all selected club records.
+    """
+    import json
+    from roster_dependencies import NativeRosters
+    n=_country_number(root,cc)
+    _need(isinstance(part,dict),'participants: structured membership missing')
+    rows=part.get('entrants',part.get('names',part.get('participantNames')))
+    if rows is None and isinstance(part.get('participantUuids'),list):
+        rows=[{'uuid':u} for u in part['participantUuids']]
+    _need(isinstance(rows,list) and rows,'participants: explicit club list missing')
+    idx=NativeRosters(root/'data_json/worlds/2627')
+    local={}
+    for key,rec in idx.by_key.items():
+        t=rec['team']
+        if not key.startswith('club:') or idx.logical_country.get(t['country_number'],t['country_number'])!=n:
+            continue
+        if idx.resolve(key)!=key:
+            continue
+        local[key]=rec
+    result=[]
+    for raw in rows:
+        item={'name':raw} if isinstance(raw,str) else raw
+        _need(isinstance(item,dict) and set(item)<={'name','uuid','club','join_phase','group','source'},
+              'participants: unsupported entrant structure')
+        uid,name,key=item.get('uuid'),item.get('name'),item.get('club')
+        _need(uid or name or key,'participants: missing club identity')
+        matches=[(k,r) for k,r in local.items()
+                 if (uid is None or uid==r['uuid']) and
+                 (name is None or isinstance(name,str) and norm(name)==norm(r['team'].get('team_name',''))) and
+                 (key is None or k=='club:'+key)]
+        _need(len(matches)==1,'participants: missing or ambiguous '+str(name or uid or key))
+        k,rec=matches[0]
+        entry={'club':k[5:],'source':'VERIFIED'}
+        for field in ('join_phase','group'):
+            if field in item:
+                _need(type(item[field]) is int and item[field]>=(0 if field=='join_phase' else 1),
+                      'participants: invalid '+field)
+                entry[field]=item[field]
+        result.append((entry,rec))
+    _need(len({e['club'] for e,_ in result})==len(result) and
+          len({r['uuid'] for _,r in result})==len(result),'participants: duplicate identities')
+    declared=part.get('count',part.get('officialClubCount',expected))
+    _need(type(declared) is int and declared==len(result) and
+          (expected is None or expected==declared),'participants: incomplete or conflicting count')
+    return n,result
+
+
+def _match(audit, full=True):
+    from normalize import match_limit_values
+    reg=audit.get('regulation') or {}
+    _need(isinstance(reg,dict) and isinstance(reg.get('match'),dict),'regulation: complete match rules missing')
+    m=deepcopy(reg['match'])
+    discipline=m.pop('discipline',None)
+    m.pop('provenance',None)
+    limits=('bench','subs','windows','halftime_free','et_extra_subs','et_extra_windows')
+    values,gaps=match_limit_values(m,required=limits)
+    _need(not gaps,'regulation: '+'; '.join(gaps))
+    if full:
+        _need(type(discipline) is int and discipline in (0,1),'regulation: discipline unknown')
+        values['discipline']=discipline
+    values['provenance']='VERIFIED'
+    return values
+
+
+def _calendar_year(value):
+    from datetime import date
+    _need(isinstance(value,str),'calendar: exact date missing')
+    return date.fromisoformat(value)
+
+
+def _phases(audit):
+    """Translate a verified explicit graph using the existing modular composer."""
+    import blocks
+    from normalize import cup_phase_match, weekdays, md
+    fmt=audit.get('format') or {}
+    _need(isinstance(fmt,dict),'format: structured stages missing')
+    phases=fmt.get('phases',fmt.get('stages'))
+    _need(isinstance(phases,list) and phases,'format: explicit phase graph missing')
+    # Explicit graph is authoritative only if no extra sporting description
+    # (split, carry, stage2 etc.) would be silently omitted.
+    _need(set(fmt)<={'phases','stages','teams','count','nominalMatches','nominalFixtures',
+                    'rounds','meetings','groups','description','totalMatches','modules'},
+          'format: additional structured sporting rules need conversion')
+    _need('description' not in fmt or not fmt['description'],
+          'format: prose rule not certified as covered by graph')
+    dates=(audit.get('calendar') or audit.get('roundDates') or {})
+    _need(isinstance(dates,dict),'calendar: structured phase dates missing')
+    byphase=dates.get('phases',{})
+    _need(isinstance(byphase,(list,dict)),'calendar: invalid phase dates')
+    graph=[]
+    first_dates=[]
+    cal={}
+    for i,src in enumerate(phases):
+        _need(isinstance(src,dict),'format: invalid stage')
+        phase=deepcopy(src)
+        kind=phase.pop('kind',phase.pop('core',None))
+        _need(kind in ('TABLE','KNOCKOUT') and isinstance(phase.get('pairing'),str),
+              'format: explicit stage kind/pairing missing')
+        if kind=='KNOCKOUT' and 'match' not in phase:
+            legs=phase.pop('legs',None)
+            rule=phase.pop('matchRules',None)
+            _need(legs in (1,2),'format: knockout legs missing')
+            match,gaps=cup_phase_match(legs,rule)
+            _need(not gaps,'regulation: '+'; '.join(gaps))
+            phase['match']=match
+        observed=phase.pop('dates',None)
+        published=phase.pop('publishedWindow',None)
+        cd=deepcopy(byphase[i] if isinstance(byphase,list) and i<len(byphase) else
+                    byphase.get(str(i),{}) if isinstance(byphase,dict) else {})
+        _need(isinstance(cd,dict),'calendar: invalid phase calendar')
+        for k in ('window','first_edition_days','first_edition_tie_days','first_edition_group_days',
+                  'first_edition_match_days','after_phase_end','round_template'):
+            if k in phase:
+                _need(k not in cd or cd[k]==phase[k],'calendar: conflicting '+k)
+                cd[k]=phase.pop(k)
+        if observed is not None:
+            _need(isinstance(observed,list) and observed,'calendar: empty phase dates')
+            actual=[_calendar_year(x) for x in observed]
+            first_dates+=actual
+            if 'window' not in cd:
+                _need(isinstance(published,list) and len(published)==2 and
+                      type(phase.get('rest')) is int,'calendar: exact window/rest rule missing')
+                lo,hi=map(_calendar_year,published)
+                _need(all(lo<=d<=hi for d in actual),'calendar: match outside published window')
+                cd['window']={'first':md(published[0]),'last':md(published[1]),
+                              'weekdays':weekdays(observed),'rest':phase.pop('rest')}
+            if 'first_edition_days' in cd:
+                _need(cd['first_edition_days']==observed,'calendar: conflicting exact dates')
+            else:
+                cd['first_edition_days']=observed
+        if isinstance(cd.get('first_edition_days'),list):
+            first_dates.extend(_calendar_year(x) for x in cd['first_edition_days'])
+        _need(isinstance(cd.get('window'),dict) and
+              all(k in cd['window'] for k in ('first','last','weekdays','rest')),
+              'calendar: complete window missing for phase '+str(i+1))
+        _need(any(cd.get(k) for k in ('first_edition_days','first_edition_tie_days',
+                'first_edition_group_days','first_edition_match_days','round_template')),
+              'calendar: first edition dates missing for phase '+str(i+1))
+        graph.append(dict(phase,core=kind))
+        cal[str(i)]=cd
+    expiry=dates.get('expiry')
+    if expiry is None and isinstance(audit.get('seasonChange'),dict):
+        expiry=audit['seasonChange'].get('expiry')
+    _need(isinstance(expiry,dict) and set(expiry)>={'date','year_offset'},
+          'seasonChange: explicit renewal/expiry missing')
+    _need(_refs(audit,'seasonChange') or _refs(audit,'calendar'),
+          'seasonChange: expiry evidence not verified')
+    compiled=blocks.compose({'stages':graph,'modules':fmt.get('modules',{})},blocks.engine_vocab())
+    # Pre-START results require the existing historical/approval route;
+    # no retrospective simulation or import of future results.
+    from datetime import date
+    history=audit.get('july1')
+    if audit.get('season')=='2026' or any(d<date(2026,7,1) for d in first_dates):
+        _need(_refs(audit,'july1') and isinstance(history,dict) and
+              any(k in history for k in ('historical','pre_start','table_start_history')),
+              'july1: verified pre-cutoff state/ledger required')
+    else:
+        _need((audit.get('fields') or {}).get('july1')=='NA' or _refs(audit,'july1'),
+              'july1: opening applicability not verified')
+    return compiled,{'phases':cal,'expiry':deepcopy(expiry)}
+
+
+def _cup_projection(root,row,audit):
+    """Produce existing ceDefinitionCompilerInput, not a second packet format."""
+    required=('name','identity','participants','format','regulation')
+    for field in required:
+        _need(_refs(audit,field),field+': reviewed field/value evidence missing')
+    _need(_refs(audit,'calendar') or (_refs(audit,'roundDates') and _refs(audit,'competitionDays')),
+          'calendar: reviewed dates/weekday evidence missing')
+    fmt=audit.get('format') or {}
+    part=audit.get('participants')
+    if isinstance(part,list):
+        part={'names':part}
+    number,members=_members(root,audit['country'],part,fmt.get('teams'))
+    graph,calendar=_phases(audit)
+    reg=audit['regulation']
+    _need(set(reg)<={'match','table','squad_limits','sources','ruleSource','status'},
+          'regulation: additional rule not normalized')
+    values={'identity':{'name':audit['name'].upper(),'country':number,
+                         'type':1 if all(p['kind']=='KNOCKOUT' for p in graph['phases']) else 2},
+            'format':graph,'calendar':calendar,'regulation':{'match':_match(audit)},
+            'participants':{'first_edition':{'year':2026,'entrants':[e for e,_ in members]}}}
+    if 'squad_limits' in reg:
+        values['regulation']['squad_limits']=deepcopy(reg['squad_limits'])
+    if 'table' in reg:
+        values['table']={'table':deepcopy(reg['table'])}
+    if any(p['kind']=='TABLE' for p in graph['phases']):
+        _need('table' in values or _refs(audit,'table'),'table: verified ranking missing')
+    # Access/movement rules must be explicit CE routes, never static future lists
+    # derived from the first edition. A discontinued edition needs explicit end.
+    q=audit.get('qualification') or {}
+    mv=audit.get('movement') or {}
+    successors=[x for x in (part.get('next_entrants'),q.get('next_entrants') if isinstance(q,dict) else None,
+                            mv.get('next_entrants') if isinstance(mv,dict) else None) if x is not None]
+    _need(successors and all(x==successors[0] for x in successors) and isinstance(successors[0],list)
+          and successors[0],'qualification: exact successor access routes missing/conflicting')
+    _need(_refs(audit,'qualification') or _refs(audit,'movement') or
+          ('next_entrants' in part and _refs(audit,'participants')),
+          'qualification: unverified successor access')
+    _need(all(isinstance(x,dict) and isinstance(x.get('source'),str) for x in successors[0]),
+          'qualification: invalid successor route')
+    values['participants']['next_entrants']=deepcopy(successors[0])
+    for field,obj in (('movement',mv),('qualification',q)):
+        state=(audit.get('fields') or {}).get(field,'?')
+        if obj:
+            _need(_refs(audit,field) and isinstance(obj,dict) and set(obj)=={'next_entrants'},
+                  field+': additional rule needs the existing CE route/module')
+            # This route is merged with participants, once.
+            values[field]={'next_entrants':deepcopy(obj['next_entrants'])}
+        elif state!='NA':
+            _need(False,field+': applicability or exact rule missing')
+    for field in ('table','draw','evolution','july1','seasonChange'):
+        obj=audit.get(field)
+        if field=='seasonChange':
+            if obj:
+                _need(isinstance(obj,dict) and set(obj)<={'expiry','cycle_years','last_year','start_year_offset'},
+                      field+': unsupported lifecycle rule')
+                values[field]=deepcopy(obj)
+            continue
+        if obj:
+            _need(_refs(audit,field) and isinstance(obj,dict),field+': reviewed structured evidence missing')
+            if field=='table' and 'table' not in obj:
+                obj={'table':obj}
+            if field in values:
+                _need(values[field]==obj,field+': conflicting normalized rule')
+            values[field]=deepcopy(obj)
+    return values
+
+
+def _league_projection(root,row,audit):
+    """Build existing calendar/sport inputs; native publisher checks selectors,
+    membership, balanced movement, CE capabilities and roster/gate dependencies.
+    """
+    import json
+    from definition_publish import REVIEW, check_match_override
+    tid=row['technicalIdentity']
+    base=root/'data_json/worlds/2627/competitions'
+    cal=row.get('calendarCompilerInput')
+    refs={}
+    if cal is None:
+        for field in ('identity','participants','format','roundDates','competitionDays'):
+            refs[field]=_refs(audit,field)
+            _need(refs[field],field+': reviewed field/value evidence missing')
+        fmt=audit.get('format') or {}
+        _need(isinstance(fmt,dict) and set(fmt)<={'teams','meetings','rounds','nominalMatches','nominalFixtures'},
+              'format: native simple calendar route cannot omit additional phases')
+        n,legs=fmt.get('teams'),fmt.get('meetings')
+        rounds=fmt.get('rounds')
+        _need(type(n) is int and 2<=n<=128 and type(legs) is int and 1<=legs<=4 and
+              rounds==(n if n%2 else n-1)*legs,'format: exact round-robin cardinality missing')
+        p=audit.get('participants')
+        if isinstance(p,list):
+            p={'names':p}
+        number,members=_members(root,audit['country'],p,n)
+        _need(re.fullmatch(r'div[1-9][0-9]*',tid.get('detail','')),'identity: native division unknown')
+        div=int(tid['detail'][3:])-1
+        lg=json.loads((base/'leagues.json').read_text(encoding='utf-8-sig'))
+        hit=[l for l in lg['leagues'] if l['id']==tid['id'] and
+             l['comp']['team_number']==number and l['comp']['type']==0]
+        _need(len(hit)==1 and div<len(hit[0]['divisions']),'identity: native league missing')
+        native=hit[0]
+        _need(native['rounds']==legs and native['divisions'][div]['teams']==n,
+              'format: native division must be created/updated by existing family route')
+        _need(all(rec['team']['country_number']==number and rec['team']['league']==div for _,rec in members),
+              'participants: native division membership differs')
+        rd=audit.get('roundDates') or {}
+        cd=audit.get('competitionDays') or {}
+        _need(isinstance(rd,dict) and isinstance(cd,dict),'calendar: structured round dates/samples missing')
+        first,last=rd.get('firstMatch'),rd.get('lastMatch')
+        from datetime import date
+        _need(date(2026,7,1)<=_calendar_year(first)<=_calendar_year(last)<=date(2027,6,30),
+              'july1: calendar-year/pre-cutoff league needs existing native history route')
+        _need(isinstance(rd.get('rounds'),list) and len(rd['rounds'])==rounds and
+              all(isinstance(x,dict) and set(x)=={'date','midweek'} for x in rd['rounds']),
+              'roundDates: full representative dates and midweek classification missing')
+        _need(isinstance(cd.get('weekdayWeights'),dict) and isinstance(cd.get('localBreaks'),list)
+              and isinstance(cd.get('internationalBreaks'),str),
+              'competitionDays: explicit samples/break policies missing')
+        files=list((base.parent/'teams').glob('*.json'))
+        db=[p for p in files if json.loads(p.read_text(encoding='utf-8-sig')).get('country')==number]
+        _need(len(db)==1,'participants: native team DB ambiguous')
+        cal={'schema':1,'world':'2627','scope':'VERIFIED_CALENDAR_FIELDS_ONLY_NOT_FULL_SPORTING_CLOSURE',
+             'identity':deepcopy(tid),'selector':{'country':number,'compId':native['comp']['comp_id'],'division':div},
+             'verification':dict.fromkeys(REVIEW,'V'),'format':{'teams':n,'meetings':legs,'rounds':rounds},
+             'nativeDbPath':db[0].relative_to(root).as_posix(),'participantUuids':[r['uuid'] for _,r in members],
+             'firstMatch':first,'lastMatch':last,'rounds':deepcopy(rd['rounds']),
+             'weekdayWeights':deepcopy(cd['weekdayWeights']),'localBreaks':deepcopy(cd['localBreaks']),
+             'internationalBreaks':cd['internationalBreaks'],
+             'source':'; '.join(sorted({s.get('url') or s['ref'] for v in refs.values() for s in v})),
+             'limits':['Calendar fields only: independent sporting closure and gate required.']}
+        # Validate before exposing a reviewed packet, including the native
+        # calendar row and exact counts; do not manufacture a calendar selector.
+        from definition_publish import compile_row
+        compile_row(root,dict(row,calendarCompilerInput=cal),lg,
+                    json.loads((base/'league_calendar.json').read_text(encoding='utf-8-sig')),
+                    json.loads((base/'international_windows.json').read_text(encoding='utf-8-sig')))
+    row['calendarCompilerInput']=deepcopy(cal)
+    sport=deepcopy(row.get('sportCompilerInput') or {'schema':1,'world':'2627','identity':deepcopy(tid),
+          'selector':deepcopy(cal['selector']),'scope':'REVIEWED_CE_SPORT_FIELDS','fields':{},'verification':{},'sources':{}})
+    _need(sport['identity']==tid and sport['selector']==cal['selector'],'sport: selector/identity conflict')
+    def put_sport(key,value,source):
+        old=sport['fields'].get(key)
+        _need(old is None or old==value,'sport: existing reviewed '+key+' differs')
+        if old is None:
+            sport['fields'][key]=deepcopy(value)
+            sport['verification'][key]='V'
+            sport['sources'][key]='; '.join(sorted({s.get('url') or s['ref'] for s in source}))
+    if _refs(audit,'regulation'):
+        reg=audit.get('regulation') or {}
+        if 'match' in reg:
+            val=_match(audit,False)
+            check_match_override(val)
+            put_sport('matchOverride',val,_refs(audit,'regulation'))
+        if 'table' in reg:
+            put_sport('tableOverride',reg['table'],_refs(audit,'regulation'))
+        if 'squad_limits' in reg:
+            put_sport('squadLimits',reg['squad_limits'],_refs(audit,'regulation'))
+    if _refs(audit,'movement') and isinstance(audit.get('movement'),dict) and set(audit['movement'])=={'promoted','relegated'}:
+        put_sport('movement',audit['movement'],_refs(audit,'movement'))
+    if sport['fields']:
+        row['sportCompilerInput']=sport
+    # Already-reviewed native/family packets can be reused verbatim; only
+    # exact identity/selector and V fields are eligible for the existing gate.
+    family=audit.get('familyCompilerInput')
+    if isinstance(family,dict) and _refs(audit,'movement'):
+        _need(family.get('identity')==tid and family.get('selector')==cal['selector'] and
+              all(v in ('V','NA') for v in family.get('verification',{}).values()),
+              'family: scope or verified fields missing')
+        _need('familyCompilerInput' not in row or row['familyCompilerInput']==family,
+              'family: existing reviewed packet differs')
+        row['familyCompilerInput']=deepcopy(family)
+    return row
+
+
+def operational_row(root,row,audit=None):
+    """Read-time projection; existing verified compiler inputs have priority."""
+    from pathlib import Path
+    root=Path(root)
+    row=deepcopy(row)
+    if row.get('world')!='2627' or row.get('conflicts'):
+        return row
+    if audit is None:
+        audits=row.get('pilotResearchAudits') or row.get('pilotResearchAudit')
+        if isinstance(audits,list):
+            if len(audits)!=1:
+                return row
+            audit=audits[0]
+        else:
+            audit=audits
+    if not isinstance(audit,dict):
+        return row
+    tid=row.get('technicalIdentity') or {}
+    if (audit.get('world')!=row['world'] or audit.get('country')!=tid.get('country') or
+            audit.get('category')!=tid.get('category') or audit.get('season') not in ('2026','2026/27')):
+        return row
+    if any(row.get(k) for k in ('ceDefinitionCompilerInput','cupResearchInput','seededCupResearchInput')):
+        return row
+    try:
+        if tid['category']=='LEAGUE_DIVISION':
+            return _league_projection(root,row,audit)
+        if tid['category'] not in ('NATIONAL_CUP','LEAGUE_CUP','SUPERCUP_OR_INTERCONTINENTAL','PROMOTION_PLAYOFF','REGIONAL_STATE_LEAGUE'):
+            return row
+        values=_cup_projection(root,row,audit)
+        refs=[]
+        for field in values:
+            if field=='calendar':
+                refs+=_refs(audit,'calendar')+_refs(audit,'roundDates')+_refs(audit,'competitionDays')
+            elif field=='identity':
+                refs+=_refs(audit,'name')+_refs(audit,'identity')
+            else:
+                refs+=_refs(audit,field)
+        # Existing compiler has no value-bearing movement field in the merge
+        # set: successor sources are already in participants; retain proof.
+        if 'movement' in values:
+            values.pop('movement')
+        # Existing matrix field verification is preserved, except exact new V
+        # claims with source evidence; no P/I to V inferred from mere presence.
+        states=dict(row.get('operationalFields',row.get('fields',{})))
+        for field in values:
+            if _refs(audit,field) or field=='identity' or field=='calendar':
+                states[field]='V'
+        for field in ('name','roundDates','competitionDays','seasonChange'):
+            if _refs(audit,field):
+                states[field]='V'
+        row['operationalFields']=states
+        row['ceDefinitionCompilerInput']=dict(values,sources=refs)
+        return row
+    except (ValueError,KeyError,TypeError,IndexError,OSError,AttributeError) as exc:
+        # Use the existing compiler/report classifier; no alternate taxonomy.
+        row['legacyOperationalBlocker']=str(exc)
+        return row
+
+
+def operational_selftest():
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    import json
+    with TemporaryDirectory() as td:
+        root=Path(td)
+        base=root/'data_json/worlds/2627'
+        (base/'teams').mkdir(parents=True)
+        (base/'competitions').mkdir()
+        (root/'docs').mkdir()
+        (base/'competitions/team_files.json').write_text(json.dumps({'files':[{'number':22,'fifa':'AAA'}]}))
+        (base/'teams/T.json').write_text(json.dumps({'country':22,'teams':[
+            {'uuid':'u'+str(i),'team':{'country_number':22,'team_ordinal':i,'team_name':n,'league':0}}
+            for i,n in enumerate(('ALPHA','BETA'))]}))
+        refs=['https://example.org/rules']
+        audit={'world':'2627','country':'AAA','category':'NATIONAL_CUP','name':'Example Cup','season':'2026/27',
+               'sources':refs,'fields':dict.fromkeys(('name','identity','participants','format','regulation',
+                    'roundDates','competitionDays','qualification','seasonChange'),'V'),
+               'participants':{'names':['ALPHA','BETA'],'count':2},
+               'format':{'teams':2,'phases':[{'kind':'KNOCKOUT','pairing':'DRAW','match':{'legs':1,'penalties':1,'extra_time':0},
+                    'window':{'first':'08-15','last':'08-20','weekdays':'SAT','rest':2},
+                    'first_edition_days':['2026-08-15']}]},
+               'regulation':{'match':{'bench':7,'subs':5,'windows':3,'halftime_free':1,
+                       'et_extra_subs':0,'et_extra_windows':0,'discipline':1}},
+               'roundDates':{'expiry':{'date':'08-21','year_offset':0}},
+               'qualification':{'next_entrants':[{'source':'LEAGUE_MEMBERS','league':{'country':22,'comp_id':1,'division':0}}]}}
+        audit['fields'].update(movement='NA',july1='NA',evolution='NA')
+        row={'world':'2627','row':1,'name':'Example Cup','technicalIdentity':{'world':'2627','country':'AAA',
+             'id':'example','detail':'','category':'NATIONAL_CUP'},'fields':audit['fields']}
+        result=operational_row(root,row,audit)
+        assert 'ceDefinitionCompilerInput' in result,result
+        val=result['ceDefinitionCompilerInput']
+        assert val['participants']['first_edition']['entrants'][0]['club']=='22:1'
+        assert val['format']['phases'][0]['kind']=='KNOCKOUT'
+        assert val['participants']['next_entrants'][0]['source']=='LEAGUE_MEMBERS'
+        assert 'ceDefinitionCompilerInput' not in row
+        bad=deepcopy(audit);bad['participants']['names'][1]='UNKNOWN'
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+        bad=deepcopy(audit);bad['fields']['qualification']='P'
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+        bad=deepcopy(audit);bad['season']='2026'
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+    print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, negative gates')

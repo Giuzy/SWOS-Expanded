@@ -5,6 +5,7 @@ import re
 import subprocess
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 
@@ -54,6 +55,8 @@ def run(codes, execute, apply=False, notify=print, clock=time.monotonic):
             results[country] = ('PARZIALE_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CON_LACUNE') if issues else (
                 'ELABORATO_CONTROLLARE_LOG' if apply else 'ANTEPRIMA_CONTROLLARE_LOG')
         except (ValueError, KeyError, TypeError, OSError) as exc:
+            # Unmarked stdout is retained in the BAT technical log, not the compact UI.
+            print(traceback.format_exc(), flush=True)
             results[country] = 'ERRORE_O_LOTTO_PARZIALE: ' + str(exc)
         notify('%s: %s' % (country, results[country]))
         item = {'country':country,'mode':'APPLY' if apply else 'PREVIEW',
@@ -141,7 +144,13 @@ def selftest():
         if cc == 'ECU' and domains == ('K',):
             raise ValueError('synthetic blocked input')
         return 0
-    result = run(['ECU', 'ITA'], execute, apply=True, notify=lambda _:None)
+    from contextlib import redirect_stdout
+    from io import StringIO
+    error_log = StringIO()
+    with redirect_stdout(error_log):
+        result = run(['ECU', 'ITA'], execute, apply=True, notify=lambda _:None)
+    assert 'Traceback (most recent call last)' in error_log.getvalue()
+    assert 'ValueError: synthetic blocked input' in error_log.getvalue()
     assert seen == [('1','ECU',('K',)),('1','ITA',('K',)),('1','ITA',('R',)),('1','ITA',('C',))]
     assert result['ECU'].startswith('ERRORE') and result['ITA'] == 'ELABORATO_CONTROLLARE_LOG'
     gaps = run(['ITA'], lambda mode,choice: {'rc':0,'issues':['unverified']}, apply=True, notify=lambda _:None)
@@ -151,7 +160,8 @@ def selftest():
     assert not preview_ok({})
     messages = []
     ticks = iter(range(100))
-    run(['ECU','ITA'], execute, apply=True, notify=messages.append, clock=lambda:next(ticks))
+    with redirect_stdout(StringIO()):
+        run(['ECU','ITA'], execute, apply=True, notify=messages.append, clock=lambda:next(ticks))
     rows = [json.loads(x.split('=',1)[1]) for x in messages if x.startswith('IMPORT_COUNTRY_METRICS=')]
     total = json.loads(next(x for x in messages if x.startswith('IMPORT_BATCH_METRICS=')).split('=',1)[1])
     assert len(rows)==2 and len(rows[0]['stages'])==1 and rows[0]['stages'][0]['failed']

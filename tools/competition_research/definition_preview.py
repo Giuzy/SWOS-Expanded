@@ -262,7 +262,12 @@ def observations(country):
     data = raw(path)
     if data['country'] != country:
         raise ValueError('Candidate country mismatch')
-    return [x for x in data['observations'] if x.get('country') == country and
+    # Research dossiers need not contain the optional nominal-source list.
+    # Their reviewed evidence is consumed separately by country_targets.
+    rows = data.get('observations', [])
+    require(isinstance(rows, list) and all(isinstance(x, dict) for x in rows),
+            'Invalid candidate observations: ' + country)
+    return [x for x in rows if x.get('country') == country and
             not x.get('reviewedIdentityKey') and
             all(x.get(k) for k in ('source', 'sourceId', 'season', 'kind', 'name'))]
 
@@ -487,6 +492,24 @@ def selection_selftest():
              'kind':'LEAGUE_DIVISION','name':'Other League'}]}
         (Path(td) / 'CAM.json').write_bytes(encode(raw_observations))
         assert [x['sourceId'] for x in observations('CAM')] == ['Unreviewed']
+        # A reviewed research dossier need not contain nominal observations.
+        dossier = {'schema':'COMPETITION_RESEARCH_CANDIDATE','country':'PAR','world':'2627',
+                   'approvedThreePools20261209':{'state':'P'}}
+        p = Path(td) / 'PAR.json'
+        p.write_bytes(encode(dossier))
+        before = p.read_bytes()
+        assert observations('PAR') == [] and p.read_bytes() == before
+        with patch('candidate_registration.reviewed', return_value=[]):
+            assert country_targets('PAR', {'rowShards':{},'ceOnlyEntries':[]}) == []
+        for bad in (None, {}, 'invalid', [1]):
+            p.write_bytes(encode(dict(dossier, observations=bad)))
+            try: observations('PAR')
+            except ValueError: pass
+            else: raise AssertionError('Malformed nominal observations accepted')
+        p.write_bytes(encode(dict(dossier, country='ECU')))
+        try: observations('PAR')
+        except ValueError: pass
+        else: raise AssertionError('Foreign dossier accepted')
         with patch('candidate_registration.reviewed', return_value=[reviewed_entry]):
             targets = country_targets('CAM', {'rowShards':{},'ceOnlyEntries':[]})
             assert [x['kind'] for x in targets] == ['reviewed-candidate','candidate']

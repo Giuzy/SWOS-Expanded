@@ -136,6 +136,8 @@ bash "$src/tools/patch_title_ui_01065.sh" "$src"
 bash "$src/tools/patch_loading_01071.sh" "$src"
 # Superseded assets are handled by the explicit PULISCI_OBSOLETI_SWOS.bat.
 # Never rename or recreate _OBSOLETO files during a compilation.
+bash "$src/scripts/gen_build_info.sh"
+test -s include/swos_build.h
 echo 'Controllo sintattico delle schermate e dei menu modificati...'  
 gcc -std=gnu11 -fsyntax-only -DSWOS_SDL_BUILD=1 -D_FILE_OFFSET_BITS=64 -include include/debug_no_audio_01060.h -include include/swos_platform.h \
   -Isrc -Iinclude $(pkg-config --cflags sdl2) \

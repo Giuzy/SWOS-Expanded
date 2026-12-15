@@ -912,7 +912,7 @@ def main():
     ap.add_argument('--menu', action='store_true')
     ap.add_argument('--review', action='store_true', help='Rivedi bozze: P -> V solo con conferma')
     ap.add_argument('--self-test', action='store_true')
-    ap.add_argument('--batch-countries', help='Offline K/R/C preview for catalogued 2627 country codes (comma separated); no publication')
+    ap.add_argument('--batch-countries', help='Acquire existing offline archives, then K/R/C preview for catalogued 2627 country codes; no native publication')
     ap.add_argument('--apply-verified', action='store_true', help='Explicitly authorized publication of verified batch data after preview; requires --batch-countries')
     ap.add_argument('--years', type=int, default=5, help='CE gate horizon in seasons (default 5; about 40 s per 2 seasons)')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
@@ -970,6 +970,7 @@ def main():
     import native_updates
     native_updates.selftest()
     bookmark_native_selftest()
+    archive_batch_selftest()
     for w in coaches.WORLDS:
         if coaches.path(w).exists():
             coaches.load(w)
@@ -1029,6 +1030,14 @@ def batch_workflow(a, raw=None):
         audit = []
         rc = execute_operation(mode, choice, a, audit=audit)
         return {'rc':rc,'issues':audit}
+    # Acquire the same original archives as option 6 BEFORE freezing the
+    # native preview inputs. This is offline research intake, never apply K/R/C.
+    heading('ACQUISIZIONE ARCHIVI ESISTENTI - LOTTO')
+    failures = acquire_batch_archives(codes, acquire_bookmark_country,
+        lambda country: country_operational.refresh(ROOT, country), ui)
+    if failures:
+        ui('ACQUISIZIONE INCOMPLETA: nessuna pubblicazione nativa; controllare gli archivi nel log.')
+        return 2
     import publish_files
     guard = publish_files.snapshot_guard(ROOT, publish_files.BATCH_READ_SET)
     preview = country_batch.run(codes, execute, notify=ui)
@@ -1151,9 +1160,59 @@ def bookmark_native_selftest():
     print('PASS bookmark K/R scope, confirmation, residual blockers and partial failure status')
 
 
+def acquire_bookmark_country(country, call=None):
+    """The existing offline collector, with exactly the option-6 arguments."""
+    import subprocess
+    if not re.fullmatch(r'[A-Z]{3}',country):
+        raise ValueError('Invalid country archive scope')
+    cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
+         '--bookmark-gaps','--country',country,'--restart-from-json']
+    return (call or subprocess.call)(cmd,cwd=ROOT)
+
+
+def acquire_batch_archives(codes, acquire, refresh, notify):
+    """Ingest existing observations; retain all errors, do not publish native data."""
+    failed = []
+    for country in codes:
+        try:
+            rc = acquire(country)
+            if rc != 0:
+                raise ValueError('archivi exit '+str(rc))
+            refresh(country)
+            notify('ARCHIVI E MATRICE '+country+': ACQUISITI (NON CERTIFICAZIONE SPORTIVA)')
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            failed.append(country)
+            notify('ARCHIVI '+country+': BLOCCATO '+str(exc))
+    return failed
+
+
+def archive_batch_selftest():
+    seen=[]
+    def fake_call(cmd,cwd):
+        assert cwd==ROOT
+        assert cmd==[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
+                     '--bookmark-gaps','--country','PAR','--restart-from-json']
+        return 0
+    assert acquire_bookmark_country('PAR',fake_call)==0
+    try:
+        acquire_bookmark_country('bad',fake_call)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid archive scope')
+    def fake_acquire(c):
+        seen.append(('acquire',c))
+        return 2 if c=='PAR' else 0
+    def fake_refresh(c):
+        seen.append(('refresh',c))
+    assert acquire_batch_archives(['PAR','ECU'],fake_acquire,fake_refresh,lambda _:None)==['PAR']
+    assert seen==[('acquire','PAR'),('acquire','ECU'),('refresh','ECU')]
+    assert acquire_batch_archives(['ECU'],fake_acquire,fake_refresh,lambda _:None)==[]
+    print('PASS batch archive acquisition: option-6 command, scope, failure isolation and matrix refresh')
+
+
 def bookmark_workflow(a=None):
     """Offline intake followed by read-only K/R preview and explicit apply."""
-    import subprocess
     country=choose_country(ROOT)
     if country is None:
         return 0
@@ -1164,10 +1223,8 @@ def bookmark_workflow(a=None):
     ui('Solo club del catalogo selezionato. Originali JSON/GZIP conservati.')
     ui('Ricerca automatica archivi JSON/GZIP: docs/swos rose (priorita), poi resto del repository.')
     ui('EFEM, FM Blog e altri formati supportati riconosciuti per schema e paese, non per nome.')
-    cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
-         '--bookmark-gaps','--country',country,'--restart-from-json']
     heading('IMPORTAZIONE OFFLINE E LACUNE '+country)
-    rc=subprocess.call(cmd,cwd=ROOT)
+    rc=acquire_bookmark_country(country)
     path=ROOT/'SWOS_Roster_Research/results_2627/sources/bookmark_gaps'/(country+'.json')
     if path.is_file():
         try:

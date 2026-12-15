@@ -268,6 +268,20 @@ def approved_squad(root, app, field):
 CATALOGUE_BINDINGS = 'nativeCatalogueBindings'
 
 
+def validate_membership_witness(w,country,name):
+    """Persist the exact dossier locator, not a fictional provider ID."""
+    if (not isinstance(w,dict) or w.get('country')!=country or w.get('world')!='2627'
+            or w.get('season') not in ('2026','2026/27') or w.get('name')!=name
+            or w.get('file')!='SWOS_Roster_Research/results_2627/competition_candidates/'+country+'.json'
+            or not isinstance(w.get('target'),str) or not w['target']
+            or not isinstance(w.get('path'),list) or not w['path']
+            or not all(isinstance(k,str) and k for k in w['path'])
+            or not all(isinstance(w.get(k),str) and re.fullmatch(r'[0-9a-f]{64}',w[k]) for k in ('sha256','valueSha256'))
+            or not isinstance(w.get('sources'),list) or not w['sources']
+            or not all(isinstance(u,str) and u.startswith(('https://','http://')) for u in w['sources'])):
+        raise ValueError('Invalid verified nominal club witness: '+str(name))
+
+
 def validate_catalogue_bindings(doc, country, world):
     """Technical native bindings, not sporting approvals or source certification."""
     entries = doc.get(CATALOGUE_BINDINGS, {})
@@ -290,9 +304,11 @@ def validate_catalogue_bindings(doc, country, world):
                 not isinstance(value, dict) or value.get('country') != country or
                 not isinstance(value.get('stableClub'), str) or not re.fullmatch(r'[0-9]+:[0-9]+',value['stableClub']) or
                 not isinstance(value.get('uuid'), str) or not value['uuid'] or
-                not isinstance(sources, dict) or not sources or
+                not isinstance(sources, dict) or not (sources or packet.get('catalogueMembershipEvidence')) or
                 any(k not in ('EFEM','FM') or not isinstance(v,str) or not v for k,v in sources.items())):
             raise ValueError('Invalid catalogue binding: '+str(key))
+        if packet.get('catalogueMembershipEvidence'):
+            validate_membership_witness(packet['catalogueMembershipEvidence'],country,ident.get('name'))
         if value['stableClub'] in raw_keys or value['uuid'] in uuids or any((k,v) in provider_ids for k,v in sources.items()):
             raise ValueError('Conflicting catalogue binding: '+key)
         raw_keys.add(value['stableClub']); uuids.add(value['uuid'])

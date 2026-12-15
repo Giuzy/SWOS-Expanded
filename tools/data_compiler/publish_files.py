@@ -61,6 +61,7 @@ NATIVE_READ_SET = REVIEW_READ_SET + (
     'data_json/coaches/2627.json',
     'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json',
     'docs/competition_research/ROSTER_RESEARCH_TARGETS.json',
+    'docs/competition_research/legacy_dossier_maps/2627/*.json',
     'docs/competition_research/EFEM_CLUB_ROUTE_LEADS.json',
     'SWOS_Roster_Research/results_2627/candidates.json',
 )

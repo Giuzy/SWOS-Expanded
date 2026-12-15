@@ -391,11 +391,12 @@ def catalogue_defaults(packet, nat_table):
     ident, fields = packet['identity'], packet['fields']
     name,cc=ident['name'],ident['country']
     ev=packet.get('researchEvidence')
+    witness=packet.get('catalogueMembershipEvidence')
     if (packet.get('world')!='2627' or packet.get('season')!='2026-27'
             or not verified_inputs.valid_v(fields.get('name',{}))
             or fields['name']['value']!=name
             or fields.get('identity',{}).get('value')!={'country':cc,'name':name}
-            or not isinstance(ev,dict) or not ev or not ascii_upper(name,16)
+            or not isinstance(ev,dict) or not (ev or witness) or not ascii_upper(name,16)
             or nat_index(nat_table,cc) is None):
         raise ValueError('catalogue source identity unresolved')
     if not all(provider in ('EFEM','FM') and isinstance(row,dict)
@@ -403,6 +404,9 @@ def catalogue_defaults(packet, nat_table):
             and isinstance(row.get('url'),str) and row['url'].startswith('https://')
             for provider,row in ev.items()):
         raise ValueError('catalogue provider identity unresolved')
+    if witness:
+        import country_operational
+        country_operational.validate_membership_witness(witness,cc,name)
     kit={side:dict(v,shorts=v['basic'],socks=v['basic'])
          for side,v in zip(('primary','secondary'),PROVISIONAL_KIT)}
     pos=('GK','RB','LB','CB','RW','LW','CM','FW')
@@ -429,6 +433,8 @@ def catalogue_binding(packet,rec,kit,raw):
        'catalogueSourceIds':{k:v['id'] for k,v in packet['researchEvidence'].items()},
        'researchTargetRefs':deepcopy(packet.get('researchTargetRefs',[])),
        'provenance':{'producer':'native_clubs:catalogue_registration'}}
+    if packet.get('catalogueMembershipEvidence'):
+        p['catalogueMembershipEvidence']=deepcopy(packet['catalogueMembershipEvidence'])
     return p
 
 
@@ -847,6 +853,30 @@ def _selftest_body():
         else:raise AssertionError('duplicate UUID/raw/source accepted')
         assert cplan[cp]==original_plan
         cp.unlink()
+        # Real nominal evidence may register a club without inventing EFEM/FM.
+        nominal=deepcopy(catalogue)
+        nominal['identity'].update(key='2627:CAM:CLUB:ZZ_NOMINAL',name='ZZ NOMINAL')
+        nominal['fields']['name']['value']='ZZ NOMINAL'
+        nominal['fields']['identity']['value']['name']='ZZ NOMINAL'
+        nominal['researchEvidence']={}
+        nominal['catalogueMembershipEvidence']={'country':'CAM','world':'2627','season':'2026',
+            'name':'ZZ NOMINAL','file':'SWOS_Roster_Research/results_2627/competition_candidates/CAM.json',
+            'target':'league','path':['league','names'],'sha256':'a'*64,'valueSha256':'b'*64,
+            'sources':['https://example.org/league']}
+        nplan={}; ndb=coaches.empty('2627')
+        nlines,_=plan_and_apply('2627',[(None,nominal)],ndb,False,
+            files={'CAM':cpath},manifest_file=cm,extras_path=cx,planned=nplan,
+            source_catalogue_keys={nominal['identity']['key']})
+        assert any(l.startswith('WOULD ADD ZZ NOMINAL') for l in nlines),nlines
+        nb=json.loads(nplan[cp])[country_operational.CATALOGUE_BINDINGS][nominal['identity']['key']]
+        assert nb['catalogueSourceIds']=={} and nb['catalogueMembershipEvidence']==nominal['catalogueMembershipEvidence']
+        assert not cp.exists()
+        invalid=deepcopy(nominal);invalid['catalogueMembershipEvidence']['country']='PAR'
+        badplan={}
+        badlines,_=plan_and_apply('2627',[(None,invalid)],coaches.empty('2627'),False,
+            files={'CAM':cpath},manifest_file=cm,extras_path=cx,planned=badplan,
+            source_catalogue_keys={invalid['identity']['key']})
+        assert not badplan and any(l.startswith('BLOCKED ZZ NOMINAL') for l in badlines)
         before = {'teams': []}
         # Different packet keys can still collide at the packed 16-character
         # club name, or target the same existing guest UUID/raw club.

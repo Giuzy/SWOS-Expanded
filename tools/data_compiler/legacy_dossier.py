@@ -361,12 +361,13 @@ def _country_number(root, cc):
     return matches[0]
 
 
-def _members(root, cc, part, expected=None):
+def _members(root, cc, part, expected=None, *, coverage=None):
     """Exact scoped names or UUIDs, never truncated names or fuzzy matches.
 
     Explicit first-edition participation is separately verified by the source
     field. This reader cannot create clubs or infer that a pool club qualifies.
     The existing roster preflight still verifies all selected club records.
+    coverage is diagnostic only: missing names are retained, never published.
     """
     import json
     from roster_dependencies import NativeRosters
@@ -451,6 +452,9 @@ def _members(root, cc, part, expected=None):
             _need(not matches or all(k==logical for k,_ in matches),
                   'participants: native name conflicts with matrix catalogue '+name)
             matches=[(logical,current)]
+        if coverage is not None and len(matches)!=1:
+            coverage.append(str(name or uid or key))
+            continue
         _need(len(matches)==1,'participants: missing or ambiguous '+str(name or uid or key))
         k,rec=matches[0]
         entry={'club':k[5:],'source':'VERIFIED'}
@@ -463,8 +467,10 @@ def _members(root, cc, part, expected=None):
     _need(len({e['club'] for e,_ in result})==len(result) and
           len({r['uuid'] for _,r in result})==len(result),'participants: duplicate identities')
     declared=part.get('count',part.get('officialClubCount',expected))
-    _need(type(declared) is int and declared==len(result) and
+    _need(type(declared) is int and declared==len(rows) and
           (expected is None or expected==declared),'participants: incomplete or conflicting count')
+    if coverage is None:
+        _need(declared==len(result),'participants: incomplete or conflicting count')
     return n,result
 
 
@@ -873,9 +879,13 @@ def native_history_candidate(root, audit):
     if audit.get('category')!='LEAGUE_DIVISION':
         return None
     part, history = audit.get('participants') or {}, audit.get('july1') or {}
-    if not isinstance(part,dict) or not part.get('nativeBindings') or not isinstance(history,dict):
+    if not isinstance(part,dict) or not isinstance(part.get('names'),list) or not isinstance(history,dict):
         return None
     if not (history.get('matches') and history.get('standings') and history.get('cutoffDate')):
+        return None
+    # This route builds a completed phase, not an incomplete league's
+    # future programme. Keep partial ledgers for the independent converter.
+    if not part.get('nativeBindings') and (history.get('pending') or not history.get('cutoffDate')):
         return None
     _need(_refs(audit,'participants'),'participants: source membership not verified')
     points=(audit.get('regulation') or {}).get('researchPoints') or {}
@@ -1067,6 +1077,9 @@ def operational_selftest():
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,audit)
         cp.unlink()
         bad=deepcopy(audit);bad['participants']['names'][1]='UNKNOWN'
+        absent=[]
+        _,partial=_members(root,'AAA',bad['participants'],coverage=absent)
+        assert [e['club'] for e,_ in partial]==['22:1'] and absent==['UNKNOWN']
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
         bad=deepcopy(audit);bad['fields']['qualification']='P'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)

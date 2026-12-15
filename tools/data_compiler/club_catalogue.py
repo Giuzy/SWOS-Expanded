@@ -182,7 +182,24 @@ def load(root, match, records, country_scope=None):
             'efemResearch':{code:shard.get('efemResearch',{}) if meta.get('storage')==SCHEMA else meta.get('efemResearch',{}).get(code,shard.get('efemResearch',{}))},
             'fmResearch':{code:shard.get('fmResearch',{}) if meta.get('storage')==SCHEMA else meta.get('fmResearch',{}).get(code,shard.get('fmResearch',{}))}})
         sources = source_map(cp,code,target,aliases)
-        result.extend(project(code,target,sources,by_name,match))
+        projected=project(code,target,sources,by_name,match)
+        import gap_exchange
+        from legacy_dossier import norm as dossier_norm
+        witnesses=gap_exchange.nominal_club_witnesses(root,code)
+        for row in projected:
+            # A source-confirmed nominal club list is sufficient for real
+            # identity registration. The research target must point to the
+            # exact same list; ambiguity and existing packets stay untouched.
+            if row['state']!='IDENTITA_FONTE_DA_RICONCILIARE':
+                continue
+            hits=[w for w in witnesses.get(dossier_norm(row['name']),[])
+                  if w['name']==row['name'] and any(
+                      r.get('file')==w['file'] and r.get('path')==w['path'] and r.get('name')==w['name']
+                      for r in row.get('researchRefs',[]))]
+            if len(hits)==1:
+                row['catalogueMembershipEvidence']=hits[0]
+                row['state']='EVIDENZA_SENZA_PACCHETTO'
+        result.extend(projected)
     return result
 
 
@@ -306,11 +323,15 @@ def recognize(rows, records):
     result = []
     for row in rows:
         k = key(row)
-        if (row['state'] != 'EVIDENZA_SENZA_PACCHETTO' or not row['sources']
+        witness=row.get('catalogueMembershipEvidence')
+        if (row['state'] != 'EVIDENZA_SENZA_PACCHETTO' or not (row['sources'] or witness)
                 or claims[k] != 1 or k in occupied):
             continue
         src = [{'url': s['url'], 'ref': provider + ':club:' + s['id']}
                for provider, s in sorted(row['sources'].items())]
+        if witness:
+            src.extend({'url':url,'ref':witness['file']+'#/'+'/'.join(witness['path'])}
+                       for url in witness['sources'])
         src.append({'ref': 'research catalogue:' + row['key']})
         p = packets.validate({'schema': packets.SCHEMA, 'domain': 'club',
             'world': '2627', 'season': '2026-27',
@@ -321,6 +342,8 @@ def recognize(rows, records):
             'researchEvidence': deepcopy(row['sources']),
             'researchTargetRefs': deepcopy(row.get('researchRefs',[])),
             'provenance': {'producer': 'club_catalogue:scoped_source_association'}})
+        if witness:
+            p['catalogueMembershipEvidence']=deepcopy(witness)
         p['fields'].update(normalized_observations(row['sources']))
         packets.validate(p)
         status = packets.field_status(p)
@@ -411,6 +434,18 @@ def selftest():
     alpha = next(r for r in recognized if r['name'] == 'Alpha')
     assert alpha['requiredK']['name'] == 'PUBLISHABLE' and alpha['requiredK']['kit'] == 'NO DATA'
     assert not recognize(dup, [])[1]
+    # A mapped verified league list is a real nominal identity without a
+    # provider UID. It cannot confer sporting membership or native identity.
+    nominal=deepcopy(next(r for r in rows if r['name']=='Beta'))
+    witness={'country':'PAR','world':'2627','season':'2026','name':'Beta',
+             'file':'SWOS_Roster_Research/results_2627/competition_candidates/PAR.json',
+             'target':'league','path':['league','names'],'sha256':'a'*64,
+             'valueSha256':'b'*64,'sources':['https://example.org/league']}
+    nominal.update(state='EVIDENZA_SENZA_PACCHETTO',catalogueMembershipEvidence=witness)
+    p=recognize([nominal],[])[1][0]
+    assert p['researchEvidence']=={} and p['catalogueMembershipEvidence']==witness
+    assert p['fields']['name']['state']=='V' and p['fields']['identity']['state']=='P'
+    assert not recognize([nominal,nominal],[])[1]
     observed = deepcopy(evidence['Alpha'])
     observed['EFEM']['observations']={'manager':[{'value':'Jane Coach','url':'https://efem.club/clubs/42-alpha'}]}
     observed['FM']={'id':'42','url':'https://example.org','name':'Alpha',

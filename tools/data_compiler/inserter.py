@@ -350,6 +350,25 @@ def conversion_report(e, approved=()):
     linked = e['linkedPayloads']
     comp = bindings.load(e['country'], root=ROOT)['competitions'].get(e['key']) or {}
     entrants = [c['stableClub'] for c in comp.get('clubs', [])] if comp.get('season') == e.get('season') else []
+    if not entrants and not comp.get('clubs'):
+        # No manual assignment is required for a complete, verified exact
+        # dossier membership. Keep the existing manual route authoritative.
+        import legacy_dossier
+        audits=[a for a in e.get('auditPayloads',[]) if
+                a.get('country')==e['country'] and a.get('world')=='2627' and
+                a.get('season')==e.get('season') and
+                legacy_dossier._refs(a,'participants') and
+                isinstance(a.get('participants'),dict) and
+                isinstance(a['participants'].get('names'),list)]
+        if len(audits)==1:
+            try:
+                absent=[]
+                _, members=legacy_dossier._members(ROOT,e['country'],audits[0]['participants'],coverage=absent)
+                if absent:
+                    return ['        CONVERSIONE CE, MANCA: club '+label for label in absent]
+                entrants=[p['club'] for p,_ in members]
+            except (ValueError,KeyError,TypeError,OSError) as exc:
+                return ['        CONVERSIONE CE, MANCA: '+str(exc)]
     definition, missing = evidence_ce.convert(e, entrants, 0, linked, approved)
     if definition:
         return ['        CONVERSIONE CE: definizione costruibile (non pubblicata: manca la verifica nel motore)']

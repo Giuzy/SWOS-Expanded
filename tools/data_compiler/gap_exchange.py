@@ -130,6 +130,38 @@ def legacy_audits(country, dossier, mapping, rows):
     return output
 
 
+def nominal_club_witnesses(root, country):
+    """Reuse exact mapped V membership evidence; no new native or provider IDs.
+    Only real club league lists, never regional selections or eligibility guesses.
+    """
+    from matrix_storage import read_country
+    root=Path(root)
+    config=root/MAPPING/(country+'.json')
+    if not config.is_file():
+        return {}
+    mapping=json.loads(config.read_text(encoding='utf-8-sig'))
+    relative=country_data.section_path(country,'2627','dossier')
+    dossier=json.loads((root/relative).read_text(encoding='utf-8-sig'))
+    rows=[r for r in read_country(root/country_data.MATRIX,country) if r['world']=='2627']
+    result={}
+    for target,(_,audit) in legacy_audits(country,dossier,mapping,rows).items():
+        if audit['category']!='LEAGUE_DIVISION' or audit['fields'].get('participants')!='V':
+            continue
+        part=audit.get('participants') or {}
+        names=part.get('names')
+        proof=audit['legacySourcePointers'].get('participants.names')
+        if not isinstance(names,list) or not proof or proof.get('valueSha256')!=value_digest(names):
+            continue
+        if type(part.get('count')) is not int or len(names)!=part['count']:
+            continue
+        for name in names:
+            w={'country':country,'world':'2627','season':audit['season'],'name':name,
+               'file':relative,'target':target,'path':proof['path'],'sha256':proof['sha256'],
+               'valueSha256':proof['valueSha256'],'sources':audit['sources']}
+            result.setdefault(legacy_dossier.norm(name),[]).append(w)
+    return result
+
+
 def header(country):
     return SCHEMA+'\t2627\t'+country
 
@@ -361,11 +393,13 @@ def compiler_inputs(root, converted):
                 lines.extend('  STORICO: '+why for why in fragment['unmapped'])
             if audit.get('category') == 'LEAGUE_DIVISION':
                 entrants = []
+                absent=[]
                 part = audit.get('participants')
-                if isinstance(part,dict) and part.get('nativeBindings'):
-                    _, members = legacy_dossier._members(Path(root),audit['country'],part)
+                if isinstance(part,dict) and isinstance(part.get('names'),list) and legacy_dossier._refs(audit,'participants'):
+                    _, members = legacy_dossier._members(Path(root),audit['country'],part,coverage=absent)
                     entrants = [entry['club'] for entry,_ in members]
-                    lines.append('  BINDING TEAM ESATTI: %d' % len(entrants))
+                    lines.append('  BINDING TEAM ESATTI: %d/%d' % (len(entrants),len(part['names'])))
+                    lines.extend('  BINDING TEAM MANCANTE: '+label for label in absent)
                 candidate = legacy_dossier.native_history_candidate(Path(root),audit)
                 if candidate is not None:
                     fixtures = candidate['table_start_history']['groups'][0]['fixtures']
@@ -375,7 +409,7 @@ def compiler_inputs(root, converted):
                 definition, missing = evidence_ce.convert(entry,entrants,0)
                 for why in missing:
                     lines.append('  CONTRATTO CE: '+why)
-                if definition is not None:
+                if definition is not None and not absent:
                     lines.append('  DEFINIZIONE CANDIDATA: richiede binding, approvazione operativa e gate.')
             if rid is None:
                 lines.append('  IDENTITA CE: non assegnata; dati fonte mantenuti, nessun ID inventato.')

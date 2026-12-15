@@ -1,3 +1,11 @@
+## 15/12/2026 — RG-PAR-2627 / RG-CE-START-HISTORY-MIRROR / RG-CE-DEFINITION-IMPORT — registri di lega e medie
+
+Base b75c9b7d1f5ccd3c18dcb341c3e017af5873de98 v440. Windows run 49657817203 job 152947973223 SI, EXE SHA256 300feb8a71a51d97b1218bb111feea781d0a400366a4001738366f93cff8bf9d, 5 warning GCC preesistenti, 76 righe PASS importer, APPLY PAR non eseguito.
+
+V regressione nella mappa Honor. historical_facts interpreta cutoff come data anche quando la mappa collega la descrizione del segmento. Corretto il campo di destinazione, mantenuti testo e cutoffDate. Per Metro mancava il riferimento al club e alla prova della decisione sul 2025. Collegato l'intero blocco di risoluzione e controllato contro il riepilogo. In Nacional B il record del girone deve coincidere con l'appartenenza nominativa anche a dimensioni diverse. Non tradurre la posizione del girone in ID. Sorgenti e contratti in DATA_COMPILER.
+
+RG-T04/05/10/14/16/19/20 parziali. ISO Python su valori dossier risolti tramite mappa, nomi da classifiche e gruppi. 132, 95+1, 96+8, 18 gare, 45 frazioni riscontrate. Positivo programma 2 club e 9 negativi nel selftest, ulteriori 4 negativi isolati su risoluzione e gironi. Selftest generico 2 paesi e sintassi SI. Non collauda le chiavi TEAM effettive, gate CE o il ciclo di carriera. P invariato. Nessuna simulazione di recuperi impliciti, né modifica a OG, UI, CAR o 9697. Nuovo APPLY PAR richiesto nel messaggio del commit, esito da acquisire.
+
 ## 15/12/2026 — RG-PAR-2627 / RG-CE-START-HISTORY-MIRROR / RG-CE-DEFINITION-IMPORT — Copa, serie e cutoff
 
 Base 3c94ad45fcbebfd30614b08dddc4981e2a0d99c4 v00.13.440. QA Windows della base run 49655523010 job 152939705429 verde, 76 righe PASS importer, 5 warning GCC (expanded_new_career.c 374/393 e expanded_world_map.c 160/216/468), EXE SHA256 9470d6cf46b10068d91bf220a705cd7c3e794bcd878e94ba4e209129b0d340cb. Nessun nuovo APPLY PAR verificato. Il precedente v439 resta parziale.

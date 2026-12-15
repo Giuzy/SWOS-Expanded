@@ -723,6 +723,22 @@ def compiler_inputs(root, converted):
                     entrants = [entry['club'] for entry,_ in members]
                     lines.append('  BINDING TEAM ESATTI: %d/%d' % (len(entrants),len(part['names'])))
                     lines.extend('  BINDING TEAM MANCANTE: '+label for label in absent)
+                try:
+                    ledger=legacy_dossier.league_ledger(audit)
+                    if ledger:
+                        tables=list(ledger['groups'].values())
+                        lines.append('  LEDGER TABLE | gruppi=%d risultati=%d pendenti=%d fixture mancanti=%d punti verificati=%s fonte=%s' %
+                            (len(tables),sum(t['played'] for t in tables),sum(t['pending'] for t in tables),
+                             ledger['missing'],ledger['pointsChecked'],ledger['sourceState']))
+                        averages=legacy_dossier.ledger_averages(audit,ledger)
+                        if averages:
+                            lines.append('  MEDIE RISCONTRATE: %d | nessun seed automatico' % len(averages))
+                        if entrants and not absent:
+                            bound=legacy_dossier.bind_ledger(audit,ledger,members)
+                            lines.append('  LEDGER CON ID CE: %d gare | NON ATTIVATO' %
+                                         sum(len(g) for g in bound.values()))
+                except (ValueError,TypeError,KeyError,AttributeError) as exc:
+                    lines.append('  LEDGER TABLE BLOCCATO: '+str(exc))
                 candidate = legacy_dossier.native_history_candidate(Path(root),audit)
                 if candidate is not None:
                     fixtures = candidate['table_start_history']['groups'][0]['fixtures']

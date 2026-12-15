@@ -57,7 +57,7 @@
           "A",
           "downCriterion"
         ],
-        "july1.cutoff": [
+        "july1.cutoffDescription": [
           "scopeAudit20261209",
           "pyramid",
           "A",
@@ -441,6 +441,7 @@
           "metroAveragesAndUFIGeneralRulesBlock9_20261209",
           "metro"
         ],
+        "july1.averageResolution": ["metroAverageConflictResolutionBlock11_20261209"],
         "july1.averageReconciliation": [
           "metroAverageConflictResolutionBlock11_20261209",
           "cutoff2026"
@@ -545,6 +546,7 @@
           "nacionalBPreStartBlock5_20261209",
           "groups"
         ],
+        "july1.cutoffDate": ["nacionalBPreStartBlock5_20261209", "cutoff"],
         "july1.matches": [
           "nacionalBPreStartBlock5_20261209",
           "games"

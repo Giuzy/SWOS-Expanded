@@ -677,7 +677,7 @@ def _phases(audit, opening=None):
     for i,src in enumerate(phases):
         _need(isinstance(src,dict),'format: invalid stage')
         phase=deepcopy(src)
-        if i==0 and opening:
+        if i==0 and opening and 'first_year_pairs' in opening:
             for key in ('first_year_pairs','first_edition_tie_days'):
                 _need(key not in phase or phase[key]==opening[key],
                       'history: conflicting first-edition '+key)
@@ -739,7 +739,7 @@ def _phases(audit, opening=None):
               all(k in cd['window'] for k in ('first','last','weekdays','rest')),
               'calendar: complete window missing for phase '+str(i+1))
         witness=opening.get('table_start_history') if opening else None
-        if witness and witness['phase']==i:
+        if witness and witness.get('phase',0)==i:
             # The ordinary START programme is itself the exact fixture-date
             # source; the runtime refuses a competing first_edition_days lane.
             _need(not any(cd.get(k) for k in ('first_edition_days','first_edition_tie_days',
@@ -1606,7 +1606,12 @@ def compile_native_family(root,country,rows):
             simple=league_round_robin(fmt)
             local['format']={'teams':simple['teams'],'phases':[{'kind':'TABLE','groups':1,
                               'meetings':simple['meetings'],'pairing':'LISTED'}]}
-        graph,cal=_phases(local)
+        exact=None
+        if isinstance(audit.get('july1'),dict) and audit['july1'].get('pending'):
+            ledger=league_ledger(audit)
+            _need(ledger is not None,'native family: unsupported pending programme')
+            exact=exact_table_start(audit,ledger,members,reg)
+        graph,cal=_phases(local,{'table_start_history':exact} if exact else None)
         _need(set(graph)=={'phases'} and graph['phases'][0]['kind']=='TABLE',
               'native family: unsupported extra lifecycle/phase module')
         phases=[dict(ph,**cal['phases'][str(j)]) for j,ph in enumerate(graph['phases'])]
@@ -1620,7 +1625,12 @@ def compile_native_family(root,country,rows):
         _need(all(len(v)>=2 for v in grouped.values()),'native family: empty group')
         start={'kind':'compiled','year':2026,'cutoff':'2026-07-01',
                'entries':[[k,x.get('group',0)] for k,(x,_) in zip(keys,members)],'names':names}
-        if (audit.get('fields') or {}).get('july1')=='NA':
+        if exact:
+            _need(groups==len(exact['groups']) and first['meetings']==2 and
+                  (groups==1 or first['pairing']=='LISTED') and not first.get('round_template'),
+                  'native family: opening graph differs from exact ledger')
+            start['history']=exact
+        elif (audit.get('fields') or {}).get('july1')=='NA':
             _need(not audit.get('july1'),'native family: conflicting cutoff applicability')
         else:
             _need(_refs(audit,'july1'),'native family: verified cutoff ledger missing')
@@ -1909,6 +1919,220 @@ def historical_facts(audit):
     return out
 
 
+def _table_ledger(labels,standings,rows,points,rounds):
+    """Check exact source rows. Do not generate fixtures for missing rounds."""
+    n=len(labels)
+    _need(n>=2 and all(isinstance(k,str) and norm(k) for k in labels) and
+          len({norm(k) for k in labels})==n,'ledger: invalid team list')
+    stats={k:[0]*7 for k in labels}
+    occupied=set()
+    pairs=set()
+    counts=Counter()
+    fixtures=[]
+    played=0
+    for m in rows:
+        h,a,r=m.get('home'),m.get('away'),m.get('round')
+        _need(h in stats and a in stats and h!=a and type(r) is int and
+              1<=r<=rounds,'ledger: unknown member or invalid round')
+        _need((r,h) not in occupied and (r,a) not in occupied and (h,a) not in pairs,
+              'ledger: repeated club in round or duplicate home pairing')
+        occupied.update(((r,h),(r,a)))
+        pairs.add((h,a))
+        counts[r]+=1
+        rec={k:m[k] for k in ('round','date','home','away')}
+        fixtures.append(rec)
+        if 'hg' not in m:
+            continue
+        x,y=m['hg'],m['ag']
+        _need(max(x,y)<=31 and not any(m.get(k) for k in ('pens','penalties','et','extraTime'))
+              and (m.get('winner') is None or (x!=y and m['winner']==(h if x>y else a))),
+              'ledger: unsupported ordinary score or outcome')
+        rec.update(hg=x,ag=y)
+        played+=1
+        for k,gf,ga in ((h,x,y),(a,y,x)):
+            t=stats[k]
+            result=0 if gf>ga else 1 if gf==ga else 2
+            t[0]+=1
+            t[1+result]+=1
+            t[4]+=gf
+            t[5]+=ga
+            if points is not None:
+                t[6]+=points[result]
+    _need(played and isinstance(standings,list) and len(standings)==n,'ledger: missing standings')
+    seen=set()
+    for row in standings:
+        if isinstance(row,dict):
+            row=[row[k] for k in ('name','P','W','D','L','GF','GA','pts')]
+        _need(isinstance(row,list) and len(row)==8 and row[0] in stats and row[0] not in seen
+              and all(type(v) is int for v in row[1:]),'ledger: invalid standings row')
+        seen.add(row[0])
+        t=stats[row[0]]
+        _need(row[1:7]==t[:6] and (points is None or row[7]==t[6]),
+              'ledger: standings disagree with results for '+row[0])
+        if points is None:
+            t[6]=None
+    return {'fixtures':sorted(fixtures,key=lambda x:x['round']),'stats':stats,
+            'played':played,'pending':len(rows)-played,'rounds':rounds,
+            'missing':rounds*(n//2)-len(rows),
+            'openRounds':[r for r in range(1,rounds+1) if counts[r]!=n//2]}
+
+def league_ledger(audit):
+    """Retain group identities even when adjacent groups have unequal sizes."""
+    part=audit.get('participants') or {}
+    hist=audit.get('july1') or {}
+    fmt=audit.get('format') or {}
+    if (audit.get('category')!='LEAGUE_DIVISION' or not isinstance(hist,dict) or
+            not hist.get('matches') or not hist.get('standings') or
+            not isinstance(part,dict) or not isinstance(part.get('names'),list)):
+        return None
+    facts=historical_facts(audit)
+    if facts is None:
+        return None
+    _need(not facts['unmapped'],'ledger: '+', '.join(facts['unmapped']))
+    rows=facts['results']+facts['pending']
+    labels=part['names']
+    _need(len(labels)==fmt.get('teams') and len({norm(x) for x in labels})==len(labels),
+          'ledger: roster count or identity mismatch')
+    rule=(audit.get('regulation') or {}).get('researchPoints') or {}
+    points=None
+    if rule.get('status')=='V':
+        points=[rule[k] for k in ('win','draw','loss')]
+        _need(all(type(v) is int and 0<=v<=255 for v in points),'ledger: invalid points')
+    standings=hist['standings']
+    groups=part.get('groups')
+    if groups is not None:
+        first=(fmt.get('stages') or {}).get('firstPhase') or {}
+        rounds=first.get('rounds')
+        _need(isinstance(groups,dict) and isinstance(standings,dict) and groups and
+              set(groups)==set(standings)=={m.get('group') for m in rows} and
+              all(isinstance(v,list) and len(v)>=2 for v in groups.values()) and
+              sorted(len(v) for v in groups.values())==sorted(fmt['groups']) and
+              Counter(k for v in groups.values() for k in v)==Counter(labels),
+              'ledger: group membership or table mismatch')
+        _need(type(rounds) is int and rounds>0 and
+              all(rounds==2*(len(v) if len(v)%2 else len(v)-1) for v in groups.values()) and
+              first.get('matches')==rounds*sum(len(v)//2 for v in groups.values()),
+              'ledger: unsupported first group phase')
+        tables={g:_table_ledger(names,standings[g],[m for m in rows if m['group']==g],points,rounds)
+                for g,names in groups.items()}
+    else:
+        _need(all('group' not in m for m in rows),'ledger: unbound group')
+        if 'rounds' in fmt:
+            rr=league_round_robin(fmt)
+            _need(rr['meetings']==2,'ledger: double round robin required')
+            rounds=rr['rounds']
+        elif hist.get('cutoffDate') and not facts['pending'] and len(rows)==len(labels)*(len(labels)-1):
+            # One complete historical segment only. The annual format is separate.
+            rounds=2*(len(labels) if len(labels)%2 else len(labels)-1)
+        else:
+            return None
+        tables={'1':_table_ledger(labels,standings,rows,points,rounds)}
+    return {'groups':tables,'sourceState':facts['sourceState'],'pointsChecked':points is not None,
+            'cutoff':facts['cutoff'],'missing':sum(t['missing'] for t in tables.values())}
+
+def ledger_averages(audit,ledger):
+    """Cross-check annual snapshots without treating a missing year as zero."""
+    history=audit['july1']
+    source=history.get('averageHistory')
+    if not source:
+        return {}
+    _need(ledger['pointsChecked'] and len(ledger['groups'])==1,
+          'averages: checked ordinary table required')
+    stats=next(iter(ledger['groups'].values()))['stats']
+    resolved=history.get('averageResolution')
+    result={}
+    def pair(obj):
+        if obj is None:
+            return None
+        p=obj['points']
+        n=obj.get('played',obj.get('matches'))
+        _need('played' in obj or 'matches' in obj,'averages: missing denominator')
+        _need(obj.get('matches',n)==n,'averages: conflicting denominator')
+        if p is None and n is None:
+            return None
+        _need(type(p) is int and type(n) is int and n>0,'averages: incomplete annual record')
+        return [p,n]
+    _need(('rows' in source)!=('averages' in source),'averages: ambiguous source')
+    used=False
+    for row in source.get('rows',source.get('averages')):
+        name=row['club']
+        _need(name in stats and name not in result,'averages: unknown or duplicate club')
+        now=pair(row['current2026'])
+        _need(now==[stats[name][6],stats[name][0]],'averages: current standings mismatch '+name)
+        if 'rows' in source:
+            prior=[pair(row[k]) for k in ('prior2024','prior2025')]
+            total=[row['totalPoints'],row['totalMatches']]
+            _need(total==row['exactRatio'],'averages: conflicting exact ratio')
+        else:
+            seasons=row['seasons2024and2025']
+            _need([v['year'] for v in seasons]==[2024,2025],'averages: wrong season')
+            prior=list(map(pair,seasons))
+            total=[row['numerator'],row['denominator']]
+            if 'alternatives2025' in row:
+                _need(isinstance(resolved,dict) and resolved.get('status')=='V_SOURCE_RECONCILIATION'
+                      and resolved.get('club')==name and resolved.get('proof') and
+                      prior[1] is None and total==[None,None],'averages: unresolved competing sources')
+                fix=resolved['cutoff2026']
+                choice=pair(resolved['resolvedHistorical2025'])
+                _need(choice and fix==history.get('averageReconciliation') and
+                      choice==pair(fix['historical2025']) and pair(fix['historical2024'])==prior[0]
+                      and pair(fix['current2026'])==now and
+                      list(map(pair,row['alternatives2025'])).count(choice)==1,
+                      'averages: reconciliation disagrees with source')
+                prior[1]=choice
+                total=[fix['numerator'],fix['denominator']]
+                used=True
+        _need(not (prior[0] and not prior[1]) and all(type(v) is int for v in total)
+              and total==[sum(v[i] for v in prior+[now] if v) for i in range(2)],
+              'averages: inconsistent totals '+name)
+        result[name]={'prior':prior,'current':now,'ratio':total}
+    _need(set(result)==set(stats) and (not resolved or used),'averages: coverage or resolution mismatch')
+    return result
+
+def bind_ledger(audit,ledger,members):
+    labels=audit['participants']['names']
+    ids={name:entry['club'] for name,(entry,_) in zip(labels,members)}
+    _need(len(ids)==len(labels)==len(members)==len(set(ids.values())) and
+          all(name in ids for t in ledger['groups'].values() for name in t['stats']),
+          'ledger: incomplete native binding')
+    return {g:[dict(m,home=ids[m['home']],away=ids[m['away']]) for m in table['fixtures']]
+            for g,table in ledger['groups'].items()}
+
+
+def exact_table_start(audit,ledger,members,reg):
+    """Emit only fully witnessed programmes. Pending is not a postponement."""
+    hist=audit['july1']
+    _need(all(_refs(audit,k) for k in ('participants','format','july1','regulation')) and
+          hist.get('cutoffDate')==ledger['cutoff'] and not ledger['missing'] and
+          ledger['pointsChecked'] and not set(hist)-{'cutoffDate','matches','pending','standings','counts'},
+          'ledger: incomplete or unreviewed opening')
+    pending=hist['pending'] if isinstance(hist['pending'],list) else [hist['pending']]
+    common={'round','group','date','home','away','status'}
+    _need(all(set(m)<=common and m.get('status','SCHEDULED')=='SCHEDULED' for m in pending)
+          and all(set(m)<=common|{'homeGoals','awayGoals','hg','ag','score','winner'}
+                  and m.get('status','COMPLETED')=='COMPLETED' for m in hist['matches']),
+          'ledger: extra source facts need dedicated review')
+    rule=audit['regulation']['researchPoints']
+    table=reg['table']
+    _need(table.get('points')==[rule[k] for k in ('win','draw','loss')] and
+          not table.get('draw_penalties') and not table.get('carry_stage'),
+          'ledger: ordinary scoring differs')
+    bound=bind_ledger(audit,ledger,members)
+    by_name=dict(zip(audit['participants']['names'],[e for e,_ in members]))
+    out={}
+    for key,t in ledger['groups'].items():
+        indices={by_name[name].get('group',1 if len(bound)==1 else None) for name in t['stats']}
+        _need(len(indices)==1,'ledger: split native group')
+        index=indices.pop()
+        _need(type(index) is int and 1<=index<=len(bound) and index not in out,
+              'ledger: ambiguous native group')
+        rows=bound[key]
+        prefix=max(m['round'] for m in rows if 'hg' in m)
+        _need(all(('hg' in m)==(m['round']<=prefix) for m in rows),
+              'ledger: pending inside played prefix needs postponement evidence')
+        out[index]={'prefix_rounds':prefix,'fixtures':rows,'deductions':[]}
+    return {'cutoff':ledger['cutoff'],'groups':[out[i] for i in sorted(out)]}
+
 def native_history_candidate(root, audit):
     """Compile a complete played phase into the existing adopt START vocabulary.
 
@@ -2021,6 +2245,13 @@ def operational_row(root,row,audit=None):
         audit['fields']['identity']='V'
     if tid.get('category')=='LEAGUE_DIVISION':
         try:
+            ledger=league_ledger(audit)
+            if ledger:
+                row['legacyLedgerCandidate']=ledger
+                ledger['averages']=ledger_averages(audit,ledger)
+        except (ValueError,KeyError,TypeError,IndexError,OSError,AttributeError) as exc:
+            row['legacyLedgerBlocker']=str(exc)
+        try:
             candidate=native_history_candidate(root,audit)
             if candidate is not None:
                 row['legacyNativeStartCandidate']=candidate
@@ -2110,7 +2341,43 @@ def _mixed_calendar_selftest():
         else:raise AssertionError('unsafe mixed calendar: '+defect)
 
 
+def _league_ledger_selftest():
+    audit={'world':'2627','country':'AAA','season':'2026','category':'LEAGUE_DIVISION',
+           'fields':{k:'V' for k in ('participants','july1','format','regulation')},
+           'sources':['https://example.org/league'],'format':{'teams':2,'rounds':2},
+           'participants':{'names':['A','B']},
+           'regulation':{'researchPoints':dict(status='V',win=3,draw=1,loss=0)},
+           'july1':{'cutoffDate':'2026-07-01',
+                    'matches':[dict(round=1,date='2026-06-30',home='A',away='B',score=[2,0])],
+                    'pending':[dict(round=2,date='2026-07-01',home='B',away='A')],
+                    'standings':[['A',1,1,0,0,2,0,3],['B',1,0,0,1,0,2,0]]}}
+    members=[({'club':k},{}) for k in ('9:7','9:8')]
+    reg={'table':{'points':[3,1,0]}}
+    before=deepcopy(audit)
+    group=exact_table_start(audit,league_ledger(audit),members,reg)['groups'][0]
+    assert group['prefix_rounds']==1 and group['fixtures'][0]['hg']==2
+    assert group['fixtures'][1]==dict(round=2,date='2026-07-01',home='9:8',away='9:7')
+    assert audit==before
+    for defect in ('P','pair','round','points','foreign','missing','alias','pending','order'):
+        bad=deepcopy(audit)
+        h=bad['july1']
+        ids=deepcopy(members)
+        if defect=='P': bad['fields']['july1']='P'
+        elif defect=='pair': h['pending'][0].update(home='A',away='B')
+        elif defect=='round': h['pending'][0]['round']=1
+        elif defect=='points': h['standings'][0][-1]=2
+        elif defect=='foreign': h['pending'][0]['away']='C'
+        elif defect=='missing': h['pending']=[]
+        elif defect=='alias': ids[1]=ids[0]
+        elif defect=='pending': h['pending'][0]['score']=[0,0]
+        elif defect=='order': h['matches'][0]['round'],h['pending'][0]['round']=2,1
+        try:exact_table_start(bad,league_ledger(bad),ids,reg)
+        except ValueError:pass
+        else:raise AssertionError('unsafe league programme: '+defect)
+
+
 def operational_selftest():
+    _league_ledger_selftest()
     _mixed_calendar_selftest()
     from tempfile import TemporaryDirectory
     from pathlib import Path

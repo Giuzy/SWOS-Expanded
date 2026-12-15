@@ -1,3 +1,7 @@
+## 15/12/2026 — Importatore v440, verifica PAR
+
+ISO su dossier e mappa. Honor 132 gare del solo Apertura. Intermedia 95 risultati e 1 pendente, 144 fixture da collegare. Metropolitana 96 e 8, 168 fixture da collegare. Nacional B 18 e altre 18 da collegare nella prima fase. Riscontrate 45 medie, nessuna promozione P→V. Esito Windows precedente in RG PART_07. Per misurare la pubblicazione usare il nuovo APPLY PAR e distinguere gli ID dei club dalle competizioni attive.
+
 ## 15/12/2026 — QA v440 e importatore
 
 Verificata build Windows v440 su 3c94ad4, 76 PASS importer, 5 warning GCC. Prova isolata successiva su Copa Paraguay 391, calendario riscontrato con 7 coppie mancanti. Stato P, nessuna nuova competizione pubblicata. Dettagli e limiti in DATA_COMPILER e RG PART_07. Prossimo passo recuperare abbinamenti e indici esatti, chiudere evidenze di regolamento, verificare APPLY e gate CE.

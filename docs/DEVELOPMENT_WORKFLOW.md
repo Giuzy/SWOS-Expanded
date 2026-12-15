@@ -1,3 +1,7 @@
+## 15/12/2026 — Controlli APPLY di paese
+
+Confrontare LEDGER TABLE, MEDIE RISCONTRATE e LEDGER CON ID CE con i conteggi della fonte. Il primo controlla gli incontri nominali, il secondo i totali storici e il terzo le chiavi dopo il binding. Verificare separatamente scritture K/R/C, rilettura e codice di uscita del batch. QA della base b75c9b7 in RG PART_07.
+
 ## 15/12/2026 — QA Windows v440 e verifica importatore
 
 Esito run 49655523010 e prove successive separati in RG PART_07. Per verificare una coppa con fasi miste eseguire il self-test importer, poi confrontare CALENDARIO MISTO con ledger, fonti, abbinamenti mancanti e slot nel checkout isolato. Controllare separatamente pubblicazione e gate CE. Il solo conteggio date non dimostra l'associazione fra slot e fixture.

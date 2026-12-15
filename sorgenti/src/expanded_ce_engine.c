@@ -323,6 +323,7 @@ typedef struct CePyramidRoute { uint32_t club; uint8_t home; } CePyramidRoute;
 typedef struct CePyramid {
     uint32_t family,annual,nroutes,nseed;
     uint32_t decider_two,decider_more,decider_again; /* on-demand definitions: level boundary = real match(es) */
+    uint8_t table_boundary; /* opt-in: full table criteria, neutral match for two, LOT for more */
     uint64_t hash;
     CePyramidRoute *routes;
     ExpCeAnnualSeedRow *seed;
@@ -8807,32 +8808,44 @@ static int pyramid_decide(const ExpandedUniversalRegistry *r,const ExpCeHost *ho
     uint32_t set[EXP_CE_MAX_ENTRANTS],rep,i,got=0u;
     int32_t jan=0;
     if(n>EXP_CE_MAX_ENTRANTS || need>n || slot>255u ||
-       !ExpandedWorld_DateToIndex((ExpandedWorldDate){season,12u,1u},&jan))return -1;
+       (!cfg->table_boundary && !ExpandedWorld_DateToIndex((ExpandedWorldDate){season,12u,1u},&jan)))return -1;
     memcpy(set,clubs,(size_t)n*sizeof *set);
     for(rep=0u;rep<256u;++rep) {
         const ExpCeDef *d;
         ExpCeEdition *e;
         ExpandedEditionKey key={0};
+        int32_t start=jan,expiry=jan+90;
         if(!need)return 1;
         if(need==n){for(i=0u;i<n;++i)out[got++]=set[i];return 1;}
         d=def_find(n==2u?cfg->decider_two:rep?cfg->decider_again:cfg->decider_more);
         if(!d || !d->on_demand || d->missing[0] || !d->nphases)return -1;
-        key.competition=(ExpandedCompetitionKey){world,d->id};key.start_day=jan;
+        if(cfg->table_boundary && (n!=2u || d->world!=world || d->nphases!=1u ||
+           d->phases[0].kind!=EXP_CE_PHASE_KNOCKOUT || !d->phases[0].neutral ||
+           d->phases[0].match.legs!=1u || !d->phases[0].match.needs_winner ||
+           !edition_start_day(d,season,&start) || !edition_expiry_day(d,season,start,&expiry) ||
+           expiry<start))return -1;
+        key.competition=(ExpandedCompetitionKey){world,d->id};key.start_day=start;
         key.sequence=(uint16_t)((slot<<8)|rep);
         e=ed_find(key);
         if(!e) {
-            if(!(e=ed_new(d,season,jan)))return -1;
+            if(cfg->table_boundary && (!r || r->scheduler.clock.day_index>start))return -1;
+            if(!(e=ed_new(d,season,start)))return -1;
             e->key.sequence=key.sequence;
             for(i=0u;i<n;++i)e->entrants[i]=(ExpCeEntrant){(ExpandedClubKey){world,set[i],EXP_PARTICIPANT_CLUB},
                 EXP_CE_SRC_LEAGUE_MEMBERS,0u,0u,(uint8_t)(i+1u),0u,cfg->family,0};
-            e->nentrants=n;e->participant_kind=EXP_PARTICIPANT_CLUB;e->expiry_day=jan+90;
+            e->nentrants=n;e->participant_kind=EXP_PARTICIPANT_CLUB;e->expiry_day=expiry;
             ed_log("EDITION_CREATED",e,"level on a boundary: decider");
             return 0;
         }
-        if(e->block)return -1;
+        if(e->block || (cfg->table_boundary && (e->year!=season || e->rules_hash!=d->rules_hash ||
+           e->nentrants!=2u || !ed_has_club(e,set[0]) || !ed_has_club(e,set[1]))))return -1;
         if(e->state<EXP_CE_ED_COMPLETED)return 0;
         if(n==2u) {
             if(e->nfinal!=2u || need!=1u)return -1;
+            if(cfg->table_boundary && (e->nentrants!=2u ||
+               !ed_has_club(e,set[0]) || !ed_has_club(e,set[1]) ||
+               e->final_order[0]==e->final_order[1] ||
+               !ed_has_club(e,e->final_order[0]) || !ed_has_club(e,e->final_order[1])))return -1;
             out[got++]=e->final_order[1];return 1;
         } else {
             ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
@@ -8870,6 +8883,29 @@ static int pyramid_boundary(const ExpandedUniversalRegistry *r,const ExpCeHost *
     memcpy(out,club,(size_t)lo*sizeof *out);
     return pyramid_decide(r,host,cfg,world,season,slot,club+lo,hi-lo,k-lo,out+lo);
 }
+/* Table criteria already resolved every inequality; only a terminal LOT
+ * class crossing the actual selection boundary is decisive. More than two
+ * retain the explicitly configured LOT order; exactly two play one neutral
+ * OG fixture. For promotion take its winner, for relegation its loser. */
+static int pyramid_table_boundary(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
+    const CePyramid *cfg,uint16_t world,uint16_t season,uint32_t slot,int up,
+    const uint32_t *club,const int64_t *val,uint32_t n,uint32_t k,uint32_t *out)
+{
+    uint32_t lo,hi,loser=0u;
+    int state;
+    if(!k || k>n)return -1;
+    if(k==n || val[k]!=val[k-1u]){memcpy(out,club,(size_t)k*sizeof *out);return 1;}
+    for(lo=k-1u;lo && val[lo-1u]==val[k-1u];--lo){}
+    for(hi=k+1u;hi<n && val[hi]==val[k-1u];++hi){}
+    if(hi-lo>2u){memcpy(out,club,(size_t)k*sizeof *out);return 1;}
+    if(hi-lo!=2u || k-lo!=1u)return -1;
+    state=pyramid_decide(r,host,cfg,world,season,slot,club+lo,2u,1u,&loser);
+    if(state!=1)return state;
+    if(loser!=club[lo] && loser!=club[lo+1u])return -1;
+    memcpy(out,club,(size_t)lo*sizeof *out);
+    out[lo]=up?(loser==club[lo]?club[lo+1u]:club[lo]):loser;
+    return 1;
+}
 /* the movement of one list of picks (division i) with real deciders on level boundaries */
 static int pyramid_picks_decided(const ExpandedUniversalRegistry *r,const ExpCeHost *host,const CePyramid *cfg,
     const ExpCeDef *d,const ExpCeEdition *e,uint32_t division,int up,const CePyramidPick *picks,uint32_t np,
@@ -8895,13 +8931,19 @@ static int pyramid_picks_decided(const ExpandedUniversalRegistry *r,const ExpCeH
         } else {
             const ExpCePhaseDef *ph=&d->phases[s->phase];
             ExpCeTableRow rows[EXP_CE_MAX_ENTRANTS];
-            if(ph->kind!=EXP_CE_PHASE_TABLE || !s->group || s->group>ph->groups ||
-               !ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(s->phase,s->group),&ph->table,
+            uint32_t classes[EXP_CE_MAX_ENTRANTS];
+            if(ph->kind!=EXP_CE_PHASE_TABLE || !s->group || s->group>ph->groups)return -1;
+            if(cfg->table_boundary){
+                if(!ExpCeTable_ComputeBoundary(r,e->key,EXP_CE_STAGE(s->phase,s->group),&ph->table,
+                   host?host->name_cmp:NULL,host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&n,classes))return -1;
+            }else if(!ExpCeTable_Compute(r,e->key,EXP_CE_STAGE(s->phase,s->group),&ph->table,
                    host?host->name_cmp:NULL,host?host->user:NULL,rows,EXP_CE_MAX_ENTRANTS,&n))return -1;
             for(j=0u;j<n;++j) {   /* promotion reads from the top, relegation from the bottom */
-                const ExpCeTableRow *x=&rows[up?j:n-1u-j];
+                const uint32_t index=up?j:n-1u-j;
+                const ExpCeTableRow *x=&rows[index];
                 club[j]=x->club.stable_club;
-                val[j]=up?-(int64_t)x->points:(int64_t)x->points;
+                val[j]=cfg->table_boundary?(up?(int64_t)classes[index]:-(int64_t)classes[index]):
+                       up?-(int64_t)x->points:(int64_t)x->points;
             }
         }
         if(!s->rank || s->rank>n)return -1;
@@ -8913,7 +8955,11 @@ static int pyramid_picks_decided(const ExpandedUniversalRegistry *r,const ExpCeH
             q=(o->kind==5u || up)?o->rank:n+1u-o->rank;
             if(q>k)k=q;
         }
-        state=pyramid_boundary(r,host,cfg,world,season,
+        if(cfg->table_boundary){
+            if(s->kind!=1u)return -1;
+            state=pyramid_table_boundary(r,host,cfg,world,season,
+                division*32u+(up?16u:2u)+s->group,up,club,val,n,k,got);
+        }else state=pyramid_boundary(r,host,cfg,world,season,
             division*32u+(up?16u:2u)+(s->kind==5u?8u:0u)+s->group,club,val,n,k,got);
         if(state<0)return state;
         if(!state){pending=1;continue;}   /* the other boundaries are decided at the same time */
@@ -8932,12 +8978,14 @@ static int pyramid_annual_decided(const ExpandedUniversalRegistry *r,const ExpCe
     int state=annual_average_rows(annual->key,cfg->seed,cfg->nseed,rows,&n);
     if(state!=EXP_CE_POOL_READY)return state==EXP_CE_POOL_WAIT?0:-1;
     for(pass=0u;pass<2u;++pass) {
-        for(i=0u,m=0u;i<n;++i) {
-            int64_t v;
-            uint32_t c=rows[i].club;
-            if(pass && c==out[0])continue;
-            if(!pass && !rows[i].played)return -1;
-            v=pass?(int64_t)rows[i].annual_points:(int64_t)rows[i].points*INT64_C(1000000000)/rows[i].played;
+        if(!pass){
+            uint32_t order[EXP_CE_MAX_ENTRANTS];
+            if(ExpCePool_AverageOrder(rows,n,order,val)!=EXP_CE_POOL_READY)return -1;
+            m=n;for(i=0u;i<n;++i)club[i]=rows[order[i]].club;
+        }else for(i=0u,m=0u;i<n;++i) {
+            const int64_t v=(int64_t)rows[i].annual_points;
+            const uint32_t c=rows[i].club;
+            if(c==out[0])continue;
             for(j=m;j && val[j-1u]>v;--j){val[j]=val[j-1u];club[j]=club[j-1u];}
             val[j]=v;club[j]=c;++m;
         }
@@ -13806,9 +13854,16 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
         if(mjson_find(o,ol,"$.annual_competition",&x,&xl)!=MJSON_TOK_INVALID &&
            !ranked_number(o,ol,"$.annual_competition",1u,UINT32_MAX,&cfg->annual))goto fail;
         if(mjson_find(o,ol,"$.deciders",&x,&xl)!=MJSON_TOK_INVALID){
-            if(!ranked_number(o,ol,"$.deciders.two",1u,UINT32_MAX,&cfg->decider_two) ||
-               !ranked_number(o,ol,"$.deciders.more",1u,UINT32_MAX,&cfg->decider_more) ||
-               !ranked_number(o,ol,"$.deciders.again",1u,UINT32_MAX,&cfg->decider_again))goto fail;
+            if(!ranked_number(o,ol,"$.deciders.two",1u,UINT32_MAX,&cfg->decider_two))goto fail;
+            if(mjson_find(o,ol,"$.deciders.policy",&x,&xl)!=MJSON_TOK_INVALID){
+                char policy[48];
+                if(mjson_get_string(o,ol,"$.deciders.policy",policy,sizeof policy)<=0 ||
+                   strcmp(policy,"TABLE_THEN_TWO_NEUTRAL_ELSE_LOT") || cfg->annual ||
+                   mjson_find(o,ol,"$.deciders.more",&x,&xl)!=MJSON_TOK_INVALID ||
+                   mjson_find(o,ol,"$.deciders.again",&x,&xl)!=MJSON_TOK_INVALID)goto fail;
+                cfg->table_boundary=1u;
+            }else if(!ranked_number(o,ol,"$.deciders.more",1u,UINT32_MAX,&cfg->decider_more) ||
+                     !ranked_number(o,ol,"$.deciders.again",1u,UINT32_MAX,&cfg->decider_again))goto fail;
             /* JSON competitions load after the native rows: checked when used */
         }
         i=0u;
@@ -13820,6 +13875,23 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
             if(div[i]->phases[0].groups>1u && div[i]->phases[0].pairing==EXP_CE_PAIR_LISTED && !cfg->keep_groups[i])goto fail;
             if(cfg->keep_groups[i] && (div[i]->phases[0].pairing!=EXP_CE_PAIR_LISTED || div[i]->phases[0].groups<2u))goto fail;
             if(cfg->nu[i]+cfg->nd[i]>div[i]->clubs)goto fail;
+            if(cfg->table_boundary){
+                uint32_t side,q;
+                for(side=0u;side<2u;++side){
+                    const CePyramidPick *p=side?cfg->down[i]:cfg->up[i];
+                    const uint32_t count=side?cfg->nd[i]:cfg->nu[i];
+                    /* The opt-in route supports one complete table per side and
+                     * consecutive decisive ranks, not mixed partial selections. */
+                    for(q=0u;q<count;++q){
+                        const ExpCePhaseDef *ph;
+                        if(p[q].kind!=1u)goto fail;
+                        ph=&div[i]->phases[p[q].phase];
+                        if(p[q].phase!=p[0].phase || p[q].group!=1u || ph->groups!=1u ||
+                           !ph->table.ntb || ph->table.tiebreak[ph->table.ntb-1u]!=EXP_CE_TB_LOT ||
+                           p[q].rank!=(side?div[i]->clubs-q:q+1u))goto fail;
+                    }
+                }
+            }
             ++i;
         }
         if(ro<0 || i!=4u || cfg->nu[0] || !cfg->nu[1] || !cfg->nu[2] || !cfg->nu[3] ||
@@ -13881,6 +13953,7 @@ static int pyramid_load(const char *arr,int al,uint16_t world)
             cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].total.points);cfg->hash=regional_hash_value(cfg->hash,cfg->seed[i].total.played);
         }
         if(cfg->decider_two){cfg->hash=regional_hash_value(cfg->hash,cfg->decider_two);cfg->hash=regional_hash_value(cfg->hash,cfg->decider_more);cfg->hash=regional_hash_value(cfg->hash,cfg->decider_again);}
+        if(cfg->table_boundary)cfg->hash=regional_hash_value(cfg->hash,cfg->table_boundary);
         if(!cfg->hash)cfg->hash=1u;
         for(i=0u;i<4u;++i){div[i]->regional_exchange_hash=cfg->hash;div[i]->rules_hash=def_hash(div[i]);}
     }
@@ -14058,6 +14131,13 @@ int ExpCe_LoadLeaguePostseasons(const char *json,int len,uint16_t world)
 int ExpCe_ValidatePostseasonLinks(uint16_t world)
 {
     uint32_t i,j;
+    for(i=0u;i<s_npyramid;++i)if(s_pyramid[i].table_boundary){
+        const ExpCeDef *d=def_find(s_pyramid[i].decider_two);
+        if(!d || d->world!=world || !d->on_demand || d->missing[0] ||
+           d->nphases!=1u || d->phases[0].kind!=EXP_CE_PHASE_KNOCKOUT ||
+           !d->phases[0].neutral || d->phases[0].match.legs!=1u ||
+           !d->phases[0].match.needs_winner)return 0;
+    }
     for(i=0u;i<s_npyramid;++i)if(s_pyramid[i].annual){
         const ExpCeDef *d=def_find(s_pyramid[i].annual);
         if(!d || d->world!=world || !d->annual_average_years || !d->annual_aggregate ||

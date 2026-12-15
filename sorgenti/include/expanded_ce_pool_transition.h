@@ -784,6 +784,66 @@ done:
 typedef struct ExpCePoolAverageRow {
     uint32_t club,points,played,annual_points;
 } ExpCePoolAverageRow;
+/* Exact multi-year averages, worst first. Equal fractions share a class;
+ * input order inside an equal class is NOT a sporting decision. Output
+ * indices/classes are written only after validating every input row. */
+static inline int ExpCePool_AverageOrder(const ExpCePoolAverageRow *rows,
+    uint32_t n,uint32_t *order,int64_t *classes)
+{
+    uint32_t i,j;
+    if(!rows || !n || !order || !classes)return EXP_CE_POOL_INVALID;
+    for(i=0u;i<n;++i){
+        if(!rows[i].club || !rows[i].played || rows[i].annual_points>rows[i].points)
+            return EXP_CE_POOL_INVALID;
+        for(j=0u;j<i;++j)if(rows[j].club==rows[i].club)return EXP_CE_POOL_INVALID;
+    }
+    for(i=0u;i<n;++i){
+        j=i;
+        while(j && (uint64_t)rows[order[j-1u]].points*rows[i].played>
+                    (uint64_t)rows[i].points*rows[order[j-1u]].played){
+            order[j]=order[j-1u];--j;
+        }
+        order[j]=i;
+    }
+    classes[0]=0;
+    for(i=1u;i<n;++i){
+        const ExpCePoolAverageRow *a=&rows[order[i-1u]],*b=&rows[order[i]];
+        classes[i]=classes[i-1u]+((uint64_t)a->points*b->played!=(uint64_t)b->points*a->played);
+    }
+    return EXP_CE_POOL_READY;
+}
+
+/* Conditional extra berth: ordinary winners are already certified by CE.
+ * The due flag must come from the source competition's edition cycle, NOT
+ * another clock. In a due year replace exactly the loser of the two-branch
+ * playoff with the separately verified real representative club. This is
+ * selection only: actual membership, affiliation, licence, source edition
+ * and pool/rollover must be checked by the existing CE transaction. */
+static inline int ExpCePool_ConditionalPromotions(const uint32_t *ordinary,
+    uint32_t n,uint32_t a,uint32_t b,int due,int source_complete,
+    uint32_t representative,uint32_t playoff_winner,uint32_t *out)
+{
+    uint32_t i,j,loser=UINT32_MAX;
+    if(!ordinary || !out || n<2u || a>=n || b>=n || a==b ||
+       (due!=0 && due!=1) || (source_complete!=0 && source_complete!=1))
+        return EXP_CE_POOL_INVALID;
+    for(i=0u;i<n;++i){
+        if(!ordinary[i])return EXP_CE_POOL_INVALID;
+        for(j=0u;j<i;++j)if(ordinary[j]==ordinary[i])return EXP_CE_POOL_INVALID;
+        if(due && representative && ordinary[i]==representative)return EXP_CE_POOL_INVALID;
+    }
+    if(!due){
+        if(representative || playoff_winner || source_complete)return EXP_CE_POOL_INVALID;
+    }else{
+        if(!source_complete || !representative || !playoff_winner)return EXP_CE_POOL_WAIT;
+        if(playoff_winner==ordinary[a])loser=b;
+        else if(playoff_winner==ordinary[b])loser=a;
+        else return EXP_CE_POOL_INVALID;
+    }
+    for(i=0u;i<n;++i)out[i]=i==loser?representative:ordinary[i];
+    return EXP_CE_POOL_READY;
+}
+
 static inline int ExpCePool_AverageAnnualDrops(const ExpCePoolAverageRow *rows,
     uint32_t n,int complete,uint32_t decider_average,uint32_t decider_annual,
     uint32_t out[2])

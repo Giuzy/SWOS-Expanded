@@ -71,5 +71,16 @@ int main(void) {
      assert(ExpMd_YouthRequired(&relief,3)==0u && ExpMd_YouthRequired(&relief,4)==0u);
      assert(ExpMd_YouthChangeAllowed(ExpMd_YouthRequired(&relief,1),2,0,0,0));
      assert(!ExpMd_YouthChangeAllowed(ExpMd_YouthRequired(&relief,1),2,1,0,0));}
+    {const ExpMdYouthSpan s[]={{0,45},{30,60},{75,90}};unsigned credit=999u;
+     uint32_t deduction=999u;
+     assert(ExpMd_YouthMinuteCredit(s,3u,90u,90u,1,&credit)==1 && credit==75u);
+     assert(ExpMd_YouthMinuteCredit(s,3u,90u,50u,1,&credit)==1 && credit==50u);
+     assert(ExpMd_YouthMinuteCredit(s,3u,90u,90u,0,&credit)==0 && credit==50u);
+     assert(ExpMd_YouthMinuteCredit(NULL,0u,90u,90u,1,&credit)==1 && credit==0u);
+     {const ExpMdYouthSpan bad[]={{80,91}};
+      assert(ExpMd_YouthMinuteCredit(bad,1u,90u,90u,1,&credit)==-1 && credit==0u);}
+     assert(ExpMd_YouthMinutePenalty(899u,900u,3u,0,&deduction)==0 && deduction==999u);
+     assert(ExpMd_YouthMinutePenalty(899u,900u,3u,1,&deduction)==1 && deduction==3u);
+     assert(ExpMd_YouthMinutePenalty(900u,900u,3u,1,&deduction)==1 && deduction==0u);}
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

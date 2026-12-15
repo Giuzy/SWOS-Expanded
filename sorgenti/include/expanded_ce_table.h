@@ -65,6 +65,14 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
                        const ExpCeTableRules *rules,
                        ExpCeNameCompare name_cmp,void *user,
                        ExpCeTableRow *rows,uint32_t capacity,uint32_t *used);
+/* Same standings and LOT order, plus the 1-based first rank of each
+ * equivalence class immediately BEFORE terminal LOT. The caller supplies
+ * capacity class entries. Requires terminal LOT; no fixtures or results written.
+ * Complete-stage/decisive-placement checks remain the lifecycle's responsibility. */
+int ExpCeTable_ComputeBoundary(const ExpandedUniversalRegistry *r,
+    ExpandedEditionKey edition,uint32_t stage,const ExpCeTableRules *rules,
+    ExpCeNameCompare name_cmp,void *user,ExpCeTableRow *rows,uint32_t capacity,
+    uint32_t *used,uint32_t *boundary_class);
 /* One exact regular table stage of an aggregate. The caller supplies the
  * expected complete fixture count from its certified competition format. */
 typedef struct ExpCeTableSource {

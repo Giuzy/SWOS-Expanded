@@ -273,8 +273,35 @@ static void average_annual_drops(void)
     puts("AVERAGE_ANNUAL_TWO_DROPS_ATOMIC=PASS");
 }
 
+static void exact_average_and_conditional(void)
+{
+    const ExpCePoolAverageRow rows[]={{1u,1u,UINT32_MAX,0u},
+        {2u,1u,UINT32_MAX-1u,0u},{3u,1u,2u,0u},{4u,2u,4u,0u}};
+    uint32_t order[4],out[3]={99u,99u,99u};
+    int64_t classes[4];
+    const uint32_t ordinary[]={101u,102u,201u};
+    assert(ExpCePool_AverageOrder(rows,4u,order,classes)==EXP_CE_POOL_READY);
+    assert(order[0]==0u && order[1]==1u && order[2]==2u && order[3]==3u);
+    assert(classes[0]==0 && classes[1]==1 && classes[2]==2 && classes[3]==2);
+    {ExpCePoolAverageRow bad[2]={{1u,1u,1u,0u},{2u,0u,0u,0u}};
+     order[0]=99u;assert(ExpCePool_AverageOrder(bad,2u,order,classes)==EXP_CE_POOL_INVALID && order[0]==99u);}
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,0,0u,0u,out)==EXP_CE_POOL_WAIT && out[0]==99u);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,0,0,0u,0u,out)==EXP_CE_POOL_READY);
+    assert(!memcmp(out,ordinary,sizeof out));
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,1,301u,102u,out)==EXP_CE_POOL_READY);
+    assert(out[0]==101u && out[1]==102u && out[2]==301u);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,1,301u,201u,out)==EXP_CE_POOL_READY);
+    assert(out[0]==101u && out[1]==301u && out[2]==201u);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,1,101u,201u,out)==EXP_CE_POOL_INVALID);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,1,301u,999u,out)==EXP_CE_POOL_INVALID);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,1,1,301u,0u,out)==EXP_CE_POOL_WAIT);
+    assert(ExpCePool_ConditionalPromotions(ordinary,3u,1u,2u,0,1,301u,201u,out)==EXP_CE_POOL_INVALID);
+    assert(out[0]==101u && out[1]==301u && out[2]==201u);
+}
+
 int main(void)
 {
+    exact_average_and_conditional();
     average_annual_drops();
     pyramid_fixed();
     fixed_pool_capacity();

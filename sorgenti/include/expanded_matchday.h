@@ -152,4 +152,34 @@ static inline int ExpMd_Build(const ExpMdCandidate *r,unsigned n,unsigned bench,
 {
     return ExpMd_BuildLimited(r,n,bench,NULL,out);
 }
+/* Verified presence intervals for eligible youth players. Half-open minute
+ * intervals, so overlap is credited once. The caller must certify player
+ * identity, birth cohort, nationality and actual complete match participation;
+ * a QUICK score or a nomination is not evidence of minutes. No result or
+ * disciplinary/season state is written here. 1 ready, 0 unknown, -1 invalid. */
+typedef struct ExpMdYouthSpan { uint16_t begin,end; } ExpMdYouthSpan;
+static inline int ExpMd_YouthMinuteCredit(const ExpMdYouthSpan *spans,unsigned n,
+    unsigned played_minutes,unsigned cap,int complete,unsigned *credit)
+{
+    unsigned i,minute,total=0u;
+    if(!credit || !played_minutes || played_minutes>UINT16_MAX ||
+       !cap || cap>played_minutes || (n && !spans) ||
+       (complete!=0 && complete!=1))return -1;
+    if(!complete)return 0;
+    for(i=0u;i<n;++i)if(spans[i].begin>=spans[i].end ||
+                         spans[i].end>played_minutes)return -1;
+    for(minute=0u;minute<played_minutes && total<cap;++minute)
+        for(i=0u;i<n;++i)if(spans[i].begin<=minute && minute<spans[i].end){++total;break;}
+    *credit=total;return 1;
+}
+/* Only a complete, validated campaign total can trigger the configured
+ * deduction. This is an evaluation, not a second standings writer. */
+static inline int ExpMd_YouthMinutePenalty(uint32_t credited,uint32_t minimum,
+    uint32_t points,int complete,uint32_t *deduction)
+{
+    if(!deduction || !minimum || !points || (complete!=0 && complete!=1))return -1;
+    if(!complete)return 0;
+    *deduction=credited<minimum?points:0u;return 1;
+}
+
 #endif

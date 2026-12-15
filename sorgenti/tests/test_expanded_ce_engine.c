@@ -2147,6 +2147,21 @@ int main(void)
         t3.tiebreak[2]=EXP_CE_TB_LOT;t3.ntb=3;
         assert(ExpCe_LeagueCompetitionId(1,1,0)!=0u);
         assert(ExpCeTable_Compute(r,fx[0].key.edition,1u,&t3,NULL,NULL,rows,4,&used));
+        {   /* Equal final criteria are visible even though LOT supplies display order. */
+            uint32_t classes[4];ExpCeTableRow ranked[4];
+            for(k=0u;k<6u;++k){r->ledger.entries[k].score.home=0u;r->ledger.entries[k].score.away=0u;}
+            assert(ExpCeTable_ComputeBoundary(r,fx[0].key.edition,1u,&t3,NULL,NULL,
+                   rows,4,&used,classes) && used==4u);
+            assert(ExpCeTable_Compute(r,fx[0].key.edition,1u,&t3,NULL,NULL,ranked,4,&used));
+            for(k=0u;k<4u;++k){assert(classes[k]==1u);assert(rows[k].club.stable_club==ranked[k].club.stable_club);}
+            r->ledger.entries[0].score.home=1u;
+            assert(ExpCeTable_ComputeBoundary(r,fx[0].key.edition,1u,&t3,NULL,NULL,
+                   rows,4,&used,classes) && used==4u);
+            assert(classes[0]==1u && classes[1]==2u && classes[2]==2u && classes[3]==4u);
+            t3.tiebreak[2]=EXP_CE_TB_NAME;
+            assert(!ExpCeTable_ComputeBoundary(r,fx[0].key.edition,1u,&t3,NULL,NULL,
+                    rows,4,&used,classes) && !used);
+        }
     }
     puts("TABLE_POINTS_AND_TIEBREAKS_FROM_RULES=PASS");
 

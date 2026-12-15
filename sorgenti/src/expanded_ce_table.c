@@ -133,6 +133,7 @@ typedef struct TbCtx {
     void *user;
     const ExpCeTableSource *sources;
     uint32_t nsources;
+    uint32_t *boundary_class; /* optional rank-equivalence before terminal LOT */
 } TbCtx;
 
 /* Select original fixture rows, never substitute keys or scores. */
@@ -387,6 +388,9 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
             values[k]=a?-(int64_t)a:INT64_MIN/2;   /* rank 1 first; unknown last */
         }
     } else if(tb==EXP_CE_TB_NAME || tb==EXP_CE_TB_LOT) {
+        /* Record the still-level segment before the terminal display/draw order. */
+        if(c->boundary_class && tb==EXP_CE_TB_LOT)
+            for(i=from;i<to;++i)c->boundary_class[i]=from+1u;
         /* total orders: insertion sort with the comparator directly */
         for(i=from+1u;i<to;++i) {
             ExpCeTableRow x=rows[i];
@@ -435,11 +439,12 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     free(values);
     return 1;
 }
-int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
+static int table_compute(const ExpandedUniversalRegistry *r,
                        ExpandedEditionKey edition,uint32_t stage,
                        const ExpCeTableRules *rules,
                        ExpCeNameCompare name_cmp,void *user,
-                       ExpCeTableRow *rows,uint32_t capacity,uint32_t *used)
+                       ExpCeTableRow *rows,uint32_t capacity,uint32_t *used,
+                       uint32_t *boundary_class)
 {
     TbCtx c={0};
     uint32_t i,n=0u,historical=0u,cross_history=0u;
@@ -450,7 +455,7 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
        r->fixture_count!=r->ledger.count ||
        !ExpCeRules_ValidateTable(rules,NULL))return 0;
     c.r=r;c.edition=edition;c.stage=stage;c.rules=rules;
-    c.name_cmp=name_cmp;c.user=user;
+    c.name_cmp=name_cmp;c.user=user;c.boundary_class=boundary_class;
     {   TbRows tr;uint32_t z;
     tb_rows(r,edition,stage,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {
@@ -587,10 +592,31 @@ int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
         rows[ai].opp_goals_for+=rows[hi].goals_for;
     }
     tb_rows_free(&tr);}
+    if(boundary_class)for(i=0u;i<n;++i)boundary_class[i]=i+1u;
     if(!rank_segment(&c,rows,0u,n,0u))return 0;
     for(i=0;i<n;++i)rows[i].rank=i+1u;
     *used=n;
     return 1;
+}
+int ExpCeTable_Compute(const ExpandedUniversalRegistry *r,
+                       ExpandedEditionKey edition,uint32_t stage,
+                       const ExpCeTableRules *rules,
+                       ExpCeNameCompare name_cmp,void *user,
+                       ExpCeTableRow *rows,uint32_t capacity,uint32_t *used)
+{
+    return table_compute(r,edition,stage,rules,name_cmp,user,rows,capacity,used,NULL);
+}
+int ExpCeTable_ComputeBoundary(const ExpandedUniversalRegistry *r,
+                       ExpandedEditionKey edition,uint32_t stage,
+                       const ExpCeTableRules *rules,
+                       ExpCeNameCompare name_cmp,void *user,
+                       ExpCeTableRow *rows,uint32_t capacity,uint32_t *used,
+                       uint32_t *boundary_class)
+{
+    if(used)*used=0u;
+    if(!boundary_class || !rules || !rules->ntb || rules->ntb>EXP_CE_MAX_TIEBREAK ||
+       rules->tiebreak[rules->ntb-1u]!=EXP_CE_TB_LOT)return 0;
+    return table_compute(r,edition,stage,rules,name_cmp,user,rows,capacity,used,boundary_class);
 }
 /* Merge the counters produced by the same per-match table rule, checking
  * arithmetic before publishing a completed aggregate. */

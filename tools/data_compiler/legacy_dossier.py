@@ -583,7 +583,7 @@ def standard_cup_phases(audit):
     return [{'kind':'KNOCKOUT','pairing':fmt['pairing'],'higher_home':home,'match':match}]
 
 
-def _phases(audit):
+def _phases(audit, opening=None):
     """Translate a verified explicit graph using the existing modular composer."""
     import blocks
     from normalize import cup_phase_match, weekdays, md
@@ -613,6 +613,11 @@ def _phases(audit):
     for i,src in enumerate(phases):
         _need(isinstance(src,dict),'format: invalid stage')
         phase=deepcopy(src)
+        if i==0 and opening:
+            for key in ('first_year_pairs','first_edition_tie_days'):
+                _need(key not in phase or phase[key]==opening[key],
+                      'history: conflicting first-edition '+key)
+                phase[key]=deepcopy(opening[key])
         kind=phase.pop('kind',phase.pop('core',None))
         if kind=='TABLE':
             part=audit.get('participants') or {}
@@ -658,8 +663,9 @@ def _phases(audit):
                 _need(cd['first_edition_days']==observed,'calendar: conflicting exact dates')
             else:
                 cd['first_edition_days']=observed
-        if isinstance(cd.get('first_edition_days'),list):
-            first_dates.extend(_calendar_year(x) for x in cd['first_edition_days'])
+        for exact in ('first_edition_days','first_edition_tie_days'):
+            if isinstance(cd.get(exact),list):
+                first_dates.extend(_calendar_year(x) for x in cd[exact])
         _need(isinstance(cd.get('window'),dict) and
               all(k in cd['window'] for k in ('first','last','weekdays','rest')),
               'calendar: complete window missing for phase '+str(i+1))
@@ -690,12 +696,122 @@ def _phases(audit):
               all(cd.get('first_edition_days') for cd in cal.values()))
     if (audit.get('season')=='2026' and not deferred) or any(d<date(2026,7,1) for d in first_dates):
         _need(_refs(audit,'july1') and isinstance(history,dict) and
-              any(k in history for k in ('historical','pre_start','table_start_history')),
+              any(k in history for k in ('historical','matches','pre_start','table_start_history')),
               'july1: verified pre-cutoff state/ledger required')
     else:
         _need((audit.get('fields') or {}).get('july1')=='NA' or _refs(audit,'july1'),
               'july1: opening applicability not verified')
     return compiled,{'phases':cal,'expiry':deepcopy(expiry)}
+
+
+def opening_ko_history(audit,part,members):
+    """Compile source fixtures for an already-started first DRAW/KO round.
+
+    Uses the existing CE first_year_pairs, first_edition_tie_days and
+    historical.club_start contract. No synthetic fixtures, no future scores.
+    The input is the source's exact tie-indexed ledger, not CE-shaped JSON.
+    Other historical shapes must keep their own independently verified route.
+    """
+    history=audit.get('july1')
+    if not isinstance(history,dict):
+        return None
+    raw=history.get('historical',history.get('matches'))
+    if raw is None:
+        return None
+    if isinstance(raw,list) and raw and all(isinstance(m,dict) and m.get('club_start') is True for m in raw):
+        return None  # already verified CE-shaped witness, existing route
+    _need(_refs(audit,'july1'),'july1: source fixture ledger not fully verified')
+    _need(set(history)<={'cutoff','cutoffDate','matches','historical','pending'},
+          'july1: extra history (e.g. group state) needs its own START module')
+    _need(history.get('cutoff','2026-07-01')=='2026-07-01',
+          'july1: wrong START cutoff')
+    fmt=audit.get('format') or {}
+    phases=fmt.get('phases',fmt.get('stages'))
+    _need(isinstance(phases,list) and phases and isinstance(phases[0],dict),
+          'july1: opening phase structure missing')
+    phase=phases[0]
+    _need(phase.get('kind',phase.get('core'))=='KNOCKOUT' and phase.get('pairing')=='DRAW' and
+          not any(phase.get(k) for k in ('parallel','byes','entry_only','qualifier_phases')),
+          'july1: opening DRAW/KO witness is not this phase type')
+    match=phase.get('match')
+    if match is None:
+        from normalize import cup_phase_match
+        match,gaps=cup_phase_match(phase.get('legs'),phase.get('matchRules'))
+        _need(not gaps,'july1: exact KO match rules missing')
+    _need(isinstance(match,dict) and match.get('legs')==1,
+          'july1: source-indexed opening history currently requires single-leg ties')
+    source_rows=part.get('entrants',part.get('names',part.get('participantNames')))
+    if source_rows is None and isinstance(part.get('participantUuids'),list):
+        source_rows=[{'uuid':u} for u in part['participantUuids']]
+    _need(isinstance(source_rows,list) and len(source_rows)==len(members),
+          'july1: source participant order not verified')
+    labels={}
+    opening_seeds=set()
+    for i,(label,(entry,rec)) in enumerate(zip(source_rows,members),1):
+        if entry.get('join_phase',0)!=0:
+            continue
+        opening_seeds.add(i)
+        names=[entry['club'],rec['team'].get('team_name'),rec.get('uuid')]
+        names.append(label if isinstance(label,str) else label.get('name') if isinstance(label,dict) else None)
+        for name in names:
+            if isinstance(name,str) and norm(name):
+                labels.setdefault(norm(name),set()).add(i)
+    _need(opening_seeds and len(opening_seeds)%2==0 and len(opening_seeds)<=64 and max(opening_seeds)<=255,
+          'july1: opening tie cardinality exceeds existing fixed-pair reader')
+    count=len(opening_seeds)//2
+    fragment=historical_facts(audit)
+    _need(fragment is not None and not fragment['unmapped'],
+          'july1: incomplete/conflicting source fixture ledger')
+    _need(fragment['results'] and len(fragment['results'])+len(fragment['pending'])==count,
+          'july1: one witnessed fixture for every opening tie required')
+    pairs,days,played={}, {}, []
+    seen=set()
+    for completed,rows in ((True,fragment['results']),(False,fragment['pending'])):
+        for m in rows:
+            tie=m.get('tie')
+            _need(type(tie) is int and 1<=tie<=count and tie not in pairs and
+                  type(m.get('phase',1)) is int and m.get('phase',1)==1,
+                  'july1: exact unique opening tie index required')
+            seeds=[]
+            for side in ('home','away'):
+                name=m.get(side)
+                hits=labels.get(norm(name),set()) if isinstance(name,str) else set()
+                _need(len(hits)==1,'july1: missing or ambiguous fixture club '+str(name))
+                seed=next(iter(hits))
+                _need(seed not in seen,'july1: opening club appears in more than one tie')
+                seen.add(seed);seeds.append(seed)
+            pairs[tie]=seeds
+            days[tie]=m['date']
+            if not completed:
+                continue
+            h,a=m['hg'],m['ag']
+            _need(h<=31 and a<=31,'july1: historical score exceeds CE club START reader')
+            out={'club_start':True,'year':2026,'phase':1,'tie':tie,'date':m['date'],
+                 'home':members[seeds[0]-1][0]['club'],'away':members[seeds[1]-1][0]['club'],
+                 'hg':h,'ag':a,'pre_start':True}
+            et=m.get('et',m.get('extraTime',False))
+            _need(type(et) is bool and ('et' not in m or 'extraTime' not in m or m['et']==m['extraTime'])
+                  and (not et or match.get('extra_time')==1),'july1: conflicting/unsupported extra time')
+            if et:out['et']=True
+            ps=m.get('pens',m.get('penalties'))
+            _need('pens' not in m or 'penalties' not in m or m['pens']==m['penalties'],
+                  'july1: conflicting penalty scores')
+            if ps is not None:
+                _need(h==a and match.get('penalties')==1 and isinstance(ps,list) and len(ps)==2 and
+                      all(type(x) is int and 0<=x<=99 for x in ps) and ps[0]!=ps[1],
+                      'july1: invalid penalty score')
+                out['pens']=ps
+            _need(h!=a or ps is not None,'july1: opening tie not decided')
+            if 'winner' in m:
+                side='home' if (h>a if h!=a else ps[0]>ps[1]) else 'away'
+                _need(isinstance(m['winner'],str) and labels.get(norm(m['winner']))=={seeds[0 if side=='home' else 1]},
+                      'july1: declared winner differs from score')
+            played.append(out)
+    _need(set(pairs)==set(range(1,count+1)) and seen==opening_seeds,
+          'july1: incomplete opening fixture membership')
+    return {'first_year_pairs':[pairs[i] for i in range(1,count+1)],
+            'first_edition_tie_days':[days[i] for i in range(1,count+1)],
+            'historical':sorted(played,key=lambda m:m['tie'])}
 
 
 def _cup_projection(root,row,audit):
@@ -724,7 +840,8 @@ def _cup_projection(root,row,audit):
     else:
         number,members=_members(root,audit['country'],part,fmt.get('teams'))
         first={'year':2026,'entrants':[e for e,_ in members]}
-    graph,calendar=_phases(audit)
+    opening=None if deferred else opening_ko_history(audit,part,members)
+    graph,calendar=_phases(audit,opening)
     reg=audit['regulation']
     _need(set(reg)<={'match','table','squad_limits','sources','ruleSource','status'},
           'regulation: additional rule not normalized')
@@ -785,6 +902,8 @@ def _cup_projection(root,row,audit):
             continue
         if obj:
             _need(_refs(audit,field) and isinstance(obj,dict),field+': reviewed structured evidence missing')
+            if field=='july1' and opening is not None:
+                obj={'historical':opening['historical']}
             if field=='table' and 'table' not in obj:
                 obj={'table':obj}
             if field in values:
@@ -982,12 +1101,24 @@ def historical_facts(audit):
             h,a=m['home'],m['away']
             _need(isinstance(h,str) and isinstance(a,str) and norm(h) and norm(a) and norm(h)!=norm(a),'invalid entrant names')
             scores=[]
+            awarded=m.get('status') in ('WALKOVER','AWARDED')
+            if 'awardedScore' in m:
+                _need(awarded,'awarded score without final awarded status')
+                scores.append(m['awardedScore'])
             for keys in (('homeGoals','awayGoals'),('hg','ag')):
                 if any(k in m for k in keys):
                     _need(all(k in m for k in keys),'incomplete score')
-                    scores.append([m[k] for k in keys])
+                    pair=[m[k] for k in keys]
+                    if awarded and 'awardedScore' in m and pair==[None,None]:
+                        continue
+                    scores.append(pair)
             if 'score' in m:scores.append(m['score'])
             _need(scores and all(isinstance(s,list) and len(s)==2 and all(type(x) is int and 0<=x<=255 for x in s) and s==scores[0] for s in scores),'invalid/conflicting score')
+            if awarded and 'awardedScore' in m:
+                _need(scores[0][0]!=scores[0][1] and not m.get('penalties') and not m.get('pens'),
+                      'invalid awarded result')
+                winner=h if scores[0][0]>scores[0][1] else a
+                _need('winner' not in m or m['winner']==winner,'awarded winner conflicts with score')
             key=(m.get('phase'),m.get('group'),m.get('round'),h,a,day)
             _need(key not in seen,'duplicate fixture')
             _need(m.get('status') not in ('SCHEDULED','POSTPONED','CANCELLED'),'non-final fixture with score')
@@ -1004,7 +1135,7 @@ def historical_facts(audit):
         pending=[]
     for i,m in enumerate(pending):
         try:
-            _need(isinstance(m,dict) and not any(k in m for k in ('homeGoals','awayGoals','hg','ag','score','winner','penalties')),'pending carries result or invalid record')
+            _need(isinstance(m,dict) and not any(k in m for k in ('homeGoals','awayGoals','hg','ag','score','awardedScore','winner','penalties','pens','et','extraTime')),'pending carries result or invalid record')
             _need(date.fromisoformat(m['date'])>=cutoff,'pending date before START')
             out['pending'].append(deepcopy(m))
         except (ValueError,TypeError,KeyError) as exc:
@@ -1270,6 +1401,55 @@ def operational_selftest():
             assert 'ceDefinitionCompilerInput' not in operational_row(root,row,unsafe)
         unsafe=deepcopy(deferred);unsafe['format']['phases'][0]['first_edition_days']=['2026-06-15']
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,unsafe)
+        # Raw source ledger -> actual CE definition input, not a second
+        # report or a pre-written historical CE object.
+        source=deepcopy(audit)
+        teamfile=base/'teams/T.json'
+        original=teamfile.read_text()
+        teams=json.loads(original)
+        teams['teams'] += [{'uuid':'u'+str(i),'team':{'country_number':22,'team_ordinal':i,'team_name':n,'league':0}}
+                           for i,n in ((2,'GAMMA'),(3,'DELTA'))]
+        teamfile.write_text(json.dumps(teams))
+        source['season']='2026'
+        source['participants']={'names':['ALPHA','BETA','GAMMA','DELTA'],'count':4}
+        source['format']={'teams':4,'phases':[
+            {'kind':'KNOCKOUT','pairing':'DRAW','match':{'legs':1,'penalties':1,'extra_time':0},
+             'window':{'first':'06-20','last':'07-05','weekdays':'SAT,SUN','rest':2}},
+            {'kind':'KNOCKOUT','pairing':'DRAW','match':{'legs':1,'penalties':1,'extra_time':0},
+             'window':{'first':'07-12','last':'07-12','weekdays':'SUN','rest':2},'first_edition_days':['2026-07-12']}]}
+        source['fields']['july1']='V'
+        source['july1']={'cutoffDate':'2026-07-01',
+            'historical':[{'tie':1,'phase':1,'date':'2026-06-20','home':'ALPHA','away':'BETA',
+                           'homeGoals':None,'awayGoals':None,'awardedScore':[3,0],'status':'WALKOVER','winner':'ALPHA'}],
+            'pending':[{'tie':2,'phase':1,'date':'2026-07-05','home':'GAMMA','away':'DELTA','status':'SCHEDULED'}]}
+        before=deepcopy(source)
+        result=operational_row(root,row,source)
+        got=result['ceDefinitionCompilerInput']
+        assert got['format']['phases'][0]['first_year_pairs']==[[1,2],[3,4]]
+        assert got['calendar']['phases']['0']['first_edition_tie_days']==['2026-06-20','2026-07-05']
+        assert got['july1']=={'historical':[{'club_start':True,'year':2026,'phase':1,'tie':1,
+            'date':'2026-06-20','home':'22:1','away':'22:2','hg':3,'ag':0,'pre_start':True}]}
+        assert source==before and operational_row(root,row,source)==result
+        penalty=deepcopy(source)
+        penalty['july1']['historical'][0]={'tie':1,'phase':1,'date':'2026-06-20','home':'ALPHA','away':'BETA',
+                                            'homeGoals':1,'awayGoals':1,'penalties':[4,5],'winner':'BETA'}
+        assert operational_row(root,row,penalty)['ceDefinitionCompilerInput']['july1']['historical'][0]['pens']==[4,5]
+        for field,value in (('winner','BETA'),('awardedScore',[0,0]),('homeGoals',1),
+                            ('date','2026-07-01'),('tie',2)):
+            invalid=deepcopy(source)
+            invalid['july1']['historical'][0][field]=value
+            assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
+        for field,value in (('home','ALPHA'),('away','UNKNOWN'),('awardedScore',[3,0]),('date','2026-06-30')):
+            invalid=deepcopy(source)
+            invalid['july1']['pending'][0][field]=value
+            assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
+        invalid=deepcopy(source)
+        invalid['fields']['july1']='P'
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
+        invalid=deepcopy(source)
+        invalid['format']['phases'][0]['first_edition_tie_days']=['2026-06-21','2026-07-05']
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
+        teamfile.write_text(original)
         history=deepcopy(audit)
         history.update(category='LEAGUE_DIVISION',season='2026')
         history['participants']['nativeBindings']=[

@@ -1,3 +1,7 @@
+## 15/12/2026 — v439: START mixed entry
+
+parse_ord_start / generate_ord_start / parse_start_ko / generate_start_ko: ramo indipendente entry_only LISTED usa join_phase verificato, DRAW KO indipendente usa fixed_pairs; nessuna dipendenza fittizia da risultati del ramo fratello. Stessi ledger/hash e writer. V438 QA 76 PASS, Windows SI; v439 C/Windows/GP/CAR NP. Vedi RG PART_07 v439 per prove e limiti.
+
 ## 15/12/2026 — v435, reader pool e witness storico
 ExpCeSharedPool_ReadReal/ReadExtra/CheckBound/ReadLook/Materialize: optional nativeBinding completo e verificato dal compiler, runtime non deduce persone da nomi. Preserva 16+EXTRA packed per slot, controlla UUID univoci e maglie, ammette TEST/RESERVE originali; coach buffer JSON 24B per campo TEAM 23B, nessun cambio ABI packed o CAR. Legacy pool senza binding non viene reinterpretato. Native match runner usa ExpCe_HistoricalResult, world-cycle mock non lo usava; correzione solo test con witness prima dell'archive. WC2026 PASS reale CE, static data PASS; GP/Windows/CAR reale NP. Dettagli RG v435.
 

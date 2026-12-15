@@ -5020,11 +5020,12 @@ static int generate_start_ko(const ExpandedUniversalRegistry *r,const ExpCeDef *
     const int drawn=p->pairing==EXP_CE_PAIR_DRAW && p->nfixed_pairs && e->year==d->first_year;
     const uint32_t nties=drawn?p->nfixed_pairs:p->nties;
     if((p->pairing!=EXP_CE_PAIR_SOURCES && !drawn) || p->match.legs<1u || p->match.legs>2u ||
-       p->byes || p->parallel || e->participant_kind!=EXP_PARTICIPANT_CLUB ||
+       p->byes || (p->parallel && (!p->entry_only || !drawn)) ||
+       e->participant_kind!=EXP_PARTICIPANT_CLUB ||
        n!=2u*nties || (start_ko_count(d,phase,e->year)!=(uint32_t)p->match.legs*nties &&
         p->ntie_days!=(uint32_t)p->match.legs*nties) ||
        !ExpandedWorld_DateToIndex((ExpandedWorldDate){e->year,7u,1u},&cutoff) ||
-       today!=cutoff || (phase && phase_complete(r,d,e,phase-1u)!=1))return 0;
+       today!=cutoff || (phase && !p->entry_only && phase_complete(r,d,e,phase-1u)!=1))return 0;
     for(tie=1u;tie<=nties;++tie)for(leg=0u;leg<p->match.legs;++leg) {
         const ExpCeHist *x=NULL;
         ExpandedClubKey a={0},b={0};
@@ -5059,7 +5060,7 @@ static int generate_start_ko(const ExpandedUniversalRegistry *r,const ExpCeDef *
                (g->f[i].home.stable_club==f.home.stable_club || g->f[i].away.stable_club==f.home.stable_club ||
                 g->f[i].home.stable_club==f.away.stable_club || g->f[i].away.stable_club==f.away.stable_club))return 0;
         /* each side met its previous-round match before this one */
-        if(phase)for(i=0u;i<r->fixture_count;++i) {
+        if(phase && !p->entry_only)for(i=0u;i<r->fixture_count;++i) {
             const ExpandedUniversalFixture *q=&r->fixtures[i];
             if(ExpandedEditionKey_Equal(q->key.edition,e->key) && EXP_CE_STAGE_PHASE(q->key.stage)==phase-1u &&
                (q->home.stable_club==f.home.stable_club || q->away.stable_club==f.home.stable_club ||
@@ -5151,7 +5152,7 @@ static int generate_ord_start(const CeOrdSeed *s,const ExpCeDef *d,ExpCeEdition 
     uint32_t sizes[EXP_CE_MAX_GROUPS],gi,i,j,needed=0u;
     int32_t days[2048];
     ExpCevReport report;
-    if((phase?today<s->cutoff:today!=s->cutoff) || s->ngroups!=ph->groups ||
+    if(((phase && !ph->entry_only)?today<s->cutoff:today!=s->cutoff) || s->ngroups!=ph->groups ||
        !form_groups(d,e,phase,ent,n,clubs,sizes,why,whylen))return 0;
     for(gi=0u;gi<s->ngroups;++gi) {
         const CeOrdGroup *gr=&s->groups[gi];
@@ -10725,7 +10726,8 @@ static int parse_start_ko(const char *x,int len,const ExpCeDef *d,ExpCeHist *h)
     /* SOURCES ties, or a draw whose real first-season pairs are listed */
     if(p->kind!=EXP_CE_PHASE_KNOCKOUT ||
        (p->pairing!=EXP_CE_PAIR_SOURCES && !(p->pairing==EXP_CE_PAIR_DRAW && p->nfixed_pairs)) ||
-       p->match.legs<1u || p->match.legs>2u || p->byes || p->parallel ||
+       p->match.legs<1u || p->match.legs>2u || p->byes ||
+       (p->parallel && (!p->entry_only || p->pairing!=EXP_CE_PAIR_DRAW)) ||
        mjson_get_number(x,len,"$.tie",&v)<=0 || v<1 ||
        v>(p->pairing==EXP_CE_PAIR_DRAW?p->nfixed_pairs:p->nties) || v!=(uint32_t)v)return 0;
     h->start_ko_tie=(uint16_t)v;
@@ -10742,6 +10744,7 @@ static int parse_start_ko(const char *x,int len,const ExpCeDef *d,ExpCeHist *h)
        a.stable_club==b.stable_club)return 0;
     {uint32_t found=0u;
      for(q=0u;q<d->nfirst;++q) {
+         if(p->entry_only && d->first[q].join_phase!=h->phase)continue;
          if(ExpandedClubKey_Equal(d->first[q].club,a))found|=1u;
          if(ExpandedClubKey_Equal(d->first[q].club,b))found|=2u;
      }
@@ -11199,12 +11202,16 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
     double z;
     if(mjson_get_number(json,len,"$.phase",&z)>0) {
         /* a later phase already under way at START; the first phase must be seeded before it */
-        if(z<1 || z>=d->nphases || z!=(double)(uint32_t)z || !ord_find(d->id,d->first_year))return 0;
+        if(z<1 || z>=d->nphases || z!=(double)(uint32_t)z)return 0;
         phase=(uint32_t)z;
+        /* Independent entry-only branches have their own first-edition
+         * membership, not qualifiers from an earlier ordinary TABLE. */
+        if(!d->phases[phase].entry_only && !ord_find(d->id,d->first_year))return 0;
     }
     ph=&d->phases[phase];
     if(d->world!=WORLD_2627 || d->origin!=EXP_CE_ORIGIN_JSON || (d->type!=0u && d->type!=2u) ||
        ph->kind!=EXP_CE_PHASE_TABLE || !ph->groups || ph->groups>EXP_CE_MAX_GROUPS ||
+       (ph->entry_only && (!phase || !ph->parallel || ph->pairing!=EXP_CE_PAIR_LISTED)) ||
        (ph->groups>1u && ph->pairing!=EXP_CE_PAIR_LISTED && ph->pairing!=EXP_CE_PAIR_POTS &&
         !(phase && ph->ncompose)) ||
        (ph->meetings!=1u && ph->meetings!=2u) || ph->joint_rounds || ph->gspec ||
@@ -11218,12 +11225,16 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
        mjson_find(json,len,"$.groups",&arr,&al)!=MJSON_TOK_ARRAY)return 0;
     x.def=d->id;x.year=d->first_year;x.ngroups=ph->groups;x.phase=(uint8_t)phase;
     x.deduction_hash=UINT64_C(14695981039346656037);
-    for(i=0u;!phase && i<d->nfirst;++i) {
+    for(i=0u;(!phase || ph->entry_only) && i<d->nfirst;++i) {
         const ExpCeEntrant *a=&d->first[i];
         const uint32_t g=ph->groups==1u?0u:(uint32_t)a->group-1u;
-        if(a->join_phase && ph->ngslot)continue;   /* enters later: not part of the played groups */
-        if(g>=x.ngroups || a->club.kind!=EXP_PARTICIPANT_CLUB ||
-           a->club.world!=d->world || a->join_phase)return 0;
+        if(ph->entry_only) {
+            if(a->join_phase!=phase)continue;
+        }else if(a->join_phase && (ph->ngslot ||
+                 (a->join_phase<d->nphases && d->phases[a->join_phase].entry_only)))continue;
+        if(g>=x.ngroups || sizes[g]>=EXP_CE_MAX_ENTRANTS ||
+           a->club.kind!=EXP_PARTICIPANT_CLUB || a->club.world!=d->world ||
+           a->join_phase!=phase)return 0;
         for(j=0u;j<i;++j)if(ExpandedClubKey_Equal(a->club,d->first[j].club))return 0;
         members[g][sizes[g]++]=a->club;
     }
@@ -11235,7 +11246,7 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
         uint8_t pairs[EXP_CE_MAX_ENTRANTS][EXP_CE_MAX_ENTRANTS]={{0}};
         uint8_t used[EXP_CE_MAX_ENTRANTS]={0};
         if(t!=MJSON_TOK_OBJECT || ng>=x.ngroups)OFAIL(1);
-        if(phase) {   /* the groups of a later phase come from results: its programme names them */
+        if(phase && !ph->entry_only) {   /* the groups of a later phase come from results: its programme names them */
             int mo=0,mk,mkl,mv,mvl,mt;
             const char *ma=NULL;int ml=0;
             if(mjson_find(o,vl,"$.fixtures",&ma,&ml)!=MJSON_TOK_ARRAY)OFAIL(2);
@@ -13557,7 +13568,9 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
             for(q=0u;q<d->nphases;++q) {
                 const uint32_t n=start_ko_count(d,q,d->first_year);
                 /* a partly played round needs a date for every tie still to play */
-                const uint32_t all=(uint32_t)d->phases[q].match.legs*d->phases[q].nties;
+                const ExpCePhaseDef *p=&d->phases[q];
+                const uint32_t all=(uint32_t)p->match.legs*
+                    (p->pairing==EXP_CE_PAIR_DRAW?p->nfixed_pairs:p->nties);
                 if(n && n!=all && d->phases[q].ntie_days!=all) {
                     snprintf(d->missing,sizeof d->missing,"historical club START KO: incomplete phase");break;
                 }

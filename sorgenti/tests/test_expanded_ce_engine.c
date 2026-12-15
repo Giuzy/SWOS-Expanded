@@ -1317,6 +1317,40 @@ static void test_club_start_ko_history(void)
     puts("CLUB_START_KO_HISTORY_EXACT_BRACKET_NO_REPLAY=PASS");
 }
 
+static void test_mixed_entry_start_history(void)
+{
+    static const char *const inputs[]={"{\"schema\":1,\"competitions\":[{\"id\":1508867,\"name\":\"MIXED ENTRY HISTORY TEST\",\"country\":23,\"type\":2,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"first_year_pairs\":[[1,2]],\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"06-20\",\"last\":\"06-30\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":1,\"pairing\":\"LISTED\",\"parallel\":true,\"entry_only\":true,\"qualify\":1,\"window\":{\"first\":\"06-20\",\"last\":\"07-10\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"qualifier_phases\":[1,2],\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-12\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1},{\"club\":\"23:5\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1}]},\"last_year\":2026,\"historical\":[{\"club_start\":true,\"year\":2026,\"phase\":1,\"tie\":1,\"date\":\"2026-06-21\",\"home\":\"23:1\",\"away\":\"23:2\",\"hg\":2,\"ag\":0,\"pre_start\":true}],\"table_start_history\":{\"phase\":1,\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":2,\"fixtures\":[{\"round\":1,\"home\":\"23:3\",\"away\":\"23:4\",\"date\":\"2026-06-20\",\"hg\":2,\"ag\":0},{\"round\":2,\"home\":\"23:5\",\"away\":\"23:3\",\"date\":\"2026-06-24\",\"hg\":0,\"ag\":1},{\"round\":3,\"home\":\"23:4\",\"away\":\"23:5\",\"date\":\"2026-07-03\"}],\"deductions\":[]}]}}]}","{\"schema\":1,\"competitions\":[{\"id\":1508867,\"name\":\"MIXED ENTRY HISTORY TEST\",\"country\":23,\"type\":2,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"first_year_pairs\":[[1,2]],\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"06-20\",\"last\":\"06-30\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"TABLE\",\"groups\":1,\"meetings\":1,\"pairing\":\"LISTED\",\"parallel\":true,\"entry_only\":true,\"qualify\":1,\"window\":{\"first\":\"06-20\",\"last\":\"07-10\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"DRAW\",\"higher_home\":1,\"qualifier_phases\":[1,2],\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-12\",\"last\":\"07-25\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1},{\"club\":\"23:5\",\"source\":\"VERIFIED\",\"group\":1,\"join_phase\":1}]},\"last_year\":2026,\"historical\":[{\"club_start\":true,\"year\":2026,\"phase\":1,\"tie\":1,\"date\":\"2026-06-21\",\"home\":\"23:1\",\"away\":\"23:2\",\"hg\":2,\"ag\":0,\"pre_start\":true}],\"table_start_history\":{\"phase\":1,\"cutoff\":\"2026-07-01\",\"groups\":[{\"prefix_rounds\":2,\"fixtures\":[{\"round\":1,\"home\":\"23:3\",\"away\":\"23:2\",\"date\":\"2026-06-20\",\"hg\":2,\"ag\":0},{\"round\":2,\"home\":\"23:5\",\"away\":\"23:3\",\"date\":\"2026-06-24\",\"hg\":0,\"ag\":1},{\"round\":3,\"home\":\"23:4\",\"away\":\"23:5\",\"date\":\"2026-07-03\"}],\"deductions\":[]}]}}]}"};
+    uint32_t k;
+    for(k=0u;k<2u;++k){
+        const ExpCeEdition *e;
+        uint32_t i,past=0u,waiting=0u;
+        ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+        s_ran_n=s_et=s_pens=s_dupes=0u;
+        assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},128u));
+        assert(ExpCe_LoadJsonDefinitions(inputs[k],(int)strlen(inputs[k]),WORLD_2627,"mixed-entry-start.json")==1);
+        assert(ExpCe_Definition(1508867u));
+        if(k){assert(ExpCe_Definition(1508867u)->missing[0]);continue;}
+        assert(!ExpCe_Definition(1508867u)->missing[0]);
+        assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));run_until(D(2026,7,1));
+        e=edition_of(1508867u,2026);
+        assert(e && !e->block && R()->fixture_count==4u && !s_ran_n);
+        for(i=0u;i<R()->fixture_count;++i){
+            const ExpandedUniversalFixture *f=&R()->fixtures[i];
+            const ExpandedFixtureLedgerEntry *l=&R()->ledger.entries[i];
+            if(f->day_index<D(2026,7,1)){
+                ExpandedFixtureScore score;
+                assert(l->state==EXP_FIXTURE_PLAYED && (l->score.flags&EXP_CE_SCORE_START_HISTORY));
+                assert(ExpCe_HistoricalResult(f,&score));++past;
+            }else{assert(l->state==EXP_FIXTURE_SCHEDULED);++waiting;}
+        }
+        assert(past==3u && waiting==1u);
+        run_until(D(2026,7,26));e=edition_of(1508867u,2026);
+        assert(e && !e->block && e->state>=EXP_CE_ED_COMPLETED && s_ran_n==2u && !s_dupes);
+    }
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("MIXED_ENTRY_START_HISTORY_NO_REPLAY=PASS");
+}
+
 static void test_ord_start_history(void)
 {
     static const char *const inputs[]={
@@ -1646,6 +1680,7 @@ int main(void)
     test_native_graph_start();
     test_ord_start_history();
     test_club_start_ko_history();
+    test_mixed_entry_start_history();
     test_joint_start_history();
     test_joint_fixed_recovery();
     test_joint_rounds();

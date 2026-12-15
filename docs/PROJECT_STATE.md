@@ -1,3 +1,7 @@
+## 15/12/2026 — v439, avanzamento parziale PAR
+
+v438 QA Windows verde (76 PASS, cinque warning, EXE verificato), nessun APPLY paese. v439 source: storico START di rami indipendenti TABLE/KO, test aggiunto non eseguito. Non dichiarare Paraguay giocabile: restano compilazione del dossier misto, movimento condizionale e sanzioni giovani. APPLY PAR richiesto in CI sul commit, risultato da verificare. Vedi RG PART_07.
+
 ## 15/12/2026 — v435, QA WC e conversione società
 Conversione TEAM/EXTRA↔SHARED_POOL implementata nel rilascio annuale revisionato; round-trip memoria 3018 club/81817 record, UUID/packed/metadata identici, 665 club con TEST/RESERVE preesistenti preservati. Non certifica identità reali né sostituisce delta K/R/C verificato e gate. Inserter64 PASS, C statico 266 definizioni PASS, WC2026 104/48 e archivio senza blocco verificati nel CE reale (OG/disco mock); full biennale reale timeout e blocco indipendente 13107458. Nessuna nuova annata reale, Windows/GP/CAR NP. WAL label EXTRA corretta, coordinate legacy upgrade su prova esatta, caso Sobemap/Miziyawa da riconciliare (Béja già al cutoff, capienza piena e UUID incerti). Prossimo: gate completo e importazione reale multistato. RG PART_07 e DATA_COMPILER.
 

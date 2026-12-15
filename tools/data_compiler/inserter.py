@@ -334,14 +334,14 @@ def conversion_report(e, approved=()):
     return ['        CONVERSIONE CE, MANCA: ' + m for m in missing]
 
 
-def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None, row_overrides=None):
+def run_competitions(mode, match, apply, approved_partial, years, out, league_audit=None, audit=None, country_scope=None, source_audit=None, row_overrides=None, frozen=None):
     import source_coverage
     source_lines, assessments = source_coverage.report(ROOT,match,'C',country_scope)
     out.extend(source_lines)
     if source_audit is not None:
         source_audit.extend(assessments)
     NEW_IDS.clear()  # a session can verify/apply different selections; never retain uncommitted IDs
-    plan, registered = candidate_registration.register(ROOT, match, apply=apply, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None)
+    plan, registered = candidate_registration.register(ROOT, match, apply=apply, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None, frozen=frozen if not apply else None)
     out.append('RESULT CATALOGO | identita revisionate=%d | registrate nella ricerca=%d | da registrare=%d | crosswalk da verificare=%d' %
                (len(plan), registered, sum(e['status']=='REGISTERABLE' for e in plan),
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
@@ -354,7 +354,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     import promotion_modules
     out.extend(promotion_modules.report(ROOT, match))
     countries = {e['country'] for e in plan}
-    for cc, name, cat, why in candidate_registration.unrecognized(ROOT, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None):
+    for cc, name, cat, why in candidate_registration.unrecognized(ROOT, country=country_scope if country_scope and re.fullmatch('[A-Z]{3}',country_scope) else None, frozen=frozen if not apply else None):
         if match(world='2627', country=cc, confederation='NATIONAL',
                  key=candidate_registration.identity_key(cc, cat, name or '?'), name=name):
             out.append('    NON RICONOSCIUTA %s | %s | %s' % (cc, name, why))
@@ -1281,12 +1281,14 @@ def execute_operation(mode, choice, a, audit=None):
     comp_rows = []
     heading('ELABORAZIONE - ' + label)
     converted = None
+    frozen = {}
     row_overrides = {}
     # Exact-country previews and batches can use read-time projection without writing sources.
     if country_scope:
         import gap_exchange
         if 'C' in domains:
-            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply and audit is None, row_overrides=row_overrides)
+            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply and audit is None, row_overrides=row_overrides, frozen_out=frozen)
+            out.extend(gap_exchange.compiler_inputs(ROOT, converted))
             out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
                        (len(converted), changed, 'aggiornati' if apply else 'proposti'))
             if audit is None:
@@ -1305,7 +1307,7 @@ def execute_operation(mode, choice, a, audit=None):
             audit.append('catalogue gate failed: ' + catalogue)
     elif 'C' in domains:
         comp_rows = run_competitions(mode, match, apply, approved, max(1, min(a.years, 70)), out, audit=audit,
-                                     country_scope=country_scope, row_overrides=row_overrides)
+                                     country_scope=country_scope, row_overrides=row_overrides, frozen=frozen or None)
     if 'K' in domains and 'C' not in domains and not catalogue:
         run_new_clubs(mode, match, apply, out, audit=audit, country_scope=country_scope, years=max(2,min(a.years,70)))
     if 'R' in domains and 'C' not in domains:

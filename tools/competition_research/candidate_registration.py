@@ -48,14 +48,20 @@ def rejection(a, cc):
     return None
 
 
-def unrecognized(root, country=None):
+def unrecognized(root, country=None, *, frozen=None):
     """[(country, name, category, reason)] of competition audits that are NOT reviewed identities: never silent."""
     base = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates'
     out = []
     for path in ([base / (country + '.json')] if country else sorted(base.glob('*.json'))):
-        if not path.is_file():
+        if frozen is not None:
+            if country is None or path.stem!=country or not isinstance(frozen.get('dossier'),dict):
+                raise ValueError('Frozen unrecognized scope mismatch')
+            dossier=frozen['dossier']
+        elif path.is_file():
+            dossier=raw(path)
+        else:
             continue
-        for a in raw(path).get('pilotResearchAudits', []):
+        for a in dossier.get('pilotResearchAudits', []):
             if a.get('category') in CATEGORIES:
                 why = rejection(a, path.stem)
                 if why:
@@ -328,7 +334,7 @@ def inventory_record(row):
              'candidateRegistration': row['candidateRegistration']}]
 
 
-def register(root, match, apply=False, country=None):
+def register(root, match, apply=False, country=None, *, frozen=None):
     """Return the same plan in verification and apply; apply changes only research.
 
     The matrix and INDEX are updated in the existing recoverable checkpoint.
@@ -340,7 +346,9 @@ def register(root, match, apply=False, country=None):
     cache = root / 'tools/competition_research/cache/strict_online'
     journal = cache / 'publication_pending.json'
     if not apply:
-        return classify(reviewed(root, match, country=country), read_matrix(mp)), 0
+        return classify(reviewed(root, match, country=country, frozen=frozen), read_matrix(mp)), 0
+    if frozen is not None:
+        raise ValueError('Frozen preview is not an apply transaction')
     with writer_lock(cache / 'publication.lock'):
         recover(root, journal)
         matrix, index, coverage = read_matrix(mp), raw(ip), raw(cp)

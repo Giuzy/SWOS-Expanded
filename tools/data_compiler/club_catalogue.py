@@ -1,6 +1,7 @@
 """Read-only K catalogue projection, sharing the bookmark scope and identity matcher.
 No new database, no promotion of observations, no native writer."""
 from collections import Counter, defaultdict
+from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
 import json
@@ -43,6 +44,7 @@ def source_map(cp, code, target, aliases):
     from fm_roster_source import norm
     own = cp.data.get('efemResearch', {}).get(code, {})
     clubs = {}
+    efem_observations = {}
     for key, row in own.items():
         cid = str(row.get('id', ''))
         name = selected(row, 'name')
@@ -53,11 +55,13 @@ def source_map(cp, code, target, aliases):
                     and uid(v.get('url',''), 'clubs') == cid]
             if urls:
                 clubs[cid] = (urls[0], name, observed_field_names(row))
+                efem_observations[cid] = deepcopy(row.get('fields', {}))
     efem = allowed_clubs(cp, code, target, clubs, aliases)
     fm, conflict = {}, set()
     fm_fields = defaultdict(set)
+    fm_observations = defaultdict(list)
     for url, snapshots in cp.data.get('fmResearch', {}).get(code, {}).items():
-        for record in snapshots.values():
+        for snapshot_key, record in snapshots.items():
             ev = record.get('bookmarkEvidence') or {}
             cid, name = str(record.get('id','')), record.get('name')
             if (ev.get('schema') != FM_SCHEMA or not fm_route(url, 'clubs', cid)
@@ -71,10 +75,23 @@ def source_map(cp, code, target, aliases):
             if (str(profile.get('uid'))==cid and fm_route(profile.get('url'),'clubs',cid)
                     and norm(profile.get('sourceTitle',''))==norm(name)):
                 observed.append(profile)
-            if any(str(staff.get('clubUid'))==cid and staff.get('kind')=='coach'
-                   and present(staff.get('name')) for staff in ev.get('staff',[])
-                   if isinstance(staff,dict)):
+            staff_rows = [staff for staff in ev.get('staff',[]) if isinstance(staff,dict)
+                          and str(staff.get('clubUid'))==cid and staff.get('kind')=='coach'
+                          and present(staff.get('name'))]
+            if staff_rows:
                 observed.append({'coachObservation':True})
+            # Preserve exact club observations, not merely the field names.
+            # Squad/player records remain in the existing R source store.
+            source_ref = ['fmResearch',code,url,snapshot_key]
+            for obj in observed:
+                # The raw club and separately validated profile carry every
+                # observed club field; R owns player and squad material.
+                fields = {k:deepcopy(v) for k,v in obj.items()
+                          if k not in ('profile','players','squad','coachObservation')}
+                if fields:
+                    fm_observations[cid].append({'url':url,'sourceRef':source_ref,'fields':fields})
+            if staff_rows:
+                fm_observations[cid].append({'url':url,'sourceRef':source_ref,'staff':deepcopy(staff_rows)})
             fm_fields[cid].update(observed_field_names(record,observed))
             fm[cid] = (url, name, sorted(fm_fields[cid]))
     fm = {cid: v for cid, v in fm.items() if cid not in conflict}
@@ -83,7 +100,9 @@ def source_map(cp, code, target, aliases):
     for provider, allowed, records in (('EFEM',efem,clubs),('FM',fma,fm)):
         for cid, labels in allowed.items():
             for label in labels:
-                result[label][provider] = {'id':cid, 'name':records[cid][1], 'url':records[cid][0], 'observedFields':records[cid][2]}
+                result[label][provider] = {'id':cid, 'name':records[cid][1], 'url':records[cid][0],
+                    'observedFields':records[cid][2],
+                    'observations':deepcopy(efem_observations[cid] if provider=='EFEM' else fm_observations[cid])}
     return result
 
 
@@ -117,7 +136,8 @@ def project(code, target, sources, packets_by_name, match):
         else:
             state = 'IDENTITA_FONTE_DA_RICONCILIARE'
         rows.append({'country':code,'key':key,'name':name,'state':state,
-                     'sources':observed,'packetKey':attached['identity']['key'] if attached else None,
+                     'sources':observed,'researchRefs':deepcopy(t.get('researchRefs',[])),
+                     'packetKey':attached['identity']['key'] if attached else None,
                      'requiredK':{k:status.get(k,'NO REVIEWED PACKET') for k in REQUIRED},
                      'unreviewedFields':gaps if not present else []})
     return rows
@@ -166,6 +186,33 @@ def load(root, match, records, country_scope=None):
     return result
 
 
+def coach_observation(sources):
+    """Preserve coach names as P drafts; never select a conflicting appointment."""
+    from fm_roster_source import norm
+    names, refs = {}, []
+    for provider, source in sources.items():
+        observations = source.get('observations', {})
+        if provider == 'EFEM' and isinstance(observations,dict):
+            candidates = [(o.get('value'),o.get('url') or source['url'])
+                          for o in observations.get('manager',[]) if isinstance(o,dict)]
+        elif provider == 'FM' and isinstance(observations,list):
+            candidates = [(staff.get('name'),obs.get('url') or source['url'])
+                          for obs in observations for staff in obs.get('staff',[]) if isinstance(staff,dict)]
+        else:
+            candidates = []
+        for name,url in candidates:
+            if isinstance(name,str) and norm(name) and name.strip().casefold() not in ('unknown','n/a','-','none','not available'):
+                names.setdefault(norm(name),name.strip())
+                ref={'url':url,'ref':provider+':club:'+source['id']+':coach observation'}
+                if ref not in refs:refs.append(ref)
+    if len(names)==1:
+        return {'state':'P','value':{'name':next(iter(names.values())),'coachId':None},'sources':refs}
+    if names:
+        return {'state':'?','unmapped':['conflicting coach observations; appointment not selected'],
+                'sources':refs}
+    return None
+
+
 def recognize(rows, records):
     """Project exact scoped provider associations into incomplete K packets.
 
@@ -198,7 +245,12 @@ def recognize(rows, records):
                        'identity': {'state': 'P', 'value': {'country': row['country'], 'name': row['name']},
                                     'sources': src}},
             'researchEvidence': deepcopy(row['sources']),
+            'researchTargetRefs': deepcopy(row.get('researchRefs',[])),
             'provenance': {'producer': 'club_catalogue:scoped_source_association'}})
+        coach = coach_observation(row['sources'])
+        if coach is not None:
+            p['fields']['coach'] = coach
+        packets.validate(p)
         status = packets.field_status(p)
         row.update(state='PACCHETTO_INCOMPLETO', packetKey=k,
                    requiredK={n: status[n] for n in REQUIRED},
@@ -210,6 +262,8 @@ def recognize(rows, records):
 def details(row):
     lines = ['K CATALOGO %s %s [%s]: %s' %
              (row['country'],row['name'],row['key'],row['state'])]
+    for ref in row.get('researchRefs',[]):
+        lines.append('  TARGET DOSSIER: '+ref['file']+'#/'+ '/'.join(ref['path'])+' | '+ref['scope'])
     for provider, source in sorted(row['sources'].items()):
         lines.append('  EVIDENZA %s %s %s (%s)' % (provider,source['id'],source['name'],source['url']))
         lines.append('  CAMPI OSSERVATI %s (NON CONVERTITI IN V K): %s' %
@@ -281,5 +335,13 @@ def selftest():
     alpha = next(r for r in recognized if r['name'] == 'Alpha')
     assert alpha['requiredK']['name'] == 'PUBLISHABLE' and alpha['requiredK']['kit'] == 'NO DATA'
     assert not recognize(dup, [])[1]
+    observed = deepcopy(evidence['Alpha'])
+    observed['EFEM']['observations']={'manager':[{'value':'Jane Coach','url':'https://efem.club/clubs/42-alpha'}]}
+    observed['FM']={'id':'42','url':'https://example.org','name':'Alpha',
+                    'observations':[{'staff':[{'name':'Jane Coach'}]}]}
+    assert coach_observation(observed)['value']['name']=='Jane Coach'
+    assert coach_observation(observed)['state']=='P'
+    observed['FM']['observations'][0]['staff'][0]['name']='Other Coach'
+    assert coach_observation(observed)['state']=='?'
     assert (target,evidence,packet)==before
     print('PASS K catalogue: native/pool, nominal targets, scoped source packets, review and immutability')

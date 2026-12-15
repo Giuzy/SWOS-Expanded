@@ -105,6 +105,45 @@
           "apfGeneralRulesBlock1_20261209",
           "rules",
           "continental"
+        ],
+        "participants.nativeBindings": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "binding",
+          "native"
+        ],
+        "july1.cutoffDate": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "cutoff"
+        ],
+        "july1.counts": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "counts"
+        ],
+        "july1.exceptions": [
+          "aperturaPreStartLedgerBlock3_20261209",
+          "exceptions"
+        ],
+        "july1.averageHistory": [
+          "intermediaAndHonorAveragesBlock6_20261209",
+          "honorAverages"
+        ],
+        "roundDates.clausuraProfile": [
+          "clausuraAndIntermediaDateProfilesBlock12_20261209",
+          "clausura"
+        ],
+        "competitionDays.sourceProgramme": [
+          "poolIdentityAndCalendarEvidenceBlock10_20261209",
+          "calendar",
+          "honor"
+        ],
+        "regulation.researchSubstitutions": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "substitution"
+        ],
+        "regulation.researchYouthAmendment": [
+          "cupAndInterligasRulesBlock2_20261209",
+          "youthAmendment"
         ]
       },
       "sources": [
@@ -234,6 +273,32 @@
           "apfGeneralRulesBlock1_20261209",
           "rules",
           "youth"
+        ],
+        "july1.averageHistory": [
+          "intermediaAveragesAndSpecificRulesBlock8_20261209",
+          "intermedia"
+        ],
+        "july1.counts": [
+          "intermediaAndHonorAveragesBlock6_20261209",
+          "intermedia",
+          "counts"
+        ],
+        "roundDates.dateProfile": [
+          "clausuraAndIntermediaDateProfilesBlock12_20261209",
+          "intermedia"
+        ],
+        "competitionDays.sourceProgramme": [
+          "cupAndInterligasRulesBlock2_20261209",
+          "intermedia"
+        ],
+        "regulation.researchSubstitutions": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "substitution"
+        ],
+        "regulation.researchYouthAmendment": [
+          "cupAndInterligasRulesBlock2_20261209",
+          "youthAmendment"
         ]
       },
       "sources": [
@@ -362,6 +427,43 @@
           "apfGeneralRulesBlock1_20261209",
           "rules",
           "youth"
+        ],
+        "july1.averageHistory": [
+          "metroAveragesAndUFIGeneralRulesBlock9_20261209",
+          "metro"
+        ],
+        "july1.averageReconciliation": [
+          "metroAverageConflictResolutionBlock11_20261209",
+          "cutoff2026"
+        ],
+        "july1.counts": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "metro",
+          "counts"
+        ],
+        "july1.exceptions": [
+          "metroCutoffAndPrimeraCPoolBlock7_20261209",
+          "metro",
+          "exceptions"
+        ],
+        "roundDates.additionalEvidence": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "calendar",
+          "metro"
+        ],
+        "competitionDays.sourceProgramme": [
+          "poolIdentityAndCalendarEvidenceBlock10_20261209",
+          "calendar",
+          "metro"
+        ],
+        "regulation.researchSubstitutions": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "substitution"
+        ],
+        "regulation.researchYouthAmendment": [
+          "cupAndInterligasRulesBlock2_20261209",
+          "youthAmendment"
         ]
       },
       "sources": [
@@ -436,6 +538,34 @@
         "movement.approvedCycle": [
           "paraguayBiennialPromotionApprovalAndClosure20261209",
           "fixedCycle"
+        ],
+        "format.phaseDetails": [
+          "nacionalBPreStartBlock5_20261209",
+          "format"
+        ],
+        "roundDates.additionalEvidence": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "calendar",
+          "nacional"
+        ],
+        "regulation.specificEvidence": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "rules",
+          "nacional2026"
+        ],
+        "regulation.ufiGeneral": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "rules",
+          "ufiGeneral"
+        ],
+        "regulation.finalReview": [
+          "geminiFinalEvidenceClosure20261209",
+          "specificRules",
+          "nacionalB"
+        ],
+        "movement.ufiPoolEvidence": [
+          "poolIdentityAndCalendarEvidenceBlock10_20261209",
+          "ufiPool"
         ]
       },
       "sources": [
@@ -494,6 +624,29 @@
           "selectionRegistry",
           "initialGameCandidate",
           "reserve"
+        ],
+        "format.historicalAndNationalEvidence": [
+          "poolIdentityAndCalendarEvidenceBlock10_20261209",
+          "interligas",
+          "national2026Rule"
+        ],
+        "roundDates.stageEvidence": [
+          "paraguayFinalSelectionAndCycleHandoff20261209",
+          "calendar"
+        ],
+        "regulation.specificEvidence": [
+          "residualRuleCalendarAndBindingAudit20261209",
+          "rules",
+          "interligas"
+        ],
+        "regulation.finalReview": [
+          "geminiFinalEvidenceClosure20261209",
+          "specificRules",
+          "interligas"
+        ],
+        "movement.approvedCycle": [
+          "paraguayBiennialPromotionApprovalAndClosure20261209",
+          "fixedCycle"
         ]
       },
       "sources": [
@@ -571,6 +724,44 @@
           "copaCalendarAndCutoffBlock4_20261209",
           "calendar",
           "dateProfile"
+        ],
+        "format.phaseDetails": [
+          "cupAndInterligasRulesBlock2_20261209",
+          "cup"
+        ],
+        "participants.ufiEntrants": [
+          "pyramidCrosscheck20261209",
+          "cupUfiEntrants"
+        ],
+        "roundDates.phase2Slots": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "calendar",
+          "phase2Slots"
+        ],
+        "roundDates.round32Slots": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "calendar",
+          "round32Slots"
+        ],
+        "roundDates.thirdPlaceCorrection": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "calendar",
+          "thirdPlaceCorrection"
+        ],
+        "regulation.finalReview": [
+          "geminiFinalEvidenceClosure20261209",
+          "specificRules",
+          "copa2026"
+        ],
+        "regulation.historical2023": [
+          "geminiFinalEvidenceClosure20261209",
+          "specificRules",
+          "copa2023"
+        ],
+        "qualification.researchAllocation": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "continental"
         ]
       },
       "sources": [
@@ -628,6 +819,21 @@
           "cups",
           "supercopa",
           "qualification"
+        ],
+        "roundDates.revisedAnnouncement": [
+          "copaCalendarAndCutoffBlock4_20261209",
+          "calendar",
+          "supercopa"
+        ],
+        "regulation.historicalAndSpecificEvidence": [
+          "intermediaAveragesAndSpecificRulesBlock8_20261209",
+          "specificRules",
+          "supercopa"
+        ],
+        "regulation.finalReview": [
+          "geminiFinalEvidenceClosure20261209",
+          "specificRules",
+          "supercopa"
         ]
       },
       "sources": [

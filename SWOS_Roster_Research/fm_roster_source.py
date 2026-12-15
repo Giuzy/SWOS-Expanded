@@ -459,7 +459,12 @@ def dossier_research_targets(root,refs,only=None):
             names.append(name)
         if len(names)!=ref['count'] or len({norm(name) for name in names})!=len(names):
             raise ValueError('Dossier research count/identity mismatch: '+country+' '+ref['group'])
-        result.extend({'country':country,'name':name,'group':ref['group']} for name in names)
+        # A nominal target is itself a collected fact. Retain the exact source
+        # pointer; a provider UID or native identity is a separate binding.
+        result.extend({'country':country,'name':name,'group':ref['group'],
+                       'researchRef':{'file':'SWOS_Roster_Research/results_2627/competition_candidates/'+country+'.json',
+                                      'path':list(ref['keys']),'shape':ref['shape'],'name':name,
+                                      'scope':'NOMINAL_RESEARCH_TARGET'}} for name in names)
     return result
 
 
@@ -553,10 +558,14 @@ def plan(root,out,national,index,only=None):
         key=norm(row["name"])
         matches=[t for t in targets.values() if norm(t["name"])==key]
         if matches:
-            for t in matches:t["researchPriority"]=0
+            for t in matches:
+                t["researchPriority"]=0
+                if row.get('researchRef'):
+                    t.setdefault('researchRefs',[]).append(row['researchRef'])
             continue
         targets["research:"+key]={"name":row["name"],"players":[],"testSlots":0,
-                                 "researchPriority":0,"researchGroup":row["group"]}
+                                 "researchPriority":0,"researchGroup":row["group"],
+                                 "researchRefs":[row['researchRef']] if row.get('researchRef') else []}
     apply_bookmark_aliases(root,countries,only)
     return countries
 

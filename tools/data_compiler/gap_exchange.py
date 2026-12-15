@@ -234,7 +234,7 @@ def attach(row,audit):
     sport['sources']['matchOverride']='; '.join(sorted(set(refs)))
 
 
-def prepare(root,country,apply=False,*,row_overrides=None):
+def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
     """One existing research transaction, before any game publication."""
     root=Path(root).resolve()
     country_data.scope(country,'2627')
@@ -318,6 +318,9 @@ def prepare(root,country,apply=False,*,row_overrides=None):
                 if rid is not None:
                     row_overrides[rid]=deepcopy(unique(rows,lambda r:r['row']==rid))
         dossier['pilotResearchAudits']=unrelated+[a for _,a in converted.values()]
+        if frozen_out is not None:
+            import evidence_links
+            frozen_out.update(dossier=deepcopy(dossier),links=evidence_links.load(root,country))
         pending={}
         data=encode(dossier)
         if raw is None or json.loads(raw.decode('utf-8-sig'))!=dossier:
@@ -331,6 +334,53 @@ def prepare(root,country,apply=False,*,row_overrides=None):
     with writer_lock(cache/'publication.lock'):
         recover(root,journal)
         return process()
+
+
+def compiler_inputs(root, converted):
+    """Run the existing evidence adapters on every mapped audit, including
+    unregistered identities. No new CE ID, approval or publication is made."""
+    from normalize import _reviewed_audits
+    import evidence_ce
+    lines = []
+    normalized = 0
+    for target, (rid, audit) in converted.items():
+        name = audit.get('name', target)
+        try:
+            result = _reviewed_audits(audit)
+            normalized += 1
+            present = sorted(result['research'])
+            lines.append('C INPUT %s | row=%s | campi con valori=%s | puntatori=%d | decisioni=%s' %
+                         (name, rid, ','.join(present) or '-', len(audit.get('legacySourcePointers',{})),
+                          ','.join(sorted(audit.get('legacyApprovedDecisionRefs',{}))) or '-'))
+            if result['values']:
+                lines.append('  VALORI CE PARZIALI (non approvati): '+json.dumps(result['values'],ensure_ascii=False,sort_keys=True))
+            if audit.get('category') == 'LEAGUE_DIVISION':
+                entrants = []
+                part = audit.get('participants')
+                if isinstance(part,dict) and part.get('nativeBindings'):
+                    _, members = legacy_dossier._members(Path(root),audit['country'],part)
+                    entrants = [entry['club'] for entry,_ in members]
+                    lines.append('  BINDING TEAM ESATTI: %d' % len(entrants))
+                candidate = legacy_dossier.native_history_candidate(Path(root),audit)
+                if candidate is not None:
+                    fixtures = candidate['table_start_history']['groups'][0]['fixtures']
+                    lines.append('  START FRAMMENTO COMPILATO: %d gare | %d UUID | fonte=%s | NON ATTIVATO' %
+                                 (len(fixtures),len(candidate['participantUuids']),candidate['sourceState']))
+                entry = dict(audit,key=target,auditPayloads=[audit])
+                definition, missing = evidence_ce.convert(entry,entrants,0)
+                for why in missing:
+                    lines.append('  CONTRATTO CE: '+why)
+                if definition is not None:
+                    lines.append('  DEFINIZIONE CANDIDATA: richiede binding, approvazione operativa e gate.')
+            if rid is None:
+                lines.append('  IDENTITA CE: non assegnata; dati fonte mantenuti, nessun ID inventato.')
+            for field, reasons in sorted(result['unmapped'].items()):
+                for reason in reasons:
+                    lines.append('  %s: %s' % (field,reason))
+        except (ValueError,KeyError,TypeError,IndexError,OSError,AttributeError) as exc:
+            lines.append('C INPUT %s | normalizzazione parziale/bloccata: %s' % (name,exc))
+    lines.append('C INPUT TOTALI: %d/%d audit passati al normalizzatore (non READY)' % (normalized,len(converted)))
+    return lines
 
 
 def gap_log(root,country,converted,results=(),classify_result=None):

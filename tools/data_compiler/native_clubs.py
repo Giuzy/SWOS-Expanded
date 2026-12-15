@@ -415,6 +415,15 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         name = (f.get('name') or {}).get('value') or p['identity']['name']
         cc = p['identity']['country']
         cname = wps.country_name(cc)
+        if p.get('provenance',{}).get('producer') == 'club_catalogue:scoped_source_association':
+            # A source-matched nominal draft has not established native identity.
+            # The legacy global substring index may find a homonym, but must
+            # never turn that into an already-native verdict or migration.
+            status = pk.field_status(p)
+            need = [n for n in ('name','identity','kit','coach','roster') if status.get(n)!='PUBLISHABLE']
+            lines.append('BLOCKED %s: source draft requires exact reviewed native binding/fields%s' %
+                         (name, ': '+', '.join('%s=%s' % (n,status.get(n)) for n in need) if need else ''))
+            continue
         hit = idx.get(re.sub(r'[^a-z0-9]+', '', name.lower()))
         if hit and p.get('homonym') and cname and norm_country(hit[1].get('country_name')) != norm_country(cname)                 and hit[1].get('country') not in GUEST_FILES:
             hit = None                      # a declared homonym of another country is not this club
@@ -666,6 +675,19 @@ def _selftest_body():
                           'tactics': {'state': 'V', 'value': {'tactics': 5, 'basis': 'test'}, 'sources': src}},
                'provenance': {'producer': 'selftest'}}
         pk.validate(pkt)
+        from copy import deepcopy
+        # Regression: even an apparent existing native name cannot skip the
+        # source identity gate, and a draft can never mutate TEAM or coaches.
+        draft = deepcopy(pkt)
+        draft['identity']['name'] = draft['fields']['name']['value'] = 'LIBERTAD'
+        draft['fields']['identity']['state'] = 'P'
+        draft['provenance']['producer'] = 'club_catalogue:scoped_source_association'
+        draft_plan = {}
+        draft_db = deepcopy(db)
+        draft_lines, draft_written = plan_and_apply('2627', [(None,draft)], draft_db, False,
+                                                   files={'CAM':gf}, planned=draft_plan)
+        assert not draft_plan and draft_written==0 and draft_db==db
+        assert any('source draft requires exact reviewed native binding' in line for line in draft_lines)
         before = {'teams': []}
         # Different packet keys can still collide at the packed 16-character
         # club name, or target the same existing guest UUID/raw club.

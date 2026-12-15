@@ -580,6 +580,7 @@ def _reviewed_audits(audits, field_states=None):
     source_refs = [{'url': u, 'ref': 'pilotResearchAudit:' + str(audit.get('name') or '')}
                    for u in sources]
     states = field_states if field_states is not None else (audit.get('fields') or {})
+    source_states = {k:audit.get('fields',{}).get(k,'?') for k in states}
 
     # Preserve the reviewed structures in a field-addressable research view.
     # These are not CE values where native IDs or exact executable rules are absent.
@@ -588,10 +589,12 @@ def _reviewed_audits(audits, field_states=None):
         value = audit.get(field)
         if isinstance(value, (dict, list, str, int, float, bool)):
             research[field] = json.loads(json.dumps(value, ensure_ascii=False))
-        state = states.get(field, '?')
+        state = source_states.get(field, audit.get('fields',{}).get(field,'?'))
         if state not in ('V', 'NA'):
             unmapped.setdefault(field, []).append('evidenza revisionata ' + str(state) +
                                                   ': non certificabile come valore CE completo')
+        elif states.get(field,'?') not in ('V','NA'):
+            unmapped.setdefault(field, []).append('evidenza fonte '+state+'; contratto operativo non ancora verificato')
 
     # Exact existing CE match fields, not phase-dependent approximations.
     regulation = audit.get('regulation') or {}

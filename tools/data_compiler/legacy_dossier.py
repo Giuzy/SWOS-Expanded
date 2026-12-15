@@ -387,6 +387,28 @@ def _members(root, cc, part, expected=None):
         logical=idx.ce_key(key)
         _need(logical not in local,'participants: ambiguous logical club slot '+logical)
         local[logical]=rec
+    # Exact historical research-to-native crosswalks are already available in
+    # some dossiers. Resolve by UUID and raw country/ordinal, not display-name
+    # similarity, and re-check the live TEAM before using a single binding.
+    bindings=part.get('nativeBindings')
+    if bindings is not None:
+        _need(isinstance(bindings,list) and len(bindings)==len(rows)
+              and all(isinstance(r,str) for r in rows),'participants: invalid explicit binding coverage')
+        by_label={}
+        for b in bindings:
+            _need(isinstance(b,dict) and b.get('status')=='TEAM_EXTRA_JOIN_VERIFIED_NOT_RUNTIME_CE'
+                  and isinstance(b.get('club'),str) and isinstance(b.get('uuid'),str)
+                  and b.get('country')==n and type(b.get('teamOrdinal')) is int
+                  and b['teamOrdinal']>=0 and b['club'] not in by_label,
+                  'participants: invalid reviewed native crosswalk')
+            key='club:%d:%d'%(b['country'],b['teamOrdinal']+1)
+            rec=local.get(key)
+            _need(rec is not None and rec['uuid']==b['uuid']
+                  and rec['team'].get('team_name')==b.get('nativeName'),
+                  'participants: native binding changed '+b['club'])
+            by_label[b['club']]={'uuid':b['uuid'],'club':key[5:]}
+        _need(set(by_label)==set(rows),'participants: native crosswalk label mismatch')
+        rows=[by_label[label] for label in rows]
     result=[]
     for raw in rows:
         item={'name':raw} if isinstance(raw,str) else raw
@@ -708,6 +730,83 @@ def _league_projection(root,row,audit):
     return row
 
 
+def native_history_candidate(root, audit):
+    """Compile a complete played phase into the existing adopt START vocabulary.
+
+    Independently validate a real UUID crosswalk, result totals, dates and
+    standings. Only historical complete round-robin phases are supported here;
+    future fixtures, deductions, later phases and lifecycle remain separate.
+    The returned fragment is a candidate, not an approval or published history.
+    """
+    from datetime import date
+    from collections import Counter
+    if audit.get('category')!='LEAGUE_DIVISION':
+        return None
+    part, history = audit.get('participants') or {}, audit.get('july1') or {}
+    if not isinstance(part,dict) or not part.get('nativeBindings') or not isinstance(history,dict):
+        return None
+    if not (history.get('matches') and history.get('standings') and history.get('cutoffDate')):
+        return None
+    _need(_refs(audit,'participants'),'participants: source membership not verified')
+    points=(audit.get('regulation') or {}).get('researchPoints') or {}
+    _need(points.get('status')=='V' and all(type(points.get(k)) is int and points[k]==v for k,v in (('win',3),('draw',1),('loss',0))),
+          'history: verified 3/1/0 scoring rule missing')
+    number,members=_members(root,audit['country'],part)
+    labels=part['names']
+    names={label:rec['team']['team_name'] for label,(_,rec) in zip(labels,members)}
+    _need(len(set(names.values()))==len(names),'history: duplicate native name')
+    cutoff=date.fromisoformat(history['cutoffDate'])
+    _need(cutoff==date(2026,7,1),'history: wrong START cutoff')
+    matches=history['matches']
+    _need(isinstance(matches,list) and len(labels)>1 and len(labels)%2==0,'history: unsupported full table')
+    n=len(labels)
+    totals={k:[0,0,0,0,0,0,0] for k in labels}
+    pairs,rounds,seen_day,seen_round=Counter(),{},set(),set()
+    status=Counter()
+    for x in matches:
+        home,away=x['home'],x['away']
+        day=date.fromisoformat(x['date'])
+        rnd,hg,ag=x['round'],x['homeGoals'],x['awayGoals']
+        _need(home in names and away in names and home!=away and day<cutoff
+              and type(rnd) is int and rnd>0
+              and type(hg) is int and type(ag) is int and 0<=hg<=255 and 0<=ag<=255,
+              'history: invalid historical fixture')
+        _need(x.get('status') in ('COMPLETED','COMPLETED_RESCHEDULED','AWARDED'),
+              'history: non-final result')
+        status[x['status']]+=1
+        for label,gf,ga in ((home,hg,ag),(away,ag,hg)):
+            _need((label,day) not in seen_day and (label,rnd) not in seen_round,
+                  'history: date or round collision')
+            seen_day.add((label,day));seen_round.add((label,rnd))
+            t=totals[label];t[0]+=1;t[1 if gf>ga else 2 if gf==ga else 3]+=1
+            t[4]+=gf;t[5]+=ga;t[6]+=3 if gf>ga else 1 if gf==ga else 0
+        pairs[frozenset((home,away))]+=1
+        rounds.setdefault(rnd,[]).append(x['date'])
+    _need(len(pairs)==n*(n-1)//2 and len(set(pairs.values()))==1,'history: incomplete pair coverage')
+    meetings=next(iter(pairs.values()))
+    _need(1<=meetings<=4 and set(rounds)==set(range(1,meetings*(n-1)+1))
+          and all(len(ds)==n//2 for ds in rounds.values()),'history: incomplete full phase')
+    standings=history['standings']
+    _need(isinstance(standings,list) and len(standings)==n
+          and all(isinstance(r,list) and len(r)==8 and r[0] in totals and r[1:]==totals[r[0]] for r in standings)
+          and len({r[0] for r in standings})==n,'history: source table differs from ledger')
+    start={'year':2026,'cutoff':cutoff.isoformat(),'names':names,'meetings':meetings,
+           'prefixRounds':len(rounds),'results':deepcopy(matches),
+           'roundDates':[{'round':r,'dates':sorted(ds)} for r,ds in sorted(rounds.items())]}
+    # Reuse the production START compiler, not a second sports engine.
+    import adopt
+    notes=[]
+    keys,typed=adopt.league_programme(root,number,start,notes)
+    _need(len(keys)==n and len(typed['groups'])==1
+          and len(typed['groups'][0]['fixtures'])==len(matches)
+          and all('hg' in x and 'ag' in x for x in typed['groups'][0]['fixtures']),
+          'history: START compiler lost a historical result')
+    return {'nativeCountry':number,'participantUuids':[rec['uuid'] for _,rec in members],
+            'start':start,'table_start_history':typed,'sourceState':audit['fields'].get('july1','?'),
+            'resultStatuses':dict(status),'exceptions':deepcopy(history.get('exceptions',[])),
+            'scope':'PARTIAL_NATIVE_START_NOT_APPROVAL_OR_RUNTIME'}
+
+
 def operational_row(root,row,audit=None):
     """Read-time projection; existing verified compiler inputs have priority."""
     from pathlib import Path
@@ -731,6 +830,13 @@ def operational_row(root,row,audit=None):
         return row
     if any(row.get(k) for k in ('ceDefinitionCompilerInput','cupResearchInput','seededCupResearchInput')):
         return row
+    if tid.get('category')=='LEAGUE_DIVISION':
+        try:
+            candidate=native_history_candidate(root,audit)
+            if candidate is not None:
+                row['legacyNativeStartCandidate']=candidate
+        except (ValueError,KeyError,TypeError,IndexError,OSError,AttributeError) as exc:
+            row['legacyNativeStartBlocker']=str(exc)
     try:
         if tid['category']=='LEAGUE_DIVISION':
             return _league_projection(root,row,audit)
@@ -809,4 +915,31 @@ def operational_selftest():
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
         bad=deepcopy(audit);bad['season']='2026'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
-    print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, negative gates')
+        history=deepcopy(audit)
+        history.update(category='LEAGUE_DIVISION',season='2026')
+        history['participants']['nativeBindings']=[
+            {'status':'TEAM_EXTRA_JOIN_VERIFIED_NOT_RUNTIME_CE','club':n,'uuid':'u'+str(i),
+             'country':22,'teamOrdinal':i,'nativeName':n} for i,n in enumerate(('ALPHA','BETA'))]
+        history['regulation']['researchPoints']={'status':'V','win':3,'draw':1,'loss':0}
+        history['fields']['july1']='P'
+        history['july1']={'cutoffDate':'2026-07-01',
+            'matches':[{'round':1,'date':'2026-06-01','home':'ALPHA','away':'BETA','homeGoals':1,'awayGoals':0,'status':'COMPLETED'},
+                       {'round':2,'date':'2026-06-08','home':'BETA','away':'ALPHA','homeGoals':0,'awayGoals':0,'status':'COMPLETED'}],
+            'standings':[['ALPHA',2,1,1,0,1,0,4],['BETA',2,0,1,1,0,1,1]]}
+        c=native_history_candidate(root,history)
+        assert c['sourceState']=='P' and len(c['table_start_history']['groups'][0]['fixtures'])==2
+        for field in ('uuid','date','points'):
+            bad=deepcopy(history)
+            if field=='uuid':
+                bad['participants']['nativeBindings'][0]['uuid']='wrong'
+            elif field=='date':
+                bad['july1']['matches'][0]['date']='2026-07-01'
+            else:
+                bad['regulation']['researchPoints']['win']=2
+            try:
+                native_history_candidate(root,bad)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('unsafe history accepted: '+field)
+    print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, historical fragment and negative gates')

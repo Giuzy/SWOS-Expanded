@@ -796,6 +796,13 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
             new_only_keys = {p['identity']['key'] for _, p in derived}
             approved_keys = {p['identity']['key'] for _, p in derived
                              if str((p['fields'].get('coach', {}).get('value') or {}).get('name', '')).startswith('COACH TBD ')}
+        if club_dir is None:
+            import club_catalogue
+            catalogue = club_catalogue.load(ROOT,match,chosen,country_scope)
+            catalogue_lines, catalogue_issues = club_catalogue.report(catalogue)
+            out.extend(catalogue_lines)
+            if audit is not None:
+                audit.extend(catalogue_issues)
         lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged,
                                               approved_placeholder_keys=approved_keys, new_only_keys=new_only_keys)
         lines = approval_notes + lines
@@ -887,6 +894,8 @@ def main():
     import country_batch
     country_batch.selftest()
     verified_inputs.selftest()
+    import club_catalogue
+    club_catalogue.selftest()
     catalogue_selection_selftest()
     bindings.selftest()
     import promotion_modules

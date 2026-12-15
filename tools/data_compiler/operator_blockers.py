@@ -173,9 +173,14 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
         for line in out:
             print(line)
     elif domain=='K':
-        folder=packet_root/'2627'/'clubs'
+        import re
         import verified_inputs
-        ok,bad=verified_inputs.load(root,'club')
+        import club_catalogue
+        exact=re.fullmatch(r'paese ([A-Z]{3})',label)
+        scope=exact.group(1) if exact else None
+        ok,bad=verified_inputs.load(root,'club',countries={scope} if scope else None)
+        for row in club_catalogue.load(root,match,ok,scope):
+            items.append((row['name']+' | '+row['country']+' / '+row['state'],('club_catalogue',row)))
         for path,p in ok:
             ident=p['identity']
             if p['domain']=='club' and match(world=p['world'],country=ident.get('country'),confederation=None,key=ident['key'],name=ident.get('name')):
@@ -221,6 +226,9 @@ def show(root, packet_root, selection, previous, run_competitions, run_new_clubs
                 lines=league_lines(dp.run_target(item[1],item[2]))
             except (ValueError,KeyError,TypeError,OSError) as exc:
                 lines=['BLOCCO: '+str(exc)]
+        elif kind=='club_catalogue':
+            import club_catalogue
+            lines=club_catalogue.details(item[1])
         elif kind=='club':
             p=item[1]
             ident=p['identity']

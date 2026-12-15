@@ -906,6 +906,8 @@ def main():
     club_catalogue.selftest()
     import source_coverage
     source_coverage.selftest()
+    import gap_exchange
+    gap_exchange.selftest()
     import stats
     stats.selftest()
     catalogue_selection_selftest()
@@ -1237,6 +1239,17 @@ def execute_operation(mode, choice, a, audit=None):
     out = ['INSERIMENTO domini=%s modo=%s selezione=%s scrittura=%s' % (''.join(domains), mode, label, 'SI' if apply else 'NO')]
     comp_rows = []
     heading('ELABORAZIONE - ' + label)
+    converted = None
+    # Manual exact-country operations only: batch/bookmark preview guards stay read-only.
+    if country_scope and audit is None:
+        import gap_exchange
+        if 'C' in domains:
+            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply)
+            out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
+                       (len(converted), changed, 'aggiornati' if apply else 'proposti'))
+            out.append('LACUNE TXT: ' + str(gap_exchange.gap_log(ROOT, country_scope, converted)))
+        if 'K' in domains or 'R' in domains:
+            out.append('LACUNE MASSIVE JSON: ' + str(gap_exchange.bulk(ROOT, country_scope)))
     catalogue = approved_catalogue_selection(mode, domains, label)
     if catalogue:
         # The existing approval authorizes identities only, not sporting definitions.
@@ -1272,6 +1285,8 @@ def execute_operation(mode, choice, a, audit=None):
         out.extend(asset_lines)
         if audit is not None:
             audit.extend(line for line in asset_lines if line.startswith('CREST BLOCKED'))
+    if converted is not None:
+        out.append('LACUNE TXT (dopo verifica): ' + str(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows)))
     for line in out:
         print(line)
     heading('RIEPILOGO FINALE')

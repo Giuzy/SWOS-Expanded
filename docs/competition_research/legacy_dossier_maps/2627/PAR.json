@@ -1,0 +1,386 @@
+{
+  "schema": "SWOS_LEGACY_DOSSIER_MAP_1",
+  "world": "2627",
+  "country": "PAR",
+  "sourceHead": "0d0f9d8132bc9d1cb68d57dcd047d5f1e9938fa6",
+  "assessment": [
+    "finalResearchHandoff20261209",
+    "candidateMatrix",
+    "rows"
+  ],
+  "competitions": [
+    {
+      "label": "Honor",
+      "name": "Copa de Primera Tigo Ueno Bank",
+      "category": "LEAGUE_DIVISION",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "clubs"
+        ],
+        "format.description": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "format"
+        ],
+        "format.nominalMatches": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "nominalMatches"
+        ],
+        "regulation.match.bench": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "bench",
+          "honor"
+        ],
+        "roundDates.windows": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "baseDates"
+        ],
+        "movement.relegated": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "down"
+        ],
+        "movement.criterion": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "downCriterion"
+        ],
+        "july1.cutoff": [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "cutoff"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "A",
+          "source"
+        ],
+        [
+          "apfGeneralRulesBlock1_20261209",
+          "sources",
+          "apf"
+        ]
+      ],
+      "row": 283,
+      "technicalIdentity": {
+        "world": "2627",
+        "id": "_paraguayanLeague",
+        "detail": "div1",
+        "country": "PAR",
+        "category": "LEAGUE_DIVISION"
+      }
+    },
+    {
+      "label": "Intermedia",
+      "name": "Intermedia",
+      "category": "LEAGUE_DIVISION",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "clubs"
+        ],
+        "format.rounds": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "rounds"
+        ],
+        "regulation.match.bench": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "bench",
+          "intermedia"
+        ],
+        "roundDates.windows": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "baseDates"
+        ],
+        "movement.promoted": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "up"
+        ],
+        "movement.relegated": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "down"
+        ],
+        "movement.criterion": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "downCriterion"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "Intermedia",
+          "source"
+        ],
+        [
+          "apfGeneralRulesBlock1_20261209",
+          "sources",
+          "apf"
+        ]
+      ]
+    },
+    {
+      "label": "Metropolitana",
+      "name": "Metropolitana",
+      "category": "LEAGUE_DIVISION",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "clubs"
+        ],
+        "format.rounds": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "rounds"
+        ],
+        "regulation.match.bench": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "bench",
+          "metropolitana"
+        ],
+        "roundDates.windows": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "baseDates"
+        ],
+        "format.byePerRound": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "byePerRound"
+        ],
+        "movement.promoted2026": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "up2026"
+        ],
+        "movement.relegated2026": [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "down2026"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "Metropolitana",
+          "source"
+        ],
+        [
+          "apfGeneralRulesBlock1_20261209",
+          "sources",
+          "apf"
+        ]
+      ]
+    },
+    {
+      "label": "Nacional B",
+      "name": "Nacional B",
+      "category": "LEAGUE_DIVISION",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "pyramid",
+          "NacionalB",
+          "clubs"
+        ],
+        "format.groups": [
+          "scopeAudit20261209",
+          "pyramid",
+          "NacionalB",
+          "groups"
+        ],
+        "format.stages": [
+          "nacionalBPreStartBlock5_20261209",
+          "format"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "NacionalB",
+          "source"
+        ]
+      ]
+    },
+    {
+      "label": "Interligas",
+      "name": "Interligas",
+      "category": "REGIONAL_SELECTION_TOURNAMENT",
+      "edition": "2026/27",
+      "values": {
+        "format.approvedGameBracket": [
+          "interligasGameRuleApproval20261209",
+          "bracket"
+        ],
+        "participants.initialization": [
+          "interligasGameRuleApproval20261209",
+          "initialization"
+        ],
+        "movement.cycle": [
+          "paraguayBiennialPromotionApprovalAndClosure20261209",
+          "fixedCycle"
+        ],
+        "roundDates.candidate": [
+          "paraguayFinalSelectionAndCycleHandoff20261209",
+          "calendar"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "interligas",
+          "source"
+        ]
+      ]
+    },
+    {
+      "label": "Copa Paraguay",
+      "name": "Copa Paraguay",
+      "category": "NATIONAL_CUP",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "clubs"
+        ],
+        "format.description": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "format"
+        ],
+        "participants.entry": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "entry"
+        ],
+        "roundDates.firstMatch": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "start"
+        ],
+        "roundDates.phase2": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "phase2Dates"
+        ],
+        "qualification.description": [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "qualification"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "source"
+        ],
+        [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "phase2Source"
+        ]
+      ],
+      "row": 391,
+      "technicalIdentity": {
+        "world": "2627",
+        "id": "_worldParCup",
+        "detail": "",
+        "country": "PAR",
+        "category": "NATIONAL_CUP"
+      }
+    },
+    {
+      "label": "Supercopa Paraguay",
+      "name": "Supercopa Paraguay",
+      "category": "SUPERCUP_OR_INTERCONTINENTAL",
+      "edition": "2026",
+      "values": {
+        "format.teams": [
+          "scopeAudit20261209",
+          "cups",
+          "supercopa",
+          "clubs"
+        ],
+        "format.description": [
+          "scopeAudit20261209",
+          "cups",
+          "supercopa",
+          "format"
+        ],
+        "roundDates.firstMatch": [
+          "scopeAudit20261209",
+          "cups",
+          "supercopa",
+          "dateAnnounced"
+        ],
+        "qualification.description": [
+          "scopeAudit20261209",
+          "cups",
+          "supercopa",
+          "qualification"
+        ]
+      },
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "cups",
+          "supercopa",
+          "source"
+        ]
+      ]
+    }
+  ]
+}

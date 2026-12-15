@@ -1,0 +1,356 @@
+"""Offline research conversion and gap exchange, not a second publisher."""
+import json
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+import re
+
+import country_data
+from gap_fields import states
+from matrix_storage import read_matrix, plan_matrix, encode
+from research_checkpoint import writer_lock, recover, publish, replace
+from verified_inputs import value_digest
+from normalize import match_limit_values
+
+SCHEMA = 'SWOS_GAP_ANSWERS_V1'
+FIELDS = ('name','identity','participants','format','regulation','movement',
+          'qualification','july1','roundDates','competitionDays','evolution','seasonChange')
+LIMITS = ('bench','subs','windows','halftime_free','et_extra_subs','et_extra_windows')
+MAPPING = 'docs/competition_research/legacy_dossier_maps/2627'
+ANSWERS = 'docs/competition_research/gap_answers/2627'
+LOG = 'diagnostica/LOG/LACUNE'
+
+
+def pointer(doc, path):
+    if not isinstance(path, list) or not path:
+        raise ValueError('Missing source pointer')
+    for key in path:
+        if isinstance(doc, dict) and isinstance(key, str) and key in doc:
+            doc = doc[key]
+        elif isinstance(doc, list) and type(key) is int and 0 <= key < len(doc):
+            doc = doc[key]
+        else:
+            raise ValueError('Invalid source pointer: ' + str(path))
+    return deepcopy(doc)
+
+
+def unique(items, predicate):
+    hits = [x for x in items if predicate(x)]
+    if len(hits) != 1:
+        raise ValueError('Missing or ambiguous exact target')
+    return hits[0]
+
+
+def legacy_audits(country, dossier, mapping, rows):
+    """Convert explicitly mapped old structures, not infer rules from prose."""
+    if (mapping.get('schema'), mapping.get('world'), mapping.get('country')) != (
+            'SWOS_LEGACY_DOSSIER_MAP_1', '2627', country):
+        raise ValueError('Legacy mapping scope mismatch')
+    if dossier.get('country') != country or dossier.get('world') != '2627':
+        raise ValueError('Legacy dossier scope mismatch')
+    assessment = pointer(dossier, mapping['assessment'])
+    output = {}
+    bound = set()
+    for spec in mapping['competitions']:
+        label = spec['label']
+        old = unique(assessment, lambda x: x['competition'] == label)
+        field_states = old['fields']
+        if any(v not in ('V','P','I','NA','?') for v in field_states.values()):
+            raise ValueError('Invalid legacy states')
+        edition = spec['edition']
+        if edition not in ('2026','2026/27') or label in output:
+            raise ValueError('Invalid or duplicate legacy edition/identity')
+        rowid = spec.get('row')
+        if rowid is not None:
+            row = unique(rows, lambda r: r['row'] == rowid)
+            if row['technicalIdentity'] != spec['technicalIdentity'] or rowid in bound:
+                raise ValueError('Legacy binding mismatch')
+            bound.add(rowid)
+        fields = {k:field_states.get(k,'?') for k in FIELDS}
+        for k in ('roundDates','competitionDays'):
+            fields[k] = field_states.get(k, field_states.get('calendar','?'))
+        audit = {'name':spec['name'], 'country':country,'world':'2627','season':edition,
+                 'category':spec['category'],'scope':'RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP',
+                 'legacyConversionId':label,'fields':fields,'legacySourcePointers':{},
+                 'sources':[], 'head':mapping['sourceHead']}
+        for dest, path in spec['values'].items():
+            parts = dest.split('.')
+            if parts[0] not in FIELDS or parts[0] in ('name','identity') or any(not p for p in parts):
+                raise ValueError('Invalid legacy target field: ' + dest)
+            node = audit
+            for key in parts[:-1]:
+                node = node.setdefault(key,{})
+            if parts[-1] in node:
+                raise ValueError('Duplicate legacy target field')
+            value = pointer(dossier,path)
+            node[parts[-1]] = value
+            audit['legacySourcePointers'][dest] = {'path':path,'sha256':value_digest(value)}
+        for path in spec['sources']:
+            value = pointer(dossier,path)
+            urls = value if isinstance(value,list) else [value]
+            if any(not isinstance(url,str) or not url.startswith(('https://','http://')) for url in urls):
+                raise ValueError('Missing explicit legacy source URL')
+            audit['sources'].extend(urls)
+        audit['sources'] = sorted(set(audit['sources']))
+        if not audit['sources']:
+            raise ValueError('Legacy conversion without sources')
+        output[label] = (rowid,audit)
+    return output
+
+
+def header(country):
+    return SCHEMA+'\t2627\t'+country
+
+
+def answers(path,country):
+    if not path.is_file():
+        return []
+    def pairs(items):
+        result = {}
+        for k,v in items:
+            if k in result:
+                raise ValueError('Duplicate JSON key: '+k)
+            result[k]=v
+        return result
+    def constant(value):
+        raise ValueError('Invalid JSON number: '+value)
+    lines=path.read_text(encoding='utf-8-sig').splitlines()
+    if not lines or lines[0].strip()!=header(country):
+        raise ValueError('TXT schema/world/country mismatch')
+    result=[]
+    for line in lines[1:]:
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        a=json.loads(line,object_pairs_hook=pairs,parse_constant=constant)
+        if (not isinstance(a,dict) or set(a)!={'target','edition','field','state','value','sources'}
+                or not isinstance(a['target'],str)
+                or a['edition'] not in ('2026','2026/27')
+                or a['field'] not in set(FIELDS)-{'name','identity'}|{'matchLimits'}
+                or a['state'] not in ('V','P','I','NA','?')
+                or not isinstance(a['sources'],list) or not a['sources']
+                or any(not isinstance(s,dict) or not any(isinstance(s.get(k),str) and s[k].strip()
+                    for k in ('url','ref')) for s in a['sources'])
+                or (a['state']=='V' and a['value'] is None)):
+            raise ValueError('Invalid TXT answer: '+line[:120])
+        result.append(a)
+    return result
+
+
+def add_answer(audit,a):
+    """Store typed evidence in the existing audit; never certify an entire rule from a fragment."""
+    if audit['season']!=a['edition']:
+        raise ValueError('TXT edition mismatch: '+a['target'])
+    field=a['field']
+    if field=='matchLimits':
+        value,gaps=match_limit_values(a['value'])
+        if gaps or not value:
+            raise ValueError('Invalid match limits: '+str(gaps))
+        node=audit.setdefault('regulation',{}).setdefault('match',{})
+        for k,v in value.items():
+            if k in node and value_digest(node[k])!=value_digest(v):
+                raise ValueError('Conflicting match limit: '+k)
+            node[k]=v
+    else:
+        if field in audit and value_digest(audit[field])!=value_digest(a['value']):
+            raise ValueError('Conflicting existing evidence: '+field)
+        audit[field]=deepcopy(a['value'])
+    evidence=audit.setdefault('gapAnswerEvidence',[])
+    if a not in evidence:
+        evidence.append(deepcopy(a))
+    # Keep broad source assessments unchanged. Only the complete explicitly
+    # sourced match profile can enter the existing sport compiler below.
+
+
+def attach(row,audit):
+    old=row.get('pilotResearchAudit')
+    if old is not None and old.get('legacyConversionId')!=audit.get('legacyConversionId'):
+        raise ValueError('Existing reviewed audit must be preserved')
+    if row.get('pilotResearchAudits'):
+        raise ValueError('Multiple existing audits require explicit reconciliation')
+    row['pilotResearchAudit']=deepcopy(audit)
+    cal=row.get('calendarCompilerInput')
+    if not cal or row['technicalIdentity'].get('category')!='LEAGUE_DIVISION':
+        return
+    verified={}
+    refs=[]
+    for a in audit.get('gapAnswerEvidence',[]):
+        if a['field']!='matchLimits' or a['state']!='V':
+            continue
+        value,gaps=match_limit_values(a['value'])
+        if gaps:
+            raise ValueError('Invalid verified limits')
+        verified.update(value)
+        refs.extend(s.get('url') or s['ref'] for s in a['sources'])
+    if set(verified)!=set(LIMITS):
+        return
+    value,gaps=match_limit_values(verified,required=LIMITS)
+    if gaps or any(v>15 for v in value.values()):
+        raise ValueError('Complete match profile rejected: '+str(gaps))
+    sport=row.setdefault('sportCompilerInput',{'schema':1,'world':'2627',
+        'identity':deepcopy(row['technicalIdentity']),'selector':deepcopy(cal['selector']),
+        'scope':'REVIEWED_CE_SPORT_FIELDS','fields':{},'verification':{},'sources':{}})
+    if sport['identity']!=row['technicalIdentity'] or sport['selector']!=cal['selector']:
+        raise ValueError('Existing sport packet identity mismatch')
+    obj=dict(value,provenance='VERIFIED')
+    previous=sport['fields'].get('matchOverride')
+    if previous is not None:
+        if any(previous.get(k)!=value[k] for k in LIMITS):
+            raise ValueError('Existing sporting definition conflict')
+        return
+    sport['fields']['matchOverride']=obj
+    sport['verification']['matchOverride']='V'
+    sport['sources']['matchOverride']='; '.join(sorted(set(refs)))
+
+
+def prepare(root,country,apply=False):
+    """One existing research transaction, before any game publication."""
+    root=Path(root).resolve()
+    country_data.scope(country,'2627')
+    mp=root/country_data.MATRIX
+    dp=country_data.safe_path(root,country_data.section_path(country,'2627','dossier'))
+    config=country_data.safe_path(root,MAPPING+'/'+country+'.json')
+    ap=country_data.safe_path(root,ANSWERS+'/'+country+'.txt')
+    cache=root/'tools/competition_research/cache/strict_online'
+    journal=cache/'publication_pending.json'
+    def process():
+        if not config.is_file() and not ap.is_file():
+            return {},0
+        matrix=read_matrix(mp)
+        rows=[r for r in matrix['rows'] if r['world']=='2627' and r['technicalIdentity'].get('country')==country]
+        raw=dp.read_bytes() if dp.is_file() else None
+        dossier=json.loads(raw.decode('utf-8-sig')) if raw is not None else {'country':country,'world':'2627'}
+        if dossier.get('country')!=country or dossier.get('world')!='2627':
+            raise ValueError('Dossier scope mismatch')
+        converted=legacy_audits(country,dossier,json.loads(config.read_text(encoding='utf-8-sig')),rows) if config.is_file() else {}
+        for a in answers(ap,country):
+            target=a['target']
+            if target not in converted:
+                if not re.fullmatch(r'row:[1-9][0-9]*',target):
+                    raise ValueError('Unknown exact TXT target: '+target)
+                rid=int(target[4:])
+                row=unique(rows,lambda r:r['row']==rid)
+                # TXT for an existing row must carry its exact current identity.
+                # A mapped row uses its explicit legacy edition instead.
+                mapped=[k for k,(i,_) in converted.items() if i==rid]
+                if mapped:
+                    target=mapped[0]
+                else:
+                    old=row.get('pilotResearchAudit')
+                    if old is None or old.get('legacyConversionId')!=target:
+                        raise ValueError('TXT needs an edition-reviewed audit or explicit mapping: '+target)
+                    converted[target]=(rid,deepcopy(old))
+            add_answer(converted[target][1],a)
+        if not converted:
+            return {},0
+        existing=dossier.get('pilotResearchAudits',[])
+        if not isinstance(existing,list):
+            raise ValueError('Invalid existing audit list')
+        unrelated=[a for a in existing if a.get('legacyConversionId') not in converted]
+        for label,(rid,audit) in converted.items():
+            previous=[a for a in existing if a.get('legacyConversionId')==label]
+            if len(previous)>1:
+                raise ValueError('Duplicate previously converted audit')
+            # Preserve accepted TXT evidence even if the answer file is removed.
+            if previous:
+                for a in previous[0].get('gapAnswerEvidence',[]):
+                    add_answer(audit,a)
+            if rid is not None:
+                attach(unique(rows,lambda r:r['row']==rid),audit)
+        dossier['pilotResearchAudits']=unrelated+[a for _,a in converted.values()]
+        pending={}
+        data=encode(dossier)
+        if raw is None or json.loads(raw.decode('utf-8-sig'))!=dossier:
+            pending[dp]=(raw,data)
+        for path,data in plan_matrix(mp,matrix).items():
+            pending[path]=(path.read_bytes() if path.exists() else None,data)
+        changed=publish(root,journal,pending) if apply else len(pending)
+        return converted,changed
+    if not apply:
+        return process()
+    with writer_lock(cache/'publication.lock'):
+        recover(root,journal)
+        return process()
+
+
+def gap_log(root,country,converted,results=()):
+    """Small human/agent TXT; do not send known-but-unmapped facts to research."""
+    root=Path(root)
+    from matrix_storage import read_country
+    lines=[header(country),'# SOLO LACUNE C; risposte JSON per riga nel file '+ANSWERS+'/'+country+'.txt',
+           '# Nessuna promozione automatica degli stati; fonti e edizione obbligatorie.',
+           '# DATA_MISSING = cercare; CONVERSION_OR_VALIDATION = dati presenti; MODULE_UNSUPPORTED = codice.']
+    mapped={i for i,_ in converted.values() if i is not None}
+    for target,(rid,audit) in converted.items():
+        lines.append('# '+target+' | edizione '+audit['season']+' | riga '+str(rid))
+        for field in FIELDS:
+            st=audit['fields'].get(field,'?')
+            if st in ('V','NA'):
+                continue
+            kind='CONVERSION_OR_VALIDATION' if field in audit else 'DATA_MISSING_OR_UNKNOWN'
+            lines.append('# %s | %s | %s | %s'%(target,field,st,kind))
+        if rid is None:
+            lines.append('# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto')
+    for row in read_country(root/country_data.MATRIX,country):
+        if row['world']!='2627' or row['row'] in mapped:
+            continue
+        for field,st in states(row).items():
+            if st in ('P','I','?'):
+                kind='CONVERSION_OR_VALIDATION' if row.get('evidenceByField',{}).get(field) or row.get('strictSourceLeads') else 'DATA_MISSING_OR_UNKNOWN'
+                lines.append('# row:%s | %s | %s | %s'%(row['row'],field,st,kind))
+    for p,r,action,post in results:
+        if p['world']!='2627':
+            continue
+        if r['status']!='READY':
+            kind='MODULE_UNSUPPORTED' if r.get('notConnected') else 'CONVERSION_OR_VALIDATION'
+            lines.append('# %s | %s | %s'%(p['identity']['key'],kind,r.get('reason') or r['status']))
+    path=root/LOG/country/'LACUNE_COMPETIZIONI.txt'
+    replace(path,('\n'.join(lines)+'\n').encode('utf-8'))
+    return path
+
+
+def bulk(root,country):
+    """Reuse the actual bookmark worklist schema, target matcher and local shards."""
+    from collect_names import existing_index
+    from efem_roster_source import plan,target_aliases
+    from efem_bookmark import worklist,scoped_target
+    root=Path(root)
+    out=root/country_data.ROSTER
+    national=json.loads((root/'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json').read_text(encoding='utf-8-sig'))['records']
+    target=scoped_target(plan(root,out,national,existing_index(root),only=country)[country])
+    shard=country_data.read_section(root,country,'2627','rosterGaps')['data'] or {}
+    manifest=out/'candidates.json'
+    meta=json.loads(manifest.read_text(encoding='utf-8-sig')) if manifest.is_file() else {}
+    from roster_storage import SCHEMA as STORAGE
+    if meta.get('researchYear',2026)!=2026 or meta.get('storage') not in (None,STORAGE):
+        raise ValueError('Invalid research manifest')
+    own=shard.get('efemResearch',{}) if meta.get('storage')==STORAGE else meta.get('efemResearch',{}).get(country,shard.get('efemResearch',{}))
+    cp=SimpleNamespace(data={'efemResearch':{country:own}})
+    return worklist(cp,country,target['name'],target,out,target_aliases(root),root=root)
+
+
+def selftest():
+    from tempfile import TemporaryDirectory
+    identity={'world':'2627','country':'XXX','category':'LEAGUE_DIVISION','id':'x','detail':'div1'}
+    row={'row':1,'technicalIdentity':identity,'calendarCompilerInput':{'selector':{'country':1,'division':0}}}
+    audit={'season':'2026','legacyConversionId':'A','fields':{'regulation':'P'},'regulation':{'match':{'bench':7}}}
+    a={'target':'A','edition':'2026','field':'matchLimits','state':'V',
+       'value':{'bench':7,'subs':5,'windows':3,'halftime_free':1,'et_extra_subs':0,'et_extra_windows':0},
+       'sources':[{'url':'https://example.org/rules'}]}
+    add_answer(audit,a)
+    add_answer(audit,a)
+    attach(row,audit)
+    assert len(audit['gapAnswerEvidence'])==1 and audit['fields']['regulation']=='P'
+    assert row['sportCompilerInput']['fields']['matchOverride']['subs']==5
+    old=deepcopy(row);attach(row,audit);assert old==row
+    for invalid in (dict(a,edition='2026/27'),dict(a,value={'bench':8}),dict(a,value={'subs':True})):
+        try:add_answer(audit,invalid)
+        except ValueError:pass
+        else:raise AssertionError('Invalid gap answer accepted')
+    with TemporaryDirectory() as td:
+        path=Path(td)/'answer.txt'
+        path.write_text(header('XXX')+'\n'+json.dumps(a),encoding='utf-8')
+        assert answers(path,'XXX')==[a]
+        try:answers(path,'PAR')
+        except ValueError:pass
+        else:raise AssertionError('Wrong country accepted')
+    print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat')

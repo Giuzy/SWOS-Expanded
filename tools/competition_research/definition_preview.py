@@ -308,6 +308,8 @@ def run_target(target, manifest):
             out['savedCalendarCandidate'] = row['calendarImportCandidate']
         if 'pilotResearchAudit' in row:
             out['researchAudit'] = row['pilotResearchAudit']
+            import normalize
+            out['normalization'] = normalize.derive(row)
         if 'calendarCompilerInput' in row:
             out['status'] = 'CALENDAR_PACKET_REVIEWED'
             out['scope'] = row['calendarCompilerInput']['scope']

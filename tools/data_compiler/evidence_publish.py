@@ -3259,20 +3259,86 @@ def catalogue_activated(country, root=ROOT, success=None):
         country, len(spec['newClubs']) + len(spec['pools']), len(lost), (': ' + ', '.join(lost[:5])) if lost else '')]
 
 
-def run_approval(country, apply=False, years=2, root=ROOT, success=None):
+def stage_compiled_family(work, root, country, plan):
+    """Use the existing native writers in the existing publisher staging tree."""
+    import adopt
+    import definition_publish as dp
+    shutil.copytree(root/'data_json',work/'data_json')
+    notes=[]
+    number,cid=plan['familySelector']
+    keys=adopt.country_clubs(work,number)
+    for nd in plan['newDivisions']:
+        one_division(work,nd,plan,keys,notes)
+    division_rows(work,number,cid,notes)
+    base=work/'data_json/worlds/2627/competitions'
+    path=base/'leagues.json'
+    raw=path.read_bytes(); doc=json.loads(raw)
+    selector=lambda x:(x['comp']['team_number'],x['comp']['comp_id'])
+    family=next(x for x in doc['leagues'] if selector(x)==(number,cid))
+    divisions=family['divisions']
+    if len(divisions)!=len(plan['familyMovement']):
+        raise ValueError('compiled family: native division count differs')
+    new=dict(family,divisions=[dict(d,promoted=up,relegated=down)
+                               for d,(up,down) in zip(divisions,plan['familyMovement'])])
+    if new!=family:
+        path.write_bytes(dp.render_array_update(raw,doc,{(number,cid):new},selector))
+    path=base/'league_calendar.json'
+    calendar=json.loads(path.read_bytes())
+    for spec in plan['nativeLeagues']:
+        hits=[r for r in calendar['leagues'] if r['id']==spec['row'] and
+              r.get('division',0)==spec['division']]
+        if len(hits)!=1:
+            raise ValueError('compiled family: native calendar row missing')
+        row=hits[0]
+        if any(k in row for k in ('pyramid_exchange','area_exchange','semester_exchange','finals','playout')):
+            raise ValueError('compiled family: existing conditional exchange must be preserved')
+        existing=row.get('native_ce_definition')
+        if existing:
+            wanted=dict(spec['definition'],id=((number+1)<<24)|(cid<<16)|((spec['division']+1)<<8)|1,
+                        country=number,type=0,first_edition={'year':spec['start']['year'],'entrants':[
+                            dict({'club':k,'source':'VERIFIED'},**({'group':g} if g else {}))
+                            for k,g in spec['start']['entries']]})
+            if spec['start'].get('history'):
+                wanted['table_start_history']=spec['start']['history']
+            if existing!=wanted or any(row.get(k)!=v for k,v in spec['calendar'].items()):
+                raise ValueError('compiled family: existing native definition differs; no overwrite')
+    adopt.native_leagues(work,country,plan,notes,root)
+    calendar=json.loads(path.read_bytes())
+    if not all(any(r['id']==s['row'] and r.get('division',0)==s['division'] and r.get('native_ce_definition')
+                   for r in calendar['leagues']) for s in plan['nativeLeagues']):
+        raise ValueError('compiled family: incomplete CE START definitions')
+    if plan.get('bottomPool'):
+        bottom_pool(work,plan,notes)
+    return notes,len(plan['nativeLeagues'])
+
+
+def run_compiled_family(country, rows, apply=False, years=2, root=ROOT, success=None):
+    """Exact-country automatic conversion, never an approval file or another writer."""
+    import legacy_dossier
+    with country_operational.operation(root,country,persist=False):
+        if load_approval(country,root):
+            return []
+        plan=legacy_dossier.compile_native_family(root,country,rows)
+        if plan is None:
+            return []
+        return run_approval(country,apply=apply,years=years,root=root,success=success,compiled_family=plan)
+
+
+def run_approval(country, apply=False, years=2, root=ROOT, success=None, compiled_family=None):
     """-> report lines. apply=True copies into the repository only after the CE gate accepts the new definitions."""
     def passed(lines):
         if success is not None:
             success.append(True)
         return lines
     guard = approval_read_guard(root, country, apply)
-    done = catalogue_activated(country, root, success)
+    done = catalogue_activated(country, root, success) if compiled_family is None else None
     if done:
         return done
     with tempfile.TemporaryDirectory(prefix='swos_evidence_') as td:
         work = Path(td)
         try:
-            notes, built = build(country, work, root)
+            notes, built = (build(country, work, root) if compiled_family is None else
+                            stage_compiled_family(work, root, country, compiled_family))
         except (ValueError, KeyError, TypeError, OSError) as exc:
             if (load_approval(country, root) or {}).get('catalogueOnly'):
                 return ['ESITO %s: catalogo non costruito (%s), nessuna scrittura' % (country, exc)]
@@ -3282,7 +3348,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
         if guard is not None:
             guard()
         files = changed_files(work, root)
-        approval = load_approval(country, root) or {}
+        approval = compiled_family if compiled_family is not None else (load_approval(country, root) or {})
         try:
             required = gate.completed_year_requirements(approval)
         except ValueError as exc:
@@ -3296,7 +3362,7 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
         ce = world.get('competitions/ce_competitions.json') or (root / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes()
         ids = {c['id'] for c in json.loads(ce)['competitions']
                if str(c.get('packet_key', '')).startswith('2627:%s:' % country)}
-        approval = load_approval(country, root) or {}
+        approval = compiled_family if compiled_family is not None else (load_approval(country, root) or {})
         ids |= {u['id'] for u in approval.get('successors') or []}
         ids |= {t['competition'] for t in (approval.get('federationCups') or {}).get('targets', [])}
         if approval.get('postseason'):
@@ -3322,6 +3388,9 @@ def run_approval(country, apply=False, years=2, root=ROOT, success=None):
                 return notes + ['ESITO %s: BINDING NON VALIDO (%s), nessuna scrittura' % (country, exc)]
         # Explicit expected years also verify already-published native leagues when there is no data diff.
         ids |= set(required)
+        if compiled_family is not None:
+            number,cid=compiled_family['familySelector']
+            ids |= {((number+1)<<24)|(cid<<16)|((s['division']+1)<<8)|1 for s in compiled_family['nativeLeagues']}
         # a qualification register is never played, so it is not expected to complete
         registers = {c['id'] for c in json.loads(ce)['competitions'] if c.get('register_only')}
         if registers & set(required):

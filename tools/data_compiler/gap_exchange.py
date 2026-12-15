@@ -1,4 +1,5 @@
 """Offline research conversion and gap exchange, not a second publisher."""
+from collections import Counter
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -272,6 +273,30 @@ def nominal_club_witnesses(root, country):
                'file':relative,'target':'pool:'+spec['key'],'path':spec['path'],
                'sha256':spec['sha256'],'valueSha256':spec['valueSha256'],'sources':spec['sourceUrls']}
             result.setdefault(legacy_dossier.norm(name),[]).append(w)
+    # A real identity in an unfilled, approved pool's research scope can be
+    # registered without making it a sporting member of that pool.
+    pools={s['key']:s for s in pool_sources(country,dossier,mapping)}
+    candidate_counts=Counter()
+    for spec in mapping.get('nominalIdentityCandidates',[]):
+        pool=pools[spec['pool']]
+        raw=pointer(dossier,spec['path'])
+        name=spec['name']
+        if (pool['kind']!='CLUB' or not pool['verifiedClubNames'] or
+                not isinstance(raw,dict) or
+                any(not isinstance(raw.get(k),str) or not raw[k].startswith('V ')
+                    or raw[k]!=spec[k] for k in ('membershipStatus','local2026Status')) or
+                name!=raw.get('name','')+' ('+raw.get('city','')+')' or
+                not isinstance(raw.get('sources'),list) or not raw['sources'] or
+                not all(isinstance(u,str) and u.startswith(('https://','http://')) for u in raw['sources']) or
+                legacy_dossier.norm(name) in result):
+            raise ValueError('Invalid or overlapping identity-only candidate: '+name)
+        candidate_counts[spec['pool']]+=1
+        if candidate_counts[spec['pool']]>pool['targetCount']-len(pool['names']):
+            raise ValueError('Identity-only candidates exceed approved open pool scope')
+        result[legacy_dossier.norm(name)]=[{'country':country,'world':'2627','season':'2026',
+            'name':name,'file':relative,'target':'pool-candidate:'+spec['pool'],
+            'path':spec['path'],'sha256':value_digest(raw),'valueSha256':value_digest(name),
+            'sources':raw['sources'],'identityOnly':True}]
     return result
 
 

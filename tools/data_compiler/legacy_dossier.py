@@ -583,6 +583,65 @@ def standard_cup_phases(audit):
     return [{'kind':'KNOCKOUT','pairing':fmt['pairing'],'higher_home':home,'match':match}]
 
 
+def compact_mixed_phases(audit):
+    """Compile the sourced arithmetic into actual CE stages, with only
+    reviewed pairing, match and calendar parameters supplied by the source."""
+    from gap_exchange import mixed_preliminary_shape
+    fmt=audit.get('format') or {}
+    shape=mixed_preliminary_shape(fmt.get('phaseDetails'))
+    if shape is None:
+        return None
+    _need(_refs(audit,'format'),'mixed format: reviewed rules missing')
+    rules=fmt.get('stageRules')
+    stages=shape['stages']
+    _need(isinstance(rules,list) and len(rules)==len(stages)+int(shape['thirdPlace']),
+          'mixed format: exact per-stage pairing/match/calendar parameters missing')
+    _need(fmt.get('teams')==shape['totalEntrants'],'mixed format: entrant total differs')
+    part=audit.get('participants') or {}
+    entries=part.get('entrants')
+    _need(isinstance(entries,list) and len(entries)==shape['totalEntrants'] and
+          all(isinstance(x,dict) and type(x.get('join_phase')) is int for x in entries),
+          'mixed format: exact first-edition phase membership missing')
+    expected={0:stages[0]['entrants'],1:stages[1]['entrants']}
+    expected.update({n:s['new_entrants'] for n,s in enumerate(stages[2:],2) if s.get('new_entrants')})
+    _need(Counter(x['join_phase'] for x in entries)==expected,'mixed format: phase entry counts differ')
+    group=stages[1]
+    grouped=[x.get('group') for x in entries if x['join_phase']==1]
+    _need(all(type(g) is int for g in grouped) and Counter(grouped)=={g:3 for g in range(1,group['groups']+1)},
+          'mixed format: triangular group membership differs')
+    out=[]
+    shape_fields={'kind','core','entrants','ties','new_entrants','groups','meetings','qualify',
+                  'parallel','entry_only','qualifier_phases','source_phase','byes','qualify_best'}
+    def stage(rule, derived, ties=None):
+        _need(isinstance(rule,dict) and not (set(rule)&shape_fields),
+              'mixed format: source parameters override derived topology')
+        result=dict(deepcopy(rule),**derived)
+        if ties is not None:
+            _need(result.get('pairing')=='SOURCES','mixed format: medal match pairing must use semifinal sources')
+            _need(result.get('match',{}).get('legs',result.get('legs'))==1,
+                  'mixed format: medal match must have one leg')
+            result['ties']=ties
+        elif result['kind']=='TABLE':
+            _need(result.get('pairing')=='LISTED','mixed format: opening triangles must use listed groups')
+        else:
+            _need(result.get('pairing') in ('DRAW','BRACKET','LISTED','SEEDED'),
+                  'mixed format: unsupported knockout pairing')
+            _need(result.get('match',{}).get('legs',result.get('legs'))==1,
+                  'mixed format: source nominal counts require one-leg knockout')
+        return result
+    for n,s in enumerate(stages):
+        derived={k:deepcopy(v) for k,v in s.items() if k not in ('entrants','ties','new_entrants')}
+        if shape['thirdPlace'] and n==len(stages)-1:
+            # The medal matches both refer to the semifinals (1-based CE).
+            semi=n
+            ties=lambda side:[{'home':{side:[semi,1]},'away':{side:[semi,2]}}]
+            out.append(stage(rules[n],{'kind':'KNOCKOUT'},ties('loser')))
+            out.append(stage(rules[n+1],{'kind':'KNOCKOUT'},ties('winner')))
+        else:
+            out.append(stage(rules[n],derived))
+    return out
+
+
 def _phases(audit, opening=None):
     """Translate a verified explicit graph using the existing modular composer."""
     import blocks
@@ -593,6 +652,9 @@ def _phases(audit, opening=None):
     standard=False
     if phases is None:
         phases=standard_cup_phases(audit)
+        standard=phases is not None
+    if phases is None:
+        phases=compact_mixed_phases(audit)
         standard=phases is not None
     _need(isinstance(phases,list) and phases,'format: explicit phase graph missing')
     # Explicit graph is authoritative only if no extra sporting description
@@ -840,7 +902,11 @@ def _cup_projection(root,row,audit):
     else:
         number,members=_members(root,audit['country'],part,fmt.get('teams'))
         first={'year':2026,'entrants':[e for e,_ in members]}
-    opening=None if deferred else opening_ko_history(audit,part,members)
+    shape=compact_mixed_phases(audit) if fmt.get('phaseDetails') and not (fmt.get('phases') or fmt.get('stages')) else None
+    history_audit=audit
+    if shape is not None:
+        history_audit=dict(audit,format=dict(fmt,phases=shape))
+    opening=None if deferred else opening_ko_history(history_audit,part,members)
     graph,calendar=_phases(audit,opening)
     reg=audit['regulation']
     _need(set(reg)<={'match','table','squad_limits','sources','ruleSource','status'},
@@ -929,6 +995,160 @@ def league_round_robin(fmt):
     _need(all(k not in fmt or fmt[k]==n*(n-1)//2*legs for k in ('nominalMatches','nominalFixtures')),
           'format: match count differs')
     return {'teams':n,'meetings':legs,'rounds':rounds}
+
+
+def native_family_target(row):
+    """Research row IDs stay stable; resolve the separate native selector."""
+    tid=row.get('technicalIdentity') or {}
+    if tid.get('world')!='2627' or tid.get('category')!='LEAGUE_DIVISION':
+        return None
+    target=(row.get('candidateRegistration',{}).get('catalogueSlot') or {}).get('nativeFamily')
+    if target:
+        _need(tid.get('id','').startswith('reviewed:') and set(target)=={'id','division'} and
+              type(target['division']) is int and 1<=target['division']<16,'native family: invalid slot')
+        return target['id'],target['division']
+    match=re.fullmatch(r'div([1-9][0-9]*)',tid.get('detail',''))
+    return (tid['id'],int(match[1])-1) if match else None
+
+
+def compile_native_family(root,country,rows):
+    """Build a complete, verified linear native family from source rows.
+    Existing native slots, programmes, pool writer and CE gate remain authoritative.
+    Never reduce a conditional/parallel/biennial exchange to simple rank counts.
+    """
+    import json
+    from pathlib import Path
+    from datetime import date
+    import adopt
+    import native_clubs
+    root=Path(root)
+    rows=[r for r in rows if (r.get('technicalIdentity') or {}).get('country')==country]
+    expansion=[r for r in rows if (r.get('candidateRegistration',{}).get('catalogueSlot') or {}).get('nativeFamily')]
+    if not expansion:
+        return None
+    targets={native_family_target(r)[0] for r in expansion}
+    _need(len(targets)==1,'native family: multiple expansion targets require separate transactions')
+    fid=next(iter(targets))
+    number=_country_number(root,country)
+    base=root/'data_json/worlds/2627/competitions'
+    families=[f for f in json.loads((base/'leagues.json').read_bytes())['leagues']
+              if f['id']==fid and f['comp']['team_number']==number and f['comp']['type']==0]
+    _need(len(families)==1,'native family: missing or ambiguous native anchor')
+    native=families[0]; cid=native['comp']['comp_id']
+    slots={}
+    for row in rows:
+        t=native_family_target(row)
+        if not t or t[0]!=fid:
+            continue
+        _need(t[1] not in slots and not row.get('conflicts'),'native family: duplicate/conflicted division')
+        slots[t[1]]=row
+    n=len(slots)
+    _need(set(slots)==set(range(n)) and len(native['divisions'])<=n and n<=16,
+          'native family: incomplete native division range')
+    specs=[]; additions=[]; movements=[]; all_keys=set(); pool=None
+    club_names=adopt.country_clubs(root,number)
+    for dv in range(n):
+        row=slots[dv]
+        audit=row.get('pilotResearchAudit') or row.get('pilotResearchAudits')
+        if isinstance(audit,list):
+            _need(len(audit)==1,'native family: ambiguous audit')
+            audit=audit[0]
+        _need(isinstance(audit,dict) and audit.get('world')=='2627' and audit.get('country')==country and
+              audit.get('category')=='LEAGUE_DIVISION' and audit.get('season') in ('2026','2026/27'),
+              'native family: source scope missing')
+        for field in ('name','participants','format','regulation','movement','roundDates','competitionDays','seasonChange'):
+            _need(_refs(audit,field),'native family div%d: reviewed %s missing'%(dv+1,field))
+        _need((audit.get('fields') or {}).get('qualification')=='NA' and not audit.get('qualification'),
+              'native family div%d: external qualification route must be separately compiled'%(dv+1))
+        mv=audit.get('movement')
+        _need(isinstance(mv,dict) and set(mv)<={'promoted','relegated','pool'} and
+              all(type(mv.get(k)) is int and 0<=mv[k]<=15 for k in ('promoted','relegated')),
+              'native family div%d: conditional movement needs a compatible CE exchange module'%(dv+1))
+        up,down=mv['promoted'],mv['relegated']
+        _need((dv==0 and up==0) or (dv>0 and up>0 and up==movements[-1][1]),
+              'native family: unbalanced adjacent movement')
+        movements.append((up,down))
+        fmt=audit['format']; part=audit['participants']
+        if isinstance(part,list): part={'names':part}
+        _need(type(fmt.get('teams')) is int and fmt['teams']>=2,'native family: exact club count missing')
+        _,members=_members(root,country,part,fmt['teams'])
+        keys=[x['club'] for x,_ in members]; names=[rec['team']['team_name'] for _,rec in members]
+        _need(not (set(keys)&all_keys) and len(set(names))==len(names) and up+down<len(keys),
+              'native family: duplicate clubs or impossible movement')
+        all_keys.update(keys)
+        _need(all(club_names.get(name)==key for name,key in zip(names,keys)),
+              'native family: native display binding differs')
+        local=deepcopy(audit)
+        if not fmt.get('phases') and not fmt.get('stages'):
+            simple=league_round_robin(fmt)
+            local['format']={'teams':simple['teams'],'phases':[{'kind':'TABLE','groups':1,
+                              'meetings':simple['meetings'],'pairing':'LISTED'}]}
+        graph,cal=_phases(local)
+        _need(set(graph)=={'phases'} and graph['phases'][0]['kind']=='TABLE',
+              'native family: unsupported extra lifecycle/phase module')
+        phases=[dict(ph,**cal['phases'][str(j)]) for j,ph in enumerate(graph['phases'])]
+        reg=audit['regulation']
+        _need(isinstance(reg.get('table'),dict) and set(reg)<={'match','table','sources','ruleSource','status','researchPoints'},
+              'native family: additional regulation requires explicit module')
+        _need(not any(x.get('join_phase',0) for x,_ in members),'native family: late entrants not supported')
+        first=phases[0]; groups=first['groups']
+        grouped={g:[] for g in range(1,groups+1)}
+        for name,(entry,_) in zip(names,members):
+            g=entry.get('group',1 if groups==1 else None)
+            _need(g in grouped,'native family: missing group assignment')
+            grouped[g].append(name)
+        _need(all(len(v)>=2 for v in grouped.values()),'native family: empty group')
+        start={'kind':'compiled','year':2026,'cutoff':'2026-07-01',
+               'entries':[[k,x.get('group',0)] for k,(x,_) in zip(keys,members)],'names':names}
+        if (audit.get('fields') or {}).get('july1')=='NA':
+            _need(not audit.get('july1'),'native family: conflicting cutoff applicability')
+        else:
+            _need(_refs(audit,'july1'),'native family: verified cutoff ledger missing')
+            fragment=native_history_candidate(root,audit)
+            _need(fragment is not None and groups==1 and fragment['start']['meetings']==first['meetings'],
+                  'native family: exact START programme not compiled for this phase')
+            start['history']=fragment['table_start_history']
+        rd=audit['roundDates']
+        calendar=rd.get('nativeCalendar')
+        required={'first_match','last_match','last_match_year_offset','match_weekdays','extra_weekdays','min_rest_days','breaks'}
+        _need(isinstance(calendar,dict) and set(calendar)==required,
+              'native family: exact native calendar parameters missing')
+        _need(all(isinstance(calendar[k],str) for k in ('first_match','last_match','match_weekdays','extra_weekdays')) and
+              type(calendar['last_match_year_offset']) is int and calendar['last_match_year_offset'] in (0,1) and
+              type(calendar['min_rest_days']) is int and calendar['min_rest_days']>=1 and isinstance(calendar['breaks'],list),
+              'native family: invalid native calendar')
+        label=native_clubs.ascii_upper(audit['name'],16)
+        _need(bool(label),'native family: invalid league display name')
+        definition={'name':audit['name'].upper(),'match':_match(audit),'table':deepcopy(reg['table']),
+                    'phases':phases,'expiry':cal['expiry'],'renew_by_ranks':True}
+        specs.append({'row':fid,'division':dv,'start':start,'definition':definition,'calendar':deepcopy(calendar)})
+        if dv<len(native['divisions']):
+            current=native['divisions'][dv]
+            _need(current['teams']==len(names) and current['promoted']==up and
+                  not current.get('promoted_po') and not current.get('relegated_po') and
+                  (dv+1==len(native['divisions']) or current['relegated']==down) and
+                  all(rec['team']['league']==dv for _,rec in members),
+                  'native family: existing native membership or movement differs')
+        else:
+            additions.append({'country':number,'compId':cid,'division':dv,'clubs':names,
+                              'promoted':up,'upperRelegated':movements[dv-1][1],
+                              'name':[label,label],'row':deepcopy(calendar)})
+        if dv<n-1:
+            _need(not mv.get('pool'),'native family: intermediate pool needs explicit branch exchange')
+        elif down:
+            pm=mv.get('pool')
+            _need(isinstance(pm,dict) and set(pm)=={'names','count'} and isinstance(pm['names'],list),
+                  'native family: verified bottom pool missing')
+            _,reserve=_members(root,country,pm,pm['count'])
+            poolkeys=[x['club'] for x,_ in reserve]
+            _need(not (set(poolkeys)&all_keys) and len(poolkeys)>=down,'native family: invalid pool membership')
+            pool={'country':number,'compId':cid,'division':dv,'direct':down,'clubs':[],
+                  'nativeClubs':poolkeys,'provenance':'VERIFIED','firstListed':True}
+        else:
+            _need(not mv.get('pool'),'native family: pool without a sporting exchange')
+    return {'country':country,'derivedNativeFamily':True,'nativeLeagues':specs,'newDivisions':additions,
+            'bottomPool':pool,'familyRows':[slots[dv]['row'] for dv in range(n)],
+            'familyMovement':movements,'familySelector':[number,cid]}
 
 
 def _league_projection(root,row,audit):
@@ -1494,6 +1714,53 @@ def operational_selftest():
                 pass
             else:
                 raise AssertionError('unsafe history accepted: '+field)
+        # Real conversion from two verified source rows, without a handwritten
+        # nativeLeagues approval or pre-created lower division.
+        teamfile.write_text(json.dumps({'country':22,'teams':[
+            {'uuid':'u'+str(k),'team':{'country_number':22,'team_ordinal':k,'team_name':name,
+                                      'league':0 if k<2 else 4}}
+            for k,name in enumerate(('ALPHA','BETA','GAMMA','DELTA'))]}))
+        (base/'competitions/leagues.json').write_text(json.dumps({'leagues':[{
+            'id':'_family','comp':{'team_number':22,'comp_id':1,'type':0},
+            'divisions':[{'teams':2,'promoted':0,'relegated':0}]}]}))
+        def division(k,labels,up,down):
+            av=deepcopy(audit)
+            av.update(category='LEAGUE_DIVISION',name='Division '+str(k+1))
+            av['participants']={'names':labels,'count':2}
+            av['format']={'teams':2,'rounds':2}
+            av['regulation']['table']={'points':[3,1,0],'tiebreak':['POINTS','GOAL_DIFF','GOALS_FOR','LOT'],
+                                       'provenance':'VERIFIED'}
+            av['movement']={'promoted':up,'relegated':down}
+            av['fields'].update(movement='V',qualification='NA')
+            av.pop('qualification',None)
+            av['roundDates']={'phases':[{'window':{'first':'08-15','last':'08-22','weekdays':'SAT','rest':2},
+                        'first_edition_days':['2026-08-15','2026-08-22']}],
+                'expiry':{'date':'08-23','year_offset':0},
+                'nativeCalendar':{'first_match':'08-15','last_match':'08-22','last_match_year_offset':0,
+                     'match_weekdays':'SAT','extra_weekdays':'','min_rest_days':2,'breaks':[]}}
+            tid={'world':'2627','country':'AAA','category':'LEAGUE_DIVISION',
+                 'id':'_family' if k==0 else 'reviewed:example','detail':'div1' if k==0 else ''}
+            row={'row':k+11,'world':'2627','technicalIdentity':tid,'pilotResearchAudit':av}
+            if k:
+                row['candidateRegistration']={'catalogueSlot':{'nativeFamily':{'id':'_family','division':k}}}
+            return row
+        family=[division(0,['ALPHA','BETA'],0,1),division(1,['GAMMA','DELTA'],1,0)]
+        before=deepcopy(family)
+        plan=compile_native_family(root,'AAA',family)
+        assert plan['familyRows']==[11,12] and plan['familyMovement']==[(0,1),(1,0)]
+        assert plan['newDivisions'][0]['clubs']==['GAMMA','DELTA']
+        assert plan['nativeLeagues'][1]['start']['entries']==[['22:3',0],['22:4',0]]
+        assert plan['nativeLeagues'][0]['definition']['phases'][0]['kind']=='TABLE'
+        assert family==before
+        bad=deepcopy(family);bad[1]['pilotResearchAudit']['movement']['biennial']=True
+        try: compile_native_family(root,'AAA',bad)
+        except ValueError: pass
+        else: raise AssertionError('conditional movement flattened')
+        bad=deepcopy(family);bad[1]['pilotResearchAudit']['fields']['movement']='P'
+        try: compile_native_family(root,'AAA',bad)
+        except ValueError: pass
+        else: raise AssertionError('unverified movement published')
+        teamfile.write_text(original)
     assert table_stage_shape({'groups':1,'teams':17,'rounds':34})=={'groups':1,'pairing':'LISTED','meetings':2}
     assert table_stage_shape({'groups':1,'teams':16,'rounds':30})=={'groups':1,'pairing':'LISTED','meetings':2}
     try:table_stage_shape({'groups':1,'teams':16,'clubs':18,'rounds':30})
@@ -1515,4 +1782,24 @@ def operational_selftest():
         try:league_round_robin(fmt)
         except ValueError:pass
         else:raise AssertionError('Wrong table shape accepted')
+    # Compact mixed cup: topology is compiled, not copied from a report.
+    mixed={'format':{'teams':74,'phaseDetails':{
+        'phase1':{'entrants':46,'singleTies':20,'triangularGroups':2,'advanceEachTriangular':2,'advance':24,'nominalMatches':26},
+        'phase2':{'entrants':40,'advance':20,'nominalMatches':20},
+        'remaining':{'entrants':32,'knockoutSlots':[16,8,4,2,2],'thirdPlace':True},'nominalTotal':78}},
+        'participants':{'entrants':[{'join_phase':0} for _ in range(40)]+
+            [{'join_phase':1,'group':g} for g in (1,2) for _ in range(3)]+
+            [{'join_phase':2} for _ in range(16)]+[{'join_phase':3} for _ in range(12)]},
+        'fields':{'format':'V'},'sources':['https://example.org/rules']}
+    mixed['format']['stageRules']=[{'pairing':'DRAW','legs':1} for _ in range(9)]
+    mixed['format']['stageRules'][1]={'pairing':'LISTED'}
+    mixed['format']['stageRules'][-2:]=[{'pairing':'SOURCES','legs':1},{'pairing':'SOURCES','legs':1}]
+    phases=compact_mixed_phases(mixed)
+    assert len(phases)==9 and phases[1]['parallel'] and phases[2]['qualifier_phases']==[1,2]
+    assert phases[-2]['ties'][0]['home']=={'loser':[7,1]}
+    assert phases[-1]['ties'][0]['away']=={'winner':[7,2]}
+    bad=deepcopy(mixed);bad['participants']['entrants'][0]['join_phase']=3
+    try:compact_mixed_phases(bad)
+    except ValueError:pass
+    else:raise AssertionError('wrong mixed entry count accepted')
     print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, historical fragment and negative gates; round-robin cardinality')

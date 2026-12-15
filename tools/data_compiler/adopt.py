@@ -1045,7 +1045,16 @@ def native_leagues(work, country, approval, notes, root=ROOT):
         number, division = row['team_number'], spec.get('division', 0)
         witnesses = []
         try:
-            if spec['start'].get('kind') == 'groups':
+            if spec['start'].get('kind') == 'compiled':
+                start=spec['start']
+                clubs=country_clubs(work,number)
+                entrants=[tuple(x) for x in start['entries']]
+                if (len(entrants)!=len(start['names']) or
+                        [k for k,_ in entrants]!=[clubs[n] for n in start['names']] or
+                        len({k for k,_ in entrants})!=len(entrants)):
+                    raise ValueError('compiled native START binding differs')
+                history=start.get('history')
+            elif spec['start'].get('kind') == 'groups':
                 entrants, history, witnesses = group_programme(root, work, number, spec['definition'],
                                                                spec['start'], notes)
             elif spec['start'].get('kind') == 'groups_listed':

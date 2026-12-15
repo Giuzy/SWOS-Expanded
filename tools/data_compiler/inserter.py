@@ -438,6 +438,24 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
         original_match = match
         match = lambda **kw: kw.get('country') not in blocked_countries and original_match(**kw)
         out.append('PAESI BLOCCATI DAL GATE: ' + ', '.join(sorted(blocked_countries)))
+    if (country_scope and country_scope not in blocked_countries and re.fullmatch('[A-Z]{3}',country_scope)
+            and any((entry.get('catalogueSlot') or {}).get('nativeFamily') for entry in plan)):
+        from matrix_storage import read_country
+        import country_data
+        # Apply uses the committed registration; preview uses its exact overlay.
+        family_rows={r['row']:r for r in read_country(ROOT/country_data.MATRIX,country_scope)}
+        family_rows.update(row_overrides or {})
+        try:
+            family_success=[]
+            lines=evidence_publish.run_compiled_family(country_scope,list(family_rows.values()),
+                        apply=apply,years=max(2,years),root=ROOT,success=family_success)
+            out.extend(lines)
+            if lines and not family_success and audit is not None:
+                audit.append('native family: CE gate not accepted')
+        except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+            out.append('FAMIGLIA NATIVA NON PUBBLICATA: '+str(exc))
+            if audit is not None:
+                audit.append('native family: '+str(exc))
     guard = None
     if apply:
         import publish_files

@@ -332,7 +332,11 @@
       "catalogueSlot": {
         "decision": "scope",
         "field": "activeClubSlots",
-        "key": "intermedia"
+        "key": "intermedia",
+        "nativeFamily": {
+          "id": "_paraguayanLeague",
+          "division": 1
+        }
       }
     },
     {
@@ -502,7 +506,11 @@
       "catalogueSlot": {
         "decision": "scope",
         "field": "activeClubSlots",
-        "key": "metroB"
+        "key": "metroB",
+        "nativeFamily": {
+          "id": "_paraguayanLeague",
+          "division": 2
+        }
       }
     },
     {
@@ -603,7 +611,11 @@
       "catalogueSlot": {
         "decision": "scope",
         "field": "activeClubSlots",
-        "key": "nacionalB"
+        "key": "nacionalB",
+        "nativeFamily": {
+          "id": "_paraguayanLeague",
+          "division": 3
+        }
       }
     },
     {
@@ -1000,6 +1012,18 @@
         ]
       ],
       "verifiedClubNames": false
+    }
+  ],
+  "nominalIdentityCandidates": [
+    {
+      "pool": "ufi",
+      "path": [
+        "geminiFinalEvidenceClosure20261209",
+        "poolObreros"
+      ],
+      "name": "Club Atlético Obreros Unidos (Hernandarias)",
+      "membershipStatus": "V documented",
+      "local2026Status": "V contemporary report dated June 11 before cutoff"
     }
   ]
 }

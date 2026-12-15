@@ -53,7 +53,21 @@ def approved_slot(audit, dossier, mapping, decisions):
             or len({norm(n) for n in names})!=count or (audit.get('format') or {}).get('teams')!=count
             or audit.get('fields',{}).get('participants')!='V'):
         return None
-    return {'decision':spec['decision'],'field':spec['field'],'key':spec['key'],'count':count}
+    result={'decision':spec['decision'],'field':spec['field'],'key':spec['key'],'count':count}
+    native=spec.get('nativeFamily')
+    if native is not None:
+        anchors=[x.get('technicalIdentity') or {} for x in mapping['competitions']]
+        if (audit['category']!='LEAGUE_DIVISION' or not isinstance(native,dict)
+                or set(native)!={'id','division'} or type(native['division']) is not int
+                or not 1<=native['division']<16
+                or not any(t.get('id')==native['id'] and t.get('detail')=='div1'
+                           and t.get('country')==audit['country'] and t.get('world')=='2627'
+                           and t.get('category')=='LEAGUE_DIVISION' for t in anchors)
+                or sum((x.get('catalogueSlot') or {}).get('nativeFamily')==native
+                       for x in mapping['competitions'])!=1):
+            raise ValueError('Invalid native family target for reviewed catalogue slot')
+        result['nativeFamily']=dict(native)
+    return result
 
 
 def catalogue_decisions(root, cc, dossier):

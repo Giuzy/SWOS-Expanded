@@ -1459,6 +1459,25 @@ def reviewed_match_limits(audit):
     return dict(verified,provenance='VERIFIED'),sources
 
 
+def reviewed_table_prefix(audit):
+    """Translate a verified ordered table rule, preserving its terminal decision."""
+    src=(audit.get('regulation') or {}).get('researchTie')
+    if not isinstance(src,dict) or src.get('status')!='V':
+        return None
+    aliases={'H2H points':'H2H_POINTS','H2H GD':'H2H_GOAL_DIFF',
+             'overall GD':'GOAL_DIFF','overall GF':'GOALS_FOR'}
+    order=src.get('order')
+    _need(isinstance(order,list) and order and all(k in aliases for k in order)
+          and len(set(order))==len(order),'table: unmapped or repeated source criterion')
+    two,multi=src.get('lastTwo'),src.get('lastMulti')
+    _need(two in ('neutral extra match','draw') and multi=='draw',
+          'table: uncompiled terminal decision')
+    return {'prefix':['POINTS']+[aliases[k] for k in order],
+            'terminal':'LOT' if two=='draw' else 'TABLE_THEN_TWO_NEUTRAL_ELSE_LOT',
+            'historicalH2H':src.get('averageH2H'),
+            'scope':src.get('limit')}
+
+
 def family_regulation(audit):
     """Compile exact source components into the native CE regulation contract.
 
@@ -1492,6 +1511,18 @@ def family_regulation(audit):
             current=reg.setdefault('match',{})
             _need(isinstance(current,dict),'regulation: invalid match structure')
             current.update({k:v for k,v in witnessed.items() if k!='provenance'})
+            # A fully verified profile supersedes a gap-only placeholder,
+            # never an uncompiled sporting clause or conflicting observation.
+            for field in ('researchBench','researchSubstitutions'):
+                raw=reg.get(field)
+                if not isinstance(raw,dict):continue
+                if raw.get('status') in ('P','I','?') and set(raw)<={'status','limit'}:
+                    reg.pop(field)
+                elif raw.get('status')=='V':
+                    values,errors=match_limit_values({k:v for k,v in raw.items() if k not in
+                        ('status','article','articles','sources','ruleSource')},combined=False)
+                    if values and not errors and all(witnessed.get(k)==v for k,v in values.items()):
+                        reg.pop(field)
     except (ValueError,TypeError,KeyError,AttributeError) as exc:
         issues.append(str(exc))
     if 'researchSubstitutions' in reg:
@@ -1521,6 +1552,19 @@ def family_regulation(audit):
         issues.append('table: exact points missing')
     if not isinstance(table,dict) or not isinstance(table.get('tiebreak'),list) or not table['tiebreak']:
         issues.append('table: exact CE tiebreak missing')
+    # A pure draw terminal is directly representable in the existing TABLE
+    # grammar. A neutral decider needs an actual bound CE competition and
+    # decisive-position policy; do not silently flatten it to LOT.
+    if 'researchTie' in reg:
+        try:
+            tie=reviewed_table_prefix(audit)
+            if tie and tie['terminal']=='LOT' and not tie['historicalH2H'] and not tie['scope'] and \
+                    set(reg['researchTie'])<={'status','articles','article','order','lastTwo','lastMulti','sources'}:
+                _need(isinstance(table,dict) and table.get('tiebreak')==tie['prefix']+['LOT'],
+                      'table: explicit source and table order disagree')
+                reg.pop('researchTie')
+        except ValueError:
+            pass  # uncompiled clauses remains the authoritative publication blocker
     remaining=sorted(set(reg)-{'match','table','sources','ruleSource','status'})
     if remaining:
         issues.append('uncompiled clauses: '+', '.join(remaining))

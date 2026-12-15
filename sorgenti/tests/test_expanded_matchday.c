@@ -98,6 +98,11 @@ int main(void) {
      traces[2].event_id=99u;
      assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==-1 && credit==999u);
      traces[2].event_id=12u;
-     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==1 && credit==150u);}
+     assert(ExpMd_YouthCampaignCredit(events,3u,5u,traces,3u,90u,&credit)==1 && credit==150u);
+     {int eligible=99;
+      assert(ExpMd_YouthCallupEligible(events,3u,5u,traces,2u,90u,90u,&eligible)==0 && eligible==99);
+      assert(ExpMd_YouthCallupEligible(events,3u,5u,traces,3u,90u,150u,&eligible)==1 && eligible==1);
+      assert(ExpMd_YouthCallupEligible(events,3u,5u,traces,3u,90u,151u,&eligible)==1 && eligible==0);
+      assert(ExpMd_YouthCallupEligible(events,3u,5u,traces,3u,90u,0u,&eligible)==-1 && eligible==0);}}
     puts("EXPANDED_MATCHDAY=PASS");return 0;
 }

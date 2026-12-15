@@ -1,3 +1,7 @@
+## 15/12/2026 — RG-PAR-2627 / RG-CE-DEFINITION-IMPORT — verifica Windows 5a0dbc0
+
+Run 49663004655 job 152966436257 build Windows SI 5 warning GCC, 76 PASS, EXE da9a1f9d4d16ea6f355393464306ae5712391cb63ef7d113bebcf1b72042d064. APPLY PAR isolato 24.379s, exit 2, K/R/C rc0 con 1/1/8 segnalazioni, 350 gare con ID CE, 45 medie, zero pubblicazioni C. Blocco div1 regulation P, sostituzioni, tiebreak e clausole residue. Prossimo guide QA e risolvere su fonti. K 77 club pianificati, 1 TEAM scritto e 77 associazioni rilette in matrice nel checkout temporaneo. R 0 giocatori verificati. C 8/8 audit al normalizzatore, 5 campionati selezionati e 0 pubblicati, 1 pacchetto bloccato, pool 0 pianificabili e 1 senza dati. Nessuna promozione P→V. Gate CE, GP e CAR NP. Il codice di uscita deriva dal lotto parziale. Non sopprimere la segnalazione.
+
 ## 15/12/2026 — RG-PAR-2627 / RG-CE-START-HISTORY-MIRROR / RG-CE-DEFINITION-IMPORT — registri di lega e medie
 
 Base b75c9b7d1f5ccd3c18dcb341c3e017af5873de98 v440. Windows run 49657817203 job 152947973223 SI, EXE SHA256 300feb8a71a51d97b1218bb111feea781d0a400366a4001738366f93cff8bf9d, 5 warning GCC preesistenti, 76 righe PASS importer, APPLY PAR non eseguito.

@@ -224,4 +224,20 @@ static inline int ExpMd_YouthCampaignCredit(const uint64_t *events,uint32_t ne,
     *credit=total;return 1;
 }
 
+// Evaluate the minimum senior-club participation prerequisite for call-up
+// credit. The caller must pass the complete eligible official fixture set
+// and player-specific traces, including zero-minute appearances. No national
+// team minutes are added here. 1 decided, 0 incomplete, -1 inconsistent.
+static inline int ExpMd_YouthCallupEligible(const uint64_t *events,uint32_t ne,
+    uint32_t club,const ExpMdYouthTrace *senior,uint32_t nt,
+    unsigned per_match_cap,uint32_t minimum,int *eligible)
+{
+    uint32_t total=0u;
+    int state;
+    if(!eligible || !minimum)return -1;
+    state=ExpMd_YouthCampaignCredit(events,ne,club,senior,nt,per_match_cap,&total);
+    if(state==1)*eligible=total>=minimum;
+    return state;
+}
+
 #endif

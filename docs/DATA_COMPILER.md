@@ -1,3 +1,7 @@
+## 15/12/2026 — Rilettura APPLY del Paraguay su 5a0dbc0
+
+Nel checkout Windows isolato, dopo K, compiler_inputs conferma 12/12, 16/16, 17/17 e 14/14 identità TEAM. LEDGER CON ID CE riporta 132, 96, 104 e 18 gare comprese 9 pendenti. Solo Honor produce il frammento di 132 risultati, ancora P. Per Nacional B i punti restano da verificare. La Copa conserva 7 riferimenti senza coppie. Esito parziale e motivi in RG PART_07.
+
 ## 15/12/2026 — Programmi TABLE al cutoff
 
 legacy_dossier.league_ledger legge i risultati e le gare programmate da historical_facts, controlla il doppio girone e le sette colonne della classifica quando è disponibile researchPoints V. Senza punteggio verificato confronta le altre sei colonne. In un torneo a gruppi mantiene gli identificativi della fonte. bind_ledger riusa le chiavi di _members. operational_row mantiene il candidato separato dal percorso della fase conclusa. compiler_inputs mostra quantità e problemi anche se il paese non arriva alla pubblicazione.

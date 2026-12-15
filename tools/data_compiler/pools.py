@@ -81,12 +81,61 @@ def playout_pairs(row):
     return (((row or {}).get('ceDefinitionCompilerInput') or {}).get('movement') or {}).get('playout', 0)
 
 
+def reviewed_direct_pool(row):
+    """Exact source input for an existing direct-exchange module.
+    A named reserve list is membership evidence, not an instruction to
+    discard a conditional movement rule.
+    """
+    if not row or row.get('conflicts') or row.get('familyCompilerInput'):
+        return None
+    from legacy_dossier import _refs
+    audits=row.get('pilotResearchAudits') or row.get('pilotResearchAudit') or []
+    if isinstance(audits,dict):audits=[audits]
+    if not audits:return None
+    tid=row.get('technicalIdentity') or {}
+    values=[]
+    for a in audits:
+        if not isinstance(a,dict):return None
+        m=a.get('movement')
+        if (a.get('world')!='2627' or a.get('country')!=tid.get('country') or
+            a.get('category')!='LEAGUE_DIVISION' or a.get('season') not in ('2026','2026/27') or
+            not _refs(a,'movement') or not isinstance(m,dict) or
+            set(m)!={'promoted','relegated','poolMembers'} or
+            not all(type(m[k]) is int and m[k]>=0 for k in ('promoted','relegated'))):
+            return None
+        names=m['poolMembers']
+        if (not isinstance(names,list) or not 1<=m['relegated']<=15 or
+            not m['relegated']<=len(names)<=MAX_POOL_CLUBS or
+            not all(isinstance(n,str) and n.strip() for n in names) or
+            len({n.casefold().strip() for n in names})!=len(names)):
+            raise ValueError('invalid reviewed reserve membership')
+        values.append(m)
+    if any(v!=values[0] for v in values):raise ValueError('conflicting reserve membership')
+    return copy.deepcopy(values[0])
+
+
+def bind_reviewed_pool(root,row):
+    """Resolve names to already registered native identities, not new clubs."""
+    move=reviewed_direct_pool(row)
+    if move is None:return row
+    from legacy_dossier import _members
+    country,members=_members(root,row['technicalIdentity']['country'],
+                             {'names':move['poolMembers'],'count':len(move['poolMembers'])})
+    out=copy.deepcopy(row)
+    out['nativePoolCompilerInput']={'country':country,'pool_keys':[e['club'] for e,_ in members],
+                                   'direct':move['relegated']}
+    return out
+
+
 def relegations(row, docs_root):
     """(R, where) from a research row with movement V, or (None, reason)."""
     if not row:
         return None, 'no research row for the division'
     if row.get('familyCompilerInput'):
         return None,'movement: reviewed family graph owns exchange; no simple pool inference'
+    direct=reviewed_direct_pool(row)
+    if direct is not None:
+        return direct['relegated'],'reviewed direct exchange and exact reserve membership'
     # Reuse the reviewed sport packet from the existing league compiler,
     # including read-time dossier/TXT projection. Counts are not proof of
     # a simple pool route if additional movement rules are present.
@@ -195,7 +244,11 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if select is not None and not select(country, tag):
                 continue
             research = (research_rows or {}).get((name, d))
-            r, why = relegations(research, docs_root)
+            try:
+                r, why = relegations(research, docs_root)
+            except ValueError as exc:
+                report.append((tag,'?','BLOCKED',str(exc)))
+                continue
             rows = [x for x in cal['leagues'] if x.get('team_number') == country and x.get('comp_id') == cid
                     and x.get('division') == d]
             ce = [c for c in bp['countries'] if c.get('country') == country]
@@ -212,6 +265,30 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if len(ce) > 1 or len(pyr) > 1:
                 report.append((tag, r, 'BLOCKED', 'ambiguous country or pyramid registration'))
                 continue
+            if (research or {}).get('nativePoolCompilerBlocker'):
+                report.append((tag,r,'BLOCKED',research['nativePoolCompilerBlocker']))
+                continue
+            derived=(research or {}).get('nativePoolCompilerInput')
+            proposed=None
+            if derived is not None:
+                # The verified source list must not silently replace an existing
+                # pyramid or attach to a different division/country.
+                try:
+                    move=reviewed_direct_pool(research)
+                    if move is None or derived.get('country')!=country or derived.get('direct')!=r or r!=move['relegated']:
+                        raise ValueError('source pool selector or movement differs')
+                    proposed={'comp_id':cid,'division':d,'pool_keys':copy.deepcopy(derived['pool_keys']),
+                              'native_pool':True}
+                    if len(proposed['pool_keys'])!=len(move['poolMembers']):
+                        raise ValueError('source pool count differs')
+                    if pyr and (not pyr[0].get('native_pool') or pyr[0].get('pool_keys')!=proposed['pool_keys']):
+                        raise ValueError('existing pool differs from reviewed source; not replaced')
+                except (ValueError,TypeError,KeyError) as exc:
+                    report.append((tag,r,'CONFLICT',str(exc)))
+                    continue
+            fresh=not pyr and proposed is not None
+            if fresh:
+                pyr=[proposed]
             if pyr and pyr[0].get('native_pool'):
                 # Preserve the selected list, including its first-season order.
                 # A native pool has no obligation to duplicate clubs in bp.clubs.
@@ -236,6 +313,7 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                     current = row.get('pool')
                     pairs = playout_pairs(research)
                     if current:
+                        if fresh:raise ValueError('existing pool rule without its recorded membership')
                         direct, po = current.get('direct'), current.get('playoff',0)
                         if (type(direct) is not int or type(po) is not int or not 1<=direct<=15 or
                                 not 0<=po<=8 or direct+po>len(keys) or direct+po>MAX_POOL_EXCHANGES or
@@ -248,6 +326,11 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                         raise ValueError('verified direct/play-out movement or eligible capacity missing')
                     if pairs and (not row.get('playout') or 1+len(row['playout'].get('additional_pairs') or [])!=pairs):
                         raise ValueError('explicit play-out config missing')
+                    if fresh:
+                        if not ce:
+                            bp['countries'].append({'country':country,'code':code_of.get(country,str(country)),'pyramids':[]})
+                            ce=bp['countries'][-1:]
+                        ce[0]['pyramids'].append(proposed)
                     row['pool']={'direct':r,'playoff':pairs,'provenance':POLICY}
                     report.append((tag,r,'PLANNED','%d explicitly bound native/shared pool clubs' % len(keys)))
                 except (ValueError, KeyError, TypeError, AttributeError) as exc:
@@ -370,6 +453,9 @@ def load(countries=None, row_overrides=None):
             if r.get('pilotResearchAudit') or r.get('pilotResearchAudits'):
                 import legacy_dossier
                 r=legacy_dossier.operational_row(ROOT,r)
+                try:r=bind_reviewed_pool(ROOT,r)
+                except (ValueError,KeyError,TypeError,OSError) as exc:
+                    r=dict(r,nativePoolCompilerBlocker=str(exc))
             t = r.get('technicalIdentity', {})
             if r['world'] == '2627' and t.get('category') == 'LEAGUE_DIVISION' and str(t.get('detail', '')).startswith('div'):
                 rows[(t.get('id'), int(t['detail'][3:]) - 1)] = r
@@ -464,6 +550,22 @@ def selftest():
         assert rep[0][2]=='PLANNED' and b==bp2 and a['leagues'][0]['pool']['direct']==3
         a,b,rep=plan(leagues,active,bp2,{99:'XXX'},{},native_index=native)
         assert a==active and b==bp2 and rep[0][2]=='ALREADY_CURRENT'
+        # No pre-created pyramid/approval: an exact reviewed list produces
+        # the same operational configuration through the existing planner.
+        m={'country':'XXX','world':'2627','season':'2026/27','category':'LEAGUE_DIVISION',
+           'fields':{'movement':'V'},'movement':{'promoted':1,'relegated':2,
+            'poolMembers':['REAL 0','REAL 1','REAL 2']},'sources':['https://example.org/rules']}
+        source={'world':'2627','technicalIdentity':{'country':'XXX'},'pilotResearchAudit':m,
+                'nativePoolCompilerInput':{'country':99,'pool_keys':['99:257','99:258','99:259'],'direct':2}}
+        empty={'countries':[],'clubs':[]}
+        a,b,rep=plan(leagues,cal,empty,{99:'XXX'},{('_x',2):source},native_index=native)
+        assert rep[0][2]=='PLANNED' and a['leagues'][0]['pool']['direct']==2
+        assert b['countries'][0]['pyramids']==bp2['countries'][0]['pyramids'] and b['clubs']==[]
+        a2,b2,rep2=plan(leagues,a,b,{99:'XXX'},{('_x',2):source},native_index=native)
+        assert (a2,b2)==(a,b) and rep2[0][2]=='ALREADY_CURRENT'
+        bad=copy.deepcopy(source);bad['pilotResearchAudit']['movement']['criterion']='average'
+        a2,b2,rep2=plan(leagues,cal,empty,{99:'XXX'},{('_x',2):bad},native_index=native)
+        assert (a2,b2)==(cal,empty) and rep2[0][2]!='PLANNED'
         native.by_key['club:107:1']['team']['league']=2
         a,b,rep=plan(leagues,active,bp2,{99:'XXX'},rows,native_index=native)
         assert a==active and b==bp2 and rep[0][2]=='CONFLICT'

@@ -562,6 +562,27 @@ def table_stage_shape(phase, membership=None):
     return phase
 
 
+def standard_cup_phases(audit):
+    """Select the established one-match KO template from a compact source.
+    Do not copy country-specific participants, rules or dates from a model.
+    The same CE composer and writer consume the result as an explicit graph.
+    """
+    fmt=audit.get('format') or {}
+    if (not isinstance(fmt,dict) or fmt.get('teams')!=2 or
+            str(fmt.get('description','')).strip().casefold()!='single match'):
+        return None
+    _need(set(fmt)<={'teams','description','pairing','higher_home','matchRules','legs'},
+          'format: additional single-match rules not normalized')
+    _need(fmt.get('legs',1)==1 and fmt.get('pairing') in ('LISTED','DRAW','SEEDED'),
+          'format: exact single-match pairing/host order missing')
+    home=fmt.get('higher_home')
+    _need(type(home) is int and home in (1,2),'format: exact single-match home order missing')
+    from normalize import cup_phase_match
+    match,gaps=cup_phase_match(1,fmt.get('matchRules'))
+    _need(not gaps,'regulation: '+'; '.join(gaps))
+    return [{'kind':'KNOCKOUT','pairing':fmt['pairing'],'higher_home':home,'match':match}]
+
+
 def _phases(audit):
     """Translate a verified explicit graph using the existing modular composer."""
     import blocks
@@ -569,14 +590,19 @@ def _phases(audit):
     fmt=audit.get('format') or {}
     _need(isinstance(fmt,dict),'format: structured stages missing')
     phases=fmt.get('phases',fmt.get('stages'))
+    standard=False
+    if phases is None:
+        phases=standard_cup_phases(audit)
+        standard=phases is not None
     _need(isinstance(phases,list) and phases,'format: explicit phase graph missing')
     # Explicit graph is authoritative only if no extra sporting description
     # (split, carry, stage2 etc.) would be silently omitted.
-    _need(set(fmt)<={'phases','stages','teams','count','nominalMatches','nominalFixtures',
-                    'rounds','meetings','groups','description','totalMatches','modules'},
-          'format: additional structured sporting rules need conversion')
-    _need('description' not in fmt or not fmt['description'],
-          'format: prose rule not certified as covered by graph')
+    if not standard:
+        _need(set(fmt)<={'phases','stages','teams','count','nominalMatches','nominalFixtures',
+                        'rounds','meetings','groups','description','totalMatches','modules'},
+              'format: additional structured sporting rules need conversion')
+        _need('description' not in fmt or not fmt['description'],
+              'format: prose rule not certified as covered by graph')
     dates=(audit.get('calendar') or audit.get('roundDates') or {})
     _need(isinstance(dates,dict),'calendar: structured phase dates missing')
     byphase=dates.get('phases',{})
@@ -605,6 +631,13 @@ def _phases(audit):
         cd=deepcopy(byphase[i] if isinstance(byphase,list) and i<len(byphase) else
                     byphase.get(str(i),{}) if isinstance(byphase,dict) else {})
         _need(isinstance(cd,dict),'calendar: invalid phase calendar')
+        if standard and not cd:
+            # Compact single-match source: reuse exact date, explicit window
+            # and expiry without requiring a redundant phase-indexed copy.
+            day=dates.get('firstMatch')
+            window=dates.get('window')
+            if day is not None and isinstance(window,dict):
+                cd={'first_edition_days':[day],'window':deepcopy(window)}
         for k in ('window','first_edition_days','first_edition_tie_days','first_edition_group_days',
                   'first_edition_match_days','after_phase_end','round_template'):
             if k in phase:
@@ -1213,6 +1246,18 @@ def operational_selftest():
         assert 'ceDefinitionCompilerInput' in operational_row(root,row,optional)
         bad=deepcopy(audit);bad['season']='2026'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+        # Fully verified single-match template, no pre-written CE phase graph.
+        compact=deepcopy(audit)
+        compact['format']={'teams':2,'description':'single match','pairing':'DRAW','higher_home':1,
+                           'matchRules':{'extraTime':False,'penalties':True}}
+        compact['roundDates'].update(firstMatch='2026-08-15',
+            window={'first':'08-15','last':'08-20','weekdays':'SAT','rest':2})
+        got=operational_row(root,row,compact)['ceDefinitionCompilerInput']
+        assert got['format']['phases'][0]['kind']=='KNOCKOUT'
+        assert got['calendar']['phases']['0']['first_edition_days']==['2026-08-15']
+        for field in ('pairing','matchRules','higher_home'):
+            invalid=deepcopy(compact);invalid['format'].pop(field)
+            assert 'ceDefinitionCompilerInput' not in operational_row(root,row,invalid)
         deferred=deepcopy(audit)
         deferred['season']='2026'
         deferred['participants']={'from_sources':True,'count':2}

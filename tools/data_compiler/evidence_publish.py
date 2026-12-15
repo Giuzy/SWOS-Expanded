@@ -239,6 +239,132 @@ def placeholder_coaches(work, country, country_name, managers, db, notes):
     return len(filled)
 
 
+def derive_native_divisions(approval, leagues, rows, number):
+    """Derive missing technical expansion inputs from an already approved native
+    league spec and exact verified movement facts. Never authorize a competition,
+    infer a branch, or replace explicit newDivision/newDivisions decisions.
+    """
+    from copy import deepcopy
+    if not approval or approval.get('catalogueOnly') or not approval.get('nativeLeagues'):
+        return approval
+    explicit = approval.get('newDivisions') or ([approval['newDivision']] if approval.get('newDivision') else [])
+    pending = []
+    for spec in approval['nativeLeagues']:
+        family = [l for l in leagues['leagues'] if l['id'] == spec['row'] and
+                  l['comp']['team_number'] == number and l['comp']['type'] == 0]
+        if len(family) != 1:
+            raise ValueError('nativeLeagues: missing or ambiguous family '+str(spec['row']))
+        family = family[0]
+        div = spec.get('division', 0)
+        cid = family['comp']['comp_id']
+        if type(div) is not int or not 0 <= div < 16:
+            raise ValueError('nativeLeagues: invalid division')
+        if div < len(family['divisions']) or any((x['country'],x['compId'],x['division']) ==
+                                               (number,cid,div) for x in explicit):
+            continue
+        pending.append((cid, div, family, spec))
+    if not pending:
+        return approval
+    result = deepcopy(approval)
+    additions = deepcopy(explicit)
+    def verified_move(family, div):
+        matches = [r for r in rows if r.get('world') == '2627' and
+                   r.get('technicalIdentity') == {'world':'2627','country':approval['country'],
+                     'category':'LEAGUE_DIVISION','id':family['id'],'detail':'div'+str(div+1)}]
+        if len(matches) != 1:
+            raise ValueError('newDivision: missing/ambiguous reviewed row '+family['id']+' div'+str(div+1))
+        row = matches[0]
+        if row.get('conflicts'):
+            raise ValueError('newDivision: unresolved matrix conflict')
+        state = row.get('operationalFields', row.get('fields',{}))
+        packet = row.get('sportCompilerInput') or {}
+        selector = {'country':number,'compId':family['comp']['comp_id'],'division':div}
+        fields = packet.get('fields') or {}
+        move = fields.get('movement')
+        valid_packet = (packet.get('schema') == 1 and packet.get('scope') == 'REVIEWED_CE_SPORT_FIELDS' and
+                packet.get('world') == '2627' and packet.get('identity') == row['technicalIdentity'] and
+                packet.get('selector') == selector and (packet.get('verification') or {}).get('movement') == 'V' and
+                isinstance((packet.get('sources') or {}).get('movement'),str) and bool(packet['sources']['movement'].strip()))
+        if not packet:
+            audit = row.get('pilotResearchAudit') or {}
+            valid_packet = (not row.get('pilotResearchAudits') and audit.get('world')=='2627' and
+                            audit.get('country')==approval['country'] and audit.get('category')=='LEAGUE_DIVISION' and
+                            audit.get('season') in ('2026','2026/27') and
+                            (audit.get('fields') or {}).get('movement')=='V' and
+                            isinstance(audit.get('sources'),list) and any(isinstance(u,str) and u.startswith(('https://','http://')) for u in audit['sources']))
+            move = audit.get('movement')
+        if (state.get('movement') != 'V' or not valid_packet or
+                not isinstance(move,dict) or set(move) != {'promoted','relegated'} or
+                any(type(v) is not int or v < 0 for v in move.values()) or
+                any(k in fields for k in ('parallelLevel','playout','finals')) or row.get('familyCompilerInput')):
+            raise ValueError('newDivision: exact simple movement V missing for '+family['id']+' div'+str(div+1))
+        return row, move
+    derived = []
+    for cid, div, family, spec in sorted(pending, key=lambda x:(x[0],x[1])):
+        present = len(family['divisions'])
+        earlier = sorted(x['division'] for x in additions if (x['country'],x['compId']) == (number,cid)
+                         and present <= x['division'] < div)
+        if earlier != list(range(present,div)) or not div:
+            raise ValueError('newDivision: non-contiguous expansion '+family['id'])
+        row, move = verified_move(family, div)
+        _, above = verified_move(family, div-1)
+        if not move['promoted'] or move['promoted'] != above['relegated']:
+            raise ValueError('newDivision: unbalanced direct movement '+family['id'])
+        state = row.get('operationalFields',row.get('fields',{}))
+        if state.get('name') != 'V' or state.get('participants') != 'V':
+            raise ValueError('newDivision: name/participants not V '+family['id'])
+        start = spec['start']
+        if start.get('year') != 2026 or start.get('cutoff') != '2026-07-01':
+            raise ValueError('newDivision: incorrect START edition')
+        if isinstance(start.get('names'),dict):
+            clubs = list(start['names'].values())
+        elif start.get('kind') == 'groups_listed' and isinstance(start.get('groups'),dict):
+            clubs = [name for group in start['groups'].values() for name in group]
+        else:
+            raise ValueError('newDivision: explicit START club membership missing')
+        if not 2 <= len(clubs) <= 128 or any(not isinstance(n,str) or not n.strip() for n in clubs) or len({n.casefold().strip() for n in clubs}) != len(clubs):
+            raise ValueError('newDivision: incomplete or duplicate START club list')
+        names = spec.get('nativeNames')
+        if names is None:
+            name = row.get('name')
+            if not isinstance(name,str) or not name.isascii() or not 1 <= len(name) <= 16:
+                raise ValueError('newDivision: explicit native display names required')
+            names = [name.upper(), name.upper()]
+        if not isinstance(names,list) or len(names) != 2 or any(not isinstance(n,str) or not n.strip() for n in names):
+            raise ValueError('newDivision: invalid native display names')
+        calendar = spec.get('calendar')
+        required = {'first_match','last_match','last_match_year_offset','match_weekdays','extra_weekdays','min_rest_days'}
+        if not isinstance(calendar,dict) or not required <= set(calendar):
+            raise ValueError('newDivision: explicit calendar incomplete')
+        if not isinstance(spec.get('definition'),dict) or not {'match','table','phases','expiry'} <= set(spec['definition']):
+            raise ValueError('newDivision: explicit CE definition incomplete')
+        derived.append((cid,div,move['relegated']))
+        additions.append({'country':number,'compId':cid,'division':div,'clubs':clubs,
+                          'promoted':move['promoted'],'upperRelegated':above['relegated'],
+                          'name':deepcopy(names),'row':deepcopy(calendar)})
+    for cid,div,down in derived:
+        lower = [x for x in additions if (x['country'],x['compId'],x['division'])==(number,cid,div+1)]
+        pools = result.get('bottomPools') or ([result['bottomPool']] if result.get('bottomPool') else [])
+        reserve = [x for x in pools if (x['country'],x['compId'],x['division'])==(number,cid,div)]
+        if lower and reserve or len(lower)>1 or len(reserve)>1:
+            raise ValueError('newDivision: ambiguous lower destination')
+        if lower and lower[0]['upperRelegated']!=down or reserve and reserve[0]['direct']!=down:
+            raise ValueError('newDivision: inconsistent lower movement')
+        if down and not (lower or reserve):
+            raise ValueError('newDivision: approved lower destination missing')
+    owners = {}
+    for nd in additions:
+        for name in nd['clubs']:
+            key = (nd['country'],name.casefold().strip())
+            target = (nd['compId'],nd['division'])
+            if key in owners and owners[key]!=target:
+                raise ValueError('newDivision: club belongs to multiple divisions '+name)
+            owners[key]=target
+    result.pop('newDivision',None)
+    result['newDivisions'] = sorted(additions,key=lambda x:(x['country'],x['compId'],x['division']))
+    return result
+
+
 def new_divisions(approval):
     """"newDivision" (one) or "newDivisions" (several, in division order)."""
     return approval.get('newDivisions') or ([approval['newDivision']] if approval.get('newDivision') else [])
@@ -788,6 +914,20 @@ def build(country, work, root=ROOT):
     approval = load_approval(country, root)
     if not approval:
         return ['%s: nessuna approvazione dell\'utente (docs/competition_research/approvals/2627/%s.json)' % (country, country)], 0
+    # Resolve technical expansion from the same frozen matrix used by C.
+    # No approval or source file is written; explicit decisions retain priority.
+    if approval.get('nativeLeagues') and not approval.get('catalogueOnly'):
+        number = country_number(country, root)
+        if number is None:
+            raise ValueError('nativeLeagues: country not in native TEAM')
+        with (root / 'data_json/worlds/2627/competitions/leagues.json').open(encoding='utf-8-sig') as source:
+            leagues = json.load(source)
+        frozen = country_operational.ACTIVE.get()
+        if frozen is not None and frozen[:3] == (Path(root).resolve(), country, '2627'):
+            rows = frozen[3]['matrix']['rows']
+        else:
+            rows = country_data.read_country_data(root, country, '2627')['matrix']['rows']
+        approval = derive_native_divisions(approval, leagues, rows, number)
     shutil.copytree(root / 'data_json', work / 'data_json')
     research = Research(country, root)
     db = coaches.load('2627', work / 'data_json/coaches/2627.json')
@@ -940,6 +1080,16 @@ def build(country, work, root=ROOT):
     if native_in_build(approval):           # native family: definitions (and exchange) enter in one gate with the clubs
         import adopt
         built += adopt.native_leagues(work, country, approval, notes, root)
+        # A requested native expansion and its sporting definition are one
+        # operation. Reject the entire staged copy if even one native START
+        # programme failed, rather than publishing its bare division.
+        calendar = json.loads((work / 'data_json/worlds/2627/competitions/league_calendar.json').read_bytes())
+        for spec in approval.get('nativeLeagues') or []:
+            found = [r for r in calendar['leagues'] if r['id']==spec['row'] and
+                     r.get('division',0)==spec.get('division',0)]
+            if len(found)!=1 or not found[0].get('native_ce_definition'):
+                return notes + ['BLOCCATA famiglia nativa: definizione START assente '+str(spec['row'])+
+                                ' div'+str(spec.get('division',0)+1)], 0
         if approval.get('areaExchange'):
             built += adopt.area_exchange(work, country, approval, notes)
         if adopt.ce_definitions(work, country, approval, notes):
@@ -3346,7 +3496,50 @@ def approved_league_club_selftest():
     print('PASS approved K projection scope, no duplicate, conflict and legacy migration parity')
 
 
+def derived_divisions_selftest():
+    from copy import deepcopy
+    for cc,number in [('AAA',64),('BBB',49)]:
+        def row(d,p,r):
+            tid={'world':'2627','country':cc,'category':'LEAGUE_DIVISION','id':'_league','detail':'div'+str(d+1)}
+            return {'world':'2627','technicalIdentity':tid,'name':'Division '+str(d+1),
+                    'operationalFields':{'name':'V','participants':'V','movement':'V'},
+                    'sportCompilerInput':{'schema':1,'world':'2627','identity':tid,
+                         'scope':'REVIEWED_CE_SPORT_FIELDS','selector':{'country':number,'compId':99,'division':d},
+                         'verification':{'movement':'V'},'sources':{'movement':'https://example.org/rules'},
+                         'fields':{'movement':{'promoted':p,'relegated':r}}}}
+        leagues={'leagues':[{'id':'_league','comp':{'team_number':number,'comp_id':99,'type':0},
+                             'divisions':[{'teams':4}]}]}
+        rows=[row(0,0,2),row(1,2,1),row(2,1,0)]
+        def spec(d):
+            return {'row':'_league','division':d,'start':{'year':2026,'cutoff':'2026-07-01',
+                       'names':{str(i):str(i)+' CLUB '+str(d) for i in range(4)},
+                       'results':{'file':'original.json','path':['ledger']},'roundDates':{'file':'original.json','path':['dates']}},
+                    'definition':{'match':{},'table':{},'phases':[{'kind':'TABLE'}],'expiry':{}},
+                    'calendar':{'first_match':'02-01','last_match':'12-01','last_match_year_offset':0,
+                       'match_weekdays':'SAT','extra_weekdays':'WED','min_rest_days':2}}
+        approval={'country':cc,'nativeLeagues':[spec(2),spec(1)],'competitions':{},'approvedBy':'test'}
+        before=deepcopy(approval)
+        got=derive_native_divisions(approval,leagues,rows,number)
+        assert [x['division'] for x in got['newDivisions']]==[1,2]
+        assert [x['promoted'] for x in got['newDivisions']]==[2,1]
+        assert got['nativeLeagues']==approval['nativeLeagues'] and approval==before
+        assert derive_native_divisions(got,leagues,rows,number)==got
+        for bad in ('movement','destination','gap','foreign','duplicate','cutoff'):
+            a=deepcopy(approval); rr=deepcopy(rows)
+            if bad=='movement': rr[1]['sportCompilerInput']['verification']['movement']='P'
+            elif bad=='destination': rr[2]['sportCompilerInput']['fields']['movement']['relegated']=1
+            elif bad=='gap': a['nativeLeagues']=a['nativeLeagues'][:1]
+            elif bad=='foreign': rr[1]['technicalIdentity']['country']='CCC'
+            elif bad=='duplicate': a['nativeLeagues'][0]['start']['names']['0']=a['nativeLeagues'][1]['start']['names']['0']
+            else: a['nativeLeagues'][0]['start']['cutoff']='2027-07-01'
+            try: derive_native_divisions(a,leagues,rr,number)
+            except ValueError: pass
+            else: raise AssertionError('unsafe expansion '+bad)
+    print('PASS native division derivation, two countries, contiguous expansion, history references, negative guards')
+
+
 def selftest():
+    derived_divisions_selftest()
     approved_league_club_selftest()
     catalogue_only_selftest()
     pool_extras_selftest()

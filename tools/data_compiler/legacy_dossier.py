@@ -693,8 +693,14 @@ def _league_projection(root,row,audit):
     # exact identity/selector and V fields are eligible for the existing gate.
     family=audit.get('familyCompilerInput')
     if isinstance(family,dict) and _refs(audit,'movement'):
-        _need(family.get('identity')==tid and family.get('selector')==cal['selector'] and
-              all(v in ('V','NA') for v in family.get('verification',{}).values()),
+        _need(family.get('schema')==1 and family.get('world')=='2627' and
+              family.get('scope')=='REVIEWED_CE_FAMILY_GRAPH' and
+              family.get('identity')==tid and family.get('selector')==cal['selector'] and
+              isinstance(family.get('fields'),dict) and bool(family['fields']) and
+              set(family.get('verification',{}))==set(family['fields']) and
+              all(v=='V' for v in family['verification'].values()) and
+              all(isinstance(family.get('sources',{}).get(k),str) and family['sources'][k].strip()
+                  for k in family['fields']),
               'family: scope or verified fields missing')
         _need('familyCompilerInput' not in row or row['familyCompilerInput']==family,
               'family: existing reviewed packet differs')

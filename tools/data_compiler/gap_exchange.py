@@ -23,6 +23,19 @@ ANSWERS = 'docs/competition_research/gap_answers/2627'
 LOG = 'diagnostica/LOG/LACUNE'
 
 
+def encode_like(previous,obj):
+    """Serialise a source dossier keeping its own layout: adding audits must not rewrite it."""
+    if previous is None:
+        return encode(obj)
+    first=re.search(rb'\n( +)',previous)
+    if not first:
+        return encode(obj)
+    text=json.dumps(obj,ensure_ascii=False,indent=len(first.group(1)))+'\n'
+    if b'\r\n' in previous:
+        text=text.replace('\n','\r\n')
+    return text.encode('utf-8')
+
+
 def pointer(doc, path):
     if not isinstance(path, list) or not path:
         raise ValueError('Missing source pointer')
@@ -509,7 +522,7 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
             import evidence_links
             frozen_out.update(dossier=deepcopy(dossier),links=evidence_links.load(root,country))
         pending={}
-        data=encode(dossier)
+        data=encode_like(raw,dossier)
         if raw is None or json.loads(raw.decode('utf-8-sig'))!=dossier:
             pending[dp]=(raw,data)
         for path,data in plan_matrix(mp,matrix).items():

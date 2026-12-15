@@ -459,7 +459,7 @@
 /* v432: strict squad-rule preparation; QUICK card evidence and affiliate compensation kernel. */
 /* v433: atomic affiliate movement, membership-derived expiry and youth swap guard. */
 /* v436: reserve pool capacity shares existing CE MAX_POOL; exchange quotas unchanged. */
-#define SWOS_EXPANDED_VERSION "00.13.436"
+#define SWOS_EXPANDED_VERSION "00.13.437"
 
 /* "401ff14", or "401ff14-dirty" when tracked source differed from that commit
  * -- meaning the binary is NOT that commit. Lowercase, as git prints it. */

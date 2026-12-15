@@ -49,7 +49,7 @@ STAGE_RULES = (
                   'first_edition_match_days', 'first_edition_draw', 'calendar', 'international_breaks', 'weekdays')),
     ('TABLE_STAGE', ('groups', 'meetings', 'qualify', 'qualify_groups', 'best_thirds', 'third_mapping', 'group_labels',
                      'group_sizes', 'per_group', 'table', 'round_template', 'round_templates', 'win_groups')),
-    ('LINKS', ('ties', 'source_phase', 'source_table_phase', 'winners', 'losers', 'from_round', 'sources',
+    ('LINKS', ('ties', 'source_phase', 'source_table_phase', 'parallel', 'entry_only', 'qualifier_phases', 'winners', 'losers', 'from_round', 'sources',
                'from_sources', 'join_phase', 'enter_phase', 'entry_seed')),
 )
 TOP_RULES = (
@@ -151,6 +151,15 @@ def compose(spec, vocab=None):
         sp = ph.get('source_phase')
         if sp is not None and not (isinstance(sp, int) and 1 <= sp <= i):   # 1-based, like the engine
             raise ValueError('stage %d: source_phase %r is not an earlier stage' % (i, sp))
+        branches=ph.get('qualifier_phases')
+        if 'entry_only' in ph and type(ph['entry_only']) is not bool:
+            raise ValueError('entry_only must be boolean')
+        if ph.get('entry_only') and (not i or ph.get('parallel') is not True or 'qualifier_phases' in ph or sp is not None):
+            raise ValueError('independent entry requires a parallel branch')
+        if 'qualifier_phases' in ph and (not isinstance(branches,list) or not branches or
+                any(type(x) is not int or not 1<=x<=i for x in branches) or
+                branches!=sorted(set(branches)) or sp is not None or ph.get('parallel') or ph.get('entry_only')):
+            raise ValueError('qualifier_phases requires distinct completed earlier branches in order')
         out_phases.append(ph)
     out = {'phases': out_phases}
     for mod, vals in (spec.get('modules') or {}).items():

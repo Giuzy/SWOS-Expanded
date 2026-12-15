@@ -647,7 +647,15 @@ def _phases(audit):
     # no retrospective simulation or import of future results.
     from datetime import date
     history=audit.get('july1')
-    if audit.get('season')=='2026' or any(d<date(2026,7,1) for d in first_dates):
+    # The first edition can be determined by sporting results after START.
+    # Require explicit NA history and exact first-edition days, not just a
+    # calendar-year label or a guessed future pair of clubs.
+    part=audit.get('participants') or {}
+    deferred=(isinstance(part,dict) and part.get('from_sources') is True and
+              (audit.get('fields') or {}).get('july1')=='NA' and first_dates and
+              all(d>=date(2026,7,1) for d in first_dates) and
+              all(cd.get('first_edition_days') for cd in cal.values()))
+    if (audit.get('season')=='2026' and not deferred) or any(d<date(2026,7,1) for d in first_dates):
         _need(_refs(audit,'july1') and isinstance(history,dict) and
               any(k in history for k in ('historical','pre_start','table_start_history')),
               'july1: verified pre-cutoff state/ledger required')
@@ -672,7 +680,17 @@ def _cup_projection(root,row,audit):
     if isinstance(part,dict) and isinstance(part.get('entry'),dict) and len(part['entry'])>1:
         _need(isinstance(part.get('entrants'),list) and all(isinstance(e,dict) and 'join_phase' in e for e in part['entrants']),
               'participants: exact phase entry mapping missing')
-    number,members=_members(root,audit['country'],part,fmt.get('teams'))
+    deferred=isinstance(part,dict) and part.get('from_sources') is True
+    if deferred:
+        _need(set(part)<={'from_sources','count','next_entrants'} and
+              type(part.get('count')) is int and part['count']>=2 and part['count']==fmt.get('teams') and
+              (audit.get('fields') or {}).get('july1')=='NA',
+              'participants: exact deferred opening count / history applicability required')
+        number=_country_number(root,audit['country'])
+        first={'year':2026,'from_sources':True}
+    else:
+        number,members=_members(root,audit['country'],part,fmt.get('teams'))
+        first={'year':2026,'entrants':[e for e,_ in members]}
     graph,calendar=_phases(audit)
     reg=audit['regulation']
     _need(set(reg)<={'match','table','squad_limits','sources','ruleSource','status'},
@@ -680,7 +698,7 @@ def _cup_projection(root,row,audit):
     values={'identity':{'name':audit['name'].upper(),'country':number,
                          'type':1 if all(p['kind']=='KNOCKOUT' for p in graph['phases']) else 2},
             'format':graph,'calendar':calendar,'regulation':{'match':_match(audit)},
-            'participants':{'first_edition':{'year':2026,'entrants':[e for e,_ in members]}}}
+            'participants':{'first_edition':first}}
     if 'squad_limits' in reg:
         values['regulation']['squad_limits']=deepcopy(reg['squad_limits'])
     if 'table' in reg:
@@ -700,6 +718,15 @@ def _cup_projection(root,row,audit):
           'qualification: unverified successor access')
     _need(all(isinstance(x,dict) and isinstance(x.get('source'),str) for x in successors[0]),
           'qualification: invalid successor route')
+    if deferred:
+        _need(all(x.get('source')!='LISTED' for x in successors[0]),
+              'qualification: deferred opening cannot use a guessed fixed list')
+        _need(all(cd.get('first_edition_days') for cd in calendar['phases'].values()),
+              'calendar: deferred opening needs exact first-edition days')
+        from datetime import date
+        _need(all(_calendar_year(day)>=date(2026,7,1)
+                  for cd in calendar['phases'].values() for day in cd['first_edition_days']),
+              'july1: deferred opening cannot replay a pre-START match')
     values['participants']['next_entrants']=deepcopy(successors[0])
     for field,obj in (('movement',mv),('qualification',q)):
         state=(audit.get('fields') or {}).get(field,'?')
@@ -1186,6 +1213,18 @@ def operational_selftest():
         assert 'ceDefinitionCompilerInput' in operational_row(root,row,optional)
         bad=deepcopy(audit);bad['season']='2026'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+        deferred=deepcopy(audit)
+        deferred['season']='2026'
+        deferred['participants']={'from_sources':True,'count':2}
+        deferred['qualification']={'next_entrants':[{'source':'CUP_WINNER','competition':100},
+            {'source':'CUP_WINNER','competition':101,'else_next':True}]}
+        result=operational_row(root,row,deferred)['ceDefinitionCompilerInput']
+        assert result['participants']['first_edition']=={'year':2026,'from_sources':True}
+        for change in ({'count':3},{'names':['ALPHA','BETA']}):
+            unsafe=deepcopy(deferred);unsafe['participants'].update(change)
+            assert 'ceDefinitionCompilerInput' not in operational_row(root,row,unsafe)
+        unsafe=deepcopy(deferred);unsafe['format']['phases'][0]['first_edition_days']=['2026-06-15']
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,unsafe)
         history=deepcopy(audit)
         history.update(category='LEAGUE_DIVISION',season='2026')
         history['participants']['nativeBindings']=[

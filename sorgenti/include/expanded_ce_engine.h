@@ -255,6 +255,8 @@ typedef struct ExpCePhaseDef {
      *  previous phase; nhi/nlo: entrants from the edition INTERIM ranking
      *  (ExpCeDef.interim), ranks hi[] (pot HI) then lo[] (pot LO). */
     uint8_t parallel, source_phase_p1, nhi, nlo;
+    uint8_t entry_only;            /* independent entrants of this parallel branch */
+    uint16_t qualifier_mask;      /* union of qualified entrants from earlier phases */
     uint8_t hi[8], lo[8];
     /* v00.13.355 display only (viewer), not part of the rules hash:
      * JSON "name" of the phase and "group_labels" (e.g. "A1") */

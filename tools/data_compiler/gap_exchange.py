@@ -549,6 +549,99 @@ def catalogue_report(root,country,converted,frozen=None):
     return lines
 
 
+def mixed_preliminary_shape(fmt):
+    """Compile source cardinalities into the two CE core kinds.
+    The returned skeleton is deliberately not a definition: pairing, exact
+    entrance/group assignment, calendar, rules and successor sources still
+    have to come from the verified inputs. No sporting defaults.
+    """
+    if not isinstance(fmt,dict) or not isinstance(fmt.get('phase1'),dict):
+        return None
+    a,b,c=fmt['phase1'],fmt.get('phase2'),fmt.get('remaining')
+    if 'singleTies' not in a or 'triangularGroups' not in a:
+        return None
+    if not isinstance(b,dict) or not isinstance(c,dict):
+        raise ValueError('mixed preliminary: incomplete subsequent stages')
+    def count(obj,key):
+        x=obj.get(key)
+        if type(x) is not int or x<=0:
+            raise ValueError('mixed preliminary: invalid '+key)
+        return x
+    ties,groups,qual=count(a,'singleTies'),count(a,'triangularGroups'),count(a,'advanceEachTriangular')
+    if qual>=3 or count(a,'entrants')!=2*ties+3*groups or count(a,'advance')!=ties+groups*qual:
+        raise ValueError('mixed preliminary: participants/qualifiers disagree')
+    if count(a,'nominalMatches')!=ties+3*groups:
+        raise ValueError('mixed preliminary: first-round match count differs')
+    n=count(b,'entrants')
+    if n%2 or count(b,'advance')!=n//2 or count(b,'nominalMatches')!=n//2 or n<a['advance']:
+        raise ValueError('mixed preliminary: second round arithmetic differs')
+    z=count(c,'entrants')
+    if z<b['advance'] or z<2 or z&(z-1):
+        raise ValueError('mixed preliminary: knockout entrance differs')
+    third=c.get('thirdPlace')
+    if type(third) is not bool:
+        raise ValueError('mixed preliminary: third-place applicability missing')
+    expected=[]
+    size=z
+    while size>2:
+        size//=2
+        expected.append(size)
+    # Source profile gives successive survivor counts through semi-finals,
+    # then the total final-day fixtures (one final, optional third place).
+    if c.get('knockoutSlots')!=expected+[1+int(third)]:
+        raise ValueError('mixed preliminary: knockout slot profile differs')
+    total=a['nominalMatches']+b['nominalMatches']+z-1+int(third)
+    if count(fmt,'nominalTotal')!=total:
+        raise ValueError('mixed preliminary: total match count differs')
+    stages=[{'kind':'KNOCKOUT','entrants':2*ties,'ties':ties},
+            {'kind':'TABLE','entrants':3*groups,'groups':groups,'meetings':1,'qualify':qual,
+             'parallel':True,'entry_only':True},
+            {'kind':'KNOCKOUT','entrants':n,'ties':n//2,'qualifier_phases':[1,2],
+             'new_entrants':n-a['advance']},
+            {'kind':'KNOCKOUT','entrants':z,'ties':z//2,'new_entrants':z-b['advance']}]
+    size=z//2
+    while size>=2:
+        stages.append({'kind':'KNOCKOUT','entrants':size,'ties':size//2,'new_entrants':0})
+        size//=2
+    return {'stages':stages,'thirdPlace':third,'nominalMatches':total,
+            'totalEntrants':a['entrants']+n-a['advance']+z-b['advance']}
+
+
+def regional_selection_shape(audit):
+    """Typed regional selection pool and bracket, distinct from club TEAM.
+    Research keys only; never pretend these candidates are roster-backed CE keys.
+    """
+    if audit.get('category')!='REGIONAL_SELECTION_TOURNAMENT':
+        return None
+    part=audit.get('participants') or {}
+    fmt=audit.get('format') or {}
+    init=part.get('initialization')
+    if not isinstance(init,dict) or init.get('entityType')!='REGIONAL_SELECTION':
+        return None
+    if not audit.get('legacyApprovedDecisionRefs'):
+        raise ValueError('regional selection: approved scope/bracket missing')
+    active,reserve=part.get('activeCandidates'),part.get('reserveCandidates')
+    if not isinstance(active,list) or not isinstance(reserve,list) or len(active)!=init.get('active') or len(reserve)!=init.get('reserve') or len(active)+len(reserve)!=init.get('total'):
+        raise ValueError('regional selection: approved active/reserve counts differ')
+    bracket=fmt.get('approvedGameBracket')
+    if not isinstance(bracket,list) or not bracket or bracket[0]!=len(active) or bracket[-1]!=2 or any(type(n) is not int or n<2 or n%2 for n in bracket) or any(x!=2*y for x,y in zip(bracket,bracket[1:])):
+        raise ValueError('regional selection: invalid approved bracket')
+    seen=set()
+    def read(items):
+        out=[]
+        for x in items:
+            if not isinstance(x,dict) or x.get('type')!='REGIONAL_SELECTION' or not all(isinstance(x.get(k),str) and x[k].strip() for k in ('name','department')):
+                raise ValueError('regional selection: invalid identity')
+            key=(legacy_dossier.norm(x['name']),legacy_dossier.norm(x['department']))
+            if key in seen:
+                raise ValueError('regional selection: repeated identity across active/reserve')
+            seen.add(key)
+            out.append(dict(deepcopy(x),researchKey='2627:'+audit['country']+':REGIONAL_SELECTION:'+value_digest(key)))
+        return out
+    return {'active':read(active),'reserve':read(reserve),'stages':[{'kind':'KNOCKOUT','entrants':n,'ties':n//2} for n in bracket],
+            'nativeBinding':'NOT_CONNECTED','eligibility':'REVIEW_REQUIRED'}
+
+
 def compiler_inputs(root, converted):
     """Run the existing evidence adapters on every mapped audit, including
     unregistered identities. No new CE ID, approval or publication is made."""
@@ -565,6 +658,14 @@ def compiler_inputs(root, converted):
             lines.append('C INPUT %s | row=%s | campi con valori=%s | puntatori=%d | decisioni=%s' %
                          (name, rid, ','.join(present) or '-', len(audit.get('legacySourcePointers',{})),
                           ','.join(sorted(audit.get('legacyApprovedDecisionRefs',{}))) or '-'))
+            shape=mixed_preliminary_shape((audit.get('format') or {}).get('phaseDetails'))
+            if shape is not None:
+                lines.append('  MODULO TABLE/KO PARALLELI: %d entranti, %d incontri, %d fasi + terzo posto=%s (forma, non attivazione)' %
+                             (shape['totalEntrants'],shape['nominalMatches'],len(shape['stages']),shape['thirdPlace']))
+            selections=regional_selection_shape(audit)
+            if selections is not None:
+                lines.append('  MODULO SELEZIONI: %d attive + %d riserva, %d turni KO; binding roster/CE non collegato' %
+                             (len(selections['active']),len(selections['reserve']),len(selections['stages'])))
             if result['values']:
                 lines.append('  VALORI CE PARZIALI (non approvati): '+json.dumps(result['values'],ensure_ascii=False,sort_keys=True))
             fragment=legacy_dossier.historical_facts(audit)
@@ -641,6 +742,12 @@ def gap_log(root,country,converted,results=(),classify_result=None):
             else:
                 kind='DATA_MISSING_OR_UNKNOWN'
             lines.append('# %s | %s | %s | %s'%(target,field,st,kind))
+        if audit.get('category')=='REGIONAL_SELECTION_TOURNAMENT':
+            lines.append('# MODULE_UNSUPPORTED | selezione regionale separata da TEAM; binding roster OG e collegamento rappresentante club richiesti')
+            lines.append('# DATA_MISSING_OR_UNKNOWN | confermare eleggibilita delle selezioni attive/riserva, regole rosa e rappresentante, date/regole non certificate')
+        if audit.get('category')=='SUPERCUP_OR_INTERCONTINENTAL':
+            lines.append('# CONVERSION_OR_VALIDATION | apertura da fonti sportive CE, nessun partecipante futuro anticipato')
+            lines.append('# DATA_MISSING_OR_UNKNOWN | chiudere eventuali regole di doppietta, criterio di parita, date e limiti gara non certificati')
         if rid is None:
             lines.append('# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto')
     for row in read_country(root/country_data.MATRIX,country):
@@ -758,4 +865,24 @@ def selftest():
     try:entry_sources(dict(sources,bind=[{'club':'One'},{'club':'Other'}]),specs,example)
     except ValueError:pass
     else:raise AssertionError('Cross-group binding accepted')
-    print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat; source groups and pool names')
+    mixed=json.loads('{"phase1":{"entrants":46,"singleTies":20,"triangularGroups":2,"advance":24,"advanceEachTriangular":2,"nominalMatches":26},"phase2":{"entrants":40,"advance":20,"nominalMatches":20},"remaining":{"entrants":32,"knockoutSlots":[16,8,4,2,2],"thirdPlace":true},"nominalTotal":78}')
+    shape=mixed_preliminary_shape(mixed)
+    assert shape['totalEntrants']==74 and shape['nominalMatches']==78
+    assert shape['stages'][1]['entry_only'] and shape['stages'][2]['qualifier_phases']==[1,2]
+    assert sum(x.get('ties',0) for x in shape['stages'])+6+1==78
+    invalid=deepcopy(mixed);invalid['phase1']['advance']=23
+    try:mixed_preliminary_shape(invalid)
+    except ValueError:pass
+    else:raise AssertionError('Invalid mixed preliminary accepted')
+    def selection(name):return {'name':name,'department':'North','type':'REGIONAL_SELECTION'}
+    reg={'category':'REGIONAL_SELECTION_TOURNAMENT','country':'AAA','legacyApprovedDecisionRefs':{'scope':{'sha256':'test'}},
+         'participants':{'initialization':{'entityType':'REGIONAL_SELECTION','active':4,'reserve':1,'total':5},
+          'activeCandidates':[selection(x) for x in ('A','B','C','D')],'reserveCandidates':[selection('E')]},
+         'format':{'approvedGameBracket':[4,2]}}
+    planned=regional_selection_shape(reg)
+    assert len(planned['active'])==4 and len(planned['reserve'])==1 and planned['nativeBinding']=='NOT_CONNECTED'
+    bad=deepcopy(reg);bad['participants']['reserveCandidates']=[selection('A')]
+    try:regional_selection_shape(bad)
+    except ValueError:pass
+    else:raise AssertionError('Selection duplicated across pool accepted')
+    print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat; source groups and pool names; mixed cup and regional selection shape')

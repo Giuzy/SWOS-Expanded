@@ -739,6 +739,11 @@ static uint64_t def_hash(const ExpCeDef *d)
             if(ph->take_from){h^=0xD3u;h*=UINT64_C(1099511628211);h^=ph->take_from;h*=UINT64_C(1099511628211);h^=ph->take_to;h*=UINT64_C(1099511628211);}
             for(z=0;z<ph->nhi;++z){h^=ph->hi[z];h*=UINT64_C(1099511628211);h^=ph->lo[z];h*=UINT64_C(1099511628211);}
         }
+        if(ph->entry_only || ph->qualifier_mask) {
+            h^=UINT64_C(0x454E5452594D4552);h*=UINT64_C(1099511628211);
+            h^=ph->entry_only;h*=UINT64_C(1099511628211);
+            h^=ph->qualifier_mask;h*=UINT64_C(1099511628211);
+        }
         if(ph->split_n) {
             unsigned z;
             h^=0x59u;h*=UINT64_C(1099511628211);
@@ -1047,6 +1052,16 @@ static int def_check(ExpCeDef *d)
     }
     for(p=0;p<d->nphases;++p) {
         ExpCePhaseDef *ph=&d->phases[p];
+        if((ph->entry_only || ph->qualifier_mask) &&
+           (d->origin!=EXP_CE_ORIGIN_JSON || d->type==0u || !p || d->layout ||
+            ph->source_phase_p1 || ph->ncompose || ph->nhi || ph->split_n ||
+            ph->take_from || ph->entrants_qualified ||
+            ph->pairing==EXP_CE_PAIR_SOURCES || ph->pairing==EXP_CE_PAIR_HISTORICAL ||
+            (ph->entry_only && (!ph->parallel || ph->qualifier_mask)) ||
+            (ph->qualifier_mask && (ph->parallel || (ph->qualifier_mask & ~((1u<<p)-1u)))))) {
+            snprintf(d->missing,sizeof d->missing,"phase %u: incompatible entry/qualifier branches",(unsigned)p);
+            return 0;
+        }
         if(ph->kind==EXP_CE_PHASE_TABLE && ph->table.draw_penalties &&
            (!ph->match.penalties || ph->match.extra_time || ph->match.legs!=1u) &&
            !ph->missing[0])
@@ -3484,7 +3499,20 @@ static int phase_entrants(const ExpandedUniversalRegistry *r,
         *n=at;
         return 1;
     }
-    if(phase>0u && !(d->first_start_phase && phase==d->first_start_phase && e->year==d->first_year) &&
+    if(d->phases[phase].qualifier_mask) {
+        uint32_t p;
+        for(p=0u;p<phase;++p)if(d->phases[phase].qualifier_mask&(1u<<p)) {
+            ExpCeEntrant q[EXP_CE_MAX_ENTRANTS];
+            uint32_t nq=0u,j;
+            if(phase_complete(r,d,e,p)!=1 || !phase_qualifiers(r,d,e,host,p,q,&nq) ||
+               !nq || nq>EXP_CE_MAX_ENTRANTS-k)return 0;
+            for(j=0u;j<nq;++j) {
+                if(entrant_has(out,k,q[j].club))return 0;
+                out[k]=q[j];out[k].seed=(uint8_t)(k+1u);++k;
+            }
+        }
+    } else if(!d->phases[phase].entry_only && phase>0u &&
+       !(d->first_start_phase && phase==d->first_start_phase && e->year==d->first_year) &&
        !phase_qualifiers(r,d,e,host,
           d->phases[phase].source_phase_p1?(uint32_t)d->phases[phase].source_phase_p1-1u:phase-1u,
           out,&k))return 0;
@@ -5212,6 +5240,24 @@ static int seat_extra_home(const ExpandedUniversalRegistry *r,const ExpCeDef *d,
     }
     return 1;
 }
+/* Every sibling shares its predecessor. The next block waits for the
+ * last fixture across the preceding parallel block. */
+static int32_t prior_block_last_day(const ExpandedUniversalRegistry *r,
+    const ExpCeDef *d,ExpandedEditionKey key,uint32_t phase)
+{
+    uint32_t first=phase,p;
+    int32_t last=INT32_MIN;
+    while(first && d->phases[first].parallel)--first;
+    if(!first)return last;
+    p=first-1u;
+    for(;;) {
+        const int32_t x=stage_last_day(r,key,p);
+        if(x>last)last=x;
+        if(!p || !d->phases[p].parallel)break;
+        --p;
+    }
+    return last;
+}
 static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
                           const ExpCeDef *d,ExpCeEdition *e,uint32_t phase,
                           int32_t today,uint8_t *block,char *why,size_t whylen)
@@ -5229,10 +5275,7 @@ static int generate_phase(ExpandedUniversalRegistry *r,const ExpCeHost *host,
         return 0;
     }
     if(phase>0u) {
-        /* v00.13.355: a parallel phase starts after the phase BEFORE its block */
-        uint32_t pp=phase-1u;
-        if(ph->parallel){while(pp>0u && d->phases[pp].parallel)--pp; if(pp>0u)--pp;}
-        const int32_t prev=stage_last_day(r,e->key,pp);
+        const int32_t prev=prior_block_last_day(r,d,e->key,phase);
         if(prev!=INT32_MIN && prev+1+(int32_t)ph->window.rest>earliest)
             earliest=prev+1+(int32_t)ph->window.rest;
     }
@@ -9896,6 +9939,14 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                     if(!edition_expiry_day(d,e->year,e->key.start_day,&e->expiry_day))
                         e->expiry_day=e->key.start_day;
                     ed_log("EDITION_SCHEDULED",e,NULL);
+                    while((uint32_t)e->phase+1u<d->nphases && d->phases[e->phase+1u].parallel) {
+                        if(!generate_phase(r,host,d,e,(uint32_t)e->phase+1u,today,&block,why,sizeof why)) {
+                            e=&s_ce.eds[i];ed_block(r,host,e,block,why);break;
+                        }
+                        e=&s_ce.eds[i];++e->phase;
+                        pd_enter(d,e,e->phase);
+                        ed_log("PHASE_ADVANCED",e,"parallel");
+                    }
                 }
                 ++moved;
                 break;
@@ -10406,9 +10457,7 @@ int ExpCe_PhaseFirstMatchDay(const ExpandedUniversalRegistry *r,ExpandedEditionK
         *day=anchor+(int32_t)p->rel[0];return 1;
     }
     if(phase>0u) {
-        uint32_t prev=phase-1u;
-        if(p->parallel){while(prev>0u && d->phases[prev].parallel)--prev;if(prev>0u)--prev;}
-        const int32_t last=stage_last_day(r,key,prev);
+        const int32_t last=prior_block_last_day(r,d,key,phase);
         if(last!=INT32_MIN && last+1+(int32_t)p->window.rest>earliest)
             earliest=last+1+(int32_t)p->window.rest;
     }
@@ -11555,6 +11604,33 @@ static int parse_phase(const char *j,int l,const ExpCeTableRules *tbase,
         }
     }
     NUM("$.source_phase",source_phase_p1,0,EXP_CE_MAX_PHASES);   /* 1-based phase */
+    {
+        const char *qa=NULL;int ql=0;
+        int eo=0;
+        if(mjson_find(j,l,"$.entry_only",&qa,&ql)!=MJSON_TOK_INVALID) {
+            if(mjson_get_bool(j,l,"$.entry_only",&eo)<=0) {
+                snprintf(ph->missing,sizeof ph->missing,"entry_only");return 0;
+            }
+            ph->entry_only=(uint8_t)(eo!=0);
+        }
+        if(mjson_find(j,l,"$.qualifier_phases",&qa,&ql)!=MJSON_TOK_INVALID) {
+            int off=0,k,kl,v2,vl2,t2;unsigned previous=0u;
+            if(mjson_find(j,l,"$.qualifier_phases",&qa,&ql)!=MJSON_TOK_ARRAY) {
+                snprintf(ph->missing,sizeof ph->missing,"qualifier_phases");return 0;
+            }
+            while((off=mjson_next(qa,ql,off,&k,&kl,&v2,&vl2,&t2))>0) {
+                double x=0;
+                if(mjson_get_number(qa+v2,vl2,"$",&x)<=0 || x<1 || x>EXP_CE_MAX_PHASES ||
+                   x!=(unsigned)x || (unsigned)x<=previous) {
+                    snprintf(ph->missing,sizeof ph->missing,"qualifier_phases: invalid/duplicate/order");return 0;
+                }
+                previous=(unsigned)x;ph->qualifier_mask|=(uint16_t)(1u<<(previous-1u));
+            }
+            if(!ph->qualifier_mask) {
+                snprintf(ph->missing,sizeof ph->missing,"qualifier_phases: empty");return 0;
+            }
+        }
+    }
     NUM("$.take_from",take_from,0,64);
     NUM("$.take_to",take_to,0,64);
     {   int pb=0;

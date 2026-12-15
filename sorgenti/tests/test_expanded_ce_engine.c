@@ -1040,6 +1040,37 @@ static void test_regional_rank_sources(void)
 
 /* Paired league tournaments: both use the same CE lifecycle and entrant IDs.
  * Synthetic dates and mock OG only; no Argentine sporting assumptions. */
+/* Mixed first block and late entrant. Mock OG only. */
+static void test_mixed_entry_branches(void)
+{
+    static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1509122,\"name\":\"MIXED BRANCH TEST\",\"country\":23,\"type\":2,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\"},{\"club\":\"23:4\",\"source\":\"VERIFIED\"},{\"club\":\"23:5\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:6\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:7\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:8\",\"source\":\"VERIFIED\",\"join_phase\":2}]},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-04\",\"last\":\"07-04\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"TABLE\",\"pairing\":\"LISTED\",\"groups\":1,\"meetings\":1,\"qualify\":1,\"parallel\":true,\"entry_only\":true,\"window\":{\"first\":\"07-04\",\"last\":\"07-20\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"qualifier_phases\":[1,2],\"window\":{\"first\":\"08-01\",\"last\":\"08-01\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-10\",\"last\":\"08-10\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"last_year\":2026}]}";
+    static const char bad[]="{\"schema\":1,\"competitions\":[{\"id\":1509122,\"name\":\"MIXED BRANCH TEST\",\"country\":23,\"type\":2,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\"},{\"club\":\"23:2\",\"source\":\"VERIFIED\"},{\"club\":\"23:3\",\"source\":\"VERIFIED\"},{\"club\":\"23:4\",\"source\":\"VERIFIED\"},{\"club\":\"23:5\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:6\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:7\",\"source\":\"VERIFIED\",\"join_phase\":1,\"group\":1},{\"club\":\"23:8\",\"source\":\"VERIFIED\",\"join_phase\":2}]},\"phases\":[{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-04\",\"last\":\"07-04\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"TABLE\",\"pairing\":\"LISTED\",\"groups\":1,\"meetings\":1,\"qualify\":1,\"parallel\":true,\"entry_only\":true,\"window\":{\"first\":\"07-04\",\"last\":\"07-20\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"qualifier_phases\":[1,3],\"window\":{\"first\":\"08-01\",\"last\":\"08-01\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-10\",\"last\":\"08-10\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"last_year\":2026}]}";
+    const uint32_t id=1509122u;
+    const ExpCeEdition *e;
+    uint32_t p,n[4]={0},i,j;
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    assert(ExpCe_LoadJsonDefinitions(bad,(int)strlen(bad),WORLD_2627,"invalid-branches")==1);
+    assert(ExpCe_Definition(id) && ExpCe_Definition(id)->missing[0]);
+    ExpCe_Reset();
+    assert(ExpCe_LoadJsonDefinitions(js,(int)strlen(js),WORLD_2627,"mixed-branches")==1);
+    assert(ExpCe_Definition(id) && !ExpCe_Definition(id)->missing[0]);
+    s_ran_n=s_et=s_pens=s_dupes=0u;s_skip_first=0u;
+    assert(ExpandedUniversal_CarBegin((ExpandedWorldDate){2026,7,1},64u));
+    assert(ExpCe_BeginWorld(R(),&H,WORLD_2627,2026));
+    run_until(D(2026,8,31));
+    e=edition_of(id,2026);
+    assert(e && !e->block && e->state>=EXP_CE_ED_COMPLETED && e->nfinal==8u && !s_dupes);
+    for(i=0u;i<8u;++i)for(j=0u;j<i;++j)assert(e->final_order[i]!=e->final_order[j]);
+    for(i=0u;i<R()->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        if(f->key.edition.competition.stable_competition!=id)continue;
+        for(p=0u;p<4u;++p)if(f->key.stage==EXP_CE_STAGE(p,p==1u?1u:EXP_CE_KO_GROUP))++n[p];
+    }
+    assert(n[0]==2u && n[1]==3u && n[2]==2u && n[3]==1u);
+    ExpandedUniversal_CarResetCurrent();ExpCe_Reset();
+    puts("MIXED_PARALLEL_OPENING_AND_QUALIFIER_UNION=PASS");
+}
+
 static void test_paired_league_membership(void)
 {
     static const char js[]="{\"schema\":1,\"competitions\":[{\"id\":1507586,\"name\":\"FIRST HALF TEST\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"07-04\",\"last\":\"07-07\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"07-12\",\"last\":\"07-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"07-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"entrants\":[{\"club\":\"23:1\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:2\",\"source\":\"VERIFIED\",\"group\":1},{\"club\":\"23:3\",\"source\":\"VERIFIED\",\"group\":2},{\"club\":\"23:4\",\"source\":\"VERIFIED\",\"group\":2}]},\"last_year\":2026},{\"id\":1507842,\"name\":\"SECOND HALF TEST\",\"country\":23,\"type\":0,\"annual_average_years\":3,\"annual_table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":true,\"preserve_groups\":true}]},{\"id\":1508098,\"name\":\"INVALID HALF\",\"country\":23,\"type\":0,\"match\":{\"bench\":5,\"subs\":3,\"discipline\":0,\"provenance\":\"GAME_TEMPLATE\"},\"table\":{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"NAME\"],\"provenance\":\"GAME_TEMPLATE\"},\"phases\":[{\"kind\":\"TABLE\",\"groups\":2,\"meetings\":1,\"qualify\":1,\"pairing\":\"LISTED\",\"window\":{\"first\":\"08-08\",\"last\":\"08-12\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}},{\"kind\":\"KNOCKOUT\",\"pairing\":\"SEEDED\",\"higher_home\":1,\"match\":{\"legs\":1,\"extra_time\":0,\"penalties\":1},\"window\":{\"first\":\"08-17\",\"last\":\"08-17\",\"weekdays\":\"MON,TUE,WED,THU,FRI,SAT,SUN\",\"rest\":1}}],\"expiry\":{\"date\":\"08-31\",\"year_offset\":0},\"first_edition\":{\"year\":2026,\"from_sources\":true},\"last_year\":2026,\"next_entrants\":[{\"source\":\"LEAGUE_MEMBERS\",\"competition\":1507586,\"expected_count\":4,\"after_closed\":false,\"preserve_groups\":true}]}]}";
@@ -1620,6 +1651,7 @@ int main(void)
     test_joint_rounds();
     test_paired_league_membership();
     test_regional_rank_sources();
+    test_mixed_entry_branches();
     test_split_league();
     test_pool_caps();
     test_pool_two_playout_pairs();

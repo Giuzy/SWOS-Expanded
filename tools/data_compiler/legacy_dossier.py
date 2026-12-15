@@ -1502,10 +1502,13 @@ def youth_minutes_rule(src, minimum, lower_division):
     _need(all(type(v) is int and v>0 for v in (per, penalty, minimum)), 'youth: exact minutes and penalty required')
     values = src.get('minimumMinutes')
     _need(isinstance(values,dict) and minimum in values.values(), 'youth: minimum not witnessed by the source block')
-    code = DEMONYMS.get(src.get('nationality'))
-    _need(code, 'youth: unmapped nationality')
+    # A FIFA code works for any country; demonyms of already written dossiers are aliases.
+    table = native_clubs.nationality_table()
+    named = src.get('nationality')
+    code = named if named in table else DEMONYMS.get(named)
+    _need(code, 'youth: nationality must be a FIFA code')
     return {'minimum':minimum,'per_match':per,'penalty':penalty,'birth_from':int(born[:4]),
-            'nationality':native_clubs.nationality_table()[code]}
+            'nationality':table[code]}
 
 
 def family_regulation(audit, lower_division=False):

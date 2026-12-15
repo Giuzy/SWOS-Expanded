@@ -810,7 +810,12 @@
             "aperturaPreStartLedgerBlock3_20261209",
             "standings"
           ],
-          "shape": "first-column"
+          "shape": "first-column",
+          "bindingsPath": [
+            "residualRuleCalendarAndBindingAudit20261209",
+            "binding",
+            "native"
+          ]
         },
         "Intermedia": {
           "path": [

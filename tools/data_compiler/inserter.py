@@ -388,6 +388,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
                 sum(e['status'] in ('CANONICAL_LABEL_REVIEW','CANONICAL_CROSSWALK_REQUIRED') for e in plan)))
     clubs_index = bindings.team_index(root=ROOT)
     for e in plan:
+        out.append('CATALOGO REGISTRO %s | %s | riga=%s' % (e['name'],e['status'],e.get('row')))
         out.extend(evidence_report(e))
         out.append('        ' + bindings.status(e, ROOT, clubs_index))
         if e['category'] == 'LEAGUE_DIVISION':
@@ -457,7 +458,10 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
             continue
         candidate=read_row(matrix_packets.MATRIX,rid)
         if candidate.get('candidateRegistration',{}).get('key')==entry.get('key'):
-            candidate['pilotResearchAudits']=entry['auditPayloads']
+            # The registered row already carries the canonicalized source payload.
+            # Never replace its checked technical identity with the raw audit.
+            if not candidate.get('pilotResearchAudits') and not candidate.get('pilotResearchAudit'):
+                candidate['pilotResearchAudits']=entry['auditPayloads']
             row_overrides[rid]=candidate
     chosen, bad = ce_packets(match, country_scope=country_scope, row_overrides=row_overrides)
     for path, err in bad:
@@ -1042,6 +1046,7 @@ def main():
         test_annual_storage.run()
         import adopt, definition_publish
         adopt.test_squad_limits_validation()
+        adopt.odd_programme_selftest()
         definition_publish.selftest()
         efem_assets.selftest()
         country_data.selftest()
@@ -1404,7 +1409,7 @@ def execute_operation(mode, choice, a, audit=None):
     if country_scope:
         import gap_exchange
         if 'C' in domains:
-            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply and audit is None, row_overrides=row_overrides, frozen_out=frozen)
+            converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply, row_overrides=row_overrides, frozen_out=frozen)
             out.extend(gap_exchange.compiler_inputs(ROOT, converted))
             out.extend(gap_exchange.catalogue_report(ROOT,country_scope,converted,frozen.get('dossier')))
             out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
@@ -1448,7 +1453,7 @@ def execute_operation(mode, choice, a, audit=None):
         out.extend(asset_lines)
         if audit is not None:
             audit.extend(line for line in asset_lines if line.startswith('CREST BLOCKED'))
-    if converted is not None and audit is None:
+    if converted is not None and (apply or audit is None):
         out.append('LACUNE TXT (dopo verifica): ' + str(gap_exchange.gap_log(ROOT, country_scope, converted, comp_rows, classify_result=classify)))
     for line in out:
         print(line)
@@ -1483,7 +1488,7 @@ def execute_operation(mode, choice, a, audit=None):
                 ui('  ... ALTRI PAESI NEL LOG')
     for line in out:
         result_line(line)
-        if line.startswith(('NON PUBBLICATO:', 'POOL NON PUBBLICATI:', 'PUBBLICATO ', 'ADOZIONE:', 'CATALOGO COMPLETO', 'CATALOGO C ', 'CATALOGO POOL ')):
+        if line.startswith(('NON PUBBLICATO:', 'POOL NON PUBBLICATI:', 'PUBBLICATO ', 'ADOZIONE:', 'CATALOGO COMPLETO', 'CATALOGO C ', 'CATALOGO POOL ', 'CATALOGO REGISTRO ')):
             ui(line[:160])
     ui()
     ui('DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log')

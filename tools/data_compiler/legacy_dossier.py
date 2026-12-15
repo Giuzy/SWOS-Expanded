@@ -393,7 +393,10 @@ def _members(root, cc, part, expected=None, *, coverage=None):
     # similarity, and re-check the live TEAM before using a single binding.
     bindings=part.get('nativeBindings')
     if bindings is not None:
-        _need(isinstance(bindings,list) and len(bindings)==len(rows)
+        scope=part.get('nativeBindingsScope')
+        _need(scope in (None,'EXPLICIT_SOURCE_GROUPS'),'participants: invalid crosswalk scope')
+        partial=scope=='EXPLICIT_SOURCE_GROUPS'
+        _need(isinstance(bindings,list) and (0<len(bindings)<=len(rows) if partial else len(bindings)==len(rows))
               and all(isinstance(r,str) for r in rows),'participants: invalid explicit binding coverage')
         by_label={}
         for b in bindings:
@@ -408,8 +411,9 @@ def _members(root, cc, part, expected=None, *, coverage=None):
                   and rec['team'].get('team_name')==b.get('nativeName'),
                   'participants: native binding changed '+b['club'])
             by_label[b['club']]={'uuid':b['uuid'],'club':key[5:]}
-        _need(set(by_label)==set(rows),'participants: native crosswalk label mismatch')
-        rows=[by_label[label] for label in rows]
+        _need(set(by_label)<=set(rows) if partial else set(by_label)==set(rows),
+              'participants: native crosswalk label mismatch')
+        rows=[by_label.get(label,label) for label in rows]
     # A verified catalogue association names the real club even if TEAM has
     # a packed/truncated display label. It is not a sporting membership claim.
     # Preserve the explicit historical crosswalk above and check current raw

@@ -111,6 +111,7 @@ def entry_sources(dossier,spec,audit):
     if audit['fields'].get('participants')!='V' or not isinstance(counts,dict) or set(counts)!=set(refs):
         raise ValueError('Entry groups do not match verified source counts')
     names=[]
+    bindings=[]
     for key,ref in refs.items():
         raw=pointer(dossier,ref['path'])
         group=projected_names(raw,ref['shape'],counts[key])
@@ -118,11 +119,26 @@ def entry_sources(dossier,spec,audit):
         audit['legacySourcePointers']['participants.entrySources.'+key]={
             'path':ref['path'],'sha256':value_digest(raw),'projection':ref['shape'],
             'valueSha256':value_digest(group)}
+        if 'bindingsPath' in ref:
+            path=ref['bindingsPath']
+            crosswalk=pointer(dossier,path)
+            if (not isinstance(crosswalk,list) or len(crosswalk)!=len(group)
+                    or not all(isinstance(b,dict) and isinstance(b.get('club'),str) for b in crosswalk)
+                    or {b['club'] for b in crosswalk}!=set(group)):
+                raise ValueError('Entry group crosswalk labels differ: '+key)
+            bindings.extend(deepcopy(crosswalk))
+            audit['legacySourcePointers']['participants.entryBindings.'+key]={
+                'path':path,'sha256':value_digest(crosswalk)}
     if len(set(legacy_dossier.norm(n) for n in names))!=len(names) or len(names)!=(audit.get('format') or {}).get('teams'):
         raise ValueError('Cup source groups overlap or count differs')
     if 'names' in part and part['names']!=names:
         raise ValueError('Conflicting entrant lists')
     part.update(names=names,count=len(names))
+    if bindings:
+        if 'nativeBindings' in part and part['nativeBindings']!=bindings:
+            raise ValueError('Conflicting entrant crosswalk')
+        part['nativeBindings']=bindings
+        part['nativeBindingsScope']='EXPLICIT_SOURCE_GROUPS'
     audit['participants']=part
 
 
@@ -498,6 +514,7 @@ def catalogue_report(root,country,converted,frozen=None):
         part=audit.get('participants') or {}
         fmt=audit.get('format') or {}
         count=part.get('count',fmt.get('teams','?'))
+        absent=[]
         if isinstance(part.get('names'),list) and legacy_dossier._refs(audit,'participants'):
             try:
                 absent=[]
@@ -511,7 +528,9 @@ def catalogue_report(root,country,converted,frozen=None):
             coverage='NON VERIFICATO'
         lines.append('CATALOGO C %s | %s | partecipanti=%s | binding=%s | riga=%s' %
                      (spec['name'],spec['category'],count,coverage,rid))
+        lines.extend('CATALOGO C MANCANTE %s | %s' % (spec['name'],label) for label in absent)
     for pool in pool_sources(country,dossier,mapping):
+        absent=[]
         if pool['verifiedClubNames']:
             try:
                 absent=[]
@@ -524,6 +543,9 @@ def catalogue_report(root,country,converted,frozen=None):
             coverage='NON VERIFICATO (selezioni, non TEAM)'
         lines.append('CATALOGO POOL %s | %s | target=%d | nominali/candidati=%d | binding=%s | attivazione: esito modulo POOL/CE' %
                      (pool['label'],pool['kind'],pool['targetCount'],len(pool['names']),coverage))
+        lines.extend('CATALOGO POOL MANCANTE %s | %s' % (pool['label'],label) for label in absent)
+        if len(pool['names'])<pool['targetCount']:
+            lines.append('CATALOGO POOL %s | %d posti senza assegnazione verificata' % (pool['label'],pool['targetCount']-len(pool['names'])))
     return lines
 
 
@@ -634,6 +656,15 @@ def gap_log(root,country,converted,results=(),classify_result=None):
         if r['status']!='READY':
             kind=classify_result(p,r) if classify_result else ('MODULE_UNSUPPORTED' if r.get('notConnected') else 'CONVERSION_OR_VALIDATION')
             lines.append('# %s | %s | %s'%(p['identity']['key'],kind,r.get('reason') or r['status']))
+    config=root/MAPPING/(country+'.json')
+    if config.is_file():
+        mapping=json.loads(config.read_text(encoding='utf-8-sig'))
+        dossier=json.loads((root/country_data.section_path(country,'2627','dossier')).read_text(encoding='utf-8-sig'))
+        for pool in pool_sources(country,dossier,mapping):
+            missing=pool['targetCount']-len(pool['names'])
+            if missing:
+                lines.append('# POOL %s | DATA_MISSING_OR_UNKNOWN | %d posti: confermare identita eleggibili e assegnazione; usare fonti e candidati gia raccolti, nessun club fittizio' %
+                             (pool['label'],missing))
     path=root/LOG/country/'LACUNE_COMPETIZIONI.txt'
     replace(path,('\n'.join(lines)+'\n').encode('utf-8'))
     return path
@@ -716,4 +747,15 @@ def selftest():
     assert example['participants']['names']==['One','Two','Three (East)']
     assert example['participants']['count']==3
     assert len(example['legacySourcePointers'])==2
+    example={'fields':{'participants':'V'},'participants':{'entry':{'A':2,'B':1}},
+             'format':{'teams':3},'legacySourcePointers':{}}
+    sources={'a':['One','Two'],'b':['Three'],'bind':[{'club':'One'},{'club':'Two'}]}
+    specs={'entrySources':{'A':{'path':['a'],'shape':'labels','bindingsPath':['bind']},'B':{'path':['b'],'shape':'labels'}}}
+    entry_sources(sources,specs,example)
+    assert example['participants']['nativeBindingsScope']=='EXPLICIT_SOURCE_GROUPS'
+    assert example['participants']['nativeBindings']==sources['bind']
+    assert example['participants']['names']==['One','Two','Three']
+    try:entry_sources(dict(sources,bind=[{'club':'One'},{'club':'Other'}]),specs,example)
+    except ValueError:pass
+    else:raise AssertionError('Cross-group binding accepted')
     print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat; source groups and pool names')

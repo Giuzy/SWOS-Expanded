@@ -788,7 +788,47 @@
       },
       "decisionKeys": [
         "scope"
-      ]
+      ],
+      "entrySources": {
+        "A": {
+          "path": [
+            "aperturaPreStartLedgerBlock3_20261209",
+            "standings"
+          ],
+          "shape": "first-column"
+        },
+        "Intermedia": {
+          "path": [
+            "intermediaAndHonorAveragesBlock6_20261209",
+            "intermedia",
+            "derivedTable"
+          ],
+          "shape": "first-column"
+        },
+        "Metropolitana": {
+          "path": [
+            "metroCutoffAndPrimeraCPoolBlock7_20261209",
+            "metro",
+            "derivedTable"
+          ],
+          "shape": "first-column"
+        },
+        "C": {
+          "path": [
+            "metroCutoffAndPrimeraCPoolBlock7_20261209",
+            "primeraCPool",
+            "members"
+          ],
+          "shape": "labels"
+        },
+        "UFI": {
+          "path": [
+            "pyramidCrosscheck20261209",
+            "cupUfiEntrants"
+          ],
+          "shape": "label-region"
+        }
+      }
     },
     {
       "label": "Supercopa Paraguay",
@@ -875,6 +915,71 @@
       "fields": {
         "fixedCycle": "9f41f12ce15c129f22b538de43c0912e2d7673e324220ed193351c73d3cbcb6b"
       }
+    }
+  ],
+  "poolTargets": [
+    {
+      "key": "metro",
+      "label": "Pool Metropolitana (Primera C)",
+      "decision": "scope",
+      "shape": "labels",
+      "count": 12,
+      "path": [
+        "metroCutoffAndPrimeraCPoolBlock7_20261209",
+        "primeraCPool",
+        "members"
+      ],
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "C",
+          "source"
+        ]
+      ],
+      "verifiedClubNames": true
+    },
+    {
+      "key": "ufi",
+      "label": "Pool UFI",
+      "decision": "scope",
+      "shape": "label-region",
+      "count": 17,
+      "path": [
+        "pyramidCrosscheck20261209",
+        "cupUfiEntrants"
+      ],
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "cups",
+          "copa",
+          "source"
+        ]
+      ],
+      "verifiedClubNames": true
+    },
+    {
+      "key": "interligas",
+      "label": "Pool Interligas",
+      "decision": "scope",
+      "shape": "selection-objects",
+      "count": 16,
+      "path": [
+        "paraguayFinalSelectionAndCycleHandoff20261209",
+        "selectionRegistry",
+        "initialGameCandidate",
+        "reserve"
+      ],
+      "sources": [
+        [
+          "scopeAudit20261209",
+          "pyramid",
+          "interligas",
+          "source"
+        ]
+      ],
+      "verifiedClubNames": false
     }
   ]
 }

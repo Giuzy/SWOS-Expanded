@@ -1406,6 +1406,7 @@ def execute_operation(mode, choice, a, audit=None):
         if 'C' in domains:
             converted, changed = gap_exchange.prepare(ROOT, country_scope, apply=apply and audit is None, row_overrides=row_overrides, frozen_out=frozen)
             out.extend(gap_exchange.compiler_inputs(ROOT, converted))
+            out.extend(gap_exchange.catalogue_report(ROOT,country_scope,converted,frozen.get('dossier')))
             out.append('CONVERSIONE DOSSIER/TXT: %d audit | %d file %s' %
                        (len(converted), changed, 'aggiornati' if apply else 'proposti'))
             if audit is None:
@@ -1482,7 +1483,7 @@ def execute_operation(mode, choice, a, audit=None):
                 ui('  ... ALTRI PAESI NEL LOG')
     for line in out:
         result_line(line)
-        if line.startswith(('NON PUBBLICATO:', 'POOL NON PUBBLICATI:', 'PUBBLICATO ', 'ADOZIONE:')):
+        if line.startswith(('NON PUBBLICATO:', 'POOL NON PUBBLICATI:', 'PUBBLICATO ', 'ADOZIONE:', 'CATALOGO COMPLETO', 'CATALOGO C ', 'CATALOGO POOL ')):
             ui(line[:160])
     ui()
     ui('DETTAGLIO COMPLETO: diagnostica/LOG/INSERIMENTO_COMPETIZIONI.log')

@@ -600,6 +600,10 @@ def _cup_projection(root,row,audit):
     part=audit.get('participants')
     if isinstance(part,list):
         part={'names':part}
+    # An entry breakdown or group source list is not a phase-join graph.
+    if isinstance(part,dict) and isinstance(part.get('entry'),dict) and len(part['entry'])>1:
+        _need(isinstance(part.get('entrants'),list) and all(isinstance(e,dict) and 'join_phase' in e for e in part['entrants']),
+              'participants: exact phase entry mapping missing')
     number,members=_members(root,audit['country'],part,fmt.get('teams'))
     graph,calendar=_phases(audit)
     reg=audit['regulation']
@@ -661,6 +665,25 @@ def _cup_projection(root,row,audit):
     return values
 
 
+def league_round_robin(fmt):
+    """Translate a verified simple table shape to the existing native module.
+    Round arithmetic is exact; unknown extra phases are not discarded.
+    """
+    _need(isinstance(fmt,dict) and set(fmt)<={'teams','meetings','rounds','nominalMatches','nominalFixtures','byePerRound'},
+          'format: additional phases need the family route')
+    n,rounds=fmt.get('teams'),fmt.get('rounds')
+    _need(type(n) is int and 2<=n<=128 and type(rounds) is int and rounds>0,
+          'format: exact teams/rounds missing')
+    cycle=n if n%2 else n-1
+    legs=fmt.get('meetings',rounds//cycle if rounds%cycle==0 else None)
+    _need(type(legs) is int and 1<=legs<=4 and rounds==cycle*legs,
+          'format: exact round-robin cardinality missing')
+    _need('byePerRound' not in fmt or fmt['byePerRound']==n%2,'format: bye count differs')
+    _need(all(k not in fmt or fmt[k]==n*(n-1)//2*legs for k in ('nominalMatches','nominalFixtures')),
+          'format: match count differs')
+    return {'teams':n,'meetings':legs,'rounds':rounds}
+
+
 def _league_projection(root,row,audit):
     """Build existing calendar/sport inputs; native publisher checks selectors,
     membership, balanced movement, CE capabilities and roster/gate dependencies.
@@ -675,13 +698,8 @@ def _league_projection(root,row,audit):
         for field in ('identity','participants','format','roundDates','competitionDays'):
             refs[field]=_refs(audit,field)
             _need(refs[field],field+': reviewed field/value evidence missing')
-        fmt=audit.get('format') or {}
-        _need(isinstance(fmt,dict) and set(fmt)<={'teams','meetings','rounds','nominalMatches','nominalFixtures'},
-              'format: native simple calendar route cannot omit additional phases')
-        n,legs=fmt.get('teams'),fmt.get('meetings')
-        rounds=fmt.get('rounds')
-        _need(type(n) is int and 2<=n<=128 and type(legs) is int and 1<=legs<=4 and
-              rounds==(n if n%2 else n-1)*legs,'format: exact round-robin cardinality missing')
+        fmt=league_round_robin(audit.get('format'))
+        n,legs,rounds=fmt['teams'],fmt['meetings'],fmt['rounds']
         p=audit.get('participants')
         if isinstance(p,list):
             p={'names':p}
@@ -970,6 +988,11 @@ def operational_row(root,row,audit=None):
         return row
     if any(row.get(k) for k in ('ceDefinitionCompilerInput','cupResearchInput','seededCupResearchInput')):
         return row
+    # The checked, explicit source-to-existing-row crosswalk supplies technical
+    # identity. It does not certify sporting rules or change the source audit.
+    if audit.get('legacyCanonicalIdentity')==tid and _refs(audit,'name'):
+        audit=deepcopy(audit)
+        audit['fields']['identity']='V'
     if tid.get('category')=='LEAGUE_DIVISION':
         try:
             candidate=native_history_candidate(root,audit)
@@ -1138,4 +1161,11 @@ def operational_selftest():
                 pass
             else:
                 raise AssertionError('unsafe history accepted: '+field)
-    print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, historical fragment and negative gates')
+    assert league_round_robin({'teams':16,'rounds':30})=={'teams':16,'meetings':2,'rounds':30}
+    assert league_round_robin({'teams':17,'rounds':34,'byePerRound':1})['meetings']==2
+    for fmt in ({'teams':17,'rounds':34,'byePerRound':0},{'teams':16,'rounds':30,'stages':[]},
+                {'teams':16,'rounds':30,'nominalMatches':239}):
+        try:league_round_robin(fmt)
+        except ValueError:pass
+        else:raise AssertionError('Wrong table shape accepted')
+    print('PASS operational dossier projection: scoped binding, graph, dates, rules, access, historical fragment and negative gates; round-robin cardinality')

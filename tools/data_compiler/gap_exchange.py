@@ -42,6 +42,90 @@ def unique(items, predicate):
     return hits[0]
 
 
+def projected_names(raw, shape, count):
+    """Exact source structures shared by club pools and competition entrants."""
+    if shape == 'grouped-labels':
+        if not isinstance(raw, dict) or not all(isinstance(v,list) for v in raw.values()):
+            raise ValueError('Invalid grouped membership')
+        raw = [n for group in raw.values() for n in group]
+    if not isinstance(raw,list):
+        raise ValueError('Invalid source membership list')
+    names=[]
+    for value in raw:
+        if shape in ('labels','grouped-labels'):
+            name=value
+        elif shape=='first-column' and isinstance(value,list) and value:
+            name=value[0]
+        elif shape=='label-region' and isinstance(value,list) and len(value)==2 and all(isinstance(x,str) and x.strip() for x in value):
+            name=value[0]+' ('+value[1]+')'
+        elif shape=='selection-objects' and isinstance(value,dict) and value.get('type')=='REGIONAL_SELECTION':
+            name=value.get('name')
+        else:
+            raise ValueError('Unsupported membership structure: '+shape)
+        if not isinstance(name,str) or not name.strip():
+            raise ValueError('Invalid membership label')
+        names.append(name)
+    if type(count) is not int or len(names)!=count or len(set(legacy_dossier.norm(n) for n in names))!=count:
+        raise ValueError('Membership count or identity mismatch')
+    return names
+
+
+def pool_sources(country,dossier,mapping):
+    """Read approved pool targets and exact original names; never infer eligibility."""
+    decisions=country_data.reviewed_dossier_decisions(dossier,mapping,country,'2627')
+    result=[]
+    for spec in mapping.get('poolTargets',[]):
+        decision=decisions[spec['decision']]
+        if 'pools' not in decision['fields']:
+            raise ValueError('Pool decision not pinned')
+        target=dossier[decision['block']]['pools'][spec['key']]
+        kind,count=target['type'],target['count']
+        if kind not in ('CLUB','REGIONAL_SELECTION') or type(count) is not int or not 0<spec['count']<=count:
+            raise ValueError('Invalid pool scope')
+        if spec['verifiedClubNames'] and kind!='CLUB':
+            raise ValueError('Selection is not a club')
+        raw=pointer(dossier,spec['path'])
+        names=projected_names(raw,spec['shape'],spec['count'])
+        sources=[]
+        for path in spec['sources']:
+            value=pointer(dossier,path)
+            sources.extend(value if isinstance(value,list) else [value])
+        if not sources or not all(isinstance(u,str) and u.startswith(('https://','http://')) for u in sources):
+            raise ValueError('Pool source missing')
+        result.append(dict(spec,kind=kind,targetCount=count,names=names,sourceUrls=sorted(set(sources)),
+                           sha256=value_digest(raw),valueSha256=value_digest(names)))
+    if len({s['key'] for s in result})!=len(result):
+        raise ValueError('Duplicate pool target')
+    return result
+
+
+def entry_sources(dossier,spec,audit):
+    """Join explicitly mapped, disjoint first-edition source groups.
+    This proves nominal identities, not the join phase or sporting qualification.
+    """
+    refs=spec.get('entrySources')
+    if not refs:
+        return
+    part=audit.get('participants') or {}
+    counts=part.get('entry')
+    if audit['fields'].get('participants')!='V' or not isinstance(counts,dict) or set(counts)!=set(refs):
+        raise ValueError('Entry groups do not match verified source counts')
+    names=[]
+    for key,ref in refs.items():
+        raw=pointer(dossier,ref['path'])
+        group=projected_names(raw,ref['shape'],counts[key])
+        names.extend(group)
+        audit['legacySourcePointers']['participants.entrySources.'+key]={
+            'path':ref['path'],'sha256':value_digest(raw),'projection':ref['shape'],
+            'valueSha256':value_digest(group)}
+    if len(set(legacy_dossier.norm(n) for n in names))!=len(names) or len(names)!=(audit.get('format') or {}).get('teams'):
+        raise ValueError('Cup source groups overlap or count differs')
+    if 'names' in part and part['names']!=names:
+        raise ValueError('Conflicting entrant lists')
+    part.update(names=names,count=len(names))
+    audit['participants']=part
+
+
 def legacy_audits(country, dossier, mapping, rows):
     """Convert explicitly mapped old structures, not infer rules from prose."""
     if (mapping.get('schema'), mapping.get('world'), mapping.get('country')) != (
@@ -126,6 +210,9 @@ def legacy_audits(country, dossier, mapping, rows):
         audit['sources'] = sorted(set(audit['sources']))
         if not audit['sources']:
             raise ValueError('Legacy conversion without sources')
+        if rowid is not None:
+            audit['legacyCanonicalIdentity']=deepcopy(row['technicalIdentity'])
+        entry_sources(dossier,spec,audit)
         output[label] = (rowid,audit)
     return output
 
@@ -158,6 +245,16 @@ def nominal_club_witnesses(root, country):
             w={'country':country,'world':'2627','season':audit['season'],'name':name,
                'file':relative,'target':target,'path':proof['path'],'sha256':proof['sha256'],
                'valueSha256':proof['valueSha256'],'sources':audit['sources']}
+            result.setdefault(legacy_dossier.norm(name),[]).append(w)
+    # Approved source lists of real pool clubs are the same identity evidence
+    # as a verified league list. Do not require a provider UID or an active league.
+    for spec in pool_sources(country,dossier,mapping):
+        if not spec['verifiedClubNames']:
+            continue
+        for name in spec['names']:
+            w={'country':country,'world':'2627','season':'2026','name':name,
+               'file':relative,'target':'pool:'+spec['key'],'path':spec['path'],
+               'sha256':spec['sha256'],'valueSha256':spec['valueSha256'],'sources':spec['sourceUrls']}
             result.setdefault(legacy_dossier.norm(name),[]).append(w)
     return result
 
@@ -368,6 +465,51 @@ def prepare(root,country,apply=False,*,row_overrides=None,frozen_out=None):
         return process()
 
 
+def catalogue_report(root,country,converted,frozen=None):
+    """One scope report: competitions, cups and approved pools, not just CE packets."""
+    root=Path(root)
+    config=root/MAPPING/(country+'.json')
+    if not config.is_file():
+        return []
+    mapping=json.loads(config.read_text(encoding='utf-8-sig'))
+    dossier=frozen if frozen is not None else json.loads((root/country_data.section_path(country,'2627','dossier')).read_text(encoding='utf-8-sig'))
+    lines=['CATALOGO COMPLETO 2627 | '+country+' | binding distinto da attivazione sportiva']
+    for spec in mapping['competitions']:
+        if spec['label'] not in converted:
+            continue
+        rid,audit=converted[spec['label']]
+        part=audit.get('participants') or {}
+        fmt=audit.get('format') or {}
+        count=part.get('count',fmt.get('teams','?'))
+        if isinstance(part.get('names'),list) and legacy_dossier._refs(audit,'participants'):
+            try:
+                absent=[]
+                _,members=legacy_dossier._members(root,country,part,coverage=absent)
+                coverage='%d/%s'%(len(members),count)
+            except (ValueError,KeyError,TypeError,OSError,AttributeError) as exc:
+                coverage='NON VERIFICATO: '+str(exc)
+        elif isinstance(part.get('activeCandidates'),list):
+            coverage='%d candidati selezione (non TEAM)'%len(part['activeCandidates'])
+        else:
+            coverage='NON VERIFICATO'
+        lines.append('CATALOGO C %s | %s | partecipanti=%s | binding=%s | riga=%s' %
+                     (spec['name'],spec['category'],count,coverage,rid))
+    for pool in pool_sources(country,dossier,mapping):
+        if pool['verifiedClubNames']:
+            try:
+                absent=[]
+                _,members=legacy_dossier._members(root,country,
+                    {'names':pool['names'],'count':len(pool['names'])},coverage=absent)
+                coverage='%d/%d'%(len(members),pool['targetCount'])
+            except (ValueError,KeyError,TypeError,OSError,AttributeError) as exc:
+                coverage='NON VERIFICATO: '+str(exc)
+        else:
+            coverage='NON VERIFICATO (selezioni, non TEAM)'
+        lines.append('CATALOGO POOL %s | %s | target=%d | nominali/candidati=%d | binding=%s | attivazione: esito modulo POOL/CE' %
+                     (pool['label'],pool['kind'],pool['targetCount'],len(pool['names']),coverage))
+    return lines
+
+
 def compiler_inputs(root, converted):
     """Run the existing evidence adapters on every mapped audit, including
     unregistered identities. No new CE ID, approval or publication is made."""
@@ -392,6 +534,13 @@ def compiler_inputs(root, converted):
                     (len(fragment['results']),len(fragment['pending']),len(fragment['unmapped']),fragment['sourceState']))
                 lines.extend('  STORICO: '+why for why in fragment['unmapped'])
             if audit.get('category') == 'LEAGUE_DIVISION':
+                try:
+                    if legacy_dossier._refs(audit,'format'):
+                        fmt=legacy_dossier.league_round_robin(audit.get('format'))
+                        lines.append('  MODULO TABLE: %d club, %d incontri per coppia, %d turni (formato, non attivazione)' %
+                                     (fmt['teams'],fmt['meetings'],fmt['rounds']))
+                except (ValueError,TypeError,KeyError):
+                    pass
                 entrants = []
                 absent=[]
                 part = audit.get('participants')
@@ -520,4 +669,16 @@ def selftest():
         try:answers(path,'PAR')
         except ValueError:pass
         else:raise AssertionError('Wrong country accepted')
-    print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat')
+    assert projected_names([['Same','North'],['Same','South']],'label-region',2)==['Same (North)','Same (South)']
+    for raw,shape,count in (([['Same','North'],['Same','North']],'label-region',2),(['A'],'labels',2)):
+        try:projected_names(raw,shape,count)
+        except ValueError:pass
+        else:raise AssertionError('Invalid membership accepted')
+    example={'fields':{'participants':'V'},'participants':{'entry':{'A':2,'B':1}},
+             'format':{'teams':3},'legacySourcePointers':{}}
+    entry_sources({'a':['One','Two'],'b':[['Three','East']]},
+        {'entrySources':{'A':{'path':['a'],'shape':'labels'},'B':{'path':['b'],'shape':'label-region'}}},example)
+    assert example['participants']['names']==['One','Two','Three (East)']
+    assert example['participants']['count']==3
+    assert len(example['legacySourcePointers'])==2
+    print('PASS gap exchange: exact edition, verified complete match conversion, conflict and repeat; source groups and pool names')

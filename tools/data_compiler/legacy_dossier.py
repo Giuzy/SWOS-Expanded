@@ -384,7 +384,9 @@ def _members(root, cc, part, expected=None):
             continue
         if idx.resolve(key)!=key:
             continue
-        local[key]=rec
+        logical=idx.ce_key(key)
+        _need(logical not in local,'participants: ambiguous logical club slot '+logical)
+        local[logical]=rec
     result=[]
     for raw in rows:
         item={'name':raw} if isinstance(raw,str) else raw

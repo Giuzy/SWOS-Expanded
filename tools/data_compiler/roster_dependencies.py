@@ -33,6 +33,18 @@ class NativeRosters:
             self.aliases = {'club:' + a['from']: 'club:' + a['to'] for a in m.get('aliases', [])}
             files = m.get('files', [])
         self.logical_country = {f['number']: f.get('country', f['number']) for f in files}
+        # CE logical club slots use the declared second TEAM segment at
+        # slot 257+, exactly as adopt.country_clubs/evidence_publish do.
+        # Keep raw keys for storage, and never choose between collisions.
+        self.logical_slots = defaultdict(list)
+        for key, rec in self.by_key.items():
+            if not key.startswith('club:'):
+                continue
+            t = rec['team']
+            number, ordinal = t['country_number'], t['team_ordinal']
+            parent = self.logical_country.get(number, number)
+            logical = 'club:%d:%d' % (parent, ordinal + 1 + (256 if parent != number else 0))
+            self.logical_slots[logical].append(key)
         league_file = world / 'competitions/leagues.json'
         if league_file.exists():
             for league in json.loads(league_file.read_text(encoding='utf-8-sig'))['leagues']:
@@ -45,12 +57,34 @@ class NativeRosters:
 
     def resolve(self, key):
         seen = set()
-        while key in self.aliases:
+        while True:
             if key in seen:
                 raise ValueError('native alias cycle ' + key)
             seen.add(key)
-            key = self.aliases[key]
-        return key
+            if key in self.aliases:
+                key = self.aliases[key]
+                continue
+            hits = self.logical_slots.get(key, [])
+            if len(hits) > 1 or (hits and key in self.by_key and hits[0] != key):
+                raise ValueError('ambiguous logical club slot ' + key)
+            if hits and hits[0] != key:
+                key = hits[0]
+                continue
+            return key
+
+    def ce_key(self, key):
+        """Canonical storage key -> one verified logical CE club key."""
+        raw = self.resolve(key)
+        rec = self.by_key.get(raw)
+        if rec is None or not raw.startswith('club:'):
+            raise ValueError('club not native: ' + key)
+        t = rec['team']
+        number = t['country_number']
+        parent = self.logical_country.get(number, number)
+        logical = 'club:%d:%d' % (parent, t['team_ordinal'] + 1 + (256 if parent != number else 0))
+        if self.resolve(logical) != raw:
+            raise ValueError('logical club slot mismatch ' + logical)
+        return logical
 
     def check(self, key):
         key = self.resolve(key)

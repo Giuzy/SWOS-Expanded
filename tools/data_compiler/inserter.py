@@ -592,7 +592,7 @@ def run_competitions(mode, match, apply, approved_partial, years, out, league_au
     run_new_country_clubs(match, out)
     league_checks = league_audit if league_audit is not None else []
     league = run_leagues(mode, match, apply, out, years, audit=league_checks, country_scope=country_scope, row_overrides=row_overrides)
-    league += ' | ' + run_pools(match, apply, years, out, audit=audit, country_scope=country_scope)
+    league += ' | ' + run_pools(match, apply, years, out, audit=audit, country_scope=country_scope, row_overrides=row_overrides)
     if audit is not None:
         audit.extend('country gate: ' + cc for cc in sorted(blocked_countries))
         audit.extend('%s: %s' % (r['key'], r.get('reason') or actions.get(r['key']) or r['status'])
@@ -749,15 +749,16 @@ def run_leagues(mode, match, apply, out, years=5, audit=None, country_scope=None
     return 'campionati selezionati=%d pubblicati=%d' % (len(results), pub)
 
 
-def run_pools(match, apply, years, out, audit=None, country_scope=None):
+def run_pools(match, apply, years, out, audit=None, country_scope=None, row_overrides=None):
     """Bottom-division TEST pools (user decision 01/12/2026), gated by the real CE."""
     import pools
     import publish_files
     guard = publish_files.snapshot_guard(ROOT, publish_files.CE_READ_SET + ('docs/competition_research/**/*.json',)) if apply else None
-    lg, cal, bp, codes, rows = pools.load(countries={country_scope} if country_scope else None)
+    lg, cal, bp, codes, rows = pools.load(countries={country_scope} if country_scope else None, row_overrides=row_overrides)
+    native_index = roster_dependencies.NativeRosters(ROOT / 'data_json/worlds/2627')
     new_cal, new_bp, sel = pools.plan(lg, cal, bp, codes, rows, ROOT / 'docs/competition_research',
         select=lambda number, tag: match(world='2627', country=codes.get(number),
-                                         confederation=None, key=tag, name=tag))
+                                         confederation=None, key=tag, name=tag), native_index=native_index)
     if audit is not None:
         audit.extend('pool %s: %s' % (r[0], r[3]) for r in sel if r[2] not in ('PLANNED','ALREADY_CURRENT','NOT_APPLICABLE'))
     for r in sel:

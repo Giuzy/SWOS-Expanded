@@ -11,5 +11,5 @@ trap 'rm -rf "$DIR"' EXIT
   src/expanded_world_time.c src/expanded_international_windows.c src/expanded_universal_date_planner.c \
   src/expanded_universal_json_leagues.c src/expanded_ce_rules.c src/expanded_ce_geo.c \
   src/expanded_ce_table.c src/expanded_ce_discipline.c src/expanded_ce_engine.c src/expanded_ce_player_discipline.c src/expanded_player_identity.c src/expanded_ce_draw.c src/expanded_fifa_ranking.c src/expanded_ce_calendar_validator.c src/expanded_ce_definitions.c src/expanded_ce_admin.c \
-  tests/test_expanded_ce_data.c "$DIR/mjson.o" -o "$DIR/ce_data"
+  tests/test_expanded_ce_data.c "$DIR/mjson.o" -lm -o "$DIR/ce_data"
 "$DIR/ce_data"

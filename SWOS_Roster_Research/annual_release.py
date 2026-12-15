@@ -74,13 +74,57 @@ def describe(root, prepared, year):
     base_year=installed_year(root)
     if year!=base_year+1:raise ValueError('replacement must follow the installed cutoff by one year')
     old=snapshot(root);delta=snapshot(prepared,delta=True);final=old|delta
+    from annual_storage import stage
+    final,conversions=stage(root,old,final,year,read_decisions(root,year))
     if not {INI,BAKED,WORLD+'competitions/leagues.json',WORLD+'competitions/league_calendar.json',
             WORLD+'competitions/ce_competitions.json',WORLD+'competitions/team_files.json',
             'docs/NATIONAL_ROSTER_SOURCE_MAP_2627.json'}<=set(final):
         raise ValueError('complete native cutoff inputs required')
     return {'schema':SCHEMA,'fromYear':base_year,'year':year,'cutoff':cutoff_day(year).isoformat(),
             'baseFiles':{p:sha(b) for p,b in sorted(old.items())},
-            'finalFiles':{p:sha(b) for p,b in sorted(final.items())}},old,final
+            'finalFiles':{p:sha(b) for p,b in sorted(final.items())},
+            'storageConversions':conversions},old,final
+
+
+def pool_memberships(clubs, logical_rows, families, pool_doc, pools):
+    """Installed pool membership, not a real lower-division CE definition.
+
+    POOL:<parent league ID> identifies the reserve group of that exact native
+    league. Never infer a native pool from an outside-division number or name.
+    Shared rows carry their own country/division in the actual CE pool file.
+    """
+    if pool_doc is None:
+        return
+    from squad_limit_profile import league_id
+    def target(country, comp, division):
+        ident = str(league_id((country,comp,division)))
+        if ident not in families.get((country,division),set()):
+            raise ValueError('pool parent is not an installed native league')
+        return 'POOL:'+ident
+    for group in pool_doc.get('countries',[]):
+        country = group['country']
+        for p in group.get('pyramids',[]):
+            if p.get('native_pool') is not True:
+                continue
+            membership=target(country,p['comp_id'],p['division'])
+            for key in p['pool_keys']:
+                candidates=logical_rows.get(key,[])
+                if (not key.startswith(str(country)+':') or len(candidates)!=1):
+                    raise ValueError('unresolved or ambiguous native pool key: '+key)
+                c=clubs[candidates[0]]
+                if c['country']!=group.get('code') or c['membership'] is not None:
+                    raise ValueError('native pool key already assigned or foreign: '+key)
+                c['membership']=membership
+    for row in pool_doc['clubs']:
+        c=clubs[pools[row['pool_id']].get('clubUuid') or 'POOL:'+str(row['pool_id'])]
+        if pools[row['pool_id']]['rawClub']!=c['stableClub']:
+            raise ValueError('shared pool raw identity mismatch')
+        division=row['home_pyramid_division']
+        poss=families.get((row['country'],division),set())
+        # Division 15 is the existing unassigned reserve marker, not a league.
+        if division!=15 and len(poss)==1 and c['country'] is not None:
+            c['membership']='POOL:'+next(iter(poss))
+            c['division']=division
 
 
 def catalogue(root):
@@ -98,29 +142,55 @@ def catalogue(root):
         if c['type']==0:
             for d in range(len(r['divisions'])):
                 families.setdefault((c['team_number'],d),set()).add(str(league_id((c['team_number'],c['comp_id'],d))))
-    parents={r['number']:r.get('country',r['number']) for r in read('competitions/team_files.json').get('files',[])}
-    clubs={}
+    manifest=read('competitions/team_files.json')
+    parents={r['number']:r.get('country',r['number']) for r in manifest.get('files',[])}
+    aliases={a['from']:a['to'] for a in manifest.get('aliases',[])}
+    prior_raw={}
+    for src in aliases:
+        dst=src;seen=set()
+        while dst in aliases:
+            if dst in seen:raise ValueError('cyclic native club alias')
+            seen.add(dst);dst=aliases[dst]
+        prior_raw.setdefault(dst,[]).append(src)
+    clubs={};logical_rows={}
     for file in sorted({c['file'] for c in inv['clubs'].values()}):
         for row in read('teams/'+file)['teams']:
             uid=row['uuid'];c=inv['clubs'].get(uid)
             if not c:continue
             if c['file']!=file or c['stableClub']!=raw_key(row):continue
             if uid in clubs:raise ValueError('duplicate active native club: '+uid)
-            t=row['team'];poss=families.get((parents.get(t['country_number'],t['country_number']),t.get('league')),set())
+            t=row['team'];number=t['country_number'];parent=parents.get(number,number)
+            poss=families.get((parent,t.get('league')),set())
+            logical=f"{parent}:{t['team_ordinal']+1+(256 if number!=parent else 0)}"
+            logical_rows.setdefault(logical,[]).append(uid)
             clubs[uid]=dict(c,membership=next(iter(poss)) if len(poss)==1 else None,
-                            division=t.get('league'),storage='TEAM')
-    _,pools=annual_pool.inventory(root,inv)
+                            division=t.get('league'),storage='TEAM',
+                            priorRawAliases=sorted(prior_raw.get(c['stableClub'],[])))
+    pool_doc,pools=annual_pool.inventory(root,inv)
     for pid,r in pools.items():
-        clubs['POOL:'+str(pid)]={'clubKey':'POOL:'+str(pid),'stableClub':r['rawClub'],'country':r['country'],
-                               'name':r['name'],'membership':None,'division':None,'storage':'POOL'}
+        uid=r.get('clubUuid') or 'POOL:'+str(pid)
+        if uid in clubs:raise ValueError('duplicate continuing pool club UUID')
+        clubs[uid]={'clubKey':uid,'stableClub':r['rawClub'],'country':r['country'],
+                               'name':r['name'],'nativeLabel':r['nativeLabel'],'membership':None,'division':None,'storage':'POOL'}
     if len(clubs)!=len(inv['clubs'])+len(pools):raise ValueError('native or pool identity collision')
+    pool_memberships(clubs,logical_rows,families,pool_doc,pools)
     return clubs,inv
 
 
-def reconcile(old,new,items):
+def reconcile(old,new,items,conversions=()):
     """Verify already compiled lifecycle and native membership; never write it."""
     from native_clubs import ascii_upper
     removed,added,renamed,moved=set(),set(),set(),set()
+    old=dict(old);converted={}
+    for witness in conversions:
+        uid=witness['clubUuid'];source=witness['fromKey']
+        a=old.get(source);b=new.get(uid)
+        if (uid in converted or not a or not b or (source!=uid and uid in old) or
+                (a['country'],a['storage'],a['stableClub'])!=(witness['country'],witness['fromStorage'],witness['fromRaw']) or
+                (b['country'],b['storage'],b['stableClub'])!=(witness['country'],witness['toStorage'],witness['toRaw']) or
+                a['storage']==b['storage']):raise ValueError('compiled club storage witness mismatch: '+uid)
+        if source!=uid:old[uid]=old.pop(source)
+        converted[uid]=witness
     def match(c,key):
         row=c.get(key['clubKey'])
         if not row or ascii_upper(row['name'],16)!=ascii_upper(key['name'],16):
@@ -142,15 +212,21 @@ def reconcile(old,new,items):
                     a['membership'] is None or b['membership'] is None):
                 raise ValueError('compiled membership requires exact before/after CE IDs: '+uid)
             moved.add(uid)
+    if set(converted)-moved or set(converted)&(removed|added):
+        raise ValueError('storage conversion requires reviewed continuing league movement')
     if removed!=set(old)-set(new) or added!=set(new)-set(old):raise ValueError('unreviewed or missing compiled lifecycle change')
     raw={x['stableClub']:k for k,x in old.items()}
     for uid,b in new.items():
         if b['stableClub'] in raw and raw[b['stableClub']]!=uid:raise ValueError('raw club slot reused for a different identity')
         if uid not in old:continue
         a=old[uid]
-        if (a['stableClub'],a['country'],a['storage'])!=(b['stableClub'],b['country'],b['storage']):
+        if a['country']!=b['country'] or (a['storage']!=b['storage'] and uid not in converted):
             raise ValueError('complex storage change needs exact K/C identity reconciliation: '+uid)
-        if a['name']!=b['name'] and uid not in renamed:raise ValueError('unreviewed native rename: '+uid)
+        if a['stableClub']!=b['stableClub'] and uid not in converted and (a['storage']!='TEAM' or uid not in moved or
+                a['stableClub'] not in b.get('priorRawAliases',[])):
+            raise ValueError('native raw change needs reviewed movement and exact compiled alias: '+uid)
+        old_name,new_name=(a.get('nativeLabel',a['name']),b.get('nativeLabel',b['name'])) if uid in converted else (a['name'],b['name'])
+        if old_name!=new_name and uid not in renamed:raise ValueError('unreviewed native rename: '+uid)
         if (a['membership'],a['division'])!=(b['membership'],b['division']) and uid not in moved:raise ValueError('unreviewed native membership change: '+uid)
     return {'removed':len(removed),'added':len(added),'renamed':len(renamed),'moved':len(moved)}
 
@@ -196,7 +272,7 @@ def release(root,prepared,year,approval,*,apply=False,years=2):
         for p,b in final.items():
             dest=stage/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
         after,newinv=catalogue(stage)
-        movement=reconcile(before,after,transitions)
+        movement=reconcile(before,after,transitions,description['storageConversions'])
         for key in oldinv['claims'].keys()&newinv['claims'].keys():
             if len(oldinv['claims'][key])==len(newinv['claims'][key])==1 and oldinv['claims'][key]!=newinv['claims'][key]:
                 raise ValueError('continuing player provider identity changed UUID: '+str(key))

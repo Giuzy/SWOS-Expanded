@@ -6,6 +6,7 @@ TEAM writer. No source discovery, allocation, sport data or save changes.
 from collections import Counter
 from copy import deepcopy
 import json
+import re
 from pathlib import Path
 
 import coaches
@@ -104,11 +105,23 @@ def update_kits(team, packet):
     return changed, notes
 
 
+def exact_legacy_e6(value):
+    """Legacy decimal text, only if exactly representable in integer microdegrees."""
+    if not isinstance(value, str):
+        return None
+    m = re.fullmatch(r'([+-]?)([0-9]{1,3})(?:\.([0-9]{1,6}))?', value)
+    if not m:
+        return None
+    result = int(m[2])*1000000+int((m[3] or '').ljust(6,'0'))
+    return -result if m[1]=='-' else result
+
+
 def update_location(root, team, packet, raw, staged, *, approved_archive=False):
     """Use the existing CE geographic file; preserve every existing location.
 
-    Stadium name/capacity stay in the reviewed source. Only explicitly verified
-    integer coordinates of the club/venue may enter the native geographic reader.
+    A legacy decimal coordinate can acquire verified fields only from a new
+    reviewed, exactly matching observation; do not move a club or guess its basis.
+    Stadium name/capacity stay in the reviewed source.
     """
     field = packet['fields'].get('stadium',{})
     if not verified_inputs.valid_v(field):
@@ -125,14 +138,29 @@ def update_location(root, team, packet, raw, staged, *, approved_archive=False):
           {'schema':1,'world':'2627','clubs':[]})
     if doc.get('schema')!=1 or doc.get('world','2627')!='2627' or not isinstance(doc.get('clubs'),list):
         return False,'invalid native locations document'
+    source = next((x.get(k) for x in field['sources'] for k in ('url','ref')
+                   if isinstance(x.get(k),str) and x[k].strip()),None)
+    if not source:
+        return False,'stadium retained in research; missing verified source reference'
     matches = [r for r in doc['clubs'] if r.get('club')==raw]
     if matches:
-        if len(matches)==1 and matches[0].get('lat_e6')==lat and matches[0].get('lon_e6')==lon:
+        if len(matches)!=1:
+            return False,'existing geographic row preserved; duplicate identity'
+        old = matches[0]
+        if (old.get('state')=='V' and type(old.get('lat_e6')) is int and
+                type(old.get('lon_e6')) is int and old['lat_e6']==lat and old['lon_e6']==lon):
             return False,None
-        return False,'existing geographic row preserved; conflict or legacy format'
-    source = next((x.get('url') or x.get('ref') for x in field['sources'] if x.get('url') or x.get('ref')),None)
-    doc['clubs'].append({'club':raw,'name':team['team_name'],'state':'V','lat_e6':lat,'lon_e6':lon,
-                         'basis':value['basis'],'source':source})
+        # Same exact native identity and same physical point, not a town/venue
+        # substitution. Retain every legacy field (town, division, decimal text).
+        if (old.get('name')==team['team_name'] and
+                not {'state','lat_e6','lon_e6','basis','source'}.intersection(old) and
+                exact_legacy_e6(old.get('lat'))==lat and exact_legacy_e6(old.get('lon'))==lon):
+            old.update(state='V',lat_e6=lat,lon_e6=lon,basis=value['basis'],source=source)
+        else:
+            return False,'existing geographic row preserved; conflict or legacy format'
+    else:
+        doc['clubs'].append({'club':raw,'name':team['team_name'],'state':'V','lat_e6':lat,'lon_e6':lon,
+                             'basis':value['basis'],'source':source})
     import locations
     staged[path] = locations.encode(doc)
     return True,None
@@ -291,4 +319,19 @@ def selftest():
         assert any('existing geographic row preserved' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf)) and not again
         location['fields']['stadium']['value']['lat_e6']=True
         assert any('missing verified' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf)) and not again
+        # Existing decimal-text row: promote only on explicit matching evidence.
+        legacy={'club':'8:1','name':row['team']['team_name'],'lat':'51.000000','lon':'-1.0','town':'Example','division':0}
+        loc.write_text(json.dumps({'schema':1,'clubs':[legacy]}),encoding='utf-8')
+        location['fields']['stadium']['value']['lat_e6']=51000000
+        again={}
+        assert any('geographic location' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf))
+        upgraded=json.loads(again[loc])['clubs'][0]
+        assert all(upgraded[k]==v for k,v in legacy.items()) and upgraded['state']=='V' and upgraded['basis']=='stadium'
+        loc.write_bytes(again[loc]);again={}
+        assert plan(root,'2627',[(path,location)],db,again,manifest_file=mf)==['SKIP Example: already native'] and not again
+        for changes in ({'lat':'51.0000001'},{'lat':'50.9'},{'name':'OTHER'},{'state':'P'},{'source':'prior evidence'}):
+            loc.write_text(json.dumps({'schema':1,'clubs':[dict(legacy,**changes)]}),encoding='utf-8')
+            assert any('existing geographic row preserved' in line for line in plan(root,'2627',[(path,location)],db,again,manifest_file=mf)) and not again
+        assert exact_legacy_e6('-0.000001')==-1 and exact_legacy_e6('180')==180000000
+        assert all(exact_legacy_e6(x) is None for x in (True,1.0,'NaN','1e1','1.0000001'))
     print('PASS native metadata: exact binding, coach registry, kit CAS, staged merge, preserved roster and no-op')

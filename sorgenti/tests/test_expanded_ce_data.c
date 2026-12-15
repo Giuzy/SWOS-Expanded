@@ -41,8 +41,62 @@ const char *swos_data_path(const char *rel,char *buf,uint32_t sz)
 static const char *prov(uint8_t p)
 {return p==EXP_CE_PROV_OG_NATIVE?"OG_NATIVE":p==EXP_CE_PROV_JSON_VERIFIED?"VERIFIED":
         p==EXP_CE_PROV_JSON_TEMPLATE?"GAME_TEMPLATE":"MISSING";}
+/* Exact converted pool reader: display homonyms and existing placeholders
+ * keep their identities; a native coach may occupy all 23 bytes. */
+static void bound_pool_reader_test(void)
+{
+    const char *coach="Pyatetskiy Korneev Niki";
+    PlayerFile records[22]={{0}};
+    char j[8192],hex[SQX_MATCH_HEX_LEN+1];
+    for(unsigned mode=0;mode<6u;++mode) {
+        unsigned n=0;
+        ExpCeSharedPoolRow row={0};
+        TeamFileEx roster;
+#define PUT(...) do { int z=snprintf(j+n,sizeof j-n,__VA_ARGS__); assert(z>=0 && (size_t)z<sizeof j-n);n+=(unsigned)z; } while(0)
+        PUT("{\"roster\":{\"coach\":\"%s%s\",\"kit\":[[0,1,2,3,4],[0,1,2,3,4]],\"real_players\":[",coach,mode==4u?"X":"");
+        for(unsigned i=0;i<22u;++i) {
+            PlayerFile p={0};
+            p.nationality=(int8_t)157;p.shirtNumber=(int8_t)(i+1u);
+            p.positionAndFace=(uint8_t)((i?6u:0u)<<PF_POSITION_SHIFT);
+            if(i==1u || i==2u || i==17u || i==18u)memcpy(p.playerName,"TEST",4u);
+            else if(i==3u || i==4u || i==19u)memcpy(p.playerName,"SAME NAME",9u);
+            else snprintf((char *)p.playerName,sizeof p.playerName,"P%u",i);
+            if(mode==2u && i==19u)p.shirtNumber=4;
+            records[i]=p;SqxMatch_Encode(&p,hex);
+            if(i<16u)PUT("%s{\"slot\":%u,\"record\":\"%s\"}",i?",":"",i,hex);
+            else {
+                if(i==16u)PUT("],\"extra_players\":[");
+                PUT("%s\"%s\"",i==16u?"":",",hex);
+            }
+        }
+        PUT("]");
+        if(mode!=5u) {
+            PUT(",\"nativeBinding\":{\"clubUuid\":\"CLUB-A\",\"players\":[");
+            for(unsigned i=0;i<(mode==3u?21u:22u);++i)
+                PUT("%s{\"slot\":%u,\"metadata\":{\"uuid\":\"P%u\"}}",i?",":"",i,mode==1u && i==19u?3u:i);
+            PUT("]}");
+        }
+        PUT("}}");
+#undef PUT
+        if(mode==5u) {assert(!ExpCeSharedPool_ReadReal(j,(int)n,&row));continue;}
+        assert(ExpCeSharedPool_ReadReal(j,(int)n,&row));
+        assert(ExpCeSharedPool_ReadExtra(j,(int)n,&row));
+        if(mode==4u) {assert(!ExpCeSharedPool_ReadLook(j,(int)n,&row));continue;}
+        assert(ExpCeSharedPool_ReadLook(j,(int)n,&row));
+        if(mode==1u || mode==2u || mode==3u) {assert(!ExpCeSharedPool_CheckBound(j,(int)n,&row));continue;}
+        assert(ExpCeSharedPool_CheckBound(j,(int)n,&row));
+        ExpCeSharedPool_Materialize(&row,&roster);
+        assert(!memcmp(roster.players,records,16u*sizeof(PlayerFile)));
+        assert(!memcmp(row.extra,records+16,6u*sizeof(PlayerFile)));
+        assert(!memcmp(roster.team.coachName,coach,23u));
+        assert(roster.team.prShirtType==0u && roster.team.prBasicColor==2u);
+    }
+    puts("CE_BOUND_POOL_EXACT_TEST_HOMONYMS_COACH23_NEGATIVES=PASS");
+}
+
 int main(void)
 {
+    bound_pool_reader_test();
     uint32_t i,ready=0,missing=0,leagues=0,json=0,chain_ok=0,chain_bad=0;
     int n;
     {
@@ -146,7 +200,7 @@ int main(void)
            (unsigned long)ExpCe_DefinitionCount(),(unsigned long)leagues,
            (unsigned long)json,(unsigned long)ready,(unsigned long)missing,
            (unsigned long)chain_ok,(unsigned long)chain_bad);
-    assert(leagues==144u /* + Chile Ascenso and Segunda (11/12) */);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
+    assert(leagues==147u /* v434 catalogue: + Colombia/Ecuador divisions after Chile */);      /* every division of leagues.json (04/12 National League + 3 NPL; 08/12 Argentina has 4 divisions; 09/12 Brazil C and D) */
     {   /* v309: the REAL Serie B definition: play-off for the 3rd promotion from the data */
         const ExpCeDef *sb=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,1u));
         const ExpCeDef *sa=ExpCe_Definition(ExpCe_LeagueCompetitionId(20u,61u,0u));
@@ -202,7 +256,7 @@ int main(void)
         assert(ch && ch->type==2u && !ch->missing[0]);   /* v322: bench 7 is within the 15-seat bench */
         puts("AUSTRALIAN_CHAMPIONSHIP_DEFINED_UNBLOCKED_BENCH_UPTO_15=PASS");
     }
-    assert(json==109u /* + Chile Copa Chile, Supercopa, Chile 4 play-off, 3 continental registers (11/12) + Chile Copa de la Liga (11/12) + 11 Brazilian state cups (10/12: ES, PR, SC, Paulista, FGF, Fares Lopes, FMF, Alagoas, Paraiba, Lotese, Rio) + Supercopa Rei, Nordeste, Norte, Centro-Oeste, Verde, Sul-Sudeste, BRA Libertadores/Sudamericana registers (09/12) + Copa do Brasil (09/12) + Paulista, Baiano, Alagoano, Mineiro, Paranaense, Gaucho, Carioca and Catarinense state championships (09/12) + Bolivian promotion play-off,  Libertadores and Sudamericana qualifier registers (08/12) + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
+    assert(json==119u /* v434 catalogue (118 explicit definitions plus generated definition); previous additions: Chile Copa Chile, Supercopa, Chile 4 play-off, 3 continental registers (11/12) + Chile Copa de la Liga (11/12) + 11 Brazilian state cups (10/12: ES, PR, SC, Paulista, FGF, Fares Lopes, FMF, Alagoas, Paraiba, Lotese, Rio) + Supercopa Rei, Nordeste, Norte, Centro-Oeste, Verde, Sul-Sudeste, BRA Libertadores/Sudamericana registers (09/12) + Copa do Brasil (09/12) + Paulista, Baiano, Alagoano, Mineiro, Paranaense, Gaucho, Carioca and Catarinense state championships (09/12) + Bolivian promotion play-off,  Libertadores and Sudamericana qualifier registers (08/12) + Jordan Pro League, First and Second Division, FA Cup, Super Cup (04/12) + 9 Australian cup qualifiers (04/12) + FA Cup, EFL Cup, Community Shield (03/12) + 12 (Coppa Italia Serie D) + Cambodian leagues, play-off, Hun Sen Cup and Super Cup + Coppa Italia, + Coppa Italia Serie C + Serie C play-off (Serie D play-offs live inside the leagues), published by the inserter 03/12 */);          /* + FIFA World Cup 2026 historical, WC qualifiers UEFA 2030+ (v00.13.360); Copa Bolivia, Libertadores, Supercoppa, Australia Cup, Australian Championship, UEFA Nations League 2026/27 and 2028/29+ (v00.13.355), UEFA EURO 2028 (v00.13.357), UEFA EURO 2032+ (v00.13.360) */
     assert(chain_ok==90u && chain_bad==1u); /* Italy: parallel groups */
     puts("CE_REAL_DATA_VALIDATOR_AND_MATRIX=PASS_STATIC_DATA_ONLY");
     return 0;

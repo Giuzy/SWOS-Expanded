@@ -919,6 +919,8 @@ def main():
         roster_storage.selftest()
         annual_delta.selftest()
         annual_native.selftest()
+        import test_annual_storage
+        test_annual_storage.run()
         import adopt, definition_publish
         adopt.test_squad_limits_validation()
         definition_publish.selftest()

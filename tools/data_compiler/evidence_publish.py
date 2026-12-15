@@ -2485,6 +2485,8 @@ def pool_extras(row, club, table):
     infer a missing base identity. Append only within the existing 30 limit.
     """
     roster = row['roster']
+    if roster.get('nativeBinding') is not None:
+        return 0  # preserve continuing UUID/hash metadata; annual reviewed writer handles moves
     base = [bytes.fromhex(p['record']) for p in roster['real_players']]
     extra = [bytes.fromhex(p) for p in roster.get('extra_players', [])]
     if len(base) != 16 or len(extra) > 14 or any(len(p) != 38 for p in base + extra):
@@ -2573,6 +2575,13 @@ def pool_squads(work, research, db, table, notes, country, *, roster_only=False,
                 notes.append('BLOCCATA ROSA POOL %s: identita ambigua' % row['name'])
             continue
         club = matches[0]
+        if row['roster'].get('nativeBinding') is not None:
+            from verified_extra_batch import packed_pool_names
+            current={person(n) for n in packed_pool_names({'clubs':[row]})}
+            incoming={person(native_clubs.ascii_upper(p['name'],22)) for p in club['players']} - {frozenset({'TEST'})}
+            if incoming-current:
+                notes.append('BLOCCATA ROSA POOL %s: aggiornamento identita annuale revisionato richiesto' % row['name'])
+            continue
         if roster_only:
             club = dict(club,players=[p for p in club['players'] if person(p['name'])!={'TEST'}])
             from verified_extra_batch import packed_pool_names

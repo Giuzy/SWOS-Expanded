@@ -154,12 +154,14 @@ static int h_prune(void *u,ExpandedEditionKey e){(void)u;return ExpandedUniversa
 static int h_hold(void *u,ExpandedEditionKey e,int h){(void)u;return ExpandedUniversal_CarHoldEdition(e,h);}
 static int h_res(void *u,uint64_t id,int32_t d){(void)u;return ExpandedUniversal_CarRescheduleEvent(id,d);}
 static void ecu_before_archive(ExpandedEditionKey key);
+static void historical_wc_before_archive(ExpandedEditionKey key);
 static int h_arch(void *u,ExpandedEditionKey e,uint32_t c,uint32_t r,int32_t d)
 {
     (void)u;
     /* ExpCe_Tick may complete, archive and prune in the same multi-pass call.
      * Observe the still-detailed completed edition before the host archives it. */
     ecu_before_archive(e);
+    historical_wc_before_archive(e);
     return ExpandedUniversal_ArchiveCloseEdition(e,c,r,d);
 }
 static int h_club(void *u,ExpandedClubKey k){(void)u;return k.stable_club!=0u;}
@@ -178,6 +180,8 @@ static ExpandedUniversalRegistry *R(void){return ExpandedUniversal_CarRegistry()
 /* anti-replay: every executed event id, open addressing (no size limit) */
 static uint64_t *s_ran;
 static uint32_t s_ran_n,s_ran_cap,s_dupes;
+#define HISTORICAL_WC_2026_ID 13116930u
+static uint32_t s_wc_due,s_wc_archived;
 static uint64_t mixh(uint64_t x){x^=x>>33;x*=UINT64_C(0xff51afd7ed558ccd);x^=x>>33;return x;}
 static void ran_add(uint64_t id)
 {
@@ -213,7 +217,17 @@ static int og_mock(void *user,const ExpandedUniversalFixture *f,ExpandedUniversa
     ran_add(f->event_id);
     memset(w,0,sizeof *w);
     w->key=f->key;w->home=f->home;w->away=f->away;w->day_index=f->day_index;
-    assert(!ExpCeAdmin_Decide(f,&admin,&why)); /* every roster reaches the same mock */
+    /* Follow the native runner's historical-result route before mocking OG.
+     * Pre-START results are already PLAYED and must never reach RunDue. */
+    if(ExpCe_HistoricalResult(f,&admin)) {
+        assert(!(admin.flags&EXP_CE_SCORE_HISTORICAL_PRE));
+        assert(admin.flags&EXP_CE_SCORE_HISTORICAL);
+        if(f->key.edition.competition.stable_competition==HISTORICAL_WC_2026_ID)++s_wc_due;
+        w->score=admin;w->valid=1u;
+        return 1;
+    }
+    assert(f->key.edition.competition.stable_competition!=HISTORICAL_WC_2026_ID);
+    assert(!ExpCeAdmin_Decide(f,&admin,&why)); /* every ordinary roster reaches the same mock */
     assert(ExpCe_RulesForFixture(f,&mr,NULL));
     assert(ExpCeTie_MatchContext(R(),f,&mr,&decides,&h1,&a1));
     if(decides && (v>>16)%2u==0u) {
@@ -243,6 +257,50 @@ static int ok_done(void *u,const ExpandedUniversalRegistry *r,
                    const ExpandedUniversalFixture *f,const ExpandedUniversalCompletion *p)
 {(void)u;(void)r;(void)f;(void)p;return 1;}
 static const ExpandedUniversalOps OPS={ok_claim,og_mock,ok_done,NULL,NULL,NULL};
+/* Witness the approved historical exception before detailed fixtures are pruned.
+ * This is catalogue QA, not an additional ranking writer or simulator. */
+static void historical_wc_before_archive(ExpandedEditionKey key)
+{
+    const ExpCeEdition *e=NULL;
+    const uint32_t top[4]={20523u,20993u,20492u,20496u}; /* ESP ARG ENG FRA, verified national ID map */
+    const uint32_t expected[7]={72u,16u,8u,4u,2u,1u,1u};
+    const uint8_t mask=EXP_CE_SCORE_HISTORICAL|EXP_CE_SCORE_HISTORICAL_PRE|
+                       EXP_CE_SCORE_EXTRA_TIME|EXP_CE_SCORE_PENALTIES;
+    uint32_t counts[7]={0},i,j,pre=0u,after=0u;
+    if(key.competition.stable_competition!=HISTORICAL_WC_2026_ID)return;
+    for(i=0u;i<ExpCe_EditionCount();++i) {
+        const ExpCeEdition *x=ExpCe_EditionAt(i);
+        if(ExpandedEditionKey_Equal(x->key,key)){e=x;break;}
+    }
+    assert(e && e->year==2026u && e->state==EXP_CE_ED_COMPLETED);
+    assert(!e->block && !e->partial && e->nentrants==48u && e->nfinal==48u);
+    for(i=0u;i<48u;++i) {
+        uint32_t found=0u;
+        if(i<4u)assert(e->final_order[i]==top[i]);
+        for(j=0u;j<i;++j)assert(e->final_order[i]!=e->final_order[j]);
+        for(j=0u;j<e->nentrants;++j)if(e->entrants[j].club.stable_club==e->final_order[i])++found;
+        assert(found==1u);
+    }
+    for(i=0u;i<R()->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&R()->fixtures[i];
+        const ExpandedFixtureLedgerEntry *l;
+        ExpandedFixtureScore h;
+        uint32_t phase;
+        if(!ExpandedEditionKey_Equal(f->key.edition,key))continue;
+        l=&R()->ledger.entries[i];
+        assert(l->state==EXP_FIXTURE_PLAYED && ExpCe_HistoricalResult(f,&h));
+        assert(l->score.home==h.home && l->score.away==h.away &&
+               l->score.penalties_home==h.penalties_home && l->score.penalties_away==h.penalties_away &&
+               (l->score.flags&mask)==(h.flags&mask));
+        phase=EXP_CE_STAGE_PHASE(f->key.stage);assert(phase<7u);++counts[phase];
+        if(f->day_index<D(2026,7,1)){assert(h.flags&EXP_CE_SCORE_HISTORICAL_PRE);++pre;}
+        else {assert(!(h.flags&EXP_CE_SCORE_HISTORICAL_PRE));++after;}
+    }
+    for(i=0u;i<7u;++i)assert(counts[i]==expected[i]);
+    assert(pre==79u && after==25u && s_wc_due==25u && !s_wc_archived);
+    s_wc_archived=1u;
+    puts("CE_WC2026_HISTORICAL_104_RESULTS_48_RANKS=PASS");
+}
 static uint32_t s_am_walk,s_am_normal,s_am_seen[64],s_am_nseen;
 /* Amazonense (3026434): checked while the edition is COMPLETED (archiving prunes its fixtures). Same club winning both
  * turns -> no fixture of the championship final (phase 8) and that club is champion; different clubs -> single-match final (2026 rules). */
@@ -1335,6 +1393,8 @@ int main(void)
         }
     }
     if(s_start_year==2026u)check_argentina_cups();
+    if(s_start_year==2026u && ExpCe_Definition(HISTORICAL_WC_2026_ID))
+        assert(s_wc_archived==1u && s_wc_due==25u);
     if(s_start_year==2026u && end_y>=2028u && ExpCe_Definition(ecu_ids[3])) {
         printf("CE_ECU_2027_WITNESSES mask=%u expected=31\n",(unsigned)ecu_seen);
         /* Standalone QA fails on a missing witness. The machine-readable

@@ -1,3 +1,6 @@
+## 15/12/2026 — v435, reader pool e witness storico
+ExpCeSharedPool_ReadReal/ReadExtra/CheckBound/ReadLook/Materialize: optional nativeBinding completo e verificato dal compiler, runtime non deduce persone da nomi. Preserva 16+EXTRA packed per slot, controlla UUID univoci e maglie, ammette TEST/RESERVE originali; coach buffer JSON 24B per campo TEAM 23B, nessun cambio ABI packed o CAR. Legacy pool senza binding non viene reinterpretato. Native match runner usa ExpCe_HistoricalResult, world-cycle mock non lo usava; correzione solo test con witness prima dell'archive. WC2026 PASS reale CE, static data PASS; GP/Windows/CAR reale NP. Dettagli RG v435.
+
 ## 12/12/2026 — v429 CAF renderer
 `rm_caf_complete_borders` preflight separato dei 578 centri, espansione locale solo sul verde interno, campione RGB 1/114/1. Esclude 2824 pixel ID dalla sola maschera RAM prima di `rm_focus_texture`; doppio hash display. Nessun writer sportivo. RG PART_07 v429.
 

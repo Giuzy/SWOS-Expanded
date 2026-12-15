@@ -15,6 +15,88 @@ def digest(value):
                                     separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
+def native_view(raw, unsigned=False):
+    """The codec uses signed int8; JSON also carries equivalent 128..223 nationalities."""
+    parse,_=codec();player=parse(raw)
+    if unsigned:
+        if not 128<=raw[0]<224:raise ValueError('invalid unsigned nationality witness')
+        player['nationality']=raw[0]
+    return player
+
+
+def unsigned_nationality(player, raw):
+    return type(player.get('nationality')) is int and 128<=raw[0]<224 and player['nationality']==raw[0]
+
+
+def packed_placeholder(name):
+    if isinstance(name,str):name=name.encode('ascii')
+    return name.split(b' ')[0] in (b'TEST',b'RESERVE')
+
+
+def native_uuid(value):
+    evidence(value)
+    if not value.isascii() or '\0' in value or len(value)>127:
+        raise ValueError('invalid native UUID encoding')
+
+
+def native_binding(row, slots):
+    """Optional lossless identity metadata for a club converted from TEAM.
+
+    Packed records remain the only player attribute payload in the pool.
+    Metadata retains UUIDs and fields absent from PlayerFile, with slot hashes.
+    """
+    binding = row['roster'].get('nativeBinding')
+    if binding is None:
+        return None
+    if (not isinstance(binding, dict) or set(binding) != {'clubUuid','teamFields','players'} or
+            not isinstance(binding['teamFields'], dict) or not isinstance(binding['players'], list)):
+        raise ValueError('invalid native pool identity metadata')
+    native_uuid(binding['clubUuid'])
+    parse, _ = codec(); seen = set(); ids = set()
+    for person in binding['players']:
+        slot = person['slot']; meta = person['metadata']
+        if (set(person)-{'slot','sha256','metadata','unsignedNationality'} or
+                ('unsignedNationality' in person and person['unsignedNationality'] is not True) or
+                type(slot) is not int or slot not in slots or slot in seen or
+                person['sha256'] != slots[slot]['sha256'] or not isinstance(meta,dict) or
+                set(meta).intersection(parse(bytes.fromhex(slots[slot]['record'])))):
+            raise ValueError('stale or invalid native pool person metadata')
+        native_view(bytes.fromhex(slots[slot]['record']),person.get('unsignedNationality',False))
+        native_uuid(meta['uuid'])
+        if meta['uuid'] in ids:raise ValueError('duplicate native pool player UUID')
+        seen.add(slot);ids.add(meta['uuid'])
+    if seen != set(slots) or seen != set(range(len(seen))) or not 16<=len(seen)<=30:
+        raise ValueError('incomplete native pool identity metadata')
+    return binding
+
+
+def refresh_binding(roster, records, old, bindings=()):
+    """Retain stored UUID/metadata on ordinary and reviewed mixed pool updates."""
+    binding=roster.get('nativeBinding')
+    if binding is None:return
+    prior={p['slot']:p for p in binding['players']}
+    reviewed={p['slot']:p for p in bindings}
+    parse,_=codec();people=[];ids=set()
+    for slot,raw in enumerate(records):
+        if slot in reviewed:
+            record=reviewed[slot]['nativeRecord'];unsigned=unsigned_nationality(record,raw)
+            meta={k:deepcopy(v) for k,v in record.items() if k not in parse(raw)}
+            if meta.get('uuid')!=reviewed[slot]['playerUuid']:
+                raise ValueError('reviewed pool UUID mismatch')
+        else:
+            previous=old['slots'].get(slot)
+            if previous is None or slot not in prior:
+                raise ValueError('new pool slot lacks reviewed identity')
+            expect=bytearray.fromhex(previous['record']);expect[2]=raw[2]
+            if expect!=raw:raise ValueError('pool slot changed without reviewed identity')
+            meta=deepcopy(prior[slot]['metadata']);unsigned=prior[slot].get('unsignedNationality',False)
+        if meta['uuid'] in ids:raise ValueError('duplicate converted pool identity')
+        ids.add(meta['uuid'])
+        people.append(dict(slot=slot,sha256=hashlib.sha256(raw).hexdigest(),metadata=meta,
+                           **({'unsignedNationality':True} if unsigned else {})))
+    binding['players']=people
+
+
 def inventory(root, native):
     """Use exact existing pool ID/raw slot; labels and packed records are not person IDs."""
     root = Path(root); base = root/'data_json/worlds/2627'
@@ -28,6 +110,9 @@ def inventory(root, native):
                                      read(base/'competitions/team_files.json'))
     active = {r['stableClub'] for r in native['clubs'].values()}
     ids, raws, keys = {}, set(), set()
+    club_uuids=set(native['clubs']);player_uuids=set(native['players'])
+    from roster_import_guards import source_key
+    claims=set(native['claims'])
     for row in doc['clubs']:
         pid, file, ordinal = (row[k] for k in ('pool_id', 'proposed_native_file', 'proposed_native_ordinal'))
         key = row['key']; raw = f'{file}:{ordinal+1}'
@@ -47,12 +132,27 @@ def inventory(root, native):
                            'name':b[3:26].split(b'\0')[0].decode('ascii'),'shirt':b[2]}
         issues=[]
         if cc is None:issues.append('COUNTRY_UNRESOLVED')
-        if row.get('administrative_test') is not False or row.get('identity_status')!='REAL_NAME_REAL_PLAYERS':issues.append('CLUB_REVIEW_REQUIRED')
+        binding=native_binding(row,slots)
+        placeholders=[s for s in slots.values() if packed_placeholder(s['name'])]
+        converted_mixed=binding is not None and row.get('identity_status')=='REAL_NAME_TEST_PLAYERS' and bool(placeholders)
+        if row.get('administrative_test') is not False or (row.get('identity_status')!='REAL_NAME_REAL_PLAYERS' and not converted_mixed):issues.append('CLUB_REVIEW_REQUIRED')
         if roster.get('base_slots')!=16 or roster.get('template')!='TEST_ZERO' or set(slots)!=set(range(len(slots))) or not 16<=len(slots)<=30:issues.append('INCOMPLETE_ROSTER')
-        if any(s['name'] in ('','TEST') or not 1<=s['shirt']<=99 for s in slots.values()):issues.append('UNREVIEWED_OR_INVALID_PLAYER')
-        if len({s['name'] for s in slots.values()})!=len(slots) or len({s['shirt'] for s in slots.values()})!=len(slots):issues.append('AMBIGUOUS_ROSTER')
-        ids[pid]={'poolId':pid,'poolKey':key,'rawClub':raw,'country':cc,'name':row['name'],
-                  'expectedRowSha256':digest(row),'slots':slots,'issues':issues}
+        if any(not s['name'] or not 1<=s['shirt']<=99 for s in slots.values()) or (placeholders and not converted_mixed):issues.append('UNREVIEWED_OR_INVALID_PLAYER')
+        names=[s['name'] for s in slots.values() if not (converted_mixed and packed_placeholder(s['name']))]
+        if (binding is None and len(set(names))!=len(names)) or len({s['shirt'] for s in slots.values()})!=len(slots):issues.append('AMBIGUOUS_ROSTER')
+        if binding is not None:
+            uid=binding['clubUuid'];people={p['metadata']['uuid'] for p in binding['players']}
+            if uid in club_uuids or people & player_uuids:raise ValueError('converted pool UUID collision')
+            club_uuids.add(uid);player_uuids.update(people)
+            for person in binding['players']:
+                research=person['metadata'].get('research',{})
+                provider=source_key(research.get('source'),research.get('source_id'))
+                if provider is not None:
+                    if provider in claims:raise ValueError('converted pool provider identity collision')
+                    claims.add(provider)
+        ids[pid]={'poolId':pid,'poolKey':key,'rawClub':raw,'country':cc,'name':row['name'],'nativeLabel':row['native_name'],
+                  'expectedRowSha256':digest(row),'slots':slots,'issues':issues,'placeholderSlots':[s['slot'] for s in placeholders],
+                  **({'clubUuid':binding['clubUuid'],'nativeBinding':binding} if binding is not None else {})}
     return doc,ids
 
 
@@ -87,6 +187,7 @@ def stage(doc, index, documents, year, *, pool_members=None, required=(), player
                 target=next(r for r in out['clubs'] if r['pool_id']==pid)['roster']
                 target['real_players']=[{'slot':i,'record':b.hex()} for i,b in enumerate(records[:16])]
                 target['extra_players']=[b.hex() for b in records[16:]]
+                refresh_binding(target,records,old,bindings)
                 selected.add(pid)
                 continue
             if not isinstance(slots,list) or len(slots)!=len(old['slots']):raise ValueError('complete same-club pool order required')
@@ -103,6 +204,7 @@ def stage(doc, index, documents, year, *, pool_members=None, required=(), player
             target=next(r for r in out['clubs'] if r['pool_id']==pid)['roster']
             target['real_players']=[{'slot':i,'record':b.hex()} for i,b in enumerate(records[:16])]
             target['extra_players']=[b.hex() for b in records[16:]]
+            refresh_binding(target,records,old)
             selected.add(pid)
     if set(required)-selected:raise ValueError('missing reviewed full mixed pool roster')
     return out,sorted(selected),people
@@ -132,9 +234,10 @@ def materialize_bound_records(inventory,index,players,membership):
             membership[uid].add(key)
             if slot in bound:
                 info=inventory['players'][key]
-                players[key]=dict(parse(raw),uuid=key,research={'source':info['source'],
-                    'source_id':info['sourceId'],'full_name':info['fullName'],
-                    'membership_cutoff':info['membershipCutoff']})
+                meta=deepcopy(info.get('nativeMetadata',{}));research=meta.pop('research',{})
+                research.update(source=info['source'],source_id=info['sourceId'],full_name=info['fullName'],
+                                membership_cutoff=info['membershipCutoff'])
+                players[key]=dict(native_view(raw,info.get('unsignedNationality',False)),**meta);players[key].update(uuid=key,research=research)
     return packed
 
 
@@ -168,7 +271,7 @@ def mixed_roster(pid,old,slots,pool_members,players,packed):
                 raw=bytearray(packed[key]);raw[2]=shirt
             else:
                 raw=encode(p)
-                if any(p.get(k)!=v for k,v in parse(raw).items()):
+                if any(p.get(k)!=v for k,v in native_view(raw,unsigned_nationality(p,raw)).items()):
                     raise ValueError('native player cannot round-trip to packed pool')
             # Packed runtime stores only the slot and 38 bytes. The candidate
             # manifest retains the person UUID and complete native metadata.
@@ -177,7 +280,8 @@ def mixed_roster(pid,old,slots,pool_members,players,packed):
         else:raise ValueError('mixed pool slot requires player UUID or same-slot witness')
         name=bytes(raw[3:26]).split(b'\0')[0]
         if (key not in expected or key in seen or raw[0]>=224 or 0 not in raw[3:26]
-                or not name or name.upper().split(b' ')[0] in (b'TEST',b'RESERVE') or name in names):
+                or not name or (packed_placeholder(name) and not (old.get('nativeBinding') and key==(pid,position)))
+                or (not old.get('nativeBinding') and name in names and not packed_placeholder(name))):
             raise ValueError('mixed pool membership or packed record conflict')
         seen.add(key);shirts.add(shirt);names.add(name);records.append(raw)
     if seen!=expected:raise ValueError('incomplete reviewed mixed pool membership')
@@ -200,7 +304,14 @@ def bind_registration_inventory(native, index, documents, *, base_year=2026):
     """
     from roster_import_guards import source_key
     out = deepcopy(native)
-    selected = set()
+    selected = set();stored_claims={}
+    for pid,row in index.items():
+        for person in row.get('nativeBinding',{}).get('players',[]):
+            meta=person['metadata'];research=meta.get('research',{})
+            key=source_key(research.get('source'),research.get('source_id'))
+            if key is not None:
+                if key in stored_claims:raise ValueError('duplicate stored pool provider identity')
+                stored_claims[key]=(pid,person['slot'],meta['uuid'])
     for country, decision in sorted(documents.items()):
         reviews = decision.get('nativePoolBindings', [])
         if not isinstance(reviews, list):
@@ -217,7 +328,7 @@ def bind_registration_inventory(native, index, documents, *, base_year=2026):
                     review.get('state') != 'V' or review.get('cutoff') != cutoff_day(base_year).isoformat()):
                 raise ValueError('stale, duplicate or unverified pool club binding')
             sources(review.get('sources')); evidence(review.get('membershipEvidence'))
-            club_key = 'POOL:' + str(pid)
+            club_key = old.get('clubUuid') or 'POOL:' + str(pid)
             if club_key in out['clubs'] or any(c['stableClub'] == old['rawClub'] for c in out['clubs'].values()):
                 raise ValueError('pool club identity collision')
             club = {'clubKey':club_key, 'stableClub':old['rawClub'], 'country':country,
@@ -239,7 +350,15 @@ def bind_registration_inventory(native, index, documents, *, base_year=2026):
                     raise ValueError('unverified or competing pool person identity')
                 evidence(binding.get('identityEvidence')); evidence(binding.get('membershipEvidence'))
                 sources(binding.get('sources')); evidence(binding.get('fullName'))
-                uid = pool_player_uuid(*key)
+                stored_row=next((p for p in old.get('nativeBinding',{}).get('players',[]) if p['slot']==slot),None)
+                stored=stored_row['metadata'] if stored_row is not None else None
+                if stored is not None:
+                    prior=stored.get('research',{})
+                    prior_key=source_key(prior.get('source'),prior.get('source_id'))
+                    if prior_key is not None and prior_key!=key:raise ValueError('stored pool provider identity changed')
+                uid = stored['uuid'] if stored is not None else pool_player_uuid(*key)
+                if key in stored_claims and stored_claims[key]!=(pid,slot,uid):
+                    raise ValueError('provider already belongs to a different stored pool person')
                 if uid in out['players']:
                     raise ValueError('pool person UUID collision')
                 info = {'playerUuid':uid, 'clubKey':club_key, 'stableClub':old['rawClub'],
@@ -247,7 +366,8 @@ def bind_registration_inventory(native, index, documents, *, base_year=2026):
                         'fullName':binding['fullName'], 'shirt':record['shirt'],
                         'placeholder':False, 'bindingState':'REVIEWED_POOL',
                         'source':key[0], 'sourceId':key[1], 'membershipCutoff':cutoff_day(base_year).isoformat(),
-                        'poolRecordSha256':record['sha256']}
+                        'poolRecordSha256':record['sha256'],
+                        **({'nativeMetadata':deepcopy(stored),'unsignedNationality':stored_row.get('unsignedNationality',False)} if stored is not None else {})}
                 out['players'][uid] = info
                 out['claims'][key] = [uid]
                 club['players'].append(uid)

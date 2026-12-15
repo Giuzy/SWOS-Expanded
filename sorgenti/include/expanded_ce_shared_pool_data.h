@@ -24,7 +24,7 @@ typedef struct ExpCeSharedPoolRow {
     char name[18];
     uint16_t real_mask;
     PlayerFile real_players[16];
-    char coach[23];         /* optional real coach (empty = none) */
+    char coach[24];         /* native 23-byte field plus JSON terminator */
     uint8_t has_kit,kit[2][5]; /* optional: shirt type, stripes, basic, shorts, socks */
     uint8_t n_extra;        /* places 17..30, like the squad_extras of a file club */
     PlayerFile extra[14];
@@ -55,14 +55,22 @@ static inline int ExpCeSharedPool_Number(const char *j,int n,const char *path,
        v!=(double)(uint32_t)v)return 0;
     *out=(uint32_t)v;return 1;
 }
+/* Converted TEAM rosters retain all original players by slot and UUID.
+ * Runtime does not infer a person from a display name. */
+static inline int ExpCeSharedPool_Bound(const char *j,int n)
+{
+    const char *p=NULL;int len=0;
+    return mjson_find(j,n,"$.roster.nativeBinding",&p,&len)==MJSON_TOK_OBJECT;
+}
 /* Optional exact source records replace selected copies of the one TEST_ZERO
  * template. Absent array retains the existing all-TEST behaviour. */
 static inline int ExpCeSharedPool_ReadReal(const char *j,int n,ExpCeSharedPoolRow *x)
 {
     const char *arr=NULL;
     int alen=0,off=0,ko,kl,vo,vl,vt;
+    int bound=ExpCeSharedPool_Bound(j,n);
     int tok=mjson_find(j,n,"$.roster.real_players",&arr,&alen);
-    if(tok==MJSON_TOK_INVALID)return 1;
+    if(tok==MJSON_TOK_INVALID)return !bound;
     if(tok!=MJSON_TOK_ARRAY)return 0;
     while((off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
         uint32_t slot;
@@ -73,19 +81,19 @@ static inline int ExpCeSharedPool_ReadReal(const char *j,int n,ExpCeSharedPoolRo
            (x->real_mask&(1u<<slot)) ||
            mjson_get_string(arr+vo,vl,"$.record",hex,sizeof hex)!=(int)SQX_MATCH_HEX_LEN ||
            !SqxMatch_Decode(hex,strlen(hex),&p) ||
-           strcmp((const char *)p.playerName,"TEST")==0 ||
+           (!bound && strcmp((const char *)p.playerName,"TEST")==0) ||
            (uint8_t)p.nationality>=224u ||   /* national table: 0..223 */
            (uint8_t)p.shirtNumber<1u || (uint8_t)p.shirtNumber>99u)
             return 0;
         if(slot==0u && (p.positionAndFace&PF_POSITION_MASK)!=0u)return 0;
         for(unsigned k=0;k<16u;++k)if(x->real_mask&(1u<<k)) {
-            if(SqxMatch_SameName(&x->real_players[k],&p) ||
+            if((!bound && SqxMatch_SameName(&x->real_players[k],&p)) ||
                x->real_players[k].shirtNumber==p.shirtNumber)return 0;
         }
         x->real_players[slot]=p;
         x->real_mask|=(uint16_t)(1u<<slot);
     }
-    return off==0;
+    return off==0 && (!bound || x->real_mask==UINT16_MAX);
 }
 /* Optional places 17..30: one packed PlayerFile per string, read by squad_extras. */
 static inline int ExpCeSharedPool_ReadExtra(const char *j,int n,ExpCeSharedPoolRow *x)
@@ -104,13 +112,50 @@ static inline int ExpCeSharedPool_ReadExtra(const char *j,int n,ExpCeSharedPoolR
     }
     return off==0;
 }
+/* For converted clubs the complete bound base/EXTRA is mandatory, including
+ * all original placeholders. Keep legacy partial TEST_ZERO parsing unchanged. */
+static inline int ExpCeSharedPool_CheckBound(const char *j,int n,const ExpCeSharedPoolRow *x)
+{
+    const char *arr=NULL,*at=NULL;int alen=0,len=0,off=0,ko,kl,vo,vl,vt;
+    uint32_t seen=0u,total=16u+x->n_extra;
+    char uuid[128],ids[30][128];
+    int tok=mjson_find(j,n,"$.roster.nativeBinding",&at,&len),nu;
+    if(tok==MJSON_TOK_INVALID)return 1;
+    if(tok!=MJSON_TOK_OBJECT || x->real_mask!=UINT16_MAX ||
+       (nu=mjson_get_string(j,n,"$.roster.nativeBinding.clubUuid",uuid,sizeof uuid))<=0 || (size_t)nu!=strlen(uuid) ||
+       mjson_find(j,n,"$.roster.nativeBinding.players",&arr,&alen)!=MJSON_TOK_ARRAY)return 0;
+    while((off=mjson_next(arr,alen,off,&ko,&kl,&vo,&vl,&vt))>0) {
+        uint32_t slot;
+        if(vt!=MJSON_TOK_OBJECT || !ExpCeSharedPool_Number(arr+vo,vl,"$.slot",total-1u,&slot) ||
+           (seen&(1u<<slot)) || (nu=mjson_get_string(arr+vo,vl,"$.metadata.uuid",uuid,sizeof uuid))<=0 ||
+           (size_t)nu!=strlen(uuid))return 0;
+        /* Identical display names are legal for distinct native slots/UUIDs.
+         * Never accept a duplicate identity, even with a different shirt. */
+        for(unsigned k=0;k<total;++k)
+            if((seen&(1u<<k)) && !strcmp(ids[k],uuid))return 0;
+        strcpy(ids[slot],uuid);
+        seen|=1u<<slot;
+    }
+    if(off || seen!=((1u<<total)-1u))return 0;
+    for(unsigned i=16u;i<total;++i) {
+        const PlayerFile *a=&x->extra[i-16u];
+        if((uint8_t)a->shirtNumber<1u || (uint8_t)a->shirtNumber>99u)return 0;
+        for(unsigned k=0;k<i;++k) {
+            const PlayerFile *b=k<16u?&x->real_players[k]:&x->extra[k-16u];
+            if(a->shirtNumber==b->shirtNumber)return 0;
+        }
+    }
+    return 1;
+}
 /* Optional real coach and kits of a pool club; absent keeps the template. */
 static inline int ExpCeSharedPool_ReadLook(const char *j,int n,ExpCeSharedPoolRow *x)
 {
     const char *at=NULL;
     int len=0;
-    if(mjson_find(j,n,"$.roster.coach",&at,&len)!=MJSON_TOK_INVALID &&
-       mjson_get_string(j,n,"$.roster.coach",x->coach,sizeof x->coach)<=0)return 0;
+    if(mjson_find(j,n,"$.roster.coach",&at,&len)!=MJSON_TOK_INVALID) {
+        int nc=mjson_get_string(j,n,"$.roster.coach",x->coach,sizeof x->coach);
+        if(nc<=0 || (size_t)nc!=strlen(x->coach) || nc>(ExpCeSharedPool_Bound(j,n)?23:22))return 0;
+    }
     if(mjson_find(j,n,"$.roster.kit",&at,&len)==MJSON_TOK_INVALID)return 1;
     for(unsigned k=0;k<2u;++k)for(unsigned i=0;i<5u;++i) {
         char q[40];
@@ -194,7 +239,7 @@ static inline int ExpCeSharedPool_Load(ExpCeSharedPoolData *out)
             goto done;
         x.id=id;x.country=(uint8_t)country;x.division=(uint8_t)division;x.admin=0u; /* legacy true read but never activated */
         if(!ExpCeSharedPool_ReadReal(j,vl,&x) || !ExpCeSharedPool_ReadLook(j,vl,&x) ||
-           !ExpCeSharedPool_ReadExtra(j,vl,&x))goto done;
+           !ExpCeSharedPool_ReadExtra(j,vl,&x) || !ExpCeSharedPool_CheckBound(j,vl,&x))goto done;
         for(i=0;i<p.n;++i)
             if(p.rows[i].id==id || p.rows[i].raw==x.raw || p.rows[i].key==x.key)goto done;
         if(p.n==cap) {
@@ -295,7 +340,7 @@ static inline int ExpCeSharedPool_SavedRosterOK(const ExpCeSharedPoolData *p,
 static inline void ExpCeSharedPool_Materialize(const ExpCeSharedPoolRow *x,TeamFileEx *t)
 {
     ExpCeTestZero_Materialize(x->raw,x->global,x->name,t);
-    if(x->coach[0])memcpy(t->team.coachName,x->coach,strlen(x->coach));
+    if(x->coach[0])memcpy(t->team.coachName,x->coach,strlen(x->coach)); /* 23 bytes max, as TEAM */
     if(x->has_kit) {
         t->team.prShirtType=x->kit[0][0];t->team.prStripesColor=x->kit[0][1];
         t->team.prBasicColor=x->kit[0][2];t->team.prShortsColor=x->kit[0][3];

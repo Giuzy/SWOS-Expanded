@@ -3,13 +3,66 @@ from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from annual_release import describe, release, catalogue, WORLD, INI, BAKED, CLOCK, BUILD
+from annual_release import describe, release, catalogue, WORLD, INI, BAKED, CLOCK, BUILD, pool_memberships, reconcile
 from annual_registration import SCHEMA, decision_directory
 from season_config import installed_year
 from verified_extra_batch import SKILLS, checksum
 
 
+def test_pool_bindings():
+    from squad_limit_profile import league_id
+    parent=str(league_id((8,46,0)))
+    pool='POOL:'+parent
+    families={(8,0):{parent}}
+    clubs={'A':dict(clubKey='A',stableClub='101:1',country='ENG',name='CLUB A',
+                    membership=None,division=1,storage='TEAM'),
+           'POOL:7':dict(clubKey='POOL:7',stableClub='8:90',country='ENG',name='CLUB B',
+                         membership=None,division=None,storage='POOL'),
+           'POOL:8':dict(clubKey='POOL:8',stableClub='8:91',country='ENG',name='UNASSIGNED',
+                         membership=None,division=None,storage='POOL')}
+    logical={'8:257':['A']}
+    doc={'countries':[{'country':8,'code':'ENG','pyramids':[{'comp_id':46,'division':0,
+                       'native_pool':True,'pool_keys':['8:257']}]}],
+         'clubs':[{'pool_id':7,'country':8,'home_pyramid_division':0},
+                  {'pool_id':8,'country':8,'home_pyramid_division':15}]}
+    pools={7:{'rawClub':'8:90'},8:{'rawClub':'8:91'}}
+    old=deepcopy(clubs)
+    pool_memberships(old,logical,families,doc,pools)
+    assert old['A']['membership']==old['POOL:7']['membership']==pool
+    assert old['POOL:8']['membership'] is None and old['POOL:8']['division'] is None
+    def move(a,b):
+        return [{'field':'leagueTransitions','country':'ENG','decision':{'club':{'clubKey':'A'},
+                 'from':{'competitionId':a},'to':{'competitionId':b}}}]
+    new=deepcopy(old)
+    new['A'].update(membership=parent,division=0)
+    assert reconcile(old,new,move(pool,parent))==dict(removed=0,added=0,renamed=0,moved=1)
+    assert reconcile(new,old,move(parent,pool))['moved']==1
+    new['A'].update(stableClub='8:92',priorRawAliases=['101:1'])
+    assert reconcile(old,new,move(pool,parent))['moved']==1
+    def blocked(fn,*args):
+        try:fn(*args)
+        except ValueError:return
+        raise AssertionError('unsafe annual binding accepted')
+    for key,value in (('priorRawAliases',[]),('storage','POOL'),('country','ITA'),
+                      ('stableClub','8:90'),('membership','wrong')):
+        bad=deepcopy(new);bad['A'][key]=value
+        blocked(reconcile,old,bad,move(pool,parent))
+    blocked(reconcile,old,new,[])
+    for key in ('8:999','9:257'):
+        bad=deepcopy(doc);bad['countries'][0]['pyramids'][0]['pool_keys']=[key]
+        blocked(pool_memberships,deepcopy(clubs),logical,families,bad,pools)
+    blocked(pool_memberships,deepcopy(clubs),{'8:257':['A','other']},families,doc,pools)
+    bad=deepcopy(doc);bad['countries'][0]['pyramids'][0]['pool_keys']*=2
+    blocked(pool_memberships,deepcopy(clubs),logical,families,bad,pools)
+    bad=deepcopy(clubs);bad['A']['membership']=parent
+    blocked(pool_memberships,bad,logical,families,doc,pools)
+    bad=deepcopy(clubs);bad['POOL:7']['stableClub']='8:99'
+    blocked(pool_memberships,bad,logical,families,doc,pools)
+    print('PASS annual pool binding: exact logical keys, reviewed native moves/aliases, unresolved and unsafe cases')
+
+
 def run():
+    test_pool_bindings()
     with TemporaryDirectory(prefix='swos_release_test_') as td:
         root=Path(td)/'active'; delta=Path(td)/'prepared'
         def put(base, rel, data):

@@ -1,3 +1,7 @@
+## 16/12/2026 — RG-CE-SQUAD-LIMITS — limite over con deroga a soglia giovani
+
+Riuso del modulo esistente `squad_limits` (max_over_age/over_age sulla distinta). Aggiunto solo il campo opzionale `over_age_after_youth`: limite alzato per il club che ha già raggiunto il minimo minuti giovani nella fase (conteggio dalle stesse testimonianze). Compilato da `lowerDivisionsOlderPlayers` (PAR: nati prima del 2002, 8 e poi 9) per le divisioni inferiori; interpretazione "distinta" comunicata all'utente. Il matchday ora ha limiti per squadra (`MatchSim_SetTeamSquadLimits`): preferenza giovane CPU e deroga non toccano il manager né l'avversario. Prove: build locale, ce_engine e table_criteria PASS, self-test importatore PASS; partita e famiglia PAR pubblicata NP.
+
 ## 16/12/2026 — RG-PAR-2627 / RG-CE-SQUAD-LIMITS — sostituzioni decise dall'utente
 
 Decisione utente 16/12: competizioni ufficiali PAR, Regola 3 IFAB, massimo 5 sostituzioni in 3 finestre nei 90 minuti oltre all'intervallo (nessuna aggiunta per i supplementari indicata: 0). Registrata in PAR.json `userSubstitutionRule20261216` e collegata dalla mappa legacy (sostituisce il componente P per Honor, Intermedia, Metropolitana). Disciplina OG 1 (nazionale). Anteprima PAR isolata: per Honor restano review=P, ordine spareggi, researchAverage e researchTie. Altre risposte 16/12: giovani 90/0; spareggio su tre stagioni con risultati reali per il 2026, poi CE; rose EA non usate per ora.

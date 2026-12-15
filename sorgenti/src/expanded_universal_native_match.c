@@ -9,6 +9,7 @@
 #include "expanded_universal_live.h" /* v00.13.376 exclusive profile */
 #include "expanded_ce_admin.h"
 #include "expanded_ce_engine.h"
+#include "expanded_universal_car.h"
 #include "game_init.h"
 #include "match_sim.h" /* the original OG fast VIEW RESULT scorer */
 #include "expanded_world_live.h" /* fixture date -> OG view-random phase */
@@ -276,9 +277,6 @@ static uint8_t youth_start_state(TeamFileEx *team)
 }
 static uint8_t squad_flags(const PlayerFile *pf)
 {
-    if(s_youth_rule.youth_minimum && !s_squad_limits.strict_limits && !s_squad_limits.max_foreign &&
-       s_squad_limits.min_young)   /* CPU line-up preference of a youth-minutes competition */
-        return youth_of(pf)==1u?EXP_MD_YOUNG:0u;
     const uint8_t nationality=(uint8_t)pf->nationality;
     uint8_t flags=0u;
     uint32_t key;
@@ -286,12 +284,14 @@ static uint8_t squad_flags(const PlayerFile *pf)
     if(!strncmp((const char *)pf->playerName,"TEST",5))return s_squad_limits.strict_limits?
         (EXP_MD_FOREIGN_UNKNOWN|EXP_MD_AGE_UNKNOWN):0u;
     if(nationality!=s_squad_limits.home_nationality)flags|=EXP_MD_FOREIGN;
+    /* youth-minutes competitions: the young flag is the eligible cohort */
+    if(s_youth_rule.youth_minimum && !s_squad_limits.strict_limits && youth_of(pf)==1u)flags|=EXP_MD_YOUNG;
     key=birth_key((const char *)pf->playerName,nationality);
     for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key) {
         const unsigned age=s_squad_season>s_births[i].year?(unsigned)(s_squad_season-s_births[i].year):0u;
         if(s_squad_limits.strict_limits && s_births[i].year>s_squad_season)return flags|EXP_MD_AGE_UNKNOWN;
         if(s_squad_limits.strict_limits?ExpMd_YouthEligible(&s_squad_limits,s_births[i].year,s_squad_season):
-           age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
+           !s_youth_rule.youth_minimum && age<=s_squad_limits.young_age)flags|=EXP_MD_YOUNG;
         if(age<=s_squad_limits.squad_young_age)flags|=EXP_MD_SQUAD_YOUNG;
         if(age<=s_squad_limits.junior_age)flags|=EXP_MD_JUNIOR;
         if(age>s_squad_limits.veteran_age)flags|=EXP_MD_VETERAN;
@@ -305,6 +305,8 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
     struct ExpCeSquadLimits l;
     ExpandedWorldDate start={0};
     int ok;
+    ExpMdLimits own[2];
+    int limited;
     memset(&s_squad_limits,0,sizeof s_squad_limits);
     memset(&s_youth_rule,0,sizeof s_youth_rule);
     if(fixture && ExpCe_YouthMinutes(fixture->key.edition.competition.stable_competition,
@@ -313,24 +315,39 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
         birth_load();
         s_squad_season=start.year;
     } else memset(&s_youth_rule,0,sizeof s_youth_rule);
-    if(fixture && ExpCe_SquadLimits(fixture->key.edition.competition.stable_competition,&l) &&
-       ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
+    limited=fixture && ExpCe_SquadLimits(fixture->key.edition.competition.stable_competition,&l) &&
+       ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start);
+    if(limited) {
         birth_load();
         s_squad_limits=(ExpMdLimits){l.max_foreign,l.max_veteran,l.min_young,l.home_nationality,
                                      l.young_age,l.veteran_age,l.squad_min_young,l.squad_young_age,
                                      l.squad_min_junior,l.junior_age,l.bench_young_only,l.strict_limits,
                                      l.young_birth_from,l.young_birth_to,l.young_red_relief};
         s_squad_season=start.year;
-        MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
     } else if(s_youth_rule.youth_minimum) {
-        /* CPU clubs field an eligible youth when they have one; the manager chooses */
-        s_squad_limits.min_young=1u;
+        s_squad_limits.max_foreign=s_squad_limits.max_veteran=EXP_MD_NO_MAX;
+        s_squad_limits.home_nationality=s_youth_rule.youth_nationality;
+    }
+    if(limited || s_youth_rule.youth_minimum) {
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
-        MatchSim_SetSquadLimitsExempt(home==&_careerTeam?home:away==&_careerTeam?away:NULL);
+        for(unsigned side=0u;side<2u;++side) {
+            TeamFileEx *t=side?away:home;
+            const ExpandedClubKey club=side?fixture->away:fixture->home;
+            own[side]=s_squad_limits;
+            /* CPU clubs field an eligible youth when they have one; the manager chooses */
+            if(s_youth_rule.youth_minimum && !own[side].strict_limits && !own[side].min_young &&
+               t!=&_careerTeam)own[side].min_young=1u;
+            /* one more over-age player once this campaign's youth minutes are reached */
+            if(limited && l.veteran_after_youth>own[side].max_veteran &&
+               ExpCe_YouthReached(ExpandedUniversal_CarRegistry(),fixture->key.edition,
+                                  fixture->key.stage,club))own[side].max_veteran=l.veteran_after_youth;
+            MatchSim_SetTeamSquadLimits(side,t,&own[side]);
+        }
     }
     ok=MatchSim_BeginMatchday(home,away,bench,mode);
     MatchSim_SetSquadLimits(NULL,NULL);
-    MatchSim_SetSquadLimitsExempt(NULL);
+    MatchSim_SetTeamSquadLimits(0u,NULL,NULL);
+    MatchSim_SetTeamSquadLimits(1u,NULL,NULL);
     return ok;
 }
 /* v00.13.359: a cancelled preparation never leaves a temporary suspension mark */

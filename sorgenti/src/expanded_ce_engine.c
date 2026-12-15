@@ -12472,7 +12472,12 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world)
         if(d->world!=world || s_nsquad_limits>=64u)return -1;
         s_squad_limits[s_nsquad_limits].def=d->id;
         s_squad_limits[s_nsquad_limits].limits=(struct ExpCeSquadLimits){(uint8_t)v[0],(uint8_t)v[1],
-            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u,0u,0u,0u,0u};
+            (uint8_t)v[2],(uint8_t)v[3],(uint8_t)v[4],(uint8_t)v[5],0u,0u,0u,0u,0u,0u,0u,0u,0u,0u};
+        {   uint32_t after=0u;const char *x=NULL;int xl=0;
+            if(mjson_find(o,ol,"$.over_age_after_youth",&x,&xl)!=MJSON_TOK_INVALID &&
+               !ranked_number(o,ol,"$.over_age_after_youth",0u,255u,&after))return -1;
+            s_squad_limits[s_nsquad_limits].limits.veteran_after_youth=(uint8_t)after;
+        }
         {   double m[5]={0,0,0,0,0};
             for(i=0u;i<5u;++i)
                 if(mjson_get_number(o,ol,s_squad_minima[i],&m[i])>0 && (m[i]<0 || m[i]>255))return -1;
@@ -12534,6 +12539,23 @@ int ExpCe_YouthMinutes(uint32_t def_id,uint32_t stage,ExpCeTableRules *out)
     if(!d || p>=d->nphases || !d->phases[p].table.youth_minimum)return 0;
     if(out)*out=d->phases[p].table;
     return 1;
+}
+int ExpCe_YouthReached(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,ExpandedClubKey club)
+{
+    ExpCeTableRules t;
+    uint32_t i,credit=0u;
+    if(!r || !ExpCe_YouthMinutes(edition.competition.stable_competition,stage,&t))return 0;
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        uint32_t h=0u,a=0u;
+        int home;
+        if(f->key.stage!=stage || !ExpandedEditionKey_Equal(f->key.edition,edition))continue;
+        home=ExpandedClubKey_Equal(f->home,club);
+        if(!home && !ExpandedClubKey_Equal(f->away,club))continue;
+        if(ExpCeDisc_GetYouth(f->event_id,&h,&a) && (home?h:a)==1u)credit+=t.youth_per_match;
+    }
+    return credit>=t.youth_minimum;
 }
 static int parse_pdisc(const char *o,int ol,ExpCeDef *d);
 /* "player_discipline" on a league_calendar.json row (same block as the cup definitions). */

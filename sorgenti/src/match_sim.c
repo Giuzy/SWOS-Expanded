@@ -122,8 +122,12 @@ void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away)
 /* The limits of the competition being played (set by the CE match path around BeginMatchday). */
 static const ExpMdLimits *s_md_limits;
 static uint8_t (*s_md_flags)(const PlayerFile *);
-static const TeamFileEx *s_md_exempt;   /* built without the limits (manager's own choice) */
-void MatchSim_SetSquadLimitsExempt(const TeamFileEx *team){s_md_exempt=team;}
+static const TeamFileEx *s_md_own_team[2];   /* per-club variation of the limits */
+static const ExpMdLimits *s_md_own_limits[2];
+void MatchSim_SetTeamSquadLimits(unsigned side,const TeamFileEx *team,const ExpMdLimits *limits)
+{
+    if(side<2u){s_md_own_team[side]=limits?team:NULL;s_md_own_limits[side]=limits;}
+}
 void MatchSim_SetSquadLimits(const ExpMdLimits *limits,uint8_t (*flags)(const PlayerFile *))
 {
     s_md_limits=limits;s_md_flags=limits?flags:NULL;
@@ -153,7 +157,11 @@ static int md_build(TeamFileEx *team,unsigned bench,int16_t mode,ExpMdOrder *out
     /* A strict profile never silently drops its rules or reinstates unavailable
      * players. Legacy profiles keep their current behavior. No strict profile
      * may be activated without validated identity data and a legal XI policy. */
-    if(ExpMd_BuildLimited(r,limit,bench,s_md_exempt==team?NULL:s_md_limits,out))return 1;
+    {
+        const ExpMdLimits *own=s_md_own_team[0]==team?s_md_own_limits[0]:
+                               s_md_own_team[1]==team?s_md_own_limits[1]:s_md_limits;
+        if(ExpMd_BuildLimited(r,limit,bench,own,out))return 1;
+    }
     if(s_md_limits && s_md_limits->strict_limits)return 0;
     if(s_md_limits && ExpMd_Build(r,limit,bench,out))return 1;
     /* Fewer than 11 available players (injuries, suspensions: a national team, a thin squad): the match is

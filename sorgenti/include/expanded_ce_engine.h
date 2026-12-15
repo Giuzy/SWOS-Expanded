@@ -798,10 +798,15 @@ int ExpCe_LoadLeagueSquadLimits(const char *json,int len,uint16_t world);
 /* 1 = this definition limits the nominated squad. */
 struct ExpCeSquadLimits { uint8_t max_foreign,max_veteran,min_young,home_nationality,young_age,veteran_age,
     squad_min_young,squad_young_age,squad_min_junior,junior_age,
-    bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; uint8_t young_red_relief; }; /* opt-in strict nomination and explicit birth cohort */
+    bench_young_only,strict_limits; uint16_t young_birth_from,young_birth_to; uint8_t young_red_relief;
+    uint8_t veteran_after_youth; /* max over-age once the youth-minutes minimum is reached (0 none) */
+}; /* opt-in strict nomination and explicit birth cohort */
 int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out);
 /* Youth-minutes rule of the phase of a fixture stage: 1 and the table rules. */
 int ExpCe_YouthMinutes(uint32_t def_id,uint32_t stage,ExpCeTableRules *out);
+/* 1 when the club's proven youth matches in this stage already reach the minimum. */
+int ExpCe_YouthReached(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,ExpandedClubKey club);
 int ExpCe_LoadLeagueDisciplines(const char *json,int len,uint16_t world);
 int ExpCe_LoadLeagueTableOverrides(const char *json,int len,uint16_t world);
 /* the shared pool clubs of (country, division): stable keys, replaces the list. */

@@ -1494,8 +1494,6 @@ def youth_minutes_rule(src, minimum, lower_division):
     _need(isinstance(src,dict) and src.get('status')=='V' and set(src)<=allowed,
           'youth: source not verified or has unmapped fields')
     _need(src.get('overlapNotAdditive') is True, 'youth: additive minutes not supported')
-    _need(not (lower_division and 'lowerDivisionsOlderPlayers' in src),
-          'youth: lower-division older-player limit not compiled')
     born = str(src.get('birthFrom') or '')
     _need(len(born)==10 and born.endswith('-01-01') and born[:4].isdigit(), 'youth: birth window is not a calendar year')
     per, penalty = src.get('maxPerMatch'), src.get('penaltyPoints')
@@ -1509,6 +1507,20 @@ def youth_minutes_rule(src, minimum, lower_division):
     _need(code, 'youth: nationality must be a FIFA code')
     return {'minimum':minimum,'per_match':per,'penalty':penalty,'birth_from':int(born[:4]),
             'nationality':table[code]}
+
+
+def older_player_limits(src, season, home):
+    """Over-age cap of the match squad, raised once the youth minimum is reached."""
+    older = src['lowerDivisionsOlderPlayers']
+    _need(isinstance(older,dict) and set(older)=={'birthBefore','limit','afterYouthThreshold'},
+          'youth: unmapped over-age fields')
+    born = str(older['birthBefore'])
+    _need(len(born)==10 and born.endswith('-01-01') and born[:4].isdigit() and str(season)[:4].isdigit(),
+          'youth: over-age window is not a calendar year')
+    limit, after = older['limit'], older['afterYouthThreshold']
+    _need(type(limit) is int and type(after) is int and 0<=limit<=after<=26, 'youth: invalid over-age limits')
+    return {'max_foreign':255,'max_over_age':limit,'min_young':0,'home_nationality':home,'young_age':0,
+            'over_age':int(str(season)[:4])-int(born[:4]),'over_age_after_youth':after}
 
 
 def family_regulation(audit, lower_division=False):
@@ -1602,6 +1614,9 @@ def family_regulation(audit, lower_division=False):
         try:
             rule=youth_minutes_rule(reg['researchYouth'],reg.get('youthMinimumMinutes'),lower_division)
             _need(table.setdefault('youth_minutes',rule)==rule,'youth: source and CE table disagree')
+            if lower_division and 'lowerDivisionsOlderPlayers' in reg['researchYouth']:
+                quota=older_player_limits(reg['researchYouth'],audit.get('season'),rule['nationality'])
+                _need(reg.setdefault('squad_limits',quota)==quota,'youth: conflicting squad limits')
             reg.pop('researchYouth');reg.pop('youthMinimumMinutes')
             amendment=reg.get('researchYouthAmendment')
             # The amendment only restricts national call-up credit, which this game never grants.
@@ -1611,7 +1626,7 @@ def family_regulation(audit, lower_division=False):
                 reg.pop('researchYouthAmendment')
         except ValueError as exc:
             issues.append(str(exc))
-    remaining=sorted(set(reg)-{'match','table','sources','ruleSource','status'})
+    remaining=sorted(set(reg)-{'match','table','squad_limits','sources','ruleSource','status'})
     if remaining:
         issues.append('uncompiled clauses: '+', '.join(remaining))
     _need(not issues,'regulation: '+'; '.join(issues))
@@ -1742,6 +1757,9 @@ def compile_native_family(root,country,rows):
         definition={'name':audit['name'].upper(),'match':_match(dict(audit,regulation=reg)),'table':deepcopy(reg['table']),
                     'phases':phases,'expiry':cal['expiry'],'renew_by_ranks':True}
         specs.append({'row':fid,'division':dv,'start':start,'definition':definition,'calendar':deepcopy(calendar)})
+        if reg.get('squad_limits'):
+            specs[-1]['squadLimits']={'team_number':number,'comp_id':cid,'division':dv,
+                                      'limits':deepcopy(reg['squad_limits'])}
         if dv<len(native['divisions']):
             current=native['divisions'][dv]
             _need(current['teams']==len(names) and current['promoted']==up and

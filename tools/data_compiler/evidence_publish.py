@@ -3321,6 +3321,9 @@ def stage_compiled_family(work, root, country, plan):
     if not all(any(r['id']==s['row'] and r.get('division',0)==s['division'] and r.get('native_ce_definition')
                    for r in calendar['leagues']) for s in plan['nativeLeagues']):
         raise ValueError('compiled family: incomplete CE START definitions')
+    limits=[s['squadLimits'] for s in plan['nativeLeagues'] if s.get('squadLimits')]
+    if limits:
+        adopt.squad_limits(work,country,{'squadLimits':limits},notes)
     if plan.get('bottomPool'):
         bottom_pool(work,plan,notes)
     return notes,len(plan['nativeLeagues'])

@@ -65,7 +65,7 @@ int MatchSim_DebugPreviewStrength(TeamFileEx *team,uint16_t bench,uint16_t disci
 #endif
 #include "expanded_matchday.h"
 void MatchSim_SetSquadLimits(const ExpMdLimits *limits,uint8_t (*flags)(const PlayerFile *));
-void MatchSim_SetSquadLimitsExempt(const TeamFileEx *team);
+void MatchSim_SetTeamSquadLimits(unsigned side,const TeamFileEx *team,const ExpMdLimits *limits);
 int MatchSim_BeginMatchday(TeamFileEx *a,TeamFileEx *b,unsigned bench,int16_t mode);
 void MatchSim_EndMatchday(void);
 void MatchSim_SetMatchdayEconomic(int16_t home,int16_t away);

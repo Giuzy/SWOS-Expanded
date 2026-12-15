@@ -9,7 +9,7 @@ import re
 # These are nomination limits, not citizenship, registration or live quota
 # equivalents. Unsupported rules must not silently disappear in the CE loader.
 _SQUAD_REQUIRED = {'max_foreign','max_over_age','min_young','home_nationality','young_age','over_age'}
-_SQUAD_OPTIONAL = {'squad_min_young','squad_young_age','squad_min_junior','junior_age','bench_young_only'}
+_SQUAD_OPTIONAL = {'squad_min_young','squad_young_age','squad_min_junior','junior_age','bench_young_only','over_age_after_youth'}
 _SQUAD_STRICT = {'strict_limits','young_red_relief'}
 _SQUAD_YEARS = {'young_birth_from','young_birth_to'}
 

@@ -2356,7 +2356,14 @@ def approved_squad_delta(team, overlay, players, table, owners, raw, archive, *,
         eligible = [i for i,x in enumerate(squad) if x['player_name']=='TEST' and x['position']==role]
         slot = min(eligible, key=lambda i:(i>=16, squad[i]['shirt_number']!=p.get('no'),i)) if eligible else None
         if slot is None and len(squad) >= 30:
-            notes.append('rosa piena: ' + p['name']); continue
+            # A real player always replaces a remaining TEST, whatever its role;
+            # keep at least two goalkeepers in the squad.
+            keepers = sum(x['position'] == 0 for x in squad)
+            spare = [i for i,x in enumerate(squad) if x['player_name']=='TEST' and (x['position'] or keepers>2)]
+            if not spare:
+                notes.append('rosa piena: ' + p['name']); continue
+            roles = Counter(squad[i]['position'] for i in spare)
+            slot = min(spare, key=lambda i:(-roles[squad[i]['position']], i>=16, i))
         taken = {x['shirt_number'] for i,x in enumerate(squad) if i!=slot}
         proposed = dict(p)
         if slot is not None and not proposed.get('no'):
@@ -2393,6 +2400,13 @@ def approved_squad_delta_selftest():
     overlay = {'uuid':str(uid),'checksum':row['checksum'],'team':row['team'],'extra_players':[player(16,'TEST',6)]}
     archive = [{'name':n,'no':None,'nat':'ENG','pos':'CM'} for n in ('NEW ONE','NEW TWO','NEW THREE')]
     before = deepcopy((row,overlay,archive))
+    # full 30-man squad whose only TEST records have other roles: still replaced
+    full = [player(i,'TEST' if i in (3,20,29) else 'REAL '+str(i),1 if i in (3,20,29) else 0 if i<2 else 6) for i in range(30)]
+    frow = dict(row,players=full[:16],checksum=native_clubs.checksum(full[:16]))
+    fover = dict(overlay,checksum=frow['checksum'],extra_players=full[16:])
+    res,fnotes = approved_squad_delta(frow,fover,archive,{'ENG':8},{},'8:1','synthetic')
+    assert not fnotes and res[2]==3 and len(res[0])+len(res[1])==30
+    assert not [x for x in res[0]+res[1] if x['player_name']=='TEST']
     result,notes = approved_squad_delta(row,overlay,archive,{'ENG':8},{},'8:1','synthetic')
     a,b,count = result
     assert not notes and count==3 and a[1:]==base[1:] and a[0]['uuid']==base[0]['uuid']

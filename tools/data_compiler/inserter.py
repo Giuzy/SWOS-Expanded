@@ -855,6 +855,7 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
         approved_keys = set()
         new_only_keys = set()
         approval_notes = []
+        source_catalogue_keys = set()
         if club_dir is None:
             derived, approval_notes, conflicts = evidence_publish.standalone_approved_clubs(ROOT, db, match, country_scope, chosen)
             chosen = [(path, p) for path, p in chosen
@@ -869,13 +870,15 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
             catalogue, projected = club_catalogue.recognize(catalogue, chosen)
             chosen.extend((Path(country_operational.path(ROOT,p['identity']['country'],'2627')),p) for p in projected)
             new_only_keys.update(p['identity']['key'] for p in projected)
-            out.append('K PACCHETTI FONTE RICONOSCIUTI, NON PUBBLICABILI: %d' % len(projected))
+            source_catalogue_keys.update(p['identity']['key'] for p in projected)
+            out.append('K CLUB REALI DA REGISTRARE CON DATI PROVVISORI AUTORIZZATI: %d' % len(projected))
             catalogue_lines, catalogue_issues = club_catalogue.report(catalogue)
             out.extend(catalogue_lines)
             if audit is not None:
                 audit.extend(catalogue_issues)
         lines, _ = native_clubs.plan_and_apply('2627', chosen, db, False, planned=staged,
-                                              approved_placeholder_keys=approved_keys, new_only_keys=new_only_keys)
+                                              approved_placeholder_keys=approved_keys, new_only_keys=new_only_keys,
+                                              source_catalogue_keys=source_catalogue_keys)
         lines = approval_notes + lines
         if club_dir is None and country_scope:
             lines.extend(evidence_publish.standalone_approved_locations(ROOT,country_scope,staged,chosen))
@@ -898,6 +901,8 @@ def run_new_clubs(mode, match, apply, out, club_dir=None, coach_path=None, files
                     publish_files.publish(docs, guard=guard)
                     written = sum(k.startswith('data_json/worlds/2627/teams/') for k in docs)
             lines.append('PIANO K: %d file TEAM/EXTRA/manifest/coach/location; %s' % (len(docs), 'pubblicazione comune' if apply else 'sola lettura'))
+    out.append('RESULT CLUB K | club pianificati=%d | file TEAM scritti=%d' %
+               (sum(l.startswith(('WOULD ADD','ADD ')) for l in lines),written))
     out.append('CLUB NUOVI (dominio K): pacchetti=%d | scritti file=%d | %s' % (
         len(chosen), written, 'modo scrittura' if apply else 'sola verifica'))
     out.extend('    ' + l for l in lines)
@@ -946,64 +951,65 @@ def main():
         ap.error('--apply-verified requires --batch-countries')
     if a.batch_countries is not None and (a.menu or a.review or a.self_test):
         ap.error('--batch-countries cannot be combined with menu/review/self-test')
-    packets.selftest()
-    import normalize
-    normalize.selftest()
-    packet_ref_selftest()
-    classification_selftest()
-    compile_ce.selftest()
-    gate.selftest()
-    review.selftest()
-    import operator_ui
-    operator_ui.selftest()
-    operator_session.selftest()
-    operator_blockers.selftest()
-    candidate_registration.selftest()
-    evidence_links.selftest()
-    evidence_ce.selftest()
-    evidence_ask.selftest()
-    evidence_publish.selftest()
-    country_operational.selftest()
-    import country_batch
-    country_batch.selftest()
-    verified_inputs.selftest()
-    import club_catalogue
-    club_catalogue.selftest()
-    rosters.selftest()
-    import bookmark_candidate_projection
-    bookmark_candidate_projection.selftest()
-    import source_coverage
-    source_coverage.selftest()
-    import gap_exchange
-    gap_exchange.selftest()
-    import stats
-    stats.selftest()
-    catalogue_selection_selftest()
-    bindings.selftest()
-    import promotion_modules
-    promotion_modules.selftest()
-    import pools
-    pools.selftest()
-    league_target_selftest()
-    roster_dependencies.selftest()
-    sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
-    import verified_extra_batch
-    verified_extra_batch.selftest()
-    import native_roster_scope
-    native_roster_scope.selftest()
-    import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
-    coaches.selftest()
-    coach_research.selftest()
-    club_drafts.selftest()
-    import native_clubs
-    native_clubs.selftest()
-    import native_updates
-    native_updates.selftest()
-    bookmark_native_selftest()
-    archive_batch_selftest()
-    for w in coaches.WORLDS:
-        if coaches.path(w).exists():
-            coaches.load(w)
+    if a.self_test:
+        packets.selftest()
+        import normalize
+        normalize.selftest()
+        packet_ref_selftest()
+        classification_selftest()
+        compile_ce.selftest()
+        gate.selftest()
+        review.selftest()
+        import operator_ui
+        operator_ui.selftest()
+        operator_session.selftest()
+        operator_blockers.selftest()
+        candidate_registration.selftest()
+        evidence_links.selftest()
+        evidence_ce.selftest()
+        evidence_ask.selftest()
+        evidence_publish.selftest()
+        country_operational.selftest()
+        import country_batch
+        country_batch.selftest()
+        verified_inputs.selftest()
+        import club_catalogue
+        club_catalogue.selftest()
+        rosters.selftest()
+        import bookmark_candidate_projection
+        bookmark_candidate_projection.selftest()
+        import source_coverage
+        source_coverage.selftest()
+        import gap_exchange
+        gap_exchange.selftest()
+        import stats
+        stats.selftest()
+        catalogue_selection_selftest()
+        bindings.selftest()
+        import promotion_modules
+        promotion_modules.selftest()
+        import pools
+        pools.selftest()
+        league_target_selftest()
+        roster_dependencies.selftest()
+        sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))
+        import verified_extra_batch
+        verified_extra_batch.selftest()
+        import native_roster_scope
+        native_roster_scope.selftest()
+        import coach_research, club_drafts, coaches   # coaches database: structure, identity, the real files load and validate
+        coaches.selftest()
+        coach_research.selftest()
+        club_drafts.selftest()
+        import native_clubs
+        native_clubs.selftest()
+        import native_updates
+        native_updates.selftest()
+        bookmark_native_selftest()
+        archive_batch_selftest()
+        for w in coaches.WORLDS:
+            if coaches.path(w).exists():
+                coaches.load(w)
     if a.self_test:
         import publish_files, roster_storage, annual_delta, annual_native, efem_assets
         import country_data, country_gaps, asset_bindings, local_asset_pack
@@ -1083,7 +1089,7 @@ def batch_workflow(a, raw=None):
         if not a.apply_verified:
             return 0 if country_batch.preview_ok(preview) else 2
         ui('PUBBLICAZIONE ESPLICITAMENTE AUTORIZZATA DA --apply-verified.')
-    elif applicable and prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
+    elif applicable and prompt('APPLICARE I DATI UTILIZZABILI? (S/N)').strip().upper() != 'S':
         return 0
     if not applicable:
         ui('NESSUN PAESE CON ANTEPRIMA ESEGUITA CORRETTAMENTE; nessuna pubblicazione.')
@@ -1100,12 +1106,9 @@ def batch_workflow(a, raw=None):
     for cc in codes:
         if cc not in result:
             result[cc] = preview[cc]
-    heading('QA WINDOWS - SUITE ISOLATA ESISTENTE')
-    qa = country_batch.windows_qa(ROOT)
-    ui(qa)
-    ui('GAMEPLAY / CAR REALE: NON CERTIFICATI DALLA SUITE ISOLATA.')
+    ui('QA COMPLETA NON ESEGUITA: avviare diagnostica/TEST_OG_WORLD.bat solo al termine.')
     ui('LOTTO: '+str(result))
-    return 0 if country_batch.batch_ok(result, qa) else 2
+    return 0 if all(v=='ELABORATO_CONTROLLARE_LOG' for v in result.values()) and result else 2
 
 
 def bookmark_native_step(country, a, execute, confirm, refresh, notify, guard=None):

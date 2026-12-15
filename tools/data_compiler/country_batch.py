@@ -97,7 +97,7 @@ def windows_qa(root, call=subprocess.call, platform=None):
     if not bat.is_file():
         return 'RUNNER_ASSENTE'
     try:
-        base = root / 'RISULTATI_DIAGNOSTICI'
+        base = root / 'diagnostica/RISULTATI_DIAGNOSTICI'
         base.mkdir(parents=True, exist_ok=True)
         run_dir = Path(tempfile.mkdtemp(prefix='IMPORT_QA_', dir=base))
         env = dict(os.environ, SWOS_DIAGNOSTIC_DIR=str(run_dir))

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.."
 if [[ -n "${SWOS_DIAGNOSTIC_DIR:-}" ]]; then
     out="$(cygpath -u "$SWOS_DIAGNOSTIC_DIR")/TEST_ESEGUITI"
 else
-    out="RISULTATI_DIAGNOSTICI/TEST_ESEGUITI_STANDALONE"
+    out="diagnostica/RISULTATI_DIAGNOSTICI/TEST_ESEGUITI_STANDALONE"
 fi
 mkdir -p "$out"
 : > "$out/ELENCO_TEST.txt"

@@ -382,7 +382,60 @@ def filter_ambiguous_operations(by_cc):
     return {cc: items for cc, items in filtered.items() if items}, messages
 
 
-def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None, approved_placeholder_keys=(), new_only_keys=()):
+def catalogue_defaults(packet, nat_table):
+    """Only the in-memory, scoped 1:1 source match can use approved defaults.
+    Do not promote observed metadata or claim sporting membership.
+    """
+    import verified_inputs
+    from evidence_publish import PROVISIONAL_KIT
+    ident, fields = packet['identity'], packet['fields']
+    name,cc=ident['name'],ident['country']
+    ev=packet.get('researchEvidence')
+    if (packet.get('world')!='2627' or packet.get('season')!='2026-27'
+            or not verified_inputs.valid_v(fields.get('name',{}))
+            or fields['name']['value']!=name
+            or fields.get('identity',{}).get('value')!={'country':cc,'name':name}
+            or not isinstance(ev,dict) or not ev or not ascii_upper(name,16)
+            or nat_index(nat_table,cc) is None):
+        raise ValueError('catalogue source identity unresolved')
+    if not all(provider in ('EFEM','FM') and isinstance(row,dict)
+            and isinstance(row.get('id'),str) and row['id'].isdigit()
+            and isinstance(row.get('url'),str) and row['url'].startswith('https://')
+            for provider,row in ev.items()):
+        raise ValueError('catalogue provider identity unresolved')
+    kit={side:dict(v,shorts=v['basic'],socks=v['basic'])
+         for side,v in zip(('primary','secondary'),PROVISIONAL_KIT)}
+    pos=('GK','RB','LB','CB','RW','LW','CM','FW')
+    slots=[{'player':{'name':'TEST','nat':cc,'no':i+1,'pos':pos[role]},
+            'position':role,'derived':False} for i,role in enumerate(SLOTS)]
+    return kit,slots
+
+
+def catalogue_binding_path(root,key,country):
+    digest=hashlib.sha256(key.encode('utf-8')).hexdigest()[:20]
+    return root/'docs/competition_research/packets/2627/clubs'/('catalogue_'+country+'_'+digest+'.json')
+
+
+def stage_catalogue_binding(packet,rec,kit,raw,planned):
+    """The existing JSON packet contract stores the newly allocated exact binding."""
+    from copy import deepcopy
+    ident=deepcopy(packet['identity'])
+    refs=deepcopy(packet['fields']['name']['sources'])
+    refs.append({'ref':'15/12/2026 user-approved real club catalogue registration'})
+    p={'schema':'swos-packet-1','domain':'club','world':'2627','season':'2026-27',
+       'identity':ident,'fields':{'name':deepcopy(packet['fields']['name']),
+       'identity':{'state':'V','value':{'stableClub':raw,'uuid':rec['uuid'],'country':ident['country']},'sources':refs}},
+       'provisionalKit':deepcopy(kit),
+       'catalogueSourceIds':{k:v['id'] for k,v in packet['researchEvidence'].items()},
+       'researchTargetRefs':deepcopy(packet.get('researchTargetRefs',[])),
+       'provenance':{'producer':'native_clubs:catalogue_registration'}}
+    path=catalogue_binding_path(ROOT,ident['key'],ident['country'])
+    if path.exists() or path in planned:
+        raise ValueError('catalogue binding already exists; reconcile')
+    planned[path]=encode(p)
+
+
+def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None, manifest_file=None, extras_path=None, planned=None, approved_placeholder_keys=(), new_only_keys=(), source_catalogue_keys=()):
     """packets_list: [(path, packet)] of domain club. Returns (report lines, written file count). `files` = override
     {cc: path} and `manifest_file` = override manifest path (tests). Staged K may complete explicitly bound metadata.
     A club that exists only in a baked guest file and belongs to a real country gets a record in that country (same
@@ -398,6 +451,14 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
     # An external native packet cannot authorize a placeholder by itself.
     approved_placeholder_keys = frozenset(approved_placeholder_keys)
     new_only_keys = frozenset(new_only_keys)
+    source_catalogue_keys=frozenset(source_catalogue_keys)
+    if source_catalogue_keys and (planned is None or apply or world!='2627'):
+        raise ValueError('source catalogue requires staged modern K transaction')
+    source_test_keys=set()
+    comp=ROOT/'data_json/worlds/2627/competitions'
+    active_leagues=json.loads((comp/'leagues.json').read_bytes())['leagues'] if source_catalogue_keys else []
+    pool=comp/'bottom_pools.json'
+    pool_names={file_stem(c.get('name')) for c in json.loads(pool.read_bytes()).get('clubs',[])} if source_catalogue_keys and pool.is_file() else set()
     coach_claims = native_updates.coach_claim_counts(packets_list)
     bound = [(path, p) for path, p in packets_list if native_updates.bound(p)]
     packets_list = [(path, p) for path, p in packets_list if not native_updates.bound(p)]
@@ -416,13 +477,19 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
         cc = p['identity']['country']
         cname = wps.country_name(cc)
         if p.get('provenance',{}).get('producer') == 'club_catalogue:scoped_source_association':
-            # A source-matched nominal draft has not established native identity.
-            # The legacy global substring index may find a homonym, but must
-            # never turn that into an already-native verdict or migration.
-            status = pk.field_status(p)
-            need = [n for n in ('name','identity','kit','coach','roster') if status.get(n)!='PUBLISHABLE']
-            lines.append('BLOCKED %s: source draft requires exact reviewed native binding/fields%s' %
-                         (name, ': '+', '.join('%s=%s' % (n,status.get(n)) for n in need) if need else ''))
+            if p['identity']['key'] not in source_catalogue_keys:
+                lines.append('BLOCKED %s: source draft requires exact reviewed native binding or authorized catalogue registration' % name)
+                continue
+            try:
+                kit,slots=catalogue_defaults(p,nat_table)
+                packed=ascii_upper(name,16)
+                if (not cname or file_stem(name) in pool_names or file_stem(packed) in pool_names
+                        or any(file_stem(t['team']['team_name']) in (file_stem(name),file_stem(packed))
+                               for _,_,t in idx.values())):
+                    raise ValueError('existing native/pool/guest name or packed identity; reconcile')
+                by_cc.setdefault(cc,[]).append(('ADD_SOURCE',name,p,kit,f,slots,None,cname))
+            except (ValueError,TypeError,KeyError) as exc:
+                lines.append('BLOCKED %s: %s'%(name,exc))
             continue
         hit = idx.get(re.sub(r'[^a-z0-9]+', '', name.lower()))
         if hit and p.get('homonym') and cname and norm_country(hit[1].get('country_name')) != norm_country(cname)                 and hit[1].get('country') not in GUEST_FILES:
@@ -531,13 +598,42 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
                     'MIGRATE' if apply else 'WOULD MIGRATE', name, gd['country'], grec['team']['team_ordinal'], path_.name, ordinal))
             else:
                 _, name, p, kit, f, slots, coach, _cn = it
-                tactics = ((f.get('tactics') or {}).get('value') or {}).get('tactics', 0)
+                source_add=it[0]=='ADD_SOURCE'
+                if source_add:
+                    from copy import deepcopy
+                    suffix=hashlib.sha256(p['identity']['key'].encode('utf-8')).hexdigest()[:4].upper()
+                    coach_name='COACH TBD '+file_stem(name).replace('_',' ')[:6]+' '+suffix
+                    coach,_=coaches_mod.ensure(coaches_db,coach_name,None,club_key=p['identity']['key'])
+                    f=deepcopy(f)
+                    f['coach']={'state':'P','value':{'name':coach_name,'coachId':coach['id']},
+                                'sources':[{'ref':'user-approved provisional coach 15/12/2026'}]}
+                tactics = 0 if source_add else ((f.get('tactics') or {}).get('value') or {}).get('tactics', 0)
                 rec, notes = build_team(world, d['country'], ordinal, name, coach['name']['full'], tactics, kit['primary'],
                                         kit['secondary'], slots, nat_table, None)
+                if source_add:
+                    import adopt
+                    parent=cn.docs[0][1]['country']
+                    rec['team']['league']=max([4]+[len(l['divisions']) for l in active_leagues
+                        if l['comp']['team_number']==parent and l['comp']['type']==0])
+                    rec['players']=[adopt._test_player(pl['uuid'],pl['shirt_number'],pl['position'])
+                                    for pl in rec['players']]
+                    rec['checksum']=checksum(rec['players'])
+                    need=adopt.SQUAD_TARGET-len(rec['players'])
+                    xp=[adopt._test_player(str(uuid.uuid5(uuid.UUID(rec['uuid']),'test30/%d'%j)),shirt,
+                            adopt.EXTRA_ROLES[j%len(adopt.EXTRA_ROLES)])
+                        for j,shirt in enumerate(adopt._free_shirts({pl['shirt_number'] for pl in rec['players']},need))]
+                    if len(xp)!=need:raise ValueError('cannot allocate TEST reserves')
+                    logical='%d:%d'%(parent,ordinal+1+(256 if parent!=d['country'] else 0))
+                    raw='%d:%d'%(d['country'],ordinal+1)
+                    if logical in source_test_keys:raise ValueError('duplicate logical catalogue slot')
+                    source_test_keys.add(logical)
+                    stage_catalogue_binding(p,rec,kit,raw,planned)
+                    xnotes=['provisional kits and coach; 26 TEST, source values retained; no sporting membership']
+                else:
+                    used_players = {sl['player']['name'] for sl in slots}
+                    rest = [pl for pl in f['roster']['value']['players'] if pl['name'] not in used_players]
+                    xp, xnotes = build_extras(uuid.UUID(rec['uuid']), rest, {p_['shirt_number'] for p_ in rec['players']}, nat_table)
                 d['teams'].append(rec)
-                used_players = {sl['player']['name'] for sl in slots}
-                rest = [pl for pl in f['roster']['value']['players'] if pl['name'] not in used_players]
-                xp, xnotes = build_extras(uuid.UUID(rec['uuid']), rest, {p_['shirt_number'] for p_ in rec['players']}, nat_table)
                 lines += ['NOTE %s: %s' % (name, xn) for xn in xnotes]      # every omitted/overflowing extra, by name
                 if xp:
                     extras.setdefault(str(path_), []).append({'uuid': rec['uuid'], 'checksum': rec['checksum'], 'team': {
@@ -573,6 +669,14 @@ def plan_and_apply(world, packets_list, coaches_db, apply, now=None, files=None,
             have.add(frm)
     out_manifest = {'files': sorted(man_files.values(), key=lambda e: e['number']), 'aliases': alias_list}
     if planned is not None:
+        if source_test_keys:
+            tp=ROOT/'data_json/worlds/2627/competitions/test_clubs.json'
+            td=json.loads(tp.read_bytes())
+            have=td.get('real_clubs_with_test_players')
+            if td.get('world')!='2627' or not isinstance(have,list) or source_test_keys & set(td.get('clubs',[])):
+                raise ValueError('invalid real TEST club registry')
+            have.extend(sorted(source_test_keys-set(have)))
+            planned[tp]=encode(td)
         for key, (pth, d, _cn) in touched.items():
             xp, xd = upsert_extras(world, pth, d, extras.get(key, []), extras_path)
             if not xp.is_file() or extras.get(key):
@@ -688,6 +792,30 @@ def _selftest_body():
                                                    files={'CAM':gf}, planned=draft_plan)
         assert not draft_plan and draft_written==0 and draft_db==db
         assert any('source draft requires exact reviewed native binding' in line for line in draft_lines)
+        catalogue=deepcopy(draft)
+        catalogue['identity']['key']='2627:CAM:CLUB:ZZ_CATALOGUE'
+        catalogue['identity']['name']=catalogue['fields']['name']['value']='ZZ CATALOGUE'
+        catalogue['fields']={'name':catalogue['fields']['name'],
+             'identity':{'state':'P','value':{'country':'CAM','name':'ZZ CATALOGUE'},'sources':src}}
+        catalogue['researchEvidence']={'EFEM':{'id':'123','url':'https://efem.club/clubs/123-zz'}}
+        cbase=ROOT/'data_json/worlds/2627/competitions';cbase.mkdir(parents=True,exist_ok=True)
+        (cbase/'leagues.json').write_text('{"leagues":[]}',encoding='utf-8')
+        (cbase/'test_clubs.json').write_text('{"world":"2627","real_clubs_with_test_players":[],"clubs":[]}',encoding='utf-8')
+        cplan={}; cdb=coaches.empty('2627')
+        cm=td/'source_manifest.json'; cx=td/'source_extras'
+        cpath=td/'source'/'CAMBODIA.json'
+        clines,_=plan_and_apply('2627',[(None,catalogue)],cdb,False,
+            files={'CAM':cpath},manifest_file=cm,extras_path=cx,planned=cplan,
+            source_catalogue_keys={catalogue['identity']['key']})
+        assert any(l.startswith('WOULD ADD ZZ CATALOGUE') for l in clines),clines
+        team=json.loads(cplan[cpath])['teams'][0]
+        extra=json.loads(cplan[cx/'CAMBODIA.json'])['teams'][0]['extra_players']
+        assert team['team']['league']==4 and len(team['players'])==16 and len(extra)==10
+        assert all(p['player_name']=='TEST' for p in team['players']+extra)
+        assert not cpath.exists() and not cm.exists()
+        binding=json.loads(cplan[catalogue_binding_path(ROOT,catalogue['identity']['key'],'CAM')])
+        assert binding['fields']['identity']['value']['uuid']==team['uuid']
+        assert binding['provisionalKit'] and len(json.loads(cplan[cbase/'test_clubs.json'])['real_clubs_with_test_players'])==1
         before = {'teams': []}
         # Different packet keys can still collide at the packed 16-character
         # club name, or target the same existing guest UUID/raw club.

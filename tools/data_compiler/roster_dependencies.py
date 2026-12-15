@@ -33,6 +33,9 @@ class NativeRosters:
             self.aliases = {'club:' + a['from']: 'club:' + a['to'] for a in m.get('aliases', [])}
             files = m.get('files', [])
         self.logical_country = {f['number']: f.get('country', f['number']) for f in files}
+        test_path=world/'competitions/test_clubs.json'
+        test_data=json.loads(test_path.read_bytes()) if test_path.is_file() else {}
+        self.real_test_clubs=set(test_data.get('real_clubs_with_test_players',[]))-set(test_data.get('clubs',[]))
         # CE logical club slots use the declared second TEAM segment at
         # slot 257+, exactly as adopt.country_clubs/evidence_publish do.
         # Keep raw keys for storage, and never choose between collisions.
@@ -92,10 +95,14 @@ class NativeRosters:
         if rec is None:
             raise ValueError('club/nation not native: ' + key)
         players = rec.get('players') or []
-        if (len(players) != 16 or len({p.get('uuid') for p in players}) != 16 or
-                any(not p.get('uuid') or not str(p.get('player_name') or '').strip() or
-                    re.match(r'^(TEST|RESERVE)(?:\s|$)', str(p.get('player_name') or ''), re.I)
-                    for p in players)):
+        allowed_test=key.startswith('club:') and self.ce_key(key)[5:] in self.real_test_clubs
+        def invalid(p):
+            label=str(p.get('player_name') or '')
+            if not p.get('uuid') or not label.strip():return True
+            if not re.match(r'^(TEST|RESERVE)(?:\s|$)',label,re.I):return False
+            return not (allowed_test and label=='TEST' and all(p.get(k)==0 for k in
+                ('passing','velocity','heading','tackling','control','speed','finishing','price')))
+        if (len(players) != 16 or len({p.get('uuid') for p in players}) != 16 or any(invalid(p) for p in players)):
             raise ValueError('native roster incomplete or placeholder: ' + key)
         return rec['uuid'] if key.startswith('club:') else None
 
@@ -191,4 +198,15 @@ def selftest():
             pass
         else:
             raise AssertionError('placeholder accepted')
+        n.real_test_clubs.add('20:1')
+        n.by_key['club:20:1']['players'][0].update(player_name='TEST', **{k:0 for k in
+            ('passing','velocity','heading','tackling','control','speed','finishing','price')})
+        assert n.first_rosters(d,{1:d}) == {'club-a'}
+        n.by_key['club:20:1']['players'][0]['price']=1
+        try:
+            n.first_rosters(d,{1:d})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('nonzero TEST accepted')
     print('PASS native first-edition roster identity / missing / placeholder guards')

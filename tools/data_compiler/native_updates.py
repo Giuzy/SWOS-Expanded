@@ -226,7 +226,18 @@ def plan(root, world, packets, db, staged, files=None, manifest_file=None, coach
                 changed |= done
                 if why:lines.append('BLOCKED %s: %s' % (name, why))
         if 'kit' in f:
-            done, notes = update_kits(team, packet)
+            # Generated technical binding preserves the exact original provisional
+            # colours, so subsequent reviewed JSON needs no manual CAS copy.
+            bp=nc.catalogue_binding_path(root,ident['key'],ident['country'])
+            update=packet
+            if bp.is_file():
+                binding=json.loads(bp.read_bytes())
+                if (binding.get('provenance',{}).get('producer')=='native_clubs:catalogue_registration'
+                        and binding.get('identity')==ident and binding.get('fields',{}).get('identity',{}).get('value')==value
+                        and isinstance(f['kit'].get('value'),dict)):
+                    update=deepcopy(packet)
+                    update['fields']['kit']['value'].setdefault('expectedProvisional',binding.get('provisionalKit',{}))
+            done, notes = update_kits(team, update)
             changed |= done
             lines.extend('BLOCKED %s: %s' % (name, why) for why in notes)
         located = False

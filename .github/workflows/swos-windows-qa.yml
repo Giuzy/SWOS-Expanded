@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       countries:
-        description: 'Optional comma-separated country codes for offline K/R/C preview'
+        description: 'Optional comma-separated country codes for isolated offline K/R/C apply'
         required: false
         type: string
         default: ''
@@ -63,7 +63,7 @@ jobs:
             pkg-config --modversion sdl2
             pacman -Q mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python
           } 2>&1 | tee diagnostica/RISULTATI_DIAGNOSTICI/CI/environment.log
-      - name: Importer self-tests and optional offline country preview
+      - name: Importer self-tests and isolated offline country apply
         shell: msys2 {0}
         timeout-minutes: 15
         env:
@@ -79,7 +79,30 @@ jobs:
           fi
           if [[ -n "$countries" ]]; then
             [[ "$countries" =~ ^[A-Z]{3}(,[A-Z]{3})*$ ]] || { echo 'Invalid country codes'; exit 2; }
-            python -u tools/data_compiler/inserter.py --batch-countries "$countries" 2>&1 | tee diagnostica/RISULTATI_DIAGNOSTICI/CI/importer.log
+            # Disposable Actions checkout, contents: read, no commit/push.
+            # Keep partial/blocker exit codes; inspect actual writes before reporting.
+            rc=0
+            python -u tools/data_compiler/inserter.py --batch-countries "$countries" --apply-verified 2>&1 | tee diagnostica/RISULTATI_DIAGNOSTICI/CI/importer.log || rc=$?
+            git status --short --untracked-files=all | tee diagnostica/RISULTATI_DIAGNOSTICI/CI/importer-files.log
+            git diff --stat | tee -a diagnostica/RISULTATI_DIAGNOSTICI/CI/importer-files.log
+            python - "$countries" <<'PY' | tee diagnostica/RISULTATI_DIAGNOSTICI/CI/importer-readback.log
+          import sys
+          from pathlib import Path
+          root = Path.cwd()
+          sys.path[:0] = [str(root/'tools/data_compiler'), str(root/'tools/competition_research')]
+          import country_operational as co
+          from roster_dependencies import NativeRosters
+          native = NativeRosters(root/'data_json/worlds/2627')
+          for cc in sys.argv[1].split(','):
+              bindings = co.catalogue_bindings(root, cc)
+              for packet in bindings.values():
+                  value = packet['fields']['identity']['value']
+                  key = 'club:' + value['stableClub']
+                  if native.resolve(key) != key or native.check(key) != value['uuid']:
+                      raise ValueError('Invalid native catalogue readback: ' + key)
+              print(f'{cc}: matrix native bindings read back={len(bindings)} (not competition certification)')
+          PY
+            exit "$rc"
           fi
       - name: Official Windows build
         if: ${{ !cancelled() && steps.msys.outcome == 'success' }}

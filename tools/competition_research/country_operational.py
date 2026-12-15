@@ -312,6 +312,14 @@ def catalogue_bindings(root, country, world='2627'):
     return deepcopy(validate_catalogue_bindings(doc or {},country,world))
 
 
+def encode_country(doc):
+    """Same bytes from K publication and matrix refresh; existing key order preserved."""
+    ordered = dict(doc)
+    if CATALOGUE_BINDINGS in ordered:
+        ordered[CATALOGUE_BINDINGS] = ordered.pop(CATALOGUE_BINDINGS)
+    return (json.dumps(ordered, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+
+
 def stage_catalogue_bindings(root, country, packets, planned):
     """Join the existing K transaction. Serialize just once per country."""
     if not packets:
@@ -326,7 +334,7 @@ def stage_catalogue_bindings(root, country, packets, planned):
         entries[key] = deepcopy(packet)
     doc[CATALOGUE_BINDINGS] = entries
     validate_catalogue_bindings(doc,country,'2627')
-    planned[p] = (json.dumps(doc,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
+    planned[p] = encode_country(doc)
 
 
 def capture_sources(root, country, world='2627', *, include_bookmark=True):
@@ -436,7 +444,7 @@ def _lock(p):
 
 
 def _save(p, doc, expected):
-    data = (json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+    data = encode_country(doc)
     if p.is_file() and p.read_bytes() == data:
         return False
     tmp = None

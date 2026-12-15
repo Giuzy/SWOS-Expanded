@@ -1011,6 +1011,65 @@ def native_family_target(row):
     return (tid['id'],int(match[1])-1) if match else None
 
 
+def family_regulation(audit):
+    """Compile exact source components into the native CE regulation contract.
+
+    This is not a review upgrade: the aggregate regulation still needs V and
+    every sporting clause must be represented before the family can be staged.
+    """
+    reg=deepcopy(audit.get('regulation'))
+    _need(isinstance(reg,dict),'regulation: structured source missing')
+    issues=[]
+    if not _refs(audit,'regulation'):
+        issues.append('review='+str((audit.get('fields') or {}).get('regulation','?')))
+    if 'researchPoints' in reg:
+        src=reg['researchPoints']
+        if (isinstance(src,dict) and src.get('status')=='V' and
+                set(src)<={'status','article','articles','sources','ruleSource','win','draw','loss'} and
+                all(type(src.get(k)) is int and 0<=src[k]<=255 for k in ('win','draw','loss'))):
+            points=[src[k] for k in ('win','draw','loss')]
+            table=reg.setdefault('table',{})
+            if not isinstance(table,dict) or ('points' in table and table['points']!=points):
+                issues.append('points: conflicting source and CE table')
+            else:
+                table['points']=points
+                reg.pop('researchPoints')
+        else:
+            issues.append('points: source not verified or not exactly representable')
+    if 'researchSubstitutions' in reg:
+        src=reg['researchSubstitutions']
+        if not isinstance(src,dict) or src.get('status')!='V':
+            issues.append('substitutions: source not verified')
+        else:
+            values,gaps=match_limit_values({k:v for k,v in src.items() if k not in ('status','article')},combined=False)
+            match=reg.setdefault('match',{})
+            if not isinstance(match,dict):
+                gaps.append('invalid match-rule structure')
+            else:
+                current,errors=match_limit_values({k:v for k,v in match.items() if k not in ('discipline','provenance')},combined=False)
+                gaps.extend(errors)
+                gaps.extend('conflicting substitution source: '+k for k in values if k in current and current[k]!=values[k])
+            if gaps or not values:
+                issues.extend(gaps or ['substitutions: no exact limits'])
+            else:
+                match.update(values)
+                reg.pop('researchSubstitutions')
+    try:
+        _match(dict(audit,regulation=reg))
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        issues.append(str(exc))
+    table=reg.get('table')
+    if not isinstance(table,dict) or not isinstance(table.get('points'),list) or len(table['points'])!=3 or not all(type(v) is int and 0<=v<=255 for v in table['points']):
+        issues.append('table: exact points missing')
+    if not isinstance(table,dict) or not isinstance(table.get('tiebreak'),list) or not table['tiebreak']:
+        issues.append('table: exact CE tiebreak missing')
+    remaining=sorted(set(reg)-{'match','table','sources','ruleSource','status'})
+    if remaining:
+        issues.append('uncompiled clauses: '+', '.join(remaining))
+    _need(not issues,'regulation: '+'; '.join(issues))
+    return reg
+
+
 def compile_native_family(root,country,rows):
     """Build a complete, verified linear native family from source rows.
     Existing native slots, programmes, pool writer and CE gate remain authoritative.
@@ -1056,7 +1115,13 @@ def compile_native_family(root,country,rows):
         _need(isinstance(audit,dict) and audit.get('world')=='2627' and audit.get('country')==country and
               audit.get('category')=='LEAGUE_DIVISION' and audit.get('season') in ('2026','2026/27'),
               'native family: source scope missing')
-        for field in ('name','participants','format','regulation','movement','roundDates','competitionDays','seasonChange'):
+        for field in ('name','participants','format'):
+            _need(_refs(audit,field),'native family div%d: reviewed %s missing'%(dv+1,field))
+        try:
+            reg=family_regulation(audit)
+        except ValueError as exc:
+            raise ValueError('native family div%d: %s'%(dv+1,exc)) from exc
+        for field in ('movement','roundDates','competitionDays','seasonChange'):
             _need(_refs(audit,field),'native family div%d: reviewed %s missing'%(dv+1,field))
         _need((audit.get('fields') or {}).get('qualification')=='NA' and not audit.get('qualification'),
               'native family div%d: external qualification route must be separately compiled'%(dv+1))
@@ -1087,9 +1152,6 @@ def compile_native_family(root,country,rows):
         _need(set(graph)=={'phases'} and graph['phases'][0]['kind']=='TABLE',
               'native family: unsupported extra lifecycle/phase module')
         phases=[dict(ph,**cal['phases'][str(j)]) for j,ph in enumerate(graph['phases'])]
-        reg=audit['regulation']
-        _need(isinstance(reg.get('table'),dict) and set(reg)<={'match','table','sources','ruleSource','status','researchPoints'},
-              'native family: additional regulation requires explicit module')
         _need(not any(x.get('join_phase',0) for x,_ in members),'native family: late entrants not supported')
         first=phases[0]; groups=first['groups']
         grouped={g:[] for g in range(1,groups+1)}
@@ -1119,7 +1181,7 @@ def compile_native_family(root,country,rows):
               'native family: invalid native calendar')
         label=native_clubs.ascii_upper(audit['name'],16)
         _need(bool(label),'native family: invalid league display name')
-        definition={'name':audit['name'].upper(),'match':_match(audit),'table':deepcopy(reg['table']),
+        definition={'name':audit['name'].upper(),'match':_match(dict(audit,regulation=reg)),'table':deepcopy(reg['table']),
                     'phases':phases,'expiry':cal['expiry'],'renew_by_ranks':True}
         specs.append({'row':fid,'division':dv,'start':start,'definition':definition,'calendar':deepcopy(calendar)})
         if dv<len(native['divisions']):
@@ -1752,6 +1814,39 @@ def operational_selftest():
         assert plan['nativeLeagues'][1]['start']['entries']==[['22:3',0],['22:4',0]]
         assert plan['nativeLeagues'][0]['definition']['phases'][0]['kind']=='TABLE'
         assert family==before
+        # Exact source components use the same staged CE contract; do not
+        # promote an incomplete overall regulation or discard other clauses.
+        source_family=deepcopy(family)
+        av=source_family[0]['pilotResearchAudit']
+        av['regulation']['table'].pop('points')
+        av['regulation']['researchPoints']={'status':'V','article':9,'win':3,'draw':1,'loss':0}
+        av['regulation']['match']={'bench':7,'discipline':1}
+        av['regulation']['researchSubstitutions']={'status':'V','ordinarySubs':5,'ordinaryWindows':3,
+              'halfTimeFree':True,'extraTimeAdditionalSub':0,'extraTimeAdditionalWindow':0}
+        untouched=deepcopy(source_family)
+        converted=compile_native_family(root,'AAA',source_family)
+        assert converted['nativeLeagues']==plan['nativeLeagues'] and source_family==untouched
+        for defect,expected in (('review','review=P'),('points','conflicting source'),
+                                ('subs','conflicting substitution source'),('tie','uncompiled clauses'),
+                                ('partialSubs','source not verified'),('discipline','discipline unknown'),
+                                ('source','review=V')):
+            bad=deepcopy(source_family)
+            a=bad[0]['pilotResearchAudit']; r=a['regulation']
+            if defect=='review': a['fields']['regulation']='P'
+            elif defect=='points': r['table']['points']=[2,1,0]
+            elif defect=='subs': r['match']['subs']=4
+            elif defect=='tie': r['researchTie']={'status':'V','lastTwo':'neutral extra match'}
+            elif defect=='partialSubs': r['researchSubstitutions']['status']='P'
+            elif defect=='discipline': r['match'].pop('discipline')
+            else: a['sources']=[]
+            try: family_regulation(a)
+            except ValueError as exc: assert expected in str(exc),str(exc)
+            else: raise AssertionError('unsafe regulation accepted: '+defect)
+        bad=deepcopy(source_family)
+        bad[0]['pilotResearchAudit']['fields']['regulation']='P'
+        try: compile_native_family(root,'AAA',bad)
+        except ValueError as exc: assert 'native family div1' in str(exc) and 'review=P' in str(exc)
+        else: raise AssertionError('partial regulation published')
         bad=deepcopy(family);bad[1]['pilotResearchAudit']['movement']['biennial']=True
         try: compile_native_family(root,'AAA',bad)
         except ValueError: pass

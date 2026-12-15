@@ -166,6 +166,9 @@ PARTS = (   # file, list key, country of a record, identity of a record
      lambda r: (r.get('country'), r.get('comp_id'), r.get('division'))),
     ('team_files.json', 'files', lambda r: r.get('country', r.get('number')), lambda r: r['number']),
     ('bottom_pools.json', 'clubs', lambda r: r.get('country'), lambda r: r['key']),
+    ('club_locations.json', 'clubs', lambda r: int(str(r['club']).split(':')[0]), lambda r: r['club']),
+    ('league_start_history.json', 'leagues', lambda r: r.get('country'),
+     lambda r: (r.get('country'), r.get('comp_id'), r.get('division'))),
 )
 
 
@@ -247,6 +250,100 @@ def apply_structure(work, country, notes, root=ROOT):
             _write(path, doc)
             added += len(missing)
     return added
+
+
+def defined_numbers(root=ROOT):
+    """Every logical country (and continental number) owning a competition record in the game."""
+    numbers = set()
+    for name, key, owner, _ in PARTS:
+        path = competitions_dir(root) / name
+        if path.is_file():
+            numbers.update(owner(r) for r in _load(path).get(key, []))
+    if None in numbers:
+        raise ValueError('competition record without a country: it cannot be exported as a definition')
+    return sorted(numbers)
+
+
+def definition_codes(root=ROOT):
+    """number -> FIFA code from the team files; numbers without clubs of their own are continental."""
+    import evidence_publish
+    import native_clubs
+    codes = {}
+    for code in sorted(native_clubs.nationality_table()):
+        try:
+            number = evidence_publish.country_number(code, root)
+        except (KeyError, ValueError):
+            continue
+        if number is not None:
+            codes.setdefault(number, code)
+    return codes
+
+
+def definition_number(country, root=ROOT):
+    """The number a definition declares, else the country's team files."""
+    path = structure_path(country, root)
+    if path.is_file():
+        number = _load(path).get('number')
+        if type(number) is int:
+            return number
+    import evidence_publish
+    return evidence_publish.country_number(country, root)
+
+
+def export_definitions(root=ROOT):
+    """Write one definition file per country from the competitions now in the game."""
+    codes = definition_codes(root)
+    written = []
+    for number in defined_numbers(root):
+        code = codes.get(number, 'N%03d' % number)
+        doc = snapshot(code, number, root)
+        path = structure_path(code, root)
+        data = json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.is_file() or path.read_text(encoding='utf-8') != data:
+            path.write_text(data, encoding='utf-8', newline='\n')
+            written.append(code)
+    return written
+
+
+def verify_definitions(root=ROOT):
+    """Remove every competition from a copy of the game and rebuild all of them from the definitions.
+    -> list of differences (empty = the definitions reproduce the game)."""
+    import shutil
+    import tempfile
+    problems, notes = [], []
+    with tempfile.TemporaryDirectory(prefix='swos_definitions_') as td:
+        work = Path(td)
+        shutil.copytree(competitions_dir(root), competitions_dir(work))
+        for name, key, _, _ in PARTS:
+            path = competitions_dir(work) / name
+            if path.is_file():
+                doc = _load(path)
+                doc[key] = []
+                if isinstance(doc.get('count'), int):
+                    doc['count'] = 0
+                _write(path, doc)
+        tc = competitions_dir(work) / 'test_clubs.json'
+        if tc.is_file():
+            doc = _load(tc)
+            doc['real_clubs_with_test_players'] = []
+            _write(tc, doc)
+        for path in sorted(structure_path('X', root).parent.glob('*.json')):
+            apply_structure(work, path.stem, notes, root)
+        for name, key, _, ident in PARTS:
+            if not (competitions_dir(root) / name).is_file():
+                continue
+            want = {str(ident(r)): r for r in _load(competitions_dir(root) / name).get(key, [])}
+            got = {str(ident(r)): r for r in _load(competitions_dir(work) / name).get(key, [])}
+            problems += ['%s: %s non ricostruito' % (name, k) for k in sorted(set(want) - set(got))]
+            problems += ['%s: %s in piu' % (name, k) for k in sorted(set(got) - set(want))]
+            problems += ['%s: %s diverso' % (name, k) for k in sorted(set(want) & set(got)) if want[k] != got[k]]
+        if tc.is_file():
+            want = set(map(str, _load(competitions_dir(root) / 'test_clubs.json').get('real_clubs_with_test_players', [])))
+            got = set(map(str, _load(tc).get('real_clubs_with_test_players', [])))
+            if want - got:
+                problems.append('test_clubs.json: %d club TEST non ricostruiti' % len(want - got))
+    return problems + [n for n in notes if 'BLOCCATO' in n or 'NON sovrascritto' in n]
 
 
 # ------------------------------------------------------------- league programme with real pre-START results

@@ -1,3 +1,7 @@
+## 16/12/2026 — Definizioni di competizione: l'importatore ricostruisce tutto il gioco
+
+Decisione utente: l'importatore deve saper costruire dalle definizioni tutte le competizioni presenti e quelle future. `docs/competition_research/structures/2627/<CODICE>.json` (schema `SWOS_COUNTRY_STRUCTURE_1`, modulo `adopt`, 96 file: paesi e numeri continentali) contiene leghe native, calendari e definizioni CE, coppe e fasi, scambi di piramide, pulsanti, file squadre, pool, posizioni e storico START. Comandi: `inserter.py --export-definitions` (dal gioco alle definizioni), `--verify-definitions` (toglie tutte le competizioni da una copia e le ricostruisce: riproducono il gioco, 0 differenze), `--build-definitions CC[,CC]` (pubblica solo ciò che manca, col gate CE). Nel flusso C per Stato la definizione viene applicata anche senza decisioni. Regola: una competizione nuova si scrive come definizione; ciò che è diverso nel gioco viene segnalato e mai sovrascritto. Prova: in una copia usa e getta tolte le coppe ECU e ricostruite con gate 2 anni, INSERITA. Limiti: le definizioni non contengono rose (dominio K/R); l'elenco interno C di una nuova famiglia nativa richiede una nuova build; il mondo 1996/97 resta quello originale.
+
 ## 16/12/2026 — Formato standard unico dei preferiti: `SWOS_IMPORT_V1`
 
 Decisione utente: tutti i preferiti che importano dati scrivono lo stesso formato (JSON, anche gzip, in `docs/swos rose/` o nel repository):

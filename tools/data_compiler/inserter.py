@@ -987,7 +987,29 @@ def main():
     ap.add_argument('--apply-verified', action='store_true', help='Explicitly authorized publication of verified batch data after preview; requires --batch-countries')
     ap.add_argument('--years', type=int, default=5, help='CE gate horizon in seasons (default 5; about 40 s per 2 seasons)')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
+    ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
+    ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
+    ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
     a = ap.parse_args()
+    if a.export_definitions or a.verify_definitions or a.build_definitions:
+        import adopt
+        if a.export_definitions:
+            print('DEFINIZIONI SCRITTE:', ', '.join(adopt.export_definitions()) or 'nessuna modifica')
+        if a.build_definitions:
+            import evidence_publish as publisher
+            done = True
+            for code in a.build_definitions.upper().split(','):
+                ok = []
+                print('\n'.join(publisher.structure_run(code, apply=True, years=a.years, success=ok)
+                                or ['ESITO %s: nessuna definizione' % code]))
+                done = done and bool(ok)
+            return 0 if done else 2
+        if a.verify_definitions:
+            problems = adopt.verify_definitions()
+            print('\n'.join(problems[:50]))
+            print('DEFINIZIONI: %s' % ('riproducono il gioco' if not problems else '%d differenze' % len(problems)))
+            return 2 if problems else 0
+        return 0
     if a.apply_verified and not a.batch_countries:
         ap.error('--apply-verified requires --batch-countries')
     if a.batch_countries is not None and (a.menu or a.review or a.self_test):

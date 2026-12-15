@@ -3167,10 +3167,11 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
     TEST reserves up to 30 for every club with TEST players. Same gate and atomic publisher."""
     import adopt
     import publish_files
-    if not load_approval(country, root):
+    approval = load_approval(country, root) or {}
+    if not approval and not adopt.structure_path(country, root).is_file():
         return []
     guard = approval_read_guard(root, country, apply)
-    number = country_number(country, root)
+    number = adopt.definition_number(country, root)
     if number is None:
         return ['STRUTTURA %s: paese non ancora presente nei file squadre' % country]
     notes = []
@@ -3178,14 +3179,18 @@ def structure_run(country, apply=False, years=2, root=ROOT, success=None):
         work = Path(td)
         shutil.copytree(root / 'data_json', work / 'data_json')
         added = adopt.apply_structure(work, country, notes, root)
-        added += adopt.viewer_links(work, country, load_approval(country, root), notes)
-        if not native_in_build(load_approval(country, root)):     # a native family with new clubs enters with them
-            added += adopt.native_leagues(work, country, load_approval(country, root), notes, root)
-            added += adopt.ce_definitions(work, country, load_approval(country, root), notes)
-        limits_added = adopt.squad_limits(work, country, load_approval(country, root), notes)
+        if not approval and not added:
+            if success is not None:
+                success.append(True)
+            return notes + ['ESITO %s struttura: gia completa dalle definizioni, nessuna modifica' % country]
+        added += adopt.viewer_links(work, country, approval, notes)
+        if not native_in_build(approval):     # a native family with new clubs enters with them
+            added += adopt.native_leagues(work, country, approval, notes, root)
+            added += adopt.ce_definitions(work, country, approval, notes)
+        limits_added = adopt.squad_limits(work, country, approval, notes)
         added += limits_added
         clubs, players = adopt.fill_test_squads(
-            work, {number}, {number} if load_approval(country, root).get('completeSquads') else ())
+            work, {number}, {number} if approval.get('completeSquads') else ())
         if clubs:
             notes.append('ROSE TEST %s: %d club portati a %d giocatori (+%d TEST)' % (country, clubs, adopt.SQUAD_TARGET, players))
         if guard is not None:
@@ -3231,7 +3236,12 @@ def run(country, apply=False, years=2, root=ROOT, outcome=None):
     with country_operational.operation(root, country, persist=apply) as document:
         approval = country_operational.generate_approval(document)
         if not approval:
-            return ['ESITO %s: nessuna decisione esplicita, nessuna pubblicazione' % country]
+            # competitions described by a definition file need no decision: they are built from it
+            second = []
+            out = structure_run(country, apply=apply, years=years, root=root, success=second)
+            if outcome is not None:
+                outcome['ok'] = bool(second)
+            return out or ['ESITO %s: nessuna decisione ne definizione, nessuna pubblicazione' % country]
         first = []
         out = run_approval(country, apply=apply, years=years, root=root, success=first)
         if not first:

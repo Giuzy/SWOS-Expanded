@@ -478,6 +478,27 @@ def approved_research_targets(root,only=None):
         keys.add(key)
     return files,candidates
 
+def apply_bookmark_aliases(root,countries,only=None):
+    """Reviewed source names for existing targets; no native identity assignment."""
+    path=root/'docs/competition_research/ROSTER_RESEARCH_TARGETS.json'
+    if not path.is_file():return
+    rows=json.loads(path.read_text(encoding='utf-8-sig')).get('bookmarkAliases',[])
+    labels=set();uids=set()
+    for row in rows:
+        code=row['country'];label=row['targetName'];cid=row['sourceId'];names=row['sourceNames']
+        if only is not None and code!=only:continue
+        if (code not in countries or not isinstance(label,str) or not label.strip() or
+            not isinstance(cid,str) or not cid.isdigit() or not isinstance(names,list) or not names or
+            not all(isinstance(n,str) and n.strip() for n in names) or not known(row.get('evidence'))):
+            raise ValueError('Invalid bookmark alias')
+        key=(code,norm(label));uk=(code,cid)
+        if key in labels or uk in uids:raise ValueError('Duplicate bookmark alias')
+        labels.add(key);uids.add(uk)
+        matches=[t for t in countries[code]['targets'].values() if norm(t['name'])==key[1]]
+        if len(matches)>1:raise ValueError('Ambiguous bookmark target '+label)
+        if matches:matches[0]['bookmarkAlias']={'sourceId':cid,'sourceNames':names}
+
+
 def plan(root,out,national,index,only=None):
     from native_roster_scope import national_scope
     manifest=root/"data_json/worlds/2627/competitions/team_files.json"
@@ -530,6 +551,7 @@ def plan(root,out,national,index,only=None):
             continue
         targets["research:"+key]={"name":row["name"],"players":[],"testSlots":0,
                                  "researchPriority":0,"researchGroup":row["group"]}
+    apply_bookmark_aliases(root,countries,only)
     return countries
 
 def matrix(code,target,observed):
@@ -679,6 +701,18 @@ def selftest():
         try:dossier_research_targets(root,[dict(refs[0],count=3)])
         except ValueError:pass
         else:raise AssertionError('Changed dossier cardinality accepted')
+        registry=root/'docs/competition_research/ROSTER_RESEARCH_TARGETS.json'
+        registry.parent.mkdir(parents=True)
+        alias={'country':'PAR','targetName':'One','sourceId':'42','sourceNames':['Short One'],'evidence':'fixture'}
+        registry.write_text(json.dumps({'bookmarkAliases':[alias]}),encoding='utf-8')
+        countries={'PAR':{'targets':{'a':{'name':'One'},'b':{'name':'Two'}}}}
+        apply_bookmark_aliases(root,countries,'PAR')
+        assert countries['PAR']['targets']['a']['bookmarkAlias']=={'sourceId':'42','sourceNames':['Short One']}
+        assert 'bookmarkAlias' not in countries['PAR']['targets']['b']
+        registry.write_text(json.dumps({'bookmarkAliases':[alias,dict(alias,targetName='Two')]}),encoding='utf-8')
+        try:apply_bookmark_aliases(root,countries,'PAR')
+        except ValueError:pass
+        else:raise AssertionError('Duplicate source UID alias accepted')
         (folder/'PAR.json').write_text(json.dumps(dict(dossier,world='9697')),encoding='utf-8')
         try:dossier_research_targets(root,refs)
         except ValueError:pass

@@ -165,5 +165,213 @@
       "shape": "label-region",
       "count": 17
     }
+  ],
+  "bookmarkAliases": [
+    {
+      "country": "PAR",
+      "targetName": "AMELIANO",
+      "sourceId": "5280352",
+      "sourceNames": [
+        "Sportivo Ameliano"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "TRINIDENSE",
+      "sourceId": "5280216",
+      "sourceNames": [
+        "Sportivo Trinidense"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "RECOLETA",
+      "sourceId": "5280218",
+      "sourceNames": [
+        "Deportivo Recoleta"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "SPORTIVO 2 MAYO",
+      "sourceId": "5280214",
+      "sourceNames": [
+        "2 de Mayo (PJC)",
+        "Club Sportivo 2 de Mayo (PJC)"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "SPORTIVO SAN",
+      "sourceId": "5280181",
+      "sourceNames": [
+        "San Lorenzo (PAR)",
+        "Club Sportivo San Lorenzo"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Atlético Tembetary",
+      "sourceId": "5280215",
+      "sourceNames": [
+        "Tembetary",
+        "CA Tembetary"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "12 de Junio (Villa Hayes)",
+      "sourceId": "2000321167",
+      "sourceNames": [
+        "Club 12 de Junio",
+        "Club 12 de Junio de Villa Hayes"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Cristóbal Colón (J. Augusto Saldívar)",
+      "sourceId": "79027308",
+      "sourceNames": [
+        "Cristóbal Colón (JAS)",
+        "Cristóbal Colón FBC de J. A. Saldívar"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Olimpia (Itá)",
+      "sourceId": "5280416",
+      "sourceNames": [
+        "Olimpia de Itá",
+        "Club Olimpia de Itá"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "29 de Setiembre",
+      "sourceId": "5280354",
+      "sourceNames": [
+        "29 de Setiembre (Luque)",
+        "Club 29 de Setiembre de Barrio Molino - Luque"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "1º de Marzo",
+      "sourceId": "5280418",
+      "sourceNames": [
+        "1 de Marzo",
+        "C 1 de Marzo"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Sportivo Limpeño",
+      "sourceId": "79025998",
+      "sourceNames": [
+        "Limpeño",
+        "C Sportivo Limpeño"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Silvio Pettirossi",
+      "sourceId": "5280351",
+      "sourceNames": [
+        "Silvio Pettirossi (ASU)",
+        "Club Silvio Pettirossi (Asunción)"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "12 de Octubre (Santo Domingo)",
+      "sourceId": "5280413",
+      "sourceNames": [
+        "12 de Octubre SD",
+        "Club 12 de Octubre de Santo Domingo"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "3 de Febrero (Ciudad del Este)",
+      "sourceId": "5280336",
+      "sourceNames": [
+        "3 de Febrero CE",
+        "CA 3 de Febrero CE"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Deportivo Unión (Pilar)",
+      "sourceId": "2000446834",
+      "sourceNames": [
+        "Unión (Pilar)"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Pilcomayo FBC",
+      "sourceId": "5280350",
+      "sourceNames": [
+        "Pilcomayo",
+        "Pilcomayo F.B.C."
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Coronel Valois Rivarola",
+      "sourceId": "5280359",
+      "sourceNames": [
+        "Valois Rivarola",
+        "Club Sportivo Coronel Valois Rivarola"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "General Caballero (Zeballos Cué)",
+      "sourceId": "5280213",
+      "sourceNames": [
+        "General Caballero ZC",
+        "Club General Caballero de Zeballos Cué"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "General Caballero (Campo Grande)",
+      "sourceId": "5280411",
+      "sourceNames": [
+        "General Caballero CG",
+        "Club General Caballero de Campo Grande"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    },
+    {
+      "country": "PAR",
+      "targetName": "Oriental FC",
+      "sourceId": "5280219",
+      "sourceNames": [
+        "Oriental (PAR)",
+        "C Oriental de Asunción"
+      ],
+      "evidence": "Existing PAR dossier 09/12/2026; docs/swos rose/Paraguay Clubs Efem.json.gz (list/profile UID, name, division), FM archive corroboration where present. Research only; not cutoff eligibility."
+    }
   ]
 }

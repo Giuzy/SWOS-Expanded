@@ -139,7 +139,17 @@ def fill_fm_gaps(cp,code,out,target,aliases=None):
     allowed=allowed_clubs(cp,code,scoped_target(target),clubs,aliases or {})
     batch=Batch({'efemResearch':{code:deepcopy(own)}})
     prior=old_fm_facts(out,cp,code)
-    for cid in sorted(allowed):reuse_facts(batch,code,cid,clubs[cid][1],[],prior)
+    # Only same-UID documented name variants may bridge source spellings.
+    from efem_bookmark import bookmark_alias_matches, matches_name, stored_bookmark_names
+    for cid in sorted(allowed):
+        names=[t for t in target['targets'].values() if t['name'] in allowed[cid]]
+        saved=stored_bookmark_names(own['clubs:'+cid],cid)
+        current=clubs[cid][1]
+        prior[0][cid]=[(current if (any(matches_name(n,s,code) for s in saved) or
+                            any(bookmark_alias_matches(t,cid,current,code) and bookmark_alias_matches(t,cid,n,code)
+                                for t in names)) else n,url,v)
+                       for n,url,v in prior[0].get(cid,[])]
+        reuse_facts(batch,code,cid,current,[],prior)
     updated=batch.data['efemResearch'][code]
     additions=[]
     for cid in sorted(allowed):

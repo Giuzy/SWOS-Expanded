@@ -96,6 +96,15 @@ def archive_for_country(obj, code, country, cp=None):
         return fm_matches(obj,code,country)
     if obj.get('schema') == 'SWOS_GAP_WORKLIST_V1':
         return bool(obj.get('observations')) and norm(obj.get('country')) in (norm(code), norm(country))
+    # A consistently declared foreign national archive is not an error
+    # of the selected country, even if its detailed scope is malformed.
+    if obj.get('schema')=='EFEM_NATION_CLUBS_V1' and obj.get('catalogueSource'):
+        declared=obj.get('catalogueCountry')
+        rows=obj.get('targets')
+        if (isinstance(declared,str) and declared.strip() and norm(declared)!=norm(country)
+                and isinstance(rows,list) and rows and all(isinstance(r,dict) and
+                    norm(r.get('country'))==norm(declared) for r in rows)):
+            return False
     scope=catalogue_scope(obj)
     if scope is not None:
         return norm(scope[0]) == norm(country)
@@ -119,6 +128,12 @@ def selftest():
     club = {'source': 'https://efem.club/clubs/2410-Fafe', 'edition': VERSION,
             'title': 'Fafe - Football Manager 27', 'sections': {},
             'clubHeader': {'html': '<a href="/nations/132-Portugal">Portugal</a>'}}
+    foreign=dict(nation,catalogueSource='invalid',catalogueCountry='Uruguay',
+                 targets=[{'country':'Uruguay'}])
+    assert not archive_for_country(foreign,'PAR','Paraguay')
+    try:archive_for_country(foreign,'URU','Uruguay')
+    except ValueError:pass
+    else:raise AssertionError('Malformed selected country accepted')
     assert archive_for_country(nation, 'JOR', 'Jordan')
     assert not archive_for_country(nation, 'POR', 'Portugal')
     assert archive_for_country(club, 'POR', 'Portugal')

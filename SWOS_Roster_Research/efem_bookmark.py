@@ -58,8 +58,15 @@ def catalogue_scope(obj):
         p.port not in (None,443) or p.path.rstrip('/')!='/clubs' or
         [x.casefold() for x in q.get('gender',[])]!=['male'] or
         len(q.get('filters',[]))!=1 or not q['filters'][0].startswith('nation.c.') or
-        norm(q['filters'][0][9:])!=norm(country) or norm(title(obj))!=norm(country) or obj.get('edition')!=VERSION):
+        norm(title(obj))!=norm(country) or obj.get('edition')!=VERSION):
         raise ValueError('Invalid EFEM national male catalogue')
+    filter_name=norm(q['filters'][0][9:])
+    if filter_name!=norm(country):
+        # The catalogue widget can export a partially typed nation filter.
+        # It is not identity evidence on its own: require the exact declared
+        # nation and every selected male club's validated national ID.
+        if len(filter_name)<3 or not norm(country).startswith(filter_name) or not catalogue_target_rows(obj,(country,ident)):
+            raise ValueError('Invalid EFEM national male catalogue')
     return country,ident
 
 
@@ -228,34 +235,54 @@ def scoped_target(target):
 def name_key(name,code):
     value=re.sub(r'\s*\('+re.escape(code)+r'\)\s*$','',str(name or ''),flags=re.I)
     # Conventional terminal designations only; never strip B, academy, city or gender.
-    return re.sub(r'\s+(?:FC|SC|Football Club|Sporting Club)\s*$','',value,flags=re.I).strip()
+    value=re.sub(r'^Club\s+','',value,flags=re.I)
+    return re.sub(r'\s+(?:FC|FBC|SC|Football Club|Fútbol Club|Sporting Club)\s*$','',value,flags=re.I).strip()
 
 
 def matches_name(a,b,code):
     return verified_club_name(name_key(a,code),name_key(b,code))
 
 
-def target_matches(cp,code,target,cid,name,aliases):
+def bookmark_alias_matches(target_row,cid,name,code):
+    alias=target_row.get('bookmarkAlias')
+    return bool(alias and alias['sourceId']==cid and
+                any(matches_name(n,name,code) for n in alias['sourceNames']))
+
+
+def stored_bookmark_names(row,cid):
+    return [n['name'] for n in row.get('bookmarkNames',[])
+            if isinstance(n,dict) and n.get('edition')==VERSION and
+            uid(n.get('url',''),'clubs')==cid and isinstance(n.get('name'),str)]
+
+
+def target_matches(cp,code,target,cid,name,aliases,profile_names=()):
     found=[]
+    old=cp.data.get('efemResearch',{}).get(code,{}).get('clubs:'+cid,{})
+    known_name=selected(old,'name')
+    saved=stored_bookmark_names(old,cid)
+    variants=[name,*profile_names]
+    if any(matches_name(n,name,code) for n in [known_name,*saved]):
+        variants.extend(saved)
     for t in target['targets'].values():
         label=t['name'];rec=query_record(cp,code,club_query(label));known=rec.get('clubSourceId')
         alias=target_alias_for(aliases,code,label,target)
         if known and str(known)!=cid:continue
         if alias and alias[2]!=cid:continue
-        old=cp.data.get('efemResearch',{}).get(code,{}).get('clubs:'+cid,{})
-        known_name=selected(old,'name')
-        if (known and str(known)==cid and matches_name(known_name,name,code)) or (alias and alias[2]==cid and matches_name(alias[0],name,code)) or matches_name(label,name,code):
+        if t.get('bookmarkAlias'):
+            if any(bookmark_alias_matches(t,cid,n,code) for n in variants):found.append(label)
+            continue
+        if (known and str(known)==cid and any(matches_name(known_name,n,code) for n in variants)) or (alias and alias[2]==cid and any(matches_name(alias[0],n,code) for n in variants)) or any(matches_name(label,n,code) for n in variants):
             found.append(label)
     return sorted(set(found))
 
 
-def allowed_clubs(cp,code,target,clubs,aliases):
-    # A target that matches two distinct EFEM UIDs is ambiguous; other clubs proceed.
+def allowed_clubs(cp,code,target,clubs,aliases,profile_names=None):
+    # Reject both one-to-many and many-to-one claims, not just duplicate UIDs.
     reverse=defaultdict(set);forward={}
     for cid,(_,name,_) in clubs.items():
-        labels=target_matches(cp,code,target,cid,name,aliases);forward[cid]=labels
+        labels=target_matches(cp,code,target,cid,name,aliases,(profile_names or {}).get(cid,()));forward[cid]=labels
         for label in labels:reverse[label].add(cid)
-    return {cid:labels for cid,labels in forward.items() if labels and all(len(reverse[label])==1 for label in labels)}
+    return {cid:labels for cid,labels in forward.items() if len(labels)==1 and all(len(reverse[label])==1 for label in labels)}
 
 
 class Batch:
@@ -263,6 +290,27 @@ class Batch:
     def ensure(self,owner,key,default):return owner.setdefault(key,default)
     def append(self,owner,value):owner.append(value)
     def save(self):return False
+
+
+def structured_club_fields(record,cid):
+    """Only labelled same-edition evidence attached to the exact source club."""
+    fields=record.get('clubFields') or {}
+    evidence=record.get('fieldEvidence') or {}
+    conflicts=record.get('directConflicts') or {}
+    if not all(isinstance(x,dict) for x in (fields,evidence,conflicts)):
+        raise ValueError('Malformed structured club fields')
+    result={}
+    for k,value in fields.items():
+        e=evidence.get(k)
+        if k not in CLUB_FIELDS or k in conflicts or not isinstance(e,dict):continue
+        if (e.get('edition')!=VERSION or uid(e.get('source',''),'clubs')!=cid or
+                e.get('value')!=value):continue
+        section=e.get('section')
+        if section!='Public structured club' and not (section=='Public structured staff' and k in ('manager','chairman')):
+            continue
+        v=valid_value(k,value)
+        if v is not None:result[k]=v
+    return result
 
 
 def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
@@ -277,7 +325,7 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         raise ValueError('Origine archivio non riconosciuta')
     target=scoped_target(target);aliases=aliases or {}
     own=deepcopy(cp.data.get('efemResearch',{}).get(code,{}));batch=Batch({'efemResearch':{code:own}})
-    notes=[];clubs={};people=defaultdict(list);staff=defaultdict(list);managers={};crests={};bad_clubs=set();loans=defaultdict(list)
+    notes=[];clubs={};people=defaultdict(list);staff=defaultdict(list);managers={};crests={};bad_clubs=set();loans=defaultdict(list);profile_names=defaultdict(list);profile_records=defaultdict(list)
     selected_ids={str(t.get('id')) for t in obj.get('targets',[]) if uid(t.get('url',''),'clubs')==str(t.get('id'))}
     for cid,url,name,values,cell in table_rows((obj.get('listing') or {}).get('pages',[]) if nation else [],'clubs','club',CLUB_MAP):
         if selected_ids and cid not in selected_ids:continue
@@ -302,25 +350,40 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
             notes.append('Paese del club non corrispondente/non esposto: '+name);continue
         if scope and cid not in clubs:
             notes.append('Club non presente nel catalogo nazionale esportato '+cid);continue
+        profile_name=name
+        same_scope=bool(scope and head is not None and any(
+            uid(urljoin(url,a.attrs.get('href','')),'nations')==scope[1] and
+            norm(a.txt())==norm(country) for a in head.walk('a')))
         if cid in clubs and not matches_name(clubs[cid][1],name,code):
-            # Same validated source UID: allow only the conventional Club prefix
-            # in a full profile title. No cross-UID aliases or fuzzy matching.
-            short=re.sub(r'^Club\s+','',name,flags=re.I)
-            if not scope or not matches_name(clubs[cid][1],short,code):
+            # Same exact source UID and national UID, not fuzzy name matching.
+            if not same_scope:
                 notes.append('Conflitto nome club '+cid);continue
+        if same_scope:
+            if profile_name not in profile_names[cid]:profile_names[cid].append(profile_name)
+            record={'name':profile_name,'url':url,'edition':VERSION}
+            if record not in profile_records[cid]:profile_records[cid].append(record)
         if scope and cid in clubs:name=clubs[cid][1]
         vals=explicit_fields(pages(c,'Overview')+pages(c,'Infrastructure'),CLUB_MAP)
+        if scope:
+            for k in c.get('directConflicts') or {}:vals.pop(k,None)
+            for k,v in structured_club_fields(c,cid).items():
+                if k not in vals or vals[k]==v:vals[k]=v
+                else:
+                    notes.append('Conflitto campo strutturato '+cid+' '+k)
+                    vals.pop(k,None)
         old=clubs.get(cid,('','',{}))[2];clubs[cid]=(url,name,dict(old,**vals))
         imgs=list(c.get('crestCandidates',[]))
         if head is not None:imgs.extend({'alt':i.attrs.get('alt',''),'url':urljoin(url,i.attrs.get('src',''))} for i in head.walk('img'))
         crest=crest_candidate({'images':imgs},cid,name)
+        if not crest and same_scope:
+            crest=crest_candidate({'images':imgs},cid,profile_name)
         if crest:crests[cid]=crest
         for pid,purl,pname,fields,_ in table_rows(pages(c,'Players'),'players','name',PLAYER_MAP,loan_sink=loans[cid]):
             people[pid].append((cid,purl,pname,fields))
         for sid,surl,sname,fields,_ in table_rows(pages(c,'Staff'),'staff','name',STAFF_MAP):
             staff[cid].append((sid,surl,sname,fields))
     if not national and not clubs:raise ValueError('Club non corrisponde allo Stato selezionato')
-    allowed={cid:labels for cid,labels in allowed_clubs(cp,code,target,clubs,aliases).items() if cid not in bad_clubs}
+    allowed={cid:labels for cid,labels in allowed_clubs(cp,code,target,clubs,aliases,profile_names).items() if cid not in bad_clubs}
     excluded=set(clubs)-set(allowed)
     for cid in sorted(excluded):print('EFEM BOOKMARK FUORI CATALOGO / IDENTITA AMBIGUA',cid,clubs[cid][1],flush=True)
     def add(kind,ident,url,values):
@@ -347,6 +410,10 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         if any('clubs:'+cid in rows for c,rows in cp.data.get('efemResearch',{}).items() if c!=code):
             notes.append('UID club presente in altro Stato '+cid);continue
         add('clubs',cid,url,dict(vals,name=name));accepted.add(cid)
+        if profile_records.get(cid):
+            records=own['clubs:'+cid].setdefault('bookmarkNames',[])
+            for record in profile_records[cid]:
+                if record not in records:records.append(record)
         if cid in crests:
             im=crests[cid];add('clubs',cid,url,{'crest':im['url']})
             data=im.get('data','')
@@ -711,6 +778,13 @@ def selftest():
                 'clubs':[dict(club,title='Club Alpha - Football Manager 27',sections={'Infrastructure':club['sections']['Infrastructure']})]}
         scope=catalogue_scope(modern)
         assert scope==('Jordan','117') and catalogue_target_name(modern['targets'][0])=='Alpha'
+        truncated=dict(modern,catalogueSource=modern['catalogueSource'].replace('nation.c.jordan','nation.c.jord'))
+        assert catalogue_scope(truncated)==scope
+        for wrong in (dict(truncated,targets=[]),dict(truncated,catalogueSource=modern['catalogueSource'].replace('nation.c.jordan','nation.c.brazil'))):
+            try:catalogue_scope(wrong)
+            except ValueError:pass
+            else:raise AssertionError('Unconfirmed nation filter accepted')
+
         current=TestCP({})
         merge_archive(current,'JOR','Jordan',modern,'modern',out,
                       {'targets':{'research:a':{'name':'Alpha'},'research:b':{'name':'Beta'}}})
@@ -725,6 +799,19 @@ def selftest():
             except ValueError:pass
             else:raise AssertionError('foreign or female catalogue target accepted')
         assert current.data==old_current
+        profile=dict(club,clubFields={'training':'82','reputation':'50','ca':'99'},
+                     fieldEvidence={'training':{'value':'82','section':'Public structured club','source':c1,'edition':VERSION},
+                                    'reputation':{'value':'50','section':'Public structured club','source':c2,'edition':VERSION},
+                                    'ca':{'value':'99','section':'Public structured club','source':c1,'edition':VERSION}},
+                     directConflicts={'ca':['99','98']})
+        assert structured_club_fields(profile,'42')=={'training':'82'}
+        alias={'bookmarkAlias':{'sourceId':'42','sourceNames':['Alpha full']}}
+        assert bookmark_alias_matches(alias,'42','Alpha full','JOR')
+        assert not bookmark_alias_matches(alias,'43','Alpha full','JOR')
+        empty=TestCP({})
+        clubs={'42':(c1,'Short',{})}
+        assert allowed_clubs(empty,'JOR',{'targets':{'a':{'name':'Full'}}},clubs,{}, {'42':['Full']})=={'42':['Full']}
+        assert allowed_clubs(empty,'JOR',{'targets':{'a':{'name':'Full'},'b':{'name':'Short'}}},clubs,{}, {'42':['Full']})=={}
         # No catalogue candidate may override an active target scope.
         assert set(scoped_target(target)['targets'])=={'native:a'}
     print('PASS EFEM bookmark: scope, partial archive, profile, GZIP, field gap, no-op, edition and source guards')

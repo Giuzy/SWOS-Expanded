@@ -1,0 +1,105 @@
+name: SWOS Windows QA
+on:
+  push:
+    branches: [dev/0.10]
+    paths:
+      - '.github/workflows/swos-windows-qa.yml'
+      - 'sorgenti/**'
+      - 'diagnostica/BUILD_SWOS.sh'
+      - 'tools/**'
+      - 'data/**'
+      - 'data_json/**'
+      - 'assets/**'
+      - 'development_assets/**'
+      - 'SWOS_Roster_Research/**'
+      - 'docs/competition_research/**'
+      - 'docs/swos rose/**'
+      - 'SDL2.dll'
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Optional comma-separated country codes for offline K/R/C preview'
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: swos-windows-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/dev/0.10'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: MSYS2 MINGW64
+        id: msys
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            git
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-pkgconf
+            mingw-w64-x86_64-SDL2
+            mingw-w64-x86_64-python
+      - name: Identify checkout and dependencies
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          {
+            git rev-parse HEAD
+            grep '^#define SWOS_EXPANDED_VERSION ' sorgenti/include/build_info.h
+            gcc --version
+            gcc -dumpmachine
+            python --version
+            pkg-config --modversion sdl2
+            pacman -Q mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python
+          } 2>&1 | tee ci-results/environment.log
+      - name: Importer self-tests and optional offline country preview
+        shell: msys2 {0}
+        timeout-minutes: 15
+        env:
+          REQUESTED_COUNTRIES: ${{ inputs.countries || '' }}
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          countries="$REQUESTED_COUNTRIES"
+          if [[ -z "$countries" ]]; then
+            countries="$(git log -1 --format=%B | sed -nE 's/^SWOS-QA-COUNTRIES: ([A-Z]{3}(,[A-Z]{3})*)$/\1/p' | tail -n 1)"
+          fi
+          if [[ -n "$countries" ]]; then
+            [[ "$countries" =~ ^[A-Z]{3}(,[A-Z]{3})*$ ]] || { echo 'Invalid country codes'; exit 2; }
+            python -u tools/data_compiler/inserter.py --batch-countries "$countries" 2>&1 | tee ci-results/importer.log
+          else
+            python -u tools/data_compiler/inserter.py --self-test 2>&1 | tee ci-results/importer.log
+          fi
+      - name: Official Windows build
+        if: ${{ !cancelled() && steps.msys.outcome == 'success' }}
+        shell: msys2 {0}
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          export SWOS_SRC_WIN="$(cygpath -aw "$PWD/sorgenti")"
+          export SWOS_GAME_WIN="$(cygpath -aw "$PWD")"
+          bash diagnostica/BUILD_SWOS.sh 2>&1 | tee ci-results/build.log
+          test -s SWOS_Expanded.exe
+          sha256sum SWOS_Expanded.exe | tee ci-results/exe.sha256
+      - name: Upload QA logs and compiled executable if produced
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swos-qa-${{ github.sha }}
+          path: |
+            ci-results/
+            SWOS_Expanded.exe
+          if-no-files-found: warn
+          retention-days: 7

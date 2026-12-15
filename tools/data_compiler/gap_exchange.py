@@ -11,6 +11,7 @@ from matrix_storage import read_matrix, plan_matrix, encode
 from research_checkpoint import writer_lock, recover, publish, replace
 from verified_inputs import value_digest
 from normalize import match_limit_values
+import legacy_dossier
 
 SCHEMA = 'SWOS_GAP_ANSWERS_V1'
 FIELDS = ('name','identity','participants','format','regulation','movement',
@@ -213,7 +214,7 @@ def prepare(root,country,apply=False):
     cache=root/'tools/competition_research/cache/strict_online'
     journal=cache/'publication_pending.json'
     def process():
-        if not config.is_file() and not ap.is_file():
+        if not dp.is_file() and not ap.is_file() and not config.is_file():
             return {},0
         matrix=read_matrix(mp)
         rows=[r for r in matrix['rows'] if r['world']=='2627' and r['technicalIdentity'].get('country')==country]
@@ -221,7 +222,18 @@ def prepare(root,country,apply=False):
         dossier=json.loads(raw.decode('utf-8-sig')) if raw is not None else {'country':country,'world':'2627'}
         if dossier.get('country')!=country or dossier.get('world')!='2627':
             raise ValueError('Dossier scope mismatch')
-        converted=legacy_audits(country,dossier,json.loads(config.read_text(encoding='utf-8-sig')),rows) if config.is_file() else {}
+        # Structural discovery always runs. The older pointer map is only an
+        # optional explicit disambiguation of already reviewed historical sources.
+        mapping=json.loads(config.read_text(encoding='utf-8-sig')) if config.is_file() else None
+        converted=legacy_audits(country,dossier,mapping,rows) if mapping else {}
+        covered=[path for spec in (mapping or {}).get('competitions',[]) for path in spec['values'].values()]
+        auto=legacy_dossier.discover(country,dossier,rows,covered)
+        bound={i for i,_ in converted.values() if i is not None}
+        for target,(rid,audit) in auto.items():
+            if rid in bound:
+                audit['legacyBindingStatus']='EXPLICIT_EXISTING_CROSSWALK_PRESERVED'
+                rid=None
+            converted[target]=(rid,audit)
         for a in answers(ap,country):
             target=a['target']
             if target not in converted:
@@ -236,8 +248,15 @@ def prepare(root,country,apply=False):
                     target=mapped[0]
                 else:
                     old=row.get('pilotResearchAudit')
-                    if old is None or old.get('legacyConversionId')!=target:
-                        raise ValueError('TXT needs an edition-reviewed audit or explicit mapping: '+target)
+                    if old is None:
+                        # Row N is already an exact canonical competition key.
+                        # The response supplies its edition, never a new native ID.
+                        old={'name':row['name'],'country':country,'world':'2627','season':a['edition'],
+                             'category':row['technicalIdentity']['category'],'legacyConversionId':target,
+                             'scope':'RESEARCH_ONLY_NOT_RUNTIME_OR_JULY1_MEMBERSHIP',
+                             'fields':{k:states(row).get(k,'?') for k in FIELDS},'sources':[]}
+                    elif old.get('legacyConversionId')!=target:
+                        raise ValueError('Existing reviewed audit must be used by its exact target')
                     converted[target]=(rid,deepcopy(old))
             add_answer(converted[target][1],a)
         if not converted:
@@ -255,7 +274,13 @@ def prepare(root,country,apply=False):
                 for a in previous[0].get('gapAnswerEvidence',[]):
                     add_answer(audit,a)
             if rid is not None:
-                attach(unique(rows,lambda r:r['row']==rid),audit)
+                row=unique(rows,lambda r:r['row']==rid)
+                if label.startswith('legacy:') and (row.get('pilotResearchAudits') or
+                        (row.get('pilotResearchAudit') and row['pilotResearchAudit'].get('legacyConversionId')!=label)):
+                    audit['legacyBindingStatus']='EXISTING_REVIEWED_AUDIT_PRESERVED'
+                    converted[label]=(None,audit)
+                else:
+                    attach(row,audit)
         dossier['pilotResearchAudits']=unrelated+[a for _,a in converted.values()]
         pending={}
         data=encode(dossier)
@@ -281,12 +306,23 @@ def gap_log(root,country,converted,results=()):
            '# DATA_MISSING = cercare; CONVERSION_OR_VALIDATION = dati presenti; MODULE_UNSUPPORTED = codice.']
     mapped={i for i,_ in converted.values() if i is not None}
     for target,(rid,audit) in converted.items():
-        lines.append('# '+target+' | edizione '+audit['season']+' | riga '+str(rid))
+        lines.append('# '+target+' | '+audit['name']+' | edizione '+audit['season']+' | riga '+str(rid))
+        if audit.get('legacyBindingStatus'):
+            lines.append('# '+audit['legacyBindingStatus'])
+        if audit.get('legacyConversionConflict'):
+            lines.append('# CONVERSION_OR_VALIDATION | '+audit['legacyConversionConflict'])
         for field in FIELDS:
             st=audit['fields'].get(field,'?')
-            if st in ('V','NA'):
+            if st=='NA':
                 continue
-            kind='CONVERSION_OR_VALIDATION' if field in audit else 'DATA_MISSING_OR_UNKNOWN'
+            if st=='V' and field not in audit and field in ('name','identity'):
+                continue
+            if rid is None and target.startswith('legacy:'):
+                kind='SCOPE_OR_BINDING_REVIEW'
+            elif field in audit or st=='V':
+                kind='CONVERSION_OR_VALIDATION'
+            else:
+                kind='DATA_MISSING_OR_UNKNOWN'
             lines.append('# %s | %s | %s | %s'%(target,field,st,kind))
         if rid is None:
             lines.append('# CONVERSION_OR_VALIDATION | binding/crosswalk nativo non risolto')
@@ -324,12 +360,13 @@ def bulk(root,country):
     if meta.get('researchYear',2026)!=2026 or meta.get('storage') not in (None,STORAGE):
         raise ValueError('Invalid research manifest')
     own=shard.get('efemResearch',{}) if meta.get('storage')==STORAGE else meta.get('efemResearch',{}).get(country,shard.get('efemResearch',{}))
-    cp=SimpleNamespace(data={'efemResearch':{country:own}})
+    cp=SimpleNamespace(data={'efemResearch':{country:own},'efemQueryStatus':meta.get('efemQueryStatus',{})})
     return worklist(cp,country,target['name'],target,out,target_aliases(root),root=root)
 
 
 def selftest():
     from tempfile import TemporaryDirectory
+    legacy_dossier.selftest()
     identity={'world':'2627','country':'XXX','category':'LEAGUE_DIVISION','id':'x','detail':'div1'}
     row={'row':1,'technicalIdentity':identity,'calendarCompilerInput':{'selector':{'country':1,'division':0}}}
     audit={'season':'2026','legacyConversionId':'A','fields':{'regulation':'P'},'regulation':{'match':{'bench':7}}}

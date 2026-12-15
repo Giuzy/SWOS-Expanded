@@ -661,9 +661,6 @@ def derive(row):
         r = row['ceDefinitionCompilerInput']
         return {'values': {k: v for k, v in r.items() if k != 'sources'}, 'sources': r.get('sources') or [],
                 'unmapped': {}, 'research': {}, 'structures': ['ceDefinitionCompilerInput'], 'league': False}
-    if row.get('pilotResearchAudits') or row.get('pilotResearchAudit'):
-        return _reviewed_audits(row.get('pilotResearchAudits') or row.get('pilotResearchAudit'),
-                                row.get('operationalFields', row.get('fields')))
     st = [k for k in LEAGUE_STRUCTURES if k in row]
     if row.get('seededCupResearchInput'):
         vals, un, src = _seeded_cup(row['seededCupResearchInput'])
@@ -672,6 +669,9 @@ def derive(row):
         vals, un, src = _cup(row['cupResearchInput'])
         return {'values': vals, 'sources': src, 'unmapped': un, 'research': {}, 'structures': ['cupResearchInput'] + st,
                 'league': False}
+    if row.get('pilotResearchAudits') or row.get('pilotResearchAudit'):
+        return _reviewed_audits(row.get('pilotResearchAudits') or row.get('pilotResearchAudit'),
+                                row.get('operationalFields', row.get('fields')))
     return {'values': {}, 'sources': [], 'unmapped': {}, 'research': {}, 'structures': st, 'league': bool(st)}
 
 

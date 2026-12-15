@@ -136,6 +136,23 @@ def compile_packet(p, contract, approved_partial=()):
                    ', '.join('%s=%s' % (f, st.get(f)) for f in missing))
         return res
     f = p['fields']
+    # A cup may have a separately reviewed movement field that says exactly
+    # the same thing as its successor graph. It has no league-table dependency.
+    # Treat only exact coverage as usable, never silently drop another rule.
+    from verified_inputs import same_value
+    movement=f.get('movement',{})
+    mv=movement.get('value')
+    if isinstance(mv,dict) and set(mv)=={'next_entrants'}:
+        pv=f.get('participants',{}).get('value')
+        qv=f.get('qualification',{}).get('value')
+        covered=any(isinstance(v,dict) and 'next_entrants' in v and
+                    same_value(v['next_entrants'],mv['next_entrants']) and st.get(k)=='PUBLISHABLE'
+                    for k,v in (('participants',pv),('qualification',qv)))
+        if covered and movement.get('state')=='V' and not movement.get('unmapped'):
+            st['movement']='PUBLISHABLE'
+        elif movement.get('state')=='V':
+            res.update(status='BLOCKED',reason='movement successor graph missing or differs from reviewed access')
+            return res
     # A V research field with no executable value is a normalization gap,
     # even when it is not one of the minimum structural fields. Never drop
     # a verified sporting rule merely because the remaining graph compiles.
@@ -406,6 +423,14 @@ def selftest():
         else:raise AssertionError('typed conflict accepted')
     # Source NA does not become an artificial requirement.
     assert compile_packet(pk(movement={'state':'NA'}), contract)['status'] == 'READY'
+    routes=[{'source':'CUP_WINNER','competition':99000001}]
+    movement={'state':'V','sources':src,'matrixState':'V','value':{'next_entrants':routes}}
+    qualification={'state':'V','sources':src,'value':{'next_entrants':routes}}
+    p=pk(movement=movement,qualification=qualification)
+    r=compile_packet(p,contract)
+    assert r['status']=='READY' and r['definition']['next_entrants']==routes and r['fields']['movement']=='PUBLISHABLE',r
+    p['fields']['movement']['value']={'next_entrants':[{'source':'CUP_WINNER','competition':99000002}]}
+    assert compile_packet(p,contract)['status']=='BLOCKED'
     r2 = compile_packet(pk(calendar={'state': 'P', 'sources': src, 'value': {}}), contract)
     assert r2['status'] == 'BLOCKED' and 'calendar=PARTIAL_NOT_APPROVED' in r2['reason']
     r3 = compile_packet(pk(format={'state': 'V', 'sources': src, 'value': {'phases': [{'kind': 'KNOCKOUT', 'teleport': 1}]}}), contract)

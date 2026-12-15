@@ -600,7 +600,12 @@ def _cup_projection(root,row,audit):
             # This route is merged with participants, once.
             values[field]={'next_entrants':deepcopy(obj['next_entrants'])}
         elif state!='NA':
-            _need(False,field+': applicability or exact rule missing')
+            # For an ordinary cup a wholly absent movement field is not a
+            # second sporting route. Exact verified successor access above is
+            # sufficient; an asserted or partially supplied promotion rule is not.
+            optional = (field=='movement' and state in ('?','I') and
+                        audit.get('category') in ('NATIONAL_CUP','LEAGUE_CUP','SUPERCUP_OR_INTERCONTINENTAL'))
+            _need(optional,field+': applicability or exact rule missing')
     for field in ('table','draw','evolution','july1','seasonChange'):
         obj=audit.get(field)
         if field=='seasonChange':
@@ -720,8 +725,30 @@ def _league_projection(root,row,audit):
         if 'squad_limits' in reg:
             independent('squadLimits',lambda:reg['squad_limits'])
     if blockers:row['legacySportBlockers']=blockers
-    if _refs(audit,'movement') and isinstance(audit.get('movement'),dict) and set(audit['movement'])=={'promoted','relegated'}:
-        put_sport('movement',audit['movement'],_refs(audit,'movement'))
+    movement=audit.get('movement')
+    if _refs(audit,'movement') and isinstance(movement,dict):
+        # Typed direct counts and explicitly normalized CE special routes only.
+        # Preserve annual/biennial, average, eligibility or geographic clauses
+        # as unresolved unless the corresponding full family packet exists.
+        allowed={'promoted','relegated','parallelLevel','finals','playout'}
+        if set(movement)<=allowed and {'promoted','relegated'}<=set(movement):
+            try:
+                counts={k:movement[k] for k in ('promoted','relegated')}
+                _need(all(type(n) is int and n>=0 for n in counts.values()),'movement: invalid counts')
+                put_sport('movement',counts,_refs(audit,'movement'))
+                for key in ('parallelLevel','finals','playout'):
+                    if key in movement:
+                        _need(isinstance(movement[key],dict),'movement: invalid '+key)
+                        put_sport(key,movement[key],_refs(audit,'movement'))
+            except (ValueError,TypeError,KeyError) as exc:
+                blockers.append('movement: '+str(exc))
+                # Do not publish a reduced special route or a conflicting count.
+                for field in ('movement','parallelLevel','finals','playout'):
+                    for mapping in ('fields','verification','sources'):
+                        sport[mapping].pop(field,None)
+        elif not audit.get('familyCompilerInput'):
+            blockers.append('movement: conditional/extra clauses require exact CE family route; not reduced to counts')
+    if blockers:row['legacySportBlockers']=blockers
     if sport['fields']:
         row['sportCompilerInput']=sport
     else:
@@ -923,10 +950,8 @@ def operational_row(root,row,audit=None):
                 refs+=_refs(audit,'name')+_refs(audit,'identity')
             else:
                 refs+=_refs(audit,field)
-        # Existing compiler has no value-bearing movement field in the merge
-        # set: successor sources are already in participants; retain proof.
-        if 'movement' in values:
-            values.pop('movement')
+        # A reviewed movement consisting solely of the same successor graph
+        # is retained for exact comparison by compile_ce (no second writer).
         # Existing matrix field verification is preserved, except exact new V
         # claims with source evidence; no P/I to V inferred from mere presence.
         states=dict(row.get('operationalFields',row.get('fields',{})))
@@ -985,6 +1010,15 @@ def operational_selftest():
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
         bad=deepcopy(audit);bad['fields']['qualification']='P'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
+        successor=deepcopy(audit)
+        successor['movement']=deepcopy(successor['qualification'])
+        successor['fields']['movement']='V'
+        result=operational_row(root,row,successor)['ceDefinitionCompilerInput']
+        assert result['movement']['next_entrants']==result['participants']['next_entrants']
+        successor['movement']['next_entrants'][0]['league']['division']=1
+        assert 'ceDefinitionCompilerInput' not in operational_row(root,row,successor)
+        optional=deepcopy(audit);optional['fields']['movement']='?'
+        assert 'ceDefinitionCompilerInput' in operational_row(root,row,optional)
         bad=deepcopy(audit);bad['season']='2026'
         assert 'ceDefinitionCompilerInput' not in operational_row(root,row,bad)
         history=deepcopy(audit)

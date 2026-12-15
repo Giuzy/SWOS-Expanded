@@ -71,6 +71,8 @@ def relegations(row, docs_root):
     """(R, where) from a research row with movement V, or (None, reason)."""
     if not row:
         return None, 'no research row for the division'
+    if row.get('familyCompilerInput'):
+        return None,'movement: reviewed family graph owns exchange; no simple pool inference'
     # Reuse the reviewed sport packet from the existing league compiler,
     # including read-time dossier/TXT projection. Counts are not proof of
     # a simple pool route if additional movement rules are present.
@@ -87,12 +89,35 @@ def relegations(row, docs_root):
             all(type(v) is int and v >= 0 for v in move.values()) and
             not any(k in fields for k in ('parallelLevel','playout','finals'))):
         return move['relegated'], 'sportCompilerInput.movement'
+    # A source audit can establish a simple direct bottom movement even
+    # when unrelated calendar fields cannot yet be normalized. It must not
+    # be reduced to a count if a conditional rule or special family exists.
+    audits=row.get('pilotResearchAudits') or row.get('pilotResearchAudit') or []
+    if isinstance(audits,dict):audits=[audits]
+    if audits:
+        from legacy_dossier import _refs
+        moves=[]
+        for a in audits:
+            m=a.get('movement') if isinstance(a,dict) else None
+            if (not isinstance(a,dict) or a.get('world')!='2627' or a.get('country')!=tid.get('country')
+                    or a.get('category')!='LEAGUE_DIVISION' or a.get('season') not in ('2026','2026/27')
+                    or not _refs(a,'movement') or not isinstance(m,dict)
+                    or set(m)!={'promoted','relegated'} or
+                    not all(type(v) is int and v>=0 for v in m.values())):
+                return None,'movement: source clauses/identity not normalized as simple direct exchange'
+            moves.append(m)
+        if all(m==moves[0] for m in moves):
+            return moves[0]['relegated'],'reviewed exact audit direct movement'
+        return None,'conflicting reviewed movement audits'
     st = (row.get('operationalFields') or {}).get('movement') or (row.get('fields') or {}).get('movement')
     if st != 'V':
         return None, 'movement=%s (not V)' % st
-    rev = ((row.get('ceDefinitionCompilerInput') or {}).get('movement') or {}).get('relegated')
+    normalized = (row.get('ceDefinitionCompilerInput') or {}).get('movement') or {}
+    rev = normalized.get('relegated') if isinstance(normalized,dict) else None
     if type(rev) is int:
-        return rev, 'ceDefinitionCompilerInput'
+        if set(normalized)<={'promoted','relegated','playout'}:
+            return rev, 'ceDefinitionCompilerInput'
+        return None,'movement: additional clauses must be compiled as a family'
     try:
         sheet = json.loads((docs_root / row['inventoryPath']).read_text(encoding='utf-8'))
     except (OSError, KeyError, ValueError):
@@ -180,7 +205,10 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                     if len(rows) != 1:
                         raise ValueError('no explicit calendar division')
                     row = rows[0]
-                    existing = [c for c in bp['clubs'] if c['country']==country and c['home_pyramid_division']==d]
+                    selected=pyr[0].get('pool_keys',[])
+                    if not isinstance(selected,list) or not all(isinstance(k,str) for k in selected) or len(set(selected))!=len(selected):
+                        raise ValueError('invalid explicit native pool list')
+                    existing = [c for c in bp['clubs'] if c['country']==country and c['home_pyramid_division']==d and c['key'] in selected]
                     shared = {c['key'] for c in existing if
                               c.get('identity_status') in ('REAL_NAME_REAL_PLAYERS','REAL_NAME_TEST_PLAYERS') and
                               c.get('name') and c.get('native_name') and c.get('administrative_test') is False}
@@ -202,7 +230,7 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                         report.append((tag,direct,'ALREADY_CURRENT',
                                        '%d explicit real pool clubs in native/shared storage; no new sporting certification' % len(keys)))
                         continue
-                    if type(r) is not int or not 1<=r<=15 or type(pairs) is not int or not 0<=pairs<=8 or r+pairs>min(16,len(keys)):
+                    if type(r) is not int or not 1<=r<=15 or type(pairs) is not int or not 0<=pairs<=8 or r+pairs>min(16,len(keys)) or r+pairs>=dv['teams']:
                         raise ValueError('verified direct/play-out movement or eligible capacity missing')
                     if pairs and (not row.get('playout') or 1+len(row['playout'].get('additional_pairs') or [])!=pairs):
                         raise ValueError('explicit play-out config missing')
@@ -227,6 +255,9 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
             if pairs > 8:
                 report.append((tag, r, 'NOT_CONNECTED', 'CE supports up to 8 play-out pairs per division (%d declared)' % pairs))
                 continue
+            if r + pairs >= dv['teams']:
+                report.append((tag,r,'BLOCKED','movement exhausts the division'))
+                continue
             if r + pairs > 16 or r > 15:
                 report.append((tag, r, 'NOT_CONNECTED', 'CE pool holds up to 16 clubs (direct 1..15 + play-out pairs)'))
                 continue
@@ -238,6 +269,19 @@ def plan(leagues, calendar, pools, code_of, research_rows=None, docs_root=None, 
                 continue
             row = rows[0]
             existing = [c for c in bp['clubs'] if c['country'] == country and c['home_pyramid_division'] == d]
+            # An explicit existing pyramid list defines its own universe.
+            # Unrelated reserved records in the same country/division must not
+            # be swept into it or block it merely because another list is incomplete.
+            if pyr:
+                selected=pyr[0].get('pool_keys',[])
+                if not isinstance(selected,list) or not all(isinstance(k,str) for k in selected) or len(set(selected))!=len(selected):
+                    report.append((tag,r,'CONFLICT','invalid explicit pool list'))
+                    continue
+                existing=[c for c in existing if c['key'] in selected]
+            elif sum(1 for other_lg in leagues['leagues'] if other_lg['comp'].get('type')==0
+                     and other_lg['comp']['team_number']==country and d<len(other_lg['divisions']))>1:
+                report.append((tag,r,'CONFLICT','shared division index: explicit pyramid pool list required'))
+                continue
             if pairs and 'playout' not in row:
                 report.append((tag, r, 'NOT_CONNECTED', 'play-out declared but the division has no `playout` config'))
                 continue
@@ -364,6 +408,19 @@ def selftest():
     explicit['countries'] = [{'country':99,'pyramids':[{'comp_id':7,'division':2,'pool_keys':['99:12','99:13']}]}]
     c, b, rep = plan(leagues, cal, explicit, {99:'XXX'}, research_rows={('_x',2):mv(2)})
     assert rep[0][2]=='PLANNED' and b==explicit
+    isolated=copy.deepcopy(explicit)
+    isolated['clubs'][0]['administrative_test']=True
+    c,b,rep=plan(leagues,cal,isolated,{99:'XXX'},research_rows={('_x',2):mv(2)})
+    assert rep[0][2]=='PLANNED' and b==isolated
+    isolated['clubs'][1]['administrative_test']=True
+    c,b,rep=plan(leagues,cal,isolated,{99:'XXX'},research_rows={('_x',2):mv(2)})
+    assert rep[0][2]=='BLOCKED' and c==cal
+    audit={'country':'XXX','world':'2627','season':'2026/27','category':'LEAGUE_DIVISION',
+           'fields':{'movement':'V'},'movement':{'promoted':1,'relegated':2},'sources':['https://example.org/rules']}
+    source_row={'world':'2627','technicalIdentity':{'country':'XXX'},'pilotResearchAudit':audit}
+    assert relegations(source_row,None)[0]==2
+    audit['movement']['criterion']='average'
+    assert relegations(source_row,None)[0] is None
     explicit['countries'][0]['pyramids'].append({'comp_id':8,'division':2,'pool_keys':['99:12']})
     c, b, rep = plan(leagues, cal, explicit, {99:'XXX'}, research_rows={('_x',2):mv(2)})
     assert c==cal and b==explicit and rep[0][2]=='CONFLICT'

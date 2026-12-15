@@ -141,10 +141,6 @@ def assign_ids(chosen):
             f['idError'] = str(e)
             continue
         f['idBasis'] = how
-        pv = (p['fields'].get('participants') or {}).get('value')
-        for src in (pv.get('next_entrants') or []) if isinstance(pv, dict) else []:
-            if src.get('competition') == 'SELF':
-                src['competition'] = v['id']
         if led['ids'].get(key) != before.get(key):
             NEW_IDS[key] = v['id']
 
@@ -177,8 +173,9 @@ def resolve_wildcards(chosen, defs):
 
 
 def resolve_packet_refs(chosen, active=None):
-    """Resolve research packet keys only, never infer a club or competition by name.
-    Forward references are allowed in the same planned transaction."""
+    """Resolve the same exact successor references in every executable field.
+    No name match or alternate simulator; identical claims stay identical.
+    """
     if active is None:
         active = json.loads(compile_ce.CE_FILE.read_text(encoding='utf-8'))['competitions']
     keys = {}
@@ -191,20 +188,38 @@ def resolve_packet_refs(chosen, active=None):
             keys.setdefault(p['identity']['key'], set()).add(v['id'])
     selected = {p['identity']['key'] for _, p in chosen}
     for _, p in chosen:
-        v = (p['fields'].get('participants') or {}).get('value') or {}
-        for src in v.get('next_entrants') or []:
-            if 'competition_ref' not in src:
+        ident = (p['fields'].get('identity') or {}).get('value') or {}
+        def error(message):
+            errors=p.setdefault('_dependencyErrors',[])
+            if message not in errors:errors.append(message)
+        for field in ('participants','qualification','movement'):
+            f=p['fields'].get(field) or {}
+            v=f.get('value')
+            if not isinstance(v,dict) or 'next_entrants' not in v:
                 continue
-            ref = src['competition_ref']
-            matches = keys.get(ref, set()) if isinstance(ref, str) else set()
-            if (not isinstance(ref, str) or not ref.startswith(p['world'] + ':') or
-                    ref == p['identity']['key'] or len(matches) != 1 or 'competition' in src):
-                p.setdefault('_dependencyErrors', []).append('unresolved exact packet reference %r' % ref)
+            routes=v['next_entrants']
+            if not isinstance(routes,list) or any(not isinstance(s,dict) for s in routes):
+                error('invalid successor routes in '+field)
                 continue
-            src['competition'] = next(iter(matches))
-            del src['competition_ref']
-            if ref in selected:
-                p.setdefault('_dependencyRefs', []).append(ref)
+            for src in routes:
+                if src.get('competition') == 'SELF':
+                    if 'competition_ref' in src or type(ident.get('id')) is not int:
+                        error('invalid SELF successor reference')
+                    else:
+                        src['competition']=ident['id']
+                if 'competition_ref' not in src:
+                    continue
+                ref = src['competition_ref']
+                matches = keys.get(ref, set()) if isinstance(ref, str) else set()
+                if (not isinstance(ref, str) or not ref.startswith(p['world'] + ':') or
+                        ref == p['identity']['key'] or len(matches) != 1 or 'competition' in src):
+                    error('unresolved exact packet reference %r' % ref)
+                    continue
+                src['competition'] = next(iter(matches))
+                del src['competition_ref']
+                if ref in selected:
+                    deps=p.setdefault('_dependencyRefs',[])
+                    if ref not in deps:deps.append(ref)
 
 
 def block_unready_refs(chosen, results, actions=None, post_keys=()):
@@ -236,8 +251,15 @@ def packet_ref_selftest():
             'identity': {'value': {'id': ident}},
             'participants': {'value': {'next_entrants': [{'competition_ref': x} for x in refs]}}}}
     a, b = pk('2627:X:1', 1, ['2627:X:2']), pk('2627:X:2', 2)
+    a['fields']['qualification']={'value':{'next_entrants':[{'competition_ref':'2627:X:2'}]}}
+    a['fields']['movement']={'value':{'next_entrants':[{'competition_ref':'2627:X:2'}]}}
     chosen = [(None, a), (None, b)]
     resolve_packet_refs(chosen, [])
+    assert a['fields']['qualification']['value']==a['fields']['participants']['value']==a['fields']['movement']['value']
+    self_ref=pk('2627:X:5',5)
+    self_ref['fields']['qualification']={'value':{'next_entrants':[{'competition':'SELF'}]}}
+    resolve_packet_refs([(None,self_ref)],[])
+    assert self_ref['fields']['qualification']['value']['next_entrants']==[{'competition':5}]
     assert a['fields']['participants']['value']['next_entrants'] == [{'competition': 2}]
     assert a['_dependencyRefs'] == ['2627:X:2']
     rs = [{'key': '2627:X:1', 'status': 'READY'}, {'key': '2627:X:2', 'status': 'BLOCKED'}]
@@ -960,6 +982,8 @@ def main():
     bindings.selftest()
     import promotion_modules
     promotion_modules.selftest()
+    import pools
+    pools.selftest()
     league_target_selftest()
     roster_dependencies.selftest()
     sys.path.insert(0, str(ROOT / 'SWOS_Roster_Research'))

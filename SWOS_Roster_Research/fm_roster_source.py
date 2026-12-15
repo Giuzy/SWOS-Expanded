@@ -414,7 +414,50 @@ def checked_page(pages,cp,code,url,phase):
     cp.update(status,**{key:query_status_record(row,status.get(key))});cp.save()
     return dom
 
-def approved_research_targets(root):
+def dossier_research_targets(root,refs,only=None):
+    """Project explicit research-only references to existing dossier labels."""
+    result=[]; dossiers={}
+    for ref in refs:
+        country=ref['country']
+        if not isinstance(country,str) or not re.fullmatch(r'[A-Z]{3}',country):
+            raise ValueError('Invalid dossier research country')
+        if only is not None and country!=only:continue
+        if country not in dossiers:
+            path=root/'SWOS_Roster_Research/results_2627/competition_candidates'/(country+'.json')
+            dossier=json.loads(path.read_text(encoding='utf-8-sig'))
+            if dossier.get('country')!=country or dossier.get('world')!='2627':
+                raise ValueError('Dossier research scope mismatch: '+country)
+            dossiers[country]=dossier
+        rows=dossiers[country]
+        for key in ref['keys']:
+            if not isinstance(key,str) or not isinstance(rows,dict):
+                raise ValueError('Invalid dossier research section: '+country)
+            rows=rows[key]
+        shape=ref['shape']
+        if shape=='grouped-labels':
+            if not isinstance(rows,dict) or not all(isinstance(v,list) for v in rows.values()):
+                raise ValueError('Invalid grouped research labels: '+country)
+            rows=[name for group in rows.values() for name in group]
+        if not isinstance(rows,list):raise ValueError('Invalid dossier research list: '+country)
+        names=[]
+        for row in rows:
+            if shape in ('labels','grouped-labels'):
+                name=row
+            elif shape=='first-column' and isinstance(row,list) and row:
+                name=row[0]
+            elif shape=='label-region' and isinstance(row,list) and len(row)==2 and all(isinstance(v,str) and v.strip() for v in row):
+                name=row[0]+' ('+row[1]+')'
+            else:raise ValueError('Invalid dossier research row: '+country)
+            if not isinstance(name,str) or not name.strip():
+                raise ValueError('Invalid dossier research label: '+country)
+            names.append(name)
+        if len(names)!=ref['count'] or len({norm(name) for name in names})!=len(names):
+            raise ValueError('Dossier research count/identity mismatch: '+country+' '+ref['group'])
+        result.extend({'country':country,'name':name,'group':ref['group']} for name in names)
+    return result
+
+
+def approved_research_targets(root,only=None):
     path=root/"docs/competition_research/ROSTER_RESEARCH_TARGETS.json"
     if not path.exists():return {},[]
     doc=json.loads(path.read_text(encoding="utf-8-sig"))
@@ -426,7 +469,7 @@ def approved_research_targets(root):
         if not isinstance(number,int) or not re.fullmatch(r"[A-Z]{3}",row["country"]) or not re.fullmatch(r"[A-Z0-9_]+[.]json",row["file"]) or number in files:
             raise ValueError("Invalid research native file mapping")
         files[number]=row
-    candidates=doc["candidates"]
+    candidates=doc["candidates"]+dossier_research_targets(root,doc.get("candidateSources",[]),only)
     keys=set()
     for row in candidates:
         key=(row["country"],norm(row["name"]))
@@ -435,12 +478,12 @@ def approved_research_targets(root):
         keys.add(key)
     return files,candidates
 
-def plan(root,out,national,index):
+def plan(root,out,national,index,only=None):
     from native_roster_scope import national_scope
     manifest=root/"data_json/worlds/2627/competitions/team_files.json"
     _,associations=national_scope(national,json.loads(manifest.read_text(encoding="utf-8-sig")) if manifest.is_file() else {})
     byfile=defaultdict(set,associations)
-    research_files,research_candidates=approved_research_targets(root)
+    research_files,research_candidates=approved_research_targets(root,only)
     countries={n["fifa"]:{"name":n["source"]["name"],"targets":{}} for n in national}
     for matches in index.values():
         for v in matches.values():
@@ -622,6 +665,24 @@ def acquire(root,out,national,index,cp,only=None,budget=150,refresh=False,report
 
 def selftest():
     from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as td:
+        root=Path(td)
+        folder=root/'SWOS_Roster_Research/results_2627/competition_candidates'
+        folder.mkdir(parents=True)
+        dossier={'country':'PAR','world':'2627','table':[['One',1],['Two',2]],
+                 'groups':{'A':['Three']},'pairs':[['Four','North'],['Four','South']]}
+        (folder/'PAR.json').write_text(json.dumps(dossier),encoding='utf-8')
+        refs=[{'country':'PAR','keys':[key],'shape':shape,'count':count,'group':'G'}
+              for key,shape,count in (('table','first-column',2),('groups','grouped-labels',1),('pairs','label-region',2))]
+        assert [x['name'] for x in dossier_research_targets(root,refs,'PAR')]==['One','Two','Three','Four (North)','Four (South)']
+        assert dossier_research_targets(root,refs,'ITA')==[]
+        try:dossier_research_targets(root,[dict(refs[0],count=3)])
+        except ValueError:pass
+        else:raise AssertionError('Changed dossier cardinality accepted')
+        (folder/'PAR.json').write_text(json.dumps(dict(dossier,world='9697')),encoding='utf-8')
+        try:dossier_research_targets(root,refs)
+        except ValueError:pass
+        else:raise AssertionError('Foreign world dossier accepted')
     url="https://fminside.net/clubs/9-fm-27/123-palm"
     html='<title>Palm FM27</title><img src="/123_club.png"><dl><dt>Training facilities</dt><dd>Basic · 25</dd><dt>Transfer budget</dt><dd>0</dd></dl><p>Recommended formation: 4-2-3-1</p><table><tr><th>CA / PA</th><th>Player</th><th>Positions</th><th>Age</th><th>Contract</th><th>Wage</th><th>Value</th><th>Status</th></tr><tr><td>29 <img src="atom.svg"></td><th><a href="/players/9-fm-27/456-low">Brendan Low<br>Australia · First team</a></th><td>DL</td><td>25</td><td>Sept 2026</td><td>0 pw</td><td>Unknown</td><td>Available</td></tr></table>'
     d=DOM(html).root;r=club_page(d,url,{"name":"Palm","fields":{}})

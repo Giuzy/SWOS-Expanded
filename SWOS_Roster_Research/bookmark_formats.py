@@ -141,8 +141,18 @@ def fill_fm_gaps(cp,code,out,target,aliases=None):
     prior=old_fm_facts(out,cp,code)
     for cid in sorted(allowed):reuse_facts(batch,code,cid,clubs[cid][1],[],prior)
     updated=batch.data['efemResearch'][code]
+    additions=[]
+    for cid in sorted(allowed):
+        key='clubs:'+cid
+        for field in sorted(updated[key].get('fields',{})):
+            if not present(selected(own[key],field)) and present(selected(updated[key],field)):
+                additions.append((cid,clubs[cid][1],field))
     if updated!=own:cp.update(cp.ensure(cp.data,'efemResearch',{}),**{code:updated})
     cp.save(force=True)
+    for cid,name,field in additions:
+        print('FM GAP FILLED',code,cid,name,field,flush=True)
+    print('RESULT FM GAP FILL',code,'new fields',len(additions),'clubs',len({x[0] for x in additions}),flush=True)
+    return len(additions)
 
 
 def selftest():
@@ -168,11 +178,11 @@ def selftest():
         assert r['bookmarkEvidence']['club']['ca']==78 and 'ca' not in r['fields']
         assert base+'clubs/43-beta' not in records
         assert selected(cp.data['efemResearch']['JOR']['clubs:42'],'wageBudget') is None
-        fill_fm_gaps(cp,'JOR',out,target)
+        assert fill_fm_gaps(cp,'JOR',out,target)==1
         assert selected(cp.data['efemResearch']['JOR']['clubs:42'],'wageBudget')=='£500'
         assert selected(cp.data['efemResearch']['JOR']['clubs:42'],'ca')=='120'
         prior=deepcopy(cp.data)
-        merge_fmblog(cp,'JOR','Jordan',obj,'sha',out,target);fill_fm_gaps(cp,'JOR',out,target)
+        merge_fmblog(cp,'JOR','Jordan',obj,'sha',out,target);assert fill_fm_gaps(cp,'JOR',out,target)==0
         assert cp.data==prior
         try:merge_fmblog(cp,'ITA','Italy',obj,'sha',out,target)
         except ValueError:pass

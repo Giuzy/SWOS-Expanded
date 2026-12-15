@@ -1099,7 +1099,8 @@ def bookmark_workflow(a=None):
         return 0
     heading('PREFERITI / LACUNE - '+country)
     ui('Solo club del catalogo selezionato. Originali JSON/GZIP conservati.')
-    ui('Ricerca automatica degli archivi JSON/GZIP dei preferiti nel repository.')
+    ui('Ricerca automatica archivi JSON/GZIP: docs/swos rose (priorita), poi resto del repository.')
+    ui('EFEM, FM Blog e altri formati supportati riconosciuti per schema e paese, non per nome.')
     cmd=[sys.executable,'-u',str(ROOT/'SWOS_Roster_Research/collect_names.py'),
          '--bookmark-gaps','--country',country,'--restart-from-json']
     heading('IMPORTAZIONE OFFLINE E LACUNE '+country)

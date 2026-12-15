@@ -46,6 +46,46 @@ def title(record):
     return str(record.get('title','')).split(' - Football Manager',1)[0].strip()
 
 
+def catalogue_scope(obj):
+    """Explicit male national catalogue exported even from an individual club page."""
+    if obj.get('schema')!='EFEM_NATION_CLUBS_V1' or not obj.get('catalogueSource'):
+        return None
+    url=obj['catalogueSource']; country=obj.get('catalogueCountry'); ident=obj.get('catalogueNationId')
+    if not isinstance(url,str) or not isinstance(country,str) or not country.strip() or not isinstance(ident,str) or not ident.isdigit():
+        raise ValueError('Invalid EFEM catalogue scope')
+    p=urlsplit(url); q=parse_qs(p.query)
+    if (p.scheme!='https' or p.hostname not in ('efem.club','www.efem.club') or p.username or p.password or
+        p.port not in (None,443) or p.path.rstrip('/')!='/clubs' or
+        [x.casefold() for x in q.get('gender',[])]!=['male'] or
+        len(q.get('filters',[]))!=1 or not q['filters'][0].startswith('nation.c.') or
+        norm(q['filters'][0][9:])!=norm(country) or norm(title(obj))!=norm(country) or obj.get('edition')!=VERSION):
+        raise ValueError('Invalid EFEM national male catalogue')
+    return country,ident
+
+
+def catalogue_target_name(row):
+    """Exporter may concatenate two identical display labels in the same row."""
+    name=' '.join(str(row.get('name') or '').split()); words=name.split(); half=len(words)//2
+    if half and len(words)==2*half and words[:half]==words[half:]:
+        name=' '.join(words[:half])
+    return name
+
+
+def catalogue_target_rows(obj,scope):
+    country,ident=scope
+    result={}
+    for row in obj.get('targets',[]):
+        if not isinstance(row,dict):raise ValueError('Invalid EFEM catalogue target')
+        cid=str(row.get('id','')); url=row.get('url',''); name=catalogue_target_name(row)
+        if (not name or uid(url,'clubs')!=cid or str(row.get('countryId'))!=ident or
+            norm(row.get('country'))!=norm(country) or str(row.get('gender','')).casefold()!='male' or
+            row.get('patch') not in (None,VERSION)):
+            raise ValueError('Invalid EFEM catalogue target scope: '+cid)
+        if cid in result and result[cid]!=row:raise ValueError('Conflicting EFEM catalogue target: '+cid)
+        result[cid]=row
+    return result
+
+
 def header_key(text):
     return ' '.join(re.sub('[↕↑↓]','',str(text)).lower().split())
 
@@ -230,7 +270,10 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
     out=Path(out);nation=uid(obj.get('source',''),'nations');national='clubs' in obj
     if national and nation and (str(obj.get('nationId',nation))!=nation or norm(title(obj))!=norm(country)):
         raise ValueError('Archivio nazionale non corrisponde allo Stato selezionato')
-    if national and not nation and not uid(obj.get('source',''),'clubs'):
+    scope=catalogue_scope(obj)
+    if scope and norm(scope[0])!=norm(country):
+        raise ValueError('Archivio nazionale non corrisponde allo Stato selezionato')
+    if national and not scope and not nation and not uid(obj.get('source',''),'clubs'):
         raise ValueError('Origine archivio non riconosciuta')
     target=scoped_target(target);aliases=aliases or {}
     own=deepcopy(cp.data.get('efemResearch',{}).get(code,{}));batch=Batch({'efemResearch':{code:own}})
@@ -241,7 +284,12 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         if cid in clubs and not matches_name(clubs[cid][1],name,code):bad_clubs.add(cid);continue
         clubs[cid]=(url,name,values);crest=crest_candidate(cell,cid,name)
         if crest:crests[cid]=crest
-    if national and nation:
+    if scope:
+        for cid,t in catalogue_target_rows(obj,scope).items():
+            values=t.get('listingMetrics') or {}
+            vals={k:v for k,value in values.items() if k in CLUB_FIELDS and (v:=valid_value(k,value)) is not None}
+            clubs[cid]=(t['url'],catalogue_target_name(t),vals)
+    elif national and nation:
         for t in obj.get('targets',[]):
             cid=str(t.get('id',''));url=t.get('url','');name=t.get('name','')
             if uid(url,'clubs')==cid and present(name):clubs.setdefault(cid,(url,name,{}))
@@ -252,8 +300,15 @@ def merge_archive(cp,code,country,obj,sha,out,target,root=None,aliases=None):
         head=club_header(c)
         if (head is not None and not country_matches(head,country)) or (head is None and cid not in clubs):
             notes.append('Paese del club non corrispondente/non esposto: '+name);continue
+        if scope and cid not in clubs:
+            notes.append('Club non presente nel catalogo nazionale esportato '+cid);continue
         if cid in clubs and not matches_name(clubs[cid][1],name,code):
-            notes.append('Conflitto nome club '+cid);continue
+            # Same validated source UID: allow only the conventional Club prefix
+            # in a full profile title. No cross-UID aliases or fuzzy matching.
+            short=re.sub(r'^Club\s+','',name,flags=re.I)
+            if not scope or not matches_name(clubs[cid][1],short,code):
+                notes.append('Conflitto nome club '+cid);continue
+        if scope and cid in clubs:name=clubs[cid][1]
         vals=explicit_fields(pages(c,'Overview')+pages(c,'Infrastructure'),CLUB_MAP)
         old=clubs.get(cid,('','',{}))[2];clubs[cid]=(url,name,dict(old,**vals))
         imgs=list(c.get('crestCandidates',[]))
@@ -645,6 +700,31 @@ def selftest():
         except ValueError:pass
         else:raise AssertionError('duplicate gap key accepted')
         assert cp.data==prior
+        modern={'schema':'EFEM_NATION_CLUBS_V1','edition':VERSION,
+                'source':c1,'title':'Jordan - Football Manager 27',
+                'catalogueSource':'https://efem.club/clubs?filters=nation.c.jordan&gender=Male',
+                'catalogueCountry':'Jordan','catalogueNationId':'117',
+                'targets':[{'id':'42','url':c1,'name':'Alpha Alpha','country':'Jordan',
+                            'countryId':'117','gender':'male','listingMetrics':{'reputation':'60'}},
+                           {'id':'43','url':c2,'name':'Beta','country':'Jordan',
+                            'countryId':'117','gender':'male'}],
+                'clubs':[dict(club,title='Club Alpha - Football Manager 27',sections={'Infrastructure':club['sections']['Infrastructure']})]}
+        scope=catalogue_scope(modern)
+        assert scope==('Jordan','117') and catalogue_target_name(modern['targets'][0])=='Alpha'
+        current=TestCP({})
+        merge_archive(current,'JOR','Jordan',modern,'modern',out,
+                      {'targets':{'research:a':{'name':'Alpha'},'research:b':{'name':'Beta'}}})
+        assert set(current.data['efemResearch']['JOR'])=={'clubs:42','clubs:43'}
+        assert selected(current.data['efemResearch']['JOR']['clubs:42'],'training')=='68'
+        assert selected(current.data['efemResearch']['JOR']['clubs:42'],'reputation')=='60'
+        assert selected(current.data['efemResearch']['JOR']['clubs:43'],'name')=='Beta'
+        old_current=deepcopy(current.data)
+        for k,v in (('gender','female'),('countryId','999'),('country','Brazil')):
+            wrong=deepcopy(modern);wrong['targets'][0][k]=v
+            try:merge_archive(current,'JOR','Jordan',wrong,'bad',out,{'targets':{'research:a':{'name':'Alpha'}}})
+            except ValueError:pass
+            else:raise AssertionError('foreign or female catalogue target accepted')
+        assert current.data==old_current
         # No catalogue candidate may override an active target scope.
         assert set(scoped_target(target)['targets'])=={'native:a'}
     print('PASS EFEM bookmark: scope, partial archive, profile, GZIP, field gap, no-op, edition and source guards')

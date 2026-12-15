@@ -575,7 +575,7 @@ def main(baseline=None):
             from bookmark_discovery import archive_paths, archive_for_country
             from efem_roster_source import plan, target_aliases
             import zlib
-            countries=plan(root,OUT,national,index)
+            countries=plan(root,OUT,national,index,only=args.country)
             if args.country not in countries:raise ValueError("Unknown country "+args.country)
             target=scoped_target(countries[args.country]);country=target["name"]
             aliases=target_aliases(root)

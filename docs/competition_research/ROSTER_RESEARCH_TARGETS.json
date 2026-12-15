@@ -110,5 +110,60 @@
       "name": "Amora",
       "group": "LOWER_POOL"
     }
+  ],
+  "candidateSources": [
+    {
+      "country": "PAR",
+      "group": "INTERMEDIA_2026",
+      "keys": [
+        "intermediaAndHonorAveragesBlock6_20261209",
+        "intermedia",
+        "derivedTable"
+      ],
+      "shape": "first-column",
+      "count": 16
+    },
+    {
+      "country": "PAR",
+      "group": "METROPOLITANA_2026",
+      "keys": [
+        "metroCutoffAndPrimeraCPoolBlock7_20261209",
+        "metro",
+        "derivedTable"
+      ],
+      "shape": "first-column",
+      "count": 17
+    },
+    {
+      "country": "PAR",
+      "group": "NACIONAL_B_2026",
+      "keys": [
+        "nacionalBPreStartBlock5_20261209",
+        "groups"
+      ],
+      "shape": "grouped-labels",
+      "count": 14
+    },
+    {
+      "country": "PAR",
+      "group": "METRO_POOL_2026",
+      "keys": [
+        "metroCutoffAndPrimeraCPoolBlock7_20261209",
+        "primeraCPool",
+        "members"
+      ],
+      "shape": "labels",
+      "count": 12
+    },
+    {
+      "country": "PAR",
+      "group": "UFI_CUP_RESEARCH_2026",
+      "keys": [
+        "pyramidCrosscheck20261209",
+        "cupUfiEntrants"
+      ],
+      "shape": "label-region",
+      "count": 17
+    }
   ]
 }

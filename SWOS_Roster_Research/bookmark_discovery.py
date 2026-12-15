@@ -5,9 +5,12 @@ import zlib
 import json
 from pathlib import Path
 
-from efem_bookmark import club_header, country_matches, title, uid, norm
+from efem_bookmark import catalogue_scope, club_header, country_matches, title, uid, norm
 from bookmark_formats import SCHEMAS, FM_SCHEMA, SORT_SCHEMA, SORT_STAFF_SCHEMA, fm_matches
 from sortitoutsi_bookmark import matches as sort_matches, known_staff_clubs
+
+# Preferred archive directory, relative to repository root (portable on Windows).
+PREFERRED_ARCHIVES = Path('docs/swos rose')
 
 # Browser-generated names (including Edge's numbered duplicate downloads).
 PREFIXES = ('efem_', 'swos_lacune_', 'swos_gap_worklist_')
@@ -49,7 +52,7 @@ def archive_paths(root):
             if kind is not None or low.startswith(PREFIXES):
                 order=3 if kind=='SWOS_GAP_WORKLIST_V1' or low.startswith(('swos_lacune_','swos_gap_worklist_')) else 2 if kind==SORT_STAFF_SCHEMA else 1 if kind in (FM_SCHEMA,SORT_SCHEMA) else 0
                 found.append((order,path))
-    return [p for _,p in sorted(found,key=lambda r:(r[0],str(r[1].relative_to(root)).casefold(),str(r[1])))]
+    return [p for _,p in sorted(found,key=lambda r:(r[0], not r[1].relative_to(root).is_relative_to(PREFERRED_ARCHIVES),str(r[1].relative_to(root)).casefold(),str(r[1])))]
 
 
 def archive_hint(path):
@@ -93,6 +96,9 @@ def archive_for_country(obj, code, country, cp=None):
         return fm_matches(obj,code,country)
     if obj.get('schema') == 'SWOS_GAP_WORKLIST_V1':
         return bool(obj.get('observations')) and norm(obj.get('country')) in (norm(code), norm(country))
+    scope=catalogue_scope(obj)
+    if scope is not None:
+        return norm(scope[0]) == norm(country)
     nation = uid(obj.get('source', ''), 'nations')
     if 'clubs' in obj and nation:
         return norm(title(obj)) == norm(country)
@@ -122,7 +128,7 @@ def selftest():
     with TemporaryDirectory() as td:
         root = Path(td)
         a = root / 'a' / 'SWOS_LACUNE_117_27.0.0.json.gz'
-        b = root / 'z' / 'Jordan.json.gz'
+        b = root / PREFERRED_ARCHIVES / 'Jordan Clubs Efem.json.gz'
         c = root / 'EFEM_2410-Fafe_27.0.0.json'
         for p, obj in ((a, complement), (b, nation), (c, club)):
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -143,7 +149,7 @@ def selftest():
         except (OSError, NotImplementedError):
             pass
         paths = archive_paths(root)
-        assert set(paths) == {a, b, c} and paths[-1] == a
+        assert set(paths) == {a, b, c} and paths[0] == b and paths[-1] == a
         assert [p for p in paths if archive_for_country(read_archive(p)[0], 'JOR', 'Jordan')] == [b, a]
         assert [p for p in paths if archive_for_country(read_archive(p)[0], 'POR', 'Portugal')] == [c]
     print('PASS bookmark discovery: repository only, country, EFEM-first, excluded paths, no generated worklist')

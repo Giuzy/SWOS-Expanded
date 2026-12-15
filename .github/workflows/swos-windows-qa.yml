@@ -71,6 +71,7 @@ jobs:
           PYTHONUTF8: '1'
         run: |
           set -euo pipefail
+          export SWOS_CE_BASH="$(cygpath -aw "$(command -v bash)")"
           countries="$REQUESTED_COUNTRIES"
           if [[ -z "$countries" ]]; then
             countries="$(git log -1 --format=%B | sed -nE 's/^SWOS-QA-COUNTRIES: ([A-Z]{3}(,[A-Z]{3})*)$/\1/p' | tail -n 1)"

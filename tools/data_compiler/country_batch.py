@@ -112,6 +112,15 @@ def windows_qa(root, call=subprocess.call, platform=None):
         return 'QA_NON_ESEGUITA: ' + str(exc)
 
 
+def applicable_countries(results):
+    """A completed partial preview may apply its verified independent units.
+    Hard input/transaction errors remain excluded, not confused with gaps.
+    This is permission to PLAN again, not a bypass of a writer or CE gate.
+    """
+    return [cc for cc,status in results.items()
+            if status in ('ANTEPRIMA_CONTROLLARE_LOG','ANTEPRIMA_CON_LACUNE')]
+
+
 def preview_ok(results):
     return bool(results) and all(v == 'ANTEPRIMA_CONTROLLARE_LOG' for v in results.values())
 
@@ -158,6 +167,20 @@ def selftest():
     assert preview_ok(run(['ITA'], lambda mode,choice: 0, notify=lambda _:None))
     assert not preview_ok(run(['ITA'], lambda mode,choice: {'rc':0,'issues':['unverified']}, notify=lambda _:None))
     assert not preview_ok({})
+    mixed = {'PAR':'ANTEPRIMA_CON_LACUNE','ECU':'ANTEPRIMA_CONTROLLARE_LOG',
+             'AAA':'ERRORE_O_LOTTO_PARZIALE: invalid source',
+             'BBB':'ERRORE_ACQUISIZIONE_ARCHIVI'}
+    assert applicable_countries(mixed)==['PAR','ECU']
+    assert applicable_countries({'AAA':mixed['AAA']})==[]
+    seen_apply=[]
+    def partial_apply(mode,choice):
+        domains,match,label=choice
+        seen_apply.append((label,domains))
+        return {'rc':0,'issues':['optional field pending']} if domains==('K',) else 0
+    partial=run(applicable_countries(mixed),partial_apply,apply=True,notify=lambda _:None)
+    assert len(seen_apply)==6 and set(partial)=={'PAR','ECU'}
+    assert all(v=='PARZIALE_CONTROLLARE_LOG' for v in partial.values())
+    assert not preview_ok(mixed)
     messages = []
     ticks = iter(range(100))
     with redirect_stdout(StringIO()):

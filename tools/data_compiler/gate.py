@@ -63,7 +63,9 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
         env = _env()
         env.update(SWOS_CE_DATA_ROOT=str(root).replace('\\', '/'), SWOS_CE_YEARS=str(years),
                    SWOS_CE_GATE_REPORT=str(report), SWOS_CE_START_YEAR=str(start_year))
-        bash = shutil.which('bash', path=env['PATH']) or 'bash'
+        # CI supplies the actual MSYS2 bash, not Git-for-Windows bash.
+        # Its mounted /mingw64 and sdl2-config must match the official compiler.
+        bash = env.get('SWOS_CE_BASH') or shutil.which('bash', path=env['PATH']) or 'bash'
         try:
             proc = subprocess.run([bash, 'sorgenti/tests/run_test_expanded_ce_world_cycle.sh'], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=timeout)

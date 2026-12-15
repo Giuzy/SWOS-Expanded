@@ -1036,11 +1036,13 @@ def batch_workflow(a, raw=None):
     failures = acquire_batch_archives(codes, acquire_bookmark_country,
         lambda country: country_operational.refresh(ROOT, country), ui)
     if failures:
-        ui('ACQUISIZIONE INCOMPLETA: nessuna pubblicazione nativa; controllare gli archivi nel log.')
-        return 2
+        ui('ACQUISIZIONE INCOMPLETA PER: '+', '.join(failures)+'; gli altri paesi proseguono.')
     import publish_files
     guard = publish_files.snapshot_guard(ROOT, publish_files.BATCH_READ_SET)
-    preview = country_batch.run(codes, execute, notify=ui)
+    preview = country_batch.run([cc for cc in codes if cc not in failures], execute, notify=ui)
+    for cc in failures:
+        preview[cc] = 'ERRORE_ACQUISIZIONE_ARCHIVI'
+    applicable = country_batch.applicable_countries(preview)
     try:
         guard()
     except OSError as exc:
@@ -1050,18 +1052,24 @@ def batch_workflow(a, raw=None):
     if cli:
         if not a.apply_verified:
             return 0 if country_batch.preview_ok(preview) else 2
-        if not country_batch.preview_ok(preview):
-            ui('LOTTO BLOCCATO IN ANTEPRIMA: risolvere le lacune o ottenere decisioni esplicite prima di applicare.')
-            return 2
         ui('PUBBLICAZIONE ESPLICITAMENTE AUTORIZZATA DA --apply-verified.')
-    elif prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
+    elif applicable and prompt('APPLICARE IL VERIFICATO E AVVIARE QA WINDOWS? (S/N)').strip().upper() != 'S':
         return 0
+    if not applicable:
+        ui('NESSUN PAESE CON ANTEPRIMA ESEGUITA CORRETTAMENTE; nessuna pubblicazione.')
+        return 2
+    # Residual gaps/conflicts are handled at the existing field/packet/family
+    # writers. Only a hard acquisition or preview error excludes its country.
+    ui('APPLICA VERIFICATO: '+', '.join(applicable))
     try:
         guard()
     except OSError as exc:
         ui('ANTEPRIMA LOTTO NON PIU VALIDA: nessuna pubblicazione. '+str(exc))
         return 2
-    result = country_batch.run(codes, execute, apply=True, notify=ui)
+    result = country_batch.run(applicable, execute, apply=True, notify=ui)
+    for cc in codes:
+        if cc not in result:
+            result[cc] = preview[cc]
     heading('QA WINDOWS - SUITE ISOLATA ESISTENTE')
     qa = country_batch.windows_qa(ROOT)
     ui(qa)

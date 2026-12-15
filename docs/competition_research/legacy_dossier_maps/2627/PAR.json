@@ -144,6 +144,13 @@
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",
           "youthAmendment"
+        ],
+        "regulation.youthMinimumMinutes": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth",
+          "minimumMinutes",
+          "honorApertura"
         ]
       },
       "sources": [
@@ -299,6 +306,13 @@
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",
           "youthAmendment"
+        ],
+        "regulation.youthMinimumMinutes": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth",
+          "minimumMinutes",
+          "intermedia"
         ]
       },
       "sources": [
@@ -474,6 +488,13 @@
         "regulation.researchYouthAmendment": [
           "cupAndInterligasRulesBlock2_20261209",
           "youthAmendment"
+        ],
+        "regulation.youthMinimumMinutes": [
+          "apfGeneralRulesBlock1_20261209",
+          "rules",
+          "youth",
+          "minimumMinutes",
+          "metropolitana"
         ]
       },
       "sources": [
@@ -546,7 +567,10 @@
           "nacionalBPreStartBlock5_20261209",
           "groups"
         ],
-        "july1.cutoffDate": ["nacionalBPreStartBlock5_20261209", "cutoff"],
+        "july1.cutoffDate": [
+          "nacionalBPreStartBlock5_20261209",
+          "cutoff"
+        ],
         "july1.matches": [
           "nacionalBPreStartBlock5_20261209",
           "games"

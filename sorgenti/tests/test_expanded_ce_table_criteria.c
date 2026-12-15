@@ -29,6 +29,7 @@ static void game(char h,char a,unsigned x,unsigned y)
 static uint32_t s_access[4];
 static uint32_t acc(void *u,ExpandedEditionKey e,ExpandedClubKey c){(void)u;(void)e;return s_access[c.stable_club-0x141u];}
 static int disc(void *u,uint64_t id,uint32_t *h,uint32_t *a){(void)u;return ExpCeDisc_Get(id,h,a);}
+static int youth(void *u,uint64_t id,uint32_t *h,uint32_t *a){(void)u;return ExpCeDisc_GetYouth(id,h,a);}
 static void order(const char *tbjson,char *out)
 {
     ExpandedUniversalRegistry r;
@@ -203,6 +204,39 @@ int main(void)
         order("{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"GOAL_DIFF\",\"GOALS_FOR\",\"OPP_POINTS\",\"OPP_GOAL_DIFF\",\"OPP_GOALS_FOR\",\"DISCIPLINE\",\"ACCESS_LIST\"],\"provenance\":\"VERIFIED\"}",o);
         assert(!strcmp(o,"CABD"));
         puts("CE_TABLE_CRITERIA_UCL_OPPONENTS=PASS");
+    }
+    {   /* youth-minutes bag: 90 per match only with an eligible starter; a club is
+         * penalised only when the completed stage PROVES it stayed below */
+        const char *js="{\"points\":[3,1,0],\"tiebreak\":[\"POINTS\",\"NAME\"],\"provenance\":\"VERIFIED\","
+            "\"youth_minutes\":{\"minimum\":180,\"per_match\":90,\"penalty\":3,\"birth_from\":2007,\"nationality\":5}}";
+        ExpCeTable_SetYouthHook(youth);
+        ExpCeDisc_Reset();NF=0;
+        game('A','B',1,0);game('A','C',1,0);game('A','D',1,0);
+        game('B','C',0,0);game('B','D',0,0);game('C','D',0,0);
+        /* A proven 0 of 270; B proven 90 of 270; C proven 180; D unknown matches */
+        assert(ExpCeDisc_RecordYouth(100u,2u,2u));assert(ExpCeDisc_RecordYouth(101u,2u,1u));
+        assert(ExpCeDisc_RecordYouth(102u,2u,0u));assert(ExpCeDisc_RecordYouth(103u,1u,1u));
+        assert(ExpCeDisc_RecordYouth(104u,2u,0u));assert(ExpCeDisc_RecordYouth(105u,2u,0u));
+        assert(!ExpCeDisc_RecordYouth(100u,1u,1u));                    /* never twice */
+        assert(!ExpCeDisc_Get(100u,NULL,NULL));                        /* cards stay unknown */
+        {   char *t=ExpCeDisc_Encode();
+            assert(t && ExpCeDisc_Validate(t));ExpCeDisc_Reset();assert(ExpCeDisc_Decode(t));free(t);
+        }
+        {   ExpandedUniversalRegistry r={0};ExpCeTableRules tr;ExpCeTableRow rows[8];uint32_t n=0u,i;
+            r.world=1;r.fixtures=F;r.fixture_count=NF;r.ledger.entries=L;r.ledger.count=NF;
+            assert(ExpCeRules_ParseTable(js,(int)strlen(js),NULL,&tr,NULL) && tr.youth_minimum==180u);
+            assert(ExpCeTable_Compute(&r,ED,1,&tr,NULL,NULL,rows,8,&n) && n==4u);
+            for(i=0u;i<n;++i) {
+                const char c=(char)(rows[i].club.stable_club-0x100u);
+                assert(rows[i].points==(c=='A'?6u:c=='B'?0u:c=='C'?2u:2u));
+            }
+            L[5].state=EXP_FIXTURE_SCHEDULED;                          /* C and D not finished */
+            assert(ExpCeTable_Compute(&r,ED,1,&tr,NULL,NULL,rows,8,&n));
+            for(i=0u;i<n;++i)if(rows[i].club.stable_club==K('C').stable_club)assert(rows[i].points==1u);
+            L[5].state=EXP_FIXTURE_PLAYED;
+        }
+        ExpCeTable_SetYouthHook(NULL);
+        puts("CE_TABLE_YOUTH_MINUTES=PASS");
     }
     return 0;
 }

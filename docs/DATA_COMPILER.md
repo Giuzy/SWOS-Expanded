@@ -1,3 +1,7 @@
+## 16/12/2026 — Regola minuti giovani nel compilatore
+
+`legacy_dossier.youth_minutes_rule` compila `researchYouth` V in `table.youth_minutes`. Il minimo per competizione arriva dalla mappa legacy (`regulation.youthMinimumMinutes`, es. PAR honorApertura/intermedia/metropolitana). Dettagli motore e limiti in RG PART_07 16/12.
+
 ## 15/12/2026 — Rilettura APPLY del Paraguay su 5a0dbc0
 
 Nel checkout Windows isolato, dopo K, compiler_inputs conferma 12/12, 16/16, 17/17 e 14/14 identità TEAM. LEDGER CON ID CE riporta 132, 96, 104 e 18 gare comprese 9 pendenti. Solo Honor produce il frammento di 132 risultati, ancora P. Per Nacional B i punti restano da verificare. La Copa conserva 7 riferimenti senza coppie. Esito parziale e motivi in RG PART_07.

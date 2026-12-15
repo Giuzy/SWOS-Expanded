@@ -226,6 +226,17 @@ int ExpCeRules_ParseTable(const char *json,int len,const ExpCeTableRules *base,
         if(off<0)return rule_fail(err,"table.tiebreak","malformed");
     }
     (void)present;
+    if(mjson_find(json,len,"$.youth_minutes",&arr,&alen)!=MJSON_TOK_INVALID) {
+        static const char *const key[5]={"$.minimum","$.per_match","$.penalty","$.birth_from","$.nationality"};
+        static const double low[5]={1,1,1,1900,0},high[5]={60000,120,99,2200,255};
+        double v[5];
+        unsigned k;
+        for(k=0u;k<5u;++k)
+            if(mjson_get_number(arr,alen,key[k],&v[k])<=0 || v[k]<low[k] || v[k]>high[k] || v[k]!=(double)(long)v[k])
+                return rule_fail(err,"table.youth_minutes","minimum, per_match, penalty, birth_from, nationality");
+        t.youth_minimum=(uint16_t)v[0];t.youth_per_match=(uint8_t)v[1];t.youth_penalty=(uint8_t)v[2];
+        t.youth_birth_from=(uint16_t)v[3];t.youth_nationality=(uint8_t)v[4];
+    }
     if(mjson_get_string(json,len,"$.provenance",prov,sizeof prov)>0) {
         if(strcmp(prov,"VERIFIED")==0)t.provenance=EXP_CE_PROV_JSON_VERIFIED;
         else if(strcmp(prov,"GAME_TEMPLATE")==0)t.provenance=EXP_CE_PROV_JSON_TEMPLATE;
@@ -283,6 +294,9 @@ uint64_t ExpCeRules_Hash(const ExpCeTableRules *t,const ExpCeMatchRules *m)
         if(t->draw_penalties){buf[n++]=0xD7u;buf[n++]=t->draw_pen_win;buf[n++]=t->draw_pen_loss;}
         for(i=0;i<10u;++i)buf[n++]=i<t->ntb?t->tiebreak[i]:0u;   /* historical hash */
         if(t->ntb>10u){buf[n++]=0xEBu;for(i=10u;i<t->ntb;++i)buf[n++]=t->tiebreak[i];}
+        if(t->youth_minimum){buf[n++]=0xD9u;buf[n++]=(uint8_t)t->youth_minimum;buf[n++]=(uint8_t)(t->youth_minimum>>8);
+            buf[n++]=(uint8_t)t->youth_birth_from;buf[n++]=(uint8_t)(t->youth_birth_from>>8);
+            buf[n++]=t->youth_per_match;buf[n++]=t->youth_penalty;buf[n++]=t->youth_nationality;}
     }
     if(m) {
         buf[n++]=m->legs;buf[n++]=m->needs_winner;buf[n++]=m->extra_time;

@@ -246,8 +246,39 @@ static void birth_load(void)
     }
     fprintf(stderr,"[matchday] BIRTH_YEARS players=%u\n",s_nbirths);
 }
+static ExpCeTableRules s_youth_rule;   /* youth-minutes bag of the prepared fixture */
+static uint8_t s_youth_state[2];       /* 1 eligible youth started, 2 none, 0 unproven */
+/* 1 eligible, 2 provably not, 0 unproven (TEST or no verified birth year) */
+static unsigned youth_of(const PlayerFile *pf)
+{
+    const uint8_t nationality=(uint8_t)pf->nationality;
+    uint32_t key;
+    if(!strncmp((const char *)pf->playerName,"TEST",5))return 0u;
+    if(nationality!=s_youth_rule.youth_nationality)return 2u;
+    key=birth_key((const char *)pf->playerName,nationality);
+    for(unsigned i=0;i<s_nbirths;++i)if(s_births[i].key==key)
+        return s_births[i].year>s_squad_season?0u:s_births[i].year>=s_youth_rule.youth_birth_from?1u:2u;
+    return 0u;
+}
+/* Starting eleven of the matchday order: only starters count (90), never substitutes. */
+static uint8_t youth_start_state(TeamFileEx *team)
+{
+    unsigned unproven=0u;
+    if(!s_youth_rule.youth_minimum)return 0u;
+    for(unsigned j=0;j<11u;++j) {
+        uint16_t id=0;
+        const PlayerFile *p=MatchSim_RosterSlot(team,j,&id);
+        const unsigned s=p?youth_of(p):0u;
+        if(s==1u)return 1u;
+        if(!s)unproven=1u;
+    }
+    return unproven?0u:2u;
+}
 static uint8_t squad_flags(const PlayerFile *pf)
 {
+    if(s_youth_rule.youth_minimum && !s_squad_limits.strict_limits && !s_squad_limits.max_foreign &&
+       s_squad_limits.min_young)   /* CPU line-up preference of a youth-minutes competition */
+        return youth_of(pf)==1u?EXP_MD_YOUNG:0u;
     const uint8_t nationality=(uint8_t)pf->nationality;
     uint8_t flags=0u;
     uint32_t key;
@@ -275,6 +306,13 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
     ExpandedWorldDate start={0};
     int ok;
     memset(&s_squad_limits,0,sizeof s_squad_limits);
+    memset(&s_youth_rule,0,sizeof s_youth_rule);
+    if(fixture && ExpCe_YouthMinutes(fixture->key.edition.competition.stable_competition,
+                                     fixture->key.stage,&s_youth_rule) &&
+       ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
+        birth_load();
+        s_squad_season=start.year;
+    } else memset(&s_youth_rule,0,sizeof s_youth_rule);
     if(fixture && ExpCe_SquadLimits(fixture->key.edition.competition.stable_competition,&l) &&
        ExpandedWorld_IndexToDate(fixture->key.edition.start_day,&start)) {
         birth_load();
@@ -284,9 +322,15 @@ static int begin_matchday(const ExpandedUniversalFixture *fixture,TeamFileEx *ho
                                      l.young_birth_from,l.young_birth_to,l.young_red_relief};
         s_squad_season=start.year;
         MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
+    } else if(s_youth_rule.youth_minimum) {
+        /* CPU clubs field an eligible youth when they have one; the manager chooses */
+        s_squad_limits.min_young=1u;
+        MatchSim_SetSquadLimits(&s_squad_limits,squad_flags);
+        MatchSim_SetSquadLimitsExempt(home==&_careerTeam?home:away==&_careerTeam?away:NULL);
     }
     ok=MatchSim_BeginMatchday(home,away,bench,mode);
     MatchSim_SetSquadLimits(NULL,NULL);
+    MatchSim_SetSquadLimitsExempt(NULL);
     return ok;
 }
 /* v00.13.359: a cancelled preparation never leaves a temporary suspension mark */
@@ -970,6 +1014,8 @@ int ExpandedUniversal_NativeRunOriginal(
     ExpPerf_Add(EXP_MPF_OG,perf_t0);
     perf_t0=ExpPerf_NowUs();
     if(r && witness && witness->valid) {
+        witness->youth_home=s_pd_path?s_youth_state[0]:0u;
+        witness->youth_away=s_pd_path?s_youth_state[1]:0u;
         if(s_pd_path==1u)pd_witness_quick(witness);
         else if(s_pd_path==2u)pd_witness_50hz(witness);
         if(s_pd_path && s_pid_home && s_pid_away) {   /* v00.13.360 shared identity */
@@ -1065,6 +1111,8 @@ static int exp_native_run_inner(
         s_md_prepared_event=0u;
         if(!reuse && !begin_matchday(fixture,c->home,c->away,(unsigned)c->maximum_substitutes,(int16_t)c->match_parameters))return 0;
     }
+    s_youth_state[0]=youth_start_state(c->home);
+    s_youth_state[1]=youth_start_state(c->away);
     MatchSim_SetMatchdayEconomic(c->economic_home,c->economic_away);
     if(!c->interactive) {
         int quick_ok;

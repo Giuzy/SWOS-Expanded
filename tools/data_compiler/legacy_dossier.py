@@ -1478,7 +1478,37 @@ def reviewed_table_prefix(audit):
             'scope':src.get('limit')}
 
 
-def family_regulation(audit):
+DEMONYMS = {'Paraguayan': 'PAR'}
+
+
+def youth_minutes_rule(src, minimum, lower_division):
+    """Exact dossier youth-minutes block -> CE table.youth_minutes.
+
+    Game convention (user 16/12/2026): an eligible starter credits the whole
+    per-match cap, a substitute nothing; non-additive across youths. National
+    call-up credit cannot arise (no youth national fixtures in the CE).
+    """
+    import native_clubs
+    allowed = {'status','article','nationality','birthFrom','minimumMinutes','maxPerMatch',
+               'overlapNotAdditive','penaltyPoints','lowerDivisionsOlderPlayers','limit'}
+    _need(isinstance(src,dict) and src.get('status')=='V' and set(src)<=allowed,
+          'youth: source not verified or has unmapped fields')
+    _need(src.get('overlapNotAdditive') is True, 'youth: additive minutes not supported')
+    _need(not (lower_division and 'lowerDivisionsOlderPlayers' in src),
+          'youth: lower-division older-player limit not compiled')
+    born = str(src.get('birthFrom') or '')
+    _need(len(born)==10 and born.endswith('-01-01') and born[:4].isdigit(), 'youth: birth window is not a calendar year')
+    per, penalty = src.get('maxPerMatch'), src.get('penaltyPoints')
+    _need(all(type(v) is int and v>0 for v in (per, penalty, minimum)), 'youth: exact minutes and penalty required')
+    values = src.get('minimumMinutes')
+    _need(isinstance(values,dict) and minimum in values.values(), 'youth: minimum not witnessed by the source block')
+    code = DEMONYMS.get(src.get('nationality'))
+    _need(code, 'youth: unmapped nationality')
+    return {'minimum':minimum,'per_match':per,'penalty':penalty,'birth_from':int(born[:4]),
+            'nationality':native_clubs.nationality_table()[code]}
+
+
+def family_regulation(audit, lower_division=False):
     """Compile exact source components into the native CE regulation contract.
 
     This is not a review upgrade: the aggregate regulation still needs V and
@@ -1565,6 +1595,19 @@ def family_regulation(audit):
                 reg.pop('researchTie')
         except ValueError:
             pass  # uncompiled clauses remains the authoritative publication blocker
+    if 'researchYouth' in reg and isinstance(table,dict):
+        try:
+            rule=youth_minutes_rule(reg['researchYouth'],reg.get('youthMinimumMinutes'),lower_division)
+            _need(table.setdefault('youth_minutes',rule)==rule,'youth: source and CE table disagree')
+            reg.pop('researchYouth');reg.pop('youthMinimumMinutes')
+            amendment=reg.get('researchYouthAmendment')
+            # The amendment only restricts national call-up credit, which this game never grants.
+            if (isinstance(amendment,dict) and amendment.get('status')=='V' and
+                    set(amendment)<={'status','circular','effective','article','minimumSeniorOfficialMinutesForNationalCallupCredit'} and
+                    type(amendment.get('minimumSeniorOfficialMinutesForNationalCallupCredit')) is int):
+                reg.pop('researchYouthAmendment')
+        except ValueError as exc:
+            issues.append(str(exc))
     remaining=sorted(set(reg)-{'match','table','sources','ruleSource','status'})
     if remaining:
         issues.append('uncompiled clauses: '+', '.join(remaining))
@@ -1620,7 +1663,7 @@ def compile_native_family(root,country,rows):
         for field in ('name','participants','format'):
             _need(_refs(audit,field),'native family div%d: reviewed %s missing'%(dv+1,field))
         try:
-            reg=family_regulation(audit)
+            reg=family_regulation(audit,dv>0)
         except ValueError as exc:
             raise ValueError('native family div%d: %s'%(dv+1,exc)) from exc
         for field in ('movement','roundDates','competitionDays','seasonChange'):

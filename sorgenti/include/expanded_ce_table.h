@@ -101,6 +101,9 @@ typedef int (*ExpCeDisciplineOf)(void *user,uint64_t event_id,uint32_t *home,uin
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user);
 /* sendings-off per fixture (RED_CARDS / YELLOW_CARDS) */
 void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds);
+/* Per-fixture youth starter witness: 1 returned, home/away state 1 an eligible
+ * youth started, 2 none did (all eleven identified), 0 not provable. */
+void ExpCeTable_SetYouthHook(ExpCeDisciplineOf youth);
 /* v00.13.357 rank of a club in the edition's interim snapshot (INTERIM_RANK) */
 void ExpCeTable_SetInterimHook(ExpCeAccessRank interim);
 /* rules of the opening table of an edition, for EXP_CE_TB_OPENING_RANK */

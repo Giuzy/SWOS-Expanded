@@ -95,6 +95,14 @@ typedef struct ExpCeTableRules {
     /* second phase of a split league: results of this stage (phase<<8|group) are carried into the table, for the
      * clubs of the table only (0: nothing carried). Head-to-head criteria stay on the current stage's matches. */
     uint32_t carry_stage;
+    /* Youth-minutes bag (APF art. 24 type), 0 = no rule. A match credits
+     * youth_per_match to a club whose STARTING eleven has an eligible youth
+     * (youth_nationality, born youth_birth_from or later); substitutes count 0
+     * (user rule 16/12/2026). A club that provably ends the completed stage
+     * below youth_minimum loses youth_penalty points; matches without that
+     * proof (history before START, unidentified ages) never penalise. */
+    uint16_t youth_minimum,youth_birth_from;
+    uint8_t youth_per_match,youth_penalty,youth_nationality;
 } ExpCeTableRules;
 
 typedef struct ExpCeMatchRules {

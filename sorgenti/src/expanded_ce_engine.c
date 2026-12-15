@@ -95,6 +95,8 @@ static int ce_discipline_of(void *u,uint64_t id,uint32_t *h,uint32_t *a)
 {(void)u;return ExpCeDisc_Get(id,h,a);}
 static int ce_reds_of(void *u,uint64_t id,uint32_t *h,uint32_t *a)
 {(void)u;return ExpCeDisc_GetReds(id,h,a);}
+static int ce_youth_of(void *u,uint64_t id,uint32_t *h,uint32_t *a)
+{(void)u;return ExpCeDisc_GetYouth(id,h,a);}
 /* ---- v00.13.357 CONSTRAINED_POTS group specs (pool, reset with the defs) ---- */
 #define EXP_CE_GSPEC_MAX 16u
 #define EXP_CE_PH_MAX 8u
@@ -420,6 +422,7 @@ void ExpCe_Reset(void)
     hist_reset();joint_reset();ord_reset();
     ExpCeTable_SetHooks(ce_access_rank,ce_discipline_of,NULL);
     ExpCeTable_SetRedsHook(ce_reds_of);
+    ExpCeTable_SetYouthHook(ce_youth_of);
     ExpCeTable_SetInterimHook(ce_interim_rank);
     ExpCeTable_SetOpeningHook(ce_opening_rules);
     ExpCeTable_SetFifaHook(ce_fifa_rank);
@@ -12523,6 +12526,14 @@ int ExpCe_SquadLimits(uint32_t def_id,struct ExpCeSquadLimits *out)
         return 1;
     }
     return 0;
+}
+int ExpCe_YouthMinutes(uint32_t def_id,uint32_t stage,ExpCeTableRules *out)
+{
+    const ExpCeDef *d=def_find(def_id);
+    const uint32_t p=EXP_CE_STAGE_PHASE(stage);
+    if(!d || p>=d->nphases || !d->phases[p].table.youth_minimum)return 0;
+    if(out)*out=d->phases[p].table;
+    return 1;
 }
 static int parse_pdisc(const char *o,int ol,ExpCeDef *d);
 /* "player_discipline" on a league_calendar.json row (same block as the cup definitions). */

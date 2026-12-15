@@ -60,6 +60,8 @@ typedef struct ExpandedUniversalMatchWitness {
     uint16_t disc_home, disc_away;
     uint16_t red_home, red_away;   /* sendings-off included in disc_* (3 points each) */
     uint8_t disc_known;
+    /* youth-starter witness per side (expanded_ce_discipline.h states) */
+    uint8_t youth_home,youth_away;
     /* v00.13.359 per-player cards of the match (player index in the team file) */
     uint8_t npcards;
 #define EXP_WITNESS_MAX_PCARDS 24u

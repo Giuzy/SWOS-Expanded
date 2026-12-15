@@ -17,6 +17,10 @@ int ExpCeDisc_RecordCards(uint64_t event_id, uint32_t home_points, uint32_t away
 int ExpCeDisc_GetReds(uint64_t event_id, uint32_t *home_reds, uint32_t *away_reds);
 int ExpCeDisc_Get(uint64_t event_id, uint32_t *home_points, uint32_t *away_points);
 void ExpCeDisc_Undo(uint64_t event_id);
+/* Youth-starter witness of a fixture (youth-minutes bag), same CAR section:
+ * 1 an eligible youth started, 2 none did, 0 not provable. */
+int ExpCeDisc_RecordYouth(uint64_t event_id,uint32_t home_state,uint32_t away_state);
+int ExpCeDisc_GetYouth(uint64_t event_id,uint32_t *home_state,uint32_t *away_state);
 void ExpCeDisc_Reset(void);
 uint32_t ExpCeDisc_Count(void);
 char *ExpCeDisc_Encode(void);            /* malloc'd "DS01;...", NULL when empty */

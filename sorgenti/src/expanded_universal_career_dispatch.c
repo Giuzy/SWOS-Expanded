@@ -5,6 +5,7 @@
  */
 #ifdef SWOS_SDL_BUILD
 #include "expanded_universal_career_dispatch.h"
+#include "expanded_ce_discipline.h"
 
 /* CPU quick matches may complete in RAM until a whole block is committed.
  * The standard manual dispatcher below still has a durable CLAIMED barrier.
@@ -39,6 +40,7 @@ static int exp_batch_completion(void *user,const ExpandedUniversalRegistry *r,
      * reaches disk in the same atomic batch CAR (or rolls back with it). */
     if(ok)(void)ExpandedUniversal_FifaRecord(f,&proposal->played.score,NULL);
     if(ok)(void)ExpandedUniversal_DisciplineRecord(f,&proposal->witness);
+    if(ok)(void)ExpCeDisc_RecordYouth(f->event_id,proposal->witness.youth_home,proposal->witness.youth_away);
     if(ok)(void)ExpandedUniversal_PlayerDisciplineRecord(f,&proposal->witness);
     if(ok)(void)ExpandedUniversal_PlayerIdentityRecord(f,&proposal->witness);
     return ok;

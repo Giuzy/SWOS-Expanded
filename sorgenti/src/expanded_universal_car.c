@@ -1586,9 +1586,11 @@ int ExpandedUniversal_CarSaveCompletion(void *user,
         const int disc=ok?ExpandedUniversal_DisciplineRecord(f,&proposal->witness):0;
         const int pdisc=ok?ExpandedUniversal_PlayerDisciplineRecord(f,&proposal->witness):0;
         const int identity=ok?ExpandedUniversal_PlayerIdentityRecord(f,&proposal->witness):0;
+        const int youth=ok?ExpCeDisc_RecordYouth(f->event_id,proposal->witness.youth_home,
+                                                 proposal->witness.youth_away):0;
         if(ok)ok=Expanded_AutoCareer_SaveChecked("universal-fixture-complete");
         if(!ok && fifa==1)ExpFifa_Undo(&fifa_undo);
-        if(!ok && disc==1)ExpCeDisc_Undo(f->event_id);
+        if(!ok && (disc==1 || youth==1))ExpCeDisc_Undo(f->event_id);
         if(!ok && pdisc==1)ExpPd_UndoEvent(f->event_id);
         if(!ok && identity==1)ExpPid_UndoEvent(f->event_id);
     }

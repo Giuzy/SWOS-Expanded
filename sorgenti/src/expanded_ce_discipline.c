@@ -4,7 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct DiscRow {uint64_t id;uint16_t h,a,rh,ra;} DiscRow;
+/* y: youth states home|away<<2; nocards: row holds only the youth witness */
+typedef struct DiscRow {uint64_t id;uint16_t h,a,rh,ra;uint8_t y,nocards;} DiscRow;
 static DiscRow *s_rows;
 static uint32_t s_n,s_cap;
 
@@ -23,11 +24,12 @@ int ExpCeDisc_GetReds(uint64_t id,uint32_t *h,uint32_t *a)
 {
     int hit;
     const uint32_t p=find_pos(id,&hit);
-    if(!hit)return 0;
+    if(!hit || s_rows[p].nocards)return 0;
     if(h)*h=s_rows[p].rh;
     if(a)*a=s_rows[p].ra;
     return 1;
 }
+static int insert_row(uint32_t p);
 int ExpCeDisc_RecordCards(uint64_t id,uint32_t h,uint32_t a,uint32_t rh,uint32_t ra)
 {
     int hit;
@@ -35,6 +37,12 @@ int ExpCeDisc_RecordCards(uint64_t id,uint32_t h,uint32_t a,uint32_t rh,uint32_t
     if(!id || h>0xffffu || a>0xffffu || rh>h/3u || ra>a/3u)return 0;
     p=find_pos(id,&hit);
     if(hit)return 0;                          /* never twice */
+    if(!insert_row(p))return 0;
+    s_rows[p]=(DiscRow){id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra,0u,0u};
+    return 1;
+}
+static int insert_row(uint32_t p)
+{
     if(s_n==s_cap){
         const uint32_t cap=s_cap?s_cap*2u:256u;
         DiscRow *r=(DiscRow *)realloc(s_rows,(size_t)cap*sizeof *r);
@@ -42,15 +50,36 @@ int ExpCeDisc_RecordCards(uint64_t id,uint32_t h,uint32_t a,uint32_t rh,uint32_t
         s_rows=r;s_cap=cap;
     }
     memmove(s_rows+p+1u,s_rows+p,(size_t)(s_n-p)*sizeof *s_rows);
-    s_rows[p]=(DiscRow){id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra};
     ++s_n;
+    return 1;
+}
+int ExpCeDisc_RecordYouth(uint64_t id,uint32_t h,uint32_t a)
+{
+    int hit;
+    uint32_t p;
+    if(!id || h>2u || a>2u || (!h && !a))return 0;
+    p=find_pos(id,&hit);
+    if(!hit) {
+        if(!insert_row(p))return 0;
+        s_rows[p]=(DiscRow){id,0u,0u,0u,0u,0u,1u};
+    } else if(s_rows[p].y)return 0;           /* never twice */
+    s_rows[p].y=(uint8_t)(h|(a<<2));
+    return 1;
+}
+int ExpCeDisc_GetYouth(uint64_t id,uint32_t *h,uint32_t *a)
+{
+    int hit;
+    const uint32_t p=find_pos(id,&hit);
+    if(!hit || !s_rows[p].y)return 0;
+    if(h)*h=s_rows[p].y&3u;
+    if(a)*a=s_rows[p].y>>2;
     return 1;
 }
 int ExpCeDisc_Get(uint64_t id,uint32_t *h,uint32_t *a)
 {
     int hit;
     const uint32_t p=find_pos(id,&hit);
-    if(!hit)return 0;
+    if(!hit || s_rows[p].nocards)return 0;
     if(h)*h=s_rows[p].h;
     if(a)*a=s_rows[p].a;
     return 1;
@@ -71,7 +100,7 @@ char *ExpCeDisc_Encode(void)
     size_t cap,len=0;
     uint32_t i;
     if(!s_n)return NULL;
-    cap=16u+(size_t)s_n*48u;
+    cap=16u+(size_t)s_n*64u;
     t=(char *)malloc(cap);
     if(!t)return NULL;
     len=(size_t)snprintf(t,cap,"DS01;%lu",(unsigned long)s_n);
@@ -80,6 +109,8 @@ char *ExpCeDisc_Encode(void)
                               (unsigned)s_rows[i].h,(unsigned)s_rows[i].a);
         if(s_rows[i].rh || s_rows[i].ra)   /* optional: only with a sending-off */
             len+=(size_t)snprintf(t+len,cap-len,",%u,%u",(unsigned)s_rows[i].rh,(unsigned)s_rows[i].ra);
+        if(s_rows[i].y)                    /* optional youth-starter witness */
+            len+=(size_t)snprintf(t+len,cap-len,"/%u%s",(unsigned)s_rows[i].y,s_rows[i].nocards?"n":"");
     }
     return t;
 }
@@ -99,7 +130,7 @@ static int decode(const char *t,DiscRow **out,uint32_t *n)
     if(!rows)return 0;
     for(i=0;i<cnt;++i) {
         unsigned long long id;
-        unsigned long h,a,rh=0u,ra=0u;
+        unsigned long h,a,rh=0u,ra=0u,y=0u,nocards=0u;
         if(*t!=';'){free(rows);return 0;}
         ++t;
         id=strtoull(t,&e,16);if(e==t||*e!=','){free(rows);return 0;}t=e+1;
@@ -110,8 +141,13 @@ static int decode(const char *t,DiscRow **out,uint32_t *n)
             rh=strtoul(t,&e,10);if(e==t||*e!=','||rh>h/3u){free(rows);return 0;}t=e+1;
             ra=strtoul(t,&e,10);if(e==t||ra>a/3u){free(rows);return 0;}t=e;
         }
+        if(*t=='/'){
+            ++t;
+            y=strtoul(t,&e,10);if(e==t||!y||y>10u||(y&3u)==3u||(y>>2)==3u){free(rows);return 0;}t=e;
+            if(*t=='n'){if(h||a){free(rows);return 0;}nocards=1u;++t;}
+        }
         if(!id || (i && id<=rows[i-1u].id)){free(rows);return 0;}
-        rows[i]=(DiscRow){(uint64_t)id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra};
+        rows[i]=(DiscRow){(uint64_t)id,(uint16_t)h,(uint16_t)a,(uint16_t)rh,(uint16_t)ra,(uint8_t)y,(uint8_t)nocards};
     }
     if(*t){free(rows);return 0;}
     *out=rows;*n=(uint32_t)cnt;

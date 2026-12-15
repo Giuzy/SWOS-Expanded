@@ -96,6 +96,8 @@ static ExpCeOpeningRules s_opening;
 void ExpCeTable_SetOpeningHook(ExpCeOpeningRules rules){s_opening=rules;}
 static ExpCeDisciplineOf s_reds;
 void ExpCeTable_SetRedsHook(ExpCeDisciplineOf reds){s_reds=reds;}
+static ExpCeDisciplineOf s_youth;
+void ExpCeTable_SetYouthHook(ExpCeDisciplineOf youth){s_youth=youth;}
 void ExpCeTable_SetHooks(ExpCeAccessRank access,ExpCeDisciplineOf discipline,void *user)
 {s_access=access;s_disc=discipline;s_hook_user=user;}
 static ExpCeAccessRank s_interim;
@@ -439,6 +441,27 @@ static int rank_segment_h(const TbCtx *c,ExpCeTableRow *rows,uint32_t from,
     free(values);
     return 1;
 }
+/* Points lost by `club` for the youth-minutes rule in one COMPLETED stage:
+ * only when even crediting every unproven match it stays below the minimum. */
+static uint32_t youth_drop(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    uint32_t stage,const ExpCeTableRules *rules,ExpandedClubKey club)
+{
+    uint32_t i,possible=0u,played=0u;
+    if(!rules->youth_minimum || !s_youth)return 0u;
+    for(i=0u;i<r->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&r->fixtures[i];
+        uint32_t h=0u,a=0u,state;
+        int home;
+        if(f->key.stage!=stage || !ExpandedEditionKey_Equal(f->key.edition,edition))continue;
+        home=ExpandedClubKey_Equal(f->home,club);
+        if(!home && !ExpandedClubKey_Equal(f->away,club))continue;
+        if(r->ledger.entries[i].state!=EXP_FIXTURE_PLAYED)return 0u;
+        ++played;
+        state=s_youth(NULL,f->event_id,&h,&a)?(home?h:a):0u;
+        if(state!=2u)possible+=rules->youth_per_match;
+    }
+    return played && possible<rules->youth_minimum?rules->youth_penalty:0u;
+}
 static int table_compute(const ExpandedUniversalRegistry *r,
                        ExpandedEditionKey edition,uint32_t stage,
                        const ExpCeTableRules *rules,
@@ -574,6 +597,10 @@ static int table_compute(const ExpandedUniversalRegistry *r,
             if(k==n||rows[k].points<h->deductions[j].points)return 0;
             rows[k].points-=h->deductions[j].points;
         }
+    }
+    for(i=0u;rules->youth_minimum && i<n;++i) {
+        const uint32_t drop=youth_drop(r,edition,stage,rules,rows[i].club);
+        rows[i].points-=drop<rows[i].points?drop:rows[i].points;
     }
     {   TbRows tr;uint32_t z;
     tb_rows(r,edition,stage,&tr);
@@ -755,6 +782,11 @@ int ExpCeTable_ComputeAggregate(const ExpandedUniversalRegistry *r,
         }
     }
     for(i=0u;i<nmembers;++i)if(rows[i].played!=expected_games[i])goto done;
+    for(i=0u;rules->youth_minimum && i<nsources;++i)  /* one campaign per source stage */
+        for(j=0u;j<nmembers;++j) {
+            const uint32_t drop=youth_drop(r,sources[i].edition,sources[i].stage,rules,rows[j].club);
+            rows[j].points-=drop<rows[j].points?drop:rows[j].points;
+        }
     for(i=0u;i<r->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&r->fixtures[i];
         int hi,ai;

@@ -111,6 +111,13 @@
       "file": "teams/ECUADOR_2.json",
       "teams": 88,
       "country": 50
+    },
+    {
+      "number": 110,
+      "name": "PARAGUAY",
+      "file": "teams/PARAGUAY_2.json",
+      "teams": 77,
+      "country": 64
     }
   ],
   "aliases": [

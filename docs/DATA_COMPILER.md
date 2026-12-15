@@ -1,3 +1,7 @@
+## 16/12/2026 — Paraguay inserito nel repository con l'importatore
+
+`inserter.py --batch-countries PAR --apply-verified` (K/R/C, exit 2 parziale): 77 club nuovi in teams/squad_extras PARAGUAY_2 (26 ciascuno, TEST), allenatori provvisori, 77 binding riletti, matrice countries/2627/PAR.json creata, registro Intermedia/Metropolitana/Nacional B. Rose reali 0 (nessun dato V). Nessuna competizione pubblicata. Al secondo passaggio si aggiungono solo evidenze di ricerca per i club appena registrati; dal terzo la riesecuzione non cambia nulla. Decisione utente 16/12: un solo Stato per volta.
+
 ## 16/12/2026 — Regola minuti giovani nel compilatore
 
 `legacy_dossier.youth_minutes_rule` compila `researchYouth` V in `table.youth_minutes`. Il minimo per competizione arriva dalla mappa legacy (`regulation.youthMinimumMinutes`, es. PAR honorApertura/intermedia/metropolitana). Dettagli motore e limiti in RG PART_07 16/12.

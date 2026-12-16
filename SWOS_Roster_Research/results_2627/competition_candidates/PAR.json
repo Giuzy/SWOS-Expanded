@@ -22072,5 +22072,1686 @@
         ]
       }
     }
-  ]
+  ],
+  "userCutoffDecision20261216": {
+    "status": "V_USER_DECISION",
+    "decision": "Utente 16/12/2026: i risultati raccolti fino al 1 luglio sono giusti e si usano; gli accoppiamenti mancanti si prendono dalla realta; punti Nacional B verificati.",
+    "appliesTo": [
+      "aperturaPreStartLedgerBlock3_20261209",
+      "intermediaAndHonorAveragesBlock6_20261209",
+      "metroCutoffAndPrimeraCPoolBlock7_20261209",
+      "nacionalBPreStartBlock5_20261209"
+    ],
+    "programmeSources": [
+      "https://es.wikipedia.org/wiki/Divisi%C3%B3n_Intermedia_2026",
+      "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_B_2026_(Paraguay)",
+      "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_B_Nacional_2026_(Paraguay)"
+    ],
+    "programmeNote": "Solo accoppiamenti, nessun risultato successivo al 1 luglio.",
+    "nacionalBPoints": {
+      "status": "V",
+      "win": 3,
+      "draw": 1,
+      "loss": 0,
+      "proof": "classifiche dei gironi al 30/06 riproducibili solo con 3/1/0"
+    },
+    "programme": {
+      "intermedia": [
+        {
+          "round": 13,
+          "home": "Paraguarí AC",
+          "away": "Tacuary"
+        },
+        {
+          "round": 13,
+          "home": "Fernando de la Mora",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 13,
+          "home": "Deportivo Santaní",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 13,
+          "home": "Sportivo Carapeguá",
+          "away": "Sol de América"
+        },
+        {
+          "round": 13,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Resistencia"
+        },
+        {
+          "round": 13,
+          "home": "Encarnación FC",
+          "away": "Guaireña"
+        },
+        {
+          "round": 13,
+          "home": "Benjamín Aceval",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 13,
+          "home": "Atlético Tembetary",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 14,
+          "home": "Resistencia",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 14,
+          "home": "Fernando de la Mora",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 14,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 14,
+          "home": "General Caballero (JLM)",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 14,
+          "home": "Guaireña",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 14,
+          "home": "Sol de América",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 14,
+          "home": "Independiente (Campo Grande)",
+          "away": "Tacuary"
+        },
+        {
+          "round": 14,
+          "home": "Deportivo Capiatá",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 15,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 15,
+          "home": "Paraguarí AC",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 15,
+          "home": "Sportivo Carapeguá",
+          "away": "Guaireña"
+        },
+        {
+          "round": 15,
+          "home": "Benjamín Aceval",
+          "away": "Resistencia"
+        },
+        {
+          "round": 15,
+          "home": "Atlético Tembetary",
+          "away": "Sol de América"
+        },
+        {
+          "round": 15,
+          "home": "Encarnación FC",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 15,
+          "home": "Tacuary",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 15,
+          "home": "Deportivo Santaní",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 16,
+          "home": "Deportivo Santaní",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 16,
+          "home": "Tacuary",
+          "away": "Sol de América"
+        },
+        {
+          "round": 16,
+          "home": "Sportivo Carapeguá",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 16,
+          "home": "Encarnación FC",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 16,
+          "home": "Benjamín Aceval",
+          "away": "Guaireña"
+        },
+        {
+          "round": 16,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 16,
+          "home": "Atlético Tembetary",
+          "away": "Resistencia"
+        },
+        {
+          "round": 16,
+          "home": "Independiente (Campo Grande)",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 17,
+          "home": "General Caballero (JLM)",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 17,
+          "home": "Fernando de la Mora",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 17,
+          "home": "Guaireña",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 17,
+          "home": "Resistencia",
+          "away": "Tacuary"
+        },
+        {
+          "round": 17,
+          "home": "Deportivo Santaní",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 17,
+          "home": "Sol de América",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 17,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 17,
+          "home": "Paraguarí AC",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 18,
+          "home": "Independiente (Campo Grande)",
+          "away": "Resistencia"
+        },
+        {
+          "round": 18,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 18,
+          "home": "Deportivo Capiatá",
+          "away": "Sol de América"
+        },
+        {
+          "round": 18,
+          "home": "Encarnación FC",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 18,
+          "home": "Benjamín Aceval",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 18,
+          "home": "Sportivo Carapeguá",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 18,
+          "home": "Tacuary",
+          "away": "Guaireña"
+        },
+        {
+          "round": 18,
+          "home": "Atlético Tembetary",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 19,
+          "home": "Encarnación FC",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 19,
+          "home": "Fernando de la Mora",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 19,
+          "home": "Paraguarí AC",
+          "away": "Sol de América"
+        },
+        {
+          "round": 19,
+          "home": "Guaireña",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 19,
+          "home": "Deportivo Santaní",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 19,
+          "home": "Resistencia",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 19,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 19,
+          "home": "General Caballero (JLM)",
+          "away": "Tacuary"
+        },
+        {
+          "round": 20,
+          "home": "Deportivo Capiatá",
+          "away": "Guaireña"
+        },
+        {
+          "round": 20,
+          "home": "Sol de América",
+          "away": "Resistencia"
+        },
+        {
+          "round": 20,
+          "home": "Atlético Tembetary",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 20,
+          "home": "Independiente (Campo Grande)",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 20,
+          "home": "Sportivo Carapeguá",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 20,
+          "home": "Benjamín Aceval",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 20,
+          "home": "Tacuary",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 20,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 21,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 21,
+          "home": "General Caballero (JLM)",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 21,
+          "home": "Fernando de la Mora",
+          "away": "Tacuary"
+        },
+        {
+          "round": 21,
+          "home": "Deportivo Santaní",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 21,
+          "home": "Guaireña",
+          "away": "Sol de América"
+        },
+        {
+          "round": 21,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 21,
+          "home": "Paraguarí AC",
+          "away": "Resistencia"
+        },
+        {
+          "round": 21,
+          "home": "Encarnación FC",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 22,
+          "home": "Deportivo Capiatá",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 22,
+          "home": "Sol de América",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 22,
+          "home": "Independiente (Campo Grande)",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 22,
+          "home": "Sportivo Carapeguá",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 22,
+          "home": "Resistencia",
+          "away": "Guaireña"
+        },
+        {
+          "round": 22,
+          "home": "Atlético Tembetary",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 22,
+          "home": "Tacuary",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 22,
+          "home": "Benjamín Aceval",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 23,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Sol de América"
+        },
+        {
+          "round": 23,
+          "home": "Paraguarí AC",
+          "away": "Guaireña"
+        },
+        {
+          "round": 23,
+          "home": "General Caballero (JLM)",
+          "away": "Resistencia"
+        },
+        {
+          "round": 23,
+          "home": "Fernando de la Mora",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 23,
+          "home": "Encarnación FC",
+          "away": "Tacuary"
+        },
+        {
+          "round": 23,
+          "home": "Deportivo Santaní",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 23,
+          "home": "Sportivo Carapeguá",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 23,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 24,
+          "home": "Resistencia",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 24,
+          "home": "Guaireña",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 24,
+          "home": "Deportivo Capiatá",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 24,
+          "home": "Sol de América",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 24,
+          "home": "Benjamín Aceval",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 24,
+          "home": "Independiente (Campo Grande)",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 24,
+          "home": "Atlético Tembetary",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 24,
+          "home": "Tacuary",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 25,
+          "home": "Deportivo Santaní",
+          "away": "Sol de América"
+        },
+        {
+          "round": 25,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Guaireña"
+        },
+        {
+          "round": 25,
+          "home": "Fernando de la Mora",
+          "away": "Resistencia"
+        },
+        {
+          "round": 25,
+          "home": "Paraguarí AC",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 25,
+          "home": "Sportivo Carapeguá",
+          "away": "Tacuary"
+        },
+        {
+          "round": 25,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 25,
+          "home": "Benjamín Aceval",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 25,
+          "home": "Encarnación FC",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 26,
+          "home": "Independiente (Campo Grande)",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 26,
+          "home": "General Caballero (JLM)",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 26,
+          "home": "Tacuary",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 26,
+          "home": "Sol de América",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 26,
+          "home": "Deportivo Capiatá",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 26,
+          "home": "Resistencia",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 26,
+          "home": "Atlético Tembetary",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 26,
+          "home": "Guaireña",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 27,
+          "home": "Encarnación FC",
+          "away": "Resistencia"
+        },
+        {
+          "round": 27,
+          "home": "Sportivo Carapeguá",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 27,
+          "home": "Paraguarí AC",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 27,
+          "home": "Atlético Tembetary",
+          "away": "Tacuary"
+        },
+        {
+          "round": 27,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Sol de América"
+        },
+        {
+          "round": 27,
+          "home": "Fernando de la Mora",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 27,
+          "home": "Benjamín Aceval",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 27,
+          "home": "Deportivo Santaní",
+          "away": "Guaireña"
+        },
+        {
+          "round": 28,
+          "home": "Tacuary",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 28,
+          "home": "Sol de América",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 28,
+          "home": "Guaireña",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 28,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 28,
+          "home": "Independiente (Campo Grande)",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 28,
+          "home": "Resistencia",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 28,
+          "home": "General Caballero (JLM)",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 28,
+          "home": "Deportivo Capiatá",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 29,
+          "home": "Sportivo Carapeguá",
+          "away": "Resistencia"
+        },
+        {
+          "round": 29,
+          "home": "Atlético Tembetary",
+          "away": "Deportivo Capiatá"
+        },
+        {
+          "round": 29,
+          "home": "Benjamín Aceval",
+          "away": "Sol de América"
+        },
+        {
+          "round": 29,
+          "home": "Deportivo Santaní",
+          "away": "3 de Noviembre (Barrio San Pablo)"
+        },
+        {
+          "round": 29,
+          "home": "Encarnación FC",
+          "away": "General Caballero (JLM)"
+        },
+        {
+          "round": 29,
+          "home": "12 de Junio (Villa Hayes)",
+          "away": "Guaireña"
+        },
+        {
+          "round": 29,
+          "home": "Paraguarí AC",
+          "away": "Fernando de la Mora"
+        },
+        {
+          "round": 29,
+          "home": "Tacuary",
+          "away": "Independiente (Campo Grande)"
+        },
+        {
+          "round": 30,
+          "home": "Guaireña",
+          "away": "Sportivo Carapeguá"
+        },
+        {
+          "round": 30,
+          "home": "Independiente (Campo Grande)",
+          "away": "Paraguarí AC"
+        },
+        {
+          "round": 30,
+          "home": "3 de Noviembre (Barrio San Pablo)",
+          "away": "Encarnación FC"
+        },
+        {
+          "round": 30,
+          "home": "Sol de América",
+          "away": "Atlético Tembetary"
+        },
+        {
+          "round": 30,
+          "home": "General Caballero (JLM)",
+          "away": "12 de Junio (Villa Hayes)"
+        },
+        {
+          "round": 30,
+          "home": "Fernando de la Mora",
+          "away": "Deportivo Santaní"
+        },
+        {
+          "round": 30,
+          "home": "Resistencia",
+          "away": "Benjamín Aceval"
+        },
+        {
+          "round": 30,
+          "home": "Deportivo Capiatá",
+          "away": "Tacuary"
+        }
+      ],
+      "metropolitana": [
+        {
+          "round": 14,
+          "home": "Sportivo Iteño",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 14,
+          "home": "Atlántida",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 14,
+          "home": "Martín Ledesma",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 14,
+          "home": "Sportivo Limpeño",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 14,
+          "home": "Olimpia (Itá)",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 14,
+          "home": "24 de Setiembre",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 14,
+          "home": "Silvio Pettirossi",
+          "away": "River Plate"
+        },
+        {
+          "round": 14,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 15,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 15,
+          "home": "River Plate",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 15,
+          "home": "Presidente Hayes",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 15,
+          "home": "Atlético Colegiales",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 15,
+          "home": "Sport Colombia",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 15,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 15,
+          "home": "1º de Marzo",
+          "away": "Atlántida"
+        },
+        {
+          "round": 15,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 16,
+          "home": "Atlántida",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 16,
+          "home": "Olimpia (Itá)",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 16,
+          "home": "Martín Ledesma",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 16,
+          "home": "Sportivo Iteño",
+          "away": "River Plate"
+        },
+        {
+          "round": 16,
+          "home": "29 de Setiembre",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 16,
+          "home": "24 de Setiembre",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 16,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 16,
+          "home": "Sportivo Limpeño",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 17,
+          "home": "River Plate",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 17,
+          "home": "Presidente Hayes",
+          "away": "Atlántida"
+        },
+        {
+          "round": 17,
+          "home": "Atlético Colegiales",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 17,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 17,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 17,
+          "home": "1º de Marzo",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 17,
+          "home": "Silvio Pettirossi",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 17,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 18,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Atlántida"
+        },
+        {
+          "round": 18,
+          "home": "Atlético Colegiales",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 18,
+          "home": "Presidente Hayes",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 18,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 18,
+          "home": "Sportivo Limpeño",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 18,
+          "home": "1º de Marzo",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 18,
+          "home": "River Plate",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 18,
+          "home": "Silvio Pettirossi",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 19,
+          "home": "Atlántida",
+          "away": "River Plate"
+        },
+        {
+          "round": 19,
+          "home": "Martín Ledesma",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 19,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 19,
+          "home": "24 de Setiembre",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 19,
+          "home": "Olimpia (Itá)",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 19,
+          "home": "29 de Setiembre",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 19,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 19,
+          "home": "Sport Colombia",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 20,
+          "home": "River Plate",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 20,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 20,
+          "home": "Presidente Hayes",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 20,
+          "home": "Sportivo Limpeño",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 20,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 20,
+          "home": "Silvio Pettirossi",
+          "away": "Atlántida"
+        },
+        {
+          "round": 20,
+          "home": "Sportivo Iteño",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 20,
+          "home": "1º de Marzo",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 21,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "River Plate"
+        },
+        {
+          "round": 21,
+          "home": "29 de Setiembre",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 21,
+          "home": "Sport Colombia",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 21,
+          "home": "Atlético Colegiales",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 21,
+          "home": "Olimpia (Itá)",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 21,
+          "home": "24 de Setiembre",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 21,
+          "home": "Atlántida",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 21,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 22,
+          "home": "Presidente Hayes",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 22,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 22,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 22,
+          "home": "River Plate",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 22,
+          "home": "Sportivo Limpeño",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 22,
+          "home": "Sportivo Iteño",
+          "away": "Atlántida"
+        },
+        {
+          "round": 22,
+          "home": "Silvio Pettirossi",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 22,
+          "home": "Martín Ledesma",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 23,
+          "home": "Atlético Colegiales",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 23,
+          "home": "Sport Colombia",
+          "away": "River Plate"
+        },
+        {
+          "round": 23,
+          "home": "24 de Setiembre",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 23,
+          "home": "29 de Setiembre",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 23,
+          "home": "1º de Marzo",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 23,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 23,
+          "home": "Atlántida",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 23,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 24,
+          "home": "River Plate",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 24,
+          "home": "Sportivo Iteño",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 24,
+          "home": "Presidente Hayes",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 24,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 24,
+          "home": "Silvio Pettirossi",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 24,
+          "home": "Martín Ledesma",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 24,
+          "home": "Olimpia (Itá)",
+          "away": "Atlántida"
+        },
+        {
+          "round": 24,
+          "home": "Sportivo Limpeño",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 25,
+          "home": "29 de Setiembre",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 25,
+          "home": "Atlético Colegiales",
+          "away": "River Plate"
+        },
+        {
+          "round": 25,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 25,
+          "home": "1º de Marzo",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 25,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 25,
+          "home": "24 de Setiembre",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 25,
+          "home": "Sport Colombia",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 25,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 26,
+          "home": "Sportivo Iteño",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 26,
+          "home": "Atlántida",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 26,
+          "home": "Olimpia (Itá)",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 26,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 26,
+          "home": "Silvio Pettirossi",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 26,
+          "home": "Sportivo Limpeño",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 26,
+          "home": "Martín Ledesma",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 26,
+          "home": "River Plate",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 27,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "Atlántida"
+        },
+        {
+          "round": 27,
+          "home": "Atlético Colegiales",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 27,
+          "home": "Sport Colombia",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 27,
+          "home": "Presidente Hayes",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 27,
+          "home": "29 de Setiembre",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 27,
+          "home": "1º de Marzo",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 27,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 27,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "River Plate"
+        },
+        {
+          "round": 28,
+          "home": "Olimpia (Itá)",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 28,
+          "home": "Sportivo Limpeño",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 28,
+          "home": "Atlántida",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 28,
+          "home": "Martín Ledesma",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 28,
+          "home": "River Plate",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 28,
+          "home": "Silvio Pettirossi",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 28,
+          "home": "24 de Setiembre",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 28,
+          "home": "Sportivo Iteño",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 29,
+          "home": "29 de Setiembre",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 29,
+          "home": "Sport Colombia",
+          "away": "Atlántida"
+        },
+        {
+          "round": 29,
+          "home": "Presidente Hayes",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 29,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 29,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 29,
+          "home": "Atlético Colegiales",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 29,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "River Plate"
+        },
+        {
+          "round": 29,
+          "home": "1º de Marzo",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 30,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 30,
+          "home": "Martín Ledesma",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 30,
+          "home": "Sportivo Iteño",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 30,
+          "home": "Olimpia (Itá)",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 30,
+          "home": "24 de Setiembre",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 30,
+          "home": "Sportivo Limpeño",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 30,
+          "home": "Atlántida",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 30,
+          "home": "Silvio Pettirossi",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 31,
+          "home": "Sport Colombia",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 31,
+          "home": "River Plate",
+          "away": "Silvio Pettirossi"
+        },
+        {
+          "round": 31,
+          "home": "Atlético Colegiales",
+          "away": "Atlántida"
+        },
+        {
+          "round": 31,
+          "home": "1º de Marzo",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 31,
+          "home": "Presidente Hayes",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 31,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 31,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 31,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 32,
+          "home": "Atlántida",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 32,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 32,
+          "home": "Sportivo Limpeño",
+          "away": "River Plate"
+        },
+        {
+          "round": 32,
+          "home": "Martín Ledesma",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 32,
+          "home": "Sportivo Iteño",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 32,
+          "home": "Olimpia (Itá)",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 32,
+          "home": "24 de Setiembre",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 32,
+          "home": "29 de Setiembre",
+          "away": "Sport Colombia"
+        },
+        {
+          "round": 33,
+          "home": "River Plate",
+          "away": "Sportivo Iteño"
+        },
+        {
+          "round": 33,
+          "home": "Silvio Pettirossi",
+          "away": "Sportivo Limpeño"
+        },
+        {
+          "round": 33,
+          "home": "12 de Octubre (Santo Domingo)",
+          "away": "29 de Setiembre"
+        },
+        {
+          "round": 33,
+          "home": "3 de Febrero (Ricardo Brugada)",
+          "away": "Atlántida"
+        },
+        {
+          "round": 33,
+          "home": "Presidente Hayes",
+          "away": "Olimpia (Itá)"
+        },
+        {
+          "round": 33,
+          "home": "Atlético Colegiales",
+          "away": "12 de Octubre (Itauguá)"
+        },
+        {
+          "round": 33,
+          "home": "1º de Marzo",
+          "away": "24 de Setiembre"
+        },
+        {
+          "round": 33,
+          "home": "Cristóbal Colón (J. Augusto Saldívar)",
+          "away": "Martín Ledesma"
+        },
+        {
+          "round": 34,
+          "home": "Olimpia (Itá)",
+          "away": "Cristóbal Colón (J. Augusto Saldívar)"
+        },
+        {
+          "round": 34,
+          "home": "29 de Setiembre",
+          "away": "Atlético Colegiales"
+        },
+        {
+          "round": 34,
+          "home": "12 de Octubre (Itauguá)",
+          "away": "1º de Marzo"
+        },
+        {
+          "round": 34,
+          "home": "Martín Ledesma",
+          "away": "River Plate"
+        },
+        {
+          "round": 34,
+          "home": "Atlántida",
+          "away": "Presidente Hayes"
+        },
+        {
+          "round": 34,
+          "home": "Sport Colombia",
+          "away": "12 de Octubre (Santo Domingo)"
+        },
+        {
+          "round": 34,
+          "home": "24 de Setiembre",
+          "away": "3 de Febrero (Ricardo Brugada)"
+        },
+        {
+          "round": 34,
+          "home": "Sportivo Iteño",
+          "away": "Silvio Pettirossi"
+        }
+      ],
+      "nacionalB": [
+        {
+          "round": 4,
+          "home": "Deportivo Unión (Pilar)",
+          "away": "Guaraní (Fram)"
+        },
+        {
+          "round": 4,
+          "home": "12 de Junio (Caacupé)",
+          "away": "1º de Setiembre (Benjamín Aceval)"
+        },
+        {
+          "round": 4,
+          "home": "RI 3 Corrales (Ciudad del Este)",
+          "away": "Patriotas (Hernandarias)"
+        },
+        {
+          "round": 4,
+          "home": "13 de Junio (Ciudad del Este)",
+          "away": "3 de Febrero (Ciudad del Este)"
+        },
+        {
+          "round": 4,
+          "home": "Deportivo Británico (Presidente Franco)",
+          "away": "Ciudad Nueva (Ciudad del Este)"
+        },
+        {
+          "round": 4,
+          "home": "Quinceno FC (Itapé)",
+          "away": "Choré Central"
+        },
+        {
+          "round": 5,
+          "home": "1º de Setiembre (Benjamín Aceval)",
+          "away": "Deportivo Unión (Pilar)"
+        },
+        {
+          "round": 5,
+          "home": "Guaraní (Fram)",
+          "away": "12 de Junio (Caacupé)"
+        },
+        {
+          "round": 5,
+          "home": "3 de Febrero (Ciudad del Este)",
+          "away": "RI 3 Corrales (Ciudad del Este)"
+        },
+        {
+          "round": 5,
+          "home": "Patriotas (Hernandarias)",
+          "away": "13 de Junio (Ciudad del Este)"
+        },
+        {
+          "round": 5,
+          "home": "Pastoreo (Juan Manuel Frutos)",
+          "away": "Deportivo Británico (Presidente Franco)"
+        },
+        {
+          "round": 5,
+          "home": "Guaraní (Minga Guazú)",
+          "away": "Choré Central"
+        },
+        {
+          "round": 6,
+          "home": "Guaraní (Fram)",
+          "away": "1º de Setiembre (Benjamín Aceval)"
+        },
+        {
+          "round": 6,
+          "home": "Deportivo Unión (Pilar)",
+          "away": "12 de Junio (Caacupé)"
+        },
+        {
+          "round": 6,
+          "home": "Patriotas (Hernandarias)",
+          "away": "3 de Febrero (Ciudad del Este)"
+        },
+        {
+          "round": 6,
+          "home": "RI 3 Corrales (Ciudad del Este)",
+          "away": "13 de Junio (Ciudad del Este)"
+        },
+        {
+          "round": 6,
+          "home": "Pastoreo (Juan Manuel Frutos)",
+          "away": "Ciudad Nueva (Ciudad del Este)"
+        },
+        {
+          "round": 6,
+          "home": "Guaraní (Minga Guazú)",
+          "away": "Quinceno FC (Itapé)"
+        }
+      ]
+    }
+  }
 }

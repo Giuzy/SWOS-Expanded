@@ -6,6 +6,8 @@ redrawn from a pool every edition, optionally every N years), league (the divisi
 relegations, dates; Apertura and Clausura when the Apertura results are there). `check` reports in seconds the mistakes that
 otherwise only show after an engine run."""
 import datetime
+from pathlib import Path
+import json
 import re
 import unicodedata
 
@@ -161,6 +163,133 @@ def new_club_names(recipes_list, dossier):
     return out
 
 
+def propose_league(names, dossier, finals=None):
+    """The league recipe of a pyramid built from what is already there: the collected results block of each
+    division and the finals written for it. -> (recipe or None, what is missing). Nothing is invented: a division
+    without results, or with groups and no written finals, is reported instead."""
+    def key(text):
+        return re.sub(r'[^a-z0-9]', '', plain(text))
+    blocks = collected(dossier or {})
+    finals = finals or {}
+    by_key = {key(n): n for n in finals}
+    divisions, missing, halves = [], [], None
+    for i, name in enumerate(names):
+        found = [(len(rows), 'apertura' in path.lower(), path) for path, rows in blocks.items()
+                 if '#' not in path and key(name) in re.sub(r'[^a-z0-9]', '', path.lower())]
+        if not found:
+            missing.append('risultati di %s' % name)
+            continue
+        _, apertura, path = max(found)
+        rows = [r for r in blocks[path] if r['date'] and r['date'] < CUTOFF]
+        written = by_key.get(key(name))
+        phases = (finals.get(written) or {}).get('phases') or []
+        starts = [ph['window']['first'] for ph in phases if ph.get('window')]
+        end = '11-30'                                       # the regular season ends before its finals begin
+        if starts:
+            end = (datetime.date(2026, int(min(starts)[:2]), int(min(starts)[3:])) -
+                   datetime.timedelta(days=3)).strftime('%m-%d')
+        group = {}
+        for r in rows:
+            joined = group.get(r['home'], {r['home']}) | group.get(r['away'], {r['away']})
+            for c in joined:
+                group[c] = joined
+        if len({frozenset(g) for g in group.values()}) > 1 and not phases:
+            missing.append('fasi finali di %s (ha piu gironi)' % name)
+        d = {'results': path, 'first': min(r['date'] for r in rows)[5:], 'last': end, 'days': 'SUN'}
+        if not i and apertura:
+            last = max(r['date'] for r in rows)[5:]
+            halves = {'apertura': [d['first'], max(last, '05-31')], 'clausura': ['07-17', end], 'annual': True,
+                      'results': path, 'names': {}}
+            if written:
+                halves['then'] = written
+        elif written:
+            d['then'] = written
+        divisions.append(d)
+    if missing or not divisions:
+        return None, missing
+    recipe = {'template': 'league', 'name': names[0].upper(), 'replace': True, 'divisions': divisions}
+    if halves:
+        recipe['apertura_clausura'] = halves
+    return recipe, []
+
+
+def engine_keys(root):
+    """Every rule name the Competition Engine reads, taken from its sources: the list of its modules."""
+    keys = set()
+    for name in ('expanded_ce_engine.c', 'expanded_ce_rules.c', 'expanded_ce_definitions.c'):
+        source = Path(root) / 'sorgenti/src' / name
+        if source.is_file():
+            keys.update(re.findall(r'"\$\.([A-Za-z_0-9]+)', source.read_text(encoding='utf-8', errors='replace')))
+    return keys
+
+
+def used_modules(root):
+    """{rule name: competitions that already use it} across every definition in the game."""
+    world = Path(root) / 'data_json/worlds/2627/competitions'
+    definitions = []
+    for name, field in (('ce_competitions.json', 'competitions'), ('league_calendar.json', 'leagues')):
+        if (world / name).is_file():
+            for row in json.loads((world / name).read_text(encoding='utf-8-sig')).get(field, []):
+                definitions.append(row.get('native_ce_definition') or row)
+    used = {}
+    for d in definitions:
+        owner = str(d.get('name') or d.get('id') or '?')
+        for k in _rule_names(d):
+            used.setdefault(k, set()).add(owner)
+    return used
+
+
+def _rule_names(definition):
+    """The names that switch a module on: of the competition, of each phase, of its tables, match rules and tie
+    sides (not the data inside them)."""
+    levels = [definition, definition.get('table'), definition.get('annual_table'), definition.get('match')]
+    for phase in definition.get('phases') or []:
+        levels += [phase, phase.get('table'), phase.get('match'), phase.get('compose'), phase.get('seeding')]
+        for tie in phase.get('ties') or []:
+            if isinstance(tie, dict):
+                levels += [tie.get('home'), tie.get('away')]
+    return {k for level in levels if isinstance(level, dict) for k in level}
+
+
+MODULE_NOTES = {
+    'compose': 'gironi successivi composti dalle posizioni di quelli precedenti',
+    'split': 'classifica divisa in gironi finali', 'carry': 'punti della prima fase portati avanti',
+    'bonus': 'punti bonus per la posizione nella fase precedente', 'annual_table': 'classifica annuale su due meta',
+    'skip_same_club': 'turno saltato se e lo stesso club', 'dead_gap': 'spareggio saltato per distacco',
+    'title': 'finalisti del titolo dai vincitori di meta stagione e dalla classifica annuale',
+    'campaign': 'ordine per rendimento accumulato', 'campaign_seed': 'vantaggio di casa a chi ha fatto meglio',
+    'promote': 'promozioni scritte (vincitori di sfide, posti di girone)', 'relegate': 'retrocessioni scritte',
+    'qualify_best': 'migliori piazzate oltre le qualificate dirette', 'seeding': 'teste di serie nel tabellone',
+    'best_thirds': 'migliori terze', 'parallel': 'fasi giocate insieme', 'youth_minutes': 'minuti minimi dei giovani',
+    'table_start_history': 'risultati veri gia giocati', 'pyramid_exchange': 'scambi tra divisioni con spareggi',
+    'berth': 'posti nelle coppe continentali', 'next_entrants': 'chi entra nell edizione successiva'}
+
+
+def module_lines(root, limit=3):
+    """The catalogue written into the questions file: what exists, what it does, who already uses it."""
+    used = used_modules(root)
+    out = []
+    for name in sorted(engine_keys(root)):
+        who = sorted(used.get(name) or ())
+        note = MODULE_NOTES.get(name)
+        if not note and not who:
+            continue
+        out.append('%s%s%s' % (name, ': ' + note if note else '',
+                               ' (usato in: %s%s)' % (', '.join(who[:limit]), ', ...' if len(who) > limit else '')
+                               if who else ''))
+    return out
+
+
+def unknown_keys(phases, root):
+    """Rule names of new phases that neither the engine reads nor any competition already uses: a misspelling or a
+    module that does not exist, which would be silently ignored."""
+    known = engine_keys(root)
+    if not known:
+        return []
+    known |= set(used_modules(root)) | {'name', 'kind', 'note', 'comment', 'provenance'}
+    return sorted(_rule_names({'phases': phases or []}) - known)
+
+
 def league(recipe, country, year, dossier=None, finals=None):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
@@ -247,6 +376,10 @@ def league(recipe, country, year, dossier=None, finals=None):
         if isinstance(more, str):
             if more not in (finals or {}):
                 raise ValueError('%s: fasi finali "%s" non scritte nella struttura' % (name, more))
+            bad = unknown_keys(finals[more]['phases'], Path(__file__).resolve().parents[2])
+            if bad:
+                raise ValueError('%s: regole non presenti nel CE: %s (vedi l elenco dei moduli)' % (name,
+                                                                                                  ', '.join(bad)))
             d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'),
                      promote=finals[more].get('promote'), relegate=finals[more].get('relegate'))
         record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
@@ -735,6 +868,16 @@ def selftest():
     assert new_club_names([{'template': 'league', 'divisions': [{'results': 'x.matches'}]}],
                           {'x': {'matches': [{'round': 1, 'date': '2026-05-01', 'home': 'Uno', 'away': 'Due',
                                               'score': [1, 0]}] * 4}}) == ['Due', 'Uno']
+    blocks = {'x': {'liga1': {'aperturaLedger': [{'round': 1, 'date': '2026-02-01', 'home': 'A', 'away': 'B',
+                                                  'score': [1, 0]}] * 4}}}
+    made, lacking = propose_league(['Liga1'], blocks)
+    assert not lacking and made['apertura_clausura']['clausura'] == ['07-17', '11-30']
+    assert propose_league(['Liga9'], blocks) == (None, ['risultati di Liga9'])
+    root = Path(__file__).resolve().parents[2]
+    if engine_keys(root):
+        assert unknown_keys([{'kind': 'KNOCKOUT', 'skip_same_clubs': True}], root) == ['skip_same_clubs']
+        assert unknown_keys([{'kind': 'KNOCKOUT', 'skip_same_club': True, 'ties': [{'home': {'title': [1, 1]},
+                                                                                'away': {'campaign': 2}}]}], root) == []
     cups = dict(two, divisions=[dict(two['divisions'][0], playout={'hi': 2, 'lo': 3}),
                                                        dict(two['divisions'][1], playoff={'from': 2, 'to': 3})])
     rows = expand({'number': 9, 'recipes': [cups]})['parts']['league_calendar.json']

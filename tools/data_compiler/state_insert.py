@@ -79,6 +79,10 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
              '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
     lines += RECIPE_HELP
+    import recipes
+    lines += ['# MODULI GIA PRESENTI NEL CE: prima di proporre una regola nuova controlla questo elenco e usa il',
+              '# modulo esistente, con lo stesso nome. Un nome non in elenco viene rifiutato dal controllo.']
+    lines += ['#   ' + line for line in recipes.module_lines(root)]
     lines += collected_lines(root, country)
     previous = None
     for target, name, field in rows:
@@ -442,6 +446,47 @@ def create_missing_clubs(root, country, read=input, write=print):
     return missing
 
 
+def auto_recipe(root, country, read=input, write=print):
+    """Prepare the league recipe from the confirmed pyramid, the collected results and the written finals, so the
+    operator does not have to. -> True when a recipe was accepted"""
+    import adopt
+    import recipes
+    path = adopt.structure_path(country, Path(root))
+    if not path.is_file():
+        return False
+    s = adopt._load(path)
+    names = (s.get('scope') or {}).get('campionati') or []
+    if not names or any(r.get('template') == 'league' for r in s.get('recipes') or []):
+        return False
+    number = s.get('number')
+    rows = adopt._load(adopt.competitions_dir(Path(root)) / 'leagues.json').get('leagues', [])
+    have = next((r for r in rows if r['comp']['team_number'] == number), None)
+    if have and have['divisions_count'] == len(names):
+        return False                                        # the pyramid is already in the game
+    source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+    recipe, missing = recipes.propose_league(names, adopt._load(source) if source.is_file() else None, s.get('finals'))
+    if not recipe:
+        write('\nCampionati non preparabili da soli, mancano: ' + '; '.join(missing))
+        return False
+    write('\nCAMPIONATI PREPARATI DAI DATI RACCOLTI:')
+    for name, d in zip(names, recipe['divisions']):
+        finals = d.get('then') or (recipe.get('apertura_clausura') or {}).get('then') if d is recipe['divisions'][0] \
+            else d.get('then')
+        write('  %s: risultati "%s", regolare %s / %s%s%s' % (
+            name, d['results'].split('.')[-2], d['first'], d['last'],
+            ', Apertura e Clausura' if d is recipe['divisions'][0] and recipe.get('apertura_clausura') else '',
+            ', fasi finali scritte' if finals else ''))
+    write('Invio = li uso, n = no')
+    try:
+        if read('> ').strip().lower().startswith('n'):
+            return False
+    except (EOFError, KeyboardInterrupt):
+        return False
+    s['recipes'] = list(s.get('recipes') or []) + [recipe]
+    adopt._write(path, s)
+    return True
+
+
 def ask_scope(root, country, read=input, write=print):
     """Show the proposal, let the user correct it, keep the confirmed answer in the country's definition file."""
     import adopt
@@ -527,6 +572,7 @@ def insert_state(country, years=3, game=True):
     pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
     pick_recipes(ROOT, country)               # the recipes of the answer file say which clubs are needed
+    auto_recipe(ROOT, country)
     create_missing_clubs(ROOT, country)
     started = time.time()
 

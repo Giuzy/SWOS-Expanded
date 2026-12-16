@@ -1343,3 +1343,7 @@ Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sull
 - Prova in copia temporanea del Perù completo (Liga 1, 2, 3, 55 club nuovi): 4 stagioni, 0 blocchi. Il Perù non è inserito nel repository.
 - LIMITE: con 55 club nuovi e 16 di pool il gioco supera la capienza globale (slot condivisi 2560, margine 128): il pool viene rifiutato. Serve aumentare la capienza (formato save), decisione dell'utente.
 
+
+## 16/12/2026 — Ricetta dei campionati automatica e catalogo dei moduli
+
+`state_insert.auto_recipe`: dalla piramide confermata, dai blocchi di risultati del dossier e dalle fasi in `finals` prepara la ricetta "league" (Apertura/Clausura riconosciuta dal blocco, date dalla prima gara a tre giorni prima delle finali) e chiede Invio; se manca qualcosa lo elenca. Il file domande contiene l elenco dei moduli CE (ricavato dai sorgenti del motore e dalle competizioni che li usano); una fase con un nome non riconosciuto viene rifiutata. Provato in copia sul Peru senza ricette scritte: 73 club, 4 competizioni, 0 problemi.

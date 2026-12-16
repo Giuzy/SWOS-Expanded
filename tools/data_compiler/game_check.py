@@ -39,6 +39,15 @@ MENUS = (('trasferimenti', '1200:Return 6000:Left 7000:Return'),
 OFFERS = CAREER + ' 20000:F12 20600:O 21200:F12 23000:Return 27000:Return 34000:Left 35000:Down 36000:Return'
 
 
+# sacking and a new job: the game's own F12+3 "sack after the next match", the first match, weeks as unemployed
+# until a club calls, then its offer screen (cursor moves: Down Right Up Up = VIEW CLUB OFFER) and ACCEPT
+SACK = CAREER + ' 19200:F12 19800:3 20400:F12 21000:Return 25000:Return 29000:Return 33000:Return 38000:Return' \
+                ' 44000:Right 45500:Return 50000:Return 56000:Return ' \
+                + ' '.join('%d:Return' % t for t in range(62000, 87000, 4000)) \
+                + ' 90000:Down 91000:Right 92000:Up 93000:Up 95000:Return 102000:Up 103000:Left 104000:Down' \
+                  ' 105000:Return 112000:Return'
+
+
 def number_of(code):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import adopt
@@ -101,6 +110,12 @@ def check(code):
         result = {}
         played = threading.Thread(target=lambda: result.update(run=run(other, country, MATCH, 110, 36000, 3000)))
         played.start()
+        third_copy = folder / 'esonero'
+        third_copy.mkdir()
+        game_tree(third_copy)
+        sacking = threading.Thread(target=lambda: result.update(
+            sack=run(third_copy, country, SACK, 185, 60000, 5000)))
+        sacking.start()
         print('Nuova carriera in %s...' % country, flush=True)
         _, first = run(folder, country, PLAY, 110, 17000, 3000)
         for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
@@ -141,6 +156,12 @@ def check(code):
         match = result.get('run', ('', ''))[1]
         for i, shot in enumerate(sorted(other.glob('swos_present*.*'))):
             shutil.copy2(shot, out / ('7_%02d%s' % (i, shot.suffix)))
+        print('Aspetto esonero e nuovo incarico...', flush=True)
+        sacking.join()
+        sacked = result.get('sack', ('', ''))[1]
+        for i, shot in enumerate(sorted(third_copy.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('9_%02d%s' % (i, shot.suffix)))
+        (out / 'esonero.log').write_text(sacked, encoding='utf-8', errors='replace')
         (out / 'partita.log').write_text(match, encoding='utf-8', errors='replace')
     steps = [('gioco avviato', 'boot-diag' in first),
              ('mappa del paese', '[region-map] READY' in first),
@@ -151,7 +172,10 @@ def check(code):
              ('menu aperti dopo il continua', all('[autosave] restored career' in t for _, t in others)),
              ('partita giocata e registrata', 'at universal-fixture-complete' in match),
              ('offerta di lavoro ricevuta da allenatore', 'OFFER_READY' in offered),
-             ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered]
+             ('esonero dopo la partita', 'REHIRE_RESUME' in sacked),
+             ('offerta ricevuta da disoccupato', 'eligible offer team' in sacked),
+             ('offerta accettata: nuovo club', '[midseason] world season' in sacked),
+             ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered, sacked]
                                                 + [t for _, t in others]
                                                 for w in ('Assertion failed', 'FATAL', 'PANIC')))]
     offers = dict.fromkeys(line.split('country=')[1].split()[0] for line in first.splitlines()

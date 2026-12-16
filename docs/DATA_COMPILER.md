@@ -1287,3 +1287,7 @@ Richiesta utente: numero del livello sui campionati e competizioni dello stesso 
 - VIEW WORLD: un campionato senza partite (giocato prima del 1 luglio o non iniziato) apre la schermata CE invece di "FIXTURES UNAVAILABLE". Visto su PAR, nessun doppione OG.
 - Motore: una seconda meta stagione senza prima meta reale parte dalla prima stagione con i club del campionato, e la classifica annuale usa la sola seconda meta. Controllo motore superato (Stati veri invariati).
 - Ricetta "copy": la Clausura copiata ora si ripete ogni anno; le DIVISIONI copiate del Paraguay non si rinnovano ancora dopo la prima stagione (rinnovo piramidale in attesa). Non pubblicare sistemi copiati.
+
+## 16/12/2026 — Prova di esonero e nuovo incarico nel controllo del gioco
+
+`game_check.py`: in una copia a parte F12+3 (esonero dopo la partita), prima gara, settimane da disoccupato, scheda dell offerta, ACCEPT; verifica nel log esonero, offerta e nuovo club. Superato su PAR (offerta da Atletico San, El Salvador). Da allenatore in carica ACCEPT e spento fino a fine stagione (regola originale `GotJobOfferInit`): si verifica ricezione e scheda. Da controllare: dopo l accettazione il log segna `[midseason] catch-up aborted ... final_key=-9` e il gioco apre il prepartita.

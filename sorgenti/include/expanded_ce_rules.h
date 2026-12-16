@@ -103,6 +103,11 @@ typedef struct ExpCeTableRules {
      * proof (history before START, unidentified ages) never penalise. */
     uint16_t youth_minimum,youth_birth_from;
     uint8_t youth_per_match,youth_penalty,youth_nationality;
+    /* 16/12/2026 position bonus of a later phase: points given for the place reached in the group table of an
+     * earlier phase (1-based, 0 none). group 0: among the clubs at `rank` in groups 1..groups the best one gets
+     * `points`, the others `other`. Computed from the results each time, so nothing extra is saved. */
+    uint8_t bonus_from,bonus_n;
+    struct { uint8_t group,rank,groups; int8_t points,other; } bonus[12];
 } ExpCeTableRules;
 
 typedef struct ExpCeMatchRules {

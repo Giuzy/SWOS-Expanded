@@ -467,6 +467,47 @@ static int table_compute(const ExpandedUniversalRegistry *r,
                        const ExpCeTableRules *rules,
                        ExpCeNameCompare name_cmp,void *user,
                        ExpCeTableRow *rows,uint32_t capacity,uint32_t *used,
+                       uint32_t *boundary_class);
+/* Points carried into a later phase for the places reached in an earlier one (rules->bonus). */
+static void position_bonus(const ExpandedUniversalRegistry *r,ExpandedEditionKey edition,
+    const ExpCeTableRules *rules,ExpCeNameCompare name_cmp,void *user,ExpCeTableRow *rows,uint32_t n)
+{
+    ExpCeTableRules source=*rules;
+    ExpCeTableRow table[64];
+    source.bonus_from=source.bonus_n=0;source.youth_minimum=0;source.carry_stage=0;
+    for(uint32_t a=0u;a<rules->bonus_n;++a) {
+        const uint32_t first=rules->bonus[a].group?rules->bonus[a].group:1u;
+        const uint32_t last=rules->bonus[a].group?rules->bonus[a].group:rules->bonus[a].groups;
+        ExpCeTableRow at[16];
+        uint32_t m=0u,best=0u;
+        for(uint32_t g=first;g<=last && m<16u;++g) {
+            uint32_t count=0u;
+            if(!table_compute(r,edition,EXP_CE_STAGE((uint32_t)rules->bonus_from-1u,g),&source,name_cmp,user,
+                              table,64u,&count,NULL) || count<rules->bonus[a].rank)continue;
+            at[m]=table[rules->bonus[a].rank-1u];
+            if(m) {                                 /* best of the groups: points, goal difference, goals */
+                const ExpCeTableRow *x=&at[m],*y=&at[best];
+                const long dx=(long)x->goals_for-(long)x->goals_against,dy=(long)y->goals_for-(long)y->goals_against;
+                if(x->points>y->points || (x->points==y->points && (dx>dy || (dx==dy && x->goals_for>y->goals_for))))
+                    best=m;
+            }
+            ++m;
+        }
+        for(uint32_t i=0u;i<m;++i) {
+            const int add=(rules->bonus[a].group || i==best)?rules->bonus[a].points:rules->bonus[a].other;
+            for(uint32_t k=0u;k<n;++k)if(rows[k].club.stable_club==at[i].club.stable_club) {
+                if(add>=0)rows[k].points+=(uint32_t)add;
+                else rows[k].points-=(uint32_t)-add<rows[k].points?(uint32_t)-add:rows[k].points;
+            }
+        }
+    }
+}
+
+static int table_compute(const ExpandedUniversalRegistry *r,
+                       ExpandedEditionKey edition,uint32_t stage,
+                       const ExpCeTableRules *rules,
+                       ExpCeNameCompare name_cmp,void *user,
+                       ExpCeTableRow *rows,uint32_t capacity,uint32_t *used,
                        uint32_t *boundary_class)
 {
     TbCtx c={0};
@@ -602,6 +643,8 @@ static int table_compute(const ExpandedUniversalRegistry *r,
         const uint32_t drop=youth_drop(r,edition,stage,rules,rows[i].club);
         rows[i].points-=drop<rows[i].points?drop:rows[i].points;
     }
+    if(rules->bonus_n && rules->bonus_from && EXP_CE_STAGE_PHASE(stage)!=(uint32_t)rules->bonus_from-1u)
+        position_bonus(r,edition,rules,name_cmp,user,rows,n);
     {   TbRows tr;uint32_t z;
     tb_rows(r,edition,stage,&tr);
     for(z=0;z<TB_COUNT(tr,r);++z) {   /* v00.13.358 opponents' totals (complete stats) */

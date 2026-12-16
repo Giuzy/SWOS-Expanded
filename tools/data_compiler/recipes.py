@@ -126,7 +126,7 @@ def playout_block(division, name):
                 relegated_total=division['down'], pairing='LISTED', higher_home=2, provenance='GAME_TEMPLATE')
 
 
-def league(recipe, country, year, dossier=None):
+def league(recipe, country, year, dossier=None, finals=None):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
     comp, divisions = recipe['comp_id'], recipe['divisions']
@@ -198,6 +198,11 @@ def league(recipe, country, year, dossier=None):
         return [{'club': c, 'source': 'VERIFIED', 'group': 1} for c in d['clubs']]
 
     def half(ident_, name, dates, meetings, d, results=None, names=None):
+        more = d.get('then')                            # a name: the finals written in the country structure
+        if isinstance(more, str):
+            if more not in (finals or {}):
+                raise ValueError('%s: fasi finali "%s" non scritte nella struttura' % (name, more))
+            d = dict(d, then=finals[more]['phases'], qualify=finals[more].get('qualify'))
         record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
                   'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': meetings,
                                               'window': window(*dates)}],
@@ -219,7 +224,7 @@ def league(recipe, country, year, dossier=None):
         record['phases'] += d.get('then') or []          # play-offs, finals: the real rules, written as they are
         places = [t[side]['group'][1] for f in d.get('then') or [] for t in f.get('ties') or []
                   for side in ('home', 'away') if 'group' in (t.get(side) or {})]
-        if places:                                        # how many of each group go through
+        if d.get('qualify') or places:                    # how many of each group go through
             record['phases'][0]['qualify'] = d.get('qualify') or max(places)
         return record
     if not halves:          # one season a year already under way: every division as it stands, then the rest is played
@@ -498,7 +503,7 @@ def expand(structure, year=2026, existing=None, dossier=None):
         if kind == 'league':
             if existing:        # the country already has a league record: keep its identity and header
                 recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)
-            built = league(recipe, structure['number'], year, dossier)
+            built = league(recipe, structure['number'], year, dossier, structure.get('finals'))
             if existing:
                 row = built['leagues.json'][0]
                 row['comp'] = dict(existing['comp'])

@@ -1,75 +1,789 @@
 {
-  "schema": "SWOS_COUNTRY_STRUCTURE_1",
-  "world": "2627",
-  "country": "PER",
-  "number": 65,
-  "parts": {
-    "leagues.json": [
-      {
-        "id": "_peruvianLeague",
-        "comp": {
-          "comp_id": 100,
-          "type": 0,
-          "team_number": 65,
-          "begin_month": 24,
-          "end_month": 88,
-          "name_table_offset": 33,
-          "reserved": 0,
-          "team_list_offset": 0,
-          "seed_reorder_flag": 0
+ "schema": "SWOS_COUNTRY_STRUCTURE_1",
+ "world": "2627",
+ "country": "PER",
+ "number": 65,
+ "parts": {
+  "leagues.json": [
+   {
+    "id": "_peruvianLeague",
+    "comp": {
+     "comp_id": 100,
+     "type": 0,
+     "team_number": 65,
+     "begin_month": 24,
+     "end_month": 88,
+     "name_table_offset": 33,
+     "reserved": 0,
+     "team_list_offset": 0,
+     "seed_reorder_flag": 0
+    },
+    "divisions_count": 1,
+    "rounds": 2,
+    "points_for_win": 3,
+    "substitutes": 3,
+    "max_subs": 5,
+    "divisions": [
+     {
+      "teams": 18,
+      "promoted": 0,
+      "promoted_po": 0,
+      "relegated": 0,
+      "relegated_po": 0,
+      "qualifier_link_offset": 0
+     }
+    ],
+    "reserved1": 0,
+    "name": [
+     "LIGA 1",
+     "LIGA 1"
+    ],
+    "season_start_date": null,
+    "season_expiry_date": null,
+    "season_dates_runtime_connected": false
+   }
+  ],
+  "league_calendar.json": [
+   {
+    "id": "_peruvianLeague",
+    "team_number": 65,
+    "comp_id": 100,
+    "first_match": "04-01",
+    "last_match": "12-03",
+    "last_match_year_offset": 0,
+    "match_weekdays": "SUN",
+    "extra_weekdays": "WED",
+    "min_rest_days": 3,
+    "breaks": []
+   }
+  ]
+ },
+ "scope": {
+  "campionati": [
+   "Liga1",
+   "Liga2",
+   "Liga3"
+  ],
+  "coppe": [
+   "Copa de la Liga"
+  ],
+  "supercoppe": [
+   "Recopa de la Liga"
+  ],
+  "pool": 16
+ },
+ "finals": {
+  "Liga 2": {
+   "qualify": 9,
+   "source": "https://fpf.org.pe/wp-content/uploads/2026/06/Reglamento-Liga2-2026-3.pdf",
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "CHAMPIONSHIP GROUPS",
+     "meetings": 2,
+     "qualify": 1,
+     "qualify_best": 1,
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "tiebreak": [
+       "POINTS",
+       "GOAL_DIFF",
+       "GOALS_FOR",
+       "H2H_POINTS",
+       "H2H_GOAL_DIFF",
+       "H2H_GOALS_FOR",
+       "LOT"
+      ],
+      "provenance": "VERIFIED",
+      "bonus": {
+       "from_phase": 1,
+       "awards": [
+        {
+         "group": 1,
+         "rank": 1,
+         "points": 2
         },
-        "divisions_count": 1,
-        "rounds": 2,
-        "points_for_win": 3,
-        "substitutes": 3,
-        "max_subs": 5,
-        "divisions": [
-          {
-            "teams": 18,
-            "promoted": 0,
-            "promoted_po": 0,
-            "relegated": 0,
-            "relegated_po": 0,
-            "qualifier_link_offset": 0
-          }
-        ],
-        "reserved1": 0,
-        "name": [
-          "LIGA 1",
-          "LIGA 1"
-        ],
-        "season_start_date": null,
-        "season_expiry_date": null,
-        "season_dates_runtime_connected": false
+        {
+         "group": 2,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "best_of": 2,
+         "rank": 2,
+         "points": 2,
+         "other": 1
+        },
+        {
+         "group": 1,
+         "rank": 3,
+         "points": 1
+        },
+        {
+         "group": 2,
+         "rank": 3,
+         "points": 1
+        },
+        {
+         "group": 1,
+         "rank": 9,
+         "points": -1
+        },
+        {
+         "group": 2,
+         "rank": 9,
+         "points": -1
+        }
+       ]
       }
-    ],
-    "league_calendar.json": [
+     },
+     "window": {
+      "first": "10-02",
+      "last": "11-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "compose": {
+      "table_phase": 1,
+      "groups": [
+       [
+        {
+         "group": 1,
+         "rank": 1
+        },
+        {
+         "group": 2,
+         "rank": 3
+        },
+        {
+         "group": 1,
+         "rank": 4
+        },
+        {
+         "group": 2,
+         "rank": 6
+        }
+       ],
+       [
+        {
+         "group": 2,
+         "rank": 1
+        },
+        {
+         "group": 1,
+         "rank": 3
+        },
+        {
+         "group": 2,
+         "rank": 4
+        },
+        {
+         "group": 1,
+         "rank": 6
+        }
+       ],
+       [
+        {
+         "group": 1,
+         "rank": 2
+        },
+        {
+         "group": 2,
+         "rank": 2
+        },
+        {
+         "group": 1,
+         "rank": 5
+        },
+        {
+         "group": 2,
+         "rank": 5
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "TABLE",
+     "name": "DESCENT GROUPS",
+     "meetings": 2,
+     "parallel": true,
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "tiebreak": [
+       "POINTS",
+       "GOAL_DIFF",
+       "GOALS_FOR",
+       "H2H_POINTS",
+       "H2H_GOAL_DIFF",
+       "H2H_GOALS_FOR",
+       "LOT"
+      ],
+      "provenance": "VERIFIED",
+      "bonus": {
+       "from_phase": 1,
+       "awards": [
+        {
+         "group": 1,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "group": 2,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "best_of": 2,
+         "rank": 2,
+         "points": 2,
+         "other": 1
+        },
+        {
+         "group": 1,
+         "rank": 3,
+         "points": 1
+        },
+        {
+         "group": 2,
+         "rank": 3,
+         "points": 1
+        },
+        {
+         "group": 1,
+         "rank": 9,
+         "points": -1
+        },
+        {
+         "group": 2,
+         "rank": 9,
+         "points": -1
+        }
+       ]
+      }
+     },
+     "window": {
+      "first": "10-02",
+      "last": "11-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "compose": {
+      "table_phase": 1,
+      "groups": [
+       [
+        {
+         "group": 1,
+         "rank": 7
+        },
+        {
+         "group": 2,
+         "rank": 8
+        },
+        {
+         "group": 1,
+         "rank": 9
+        }
+       ],
+       [
+        {
+         "group": 2,
+         "rank": 7
+        },
+        {
+         "group": 1,
+         "rank": 8
+        },
+        {
+         "group": 2,
+         "rank": 9
+        }
+       ]
+      ]
+     },
+     "qualify": 1
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINALS",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
       {
-        "id": "_peruvianLeague",
-        "team_number": 65,
-        "comp_id": 100,
-        "first_match": "04-01",
-        "last_match": "12-03",
-        "last_match_year_offset": 0,
-        "match_weekdays": "SUN",
-        "extra_weekdays": "WED",
-        "min_rest_days": 3,
-        "breaks": []
+       "home": {
+        "qualifier": 1
+       },
+       "away": {
+        "qualifier": 4
+       }
+      },
+      {
+       "home": {
+        "qualifier": 2
+       },
+       "away": {
+        "qualifier": 3
+       }
       }
-    ]
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-14",
+      "last": "11-22",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "source_table_phase": 2
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         3,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         3,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-27",
+      "last": "12-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "title": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "REPECHAGE",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "loser": [
+         3,
+         1
+        ]
+       },
+       "away": {
+        "loser": [
+         3,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-27",
+      "last": "12-08",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "parallel": true
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SECOND PROMOTION",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "loser": [
+         4,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         5,
+         1
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 1,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-12",
+      "last": "12-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    }
+   ]
   },
-  "scope": {
-    "campionati": [
-      "Liga1",
-      "Liga2",
-      "Liga3"
-    ],
-    "coppe": [
-      "Copa de la Liga"
-    ],
-    "supercoppe": [
-      "Recopa de la Liga"
-    ],
-    "pool": 16
+  "Liga 3": {
+   "qualify": 4,
+   "source": "https://es.wikipedia.org/wiki/Liga3_2026_(Per%C3%BA)",
+   "phases": [
+    {
+     "kind": "TABLE",
+     "name": "FINAL GROUPS",
+     "meetings": 2,
+     "qualify": 2,
+     "table": {
+      "points": [
+       3,
+       1,
+       0
+      ],
+      "tiebreak": [
+       "POINTS",
+       "GOAL_DIFF",
+       "GOALS_FOR",
+       "H2H_POINTS",
+       "H2H_GOAL_DIFF",
+       "H2H_GOALS_FOR",
+       "LOT"
+      ],
+      "provenance": "VERIFIED",
+      "bonus": {
+       "from_phase": 1,
+       "awards": [
+        {
+         "group": 1,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "group": 1,
+         "rank": 2,
+         "points": 1
+        },
+        {
+         "group": 2,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "group": 2,
+         "rank": 2,
+         "points": 1
+        },
+        {
+         "group": 3,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "group": 3,
+         "rank": 2,
+         "points": 1
+        },
+        {
+         "group": 4,
+         "rank": 1,
+         "points": 2
+        },
+        {
+         "group": 4,
+         "rank": 2,
+         "points": 1
+        }
+       ]
+      }
+     },
+     "window": {
+      "first": "10-03",
+      "last": "11-15",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "compose": {
+      "table_phase": 1,
+      "groups": [
+       [
+        {
+         "group": 1,
+         "rank": 1
+        },
+        {
+         "group": 2,
+         "rank": 2
+        },
+        {
+         "group": 1,
+         "rank": 3
+        },
+        {
+         "group": 2,
+         "rank": 4
+        }
+       ],
+       [
+        {
+         "group": 2,
+         "rank": 1
+        },
+        {
+         "group": 1,
+         "rank": 2
+        },
+        {
+         "group": 2,
+         "rank": 3
+        },
+        {
+         "group": 1,
+         "rank": 4
+        }
+       ],
+       [
+        {
+         "group": 3,
+         "rank": 1
+        },
+        {
+         "group": 4,
+         "rank": 2
+        },
+        {
+         "group": 3,
+         "rank": 3
+        },
+        {
+         "group": 4,
+         "rank": 4
+        }
+       ],
+       [
+        {
+         "group": 4,
+         "rank": 1
+        },
+        {
+         "group": 3,
+         "rank": 2
+        },
+        {
+         "group": 4,
+         "rank": 3
+        },
+        {
+         "group": 3,
+         "rank": 4
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "QUARTER FINALS",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "group": [
+         1,
+         1,
+         2
+        ]
+       },
+       "away": {
+        "group": [
+         2,
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         2,
+         1,
+         2
+        ]
+       },
+       "away": {
+        "group": [
+         1,
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         3,
+         1,
+         2
+        ]
+       },
+       "away": {
+        "group": [
+         4,
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "group": [
+         4,
+         1,
+         2
+        ]
+       },
+       "away": {
+        "group": [
+         3,
+         2,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "11-18",
+      "last": "11-29",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "SEMIFINALS",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         2,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "home": {
+        "winner": [
+         2,
+         3
+        ]
+       },
+       "away": {
+        "winner": [
+         2,
+         4
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-02",
+      "last": "12-06",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     }
+    },
+    {
+     "kind": "KNOCKOUT",
+     "name": "FINAL",
+     "pairing": "SOURCES",
+     "higher_home": 2,
+     "ties": [
+      {
+       "home": {
+        "winner": [
+         3,
+         1
+        ]
+       },
+       "away": {
+        "winner": [
+         3,
+         2
+        ]
+       }
+      }
+     ],
+     "match": {
+      "legs": 2,
+      "needs_winner": 1,
+      "extra_time": 0,
+      "penalties": 1,
+      "away_goals": 0
+     },
+     "window": {
+      "first": "12-09",
+      "last": "12-20",
+      "weekdays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+      "rest": 2
+     },
+     "title": true
+    }
+   ]
   }
+ }
 }

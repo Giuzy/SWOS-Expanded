@@ -1324,3 +1324,9 @@ Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expan
 
 Decisione utente: risultati veri solo fino al 30 giugno (il 1 luglio e il primo giorno di carriera), il resto lo gioca il CE. `recipes.history` genera le gare mancanti (girone all italiana completato senza ripetere coppie, riposo nei gironi dispari, recuperi delle giornate iniziate con data dopo il cutoff), tiene gli abbinamenti noti ancora da giocare (PENDING) e le gare assegnate a tavolino (data dell archivio o della giornata). Gironi separati dedotti dai risultati; con piu gironi servono in "then" le fasi vere del titolo. Campionati annuali in corso: ricetta "league" con "results" sulle divisioni. Provato nel motore in copia temporanea: Ecuador A (127 gare giocate, 3 edizioni completate) e Liga 2 peruviana a 2 gironi con una finale di prova (non e la regola vera). Cile gia completo nelle definizioni. Corretto anche l errore di `apply_structure` introdotto da 718700b5.
 
+## 16/12/2026 — Fasi finali di Liga 2 e Liga 3 peruviane
+
+Scritte in `structures/2627/PER.json` sotto `finals` (`"then":"Liga 2"` nella ricetta). Liga 2: regolamento FPF art. 7 (dossier): gironi campionato e retrocessione con bonus +2/+1/-1, semifinali, finale, ripescaggio, spareggio seconda promozione. Liga 3: formato 2026 da es.wikipedia "Liga3 2026" (fonte secondaria): 4 gironi da 4 con bonus +2/+1, quarti, semifinali, finale.
+Motore: nuovo `table.bonus` (`from_phase`, `awards` con `group` o `best_of`), calcolato dai risultati, nulla di nuovo nel salvataggio.
+Limiti: semifinaliste Liga 2 ordinate sui risultati dei gironi finali e non sulla classifica generale; casa di semifinali/finale Liga 3 non sulla classifica accumulata; art. 9.3 (seconde squadre non promuovibili) e promozioni/retrocessioni fra divisioni a gironi NON implementati. Prove in copia temporanea: Liga 2 con i 72 risultati veri; Liga 3 solo la forma, 18 club e risultati finti.
+

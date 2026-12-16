@@ -244,6 +244,30 @@ int ExpCeRules_ParseTable(const char *json,int len,const ExpCeTableRules *base,
         else return rule_fail(err,"table.provenance",
                               "VERIFIED|GAME_TEMPLATE|OG_NATIVE");
     }
+    t.bonus_from=t.bonus_n=0;memset(t.bonus,0,sizeof t.bonus);
+    if(mjson_find(json,len,"$.bonus",&arr,&alen)!=MJSON_TOK_INVALID) {
+        const char *list=NULL;
+        int ll=0,off=0,ko,kl,vo,vl,vt;
+        double v=0;
+        if(mjson_get_number(arr,alen,"$.from_phase",&v)<=0 || v<1 || v>16 ||
+           mjson_find(arr,alen,"$.awards",&list,&ll)!=MJSON_TOK_ARRAY)
+            return rule_fail(err,"table.bonus","from_phase and awards");
+        t.bonus_from=(uint8_t)v;
+        while((off=mjson_next(list,ll,off,&ko,&kl,&vo,&vl,&vt))>0) {
+            const char *a=list+vo;
+            double rank=0,group=0,groups=0,points=0,other=0;
+            (void)mjson_get_number(a,vl,"$.group",&group);
+            (void)mjson_get_number(a,vl,"$.best_of",&groups);
+            (void)mjson_get_number(a,vl,"$.other",&other);
+            if(vt!=MJSON_TOK_OBJECT || t.bonus_n>=12u || mjson_get_number(a,vl,"$.rank",&rank)<=0 || rank<1 ||
+               rank>32 || mjson_get_number(a,vl,"$.points",&points)<=0 || points<-20 || points>20 ||
+               other<-20 || other>20 || group<0 || group>16 || groups<0 || groups>16 || (!group)==(!groups))
+                return rule_fail(err,"table.bonus","award: rank, points and group or best_of");
+            t.bonus[t.bonus_n].group=(uint8_t)group;t.bonus[t.bonus_n].groups=(uint8_t)groups;
+            t.bonus[t.bonus_n].rank=(uint8_t)rank;t.bonus[t.bonus_n].points=(int8_t)points;
+            t.bonus[t.bonus_n].other=(int8_t)other;++t.bonus_n;
+        }
+    }
     if(!ExpCeRules_ValidateTable(&t,err))return 0;
     *out=t;
     return 1;

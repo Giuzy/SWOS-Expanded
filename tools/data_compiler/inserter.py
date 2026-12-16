@@ -991,6 +991,7 @@ def main():
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     ap.add_argument('--players', help='Real players from the favourite files into the TEST places of a country (preview; add --apply-verified)')
     ap.add_argument('--check-definitions', help='Fast check of the definition files, no engine (country codes or ALL)')
+    ap.add_argument('--state-check', help='One engine run, result of every competition of a country in clear words (use --years 3 for pyramids)')
     ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
     ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
     ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
@@ -1000,6 +1001,8 @@ def main():
         print('\n'.join('REGRESSIONE id %d: %s' % x for x in bad) or '')
         print('CONTROLLO MOTORE: %s' % (error or ('%d regressioni' % len(bad) if bad else 'superato')))
         return 2 if error or bad else 0
+    if a.state_check:
+        return state_check(a.state_check.upper(), a.years)
     if a.check_definitions:
         import adopt
         import recipes
@@ -1150,6 +1153,48 @@ def main():
                                         ROOT, PACKETS, selection, choice, run_competitions, run_new_clubs),
                                     lambda: bookmark_workflow(a),
                                     lambda: batch_workflow(a))
+
+
+def state_report(number, definitions, report):
+    """-> (lines, problems) for the competitions of logical country `number`."""
+    names = {d['id']: d for d in definitions}
+    lines, problems = [], 0
+    for c in report:
+        own = names.get(c['id'])
+        league = c['id'] >> 24 == number + 1
+        if not league and (not own or own.get('country') != number):
+            continue
+        name = own['name'] if own else 'CAMPIONATO, divisione %d' % (((c['id'] >> 8) & 0xFF))
+        if c.get('blocked'):
+            problems += 1
+            lines.append('NO  %s: bloccata - %s' % (name, c.get('why') or 'motivo non indicato'))
+        elif not c.get('editions'):
+            if own and (own.get('on_demand') or own.get('register_only')):
+                lines.append('--  %s: si gioca solo quando serve' % name)
+            else:
+                problems += 1
+                lines.append('NO  %s: nessuna edizione avviata' % name)
+        else:
+            lines.append('OK  %s: %d edizioni, %d finite' % (name, c['editions'], c['completed']))
+    return lines, problems
+
+
+def state_check(code, years):
+    import adopt
+    import gate
+    number = adopt.definition_number(code, ROOT)
+    if number is None:
+        print('STATO SCONOSCIUTO: ' + code)
+        return 2
+    report = gate.run({}, years=years)
+    if not report.get('ok'):
+        print('PROVA NON RIUSCITA: %s' % str(report.get('error'))[-1200:])
+        return 2
+    definitions = adopt._load(ROOT / 'data_json/worlds/2627/competitions/ce_competitions.json')['competitions']
+    lines, problems = state_report(number, definitions, report['competitions'])
+    print('\n'.join(lines))
+    print('PROVA %s su %d anni: %d competizioni, %d problemi' % (code, years, len(lines), problems))
+    return 2 if problems else 0
 
 
 def fetch_downloaded_exports(root, downloads=None):

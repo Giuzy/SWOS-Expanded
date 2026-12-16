@@ -1191,11 +1191,12 @@ static CompetitionLeague kWorld2627_worldPanLeague = {
     { kWorld2627_name132, kWorld2627_name133 }
 };
 
+static char kWorld2627_paraguayanLeague_n0[]="DIVISION DE HONOR",kWorld2627_paraguayanLeague_n1[]="DIV. DE HONOR",kWorld2627_paraguayanLeague_n2[]="DIVISION INTERMEDIA",kWorld2627_paraguayanLeague_n3[]="INTERMEDIA",kWorld2627_paraguayanLeague_n4[]="PRIMERA B METROPOLITANA",kWorld2627_paraguayanLeague_n5[]="B METRO",kWorld2627_paraguayanLeague_n6[]="PRIMERA B NACIONAL",kWorld2627_paraguayanLeague_n7[]="NACIONAL B";
 static CompetitionLeague kWorld2627_paraguayanLeague = {
-    { { 99, 0, 64, 64, 32, 33, 0, 0, 0 }, 1, 2, 3, 53 },
-    { { 12, 0, 0, 0, 0, 0 } },
+    { { 99, 0, 64, 64, 32, 33, 0, 0, 0 }, 4, 2, 3, 53 },
+    { { 12, 0, 0, 0, 0, 0 }, { 16, 0, 0, 0, 0, 0 }, { 17, 0, 0, 0, 0, 0 }, { 14, 0, 0, 0, 0, 0 } },
     0,
-    { kWorld2627_name38, kWorld2627_name39 }
+    { kWorld2627_paraguayanLeague_n0, kWorld2627_paraguayanLeague_n1, kWorld2627_paraguayanLeague_n2, kWorld2627_paraguayanLeague_n3, kWorld2627_paraguayanLeague_n4, kWorld2627_paraguayanLeague_n5, kWorld2627_paraguayanLeague_n6, kWorld2627_paraguayanLeague_n7 }
 };
 
 static CompetitionLeague kWorld2627_peruvianLeague = {
@@ -4210,7 +4211,6 @@ static const LeaguePlayoffs kWorld2627Playoffs[] = {
     { 26, 1, kWorld2627_northernirelandPromoted, kWorld2627_northernirelandRelegated, 0, 0, 0, 0, kWorld2627_northernirelandSpec, 0, kWorld2627_northernirelandSeconds, 255, 0, kWorld2627_northernirelandNames, 1, kWorld2627_northernirelandThen, kWorld2627_northernirelandRounds, kWorld2627_northernirelandRecords, 0, kWorld2627_northernirelandWinners, 2 },   /* NorthernIreland */
     { 62, 3, kWorld2627_newzealandPromoted, kWorld2627_newzealandRelegated, 0, 0, 0, 0, kWorld2627_newzealandSpec, 2, kWorld2627_newzealandSeconds, 255, 0, kWorld2627_newzealandNames, 1, kWorld2627_newzealandThen, kWorld2627_newzealandRounds, kWorld2627_newzealandRecords, 0, kWorld2627_newzealandWinners, 6 },   /* NewZealand */
     { 95, 1, kWorld2627_panamaPromoted, kWorld2627_panamaRelegated, 0, 0, 0, 0, kWorld2627_panamaSpec, 0, kWorld2627_panamaSeconds, 255, 0, kWorld2627_panamaNames, 2, kWorld2627_panamaThen, kWorld2627_panamaRounds, kWorld2627_panamaRecords, kWorld2627_panamaCombined, kWorld2627_panamaWinners, 3 },   /* Panama */
-    { 64, 1, kWorld2627_paraguayPromoted, kWorld2627_paraguayRelegated, 0, 0, 0, 0, kWorld2627_paraguaySpec, 0, kWorld2627_paraguaySeconds, 255, 0, kWorld2627_paraguayNames, 2, kWorld2627_paraguayThen, kWorld2627_paraguayRounds, kWorld2627_paraguayRecords, kWorld2627_paraguayCombined, kWorld2627_paraguayWinners, 3 },   /* Paraguay */
     { 65, 1, kWorld2627_peruPromoted, kWorld2627_peruRelegated, 0, 0, 0, 0, kWorld2627_peruSpec, 0, kWorld2627_peruSeconds, 255, 0, kWorld2627_peruNames, 3, kWorld2627_peruThen, kWorld2627_peruRounds, kWorld2627_peruRecords, kWorld2627_peruCombined, kWorld2627_peruWinners, 4 },   /* Peru */
     { 29, 2, kWorld2627_portugalPromoted, kWorld2627_portugalRelegated, 0, 0, 0, 0, kWorld2627_portugalSpec, 3, kWorld2627_portugalSeconds, 255, 2, kWorld2627_portugalNames, 1, kWorld2627_portugalThen, kWorld2627_portugalRounds, kWorld2627_portugalRecords, 0, kWorld2627_portugalWinners, 4 },   /* Portugal */
     { 30, 1, kWorld2627_romaniaPromoted, kWorld2627_romaniaRelegated, 0, 0, 0, 0, kWorld2627_romaniaSpec, 0, kWorld2627_romaniaSeconds, 255, 0, kWorld2627_romaniaNames, 1, kWorld2627_romaniaThen, kWorld2627_romaniaRounds, kWorld2627_romaniaRecords, 0, kWorld2627_romaniaWinners, 2 },   /* Romania */
@@ -7345,7 +7345,6 @@ static const WorldCup kWorld2627Cups[] = {
     { 26, 2, &kWorld2627_worldNirLeagueCup, 12, 4, 0, 4, kWorld2627_worldNirLeagueCupFlips, 1, kWorld2627_worldNirLeagueCupQuota, kWorld2627_worldNirLeagueCupOrder1, 0, 1 },   /* _worldNirLeagueCup */
     { 27, 1, &kWorld2627_norwegianCup, 12, 4, 0, 4, kWorld2627_norwegianCupFlips, 1, kWorld2627_norwegianCupQuota, kWorld2627_norwegianCupOrder1, 0, 1 },   /* _norwegianCup */
     { 62, 1, &kWorld2627_worldNzlCup, 12, 4, 0, 4, kWorld2627_worldNzlCupFlips, 3, kWorld2627_worldNzlCupQuota, kWorld2627_worldNzlCupOrder1, 1, 1 },   /* _worldNzlCup */
-    { 64, 1, &kWorld2627_worldParCup, 12, 4, 0, 4, kWorld2627_worldParCupFlips, 1, kWorld2627_worldParCupQuota, kWorld2627_worldParCupOrder1, 0, 1 },   /* _worldParCup */
     { 65, 1, &kWorld2627_worldPerCup, 8, 4, 0, 3, kWorld2627_worldPerCupFlips, 1, kWorld2627_worldPerCupQuota, kWorld2627_worldPerCupOrder1, 0, 1 },   /* _worldPerCup */
     { 28, 1, &kWorld2627_polishCup, 11, 3, 0, 4, kWorld2627_polishCupFlips, 1, kWorld2627_polishCupQuota, kWorld2627_polishCupOrder1, 0, 1 },   /* _polishCup */
     { 29, 1, &kWorld2627_portugeseCup, 32, 16, 0, 5, kWorld2627_portugeseCupFlips, 2, kWorld2627_portugeseCupQuota, kWorld2627_portugeseCupOrder1, 0, 1 },   /* _portugeseCup */

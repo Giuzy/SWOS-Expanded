@@ -1282,6 +1282,10 @@ def batch_workflow(a, raw=None):
         return 2
     # Residual gaps/conflicts are handled at the existing field/packet/family
     # writers. Only a hard acquisition or preview error excludes its country.
+    if raw is None:                 # from the menu: confirm which competitions each country must end up with
+        import state_insert
+        for cc in applicable:
+            state_insert.ask_scope(ROOT, cc, read=prompt, write=ui)
     ui('APPLICA VERIFICATO: '+', '.join(applicable))
     try:
         guard()

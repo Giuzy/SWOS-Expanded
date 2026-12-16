@@ -1260,3 +1260,8 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 ## 16/12/2026 — Cinque soli BAT (decisione utente)
 
 Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` (Stato in un passaggio, menu completo, prova nel gioco, asset), `AVVIA_RICERCA_GENERALE.bat` (tutte le fonti), `AVVIA_RICERCA_EFEM_FM.bat`, `AVVIA_DIAGNOSTICA.bat`. In `diagnostica/` restano solo i pezzi interni richiamati da gioco e diagnostica. I vecchi BAT sono in `diagnostica/vecchi_bat/` (non usarli; percorsi non piu validi). Il gioco non sposta piu gli altri BAT. Ogni riferimento precedente a un altro BAT va letto secondo questa tabella.
+
+## 16/12/2026 — Scelta delle competizioni prima dell'inserimento (richiesta utente)
+
+`AVVIA_IMPORTATORE.bat` (scelta 1, e scelta 2 quando si pubblica) mostra campionati, coppe, supercoppe e numero di club del pool, proposti da decisione di scope, gioco, definizioni e matrice; l'utente conferma o corregge a ogni inserimento. La risposta resta in `scope` del file di Stato. Alla fine del giro in un passaggio si elenca cio che e richiesto e non c'e nel gioco. L'elenco non crea competizioni.
+

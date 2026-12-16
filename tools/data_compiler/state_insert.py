@@ -204,6 +204,127 @@ def wanted(root, country, folder=None):
     return path, doc
 
 
+# --------------------------------------------------------------- which competitions: asked before inserting
+CUP_WORDS = ('CUP', 'COPA', 'COUPE', 'COPPA', 'POKAL', 'BEKER', 'TACA', 'KUPA', 'CUPEN', 'TROPHY', 'SHIELD', 'PUCHAR')
+SUPER_WORDS = ('SUPER', 'RECOPA', 'SHIELD')
+KINDS = (('campionati', 'Campionati giocabili'), ('coppe', 'Coppe'), ('supercoppe', 'Supercoppe'))
+
+
+def plain(name):
+    import unicodedata
+    text = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().upper()
+    return ' '.join(''.join(c if c.isalnum() else ' ' for c in text).split())
+
+
+def kind_of(name):
+    words = plain(name)
+    if any(w in words for w in SUPER_WORDS):
+        return 'supercoppe'
+    return 'coppe' if any(w in words.split() for w in CUP_WORDS) else 'campionati'
+
+
+def proposal(root, country):
+    """What the game, the definitions, the matrix and the approved scope already say for this country."""
+    import adopt
+    import country_data
+    from matrix_storage import read_country
+    root = Path(root)
+    number = adopt.definition_number(country, root)
+    comp = root / 'data_json/worlds/2627/competitions'
+    structure = adopt.structure_path(country, root)
+    saved = adopt._load(structure).get('scope') if structure.is_file() else None
+    if saved:
+        return saved
+    out = {'campionati': [], 'coppe': [], 'supercoppe': [], 'pool': 0}
+    def add(name, cup=False):
+        if not name or any(plain(name) == plain(n) for rows in out.values() if isinstance(rows, list) for n in rows):
+            return
+        kind = kind_of(name)
+        out['coppe' if cup and kind == 'campionati' else kind].append(name)
+    leagues = adopt._load(comp / 'leagues.json').get('leagues', [])
+    row = next((r for r in leagues if r['comp']['team_number'] == number), None)
+    dossier = root / country_data.section_path(country, '2627', 'dossier')
+    decided = {}
+    if dossier.is_file():
+        doc = json.loads(dossier.read_text(encoding='utf-8-sig'))
+        for key in sorted(k for k in doc if k.startswith('scopeDecision')):
+            decided = doc[key] if isinstance(doc[key], dict) else decided
+    if decided.get('playableLeagues'):
+        out['campionati'] = [str(n) for n in decided['playableLeagues']]
+    elif row:
+        names = row.get('name') or []
+        out['campionati'] = [names[2 * i] if 2 * i < len(names) else 'Divisione %d' % (i + 1)
+                             for i in range(row['divisions_count'])]
+    ce = adopt._load(comp / 'ce_competitions.json').get('competitions', [])
+    for c in ce:
+        if c.get('country') == number and not c.get('on_demand') and not c.get('register_only') and c.get('type'):
+            add(c['name'], cup=True)
+    for r in read_country(root / country_data.MATRIX, country):
+        if r.get('world') == '2627' and kind_of(r.get('name')) != 'campionati':
+            add(r.get('name'))
+    pools = comp / 'bottom_pools.json'
+    clubs = adopt._load(pools).get('clubs', []) if pools.is_file() else []
+    out['pool'] = (decided.get('pool') or {}).get('count') or sum(1 for c in clubs if c.get('country') == number)
+    return out
+
+
+def ask_scope(root, country, read=input, write=print):
+    """Show the proposal, let the user correct it, keep the confirmed answer in the country's definition file."""
+    import adopt
+    scope = json.loads(json.dumps(proposal(root, country)))
+    write('\nCOMPETIZIONI DA INSERIRE PER %s (Invio = va bene, oppure riscrivi l\'elenco separato da virgole, '
+          '- = nessuna)' % country)
+    try:
+        for key, label in KINDS:
+            write('%s (%d): %s' % (label, len(scope[key]), ', '.join(scope[key]) or 'nessuna'))
+            answer = read('> ').strip()
+            if answer:
+                scope[key] = [] if answer == '-' else [n.strip() for n in answer.split(',') if n.strip()]
+        write('Club nel pool sotto i campionati: %d' % scope['pool'])
+        answer = read('> ').strip()
+        if answer.isdigit():
+            scope['pool'] = int(answer)
+    except (EOFError, KeyboardInterrupt):
+        write('Nessuna risposta: elenco non confermato.')
+        return scope
+    path = adopt.structure_path(country, Path(root))
+    if path.is_file():
+        structure = adopt._load(path)
+    else:
+        structure = {'schema': adopt.STRUCTURE_SCHEMA, 'world': '2627', 'country': country,
+                     'number': adopt.definition_number(country, Path(root)), 'parts': {}}
+    structure['scope'] = scope
+    adopt._write(path, structure)
+    return scope
+
+
+def scope_gaps(root, country, scope):
+    """-> what the user asked for and the game does not have"""
+    import adopt
+    root = Path(root)
+    number = adopt.definition_number(country, root)
+    comp = root / 'data_json/worlds/2627/competitions'
+    row = next((r for r in adopt._load(comp / 'leagues.json').get('leagues', [])
+                if r['comp']['team_number'] == number), None)
+    missing = []
+    have = row['divisions_count'] if row else 0
+    if len(scope['campionati']) != have:
+        missing.append('campionati: richiesti %d, nel gioco %d' % (len(scope['campionati']), have))
+    names = [set(plain(c['name']).split()) - set(CUP_WORDS)
+             for c in adopt._load(comp / 'ce_competitions.json').get('competitions', []) if c.get('country') == number]
+    for key in ('coppe', 'supercoppe'):
+        for wanted_name in scope[key]:
+            words = set(plain(wanted_name).split()) - set(CUP_WORDS)
+            if not any(words <= n or (n and n <= words) for n in names):
+                missing.append('manca %s' % wanted_name)
+    pools = comp / 'bottom_pools.json'
+    clubs = adopt._load(pools).get('clubs', []) if pools.is_file() else []
+    count = sum(1 for c in clubs if c.get('country') == number)
+    if count < scope['pool']:
+        missing.append('pool: richiesti %d club, nel gioco %d' % (scope['pool'], count))
+    return missing
+
+
 # --------------------------------------------------------------- the whole state in one go
 def step(log, title, run):
     start = time.time()
@@ -228,6 +349,7 @@ def insert_state(country, years=3, game=True):
     import inserter as ins
     os.environ['SWOS_SKIP_GAME_CHECK'] = '1'      # this flow runs the game check itself, once, at the end
     log, output = [], []
+    scope = ask_scope(ROOT, country)          # asked before anything is written
     started = time.time()
 
     def files():
@@ -278,6 +400,11 @@ def insert_state(country, years=3, game=True):
         return True, '%d rose complete, %d da scaricare: %s' % (len(doc['players']['done']),
                                                                len(doc['players']['todo']), path)
 
+    def requested():
+        missing = scope_gaps(ROOT, country, scope)
+        return not missing, '; '.join(missing) or 'tutte le competizioni richieste sono nel gioco'
+
+    step(log, 'Competizioni richieste', requested)
     step(log, 'Domande per l\'agente', questions)
     step(log, 'Elenco per i preferiti', skip_list)
     total = round(time.time() - started)
@@ -306,6 +433,8 @@ def selftest():
         assert pick_answers(td, 'ZZZ', folder=td) == (1, [])
         assert recipe_lines(path.read_text(encoding='utf-8')) == []       # the examples are comments
         assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
+        assert kind_of('Supercopa Paraguay') == 'supercoppe' and kind_of('Copa de la Liga') == 'coppe'
+        assert kind_of('Division de Honor') == 'campionati'
         from gap_exchange import answers
         assert len(answers(Path(td) / ANSWERS / 'ZZZ.txt', 'ZZZ')) == 1
     print('PASS state insert: questions, answers back, importer format')

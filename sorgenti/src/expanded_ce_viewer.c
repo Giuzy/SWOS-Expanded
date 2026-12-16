@@ -519,6 +519,13 @@ static void cv_coming_round(const ExpCeDef *d,const ExpCeEdition *ed,uint32_t p)
         }
         return;
     }
+    if(ph->draw_day && ed->year==d->first_year && ExpandedWorld_IndexToDate(ph->draw_day,&day)) {
+        char known[16];                    /* the official draw date, where the definition has it */
+        snprintf(known,sizeof known,"%02u/%02u/%04u",(unsigned)day.day,(unsigned)day.month,(unsigned)day.year);
+        cv_add(name,"",CV_COLOR_HEAD);
+        cv_add("DRAWING ON",known,CV_COLOR_NORMAL);
+        return;
+    }
     if(!p)return;                          /* the first round is announced by "BEGINS ON" */
     for(uint32_t i=0u;i<s_reg->fixture_count;++i) {
         const ExpandedUniversalFixture *f=&s_reg->fixtures[i];

@@ -1222,6 +1222,10 @@ def fetch_downloaded_exports(root, downloads=None):
     return copied
 
 
+def game_data_signature(root):
+    return {str(p): p.stat().st_mtime_ns for p in (root / 'data_json/worlds/2627').rglob('*.json')}
+
+
 def batch_workflow(a, raw=None):
     import country_batch
     from matrix_storage import read_matrix
@@ -1284,6 +1288,7 @@ def batch_workflow(a, raw=None):
     except OSError as exc:
         ui('ANTEPRIMA LOTTO NON PIU VALIDA: nessuna pubblicazione. '+str(exc))
         return 2
+    before = game_data_signature(ROOT)
     result = country_batch.run(applicable, execute, apply=True, notify=ui)
     import adopt
     import bookmark_players
@@ -1295,9 +1300,19 @@ def batch_workflow(a, raw=None):
     for cc in codes:
         if cc not in result:
             result[cc] = preview[cc]
+    tried = True
+    if game_data_signature(ROOT) != before and not os.environ.get('SWOS_SKIP_GAME_CHECK'):
+        import game_check                # only now, with the data written: career, match, menus, save
+        for cc in applicable:
+            ui('PROVA NEL GIOCO %s (alcuni minuti)...' % cc)
+            try:
+                tried = game_check.check(cc) == 0 and tried
+            except (OSError, SystemExit, ValueError) as exc:
+                tried = False
+                ui('PROVA NEL GIOCO %s NON ESEGUITA: %s' % (cc, exc))
     ui('QA COMPLETA NON ESEGUITA: avviare diagnostica/TEST_OG_WORLD.bat solo al termine.')
     ui('LOTTO: '+str(result))
-    return 0 if all(v=='ELABORATO_CONTROLLARE_LOG' for v in result.values()) and result else 2
+    return 0 if tried and all(v=='ELABORATO_CONTROLLARE_LOG' for v in result.values()) and result else 2
 
 
 def bookmark_native_step(country, a, execute, confirm, refresh, notify, guard=None):

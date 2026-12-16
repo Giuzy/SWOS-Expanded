@@ -1245,3 +1245,8 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 - Modello `league`: `divisions` (teams, up, down, first, last, clubs), `apertura_clausura` facoltativo, `replace: true` se lo Stato ha gia un campionato (identita e intestazione restano quelle). Provato nel motore su copia del Peru: una divisione divisa in due meta 4 edizioni; due divisioni con 2 promozioni 4 edizioni; le due cose insieme 3 edizioni e 4 Clausura.
 - Limiti: niente playoff/playout, spareggi, media retrocessioni o piramidi a gironi (restano scritti a mano come il Paraguay); i club nuovi si creano ancora con il dominio K.
 - Le righe `RICETTA {...}` di `SWOS_DOMANDE_<CC>.txt` salvato in Download entrano nel file di Stato e le competizioni vengono costruite dal giro successivo.
+
+## 16/12/2026 — Tasti di menu e prova nel gioco a fine inserimento
+
+- Ogni competizione giocabile nuova ottiene da sola il tasto nei menu competizioni (`viewer_button`); non quelle raggiunte da un'altra schermata, spareggi e registri di qualificazione. Nessuna schermata o disposizione nuova.
+- Il lotto paesi dell'importatore, solo se ha scritto dati nel gioco, esegue alla fine `game_check`: carriera, salva/continua, prima tabella, rosa, trasferimenti, conti del club, mondo, prima partita con VIEW RESULT. Paraguay superato (6 min 54 s prima di affiancare la partita). Offerte di lavoro non provate: serve che ne arrivi una.

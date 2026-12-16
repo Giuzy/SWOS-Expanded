@@ -225,6 +225,20 @@ def resolve_club_names(value, clubs, aliases, unknown):
     return value
 
 
+def with_menu_buttons(rows, root):
+    """A new playable competition gets its button in the competition menus by itself. Records already in the game,
+    stages reached from a parent screen, deciders and qualification registers are left as written."""
+    path = competitions_dir(root) / 'ce_competitions.json'
+    have = {r['id'] for r in _load(path).get('competitions', [])} if path.is_file() else set()
+    out = []
+    for r in rows:
+        if r.get('id') not in have and 'viewer_button' not in r and not (
+                r.get('viewer_parent') or r.get('on_demand') or r.get('register_only')):
+            r = dict(r, viewer_button=True)
+        out.append(r)
+    return out
+
+
 def apply_structure(work, country, notes, root=ROOT):
     """Add to the working copy what the country's structure has and the game lacks. -> records added"""
     src = structure_path(country, root)
@@ -266,6 +280,8 @@ def apply_structure(work, country, notes, root=ROOT):
         rows = s['parts'].get(name)
         if not rows:
             continue
+        if name == 'ce_competitions.json':
+            rows = with_menu_buttons(rows, root)
         path = competitions_dir(work) / name
         doc = _load(path)
         # "replaces": records this definition supersedes (str of their identity)

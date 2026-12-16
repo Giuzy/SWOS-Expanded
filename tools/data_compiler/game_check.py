@@ -1,7 +1,9 @@
 """Automated in-game check of one country: a double click on AVVIA_CONTROLLO_GIOCO.bat.
 
 The built game runs hidden on a temporary copy: new career in the country (first division, first club), a week
-forward, the competitions screen, save on exit, then a second start that must continue the same career. Screens
+forward, save on exit, a second start that must continue the same career, first table, squad, transfers, club
+business, world map and, in a second copy, the first match through VIEW RESULT. Job offers need an offer to exist
+and are not checked. Screens
 and the verdict are written under diagnostica/RISULTATI_DIAGNOSTICI/game_check_<CC>/. The player's saves are
 never touched."""
 import json
@@ -22,6 +24,15 @@ PLAY = CAREER + ' 21000:Return 31000:Down 31500:Down 32000:Return 34000:Return'
 AGAIN = '1200:Return 6000:Right 7000:Down 8000:Return 12000:Return'      # competitions, then the first table
 # continue, then the squad screen
 SQUAD = '1200:Return 6000:Down 7000:Return'
+
+
+# new career, forward to the first match day, PLAY MATCH, then VIEW RESULT from the competition table
+MATCH = CAREER + ' 21000:Return 25000:Return 29000:Return 33000:Return 38000:Return 44000:Right 45500:Return' \
+                 ' 50000:Return 54000:Return'
+# continue, then one menu of the career screen each
+MENUS = (('trasferimenti', '1200:Return 6000:Left 7000:Return'),
+         ('conti del club', '1200:Return 6000:Left 7000:Down 8000:Down 9000:Return'),
+         ('mondo', '1200:Return 6000:Right 7000:Down 8000:Down 9000:Return'))
 
 
 def country_name(code):
@@ -72,6 +83,14 @@ def check(code):
         folder = Path(temp)
         print('Preparo una copia del gioco...', flush=True)
         game_tree(folder)
+        # the first match needs its own career: a second copy, played at the same time
+        other = folder / 'partita'
+        other.mkdir()
+        game_tree(other)
+        import threading
+        result = {}
+        played = threading.Thread(target=lambda: result.update(run=run(other, country, MATCH, 110, 36000, 3000)))
+        played.start()
         print('Nuova carriera in %s...' % country, flush=True)
         _, first = run(folder, country, PLAY, 110, 17000, 3000)
         for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
@@ -90,13 +109,32 @@ def check(code):
         for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
             shutil.copy2(shot, out / ('3_%02d%s' % (i, shot.suffix)))
         (out / 'rosa.log').write_text(third, encoding='utf-8', errors='replace')
+        others = []
+        for number, (label, keys) in enumerate(MENUS, 4):
+            for shot in folder.glob('swos_present*.*'):
+                shot.unlink()
+            print('Apro il menu %s...' % label, flush=True)
+            _, text = run(folder, country, keys, 30, 8000, 3000)
+            others.append((label, text))
+            for i, shot in enumerate(sorted(folder.glob('swos_present*.*'))):
+                shutil.copy2(shot, out / ('%d_%02d%s' % (number, i, shot.suffix)))
+        print('Aspetto la prima partita...', flush=True)
+        played.join()
+        match = result.get('run', ('', ''))[1]
+        for i, shot in enumerate(sorted(other.glob('swos_present*.*'))):
+            shutil.copy2(shot, out / ('7_%02d%s' % (i, shot.suffix)))
+        (out / 'partita.log').write_text(match, encoding='utf-8', errors='replace')
     steps = [('gioco avviato', 'boot-diag' in first),
              ('mappa del paese', '[region-map] READY' in first),
              ('carriera iniziata e salvata', 'at first-contract' in first),
              ('salvataggio successivo', first.count('[autosave] saved') >= 2),
              ('carriera continuata dopo il riavvio', '[autosave] restored career' in second),
              ('rosa aperta dopo il continua', '[autosave] restored career' in third),
-             ('nessun arresto anomalo', not any(w in (first + second + third) for w in ('Assertion failed', 'FATAL', 'PANIC')))]
+             ('menu aperti dopo il continua', all('[autosave] restored career' in t for _, t in others)),
+             ('partita giocata e registrata', 'at universal-fixture-complete' in match),
+             ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match]
+                                                + [t for _, t in others]
+                                                for w in ('Assertion failed', 'FATAL', 'PANIC')))]
     for name, ok in steps:
         print('%s  %s' % ('OK' if ok else 'NO', name))
     bad = sum(not ok for _, ok in steps)

@@ -4,6 +4,7 @@ SWOS_DOMANDE_<CC>.txt (in Download): only the missing sporting data, one ready l
 agent. The filled file, saved back in Download, is picked up by the next run.
 SWOS_GIA_FATTI_<CC>.json (in Download): what the favourites can skip (complete squads, clubs already collected)."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -225,6 +226,7 @@ def inserter(*args):
 
 def insert_state(country, years=3, game=True):
     import inserter as ins
+    os.environ['SWOS_SKIP_GAME_CHECK'] = '1'      # this flow runs the game check itself, once, at the end
     log, output = [], []
     started = time.time()
 

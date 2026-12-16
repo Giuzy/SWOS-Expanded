@@ -324,6 +324,9 @@ def export_definitions(root=ROOT):
         code = codes.get(number, 'N%03d' % number)
         doc = snapshot(code, number, root)
         path = structure_path(code, root)
+        if path.is_file():          # what was authored and cannot be read back from the game is kept
+            old = _load(path)
+            doc.update({k: old[k] for k in ('replaces', 'clubDivisions') if k in old})
         data = json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n'
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.is_file() or path.read_text(encoding='utf-8') != data:

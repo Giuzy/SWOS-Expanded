@@ -55,6 +55,20 @@ def row_names(root, country):
     return {'row:%s' % r['row']: r.get('name') or r.get('competition') or 'row:%s' % r['row'] for r in rows}
 
 
+def collected_lines(root, country):
+    """The results already collected for the state, so a recipe can point at them instead of copying them."""
+    import recipes
+    source = Path(root) / 'SWOS_Roster_Research/results_2627/competition_candidates' / (country + '.json')
+    if not source.is_file():
+        return []
+    found = recipes.describe(json.loads(source.read_text(encoding='utf-8-sig')))
+    if not found:
+        return []
+    return ['# Risultati gia raccolti (in "apertura_clausura" o in una divisione scrivi "results":"NOME BLOCCO";',
+            '# se i nomi non combaciano con i club aggiungi "names":{"nome fonte":"@CLUB"}):'] + \
+        ['#   ' + line for line in found]
+
+
 def write_questions(root, country, rows, folder=None, names=None):
     folder = Path(folder or downloads_folder())
     path = folder / ('SWOS_DOMANDE_%s.txt' % country)
@@ -64,6 +78,7 @@ def write_questions(root, country, rows, folder=None, names=None):
              '# "P" se e probabile) e "url" con la fonte. Non inventare: la riga che non trovi lasciala vuota.',
              '# Restituisci il file intero come allegato con lo stesso nome; va salvato nella cartella Download.']
     lines += RECIPE_HELP
+    lines += collected_lines(root, country)
     previous = None
     for target, name, field in rows:
         name = (names or {}).get(target, name)
@@ -123,7 +138,7 @@ RECIPE_HELP = [
     '# RICETTA {"template":"league","name":"NOME","replace":true,"divisions":[{"teams":18,"up":0,"down":2,'
     '"first":"08-01","last":"05-20","clubs":["@CLUB"]}]}',
     '# Apertura gia giocata al 1 luglio: aggiungi "apertura_clausura":{"apertura":["02-01","05-30"],'
-    '"clausura":["07-20","11-30"],"results":[[1,"@CLUB","@CLUB","2026-02-01",2,1]]} con TUTTI i risultati veri',
+    '"clausura":["07-20","11-30"],"results":"NOME BLOCCO"} (elenco sotto) con TUTTI i risultati veri',
     '# Coppa a sorteggio (2,4,8,16,32,64 club; una coppia di date per turno; id con resto 2 diviso 256):',
     '# RICETTA {"template":"cup","id":0,"name":"NOME","clubs":["@CLUB"],"rounds":[["MM-GG","MM-GG"]]}']
 

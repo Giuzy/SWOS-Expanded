@@ -1316,3 +1316,7 @@ Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expan
 
 `apertura_clausura.results`: record `{round,date,home,away,homeGoals,awayGoals}` o `[round,home,away,data,gc,gt]`, `names` per abbinare i nomi delle fonti ai club. `recipes.history` li converte in `table_start_history` e rifiuta risultati incompleti (mai indovinati). Provato in copia temporanea con i 153 risultati dell Apertura 2026 peruviana del dossier: Apertura archiviata e Clausura rinnovata, 0 blocchi. Il Peru NON e inserito. Liga 2 (due gironi) e Liga 3 (solo 4 giornate) non sono coperte dalla ricetta.
 
+## 16/12/2026 — Risultati raccolti letti per tutti gli Stati
+
+`recipes.collected` legge dai dossier `competition_candidates/<CC>.json` ogni elenco di risultati (record con home/away e gol o `score`, righe `[data,casa,ospite,gc,gt]`), diviso anche per girone o fase. Le ricette li richiamano con `"results":"<blocco>"`; il file domande dello Stato elenca i blocchi e dice se il girone e completo. Limiti: stagioni in corso senza le gare ancora da giocare, giornate non numerate e club indicati per numero (CHI) richiedono dati o `names`.
+

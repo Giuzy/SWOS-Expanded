@@ -6,6 +6,8 @@ redrawn from a pool every edition, optionally every N years), league (the divisi
 relegations, dates; Apertura and Clausura when the Apertura results are there). `check` reports in seconds the mistakes that
 otherwise only show after an engine run."""
 import datetime
+import re
+import unicodedata
 
 DAYS = 'MON,TUE,WED,THU,FRI,SAT,SUN'
 ROUND_NAMES = {2: 'FINAL', 4: 'SEMIFINAL', 8: 'QUARTERFINAL'}
@@ -124,10 +126,20 @@ def playout_block(division, name):
                 relegated_total=division['down'], pairing='LISTED', higher_home=2, provenance='GAME_TEMPLATE')
 
 
-def league(recipe, country, year):
+def league(recipe, country, year, dossier=None):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
     comp, divisions = recipe['comp_id'], recipe['divisions']
+
+    def results_of(value):
+        if not isinstance(value, str):
+            return value
+        blocks = collected(dossier or {})
+        hits = [p for p in blocks if p == value or p.endswith(value)]
+        if len(hits) != 1:
+            raise ValueError('%s: risultati "%s" %s nel dossier; disponibili: %s' % (
+                recipe['name'], value, 'ambigui' if hits else 'non trovati', ', '.join(sorted(blocks)) or 'nessuno'))
+        return [r for r in blocks[hits[0]] if not r['date'] or r['date'] < CUTOFF]
     # user 16/12/2026: never start from zero a season already being played on 1 July: its results must be there
     halves = recipe.get('apertura_clausura')
     if halves:
@@ -193,7 +205,7 @@ def league(recipe, country, year):
                   'first_edition': {'year': year, 'entrants': entrants(d)}}
         if results:
             record['phases'][0]['pairing'] = 'LISTED'
-            record['table_start_history'] = history(results, d['clubs'], meetings, name, names)
+            record['table_start_history'] = history(results_of(results), d['clubs'], meetings, name, names)
         return record
     apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1), top,
                     halves.get('results'), halves.get('names'))
@@ -214,6 +226,91 @@ def league(recipe, country, year):
     return out
 
 
+def plain(name):
+    """A club name for matching: no accents, punctuation or legal suffixes."""
+    text = unicodedata.normalize('NFKD', str(name).lstrip('@')).encode('ascii', 'ignore').decode().lower()
+    return ' '.join(w for w in re.split(r'[^a-z0-9]+', text) if w and w not in ('fc', 'cf', 'sc', 'ac', 'club'))
+
+
+def _match(item):
+    """One collected record in any of the shapes the dossiers use, or None when it has no result."""
+    if isinstance(item, list):                       # [date, home, away, home goals, away goals, ...]
+        if not (len(item) >= 5 and isinstance(item[0], str) and re.match(r'20\d\d-\d\d-\d\d', item[0])
+                and isinstance(item[1], str) and isinstance(item[2], str)):
+            return None
+        matchday = next((x for x in item[5:] if isinstance(x, str) and re.match(r'(Fecha|Round|Jornada) ?\d', x)), None)
+        item = dict(zip(('date', 'home', 'away', 'hg', 'ag'), item[:5]), round=matchday)
+    if not isinstance(item, dict):
+        return None
+    home = item.get('home', item.get('homeTeam'))
+    away = item.get('away', item.get('awayTeam'))
+    goals = (item.get('homeGoals', item.get('hg')), item.get('awayGoals', item.get('ag')))
+    score_pair = item.get('score')
+    if isinstance(score_pair, list) and len(score_pair) == 2:
+        goals = tuple(score_pair)
+    if type(home) is int and type(away) is int:      # clubs given by number: an explicit "names" map is needed
+        home, away = '#%d' % home, '#%d' % away
+    if not all(isinstance(g, int) for g in goals):
+        score = re.match(r'\s*(\d+)\s*[-:–]\s*(\d+)', str(item.get('score') or ''))
+        goals = (int(score.group(1)), int(score.group(2))) if score else (None, None)
+    if not (isinstance(home, str) and isinstance(away, str) and goals[0] is not None):
+        return None
+    number = re.search(r'\d+', str(item.get('round') or ''))
+    return {'round': int(number.group()) if number else None, 'date': str(item.get('date') or '')[:10],
+            'home': home, 'away': away, 'homeGoals': goals[0], 'awayGoals': goals[1],
+            'part': str(item.get('group') or item.get('phase') or '')}
+
+
+def collected(dossier):
+    """Every list of results held in a country dossier: {path: [records]}."""
+    found = {}
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if 'excluded' not in k.lower():
+                    walk(v, path + '.' + k if path else k)
+        elif isinstance(o, list) and o:
+            rows = [m for m in map(_match, o) if m]
+            if len(rows) >= max(4, len(o) // 2):
+                found[path] = rows
+                return
+            for i, v in enumerate(o):
+                walk(v, '%s[%d]' % (path, i))
+    walk(dossier, '')
+    for path, rows in list(found.items()):     # groups or phases kept in one list are offered one by one too
+        parts = {r['part'] for r in rows}
+        if len(parts) > 1:
+            for part in sorted(parts - {''}):
+                found['%s#%s' % (path, part)] = [r for r in rows if r['part'] == part]
+    return found
+
+
+def shape(rows):
+    """What a block of results is: (clubs, matches, meetings of a complete round robin or 0, rounds numbered)."""
+    clubs = {r[k] for r in rows for k in ('home', 'away')}
+    pairs = {}
+    for r in rows:
+        key = frozenset((r['home'], r['away']))
+        pairs[key] = pairs.get(key, 0) + 1
+    full = len(pairs) == len(clubs) * (len(clubs) - 1) // 2 and len(set(pairs.values())) == 1
+    return len(clubs), len(rows), set(pairs.values()).pop() if full else 0, all(r['round'] for r in rows)
+
+
+def describe(dossier, cutoff='2026-07-01'):
+    """One line per collected block, for the questions file and the operator."""
+    out = []
+    for path, rows in sorted(collected(dossier).items()):
+        rows = [r for r in rows if not r['date'] or r['date'] < cutoff]
+        if not rows:
+            continue
+        clubs, matches, meetings, numbered = shape(rows)
+        what = ('girone completo (%d volta/e)' % meetings if meetings else 'gironi, fasi o stagione incompleta')
+        out.append('%s: %d gare, %d club, %s%s' % (path, matches, clubs, what,
+                                                    '' if numbered else ', giornate non numerate'))
+    return out
+
+
 def history(results, clubs, meetings, label, names=None, cutoff=None):
     """The collected results of a finished half season as the engine's "table_start_history". `results`: records
     {round, date, home, away, homeGoals, awayGoals} or [round, home, away, date, hg, ag]; `names` maps the source
@@ -224,7 +321,8 @@ def history(results, clubs, meetings, label, names=None, cutoff=None):
         if isinstance(r, dict):
             r = [r.get('round'), r.get('home'), r.get('away'), r.get('date'),
                  r.get('homeGoals', r.get('hg')), r.get('awayGoals', r.get('ag'))]
-        home, away = ((names or {}).get(x, x) for x in r[1:3])
+        by_name = {plain(c): c for c in clubs}
+        home, away = ((names or {}).get(x) or (x if x in clubs else by_name.get(plain(x), x)) for x in r[1:3])
         missing = [x for x in (home, away) if x not in clubs]
         if missing:
             raise ValueError('%s: club senza abbinamento nei risultati: %s' % (label, ', '.join(map(str, missing))))
@@ -249,7 +347,7 @@ CUTOFF = '2026-07-01'
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament}
 
 
-def expand(structure, year=2026, existing=None):
+def expand(structure, year=2026, existing=None, dossier=None):
     """The structure with its recipes turned into ce_competitions records (existing ids win)."""
     recipes = structure.get('recipes') or []
     if not recipes:
@@ -263,7 +361,7 @@ def expand(structure, year=2026, existing=None):
         if kind == 'league':
             if existing:        # the country already has a league record: keep its identity and header
                 recipe = dict({'league_id': existing['id'], 'comp_id': existing['comp']['comp_id']}, **recipe)
-            built = league(recipe, structure['number'], year)
+            built = league(recipe, structure['number'], year, dossier)
             if existing:
                 row = built['leagues.json'][0]
                 row['comp'] = dict(existing['comp'])
@@ -402,6 +500,10 @@ def selftest():
     res = [[1, 'a', 'b', '2026-02-01', 1, 0], [1, 'c', 'd', '2026-02-01', 2, 2], [2, 'a', 'c', '2026-02-08', 0, 0],
            [2, 'b', 'd', '2026-02-08', 1, 3], [3, 'd', 'a', '2026-02-15', 0, 1], [3, 'c', 'b', '2026-02-15', 1, 1]]
     assert history(res, ['a', 'b', 'c', 'd'], 1, 't')['groups'][0]['prefix_rounds'] == 3
+    doss = {'x': {'matches': [{'round': 'Fecha %d' % r[0], 'date': r[3], 'home': r[1].upper() + ' FC', 'away': r[2].upper() + ' FC',
+                               'score': [r[4], r[5]]} for r in res]}}
+    rows = collected(doss)['x.matches']
+    assert shape(rows)[2:] == (1, True) and len(history(rows, ['@a', '@b', '@c', '@d'], 1, 't')['groups']) == 1
     try:
         history(res[:-1], ['a', 'b', 'c', 'd'], 1, 't')
     except ValueError:

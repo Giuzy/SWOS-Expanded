@@ -279,7 +279,9 @@ def apply_structure(work, country, notes, root=ROOT):
         try:
             own = competitions_dir(root) / 'leagues.json'
             rows = _load(own).get('leagues', []) if own.is_file() else []
-            s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None))
+            source = root / 'SWOS_Roster_Research/results_2627/competition_candidates' / (code + '.json')
+            s = recipes.expand(s, existing=next((r for r in rows if r['comp']['team_number'] == number), None),
+                               dossier=_load(source) if source.is_file() else None)
         except (ValueError, KeyError) as exc:
             notes.append('BLOCCATO struttura %s: ricetta: %s' % (country, exc))
             return 0

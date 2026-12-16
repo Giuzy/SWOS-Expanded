@@ -50856,6 +50856,7 @@
    "country": 64,
    "type": 2,
    "viewer_button": true,
+   "viewer_native_comp_id": 235,
    "match": {
     "bench": 7,
     "subs": 5,

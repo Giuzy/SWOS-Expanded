@@ -1276,3 +1276,7 @@ Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` 
 
 `{"template":"copy","from":"CHI","clubs":[[prima divisione],[seconda],...],"extra":[pool/selezioni],"only":[nomi coppe]}` copia il sistema di uno Stato gia inserito su altri club, senza risultati, punti o accoppiamenti reali del modello. Provata nel motore copiando Cile e Paraguay sui club italiani: le definizioni si caricano e la prima stagione dei campionati si gioca, ma le stagioni successive NON ripartono (manca la stagione passata da cui dipendono seconda meta, classifica annuale e medie). Serve una decisione sulla prima stagione senza risultati reali e il lavoro di rinnovo nel motore.
 
+
+## 16/12/2026 — Menu competizioni del club (v00.13.450)
+
+Richiesta utente: numero del livello sui campionati e competizioni dello stesso livello affiancate. Fatto in VIEW COMPETITIONS (PAR: 1 PARAGUAYAN / 1 CLAUSURA), visto nel gioco. Ancora aperti: data del sorteggio "DRAWING ON" e tabellone posizionale prima del sorteggio, verifica World/debug world senza doppioni OG, contenuto Highest Scorer e Pool/playoff non ancora iniziati, tasto NATIONS (comp nazionali).

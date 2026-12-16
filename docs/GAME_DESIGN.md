@@ -1862,3 +1862,6 @@ Supera la precedente indicazione di seed dicembre/aggiornamento solo annuale. Ut
 - Recopa (la supercoppa peruviana, dal 2027): come nella realta.
 - Piramide approvata: Liga1, Liga2, Liga3 (quattro gironi), pool di 16; coppe Copa de la Liga e Recopa.
 - Non iniziare il Peru: prima finire motore e importatore.
+
+Aggiornamento utente 16/12/2026 (prevale sul punto sopra): **Copa Peru esclusa** dalla simulazione. Piramide approvata: 3 campionati giocabili (Liga1, Liga2, Liga3), 1 pool da 16 club, 1 coppa nazionale (Copa de la Liga), 1 supercoppa dal 2027 (Recopa). Registrata in `scope` di structures/2627/PER.json.
+

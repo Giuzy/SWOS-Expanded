@@ -1586,6 +1586,20 @@ uint32_t ExpCeViewer_RegionButton(uint8_t region,uint8_t slot,char *name,size_t 
     return best;
 }
 /* Same, only for competitions the manager's club takes part in. */
+/* 16/12/2026 (user): league level of a competition in its country, 1 = top; 0 = not a league (cups). A second
+ * half (Clausura) has the level of the league whose members it takes. */
+unsigned ExpCeViewer_Level(uint32_t def_id)
+{
+    const ExpCeDef *d=ExpCe_Definition(def_id);
+    if(!d || d->type!=0u)return 0u;
+    if(d->origin==EXP_CE_ORIGIN_LEAGUE)return (unsigned)d->division+1u;
+    for(uint32_t i=0u;i<d->nsources;++i) {
+        const ExpCeDef *m=d->sources[i].competition?ExpCe_Definition(d->sources[i].competition):NULL;
+        if(d->sources[i].source==EXP_CE_SRC_LEAGUE_MEMBERS && m && m->origin==EXP_CE_ORIGIN_LEAGUE)
+            return (unsigned)m->division+1u;
+    }
+    return 0u;
+}
 uint32_t ExpCeViewer_ClubButtons(uint32_t *ids,char (*names)[40],uint32_t cap)
 {
     ExpandedClubKey club={0};

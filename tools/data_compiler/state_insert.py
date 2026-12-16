@@ -114,7 +114,10 @@ def pick_answers(root, country, folder=None):
 
 # --------------------------------------------------------------- competitions described by an agent
 RECIPE = 'RICETTA '
+PYRAMID = 'PIRAMIDE '
 RECIPE_HELP = [
+    '# --- PIRAMIDE approvata (facoltativo): una riga sola, senza # davanti.',
+    '# PIRAMIDE {"campionati":["Liga1","Liga2"],"coppe":["Copa"],"supercoppe":[],"pool":16}',
     '# --- COMPETIZIONI (facoltativo): una riga RICETTA per competizione, senza # davanti. Nomi dei club con @.',
     '# Campionato (divisioni dall\'alto; up = salgono, down = scendono; date MM-GG; apertura_clausura facoltativo):',
     '# RICETTA {"template":"league","name":"NOME","replace":true,"divisions":[{"teams":18,"up":0,"down":2,'
@@ -126,6 +129,31 @@ RECIPE_HELP = [
 
 def recipe_lines(text):
     return [json.loads(line.strip()[len(RECIPE):]) for line in text.splitlines() if line.strip().startswith(RECIPE)]
+
+
+def pick_pyramid(root, country, folder=None):
+    """The approved pyramid written as a PIRAMIDE line in the answer file becomes the country's scope.
+    -> (taken, problems)"""
+    import adopt
+    folder = Path(folder or downloads_folder())
+    scope, problems = None, []
+    for source in sorted(folder.glob('SWOS_DOMANDE_%s*.txt' % country), key=lambda p: p.stat().st_mtime):
+        for line in source.read_text(encoding='utf-8-sig').splitlines():
+            if not line.strip().startswith(PYRAMID):
+                continue
+            try:
+                value = json.loads(line.strip()[len(PYRAMID):])
+                scope = {k: [str(n) for n in value.get(k, [])] for k, _ in KINDS}
+                scope['pool'] = int(value.get('pool', 0))
+            except (ValueError, TypeError, AttributeError) as exc:
+                problems.append('%s: piramide non leggibile: %s' % (source.name, exc))
+    if scope:
+        path = adopt.structure_path(country, Path(root))
+        structure = adopt._load(path)
+        if structure.get('scope') != scope:
+            structure['scope'] = scope
+            adopt._write(path, structure)
+    return bool(scope), problems
 
 
 def pick_recipes(root, country, folder=None):
@@ -350,6 +378,7 @@ def insert_state(country, years=3, game=True):
     import inserter as ins
     os.environ['SWOS_SKIP_GAME_CHECK'] = '1'      # this flow runs the game check itself, once, at the end
     log, output = [], []
+    pick_pyramid(ROOT, country)               # a pyramid handed over in the answer file is proposed first
     scope = ask_scope(ROOT, country)          # asked before anything is written
     started = time.time()
 
@@ -435,6 +464,7 @@ def selftest():
         assert pick_answers(td, 'ZZZ', folder=td) == (1, [])
         assert recipe_lines(path.read_text(encoding='utf-8')) == []       # the examples are comments
         assert recipe_lines('RICETTA {"name": "X"}') == [{'name': 'X'}]
+        assert pick_pyramid(td, 'ZZZ', folder=td) == (False, [])
         assert kind_of('Supercopa Paraguay') == 'supercoppe' and kind_of('Copa de la Liga') == 'coppe'
         assert kind_of('Division de Honor') == 'campionati'
         from gap_exchange import answers

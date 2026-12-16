@@ -6259,6 +6259,82 @@ static void Expanded_AddCeCompetitionButton(void)
 }
 #endif
 
+#ifdef SWOS_SDL_BUILD
+/* 16/12/2026 (user): each league button carries its level on the left; two competitions of the same level
+ * share one row, side by side, instead of one above the other. */
+static char s_levelLabel[5][44];
+/* The words of `label` (after its level number) that `other` does not have. */
+static void Expanded_OwnWords(const char *label,const char *other,char *out,size_t n)
+{
+    size_t used=0u;
+    const char *p=strchr(label,' ');
+    out[0]='\0';
+    while(p && *p) {
+        while(*p==' ')++p;
+        const size_t len=strcspn(p," ");
+        if(!len)break;
+        char word[44];
+        snprintf(word,sizeof word,"%.*s",(int)(len<43u?len:43u),p);
+        const char *at=strstr(other,word);
+        if(!(at && (at[len]=='\0' || at[len]==' ')) && used+len+2u<n)
+            used+=(size_t)snprintf(out+used,n-used,"%s%s",used?" ":"",word);
+        p+=len;
+    }
+}
+static void Expanded_LevelCompetitionRows(void)
+{
+    extern unsigned ExpCeViewer_Level(uint32_t);
+    unsigned level[5]={0},k,j;
+    if(_gameType!=GAME_TYPE_CAREER || s_clubRowN>4u)return;  /* a scrolling list keeps one per row */
+    for(k=1u;k<=4u;++k) {
+        MenuEntry *e=&_menuEntries[k];
+        if(e->isInvisible || !e->fg)continue;
+        /* the club's own league row may open the CE table without a definition id */
+        if(s_ceBtnDefs[k])level[k]=ExpCeViewer_Level(s_ceBtnDefs[k]);
+        else if(e->onSelect==Expanded_ViewClubCELeague)level[k]=(unsigned)_currentDivisionIndex+1u;
+        if(!level[k] || e->fg==(uintptr_t)s_levelLabel[k])continue;
+        snprintf(s_levelLabel[k],sizeof s_levelLabel[k],"%u  %s",level[k],(const char *)e->fg);
+        e->fg=(uintptr_t)s_levelLabel[k];
+    }
+    for(k=1u;k<=4u;++k) {
+        MenuEntry *a=&_menuEntries[k];
+        if(!level[k])continue;
+        for(j=k+1u;j<=4u;++j) {
+            MenuEntry *b=&_menuEntries[j];
+            if(level[j]!=level[k] || a->y==b->y)continue;
+            const uint16_t half=(uint16_t)((a->dwWidth-4u)/2u),freed=b->y;
+            a->dwWidth=half;b->dwWidth=half;b->y=a->y;b->x=(uint16_t)(a->x+half+4u);
+            a->rightEntry=(int8_t)j;b->leftEntry=(int8_t)k;
+            b->upEntry=a->upEntry;b->downEntry=a->downEntry;
+            /* the rows below close the gap, and the links step over the second button */
+            for(unsigned m=1u;m<=5u;++m) {
+                MenuEntry *c=&_menuEntries[m];
+                if(m!=j && c->upEntry==(int8_t)j)c->upEntry=(int8_t)k;
+                if(m!=j && c->downEntry==(int8_t)j)c->downEntry=(int8_t)k;
+            }
+            if(a->downEntry==(int8_t)k)a->downEntry=b->downEntry;
+            b->downEntry=a->downEntry;
+            for(unsigned m=1u;m<=5u;++m)
+                if(m!=j && _menuEntries[m].y>freed)_menuEntries[m].y=(uint16_t)(_menuEntries[m].y-(freed-a->y));
+            /* a half button holds fewer letters: keep the level and what tells the two apart */
+            const size_t fit=half/6u;
+            if(strlen(s_levelLabel[k])>fit || strlen(s_levelLabel[j])>fit) {
+                char own[2][44];
+                Expanded_OwnWords(s_levelLabel[k],s_levelLabel[j],own[0],sizeof own[0]);
+                Expanded_OwnWords(s_levelLabel[j],s_levelLabel[k],own[1],sizeof own[1]);
+                for(unsigned n=0u;n<2u;++n) {
+                    char *t=s_levelLabel[n?j:k];
+                    if(own[n][0])snprintf(t,sizeof s_levelLabel[0],"%u  %s",level[k],own[n]);
+                    if(strlen(t)>fit && fit<sizeof s_levelLabel[0])t[fit]='\0';
+                }
+            }
+            fprintf(stderr,"[ce-viewer] VIEW_COMPETITIONS level=%u side-by-side slots=%u,%u\n",level[k],k,j);
+            break;
+        }
+    }
+}
+#endif
+
 __attribute__((used, externally_visible))
 void ViewCompetitionsOnReturn(void)
 {
@@ -6356,6 +6432,7 @@ void ViewCompetitionsOnReturn(void)
 
 #ifdef SWOS_SDL_BUILD
     Expanded_AddCeCompetitionButton();
+    Expanded_LevelCompetitionRows();
 #endif
 
     /* The resident OG viewer installs the actual competition teams without

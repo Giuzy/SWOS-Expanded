@@ -1311,3 +1311,8 @@ Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expan
 ## 16/12/2026 — Controllo delle schede competizione nel gioco
 
 `SWOS_HARNESS_VIEWER_AUDIT=<numero>`: il gioco scrive per ogni competizione dello Stato gare giocate, nuove, con marcatori, play-off e club nel pool (`Expanded_ViewerAudit`). `game_check.py` lo riporta e fallisce se un campionato gia iniziato non ha partite o una gara giocata non ha i marcatori. POOL compare in tutte le schede CE con riserve. PAR: superato, marcatori completi su tutte le gare nuove.
+
+## 16/12/2026 — Apertura con risultati veri nella ricetta "league"
+
+`apertura_clausura.results`: record `{round,date,home,away,homeGoals,awayGoals}` o `[round,home,away,data,gc,gt]`, `names` per abbinare i nomi delle fonti ai club. `recipes.history` li converte in `table_start_history` e rifiuta risultati incompleti (mai indovinati). Provato in copia temporanea con i 153 risultati dell Apertura 2026 peruviana del dossier: Apertura archiviata e Clausura rinnovata, 0 blocchi. Il Peru NON e inserito. Liga 2 (due gironi) e Liga 3 (solo 4 giornate) non sono coperte dalla ricetta.
+

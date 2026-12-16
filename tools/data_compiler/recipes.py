@@ -3,7 +3,7 @@
 A structure file may carry "recipes": short descriptions that become full Competition Engine definitions.
 Templates: cup (drawn knockout), supercup (cup winner v league champion), tournament (drawn knockout, field
 redrawn from a pool every edition, optionally every N years), league (the divisions of a pyramid with promotions,
-relegations, dates; only seasons that start after 1 July). `check` reports in seconds the mistakes that
+relegations, dates; Apertura and Clausura when the Apertura results are there). `check` reports in seconds the mistakes that
 otherwise only show after an engine run."""
 import datetime
 
@@ -128,8 +128,19 @@ def league(recipe, country, year):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
     comp, divisions = recipe['comp_id'], recipe['divisions']
-    # user 16/12/2026: never start from zero a season that was already being played on 1 July
-    if recipe.get('apertura_clausura') or any(d['first'] < '07-01' for d in divisions):
+    # user 16/12/2026: never start from zero a season already being played on 1 July: its results must be there
+    halves = recipe.get('apertura_clausura')
+    if halves:
+        if halves['clausura'][0] < '07-01':
+            raise ValueError('%s: la Clausura deve cominciare dopo il 1 luglio' % recipe['name'])
+        if any(d.get('playoff') or d.get('playout') for d in divisions):
+            raise ValueError('%s: playoff e playout non si combinano con Apertura e Clausura' % recipe['name'])
+        for i, d in enumerate(divisions):
+            start = halves['apertura'][0] if not i else d['first']
+            if start < '07-01' and not (halves.get('results') if not i else d.get('results')):
+                raise ValueError('%s: divisione %d gia iniziata al 1 luglio: servono i risultati veri' % (recipe['name'],
+                                                                                                        i + 1))
+    elif any(d['first'] < '07-01' for d in divisions):
         raise ValueError('%s: campionato gia iniziato al 1 luglio: servono i risultati veri, la ricetta non basta'
                          % recipe['name'])
     ident = recipe.get('league_id') or '_league%d' % country
@@ -163,9 +174,78 @@ def league(recipe, country, year):
             entry['playout'] = playout_block(d, recipe['name'])
         calendar.append(entry)
     out = {'leagues.json': [row], 'league_calendar.json': calendar}
+    if not halves:
+        return out
+    top, first = divisions[0], league_id(country, comp, 0)
+    table = {'points': [recipe.get('points', 3), 1, 0], 'provenance': 'GAME_TEMPLATE',
+             'tiebreak': recipe.get('tiebreak') or ['POINTS', 'GOAL_DIFF', 'GOALS_FOR', 'LOT']}
+
+    def entrants(d):
+        if not d.get('clubs'):
+            raise ValueError('%s: con Apertura e Clausura servono i club di ogni divisione' % recipe['name'])
+        return [{'club': c, 'source': 'VERIFIED', 'group': 1} for c in d['clubs']]
+
+    def half(ident_, name, dates, meetings, d, results=None, names=None):
+        record = {'id': ident_, 'name': name, 'country': country, 'type': 0, 'match': match_rules(recipe),
+                  'table': table, 'phases': [{'kind': 'TABLE', 'groups': 1, 'meetings': meetings,
+                                              'window': window(*dates)}],
+                  'expiry': {'date': dates[1], 'year_offset': 0},
+                  'first_edition': {'year': year, 'entrants': entrants(d)}}
+        if results:
+            record['phases'][0]['pairing'] = 'LISTED'
+            record['table_start_history'] = history(results, d['clubs'], meetings, name, names)
+        return record
+    apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1), top,
+                    halves.get('results'), halves.get('names'))
+    apertura['viewer_button'] = True
+    # how the family renews: same clubs for a single division, by final ranks with more divisions
+    apertura['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
+    calendar[0].update(first_match=halves['apertura'][0], last_match=halves['apertura'][1],
+                       last_match_year_offset=0, deferred_first_edition=True, native_ce_definition=apertura)
+    for level, d in enumerate(divisions[1:], 1):      # the engine wants the whole family described the same way
+        low = half(league_id(country, comp, level), '%s %d' % (recipe['name'], level + 1), [d['first'], d['last']],
+                   recipe.get('meetings', 2), d, d.get('results'), d.get('names'))
+        calendar[level].update(deferred_first_edition=True, native_ce_definition=low)
+    second = half(halves.get('id') or (first & ~0xFF) + 2, recipe['name'] + ' Clausura', halves['clausura'],
+                  halves.get('meetings', 1), top)
+    second['viewer_button'] = True
+    second['next_entrants'] = [{'source': 'LEAGUE_MEMBERS', 'competition': first, 'expected_count': top['teams']}]
+    out['ce_competitions.json'] = [second]
     return out
 
 
+def history(results, clubs, meetings, label, names=None, cutoff=None):
+    """The collected results of a finished half season as the engine's "table_start_history". `results`: records
+    {round, date, home, away, homeGoals, awayGoals} or [round, home, away, date, hg, ag]; `names` maps the source
+    names to club keys. Every round must be complete and every pair present: nothing is guessed."""
+    cutoff = cutoff or CUTOFF
+    rows = []
+    for r in results:
+        if isinstance(r, dict):
+            r = [r.get('round'), r.get('home'), r.get('away'), r.get('date'),
+                 r.get('homeGoals', r.get('hg')), r.get('awayGoals', r.get('ag'))]
+        home, away = ((names or {}).get(x, x) for x in r[1:3])
+        missing = [x for x in (home, away) if x not in clubs]
+        if missing:
+            raise ValueError('%s: club senza abbinamento nei risultati: %s' % (label, ', '.join(map(str, missing))))
+        if not r[3] or r[3] >= cutoff or r[4] is None or r[5] is None:
+            raise ValueError('%s: gara senza data o risultato prima del %s: %s %s-%s' % (label, cutoff, r[3], r[1], r[2]))
+        rows.append({'round': int(r[0]), 'home': home, 'away': away, 'date': r[3], 'hg': int(r[4]), 'ag': int(r[5])})
+    n = len(clubs)
+    rounds = (n if n % 2 else n - 1) * meetings
+    rows.sort(key=lambda x: (x['round'], x['date']))
+    if len(rows) != rounds * (n // 2) or any(row['round'] != i // (n // 2) + 1 for i, row in enumerate(rows)):
+        raise ValueError('%s: risultati incompleti: %d gare, ne servono %d in %d giornate'
+                         % (label, len(rows), rounds * (n // 2), rounds))
+    pairs = {}
+    for row in rows:
+        pairs[frozenset((row['home'], row['away']))] = pairs.get(frozenset((row['home'], row['away'])), 0) + 1
+    if len(pairs) != n * (n - 1) // 2 or set(pairs.values()) != {meetings}:
+        raise ValueError('%s: non tutte le coppie si incontrano %d volte' % (label, meetings))
+    return {'cutoff': cutoff, 'groups': [{'prefix_rounds': rounds, 'fixtures': rows, 'deductions': []}]}
+
+
+CUTOFF = '2026-07-01'
 TEMPLATES = {'cup': cup, 'supercup': supercup, 'tournament': tournament}
 
 
@@ -319,6 +399,15 @@ def selftest():
     assert expand({'number': 9, 'recipes': [pooled]})['recipePools'][0]['direct'] == 1
     assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
     assert built['clubDivisions']['9:3'] == 0
+    res = [[1, 'a', 'b', '2026-02-01', 1, 0], [1, 'c', 'd', '2026-02-01', 2, 2], [2, 'a', 'c', '2026-02-08', 0, 0],
+           [2, 'b', 'd', '2026-02-08', 1, 3], [3, 'd', 'a', '2026-02-15', 0, 1], [3, 'c', 'b', '2026-02-15', 1, 1]]
+    assert history(res, ['a', 'b', 'c', 'd'], 1, 't')['groups'][0]['prefix_rounds'] == 3
+    try:
+        history(res[:-1], ['a', 'b', 'c', 'd'], 1, 't')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('incomplete results accepted')
     try:
         expand({'number': 9, 'recipes': [dict(two, divisions=[dict(two['divisions'][0], first='02-01'),
                                                              two['divisions'][1]])]})

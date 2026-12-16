@@ -122,6 +122,8 @@ RECIPE_HELP = [
     '# Campionato che inizia dopo il 1 luglio (divisioni dall alto; up = salgono, down = scendono; date MM-GG):',
     '# RICETTA {"template":"league","name":"NOME","replace":true,"divisions":[{"teams":18,"up":0,"down":2,'
     '"first":"08-01","last":"05-20","clubs":["@CLUB"]}]}',
+    '# Apertura gia giocata al 1 luglio: aggiungi "apertura_clausura":{"apertura":["02-01","05-30"],'
+    '"clausura":["07-20","11-30"],"results":[[1,"@CLUB","@CLUB","2026-02-01",2,1]]} con TUTTI i risultati veri',
     '# Coppa a sorteggio (2,4,8,16,32,64 club; una coppia di date per turno; id con resto 2 diviso 256):',
     '# RICETTA {"template":"cup","id":0,"name":"NOME","clubs":["@CLUB"],"rounds":[["MM-GG","MM-GG"]]}']
 

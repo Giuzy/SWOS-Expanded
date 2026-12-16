@@ -11385,7 +11385,8 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
         if(ph->entry_only) {
             if(a->join_phase!=phase)continue;
         }else if(a->join_phase && (ph->ngslot ||
-                 (a->join_phase<d->nphases && d->phases[a->join_phase].entry_only)))continue;
+                 (a->join_phase<d->nphases && (d->phases[a->join_phase].entry_only ||
+                  d->phases[a->join_phase].entry_ties))))continue;   /* cup: later entrants by listed ties */
         if(g>=x.ngroups || sizes[g]>=EXP_CE_MAX_ENTRANTS ||
            a->club.kind!=EXP_PARTICIPANT_CLUB || a->club.world!=d->world ||
            a->join_phase!=phase)return 0;

@@ -1854,3 +1854,11 @@ Decisione utente: implementare un ranking club CONMEBOL permanente, analogo per 
 
 ## 10/12/2026 — CONMEBOL ranking vivo: rettifica START approvata
 Supera la precedente indicazione di seed dicembre/aggiornamento solo annuale. Utente richiede snapshot del ranking aggiornato al 01/07/2026 (risultati fino al 30/06), direttamente acquisito se disponibile; non ricalcolare accoppiamenti/gironi/sorteggi preSTART già noti né risimulare edizioni storiche. Tabella ufficiale 15/12/2025 (308 righe) solo riferimento/controllo, non seed operativo. Aggiornamento in tempo reale a ciascun evento CE eleggibile (gara/fase/titolo), in aggiunta al decadimento annuale; snapshot congelato per singolo sorteggio futuro, nessun risorteggio retroattivo. Componenti storiche e bucket necessari al decadimento esatto vanno conservati o ricostruiti solo quanto necessario; un totale solo non basta a certificare aging. Ricerca snapshot luglio esatto ancora negativa; proiezione online corrente postcutoff non importabile. Niente punti fittizi/esiti futuri. Evoluzione storica Libertadores non richiesta oltre evidenze già conservate. Disciplina iniziale zero secondo decisione generale 09/12, classifiche/risultati storici intatti. Nessuna modifica runtime/UI/CAR/9697. CONMEBOL.json#liveRankingStartCorrection20261210; RG-CONMEBOL-RANKING-2627.
+
+## 16/12/2026 — Peru 2627: risposte dell'utente (implementazione non iniziata)
+
+- Copa Peru: VA SIMULATA («chi ha detto di no?»), supera `copaPeru.simulate=false` del dossier del 09/12. Formato di gioco ancora da decidere.
+- Pool: approvate le sostituzioni Regatas Lima al posto di Sport San Juan e San Juan FC al posto di America de Llacanora.
+- Recopa (la supercoppa peruviana, dal 2027): come nella realta.
+- Piramide approvata: Liga1, Liga2, Liga3 (quattro gironi), pool di 16; coppe Copa de la Liga e Recopa.
+- Non iniziare il Peru: prima finire motore e importatore.

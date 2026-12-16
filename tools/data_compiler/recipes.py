@@ -90,6 +90,40 @@ def league_id(country, comp, division):
     return ((country + 1) << 24) | (comp << 16) | ((division + 1) << 8) | 1
 
 
+def _after(days, legs, extra, penalties):
+    return {'kind': 'KNOCKOUT', 'match': {'legs': legs, 'extra_time': extra, 'penalties': penalties, 'away_goals': 0},
+            'after_phase_end': {'phase': 0, 'days': days[:legs]}}
+
+
+def playoff_finals(division, name):
+    """{"from": 3, "to": 6}: the ranks that play for one more promotion place."""
+    p = division['playoff']
+    clubs = p['to'] - p['from'] + 1
+    if clubs not in (2, 4, 6, 8) or p['to'] > division['teams'] or not division.get('up'):
+        raise ValueError('%s: playoff con 2, 4, 6 o 8 squadre in una divisione che ha promozioni' % name)
+    rounds = {2: 1, 4: 2, 6: 3, 8: 3}[clubs]
+    phases = []
+    for i in range(rounds):
+        last = i == rounds - 1
+        ph = dict(_after([7 * (i + 1), 7 * (i + 1) + 4], p.get('legs', 1), int(last), int(last)), pairing='RESEED_TABLE',
+                  higher_home=1)
+        if clubs == 6 and i == 0:
+            ph['byes'] = 2
+        ph['match']['rank_tiebreak'] = 0 if last else 1
+        phases.append(ph)
+    return {'qualify': p['to'], 'qualify_from': p['from'], 'promotion_playoff': True, 'provenance': 'GAME_TEMPLATE',
+            'phases': phases}
+
+
+def playout_block(division, name):
+    """{"hi": 16, "lo": 17}: two clubs play for one of the relegation places counted in "down"."""
+    p = division['playout']
+    if not (0 < p['hi'] < p['lo'] <= division['teams']) or not division.get('down'):
+        raise ValueError('%s: playout tra due posizioni di una divisione che ha retrocessioni' % name)
+    return dict(_after([7, 14], 2, p.get('extra_time', 1), 1), rank_hi=p['hi'], rank_lo=p['lo'],
+                relegated_total=division['down'], pairing='LISTED', higher_home=2, provenance='GAME_TEMPLATE')
+
+
 def league(recipe, country, year):
     """-> {file name: [records]} for leagues.json, league_calendar.json and, with "apertura_clausura", the two
     half-season competitions. Clubs of each division go to "clubDivisions" (see expand)."""
@@ -118,6 +152,12 @@ def league(recipe, country, year):
                  'last_match': d['last'], 'last_match_year_offset': int(d['last'] < d['first']),
                  'match_weekdays': d.get('days', 'SUN'), 'extra_weekdays': d.get('extra', 'WED'),
                  'min_rest_days': d.get('rest', 3), 'breaks': [], 'division': i}
+        if (d.get('playoff') or d.get('playout')) and recipe.get('apertura_clausura'):
+            raise ValueError('%s: playoff e playout non si combinano con Apertura e Clausura' % recipe['name'])
+        if d.get('playoff'):
+            entry['finals'] = playoff_finals(d, recipe['name'])
+        if d.get('playout'):
+            entry['playout'] = playout_block(d, recipe['name'])
         calendar.append(entry)
     out = {'leagues.json': [row], 'league_calendar.json': calendar}
     halves = recipe.get('apertura_clausura')
@@ -299,6 +339,10 @@ def selftest():
     assert built['parts']['leagues.json'][0]['divisions'][1]['promoted'] == 1
     assert built['parts']['league_calendar.json'][0]['native_ce_definition']['id'] == league_id(9, 99, 0)
     assert built['clubDivisions']['9:3'] == 0 and check(built['parts']['ce_competitions.json']) == []
+    cups = dict(two, apertura_clausura=None, divisions=[dict(two['divisions'][0], playout={'hi': 2, 'lo': 3}),
+                                                       dict(two['divisions'][1], playoff={'from': 2, 'to': 3})])
+    rows = expand({'number': 9, 'recipes': [cups]})['parts']['league_calendar.json']
+    assert rows[0]['playout']['rank_lo'] == 3 and len(rows[1]['finals']['phases']) == 1
     try:
         expand({'number': 9, 'recipes': [dict(two, divisions=[two['divisions'][0], dict(two['divisions'][1], up=2)])]})
     except ValueError:

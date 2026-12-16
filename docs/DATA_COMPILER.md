@@ -1250,3 +1250,9 @@ Nelle definizioni di Stato un club si puo scrivere `"@Olimpia"` invece della chi
 
 - Ogni competizione giocabile nuova ottiene da sola il tasto nei menu competizioni (`viewer_button`); non quelle raggiunte da un'altra schermata, spareggi e registri di qualificazione. Nessuna schermata o disposizione nuova.
 - Il lotto paesi dell'importatore, solo se ha scritto dati nel gioco, esegue alla fine `game_check`: carriera, salva/continua, prima tabella, rosa, trasferimenti, conti del club, mondo, prima partita con VIEW RESULT. Paraguay superato (6 min 54 s prima di affiancare la partita). Offerte di lavoro non provate: serve che ne arrivi una.
+
+## 16/12/2026 — Ricetta "league": playoff e playout
+
+- Divisione: `"playoff":{"from":3,"to":6}` (2, 4, 6 o 8 squadre, il vincitore occupa una delle promozioni di `up`) e `"playout":{"hi":16,"lo":17}` (una delle retrocessioni di `down`). Non con Apertura/Clausura. Provati nel motore: 4 edizioni con due divisioni.
+- La prima stagione deve iniziare dopo il 1 luglio, altrimenti le fasi finali del primo anno restano bloccate (nessuna classifica inventata).
+- Ancora scritti a mano: retrocessioni per media, divisioni a gironi, promozioni dalle coppe (il motore le ha solo nella forma del Paraguay).

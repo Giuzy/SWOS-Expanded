@@ -1022,10 +1022,10 @@ def main():
                 clubs = adopt.country_clubs(ROOT, number)
                 # clubs confirmed by the user and built by the insertion that follows are known already
                 sys.path.insert(0, str(ROOT / 'tools/competition_research'))
-                import country_operational
+                import country_operational as decisions_file
                 pending = []
                 if len(code) == 3 and code.isalpha():          # continental numbers have no decisions file
-                    pending = (country_operational.approval(ROOT, code, '2627') or {}).get('testClubs') or []
+                    pending = (decisions_file.approval(ROOT, code, '2627') or {}).get('testClubs') or []
                 for i, name in enumerate(n for n in pending if n not in clubs):
                     clubs[name] = 'new:%d' % i
                 unknown = set()

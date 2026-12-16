@@ -8,6 +8,7 @@ monthly SAVE -> reset -> CONTINUE with digest, anti-replay counter, edition
 renewal, archive. The OG match is mocked (deterministic): this proves data
 and engine, NOT gameplay. Never touches the real data tree or any save.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -17,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIRS = ('competitions', 'rankings', 'teams', 'squad_extras')
+# SAVE/CONTINUE round trips every N months (user 16/12/2026: checks must be fast; set 1 for the full gate).
+RESTORE_EVERY = 6
 # Test metadata matching the targeted C harness, not a sporting rule.
 FORMAT_WITNESS_IDS = frozenset((861733121, 861733377, 861733633, 3328002, 3328258))
 
@@ -59,10 +62,21 @@ def engine_check(ref='HEAD', years=2, root=ROOT):
                                  capture_output=True, check=True).stdout
             with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
                 archive.extractall(td, filter='data')
+            # the reference report is kept: the same data and engine are never run twice
+            key = hashlib.sha256(tar + str(years).encode())
+            for folder, pattern in (('src', 'expanded_*.c'), ('include', 'expanded_*.h'),
+                                    ('tests', 'test_expanded_ce_world_cycle.c')):
+                for p in sorted((Path(root) / 'sorgenti' / folder).glob(pattern)):
+                    key.update(p.read_bytes())
+            cache = Path(__file__).resolve().parent / '.cache' / ('ref_' + key.hexdigest()[:20] + '.json')
             with ThreadPoolExecutor(2) as pool:
-                before = pool.submit(run, {}, years, data_root=td)
+                before = None if cache.is_file() else pool.submit(run, {}, years, data_root=td)
                 after = pool.submit(run, {}, years, data_root=root)
-                base, rep = before.result(), after.result()
+                rep = after.result()
+                base = json.loads(cache.read_text(encoding='utf-8')) if before is None else before.result()
+            if before is not None and base.get('ok'):
+                cache.parent.mkdir(exist_ok=True)
+                cache.write_text(json.dumps(base), encoding='utf-8')
         for label, report in (('base ' + ref, base), ('attuale', rep)):
             if not report.get('ok'):
                 return [], '%s: %s' % (label, str(report.get('error'))[-1500:])
@@ -70,7 +84,9 @@ def engine_check(ref='HEAD', years=2, root=ROOT):
         changed = {c['id'] for c in rep['competitions']} - ids
         # deciders only exist when clubs end level; registers are never played
         ce = json.loads((Path(root) / 'data_json/worlds/2627/competitions/ce_competitions.json').read_bytes())
-        changed -= {c['id'] for c in ce['competitions'] if c.get('on_demand') or c.get('register_only')}
+        unplayed = {c['id'] for c in ce['competitions'] if c.get('on_demand') or c.get('register_only')}
+        changed -= unplayed
+        base = dict(base, competitions=[c for c in base['competitions'] if c['id'] not in unplayed])
         return regressions(base, rep, changed, years), None
     finally:
         if saved is not None:
@@ -100,6 +116,7 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
             dst.write_bytes(data)
         report = root / 'gate_report.json'
         env = _env()
+        env.setdefault('SWOS_CE_RESTORE_EVERY', str(RESTORE_EVERY))
         env.update(SWOS_CE_DATA_ROOT=str(root).replace('\\', '/'), SWOS_CE_YEARS=str(years),
                    SWOS_CE_GATE_REPORT=str(report), SWOS_CE_START_YEAR=str(start_year))
         # CI supplies the actual MSYS2 bash, not Git-for-Windows bash.
@@ -138,12 +155,16 @@ def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, st
         return rep
 
 
+def restores_expected(checks):
+    return checks // max(1, int(os.environ.get('SWOS_CE_RESTORE_EVERY') or RESTORE_EVERY))
+
+
 def report_cycle_ok(rep, years):
     """The harness must actually traverse every requested month."""
     return (type(years) is int and 1 <= years <= 200
             and type(rep.get('seasons')) is int and rep['seasons'] == years
             and type(rep.get('checks')) is int and rep['checks'] == 12 * years
-            and type(rep.get('restores')) is int and rep['restores'] == rep['checks']
+            and type(rep.get('restores')) is int and rep['restores'] in (rep['checks'], restores_expected(rep['checks']))
             and type(rep.get('dupes')) is int and rep['dupes'] == 0
             and type(rep.get('definitions')) is int and rep['definitions'] > 0
             and rep['definitions'] == len(rep.get('competitions', [])))

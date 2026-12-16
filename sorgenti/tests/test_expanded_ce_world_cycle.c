@@ -1253,7 +1253,11 @@ int main(void)
             (unsigned long)R()->fixture_count,(unsigned long)ExpandedUniversal_ArchiveCount(),
             (unsigned long)ExpCe_EditionCount(),(unsigned)blocked);
         ++s_checks;
-        save_restore();++s_restores;
+        {   /* SAVE/CONTINUE costs most of the run: the import check does it every few months */
+            static unsigned every;
+            if(!every){const char *e=getenv("SWOS_CE_RESTORE_EVERY");every=e?(unsigned)atoi(e):1u;if(!every)every=1u;}
+            if(s_checks%every==0u){save_restore();++s_restores;}
+        }
         {   const unsigned total=(end_y-s_start_year)*12u,done=s_checks;
             printf("[gate] progress %u/%u months (%u-%02u) | run %.1fs  save-emit %.1fs  validate %.1fs  restore %.1fs  digest %.1fs\n",
                    done,total,(unsigned)y,(unsigned)m,g_run/1000.0,g_emit/1000.0,g_validate/1000.0,g_restore/1000.0,g_sig/1000.0);

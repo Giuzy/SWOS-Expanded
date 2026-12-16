@@ -10505,7 +10505,17 @@ int Expanded_OGWorld_ViewLeague(const uint8_t *record,uint16_t division)
         extern uint8_t Expanded_OGPicker_LastCountry(void);
         extern int ExpCeViewer_OpenWorldSelection(uint8_t,const void *,uint16_t);
         const uint8_t country=Expanded_OGPicker_LastCountry();
-        const int ok=ExpCeViewer_OpenWorldSelection(country,record,division);
+        int ok=ExpCeViewer_OpenWorldSelection(country,record,division);
+        /* 16/12/2026 (user): a league not started yet, or played before the career, still opens its CE screen
+         * (status, first match day, rounds) instead of "unavailable". */
+        if(!ok && ((const Competition *)record)->type==0 && division<=255u) {
+            extern uint32_t ExpCe_LeagueCompetitionId(uint8_t,uint8_t,uint8_t);
+            extern uint32_t ExpCe_PyramidAnnual(uint32_t);
+            extern int ExpCeViewer_OpenDefinition(uint32_t);
+            const uint32_t id=ExpCe_LeagueCompetitionId(country,((const Competition *)record)->compId,(uint8_t)division);
+            ok=ExpCeViewer_OpenDefinition(id) ||
+               (ExpCe_PyramidAnnual(id) && ExpCeViewer_OpenDefinition(ExpCe_PyramidAnnual(id)));
+        }
         if(!ok) {
             static uint8_t unavailable[]=
                 "CE WORLD: COMPETITION FIXTURES UNAVAILABLE";

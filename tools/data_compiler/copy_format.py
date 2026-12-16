@@ -9,7 +9,7 @@ Clubs are replaced position by position. Real results, past points and first-yea
 never copied."""
 import json
 
-HISTORY = ('table_start_history', 'historical', 'viewer_native_comp_id', 'first_year_pairs', 'first_edition_tie_days', 'youth_minutes',
+HISTORY = ('berth', 'table_start_history', 'historical', 'viewer_native_comp_id', 'first_year_pairs', 'first_edition_tie_days', 'youth_minutes',
            'regional_exchange', 'research_calendar_source', 'round_template')
 
 

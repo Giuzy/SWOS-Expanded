@@ -488,6 +488,50 @@ static void cv_first_match(const ExpCeDef *d,uint16_t year)
         cv_add("FIRST ROUND",round,CV_COLOR_NORMAL);
     }
 }
+/* 16/12/2026 (user): a round not played yet. With fixed positions (the draw is known, the clubs are not) show the
+ * positional ties; with a draw still to come show "DRAWING ON": the day after the last match before it. */
+static void cv_position(const uint8_t *x,char *b,size_t n)
+{
+    if(x[0]==1u)snprintf(b,n,"RANK %u",(unsigned)x[1]);
+    else if(x[0]==2u || x[0]==3u)snprintf(b,n,"%s R%u M%u",x[0]==2u?"WINNER":"LOSER",(unsigned)x[1]+1u,(unsigned)x[2]);
+    else if(x[0]==4u)snprintf(b,n,"GROUP %c %u",(char)('A'+(x[1]?x[1]-1u:0u)),(unsigned)x[2]);
+    else if(x[0]==5u)snprintf(b,n,"BEST THIRD");
+    else if(x[0]==6u)snprintf(b,n,"SEED %u",(unsigned)x[1]);
+    else if(x[0]==9u)snprintf(b,n,"QUALIFIER %u",(unsigned)x[1]);
+    else if(x[0]==10u)snprintf(b,n,"OVERALL %u",(unsigned)x[1]);
+    else snprintf(b,n,"TO BE DECIDED");
+}
+static void cv_coming_round(const ExpCeDef *d,const ExpCeEdition *ed,uint32_t p)
+{
+    const ExpCePhaseDef *ph=&d->phases[p];
+    char name[32];
+    int32_t last=0;
+    ExpandedWorldDate day={0};
+    ExpCeViewer_PhaseName(d->id,p,(unsigned)ph->nties,name,sizeof name);
+    if(ph->pairing==EXP_CE_PAIR_SOURCES && ph->nties) {
+        cv_add(name,"",CV_COLOR_HEAD);
+        for(uint32_t t=0u;t<ph->nties;++t) {
+            char a[24],b[24],line[52];
+            cv_position(ph->tsrc[t][0],a,sizeof a);
+            cv_position(ph->tsrc[t][1],b,sizeof b);
+            snprintf(line,sizeof line,"%s V %s",a,b);
+            cv_add(line,"",CV_COLOR_NORMAL);
+        }
+        return;
+    }
+    if(!p)return;                          /* the first round is announced by "BEGINS ON" */
+    for(uint32_t i=0u;i<s_reg->fixture_count;++i) {
+        const ExpandedUniversalFixture *f=&s_reg->fixtures[i];
+        if(ExpandedEditionKey_Equal(f->key.edition,ed->key) && EXP_CE_STAGE_PHASE(f->key.stage)<p &&
+           f->day_index>last)last=f->day_index;
+    }
+    if(last && ExpandedWorld_IndexToDate(last+1,&day)) {
+        char when[16];
+        snprintf(when,sizeof when,"%02u/%02u/%04u",(unsigned)day.day,(unsigned)day.month,(unsigned)day.year);
+        cv_add(name,"",CV_COLOR_HEAD);
+        cv_add("DRAWING ON",when,CV_COLOR_NORMAL);
+    }
+}
 static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
 {
     char nm[48],lab[16],t[64],nb[24];
@@ -565,8 +609,8 @@ static void cv_build_view(const ExpCeDef *d,const ExpCeEdition *ed)
             }
         } else if(ph->kind==EXP_CE_PHASE_KNOCKOUT) {
             if(started)cv_knockout(d,ed,p);
-            else if(p==0u || ed->phase>=p)
-                {} /* a later phase is drawn by the engine when ready */
+            else if(!ed->block && ed->state<EXP_CE_ED_COMPLETED)
+                cv_coming_round(d,ed,p);
         }
     }
     /* v00.13.355 overall ranking across the groups (art. 19 type) and the

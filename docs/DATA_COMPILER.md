@@ -1280,3 +1280,10 @@ Dalla root, solo doppio clic: `AVVIA_SWOS.bat` (gioco), `AVVIA_IMPORTATORE.bat` 
 ## 16/12/2026 — Menu competizioni del club (v00.13.450)
 
 Richiesta utente: numero del livello sui campionati e competizioni dello stesso livello affiancate. Fatto in VIEW COMPETITIONS (PAR: 1 PARAGUAYAN / 1 CLAUSURA), visto nel gioco. Ancora aperti: data del sorteggio "DRAWING ON" e tabellone posizionale prima del sorteggio, verifica World/debug world senza doppioni OG, contenuto Highest Scorer e Pool/playoff non ancora iniziati, tasto NATIONS (comp nazionali).
+
+## 16/12/2026 — Menu rimasti e prima stagione senza risultati (v00.13.450)
+
+- Schermata competizione CE: per i turni non giocati mostra le sfide posizionali (accoppiamenti noti) oppure "DRAWING ON" = giorno dopo l'ultima gara del turno precedente (convenzione proposta e applicata con "finisci tutto").
+- VIEW WORLD: un campionato senza partite (giocato prima del 1 luglio o non iniziato) apre la schermata CE invece di "FIXTURES UNAVAILABLE". Visto su PAR, nessun doppione OG.
+- Motore: una seconda meta stagione senza prima meta reale parte dalla prima stagione con i club del campionato, e la classifica annuale usa la sola seconda meta. Controllo motore superato (Stati veri invariati).
+- Ricetta "copy": la Clausura copiata ora si ripete ogni anno; le DIVISIONI copiate del Paraguay non si rinnovano ancora dopo la prima stagione (rinnovo piramidale in attesa). Non pubblicare sistemi copiati.

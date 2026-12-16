@@ -6947,12 +6947,16 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
        e->nentrants>EXP_CE_MAX_ENTRANTS || e->nentrants>cap ||
        e->rules_hash!=d->rules_hash || e->participant_kind!=EXP_PARTICIPANT_CLUB)return 0;
     sd=def_find(d->sources[0].competition);
-    if(!annual_link_valid(d,sd) ||
-       exact_season_members(sd->id,e,&first)!=1 ||
+    if(!annual_link_valid(d,sd))return 0;
+    /* 16/12/2026 (user): in a first season without real results there is no first half: the annual table is
+     * the second half alone. */
+    const int alone=e->year==d->first_year && exact_season_members(sd->id,e,&first)==0;
+    if(!alone && (exact_season_members(sd->id,e,&first)!=1 ||
        first->state!=EXP_CE_ED_ARCHIVED || first->key.start_day>=e->key.start_day ||
        first->nentrants!=e->nentrants || first->nfinal!=first->nentrants ||
-       first->rules_hash!=sd->rules_hash || first->phase_ready==2u)return 0;
-    eds[0]=first;eds[1]=e;defs[0]=sd;defs[1]=d;
+       first->rules_hash!=sd->rules_hash || first->phase_ready==2u))return 0;
+    if(alone)first=e;
+    eds[0]=first;eds[1]=e;defs[0]=alone?d:sd;defs[1]=d;
     for(i=0u;i<e->nentrants;++i) {
         members[i]=e->entrants[i].club;
         if(e->entrants[i].join_phase)return 0;
@@ -6961,7 +6965,7 @@ int ExpCe_AnnualTable(const ExpandedUniversalRegistry *r,const ExpCeHost *host,
         if(j==first->nentrants || first->entrants[j].join_phase ||
            (d->sources[0].preserve_groups && e->entrants[i].group!=first->entrants[j].group))return 0;
     }
-    for(h=0u;h<2u;++h) {
+    for(h=alone?1u:0u;h<2u;++h) {
         const ExpCePhaseDef *p=&defs[h]->phases[0];
         uint32_t sizes[EXP_CE_MAX_GROUPS]={0},groups[EXP_CE_MAX_ENTRANTS];
         for(i=0u;i<e->nentrants;++i) {
@@ -7541,6 +7545,19 @@ static int resolve_sources(const ExpCeDef *d,ExpCeEdition *e,char *why,size_t wl
             if(sp->expected_count) {
                 int ms=exact_season_members(sp->competition,e,&m);
                 if(ms<0){snprintf(why,wl,"source %lu: membership not certified",(unsigned long)sp->competition);return -1;}
+                /* 16/12/2026 (user): without real results a second half starts its first season with the clubs
+                 * of the league itself; there is no first half to read them from. */
+                if(!ms && sp->after_closed && e->year==d->first_year) {
+                    const ExpCeDef *lg=def_find(sp->competition);
+                    if(lg && lg->native_graph && lg->nfirst==sp->expected_count && k==0u) {
+                        for(q=0u;q<lg->nfirst && q<EXP_CE_MAX_ENTRANTS;++q) {
+                            e->entrants[k]=lg->first[q];
+                            e->entrants[k].seed=(uint8_t)(k+1u);
+                            ++k;
+                        }
+                        continue;
+                    }
+                }
                 if(!ms)return 0;
                 for(q=0;q<sp->nmembers_of;++q) {
                     const ExpCeEdition *eligible=NULL;
@@ -10191,6 +10208,9 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                         tick_rows_clear();
                         ed_block(r,host,e,EXP_CE_BLOCK_DEPENDENCY,"paired league source unavailable");++moved;break;
                     }
+                    /* 16/12/2026 (user): a country without real results starts from zero. A second half whose first
+                     * season names its clubs itself has no earlier tournament to wait for that season. */
+                    if(!ms && e->year==d->first_year) goto paired_first_season;
                     if(!ms)break;
                     if(m->key.start_day>=e->key.start_day ||
                        m->nentrants!=sp->expected_count || e->nentrants!=sp->expected_count)
@@ -10216,6 +10236,7 @@ int ExpCe_Tick(ExpandedUniversalRegistry *r,const ExpCeHost *host,int32_t today)
                     }
                     if(m->state!=EXP_CE_ED_ARCHIVED)break;
                 }
+              paired_first_season:
                 if(d->phases[0].draw_day && e->year==d->first_year && today<d->phases[0].draw_day)
                     break;                       /* v00.13.357 draw not before its day */
                 tick_rows_clear();

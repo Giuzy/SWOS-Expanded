@@ -11462,6 +11462,7 @@ static int parse_ord_start(const char *json,int len,ExpCeDef *d)
     const char *arr=NULL,*fa=NULL,*da=NULL;
     int al=0,fl=0,dl=0,off=0,k,kl,v,vl,t;
     uint32_t phase=0u,ng=0u,i,j,played[EXP_CE_MAX_GROUPS]={0},nd[EXP_CE_MAX_GROUPS]={0};
+    s_ord_fail_at=0;
     ExpCeInitialDeduction ded[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
     const ExpCeInitialDeduction *dp[EXP_CE_MAX_GROUPS];
     ExpandedClubKey members[EXP_CE_MAX_GROUPS][EXP_CE_MAX_ENTRANTS];
@@ -13833,7 +13834,13 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                 memset(&h,0,sizeof h);h.def=d->id;
                 if(mjson_find(x,vl3,"$.club_start",&ta,&tl)!=MJSON_TOK_INVALID) {
                     if(mjson_get_bool(x,vl3,"$.club_start",&b2)<=0 || !b2 || !parse_start_ko(x,vl3,d,&h)) {
-                        snprintf(d->missing,sizeof d->missing,"historical club START KO: invalid witness");break;
+                        {   double ph=0,tie=0;char day[16]="?",a[24]="?",b[24]="?";
+                            (void)mjson_get_number(x,vl3,"$.phase",&ph);(void)mjson_get_number(x,vl3,"$.tie",&tie);
+                            (void)mjson_get_string(x,vl3,"$.date",day,sizeof day);
+                            (void)mjson_get_string(x,vl3,"$.home",a,sizeof a);(void)mjson_get_string(x,vl3,"$.away",b,sizeof b);
+                            snprintf(d->missing,sizeof d->missing,"past result refused: phase %u tie %u %s %s v %s",
+                                     (unsigned)ph,(unsigned)tie,day,a,b);
+                        }break;
                     }
                 } else {
                 if(mjson_get_number(x,vl3,"$.year",&nv)<=0 || nv<1900 || nv>9999){snprintf(d->missing,sizeof d->missing,"historical.year");break;}
@@ -13988,7 +13995,15 @@ static int load_json_definitions(const char *json,int len,uint16_t world,
                      good=at==MJSON_TOK_OBJECT && parse_ord_start(o+av,avl,d);
              }
              if(!good && !d->missing[0])
-                 snprintf(d->missing,sizeof d->missing,"table_start_history: invalid witness");
+                 {   static const char *const why_[]={"groups or competition shape","group entry","later-phase fixtures",
+                         "later-phase club key","too many clubs","fewer than two clubs","prefix_rounds","fixtures list",
+                         "too many fixtures","round number","club key","club outside its group or twice in a round",
+                         "postponed flag","date before the edition","played match: date or score","away score",
+                         "unplayed match with score or past date","club twice on one day"};
+                     const int n=s_ord_fail_at;
+                     snprintf(d->missing,sizeof d->missing,"table_start_history: check %d (%s)",n,
+                              n>0 && n<=17?why_[n]:n?"other group data":why_[0]);
+                 }
          }}
         if(native) {
             int pp=0,tr=0;

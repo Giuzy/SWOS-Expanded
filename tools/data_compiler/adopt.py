@@ -209,6 +209,22 @@ def snapshot(country, number, root=ROOT):
     return out
 
 
+def resolve_club_names(value, clubs, aliases, unknown):
+    """Replace every "@Club name" in a definition with its club key. `clubs` is {game name: key}; a game
+    name is 16 ASCII capitals, `aliases` maps other spellings to it. Unknown names are all collected."""
+    if isinstance(value, dict):
+        return {k: resolve_club_names(v, clubs, aliases, unknown) for k, v in value.items()}
+    if isinstance(value, list):
+        return [resolve_club_names(v, clubs, aliases, unknown) for v in value]
+    if isinstance(value, str) and value.startswith('@'):
+        name = aliases.get(value[1:], value[1:])
+        key = clubs.get(name) or clubs.get(native_clubs.ascii_upper(name, 16))
+        if key:
+            return key
+        unknown.add(value[1:])
+    return value
+
+
 def apply_structure(work, country, notes, root=ROOT):
     """Add to the working copy what the country's structure has and the game lacks. -> records added"""
     src = structure_path(country, root)
@@ -218,6 +234,15 @@ def apply_structure(work, country, notes, root=ROOT):
     if s.get('schema') != STRUCTURE_SCHEMA or s.get('country') != country:
         notes.append('BLOCCATO struttura %s: schema o paese errato' % country)
         return 0
+    number = s.get('number')
+    if type(number) is int:          # club names may be written instead of keys: "@Olimpia"
+        unknown = set()
+        s = dict(s, parts=resolve_club_names(s['parts'], country_clubs(work, number),
+                                             s.get('clubAliases') or {}, unknown))
+        if unknown:
+            notes.append('BLOCCATO struttura %s: %d nomi di club sconosciuti (aggiungerli a clubAliases): %s'
+                         % (country, len(unknown), ', '.join(sorted(unknown))))
+            return 0
     added = 0
     for name, key, _, ident in PARTS:
         rows = s['parts'].get(name)

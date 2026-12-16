@@ -1320,3 +1320,7 @@ Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expan
 
 `recipes.collected` legge dai dossier `competition_candidates/<CC>.json` ogni elenco di risultati (record con home/away e gol o `score`, righe `[data,casa,ospite,gc,gt]`), diviso anche per girone o fase. Le ricette li richiamano con `"results":"<blocco>"`; il file domande dello Stato elenca i blocchi e dice se il girone e completo. Limiti: stagioni in corso senza le gare ancora da giocare, giornate non numerate e club indicati per numero (CHI) richiedono dati o `names`.
 
+## 16/12/2026 — Stagioni a meta e gironi
+
+Decisione utente: risultati veri solo fino al 1 luglio, il resto lo gioca il CE. `recipes.history` genera le gare mancanti (girone all italiana completato senza ripetere coppie, riposo nei gironi dispari, recuperi delle giornate iniziate con data dopo il cutoff), tiene gli abbinamenti noti ancora da giocare (PENDING) e le gare assegnate a tavolino (data dell archivio o della giornata). Gironi separati dedotti dai risultati; con piu gironi servono in "then" le fasi vere del titolo. Campionati annuali in corso: ricetta "league" con "results" sulle divisioni. Provato nel motore in copia temporanea: Ecuador A (127 gare giocate, 3 edizioni completate) e Liga 2 peruviana a 2 gironi con una finale di prova (non e la regola vera). Cile gia completo nelle definizioni. Corretto anche l errore di `apply_structure` introdotto da 718700b5.
+

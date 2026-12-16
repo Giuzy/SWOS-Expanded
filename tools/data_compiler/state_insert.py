@@ -65,6 +65,7 @@ def collected_lines(root, country):
     if not found:
         return []
     return ['# Risultati gia raccolti (in "apertura_clausura" o in una divisione scrivi "results":"NOME BLOCCO";',
+            '# le gare ancora da giocare le genera l importatore; con piu gironi aggiungi in "then" le fasi finali vere;',
             '# se i nomi non combaciano con i club aggiungi "names":{"nome fonte":"@CLUB"}):'] + \
         ['#   ' + line for line in found]
 

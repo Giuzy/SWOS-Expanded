@@ -152,7 +152,7 @@ def league(recipe, country, year, dossier=None):
             if start < '07-01' and not (halves.get('results') if not i else d.get('results')):
                 raise ValueError('%s: divisione %d gia iniziata al 1 luglio: servono i risultati veri' % (recipe['name'],
                                                                                                         i + 1))
-    elif any(d['first'] < '07-01' for d in divisions):
+    elif any(d['first'] < '07-01' and not d.get('results') for d in divisions):
         raise ValueError('%s: campionato gia iniziato al 1 luglio: servono i risultati veri, la ricetta non basta'
                          % recipe['name'])
     ident = recipe.get('league_id') or '_league%d' % country
@@ -186,7 +186,7 @@ def league(recipe, country, year, dossier=None):
             entry['playout'] = playout_block(d, recipe['name'])
         calendar.append(entry)
     out = {'leagues.json': [row], 'league_calendar.json': calendar}
-    if not halves:
+    if not halves and not any(d.get('results') for d in divisions):
         return out
     top, first = divisions[0], league_id(country, comp, 0)
     table = {'points': [recipe.get('points', 3), 1, 0], 'provenance': 'GAME_TEMPLATE',
@@ -205,8 +205,33 @@ def league(recipe, country, year, dossier=None):
                   'first_edition': {'year': year, 'entrants': entrants(d)}}
         if results:
             record['phases'][0]['pairing'] = 'LISTED'
-            record['table_start_history'] = history(results_of(results), d['clubs'], meetings, name, names)
+            block = history(results_of(results), d['clubs'], meetings, name, names)
+            record['table_start_history'] = block
+            if len(block['groups']) > 1:
+                where = {c: i + 1 for i, g in enumerate(block['groups']) for m in g['fixtures']
+                         for c in (m['home'], m['away'])}
+                record['phases'][0]['groups'] = len(block['groups'])
+                record['first_edition']['entrants'] = [dict(e, group=where[e['club']]) for e in
+                                                       record['first_edition']['entrants']]
+                if not d.get('then'):
+                    raise ValueError('%s: campionato a %d gironi: servono in "then" le fasi vere che assegnano il titolo'
+                                     % (name, len(block['groups'])))
+        record['phases'] += d.get('then') or []          # play-offs, finals: the real rules, written as they are
+        places = [t[side]['group'][1] for f in d.get('then') or [] for t in f.get('ties') or []
+                  for side in ('home', 'away') if 'group' in (t.get(side) or {})]
+        if places:                                        # how many of each group go through
+            record['phases'][0]['qualify'] = d.get('qualify') or max(places)
         return record
+    if not halves:          # one season a year already under way: every division as it stands, then the rest is played
+        for level, d in enumerate(divisions):
+            record = half(league_id(country, comp, level),
+                          recipe['name'] + (' %d' % (level + 1) if level else ''), [d['first'], d['last']],
+                          recipe.get('meetings', 2), d, d.get('results'), d.get('names'))
+            if not level:
+                record['viewer_button'] = True
+                record['renew_same_clubs' if len(divisions) == 1 else 'renew_by_ranks'] = True
+            calendar[level].update(deferred_first_edition=True, native_ce_definition=record)
+        return out
     apertura = half(first, recipe['name'] + ' Apertura', halves['apertura'], halves.get('meetings', 1), top,
                     halves.get('results'), halves.get('names'))
     apertura['viewer_button'] = True
@@ -253,10 +278,11 @@ def _match(item):
     if not all(isinstance(g, int) for g in goals):
         score = re.match(r'\s*(\d+)\s*[-:–]\s*(\d+)', str(item.get('score') or ''))
         goals = (int(score.group(1)), int(score.group(2))) if score else (None, None)
-    if not (isinstance(home, str) and isinstance(away, str) and goals[0] is not None):
+    pending = str(item.get('status') or '').startswith('PENDING')     # pairing known, result not there yet
+    if not (isinstance(home, str) and isinstance(away, str) and (goals[0] is not None or pending)):
         return None
     number = re.search(r'\d+', str(item.get('round') or ''))
-    return {'round': int(number.group()) if number else None, 'date': str(item.get('date') or '')[:10],
+    return {'round': int(number.group()) if number else None, 'date': str(item.get('date') or item.get('nominalArchiveDate') or '')[:10],
             'home': home, 'away': away, 'homeGoals': goals[0], 'awayGoals': goals[1],
             'part': str(item.get('group') or item.get('phase') or '')}
 
@@ -312,35 +338,146 @@ def describe(dossier, cutoff='2026-07-01'):
 
 
 def history(results, clubs, meetings, label, names=None, cutoff=None):
-    """The collected results of a finished half season as the engine's "table_start_history". `results`: records
+    """The results collected up to the cutoff as the engine's "table_start_history". `results`: records
     {round, date, home, away, homeGoals, awayGoals} or [round, home, away, date, hg, ag]; `names` maps the source
-    names to club keys. Every round must be complete and every pair present: nothing is guessed."""
+    names to club keys. Only real results are written as played: the matches still to play get their pairings here
+    (the engine plays them), matches of an already started round still to play are marked postponed. Clubs that only
+    meet among themselves form separate groups."""
     cutoff = cutoff or CUTOFF
-    rows = []
+    by_name = {plain(c): c for c in clubs}
+    rows, round_date = [], {}
+    for r in results:
+        if isinstance(r, dict) and r.get('date') and r.get('round'):
+            round_date[r['round']] = min(round_date.get(r['round'], r['date']), r['date'])
     for r in results:
         if isinstance(r, dict):
             r = [r.get('round'), r.get('home'), r.get('away'), r.get('date'),
                  r.get('homeGoals', r.get('hg')), r.get('awayGoals', r.get('ag'))]
-        by_name = {plain(c): c for c in clubs}
         home, away = ((names or {}).get(x) or (x if x in clubs else by_name.get(plain(x), x)) for x in r[1:3])
         missing = [x for x in (home, away) if x not in clubs]
         if missing:
             raise ValueError('%s: club senza abbinamento nei risultati: %s' % (label, ', '.join(map(str, missing))))
-        if not r[3] or r[3] >= cutoff or r[4] is None or r[5] is None:
-            raise ValueError('%s: gara senza data o risultato prima del %s: %s %s-%s' % (label, cutoff, r[3], r[1], r[2]))
+        if r[0] and r[4] is None and r[5] is None:     # not played: the known pairing stays in its round
+            rows.append({'round': int(r[0]), 'home': home, 'away': away})
+            continue
+        r[3] = r[3] or round_date.get(r[0])            # an awarded result has no day of its own
+        if not r[0] or not r[3] or r[3] >= cutoff or r[4] is None or r[5] is None:
+            raise ValueError('%s: gara senza giornata, data o risultato prima del %s: %s %s-%s'
+                             % (label, cutoff, r[3], r[1], r[2]))
         rows.append({'round': int(r[0]), 'home': home, 'away': away, 'date': r[3], 'hg': int(r[4]), 'ag': int(r[5])})
-    n = len(clubs)
-    rounds = (n if n % 2 else n - 1) * meetings
-    rows.sort(key=lambda x: (x['round'], x['date']))
-    if len(rows) != rounds * (n // 2) or any(row['round'] != i // (n // 2) + 1 for i, row in enumerate(rows)):
-        raise ValueError('%s: risultati incompleti: %d gare, ne servono %d in %d giornate'
-                         % (label, len(rows), rounds * (n // 2), rounds))
-    pairs = {}
+    if not any('hg' in row for row in rows):
+        raise ValueError('%s: nessun risultato prima del %s' % (label, cutoff))
+    group = {c: {c} for c in clubs}
     for row in rows:
-        pairs[frozenset((row['home'], row['away']))] = pairs.get(frozenset((row['home'], row['away'])), 0) + 1
-    if len(pairs) != n * (n - 1) // 2 or set(pairs.values()) != {meetings}:
-        raise ValueError('%s: non tutte le coppie si incontrano %d volte' % (label, meetings))
-    return {'cutoff': cutoff, 'groups': [{'prefix_rounds': rounds, 'fixtures': rows, 'deductions': []}]}
+        joined = group[row['home']] | group[row['away']]
+        for c in joined:
+            group[c] = joined
+    parts = []
+    for c in clubs:
+        if not any(c in p for p in parts):
+            parts.append([x for x in clubs if x in group[c]])
+    later = [datetime.date.fromisoformat(cutoff) + datetime.timedelta(days=20)]   # dates of postponed matches
+    return {'cutoff': cutoff, 'groups': [_schedule([r for r in rows if r['home'] in p], p, meetings,
+                                                   '%s, girone %d' % (label, i + 1), later)
+                                         for i, p in enumerate(parts)]}
+
+
+def _schedule(played, clubs, meetings, label, later):
+    """One group: the played rounds as they were, completed to a full round robin of `meetings` turns."""
+    n = len(clubs)
+    if n < 2:
+        raise ValueError('%s: un solo club' % label)
+    per, cycle = n // 2, (n if n % 2 else n - 1)
+    rounds = [[] for _ in range(cycle * meetings)]
+    for row in played:
+        if not 1 <= row['round'] <= len(rounds):
+            raise ValueError('%s: giornata %d oltre le %d previste' % (label, row['round'], len(rounds)))
+        rounds[row['round'] - 1].append(row)
+    seen = {}
+    for i, done in enumerate(rounds):
+        busy = [c for row in done for c in (row['home'], row['away'])]
+        if len(busy) != len(set(busy)):
+            raise ValueError('%s: un club due volte nella giornata %d' % (label, i + 1))
+        for row in done:
+            key = (i // cycle, frozenset((row['home'], row['away'])))
+            if key in seen:
+                raise ValueError('%s: coppia ripetuta nello stesso turno: %s - %s' % (label, row['home'], row['away']))
+            seen[key] = row
+    prefix = max(row['round'] for row in played if 'hg' in row)
+
+    def orient(pair, turn):
+        a, b = sorted(pair, key=clubs.index)
+        for other in range(meetings):
+            row = seen.get((other, pair))
+            if row and other != turn:                    # reverse the known leg on alternate turns
+                first = (row['home'], row['away'])
+                return first if (other - turn) % 2 == 0 else (first[1], first[0])
+        flip = (clubs.index(a) + clubs.index(b)) % 2
+        return (b, a) if (flip + turn) % 2 else (a, b)
+
+    for turn in range(meetings):
+        block = list(range(turn * cycle, (turn + 1) * cycle))
+        known = {k[1] for k in seen if k[0] == turn}
+        open_rounds = [i for i in block if len(rounds[i]) < per]
+        if turn and not known and all(len(rounds[i]) == per for i in range(cycle)):
+            for i in block:                              # nothing played yet: the first turn, home and away swapped
+                rounds[i] = [{'round': i + 1, 'home': m['away'], 'away': m['home']} for m in rounds[i - turn * cycle]]
+            continue
+        all_clubs = clubs + [None] if n % 2 else clubs      # an odd group: the bye is one more opponent
+        size = len(all_clubs) // 2
+        free = {frozenset((a, b)) for k, a in enumerate(all_clubs) for b in all_clubs[k + 1:]} - known
+        if n % 2:                                           # a complete round already tells who rested
+            for i in block:
+                if len(rounds[i]) == per:
+                    free -= {frozenset((c, None)) for c in clubs
+                             if not any(c in (m['home'], m['away']) for m in rounds[i])}
+        open_rounds = [i for i in block if len(rounds[i]) < per]
+        busy = {i: {c for m in rounds[i] for c in (m['home'], m['away'])} for i in open_rounds}
+        picked = {i: [] for i in open_rounds}
+        steps = [0]
+
+        def fill(at):
+            if at == len(open_rounds):
+                return True
+            i = open_rounds[at]
+            left = [c for c in all_clubs if c not in busy[i]]
+            if not left or len(rounds[i]) + sum(None not in x for x in picked[i]) == per and n % 2 == 0:
+                return fill(at + 1)
+            steps[0] += 1
+            if steps[0] > 400000:
+                return False
+            left.sort(key=lambda c: sum(1 for d in left if frozenset((c, d)) in free))
+            for first in left[:1]:
+                for other in left:
+                    pair = frozenset((first, other))
+                    if other == first or pair not in free:
+                        continue
+                    free.remove(pair)
+                    busy[i] |= pair
+                    picked[i].append(pair)
+                    if fill(at):
+                        return True
+                    picked[i].pop()
+                    busy[i] -= pair
+                    free.add(pair)
+            return False
+
+        if not fill(0):
+            raise ValueError('%s: le giornate giocate non si completano in un calendario regolare' % label)
+        for i in open_rounds:
+            for pair in picked[i]:
+                if None in pair:                             # the bye: no match
+                    continue
+                home, away = orient(pair, turn)
+                rounds[i].append({'round': i + 1, 'home': home, 'away': away})
+    fixtures = []
+    for i, matches in enumerate(rounds):
+        for m in matches:
+            if i < prefix and 'hg' not in m:
+                m = dict(m, postponed=True, date=later[0].isoformat())
+                later[0] += datetime.timedelta(days=1)
+            fixtures.append(m)
+    return {'prefix_rounds': prefix, 'fixtures': fixtures, 'deductions': []}
 
 
 CUTOFF = '2026-07-01'
@@ -504,12 +641,13 @@ def selftest():
                                'score': [r[4], r[5]]} for r in res]}}
     rows = collected(doss)['x.matches']
     assert shape(rows)[2:] == (1, True) and len(history(rows, ['@a', '@b', '@c', '@d'], 1, 't')['groups']) == 1
-    try:
-        history(res[:-1], ['a', 'b', 'c', 'd'], 1, 't')
-    except ValueError:
-        pass
-    else:
-        raise AssertionError('incomplete results accepted')
+    half = history(res[:3], ['a', 'b', 'c', 'd'], 2, 't')['groups'][0]
+    assert half['prefix_rounds'] == 2 and len(half['fixtures']) == 12
+    assert sum('hg' in m for m in half['fixtures']) == 3 and sum(bool(m.get('postponed')) for m in half['fixtures']) == 1
+    ordered = [(m['home'], m['away']) for m in half['fixtures']]
+    assert len(set(ordered)) == 12                                           # every home and away leg once
+    pairs = history([[1, 'a', 'b', '2026-02-01', 1, 0], [1, 'c', 'd', '2026-02-01', 0, 0]], ['a', 'b', 'c', 'd'], 2, 't')
+    assert [len(g['fixtures']) for g in pairs['groups']] == [2, 2]
     try:
         expand({'number': 9, 'recipes': [dict(two, divisions=[dict(two['divisions'][0], first='02-01'),
                                                              two['divisions'][1]])]})

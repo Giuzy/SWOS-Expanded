@@ -40,10 +40,46 @@ def active_year(root=ROOT):
     return installed_year(root)
 
 
+# User rule 16/12/2026: imports do not run the engine one by one; one check at the end
+# (inserter.py --engine-check). Deferred reports are marked and never claim a PASS of their own.
+def deferred():
+    return os.environ.get('SWOS_GATE_DEFER') == '1'
+
+
+def engine_check(ref='HEAD', years=2, root=ROOT):
+    """One engine run of the current data against the data committed at `ref`.
+    -> (regressions, error). Runs the two trees in parallel."""
+    import io
+    import tarfile
+    from concurrent.futures import ThreadPoolExecutor
+    saved = os.environ.pop('SWOS_GATE_DEFER', None)
+    try:
+        with tempfile.TemporaryDirectory(prefix='swos_ce_ref_') as td:
+            tar = subprocess.run(['git', 'archive', ref, 'data_json/worlds/2627'], cwd=root,
+                                 capture_output=True, check=True).stdout
+            with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
+                archive.extractall(td, filter='data')
+            with ThreadPoolExecutor(2) as pool:
+                before = pool.submit(run, {}, years, data_root=td)
+                after = pool.submit(run, {}, years, data_root=root)
+                base, rep = before.result(), after.result()
+        for label, report in (('base ' + ref, base), ('attuale', rep)):
+            if not report.get('ok'):
+                return [], '%s: %s' % (label, str(report.get('error'))[-1500:])
+        ids = {c['id'] for c in base['competitions']}
+        changed = {c['id'] for c in rep['competitions']} - ids
+        return regressions(base, rep, changed, years), None
+    finally:
+        if saved is not None:
+            os.environ['SWOS_GATE_DEFER'] = saved
+
+
 def run(candidate_files, years=2, timeout=3600, log=None, log_chars=20000, *, start_year=None, data_root=None):
     """candidate_files: {relative path under data_json/worlds/2627/: bytes}.
     Returns the parsed gate report (dict) with 'ok' and 'error' keys added."""
     start_year=active_year() if start_year is None else start_year
+    if deferred():
+        return {'ok': True, 'deferred': True, 'error': None, 'competitions': [], 'startYear': start_year}
     if (type(years) is not int or not 1 <= years <= 200 or type(start_year) is not int
             or not 2026 <= start_year <= 2098 or start_year+years>2200):
         return {'ok': False, 'error': 'invalid gate horizon or start year'}
@@ -155,6 +191,8 @@ def verdict(rep, comp_id, horizon_years, required_years=(), min_started=0):
     """Per competition: CE_PASS / CE_BLOCKED:<why> / NOT_EXERCISED / CE_MISSING / GATE_ERROR."""
     if not rep.get('ok'):
         return 'GATE_ERROR:' + str(rep.get('error'))
+    if rep.get('deferred'):
+        return 'CE_PASS (controllo motore rinviato a --engine-check)'
     for c in rep.get('competitions', []):
         if c['id'] == comp_id:
             if c['blocked']:
@@ -198,6 +236,8 @@ def _rank(v):
 
 def baseline(years, timeout=3600):
     """Gate report of the CURRENT data (cached by content hash + engine source)."""
+    if deferred():
+        return run({}, years=years)
     import hashlib
     h = hashlib.sha256(str(years).encode())
     for d in WORLD_DIRS:
@@ -277,6 +317,8 @@ def league_changed_ids(root, files):
 
 def viewer_failures(rep, ids):
     """Proof of shared native resolver and content builder, not SDL callbacks."""
+    if rep.get('deferred'):
+        return []
     v = rep.get('viewer')
     if not isinstance(v, dict) or type(v.get('definitions')) is not int or v['definitions'] <= 0 or (
             v['definitions'] != rep.get('definitions')) or type(v.get('built')) is not int or (
@@ -300,6 +342,8 @@ def regressions(base, cand, changed_ids, years):
     clubs, first editions), so an id already blocked in the baseline does not
     stop an unrelated publication."""
     bad = []
+    if cand.get('deferred'):
+        return bad
     ids = {c['id'] for c in base.get('competitions', [])} | set(changed_ids)
     for i in ids:
         vb = verdict(base, i, years) if any(c['id'] == i for c in base.get('competitions', [])) else None

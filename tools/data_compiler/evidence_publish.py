@@ -755,7 +755,8 @@ def catalogue_only_publish(country, files, report, years, root, apply, notes, su
         return notes + ['ESITO %s: BASELINE NON VALIDA, nessuna scrittura' % country]
     def competitions(rep):
         return sorted(rep.get('competitions', []), key=lambda x: x['id'])
-    if not competitions(base) or competitions(base) != competitions(report) or gate.regressions(base, report, set(), years):
+    if not report.get('deferred') and (not competitions(base) or competitions(base) != competitions(report)
+                                       or gate.regressions(base, report, set(), years)):
         return notes + ['ESITO %s: competizioni esistenti cambiate, nessuna scrittura' % country]
     if not apply:
         if success is not None:

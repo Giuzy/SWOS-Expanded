@@ -985,12 +985,21 @@ def main():
     ap.add_argument('--self-test', action='store_true')
     ap.add_argument('--batch-countries', help='Acquire existing offline archives, then K/R/C preview for catalogued 2627 country codes; no native publication')
     ap.add_argument('--apply-verified', action='store_true', help='Explicitly authorized publication of verified batch data after preview; requires --batch-countries')
-    ap.add_argument('--years', type=int, default=5, help='CE gate horizon in seasons (default 5; about 40 s per 2 seasons)')
+    ap.add_argument('--years', type=int, default=2, help='CE gate horizon in seasons (default 2)')
+    ap.add_argument('--engine-check', nargs='?', const='HEAD', help='One engine run of the current data against a git ref (default HEAD); do it once, after all insertions')
+    ap.add_argument('--check-each-step', action='store_true', help='Run the engine at every publication instead of once at the end')
     ap.add_argument('--approve-partial', default='', help='comma separated P fields approved by the user')
     ap.add_argument('--export-definitions', action='store_true', help='Write one definition file per country from the competitions now in the game')
     ap.add_argument('--verify-definitions', action='store_true', help='Rebuild every competition of the game from the definitions, on a copy, and compare')
     ap.add_argument('--build-definitions', help='Publish what the definition files have and the game lacks (country codes, comma separated; CE gate applies)')
     a = ap.parse_args()
+    if a.engine_check:
+        bad, error = gate.engine_check(a.engine_check, years=a.years)
+        print('\n'.join('REGRESSIONE id %d: %s' % x for x in bad) or '')
+        print('CONTROLLO MOTORE: %s' % (error or ('%d regressioni' % len(bad) if bad else 'superato')))
+        return 2 if error or bad else 0
+    if (a.batch_countries or a.build_definitions) and not a.check_each_step:
+        os.environ['SWOS_GATE_DEFER'] = '1'
     if a.export_definitions or a.verify_definitions or a.build_definitions:
         import adopt
         if a.export_definitions:

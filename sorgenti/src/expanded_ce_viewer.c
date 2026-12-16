@@ -6,6 +6,7 @@
  * NEXT PAGE + BACK) shows every competition. Its content is built only from
  * the JSON definition (phases: table / groups / knockout, legs) and the CE
  * state (participants, dates, results, winners): no per-competition code. */
+#include "expanded_player_identity.h"
 #include "expanded_ce_viewer.h"
 #if !defined(EXP_CE_VIEWER_PURE) || defined(EXP_CE_VIEWER_MANIFEST_TEST)
 #include "world_manifest.h"
@@ -1336,7 +1337,7 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
         }
         extern uint32_t ExpCeViewer_ReserveCount(uint32_t,const ExpandedEditionKey *);
         extern void ExpCeViewer_OpenReserves(uint32_t,const ExpandedEditionKey *);
-        if(d->viewer_group[0] && ExpCeViewer_ReserveCount(def_id,e?&key:NULL) && s_lines && s_n<CV_MAX_LINES) {
+        if(ExpCeViewer_ReserveCount(def_id,e?&key:NULL) && s_lines && s_n<CV_MAX_LINES) {
             memmove(s_lines+1,s_lines,s_n*sizeof *s_lines);
             ++s_n;line=&s_lines[0];memset(line,0,sizeof *line);
             snprintf(line->left,sizeof line->left,"POOL");
@@ -1353,6 +1354,39 @@ static int cv_open_edition(const ExpCeDef *d,const ExpCeEdition *e)
     }
 }
 #define CV_RANK_ID 0x40000000u
+/* Game check harness (SWOS_HARNESS_VIEWER_AUDIT = country number): what each competition screen of that country
+ * holds - played matches, matches played since the career began and how many of them have their scorers, the
+ * play-off and pool buttons. One line per competition; nothing is changed. */
+void Expanded_ViewerAudit(const char *when)
+{
+    const char *want=getenv("SWOS_HARNESS_VIEWER_AUDIT");
+    extern uint32_t ExpCeViewer_ReserveCount(uint32_t,const ExpandedEditionKey *);
+    const ExpandedUniversalRegistry *r=ExpandedUniversal_CarRegistry();
+    int32_t start=0;
+    if(!want || !r || !r->fixtures || !r->ledger.entries ||
+       !ExpandedWorld_DateToIndex((ExpandedWorldDate){2026,7,1},&start))return;
+    const unsigned country=(unsigned)atoi(want);
+    for(uint32_t i=0u;i<ExpCe_DefinitionCount();++i) {
+        const ExpCeDef *d=ExpCe_DefinitionAt(i);
+        if(!d || d->country!=country)continue;
+        const ExpCeEdition *e=cv_pick_edition(d->id);
+        uint32_t played=0u,fresh=0u,scorers=0u,pool=0u;
+        if(e) {
+            for(uint32_t f=0u;f<r->fixture_count && f<r->ledger.count;++f) {
+                if(!ExpandedEditionKey_Equal(r->fixtures[f].key.edition,e->key) ||
+                   r->ledger.entries[f].state!=EXP_FIXTURE_PLAYED)continue;
+                ++played;
+                if(r->fixtures[f].day_index>=start)++fresh;
+            }
+            scorers=ExpPid_EditionCoverage(e->key);
+            pool=ExpCeViewer_ReserveCount(d->id,&e->key);
+        }
+        fprintf(stderr,"[viewer-audit] when=%s def=%u division=%u state=%d begun=%d played=%u new=%u scorers=%u "
+                       "playoff=%d pool=%u name=%s\n",when,(unsigned)d->id,(unsigned)d->division,
+                e?(int)e->state:-1,e && e->key.start_day<start,(unsigned)played,(unsigned)fresh,(unsigned)scorers,
+                ExpCeViewer_HasQualifiers(d->id),(unsigned)pool,d->name);
+    }
+}
 /* The competitions of one group, in the OG list screen; a pick opens it. */
 static int cv_open_group(uint32_t member)
 {

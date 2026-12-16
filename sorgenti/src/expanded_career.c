@@ -521,6 +521,7 @@ void Expanded_OfferAudit(void) {
     if(!getenv("SWOS_HARNESS_OFFER_AUDIT"))return;
     uint8_t files[256];
     const uint32_t numFiles=offer_files(files,256u);
+    { extern void Expanded_ViewerAudit(const char *); Expanded_ViewerAudit("first-contract"); }
     fprintf(stderr,"[offers-audit] files=%u leagues=%u\n",(unsigned)numFiles,(unsigned)ExpandedWorldLive_Leagues());
     for(uint32_t f=0;f<numFiles;++f) {
         uint8_t level[16];
@@ -1686,6 +1687,7 @@ int Expanded_HandleSackingAfterMatch(void) {
           if (!Expanded_MidseasonJoin_Active()) {
               extern void Expanded_AutoCareer_Save(const char *);
               Expanded_AutoCareer_Save("new-contract");
+              { extern void Expanded_ViewerAudit(const char *); Expanded_ViewerAudit("new-contract"); }
           } else {
               fprintf(stderr,"[autosave] deferred new-contract until "
                              "native-join-complete (OG catch-up active)\n");

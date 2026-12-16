@@ -77,7 +77,8 @@ def game_tree(target):
 
 def run(folder, country, keys, seconds, capture_from, every):
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_RENDER_DRIVER='software', SDL_AUDIODRIVER='dummy',
-               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1', SWOS_KEY_SCRIPT=keys,
+               SWOS_HARNESS_TURBO='1', SWOS_HARNESS_COUNTRY=country, SWOS_HARNESS_OFFER_AUDIT='1',
+               SWOS_KEY_SCRIPT=keys,
                SWOS_PRESENT_CAPTURE=str(every), SWOS_PRESENT_CAPTURE_FROM=str(capture_from))
     try:
         subprocess.run([str(folder / 'SWOS_Expanded.exe'), '--fullscreen=off'], cwd=folder, env=env,
@@ -89,11 +90,30 @@ def run(folder, country, keys, seconds, capture_from, every):
     return code, log.read_text(encoding='utf-8', errors='replace') if log.is_file() else ''
 
 
+def screens(log, when='first-contract'):
+    """the game's own list of competition screens: {field: text} per competition"""
+    rows = []
+    for line in log.splitlines():
+        if line.startswith('[viewer-audit] when=' + when):
+            head, _, name = line.partition(' name=')
+            rows.append(dict(item.split('=', 1) for item in head.split()[1:]) | {'name': name})
+    return rows
+
+
+def screen_report(first, sacked):
+    later = {r['def']: r for r in screens(sacked, 'new-contract')}
+    for r in screens(first):
+        l = later.get(r['def'], r)
+        print('    %-28.28s giocate %4s  nuove %4s  con marcatori %4s  play-off %s  pool %s'
+              % (r['name'], r['played'], l['new'], l['scorers'], 'si' if r['playoff'] == '1' else 'no', r['pool']))
+
+
 def check(code):
     country = country_name(code)
     if not country:
         print('STATO SCONOSCIUTO: ' + code)
         return 2
+    os.environ['SWOS_HARNESS_VIEWER_AUDIT'] = str(number_of(code))   # the game lists its competition screens
     out = ROOT / 'diagnostica/RISULTATI_DIAGNOSTICI' / ('game_check_' + code)
     for old in out.glob('*.*'):
         old.unlink(missing_ok=True)
@@ -175,6 +195,12 @@ def check(code):
              ('esonero dopo la partita', 'REHIRE_RESUME' in sacked),
              ('offerta ricevuta da disoccupato', 'eligible offer team' in sacked),
              ('offerta accettata: nuovo club', 'at new-contract' in sacked),
+             ('schede competizioni presenti', bool(screens(first))),
+             ('campionati gia iniziati: partite vere presenti',
+              not [r for r in screens(first) if r['begun'] == '1' and r['played'] == '0' and r['state'] != '-1']),
+             ('marcatori di tutte le partite giocate',
+              any(int(r['new']) for r in screens(sacked, 'new-contract')) and
+              all(int(r['scorers']) >= int(r['new']) for r in screens(sacked, 'new-contract'))),
              ('nessun arresto anomalo', not any(w in text for text in [first, second, third, match, offered, sacked]
                                                 + [t for _, t in others]
                                                 for w in ('Assertion failed', 'FATAL', 'PANIC')))]
@@ -184,6 +210,7 @@ def check(code):
     for name, ok in steps:
         print('%s  %s' % ('OK' if ok else 'NO', name))
     bad = sum(not ok for _, ok in steps)
+    screen_report(first, sacked)
     verdict = 'CONTROLLO GIOCO %s: %s. Schermate in %s' % (code, 'superato' if not bad else '%d problemi' % bad, out)
     print(verdict)
     (out / 'ESITO.txt').write_text('\n'.join('%s %s' % ('OK' if ok else 'NO', n) for n, ok in steps) + '\n' + verdict

@@ -1307,3 +1307,7 @@ La ricetta "league" rifiuta i campionati gia iniziati al 1 luglio (quindi anche 
 ## 16/12/2026 — World: campionati dei paesi con numero 63 o oltre
 
 Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expanded_ce_viewer.c` usava per ranking e gruppi: la scheda del campionato non si apriva (Paraguay Apertura giocata, World mostrava la Clausura a zero). Ora il flag vale solo se l id non e una definizione. Visto: Division de Honor 2026 con vincitore e classifica a 22 gare.
+
+## 16/12/2026 — Controllo delle schede competizione nel gioco
+
+`SWOS_HARNESS_VIEWER_AUDIT=<numero>`: il gioco scrive per ogni competizione dello Stato gare giocate, nuove, con marcatori, play-off e club nel pool (`Expanded_ViewerAudit`). `game_check.py` lo riporta e fallisce se un campionato gia iniziato non ha partite o una gara giocata non ha i marcatori. POOL compare in tutte le schede CE con riserve. PAR: superato, marcatori completi su tutte le gare nuove.

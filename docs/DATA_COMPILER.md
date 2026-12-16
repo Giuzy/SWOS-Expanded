@@ -1303,3 +1303,7 @@ Richiesta utente: numero del livello sui campionati e competizioni dello stesso 
 
 Utente: senza risultati veri NON si fa partire la stagione da zero; i risultati si importano apposta. Rimossi dal motore i tre passaggi aggiunti per la prima stagione senza prima meta e rimossa la ricetta sperimentale "copy" (copy_format.py). Le sezioni precedenti su "copy" e sulla seconda meta da sola sono superate. Uno Stato nuovo con Apertura/Clausura o medie richiede i risultati reali nelle definizioni.
 La ricetta "league" rifiuta i campionati gia iniziati al 1 luglio (quindi anche Apertura/Clausura): servono i risultati veri nelle definizioni.
+
+## 16/12/2026 — World: campionati dei paesi con numero 63 o oltre
+
+Gli id reali di quei paesi contengono gia i bit 0x40000000/0x80000000 che `expanded_ce_viewer.c` usava per ranking e gruppi: la scheda del campionato non si apriva (Paraguay Apertura giocata, World mostrava la Clausura a zero). Ora il flag vale solo se l id non e una definizione. Visto: Division de Honor 2026 con vincitore e classifica a 22 gare.

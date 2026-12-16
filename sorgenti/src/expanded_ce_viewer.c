@@ -1414,8 +1414,12 @@ static int cv_open_ranking(uint32_t def_id)
 }
 int ExpCeViewer_OpenDefinition(uint32_t def_id)
 {
-    if(def_id&CV_RANK_ID)return cv_open_ranking(def_id&~CV_RANK_ID);
-    if(def_id&CV_GROUP_ID)return cv_open_group(def_id&~CV_GROUP_ID);
+    /* 16/12/2026: a real id of a country numbered 63 or more already carries these bits (Paraguay 0x41...), so a
+     * flag counts only when the id is not a definition itself. */
+    if(!ExpCe_Definition(def_id)) {
+        if(def_id&CV_RANK_ID)return cv_open_ranking(def_id&~CV_RANK_ID);
+        if(def_id&CV_GROUP_ID)return cv_open_group(def_id&~CV_GROUP_ID);
+    }
     return cv_open_edition(ExpCe_Definition(def_id),cv_pick_edition(def_id));
 }
 static const ExpCeEdition *cv_club_edition(uint32_t def_id,ExpandedClubKey club)
@@ -1485,7 +1489,8 @@ uint32_t ExpCeViewer_RecordDefinition(const void *rec)
 const void *ExpCeViewer_ButtonRecord(uint32_t def_id)
 {
     CvButtonRecord *b;
-    if(!ExpCeViewer_Active() || !ExpCe_Definition(def_id&~(CV_GROUP_ID|CV_RANK_ID)))return NULL;
+    if(!ExpCeViewer_Active() || (!ExpCe_Definition(def_id) && !ExpCe_Definition(def_id&~CV_GROUP_ID) &&
+       !ExpCe_Definition(def_id&~CV_RANK_ID) && !ExpCe_Definition(def_id&~(CV_GROUP_ID|CV_RANK_ID))))return NULL;
     for(b=s_btnRec;b;b=b->next)if(b->id==def_id)return b->bytes;
     b=(CvButtonRecord *)calloc(1,sizeof *b);
     if(!b)return NULL;
@@ -1524,7 +1529,7 @@ const char *ExpCeViewer_DefinitionRulesTag(uint32_t id)
 {
     const ExpCeDef *d=ExpCe_Definition(id);
     const ExpCeEdition *e=cv_pick_edition(id);
-    if(id&(CV_GROUP_ID|CV_RANK_ID))return "CE";
+    if(!d && (id&(CV_GROUP_ID|CV_RANK_ID)))return "CE";
     if(!ExpCeViewer_Active() || !d || d->missing[0] || !d->nphases ||
        !e || e->block || e->state>=EXP_CE_ED_ARCHIVED)return "OG";
     for(unsigned i=0u;i<d->nphases;++i) {
